@@ -21,7 +21,9 @@ one. Within an entry the longest name wins a stretch of words, so "non verbal" i
 
 The module answers only when a sentence is a comparison (see the SCORE_* levels) and two sides
 of one entry are named in it, or, for "what's the difference between the two?", anywhere in the
-message. Unknown pairs return nothing so other modules can answer.
+message. When no entry fits but both sides of the ask are terms in pybot/glossary/ ("the
+difference between a cell wall and a cell membrane"), it answers with the opening of each
+definition. Otherwise it returns nothing so other modules can answer.
 """
 
 import re
@@ -35,6 +37,7 @@ SCORE_EXPLICIT = 0.82   # "difference", "differ", "vs", "compare", "the same", "
 SCORE_PARSED = 0.78     # the parser's comparison ask: "is X better than Y", "should I X or Y"
 SCORE_SWAP = 0.70       # "can I use X instead of Y", "substitute X for Y"
 SCORE_CHOICE = 0.66     # a bare "X or Y?" question that names two sides
+SCORE_GLOSSARY = 0.64   # no pair entry, but both sides are glossary terms: define each
 
 _EXPLICIT = re.compile(
     r"\b(?:differences?|differ|differs|differed|differing|distinguish\w*|distinctions?|vs|versus"
@@ -137,6 +140,106 @@ def _listed(words, sides):
     return any(w in _QUANTIFIERS for w in words[max(0, first - 2):first])
 
 
+# Ask shapes whose two sides can be read off one sentence (the parser's comparison subject is
+# tried first): "how do X and Y differ", "what sets X apart from Y", "tell X from Y".
+_SIDES = [re.compile(p) for p in (
+    r"\bdifferences? (?:is |are )?between (?P<a>.+?) and (?P<b>.+)",
+    r"\bhow (?:do|does|did|are|is|were|was) (?P<a>.+?) and (?P<b>.+?) (?:differ|different)\b",
+    r"\bhow (?:is|are|does|do) (?P<a>.+?) (?:different|differ) (?:from|than|to) (?P<b>.+)",
+    r"\b(?:what|which) (?:sets|makes) (?P<a>.+?) (?:apart from|different from|different than) (?P<b>.+)",
+    r"\btell (?:apart )?(?P<a>.+?) (?:from|and) (?P<b>.+?)(?: apart)?$",
+    r"\b(?:is|are|was|were) (?P<a>.+?) (?:the same as|similar to|different from|different than) (?P<b>.+)",
+    r"\b(?:is|are|was|were) (?P<a>.+?) and (?P<b>.+?) (?:the same|similar|different|alike)\b",
+    r"\b(?:mix|mixing|mixed) up (?P<a>.+?) and (?P<b>.+)",
+    r"^(?P<a>[a-z0-9' ]+?) (?:vs|versus|v) (?P<b>.+)",
+)]
+_SIDE_LEAD = re.compile(r"^(?:(?:a|an|the|some|my|your|our|their|between|like)\s+)+")
+_SIDE_TRAIL = re.compile(r"(?:\s+(?:exactly|really|actually|again|for me|in simple terms|for kids|please|anyway|"
+                         r"in school|at school|in class|in science|in biology|in chemistry|in physics|in math|"
+                         r"in geography|then|though|is|are|\?))+$")
+_SIDE_QUAL = re.compile(r" (?:in|on|at|during|within|when|while|for|according to|that|which|because) ")
+_SIDE_HEAD = frozenset("animal animals material materials music type types kind kinds thing things one ones "
+                       "product products item items food foods plant plants cell cells method methods style "
+                       "styles process processes system systems option options form forms".split())
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+|(?<=[.!?][\"'])\s+")
+
+
+def _lead(definition, limit=230):
+    """The first sentence of a definition, plus the next one while it is short."""
+    parts = _SENTENCE_END.split(definition.strip())
+    out = parts[0]
+    for p in parts[1:]:
+        if len(out) >= 110 or len(out) + 1 + len(p) > limit:
+            break
+        out += " " + p
+    return out
+
+
+class _Glossary(object):
+    """Names in pybot/glossary/ (TERMS tables: term, aka, def, sense) for unknown pairs. Plurals
+    and senses follow modules/glossary.py: an entry with `sense` words needs one in the message."""
+
+    def __init__(self):
+        self.index = {}
+
+    def load(self):
+        index = {}
+        for mod in registry.data_modules("pybot.glossary"):
+            for raw in getattr(mod, "TERMS", ()):
+                if not raw.get("def"):
+                    continue
+                sense = frozenset(normalize(w) for w in raw.get("sense", ()))
+                entry = (raw["term"], raw["def"], sense)
+                for name in [raw["term"]] + list(raw.get("aka", ())):
+                    words = _words(name)
+                    if not words:
+                        continue
+                    for v in ([words] if raw.get("no_plural") else _variants(name)):
+                        entries = index.setdefault(" ".join(v), [])
+                        if entry not in entries:
+                            entries.append(entry)
+        self.index = index
+
+    def pick(self, name, wordset):
+        entries = self.index.get(name)
+        if not entries:
+            return None
+        if len(entries) == 1 and " " in name and not entries[0][2]:
+            return entries[0]
+        best, best_hits, plain = None, 0, None
+        for e in entries:
+            if not e[2]:
+                plain = plain or e
+                continue
+            hits = len(e[2] & wordset)
+            if hits > best_hits:
+                best, best_hits = e, hits
+        return best or plain
+
+    def resolve(self, phrase, wordset, head=""):
+        """Entry for one side: the whole phrase, then before a qualifier ("accuracy in
+        measurement"), then without a generic last word ("opaque materials"), then with the other
+        side's last word ("domesticated" + "animals")."""
+        s = _SIDE_TRAIL.sub("", _SIDE_LEAD.sub("", phrase.strip())).strip()
+        if not s or len(s.split()) > 5:
+            return None
+        tries = [s]
+        m = _SIDE_QUAL.search(" " + s + " ")
+        if m and m.start() > 0:
+            tries.append(s[:m.start() - 1].strip())
+        for t in list(tries):
+            w = t.split()
+            if len(w) > 1 and w[-1] in _SIDE_HEAD:
+                tries.append(" ".join(w[:-1]))
+        if head and len(s.split()) == 1:
+            tries.append(s + " " + head)
+        for t in tries:
+            e = self.pick(t, wordset)
+            if e:
+                return e
+        return None
+
+
 class Compare(object):
     name = "compare"
     keywords = frozenset(_KEYWORDS.split())
@@ -145,6 +248,7 @@ class Compare(object):
     def __init__(self):
         self._pairs = None
         self._index = {}
+        self._glossary = _Glossary()
 
     def warm(self):
         if self._pairs is None:
@@ -173,6 +277,7 @@ class Compare(object):
                             if (idx, side) not in refs:
                                 refs.append((idx, side))
         self._index = {w: sorted(d.items(), key=lambda kv: -len(kv[0])) for w, d in index.items()}
+        self._glossary.load()
         self._pairs = pairs
 
     def _matches(self, words, padded):
@@ -260,9 +365,45 @@ class Compare(object):
                 if best is None or key > best[0]:
                     best = (key, idx)
         if best is None:
-            return []
+            return self._from_glossary(turn)
         pair = self._pairs[best[1]]
         return [Candidate(pick(ctx.rng, pair.answers), best[0][0], self.name, pair.id)]
+
+    def _sides(self, turn):
+        """(a, b) phrases a "what's the difference" ask compares: the parser's comparison
+        subjects, then the shapes in _SIDES, sentence by sentence. Choice asks ("should I learn
+        guitar or piano?") are left out: two definitions don't answer them."""
+        out = []
+        if not any(_EXPLICIT.search(sent) for sent in turn.sentences):
+            return out
+        for qtype, subject in turn.asks:
+            if qtype == "comparison" and subject.count(" and ") == 1:
+                out.append(tuple(subject.split(" and ")))
+        for sent in turn.sentences:
+            sent = sent.rstrip(" ?")
+            for rx in _SIDES:
+                m = rx.search(sent)
+                if m and " and " not in m.group("b"):
+                    out.append((m.group("a"), m.group("b")))
+                    break
+        return out
+
+    def _from_glossary(self, turn):
+        for a, b in self._sides(turn):
+            tb = self._glossary.resolve(b, turn.wordset)
+            if tb is None:
+                continue
+            head = b.split()[-1] if b.split() else ""
+            ta = self._glossary.resolve(a, turn.wordset, head=head)
+            if ta is None:
+                continue
+            if ta == tb:
+                text = "They're the same thing. " + _lead(ta[1])
+            else:
+                text = _lead(ta[1]) + " " + _lead(tb[1])
+            note = "glossary:%s|%s" % (ta[0], tb[0])
+            return [Candidate(text, SCORE_GLOSSARY, self.name, note)]
+        return []
 
 
 MODULE = Compare()

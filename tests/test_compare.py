@@ -81,6 +81,35 @@ class CompareMatchTest(unittest.TestCase):
         self.assertQuiet("Is a submarine better than a kite?")
 
 
+class CompareGlossaryTest(unittest.TestCase):
+    """Unknown pairs whose sides are both glossary terms get both definitions. The terms are read
+    from the glossary tables so the test does not depend on particular entries."""
+
+    def two_terms(self):
+        found = []
+        for mod in registry.data_modules("pybot.glossary"):
+            for t in getattr(mod, "TERMS", ()):
+                if t.get("def") and not t.get("sense") and t["term"].isalpha() and len(t["term"]) > 4:
+                    found.append(t)
+                if len(found) == 2:
+                    return found
+        self.skipTest("glossary has fewer than two plain terms")
+
+    def test_unknown_pair_of_glossary_terms(self):
+        a, b = self.two_terms()
+        c = ask("What's the difference between %s and %s?" % (a["term"], b["term"]))
+        self.assertEqual(c.module, "compare")
+        self.assertTrue(c.note.startswith("glossary:"), c.note)
+        self.assertIn(a["def"][:25], c.text)
+        self.assertIn(b["def"][:25], c.text)
+
+    def test_choice_asks_and_unknown_sides_stay_quiet(self):
+        a, b = self.two_terms()
+        self.assertNotEqual(ask("Should I pick %s or %s?" % (a["term"], b["term"])).module, "compare")
+        self.assertNotEqual(ask("What's the difference between %s and a flugelbinder?" % a["term"]).module,
+                            "compare")
+
+
 class CompareTableTest(unittest.TestCase):
     def test_entries_are_well_formed(self):
         ids = set()
