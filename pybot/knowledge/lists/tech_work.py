@@ -439,7 +439,8 @@ LISTS = [
      "any": ["app*", "tool*", "software", "program*"],
      "also": [["budget*", "money", "finance*", "saving*", "expense*", "spending"]],
      "not": ["coding", "programming", "kid*", "child*", "school"],
-     "answers": ["Popular budgeting apps are YNAB (You Need a Budget, great for zero-based budgeting), Monarch "
-                 "Money, Rocket Money (finds and cancels forgotten subscriptions), EveryDollar, PocketGuard and "
-                 "Goodbudget for the envelope method. A simple spreadsheet works well too if you prefer free."]},
+     "answers": ["Well-liked budgeting apps include YNAB (You Need a Budget), which gives every dollar a job, "
+                 "Monarch Money for tracking all your accounts in one place, Rocket Money for spotting and "
+                 "canceling forgotten subscriptions, EveryDollar, and Goodbudget for envelope-style budgeting. A "
+                 "simple spreadsheet works well too if you'd rather not pay."]},
 ]
