@@ -60,8 +60,9 @@ ASPECTS = [
                    r"bullet train", r"shinkansen", r"\bbus(es)?\b", r"\btaxis?\b", r"\bubers?\b", r"ferr(y|ies)",
                    r"tuk tuks?", r"scooters?", r"how (do|can|should|would) (i|we) get (to|there|from|between)",
                    r"from the airport", r"airport to"]),
+    ("hotels", [r"hotels?"]),
     ("stay", [r"where (should|can|do|would|could) (i|we) stay", r"where to stay", r"places? to stay",
-              r"somewhere to stay", r"accommodations?", r"lodging", r"hotels?", r"hostels?", r"ryokans?",
+              r"somewhere to stay", r"accommodations?", r"lodging", r"hostels?", r"ryokans?",
               r"airbnbs?", r"resorts?", r"guest ?houses?", r"homestays?", r"neighbou?rhoods?",
               r"(area|areas|part|parts|district|districts) (to|should i|should we|of the city to) stay",
               r"(which|what) (area|part|district|neighbou?rhood)", r"base (myself|ourselves)",
@@ -101,7 +102,7 @@ ASPECTS = [
 ]
 
 # An aspect the place has no cell for borrows this one's.
-FALLBACK = {"crafts": "souvenirs", "etiquette": "culture", "car": "transport", "islands": "attractions"}
+FALLBACK = {"crafts": "souvenirs", "etiquette": "culture", "car": "transport", "islands": "attractions", "hotels": "stay"}
 
 # Asks that only ever mean a trip, so the place may sit anywhere in the message.
 TRIP_ASPECTS = frozenset(("best_time", "stay", "souvenirs", "crafts", "daytrips", "islands"))
@@ -148,7 +149,11 @@ GENERIC = frozenset((
     "three", "four", "five", "ten", "weeks", "while", "when", "what", "how", "where", "do", "can", "could",
     "would", "will", "have", "has", "had", "am", "was", "were", "been", "please", "general", "basic",
     "essential", "important", "useful", "wondering", "thinking", "looking", "forward", "heading", "off",
-    "flying", "fly", "hoping", "want", "wanted", "like", "love", "head", "out", "up", "too", "also"))
+    "flying", "fly", "hoping", "want", "wanted", "like", "love", "head", "out", "up", "too", "also", "january",
+    "february", "march", "april", "may", "june", "july", "august", "september", "october", "november",
+    "december", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "tomorrow",
+    "suggest", "ideas", "options", "anything", "something", "others", "other", "else", "are", "my", "your",
+    "?", "which", "who", "why", "tell", "give", "share", "let", "think", "hear", "say", "us", "please"))
 
 # Comparisons and asks we should not answer from the table.
 _SKIP_FOCUS = re.compile(r"\b(visa|visas|passport|vaccin\w*|insurance|jet lag|jetlag)\b")
@@ -260,9 +265,9 @@ def _cell(pid, aspect):
     return None, 0, False
 
 
-def _generic(turn, place_words):
-    words = [w for w in turn.subject.split() if w not in GENERIC and w not in place_words and w not in TRIP_WORDS]
-    return not words
+def _bare(text, place_words):
+    """True when `text` says nothing beyond the trip itself: "any tips ?", "trip to paris"."""
+    return not [w for w in text.split() if w not in GENERIC and w not in place_words and w not in TRIP_WORDS]
 
 
 class TravelDestinations(object):
@@ -297,8 +302,9 @@ class TravelDestinations(object):
             place_words.update(name.split())
         in_focus = any((" " + name + " ") in (" " + focus + " ") for _, _, _, name in places)
         aspect = find_aspect(focus)
-        generic = _generic(turn, place_words)
-        if aspect is None and generic:
+        # A bare ask ("What are my options?") takes its aspect from the rest of the message.
+        bare = _bare(focus, place_words)
+        if aspect is None and bare:
             aspect = find_aspect(turn.text)
         if aspect is not None:
             if not (trip or in_focus or aspect in TRIP_ASPECTS):
@@ -309,7 +315,7 @@ class TravelDestinations(object):
                     score = 0.8 - 0.06 * depth - (0.0 if direct else 0.04) - 0.04 * min(rank, 1)
                     return [Candidate(text, score, self.name, "%s.%s" % (pid, aspect))]
             return []
-        if not trip or not generic:
+        if not trip or not bare or not _bare(turn.subject, place_words):
             return []
         for pid in ranked:
             text, depth, _ = _cell(pid, "overview")

@@ -15,7 +15,7 @@ PLACES = [
      "best_time": "April to June and September to October are the sweet spot for Paris: mild days around "
                   "15-25°C, parks in bloom or turning gold, and fewer crowds than July and August, when many "
                   "locals leave town. Winter is grey and chilly but cheaper, with festive lights in December.",
-     "transport": "The Métro is the best way to get around Paris: 16 lines, trains every few minutes, and a "
+     "transport": "The Paris Métro is the best way to get around the city: 16 lines, trains every few minutes, and a "
                   "station within a short walk of almost anywhere. Load tickets on a Navigo Easy card or the "
                   "RATP app, take the RER for the airports and Versailles, and walk between nearby sights, since "
                   "central Paris is compact. Vélib' bikes are handy too.",
@@ -112,8 +112,9 @@ PLACES = [
      "best_time": "May to September is the best time to visit London, with long days, mild temperatures around "
                   "18-24°C and parks in full bloom. It can rain any time of year, so bring a light jacket. "
                   "December is festive with Christmas markets and lights, and January to March is cheapest.",
-     "transport": "The Tube is the easiest way around London: just tap a contactless bank card or phone on the "
-                  "yellow readers, and daily fare caps mean you never pay more than a day pass. The red "
+     "transport": "The London Underground, or Tube, is the easiest way around London: 11 lines, and you just tap "
+                  "a contactless bank card or phone on the yellow readers, with daily fare caps so you never pay "
+                  "more than a day pass. The red "
                   "double-decker buses are cheaper and great for sightseeing, and central London is very "
                   "walkable. Black cabs are pricey.",
      "stay": "For a first visit to London, stay central: South Kensington for the museums and Hyde Park, Covent "

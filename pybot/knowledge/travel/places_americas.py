@@ -18,14 +18,18 @@ PLACES = [
                   "weather is comfortable for walking and the parks look their best. December is magical with "
                   "the Rockefeller Center tree and holiday windows but crowded and pricey; January and February "
                   "are coldest and cheapest, and July and August hot and humid.",
-     "transport": "The subway is the fastest way around New York: it runs 24/7, you tap a contactless card or "
-                  "phone at the turnstile (OMNY), and rides are free after 12 paid trips in seven days. "
-                  "Manhattan is very walkable, and yellow cabs, Ubers and Citi Bikes fill the gaps. Skip renting "
-                  "a car.",
+     "transport": "The New York City Subway, run by the MTA, is the main way to get around: it runs 24/7 across "
+                  "472 stations, and Times Square-42nd Street is its biggest, busiest hub. Tap a contactless card "
+                  "or phone at the turnstile (OMNY), and rides are free after 12 paid trips in seven days. Walk, "
+                  "Citi Bike or hail a yellow cab for the rest.",
      "stay": "For a first visit to New York, stay in Midtown near Times Square or Bryant Park to be close to "
              "Broadway and most subway lines: popular picks include the New York Marriott Marquis, citizenM Times "
              "Square and the Moxy Times Square. The West Village and Lower Manhattan are quieter, and Long Island "
              "City or Williamsburg offer better value a short subway ride away.",
+     "hotels": "Popular hotels right around Times Square include the New York Marriott Marquis (home of the "
+               "city's only revolving restaurant), the Times Square EDITION, citizenM New York Times Square for "
+               "compact, stylish rooms, and the Moxy Times Square with its rooftop bar. Prices jump around the "
+               "holidays, so book early.",
      "souvenirs": "Classic New York souvenirs include an I Love NY T-shirt, a mini Statue of Liberty, a yellow "
                   "taxi model, Broadway show merchandise, and Yankees or Mets gear. For something nicer, try "
                   "prints from the Met or MoMA Design Store, a New York Public Library tote bag, or black-and-white "
