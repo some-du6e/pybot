@@ -478,4 +478,15 @@ TERMS = [
     {"term": "food chain energy", "aka": ["energy flow", "energy transfer in a food chain"],
      "def": "Energy flows through a food chain from the Sun to producers like plants, then to the animals that eat "
             "them. Only about 10% passes on at each step, because the rest is used for living or lost as heat."},
+
+    {"term": "adaptation", "sense": ["plant", "plants", "cactus", "cacti", "leaves", "roots", "flower", "flowers",
+                                     "trees", "seeds"],
+     "def": "A plant adaptation is a feature that helps a plant survive where it lives. Cacti store water in thick "
+            "stems and have spines instead of leaves to lose less water, desert plants grow long roots to reach "
+            "groundwater, and rainforest leaves have pointed drip tips to shed heavy rain."},
+    {"term": "plant adaptations", "aka": ["plant adaptation", "adaptations of plants", "adaptations in plants"],
+     "no_plural": True,
+     "def": "Plant adaptations are features that help plants survive in their environment. Cacti store water and have "
+            "spines instead of leaves, water lilies have floating leaves with pores on top, and some plants, like "
+            "the Venus flytrap, catch insects for extra nutrients in poor soil."},
 ]

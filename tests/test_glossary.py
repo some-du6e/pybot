@@ -79,6 +79,17 @@ class GlossaryAnswers(unittest.TestCase):
         self.assertIn("fraction", ask("We're doing fractions in math class. Can you explain them?").text)
         self.assertEqual(ask("Can you explain the water cycle?").score, 0.70)
 
+    def test_everyday_concepts(self):
+        self.assertIn("Danish", ask("My sister keeps talking about hygge. What is it?").text)
+        self.assertIn("phone", ask("I want to try a digital detox. What is it exactly?").text)
+        self.assertIn("4 seconds", ask("What is box breathing?").text)
+        self.assertIn("firstborn", ask("What is birth order?").text)
+        self.assertIn("longer", ask("Have you heard of slow travel?").text)
+        self.assertIn("Korean", ask("I just started watching K-dramas. What are they?").text)
+        self.assertIn("plant", ask("We're studying plants. What is an adaptation?").text)
+        self.assertIn("chocolate", ask("What's an Easter egg?").text)
+        self.assertIn("hidden", ask("What is an Easter egg in a video game?").text)
+
     def test_live_values_need_no_article(self):
         self.assertIn("grains", ask("What is a pollen count?").text)
         self.assertIn("ultraviolet", ask("What does UV index mean?").text)
