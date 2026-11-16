@@ -101,7 +101,25 @@ NEAR_MISSES = [
     "My son has a fever. What's the best way to treat it?",
     "I want to cook a healthy meal for my family tonight, but I'm not sure where to start.",
     "Friends are coming for dinner and I want the plates to look impressive. Any tips?",
+    "How do you eat with chopsticks without dropping everything?",
+    "Do you prefer working from home or the office?",
 ]
+
+
+# Definition asks answered from pybot/glossary/food_world.py, and a word each answer must contain.
+DEFINITIONS = [
+    ("My date picked a bistro for Friday. What is a bistro exactly?", "paris"),
+    ("What's a gastropub?", "pub"),
+    ("I keep hearing about moussaka. What is it?", "eggplant"),
+    ("What is bibimbap?", "rice"),
+    ("What's a churro?", "fried dough"),
+    ("What does omakase mean?", "chef"),
+    ("Have you heard of pavlova?", "meringue"),
+    ("Do you know what horchata is?", "rice"),
+    ("What's a peach cobbler?", "biscuit"),
+    ("What is a flat white?", "espresso"),
+]
+NOT_DEFINED_HERE = ["What is a mole on my skin?", "What's a cobbler?", "What does mate mean?"]
 
 
 class FoodKnowledgeTest(unittest.TestCase):
@@ -118,6 +136,19 @@ class FoodKnowledgeTest(unittest.TestCase):
             with self.subTest(msg=msg):
                 note = self.ask(msg).note or ""
                 self.assertFalse(note.startswith(OURS) or note == "food.favorites", note)
+
+    def test_definitions(self):
+        for msg, needle in DEFINITIONS:
+            with self.subTest(msg=msg):
+                r = self.ask(msg)
+                self.assertEqual(r.module, "glossary")
+                self.assertIn(needle, r.text.lower())
+
+    def test_ambiguous_names_need_food_context(self):
+        for msg in NOT_DEFINED_HERE:
+            with self.subTest(msg=msg):
+                self.assertNotIn("food_world", self.ask(msg).note or "")
+                self.assertNotIn("dessert", self.ask(msg).text.lower())
 
     def test_answers_name_real_things(self):
         self.assertIn("pho", self.ask("What's a popular Vietnamese dish?").text.lower())
