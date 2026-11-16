@@ -1,5 +1,7 @@
 """The gym: a first routine, which machines to use, leg and upper-body exercises, sets and reps,
-how often to train, a first visit, gym nerves, choosing a gym, trainers, and cardio vs weights."""
+how often to train, a first visit, gym nerves, choosing a gym, trainers, and whether to do cardio
+or weights first. X-vs-Y questions (free weights vs machines, home vs gym, cardio vs strength)
+belong to the compare module (pybot/compare/health_fitness.py)."""
 
 from ._shared import EXERCISE, PAIN
 
@@ -30,18 +32,6 @@ def _pick(machine_text, other_text):
             return machine_text
         return other_text
     return answer
-
-
-def _cardio_vs_weights(turn, ctx):
-    if turn.wordset & {"lose", "losing", "loss", "fat", "burn", "burns", "slim", "calories"}:
-        return ("For fat loss, both help and work best together: cardio burns more calories during the "
-                "session, while strength training builds muscle that raises what you burn all day and makes sure "
-                "the weight you lose is fat, not muscle. A good week is 2 or 3 strength sessions plus 2 or 3 "
-                "cardio sessions, alongside a modest calorie deficit.")
-    return ("If you do both in one session, start with whichever matters most to your goal while you're fresh: "
-            "lift first for strength or muscle, then finish with 10 to 20 minutes of cardio, or run or bike first "
-            "if endurance is the goal. For general fitness, a 5-minute easy warm-up, then weights, then cardio "
-            "works well, and splitting them onto different days is fine too.")
 
 
 ENTRIES = [
@@ -110,16 +100,6 @@ ENTRIES = [
                  "circuit is the leg press, seated leg curl, chest press, lat pulldown, seated row and shoulder "
                  "press, 2 or 3 sets of 10 to 12 reps each. Most machines have a diagram on the side: adjust the "
                  "seat first, start light, and ask the staff for the free induction most gyms offer."]},
-
-    {"id": "fitness.gym.free_weights_vs_machines",
-     "any": ["machine", "machines"],
-     "also": [["free weight", "free weights", "dumbbell", "dumbbells", "barbell", "barbells"]],
-     "not": _NOT_MACHINE,
-     "answers": ["Machines are easier for beginners: they guide the movement, so you can learn and train safely on "
-                 "your own. Free weights like dumbbells and barbells make your stabilizing muscles work too and "
-                 "carry over better to everyday lifting and sport, but take more technique. Most people do best "
-                 "with a mix: start on machines, then add dumbbell and barbell basics like squats, presses and "
-                 "rows as you gain confidence."]},
 
     {"id": "fitness.gym.sets_reps",
      "any": ["how many reps", "how many sets", "how many repetitions", "sets and reps", "reps and sets",
@@ -190,15 +170,6 @@ ENTRIES = [
                  "day pass first. Budget chains like Planet Fitness or PureGym cover the basics for about $10 to "
                  "$25 a month."]},
 
-    {"id": "fitness.gym.vs_home",
-     "any": ["gym or", "or a gym", "or the gym", "or join a gym", "or go to the gym", "or going to the gym",
-             "gym vs", "gym versus", "home or", "at home or", "home vs", "home versus"],
-     "also": [["home", "at home", "home workout", "home workouts"], ["gym", "gyms"]],
-     "answers": ["It comes down to what you'll stick with. Home workouts are free, private and save travel time, "
-                 "and a few dumbbells, bands and a mat go a long way. A gym gives you heavy weights, machines, "
-                 "classes and a place that puts you in workout mode, which many people find more motivating. Plenty "
-                 "of people start at home and join a gym once they want to lift heavier."]},
-
     {"id": "fitness.gym.personal_trainer",
      "any": ["personal trainer", "personal trainers", "fitness trainer", "fitness trainers", "fitness coach",
              "gym trainer", "pt session", "pt sessions", "personal training"],
@@ -209,9 +180,15 @@ ENTRIES = [
                  "such as NASM, ACE or ACSM, ask about their experience with beginners and your goals, and book a "
                  "trial session first. Expect roughly $40 to $100 an hour; small-group training costs less."]},
 
-    {"id": "fitness.gym.cardio_vs_weights",
-     "any": ["cardio"],
-     "also": [["weights", "weight training", "strength training", "lifting", "lift weights", "lifting weights",
-               "resistance training", "strength workout*", "weightlifting", "weight lifting", "strength"]],
-     "answers": [_cardio_vs_weights]},
+    {"id": "fitness.gym.cardio_weights_order",
+     "any": ["before or after", "after or before", "cardio first", "weights first", "lift first", "lifting first",
+             "strength first", "which first", "which comes first", "what order", "which order", "in what order"],
+     "also": [["cardio", "running", "treadmill", "bike", "elliptical"],
+              ["weights", "weight training", "strength training", "lifting", "lift", "lift weights",
+               "lifting weights", "resistance training", "weightlifting", "weight lifting", "strength"]],
+     "weight": 0.1,
+     "answers": ["Do whichever matters most to your goal first, while you're fresh. For strength or muscle, lift "
+                 "first and finish with 10 to 20 minutes of cardio; if you're training for a race or endurance, "
+                 "run or bike first. For general fitness, a 5-minute easy warm-up, then weights, then cardio works "
+                 "well, and splitting them onto different days is fine too."]},
 ]

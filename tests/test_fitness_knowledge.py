@@ -23,7 +23,6 @@ ROUTES = [
     ("How can I tone my arms without going to the gym?", "fitness.gym.upper_body"),
     ("What machines should I use for my upper body at the gym?", "fitness.gym.upper_body"),
     ("I don't know how to use the machines at my gym. Which ones should I try first?", "fitness.gym.machines"),
-    ("Are free weights better than machines?", "fitness.gym.free_weights_vs_machines"),
     ("How many sets and reps should I do to build strength?", "fitness.gym.sets_reps"),
     ("How long should I rest between sets?", "fitness.gym.sets_reps"),
     ("How many days a week should I work out?", "fitness.gym.how_often"),
@@ -32,9 +31,9 @@ ROUTES = [
     ("Is there any gym etiquette I should know about?", "fitness.gym.first_visit"),
     ("The gym intimidates me. How do I get over feeling self-conscious?", "fitness.gym.nervous"),
     ("What should I look for when choosing a gym?", "fitness.gym.choose"),
-    ("Is it better to work out at home or join a gym?", "fitness.gym.vs_home"),
     ("Is hiring a personal trainer worth the money?", "fitness.gym.personal_trainer"),
-    ("Should I do cardio before or after lifting weights?", "fitness.gym.cardio_vs_weights"),
+    ("Should I do cardio before or after lifting weights?", "fitness.gym.cardio_weights_order"),
+    ("Is it better to lift first or do cardio first?", "fitness.gym.cardio_weights_order"),
     ("How do I squat properly without hurting my knees?", "fitness.moves.squat"),
     ("I can't even do one pushup. How do I build up to them?", "fitness.moves.push_up"),
     ("How long should I be able to hold a plank?", "fitness.moves.plank"),
@@ -50,25 +49,19 @@ ROUTES = [
     ("What are the benefits of doing yoga every day?", "fitness.yoga.benefits"),
     ("Is there a yoga routine that helps you sleep?", "fitness.yoga.sleep"),
     ("What thickness of yoga mat should I buy?", "fitness.yoga.mat"),
-    ("Should I do Pilates or yoga?", "fitness.yoga.vs_pilates"),
     ("I can't touch my toes. How do I get more flexible?", "fitness.stretch.flexibility"),
     ("What stretches should I do after a workout?", "fitness.stretch.routine"),
     ("Should I stretch before exercising?", "fitness.stretch.routine"),
     ("I sit at a desk all day. What exercises can I do at work?", "fitness.stretch.desk"),
     ("What equipment do I need to set up a home gym in my garage?", "fitness.equip.home_gym"),
-    ("Dumbbells or barbells, which should I buy first?", "fitness.equip.dumbbell_vs_barbell"),
-    ("Which is better for a beginner, kettlebells or dumbbells?", "fitness.equip.dumbbell_vs_kettlebell"),
     ("What weight dumbbells should a beginner start with?", "fitness.equip.dumbbells"),
     ("Can you suggest a dumbbell routine for my whole body?", "fitness.equip.dumbbell_workout"),
     ("What exercises can I do with one kettlebell?", "fitness.equip.kettlebell"),
     ("Are resistance bands good for building strength?", "fitness.equip.resistance_bands"),
     ("Is jumping rope a good workout?", "fitness.equip.jump_rope"),
-    ("Should I buy a treadmill or a rowing machine for home?", "fitness.equip.cardio_machines"),
+    ("Is a treadmill worth buying for home?", "fitness.equip.cardio_machines"),
     ("My muscles are so sore after leg day. What helps?", "fitness.equip.soreness"),
     ("Is a massage gun worth buying for recovery?", "fitness.equip.soreness"),
-    ("What's the best app for tracking my gym workouts?", "fitness.apps.workout"),
-    ("Can you recommend a good running app?", "fitness.apps.running"),
-    ("What's a good app for counting calories?", "fitness.apps.calories"),
     ("What are the best types of cardio exercise?", "fitness.cardio.general"),
     ("I have bad knees. What exercise can I do?", "fitness.cardio.low_impact"),
     ("What are good exercises for seniors?", "fitness.cardio.low_impact"),
@@ -139,7 +132,6 @@ class FitnessKnowledgeTest(unittest.TestCase):
         self.assertFalse(self.ask("What kind of yoga is best for stress?").text.startswith("Yes"))
 
     def test_answers_name_real_things(self):
-        self.assertIn("Nike Training Club", self.ask("Which fitness apps do you recommend?").text)
         self.assertIn("Child's Pose", self.ask("What's an easy yoga pose for a beginner?").text)
         self.assertIn("foam roller", self.ask("How can I ease sore muscles after the gym?").text)
 

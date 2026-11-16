@@ -1,6 +1,6 @@
 """Yoga: first poses, yoga for stress, getting started and which style, yoga at home (videos and
-apps), benefits, yoga before bed, choosing a mat, and yoga vs Pilates. Definitions of styles and
-poses ("what is vinyasa?") belong to the glossary."""
+apps), benefits, yoga before bed and choosing a mat. Definitions of styles and poses ("what is
+vinyasa?") belong to the glossary, and "yoga vs Pilates" to the compare module."""
 
 from ._shared import is_yesno
 
@@ -93,12 +93,4 @@ ENTRIES = [
                  "in standing poses. Look for a grippy, non-slip surface, since sweaty hands sliding in Downward Dog "
                  "is the most common complaint. The Manduka PRO and Lululemon The Mat 5mm are popular top picks, "
                  "and Gaiam and Amazon Basics mats are fine for starting out."]},
-
-    {"id": "fitness.yoga.vs_pilates",
-     "any": ["pilates"],
-     "also": [["yoga"]],
-     "answers": ["Both build core strength, flexibility and posture with low impact. Yoga flows through poses held "
-                 "with deep breathing and leans toward flexibility, balance and calm. Pilates uses small, precise "
-                 "movements on a mat or a reformer machine and focuses hard on core strength and control. If stress "
-                 "relief is the goal, pick yoga; for a stronger core and back, Pilates; many people enjoy both."]},
 ]

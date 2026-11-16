@@ -1,6 +1,7 @@
-"""Workout equipment: starting a home gym, dumbbells vs barbells or kettlebells, which dumbbells and
-what weight, kettlebell and resistance band workouts, jump ropes, cardio machines, and foam rollers
-and massage guns for sore muscles. "What is a kettlebell?" belongs to the glossary."""
+"""Workout equipment: starting a home gym, which dumbbells and what weight, dumbbell, kettlebell and
+resistance band workouts, jump ropes, cardio machines, and foam rollers and massage guns for sore
+muscles. "What is a kettlebell?" belongs to the glossary and "dumbbells vs barbells" to the
+compare module."""
 
 from ._shared import is_yesno
 
@@ -31,23 +32,6 @@ ENTRIES = [
                  "cover almost every exercise for a few hundred dollars. Add a doorway pull-up bar and an "
                  "adjustable bench next, and a kettlebell for swings. A squat rack and barbell only make sense once "
                  "you're lifting heavy, and a treadmill or bike only if you'll really use it."]},
-
-    {"id": "fitness.equip.dumbbell_vs_barbell",
-     "any": ["barbell", "barbells"],
-     "also": [["dumbbell", "dumbbells"]],
-     "answers": ["Dumbbells are short handles you hold one in each hand, so each side works on its own; they're "
-                 "easy to store, safe to use alone and great for beginners. Barbells are long bars, usually 20 kg "
-                 "(45 lb), loaded with plates on both ends, so you can lift much heavier on squats, deadlifts and "
-                 "bench presses, but you need a rack. For a first home gym, dumbbells are the more versatile buy."]},
-
-    {"id": "fitness.equip.dumbbell_vs_kettlebell",
-     "any": ["kettlebell", "kettlebells", "kettle bell", "kettle bells"],
-     "also": [["dumbbell", "dumbbells"]],
-     "not": ["barbell", "barbells"],
-     "answers": ["Dumbbells are better for classic strength moves like presses, curls, rows and lunges, and they're "
-                 "easier to learn. A kettlebell's weight hangs below the handle, which makes it ideal for swings, "
-                 "cleans and snatches that build power and cardio fitness at the same time. If you buy one thing, "
-                 "get adjustable dumbbells, then add a single kettlebell for swings."]},
 
     {"id": "fitness.equip.dumbbells",
      "any": ["dumbbell", "dumbbells", "hand weights", "free weights", "weights"],
