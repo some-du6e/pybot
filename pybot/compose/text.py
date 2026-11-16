@@ -28,5 +28,3 @@ def trim(s, limit):
         if i > limit // 2:
             return cut[:i + 1]
     return cut.rstrip() + "..."
-
-# trivial refactor marker
