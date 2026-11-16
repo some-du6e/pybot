@@ -66,7 +66,8 @@ LISTS = [
                  "with almost any coat, plus a bright red or mustard for a pop of color. Chunky knit and blanket "
                  "scarves are the cozy winter picks, while silk squares and light cotton wraps suit spring."]},
     {"id": "fashion.trends",
-     "any": ["fashion trend*", "trend*", "in style", "in fashion", "fashionable", "runway*", "fashion look*",
+     "any": ["fashion trend*", "style trend*", "clothing trend*", "clothes trend*", "outfit trend*", "in style",
+             "in fashion", "fashionable", "runway*", "fashion look*",
              "what people are wearing", "stylish"],
      "not": ["music", "tech*", "food", "diet*", "fitness", "workout*", "hair*", "nail*", "makeup", "decor*",
              "interior*", "home", "stock*", "market*", "social media", "video*", "song*"],

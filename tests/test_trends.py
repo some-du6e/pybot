@@ -47,6 +47,20 @@ HITS = [
     ("Which hobbies are trending these days?", "life.hobbies", "list"),
     ("What coffee drinks are popular right now?", "food.coffee", "list"),
     ("What podcasts are people listening to these days?", "media.podcasts", "list"),
+    ("What's trending in education these days?", "life.education", "list"),
+    ("Which college majors are popular right now?", "life.majors", "list"),
+    ("What are the latest wellness trends?", "life.wellness", "list"),
+    ("Are there any new sleep trends I should know about?", "life.sleep", "list"),
+    ("Which gaming console is the most popular right now?", "life.consoles", "list"),
+    ("Are e-bikes popular these days?", "life.ebikes", "list"),
+    ("What are trendy names for dogs right now?", "life.pet_names", "list"),
+    ("What dog breeds are trendy right now?", "life.dog_breeds", "list"),
+    ("Who are the most popular actors right now?", "life.actors", "list"),
+    ("Who is the most popular athlete these days?", "life.athletes", "list"),
+    ("What sneakers is everyone buying?", "fashion.sneakers", "list"),
+    ("What's the it bag this season?", "fashion.handbags", "list"),
+    ("What are the must-have pieces this fall?", "fashion.fall", "list"),
+    ("Do you know any trendy cocktails for a party?", "food.cocktails", "list"),
     # The area comes from the rest of the message.
     ("I'm shopping for a new sweatshirt. What's popular right now?", "fashion.sweatshirts", "list"),
     ("I need new jeans. What styles are in?", "fashion.jeans", "list"),
@@ -60,6 +74,9 @@ HITS = [
     ("Are crop tops in or out?", "fashion.tops.still", "still"),
     ("Is gray going out of style for living rooms?", "home.decor.still", "still"),
     ("Is oversized still in fashion?", "fashion.overall.still", "still"),
+    ("Is pink in style right now?", "colors.names.still", "still"),
+    ("Is it trendy to mix gold and silver jewelry?", "fashion.jewelry.still", "still"),
+    ("Are wide leg jeans in style?", "fashion.jeans.still", "still"),
     # How to keep up with trends.
     ("How do I keep up with fashion trends?", "fashion.overall.howto", "howto"),
     ("How can I make my wardrobe more trendy without spending a lot?", "fashion.overall.howto", "howto"),
@@ -92,6 +109,10 @@ MISSES = [
     "Is it still raining in Seattle?",
     "My hair keeps falling out lately. What could cause that?",
     "What's the stock market doing right now?",
+    "What is everyone wearing to the wedding on Saturday?",
+    "What are the must-have items for a new baby?",
+    "What MP3 players are popular right now?",
+    "Is it cool if I bring my dog to work?",
 ]
 
 

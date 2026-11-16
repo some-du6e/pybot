@@ -7,7 +7,8 @@ _SEASON_OK = ["women", "womens", "women's", "ladies", "girls", "work", "office",
               "colors", "fall", "autumn", "winter", "spring", "summer", "world", "industry", "season's"]
 _FASHION = ["fashion", "fashions", "clothes", "clothing", "outfit*", "wardrobe", "runway*", "wear",
             "wearing", "in style", "in fashion", "in vogue", "fashionable", "stylish", "personal style", "trends",
-            "trend", "trending", "styles", "style", "looks"]
+            "trend", "trending", "styles", "style", "looks", "items", "pieces", "must have*", "essentials",
+            "staples"]
 
 TRENDS = [
     {"id": "fashion.overall", "rank": 0, "any": _FASHION, "ok": _SEASON_OK,

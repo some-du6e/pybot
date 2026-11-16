@@ -45,7 +45,8 @@ _TIME = (r"(?:right now|now|currently|current|these days|nowadays|at the moment|
 # Words that are about trends on their own.
 _STRONG = re.compile(r"\b(?:trend|trends|trending|trendy|trendier|trendiest|on trend|in style|in fashion"
                      r"|in vogue|out of style|out of fashion|go(?:es|ing)? out of style|fads?|craze|crazes"
-                     r"|all the rage|making a comeback|comeback)\b")
+                     r"|all the rage|making a comeback|comeback|must have|must haves"
+                     r"|the it (?:bag|shoe|shoes|color|colour|item|piece|accessory|sneaker|boot))\b")
 # Popularity words that need a time cue in the same clause: "what's popular right now?"
 _POP = re.compile(r"\b(?:popular|popularity|hottest|biggest|coolest|stylish|fashionable"
                   r"|a thing|the thing|in demand|viral|buzzy|best selling|bestselling|best sellers?"
@@ -59,9 +60,14 @@ _IN = re.compile(r"\b(?:is|are)\b(?: [a-z']+){0,5}? (?:still |really |actually )
                  + r"|or out|for (?:men|women|guys|girls|kids|teens)|\?)|$)")
 # "What are people wearing these days?", "What is everyone watching?"
 _DOING = re.compile(r"\b(?:people|kids|teens|teenagers|young people|gen z|millennials|guys|girls|men|women"
-                    r"|celebrities|influencers|folks|everyone|everybody)(?: are| is)? (?:all )?(?:wearing|watching|listening to|playing|reading|eating|drinking|buying"
+                    r"|celebrities|influencers|folks|(?P<e>everyone|everybody))(?: are| is)? (?:all )?(?:wearing|watching|listening to|playing|reading|eating|drinking|buying"
                     r"|using|into|doing|ordering|cooking|baking|streaming|binging|bingeing|obsessed with"
                     r"|talking about|rocking)\b")
+# "What is everyone wearing to the wedding?" asks what to wear, not what is popular.
+_OCCASION = re.compile(r" (?:to|for|at) (?:a|an|the|my|this|our|your|her|his|their)\b")
+# "Any popular songs right now?", "Do you know any trendy bars?": a list, though typed yes/no.
+_YESNO_LIST = re.compile(r"^(?:any|are there|is there|do you know|know (?:of )?any|got any|have you got"
+                         r"|can you (?:name|suggest|recommend|list|tell me)|could you (?:name|suggest|recommend))\b")
 # "What are the current styles?", "the latest looks", "this season's colors"
 _LATEST = re.compile(r"\b(?:latest|newest|current|this season's|this year's|today's|recent)(?: [a-z']+){0,2}"
                      r" (?:styles?|looks?|colou?rs?|designs?|fashions?|cuts?|haircuts?|hairstyles?"
@@ -99,7 +105,8 @@ _HOWTO_OK = frozenset("""
     know unsure trying try want wanted need update updating refresh freshen
 """.split())
 # Trend words that do not name an area by themselves.
-_WEAK = frozenset(("trend", "trends", "trending", "trendy", "style", "styles", "look", "looks"))
+_WEAK = frozenset(("trend", "trends", "trending", "trendy", "style", "styles", "look", "looks", "items",
+                   "pieces", "must have", "essentials", "staples"))
 
 _GENERIC = frozenset("""
     ? a about all and any anything are at be been best big biggest can cool coolest current currently
@@ -179,14 +186,16 @@ def trend_kind(turn):
         return "howto"
     if turn.qtype in ("howto", "advice", "request") and _BARE_REQUEST.match(focus) and _STRONG.search(turn.text):
         return "howto"
-    if turn.qtype == "yesno" and (_VERDICT.search(focus) or _STILL.search(focus) and (
-            strong or _POP.search(focus) or _IN.search(focus))):
-        return "still"
+    if turn.qtype == "yesno" and not _YESNO_LIST.match(focus) and (
+            _VERDICT.search(focus) or strong or _IN.search(focus)
+            or _STILL.search(focus) and _POP.search(focus)):
+        return "still"    # "are skinny jeans still in?", "is pink in style?"
     if strong or _IN.search(focus) or _LATEST.search(focus) or _NEW_IN.search(focus):
         return "list"
     if _POP.search(focus) and _TIME_RX.search(focus):
         return "list"
-    if _DOING.search(focus) and _TIME_RX.search(focus):
+    m = _DOING.search(focus)
+    if m and (_TIME_RX.search(focus) or m.group("e") and not _OCCASION.search(focus, m.end())):
         return "list"
     return None
 
@@ -203,13 +212,14 @@ class Trends(object):
     def __init__(self):
         self._rows = None
 
+    # Every word some cue needs: trend words, time cues, popularity words, still-in words.
     keywords = frozenset("""
         trend trends trending trendy trendier trendiest style fashion vogue fad fads craze crazes rage
-        comeback popular popularity hot hottest big biggest cool coolest stylish fashionable thing demand
-        viral buzzy selling bestselling sellers seller catching taking blowing talked in latest newest
-        current currently now nowadays days moment present lately recently still anymore season season's
-        year year's today today's new people everyone everybody kids teens teenagers wearing watching
-        listening playing reading eating drinking buying using into
+        comeback must popular popularity hot hottest big biggest cool coolest stylish fashionable thing
+        demand viral buzzy selling bestselling sellers seller catching taking blowing talked new in
+        latest newest current currently recent recently now nowadays days moment present lately still
+        anymore more season season's year year's month today today's spring summer fall autumn winter
+        everyone everybody outdated dated fashioned out coming back passe over
     """.split())
 
     def warm(self):
@@ -240,6 +250,8 @@ class Trends(object):
         bare = None
         best = None
         for idx, row in enumerate(self._rows):
+            if kind == "howto" and not row.howto:
+                continue
             if any(p.search(text) for p in row.not_):
                 continue
             groups = 0
