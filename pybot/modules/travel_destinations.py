@@ -1,0 +1,352 @@
+"""Travel destinations: "I'm planning a trip to Japan. What souvenirs are popular?"
+
+Finds a known place anywhere in the message and the aspect of the trip the ask is about
+(attractions, best time, getting around, where to stay, souvenirs, food, culture...), then
+answers from a place x aspect table. The tables live in pybot/knowledge/travel/places_*.py
+as PLACES lists, imported in TABLES below (data only; add a place or a cell there):
+
+    {"id": "kyoto", "names": ["kyoto"], "parent": "japan",
+     "attractions": "...", "food": "...", "overview": "..."}
+
+    names      aliases, matched as whole words after normalize() (accents become spaces)
+    adj        adjectives ("japanese"): count only when the message has a trip word
+    parent     place whose cells answer the aspects this place lacks (kyoto -> japan)
+    ambiguous  True for names that are also people or things (Paris, Sydney, Safari):
+               they need a trip cue such as "trip", "visit" or "to paris"
+    not        phrases that mean it is not the place ("new york times", "paris hilton")
+
+Aspect keys are the names in ASPECTS below plus "overview" (used when the ask is generic:
+"Any tips?", "Can you help me plan?", or a bare "I'm off to Bali next week!"). Missing
+aspects fall back along FALLBACK (crafts -> souvenirs, etiquette -> culture, ...).
+
+Fires only when the place is real travel context: the ask itself names the place, or the
+message has a trip cue. Live and booking asks (flights, tickets, prices, tonight) are left
+to other modules, and so are comparisons between two places.
+"""
+
+import re
+
+from ..core.types import Candidate
+from ..knowledge.travel import places_africa_oceania, places_americas, places_asia, places_europe
+from ..understanding.normalize import normalize
+
+TABLES = (places_europe, places_asia, places_americas, places_africa_oceania)
+
+# Aspect detectors, run on the normalized ask clause (then the whole message when the ask
+# is generic). The aspect whose match starts first wins; ties go to the earlier entry.
+ASPECTS = [
+    ("duration", [r"how many (days|nights|weeks)", r"how long (should|do|would|can) (i|we) (stay|spend|need|be|go)",
+                  r"how much time (should|do|would) (i|we) (spend|need|allow)", r"itinerar\w*",
+                  r"is (a week|one week|two weeks|\w+ days) enough", r"(days|nights) (is|are) enough"]),
+    ("budget", [r"on a budget", r"budget", r"cheap\w*", r"inexpensive", r"affordable", r"expensive", r"pricey",
+                r"save money", r"how much (does|will|would|is) (it|a trip|the trip|a week|a holiday|a vacation)( \w+)? cost",
+                r"how much (money|cash) (should|do|will) (i|we)", r"costs? of"]),
+    ("safety", [r"\bsafe\b", r"safety", r"dangerous", r"danger", r"scams?", r"crime", r"pickpocket\w*", r"risky",
+                r"tap water", r"drink the water"]),
+    ("money", [r"tipping", r"(do|should|must) (i|we|you|people) tip", r"how much (should|do) (i|we|you) tip",
+               r"tip (the|in|at|waiters?|servers?|drivers?|staff)", r"currency", r"\bcash\b", r"credit cards?",
+               r"\batms?\b", r"exchange (rate|money|currency)", r"pay (with|by) card", r"what money"]),
+    ("photo", [r"photo\w*", r"camera\w*", r"pictures?", r"\bpics\b", r"instagram\w*", r"videos?", r"selfies?",
+               r"\bdrone\w*"]),
+    ("crafts", [r"crafts?", r"handicrafts?", r"handmade", r"artisan\w*"]),
+    ("souvenirs", [r"souvenirs?", r"keepsakes?", r"mementos?", r"bring (back|home)", r"take (back|home)",
+                   r"what (to|should i|can i|should we|can we) buy", r"things to buy", r"\bshopping\b",
+                   r"gifts? (to bring|from|for (my )?(family|friends|coworkers|colleagues|people) back)"]),
+    ("car", [r"rent(ing)? a car", r"car rentals?", r"rental cars?", r"hire a car", r"car hire", r"need a car",
+             r"(types|kinds) of cars?", r"cars? (are )?available", r"\bdriv(e|ing)\b", r"road trip"]),
+    ("transport", [r"get(ting)? around", r"get(ting)? from", r"travel(l?ing)? (around|between)", r"move around",
+                   r"transport\w*", r"transit", r"\bmetro\b", r"subway", r"underground", r"the tube",
+                   r"rail pass", r"train pass", r"\bjr pass", r"eurail", r"interrail", r"\btrains?\b",
+                   r"bullet train", r"shinkansen", r"\bbus(es)?\b", r"\btaxis?\b", r"\bubers?\b", r"ferr(y|ies)",
+                   r"tuk tuks?", r"scooters?", r"how (do|can|should|would) (i|we) get (to|there|from|between)",
+                   r"from the airport", r"airport to"]),
+    ("stay", [r"where (should|can|do|would|could) (i|we) stay", r"where to stay", r"places? to stay",
+              r"somewhere to stay", r"accommodations?", r"lodging", r"hotels?", r"hostels?", r"ryokans?",
+              r"airbnbs?", r"resorts?", r"guest ?houses?", r"homestays?", r"neighbou?rhoods?",
+              r"(area|areas|part|parts|district|districts) (to|should i|should we|of the city to) stay",
+              r"(which|what) (area|part|district|neighbou?rhood)", r"base (myself|ourselves)",
+              r"stay (in|at) (a|an|the) (\w+ )?(hotel|hostel|inn|ryokan|resort|villa)"]),
+    ("food", [r"\bfoods?\b", r"\bdish(es)?\b", r"\beat\b", r"eating", r"cuisine", r"restaurants?", r"snacks?",
+              r"street food", r"delicac(y|ies)", r"specialt(y|ies)", r"specialit(y|ies)", r"must try",
+              r"what (should|can|to) (i|we )?try", r"desserts?", r"\bdrinks? should", r"local drinks?"]),
+    ("etiquette", [r"etiquette", r"customs?\b", r"manners", r"\brude\b", r"offend\w*", r"respectful",
+                   r"disrespectful", r"dos and don'?t\w*", r"do and do not", r"taboos?", r"cultural norms?"]),
+    ("culture", [r"cultur\w*", r"immers\w*", r"like a local", r"live like", r"authentic", r"traditions?",
+                 r"traditional (experiences?|activities|things)", r"local life", r"festivals?", r"meet locals"]),
+    ("language", [r"languages?", r"phrases?", r"(do|does|will) (they|people|locals|everyone|most people) speak",
+                  r"speak english", r"learn (some|a few|basic) \w+", r"words? (in|of) (japanese|french|italian|spanish|thai|greek)"]),
+    ("packing", [r"\bpack\b", r"packing", r"\bwear\b", r"\bclothes\b", r"clothing", r"outfits?", r"dress code",
+                 r"what (to|should i|should we|do i need to) bring(?! back| home)", r"bring with", r"luggage", r"suitcase"]),
+    ("islands", [r"(which|what) (\w+ )?islands? (should|to|would|is|are|do)", r"best (\w+ )?islands?\b(?! to)",
+                 r"islands? (is|are) (the )?best"]),
+    ("beaches", [r"beach(es)?", r"snorkel\w*", r"islands? to (visit|go)"]),
+    ("daytrips", [r"day trips?", r"excursions?", r"side trips?", r"nearby (towns|places|cities|attractions|spots)",
+                  r"(trips|places) outside (of )?the city"]),
+    ("best_time", [r"(best|good|ideal|right|nicest|cheapest) (time|times|season|seasons|month|months)( of (the )?year)?"
+                   r"( (to|for) (visit|go|travel|see|be there|head|plan|take|book|explore|hike|experience|catch|spot"
+                   r"|watch|enjoy|a trip|visiting|traveling|travelling|a visit|vacation|wildlife|safari|photograph"
+                   r"|whale|surf|ski|snorkel|div)\w*| \?|$)",
+                   r"when (should|can|do|would|is it best to) (i|we )?(go|visit|travel|plan|book|head|take)",
+                   r"when to (go|visit|travel|book)", r"(what|which) (month|months|season|time of year)",
+                   r"time of (the )?year", r"(rainy|dry|wet|monsoon|hurricane|typhoon|peak|off|shoulder|tourist) season",
+                   r"\bweather\b", r"\bclimate\b", r"avoid (the )?crowds", r"cherry blossoms?", r"northern lights"]),
+    ("attractions", [r"attractions?", r"\bsights?\b", r"sightseeing", r"landmarks?", r"must (see|do|visit)",
+                     r"things to (do|see)", r"what to (do|see)", r"to (do|see) (there|while)", r"see and do",
+                     r"what (should|can|could|would|do) (i|we|you) (do|see|visit)\b(?! about| with| if)",
+                     r"(places|spots|sites|cities|towns|villages|parks|areas|regions) (to|i should|we should|worth) (visit|see|go|explor\w*|check out)", r"worth (visiting|seeing|a visit)",
+                     r"tourist (spots|places|sites)", r"top spots", r"highlights", r"activities",
+                     r"(where|which places) (should|can|could) (i|we) (go|visit)", r"what is there to (do|see)",
+                     r"(which|what) (\w+ )?(cities|city|islands?|places|parks|towns|areas|regions|countries) (should|to|would|can|are worth)",
+                     r"(should|must) (i |we )?not miss", r"can not miss", r"fun things", r"museums?"]),
+]
+
+# An aspect the place has no cell for borrows this one's.
+FALLBACK = {"crafts": "souvenirs", "etiquette": "culture", "car": "transport", "islands": "attractions"}
+
+# Asks that only ever mean a trip, so the place may sit anywhere in the message.
+TRIP_ASPECTS = frozenset(("best_time", "stay", "souvenirs", "crafts", "daytrips", "islands"))
+
+# Words that make the trip real when they appear anywhere in the message.
+TRIP_WORDS = frozenset((
+    "trip", "trips", "travel", "traveling", "travelling", "traveled", "travelled", "vacation", "vacations",
+    "vacationing", "holiday", "holidays", "honeymoon", "getaway", "tour", "touring", "tourist", "tourists",
+    "sightseeing", "itinerary", "backpacking", "backpack", "cruise", "abroad", "visiting", "visit", "visited",
+    "flying", "explore", "exploring", "spending", "staying", "stopover", "layover", "tourism"))
+_TRIP_PHRASE = re.compile(r"\b(on (a )?safari|on (a )?cruise|road trip|day trip|going away|time off)\b")
+_TO_PLACE = re.compile(r"(?:^| )(?:to|visit|visiting|visited|around|exploring|explore|touring|tour|am in|are in"
+                       r"|thinking about|thinking of|considering|dreaming of|planning|plan"
+                       r"|be in|(?:day|days|night|nights|week|weeks|weekend|time|honeymoon|holiday|vacation) in)"
+                       r"(?: the)? $")
+
+# "Greek island", "Hawaiian beaches": an adjective before these means the place itself.
+_PLACE_NOUNS = frozenset(("island", "islands", "beach", "beaches", "city", "cities", "town", "towns", "village",
+                          "villages", "destination", "destinations", "coast", "countryside", "resort", "resorts"))
+
+# Asks that need live data or a booking system: not ours.
+_LIVE = re.compile(r"\b(book|booking|flights?|airlines?|tickets?|reservations?|reserve|prices?|deals?|near me"
+                   r"|right now|today|tonight|tomorrow|this (weekend|week|evening|morning)|open now|schedules?"
+                   r"|timetables?|forecast|find me|events? (happening|on)|happening)\b")
+_RESIDENT = re.compile(r"\b(i|we) (live|lived|grew up) in\b|\b(i|we) (am|are) from\b|\bmoving to\b|\bmove to\b"
+                       r"|\brelocat\w*|\bliving in\b|\bmy hometown\b")
+_HOME = re.compile(r"\b(i|we) (live|lived|grew up|am based|are based|moved|am moving|are moving|relocated"
+                   r"|am relocating|are relocating) (in|to)$|\b(i am|we are|i come|we come) from$|\bhome (in|to)$")
+_PERSON = re.compile(r"\b(my|her|his|our|their) (friend|daughter|son|sister|brother|cousin|niece|nephew|aunt"
+                     r"|uncle|girlfriend|boyfriend|wife|husband|kid|child|baby|dog|cat|puppy|kitten|neighbou?r"
+                     r"|coworker|colleague|classmate|teacher|boss)$|\b(named|called|name is|miss|mrs|mr|ms)$")
+
+# What a generic ask is made of: "any tips?", "can you help me plan my trip?"
+GENERIC = frozenset((
+    "a", "an", "the", "some", "any", "my", "our", "me", "us", "i", "we", "you", "it", "this", "that", "there",
+    "to", "for", "of", "in", "on", "at", "with", "about", "and", "or", "from", "into", "be", "is", "are",
+    "tips", "tip", "advice", "ideas", "idea", "suggestions", "suggestion", "recommendations", "recommendation",
+    "recommend", "options", "things", "thing", "info", "information", "help", "plan", "planning", "know",
+    "need", "should", "first", "time", "before", "go", "going", "get", "make", "most", "best", "good", "great",
+    "trip", "travel", "traveling", "travelling", "vacation", "holiday", "visit", "visiting", "journey",
+    "next", "week", "month", "year", "soon", "summer", "winter", "spring", "fall", "autumn", "weekend",
+    "family", "friends", "wife", "husband", "partner", "kids", "honeymoon", "anniversary", "solo", "alone",
+    "excited", "nervous", "really", "so", "just", "finally", "booked", "planned", "days", "day", "two",
+    "three", "four", "five", "ten", "weeks", "while", "when", "what", "how", "where", "do", "can", "could",
+    "would", "will", "have", "has", "had", "am", "was", "were", "been", "please", "general", "basic",
+    "essential", "important", "useful", "wondering", "thinking", "looking", "forward", "heading", "off",
+    "flying", "fly", "hoping", "want", "wanted", "like", "love", "head", "out", "up", "too", "also"))
+
+# Comparisons and asks we should not answer from the table.
+_SKIP_FOCUS = re.compile(r"\b(visa|visas|passport|vaccin\w*|insurance|jet lag|jetlag)\b")
+
+_PLACES = None
+_BY_ID = None
+_NAMES = None
+_MAXN = 1
+
+
+def _load():
+    global _PLACES, _BY_ID, _NAMES, _MAXN
+    if _PLACES is not None:
+        return
+    places = []
+    for mod in TABLES:
+        places.extend(mod.PLACES)
+    by_id, names, maxn = {}, {}, 1
+    for p in places:
+        p = dict(p)
+        p["_not"] = [" %s " % normalize(n) for n in p.get("not", ())]
+        by_id[p["id"]] = p
+        for n in p.get("names", ()):
+            key = normalize(n)
+            names[key] = (p["id"], False)
+            maxn = max(maxn, len(key.split()))
+        for n in p.get("adj", ()):
+            names.setdefault(normalize(n), (p["id"], True))
+    _BY_ID, _NAMES, _MAXN = by_id, names, maxn
+    _PLACES = list(by_id.values())
+
+
+def _keywords():
+    """Route on one word of every place name (all its words must appear for a match anyway)."""
+    _load()
+    out = set()
+    for name in _NAMES:
+        out.add(max(name.split(), key=len))
+    return frozenset(out)
+
+
+_COMPILED = [(name, [re.compile(r"\b(?:%s)(?![a-z0-9])" % rx) for rx in rxs]) for name, rxs in ASPECTS]
+
+
+def find_aspect(text):
+    """The aspect whose first match starts earliest in `text`, or None."""
+    best = None
+    for order, (name, rxs) in enumerate(_COMPILED):
+        for rx in rxs:
+            m = rx.search(text)
+            if m and (best is None or (m.start(), -(m.end() - m.start()), order) < best[0]):
+                best = ((m.start(), -(m.end() - m.start()), order), name)
+    return best[1] if best else None
+
+
+def find_places(turn):
+    """[(word index, place id, is_adjective)] for every place mentioned, longest names first."""
+    _load()
+    words = turn.words
+    found, i = [], 0
+    while i < len(words):
+        hit = None
+        for n in range(min(_MAXN, len(words) - i), 0, -1):
+            key = " ".join(words[i:i + n])
+            if key in _NAMES:
+                hit = (n, key)
+                break
+        if hit:
+            pid, adj = _NAMES[hit[1]]
+            found.append((i, pid, adj, hit[1]))
+            i += hit[0]
+        else:
+            i += 1
+    return found
+
+
+def _place_ok(turn, idx, pid, adj, name, trip):
+    p = _BY_ID[pid]
+    if any(n in turn.padded for n in p["_not"]):
+        return False
+    before = " ".join(turn.words[max(0, idx - 3):idx])
+    if _PERSON.search(before):
+        return False
+    if adj:
+        after = turn.words[idx + len(name.split()):idx + len(name.split()) + 1]
+        return trip or bool(after and after[0] in _PLACE_NOUNS)
+    if p.get("ambiguous"):
+        return trip or bool(_TO_PLACE.search(" " + before + " "))
+    return True
+
+
+def _cell(pid, aspect):
+    """(text, depth, direct) for the aspect on this place or its ancestors (depth = how many
+    parents up), following FALLBACK on each; direct is False when a FALLBACK aspect answered."""
+    seen = set()
+    depth = 0
+    while pid and pid not in seen:
+        seen.add(pid)
+        p = _BY_ID.get(pid)
+        if p is None:
+            break
+        a = aspect
+        while a:
+            if p.get(a):
+                return p[a], depth, a == aspect
+            a = FALLBACK.get(a)
+        pid = p.get("parent")
+        depth += 1
+    return None, 0, False
+
+
+def _generic(turn, place_words):
+    words = [w for w in turn.subject.split() if w not in GENERIC and w not in place_words and w not in TRIP_WORDS]
+    return not words
+
+
+class TravelDestinations(object):
+    name = "travel_destinations"
+    priority = 3
+
+    def __init__(self):
+        self.keywords = _keywords()
+
+    def warm(self):
+        _load()
+
+    def propose(self, turn, ctx):
+        focus = turn.focus or turn.text
+        if _LIVE.search(focus) or _SKIP_FOCUS.search(focus):
+            return []
+        trip = bool(TRIP_WORDS & turn.wordset) or bool(_TRIP_PHRASE.search(turn.text))
+        places = find_places(turn)
+        # "I live in London" / "we're moving to Spain": that place is home, not a trip.
+        places = [x for x in places if not _HOME.search(" ".join(turn.words[max(0, x[0] - 3):x[0]]))]
+        if not places or (_RESIDENT.search(turn.text) and not trip):
+            return []
+        trip = trip or any(_before_is_trip(turn, i) for i, _, adj, _ in places if not adj)
+        places = [x for x in places if _place_ok(turn, x[0], x[1], x[2], x[3], trip)]
+        if not places:
+            return []
+        ranked = _ranked(turn, places)
+        if len(ranked) > 1 and turn.qtype == "comparison":
+            return []
+        place_words = set()
+        for _, _, _, name in places:
+            place_words.update(name.split())
+        in_focus = any((" " + name + " ") in (" " + focus + " ") for _, _, _, name in places)
+        aspect = find_aspect(focus)
+        generic = _generic(turn, place_words)
+        if aspect is None and generic:
+            aspect = find_aspect(turn.text)
+        if aspect is not None:
+            if not (trip or in_focus or aspect in TRIP_ASPECTS):
+                return []
+            for rank, pid in enumerate(ranked):
+                text, depth, direct = _cell(pid, aspect)
+                if text:
+                    score = 0.8 - 0.06 * depth - (0.0 if direct else 0.04) - 0.04 * min(rank, 1)
+                    return [Candidate(text, score, self.name, "%s.%s" % (pid, aspect))]
+            return []
+        if not trip or not generic:
+            return []
+        for pid in ranked:
+            text, depth, _ = _cell(pid, "overview")
+            if not text:
+                text, depth, _ = _cell(pid, "attractions")
+            if text:
+                score = (0.6 if turn.qtype != "statement" else 0.5) - 0.05 * depth
+                return [Candidate(text, score, self.name, "%s.overview" % pid)]
+        return []
+
+
+def _before_is_trip(turn, i):
+    return bool(_TO_PLACE.search(" " + " ".join(turn.words[max(0, i - 3):i]) + " "))
+
+
+def _ranked(turn, places):
+    """Place ids to answer about, best first. Places sharing a parent collapse to it ("Tokyo and
+    Kyoto" -> Japan). Otherwise a place the trip goes to ("to Rome", "visiting Rome") beats one
+    named in the ask, which beats the rest; ties keep message order."""
+    ids = []
+    for _, pid, _, _ in places:
+        if pid not in ids:
+            ids.append(pid)
+    if len(ids) > 1:
+        roots = set(_BY_ID[i].get("parent") or i for i in ids)
+        if len(roots) == 1:
+            root = roots.pop()
+            if root in _BY_ID:
+                return [root] + [i for i in ids if i != root]
+    focus = " " + (turn.focus or "") + " "
+    scored = {}
+    for order, (i, pid, _, name) in enumerate(places):
+        rank = (2 if _before_is_trip(turn, i) else 0) + \
+               (1 if (" " + name + " ") in focus else 0)
+        if pid not in scored or rank > scored[pid][0]:
+            scored[pid] = (rank, -order)
+    return sorted(scored, key=lambda pid: scored[pid], reverse=True)
+
+
+MODULE = TravelDestinations()
