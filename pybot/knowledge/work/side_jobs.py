@@ -18,7 +18,7 @@ ENTRIES = [
               ["ideas", "good", "best", "what", "which", "options", "types", "kinds", "find", "get", "where",
                "suggest", "suggestions", "recommend", "some", "popular", "examples"]],
      "not": ["expect", "first day", "first week", "nervous", "starts", "starting", "started", "resume", "cv",
-             "interview", "taxes", "tax"],
+             "interview", "taxes", "tax", "graduate", "graduated", "grad", "graduating", "graduation"],
      "answers": ["Good options for teens and students include cashier or stocking jobs at grocery and retail stores, "
                  "fast food or coffee shop crew, lifeguard, camp counselor, babysitter, tutor, dog walker, and campus "
                  "jobs like library or dining hall work. Look for flexible shifts that fit around classes; in the US "

@@ -81,6 +81,39 @@ class WorkKnowledgeTest(unittest.TestCase):
             ("What are some good summer jobs for teenagers?", "work.side.student_jobs"),
         ])
 
+    def test_becoming(self):
+        self.check([
+            ("What do I have to do to become a registered nurse?", "work.become.nurse"),
+            ("How long does it take to become a nurse practitioner?", "work.become.nurse_practitioner"),
+            ("My nephew wants to be an electrician. Where does he start?", "work.become.electrician"),
+            ("What qualifications do teachers need?", "work.become.teacher"),
+            ("Is law school the only way to be a lawyer?", "work.become.lawyer"),
+            ("How hard is it to become an airline pilot?", "work.become.pilot"),
+            ("How do I get my CDL to drive trucks?", "work.become.truck_driver"),
+        ])
+
+    def test_more_fields_and_situations(self):
+        self.check([
+            ("Which jobs let you travel a lot?", "work.jobs.travel"),
+            ("I'm really good at math. What careers are there for me?", "work.jobs.math"),
+            ("What kinds of jobs involve working with children?", "work.jobs.childcare"),
+            ("Just finished college and I'm a recent grad. How do I land my first job?", "work.search.new_grad"),
+            ("How do people get hired when they have no experience at all?", "work.search.no_experience"),
+            ("Where can I find a good mentor for my career?", "work.career.mentor"),
+            ("Why is my take home pay so much lower than my salary?", "work.pay.paycheck"),
+            ("Any tips to prepare for my annual review?", "work.pay.performance_review"),
+            ("I'd like to start a small business selling candles. What are the first steps?",
+             "work.career.start_business"),
+            ("I'm returning to work after ten years at home with my kids. Any advice?", "work.career.return_to_work"),
+        ])
+
+    def test_job_titles_glossary(self):
+        self.check([
+            ("Can you tell me what a paralegal does?", "glossary.does:paralegal"),
+            ("What is an actuary?", "glossary.def:actuary"),
+            ("What does a phlebotomist do?", "glossary.does:phlebotomist"),
+        ])
+
     def test_near_misses_stay_out_of_work(self):
         for msg in [
             "When can I resume running after a sprained ankle?",
@@ -99,6 +132,13 @@ class WorkKnowledgeTest(unittest.TestCase):
             "Where can I buy a gift certificate?",
             "How should I promote my bakery on social media?",
             "What is a good certificate of deposit rate?",
+            "Does a vet need to see my dog for a small cut?",
+            "I'm dressing up as a doctor for Halloween. Any costume ideas?",
+            "I work as a nurse and I'm always exhausted after my shifts.",
+            "When can I go back to work after having the flu?",
+            "How do I hire a good plumber for my bathroom?",
+            "What jobs did people have in ancient Rome?",
+            "Can you enlist my help with a math problem?",
         ]:
             with self.subTest(msg=msg):
                 self.assertFalse(entry(msg).startswith("work."), entry(msg))

@@ -109,6 +109,51 @@ ENTRIES = [
                  "since there's often a waiting period, check on your final paycheck and options for keeping health "
                  "insurance, then update your resume and let your network know you're looking. A daily routine "
                  "that treats the search like a part-time job helps keep you moving."]},
+    {"id": "work.search.new_grad",
+     "any": ["recent graduate", "recent grad", "new grad", "new graduate", "just graduated", "after graduation",
+             "after graduating", "after college", "fresh graduate", "college graduate", "graduating soon",
+             "about to graduate", "graduate soon", "recently graduated"],
+     "also": [["job", "jobs", "career", "work", "employment", "hired", "position", "role", "first job", "apply",
+               "applying"]],
+     "not": ["resume", "cv", "cover letter", "interview", "interviews", "student loan", "loans", "gift", "party",
+             "celebrate", "celebration", "travel", "gap year"],
+     "answers": ["Start with your school's career center and alumni network, which many grads underuse, and search "
+                 "entry-level postings on LinkedIn, Handshake and Indeed. Count internships, part-time jobs and big "
+                 "class projects as experience on your resume, and apply even if you meet only about 70% of the "
+                 "listed requirements; your first job doesn't have to be your forever job."]},
+    {"id": "work.search.no_experience",
+     "any": ["no experience", "no work experience", "without experience", "little experience", "lack of experience",
+             "not much experience", "never had a job", "never worked", "entry level", "zero experience",
+             "any experience"],
+     "also": [["job", "jobs", "hired", "work", "position", "positions", "career", "employer", "employers", "apply",
+               "get into"]],
+     "not": ["resume", "cv", "cover letter", "interview", "interviews", "graduate", "graduated", "grad",
+             "teen", "teenager", "student", "students", "cooking", "recipe", "gym", "workout"],
+     "answers": ["Aim at entry-level roles that train on the job, like retail, hospitality, customer service, warehouse "
+                 "or administrative assistant work, and lead with transferable skills from school, volunteering, "
+                 "sports or caring for family. Ask people you know for referrals, try temp agencies, and consider an "
+                 "internship or volunteer role to get that first line on your resume."]},
+    {"id": "work.career.mentor",
+     "any": ["mentor", "mentors", "mentorship", "mentoring"],
+     "also": [["find", "finding", "get", "ask", "asking", "approach", "looking for", "how do i", "need", "want"]],
+     "not": ["mentor text", "be a mentor", "become a mentor", "mentor a", "mentoring a", "my mentee", "kids", "child"],
+     "answers": ["Look for someone two or three steps ahead of where you want to be, inside your company or through "
+                 "LinkedIn, alumni groups or a professional association. Start with one specific question or a "
+                 "20-minute coffee chat instead of asking \"Will you be my mentor?\", then keep it going by "
+                 "following up on what you did with their advice."]},
+    {"id": "work.hiring.interview_candidates",
+     "any": ["interview candidates", "interviewing candidates", "hire someone", "hiring someone", "hire an employee",
+             "hiring an employee", "hire employees", "hiring employees", "hire staff", "hiring staff",
+             "conduct an interview", "conducting interviews", "conduct interviews", "interview a candidate",
+             "interview someone", "hire the right person", "hiring the right person", "hire new staff",
+             "my first employee", "first hire"],
+     "not": ["organizer", "contractor", "plumber", "electrician", "nanny", "babysitter", "cleaner", "cleaning",
+             "movers", "lawyer", "dog walker", "painter", "landscaper", "tutor", "handyman", "caterer",
+             "photographer", "dj", "wedding", "planner", "trainer", "coach"],
+     "answers": ["Write down the three to five skills the job really needs, then ask every candidate the same "
+                 "questions, mostly behavioral ones like \"Tell me about a time you...\", so you can compare fairly. "
+                 "Score answers right after each interview, add a short practical task if you can, and check "
+                 "references before making an offer."]},
     {"id": "work.offer.got_the_job",
      "any": ["got the job", "got a job", "got my dream job", "got hired", "landed a job", "landed the job",
              "got a new job", "got the offer", "offered the job", "offered the position", "accepted a job",

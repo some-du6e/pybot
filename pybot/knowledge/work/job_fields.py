@@ -39,7 +39,8 @@ FIELDS = [
      "assistant programs take under a year."),
     ("tech", ["tech", "technology", "information technology", "software", "computer", "computers",
               "computing", "computer science", "cybersecurity", "programming", "coding", "it industry",
-              "it field", "it jobs"],
+              "it field", "it jobs", "jobs in it", "careers in it", "work in it", "it roles", "it positions",
+              "it careers", "it sector", "in it ?"],
      "Common tech job categories are software development (web, mobile and backend developers), IT support "
      "and networking (help desk technician, systems administrator), data (data analyst, data scientist), "
      "cybersecurity (security analyst), and product and design (product manager, UX designer). IT support "
@@ -63,13 +64,14 @@ FIELDS = [
      "representative, marketing coordinator), operations and project management, and finance (accountant, "
      "financial analyst). Administrative assistant and customer service roles are common first steps."),
     ("hospitality", ["hospitality", "hotel", "hotels", "restaurant", "restaurants", "food service",
-                     "tourism", "travel industry", "catering", "coffee shop", "cafe", "cafes"],
+                     "tourism", "travel industry", "catering", "coffee shop", "cafe", "cafes", "culinary",
+                     "food industry", "kitchen", "cooking"],
      "Hospitality jobs include hotel roles (front desk agent, concierge, housekeeper, hotel manager), food and "
      "drink (server, host, bartender, barista, line cook, chef), events (event planner, catering staff), and "
      "travel and tourism (tour guide, travel agent, cruise staff). Front desk, server and barista jobs are "
      "common starting points and usually train you on the job."),
     ("trades", ["trades", "trade", "skilled trades", "construction", "blue collar", "trade school",
-                "hands on", "manual labor"],
+                "hands on", "manual labor", "with my hands", "with your hands"],
      "Skilled trades include electricians, plumbers, carpenters, welders, HVAC technicians, mechanics and heavy "
      "equipment operators, plus construction laborers and site supervisors. Most are learned through a paid "
      "apprenticeship of about 3 to 5 years or a trade school program, and electricians and plumbers usually "
@@ -84,7 +86,8 @@ FIELDS = [
      "judges, paralegals and legal assistants, legal secretaries, court clerks and court reporters, and "
      "compliance officers. Lawyers need a law degree and must pass the bar exam, while paralegal work often "
      "needs just a certificate or an associate degree."),
-    ("government", ["government", "public sector", "public service", "civil service", "federal"],
+    ("government", ["government", "public sector", "public service", "civil service", "federal", "military",
+                    "army", "navy", "air force", "public safety"],
      "Government jobs range from public safety (police officers, firefighters, 911 dispatchers) and the "
      "military to administration (clerks, analysts, policy advisors), public health and social services, "
      "postal workers, public school teachers, and parks, transit and utilities staff. In the US, federal "
@@ -121,7 +124,8 @@ FIELDS = [
      "technicians, landscapers, and farm managers. Many start with a degree in environmental science or "
      "biology, or with a seasonal job at a park, farm or conservation group."),
     ("creative", ["creative", "arts", "art", "artistic", "design", "media", "film", "entertainment",
-                  "writing", "journalism"],
+                  "writing", "journalism", "writer", "writers", "photography", "photographer", "drawing", "artist",
+                  "artists"],
      "Creative jobs include graphic designer, illustrator, photographer, videographer and film editor, writer "
      "and editor, journalist, animator, interior designer, musician, actor and art director. Most creative "
      "roles hire on the strength of a portfolio, so a body of work from freelance or personal projects counts "
@@ -156,11 +160,66 @@ FIELDS = [
      "and songwriter, music producer, sound or recording engineer, live sound and stage crew, music therapist, "
      "and industry roles like artist manager and booking agent. Many musicians combine teaching, gigs and "
      "studio work rather than holding one full-time job."),
-    ("animals", ["with animals", "working with animals", "animal care", "veterinary", "vet", "zoo", "zoos"],
+    ("animals", ["with animals", "working with animals", "animal care", "veterinary", "vet", "zoo", "zoos",
+                 "love animals", "animal lover", "like animals", "with pets", "pet care", "pet industry"],
      "Jobs working with animals include veterinarian, vet tech or vet assistant, dog groomer, dog trainer, pet "
      "sitter and dog walker, shelter or kennel worker, zookeeper, wildlife rehabilitator, marine biologist, "
      "and farm or stable hand. Volunteering at a shelter is a good first step, and vet techs need a two-year "
      "degree and a credential."),
+    ("travel", ["travel", "traveling", "travelling", "see the world", "abroad", "overseas"],
+     "Jobs that involve a lot of travel include flight attendant and pilot, travel nurse, cruise ship crew, tour "
+     "guide, travel writer or photographer, management consultant, field sales rep, and teaching English abroad "
+     "with a TEFL certificate. Fully remote jobs also let you work from almost anywhere with good Wi-Fi."),
+    ("flexible", ["flexible hours", "flexible schedule", "flexibility", "set my own hours", "own hours",
+                  "own schedule"],
+     "Jobs with flexible hours include freelance writing, design or programming, rideshare and delivery driving, "
+     "tutoring, real estate agent, pet sitting, virtual assistant, and nursing with 12-hour shifts. Freelance and "
+     "gig work give you the most control, while shift jobs let you work fewer, longer days."),
+    ("helping", ["help people", "helping people", "help others", "helping others", "make a difference",
+                 "meaningful", "give back"],
+     "Careers built around helping people include nurse, teacher, social worker, counselor or therapist, physical "
+     "or occupational therapist, paramedic, firefighter, nonprofit program coordinator and home health aide. "
+     "Volunteering in a hospital, school or shelter is a quick way to see which one fits you."),
+    ("math", ["math", "maths", "mathematics", "numbers", "statistics"],
+     "Careers that use math every day include accountant, actuary, data analyst or data scientist, engineer, "
+     "financial analyst, statistician, economist, software developer and math teacher. Actuaries and data "
+     "scientists are among the best paid, and most of these start with a bachelor's in math, statistics, finance "
+     "or engineering."),
+    ("people", ["people person", "outgoing", "extrovert", "extroverted", "working with people", "with people",
+                "social person", "talking to people"],
+     "If you're a people person, look at sales and account management, teaching, nursing, human resources and "
+     "recruiting, hospitality and event planning, public relations, real estate, and customer success roles. They "
+     "reward listening, energy and building relationships, and many pay more as your network grows."),
+    ("psychology", ["psychology"],
+     "A psychology degree leads to roles like counselor or therapist (with a master's), psychologist (with a "
+     "doctorate), school counselor, social worker, behavioral technician, HR specialist, market or UX researcher, "
+     "and case manager. With a bachelor's alone, people often go into HR, social services, research assistant or "
+     "marketing roles."),
+    ("humanities", ["history degree", "english degree", "humanities", "liberal arts", "philosophy",
+                    "communications degree", "history major", "english major"],
+     "Humanities degrees like history, English or philosophy lead to teaching, writing and editing, journalism, "
+     "law (with law school), librarian and archivist roles, museum work, marketing and communications, HR, and "
+     "policy or research jobs. Employers value the writing, research and critical thinking, so put those first "
+     "on your resume."),
+    ("gaming", ["video game", "video games", "gaming", "game industry", "games industry", "game development",
+                "esports"],
+     "Video game jobs include game programmer, game designer and level designer, 2D and 3D artist or animator, QA "
+     "tester, sound designer, producer, writer and community manager, plus esports roles like coach or caster. "
+     "Most studios hire from portfolios, so finishing small games of your own is the best way in."),
+    ("real_estate", ["real estate", "property management"],
+     "Real estate jobs include real estate agent or broker, property manager, leasing consultant, appraiser, home "
+     "inspector, mortgage loan officer, title and escrow officer, and real estate developer. Agents need a state "
+     "license, which takes a pre-licensing course and an exam."),
+    ("childcare", ["childcare", "child care", "with kids", "with children", "working with kids",
+                   "working with children"],
+     "Jobs working with children include teacher or teaching assistant, preschool or daycare teacher, nanny or "
+     "babysitter, camp counselor, pediatric nurse, child psychologist, school counselor, speech therapist, "
+     "children's librarian and youth coach. Most childcare jobs need a background check and CPR and first aid "
+     "training."),
+    ("hr", ["human resources", "hr"],
+     "HR jobs include HR assistant or coordinator, recruiter or talent acquisition specialist, HR generalist, "
+     "benefits and payroll specialist, training and development specialist, HR business partner and HR manager. "
+     "Many people start as HR assistants or recruiters, and the SHRM-CP or PHR certification helps you move up."),
 ]
 
 ENTRIES = [

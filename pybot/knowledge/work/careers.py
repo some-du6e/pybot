@@ -74,6 +74,28 @@ ENTRIES = [
                  "a mentor a step or two ahead of you. Keep a running list of your results so you can make your case "
                  "at review time."]},
 
+    {"id": "work.career.start_business",
+     "any": ["start a business", "starting a business", "start my own business", "starting my own business",
+             "open a business", "opening a business", "start a small business", "starting a small business",
+             "become an entrepreneur", "start a company", "starting a company", "launch a business",
+             "launching a business", "run my own business", "own my own business"],
+     "not": ["name", "logo", "website", "taxes", "tax", "loan", "llc", "insurance"],
+     "answers": ["Start by checking demand: talk to potential customers and test a small version of your product or "
+                 "service before spending much. Then write a one-page plan covering costs, pricing and how you'll find "
+                 "customers, register the business and get any local licenses, and keep business money in a separate "
+                 "bank account; a local Small Business Development Center offers free advice."]},
+    {"id": "work.career.return_to_work",
+     "any": ["going back to work", "go back to work", "returning to work", "return to work", "back to work after",
+             "re enter the workforce", "reenter the workforce", "reentering the workforce",
+             "re entering the workforce", "back into the workforce", "rejoin the workforce", "rejoining the workforce"],
+     "also": [["years", "career break", "stay at home", "staying home", "raising", "gap", "long break", "years off",
+               "time out", "decade", "long time"]],
+     "not": ["surgery", "sick", "flu", "covid", "cold", "injury", "fever", "doctor", "illness", "operation",
+             "contagious", "symptoms", "concussion", "broken"],
+     "answers": ["Ease back in by refreshing your skills with a short course, updating your resume with a one-line note "
+                 "about the break, and telling former colleagues you're looking, since they're often the fastest route "
+                 "back. Returnship programs, part-time roles and temp work make good bridges, and in interviews keep "
+                 "the gap to one sentence before talking about what you bring."]},
     {"id": "work.cert.general",
      "any": CERT,
      "also": [CAREER_CONTEXT],

@@ -62,6 +62,25 @@ ENTRIES = [
      "answers": ["Ask as early as you can, a few weeks ahead for a vacation, and check your team's calendar first. "
                  "Put the request in writing or in your HR system with the exact dates, mention how your work will be "
                  "covered while you're out, and avoid the team's busiest weeks when possible."]},
+    {"id": "work.pay.paycheck",
+     "any": ["paycheck", "paychecks", "pay stub", "paystub", "pay stubs", "payslip", "pay slip", "take home pay",
+             "net pay", "gross pay", "withholding", "w 4", "w4"],
+     "also": [["deduction", "deductions", "taken out", "taxes", "tax", "smaller", "less than", "lower", "why",
+               "what is", "understand", "read", "mean", "gross", "net", "difference"]],
+     "answers": ["Gross pay is what you earn before deductions, and net or take-home pay is what lands in your account. "
+                 "In the US the usual deductions are federal and state income tax, Social Security (6.2%) and "
+                 "Medicare (1.45%), plus health insurance premiums and retirement contributions like a 401(k); your "
+                 "W-4 form sets how much income tax is withheld."]},
+    {"id": "work.pay.performance_review",
+     "any": ["performance review", "performance reviews", "annual review", "performance evaluation",
+             "performance appraisal", "self evaluation", "self review", "self assessment", "yearly review",
+             "review with my boss", "review with my manager", "end of year review"],
+     "also": [["prepare", "preparing", "prep", "ready", "tips", "how do i", "how should i", "what should i", "write",
+               "writing", "go well", "nervous", "say", "bring", "coming up", "next week", "tomorrow"]],
+     "answers": ["Before the meeting, list your main results since the last review, with numbers where you can, plus "
+                 "one or two things you'd like to improve or learn. Reread last year's goals, bring questions about "
+                 "what success looks like next year, and if you're hoping for a raise or promotion, say so clearly "
+                 "and ask what it would take."]},
     {"id": "work.leave.resign",
      "any": ["quit my job", "quitting my job", "quit a job", "quit your job", "resign", "resigning", "resignation",
              "two weeks notice", "2 weeks notice", "put in my notice", "hand in my notice", "give notice",
