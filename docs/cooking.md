@@ -4,14 +4,14 @@ Knowledge files in `pybot/knowledge/cooking/`, one per sub-topic:
 
 | file | covers |
 |---|---|
-| `oven.py` | roasting vegetables, whole chicken, chicken pieces, pot roast, baked potatoes, fish, turkey, bacon, pork, roast beef, ham, preheating, fan ovens |
+| `oven.py` | roasting vegetables, whole chicken, chicken pieces, pot roast, baked potatoes, fish, turkey, bacon, pork, roast beef, ham, meatloaf, meatballs, lamb, crispy roast potatoes, preheating, fan ovens |
 | `boiling.py` | potatoes, mashed potatoes, eggs, pasta, rice, quinoa, steamed vegetables, corn |
-| `frying.py` | which oil, smoke points, olive oil, deep-frying, reusing oil, stir-fry and its sauce, searing, pan steak and chicken, fried rice and eggs, sauteing, air fryers |
-| `safety.py` | safe internal temperatures, steak doneness, telling when meat is done, cutting boards, cross-contamination, thawing, refreezing, washing chicken |
-| `baking.py` | cake ingredients, no mixer, decorating, frosting, icing, egg/butter/buttermilk/flour swaps, soda vs powder, cake and cookie times, done test, sunken or dry cakes, cookies, bread, pie crust, measuring, pizza, sourdough, whipped cream |
-| `equipment.py` | pan materials compared, which pan or brand, non-stick safety, cast iron and wok care, induction, grills compared, small tools, blenders, mixers, slow and pressure cookers, knives, sharpening, starter kits |
+| `frying.py` | which oil, smoke points, olive oil, deep-frying, reusing oil, stir-fry and its sauce, searing, pan steak, chicken and fish, shrimp, sausages, homemade fries, fried rice and eggs, sauteing, air fryers |
+| `safety.py` | handling raw meat, safe internal temperatures, steak doneness, telling when meat is done, cutting boards, cross-contamination, thawing, refreezing, washing chicken |
+| `baking.py` | cake ingredients, no mixer, decorating, frosting, icing, egg/butter/buttermilk/flour swaps, soda vs powder, which flour, cake and cookie times, done test, sunken or dry cakes, cookies, brownies, muffins, cheesecake, bread, kneading, pie crust, measuring, room-temperature ingredients, melting chocolate, pizza and its dough, sourdough, whipped cream |
+| `equipment.py` | pan materials compared, which pan or brand, non-stick safety, cast iron and wok care, induction, grills compared, small tools, blenders, mixers, chef's knife vs santoku, slow and pressure cookers, knives, sharpening, starter kits |
 | `grilling.py` | grilling tips, steak, burgers, chicken, vegetables, lighting charcoal or gas, smoking, ribs, marinating |
-| `techniques.py` | onions, garlic, thickening, too salty or spicy, resting meat, eggs, pancakes, dried beans, tofu, herbs and spices, stock, gravy, vinaigrette |
+| `techniques.py` | how to cook each common vegetable, juicy chicken, onions, garlic, thickening, too salty or spicy, butter vs oil, resting meat, eggs, pancakes, dried beans, tofu, fresh pasta, soup, stew, chili, herbs and spices, stock, gravy, vinaigrette |
 
 `_shared.py` holds `NOT_FOOD_FOR` (pets, babies, pregnancy: "can dogs eat boiled eggs?" is not
 a cooking question) and `is_yesno(turn)`, used by answers that open with "Yes," only for yes/no asks.

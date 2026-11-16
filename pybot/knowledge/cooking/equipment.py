@@ -126,6 +126,20 @@ def _dutch_oven(turn, ctx):
             "family recipes.")
 
 
+def _knives(turn, ctx):
+    if has(turn, ("santoku",)):
+        return ("A chef's knife has a curved, usually 8 inch (20 cm) blade that rocks back and forth for mincing herbs and "
+                "chopping. A santoku is a shorter (about 7 inch), flatter Japanese knife with a rounded tip, made for "
+                "straight up-and-down chopping and very thin slices of vegetables, fish and meat. Both are great "
+                "all-rounders: pick the chef's knife if you like to rock the blade, the santoku if you mostly chop "
+                "vegetables or have smaller hands.")
+    return ("You really only need three: an 8 inch (20 cm) chef's knife for almost all chopping, slicing and dicing, a "
+            "small paring knife for peeling and detail work, and a serrated bread knife for bread, tomatoes and cake. "
+            "Put most of your budget into the chef's knife and hold it before you buy if you can; the Victorinox "
+            "Fibrox is a well-loved budget pick, and German (heavier) or Japanese (lighter, harder steel) knives are "
+            "the step up.")
+
+
 def _rolling_pin(turn, ctx):
     return ("No rolling pin? A clean, dry wine bottle works well (chilled is even better for pastry), as do a tall "
             "straight glass, a smooth water bottle or a thick dowel. Flour it lightly and roll from the center "
@@ -345,11 +359,20 @@ ENTRIES = [
              "skills", "hold a knife", "grip", "onion", "onions", "dice", "fishing", "whittling", "carving",
              "organize", "organized", "organizing", "store", "storing", "storage", "block", "magnetic", "drawer",
              "dishwasher", "clean", "cleaning", "rust", "rusty"],
-     "answers": ["You really only need three: an 8 inch (20 cm) chef's knife for almost all chopping, slicing and "
-                 "dicing, a small paring knife for peeling and detail work, and a serrated bread knife for bread, "
-                 "tomatoes and cake. Put most of your budget into the chef's knife and hold it before you buy if you "
-                 "can; the Victorinox Fibrox is a well-loved budget pick, and German (heavier) or Japanese (lighter, "
-                 "harder steel) knives are the step up."]},
+     "answers": [_knives]},
+
+    {"id": "cooking.equip.blender",
+     "any": ["blender", "blenders"],
+     "also": [["buy", "buying", "new", "look for", "best", "recommend", "good", "which", "choose", "choosing", "worth",
+               "get", "need", "powerful", "crush ice", "watts"]],
+     "not": ["immersion", "stick", "hand blender", "food processor", "3d", "software", "animation", "model",
+             "modeling", "modelling", "render", "rendering", "learn blender", "makeup", "beauty blender",
+             "eyeshadow", "foundation", "sponge", "fruit", "fruits", "recipe", "recipes", "ideas", "ingredients",
+             "combos", "combinations", "clean", "cleaning", "broke", "broken", "leaking"],
+     "answers": ["For smoothies and frozen fruit, look for a full-size blender with at least 1000 watts, a sturdy 48 to 64 "
+                 "oz (1.5 to 2 liter) jar and a pulse setting. Vitamix and Blendtec are the top tier and last for "
+                 "years, Ninja is the best value for crushing ice, and a NutriBullet-style personal blender is enough "
+                 "if you mostly make single smoothies right in the cup."]},
 
     {"id": "cooking.equip.knife_sharpening",
      "any": ["sharpen", "sharpening", "sharpener", "sharpeners", "hone", "honing", "honing steel", "honing rod",

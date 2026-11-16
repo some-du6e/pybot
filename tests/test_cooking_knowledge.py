@@ -51,6 +51,12 @@ ROUTES = [
     ("How do I keep chicken from getting dry?", "cooking.tech.juicy_chicken"),
     ("How long do I knead bread dough?", "cooking.bake.knead"),
     ("How do I make pizza dough from scratch?", "cooking.bake.pizza"),
+    ("I'm making green beans for dinner. How should I cook them?", "cooking.tech.cook_vegetable"),
+    ("How do you prepare kale so it isn't tough?", "cooking.tech.cook_vegetable"),
+    ("How long should beef stew simmer?", "cooking.tech.stew"),
+    ("What kind of flour should I use for bread?", "cooking.bake.which_flour"),
+    ("How do I make brownies fudgy instead of cakey?", "cooking.bake.brownies"),
+    ("What's the difference between a chef's knife and a santoku?", "cooking.equip.knives"),
 ]
 
 # Messages from other areas that mention cooking words but must not get a cooking answer.
@@ -80,6 +86,10 @@ NEAR_MISSES = [
     "I have a cold. Is chicken soup good for me?",
     "How do I handle a difficult coworker?",
     "What wedges should I use for golf?",
+    "How do I prepare for the putting greens at golf?",
+    "How do I learn Blender for 3D modeling?",
+    "I've been stewing over this argument all day.",
+    "How do I earn brownie points with my boss?",
 ]
 
 

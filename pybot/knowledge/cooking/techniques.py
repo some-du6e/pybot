@@ -41,6 +41,67 @@ PAIRINGS = [
 ]
 
 
+# Best everyday method per vegetable for "how do I cook X?": (trigger words, answer), checked in order.
+VEGETABLE_METHODS = [
+    (("asparagus",),
+     "Snap off the woody ends, toss the spears with olive oil and salt, and roast them at 425 F (220 C) for 10 to 15 "
+     "minutes, or saute them for 5 to 7, until bright green and just tender. Finish with a squeeze of lemon and some "
+     "grated Parmesan."),
+    (("brussels",),
+     "Halve them, toss with oil and salt, and roast them cut side down at 425 F (220 C) for 20 to 25 minutes, until "
+     "the cut sides are deeply browned and the centers tender. A drizzle of balsamic, honey or crispy bacon bits at the "
+     "end makes them a crowd-pleaser."),
+    (("broccoli", "broccolini"),
+     "Roast the florets with olive oil and salt at 425 F (220 C) for 15 to 20 minutes, until the edges char, or steam "
+     "them for about 5 minutes for a softer bite. Finish with lemon, garlic or a pinch of chili flakes."),
+    (("green beans", "string beans"),
+     "Boil them in well-salted water for 2 to 3 minutes, drain, then toss in a hot pan with butter or olive oil and "
+     "garlic for 2 to 3 minutes more. Or roast them at 425 F (220 C) for about 15 minutes until blistered."),
+    (("spinach", "kale", "chard", "greens", "collard"),
+     "Saute leafy greens in olive oil with sliced garlic over medium heat: spinach wilts in 2 to 3 minutes, kale and "
+     "chard (stems removed) take 5 to 7, with a splash of water to help them soften. Season with salt and a squeeze of "
+     "lemon at the end."),
+    (("zucchini", "courgette", "courgettes", "squash"),
+     "Slice zucchini into half-moons and saute in a hot pan with oil for 4 to 5 minutes until golden, or roast at "
+     "425 F (220 C) for 15 to 20 minutes. Salt it at the end, since salting early draws out water and makes it soggy."),
+    (("mushroom", "mushrooms"),
+     "Use a hot pan with a little oil, spread the mushrooms in one layer and leave them alone for 3 to 4 minutes so they "
+     "brown, then stir and cook a few minutes more. Add butter, garlic and thyme at the end and salt them last, which "
+     "keeps them from going watery."),
+    (("cauliflower",),
+     "Roast florets with olive oil, salt and a pinch of cumin or curry powder at 425 F (220 C) for 25 to 30 minutes, "
+     "turning once, until golden at the edges. Steamed for 6 to 8 minutes, it also mashes nicely with butter and "
+     "garlic."),
+    (("sweet potato", "sweet potatoes", "yam", "yams"),
+     "Roast cubes with oil and salt at 425 F (220 C) for 25 to 30 minutes, or bake them whole at 400 F (200 C) for 45 "
+     "to 60 minutes, until soft enough to squeeze. A little cinnamon, smoked paprika or chili goes well with their "
+     "sweetness."),
+    (("carrot", "carrots"),
+     "Roast them in chunks with oil, salt and thyme at 425 F (220 C) for 25 to 30 minutes, or simmer slices for 8 to 10 "
+     "minutes and toss with butter and a spoonful of honey for glazed carrots."),
+    (("eggplant", "eggplants", "aubergine"),
+     "Cube or slice it, toss with plenty of olive oil and salt, and roast at 425 F (220 C) for 25 to 30 minutes, until "
+     "golden and creamy inside. Eggplant soaks up oil, so be generous, and undercooked eggplant is spongy, so give it "
+     "the full time."),
+    (("cabbage",),
+     "Shred it and saute in butter or oil over medium heat for 8 to 10 minutes until tender and lightly browned, or cut "
+     "it into wedges and roast at 425 F (220 C) for 25 to 30 minutes. Caraway seeds, garlic or a splash of vinegar "
+     "suit it well."),
+    (("beet", "beets", "beetroot"),
+     "Wrap whole beets in foil and roast them at 400 F (200 C) for 45 to 60 minutes, until a knife slides in easily, "
+     "then rub the skins off with a paper towel once they're cool enough to handle. They're great with goat cheese and "
+     "a little vinaigrette."),
+]
+VEGETABLE_WORDS = sorted(set(w for words, _ in VEGETABLE_METHODS for w in words))
+
+
+def _cook_vegetable(turn, ctx):
+    for words, text in VEGETABLE_METHODS:
+        if any(turn.has(w) for w in words):
+            return text
+    return VEGETABLE_METHODS[0][1]
+
+
 def _onion_tears(turn, ctx):
     if has(turn, ("why",)):
         return ("Cutting an onion breaks its cells, and an enzyme turns its sulfur compounds into a gas "
@@ -122,6 +183,64 @@ ENTRIES = [
                  "to 40 minutes, or saute them over medium-high heat for 5 to 8 minutes, in a single layer with a "
                  "little oil and salt. Cook them just until tender-crisp, then finish with something bright, like a "
                  "squeeze of lemon, garlic, chili flakes or a little Parmesan."]},
+
+    {"id": "cooking.tech.cook_vegetable",
+     "any": VEGETABLE_WORDS,
+     "also": [["cook", "cooking", "prepare", "preparing", "make", "making"],
+              ["how", "best way", "tips", "easiest", "ways", "good way", "ideas", "tasty"]],
+     "not": ["roast", "roasted", "roasting", "steam", "steamed", "steaming", "boil", "boiled", "boiling", "grill",
+             "grilled", "grilling", "blanch", "saute", "saut", "air fryer", "grow", "growing", "garden", "plant",
+             "planting", "kids", "kid", "children", "picky", "toddler", "diet", "healthy", "healthier", "store",
+             "storing", "keep fresh", "freeze", "soup", "salad", "smoothie", "juice", "raw", "recipe", "recipes",
+             "cake", "muffins", "bread", "fries", "chips", "pie", "casserole", "golf", "putting", "lawn", "course",
+             "squash court", "racket", "racquet", "play squash", "playing squash"] + NOT_FOOD_FOR,
+     "answers": [_cook_vegetable]},
+
+    {"id": "cooking.tech.fresh_pasta",
+     "any": ["homemade pasta", "fresh pasta", "make pasta", "making pasta", "pasta from scratch", "pasta dough",
+             "make my own pasta", "make your own pasta", "homemade noodles", "make noodles"],
+     "not": ["store bought", "buy", "restaurant", "gluten", "calories"] + NOT_FOOD_FOR,
+     "answers": ["Fresh pasta needs just flour and eggs: about 100 g (3/4 cup) of \"00\" or all-purpose flour per large "
+                 "egg, with one egg per person. Make a well in the flour, beat the eggs into it with a fork, then knead "
+                 "8 to 10 minutes until smooth and silky, wrap it and rest it 30 minutes. Roll it very thin with a pin "
+                 "or machine, cut it, and boil it in salted water for just 2 to 3 minutes."]},
+
+    {"id": "cooking.tech.stew",
+     "any": ["stew", "stews", "beef stew", "lamb stew"],
+     "also": [["how long", "simmer", "simmering", "make", "making", "cook", "cooking", "tender", "tough", "tips",
+               "first time", "slow cooker", "oven"]],
+     "not": ["thicken", "too thin", "watery", "runny", "too salty", "too spicy", "leftover", "leftovers", "freeze",
+             "store", "reheat", "ideas", "let it stew", "stew over", "stewing over"] + NOT_FOOD_FOR,
+     "answers": ["For a tender beef stew, brown 2 lb (900 g) of chuck cut into 1 1/2 inch (4 cm) cubes in batches, then "
+                 "soften onions and garlic, stir in a spoonful of tomato paste and a little flour, and add about 4 cups "
+                 "(1 liter) of broth. Cover and simmer gently for 2 to 2 1/2 hours on the stove or in a 325 F (165 C) "
+                 "oven, adding potatoes and carrots for the last 45 minutes. Tough meat just needs more time."]},
+
+    {"id": "cooking.tech.chili",
+     "any": ["chili", "chilli", "chili con carne", "pot of chili"],
+     "also": [["make", "making", "tips", "how long", "simmer", "simmering", "better", "secret", "best", "thick",
+               "flavor", "flavour", "homemade", "first time", "cook", "cooking"]],
+     "not": ["chili pepper", "chili peppers", "chilli pepper", "peppers", "too spicy", "spicy", "chili flakes",
+             "chili powder", "chilli flakes", "sweet chili", "chili oil", "red hot chili", "thicken", "too thin",
+             "watery", "too salty", "leftover", "leftovers", "freeze", "cook off", "contest", "ideas"]
+            + NOT_FOOD_FOR,
+     "answers": ["Brown 1 to 2 lb (450 to 900 g) of ground beef with onion and garlic, then stir in 2 to 3 tablespoons of "
+                 "chili powder, a tablespoon of cumin and a little oregano and cook them for a minute so the spices "
+                 "bloom. Add crushed tomatoes, a spoonful of tomato paste, beans and a cup of broth, and simmer "
+                 "uncovered for 1 to 2 hours, stirring now and then. A square of dark chocolate or a splash of vinegar "
+                 "at the end deepens the flavor."]},
+
+    {"id": "cooking.tech.butter_vs_oil",
+     "any": ["butter or oil", "oil or butter", "butter vs oil", "oil vs butter", "butter versus oil", "oil versus butter",
+             "butter and oil", "oil and butter"],
+     "also": [["cook", "cooking", "fry", "frying", "saute", "saut", "sear", "searing", "better", "use", "should i",
+               "which", "difference", "pan", "eggs", "steak", "vegetables"]],
+     "not": ["baking", "bake", "cake", "cakes", "cookies", "brownies", "muffins", "instead of", "substitute", "skin",
+             "hair"] + NOT_FOOD_FOR,
+     "answers": ["Use oil for high heat: searing, stir-frying and frying, since butter's milk solids burn at about 350 F "
+                 "(175 C). Use butter at medium heat for flavor, like eggs, pancakes, gentle sauteing and finishing "
+                 "sauces. The best of both: start with a little oil and add butter partway through, or near the end to "
+                 "baste a steak, so you get the flavor without the burning."]},
 
     {"id": "cooking.tech.soup_basics",
      "any": ["soup", "soups"],

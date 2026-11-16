@@ -129,6 +129,24 @@ def _pizza(turn, ctx):
             "and let cold dough sit at room temperature for 30 minutes first so it stretches easily.")
 
 
+def _which_flour(turn, ctx):
+    if has(turn, ("cake", "cakes", "sponge", "cupcakes")):
+        return ("For light, tender cakes, use cake flour, which has the least protein (about 7 to 9 percent) and gives a "
+                "fine, soft crumb; all-purpose works fine for most everyday cakes, brownies and muffins. To fake cake "
+                "flour, replace 2 tablespoons of each cup of all-purpose flour with cornstarch.")
+    if has(turn, ("pizza",)):
+        return ("For pizza, Italian \"00\" flour gives the classic soft, chewy Neapolitan crust in a very hot oven, while "
+                "bread flour makes a chewier, sturdier New York style crust in a home oven. All-purpose flour works "
+                "too; the crust is just a little softer.")
+    if has(turn, ("cookie", "cookies", "pie", "pastry", "biscuits", "scones")):
+        return ("All-purpose flour is the standard for cookies, pie crust, biscuits and scones: its medium protein (about "
+                "10 to 12 percent) gives tenderness with enough structure. Pastry flour makes crusts and biscuits a "
+                "little more tender, while bread flour makes cookies chewier.")
+    return ("For yeast bread, use bread flour: its higher protein (12 to 14 percent) builds more gluten, so the loaf "
+            "rises taller with a chewier crumb. All-purpose flour works in a pinch, giving a slightly softer bread, and "
+            "whole wheat flour adds flavor but makes a denser loaf, so start by swapping in about a quarter of it.")
+
+
 def _sourdough(turn, ctx):
     if turn.has("starter") or not has(turn, ("bread", "loaf", "bake", "baking")):
         return ("Stir 50 g of whole wheat or all-purpose flour with 50 g of lukewarm water in a jar, cover it loosely and "
@@ -387,6 +405,51 @@ ENTRIES = [
                "plain flour", "what is"]],
      "not": NOT_FOOD_FOR,
      "answers": [_flour_swap]},
+
+    {"id": "cooking.bake.which_flour",
+     "any": ["flour", "flours"],
+     "also": [["type", "types", "kind", "kinds", "which", "what flour", "best flour", "difference", "should i use",
+               "what kind", "best"],
+              ["bread", "loaf", "cake", "cakes", "cookie", "cookies", "pizza", "pie", "pastry", "biscuits", "scones",
+               "baking", "bake", "sponge", "cupcakes", "muffins"]],
+     "not": ["cake flour", "self rising", "self raising", "gluten", "gluten free", "allergy", "almond flour",
+             "coconut flour", "healthy", "healthier", "keto", "low carb", "flower", "flowers"] + NOT_FOOD_FOR,
+     "answers": [_which_flour]},
+
+    {"id": "cooking.bake.cheesecake",
+     "any": ["cheesecake", "cheesecakes"],
+     "also": [["tips", "crack", "cracks", "cracked", "cracking", "make", "making", "bake", "baking", "how long",
+               "temperature", "done", "water bath", "first time", "creamy", "perfect", "jiggle", "sink", "sank"]],
+     "not": ["restaurant", "factory", "near me", "calories", "no bake", "store", "freeze", "leftover"] + NOT_FOOD_FOR,
+     "answers": ["Have the cream cheese, eggs and sour cream at room temperature, beat the cream cheese smooth before "
+                 "adding the rest, and mix the eggs in on low just until combined, since whipping in air causes "
+                 "cracks. Bake at 325 F (165 C), ideally in a water bath, for about 55 to 70 minutes, until the edges "
+                 "are set but the center still jiggles slightly, then cool it in the turned-off oven with the door "
+                 "ajar for an hour and chill overnight."]},
+
+    {"id": "cooking.bake.brownies",
+     "any": ["brownie", "brownies"],
+     "also": [["fudgy", "fudgier", "chewy", "cakey", "dry", "how long", "gooey", "crackly", "shiny", "tips",
+               "perfect", "make", "making", "bake", "baking", "temperature", "moist", "hard", "overbaked"]],
+     "not": ["egg substitute", "without eggs", "no eggs", "instead of eggs", "instead of butter", "without butter",
+             "done", "ready", "calories", "healthy", "store", "freeze", "points", "brownie points", "girl scouts",
+             "scouts"] + NOT_FOOD_FOR,
+     "answers": ["For fudgy brownies, use more chocolate and butter than flour (melted chocolate rather than cocoa alone), "
+                 "and stir the flour in only until it disappears. For the shiny, crackly top, whisk the eggs and sugar "
+                 "hard for 2 to 3 minutes first. Bake at 350 F (175 C), about 20 to 25 minutes in a 9 x 13 inch pan or "
+                 "25 to 30 in an 8 inch square, and take them out while a toothpick still has moist crumbs."]},
+
+    {"id": "cooking.bake.muffins",
+     "any": ["muffin", "muffins"],
+     "also": [["rise", "domed", "dome", "tall", "flat", "dense", "tough", "dry", "fluffy", "moist", "tips",
+               "perfect", "how long", "temperature", "bake", "baking", "make", "making", "sink", "sank"]],
+     "not": ["english muffin", "english muffins", "egg substitute", "without eggs", "no eggs", "instead of eggs",
+             "instead of butter", "calories", "healthy", "healthier", "store", "freeze", "muffin top", "belly"]
+            + NOT_FOOD_FOR,
+     "answers": ["Stir the wet and dry ingredients together only until no flour shows (a lumpy batter makes tender "
+                 "muffins, while overmixing makes them tough), fill the cups almost to the top, and let the batter rest "
+                 "15 minutes if you can. For tall domes, start them at 425 F (220 C) for 5 minutes, then lower to 350 F "
+                 "(175 C) for another 15 to 18 minutes, until a toothpick comes out clean."]},
 
     {"id": "cooking.bake.pizza",
      "any": ["pizza", "pizzas", "pizza dough", "pizza crust", "pizza stone", "pizza steel"],
