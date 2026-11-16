@@ -185,6 +185,21 @@ HITS = [
     ("I want to learn about AI. Where do I begin?", "technology.ai.learn_ai"),
     ("I keep getting spam texts from random numbers.", "technology.security.spam_texts"),
     ("How do I send a big file that's too large for email?", "technology.internet.large_files"),
+    # apps by purpose, asked from any area
+    ("Can you recommend a good workout app for beginners?", "technology.apps.fitness"),
+    ("Is there an app that can teach me piano?", "technology.apps.music_making"),
+    ("What software do people use to make beats?", "technology.apps.music_making"),
+    ("Should I get Spotify or Apple Music?", "technology.apps.music_streaming"),
+    ("Are there any good learning apps for my preschooler?", "technology.apps.kids_learning"),
+    ("What are the best websites to learn new skills online?", "technology.apps.online_courses"),
+    ("Do you know any free online courses about world history?", "technology.apps.online_courses"),
+    ("Which app is best for practicing Japanese vocabulary?", "technology.apps.language_learning"),
+    ("I need an app to help me track my spending.", "technology.apps.budgeting"),
+    ("Are there any apps that help with anxiety and stress?", "technology.apps.meditation"),
+    ("Any good apps for saving recipes?", "technology.apps.recipes"),
+    ("What apps are useful for planning a road trip?", "technology.apps.travel"),
+    ("What's a good app for audiobooks?", "technology.apps.reading"),
+    ("What are the best websites to buy a gaming PC?", "technology.apps.electronics_shops"),
 ]
 
 # Plain definition asks: in the full bot the glossary module usually answers these first.
@@ -247,6 +262,14 @@ MISSES = [
     "What's a good travel blog to read about Japan?",
     "My neighbors are so loud at night.",
     "How do I write a professional email to my boss?",
+    "What app can I use to identify a song?",
+    "Is there a good app to keep my dog calm during storms?",
+    "What's a good app to read PDFs on my phone?",
+    "Are there online resources for caregivers?",
+    "What are some fun board games for kids that are educational?",
+    "What's the best way to learn Spanish?",
+    "How do I cancel my fitness app subscription?",
+    "What music should I listen to while studying?",
 ]
 
 
