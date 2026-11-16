@@ -1,0 +1,300 @@
+"""Online safety: viruses and antivirus, how phones and accounts get hacked, app permissions,
+passwords, password managers, two-factor authentication, phishing and scams, public and home
+Wi-Fi, video-call security, encryption, privacy, parental controls and backups.
+Near misses to keep out: a flu virus, home security systems, "life hacks"."""
+
+DEVICE = ["phone", "phones", "phone's", "iphone", "iphones", "android", "smartphone", "smartphones",
+          "smartphone's", "computer", "computers", "computer's", "laptop", "laptops", "laptop's", "pc", "pcs",
+          "mac", "macs", "macbook", "tablet", "tablets", "ipad", "chromebook", "windows", "device", "devices"]
+PHONE = ["phone", "phones", "phone's", "smartphone", "smartphones", "smartphone's", "iphone", "iphones",
+         "iphone's", "android", "cell", "cellphone", "mobile"]
+WIFI = ["wi fi", "wifi", "wireless network", "home network", "router", "routers"]
+VIRUS = ["virus", "viruses", "malware", "spyware", "ransomware", "trojan", "trojans", "adware", "keylogger*"]
+HEALTH = ["flu", "cold", "colds", "covid*", "coronavirus", "vaccine*", "vaccinat*", "sick", "fever", "immune",
+          "immunity", "symptom*", "contagious", "doctor", "bacteria", "germ", "germs", "body", "cells", "dna", "hiv",
+          "measles", "stomach", "norovirus", "throat", "cough*", "sneez*", "illness", "disease*", "pandemic",
+          "epidemic", "hand washing", "wash my hands", "antibiotic*", "biology", "plant", "plants", "pet", "dog",
+          "cat"]
+VIDEO_CALL = ["video call*", "video chat*", "video conferenc*", "video meeting*", "zoom", "facetime", "skype",
+              "google meet", "microsoft teams", "ms teams", "teams call*", "teams meeting*", "webex",
+              "online meeting*", "virtual meeting*"]
+CAMERA_ZOOM = ["lens", "lenses", "optical zoom", "digital zoom", "zoom in", "zoom out", "binocular*", "telescope",
+               "dslr", "mirrorless", "zoom lens"]
+NOT_HACK = ["life hack*", "growth hack*", "hackathon*", "hacky sack", "cleaning hack*", "kitchen hack*",
+            "travel hack*"]
+CAREER = ["career", "careers", "job", "jobs", "degree", "degrees", "certification*", "work in", "become a",
+          "salary", "major", "study", "studying", "course", "courses", "internship*"]
+
+ENTRIES = [
+    {"id": "technology.security.malware_what",
+     "any": ["malware", "spyware", "ransomware", "trojan", "trojans", "adware", "computer virus", "computer viruses",
+             "keylogger*", "computer worm*"],
+     "also": [["what is", "what are", "what does", "what exactly", "mean", "means", "definition", "difference",
+               "explain", "types", "kinds", "how does", "how do", "work", "works", "is it"]],
+     "not": HEALTH + CAREER + ["protect", "protecting", "prevent", "avoid", "keep", "safe", "remove", "get rid",
+                               "signs", "infected", "have a", "got a", "has a", "think"],
+     "answers": ["Malware is any software made to harm you or your device: viruses that spread between files and "
+                 "computers, spyware that secretly records what you do, ransomware that locks your files until "
+                 "you pay, and trojans disguised as useful apps. It usually arrives through email attachments, "
+                 "fake downloads and pirated software, and an up-to-date system with its built-in protection, "
+                 "such as Microsoft Defender, stops most of it."]},
+    {"id": "technology.security.virus_protection",
+     "any": VIRUS,
+     "also": [DEVICE + ["files", "email", "emails", "download*", "software", "internet", "online", "website",
+                        "websites"]],
+     "not": HEALTH + CAREER,
+     "answers": ["Windows and Macs come with solid free protection (Microsoft Defender and Apple's XProtect), so "
+                 "the main jobs are keeping it on and installing system and browser updates promptly. Download "
+                 "software only from official sites or app stores, don't open unexpected attachments or links, "
+                 "and back up your files to the cloud or an external drive so ransomware can't hold them hostage. "
+                 "If you want a paid suite, Bitdefender and Norton are the best rated."]},
+    {"id": "technology.security.virus_signs",
+     "any": VIRUS,
+     "also": [DEVICE + ["files", "email", "browser"],
+              ["have a virus", "got a virus", "has a virus", "have malware", "has malware", "infected", "signs",
+               "remove", "removing", "get rid", "pop up", "pop ups", "popups", "acting weird", "acting strange",
+               "how do i know", "how can i tell", "think", "might have", "clean", "scan", "caught a"]],
+     "not": HEALTH + CAREER,
+     "answers": ["Common signs are sudden slowness, pop-ups that won't stop, a new browser homepage or toolbar you "
+                 "didn't add, and programs opening on their own. Disconnect from the internet, run a full scan "
+                 "with Microsoft Defender or Malwarebytes' free scanner, remove what it finds, then change your "
+                 "important passwords from a clean device. If it keeps coming back, back up your files and reset "
+                 "the system."]},
+    {"id": "technology.security.antivirus_choice",
+     "any": ["antivirus", "anti virus", "virus protection", "security software", "virus scanner*",
+             "malware protection", "norton", "mcafee", "bitdefender", "malwarebytes", "kaspersky",
+             "windows defender", "microsoft defender", "avast", "internet security"],
+     "not": HEALTH + CAREER,
+     "answers": ["For most people the free Microsoft Defender built into Windows is enough, as long as you keep "
+                 "Windows updated; it now scores near the top in independent lab tests, and Macs have similar "
+                 "protection built in. If you want extras such as a VPN, identity monitoring or cover for several "
+                 "family devices, Bitdefender and Norton 360 are the best-rated paid suites, and Malwarebytes is "
+                 "a good free second-opinion scanner."]},
+    {"id": "technology.security.phone_hacking",
+     "any": ["hacker", "hackers", "hacking", "hack into", "hack my", "hack phones", "hack a phone", "get hacked",
+             "getting hacked", "being hacked", "from hackers", "from hacking", "hackers get", "hacked into"],
+     "also": [PHONE],
+     "not": NOT_HACK + CAREER + ["ethical", "learn hacking"],
+     "answers": ["Most phone hacks trick you rather than break the phone: phishing texts and emails that link to "
+                 "fake login pages, malicious apps from outside the official stores, unsecured public Wi-Fi, and "
+                 "reused passwords leaked in data breaches. Keep your phone updated, install apps only from the "
+                 "App Store or Google Play, use a passcode plus Face ID or a fingerprint, and turn on two-factor "
+                 "authentication for your main accounts."]},
+    {"id": "technology.security.computer_hacking",
+     "any": ["hacker", "hackers", "hacking", "hack into", "hack my", "get hacked", "getting hacked",
+             "being hacked", "from hackers", "from hacking", "hackers get", "hacked into"],
+     "also": [["computer", "computers", "laptop", "laptops", "pc", "network", "account", "accounts", "email",
+               "wifi", "wi fi", "website", "online", "internet", "password", "passwords", "data"]],
+     "not": NOT_HACK + CAREER + PHONE + ["ethical", "learn hacking"],
+     "answers": ["Most break-ins come from tricks rather than genius code: phishing emails that steal passwords, "
+                 "passwords reused from old data breaches, and unpatched software or fake downloads that install "
+                 "malware. Keep your system and apps updated, use a different password for each account with a "
+                 "password manager, turn on two-factor authentication, and be suspicious of unexpected links and "
+                 "attachments."]},
+    {"id": "technology.security.hacked_account",
+     "any": ["been hacked", "got hacked", "was hacked", "were hacked", "is hacked", "hacked my", "account hacked",
+             "think i was hacked", "someone hacked", "been compromised", "was compromised", "someone logged into",
+             "someone logged in to", "someone got into my", "someone is using my account", "someone accessed my",
+             "unauthorized login*", "unauthorized access", "account compromised", "hijacked"],
+     "not": NOT_HACK + ["car"],
+     "answers": ["Act fast, from a device you trust: change that account's password and your email password "
+                 "(email is the key to resetting everything else), turn on two-factor authentication, and sign "
+                 "out all other sessions in the security settings. Check for changed recovery details, warn "
+                 "friends about strange messages sent as you, and call your bank if money is involved."]},
+    {"id": "technology.security.app_safety",
+     "any": ["security", "secure", "safe", "safety", "malicious", "malware", "permission", "permissions",
+             "privacy", "dangerous", "trustworthy", "legit", "legitimate", "spying", "fake", "risky", "virus",
+             "viruses", "protect"],
+     "also": [["app", "apps", "app's", "application", "applications"],
+              PHONE + ["download", "downloading", "downloads", "install", "installing", "app store", "google play",
+                       "play store", "my apps", "these apps", "the apps", "an app", "third party"]],
+     "not": ["kid", "kids", "child", "children", "teen", "teens", "son", "daughter", "dating"] + HEALTH,
+     "answers": ["Install apps only from the App Store or Google Play, and check the developer, rating and recent "
+                 "reviews first. Be wary of apps that ask for permissions they don't need, like a flashlight app "
+                 "wanting your contacts, and review them now and then in Settings (Privacy & Security on iPhone, "
+                 "Apps on Android). Delete apps you no longer use, and keep the phone and apps updated so "
+                 "security fixes reach you."]},
+    {"id": "technology.security.passwords",
+     "any": ["password", "passwords", "passcode", "passcodes", "passphrase*"],
+     "also": [["strong", "stronger", "strongest", "secure", "safe", "good", "create", "creating", "make", "choose",
+               "pick", "remember", "remembering", "how long", "best", "tips", "weak", "same", "reuse", "reusing",
+               "how often", "many", "keep track", "hard to guess", "unique", "write down", "writing down",
+               "store", "storing", "change my", "changing"]],
+     "not": ["forgot", "forgotten", "reset", "wifi password", "wi fi password", "locked out", "password manager*",
+             "manager", "managers"],
+     "answers": ["Length beats complexity: use a passphrase of four or more random words, like "
+                 "\"maple-orbit-tuba-glow\", rather than a short word with symbols swapped in. Use a different "
+                 "password for every account, let a password manager such as Bitwarden, 1Password or the one "
+                 "built into your phone remember them, and turn on two-factor authentication for your email and "
+                 "banking. There's no need to change them on a schedule, only when a site reports a breach."]},
+    {"id": "technology.security.password_manager",
+     "any": ["password manager*", "password app*", "password keeper*", "password vault*", "lastpass", "1password",
+             "bitwarden", "dashlane", "keepass", "keychain"],
+     "answers": ["A password manager keeps all your passwords in an encrypted vault behind one master password, "
+                 "fills them in for you and creates strong, unique ones for every site. Good choices are "
+                 "Bitwarden (free and open source), 1Password (polished, about $3 a month), and the free ones "
+                 "built into Apple devices and Google Chrome. Protect the manager itself with a long passphrase "
+                 "and two-factor authentication."]},
+    {"id": "technology.security.two_factor",
+     "any": ["two factor", "2fa", "two step verification", "2 step verification", "two step authentication",
+             "2 factor", "multi factor", "mfa", "authenticator", "authentication app*", "verification code*",
+             "second factor", "security key", "security keys"],
+     "answers": ["Two-factor authentication means logging in with your password plus a second proof: a code from "
+                 "an app like Google Authenticator or Microsoft Authenticator, a text message, or a tap on your "
+                 "phone. Even if someone steals your password, they can't get in without that second step. Turn "
+                 "it on first for your email, bank and social media, and pick an authenticator app over text "
+                 "codes when there's a choice."]},
+    {"id": "technology.security.passkeys",
+     "any": ["passkey", "passkeys"],
+     "answers": ["A passkey replaces a password with a secret key stored on your phone or computer, which you "
+                 "unlock with your face, fingerprint or screen PIN. There's nothing to type, remember or leak, and "
+                 "it only works on the real website, so phishing pages can't steal it. Google, Apple, Microsoft, "
+                 "Amazon and many banks support them; look for \"create a passkey\" in your account's security "
+                 "settings."]},
+    {"id": "technology.security.phishing",
+     "any": ["phishing", "phish", "phished", "smishing", "scam email*", "scam text*", "fake email*", "fake text*",
+             "suspicious email*", "suspicious text*", "suspicious link*", "suspicious message*", "spam email*",
+             "spam text*", "email scam*", "text scam*", "fraudulent email*", "weird email*", "strange email*"],
+     "answers": ["Phishing is a scam message, usually an email or text, that pretends to be from your bank, a "
+                 "delivery company or a service you use, to get you to click a link and type your password or card "
+                 "details into a fake site. Warning signs are urgency (\"your account will be closed\"), odd sender "
+                 "addresses and links that don't match the real website. Don't click: open the app or type the "
+                 "site's address yourself, and report the message as phishing."]},
+    {"id": "technology.security.online_scams",
+     "any": ["scam", "scams", "scammed", "scammer", "scammers", "fraud", "fraudulent", "con artist*"],
+     "also": [["online", "internet", "email", "emails", "text", "texts", "message", "messages", "phone", "call",
+               "calls", "website", "websites", "social media", "facebook", "marketplace", "shopping", "gift card*",
+               "crypto", "avoid", "protect", "spot", "recognize", "common", "tell if", "elderly", "grandparent*",
+               "parents", "mom", "dad"]],
+     "not": ["phishing", "phish", "smishing", "insurance fraud", "tax fraud"],
+     "answers": ["The common ones are phishing messages, fake shops with prices too good to be true, and someone "
+                 "who rushes you to pay by gift card, wire transfer or crypto. Slow down: real companies and "
+                 "government agencies never ask for gift cards or your passwords, so check the website address, "
+                 "pay by credit card for the extra protection, and call the company on a number you look up "
+                 "yourself."]},
+    {"id": "technology.security.public_wifi",
+     "any": ["public wi fi", "public wifi", "public network*", "free wi fi", "free wifi", "hotel wi fi",
+             "hotel wifi", "airport wi fi", "airport wifi", "cafe wi fi", "cafe wifi", "coffee shop wi fi",
+             "coffee shop wifi", "open wi fi", "open wifi", "public hotspot*", "wi fi hotspot*", "wifi hotspot*",
+             "open network*", "unsecured network*", "unsecured wi fi", "unsecured wifi"],
+     "answers": ["Public Wi-Fi is fine for browsing and streaming, since most sites and apps now use encrypted "
+                 "HTTPS, but treat it as open: avoid banking or typing card details unless you're on a VPN, make "
+                 "sure you join the venue's real network rather than a look-alike name, and turn off automatic "
+                 "joining and file sharing. Your phone's own hotspot is the safer choice for anything "
+                 "sensitive."]},
+    {"id": "technology.security.home_wifi",
+     "any": WIFI,
+     "also": [["secure", "security", "safe", "protect", "protecting", "hack*", "neighbor*", "neighbour*",
+               "stealing", "steal", "someone using", "someone else using", "encrypt*", "strangers",
+               "change the password", "change my wifi password", "change my wi fi password"]],
+     "not": ["public", "hotel", "airport", "cafe", "coffee shop", "free wifi", "free wi fi", "restaurant",
+             "library", "plane", "airplane", "flight", "radiation", "health", "sleep", "sleeping", "cancer",
+             "brain", "pregnan*", "baby", "emf", "kid", "kids", "child", "children", "smart home", "camera*"],
+     "answers": ["Log in to your router (the address and default login are usually on a sticker on it), change "
+                 "the admin password, and set the Wi-Fi security to WPA3 or WPA2 with a long password. Turn off "
+                 "WPS, keep the router's firmware updated (many update themselves), and put visitors and smart "
+                 "gadgets on a separate guest network."]},
+    {"id": "technology.security.wifi_radiation",
+     "any": ["radiation", "emf", "emfs", "electromagnetic", "radio waves"],
+     "also": [WIFI + ["5g", "phone", "phones", "cell phone", "cell phones", "smartphone", "smartphones", "laptop",
+                      "bluetooth", "airpods", "earbuds"]],
+     "answers": ["Wi-Fi routers and phones give off low-power radio waves, the non-ionizing kind that doesn't "
+                 "damage DNA the way X-rays or strong UV can, and everyday levels are far below international "
+                 "safety limits. Large reviews by the WHO and national health agencies haven't found convincing "
+                 "evidence of harm, though if it puts your mind at ease you can keep the router out of the "
+                 "bedroom."]},
+    {"id": "technology.security.video_calls",
+     "any": VIDEO_CALL,
+     "also": [["secure", "security", "safe", "safety", "private", "privacy", "encrypt*", "hack*", "hacked",
+               "zoombomb*", "zoom bomb*", "spy", "spying", "listen in", "eavesdrop*", "confidential"]],
+     "not": CAMERA_ZOOM,
+     "answers": ["Mainstream apps like Zoom, Microsoft Teams, Google Meet and FaceTime encrypt calls in transit, "
+                 "and FaceTime, WhatsApp and Signal use end-to-end encryption, which Zoom also offers as a "
+                 "setting. To keep meetings private, use a unique link with a passcode or waiting room, don't post "
+                 "links publicly, keep the app updated, and check what's visible behind you before turning on "
+                 "your camera or sharing your screen."]},
+    {"id": "technology.security.encryption",
+     "any": ["encryption", "encrypted", "encrypt", "encrypting", "end to end"],
+     "answers": ["Encryption scrambles data with a secret key so only someone with the right key can read it. "
+                 "End-to-end encryption, used by WhatsApp, Signal, iMessage and FaceTime, means only you and the "
+                 "person you're talking to hold the keys, so not even the company can read your messages. Phones "
+                 "encrypt their storage too, which is why a lost phone with a passcode keeps your data safe."]},
+    {"id": "technology.security.firewall",
+     "any": ["firewall", "firewalls"],
+     "not": ["great firewall", "censorship"],
+     "answers": ["A firewall is a filter between your device or network and the internet that blocks connections "
+                 "you didn't ask for, like a guard checking who comes in. Windows and macOS have one built in "
+                 "(keep it switched on) and your home router acts as one too, so most people don't need to buy "
+                 "a separate firewall."]},
+    {"id": "technology.security.data_breach",
+     "any": ["data breach*", "identity theft", "stolen identity", "identity stolen", "identity was stolen",
+             "leaked password*", "password leak*", "breach", "breached", "leaked my", "my data was leaked",
+             "my information was leaked", "dark web scan*"],
+     "not": ["contract", "lease", "dam", "levee", "whale*", "trust", "promise", "etiquette"],
+     "answers": ["Change the password for the breached account and anywhere you reused it, turn on two-factor "
+                 "authentication, and watch for phishing emails that pretend to follow up on the breach. You can "
+                 "check whether your email appeared in known breaches at haveibeenpwned.com, and if card or ID "
+                 "numbers were exposed, freeze your credit (in the US with Equifax, Experian and TransUnion) and "
+                 "keep an eye on your statements."]},
+    {"id": "technology.security.online_privacy",
+     "any": ["online privacy", "privacy online", "internet privacy", "digital privacy", "data privacy",
+             "my privacy", "protect my privacy", "privacy concerns", "privacy concern", "personal information",
+             "personal data", "my information", "my info", "digital footprint", "tracked online", "being tracked",
+             "track me", "tracking me", "data collection", "collecting my data", "sell my data", "selling my data",
+             "my data", "privacy"],
+     "also": [["online", "internet", "web", "website", "websites", "app", "apps", "phone", "computer", "browser",
+               "browsing", "google", "data", "digital", "companies", "advertis*", "ads", "tracked", "tracking",
+               "track", "footprint"]],
+     "not": ["social media", "facebook", "instagram", "tiktok", "snapchat", "twitter", "smart speaker*", "alexa",
+             "echo", "google home", "smart home", "kid", "kids", "child", "children", "doctor", "medical",
+             "landlord", "employer", "boss", "neighbor*", "data plan", "video call*", "zoom", "camera*"],
+     "answers": ["Start with the biggest leaks: review app permissions on your phone (location, microphone, "
+                 "contacts) and switch off the ones apps don't need, use a browser that blocks third-party "
+                 "trackers (Firefox, Safari and Brave do it by default), and turn off ad personalization in your "
+                 "Google or Apple account. Use a separate email address for shopping sign-ups, and be stingy with "
+                 "your phone number and birthday on forms."]},
+    {"id": "technology.security.online_safety",
+     "any": ["safe online", "safety online", "online safety", "internet safety", "safe on the internet",
+             "secure online", "cyber security", "cybersecurity", "cyber safety", "protect myself online",
+             "safe while browsing", "online security", "digital security", "stay safe on the internet",
+             "secure on the internet", "safe on the web"],
+     "not": CAREER + ["kid", "kids", "child", "children", "son", "daughter", "teen", "teens", "shopping", "shop",
+                      "dating", "date"],
+     "answers": ["Four habits cover most of it: keep your devices and apps updated, use a different strong "
+                 "password for each account with a password manager, turn on two-factor authentication for "
+                 "email, banking and social media, and treat unexpected links, attachments and urgent requests "
+                 "for money or codes as scams until proven otherwise. Back up your photos and files too, so a "
+                 "lost phone isn't a disaster."]},
+    {"id": "technology.security.parental_controls",
+     "any": ["parental control*", "family link", "content filter*", "kids safe online", "children safe online",
+             "kid safe online", "child safe online", "safe online for kids", "keep my kids safe online",
+             "keep my child safe online", "kids online safety", "child online safety", "online safety for kids",
+             "online safety for my", "protect my kids online", "protect my child online",
+             "monitor my kid*", "monitor my child*", "monitor my son", "monitor my daughter",
+             "block websites for", "inappropriate content", "safe for my kids", "safe for kids online"],
+     "answers": ["Phones have free controls built in: Screen Time on iPhone and iPad (Settings > Screen Time) and "
+                 "Google Family Link on Android let you set daily limits, approve app downloads, filter adult "
+                 "content and see usage. Add YouTube Kids or your router's filters for the rest, and keep devices "
+                 "out of bedrooms at night. Talking with kids about what to do if something online upsets them "
+                 "matters as much as any setting."]},
+    {"id": "technology.security.webcam",
+     "any": ["webcam", "webcams", "web cam", "laptop camera", "computer camera", "laptop's camera",
+             "computer's camera", "camera on my laptop", "camera on my computer"],
+     "also": [["hack*", "spy*", "cover", "covering", "watch*", "secure", "safe", "privacy", "tape",
+               "turn on by itself", "light", "someone"]],
+     "answers": ["It's possible but rare: someone would need malware on your computer first, so updates, the "
+                 "built-in antivirus and not opening strange attachments are the real protection. On most "
+                 "laptops the indicator light comes on whenever the camera is in use, and a cheap sliding webcam "
+                 "cover or a piece of tape gives you complete peace of mind."]},
+    {"id": "technology.security.backup",
+     "any": ["back up", "backup", "backups", "backing up", "backed up", "back my"],
+     "also": [DEVICE + ["files", "photos", "pictures", "data", "documents", "hard drive", "cloud", "contacts",
+                        "messages", "texts", "whatsapp", "videos"]],
+     "not": ["backup plan", "back up plan", "plan b", "backup singer*", "generator", "backup camera",
+             "back up camera", "backing up the car", "back up the car", "reverse", "traffic", "toilet", "sink",
+             "drain", "dancer*", "battery backup"],
+     "answers": ["Follow the 3-2-1 rule: three copies of anything important, on two different kinds of storage, "
+                 "with one kept somewhere else. In practice, turn on automatic cloud backup (iCloud on iPhone and "
+                 "Mac, Google One on Android, OneDrive on Windows) and also copy everything to an external drive "
+                 "every month or so with Time Machine or Windows File History."]},
+]
