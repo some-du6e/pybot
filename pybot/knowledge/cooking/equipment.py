@@ -12,6 +12,15 @@ PAN_WORDS = ["pan", "pans", "skillet", "skillets", "pot", "pots", "cookware", "f
              "saucepan", "saucepans", "wok", "woks", "dutch oven"]
 NOT_PLANT = ["plant", "plants", "planter", "flower", "flowers", "soil", "succulent", "succulents", "garden"]
 
+KITCHEN_KIT = ("Start with a good chef's knife, a paring knife and a large cutting board, then a 10 to 12 inch skillet "
+               "(stainless steel or cast iron), a small non-stick pan for eggs, a 3 quart saucepan, a big pot for "
+               "pasta and soup, and a rimmed sheet pan. Add a few wooden spoons, a spatula, tongs, a whisk, "
+               "measuring cups and spoons, a colander, a box grater and an instant-read thermometer, and you can "
+               "cook almost anything.")
+NOT_KITCHEN_KIT = ["baking", "bake", "renovate", "renovating", "renovation", "remodel", "remodeling", "cabinet",
+                   "cabinets", "countertop", "countertops", "appliances", "design", "layout", "paint", "gift",
+                   "gifts", "present", "organize", "organizing", "storage", "clean", "cleaning"]
+
 # (key, trigger phrases, one-sentence summary) for the pan-materials comparison, in a fixed order.
 MATERIALS = [
     ("stainless", ("stainless steel", "stainless"),
@@ -359,16 +368,18 @@ ENTRIES = [
      "any": ["kitchen tools", "kitchen essentials", "kitchen equipment", "kitchen gadgets", "kitchen utensils",
              "cooking tools", "cooking equipment", "cooking utensils", "cooking essentials", "kitchen basics",
              "first kitchen", "stock my kitchen", "stock a kitchen", "equip my kitchen", "equip a kitchen",
-             "set up my kitchen", "set up a kitchen", "tools for cooking", "tools do i need",
-             "equipment do i need"],
-     "not": ["baking", "bake", "renovate", "renovating", "renovation", "remodel", "remodeling", "cabinet",
-             "cabinets", "countertop", "countertops", "appliances", "design", "layout", "paint", "gift", "gifts",
-             "present", "organize", "organizing", "storage", "clean", "cleaning"],
-     "answers": ["Start with a good chef's knife, a paring knife and a large cutting board, then a 10 to 12 inch skillet "
-                 "(stainless steel or cast iron), a small non-stick pan for eggs, a 3 quart saucepan, a big pot for "
-                 "pasta and soup, and a rimmed sheet pan. Add a few wooden spoons, a spatula, tongs, a whisk, "
-                 "measuring cups and spoons, a colander, a box grater and an instant-read thermometer, and you can "
-                 "cook almost anything."]},
+             "set up my kitchen", "set up a kitchen", "tools for cooking"],
+     "not": NOT_KITCHEN_KIT,
+     "answers": [KITCHEN_KIT]},
+
+    # Generic "what equipment do I need" only counts when the message is about cooking
+    # ("...to start playing basketball" must not get a list of pans).
+    {"id": "cooking.equip.kitchen_essentials_generic",
+     "any": ["tools do i need", "equipment do i need", "what do i need", "what should i buy", "what should i get"],
+     "also": [["kitchen", "learn to cook", "learning to cook", "start cooking", "started cooking", "new to cooking",
+               "beginner cook"]],
+     "not": NOT_KITCHEN_KIT + ["cookbook", "cookbooks", "recipe", "recipes", "ingredients"],
+     "answers": [KITCHEN_KIT]},
 
     {"id": "cooking.equip.baking_essentials",
      "any": ["baking tools", "baking equipment", "baking essentials", "baking supplies", "baking gear",

@@ -66,6 +66,7 @@ NEAR_MISSES = [
     "How do I make my bread last longer?",
     "How can I keep my kitchen knives organized?",
     "What should the water temperature be in my fish tank?",
+    "I want to start playing basketball, what equipment do I need?",
 ]
 
 

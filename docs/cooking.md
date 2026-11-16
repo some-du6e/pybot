@@ -1,0 +1,31 @@
+# Cooking
+
+Knowledge files in `pybot/knowledge/cooking/`, one per sub-topic:
+
+| file | covers |
+|---|---|
+| `oven.py` | roasting vegetables, whole chicken, chicken pieces, pot roast, baked potatoes, fish, turkey, bacon, pork, roast beef, ham, preheating, fan ovens |
+| `boiling.py` | potatoes, mashed potatoes, eggs, pasta, rice, quinoa, steamed vegetables, corn |
+| `frying.py` | which oil, smoke points, olive oil, deep-frying, reusing oil, stir-fry and its sauce, searing, pan steak and chicken, fried rice and eggs, sauteing, air fryers |
+| `safety.py` | safe internal temperatures, steak doneness, telling when meat is done, cutting boards, cross-contamination, thawing, refreezing, washing chicken |
+| `baking.py` | cake ingredients, no mixer, decorating, frosting, icing, egg/butter/buttermilk/flour swaps, soda vs powder, cake and cookie times, done test, sunken or dry cakes, cookies, bread, pie crust, measuring, pizza, sourdough, whipped cream |
+| `equipment.py` | pan materials compared, which pan or brand, non-stick safety, cast iron and wok care, induction, grills compared, small tools, blenders, mixers, slow and pressure cookers, knives, sharpening, starter kits |
+| `grilling.py` | grilling tips, steak, burgers, chicken, vegetables, lighting charcoal or gas, smoking, ribs, marinating |
+| `techniques.py` | onions, garlic, thickening, too salty or spicy, resting meat, eggs, pancakes, dried beans, tofu, herbs and spices, stock, gravy, vinaigrette |
+
+`_shared.py` holds `NOT_FOOD_FOR` (pets, babies, pregnancy: "can dogs eat boiled eggs?" is not
+a cooking question) and `is_yesno(turn)`, used by answers that open with "Yes," only for yes/no asks.
+
+Conventions:
+- Every answer leads with the number that was asked for (temperature in F and C, time, ratio),
+  then the one tip that matters. 300 to 450 characters.
+- Match on the food in `any` and the method in `also` (roast/oven, boil, fry, grill). Each method's
+  entries exclude the other methods in `not`, so "fry chicken wings" never gets the oven answer.
+- Definition asks ("what is a Dutch oven?") belong to the glossary (`pybot/glossary/food_cooking.py`),
+  which wins them at 0.78. The equipment entries here answer how-to, buying and care questions.
+- Meal ideas, healthy cooking, cooking shows and family recipes are a separate task, not here.
+
+Near misses worth keeping in tests: grilling someone with questions, cooking up a plan, car oil,
+essential oils, Turkey the country, browser cookies, icing an injury, quitting smoking, cast iron
+plant, rib pain, defrosting a freezer, stock market, gym rest, convection in science, "what
+equipment do I need" for a sport.
