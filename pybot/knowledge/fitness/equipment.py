@@ -11,6 +11,12 @@ _SPORTS = ["football", "soccer", "basketball", "baseball", "hockey", "tennis", "
            "baby", "kitchen", "cooking", "office", "studio", "camera", "photography", "music"]
 
 
+_BODY = ["arm", "arms", "biceps", "triceps", "shoulders", "chest", "back muscles", "upper body", "leg", "legs",
+         "lower body", "glutes", "butt", "abs", "core"]
+_MACHINES = ["treadmill", "treadmills", "elliptical", "ellipticals", "exercise bike*", "stationary bike*",
+             "spin bike*", "indoor bike*", "rowing machine*", "rower", "peloton", "pelotons"]
+
+
 def _soreness(turn, ctx):
     tools = ("A foam roller is the best-value tool: roll each sore muscle slowly for 30 to 60 seconds, pausing on "
              "tender spots, which eases tightness and boosts blood flow. A massage gun like the Theragun Mini does "
@@ -50,7 +56,8 @@ ENTRIES = [
      "also": [["what weight", "which weight", "how heavy", "how much weight", "weight to start", "starting weight",
                "kg", "lb", "lbs", "pound", "pounds", "buy", "get", "which", "best", "good", "brand", "brands",
                "recommend", "adjustable", "set of"]],
-     "not": _COMPARE + ["barbell", "barbells", "kettlebell", "kettlebells", "machine", "machines", "lose",
+     "not": _COMPARE + _BODY + ["workout", "workouts", "exercise", "exercises", "routine", "barbell", "barbells",
+                                "kettlebell", "kettlebells", "machine", "machines", "lose",
                         "losing", "weight loss", "gain", "cardio", "baby", "luggage", "suitcase", "parcel", "package",
                         "scale", "scales", "fishing", "blanket", "curtain", "curtains", "tire", "tires", "wheel"],
      "answers": ["Adjustable dumbbells save the most space and money: the Bowflex SelectTech 552 (5 to 52.5 lb, about "
@@ -62,7 +69,7 @@ ENTRIES = [
      "any": ["dumbbell", "dumbbells", "hand weights", "pair of weights", "set of weights"],
      "also": [["exercise", "exercises", "workout", "workouts", "routine", "moves", "do with", "use them",
                "what can i do", "full body", "train"]],
-     "not": _COMPARE + ["barbell", "barbells", "kettlebell", "kettlebells", "machine", "machines", "what weight",
+     "not": _COMPARE + _BODY + ["barbell", "barbells", "kettlebell", "kettlebells", "machine", "machines", "what weight",
                         "which weight", "how heavy", "how much weight", "buy", "brand", "brands"],
      "answers": ["With a pair of dumbbells you can train your whole body: goblet squats, lunges and Romanian "
                  "deadlifts for your legs, bent-over rows for your back, floor presses and shoulder presses for "
@@ -101,16 +108,39 @@ ENTRIES = [
      "answers": [_jump_rope]},
 
     {"id": "fitness.equip.cardio_machines",
-     "any": ["treadmill", "treadmills", "elliptical", "ellipticals", "exercise bike*", "stationary bike*",
-             "spin bike*", "indoor bike*", "rowing machine*", "rower", "cardio machine*", "peloton", "pelotons"],
+     "any": _MACHINES + ["cardio machine*"],
      "also": [["buy", "get", "which", "best", "better", "or", "vs", "versus", "worth", "home", "should i",
                "recommend", "good", "choose", "pick", "difference"]],
-     "not": ["app", "apps", "repair", "fix", "broken", "noise", "noisy", "squeak*", "belt", "clean", "crew",
+     "not": ["workout", "workouts", "routine", "session", "sessions", "intervals", "how long should i", "how to use",
+             "use it", "use my", "get the most", "app", "apps", "repair", "fix", "broken", "noise", "noisy",
+             "squeak*", "belt", "clean", "crew",
              "boat", "regatta", "olympic", "olympics"],
      "answers": ["A treadmill suits walkers and runners and burns the most calories, but it's big, loud and pricey. "
                  "An exercise bike is quieter, smaller and easier on your knees, and a rowing machine works your "
                  "legs, back and arms at once and often folds away. Ellipticals are the most joint-friendly. Pick "
                  "the one you'll enjoy using, since that's the one you'll keep using."]},
+
+    {"id": "fitness.equip.machine_workouts",
+     "any": _MACHINES,
+     "also": [["workout", "workouts", "routine", "session", "sessions", "intervals", "how long should i",
+               "how to use", "use it", "use my", "using my", "get the most", "plan", "program", "more often"]],
+     "not": ["buy", "buying", "worth", "which", "repair", "fix", "broken", "noise", "app", "apps", "crew", "boat"],
+     "answers": ["Warm up for 5 minutes at an easy pace, then try intervals: 1 minute hard, where talking is tough, "
+                 "and 2 minutes easy, repeated 6 to 8 times, before a 5-minute cool-down. On other days go steady for "
+                 "30 to 45 minutes at a pace where you can still chat. Raise the resistance or incline, not just the "
+                 "speed, to make your legs work harder, and aim for three sessions a week."]},
+
+    {"id": "fitness.equip.stability_ball",
+     "any": ["stability ball*", "exercise ball*", "swiss ball*", "yoga ball*", "balance ball*", "fitness ball*",
+             "on an exercise ball", "on a stability ball", "with an exercise ball", "with a stability ball",
+             "on a yoga ball", "on a swiss ball"],
+     "also": [["exercise", "exercises", "workout", "workouts", "use", "using", "moves", "do with", "do on",
+               "routine", "core", "abs", "size", "what size", "sit on", "sitting on"]],
+     "not": ["dog", "dogs", "cat", "cats", "pregnan*", "labor", "birth", "desk chair", "office chair"],
+     "answers": ["Try ball crunches, forearm planks on the ball, hamstring curls (lie on your back with your heels "
+                 "on the ball and roll it toward you), wall squats with the ball behind your back, and back "
+                 "extensions over the ball. Choose a size that puts your knees at 90 degrees when you sit: 55 cm "
+                 "if you're about 5'1\" to 5'7\", 65 cm up to 6'2\"."]},
 
     {"id": "fitness.equip.soreness",
      "any": ["sore", "soreness", "doms", "aching muscles", "achy muscles", "muscle ache*", "muscles ache",

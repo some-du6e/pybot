@@ -27,13 +27,15 @@ ENTRIES = [
      "also": [["yoga"]],
      "not": ["sleep", "bed", "bedtime", "back pain", "lower back", "photo", "photos", "picture", "pictures",
              "camera", "pregnant", "pregnancy"],
-     "answers": ["Child's Pose (Balasana) is a perfect first pose, and very calming: kneel, sit back on your heels, "
-                 "stretch your arms forward and rest your forehead on the mat while you breathe slowly. From there, "
-                 "try Cat-Cow, Downward-Facing Dog, Mountain Pose, Cobra and Legs-Up-the-Wall, holding each for 5 "
-                 "to 10 slow breaths. They're gentle and teach you the basics before harder poses."]},
+     "answers": ["Start with Child's Pose (Balasana): it's gentle, calms your breathing and releases your back and "
+                 "shoulders. Kneel on the mat, sit back onto your heels, stretch your arms out in front and rest your "
+                 "forehead on the floor, then stay for 5 to 10 slow breaths. When that feels easy, add Cat-Cow and "
+                 "Downward-Facing Dog, and come back to Child's Pose whenever you need a rest."]},
 
     {"id": "fitness.yoga.stress",
-     "any": _STRESS,
+     "any": _STRESS + ["yoga can help", "yoga helps", "yoga help", "yoga would help", "yoga will help",
+                       "yoga for stress", "yoga for anxiety", "yoga to relax", "yoga to unwind", "heard yoga",
+                       "heard that yoga", "try yoga", "trying yoga"],
      "also": [["yoga"]],
      "not": _POSE + ["pilates", "dog", "dogs", "cat", "cats", "teacher", "instructor"],
      "answers": [_stress]},
@@ -45,7 +47,7 @@ ENTRIES = [
                "what kind", "type of", "types of", "kind of", "kinds of", "style", "styles", "class", "classes",
                "how often", "tips", "advice", "how do i"]],
      "not": _POSE + _STRESS + ["pilates", "mat", "mats", "pants", "leggings", "clothes", "wear", "outfit", "bring",
-                               "teacher training", "instructor", "become a", "certified", "sleep", "bed",
+                               "teacher training", "instructor", "become a", "certified", "sleep", "bed", "expect", "first class",
                                "back pain", "lower back", "home", "youtube", "video", "videos", "app", "apps",
                                "online", "benefit", "benefits", "pregnant", "pregnancy", "dog", "dogs"],
      "answers": ["Start with Hatha or a gentle, beginner-level Vinyasa class, which go slowly enough to learn the "
@@ -83,6 +85,16 @@ ENTRIES = [
                  "fold, a reclined butterfly, a gentle supine twist on each side and Legs-Up-the-Wall, holding each "
                  "for 1 to 2 minutes while you breathe out longer than you breathe in. Finish with a few minutes in "
                  "Corpse Pose, lights low and screens away."]},
+
+    {"id": "fitness.yoga.first_class",
+     "any": ["first class", "first yoga class", "first session", "what to expect", "what should i expect",
+             "what will happen", "expect"],
+     "also": [["yoga"]],
+     "not": ["wear", "clothes", "outfit", "bring", "teacher training", "instructor", "dog", "dogs"],
+     "answers": ["Expect about 45 to 60 minutes: a few minutes of breathing, warm-up poses, standing poses, some "
+                 "stretches on the floor, and a few minutes lying still in Savasana at the end. The teacher calls "
+                 "out each pose, so just watch and follow, rest in Child's Pose whenever you need, and don't worry "
+                 "about doing it perfectly. Arrive early and tell the teacher it's your first class."]},
 
     {"id": "fitness.yoga.wear",
      "any": ["wear", "wearing", "clothes", "clothing", "outfit", "what to bring", "what should i bring",

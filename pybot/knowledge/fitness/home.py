@@ -1,7 +1,19 @@
 """Home workouts: full-body circuits without equipment, home cardio, family workouts with kids,
-workout videos, short workouts for busy days and staying fit while traveling."""
+workout videos, short workouts for busy days, staying fit while traveling and in cold or hot weather."""
 
 from ._shared import EXERCISE, PAIN
+
+
+def _weather(turn, ctx):
+    if turn.wordset & {"hot", "heat", "summer", "heatwave", "humid", "humidity"}:
+        return ("Exercise early in the morning or after sunset when it's coolest, drink water before, during and "
+                "after, and wear light, loose, sweat-wicking clothes and sunscreen. Swap some sessions for "
+                "swimming or an air-conditioned gym or home workout, and ease off or stop if you feel dizzy, "
+                "nauseous or stop sweating.")
+    return ("Move the worst days indoors: a home circuit or YouTube class, the gym or a pool, indoor climbing or a "
+            "dance class. When you go out, dress in layers with a sweat-wicking base, a warm mid-layer and a "
+            "wind-proof shell, warm up inside first, and cover your hands and ears. Skating, skiing and snowy "
+            "hikes are great winter workouts too.")
 
 _HOME = ["at home", "home", "house", "apartment", "indoors", "indoor", "inside", "living room",
          "bedroom", "garage", "small space", "no equipment", "without equipment", "hotel room"]
@@ -93,7 +105,8 @@ ENTRIES = [
              "busy job", "busy week", "busy mom", "busy dad", "busy parent", "busy student", "i am busy",
              "i am so busy", "i am very busy", "too busy", "no time", "not much time", "little time",
              "short on time", "do not have time", "do not have much time", "do not have a lot of time",
-             "find time", "make time", "lunch break", "5 minute*", "7 minute*", "10 minute*", "15 minute*",
+             "find time", "make time", "time crunch", "fit in a workout", "fit in workouts", "fit in exercise",
+             "fit exercise in", "fit workouts in", "squeeze in", "lunch break", "5 minute*", "7 minute*", "10 minute*", "15 minute*",
              "20 minute*", "minutes a day", "while the kids nap", "while my kids nap", "while the baby naps"],
      "also": [["workout", "workouts", "work out", "working out", "exercise", "exercises", "exercising", "fitness",
                "gym", "in shape", "get fit", "stay fit", "keep fit", "stay active"]],
@@ -105,6 +118,17 @@ ENTRIES = [
                  "push-ups with rotation and side plank, with 10 seconds of rest between. Do it once or twice "
                  "through, add a brisk 10-minute walk after meals, and you'll reach the weekly 150 minutes "
                  "without a gym."]},
+
+    {"id": "fitness.home.weather",
+     "any": ["winter", "cold weather", "cold outside", "too cold", "freezing", "snow", "snowy", "rainy", "rain",
+             "bad weather", "dark evenings", "too hot", "so hot", "really hot", "very hot", "hot outside", "hot days",
+             "hot weather", "heat", "heatwave", "summer heat", "humid", "this summer", "in the summer"],
+     "also": [["stay active", "keep active", "exercise", "exercising", "workout", "workouts", "work out",
+               "working out", "fitness", "stay fit", "keep fit", "in shape", "active"]],
+     "not": ["dog", "dogs", "puppy", "cat", "cats", "kids", "children", "baby", "car", "plants", "garden",
+             "clothes to buy", "what should i wear", "what to wear", "jacket", "coat", "shoes", "cardio",
+             "run", "running", "bike", "cycling", "commute"] + PAIN,
+     "answers": [_weather]},
 
     {"id": "fitness.home.travel",
      "any": ["traveling", "travelling", "travel", "trip", "trips", "vacation", "vacations", "on holiday",

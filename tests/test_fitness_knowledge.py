@@ -86,6 +86,15 @@ ROUTES = [
     ("Is walking enough exercise to stay healthy?", "fitness.cardio.walking"),
     ("Should women do strength training?", "fitness.cardio.strength_benefits"),
     ("I want to try a fitness class at my gym but don't know which one to pick.", "fitness.cardio.classes"),
+    ("I've never really exercised. How do I start getting in shape?", "fitness.start.get_started"),
+    ("I'm a total couch potato. How can I become more active?", "fitness.start.get_started"),
+    ("Am I too old to start working out at 58?", "fitness.start.age"),
+    ("Should I train by myself or with a group?", "fitness.start.alone_or_group"),
+    ("How can I keep exercising when it's freezing outside?", "fitness.home.weather"),
+    ("What's a good interval workout on the treadmill?", "fitness.equip.machine_workouts"),
+    ("How do I use a stability ball for my core?", "fitness.equip.stability_ball"),
+    ("I can't do a single pull-up yet. How do I build up to one?", "fitness.moves.pull_up"),
+    ("This is my first yoga class next week. What should I expect?", "fitness.yoga.first_class"),
 ]
 
 # Messages from other areas that share fitness words but must not get an answer from these files.
@@ -133,6 +142,10 @@ NEAR_MISSES = [
     "How do I check my bank balance online?",
     "I want to try rock climbing at an indoor gym. Any tips for a beginner?",
     "How much weight can I bring in my carry-on bag?",
+    "Can you pull up the results of the last game?",
+    "I want to start exercising my dog more. Any tips?",
+    "Is it too late to learn the piano at 40?",
+    "What should I wear to stay warm in the snow?",
 ]
 
 
@@ -169,6 +182,14 @@ class FitnessKnowledgeTest(unittest.TestCase):
         self.assertTrue(text.startswith("Yes"))
         self.assertIn("DOMS", text)
         self.assertFalse(self.ask("What helps with sore muscles after lifting?").text.startswith("Yes"))
+
+    def test_daily_abs_question_says_not_needed(self):
+        self.assertTrue(self.ask("Is it okay to do crunches every day?").text.startswith("You don't need to"))
+        self.assertTrue(self.ask("How do I build a stronger core?").text.startswith("Planks"))
+
+    def test_hot_and_cold_weather_answers_differ(self):
+        self.assertIn("sunset", self.ask("How do I keep exercising in hot weather?").text)
+        self.assertIn("layers", self.ask("How do I keep exercising in the winter?").text)
 
     def test_home_lifting_routine_uses_dumbbells(self):
         self.assertIn("dumbbells", self.ask("I want to start strength training at home. Where do I start?").text)

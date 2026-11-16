@@ -48,6 +48,8 @@ ENTRIES = [
     {"id": "fitness.cardio.hiit",
      "any": ["hiit", "high intensity interval*", "interval training", "interval workout*", "tabata",
              "hiit workout*", "hiit routine*", "hiit session*", "hiit class*", "beginner hiit"],
+     "not": ["treadmill", "treadmills", "exercise bike*", "stationary bike*", "spin bike*", "rowing machine*",
+             "rower", "elliptical", "peloton"],
      "also": [["workout", "workouts", "routine", "beginner", "beginners", "start", "good", "how often", "how long",
                "ideas", "examples", "exercises", "session", "sessions", "at home", "try"]],
      "answers": ["A simple beginner HIIT session: 30 seconds hard, 30 seconds easy, for 10 to 20 minutes. Pick 4 or "

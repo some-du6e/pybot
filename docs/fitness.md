@@ -4,12 +4,13 @@ Knowledge files in `pybot/knowledge/fitness/`, one per sub-topic:
 
 | file | covers |
 |---|---|
-| `home.py` | full-body circuit without equipment, home cardio, family workouts with kids, how much activity kids need, workout videos (YouTube channels), quick workouts for busy days, staying fit while traveling |
+| `home.py` | full-body circuit without equipment, home cardio, family workouts with kids, how much activity kids need, workout videos (YouTube channels), quick workouts for busy days, staying fit while traveling, cold and hot weather |
 | `gym.py` | beginner routine (a dumbbell version for home), leg and upper-body work (machine answer when the message mentions machines or the gym), which machines first, sets and reps, how much weight to lift, how often to train, first visit and etiquette, gym nerves, choosing a gym, workout partners, plateaus, CrossFit, best time of day, morning workouts, personal trainers, whether to do cardio or weights first |
-| `moves.py` | squat, push-up, plank, lunge and deadlift form; core, glutes, back, posture and balance; gentle exercise for back pain |
-| `yoga.py` | first poses (Child's Pose), yoga for stress, getting started and which style, yoga at home, benefits, yoga before bed, what to wear, choosing a mat, Pilates on its own |
+| `moves.py` | squat, push-up, pull-up, plank, lunge and deadlift form; core (with "crunches every day?"), glutes, back, posture and balance; gentle exercise for back pain |
+| `yoga.py` | first poses (Child's Pose), yoga for stress, getting started and which style, yoga at home, benefits, yoga before bed, a first class, what to wear, choosing a mat, Pilates on its own |
 | `stretching.py` | flexibility, stretches before and after a workout and in the morning, cooling down, desk stretches |
-| `equipment.py` | starting a home gym, which dumbbells and what weight, dumbbell, kettlebell and band workouts, jump rope, cardio machines, soreness (DOMS is normal; foam rollers and massage guns) |
+| `equipment.py` | starting a home gym, which dumbbells and what weight, dumbbell, kettlebell and band workouts, jump rope, cardio machines and workouts on them, stability balls, soreness (DOMS is normal; foam rollers and massage guns) |
+| `start.py` | getting active from scratch ("out of shape", "where do I start"), "am I too old / is it too late", working out alone or in a group |
 | `cardio.py` | good cardio in general, low-impact options (bad knees, seniors), HIIT sessions, fun ways to exercise, endurance, benefits of swimming, cycling, walking and strength training, class types |
 
 `_shared.py` holds `EXERCISE` (an `also` group without bare "fit", "train" or "routine"), `PAIN`

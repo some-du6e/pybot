@@ -1,7 +1,22 @@
-"""Basic moves and body parts: squat, push-up, plank and lunge form, and exercises for the core,
-glutes and back. "What is a squat?" belongs to the glossary (pybot/glossary/fitness_sports.py)."""
+"""Basic moves and body parts: squat, push-up, pull-up, plank, lunge and deadlift form, and exercises for
+the core, glutes, back, posture and balance. "What is a squat?" belongs to the glossary
+(pybot/glossary/fitness_sports.py)."""
 
-from ._shared import EXERCISE, PAIN
+from ._shared import EXERCISE, PAIN, is_yesno
+
+
+def _core(turn, ctx):
+    moves = ("Planks, dead bugs, bird dogs and side planks build a strong core safely, and glute bridges support it "
+             "from below. Once those feel easy, add bicycle crunches, leg raises, mountain climbers and Russian "
+             "twists.")
+    daily = turn.wordset & {"daily", "everyday"} or " every day " in turn.padded
+    asks_ok = is_yesno(turn) or any(p in turn.padded for p in (" good idea ", " ok to ", " okay to ", " bad to "))
+    if daily and asks_ok:
+        return ("You don't need to: your abs recover like any other muscle, so 2 or 3 core sessions a week is plenty, "
+                "and crunches alone won't reveal a six-pack. " + moves + " Visible abs depend mostly on body fat.")
+    return (moves + " Do 3 rounds of 3 or 4 moves, 30 to 45 seconds each, two or three times a week. Visible abs "
+            "depend mostly on body fat, so diet and overall exercise matter as much as crunches.")
+
 
 _FORM = ["form", "proper", "properly", "correct", "correctly", "technique", "how to", "how do i", "how do you",
          "how should", "right way", "the right", "safely", "tips", "mistakes", "wrong"]
@@ -30,6 +45,18 @@ ENTRIES = [
                  "floor with your elbows at about 45 degrees. If that's too hard, start with your hands on a counter "
                  "or bench, or on your knees, and do 3 sets of as many good reps as you can every other day."]},
 
+    {"id": "fitness.moves.pull_up",
+     "any": ["pull up", "pull ups", "chin up", "chin ups"],
+     "also": [_FORM + ["more", "better", "improve", "first", "can not", "even one", "a single", "beginner",
+                       "beginners", "get better", "build up", "how many", "struggle", "struggling", "weak",
+                       "work up to", "learn"]],
+     "not": ["pull up the", "pull up a", "pull up to", "pull up in", "pull up at", "car", "driveway", "website",
+             "page", "report", "file", "map", "chair", "results", "pull up bar to buy"],
+     "answers": ["Build up with three moves: dead hangs from the bar for 20 to 30 seconds, slow negatives where you "
+                 "jump to the top and lower yourself over 3 to 5 seconds, and band-assisted or machine-assisted "
+                 "pull-ups, plus rows to strengthen your back. Do 3 or 4 sets two or three times a week; most "
+                 "people get their first full pull-up within 4 to 8 weeks."]},
+
     {"id": "fitness.moves.plank",
      "any": ["plank", "planks", "planking"],
      "also": [_FORM + ["how long", "hold", "holding", "longer", "seconds", "minutes", "hips", "back", "shaking",
@@ -52,7 +79,7 @@ ENTRIES = [
 
     {"id": "fitness.moves.core",
      "any": ["abs", "core", "six pack", "6 pack", "stomach", "belly", "tummy", "midsection", "abdominal",
-             "abdominals", "obliques", "love handles"],
+             "abdominals", "obliques", "love handles", "crunches", "sit ups"],
      "also": [EXERCISE + _SHAPE + ["flat", "flatter", "defined", "crunches", "sit ups"]],
      "not": ["fat", "lose", "losing", "weight", "bloat", "bloated", "bloating", "upset", "sick", "core values",
              "core subjects", "apple core", "core memory", "core memories", "processor", "cpu", "cores", "hardcore",
@@ -60,10 +87,7 @@ ENTRIES = [
              "principles", "stomach bug", "stomach flu", "acid", "food", "eat", "eating", "full stomach",
              "empty stomach", "belly button", "pregnant", "pregnancy", "dog", "dogs", "cat", "cats", "ache",
              "aches", "nausea", "nauseous", "throw up", "vomit*"] + PAIN,
-     "answers": ["Planks, dead bugs, bird dogs and side planks build a strong core safely, and glute bridges support "
-                 "it from below. Once those feel easy, add bicycle crunches, leg raises, mountain climbers and "
-                 "Russian twists. Do 3 rounds of 3 or 4 moves, 30 to 45 seconds each, two or three times a week. "
-                 "Visible abs depend mostly on body fat, so diet and overall exercise matter as much as crunches."]},
+     "answers": [_core]},
 
     {"id": "fitness.moves.glutes",
      "any": ["glutes", "glute", "butt", "booty", "bum", "buttocks", "backside", "hip thrust", "hip thrusts"],
