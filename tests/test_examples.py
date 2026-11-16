@@ -63,6 +63,10 @@ MISSES = [
     "Do you have any tips for buying a mattress?",             # tips, not types
     "I just adopted a kitten!",                                # news, not an ask
     "What are some ways to save money on groceries?",          # how-to ask
+    "What are the health benefits of green tea?",              # an aspect, not kinds of tea
+    "What are the main parts of a bicycle?",
+    "What are the disadvantages of memory foam mattresses?",
+    "What are some popular sports in Brazil?",                 # a place the row can't speak to
 ]
 
 

@@ -1,6 +1,6 @@
 """Travel and transportation: kinds of trips, resorts, vehicles, insurance and getting around."""
 
-_EV = ["electric car*", "electric vehicle*", "ev", "evs", "tesla*", "electric suv*", "hybrid car*"]
+_EV = ["electric car*", "electric vehicle*", "ev", "evs", "tesla*", "electric suv*"]
 
 LISTS = [
     # ---- travel
@@ -171,7 +171,8 @@ LISTS = [
                  "layers you can mix and match, toiletries in travel sizes, and copies of bookings on your "
                  "phone. Packing cubes keep it all organized."]},
     {"id": "travel.beach_packing",
-     "any": ["essential*", "things to pack", "things to bring", "what to pack", "items", "packing list*"],
+     "any": ["essential*", "things to pack", "things to bring", "what to pack", "items", "packing list*", "pack",
+             "bring"],
      "also": [["beach*"]],
      "answers": ["Beach essentials are sunscreen (SPF 30 or higher), a swimsuit, a beach towel, sunglasses and a "
                  "hat, a cover-up, flip-flops, a big water bottle, snacks, a waterproof phone pouch and an "
@@ -351,4 +352,12 @@ LISTS = [
      "answers": ["Common car problems are a dead battery, flat or worn tires, warning lights like the check-engine "
                  "light, squeaky or grinding brakes, overheating, oil leaks, a failing alternator or starter, and "
                  "worn wiper blades. Regular oil changes and tire checks prevent many of them."]},
+    {"id": "transport.hybrid_benefits",
+     "any": ["benefit*", "advantage*", "pros", "reason*", "good thing*", "perks"],
+     "also": [["hybrid*", "prius"]],
+     "not": ["work", "job*", "school", "class*", "learning"],
+     "answers": ["Hybrid cars use much less fuel, especially in stop-and-go city driving, produce fewer emissions, "
+                 "and never need plugging in, while plug-in hybrids can do short trips on electricity alone. "
+                 "Regenerative braking also means less brake wear, so they're a good middle step before going "
+                 "fully electric."]},
 ]

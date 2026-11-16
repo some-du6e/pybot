@@ -49,9 +49,9 @@ GENERIC = frozenset("""
 
 # Live or local asks ("near me", "this weekend") need current local data: leave them alone.
 _LIVE = re.compile(r"\b(?:near me|nearby|near my|close to me|around me|in my area|in our area"
-                   r"|around here|in my (?:city|town|neighborhood|neighbourhood|state)|this weekend"
-                   r"|tonight|happening|coming up|upcoming|in theaters|in theatres|currently playing"
-                   r"|playing (?:right )?now|on sale)\b")
+                   r"|around here|in my (?:city|town|neighborhood|neighbourhood|state)"
+                   r"|happening|coming up|upcoming|in theaters|in theatres|currently playing"
+                   r"|playing (?:right now|now|tonight)|on tonight|on sale)\b")
 # Advice asks that really want examples: "can you suggest some", "any recommendations".
 _SUGGEST = re.compile(r"\b(?:suggest\w*|recommend\w*|recs|ideas?|know (?:of )?(?:any|some|a few)"
                       r"|examples?|options?|(?:what|which) (?:kind|kinds|type|types|sort|sorts) of"
@@ -61,7 +61,8 @@ _PICK = re.compile(r"^(?:what|which) (?:\w+ ){1,4}(?:should|could|can|would|do|w
                    r"(?:listen to|read|watch|try|play|get|buy|eat|visit|see|cook|make|use|wear|bring|pack"
                    r"|need|grow|plant|learn|consider|look for|check out|choose from)\b"
                    r"|^(?:what|which) .*\b(?:are|is) (?:the )?(?:best|good|great|ideal|popular|easiest"
-                   r"|safest|most popular|recommended)\b")
+                   r"|safest|most popular|recommended)\b"
+                   r"|^what (?:should|can|could) (?:i|we) (?:bring|pack|make|cook|bake|serve)\b")
 _NOT_LIST = re.compile(r"\b(?:tips?|advice|how|help|steps?|should i do|hacks?|tricks?)\b")
 # "Which board games are fun?" and "Which positions are there?" are typed as fact asks.
 _FACT_LIST = re.compile(r"^(?:which|what) .*\b(?:popular|common|famous|good|best|recommended|well known"
@@ -86,8 +87,28 @@ _YESNO_LIST = re.compile(r"^(?:is there|are there) (?:a list of|any|some|many|se
 # suggestions?") wants tips, not examples.
 _HOWTO_CONTEXT = re.compile(r"\b(?:how to|how i can|how do i|how can i|ideas (?:on|for) how|ideas to|trouble"
                             r"|having (?:a hard time|issues|problems|difficulty|some issues)|struggl\w*"
-                            r"|organiz\w*|keep(?:ing)? (?:my|it|them|the)|ways to (?:improve|get better|boost)"
-                            r"|improv(?:e|ing) my)\b")
+                            r"|organiz\w*|keep(?:ing)? (?:my|it|them|the)|improv(?:e|ing) my"
+                            r"|ways to (?!relax|unwind|celebrate|have fun|spend|stay active|de stress|destress"
+                            r"|pass the time|mark|honor)\w+)\b")
+# Asks about one aspect of a category ("the benefits of green tea", "the parts of a bicycle")
+# want that aspect, not kinds of the thing: only rows whose phrases name the aspect answer them.
+_ASPECT = re.compile(r"\b(?:benefits?|advantages?|disadvantages?|pros|cons|drawbacks?|downsides?|upsides?"
+                     r"|risks?|dangers?|side effects?|effects?|causes?|reasons?|symptoms?|signs?|uses"
+                     r"|purposes?|differences?|similarit(?:y|ies)|mistakes?|problems?|issues?|rules?"
+                     r"|tips?|facts?|myths?|history of|origins?|ingredients?|steps?|parts?(?! time)|features?"
+                     r"|characteristics?|traits?|factors?|requirements?|costs?|prices?|hazards?|functions?"
+                     r"|components?|properties of|qualities|duties|responsibilit(?:y|ies)|roles?|stages?"
+                     r"|phases?|layers?|elements?|principles?)\b")
+
+
+def _aspect_stem(word):
+    if word.endswith("ies"):
+        return word[:-3]
+    if word.endswith(("ses", "xes")) and word not in ("causes", "uses"):
+        return word[:-2]
+    return word[:-1] if word.endswith("s") and not word.endswith(("ss", "pros", "cons")) else word
+
+
 # A trailing qualifier ("for beginners", "to try") does not name a category.
 _QUALIFIER = re.compile(r" (?:for|to|that|which|with|under|in|on|at|if|when|from|i|we) .*$")
 
@@ -122,7 +143,7 @@ class _Phrase(object):
 
 
 class _Row(object):
-    __slots__ = ("id", "any", "also", "not_", "answers", "weight", "now", "vocab")
+    __slots__ = ("id", "any", "also", "not_", "answers", "weight", "now", "vocab", "phrase_words")
 
     def __init__(self, raw, source):
         self.id = raw.get("id") or source
@@ -133,9 +154,16 @@ class _Row(object):
         self.weight = max(-0.05, min(0.05, float(raw.get("weight", 0.0))))
         self.now = raw.get("now", "")
         words = set(normalize(" ".join(a for a in self.answers + [self.now] if isinstance(a, str))).split())
+        phrase_words = set()
         for p in self.any + [q for group in self.also for q in group]:
-            words.update(w for w, _ in p.words)
-        self.vocab = frozenset(words)
+            phrase_words.add(p.text)
+            phrase_words.update(w for w, _ in p.words)
+        self.phrase_words = frozenset(phrase_words)
+        self.vocab = frozenset(words | phrase_words)
+
+    def covers(self, aspect):
+        """True when one of the row's phrases names this aspect ("benefit*" covers "benefits")."""
+        return any(w.startswith(aspect) or (len(w) > 3 and aspect.startswith(w)) for w in self.phrase_words)
 
 
 _ENDINGS = ("", "s", "es", "ing", "ed", "er", "ers", "y", "ies", "ion", "ions", "al", "ally", "ic", "ical",
@@ -272,10 +300,13 @@ class Examples(object):
         howto = None
         best = None
         proper = proper_nouns(turn)
+        aspects = {_aspect_stem(a) for a in _ASPECT.findall(focus)}
         rows = self._data[0]
         for idx in sorted(self._candidates(turn)):
             row = rows[idx]
             if proper and not proper <= row.vocab:
+                continue
+            if aspects and not all(row.covers(a) for a in aspects):
                 continue
             if any(p.search(text) for p in row.not_):
                 continue

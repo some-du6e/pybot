@@ -5,6 +5,8 @@ import re
 _DOG = ["dog", "dogs", "puppy", "puppies", "pup", "pups"]
 _CAT = ["cat", "cats", "kitten", "kittens", "kitty"]
 _PET = _DOG + _CAT + ["pet", "pets"]
+_ILL = ["ill", "illness*", "sick*", "disease*", "health*", "unwell", "pain", "hurt*", "wrong", "problem*",
+        "issue*", "symptom*", "vet"]
 _KIDS = ["kid", "kids", "child", "children", "toddler*", "son", "daughter", "teen*"]
 
 # Traditional anniversary gifts: (theme, gift idea).
@@ -225,7 +227,7 @@ LISTS = [
                  "stiffness or bad breath, and book a senior checkup with blood work every 6 to 12 months."]},
     {"id": "pets.cat_illness_signs",
      "any": ["sign*", "symptom*", "health issue*", "health problem*", "illness*", "disease*"],
-     "also": [_CAT],
+     "also": [_CAT, _ILL],
      "not": ["senior", "older", "aging", "elderly"],
      "weight": -0.01,
      "answers": ["Common signs of illness in cats are hiding more than usual, eating or drinking less (or "
@@ -234,7 +236,7 @@ LISTS = [
                  "call."]},
     {"id": "pets.dog_illness_signs",
      "any": ["sign*", "symptom*", "health issue*", "health problem*", "illness*", "disease*"],
-     "also": [_DOG],
+     "also": [_DOG, _ILL],
      "not": ["food*", "diet*"],
      "weight": -0.01,
      "answers": ["Common signs of illness in dogs are low energy, eating less, vomiting or diarrhea, drinking "
@@ -405,4 +407,16 @@ LISTS = [
                  "end down, leaning on you for comfort, sniffing everything to read the news, circling before "
                  "lying down, digging, and the post-bath zoomies. A tucked tail or yawning and lip licking can "
                  "signal stress."]},
+    {"id": "pets.happy_dog_signs",
+     "any": ["sign*"],
+     "also": [_DOG, ["happy", "content", "loves me", "likes me", "trusts me", "bond*", "relaxed"]],
+     "answers": ["Signs of a happy dog are a loose, wiggly body, a relaxed open mouth, a tail wagging at a natural "
+                 "height, play bows, soft eyes, a good appetite, and leaning on you or rolling over for belly "
+                 "rubs. Following you around and settling calmly at home are good signs of a strong bond too."]},
+    {"id": "pets.happy_cat_signs",
+     "any": ["sign*"],
+     "also": [_CAT, ["happy", "content", "loves me", "likes me", "trusts me", "bond*", "relaxed"]],
+     "answers": ["Signs of a happy cat are slow blinks at you, purring, kneading, a tail held high with a little "
+                 "curl at the tip, head bumps and cheek rubs, a healthy appetite, and sleeping where it can see "
+                 "you. Showing you its belly is a big sign of trust, even if it doesn't want it rubbed."]},
 ]
