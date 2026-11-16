@@ -36,7 +36,8 @@ Tests: `tests/test_technology_knowledge.py` (routing of invented phrasings and n
 
 `pybot/modules/devices.py` answers questions about gadgets: what a device does, popular picks,
 how to choose one, X-vs-Y pairs and narrow facets (ISO, always-listening speakers, how much RAM).
-Its tables live in `pybot/knowledge/technology/devices/*.py` (one file per sub-topic) as
+Its tables live in `pybot/knowledge/technology/devices/*.py` (cameras, wearables, smart_home,
+phones, computers, audio_video, gaming) as
 `DEVICES`, `PAIRS`, `FACETS` and `IGNORE`, with no `ENTRIES`, so the knowledge module skips them.
 A new data file must be added to `DATA` in devices.py (the gate keeps importlib to the registry).
 Internet, software, security and troubleshooting belong to other files in
@@ -48,22 +49,25 @@ Internet, software, security and troubleshooting belong to other files in
    "smartphone camera" is `phone_camera`, not `smartphone` plus `camera`. `IGNORE` phrases
    ("phone call", "tv shows", "baby monitor") use up their words without naming a device.
 2. The intent comes from the ask clause (`Turn.focus`), not the "I'm thinking of buying X"
-   opener: `types`, `choose` (where to start, what to look for), `popular` (best, recommend,
-   which one) or `about` (purpose, benefits, worth it, what is it). With no cue it falls back on
-   `Turn.qtype`.
+   opener: `types`, `choose` (where to start, what to look for, "I need a new X"), `popular`
+   (best, recommend, which one, "good X under 100?") or `about` (purpose, benefits, worth it,
+   what is it, thoughts, "is X a good gift"). With no cue it falls back on `Turn.qtype`.
 3. A `PAIR` whose two sides both appear wins when the message compares (score 0.82).
 4. Then the first `FACET` whose groups all match (0.8), in file order.
-5. Otherwise the device's answer for the intent (0.74 with a cue, 0.66 from qtype alone), only if
+5. "I just got a new X!" (a statement, or a vague ask for tips) gets the device's `tips` (0.7).
+6. Otherwise the device's answer for the intent (0.74 with a cue, 0.66 from qtype alone), only if
    the device heads the subject of the ask: "good laptop for college" yes, "app for my laptop" or
-   "phone case" no. Problems ("keeps crashing", "cracked") and owned devices with a vague ask
-   ("I just got an iPhone, any tips?") get nothing from this module.
+   "phone case" no. A subject of filler words only ("is it worth it?") uses the topic, then the
+   sentence before the ask. Problems ("keeps crashing", "cracked", "forgot my passcode") get
+   nothing from this module: troubleshooting lives in `troubleshooting.py`.
+7. The glossary scores 0.78 on a direct "what is X?", so plain definitions usually go there.
 
 ### Formats
 
 ```python
 DEVICES = [{"id": "smartwatch", "names": ["smartwatch", "smart watch", "apple watch"],  # plurals automatic
             "not": [...],              # optional: words that rule this device out
-            "about": "...", "popular": "...", "choose": "...", "types": "..."}]   # any subset
+            "about": "...", "popular": "...", "choose": "...", "types": "...", "tips": "..."}]  # any subset
 PAIRS = [{"id": "camera.dslr_vs_mirrorless", "a": ["@dslr"], "b": ["@mirrorless"],
           "also": [[...]], "not": [...], "answers": ["..."]}]
 FACETS = [{"id": "camera.iso", "any": ["iso"], "also": [["@camera", "photo", "settings"]],
@@ -80,4 +84,9 @@ also match a plural ending, so a `not` entry "window" also blocks "windows".
 - Keep product names to lasting lines (iPhone, Galaxy S, Pixel, MacBook Air, Echo Dot), not model
   years or prices.
 - `tests/test_devices.py` holds unseen phrasings and near misses (apple the fruit, smart clothes
-  for an interview, TV shows, phone addiction). Add both for every new entry.
+  for an interview, TV shows, phone addiction, console as a verb, piano keyboards). Add both for
+  every new entry.
+- What won on dev (0.75 to 0.92 per reply): one short paragraph that answers in the first sentence
+  with real product lines, numbers and one practical tip. Most dev/val device prompts are now
+  covered; facets added for unseen asks (AirPods, eSIM, old phones) did not move dev or val, so
+  bundle such additions with a fix that does.
