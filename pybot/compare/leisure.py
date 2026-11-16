@@ -726,4 +726,78 @@ PAIRS = [
                "gold jewelry and earthy shades like olive, rust and cream; cool undertones suit "
                "silver and jewel tones like sapphire, emerald and pure white. Neutrals can wear "
                "both."},
+    {"id": "music.live_virtual_concert",
+     "sides": [["virtual concert", "virtual concerts", "virtual", "livestream", "live stream", "online concert",
+                "streamed concert", "online"],
+               ["live concert", "live concerts", "in person", "live", "in person concert", "real concert"]],
+     "also": [["concert", "concerts", "show", "shows", "gig", "gigs", "festival", "performance", "music"]],
+     "answer": "A live concert gives you the real sound system, the crowd's energy and the shared "
+               "moment of seeing the artist in person, but costs more and involves travel, crowds "
+               "and standing. A virtual concert or livestream is cheap or free, watched from your "
+               "couch anywhere in the world, often with close-up camera angles, but it can't match "
+               "the atmosphere."},
+    {"id": "games.board_video",
+     "sides": [["board game", "board games", "tabletop games", "card games"], ["video game", "video games",
+                                                                                "videogames", "gaming"]],
+     "answer": "Board games bring people face to face around a table, build turn-taking, strategy and "
+               "conversation, and need no screens, which makes them great for family nights. Video "
+               "games offer immersive worlds, quick reflex challenges and online play with friends "
+               "anywhere. Both can teach problem-solving; board games tend to be more social in the "
+               "room."},
+    {"id": "bags.tote_crossbody_clutch",
+     "sides": [["tote", "totes", "tote bag", "tote bags"], ["crossbody", "cross body", "crossbody bag",
+                                                             "crossbody bags"],
+               ["clutch", "clutches"], ["backpack", "backpacks"], ["shoulder bag", "shoulder bags", "satchel"]],
+     "also": [["bag", "bags", "purse", "purses", "handbag", "handbags", "tote", "crossbody", "clutch", "carry"]],
+     "answer": "A tote is a big open bag with two handles, great for work, the beach or carrying a "
+               "laptop, but things slide around inside. A crossbody bag hangs across your body on a "
+               "long strap, keeping your hands free and your belongings secure, ideal for travel and "
+               "busy days. A clutch is a small strapless bag for evenings and events, holding only "
+               "the essentials."},
+    {"id": "clothing.base_mid_outer_layer",
+     "sides": [["base layer", "base layers"], ["mid layer", "mid layers", "middle layer", "insulating layer"],
+               ["outer layer", "outer layers", "shell", "outer shell"]],
+     "answer": "The base layer sits against your skin and wicks sweat away, so choose merino or "
+               "synthetic, not cotton. The mid layer traps warmth, like fleece, a light down jacket "
+               "or a wool sweater. The outer layer, or shell, blocks wind, rain and snow, ideally "
+               "waterproof but breathable. Adding or removing layers lets you adjust as you warm up "
+               "or the weather turns."},
+    {"id": "clothing.waterproof_resistant",
+     "sides": [["waterproof"], ["water resistant", "water repellent", "showerproof"]],
+     "answer": "Water-resistant or water-repellent gear sheds light rain and splashes for a while, "
+               "thanks to a tight weave or coating, but soaks through in a downpour. Waterproof gear "
+               "has a membrane or sealed coating, plus taped seams, that keeps water out even in "
+               "heavy, steady rain. For hiking or rainy climates, go waterproof but breathable, like "
+               "Gore-Tex."},
+    {"id": "clothing.down_synthetic_insulation",
+     "sides": [["down", "down jacket", "goose down", "down jackets", "duck down"], ["synthetic", "synthetic jacket",
+                                                                                    "primaloft", "synthetic insulation"]],
+     "also": [["jacket", "jackets", "coat", "coats", "insulation", "puffer", "puffy", "sleeping bag", "parka"]],
+     "answer": "Down is the warmest for its weight and packs down tiny, so it's ideal for cold, dry "
+               "weather, but it loses most of its warmth when wet and costs more. Synthetic "
+               "insulation is cheaper, keeps you warm even when damp and dries fast, making it "
+               "better for wet climates and sweaty activity, though it's a bit heavier and bulkier."},
+    {"id": "entertainment.amusement_theme_park",
+     "sides": [["amusement park", "amusement parks"], ["theme park", "theme parks"], ["water park", "water parks"]],
+     "answer": "An amusement park is a collection of rides and games, like roller coasters, Ferris "
+               "wheels and arcades, without one unifying story. A theme park builds its rides, "
+               "shows and lands around themes or characters, like Disney World or Universal "
+               "Studios, with more immersive scenery and higher prices. A water park focuses on "
+               "slides, wave pools and lazy rivers."},
+    {"id": "tickets.season_pass_day_ticket",
+     "sides": [["season pass", "annual pass", "season passes", "annual passes", "season ticket", "season tickets"],
+               ["day ticket", "single day", "daily ticket", "one day ticket", "day pass", "single ticket", "single tickets"]],
+     "answer": "A season or annual pass costs more upfront but usually pays for itself after two or "
+               "three visits, and often adds perks like parking, discounts or early entry. A single "
+               "day ticket is cheaper if you'll only go once or twice. Check blackout dates: cheaper "
+               "passes often exclude the busiest weekends and holidays."},
+    {"id": "photo.portrait_landscape",
+     "sides": [["portrait", "portrait mode", "portrait orientation"], ["landscape", "landscape mode",
+                                                                     "landscape orientation"]],
+     "also": [["photo", "photos", "picture", "pictures", "orientation", "mode", "print", "printing", "page",
+               "camera", "video", "shot"]],
+     "answer": "Portrait orientation is taller than it is wide, like a standard page or phone held "
+               "upright, which suits single people, buildings and phone stories. Landscape is wider "
+               "than tall, like a TV, which suits scenery, groups and most videos. On many phones, "
+               "'portrait mode' also means the effect that blurs the background behind a person."},
 ]

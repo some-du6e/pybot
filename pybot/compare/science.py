@@ -336,4 +336,97 @@ PAIRS = [
                "water and similar liquids, where a fluid ounce weighs about an ounce. A cup of "
                "flour is 8 fluid ounces by volume but weighs only about 4.5 ounces, so a recipe "
                "in ounces means the scale, not the measuring jug."},
+    {"id": "science.static_current_electricity",
+     "sides": [["static electricity", "static", "static charge"], ["current electricity", "current", "electric current"]],
+     "also": [["electricity", "electric", "charge", "charges", "current", "static electricity"]],
+     "answer": "Static electricity is electric charge that builds up on a surface and stays put until "
+               "it jumps away in a sudden spark, like the zap from a doorknob or a balloon sticking "
+               "to your hair after rubbing. Current electricity is a steady flow of charge through a "
+               "conductor in a complete circuit, which is what powers lights and appliances."},
+    {"id": "science.voltage_current_resistance",
+     "sides": [["voltage", "volts", "volt"], ["current", "amps", "amperage", "amp", "amperes"],
+               ["resistance", "ohms", "ohm"], ["watts", "watt", "wattage", "power"]],
+     "also": [["electricity", "electric", "electrical", "circuit", "circuits", "battery", "volts", "voltage",
+               "amps", "watts", "wire", "wires", "charger"]],
+     "answer": "Think of water in a pipe. Voltage (volts) is the pressure pushing the charge, current "
+               "(amps) is how much charge flows per second, and resistance (ohms) is how hard the "
+               "path is to get through. They're linked by Ohm's law, volts = amps × ohms, and power "
+               "in watts is volts × amps, so a 120 V device drawing 10 A uses 1,200 W."},
+    {"id": "science.contact_noncontact_forces",
+     "sides": [["contact", "contact force", "contact forces"], ["non contact", "noncontact", "non contact force",
+                                                                 "non contact forces", "field forces", "at a distance"]],
+     "also": [["force", "forces"]],
+     "answer": "Contact forces need objects to touch, like a push, a pull on a rope, friction, or air "
+               "resistance on a falling leaf. Non-contact forces act across a distance without any "
+               "touching: gravity pulling a dropped ball, magnetism pulling a paperclip, and the "
+               "static force that makes a rubbed balloon attract bits of paper."},
+    {"id": "science.static_kinetic_friction",
+     "sides": [["static friction", "static"], ["kinetic friction", "kinetic", "sliding friction", "sliding"],
+               ["rolling friction", "rolling"]],
+     "also": [["friction"]],
+     "answer": "Static friction holds a still object in place and has to be overcome to get it moving, "
+               "which is why the first shove on a heavy box is the hardest. Kinetic (sliding) "
+               "friction acts once it's moving and is usually a bit weaker. Rolling friction, as "
+               "with wheels, is far weaker still, which is why carts beat dragging."},
+    {"id": "magnets.magnetic_true_north",
+     "sides": [["magnetic north", "magnetic north pole"], ["true north", "geographic north", "north pole",
+                                                           "geographic north pole"]],
+     "answer": "True north is the direction to the geographic North Pole, the top of Earth's spin "
+               "axis, which maps are drawn to. Magnetic north is where a compass needle points: the "
+               "spot where Earth's magnetic field lines dive into the ground, currently in the "
+               "Arctic Ocean north of Canada and drifting toward Siberia. The angle between them is "
+               "called declination."},
+    {"id": "magnets.magnetic_nonmagnetic",
+     "sides": [["magnetic", "magnetic materials", "magnetic metals"], ["non magnetic", "nonmagnetic",
+                                                                        "non magnetic materials"]],
+     "answer": "Magnetic materials are attracted to magnets: mainly iron, nickel, cobalt and alloys "
+               "containing them, like steel. Non-magnetic materials aren't, including most other "
+               "metals, such as aluminum, copper, gold and silver, plus wood, plastic, glass and "
+               "paper. That's why a magnet sticks to a steel fridge but not an aluminum can."},
+    {"id": "energy.conservation_efficiency",
+     "sides": [["energy conservation", "conservation", "conserving energy", "saving energy"],
+               ["energy efficiency", "efficiency", "efficient"]],
+     "also": [["energy", "electricity", "power"]],
+     "answer": "Energy conservation means using less energy by changing what you do: switching off "
+               "lights, turning the heating down, line-drying clothes. Energy efficiency means "
+               "getting the same result with less energy through better technology: LED bulbs, "
+               "insulation, an efficient fridge. Both cut bills; efficiency keeps saving without "
+               "effort once installed. (In physics, 'conservation of energy' means energy is never "
+               "created or destroyed.)"},
+    {"id": "color.primary_secondary",
+     "sides": [["primary", "primary colors", "primary colours"], ["secondary", "secondary colors", "secondary colours"],
+               ["tertiary", "tertiary colors", "tertiary colours"]],
+     "also": [["color", "colors", "colour", "colours", "paint", "art", "color wheel"]],
+     "answer": "Primary colors can't be made by mixing others: in paint they're red, yellow and blue. "
+               "Secondary colors come from mixing two primaries: orange (red + yellow), green "
+               "(yellow + blue) and purple (blue + red). Tertiary colors mix a primary with a "
+               "neighboring secondary, like red-orange or blue-green. (For light, the primaries are "
+               "red, green and blue.)"},
+    {"id": "color.warm_cool",
+     "sides": [["warm", "warm colors", "warm colours"], ["cool", "cool colors", "cool colours", "cold colors"]],
+     "also": [["color", "colors", "colour", "colours", "paint", "palette", "art", "shades", "room", "decor"]],
+     "not": ["undertone", "undertones", "skin", "complexion", "front", "fronts", "weather"],
+     "answer": "Warm colors, reds, oranges and yellows, remind us of fire and sunshine; they feel "
+               "energetic and cozy and seem to come toward you, so they make big rooms feel "
+               "intimate. Cool colors, blues, greens and purples, remind us of water and plants; "
+               "they feel calm and seem to recede, so they make small rooms feel larger."},
+    {"id": "color.rgb_cmyk",
+     "sides": [["rgb", "additive", "light colors"], ["cmyk", "subtractive", "paint colors", "ink colors"]],
+     "answer": "RGB (red, green, blue) is additive color for screens: light is mixed, and all three at "
+               "full strength make white. CMYK (cyan, magenta, yellow and black) is subtractive "
+               "color for printing: inks absorb light, and mixing them heads toward black. Design "
+               "in RGB for anything on a screen and CMYK for print."},
+    {"id": "space.rover_lander_orbiter",
+     "sides": [["rover", "rovers"], ["lander", "landers"], ["orbiter", "orbiters", "satellite", "probe", "probes"]],
+     "also": [["mars", "moon", "space", "nasa", "mission", "missions", "planet", "rover", "lander", "orbiter"]],
+     "answer": "An orbiter circles a planet or moon, photographing and mapping it from above for "
+               "years, like the Mars Reconnaissance Orbiter. A lander touches down and stays in one "
+               "spot to study the ground and weather, like InSight on Mars. A rover is a robot on "
+               "wheels that drives around exploring, like NASA's Curiosity and Perseverance."},
+    {"id": "space.astronaut_cosmonaut",
+     "sides": [["astronaut", "astronauts"], ["cosmonaut", "cosmonauts"], ["taikonaut", "taikonauts"]],
+     "answer": "They do the same job; the name depends on who sends them. Astronaut is used by NASA, "
+               "Europe, Canada and Japan, cosmonaut by Russia (and the Soviet Union before it), and "
+               "taikonaut informally for China's space travelers. All three come from words for "
+               "'sailor': star sailor, universe sailor and space sailor."},
 ]

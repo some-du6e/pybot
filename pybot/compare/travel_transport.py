@@ -488,4 +488,90 @@ PAIRS = [
                "crests and whistles, living 15 to 20 years. 'Parrot' covers all 350-plus species, "
                "including big birds like African greys and macaws, which are louder, far more "
                "demanding, better talkers and may live 40 to 80 years."},
+    {"id": "transit.express_local",
+     "sides": [["express", "express bus", "express buses", "express train", "express trains"],
+               ["local", "local bus", "local buses", "local train", "local trains", "regular bus", "all stops"]],
+     "also": [["bus", "buses", "train", "trains", "subway", "route", "routes", "service", "commute", "stop", "stops"]],
+     "answer": "An express bus or train skips most stops, often using highways or dedicated lanes, so "
+               "it's much faster for longer trips between major hubs, though the fare is sometimes "
+               "higher and you may need to walk farther to a stop. A local service stops everywhere "
+               "along the route, so it's slower but gets you closer to your exact destination."},
+    {"id": "commute.transit_driving",
+     "sides": [["public transport", "public transportation", "public transit", "transit", "bus", "the bus", "train",
+                "subway", "metro"],
+               ["driving", "drive", "car", "my car", "driving to work"]],
+     "also": [["commute", "commuting", "work", "office", "get to work", "travel", "city", "daily", "school"]],
+     "answer": "Public transport is usually cheaper once you add up gas, parking, insurance and wear, "
+               "lets you read or relax instead of watching the road, and cuts emissions. Driving is "
+               "more flexible and often faster for trips poorly served by routes, at night, or with "
+               "kids and shopping. Many commuters mix them, like driving to a park-and-ride and "
+               "taking the train in."},
+    {"id": "commute.bike_walk_drive",
+     "sides": [["biking", "cycling", "bike", "bicycle", "cycle"], ["walking", "walk", "on foot"],
+               ["driving", "drive", "car"]],
+     "also": [["commute", "commuting", "work", "office", "school", "get to work", "errands"]],
+     "not": ["electric bike", "e bike", "ebike", "public transport", "bus", "train"],
+     "answer": "Walking is free, healthy and stress-free for trips up to about 2 to 3 km (1 to 2 "
+               "miles). Cycling covers three to four times the distance in the same time, great for "
+               "commutes of 3 to 10 km with a safe route and somewhere to lock up. Driving wins for "
+               "longer trips, bad weather or heavy loads, but costs the most in money, parking and "
+               "fitness."},
+    {"id": "stay.homestay_hotel",
+     "sides": [["homestay", "homestays", "home stay", "staying with a family", "host family"],
+               ["hotel", "hotels", "hostel", "hostels", "airbnb"]],
+     "answer": "A homestay means living in a local family's home, often with shared meals, so you "
+               "practice the language, learn everyday customs and usually pay less, but have less "
+               "privacy and must follow house rules. A hotel gives privacy, flexibility and services "
+               "like housekeeping, but you see less of local life. Homestays are especially popular "
+               "for language trips and study abroad."},
+    {"id": "flight.one_way_round_trip",
+     "sides": [["one way", "one way ticket", "one way tickets", "one way flight"], ["round trip", "return",
+                                                                                   "round trip ticket",
+                                                                                   "return ticket", "round trip flight"]],
+     "also": [["ticket", "tickets", "flight", "flights", "fare", "fares", "book", "booking", "trip", "fly"]],
+     "answer": "A one-way ticket covers a single journey, while a round-trip (return) ticket includes "
+               "the flight back. Round trips are often cheaper than two one-ways on full-service "
+               "airlines, but budget airlines usually price each direction separately, so two "
+               "one-ways can match or beat them and let you mix airlines and dates."},
+    {"id": "aircraft.jet_propeller",
+     "sides": [["jet", "jets", "jet plane", "jet engine", "jetliner"], ["propeller", "propellers", "prop", "prop plane",
+                                                                        "turboprop", "turboprops"]],
+     "also": [["plane", "planes", "aircraft", "airplane", "airplanes", "flight", "fly", "engine", "engines",
+               "jet", "jets", "turboprop", "propeller"]],
+     "answer": "Jet engines suck in air, burn fuel and blast hot exhaust out the back, so jets fly "
+               "fast and high, around 900 km/h at 10 to 12 km up, ideal for long routes. Propeller "
+               "planes, including turboprops, use spinning blades to pull through the air; they're "
+               "slower and fly lower but use less fuel on short hops and can land on shorter "
+               "runways, which suits regional routes."},
+    {"id": "aircraft.airplane_helicopter",
+     "sides": [["airplane", "airplanes", "plane", "planes", "aeroplane"], ["helicopter", "helicopters", "chopper"]],
+     "answer": "An airplane gets lift from fixed wings as it moves forward, so it needs a runway but "
+               "flies faster, farther and more efficiently. A helicopter gets lift from spinning "
+               "rotor blades, so it can take off and land vertically, hover in place and fly "
+               "sideways or backward, which is perfect for rescues and tight spots, but it's slower "
+               "and burns more fuel."},
+    {"id": "carpool.carpool_rideshare",
+     "sides": [["carpool", "carpooling", "car pool", "car pooling"], ["rideshare", "ride share", "uber", "lyft",
+                                                                      "ride sharing", "ride hailing"]],
+     "answer": "Carpooling means people who travel the same way, like coworkers or neighbors, share "
+               "one car and split costs, which cuts fuel, parking and emissions and often unlocks "
+               "carpool (HOV) lanes. Ridesharing apps like Uber and Lyft are paid on-demand rides "
+               "with a driver, more like a taxi; their pooled options let you share the car with "
+               "strangers for a lower fare."},
+    {"id": "travel.passport_card_book",
+     "sides": [["passport card", "passport cards"], ["passport book", "passport books", "regular passport",
+                                                     "passport booklet"]],
+     "answer": "A US passport book works for all international travel, including flights. A passport "
+               "card is a cheaper, wallet-sized ID valid only for land and sea crossings to Canada, "
+               "Mexico, the Caribbean and Bermuda, not for international flights. If you might ever "
+               "fly abroad, get the book."},
+    {"id": "travel.travel_insurance_types",
+     "sides": [["trip cancellation", "cancellation insurance", "cancellation"], ["travel medical", "medical insurance",
+                                                                                 "travel health", "medical"]],
+     "also": [["insurance", "travel insurance", "coverage", "policy"]],
+     "answer": "Trip cancellation insurance refunds prepaid, non-refundable costs if you must cancel "
+               "or cut a trip short for a covered reason, like illness or a family emergency. "
+               "Travel medical insurance pays for doctors, hospitals and emergency evacuation "
+               "abroad, which matters because most home health plans cover little outside your "
+               "country. Comprehensive policies bundle both."},
 ]

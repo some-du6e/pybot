@@ -591,4 +591,86 @@ PAIRS = [
                "including design, music and creative thinking, on the idea that creativity drives "
                "innovation, so a STEAM project might have students design, build and creatively "
                "present a model rather than just test it."},
+    {"id": "clean.clean_sanitize_disinfect",
+     "sides": [["cleaning", "clean", "cleaner"], ["sanitizing", "sanitize", "sanitising", "sanitise", "sanitizer"],
+               ["disinfecting", "disinfect", "disinfectant", "disinfectants"], ["sterilizing", "sterilize", "sterilise"]],
+     "also": [["sanitize", "sanitizing", "sanitise", "disinfect", "disinfecting", "disinfectant", "sterilize",
+               "sterilizing", "germs", "bacteria"]],
+     "not": ["hand sanitizer", "hands"],
+     "answer": "Cleaning removes dirt, grime and many germs with soap or detergent and water. "
+               "Sanitizing lowers germs to a safe level, which is enough for kitchen counters and "
+               "cutting boards. Disinfecting kills nearly all germs on a surface, using products like "
+               "diluted bleach left wet for the time on the label, and is for bathrooms or when "
+               "someone is sick. Clean first: disinfectants work poorly on dirty surfaces."},
+    {"id": "clean.vinegar_bleach",
+     "sides": [["vinegar", "white vinegar"], ["bleach", "chlorine bleach"], ["baking soda"]],
+     "also": [["clean", "cleaning", "cleaner", "mold", "mould", "stain", "stains", "disinfect", "bathroom", "kitchen",
+               "laundry", "grout", "toilet"]],
+     "answer": "Vinegar is a mild acid that dissolves limescale, soap scum and hard-water spots and "
+               "deodorizes, but it isn't a registered disinfectant. Bleach really disinfects and "
+               "whitens, killing most germs and mold on hard surfaces, but it's harsh on fabrics, "
+               "skin and lungs. Baking soda is a gentle abrasive for scrubbing. Never mix bleach "
+               "with vinegar or ammonia: it releases toxic gas."},
+    {"id": "money.snowball_avalanche",
+     "sides": [["snowball", "debt snowball", "snowball method"], ["avalanche", "debt avalanche", "avalanche method"]],
+     "answer": "Both pay minimums on every debt and throw extra money at one. The avalanche method "
+               "targets the highest interest rate first, which saves the most money. The snowball "
+               "method pays off the smallest balance first, which gives quick wins that keep many "
+               "people motivated. Choose avalanche if you're disciplined, snowball if you need early "
+               "momentum."},
+    {"id": "money.emergency_fund_savings",
+     "sides": [["emergency fund", "emergency funds", "rainy day fund"], ["savings", "savings account", "sinking fund",
+                                                                          "investments", "regular savings"]],
+     "answer": "An emergency fund is money set aside only for surprises, like job loss, car repairs or "
+               "medical bills, ideally three to six months of essential expenses in an easy-access "
+               "savings account. Other savings are for planned goals, like a vacation, a house or "
+               "retirement. Keeping them separate stops you raiding the safety net for a holiday."},
+    {"id": "work.certification_degree",
+     "sides": [["certification", "certifications", "certificate", "certificates"], ["degree", "degrees",
+                                                                                   "college degree", "diploma"]],
+     "answer": "A degree is a broad education from a college or university, taking two to four years "
+               "or more, and is required for many professional careers. A certification is a "
+               "shorter, focused credential showing a specific skill, like project management, IT or "
+               "first aid, often earned in weeks or months by passing an exam. Certifications are a "
+               "fast way to change fields or boost a resume you already have."},
+    {"id": "food.best_before_use_by",
+     "sides": [["best before", "best by", "best if used by"], ["use by", "expiration date", "expiry date",
+                                                               "expiration", "expiry"], ["sell by"]],
+     "answer": "'Best before' or 'best by' is about quality: food is usually still safe after that "
+               "date but may be less fresh or tasty, especially dry, canned and frozen goods. 'Use "
+               "by' or an expiration date is about safety for perishables like meat, fish and "
+               "dairy, so don't eat them after it. 'Sell by' is just for the store's stock "
+               "rotation."},
+    {"id": "env.upcycling_recycling",
+     "sides": [["upcycling", "upcycle", "upcycled"], ["recycling", "recycle", "recycled"], ["downcycling", "downcycle"]],
+     "answer": "Recycling breaks a material down, by shredding, melting or pulping, to make new "
+               "products, which takes energy. Upcycling reuses an item creatively as it is, turning "
+               "it into something of equal or higher value without breaking it down, like making "
+               "jars into lamps or old jeans into a bag. Downcycling turns material into something "
+               "of lower quality, like paper into cardboard."},
+    {"id": "home.bed_sizes",
+     "sides": [["twin", "twin bed", "single", "single bed", "twin xl"], ["full", "full bed", "double", "double bed"],
+               ["queen", "queen bed", "queen size"], ["king", "king bed", "king size", "california king"]],
+     "also": [["bed", "beds", "mattress", "mattresses", "sheets", "size", "sizes"]],
+     "answer": "In the US, a twin is 38 × 75 inches, fine for one child or adult (twin XL adds 5 "
+               "inches of length, common in dorms). A full or double is 54 × 75, cozy for one "
+               "adult. A queen is 60 × 80, the most popular choice for couples, and a king is 76 × "
+               "80, the width of two twin XLs. A California king is narrower but longer."},
+    {"id": "home.gas_electric_dryer",
+     "sides": [["gas dryer", "gas", "gas dryers"], ["electric dryer", "electric", "electric dryers"],
+               ["heat pump dryer", "heat pump"]],
+     "also": [["dryer", "dryers", "drying", "laundry"]],
+     "answer": "Gas dryers cost more to buy and need a gas line, but they heat faster and are usually "
+               "cheaper to run. Electric dryers are cheaper upfront and just need a 240-volt outlet, "
+               "but use more energy per load. Heat pump dryers are the most efficient and gentlest "
+               "on clothes, need no vent, but take longer per load."},
+    {"id": "home.window_insulation_types",
+     "sides": [["double pane", "double glazed", "double glazing", "double paned"], ["single pane", "single glazed",
+                                                                                    "single glazing"],
+               ["triple pane", "triple glazed", "triple glazing"]],
+     "also": [["window", "windows", "glass", "glazing", "pane"]],
+     "answer": "Single-pane windows are one sheet of glass, so they leak heat, feel drafty and let "
+               "in more noise. Double-pane windows have two sheets with an insulating gas gap, "
+               "cutting heat loss roughly in half and quieting traffic. Triple-pane adds a third "
+               "layer for very cold climates or noisy streets, but costs and weighs more."},
 ]

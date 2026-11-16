@@ -555,4 +555,83 @@ PAIRS = [
                "or glass) is cheap and easy to clean but slow to heat up and cool down. Induction "
                "uses magnetism to heat the pan itself, so it's the fastest, most precise and safest, "
                "but needs magnetic pans like cast iron or most stainless steel."},
+    {"id": "drink.smoothie_juice",
+     "sides": [["smoothie", "smoothies"], ["juice", "juices", "juicing", "fruit juice"], ["shake", "shakes", "milkshake"]],
+     "answer": "Juice is the liquid pressed or squeezed out of fruit and vegetables, with the pulp and "
+               "most of the fiber left behind, so it's quick to drink but spikes blood sugar. A "
+               "smoothie blends the whole fruit or vegetable, sometimes with yogurt, milk or seeds, "
+               "so it keeps the fiber, fills you up more and makes an easier meal. A shake is "
+               "ice-cream or protein-powder based."},
+    {"id": "tea.herbal_true",
+     "sides": [["herbal tea", "herbal teas", "herbal", "tisane", "tisanes", "infusion", "infusions"],
+               ["true tea", "real tea", "regular tea", "black tea", "green tea", "normal tea"]],
+     "answer": "True teas, black, green, white and oolong, all come from the Camellia sinensis plant "
+               "and contain caffeine. Herbal teas, or tisanes, are infusions of other plants, like "
+               "chamomile, peppermint, rooibos, ginger or hibiscus, so they're naturally caffeine-"
+               "free (yerba mate is an exception), which makes them a good evening drink."},
+    {"id": "method.boil_steam",
+     "sides": [["boil", "boiling", "boiled"], ["steam", "steaming", "steamed"]],
+     "also": [["vegetables", "vegetable", "veggies", "broccoli", "carrots", "potatoes", "rice", "fish", "dumplings",
+               "cook", "cooking", "food"]],
+     "not": ["simmer", "simmering"],
+     "answer": "Steaming cooks food in the vapor above boiling water, so vegetables keep more of their "
+               "color, crunch and water-soluble vitamins like C and folate, which leach out into "
+               "boiling water. Boiling is faster for big batches and suits pasta, potatoes and "
+               "tough greens. For broccoli, green beans and fish, steaming usually tastes and keeps "
+               "nutrients better."},
+    {"id": "bakeware.glass_metal",
+     "sides": [["glass", "pyrex", "glass pan", "glass dish"], ["metal", "aluminum", "metal pan", "aluminium", "steel"],
+               ["silicone"], ["ceramic", "stoneware"]],
+     "also": [["pan", "pans", "dish", "bakeware", "baking", "bake", "cake", "brownies", "casserole", "tray", "sheet"]],
+     "answer": "Metal pans heat up and cool down fast, giving golden, crisp edges, so they're best for "
+               "cakes, cookies, brownies and breads. Glass and ceramic heat slowly but hold heat "
+               "longer, great for casseroles, lasagna and pies; lower the oven by about 15°C (25°F) "
+               "when baking in glass. Silicone is non-stick and flexible but browns poorly."},
+    {"id": "cake.buttercream_fondant",
+     "sides": [["buttercream", "butter cream"], ["fondant"], ["ganache"], ["royal icing"]],
+     "answer": "Buttercream is soft, creamy frosting made from butter and powdered sugar; it's easy to "
+               "make, pipe and spread, and most people prefer the taste. Fondant is a sugar dough "
+               "rolled into a smooth sheet and draped over a cake for a flawless, sculpted look, "
+               "but it's chewy and very sweet. Ganache is chocolate melted with cream, and royal "
+               "icing dries hard for fine piping and cookies."},
+    {"id": "grain.basmati_jasmine",
+     "sides": [["basmati", "basmati rice"], ["jasmine", "jasmine rice"], ["arborio", "arborio rice"],
+               ["sushi rice", "short grain", "short grain rice"]],
+     "also": [["rice", "basmati", "jasmine", "arborio"]],
+     "answer": "Basmati is a long, slender grain from India and Pakistan that cooks up fluffy and "
+               "separate with a nutty aroma, ideal for biryani and curries. Jasmine, from Thailand, "
+               "is also long-grain but softer, slightly sticky and floral, ideal for Thai and "
+               "Southeast Asian dishes. Short-grain rices like arborio (for risotto) and sushi rice "
+               "are starchier and stickier."},
+    {"id": "baking.yeast_chemical_leavener",
+     "sides": [["yeast"], ["baking powder", "baking soda", "chemical leavener", "leavening agent"]],
+     "answer": "Yeast is a living fungus that eats sugar and slowly gives off carbon dioxide, so dough "
+               "needs an hour or more to rise and gains a bready flavor; it's for breads, pizza and "
+               "cinnamon rolls. Baking powder and soda are chemical leaveners that release gas "
+               "within minutes in the oven, so they suit quick breads, cakes, muffins and pancakes."},
+    {"id": "meat.grass_grain_fed",
+     "sides": [["grass fed", "grass finished", "pasture raised"], ["grain fed", "grain finished", "conventional",
+                                                                    "regular beef", "corn fed"]],
+     "also": [["beef", "meat", "steak", "steaks", "cattle", "cow", "cows", "butter", "milk"]],
+     "answer": "Grass-fed beef comes from cattle that graze on pasture, so it's leaner, with a "
+               "slightly gamier, more mineral flavor and a little more omega-3 and vitamin E. "
+               "Grain-fed (or grain-finished) cattle eat corn and soy at the end, so the meat is "
+               "fattier, more marbled, milder and more tender, and usually cheaper. Grass-fed cooks "
+               "faster, so watch it closely."},
+    {"id": "fish.wild_farmed",
+     "sides": [["wild", "wild caught", "wild salmon"], ["farmed", "farm raised", "farmed salmon", "farm"]],
+     "also": [["fish", "salmon", "seafood", "shrimp", "tuna", "trout", "cod"]],
+     "answer": "Wild-caught fish feed naturally, so they're usually leaner, firmer and more "
+               "flavorful, but cost more and vary by season. Farmed fish are cheaper and available "
+               "all year, and farmed salmon actually has as much or more omega-3 because it's "
+               "fattier, though quality depends on the farm. Both are healthy choices; look for "
+               "sustainability labels like MSC or ASC."},
+    {"id": "dairy.cheddar_mozzarella",
+     "sides": [["cheddar"], ["mozzarella"], ["parmesan"], ["swiss"], ["brie"]],
+     "also": [["cheese", "cheeses", "cheddar", "mozzarella", "brie"]],
+     "answer": "Mozzarella is a fresh, mild, milky cheese with lots of moisture, so it melts into "
+               "stretchy strings, perfect for pizza and caprese. Cheddar is aged from a few months to "
+               "years, so it's firmer and sharper, melting smoothly for mac and cheese and grilled "
+               "cheese. Parmesan is aged longest, hard and salty for grating, and brie is soft and "
+               "creamy with an edible rind."},
 ]

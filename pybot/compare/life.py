@@ -393,4 +393,110 @@ PAIRS = [
                "animals, like reptiles, amphibians and most fish, take their heat from their "
                "surroundings, so they bask in the sun and slow down in the cold, but they can go a "
                "long time between meals."},
+    {"id": "animals.mimicry_camouflage",
+     "sides": [["mimicry", "mimic", "mimics", "mimicking"], ["camouflage", "camouflaged", "camouflaging"]],
+     "answer": "Camouflage helps an animal blend into its surroundings so it isn't noticed at all, "
+               "like a stick insect on a twig or an arctic hare turning white in winter. Mimicry "
+               "means looking like another animal or object to fool others: harmless hoverflies "
+               "copy the stripes of stinging wasps, and the viceroy butterfly resembles the "
+               "bad-tasting monarch."},
+    {"id": "plants.xylem_phloem",
+     "sides": [["xylem"], ["phloem"]],
+     "answer": "Both are a plant's transport tubes. Xylem carries water and dissolved minerals up "
+               "from the roots to the leaves, only upward, and its cells are dead and woody. Phloem "
+               "carries the sugars made in the leaves to wherever the plant needs them, up or down, "
+               "including roots and fruits, through living cells. A memory trick: phloem moves "
+               "food."},
+    {"id": "plants.stamen_pistil",
+     "sides": [["stamen", "stamens", "anther", "anthers"], ["pistil", "pistils", "carpel", "carpels", "stigma"]],
+     "answer": "The stamen is a flower's male part: a thin filament topped by an anther that makes "
+               "pollen. The pistil (or carpel) is the female part in the center: a sticky stigma "
+               "that catches pollen, a style below it, and an ovary holding ovules that become "
+               "seeds after fertilization. Many flowers have both."},
+    {"id": "plants.seed_spore",
+     "sides": [["seed", "seeds"], ["spore", "spores"]],
+     "answer": "A seed is made by flowering plants and conifers after fertilization; it holds a tiny "
+               "embryo plant plus a food store inside a protective coat, like a bean or acorn. A "
+               "spore is a single cell, far smaller, made by ferns, mosses and fungi, with no embryo "
+               "or food supply, so most land in the wrong place and never grow."},
+    {"id": "body.muscle_types",
+     "sides": [["skeletal", "skeletal muscle", "skeletal muscles"], ["smooth", "smooth muscle", "smooth muscles"],
+               ["cardiac", "cardiac muscle", "heart muscle"]],
+     "also": [["muscle", "muscles", "muscular"]],
+     "answer": "Skeletal muscle is attached to bones and moves your body on command, like your biceps "
+               "and leg muscles; it's striped and tires out. Smooth muscle lines organs like the "
+               "stomach, intestines and blood vessels and works automatically. Cardiac muscle is "
+               "found only in the heart: it's involuntary too and contracts nonstop without tiring."},
+    {"id": "body.esophagus_trachea",
+     "sides": [["esophagus", "oesophagus", "food pipe", "gullet"], ["trachea", "windpipe", "wind pipe"]],
+     "answer": "The esophagus (food pipe) carries food and drink from your throat down to your "
+               "stomach. The trachea (windpipe) carries air down to your lungs and sits in front of "
+               "the esophagus. When you swallow, a little flap called the epiglottis covers the "
+               "trachea so food goes the right way; 'going down the wrong pipe' is when it doesn't."},
+    {"id": "body.antibody_antigen",
+     "sides": [["antibody", "antibodies"], ["antigen", "antigens"]],
+     "answer": "An antigen is a marker on a germ or foreign substance that the immune system "
+               "recognizes as an intruder, like a protein on a virus's surface. An antibody is the "
+               "Y-shaped protein your body makes in response, which locks onto that specific "
+               "antigen and flags the invader for destruction. Vaccines work by showing your body "
+               "the antigen safely."},
+    {"id": "health.vaccine_antibiotic",
+     "sides": [["vaccine", "vaccines", "vaccination", "vaccinations", "immunization"], ["antibiotic", "antibiotics"]],
+     "answer": "A vaccine prevents disease before you catch it, by training your immune system to "
+               "recognize a germ, and it works against both viruses (like flu or measles) and some "
+               "bacteria. An antibiotic treats an infection you already have, and only bacterial "
+               "ones, like strep throat; it does nothing against colds or flu."},
+    {"id": "ecology.consumer_levels",
+     "sides": [["primary consumer", "primary consumers", "primary"], ["secondary consumer", "secondary consumers",
+                                                                       "secondary"],
+               ["tertiary consumer", "tertiary consumers", "tertiary"], ["apex predator", "apex predators"]],
+     "also": [["consumer", "consumers", "food chain", "food web", "predator", "predators"]],
+     "answer": "Primary consumers eat producers (plants or algae), so they're herbivores like "
+               "rabbits, caterpillars and zooplankton. Secondary consumers eat primary consumers, "
+               "like a snake eating a mouse. Tertiary consumers eat secondary consumers, like a hawk "
+               "eating the snake. The animal at the very top that nothing hunts is the apex "
+               "predator."},
+    {"id": "ecology.terrestrial_aquatic",
+     "sides": [["terrestrial", "land", "land based"], ["aquatic", "water", "marine", "freshwater"]],
+     "also": [["ecosystem", "ecosystems", "habitat", "habitats", "biome", "biomes", "animals", "plants"]],
+     "not": ["aquarium", "tank", "fish tank"],
+     "answer": "Terrestrial ecosystems are on land, like forests, grasslands, deserts and tundra, "
+               "shaped mainly by temperature and rainfall. Aquatic ecosystems are in water: "
+               "freshwater ones like lakes, rivers and wetlands, and marine ones like oceans, coral "
+               "reefs and estuaries, shaped by depth, light, salt and currents."},
+    {"id": "ecology.tundra_taiga",
+     "sides": [["tundra"], ["taiga", "boreal forest", "boreal"]],
+     "answer": "The tundra is the treeless far north (and high mountains): frozen subsoil called "
+               "permafrost stops trees from rooting, so only mosses, lichens, grasses and small "
+               "shrubs grow. Just south of it lies the taiga, or boreal forest, the world's largest "
+               "land biome, packed with conifers like spruce, pine and fir, with long, snowy winters."},
+    {"id": "ecology.rainforest_desert",
+     "sides": [["rainforest", "rainforests", "rain forest", "jungle"], ["desert", "deserts"], ["savanna", "savannah",
+                                                                                              "grassland", "grasslands"]],
+     "answer": "Tropical rainforests get over 2,000 mm (80 inches) of rain a year and stay warm and "
+               "humid, so they're packed with life: more than half of all land species. Deserts get "
+               "under 250 mm (10 inches), so plants and animals there are built to save water, like "
+               "cacti and camels. Savannas sit in between: grassland with scattered trees and a long "
+               "dry season."},
+    {"id": "genetics.selective_breeding_engineering",
+     "sides": [["selective breeding", "artificial selection", "breeding"], ["genetic engineering", "genetic modification",
+                                                                             "gmo", "gmos", "gene editing", "crispr"]],
+     "answer": "Selective breeding picks parents with traits you want and breeds them over many "
+               "generations, which is how we got dog breeds and modern corn; it only reshuffles "
+               "genes the species already has. Genetic engineering changes DNA directly in a lab, "
+               "and can add a gene from another species, like pest-resistant Bt corn, in a single "
+               "generation."},
+    {"id": "genetics.clone_twin",
+     "sides": [["clone", "clones", "cloning"], ["identical twin", "identical twins", "twin", "twins"]],
+     "answer": "Identical twins form naturally when one fertilized egg splits in two, so they share "
+               "their DNA and are born together. A clone is made in a lab from one individual's DNA, "
+               "like Dolly the sheep, so it's genetically identical to its 'parent' but born later, "
+               "a bit like a twin delayed by years. Neither is a perfect copy: environment shapes "
+               "both."},
+    {"id": "body.inhale_exhale",
+     "sides": [["inhale", "inhaling", "inhalation", "breathing in"], ["exhale", "exhaling", "exhalation", "breathing out"]],
+     "answer": "When you inhale, your diaphragm tightens and moves down and your ribs lift, making "
+               "your chest bigger so air rushes into the lungs, bringing in oxygen. When you exhale, "
+               "the diaphragm relaxes back up and the chest gets smaller, pushing out air with extra "
+               "carbon dioxide. Quiet exhaling needs no effort at all."},
 ]

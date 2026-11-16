@@ -401,4 +401,110 @@ PAIRS = [
                "you wake before deep sleep; longer naps can cause grogginess and make it harder to "
                "sleep at night. Naps can't replace nighttime sleep, which runs through full 90-minute "
                "cycles your brain and body need, so aim for 7 to 9 hours and nap before about 3 pm."},
+    {"id": "insurance.hmo_ppo",
+     "sides": [["hmo", "hmos"], ["ppo", "ppos"], ["epo", "epos"], ["hdhp", "high deductible", "high deductible plan"]],
+     "answer": "An HMO usually has lower premiums and costs, but you must pick a primary care doctor, "
+               "get referrals to see specialists, and stay in its network except in emergencies. A "
+               "PPO costs more but lets you see any doctor, including specialists without a "
+               "referral, and covers some out-of-network care. An EPO sits in between: no referrals, "
+               "but in-network only."},
+    {"id": "insurance.deductible_copay",
+     "sides": [["deductible", "deductibles"], ["copay", "copays", "co pay", "copayment", "copayments"],
+               ["coinsurance", "co insurance"], ["premium", "premiums"], ["out of pocket maximum", "out of pocket max"]],
+     "also": [["insurance", "health", "plan", "plans", "doctor", "medical", "coverage", "deductible", "copay",
+               "coinsurance"]],
+     "answer": "The premium is what you pay every month just to have the plan. The deductible is what "
+               "you pay for care each year before insurance starts sharing costs. A copay is a flat "
+               "fee per visit or prescription, like $30, while coinsurance is a percentage, like "
+               "20%, you pay after the deductible. The out-of-pocket maximum caps your yearly total."},
+    {"id": "firstaid.fracture_sprain",
+     "sides": [["fracture", "fractures", "fractured", "broken bone", "broken", "break"],
+               ["sprain", "sprains", "sprained", "strain", "pulled"]],
+     "also": [["ankle", "wrist", "bone", "bones", "arm", "leg", "foot", "finger", "toe", "knee", "injury",
+               "injured", "fracture", "sprain", "x ray"]],
+     "answer": "A fracture is a crack or break in the bone itself; a sprain is a stretched or torn "
+               "ligament around a joint. Both cause pain and swelling, but a fracture is more "
+               "likely if you heard a crack, the limb looks bent, you can't bear any weight, or "
+               "pain is sharp right over the bone. Only an X-ray can tell for sure, so get it "
+               "checked if in doubt."},
+    {"id": "diet.allergy_intolerance",
+     "sides": [["allergy", "allergies", "allergic", "food allergy"], ["intolerance", "intolerances", "intolerant",
+                                                                      "sensitivity", "sensitivities"]],
+     "also": [["food", "foods", "lactose", "gluten", "milk", "dairy", "peanut", "peanuts", "eggs", "wheat",
+               "shellfish", "eat", "eating", "intolerance", "intolerant"]],
+     "answer": "A food allergy is an immune system reaction: even a tiny amount can cause hives, "
+               "swelling, vomiting or life-threatening anaphylaxis within minutes, as with peanuts "
+               "or shellfish. A food intolerance is a digestive problem, like lactose intolerance: "
+               "it causes bloating, gas or stomach upset, often hours later and depending on how "
+               "much you eat, and it isn't dangerous."},
+    {"id": "diet.portion_serving",
+     "sides": [["portion", "portions", "portion size"], ["serving", "servings", "serving size"]],
+     "answer": "A serving size is a standard, measured amount used on nutrition labels and "
+               "guidelines, like 1 cup of cereal or 3 ounces of meat. A portion is however much you "
+               "actually put on your plate, which is often two or three servings. Checking labels "
+               "against your real portion helps you see how much you're eating."},
+    {"id": "diet.celiac_gluten_sensitivity",
+     "sides": [["celiac", "coeliac", "celiac disease", "coeliac disease"], ["gluten intolerance", "gluten sensitivity",
+                                                                             "non celiac", "gluten intolerant"]],
+     "answer": "Celiac disease is an autoimmune condition: gluten makes the immune system attack the "
+               "small intestine, causing damage and nutrient problems even from crumbs, so a strict "
+               "lifelong gluten-free diet is needed. Gluten sensitivity causes similar symptoms, "
+               "like bloating, tiredness and stomach pain, but no intestinal damage. A doctor can "
+               "test for celiac before you cut out gluten."},
+    {"id": "sleep.white_pink_brown_noise",
+     "sides": [["white noise"], ["pink noise"], ["brown noise", "brownian noise", "red noise"]],
+     "answer": "White noise has equal energy at every frequency, so it sounds like hissing static or "
+               "a fan and masks sudden sounds well. Pink noise has more energy in the lower "
+               "frequencies, so it's softer and more natural, like steady rain or wind. Brown noise "
+               "is deeper still, like a low rumble or distant waterfall, and many people find it "
+               "the most soothing for sleep or focus."},
+    {"id": "sleep.nightmare_night_terror",
+     "sides": [["nightmare", "nightmares", "bad dream", "bad dreams"], ["night terror", "night terrors", "sleep terror",
+                                                                        "sleep terrors"]],
+     "answer": "Nightmares are frightening dreams during REM sleep, usually late in the night; you wake "
+               "up, remember them and can be comforted. Night terrors happen in deep non-REM sleep, "
+               "usually early in the night, mostly in young children: they may scream, thrash or sit "
+               "up looking terrified but stay asleep and remember nothing. Don't wake them; just "
+               "keep them safe."},
+    {"id": "sleep.tired_fatigue",
+     "sides": [["tired", "tiredness", "sleepy", "sleepiness", "drowsy"], ["fatigue", "fatigued", "exhaustion",
+                                                                         "exhausted"]],
+     "also": [["tired", "tiredness", "sleepy", "fatigue", "fatigued", "exhaustion", "exhausted", "drowsy", "energy"]],
+     "answer": "Sleepiness is the urge to fall asleep, usually fixed by a good night's sleep or a nap. "
+               "Fatigue is a deeper lack of energy for body and mind that sleep doesn't fix, often "
+               "linked to stress, illness, low iron, thyroid problems or depression. If you're "
+               "exhausted for weeks despite enough sleep, see a doctor."},
+    {"id": "dental.plaque_tartar",
+     "sides": [["plaque"], ["tartar", "calculus"], ["cavity", "cavities", "tooth decay"]],
+     "also": [["teeth", "tooth", "dental", "dentist", "gum", "gums", "brush", "brushing", "plaque", "tartar"]],
+     "answer": "Plaque is the soft, sticky film of bacteria that builds up on teeth every day; "
+               "brushing and flossing remove it. If it's left, it hardens within a day or two into "
+               "tartar (calculus), a yellow or brown crust that only a dental cleaning can scrape "
+               "off. Plaque acids are what eat holes in enamel, so cavities start with plaque."},
+    {"id": "dental.electric_manual_toothbrush",
+     "sides": [["electric toothbrush", "electric toothbrushes", "electric", "sonic", "oral b", "sonicare"],
+               ["manual toothbrush", "manual toothbrushes", "manual", "regular toothbrush", "normal toothbrush"]],
+     "also": [["toothbrush", "toothbrushes", "brush", "brushing", "teeth"]],
+     "answer": "Studies find electric toothbrushes, especially rotating ones, remove a bit more plaque "
+               "and reduce gum inflammation more than manual ones, and built-in two-minute timers "
+               "and pressure sensors help. A manual brush works just as well if your technique is "
+               "good: two minutes, gentle circles, twice a day, and a new head every three months."},
+    {"id": "fitness.trainer_app",
+     "sides": [["personal trainer", "personal trainers", "trainer", "pt"], ["app", "apps", "fitness app",
+                                                                           "fitness apps", "online program",
+                                                                           "youtube", "videos"]],
+     "also": [["workout", "workouts", "fitness", "gym", "exercise", "training", "trainer", "app"]],
+     "answer": "A personal trainer watches your form, adjusts the plan to you on the spot and keeps "
+               "you accountable, which is worth it for beginners, injuries or big goals, but costs "
+               "$40 to $100 or more per session. A fitness app or online program costs little or "
+               "nothing and fits any schedule, but you need self-motivation and can't get live "
+               "corrections. Many people book a few sessions to learn form, then switch to an app."},
+    {"id": "fitness.foam_roller_massage_gun",
+     "sides": [["foam roller", "foam rollers", "foam rolling"], ["massage gun", "massage guns", "percussion gun",
+                                                                 "theragun"]],
+     "answer": "A foam roller is cheap and covers big muscle areas like the back, quads and calves, "
+               "using your body weight for steady pressure, which is great for warming up and "
+               "loosening tightness. A massage gun delivers rapid percussive pulses to targeted spots "
+               "with less effort and reaches knots more precisely, but costs much more. Both ease "
+               "soreness; neither replaces stretching and rest."},
 ]

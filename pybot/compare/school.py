@@ -462,4 +462,157 @@ PAIRS = [
                "one-on-one talks, while extroverts get energized by being around people and enjoy "
                "busy social settings. It's about energy, not shyness: an introvert can be confident "
                "and outgoing, just drained afterward. Many people fall in between as ambiverts."},
+    {"id": "shapes.geometric_organic",
+     "sides": [["geometric", "geometric shapes", "geometric shape"], ["organic", "organic shapes", "organic shape",
+                                                                       "freeform", "free form"]],
+     "also": [["shape", "shapes", "art", "design", "pattern", "patterns", "drawing"]],
+     "answer": "Geometric shapes are precise and regular, with straight lines, exact angles or "
+               "perfect curves that can be measured, like squares, triangles and circles; they feel "
+               "orderly and man-made. Organic shapes are irregular and flowing, like leaves, "
+               "clouds, puddles or the outline of an animal; they feel natural and relaxed. Artists "
+               "often mix the two for contrast."},
+    {"id": "math.arithmetic_geometric_sequence",
+     "sides": [["arithmetic", "arithmetic sequence", "arithmetic sequences", "arithmetic progression"],
+               ["geometric", "geometric sequence", "geometric sequences", "geometric progression"]],
+     "also": [["sequence", "sequences", "series", "progression", "progressions", "pattern", "patterns"]],
+     "answer": "In an arithmetic sequence you add the same number each time, like 3, 7, 11, 15 "
+               "(add 4), so it grows in a straight line. In a geometric sequence you multiply by the "
+               "same number each time, like 3, 6, 12, 24 (times 2), so it grows faster and faster. "
+               "Check the gaps: equal differences mean arithmetic, equal ratios mean geometric."},
+    {"id": "math.sequence_series",
+     "sides": [["sequence", "sequences"], ["series"]],
+     "also": [["math", "maths", "number", "numbers", "terms", "term", "sum", "pattern", "arithmetic",
+               "geometric", "sequence", "sequences"]],
+     "answer": "A sequence is an ordered list of numbers following a rule, like 2, 4, 6, 8. A series "
+               "is what you get when you add the terms of a sequence together: 2 + 4 + 6 + 8 = 20. "
+               "So the sequence is the list, and the series is its sum."},
+    {"id": "graphs.bar_line_pie",
+     "sides": [["bar graph", "bar graphs", "bar chart", "bar charts"], ["line graph", "line graphs", "line chart",
+                                                                         "line charts"],
+               ["pie chart", "pie charts", "pie graph", "circle graph"], ["pictograph", "pictographs"]],
+     "answer": "A bar graph compares amounts across categories, like votes for each favorite fruit. A "
+               "line graph shows how something changes over time, like temperature through a week, "
+               "so you can spot trends. A pie chart shows parts of a whole as slices of a circle, "
+               "like how you spend a day, and works only when the parts add up to 100%."},
+    {"id": "graphs.bar_histogram",
+     "sides": [["bar graph", "bar graphs", "bar chart", "bar charts"], ["histogram", "histograms"]],
+     "answer": "A bar graph compares separate categories, like pets owned by a class, with gaps "
+               "between the bars, and the order of bars doesn't matter. A histogram shows how "
+               "numerical data is spread across ranges, like test scores grouped 60 to 69, 70 to "
+               "79 and so on, so the bars touch and their order follows the number line."},
+    {"id": "gov.local_state_federal",
+     "sides": [["local", "local government", "city government", "city council", "county"],
+               ["state", "state government"], ["federal", "federal government", "national", "national government"]],
+     "also": [["government", "governments", "council", "laws", "law", "services", "taxes"]],
+     "answer": "Local government, the city or county council and mayor, runs everyday services like "
+               "trash pickup, parks, police, libraries and local roads. State government handles "
+               "things like schools, driver's licenses, state highways and most criminal law. The "
+               "federal government covers the whole country: the military, foreign policy, money, "
+               "national parks and interstate trade."},
+    {"id": "gov.mayor_governor",
+     "sides": [["mayor", "mayors"], ["governor", "governors"], ["president"]],
+     "answer": "A mayor leads a city or town government, overseeing local services like police, "
+               "parks and roads. A governor leads a state (or province) and signs or vetoes state "
+               "laws and runs state agencies. A president leads the national government. Each is "
+               "elected by the voters in their own city, state or country."},
+    {"id": "grammar.preposition_conjunction",
+     "sides": [["preposition", "prepositions"], ["conjunction", "conjunctions"]],
+     "answer": "A preposition links a noun or pronoun to the rest of the sentence, usually showing "
+               "place or time: in, on, under, after, with ('the cat sat under the table'). A "
+               "conjunction joins words, phrases or whole clauses: and, but, or, because, although "
+               "('I was tired, but I kept going'). Some words, like 'before' and 'after', can be "
+               "either."},
+    {"id": "grammar.pronoun_noun",
+     "sides": [["pronoun", "pronouns"], ["noun", "nouns"]],
+     "answer": "A noun names a person, place, thing or idea, like Maria, school or kindness. A pronoun "
+               "stands in for a noun so you don't have to repeat it, like she, it, they, we or him: "
+               "'Maria lost her bag, so she looked for it.' Pronouns only make sense when it's clear "
+               "which noun they replace."},
+    {"id": "grammar.common_proper_noun",
+     "sides": [["common noun", "common nouns", "common"], ["proper noun", "proper nouns", "proper"]],
+     "also": [["noun", "nouns"]],
+     "answer": "A common noun is a general word for a person, place or thing, like city, river or "
+               "teacher, written in lowercase. A proper noun names a specific one and starts with a "
+               "capital letter, like Paris, the Nile or Mr. Lee."},
+    {"id": "writing.paraphrase_summary_quote",
+     "sides": [["paraphrase", "paraphrasing", "paraphrased"], ["summary", "summarize", "summarizing", "summarise",
+                                                                "summarising"],
+               ["quote", "quoting", "quotation", "quotations", "direct quote"]],
+     "answer": "Quoting copies the author's exact words inside quotation marks. Paraphrasing restates "
+               "one specific passage in your own words, at about the same length. Summarizing "
+               "condenses the main ideas of a whole text or section into a much shorter version. "
+               "All three need a citation, because the ideas still belong to the source."},
+    {"id": "reading.main_idea_theme",
+     "sides": [["main idea", "main ideas", "central idea"], ["theme", "themes"]],
+     "also": [["story", "stories", "book", "text", "passage", "reading", "article", "paragraph", "main idea"]],
+     "answer": "The main idea is what a text is mostly about, usually stated or easy to sum up in a "
+               "sentence: 'Bees are vital pollinators.' A theme is the deeper life lesson or message "
+               "a story conveys, which the reader has to infer, like 'kindness is worth more than "
+               "wealth'. Informational texts have main ideas; stories have themes."},
+    {"id": "reading.inference_prediction",
+     "sides": [["inference", "inferences", "infer", "inferring"], ["prediction", "predictions", "predict", "predicting"]],
+     "answer": "An inference is a conclusion about what's happening now, drawn from clues plus what "
+               "you already know: a character with a wet umbrella has probably been out in the rain. "
+               "A prediction is a guess about what will happen next, which you can check later as "
+               "you keep reading."},
+    {"id": "dance.styles",
+     "sides": [["ballet"], ["contemporary", "contemporary dance", "modern dance", "modern"], ["jazz", "jazz dance"],
+               ["hip hop", "hip hop dance", "street dance"], ["tap", "tap dance", "tap dancing"]],
+     "also": [["dance", "dances", "dancing", "dancer", "dancers", "ballet"]],
+     "answer": "Ballet is the classical style, with strict technique, turned-out legs, pointe shoes "
+               "and graceful, upright lines. Contemporary dance grew out of ballet and modern dance "
+               "and is freer and more expressive, often barefoot and using the floor. Jazz is "
+               "energetic and showy, as in musicals; hip-hop is street-born and rhythmic; and tap "
+               "uses metal-tipped shoes to make the rhythm."},
+    {"id": "dance.salsa_bachata_tango",
+     "sides": [["salsa"], ["bachata"], ["merengue"], ["tango"]],
+     "also": [["dance", "dances", "dancing", "class", "classes", "music", "salsa", "bachata", "tango", "merengue"]],
+     "not": ["recipe", "chips", "sauce", "tomato", "tomatoes", "verde"],
+     "answer": "Salsa is fast and spinny, with quick footwork and lots of turns on an eight-count "
+               "beat, rooted in Cuba and New York. Bachata, from the Dominican Republic, is slower "
+               "and closer, a side-to-side step with a hip tap on the fourth beat. Merengue is the "
+               "easiest to start: a simple marching step. Tango, from Argentina, is dramatic, with "
+               "sharp, gliding walks in a close embrace."},
+    {"id": "art.impressionism_expressionism",
+     "sides": [["impressionism", "impressionist", "impressionists"], ["expressionism", "expressionist",
+                                                                      "expressionists"],
+               ["realism", "realist"], ["abstract", "abstract art", "abstraction", "abstract expressionism"],
+               ["surrealism", "surrealist"]],
+     "answer": "Realism paints the world as it looks. Impressionism, like Monet, captures fleeting "
+               "light and color with quick, visible brushstrokes, usually outdoors. Expressionism, "
+               "like Munch's The Scream, distorts color and form to show feelings rather than "
+               "reality. Surrealism, like Dalí, paints dreamlike scenes, and abstract art drops "
+               "recognizable subjects altogether, using shape and color alone."},
+    {"id": "art.drawing_painting",
+     "sides": [["drawing", "drawings", "sketching", "sketch"], ["painting", "paintings"]],
+     "also": [["art", "artist", "learn", "learning", "beginner", "beginners", "hobby", "class", "classes",
+               "pencil", "canvas"]],
+     "not": ["walls", "wall", "house", "room", "nails"],
+     "answer": "Drawing uses dry tools like pencil, charcoal, pen or pastel to make lines and shading, "
+               "so it's cheap, portable and the best way to learn shape, proportion and light. "
+               "Painting uses wet paint and brushes to build up color and texture across a surface, "
+               "with more mess and gear. Many artists sketch first, then paint."},
+    {"id": "history.revolution_rebellion",
+     "sides": [["revolution", "revolutions"], ["rebellion", "rebellions", "revolt", "revolts", "uprising", "uprisings"],
+               ["coup", "coups"]],
+     "not": ["rotation", "rotate", "orbit", "earth", "sun", "planet"],
+     "answer": "A rebellion or revolt is an uprising against those in power, which may be put down "
+               "and change nothing, like many peasant revolts. A revolution is one that succeeds in "
+               "transforming the system itself, like the American and French Revolutions. A coup is "
+               "a sudden seizure of power by a small group, often the military, without a broad "
+               "popular movement."},
+    {"id": "history.empire_kingdom",
+     "sides": [["empire", "empires"], ["kingdom", "kingdoms"], ["country", "nation", "republic"]],
+     "also": [["empire", "empires", "kingdom", "kingdoms", "history", "ancient", "ruler", "rulers", "king", "emperor"]],
+     "answer": "A kingdom is a single state ruled by a king or queen. An empire is a much larger "
+               "realm where one power rules over many different peoples and lands, often conquered, "
+               "under an emperor, like the Roman, Ottoman or British Empires. So an empire can "
+               "contain several kingdoms."},
+    {"id": "comm.listening_hearing",
+     "sides": [["listening", "listen", "active listening"], ["hearing", "hear"]],
+     "answer": "Hearing is passive: your ears pick up sound whether you try or not. Listening is "
+               "active: paying attention to the words, tone and meaning, then showing it by asking "
+               "questions, nodding or summing up what the other person said. Good listeners make "
+               "people feel understood, which is why it's one of the most valued communication "
+               "skills."},
 ]

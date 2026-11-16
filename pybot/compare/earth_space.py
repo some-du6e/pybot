@@ -405,4 +405,76 @@ PAIRS = [
                "lowest. Most coasts get two of each a day, about 12 hours 25 minutes apart, mainly "
                "because the Moon's gravity pulls the oceans into bulges as Earth turns. The "
                "difference is biggest at spring tides, around full and new moon."},
+    {"id": "weather.rainfall_types",
+     "sides": [["convectional", "convection"], ["orographic", "relief"], ["frontal", "cyclonic"]],
+     "also": [["rain", "rainfall", "precipitation"]],
+     "answer": "Convectional rain happens when the sun heats the ground, warm moist air rises, cools "
+               "and forms tall clouds, giving afternoon downpours in the tropics and summer storms. "
+               "Orographic (relief) rain forms when wind pushes moist air up a mountain, so the "
+               "windward side is wet and the far side stays dry. Frontal rain comes where warm air "
+               "rides up over cold air along a weather front."},
+    {"id": "climate.zones",
+     "sides": [["tropical", "tropics"], ["temperate"], ["polar", "arctic climate"], ["arid", "dry climate", "desert climate"],
+               ["continental"], ["mediterranean"]],
+     "also": [["climate", "climates", "zone", "zones", "region", "regions"]],
+     "answer": "Tropical climates near the equator are hot year-round, often with heavy rain. "
+               "Temperate climates in the middle latitudes have four distinct seasons and moderate "
+               "temperatures, like most of Europe and the US. Polar climates near the poles stay "
+               "cold, with long dark winters. Arid climates are dry deserts, and Mediterranean ones "
+               "have hot, dry summers and mild, wet winters."},
+    {"id": "earth.layers",
+     "sides": [["crust"], ["mantle"], ["outer core"], ["inner core"], ["core"]],
+     "also": [["earth", "earth's", "layer", "layers", "planet"]],
+     "not": ["pie", "pizza", "bread", "fireplace"],
+     "answer": "The crust is the thin rocky outer skin, 5 to 70 km thick, that we live on. The mantle "
+               "below is about 2,900 km of hot rock that flows very slowly, driving plate movement. "
+               "The outer core is liquid iron and nickel whose swirling makes Earth's magnetic "
+               "field, and the inner core is a solid iron ball about as hot as the Sun's surface, "
+               "kept solid by enormous pressure."},
+    {"id": "earth.geologic_time_units",
+     "sides": [["eon", "eons"], ["era", "eras"], ["period", "periods"], ["epoch", "epochs"]],
+     "also": [["geologic", "geological", "time scale", "jurassic", "cretaceous", "paleozoic", "mesozoic",
+               "cenozoic", "dinosaurs", "eon", "eons", "epoch", "epochs", "geology"]],
+     "answer": "They're nested units of Earth's history, from longest to shortest. Eons span billions "
+               "of years (we're in the Phanerozoic). Eons split into eras, like the Mesozoic, the "
+               "age of dinosaurs. Eras split into periods, like the Jurassic and Cretaceous, and "
+               "periods into epochs, like the Holocene we live in, which began about 11,700 years "
+               "ago."},
+    {"id": "geo.plateau_plain_mesa",
+     "sides": [["plateau", "plateaus", "plateaux"], ["plain", "plains"], ["mesa", "mesas"], ["butte", "buttes"]],
+     "answer": "A plain is wide, flat, low-lying land, like the Great Plains, great for farming. A "
+               "plateau is also fairly flat on top but raised well above the land around it, with "
+               "at least one steep side, like the Tibetan Plateau. A mesa is a small, flat-topped "
+               "hill with cliff sides, and a butte is an even narrower one, as in Monument Valley."},
+    {"id": "community.urban_suburban_rural",
+     "sides": [["urban", "city", "cities", "urban areas"], ["suburban", "suburbs", "suburb", "suburbia"],
+               ["rural", "countryside", "rural areas", "country"]],
+     "also": [["urban", "suburban", "suburbs", "suburb", "rural", "community", "communities", "area", "areas",
+               "living", "live", "town"]],
+     "not": ["music", "song", "songs", "dialect"],
+     "answer": "Urban areas are cities: lots of people packed close together, tall buildings, public "
+               "transport, jobs and entertainment nearby, but higher costs and less space. Suburban "
+               "areas are the residential neighborhoods around cities, with houses, yards and "
+               "schools, where people often drive to work. Rural areas are the countryside: farms, "
+               "small towns, open space and longer trips to shops and services."},
+    {"id": "geo.time_zones_daylight_saving",
+     "sides": [["time zone", "time zones"], ["daylight saving", "daylight savings", "daylight saving time", "dst"]],
+     "answer": "Time zones divide the world into regions that share a clock, roughly one per 15° of "
+               "longitude, so noon happens when the sun is about overhead. Daylight saving time "
+               "moves the clocks forward an hour in spring and back in fall to give longer evenings "
+               "in summer. Many places, like most of Asia, Africa and Arizona, don't use it."},
+    {"id": "weather.humidity_dew_point",
+     "sides": [["humidity", "relative humidity"], ["dew point"]],
+     "answer": "Relative humidity is how full of water vapor the air is compared with the most it "
+               "could hold at that temperature, so it rises at night as air cools. The dew point is "
+               "the temperature at which the air would become saturated and dew would form; it's "
+               "the better comfort gauge: under about 13°C (55°F) feels dry, over 18°C (65°F) feels "
+               "muggy."},
+    {"id": "weather.wind_chill_heat_index",
+     "sides": [["wind chill"], ["heat index"], ["feels like", "real feel", "actual temperature"]],
+     "answer": "Both are 'feels like' temperatures. Wind chill applies in cold weather: wind strips "
+               "heat from your skin, so -5°C with a strong wind can feel like -15°C and raise the "
+               "risk of frostbite. The heat index applies in hot weather: humidity stops sweat from "
+               "evaporating, so 32°C at high humidity can feel like 40°C, raising the risk of heat "
+               "stroke."},
 ]
