@@ -3,12 +3,13 @@ forces, simple machines and measurement units."""
 
 PAIRS = [
     {"id": "science.heat_temperature",
-     "sides": [["heat", "heat energy", "thermal energy"], ["temperature", "temperatures"]],
+     "sides": [["heat", "heat energy"], ["temperature", "temperatures"]],
      "not": ["oven", "cook", "cooking", "bake", "baking", "steak", "chicken", "meat"],
-     "answer": "Temperature tells you how hot or cold something is: it reflects the average energy "
-               "of its jiggling particles. Heat is energy on the move, flowing from a hotter object "
-               "to a cooler one. A full bathtub of warm water holds far more heat than a cup of "
-               "boiling water, even though the cup is at the higher temperature."},
+     "answer": "Temperature measures how hot or cold something is, which reflects the average energy "
+               "of its moving particles, and it's read in degrees Celsius or Fahrenheit. Heat is "
+               "energy flowing from a hotter object to a cooler one, measured in joules or calories, "
+               "until both reach the same temperature. A bathtub of warm water holds more thermal "
+               "energy than a cup of boiling water, even though the cup is hotter."},
     {"id": "science.mass_weight",
      "sides": [["mass"], ["weight"]],
      "not": ["muscle", "lose", "losing", "lost", "gain", "gaining", "fat", "body", "diet"],
@@ -169,6 +170,13 @@ PAIRS = [
                "see the sky in a still lake. Refraction is light bending as it passes from one "
                "material into another, which makes a straw look broken in a glass of water and "
                "lets lenses and eyeglasses focus light."},
+    {"id": "science.transparent_opaque",
+     "sides": [["transparent"], ["opaque"]],
+     "answer": "Transparent materials let light pass straight through, so you can see clearly through "
+               "them, like clear glass, water or air. Opaque materials block light completely, so you "
+               "can't see through them and they cast dark shadows, like wood, metal, stone or "
+               "cardboard. In between are translucent materials, like frosted glass or wax paper, "
+               "which let some light through but blur what's behind them."},
     {"id": "science.transparent_translucent_opaque",
      "sides": [["transparent"], ["translucent"], ["opaque"]],
      "answer": "Transparent materials let light pass straight through, so you can see clearly "
