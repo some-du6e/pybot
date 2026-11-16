@@ -128,13 +128,6 @@ PAIRS = [
                "1080), so images look sharper, especially on screens over about 50 inches or when "
                "you sit close. On a small TV across the room the difference is hard to see, and 4K "
                "streaming needs about 25 Mbps of internet."},
-    {"id": "audio.spotify_apple_music",
-     "sides": [["spotify"], ["apple music"]],
-     "answer": "Both have about the same catalog of 100 million-plus songs. Spotify has the best "
-               "playlists and recommendations, a free tier with ads, and works on almost any "
-               "device. Apple Music has no free tier but includes lossless and spatial audio at no "
-               "extra cost and fits neatly with iPhone, Siri and Apple Watch. Try the free trials "
-               "and keep whichever recommends better music for you."},
     {"id": "software.app_website",
      "sides": [["app", "apps", "mobile app", "mobile apps"], ["website", "websites", "web app", "web version", "browser"]],
      "answer": "A website runs in your browser, so it works on any device with nothing to install "
