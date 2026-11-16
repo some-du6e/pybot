@@ -1,0 +1,97 @@
+import unittest
+
+from pybot import Bot
+
+
+def ask(msg):
+    return Bot(seed=7).respond(msg)
+
+
+class DevicesHitTest(unittest.TestCase):
+    """Unseen phrasings: each must reach the device module with the right entry."""
+
+    CASES = [
+        ("Which smartwatch should I get if I have an Android phone?", "smartwatch.popular"),
+        ("My son starts college soon. What kind of laptop should he get?", "computers.laptop_student"),
+        ("What should I look for when buying headphones?", "headphones.choose"),
+        ("We're thinking about a smart thermostat. Is it worth it?", "smart_thermostat.about"),
+        ("What does a fitness tracker actually do?", "fitness_tracker.about"),
+        ("Should I get a Kindle or an iPad for reading in bed?", "computers.kindle_vs_tablet"),
+        ("Is a mac better than a windows pc for a beginner?", "computers.mac_vs_pc"),
+        ("how is a smart watch different from a fitness band", "wearables.smartwatch_vs_tracker"),
+        ("I'm new to photography. What camera should I start with?", "camera.choose"),
+        ("what does iso mean on my camera", "camera.iso"),
+        ("How much RAM do I need in a laptop for college?", "computers.ram"),
+        ("I want to get my mom a smart speaker. Which one is best?", "smart_speaker.popular"),
+        ("Do Alexa devices record everything we say at home?", "smart_home.always_listening"),
+        ("What can a video doorbell do?", "video_doorbell.about"),
+        ("I'm thinking about buying a VR headset. What are some good ones?", "vr_headset.popular"),
+        ("What are smart glasses?", "smart_glasses.about"),
+        ("I'm looking for a good gaming laptop. Any recommendations?", "gaming_pc.popular"),
+        ("Which laptop is best for gaming on a budget?", "computers.laptop_budget"),
+        ("What's the difference between an SSD and a hard drive?", "computers.ssd_vs_hdd"),
+        ("iphone or android, which should i buy?", "phones.iphone_vs_android"),
+        ("Any new trends in mobile phones lately?", "phones.trends"),
+        ("I want to start vlogging. What gear do I need?", "camera.video_creator_gear"),
+        ("What tablet is good for a 6 year old kid?", "computers.tablet_kids"),
+        ("I'm curious about smart rings. What do they do?", "smart_ring.about"),
+        ("What are the different types of cameras?", "camera.types"),
+        ("We'd like to make our house smarter. Where should we start?", "smart_home.choose"),
+        ("Should I buy an inkjet or a laser printer?", "computers.inkjet_vs_laser"),
+        ("What size TV should I get for a small living room?", "tv.size"),
+        ("What are the best noise cancelling headphones?", "headphones.popular"),
+        ("How does noise cancelling work?", "audio.noise_cancelling"),
+        ("Is it OK to leave my phone charging overnight?", "power.charge_overnight"),
+        ("Can I take a power bank in my checked luggage?", "power.bank_on_plane"),
+        ("How does a camera work?", "camera.how_it_works"),
+        ("What are some popular wearable gadgets?", "wearables.popular"),
+        ("Tell me about smart lighting.", "smart_lighting.about"),
+        ("What's the point of a smart plug?", "smart_plug.about"),
+    ]
+
+    def test_cases(self):
+        for msg, note in self.CASES:
+            with self.subTest(msg=msg):
+                c = ask(msg)
+                self.assertEqual((c.module, c.note), ("devices", note))
+
+    def test_answer_is_short_and_specific(self):
+        c = ask("I'm planning to buy a new phone. What are the popular ones?")
+        self.assertIn("Pixel", c.text)
+        self.assertLess(len(c.text), 500)
+
+
+class DevicesNearMissTest(unittest.TestCase):
+    """Messages that mention a device word but are not asking about the device."""
+
+    MISSES = [
+        "My teenager is always on her phone. How can I get her to put it down?",
+        "What's a good age to let my kid watch TV?",
+        "I need to wear something smart for a job interview. Any ideas?",
+        "Is smart clothing appropriate for a wedding?",
+        "What's a good recipe for apple pie?",
+        "Do apples help with weight loss?",
+        "My phone screen cracked. What should I do?",
+        "My laptop keeps crashing. What should I do?",
+        "I just got a new iPhone! Any tips?",
+        "What is the best app for editing photos on my phone?",
+        "What's a good case for my iPhone?",
+        "What TV shows do you recommend?",
+        "What are some good beats for studying?",
+        "What is a monitor lizard?",
+        "How can I reduce echo in my room?",
+        "What kind of film should I watch tonight?",
+        "What's the difference between a film and a movie?",
+        "How do I change the ring on my doorbell?",
+        "What is a smart goal?",
+        "I'm getting a new laptop. What antivirus should I use?",
+    ]
+
+    def test_misses(self):
+        for msg in self.MISSES:
+            with self.subTest(msg=msg):
+                self.assertNotEqual(ask(msg).module, "devices")
+
+
+if __name__ == "__main__":
+    unittest.main()

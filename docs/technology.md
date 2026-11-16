@@ -12,7 +12,7 @@ Knowledge files in `pybot/knowledge/technology/`, one per sub-topic:
 | `social_media.py` | analytics, platforms, privacy settings, growing an audience, scrolling less (adults), cyberbullying, influencers, hashtags |
 | `troubleshooting.py` | video calls (connection, audio), slow computer/phone/internet, Wi-Fi drops, phone signal, battery, overheating, printers, freezes, won't turn on, storage, Bluetooth, passwords and passcodes, charging, water, cracked screens, restarts |
 
-Devices (buying phones, laptops, cameras, wearables, smart home) are a separate task.
+Devices (buying phones, laptops, cameras, wearables, smart home) are covered by the devices module: see "Devices" below.
 Plain "what is X?" definitions usually go to the glossary module (`pybot/glossary/`, score
 about 0.72), which outranks these entries (0.45 to 0.8); these entries answer the other asks
 (how to, which one, is it safe, problem statements).
@@ -31,3 +31,53 @@ Patterns that worked (dev replies went from about 0.05 to 0.85-0.96):
   in a broad entry, or it will outrank the specific ones.
 
 Tests: `tests/test_technology_knowledge.py` (routing of invented phrasings and near misses).
+
+## Devices
+
+`pybot/modules/devices.py` answers questions about gadgets: what a device does, popular picks,
+how to choose one, X-vs-Y pairs and narrow facets (ISO, always-listening speakers, how much RAM).
+Its tables live in `pybot/knowledge/technology/devices/*.py` (one file per sub-topic) as
+`DEVICES`, `PAIRS`, `FACETS` and `IGNORE`, with no `ENTRIES`, so the knowledge module skips them.
+A new data file must be added to `DATA` in devices.py (the gate keeps importlib to the registry).
+Internet, software, security and troubleshooting belong to other files in
+`pybot/knowledge/technology/`.
+
+### How a reply is chosen
+
+1. The device is found anywhere in the message, longest name first, without overlaps:
+   "smartphone camera" is `phone_camera`, not `smartphone` plus `camera`. `IGNORE` phrases
+   ("phone call", "tv shows", "baby monitor") use up their words without naming a device.
+2. The intent comes from the ask clause (`Turn.focus`), not the "I'm thinking of buying X"
+   opener: `types`, `choose` (where to start, what to look for), `popular` (best, recommend,
+   which one) or `about` (purpose, benefits, worth it, what is it). With no cue it falls back on
+   `Turn.qtype`.
+3. A `PAIR` whose two sides both appear wins when the message compares (score 0.82).
+4. Then the first `FACET` whose groups all match (0.8), in file order.
+5. Otherwise the device's answer for the intent (0.74 with a cue, 0.66 from qtype alone), only if
+   the device heads the subject of the ask: "good laptop for college" yes, "app for my laptop" or
+   "phone case" no. Problems ("keeps crashing", "cracked") and owned devices with a vague ask
+   ("I just got an iPhone, any tips?") get nothing from this module.
+
+### Formats
+
+```python
+DEVICES = [{"id": "smartwatch", "names": ["smartwatch", "smart watch", "apple watch"],  # plurals automatic
+            "not": [...],              # optional: words that rule this device out
+            "about": "...", "popular": "...", "choose": "...", "types": "..."}]   # any subset
+PAIRS = [{"id": "camera.dslr_vs_mirrorless", "a": ["@dslr"], "b": ["@mirrorless"],
+          "also": [[...]], "not": [...], "answers": ["..."]}]
+FACETS = [{"id": "camera.iso", "any": ["iso"], "also": [["@camera", "photo", "settings"]],
+           "intent": ["popular", "choose"],   # optional: only for these intents
+           "skip_intent": ["popular"],        # optional: never for these
+           "not": [...], "answers": ["..."]}]
+```
+
+`@id` in a group means "that device was named". Phrases are whole words on normalized text and
+also match a plural ending, so a `not` entry "window" also blocks "windows".
+
+### Notes
+
+- Keep product names to lasting lines (iPhone, Galaxy S, Pixel, MacBook Air, Echo Dot), not model
+  years or prices.
+- `tests/test_devices.py` holds unseen phrasings and near misses (apple the fruit, smart clothes
+  for an interview, TV shows, phone addiction). Add both for every new entry.

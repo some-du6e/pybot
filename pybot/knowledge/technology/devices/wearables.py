@@ -1,0 +1,128 @@
+"""Wearables: smartwatches, fitness trackers, smart rings, smart glasses, VR headsets and smart
+clothing. Format: docs/technology.md."""
+
+DEVICES = [
+    {"id": "smartwatch",
+     "names": ["smartwatch", "smart watch", "apple watch", "galaxy watch", "samsung galaxy watch", "pixel watch",
+               "garmin watch",
+               "wear os watch", "fitbit sense"],
+     "about": ["A smartwatch puts your phone's most useful features on your wrist: it shows notifications, calls "
+               "and messages, tracks steps, heart rate, workouts and sleep, and lets you control music, pay with "
+               "a tap and use GPS on runs. Many also add safety features like fall detection and emergency SOS."],
+     "popular": ["With an iPhone, the Apple Watch is the obvious pick, since it only works with iPhones. On "
+                 "Android, look at the Samsung Galaxy Watch or Google Pixel Watch. Garmin watches like the Forerunner "
+                 "and Venu are runners' favorites thanks to great GPS and a battery that lasts a week or more, and "
+                 "Amazfit is a good budget choice."],
+     "choose": ["Start with your phone: the Apple Watch works only with iPhone, while the Galaxy Watch and Pixel "
+                "Watch suit Android. Then decide what matters most: battery life (Apple, Samsung and Google need "
+                "charging every day or two, Garmin lasts a week or more), fitness features like GPS and heart-rate "
+                "tracking, and a size that feels comfortable all day."]},
+    {"id": "fitness_tracker",
+     "names": ["fitness tracker", "activity tracker", "fitness band", "fitness watch", "fitbit", "step tracker",
+               "step counter", "pedometer", "health tracker", "whoop", "whoop band", "smart band", "mi band"],
+     "about": ["A fitness tracker is a slim wristband that counts steps, measures heart rate, and logs workouts, "
+               "calories and sleep, then syncs it all to an app on your phone. It's simpler and cheaper than a "
+               "smartwatch, and the battery often lasts a week or more."],
+     "popular": ["Popular fitness trackers are the Fitbit Charge and Inspire, the Garmin Vivosmart and the Xiaomi "
+                 "Smart Band, which is the best value. If you'd rather not have a screen, the Whoop band and the "
+                 "Oura ring focus on sleep and recovery, though both need a subscription."],
+     "choose": ["Pick by what you'll track: for steps, sleep and heart rate, any Fitbit, Garmin or Xiaomi band does "
+                "the job; for running or cycling, get one with built-in GPS so you can leave your phone at home. "
+                "Then check battery life (a week or more is common), water resistance for swimming, and whether "
+                "key features need a subscription, as with Whoop and Fitbit Premium."]},
+    {"id": "smart_ring",
+     "names": ["smart ring", "oura", "oura ring", "galaxy ring", "samsung galaxy ring", "ultrahuman ring",
+               "ringconn"],
+     "about": ["A smart ring is a fitness tracker shaped like a ring: it measures sleep, heart rate, heart-rate "
+               "variability, skin temperature and activity, then syncs to an app, with no screen and a battery "
+               "that lasts about a week. The Oura Ring is the best known; the Samsung Galaxy Ring and Ultrahuman "
+               "Ring Air work without a monthly subscription."]},
+    {"id": "smart_glasses",
+     "names": ["smart glasses", "ray ban meta", "ray bans meta", "meta glasses", "meta ray ban", "meta ray bans",
+               "ar glasses", "augmented reality glasses", "xreal", "echo frames"],
+     "about": ["Smart glasses look like normal glasses but add a camera, open-ear speakers, microphones and "
+               "sometimes a small display. The Ray-Ban Meta glasses let you take photos and video, listen to "
+               "music, take calls and ask an AI assistant hands-free, while display glasses like Xreal project a "
+               "big virtual screen for movies, games or work."],
+     "popular": ["The best-known smart glasses are the Ray-Ban Meta (camera, open-ear speakers and a voice "
+                 "assistant), Xreal and Viture glasses that act as a large virtual screen for your phone, laptop or "
+                 "console, and Amazon's Echo Frames, which bring Alexa and audio to everyday frames."]},
+    {"id": "vr_headset",
+     "names": ["vr headset", "virtual reality headset", "vr goggles", "mixed reality headset", "meta quest",
+               "oculus", "oculus quest", "quest 3", "quest 3s", "vision pro", "apple vision pro", "psvr", "psvr2",
+               "playstation vr", "vr set", "virtual reality set"],
+     "about": ["A VR headset covers your eyes with screens and tracks your head and hands, so you feel inside a "
+               "3D world for games, workouts, movies and social apps. Mixed-reality headsets like the Meta Quest "
+               "3 can also show your real room through cameras and blend virtual objects into it."],
+     "popular": ["The Meta Quest 3 and the cheaper Quest 3S are the most popular because they're standalone, with "
+                 "no PC or console needed. PlayStation VR2 suits PS5 owners, PC gamers often link a Quest or use a "
+                 "Valve Index, and the Apple Vision Pro is the premium mixed-reality option."]},
+    {"id": "wearables",
+     "names": ["wearable", "wearable device", "wearable tech", "wearable technology", "wearable gadget",
+               "wearable display", "wearable electronics", "wearable computer", "wearable health tech",
+               "wearable fitness tech", "wearable health device"],
+     "about": ["Wearable tech means gadgets you wear that track or show information: smartwatches and fitness "
+               "bands log steps, heart rate and sleep and show phone notifications, smart rings track sleep and "
+               "recovery, and smart glasses or headsets put a display in front of your eyes. They sync with an app "
+               "on your phone, so you can follow trends over time."],
+     "types": ["The most common wearables with displays are smartwatches and fitness bands on your wrist, smart "
+               "glasses that show notifications or directions in front of your eyes, and VR or mixed-reality "
+               "headsets such as the Meta Quest and Apple Vision Pro. Smart rings like the Oura and smart clothing "
+               "track your health without any screen."],
+     "popular": ["The most popular wearables are the Apple Watch, Samsung Galaxy Watch and Garmin watches, Fitbit "
+                 "and Xiaomi fitness bands, the Oura smart ring, Ray-Ban Meta smart glasses, and the Meta Quest VR "
+                 "headset. Wireless earbuds like AirPods count too, and many add health features."]},
+    {"id": "smart_clothing",
+     "names": ["smart clothing", "smart clothes", "smart fabric", "smart fabrics", "smart textile",
+               "smart textiles", "smart garment", "smart shirt", "smart apparel", "e textile", "e textiles",
+               "electronic textile", "connected clothing", "wearable clothing", "smart sock", "smart jacket"],
+     "not": ["interview", "wedding", "dress code", "formal", "office", "funeral", "dinner", "party",
+             "smart casual", "business casual", "dressy", "suit", "outfit", "wear to", "dress"],
+     "about": ["Smart clothing has sensors or electronics built into the fabric, so the garment itself can track "
+               "things like heart rate, breathing, posture or muscle activity and send the data to your phone. "
+               "Examples include shirts and sports bras with heart-rate sensors such as Hexoskin, socks that "
+               "analyse your running form, and heated jackets you control from an app."],
+     "popular": ["Well-known smart clothing includes Hexoskin shirts that track heart rate and breathing, "
+                 "Sensoria socks that analyse running form, Nadi X yoga pants that buzz to correct your pose, and "
+                 "battery-heated jackets and gloves you adjust from an app."]},
+]
+
+PAIRS = [
+    {"id": "wearables.smartwatch_vs_tracker",
+     "a": ["@smartwatch"], "b": ["@fitness_tracker", "@smart_ring"],
+     "answers": ["A fitness tracker focuses on health basics like steps, heart rate and sleep, with a small screen "
+                 "and a battery that lasts a week or more. A smartwatch does all that plus apps, calls, messages, "
+                 "payments, music and maps, but usually needs charging every day or two and costs more. Choose a "
+                 "tracker for simple health tracking, a smartwatch if you want your phone on your wrist."]},
+    {"id": "wearables.apple_watch_vs_others",
+     "a": ["apple watch"], "b": ["galaxy watch", "garmin", "fitbit", "pixel watch"],
+     "answers": ["The Apple Watch has the best apps and iPhone integration, with ECG, fall detection and Apple Pay, "
+                 "but it only works with iPhones and needs charging about daily. Samsung's Galaxy Watch and the Pixel "
+                 "Watch are the Android equivalents, while Garmin and Fitbit focus on fitness, with longer battery "
+                 "life (Garmin lasts a week or more) and work with both iPhone and Android."]},
+    {"id": "wearables.vr_vs_ar",
+     "a": ["virtual reality", "vr"], "b": ["augmented reality", "ar", "mixed reality"],
+     "answers": ["Virtual reality (VR) replaces what you see with a fully digital world, using a headset that "
+                 "blocks out your surroundings. Augmented reality (AR) adds digital images on top of the real world, "
+                 "like Pokemon Go on a phone or directions shown in smart glasses. Mixed-reality headsets such as "
+                 "the Meta Quest 3 and Apple Vision Pro can do both."]},
+]
+
+FACETS = [
+    {"id": "wearables.watch_sleep_tracking",
+     "any": ["track my sleep", "track sleep", "sleep tracking", "tracks sleep", "monitor my sleep", "monitor sleep"],
+     "also": [["@smartwatch", "@fitness_tracker", "@smart_ring", "@wearables"]],
+     "answers": ["Yes: most smartwatches, fitness bands and smart rings track sleep using motion and heart-rate "
+                 "sensors, estimating how long you slept, your light, deep and REM stages, and how often you woke. "
+                 "The numbers are estimates rather than lab-accurate, so watch the trends over weeks. Smart rings "
+                 "like the Oura and Garmin or Fitbit devices are known for good sleep tracking."]},
+    {"id": "wearables.watch_accuracy",
+     "any": ["accurate", "accuracy", "reliable", "trust"],
+     "also": [["@smartwatch", "@fitness_tracker", "@smart_ring"],
+              ["heart rate", "calorie", "calories", "steps", "sleep", "blood pressure", "oxygen", "data",
+               "readings", "health"]],
+     "answers": ["Wrist trackers are quite accurate for steps and resting heart rate, decent for sleep duration, "
+                 "and least reliable for calories burned, which can be off by 20 to 40%. Heart rate during intense "
+                 "intervals can lag, so a chest strap is better for serious training. Use the numbers for trends "
+                 "rather than exact values."]},
+]
