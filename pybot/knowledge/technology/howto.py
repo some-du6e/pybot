@@ -1,7 +1,7 @@
 """Everyday how-tos for phones and computers: screenshots and screen recording, showing a phone
-or laptop on the TV, moving photos to a computer, moving to a new phone, finding a lost phone,
+or laptop on the TV, moving photos to a computer, finding a lost phone,
 uninstalling apps, keyboard shortcuts, Wi-Fi passwords, cleaning screens, shutting down at night,
-charging habits, getting rid of old devices, organizing files, eye strain, learning the basics,
+getting rid of old devices, organizing files, eye strain, learning the basics,
 helping parents with tech, pop-ups and ads, to-do apps and Linux."""
 
 PHONE = ["phone", "phones", "phone's", "smartphone", "smartphones", "iphone", "iphones", "android", "cellphone",
@@ -71,23 +71,6 @@ ENTRIES = [
                  "and choose Import; on a Mac, open Photos or Image Capture. Wirelessly, turn on iCloud Photos or "
                  "Google Photos backup on the phone and the pictures appear at icloud.com or photos.google.com, "
                  "ready to download, and AirDrop is quickest from an iPhone to a Mac."]},
-    {"id": "technology.howto.new_phone_transfer",
-     "any": ["transfer everything", "transfer my data", "transfer data", "transfer all my", "move everything",
-             "move my data", "move all my data", "move all my stuff", "data over", "everything over",
-             "switch from android to iphone", "switching from android to iphone", "switch from iphone to android",
-             "switching from iphone to android", "switch to iphone", "switch to android", "switching to iphone",
-             "switching to android", "set up my new phone", "setting up my new phone", "set up a new phone",
-             "setting up a new phone", "transfer my contacts", "move my contacts", "old phone to my new phone",
-             "old phone to new phone", "to my new phone", "to the new phone", "onto my new phone",
-             "to a new phone"],
-     "also": [PHONE + ["contacts", "photos", "data", "new one"]],
-     "not": ["number", "carrier", "sim only", "buy", "buying", "which phone", "should i get", "recommend*",
-             "should i", "worth", "or keep", "upgrade"],
-     "answers": ["Keep both phones charged and on Wi-Fi. From iPhone to iPhone, hold them side by side during setup "
-                 "and Quick Start copies everything; between Android phones, sign in with the same Google account "
-                 "and follow the copy prompts (Samsung's Smart Switch also works). Going from Android to iPhone, "
-                 "use Apple's Move to iOS app; from iPhone to Android, use the cable or app the setup screen "
-                 "offers. WhatsApp chats have their own transfer option in its settings."]},
     {"id": "technology.howto.lost_phone",
      "any": ["lost my phone", "lost my iphone", "find my phone", "find my iphone", "phone was stolen",
              "phone got stolen", "stolen phone", "lost phone", "misplaced my phone", "can not find my phone",
@@ -153,22 +136,6 @@ ENTRIES = [
                  "computer or phone at least once a week, though, since that clears memory, finishes installing "
                  "updates and fixes many small glitches. Shut it down fully if you won't use it for several "
                  "days."]},
-    {"id": "technology.howto.charging_habits",
-     "any": ["charge my phone overnight", "charging overnight", "charge overnight", "charged overnight",
-             "leave my phone charging", "leave it charging", "leave my laptop plugged in", "leave it plugged in",
-             "keep it plugged in", "keep my laptop plugged in", "let my battery die", "let the battery die",
-             "drain the battery", "let it die", "charge to 100", "100 percent", "80 percent",
-             "ruin the battery", "ruin my battery", "damage the battery", "damage my battery",
-             "bad for the battery", "bad for my battery", "good for the battery", "battery lifespan",
-             "fast charging", "fast charger*", "wireless charging", "wireless charger*", "charging habits",
-             "kill the battery", "plugged in all the time", "overcharg*", "always plugged in"],
-     "also": [DEVICE + ["battery", "batteries", "charge", "charging", "charger"]],
-     "not": ["car", "cars", "electric car*", "ev", "scooter", "bike", "buy", "buying", "which charger"],
-     "answers": ["Charging overnight is fine: phones stop at 100%, and newer ones (Optimized Battery Charging on "
-                 "iPhone, Adaptive Charging on Android) hold at 80% until shortly before you wake. What wears a "
-                 "lithium-ion battery out is heat and running it down to 0% often, so top up whenever it suits "
-                 "you, don't charge under a pillow or in a hot car, and keep it roughly between 20 and 80% when "
-                 "you can."]},
     {"id": "technology.howto.old_devices",
      "any": ["old phone", "old phones", "old laptop", "old laptops", "old computer", "old computers", "old tablet",
              "old ipad", "old iphone", "old electronics", "old devices", "e waste", "electronic waste", "old pc",

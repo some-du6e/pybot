@@ -1,6 +1,32 @@
 """Computer and internet history: the first computers, ENIAC, the first PCs, who made the
 internet and the web, the first phones and email."""
 
+_FOUNDERS = (
+    ("apple", "Apple was founded in 1976 by Steve Jobs, Steve Wozniak and Ronald Wayne in California, starting "
+              "with the Apple I computer that Wozniak built by hand; the Apple II, Macintosh, iPod and iPhone "
+              "followed."),
+    ("microsoft", "Microsoft was founded in 1975 by childhood friends Bill Gates and Paul Allen in Albuquerque, "
+                  "New Mexico, to write software for the Altair computer; MS-DOS and then Windows (1985) made it the "
+                  "giant of PC software."),
+    ("google", "Google was founded in 1998 by Larry Page and Sergey Brin, two Stanford PhD students, in a rented "
+               "garage in Menlo Park, California; their idea of ranking pages by the links pointing to them made its "
+               "search far better than rivals."),
+    ("facebook", "Facebook was launched in 2004 by Mark Zuckerberg and his Harvard roommates, first for Harvard "
+                 "students only, and opened to everyone in 2006; the company renamed itself Meta in 2021."),
+    ("amazon", "Amazon was founded by Jeff Bezos in 1994 in his garage in Bellevue, Washington, as an online "
+               "bookstore, and grew into the \"everything store\" and the cloud giant AWS."),
+    ("youtube", "YouTube was founded in 2005 by three former PayPal employees, Chad Hurley, Steve Chen and Jawed "
+                "Karim, whose \"Me at the zoo\" was the first video; Google bought it in 2006 for $1.65 billion."),
+)
+
+
+def founders_answer(turn, ctx):
+    for name, text in _FOUNDERS:
+        if turn.has(name):
+            return text
+    return _FOUNDERS[0][1]
+
+
 ENTRIES = [
     {"id": "technology.history.first_computer",
      "any": ["first computer", "first computers", "first electronic computer", "eniac", "earliest computer*",
@@ -8,7 +34,8 @@ ENTRIES = [
              "invented the first computer", "history of computers", "history of the computer",
              "computer history", "first digital computer", "first programmable computer", "babbage",
              "analytical engine", "who made the computer", "who created the computer", "computer invented",
-             "computers invented", "computers were invented", "computer was invented"],
+             "computers invented", "computers were invented", "computer was invented", "father of the computer",
+             "father of computers", "father of computing", "father of modern computers", "father of the modern computer"],
      "answers": ["Charles Babbage designed the first general-purpose mechanical computer, the Analytical Engine, in "
                  "the 1830s, and Ada Lovelace wrote what's considered the first program for it. The first "
                  "general-purpose electronic computer was ENIAC, completed in 1945 at the University of "
@@ -57,4 +84,46 @@ ENTRIES = [
                  "sign to separate the user's name from the computer's. Email became the network's most popular "
                  "use within a couple of years, and free webmail like Hotmail (1996) and Gmail (2004) brought it "
                  "to everyone."]},
+    {"id": "technology.history.computer_mouse",
+     "any": ["invented the mouse", "invented the computer mouse", "first computer mouse", "first mouse",
+             "computer mouse invented", "mouse was invented", "history of the mouse", "invent the mouse",
+             "douglas engelbart", "engelbart"],
+     "answers": ["Douglas Engelbart invented the computer mouse at the Stanford Research Institute; the first one, "
+                 "built in 1964, was a wooden box with two metal wheels, and he showed it off in his famous 1968 "
+                 "\"Mother of All Demos\". Apple's Lisa and Macintosh made it mainstream in the 1980s, and optical "
+                 "mice replaced the rolling ball in the late 1990s."]},
+    {"id": "technology.history.founders",
+     "any": ["founded apple", "founder of apple", "founders of apple", "started apple", "apple founded",
+             "apple was founded", "founded microsoft", "founder of microsoft", "founders of microsoft",
+             "microsoft founded", "microsoft was founded", "started microsoft", "founded google",
+             "founders of google", "founder of google", "google founded", "google was founded", "started google",
+             "founded facebook", "facebook founded", "facebook was founded", "founder of facebook",
+             "started facebook", "founded amazon", "amazon founded", "amazon was founded", "founder of amazon",
+             "started amazon", "founded youtube", "youtube founded", "youtube was founded", "founder of youtube",
+             "started youtube", "who created google", "who created facebook", "who made google",
+             "who made facebook", "who created youtube", "who invented google", "who invented facebook",
+             "who invented youtube", "history of apple", "history of microsoft", "history of google"],
+     "answers": [founders_answer]},
+    {"id": "technology.history.first_social_media",
+     "any": ["first social media", "first social network*", "history of social media", "social media start",
+             "social media started", "social media begin", "social media began", "social media invented",
+             "invented social media", "social media was invented", "social media come from", "origin of social media",
+             "oldest social media"],
+     "answers": ["Six Degrees, launched in 1997, is usually called the first social media site: you made a profile "
+                 "and listed your friends. Friendster (2002) and MySpace (2003) came next, then Facebook (2004), "
+                 "YouTube (2005), Twitter (2006) and Instagram (2010), with TikTok going global in 2018."]},
+    {"id": "technology.history.turing",
+     "any": ["alan turing", "turing test", "turing machine", "turing"],
+     "answers": ["Alan Turing was a British mathematician who laid the foundations of computer science: his 1936 "
+                 "\"Turing machine\" described how any computer works, and during World War II he helped break "
+                 "Germany's Enigma code at Bletchley Park. In 1950 he proposed the Turing test, which asks whether "
+                 "a machine can chat so convincingly that you can't tell it from a person."]},
+    {"id": "technology.history.first_program",
+     "any": ["first programming language", "first coding language", "oldest programming language",
+             "first computer program", "first programmer", "first computer programmer", "ada lovelace",
+             "first program ever", "history of programming"],
+     "answers": ["Ada Lovelace wrote the first published computer program in 1843, for Babbage's Analytical Engine, "
+                 "which is why she's called the first programmer. The first widely used programming language was "
+                 "FORTRAN, created by John Backus's team at IBM in 1957 for scientific calculations, and COBOL "
+                 "followed for business in 1959."]},
 ]

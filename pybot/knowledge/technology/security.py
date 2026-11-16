@@ -31,7 +31,8 @@ ENTRIES = [
              "keylogger*", "computer worm*"],
      "also": [["what is", "what are", "what does", "what exactly", "mean", "means", "definition", "difference",
                "explain", "types", "kinds", "how does", "how do", "work", "works", "is it"]],
-     "not": HEALTH + CAREER + ["protect", "protecting", "prevent", "avoid", "keep", "safe", "remove", "get rid",
+     "not": HEALTH + CAREER + ["protect", "protecting", "prevent", "avoid", "keep my", "keep it", "keep them",
+                               "safe", "remove", "get rid",
                                "signs", "infected", "have a", "got a", "has a", "think"],
      "answers": ["Malware is any software made to harm you or your device: viruses that spread between files and "
                  "computers, spyware that secretly records what you do, ransomware that locks your files until "

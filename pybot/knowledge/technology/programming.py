@@ -61,7 +61,8 @@ ENTRIES = [
              "languages for", "python or", "or python", "language should i use", "languages should i use",
              "language should i start"],
      "also": [CODING],
-     "not": HUMAN_LANGUAGE,
+     "not": HUMAN_LANGUAGE + ["first programming language", "oldest programming language", "first coding language",
+                              "history of programming", "invented"],
      "answers": [languages_answer]},
     {"id": "technology.programming.learn_to_code",
      "any": ["learn to code", "learn coding", "learn programming", "learning to code", "learning programming",
@@ -81,8 +82,29 @@ ENTRIES = [
                "where should i start", "where can i start", "get started", "how do i start", "teach myself",
                "resources", "course", "courses", "classes", "class", "books", "tutorials", "websites", "self study"]],
      "not": HUMAN_LANGUAGE + ["kid", "kids", "child", "children", "son", "daughter", "teen", "teens", "language",
-                              "languages", "tv", "degree", "career", "job", "jobs", "salary", "bootcamp*"],
+                              "languages", "tv", "degree", "career", "job", "jobs", "salary", "bootcamp*",
+                              "how long", "hard to learn", "difficult to learn", "too old", "smart enough",
+                              "how much time", "math", "maths", "hard", "difficult"],
      "answers": [LEARN_TO_CODE]},
+    {"id": "technology.programming.how_hard",
+     "any": ["coding", "programming", "to code", "python", "javascript", "web development", "software development"],
+     "also": [["how long", "hard to learn", "difficult to learn", "hard", "difficult", "easy to learn", "too old",
+               "math", "maths", "smart enough", "how much time"]],
+     "not": HUMAN_LANGUAGE + ["kid", "kids", "child", "children", "son", "daughter", "teen", "teens", "snake*",
+                              "reptile*", "pet", "language", "languages", "tv", "salary", "job", "jobs", "career"],
+     "answers": ["Most people can write small useful programs after one to three months of steady practice, and "
+                 "getting job-ready usually takes six months to a year or more. Coding is less about math than "
+                 "about breaking a problem into small logical steps, so it's learnable at any age; the hard part is "
+                 "sticking with it through the frustrating first weeks, which is easiest when you build projects "
+                 "you care about."]},
+    {"id": "technology.programming.front_back_end",
+     "any": ["front end", "frontend", "back end", "backend", "full stack", "fullstack"],
+     "also": [CODING + ["developer", "developers", "development", "web", "difference", "what is", "what does"]],
+     "not": ["car", "truck", "body", "back end of", "front end of", "alignment", "loader"],
+     "answers": ["The front end is everything you see and click in a website or app, built with HTML, CSS and "
+                 "JavaScript (often with a framework like React). The back end runs on servers, storing data, "
+                 "handling logins and doing the work behind the scenes, in languages like Python, JavaScript "
+                 "(Node.js), Java or PHP with a database such as PostgreSQL. A full-stack developer does both."]},
     {"id": "technology.programming.kids_coding",
      "any": ["coding", "programming", "learn to code", "write code", "writing code", "coder", "coders"],
      "also": [["kid", "kids", "child", "children", "son", "daughter", "teen", "teens", "teenager*", "year old",

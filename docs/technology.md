@@ -10,6 +10,8 @@ Knowledge files in `pybot/knowledge/technology/`, one per sub-topic:
 | `computer_history.py` | first computer (Babbage, ENIAC), first PCs, ARPANET and TCP/IP, the web, first phones, first email |
 | `security.py` | malware, virus protection and signs, antivirus, phone and computer hacking, hacked accounts, app safety, passwords, managers, 2FA, passkeys, phishing, scams, public and home Wi-Fi, video-call security, privacy, parental controls, webcams, backups |
 | `social_media.py` | analytics, platforms, privacy settings, growing an audience, scrolling less (adults), cyberbullying, influencers, hashtags |
+| `howto.py` | screenshots and screen recording, phone or laptop to TV, photos to computer, lost phone, uninstalling, shortcuts, Wi-Fi passwords, cleaning, sleep vs shut down, old devices, organizing files, eye strain, beginners and helping parents, pop-ups and ads, to-do apps, Linux |
+| `ai_crypto.py` | AI and jobs, everyday AI use, AI risks and accuracy, how AI learns, crypto as an investment (definitions stay in the glossary) |
 | `troubleshooting.py` | video calls (connection, audio), slow computer/phone/internet, Wi-Fi drops, phone signal, battery, overheating, printers, freezes, won't turn on, storage, Bluetooth, passwords and passcodes, charging, water, cracked screens, restarts |
 
 Devices (buying phones, laptops, cameras, wearables, smart home) are covered by the devices module: see "Devices" below.

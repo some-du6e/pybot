@@ -89,4 +89,51 @@ ENTRIES = [
                  "the same topic so people can find them. On Instagram and TikTok, three to five specific hashtags "
                  "that match your post (#sourdoughbaking rather than #food) work better than a long list of "
                  "generic ones."]},
+    {"id": "technology.social.pros_cons",
+     "any": ["benefits of social media", "advantages of social media", "pros and cons", "good for", "bad for",
+             "good things about", "positive effects", "negative effects", "effects of social media",
+             "impact of social media", "affect*", "healthy", "unhealthy", "mental health", "good or bad",
+             "benefits", "advantages", "disadvantages", "downsides", "harmful", "toxic"],
+     "also": [SOCIAL],
+     "not": KIDS + ["privacy", "private", "analytics", "followers", "business", "marketing", "post", "posting",
+                    "algorithm*", "career", "job", "jobs", "marketplace"],
+     "answers": ["Social media is great for keeping up with faraway friends and family, finding communities around "
+                 "your interests, and discovering news, ideas and job openings. The downsides come with heavy use: "
+                 "comparing yourself with other people's highlight reels, scrolling that eats into sleep and time "
+                 "with people, and misinformation. Curating who you follow and setting daily time limits keeps "
+                 "most of the good with less of the bad."]},
+    {"id": "technology.social.delete_account",
+     "any": ["delete my account", "delete my facebook", "delete my instagram", "delete my tiktok",
+             "delete my twitter", "delete facebook", "delete instagram", "deactivate my", "deactivate facebook",
+             "deactivate instagram", "close my account", "remove my account", "delete my snapchat",
+             "delete social media", "quit facebook", "leave facebook", "deleting my account", "delete my profile",
+             "deactivating my"],
+     "also": [SOCIAL + ["account", "profile"]],
+     "not": ["bank", "email account", "gmail", "netflix", "amazon", "subscription"],
+     "answers": ["It's in each app's settings: on Facebook and Instagram go to Settings > Accounts Center > Personal "
+                 "details > Account ownership and control, on TikTok to Settings > Account > Deactivate or delete "
+                 "account, and on X to Settings > Your account > Deactivate. Download your photos and data from the "
+                 "same menu first; deactivating just hides your profile until you log back in, while deletion "
+                 "becomes final after about 30 days."]},
+    {"id": "technology.social.when_to_post",
+     "any": ["best time to post", "when should i post", "when to post", "what time to post", "how often should i post",
+             "how often to post", "posting schedule", "best day to post", "best times to post", "times to post"],
+     "answers": ["Weekday mornings around 8 to 11 a.m. and evenings around 6 to 9 p.m. in your audience's time zone "
+                 "are good starting points on most platforms, and LinkedIn does best on weekday mornings. Your own "
+                 "analytics (Instagram Insights, TikTok Analytics) show when your followers are actually online, "
+                 "so test a few slots for two weeks and stick with what works; posting consistently matters more "
+                 "than the exact hour."]},
+    {"id": "technology.social.for_business",
+     "any": ["social media for my business", "social media for business", "social media for a business",
+             "social media for my small business", "promote my business", "market my business",
+             "marketing my business", "grow my business online", "social media marketing", "promote my small business",
+             "promoting my business", "social media strategy", "instagram for my business",
+             "facebook for my business", "tiktok for my business", "business on social media",
+             "business on instagram", "promote my shop", "promote my bakery", "promote my store"],
+     "not": ["career", "job", "jobs", "degree", "course", "salary"],
+     "answers": ["Pick one or two platforms where your customers already are (Instagram and Facebook for local "
+                 "shops, LinkedIn for business clients, TikTok for younger buyers), set up a free business profile, "
+                 "and post consistently: behind-the-scenes clips, customer stories and short how-to videos beat "
+                 "sales pitches. Reply to comments and messages quickly, and keep your hours and contact details "
+                 "current, including on your Google Business Profile."]},
 ]

@@ -182,4 +182,34 @@ ENTRIES = [
                  "so your face is well lit, and wear headphones with a mic to avoid echo. Join a couple of "
                  "minutes early to test sound and video, mute when you're not talking, and look at the camera "
                  "rather than the screen when you speak so it feels like eye contact."]},
+    {"id": "technology.software.screen_share",
+     "any": ["share my screen", "share the screen", "screen share", "screen sharing", "sharing my screen",
+             "present my screen", "share a screen", "share screen", "sharing the screen"],
+     "not": ["screen time"],
+     "answers": ["Click the Share Screen button in the meeting toolbar (it's called Share in Teams and Present now "
+                 "in Google Meet), then pick the whole screen or just one window. Sharing a single window is "
+                 "safer, since notifications and other tabs stay private. Tick \"share sound\" if you're playing "
+                 "a video, and press the same button again to stop."]},
+    {"id": "technology.software.record_call",
+     "any": ["record a video call", "record a zoom", "record my zoom", "record the zoom", "record the meeting",
+             "record a meeting", "record meetings", "record my meeting", "recording a meeting", "record calls",
+             "record a call", "record the call", "record video calls", "record my calls", "recording calls",
+             "recording video calls", "record facetime", "record a facetime", "record a teams",
+             "record zoom", "record teams", "recording zoom", "recording the meeting", "record online meetings"],
+     "answers": ["In Zoom, Teams and Google Meet, the host (or anyone they allow) clicks Record in the toolbar or the "
+                 "More menu, and everyone sees a notice that recording has started; cloud recording usually needs "
+                 "a paid or work plan, while Zoom's free plan saves to your computer. FaceTime and WhatsApp have no "
+                 "record button, so use your device's screen recorder, and always ask everyone first, since "
+                 "recording without consent is illegal in some places."]},
+    {"id": "technology.software.call_background",
+     "any": ["virtual background*", "blur my background", "blur the background", "background blur",
+             "change my background", "zoom background*", "teams background*", "background on zoom",
+             "background on teams", "messy background", "hide my background", "my background", "background effect*",
+             "blurred background", "blur background"],
+     "also": [VIDEO_CALL + ["call", "calls", "meeting", "meetings", "webcam", "camera", "video"]],
+     "not": ["wallpaper", "lock screen", "home screen", "check", "criminal", "job", "photo", "photos", "picture"],
+     "answers": ["Zoom, Teams and Google Meet all have it built in: look for Background effects in Teams and Meet, or "
+                 "Backgrounds & effects under the arrow next to Stop Video in Zoom, where you can blur what's "
+                 "behind you or pick an image. Blur looks the most natural, and a plain wall behind you with light "
+                 "facing you makes any background look better."]},
 ]

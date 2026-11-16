@@ -258,4 +258,12 @@ ENTRIES = [
                  "top of newsletters), then archive everything older than a month in one go. Set up filters or "
                  "rules that label receipts, newsletters and notifications and skip the inbox, and check email at "
                  "a few set times a day, replying right away to anything that takes under two minutes."]},
+    {"id": "technology.internet.isp",
+     "any": ["isp", "isps", "internet service provider", "internet service providers"],
+     "also": [["what is", "what does", "what are", "mean", "means", "stand for", "explain", "what do"]],
+     "not": ["choose", "choosing", "best", "which", "switch", "compare", "cheaper", "slow", "drops"],
+     "answers": ["An ISP (internet service provider) is the company that connects your home or phone to the "
+                 "internet, such as Comcast Xfinity, AT&T, Verizon or Spectrum in the US, or BT and Virgin Media in "
+                 "the UK. You pay it monthly for a plan with a set speed, and it supplies the line (fiber, cable, "
+                 "DSL or wireless) and usually the modem or router."]},
 ]
