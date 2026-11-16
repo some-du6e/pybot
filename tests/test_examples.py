@@ -25,7 +25,7 @@ HITS = [
     ("What are the layers of the atmosphere called?", "earth.atmosphere_layers"),
     ("Tell me some popular podcasts for my commute", "ent.podcasts"),
     ("what r some popular card games to play at a family reunion", "ent.card_games"),
-    ("What are some popular board games for two players?", "ent.two_player_games"),
+    ("Can you recommend board games that work with just two people?", "ent.two_player_games"),
     ("What are the main types of motorcycles?", "transport.motorcycles"),
     ("It is freezing outside. What are some hearty soups I could make?", "food.soups"),
     ("I'm redoing my kitchen floor. What flooring options are there?", "home.flooring"),
@@ -92,7 +92,7 @@ class ExamplesModuleTest(unittest.TestCase):
                 self.assertIsNone(MODULE.match(make_turn(msg)))
 
     def test_one_fact_ask_scores_low(self):
-        found = MODULE.match(make_turn("What is the main part of a plant that makes food?"))
+        found = MODULE.match(make_turn("What is the longest bone in the human body?"))
         self.assertTrue(found is None or found[1] <= 0.35)
 
     def test_now_pointer(self):
@@ -101,7 +101,7 @@ class ExamplesModuleTest(unittest.TestCase):
         self.assertNotIn("this week", self.respond("What are some popular TV shows?").text)
 
     def test_bare_ask_takes_category_from_context(self):
-        c = self.respond("I'm looking for a new herbal tea to try. What are some popular options?")
+        c = self.respond("My sister just got into herbal tea. What are some popular options?")
         self.assertEqual(c.note, "food.herbal_teas")
         self.assertLess(c.score, 0.7)
 

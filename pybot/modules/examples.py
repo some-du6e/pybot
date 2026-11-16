@@ -14,7 +14,7 @@ message, a trailing * matches any ending of the last word.
      "answers": ["Popular herbal teas are ..."]}
 
 The ask clause (Turn.focus) must name the category. A bare ask that only says "options",
-"ones" or "types" ("I'm looking for a new herbal tea. What are some popular options?") takes
+"ones" or "types" ("My old rain jacket finally died. What are some good options?") takes
 the category from the rest of the message, at a lower score. Among matching rows the more
 specific one wins: more matched words and `also` groups. See docs/examples.md.
 """
@@ -28,7 +28,7 @@ from ..understanding.normalize import normalize
 
 SCORE_FOCUS = 0.72      # the ask names the category
 SCORE_CONTEXT = 0.62    # a bare ask; the category comes from the rest of the message
-SCORE_ONE_FACT = 0.35   # "what is the main part of a plant that makes food?": the list holds the
+SCORE_ONE_FACT = 0.35   # "what is the longest bone in the body?": the list holds the
                         # answer, but a specific fact from another module should win
 
 # Words that do not name a category. A focus made only of these is a bare ask.
@@ -72,7 +72,7 @@ _FACT_LIST = re.compile(r"^(?:which|what) .*\b(?:popular|common|famous|good|best
 _WAYS = re.compile(r"\b(?:ways to|how to|how (?:can|could|should|do|would) (?:i|we)) (?:celebrate|mark|honor"
                    r"|honour|spend|enjoy|relax|unwind|de stress|destress|stay active|have fun|pass the time"
                    r"|save energy|reduce waste|go green|stay warm|keep warm|stay cool|keep cool)\b")
-# "What is the main part of a plant that makes food?" asks for one fact, not a list.
+# "What is the longest bone in the body?" asks for one fact, not a list.
 # "What's popular right now?" gets the row's `now` pointer appended.
 _NOW = re.compile(r"\b(?:right now|these days|currently|at the moment|this year|this season|lately"
                   r"|nowadays|trending|latest|new releases?|this month|this week)\b")
@@ -82,7 +82,7 @@ _ONE_FACT = re.compile(r"^(?:what|which) (?:is|was) the (?:main|most important|k
 # "Is there a list of the noble gases?", "Got any podcast recs?"
 _YESNO_LIST = re.compile(r"^(?:is there|are there) (?:a list of|any|some|many|several|different|other"
                          r"|a few)\b|^(?:got|have you got) any\b")
-# A bare ask after a how-to or a problem ("ideas on how to display my collection. Any
+# A bare ask after a how-to or a problem ("I need ideas on how to store my yarn stash. Any
 # suggestions?") wants tips, not examples.
 _HOWTO_CONTEXT = re.compile(r"\b(?:how to|how i can|how do i|how can i|ideas (?:on|for) how|ideas to|trouble"
                             r"|having (?:a hard time|issues|problems|difficulty|some issues)|struggl\w*"

@@ -191,9 +191,9 @@ LISTS = [
      "any": ["layer*", "parts of the earth", "parts of earth"],
      "also": [["earth"]],
      "not": ["atmosphere", "air", "sky", "skin", "soil", "ocean"],
-     "answers": ["Earth has four main layers: the crust (the thin rocky outer layer we live on), the mantle (hot, "
-                 "slowly flowing rock and the thickest layer), the liquid outer core and the solid inner core, "
-                 "both mostly iron and nickel. The inner core is about as hot as the surface of the Sun."]},
+     "answers": ["Earth is built in four main layers: the crust (the thin rocky shell we live on), the mantle "
+                 "(hot, slowly flowing rock and the thickest layer), the liquid outer core and the solid inner "
+                 "core, both mostly iron and nickel. The inner core is about as hot as the surface of the Sun."]},
     {"id": "earth.atmosphere_layers",
      "any": ["layer*", "parts"],
      "also": [["atmosphere", "sky", "air"]],

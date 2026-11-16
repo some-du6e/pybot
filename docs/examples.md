@@ -16,7 +16,7 @@ words on each, plus one useful tip, in 160 to 400 characters.
 3. A row's `any` phrase must be in the ask clause (`turn.focus`): score 0.72. A bare ask
    ("What are some popular options?", "Do you have any recommendations?") may take the
    category from the rest of the message instead, at 0.62, unless that context is a how-to or a
-   problem ("ideas on how to display my collection").
+   problem ("I need ideas on how to store my yarn stash").
 4. Each `also` group adds 0.02. Among matching rows the most specific wins: content words in
    the matched phrase (generic words like "types of" don't count), then `also` groups, then
    `weight`.
