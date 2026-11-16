@@ -199,14 +199,23 @@ LISTS = [
                  "much more than usual, coughing, limping, itchy skin or ears, and changes in behavior. Common "
                  "problems include ear infections, skin allergies, dental disease, obesity and arthritis, and a "
                  "yearly checkup catches most early."]},
+    {"id": "pets.cat_food",
+     "any": ["food*", "diet*", "brand*", "option*", "meal*"],
+     "also": [_CAT],
+     "not": ["toxic", "poison*", "dangerous", "can not eat", "should not eat", "bad for", "allerg*", "sensitiv*",
+             "restriction*", "intoleran*", "hypoallergenic", "dog*", "puppy", "puppies"],
+     "answers": ["Good cat food options are complete wet food (great for hydration), quality dry food that meets "
+                 "AAFCO standards, or a mix of both, with a named meat like chicken, turkey or salmon first on "
+                 "the label. Popular brands include Purina Pro Plan, Royal Canin, Hill's Science Diet, Wellness "
+                 "and Tiki Cat; skip dog food, cow's milk, onions and garlic."]},
     {"id": "pets.cat_diets",
      "any": ["dietary restriction*", "food allerg*", "allerg*", "diet*", "food*", "special diet*", "sensitivit*"],
-     "also": [_CAT],
+     "also": [_CAT, ["allerg*", "sensitiv*", "restriction*", "intoleran*", "special diet*", "hypoallergenic", "itchy"]],
      "not": ["toxic", "poison*", "dangerous", "can not eat", "should not eat", "bad for"],
-     "answers": ["Cats with food allergies most often react to common proteins like chicken, beef, fish or "
-                 "dairy. Vets usually suggest a limited-ingredient diet with one novel protein (such as duck, "
-                 "rabbit or venison) or a hydrolyzed-protein prescription food, fed strictly for 8 to 12 weeks "
-                 "to see if symptoms clear."]},
+     "answers": ["Common special diets for cats with food allergies are limited-ingredient diets built on one "
+                 "novel protein (duck, rabbit or venison), hydrolyzed-protein prescription diets your vet can "
+                 "prescribe, and hypoallergenic or grain-free formulas. The usual triggers are chicken, beef, fish "
+                 "and dairy, so feed only the new food for 8 to 12 weeks to see if symptoms clear."]},
     {"id": "pets.dog_food",
      "any": ["food*", "diet*", "option*", "treat*", "snack*", "meal*", "brand*"],
      "also": [_DOG, ["health*", "nutritious", "good", "best", "natural", "safe", "human food*"]],
