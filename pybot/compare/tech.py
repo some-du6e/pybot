@@ -58,13 +58,6 @@ PAIRS = [
                "wireless, so it's far more convenient for phones and laptops anywhere in the house, "
                "but walls, distance and neighbors' networks can slow it down. Use Ethernet for "
                "anything that stays put near the router."},
-    {"id": "network.wifi_mobile_data",
-     "sides": [["wifi", "wi fi"], ["mobile data", "cellular data", "cellular", "data plan", "mobile internet",
-               "my data", "hotspot"]],
-     "answer": "Wi-Fi connects your phone to a local router, usually your home or a café's internet, "
-               "and doesn't eat into your plan. Mobile data comes from your carrier's cell towers, "
-               "so it works almost anywhere with signal but counts against your monthly allowance "
-               "and can be slower indoors. Switch to Wi-Fi for big downloads, updates and streaming."},
     {"id": "network.wifi_bluetooth",
      "sides": [["wifi", "wi fi"], ["bluetooth"]],
      "answer": "Bluetooth links two devices directly over a short range, about 10 meters, using "
@@ -134,12 +127,6 @@ PAIRS = [
                "and is always up to date. An app is installed on your phone or computer, so it can "
                "be faster, work offline, send notifications and use the camera or GPS more "
                "smoothly. Many services offer both."},
-    {"id": "web.internet_web",
-     "sides": [["internet"], ["web", "world wide web", "www"]],
-     "answer": "The internet is the global network of connected computers and cables, the "
-               "infrastructure. The World Wide Web is one service that runs on it: the websites and "
-               "pages you open in a browser. Email, online games, video calls and many apps use the "
-               "internet without being part of the web."},
     {"id": "web.browser_search_engine",
      "sides": [["browser", "browsers", "web browser"], ["search engine", "search engines"]],
      "answer": "A browser is the app you use to open websites, like Chrome, Safari, Firefox or Edge. "
@@ -229,4 +216,193 @@ PAIRS = [
                "tactile, lasts for decades and can be customized, but it's louder and costs more. A "
                "membrane keyboard uses a rubber layer under the keys, so it's quieter, cheaper and "
                "lighter but feels mushier. Heavy typists and gamers often love mechanical."},
+    {"id": "apps.native_cross_platform",
+     "sides": [["native", "native app", "native apps"], ["cross platform", "cross platform app", "cross platform apps",
+                                                          "hybrid app", "hybrid apps", "flutter", "react native"]],
+     "also": [["app", "apps", "development", "developer", "developers", "build", "building", "ios", "android", "mobile"]],
+     "answer": "A native app is built separately for each platform in its own language, Swift for iOS "
+               "and Kotlin for Android, so it's the fastest, smoothest and gets new phone features "
+               "first, but you maintain two codebases. A cross-platform app, built with tools like "
+               "Flutter or React Native, shares one codebase across both, which saves time and "
+               "money, with a small trade-off in performance and polish."},
+    {"id": "network.ipv4_ipv6",
+     "sides": [["ipv4", "ip v4"], ["ipv6", "ip v6"]],
+     "answer": "IPv4 addresses are 32-bit numbers like 192.168.1.1, which allows about 4.3 billion "
+               "addresses, far too few for today's devices, so the world ran out. IPv6 uses 128-bit "
+               "addresses like 2001:db8::1, giving an almost unlimited supply, plus simpler routing "
+               "and built-in security features. Most networks now run both side by side."},
+    {"id": "network.tcp_udp",
+     "sides": [["tcp"], ["udp"]],
+     "answer": "TCP sets up a connection and checks that every packet arrives, in order, resending "
+               "lost ones, so it's reliable but slower; the web, email and file downloads use it. "
+               "UDP just fires packets off without checking, so it's faster with less lag but can "
+               "drop data, which suits live video calls, online games and streaming where speed "
+               "beats perfection."},
+    {"id": "network.router_switch",
+     "sides": [["router", "routers"], ["switch", "switches", "network switch", "ethernet switch"], ["hub", "hubs"]],
+     "also": [["network", "networking", "ethernet", "internet", "lan", "router", "routers", "port", "ports", "wifi"]],
+     "not": ["nintendo", "game", "games", "gaming", "light", "lights"],
+     "answer": "A switch connects devices within one local network, sending each piece of data only "
+               "to the device it's meant for, so it's how you add more Ethernet ports. A router "
+               "connects your local network to other networks, mainly the internet, giving devices "
+               "addresses and acting as a firewall. Home 'routers' usually include a small switch "
+               "and Wi-Fi. A hub is an old, dumb switch."},
+    {"id": "network.lan_wan",
+     "sides": [["lan", "local area network"], ["wan", "wide area network"], ["metropolitan area network"]],
+     "also": [["network", "networks", "lan", "wan", "local area network", "wide area network"]],
+     "answer": "A LAN (local area network) links devices in one place, like your home, office or "
+               "school, over Wi-Fi or Ethernet. A WAN (wide area network) links networks across big "
+               "distances, cities or countries; the internet is the largest WAN of all. Your router "
+               "sits between the two."},
+    {"id": "web.cache_cookies",
+     "sides": [["cache", "caches", "cached", "browser cache"], ["cookies", "cookie", "browser cookies"],
+               ["history", "browsing history"]],
+     "also": [["browser", "browsers", "clear", "clearing", "website", "websites", "chrome", "safari", "web"]],
+     "answer": "The cache stores copies of website files, like images and scripts, so pages load "
+               "faster next time; clearing it fixes pages that look broken or out of date. Cookies "
+               "are small files that remember you, keeping you logged in and saving settings and "
+               "carts, but some track you across sites. History is just the list of pages you've "
+               "visited."},
+    {"id": "software.open_source_proprietary",
+     "sides": [["open source", "free software", "foss"], ["proprietary", "closed source", "commercial software",
+                                                          "paid software"], ["freeware"], ["shareware"]],
+     "answer": "Open-source software publishes its code so anyone can inspect, modify and share it, "
+               "usually for free, like Firefox, Linux or LibreOffice. Proprietary software keeps its "
+               "code secret and is controlled by one company, often paid, like Windows or Photoshop. "
+               "Freeware is free to use but closed, and shareware is a free trial that asks you to "
+               "pay to keep using it."},
+    {"id": "software.saas_installed",
+     "sides": [["saas", "software as a service", "cloud software", "web based", "subscription software"],
+               ["installed", "desktop software", "on premise", "on premises", "one time purchase", "perpetual license",
+                "installed software"]],
+     "answer": "SaaS (software as a service) runs in the cloud through your browser or an app for a "
+               "monthly or yearly fee, like Google Workspace or Microsoft 365, so it's always "
+               "updated and works anywhere. Installed software lives on your computer, often bought "
+               "once, so it works offline and can be cheaper long term, but you handle updates and "
+               "it's tied to that machine."},
+    {"id": "security.2fa_password",
+     "sides": [["two factor", "two factor authentication", "2fa", "two step verification", "mfa",
+                "multi factor authentication", "multi factor"],
+               ["password", "passwords", "password only", "just a password"]],
+     "answer": "A password is one thing you know, so anyone who steals or guesses it gets in. "
+               "Two-factor authentication (2FA) adds a second proof, usually something you have, "
+               "like a code from an authenticator app or text, or a fingerprint, so a stolen "
+               "password alone isn't enough. Turn it on for email, banking and social media; "
+               "authenticator apps are safer than text codes."},
+    {"id": "security.password_manager_browser",
+     "sides": [["password manager", "password managers", "bitwarden", "1password", "lastpass"],
+               ["browser", "browsers", "chrome passwords", "saving passwords in chrome", "browser password manager",
+                "keychain", "notebook", "writing them down"]],
+     "answer": "A dedicated password manager like Bitwarden or 1Password works across every browser "
+               "and device, generates strong passwords, warns you about breaches and shares safely "
+               "with family. Your browser's built-in manager is free, convenient and fine for many "
+               "people, but ties you to that browser. Either beats reusing one password everywhere."},
+    {"id": "security.encryption_hashing",
+     "sides": [["encryption", "encrypt", "encrypted", "encrypting"], ["hashing", "hash", "hashes", "hashed"]],
+     "answer": "Encryption scrambles data with a key so it can be unscrambled later by someone with "
+               "the right key, which protects messages, files and web traffic. Hashing turns data "
+               "into a fixed-length fingerprint that can't be reversed, so it's used to store "
+               "passwords safely and check files haven't been altered: the same input always gives "
+               "the same hash."},
+    {"id": "security.phishing_spam",
+     "sides": [["phishing", "phish"], ["spam", "junk mail", "junk email"], ["scam", "scams"]],
+     "answer": "Spam is unwanted bulk messaging, mostly ads, annoying but usually harmless. Phishing "
+               "is a scam disguised as a trusted sender, like your bank or a delivery company, "
+               "trying to trick you into clicking a link, entering a password or paying. Red flags: "
+               "urgency, odd sender addresses and links that don't match the real site."},
+    {"id": "security.malware_types",
+     "sides": [["virus", "viruses", "computer virus"], ["worm", "worms"], ["trojan", "trojans", "trojan horse"],
+               ["ransomware"], ["spyware"], ["adware"]],
+     "also": [["computer", "malware", "laptop", "pc", "phone", "software", "files", "antivirus", "hacker",
+               "hackers", "trojan", "ransomware", "spyware", "adware", "worm", "worms"]],
+     "not": ["bacteria", "germ", "germs", "flu", "cold", "covid", "garden", "fishing", "soil"],
+     "answer": "A virus attaches to a file and spreads when that file is opened and shared. A worm "
+               "spreads by itself across networks without anyone opening anything. A trojan "
+               "disguises itself as useful software to sneak in. Ransomware locks your files and "
+               "demands payment, spyware secretly watches what you do, and adware floods you with "
+               "ads. Updates and antivirus protect against all of them."},
+    {"id": "web.domain_hosting",
+     "sides": [["domain", "domain name", "domains"], ["hosting", "web hosting", "host"]],
+     "also": [["website", "websites", "site", "domain", "hosting", "url", "web"]],
+     "answer": "A domain name is your website's address, like example.com, rented yearly from a "
+               "registrar. Hosting is the server space where the website's files live and are "
+               "served to visitors. A URL is the full address of one specific page, like "
+               "https://example.com/about. You need both a domain and hosting to run a site, often "
+               "bought together."},
+    {"id": "code.compiler_interpreter",
+     "sides": [["compiler", "compilers", "compiled", "compiled language", "compiled languages"],
+               ["interpreter", "interpreters", "interpreted", "interpreted language", "interpreted languages"]],
+     "answer": "A compiler translates a whole program into machine code before it runs, so the "
+               "result is fast and you get errors up front, as with C, C++ or Rust. An interpreter "
+               "reads and runs the code line by line, so it starts instantly and is easier to test "
+               "and debug, but runs slower, as with Python or JavaScript in its simplest form."},
+    {"id": "code.coding_programming",
+     "sides": [["coding", "code"], ["programming", "software engineering", "software development"]],
+     "answer": "In everyday use they mean almost the same thing. 'Coding' usually means writing the "
+               "actual lines of code in a language like Python. 'Programming' is a bit broader: "
+               "planning how a program should work, designing its logic, coding it, testing and "
+               "fixing it. Software engineering is broader still, covering how big systems are "
+               "designed and maintained by teams."},
+    {"id": "data.json_xml",
+     "sides": [["json"], ["xml"], ["csv"]],
+     "answer": "JSON stores data as simple key-value pairs and lists, like {\"name\": \"Ana\"}, so it's "
+               "compact, easy to read and the standard for web APIs and apps. XML wraps data in "
+               "opening and closing tags, like <name>Ana</name>, which is wordier but supports "
+               "schemas and complex documents. CSV is a plain table of comma-separated values, best "
+               "for spreadsheets."},
+    {"id": "data.sql_nosql",
+     "sides": [["sql", "relational database", "relational databases", "mysql", "postgresql", "postgres"],
+               ["nosql", "no sql", "mongodb", "document database", "non relational"]],
+     "answer": "SQL databases store data in tables with fixed columns and relationships between "
+               "them, like spreadsheets that link together, which keeps data consistent and is "
+               "ideal for orders, accounts and finances. NoSQL databases, like MongoDB, store "
+               "flexible documents or key-value data without a fixed structure, which scales "
+               "easily for huge, fast-changing data like feeds and logs."},
+    {"id": "data.database_spreadsheet",
+     "sides": [["database", "databases"], ["spreadsheet", "spreadsheets", "excel", "google sheets"]],
+     "answer": "A spreadsheet like Excel or Google Sheets is great for calculations, charts and "
+               "lists of up to tens of thousands of rows that one person or a small team edits. A "
+               "database stores far more data in linked tables, lets many people and apps use it "
+               "at once without clashing, and enforces rules that keep the data clean. Outgrowing "
+               "a spreadsheet is the usual sign to switch."},
+    {"id": "messaging.sms_imessage",
+     "sides": [["sms", "text message", "text messages", "texting", "green bubble", "green bubbles", "mms"],
+               ["imessage", "imessages", "blue bubble", "blue bubbles"], ["rcs"], ["whatsapp"]],
+     "answer": "SMS is the basic text system run by your carrier: it works on any phone with signal "
+               "but has no read receipts and poor photo quality (that's the green bubble on an "
+               "iPhone). iMessage is Apple's internet-based messaging between Apple devices, with "
+               "read receipts, typing dots and full-quality media (blue bubbles). RCS brings similar "
+               "features to Android, and WhatsApp works on every phone over the internet."},
+    {"id": "messaging.email_chat",
+     "sides": [["email", "emails", "e mail"], ["slack", "teams", "instant messaging", "instant message", "chat",
+                                               "messaging", "text", "texting"]],
+     "also": [["work", "office", "team", "colleagues", "coworkers", "boss", "communicate", "communication",
+               "message", "messages", "business"]],
+     "answer": "Email suits messages that need a record or careful thought: formal requests, "
+               "documents, people outside your company, and anything that isn't urgent. Chat tools "
+               "like Slack or Teams suit quick back-and-forth, quick questions and team updates, "
+               "but they invite interruptions. A good rule: chat for now, email for later, and a "
+               "call when it gets complicated."},
+    {"id": "email.imap_pop",
+     "sides": [["imap"], ["pop", "pop3"], ["exchange"]],
+     "also": [["email", "emails", "mail", "inbox", "outlook", "gmail", "imap", "pop3", "account"]],
+     "answer": "IMAP keeps your mail on the server and syncs it, so your phone, laptop and webmail "
+               "all show the same inbox, folders and read status; it's the right choice for almost "
+               "everyone today. POP downloads mail to one device and usually deletes it from the "
+               "server, so it works offline but doesn't sync across devices."},
+    {"id": "ai.chatbot_search_engine",
+     "sides": [["chatbot", "chatbots", "ai chatbot", "chatgpt"], ["search engine", "search engines", "google",
+                                                                  "googling"]],
+     "answer": "A search engine finds and ranks existing web pages for your query, so you get "
+               "sources to read and check yourself. An AI chatbot writes an answer in plain language "
+               "from patterns it learned, which is fast and great for explaining, drafting or "
+               "brainstorming, but it can sound confident while being wrong, so check important "
+               "facts against real sources."},
+    {"id": "social.social_media_messaging",
+     "sides": [["social media", "social networks", "social network"], ["messaging apps", "messaging app",
+                                                                        "group chats", "group chat"]],
+     "answer": "Social media like Instagram, TikTok or Facebook broadcasts posts to followers or the "
+               "public, with feeds built to keep you scrolling. Messaging apps like WhatsApp or "
+               "Messenger are private conversations with people you choose, one-on-one or in "
+               "groups. Many people find group chats closer and less draining than public feeds."},
 ]

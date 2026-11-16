@@ -482,13 +482,6 @@ PAIRS = [
                "Fresh tastes and feels best raw and in salads; frozen is cheaper, keeps for months "
                "and is perfect for soups, stir-fries and smoothies. Canned is fine too; just rinse "
                "off extra salt or syrup."},
-    {"id": "herb.fresh_dried",
-     "sides": [["fresh", "fresh herbs"], ["dried", "dry", "dried herbs"]],
-     "also": [["herb", "herbs", "basil", "oregano", "thyme", "parsley", "rosemary", "dill", "cilantro", "mint"]],
-     "answer": "Dried herbs are more concentrated, so use about a third as much: 1 teaspoon dried for "
-               "1 tablespoon fresh. Add dried herbs early so they soften and release flavor, and "
-               "tender fresh herbs like basil, parsley and cilantro at the end. Hardy herbs like "
-               "rosemary, thyme and oregano dry well; basil and parsley lose most of their flavor."},
     {"id": "pasta.fresh_dried",
      "sides": [["fresh", "fresh pasta", "homemade"], ["dried", "dry", "dried pasta", "boxed"]],
      "also": [["pasta", "spaghetti", "noodles", "fettuccine", "tagliatelle"]],
