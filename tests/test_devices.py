@@ -80,6 +80,8 @@ class DevicesHitTest(unittest.TestCase):
         ("What laptop is good for video editing?", "computers.editing_machine"),
         ("Which camera should I get for bird photography?", "camera.wildlife"),
         ("I'm thinking of a robot vacuum. Do they really work on carpet?", "robot_vacuum.about"),
+        ("I'm new to photography. What are the basics I should focus on?", "camera.photo_basics"),
+        ("Going to Peru next month and want great photos on my trip. Any advice?", "camera.travel_photos"),
         ("Tell me about smart lighting.", "smart_lighting.about"),
         ("What's the point of a smart plug?", "smart_plug.about"),
     ]
@@ -120,6 +122,8 @@ class DevicesNearMissTest(unittest.TestCase):
         "I forgot my passcode and my phone is locked. What do I do?",
         "What animals can I see on a safari in Kenya?",
         "Do these stretches really work for back pain?",
+        "How do I become a professional wedding photographer?",
+        "What's the best way to organize my vacation photos?",
         "What is the best app for editing photos on my phone?",
         "What's a good case for my iPhone?",
         "What TV shows do you recommend?",

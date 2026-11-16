@@ -249,6 +249,31 @@ FACETS = [
                  "is. It's set by three things: aperture (how wide the lens opens), shutter speed (how long light "
                  "comes in) and ISO (how sensitive the sensor is). Too much light gives a washed-out, overexposed "
                  "photo; too little, a dark, underexposed one."]},
+    {"id": "camera.travel_photos",
+     "any": ["travel photography", "travel photos", "travel pictures", "vacation photos", "vacation pictures",
+             "holiday photos", "holiday pictures", "trip photos", "photos on my trip", "photos on the trip",
+             "photos during my trip", "photos while traveling", "photos while travelling", "photos and videos",
+             "pictures and videos", "photos of my trip", "photography on my trip"],
+     "also": [["trip", "travel", "traveling", "travelling", "vacation", "holiday", "visit", "visiting", "journey"],
+              ["tips", "tip", "advice", "suggestions", "how can i", "how do i", "how to", "ideas", "best way",
+               "help", "want to take", "make sure", "improve"]],
+     "not": ["print", "printing", "album", "storage", "back up my", "share", "organize", "organise"],
+     "answers": ["Shoot in the golden hour after sunrise and before sunset, and visit famous spots early to beat the "
+                 "crowds. Mix wide shots with people, food and small details so the set tells a story, and use your "
+                 "phone's grid and panorama modes for big scenes. Pack a spare battery or power bank, back up photos "
+                 "each night, and keep video clips short and steady."]},
+    {"id": "camera.photo_basics",
+     "any": ["taking a photo", "taking photos", "taking a picture", "taking pictures", "take a photo",
+             "take a good photo", "take good photos", "take a picture", "taking a good photo", "photography",
+             "photographer", "photographs", "good photo", "a great photo", "composition"],
+     "also": [["most important", "important thing", "key thing", "consider", "basics", "basic", "fundamentals",
+               "rules", "rule of thirds", "secret", "what makes", "beginner tips", "tips for beginners",
+               "first thing", "main thing", "focus on", "pay attention"]],
+     "not": ["job", "career", "business", "wedding photographer", "hire", "hiring", "license", "school photos"],
+     "answers": ["The most important thing is light: shoot in soft light, like early morning, late afternoon or open "
+                 "shade, and notice where it falls on your subject. Next is composition: keep the frame simple, put "
+                 "the subject a third of the way in using the grid, and fill the frame by getting closer. Finally, "
+                 "make sure the subject is sharp: tap to focus and hold steady."]},
     {"id": "camera.photo_tips",
      "any": ["better photos", "better pictures", "better photographs", "better shots", "good photos",
              "good pictures", "great photos", "great pictures", "nicer photos", "nicer pictures", "nice photos",
