@@ -101,6 +101,34 @@ FACETS = [
                  "next to it), Samsung Smart Switch, or the copy-data step on Pixel and other Android phones, using "
                  "a cable or Wi-Fi. Going from Android to iPhone, use Apple's Move to iOS app. Back up the old phone "
                  "first, and keep it until you've checked photos, messages and two-factor apps."]},
+    {"id": "phones.unlocked",
+     "any": ["unlocked", "carrier locked", "locked to a carrier", "locked phone", "buy from my carrier",
+             "buy it from the carrier", "through my carrier", "from my carrier"],
+     "also": [["@smartphone", "phone", "phones"]],
+     "not": ["forgot", "forgotten", "passcode", "password", "pin", "locked out"],
+     "answers": ["An unlocked phone works with any carrier, so you can switch plans, use a cheaper prepaid carrier, "
+                 "add a local SIM or eSIM when you travel, and resell it more easily. Buying through a carrier can "
+                 "bring discounts, but the phone usually stays locked until it's paid off. If you can pay upfront or "
+                 "finance it from the maker, unlocked gives you the most freedom."]},
+    {"id": "phones.esim",
+     "any": ["esim", "e sim", "esims", "sim card", "sim cards", "physical sim", "dual sim"],
+     "also": [["@smartphone", "phone", "phones", "what is", "what are", "travel", "travelling", "traveling", "abroad",
+               "carrier", "trip", "switch"]],
+     "answers": ["An eSIM is a digital SIM built into your phone, so you activate a plan by scanning a QR code or in "
+                 "the carrier's app instead of inserting a plastic card. It makes switching carriers quick, and for "
+                 "trips abroad you can buy a local data plan from apps like Airalo or Holafly before you land. Most "
+                 "recent phones support it, and many hold several eSIMs at once."]},
+    {"id": "phones.old_phone",
+     "any": ["do with my old", "do with an old", "do with old", "get rid of my old", "get rid of an old",
+             "recycle", "recycling", "trade in", "trade it in", "sell my old", "selling my old", "dispose",
+             "disposing", "e waste", "electronic waste", "donate my old", "donating my old", "old phones"],
+     "also": [["@smartphone", "@laptop", "@tablet", "@desktop", "@smartwatch", "@e_reader", "phone", "phones",
+               "laptop", "laptops", "computer", "computers", "electronics", "devices", "gadgets"]],
+     "not": ["recycle bin", "paper", "plastic", "glass", "bottles", "cans", "clothes"],
+     "answers": ["First back it up, sign out of your Apple ID or Google account so it isn't activation-locked, and "
+                 "factory reset it. Then trade it in with Apple, Samsung or your carrier, sell it on Swappa, Back "
+                 "Market or eBay, hand it down to family, or recycle it at a Best Buy or the maker's take-back "
+                 "program. An old phone also makes a handy baby monitor, music player or spare camera."]},
     {"id": "phones.trends",
      "any": ["upcoming", "future of", "in the future", "trend", "trends", "trending", "latest technology",
              "latest tech", "latest features", "latest innovations", "new technology", "new technologies", "new tech",

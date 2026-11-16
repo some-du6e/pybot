@@ -116,8 +116,8 @@ DEVICES = [
                "robot mop", "roborock"],
      "about": ["A robot vacuum cleans your floors on a schedule while you're out, maps your rooms, avoids stairs "
                "and returns to its dock to charge; many also mop, and the best empty their own bins. Popular brands "
-               "are iRobot Roomba, Roborock, Shark and Ecovacs, with Eufy as a budget pick. Pick up cables and "
-               "socks first, since they're what usually gets a robot stuck."]},
+               "are iRobot Roomba, Roborock, Shark and Ecovacs, with Eufy as a budget pick. They handle hard floors and "
+               "low-pile carpet well; pick up cables and socks first, since they're what usually gets a robot stuck."]},
 ]
 
 PAIRS = [

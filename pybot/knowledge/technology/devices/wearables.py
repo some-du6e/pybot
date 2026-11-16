@@ -118,6 +118,12 @@ PAIRS = [
 ]
 
 FACETS = [
+    {"id": "wearables.apple_watch_android",
+     "any": ["android", "samsung", "pixel", "galaxy phone", "galaxy s"],
+     "also": [["apple watch", "apple watches"], ["work", "works", "use", "compatible", "connect", "pair", "with"]],
+     "answers": ["No, the Apple Watch only works with an iPhone: you need one to set it up and it can't pair with an "
+                 "Android phone. On Android, the Samsung Galaxy Watch and Google Pixel Watch are the closest "
+                 "equivalents, and Garmin and Fitbit work with both."]},
     {"id": "wearables.watch_kids",
      "any": ["kid", "kids", "child", "children", "son", "daughter", "year old", "tween", "teen", "teenager",
              "grandkids"],

@@ -35,6 +35,7 @@ _POPULAR = re.compile(
     r"|best(?! (?:way|time|place|practice|practices|thing|settings?|to|for me to|age)\b)"
     r"|which ones?|which (?!is better|one is better)\w+ (?:should|would|do|is|are)"
     r"|(?:a|any|some) good|good ones?|most reliable|worth (?:buying|getting) (?:right now|today)"
+    r"|(?:what|which) (?:[a-z0-9']+ ){1,3}(?:is|are|would be) (?:good|best|great|ideal|right|better) for"
     r"|(?:should|would|could) i (?:get|buy|go for|purchase)|to (?:get|buy) (?:for|as)"
     r"|go for)(?= )")
 _CHOOSE = re.compile(
@@ -45,9 +46,11 @@ _CHOOSE = re.compile(
     r"|before (?:buying|getting|i buy|i get)|need to know|how much should i spend)(?= )")
 _ABOUT = re.compile(
     r" (?:purpose|benefits?|advantages?|pros|point (?:of|in)|worth|useful|good for|used for|use (?:it|them|one) for"
-    r"|what (?:can|does|do|will) (?:a |an |the |my )?[a-z ]{0,30}?(?:do|offer)|do i (?:really )?need|why (?:would|should|do) (?:i|you|people)"
+    r"|what (?:can|does|do|will) (?!i |we |you |people )(?:a |an |the |my )?[a-z ]{0,30}?(?:do|offer)"
+    r"|do i (?:really )?need|why (?:would|should|do) (?:i|you|people)"
     r"|how (?:does|do) (?:a |an |the )?[a-z ]{0,30}?work|tell me (?:about|more)|learn (?:more )?about|what (?:is|are) (?:it|they|that|those|these)"
     r"|what exactly|mean|meaning|definition|explain|main (?:use|uses|job|function|reason)"
+    r"|(?:do|does|will|would|can) (?:they|it|these|those|one) (?:really |actually )?(?:work|help|handle)"
     r"|what (?:is|are) (?:a |an |the )?(?:[a-z0-9']+ ){1,3}\?)(?= |$)")
 _COMPARE = re.compile(r" (?:difference|differences|differ\w*|vs|versus|compare\w*|comparison|better|worse"
                       r"|between|instead of|rather than|switch\w*|or)(?= )")
@@ -55,7 +58,8 @@ _PROBLEM = re.compile(
     r" (?:not working|stopped working|stop working|does not work|do not work|will not \w+|can not \w+ (?:it|my)"
     r"|keeps? \w+ing|kept \w+ing|broken|broke|cracked|smashed|shattered|freez\w*|frozen|crash\w*"
     r"|repair\w*|fix\w*|glitch\w*|errors?|overheat\w*|drain\w*|stuck|died|dead|dying|water damage"
-    r"|dropped|lost|stolen|virus\w*|malware|hacked|slow\w*|lag\w*|trouble with|problems?|issues?)(?= )")
+    r"|dropped|lost|stolen|virus\w*|malware|hacked|slow\w*|lag\w*|trouble with|problems?|issues?"
+    r"|forgot\w*|locked out|is locked|passcode)(?= )")
 # Just got the device: a vague ask or a plain statement gets first-steps tips, not a buying guide.
 _NEW_OWNER = re.compile(r" (?:i (?:just |finally |recently )?(?:got|bought|received|ordered|picked up|treated myself to)"
                         r"|we (?:just |finally )?(?:got|bought)|my (?:brand )?new|got my first|bought my first"
@@ -63,6 +67,9 @@ _NEW_OWNER = re.compile(r" (?:i (?:just |finally |recently )?(?:got|bought|recei
 _TIPS_ASK = re.compile(r" (?:tips?|advice|suggestions?|pointers|recommendations|what should i (?:know|do|try)"
                        r"|where (?:do|should) i (?:start|begin)|get(?:ting)? started|how (?:do i|to|should i) "
                        r"(?:use|start|begin|set)|first things?|make the most|any ideas)(?= )")
+# "Do they really work on carpet?": the pronoun is the device named before the ask.
+_PRONOUN_WORK = re.compile(r" (?:do|does|will|would|can|could) (?:they|it|these|those|them) (?:really |actually |still )?"
+                           r"(?:work|help|handle|last)(?= )")
 _OWNED = re.compile(r" (?:i (?:just |recently )?(?:got|bought|received|ordered)|my new|got a new|bought a new|was given"
                     r"|have had|i have (?:a|an|the|my)|as a (?:gift|present))(?= )")
 
@@ -296,7 +303,7 @@ class Devices(object):
                 if inside:
                     return inside
                 break
-        if all(w in _LEAD for w in turn.subject.split()):
+        if all(w in _LEAD for w in turn.subject.split()) or _PRONOUN_WORK.search(" " + turn.focus + " "):
             return self._context_device(turn, found)
         return None
 

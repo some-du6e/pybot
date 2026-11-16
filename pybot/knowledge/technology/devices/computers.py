@@ -254,6 +254,24 @@ FACETS = [
                  "an RTX 4060 or 5060, runs most games smoothly at 1080p. Add 16 GB of RAM, a 1 TB SSD and a 144 Hz or "
                  "faster screen. Popular lines are ASUS ROG and TUF, Lenovo Legion, MSI and Razer Blade; expect "
                  "shorter battery life and more weight than a regular laptop."]},
+    {"id": "computers.editing_machine",
+     "any": ["video editing", "edit videos", "editing videos", "edit video", "photo editing", "edit photos",
+             "editing photos", "edit my photos", "graphic design", "music production", "produce music",
+             "premiere", "final cut", "davinci", "photoshop", "lightroom", "content creation"],
+     "also": [["@laptop", "@desktop", "@gaming_pc", "computer", "computers", "pc", "mac", "macbook"]],
+     "intent": ["popular", "choose"],
+     "answers": ["For photo and video editing, the MacBook Pro with an M-series Pro chip is the favorite: fast, quiet "
+                 "and with a superb screen; on Windows, look at the Dell XPS, ASUS ProArt or Zenbook Pro, or a "
+                 "creator laptop with an NVIDIA RTX card. Aim for 32 GB of RAM (16 GB for photos only), a 1 TB SSD and "
+                 "a colour-accurate screen."]},
+    {"id": "computers.ipad_as_laptop",
+     "any": ["as a laptop", "instead of a laptop", "replace my laptop", "replace a laptop", "laptop replacement",
+             "replacement for my laptop", "replace my computer", "instead of a computer"],
+     "also": [["@tablet"]],
+     "answers": ["For many people, yes: an iPad Air or Pro with a keyboard case and trackpad handles email, documents, "
+                 "browsing, video calls and even photo editing, and Samsung's Galaxy Tab S has a desktop-style DeX "
+                 "mode. It still falls short for full desktop apps, coding, heavy multitasking and file management, so "
+                 "check that the apps you rely on exist on the tablet first."]},
     {"id": "computers.tablet_kids",
      "any": ["kid", "kids", "child", "children", "toddler", "son", "daughter", "grandkids", "grandchildren"],
      "also": [["@tablet"]],

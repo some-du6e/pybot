@@ -9,8 +9,7 @@ DEVICES = [
      "tips": ["Nice! Install the maker's app to update the firmware, tune the EQ and pick noise-cancelling modes, "
                "and try the different ear-tip sizes for a good seal, which improves bass and noise cancelling. Keep "
                "the volume below about 60% for long listening to protect your hearing."],
-     "names": ["headphones", "headphone", "earbuds", "earbud", "earphones", "earphone", "airpods", "airpods pro",
-               "wireless earbuds", "bluetooth headphones", "wireless headphones", "noise cancelling headphones",
+     "names": ["headphones", "headphone", "earbuds", "earbud", "earphones", "earphone", "wireless earbuds", "bluetooth headphones", "wireless headphones", "noise cancelling headphones",
                "noise canceling headphones", "over ear headphones", "in ear headphones", "headset", "galaxy buds",
                "samsung galaxy buds", "pixel buds", "beats headphones", "beats earbuds", "powerbeats",
                "beats studio", "sony headphones",
@@ -28,6 +27,18 @@ DEVICES = [
                "and noise cancelling, on-ear ones that are smaller and lighter, and in-ear earbuds that slip into "
                "your pocket. Most are wireless over Bluetooth now, and many use active noise cancelling to block "
                "steady sounds like engine hum."]},
+    {"id": "airpods",
+     "names": ["airpods", "airpods pro", "airpods max", "air pods", "apple earbuds", "apple headphones"],
+     "about": ["AirPods are Apple's wireless earbuds: they pair instantly with an iPhone, switch between your Apple "
+               "devices automatically and work with Siri and Find My. The AirPods Pro add active noise cancelling, "
+               "a transparency mode and hearing-health features, which makes them the best pick for iPhone users. "
+               "They work with Android too, but only as plain Bluetooth earbuds."],
+     "popular": ["Apple's lineup is the AirPods (open fit, no ear tips), AirPods with active noise cancelling, the "
+                 "AirPods Pro (the best seal, noise cancelling and transparency mode) and the over-ear AirPods Max. "
+                 "For most iPhone users, the AirPods Pro are the one to get."],
+     "tips": ["Enjoy them! Run the ear-tip fit test in Bluetooth settings on your iPhone, turn on automatic "
+              "switching between your Apple devices, and try Conversation Awareness and Adaptive Audio on the Pro "
+              "models. Turn on Find My so you can make a lost bud play a sound."]},
     {"id": "bluetooth_speaker",
      "names": ["bluetooth speaker", "portable speaker", "wireless speaker", "jbl speaker", "jbl flip", "jbl charge",
                "outdoor speaker", "waterproof speaker", "party speaker"],
@@ -81,6 +92,12 @@ DEVICES = [
 ]
 
 PAIRS = [
+    {"id": "power.usbc_vs_lightning",
+     "a": ["usb c", "usbc", "type c"], "b": ["lightning", "lightning cable", "lightning port"],
+     "answers": ["Lightning is Apple's older connector, used on iPhones until the iPhone 15 switched to USB-C in 2023. "
+                 "USB-C is the universal standard on Android phones, iPads, Macs, laptops and most accessories, and it "
+                 "charges and transfers data faster, so one cable now works for almost everything. Older iPhones and "
+                 "accessories still need a Lightning cable."]},
     {"id": "audio.wired_vs_wireless",
      "a": ["wired"], "b": ["wireless", "bluetooth"],
      "also": [["@headphones", "headphones", "earbuds", "earphones", "speaker", "speakers", "mouse", "keyboard",
@@ -127,6 +144,27 @@ PAIRS = [
 ]
 
 FACETS = [
+    {"id": "audio.airpods_android",
+     "any": ["android", "samsung", "pixel", "galaxy", "windows", "pc"],
+     "also": [["@airpods"], ["work", "works", "use", "compatible", "connect", "pair", "worth", "good"]],
+     "answers": ["Yes, AirPods work with Android phones and Windows PCs as regular Bluetooth earbuds: open the case, "
+                 "hold the back button until the light flashes white, and pair them in Bluetooth settings. You lose "
+                 "the Apple extras, like instant pairing, automatic switching, Siri and easy noise-control settings, "
+                 "so Samsung Galaxy Buds or Pixel Buds are a better fit for Android."]},
+    {"id": "power.fast_charging",
+     "any": ["fast charging", "fast charge", "fast charger", "quick charge", "quick charging", "super fast charging",
+             "rapid charging", "how many watts", "watt charger", "wattage"],
+     "answers": ["Fast charging pushes more power into the battery while it's low, getting most phones from empty to "
+                 "50% in about 30 minutes. You need a charger and cable that support your phone's standard, usually "
+                 "USB-C Power Delivery for iPhones and Pixels and PPS for Samsung's Super Fast Charging, so a 20 to "
+                 "45 W charger covers most phones. It's safe: phones slow down near full to protect the battery."]},
+    {"id": "power.wireless_charging",
+     "any": ["wireless charging", "wireless charger", "wireless chargers", "charging pad", "magsafe", "qi charger",
+             "qi charging", "qi2"],
+     "answers": ["Wireless charging is safe and convenient, but slower and a little warmer than a cable, and heat is "
+                 "what ages batteries, so take off thick cases and avoid cheap pads that run hot. A Qi2 or MagSafe "
+                 "charger snaps into place for faster, more efficient charging on recent iPhones and many Android "
+                 "phones."]},
     {"id": "power.bank_on_plane",
      "any": ["plane", "planes", "flight", "flights", "flying", "fly", "airline", "airlines", "airport", "carry on",
              "checked bag", "checked luggage", "hand luggage", "tsa"],
@@ -145,7 +183,7 @@ FACETS = [
     {"id": "audio.headphones_workout",
      "any": ["gym", "running", "run", "runs", "workout", "workouts", "exercise", "exercising", "jogging", "sport",
              "sports", "swimming", "swim"],
-     "also": [["@headphones"]],
+     "also": [["@headphones", "@airpods"]],
      "intent": ["popular", "choose"],
      "answers": ["For workouts, pick earbuds that stay put and resist sweat (IPX4 or better): the Beats Powerbeats "
                  "Pro and Beats Fit Pro have secure wing tips, the Jabra and Jaybird sports models are rugged, and "

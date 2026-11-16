@@ -192,6 +192,24 @@ FACETS = [
                  "case) or a rugged compact such as the OM System Tough TG-7 (15 m) is the easiest choice, and a dive "
                  "housing takes either deeper. On a budget, a waterproof phone pouch works for snorkelling. Shoot in "
                  "shallow water with the sun behind you and get close to your subject for the best colours."]},
+    {"id": "camera.wildlife",
+     "any": ["wildlife", "birds", "bird photography", "birding", "safari", "sports photography", "sport photography",
+             "zoo", "animals far away"],
+     "also": [["@camera", "@mirrorless", "@dslr", "@compact_camera", "lens", "lenses", "zoom"]],
+     "intent": ["popular", "choose", "types"],
+     "answers": ["For wildlife and sports you need reach and fast autofocus: a mirrorless body like the Canon EOS R7, "
+                 "Sony a6700 or Nikon Z50 with a telephoto zoom of at least 300 mm, such as a 100-400 mm or 150-600 "
+                 "mm. On a budget, a superzoom bridge camera like the Nikon Coolpix P950 or Panasonic Lumix FZ80 gets "
+                 "you close without changing lenses."]},
+    {"id": "camera.kids",
+     "any": ["kid", "kids", "child", "children", "son", "daughter", "year old", "toddler", "grandkids", "teen",
+             "teenager"],
+     "also": [["@camera", "@instant_camera", "@compact_camera", "@action_camera"]],
+     "intent": ["popular", "choose"],
+     "answers": ["For young kids, a tough, simple camera works best: the VTech KidiZoom and myFirst Camera are "
+                 "drop-proof and cheap, and a Fujifilm Instax Mini is a hit because photos print instantly. Older "
+                 "kids and teens enjoy a waterproof rugged compact or a GoPro for adventures, or a hand-me-down phone "
+                 "used only as a camera."]},
     {"id": "camera.iso",
      "any": ["iso"],
      "also": [["@camera", "@mirrorless", "@dslr", "@phone_camera", "photo", "photos", "photography", "picture",
