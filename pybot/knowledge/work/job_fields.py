@@ -1,0 +1,224 @@
+"""Work: what kinds of jobs exist, overall and by field (retail, healthcare, tech...).
+
+Every entry needs a job-category ask. A field entry adds its field as an `also` group, so it
+outranks the general list when the message names a field. Messages about something already
+in progress (an application, a resume, an interview) are left to the job-search entries."""
+
+# Asks that are clearly about kinds of jobs, safe even with no field named.
+ASK_STRONG = [
+    "job categories", "job category", "categories of jobs", "categories of work", "types of jobs",
+    "type of jobs", "types of job", "kinds of jobs", "kind of jobs", "kinds of job", "sorts of jobs",
+    "types of careers", "kinds of careers", "types of roles", "kinds of roles", "types of positions",
+    "job types", "job options", "career options", "career fields", "job fields", "jobs are there",
+    "jobs are available", "jobs available", "careers are there", "careers available",
+    "roles are there", "positions are there", "jobs can i get", "jobs can i do", "jobs could i",
+    "careers can i", "what jobs", "which jobs", "what careers", "which careers", "main jobs",
+    "common jobs", "popular jobs", "job titles",
+]
+# Looser asks, only used together with a named field.
+ASK = ASK_STRONG + ["jobs in", "careers in", "roles in", "positions in", "what roles", "some jobs",
+                    "some careers", "good jobs", "best jobs", "good careers", "best careers",
+                    "good career", "job ideas", "career ideas", "other jobs", "other careers", "jobs are in",
+                    "careers are in", "jobs exist", "careers exist", "roles exist", "job roles", "jobs does",
+                    "jobs do"]
+NOT_FIELD = ["applied", "resume", "cv", "cover letter", "interview", "interviews", "heard back",
+             "hear back", "from home", "remote", "remotely", "online jobs"]
+
+FIELDS = [
+    ("retail", ["retail", "store", "stores", "supermarket", "supermarkets", "grocery", "mall", "malls"],
+     "Retail jobs fall into a few groups: sales floor roles (sales associate, cashier), customer service "
+     "(service desk, returns), stock and merchandising (stocker, receiver, visual merchandiser), and "
+     "management (shift supervisor, assistant manager, store manager). Cashier and sales associate are the "
+     "usual entry points, and plenty of store managers started there."),
+    ("healthcare", ["healthcare", "health care", "medical", "medicine", "hospital", "hospitals", "clinic",
+                    "clinics", "nursing", "health industry", "health field", "health sector"],
+     "Healthcare jobs fall into four main groups: clinical care (doctors, nurses, physician assistants, "
+     "pharmacists, physical therapists), technicians and allied health (medical assistants, lab and X-ray "
+     "techs, paramedics), patient support (nursing assistants, home health aides), and administration "
+     "(medical billing and coding, receptionists, practice managers). Nursing assistant and medical "
+     "assistant programs take under a year."),
+    ("tech", ["tech", "technology", "information technology", "software", "computer", "computers",
+              "computing", "computer science", "cybersecurity", "programming", "coding", "it industry",
+              "it field", "it jobs"],
+     "Common tech job categories are software development (web, mobile and backend developers), IT support "
+     "and networking (help desk technician, systems administrator), data (data analyst, data scientist), "
+     "cybersecurity (security analyst), and product and design (product manager, UX designer). IT support "
+     "and data analyst roles are popular entry points, often reachable with a certificate instead of a degree."),
+    ("education", ["education", "teaching", "schools", "in a school", "at a school", "education field",
+                   "education sector"],
+     "Education jobs include teaching (preschool, elementary, middle and high school, special education, "
+     "college instructors), student support (teaching assistants, tutors, school counselors, librarians, "
+     "speech therapists), and administration (principals, admissions officers, district staff). Public school "
+     "teaching usually needs a bachelor's degree and a state license, while tutoring and aide jobs are easier "
+     "ways in."),
+    ("finance", ["finance", "financial", "banking", "bank", "banks", "accounting", "insurance",
+                 "investment", "investing"],
+     "Finance jobs include banking (bank teller, personal banker, loan officer), accounting (bookkeeper, staff "
+     "accountant, auditor, tax preparer), analysis and investing (financial analyst, financial advisor, "
+     "investment banker), and insurance (underwriter, claims adjuster, insurance agent). Accountants often "
+     "work toward the CPA license, and investment analysts toward the CFA."),
+    ("business", ["business", "corporate", "office job", "office jobs", "in an office", "office work"],
+     "Business and office jobs include administrative roles (administrative assistant, receptionist, office "
+     "manager), human resources (HR assistant, recruiter, HR manager), sales and marketing (sales "
+     "representative, marketing coordinator), operations and project management, and finance (accountant, "
+     "financial analyst). Administrative assistant and customer service roles are common first steps."),
+    ("hospitality", ["hospitality", "hotel", "hotels", "restaurant", "restaurants", "food service",
+                     "tourism", "travel industry", "catering", "coffee shop", "cafe", "cafes"],
+     "Hospitality jobs include hotel roles (front desk agent, concierge, housekeeper, hotel manager), food and "
+     "drink (server, host, bartender, barista, line cook, chef), events (event planner, catering staff), and "
+     "travel and tourism (tour guide, travel agent, cruise staff). Front desk, server and barista jobs are "
+     "common starting points and usually train you on the job."),
+    ("trades", ["trades", "trade", "skilled trades", "construction", "blue collar", "trade school",
+                "hands on", "manual labor"],
+     "Skilled trades include electricians, plumbers, carpenters, welders, HVAC technicians, mechanics and heavy "
+     "equipment operators, plus construction laborers and site supervisors. Most are learned through a paid "
+     "apprenticeship of about 3 to 5 years or a trade school program, and electricians and plumbers usually "
+     "need a state license."),
+    ("engineering", ["engineering", "engineer", "engineers"],
+     "The main engineering fields are civil (roads, bridges, buildings), mechanical (machines and engines), "
+     "electrical and electronics, chemical, computer and software, biomedical and aerospace, plus "
+     "environmental and industrial engineering. Most engineering jobs need a bachelor's degree in the field, "
+     "and civil engineers often add a Professional Engineer (PE) license."),
+    ("law", ["law", "legal", "lawyer", "lawyers", "criminal justice", "court", "courts"],
+     "Legal jobs include lawyers (in areas like criminal, family, corporate, immigration or employment law), "
+     "judges, paralegals and legal assistants, legal secretaries, court clerks and court reporters, and "
+     "compliance officers. Lawyers need a law degree and must pass the bar exam, while paralegal work often "
+     "needs just a certificate or an associate degree."),
+    ("government", ["government", "public sector", "public service", "civil service", "federal"],
+     "Government jobs range from public safety (police officers, firefighters, 911 dispatchers) and the "
+     "military to administration (clerks, analysts, policy advisors), public health and social services, "
+     "postal workers, public school teachers, and parks, transit and utilities staff. In the US, federal "
+     "openings are listed on USAJOBS.gov, and states and cities run their own job sites."),
+    ("science", ["science", "sciences", "scientific", "research", "laboratory", "lab", "labs", "biology",
+                 "chemistry", "physics", "stem"],
+     "Science jobs include lab technicians and research assistants, research scientists (biologists, chemists, "
+     "physicists), environmental scientists, data scientists, clinical research coordinators, quality control "
+     "analysts in food and drug companies, and science teachers and writers. A bachelor's degree opens "
+     "technician and assistant roles, while leading your own research usually takes a master's or PhD."),
+    ("transport", ["transportation", "transport", "logistics", "shipping", "warehouse", "warehouses",
+                   "trucking", "delivery", "aviation", "airline", "airlines", "airport"],
+     "Transportation and logistics jobs include drivers (truck, delivery, bus, rideshare), warehouse roles "
+     "(picker, packer, forklift operator), logistics and supply chain (dispatcher, logistics coordinator, "
+     "supply chain analyst), and aviation and rail (pilots, flight attendants, aircraft mechanics, air traffic "
+     "controllers, train conductors). Truck and bus drivers need a commercial driver's license (CDL)."),
+    ("customer_service", ["customer service", "call center", "call centre", "customer support",
+                          "client services"],
+     "Customer service jobs include customer service representative, call center agent, technical support or "
+     "help desk, live chat and email support, client success or account manager, and front desk or reception "
+     "roles. Many can be done from home, and the skills that matter most are patience, clear communication "
+     "and solving problems quickly."),
+    ("nonprofit", ["nonprofit", "nonprofits", "non profit", "non profits", "charity", "charities",
+                   "social work", "social services", "ngo", "ngos"],
+     "Nonprofit jobs include program coordinators and managers, fundraising and development officers, grant "
+     "writers, volunteer coordinators, social workers and case managers, and communications and outreach "
+     "staff. Volunteering with an organization first is a common way in, and social work roles usually need "
+     "a bachelor's or master's in social work (BSW or MSW)."),
+    ("environment", ["environment", "environmental", "agriculture", "agricultural", "farming", "farm", "farms",
+                     "green", "sustainability", "conservation", "outdoors", "outdoor", "nature",
+                     "renewable energy", "wildlife"],
+     "Environmental and outdoor jobs include environmental scientists and technicians, conservation "
+     "scientists, park rangers, foresters, wildlife biologists, sustainability coordinators, solar and wind "
+     "technicians, landscapers, and farm managers. Many start with a degree in environmental science or "
+     "biology, or with a seasonal job at a park, farm or conservation group."),
+    ("creative", ["creative", "arts", "art", "artistic", "design", "media", "film", "entertainment",
+                  "writing", "journalism"],
+     "Creative jobs include graphic designer, illustrator, photographer, videographer and film editor, writer "
+     "and editor, journalist, animator, interior designer, musician, actor and art director. Most creative "
+     "roles hire on the strength of a portfolio, so a body of work from freelance or personal projects counts "
+     "as much as a degree."),
+    ("marketing", ["marketing", "advertising", "public relations", "social media"],
+     "Marketing jobs include marketing coordinator and manager, social media manager, content writer and "
+     "copywriter, SEO and digital ads specialist, email marketing specialist, brand manager, market research "
+     "analyst and public relations specialist. Coordinator and social media roles are common starting "
+     "points, and free certificates like Google Ads or HubSpot help you stand out."),
+    ("sales", ["sales", "selling"],
+     "Sales jobs include retail sales associate, inside sales or sales development representative (SDR), "
+     "account executive, account manager, outside or field sales rep, real estate agent and sales manager. "
+     "Pay often mixes a base salary with commission, and SDR roles are a common way into higher-paying "
+     "business-to-business sales."),
+    ("manufacturing", ["manufacturing", "factory", "factories", "production line"],
+     "Manufacturing jobs include production workers and machine operators, assemblers, quality control "
+     "inspectors, maintenance technicians, CNC machinists, welders, forklift drivers, and line supervisors and "
+     "plant managers. Many entry-level roles train you on the job, and machinists and maintenance techs often "
+     "add a community college certificate."),
+    ("fashion_beauty", ["fashion", "clothing industry", "beauty", "cosmetics", "salon", "salons"],
+     "Fashion and beauty jobs include fashion designer, pattern maker, buyer and merchandiser, stylist, retail "
+     "sales and store manager, fashion marketing and PR, plus hairstylist, barber, makeup artist, esthetician "
+     "and nail technician. Beauty roles need a state cosmetology or esthetics license, which takes several "
+     "months to about a year of school."),
+    ("sports_fitness", ["sports", "sport", "fitness", "athletics", "gym", "gyms"],
+     "Sports and fitness jobs include coach, personal trainer, group fitness instructor, athletic trainer, "
+     "physical education teacher, sports physical therapist, referee or umpire, sports journalist, and sports "
+     "marketing or team operations roles. Personal trainers usually need a certification such as NASM, ACE "
+     "or ACSM, and athletic trainers need a degree and a state license."),
+    ("music", ["music", "musician", "musicians", "music industry"],
+     "Music jobs include performing musician or session player, music teacher or private instructor, composer "
+     "and songwriter, music producer, sound or recording engineer, live sound and stage crew, music therapist, "
+     "and industry roles like artist manager and booking agent. Many musicians combine teaching, gigs and "
+     "studio work rather than holding one full-time job."),
+    ("animals", ["with animals", "working with animals", "animal care", "veterinary", "vet", "zoo", "zoos"],
+     "Jobs working with animals include veterinarian, vet tech or vet assistant, dog groomer, dog trainer, pet "
+     "sitter and dog walker, shelter or kennel worker, zookeeper, wildlife rehabilitator, marine biologist, "
+     "and farm or stable hand. Volunteering at a shelter is a good first step, and vet techs need a two-year "
+     "degree and a credential."),
+]
+
+ENTRIES = [
+    {"id": "work.jobs.%s" % key, "any": ASK, "also": [words], "not": NOT_FIELD, "answers": [answer]}
+    for key, words, answer in FIELDS
+]
+
+ENTRIES += [
+    {"id": "work.jobs.categories",
+     "any": ASK_STRONG,
+     "not": NOT_FIELD + ["industry", "field", "sector", "at home", "dog", "dogs", "animals", "animal", "bees",
+                         "ants", "insects", "cell", "cells", "body", "organs", "robot", "robots", "medieval",
+                         "ancient", "history", "historical", "century", "colonial", "teen", "teens",
+                         "teenager", "teenagers", "students", "summer", "degree", "introvert", "introverts"],
+     "answers": ["Most jobs fall into a handful of broad fields: healthcare (nurses, medical assistants), "
+                 "technology (developers, IT support), education (teachers, tutors), business and finance "
+                 "(accountants, marketing, HR), skilled trades (electricians, plumbers), sales and customer "
+                 "service, hospitality, and creative work (design, writing). Which of those sounds closest to "
+                 "your interests or skills?"]},
+    {"id": "work.jobs.in_demand",
+     "any": ["in demand jobs", "jobs in demand", "in demand careers", "careers in demand", "in demand fields",
+             "jobs with a future", "careers with a future", "future proof", "fastest growing jobs",
+             "fastest growing careers", "growing fields", "growing careers", "growing industries",
+             "most needed jobs", "jobs with good prospects", "jobs that will always be needed",
+             "high demand jobs", "jobs in high demand", "careers in high demand"],
+     "answers": ["Fields with strong, steady demand include healthcare (registered nurses, nurse practitioners, "
+                 "home health aides, medical assistants), technology (software developers, data analysts, "
+                 "cybersecurity specialists), skilled trades (electricians, plumbers, HVAC techs), and renewable "
+                 "energy (solar installers, wind turbine technicians). The US Bureau of Labor Statistics' "
+                 "Occupational Outlook Handbook lists growth rates for hundreds of jobs."]},
+    {"id": "work.jobs.high_paying",
+     "any": ["high paying", "highest paying", "best paying", "well paying", "pay well", "pays well",
+             "pay the most", "pays the most", "well paid", "highest salary", "highest salaries", "high salary",
+             "lucrative"],
+     "also": [["job", "jobs", "career", "careers", "field", "fields", "profession", "professions",
+               "occupation", "occupations"]],
+     "not": ["side hustle", "side hustles", "teen", "teens", "teenager", "student", "students",
+             "without a degree", "no degree", "without college"],
+     "answers": ["The highest-paying careers are mostly in medicine (surgeons, anesthesiologists, physicians, "
+                 "dentists, pharmacists), law, engineering and tech (software engineers, data scientists, IT "
+                 "managers), finance, and aviation (airline pilots). Without a four-year degree, skilled trades "
+                 "like electrician, elevator mechanic and plumber, plus dental hygienist and air traffic "
+                 "controller, pay well too."]},
+    {"id": "work.jobs.no_degree",
+     "any": ["without a degree", "no degree", "without college", "without a college degree",
+             "do not need a degree", "does not need a degree", "without going to college", "no college",
+             "without a four year degree", "without a bachelor"],
+     "also": [["job", "jobs", "career", "careers", "work", "occupation", "occupations", "profession"]],
+     "answers": ["Good careers without a four-year degree include skilled trades (electrician, plumber, HVAC "
+                 "technician, welder) through paid apprenticeships, healthcare roles like dental hygienist, "
+                 "radiologic technologist, LPN and medical assistant from 1- to 2-year programs, plus truck "
+                 "driver, real estate agent, web developer, IT support and sales. Many of these pay $50,000 or "
+                 "more with experience."]},
+    {"id": "work.jobs.introverts",
+     "any": ["introvert", "introverts", "introverted", "shy person", "not a people person"],
+     "also": [["job", "jobs", "career", "careers", "work", "occupation", "occupations", "profession"]],
+     "answers": ["Jobs that suit introverts usually involve focused, independent work: software developer, data "
+                 "analyst, accountant, writer or editor, graphic designer, lab technician, librarian, researcher, "
+                 "and skilled trades like electrician. Remote roles help too, since most of the communication "
+                 "happens in writing."]},
+]

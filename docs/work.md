@@ -1,0 +1,28 @@
+# Work
+
+Knowledge files in `pybot/knowledge/work/`, one per sub-topic:
+
+| file            | covers                                                                          |
+|-----------------|---------------------------------------------------------------------------------|
+| job_fields.py   | kinds of jobs overall and by field (retail, healthcare, tech... 24 fields), in-demand, high-paying, no-degree, introvert jobs |
+| resumes.py      | resume contents, length, tailoring, action verbs, gaps, format, skills, CV vs resume; cover letters |
+| interviews.py   | preparation, common questions, questions to ask, what to wear, follow-up, nerves, video calls, STAR |
+| job_search.py   | where to look, networking, LinkedIn, job fairs, references, rejection, job loss, offers, negotiation |
+| careers.py      | choosing a career path, career change, informational interviews, advancing, certifications by field |
+| schedules.py    | full-time, part-time, the 9-to-5, hours per week, flexible schedules, overtime, night shifts |
+| workplaces.py   | workplace types, coworking, open offices, remote work (ask, find, tips, pros/cons), dress codes |
+| pay.py          | raises, promotions, benefits, 401(k) match, vacation days, asking for time off, resigning, should I quit |
+| new_job.py      | first day (general and lab), what to wear, making a good start                   |
+| side_jobs.py    | student and teen jobs, part-time ideas, side hustles, freelancing, internships   |
+
+How the entries are built:
+
+- Prompts read "I'm looking for a new job. <ask>?", so "looking for a new job" is context, not the ask.
+  The generic job-search entry has `weight: -0.15` and a long `not` list so narrower entries win.
+- Each sub-topic file has a shared trigger list (`RESUME`, `INTERVIEW`, `REMOTE`, `CERT`, `FIRST`) and a
+  plain entry. Narrower entries reuse the list and add one `also` group (length, wear, gap...).
+- Ambiguous words are triggered only in safe forms: "resume" as a noun ("my resume", "a resume"),
+  "raise" as "a raise"/"pay raise", "promotion" with a job word and no promo/marketing words,
+  "overtime" without sports words, "first day" without school words, "cv" without "cv joint".
+- "it" (the pronoun) is never a field word; IT matches as "it support", "career in it", "it certifications".
+- Soft skills, communication, stress, work-life balance, breaks and commuting are task #38, not here.
