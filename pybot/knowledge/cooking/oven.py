@@ -6,7 +6,7 @@ Cakes, bread and pizza live in baking.py, safe internal temperatures in safety.p
 stovetop chicken and steak in frying.py.
 """
 
-from ._shared import NOT_FOOD_FOR, has
+from ._shared import IDEA_ASKS, NOT_FOOD_FOR, has
 
 ROAST = ["roast", "roasts", "roasting", "roasted", "oven", "ovens", "sheet pan", "oven roast", "oven roasted"]
 STOVETOP = ["in a pan", "on the stove", "stovetop", "stove top", "skillet", "frying pan", "pan fry", "pan fried",
@@ -209,8 +209,7 @@ ENTRIES = [
      "any": ["meatloaf", "meat loaf"],
      "also": [ROAST + ["cook", "cooking", "bake", "baking", "how long", "temperature", "done", "dry", "moist",
                        "fall apart", "falls apart", "falling apart", "make", "making", "tips"]],
-     "not": ["recipe ideas", "sides", "side dish", "side dishes", "serve with", "leftover", "leftovers"]
-            + NOT_FOOD_FOR,
+     "not": ["recipe ideas", "leftover", "leftovers"] + IDEA_ASKS + NOT_FOOD_FOR,
      "answers": ["Bake a 2 lb (900 g) meatloaf at 350 F (175 C) for about 1 hour to 1 hour 15 minutes, until the center "
                  "reaches 160 F (71 C). Mix in breadcrumbs soaked in milk and an egg so it stays moist and holds "
                  "together, shape it free-form on a lined sheet pan so the outside browns, glaze it with ketchup and "
@@ -220,7 +219,8 @@ ENTRIES = [
      "any": ["meatball", "meatballs"],
      "also": [ROAST + ["cook", "cooking", "bake", "baking", "how long", "temperature", "fry", "frying", "pan", "done",
                        "dry", "tender", "soft", "fall apart", "falling apart", "make", "making", "tips", "tough"]],
-     "not": ["ikea", "restaurant", "near me", "recipe ideas", "sides", "leftover", "leftovers"] + NOT_FOOD_FOR,
+     "not": ["ikea", "restaurant", "near me", "recipe ideas", "leftover", "leftovers"] + IDEA_ASKS
+            + NOT_FOOD_FOR,
      "answers": ["For tender meatballs, mix the meat with breadcrumbs soaked in milk, an egg, grated onion or garlic and "
                  "Parmesan, without overworking it. Roll them about 1 1/2 inches (4 cm) across and bake them on a lined "
                  "sheet at 400 F (200 C) for 18 to 22 minutes, or brown them in a pan for 8 to 10 minutes and finish "

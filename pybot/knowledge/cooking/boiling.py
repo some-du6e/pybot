@@ -48,7 +48,7 @@ ENTRIES = [
                       "how much water"]],
      "not": ["sauce", "sauces", "recipe", "recipes", "ideas", "idea", "dish", "dishes", "salad", "bake", "baked",
              "casserole", "gluten", "calories", "healthy", "healthier", "carbs", "whole wheat", "kids", "leftover",
-             "leftovers", "store", "reheat", "homemade pasta", "make pasta", "making pasta", "fresh pasta",
+             "leftovers", "store", "reheat", "homemade pasta", "fresh pasta", "pasta dough",
              "instant noodles", "ramen", "cup noodles"] + NOT_FOOD_FOR,
      "answers": ["Use a big pot with about 4 quarts (4 liters) of water per pound (450 g) of pasta and a generous "
                  "tablespoon of salt, and bring it to a full rolling boil before the pasta goes in. Stir during "

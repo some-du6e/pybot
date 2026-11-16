@@ -5,13 +5,16 @@ tell a cake is done, sunken or dry cakes, cookies, bread, pie crust, pizza, sour
 Cutting sugar and healthier baking swaps belong to the healthy-cooking entries, not here.
 """
 
-from ._shared import NOT_FOOD_FOR, has, is_yesno
+from ._shared import IDEA_ASKS, NOT_FOOD_FOR, has, is_yesno
 
 CAKE = ["cake", "cakes", "sponge", "sponge cake", "cupcake", "cupcakes", "vanilla cake", "birthday cake",
         "layer cake", "chocolate cake"]
 BAKED_GOODS = ["bake", "baking", "baked", "cake", "cakes", "cookie", "cookies", "muffin", "muffins", "brownie",
                "brownies", "cupcake", "cupcakes", "bread", "banana bread", "pancake", "pancakes", "waffle", "waffles",
                "batter", "recipe", "recipes", "dessert", "desserts", "scones", "biscuits", "loaf", "pie", "pies"]
+# "Any muffin flavor ideas?" asks for kinds, not for technique.
+NOT_DESSERT_IDEAS = (["flavor", "flavors", "flavour", "flavours", "recipe", "recipes", "favorite"] + IDEA_ASKS
+                     + NOT_FOOD_FOR)
 NOT_COOKIE = ["browser", "website", "websites", "web", "chrome", "safari", "firefox", "clear", "delete", "deleting",
               "privacy", "tracking", "accept", "computer", "phone", "online", "internet", "laptop"]
 
@@ -420,7 +423,7 @@ ENTRIES = [
      "any": ["cheesecake", "cheesecakes"],
      "also": [["tips", "crack", "cracks", "cracked", "cracking", "make", "making", "bake", "baking", "how long",
                "temperature", "done", "water bath", "first time", "creamy", "perfect", "jiggle", "sink", "sank"]],
-     "not": ["restaurant", "factory", "near me", "calories", "no bake", "store", "freeze", "leftover"] + NOT_FOOD_FOR,
+     "not": ["restaurant", "factory", "near me", "calories", "no bake", "store", "freeze", "leftover"] + NOT_DESSERT_IDEAS,
      "answers": ["Have the cream cheese, eggs and sour cream at room temperature, beat the cream cheese smooth before "
                  "adding the rest, and mix the eggs in on low just until combined, since whipping in air causes "
                  "cracks. Bake at 325 F (165 C), ideally in a water bath, for about 55 to 70 minutes, until the edges "
@@ -433,7 +436,7 @@ ENTRIES = [
                "perfect", "make", "making", "bake", "baking", "temperature", "moist", "hard", "overbaked"]],
      "not": ["egg substitute", "without eggs", "no eggs", "instead of eggs", "instead of butter", "without butter",
              "done", "ready", "calories", "healthy", "store", "freeze", "points", "brownie points", "girl scouts",
-             "scouts"] + NOT_FOOD_FOR,
+             "scouts"] + NOT_DESSERT_IDEAS,
      "answers": ["For fudgy brownies, use more chocolate and butter than flour (melted chocolate rather than cocoa alone), "
                  "and stir the flour in only until it disappears. For the shiny, crackly top, whisk the eggs and sugar "
                  "hard for 2 to 3 minutes first. Bake at 350 F (175 C), about 20 to 25 minutes in a 9 x 13 inch pan or "
@@ -445,7 +448,7 @@ ENTRIES = [
                "perfect", "how long", "temperature", "bake", "baking", "make", "making", "sink", "sank"]],
      "not": ["english muffin", "english muffins", "egg substitute", "without eggs", "no eggs", "instead of eggs",
              "instead of butter", "calories", "healthy", "healthier", "store", "freeze", "muffin top", "belly"]
-            + NOT_FOOD_FOR,
+            + NOT_DESSERT_IDEAS,
      "answers": ["Stir the wet and dry ingredients together only until no flour shows (a lumpy batter makes tender "
                  "muffins, while overmixing makes them tough), fill the cups almost to the top, and let the batter rest "
                  "15 minutes if you can. For tall domes, start them at 425 F (220 C) for 5 minutes, then lower to 350 F "

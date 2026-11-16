@@ -57,6 +57,7 @@ ROUTES = [
     ("What kind of flour should I use for bread?", "cooking.bake.which_flour"),
     ("How do I make brownies fudgy instead of cakey?", "cooking.bake.brownies"),
     ("What's the difference between a chef's knife and a santoku?", "cooking.equip.knives"),
+    ("I'm making pasta tonight. How long should I boil it?", "cooking.boil.pasta"),
 ]
 
 # Messages from other areas that mention cooking words but must not get a cooking answer.
@@ -90,6 +91,11 @@ NEAR_MISSES = [
     "How do I learn Blender for 3D modeling?",
     "I've been stewing over this argument all day.",
     "How do I earn brownie points with my boss?",
+    # Asks for dishes, flavors or sides belong to the meal-ideas entries, not to technique answers.
+    "I want to make pasta for my family tonight. What sauce should I make?",
+    "I'm planning to bake muffins for breakfast. Any suggestions for flavors?",
+    "I'm making chili for a party. What sides go well with it?",
+    "Any ideas for cooking with spinach?",
 ]
 
 
