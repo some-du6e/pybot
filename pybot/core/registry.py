@@ -28,6 +28,12 @@ def _walk(package_name):
         yield importlib.import_module(name)
 
 
+def data_modules(package_name):
+    """Every .py file under a data package (subfolders too), imported, in name order. For
+    modules that keep their tables in their own folder, like pybot/glossary/ (TERMS)."""
+    return list(_walk(package_name))
+
+
 def modules():
     if "modules" not in _cache:
         found = []
