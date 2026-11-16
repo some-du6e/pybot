@@ -5,6 +5,9 @@ PLACES = [
     {"id": "japan", "names": ["japan"], "adj": ["japanese"],
      "not": ["japanese beetle", "japanese maple", "japanese class", "learn japanese", "japanese restaurant",
              "sea of japan"],
+     "flight_time": "Nonstop flights from the US West Coast to Tokyo take about 11 to 12 hours, and from the "
+                    "East Coast about 13 to 14 hours; the flight home is an hour or two shorter thanks to the "
+                    "jet stream. With a connection, plan on 15 to 20 hours in total.",
      "overview": "Japan is an amazing choice. Get a Suica card for the trains, carry some cash, and split your "
                  "time between Tokyo and Kyoto, adding Osaka or Hiroshima if you can. Spring blossoms and autumn "
                  "leaves are the prettiest seasons; book ryokans and popular restaurants early, and don't tip.",
@@ -137,6 +140,21 @@ PLACES = [
 
     {"id": "thailand", "names": ["thailand", "bangkok", "phuket", "chiang mai", "krabi", "koh samui"],
      "adj": ["thai"], "not": ["thai curry recipe", "thai basil", "thai restaurant"],
+     "flight_time": "There are no nonstop flights from the US to Thailand, so plan on about 17 to 22 hours of "
+                    "travel with one connection, often in Tokyo, Seoul, Taipei, Hong Kong or the Middle East, "
+                    "with the West Coast at the shorter end.",
+     "safety": "Thailand is generally safe for travellers. Street food is usually fine: pick busy stalls where"
+               " food is cooked fresh in front of you, and drink bottled water. Watch for common scams like "
+               "the \"Grand Palace is closed today\" tuk-tuk trick, use Grab or metered taxis, and wear a helmet"
+               " on scooters.",
+     "budget": "Thailand is very affordable: street-food meals cost about 50 to 100 baht ($1.50 to 3), "
+               "guesthouses around 500 to 1,000 baht a night and comfortable hotels 1,500 to 3,000 baht. The "
+               "islands and Bangkok's rooftop bars cost more, while overnight trains and buses keep transport "
+               "cheap.",
+     "packing": "For Thailand, pack light, breathable clothes plus one outfit that covers shoulders and knees "
+                "for temples, sandals you can slip off at temple doors, reef-safe sunscreen, insect repellent "
+                "and a light rain jacket for the wet season. Clothes are cheap there, so leave room in your "
+                "bag.",
      "overview": "Thailand is a great pick. A classic two-week route is Bangkok for temples and street food, "
                  "Chiang Mai for culture and elephant sanctuaries, then a few days on the islands around Krabi, "
                  "Phuket or Koh Samui. Go between November and February for the best weather, and dress modestly "
@@ -179,6 +197,16 @@ PLACES = [
               "required, though leaving small change or 20 to 100 baht for good service is appreciated."},
 
     {"id": "bali", "names": ["bali", "ubud", "seminyak", "canggu", "uluwatu"], "adj": ["balinese"],
+     "flight_time": "From the US, getting to Bali takes about 20 to 30 hours with one or two connections, "
+                    "usually via Tokyo, Seoul, Taipei, Singapore, Hong Kong or Doha; from the West Coast, 20 "
+                    "to 24 hours is typical.",
+     "budget": "Bali is great value: guesthouses and homestays cost about $20 to 40 a night, private pool "
+               "villas from around $80 to 150, a meal at a local warung $2 to 5, and a private driver about "
+               "$40 to 60 a day. Western-style cafés and beach clubs in Seminyak and Canggu cost much more.",
+     "packing": "For Bali, pack light, breathable clothes, swimwear, a sarong (handy for temples, where "
+                "shoulders and knees must be covered), reef-safe sunscreen, insect repellent, sandals and a "
+                "light rain jacket for the wet season. Bring some cash, since many warungs and markets don't "
+                "take cards.",
      "overview": "Bali is a lovely choice. Split your stay between Ubud for rice terraces, temples and culture and "
                  "a beach area like Seminyak, Canggu or Uluwatu, hire a driver for day trips, and visit in the dry "
                  "season (April to October). Wear a sarong at temples and catch the Kecak dance at Uluwatu.",
@@ -213,6 +241,17 @@ PLACES = [
     {"id": "china", "names": ["china", "beijing", "shanghai"], "adj": ["chinese"], "ambiguous": True,
      "not": ["fine china", "china cabinet", "china plates", "made in china", "chinese food recipe",
              "chinese new year", "learn chinese", "chinese restaurant", "great wall of china facts"],
+     "overview": "China is fascinating. A classic first trip combines Beijing (the Great Wall and the "
+                 "Forbidden City), Xi'an (the Terracotta Warriors) and Shanghai, linked by high-speed trains, "
+                 "plus Guilin or Chengdu if you have time. Set up Alipay or WeChat Pay before you go, and note"
+                 " that Google, WhatsApp and Instagram are blocked, so plan your apps ahead.",
+     "food": "In China, eat regionally: Peking duck and dumplings in Beijing, xiaolongbao soup dumplings in "
+             "Shanghai, hotpot and mapo tofu in Chengdu, dim sum in Guangzhou and Hong Kong, and hand-pulled "
+             "noodles in Xi'an. Night markets are a highlight.",
+     "transport": "China's high-speed rail network is the best way to travel: Beijing to Shanghai takes about "
+                  "4.5 hours, and fast trains reach Xi'an, Chengdu, Guilin and more. Book on Trip.com or the "
+                  "12306 app with your passport and arrive early for security. City metros are cheap, clean "
+                  "and signed in English.",
      "attractions": "China's highlights are the Great Wall (Mutianyu is a great section near Beijing), Beijing's "
                     "Forbidden City and Temple of Heaven, the Terracotta Warriors in Xi'an, Shanghai's Bund, the "
                     "karst scenery of Guilin and Yangshuo, the giant pandas in Chengdu, and the Zhangjiajie "
@@ -227,6 +266,24 @@ PLACES = [
     {"id": "india", "names": ["india", "delhi", "new delhi", "jaipur", "agra", "taj mahal", "goa", "kerala"],
      "adj": ["indian"], "ambiguous": True,
      "not": ["indian food recipe", "indian restaurant", "indian ocean", "native american", "american indian"],
+     "flight_time": "Nonstop flights from New York or Newark to Delhi or Mumbai take about 14 to 16 hours, and"
+                    " from San Francisco about 16 to 17. With a connection in Europe or the Middle East, plan "
+                    "on 20 hours or more.",
+     "overview": "India is unforgettable. For a first trip, try the Golden Triangle (Delhi, Agra for the Taj "
+                 "Mahal and Jaipur), then add Varanasi, Kerala or Goa. Go between October and March, book "
+                 "trains early, drink bottled water and dress modestly at temples.",
+     "food": "In India, try butter chicken and tandoori dishes in Delhi, dal makhani, biryani (Hyderabad's is "
+             "famous), masala dosa in the south, Goan fish curry, and street snacks like pani puri and "
+             "samosas, with masala chai or a lassi. Drink bottled water and pick busy stalls where food is "
+             "cooked fresh.",
+     "culture": "To experience Indian culture, watch the evening Ganga aarti in Varanasi, visit a gurdwara "
+                "like Delhi's Bangla Sahib, where anyone can share the free community meal, take a cooking "
+                "class, and time your trip with Diwali or Holi. Dress modestly, take off your shoes at "
+                "temples, and eat with your right hand.",
+     "transport": "In India, trains are the classic way to travel: book ahead on IRCTC or an app, choose AC "
+                  "classes for comfort, and take fast trains like the Vande Bharat or Shatabdi between nearby "
+                  "cities. Domestic flights save time on long hops, and in cities use Uber, Ola or auto-"
+                  "rickshaws, agreeing the fare first if there's no meter.",
      "attractions": "India's classic first trip is the Golden Triangle: Delhi, Agra for the Taj Mahal (go at "
                     "sunrise; it's closed on Fridays), and Jaipur's forts and palaces. Add Varanasi's ghats on the "
                     "Ganges, Kerala's backwaters by houseboat, Goa's beaches, or Rajasthan's Udaipur and Jodhpur.",
@@ -236,6 +293,18 @@ PLACES = [
 
     {"id": "vietnam", "names": ["vietnam", "hanoi", "ho chi minh city", "saigon", "hoi an", "ha long bay"],
      "adj": ["vietnamese"],
+     "budget": "Vietnam is one of Asia's best-value trips: a bowl of pho costs about 40,000 to 70,000 dong "
+               "($1.50 to 3), comfortable hotels run $20 to 50 a night, and domestic flights are often under "
+               "$50. An overnight Ha Long Bay cruise is the main splurge.",
+     "overview": "Vietnam is a fantastic choice. Travel north to south: Hanoi, an overnight cruise on Ha Long "
+                 "Bay, Hoi An's old town, and Ho Chi Minh City with the Mekong Delta, linked by cheap domestic"
+                 " flights or trains. Allow two weeks, and check the regional weather, which varies a lot.",
+     "transport": "In Vietnam, cheap domestic flights link Hanoi, Da Nang and Ho Chi Minh City, and the "
+                  "Reunification Express train runs the length of the country. Grab works well in cities for "
+                  "cars and motorbike taxis, and sleeper buses are the budget option.",
+     "stay": "In Vietnam, stay in Hanoi's Old Quarter for street life, on an overnight boat in Ha Long Bay, in"
+             " or near Hoi An's old town or An Bang Beach, and in District 1 in Ho Chi Minh City. Hotels and "
+             "homestays are great value.",
      "attractions": "Vietnam's highlights are Hanoi's Old Quarter, a cruise on Ha Long Bay, Hoi An's lantern-lit "
                     "old town, Hue's imperial citadel, Ho Chi Minh City and the Cu Chi Tunnels, the Mekong Delta, "
                     "and the rice terraces of Sapa. Most people travel the length of the country north to south.",
@@ -247,6 +316,16 @@ PLACES = [
 
     {"id": "korea", "names": ["south korea", "korea", "seoul", "busan"], "adj": ["korean"],
      "not": ["north korea", "korean bbq recipe", "korean restaurant", "learn korean", "korean drama"],
+     "overview": "South Korea is a great choice. Spend a few days in Seoul for palaces, markets and food, take"
+                 " the KTX to Busan for beaches and seafood, and add Gyeongju for history or Jeju Island for "
+                 "nature. Spring and autumn are the best seasons, and a T-money card covers transport.",
+     "food": "In South Korea, try Korean barbecue (samgyeopsal pork belly), bibimbap, kimchi stew, fried "
+             "chicken with beer (chimaek), tteokbokki (spicy rice cakes), and street snacks like hotteok at "
+             "Gwangjang and Myeongdong markets.",
+     "transport": "In South Korea, the KTX high-speed train links Seoul and Busan in about 2.5 hours, and "
+                  "Seoul's subway is fast, cheap and signed in English. Load a T-money card for subways, buses"
+                  " and convenience stores, and use Naver Map or KakaoMap, since Google Maps directions are "
+                  "limited.",
      "attractions": "Seoul's highlights are Gyeongbokgung Palace (wear a hanbok and get in free), Bukchon Hanok "
                     "Village, the shopping streets of Myeongdong and Hongdae, N Seoul Tower, Gwangjang Market for "
                     "street food, and a DMZ tour. Busan, about 2.5 hours away by KTX train, has beaches and the "
@@ -263,6 +342,16 @@ PLACES = [
              "teow, satay and kaya toast for breakfast. Maxwell, Lau Pa Sat and Newton are great places to start."},
 
     {"id": "dubai", "names": ["dubai", "abu dhabi"],
+     "overview": "Dubai is a great winter getaway. Book the Burj Khalifa at sunset, do a desert safari, "
+                 "explore the old souks by abra, and spend a day at the beach or a waterpark. Visit between "
+                 "November and March, and dress modestly in malls and the old town.",
+     "food": "In Dubai, try shawarma, Emirati dishes like machboos (spiced rice with meat) and luqaimat (sweet"
+             " dumplings), Lebanese mezze, and camel-milk chocolate. The city has everything from cheap eats "
+             "in Deira to celebrity-chef restaurants.",
+     "culture": "In Dubai, dress modestly in malls, souks and the old town (cover shoulders and knees), save "
+                "swimwear for beaches and pools, avoid public displays of affection, and don't eat or drink in"
+                " public during daylight in Ramadan. Alcohol is served only in licensed hotels, bars and "
+                "restaurants.",
      "attractions": "Dubai's highlights are the Burj Khalifa observation decks, the Dubai Mall and its fountain "
                     "show, a desert safari with dune bashing, the old souks and abra boats on Dubai Creek, the "
                     "Palm Jumeirah, the Museum of the Future, and beaches like JBR and Kite Beach.",

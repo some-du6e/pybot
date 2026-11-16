@@ -109,6 +109,8 @@ PLACES = [
 
     {"id": "hawaii", "names": ["hawaii", "hawai'i", "honolulu", "waikiki"], "adj": ["hawaiian"],
      "not": ["hawaiian pizza", "hawaiian shirt", "hawaiian punch", "hawaiian rolls"],
+     "flight_time": "From the US West Coast, flights to Honolulu or Maui take about 5 to 6 hours. From the "
+                    "Midwest or East Coast, plan on 9 to 12 hours, often with a connection on the West Coast.",
      "overview": "Hawaii is a wonderful choice. Pick one or two islands: Oahu for Waikiki and Pearl Harbor, Maui "
                  "for beaches and the Road to Hana, the Big Island for volcanoes, or Kauai for lush hiking. Rent a "
                  "car, book popular spots like the Haleakalā sunrise ahead, and use reef-safe sunscreen.",
@@ -170,6 +172,17 @@ PLACES = [
                     "Hilo."},
 
     {"id": "las_vegas", "names": ["las vegas", "vegas"],
+     "overview": "Las Vegas is a blast. Stay on the Strip for the big shows and fountains, budget for resort "
+                 "fees, see a Cirque du Soleil show or a residency, and spend a night on Fremont Street. "
+                 "Spring and fall have the best weather, and the Hoover Dam, Red Rock Canyon and the Grand "
+                 "Canyon make great day trips.",
+     "stay": "In Las Vegas, the centre Strip (Bellagio, Caesars Palace, the Cosmopolitan, the Venetian) puts "
+             "you within walking distance of the most, while Downtown hotels around Fremont Street are cheaper"
+             " and more old-school. Check the nightly resort fee, which most Strip hotels add to the room "
+             "rate.",
+     "food": "Las Vegas has great food at every price: celebrity-chef restaurants on the Strip, famous buffets"
+             " like the Bacchanal at Caesars Palace, late-night tacos at Tacos El Gordo, and Chinatown on "
+             "Spring Mountain Road for excellent Asian food away from the Strip.",
      "attractions": "In Las Vegas, walk the Strip at night for the Bellagio fountains, the Venetian's canals and "
                     "the Sphere, see a show like Cirque du Soleil's O, visit old Vegas on Fremont Street, and take "
                     "a day trip to the Hoover Dam, Red Rock Canyon or the Grand Canyon.",
@@ -178,6 +191,14 @@ PLACES = [
                   "big conventions, so midweek stays are cheaper."},
 
     {"id": "disney_world", "names": ["disney world", "walt disney world", "disneyworld", "orlando", "disney parks"],
+     "stay": "Staying at a Disney resort gets you Early Theme Park Entry and free buses, boats, the monorail "
+             "or the Skyliner. Value resorts like Pop Century and Art of Animation save money, moderates like "
+             "Caribbean Beach are a good middle, and deluxe resorts like the Polynesian and the Contemporary "
+             "are closest to Magic Kingdom. Off-site hotels nearby are cheaper.",
+     "food": "At Disney World, book table-service meals up to 60 days ahead; character dining like Chef "
+             "Mickey's or Cinderella's Royal Table is a hit with kids. Classic snacks include Dole Whip, "
+             "Mickey pretzels and ice cream bars, and churros, and EPCOT's World Showcase lets you eat your "
+             "way around 11 countries.",
      "overview": "Disney World is a blast. Buy park tickets and book dining early, use the My Disney Experience "
                  "app and Lightning Lane for the most popular rides, arrive at opening (rope drop), and take a "
                  "midday break at your hotel. Plan a day per park, and go outside school holidays if you can.",
@@ -191,6 +212,13 @@ PLACES = [
                   "crowded of all."},
 
     {"id": "san_francisco", "names": ["san francisco"],
+     "transport": "In San Francisco, ride the historic cable cars and F-line streetcars, and use Muni buses "
+                  "and BART for longer trips (BART runs to the airport and Oakland). Pay with a Clipper card "
+                  "or your phone. Parking is tough downtown, so skip the car until you head to Napa or Big "
+                  "Sur.",
+     "food": "In San Francisco, try sourdough bread, a Mission-style burrito in the Mission District, clam "
+             "chowder in a bread bowl, dim sum in Chinatown, Dungeness crab, and the Ferry Building "
+             "Marketplace for local treats.",
      "attractions": "San Francisco's must-sees are the Golden Gate Bridge (walk or bike across), Alcatraz (book "
                     "ahead), a cable car ride, Fisherman's Wharf and the sea lions at Pier 39, Chinatown, the "
                     "Painted Ladies and Golden Gate Park. Muir Woods and the Napa or Sonoma wine country make "
@@ -211,12 +239,22 @@ PLACES = [
                   "around traffic and avoid driving at rush hour."},
 
     {"id": "washington_dc", "names": ["washington dc", "washington d c", "dc"],
+     "overview": "Washington, DC is great for a first visit: walk the National Mall from the Capitol to the "
+                 "Lincoln Memorial, spend time in the free Smithsonian museums, and book a Capitol tour ahead."
+                 " Get around by Metro, and visit in spring for the cherry blossoms or in fall for mild "
+                 "weather.",
+     "best_time": "The best times to visit Washington, DC are late March to early April for the cherry "
+                  "blossoms and September to November for pleasant weather and fewer crowds. Summers are hot "
+                  "and humid, and winter is cold but quiet.",
      "attractions": "In Washington, DC, walk the National Mall from the Capitol to the Lincoln Memorial, visit the "
                     "free Smithsonian museums (Air and Space, Natural History, African American History), see the "
                     "White House, the National Archives, Arlington Cemetery, and the cherry blossoms around the "
                     "Tidal Basin in late March or early April."},
 
     {"id": "chicago", "names": ["chicago"],
+     "food": "In Chicago, try deep-dish pizza (Lou Malnati's or Giordano's), an Italian beef sandwich, a "
+             "Chicago-style hot dog with all the toppings (no ketchup), Garrett's caramel and cheese popcorn, "
+             "and tavern-style thin-crust pizza, the local favourite.",
      "attractions": "Chicago's highlights are Millennium Park and Cloud Gate (\"The Bean\"), the Art Institute, "
                     "an architecture boat tour on the river, the Skydeck at Willis Tower, Navy Pier, the lakefront "
                     "trail, a game at Wrigley Field, and deep-dish pizza.",
@@ -224,6 +262,9 @@ PLACES = [
                   "in full swing; June to August is warmest and busiest. Winters are very cold and windy."},
 
     {"id": "new_orleans", "names": ["new orleans", "nola"],
+     "food": "In New Orleans, try beignets at Café du Monde, gumbo, jambalaya, a po'boy sandwich, crawfish "
+             "étouffée, red beans and rice, chargrilled oysters and a muffuletta. Finish with bananas Foster "
+             "or a Sazerac.",
      "attractions": "In New Orleans, wander the French Quarter and Jackson Square, eat beignets at Café du Monde, "
                     "hear live jazz on Frenchmen Street, ride the St. Charles streetcar through the Garden "
                     "District, visit the National WWII Museum, and take a swamp tour.",
@@ -232,6 +273,10 @@ PLACES = [
                   "November."},
 
     {"id": "yellowstone", "names": ["yellowstone"],
+     "stay": "Inside Yellowstone, lodges like the Old Faithful Inn, Lake Yellowstone Hotel and Canyon Lodge "
+             "put you near the main sights but book up far ahead, and campgrounds fill fast too. Otherwise "
+             "stay in gateway towns like West Yellowstone, Gardiner or Cody, or in Jackson to combine it with "
+             "Grand Teton.",
      "attractions": "Yellowstone's highlights are Old Faithful and the Upper Geyser Basin, the rainbow-coloured "
                     "Grand Prismatic Spring, the Grand Canyon of the Yellowstone and its Lower Falls, Mammoth Hot "
                     "Springs, and wildlife in the Lamar and Hayden Valleys, where you can see bison, elk and maybe "
@@ -250,6 +295,10 @@ PLACES = [
                   "Glacier Point Road close, though the valley stays open."},
 
     {"id": "alaska", "names": ["alaska"],
+     "overview": "Alaska is spectacular. Choose between a cruise through the Inside Passage (Juneau, Skagway "
+                 "and Glacier Bay) and a land trip from Anchorage to Denali and Kenai Fjords by car or on the "
+                 "Alaska Railroad. Go June to August for long days and wildlife, and pack layers and rain "
+                 "gear.",
      "attractions": "Alaska's highlights are Denali National Park, the glaciers of Glacier Bay and Kenai Fjords, "
                     "the Inside Passage towns of Juneau, Skagway and Ketchikan (often by cruise), whale watching, "
                     "bear viewing at Brooks Falls in Katmai, and the Northern Lights around Fairbanks.",
@@ -266,6 +315,21 @@ PLACES = [
 
     {"id": "mexico", "names": ["mexico"], "adj": ["mexican"],
      "not": ["new mexico", "gulf of mexico", "mexican food recipe", "mexican restaurant"],
+     "flight_time": "Flights to Cancún take about 2.5 hours from Houston or Dallas, 3 from Atlanta, about 4 "
+                    "from New York or Chicago, and 4.5 to 5 from Los Angeles. Mexico City is about 2.5 to 3 "
+                    "hours from Texas and 5 from New York.",
+     "transport": "In Mexico, comfortable ADO buses link cities cheaply, especially in the Yucatán, and "
+                  "domestic flights on Volaris, Viva Aerobus and Aeroméxico save time over long distances. In "
+                  "Mexico City use the metro or Uber, and on the Riviera Maya rent a car or take ADO buses and"
+                  " the new Tren Maya to Tulum and Chichén Itzá.",
+     "stay": "In Mexico, pick your base by trip: an all-inclusive resort in Cancún's Hotel Zone or the Riviera"
+             " Maya for beach time, a walkable town like Playa del Carmen or Tulum for more freedom, Roma or "
+             "Condesa in Mexico City, and a boutique hotel in the colonial centre of Oaxaca or San Miguel de "
+             "Allende.",
+     "packing": "For Mexico, pack light, breathable clothes, swimwear, biodegradable sunscreen (required in "
+                "many cenotes and reefs), a hat, insect repellent and comfortable sandals. Bring layers for "
+                "Mexico City and the highlands, which get chilly at night, and a light rain jacket from June "
+                "to October.",
      "overview": "Mexico is a great choice. For beaches and Mayan ruins, head to the Yucatán (Cancún, Tulum, "
                  "Chichén Itzá and the cenotes); for culture and food, try Mexico City and Oaxaca. Go in the dry "
                  "season (December to April), drink bottled water, and use Uber or official taxis.",
@@ -306,6 +370,10 @@ PLACES = [
                   "(sargassum) can wash up on the beaches from about May to September."},
 
     {"id": "mexico_city", "names": ["mexico city", "cdmx"], "parent": "mexico",
+     "overview": "Mexico City is a fantastic food and culture trip. Stay in Roma or Condesa, see the Zócalo "
+                 "and the Anthropology Museum, book Frida Kahlo's Blue House ahead, take a day trip to "
+                 "Teotihuacán, and eat tacos at every chance. Use Uber, drink bottled water, and pack layers "
+                 "for cool evenings at 2,240 m.",
      "attractions": "Mexico City's highlights are the Zócalo and the Templo Mayor ruins, the National Museum of "
                     "Anthropology, Frida Kahlo's Blue House in Coyoacán (book ahead), Chapultepec Park and Castle, "
                     "the canals of Xochimilco, and the Teotihuacán pyramids an hour away. Roma and Condesa are "
@@ -313,6 +381,13 @@ PLACES = [
 
     {"id": "caribbean", "names": ["caribbean", "jamaica", "bahamas", "aruba", "barbados", "punta cana",
                                   "dominican republic", "puerto rico", "st lucia", "turks and caicos"],
+     "overview": "The Caribbean is perfect for a beach getaway. Pick an island by vibe: Jamaica or Barbados "
+                 "for culture and food, Aruba for reliable sunshine, Turks and Caicos or the Bahamas for "
+                 "turquoise water, and Puerto Rico for Old San Juan and rainforest hikes. Go between December "
+                 "and April.",
+     "stay": "Across the Caribbean, all-inclusive resorts are popular in Jamaica, the Dominican Republic "
+             "(Punta Cana) and St. Lucia, with brands like Sandals, Beaches and Club Med, while villas and "
+             "boutique hotels suit Barbados, Turks and Caicos and the Virgin Islands.",
      "attractions": "Popular Caribbean picks include Jamaica for reggae, waterfalls and Seven Mile Beach, the "
                     "Bahamas for swimming pigs and turquoise water, Aruba for dependable sunshine, St. Lucia for "
                     "the dramatic Pitons, Turks and Caicos for Grace Bay, and Puerto Rico for Old San Juan and a "
@@ -322,6 +397,20 @@ PLACES = [
                   "prices drop then; Aruba, Bonaire and Curaçao sit south of the main hurricane belt."},
 
     {"id": "costa_rica", "names": ["costa rica"],
+     "overview": "Costa Rica is a great choice for nature. Combine Arenal Volcano, the Monteverde cloud forest"
+                 " and a beach like Manuel Antonio or Guanacaste, rent a 4x4 or use shuttles between regions, "
+                 "and go in the dry season (December to April). Pack rain gear anyway, plus binoculars for the"
+                 " wildlife.",
+     "transport": "In Costa Rica, renting a car (a 4x4 helps on rough roads to Monteverde) gives the most "
+                  "freedom, while tourist shuttles link the main destinations door to door. Public buses are "
+                  "cheap but slow, and short domestic flights save time to the Caribbean coast or the Osa "
+                  "Peninsula.",
+     "food": "In Costa Rica, try gallo pinto (rice and beans) for breakfast, a casado (rice, beans, plantains,"
+             " salad and meat or fish) at a local soda, ceviche, chifrijo and fresh tropical fruit. The coffee"
+             " is excellent, so take a coffee farm tour.",
+     "stay": "In Costa Rica, choose eco-lodges near the parks: La Fortuna for Arenal and its hot springs, "
+             "Monteverde for the cloud forest, and Manuel Antonio or Guanacaste for beaches. Many lodges offer"
+             " guided night walks to spot frogs, sloths and tarantulas.",
      "attractions": "Costa Rica's highlights are Arenal Volcano and its hot springs, the cloud forest of "
                     "Monteverde with hanging bridges and zip lines, Manuel Antonio National Park for beaches and "
                     "sloths, the turtles of Tortuguero, and the beaches of Guanacaste. Wildlife is everywhere: "
@@ -331,6 +420,21 @@ PLACES = [
                   "prices and lush scenery, and the Caribbean coast is often driest in September and October."},
 
     {"id": "peru", "names": ["peru", "machu picchu", "cusco", "cuzco"], "adj": ["peruvian"],
+     "overview": "Peru is incredible. Fly into Lima for the food, then head to Cusco and the Sacred Valley, "
+                 "take a day to adjust to the altitude, and book Machu Picchu tickets or an Inca Trail permit "
+                 "months ahead. The dry season, May to September, is best.",
+     "food": "In Peru, try ceviche (fresh fish cured in lime), lomo saltado (stir-fried beef with fries), ají "
+             "de gallina (creamy chicken), causa, anticuchos (grilled skewers), and in the Andes roast cuy "
+             "(guinea pig) if you're adventurous. Wash it down with a pisco sour or Inca Kola; Lima is one of "
+             "the world's great food cities.",
+     "souvenirs": "Good Peruvian souvenirs include alpaca wool sweaters, scarves and blankets, colourful woven"
+                  " textiles from the Sacred Valley, silver jewellery, a chullo hat, ceramics, Peruvian "
+                  "chocolate and coffee, and pisco. Cusco's San Pedro Market and the Pisac market are great "
+                  "for browsing.",
+     "transport": "To reach Machu Picchu, take the PeruRail or Inca Rail train from Cusco or Ollantaytambo to "
+                  "Aguas Calientes, then the bus up to the ruins, or hike the Inca Trail with a permit. "
+                  "Domestic flights link Lima with Cusco, Arequipa and the Amazon, and comfortable long-"
+                  "distance buses like Cruz del Sur connect the cities.",
      "attractions": "Peru's highlights are Machu Picchu, the Sacred Valley and Cusco's colonial streets, the "
                     "Rainbow Mountain hike, the floating islands of Lake Titicaca, the Amazon rainforest, and "
                     "Lima's world-class food scene.",
@@ -343,6 +447,17 @@ PLACES = [
 
     {"id": "canada", "names": ["canada", "vancouver", "toronto", "montreal", "quebec city", "niagara falls"],
      "adj": ["canadian"],
+     "overview": "Canada is a great pick. For mountains, fly into Calgary for Banff and Jasper; for cities, "
+                 "combine Toronto, Niagara Falls, Montreal and Quebec City by train; and for the west coast, "
+                 "try Vancouver and Vancouver Island. Summer is best for most trips, and winter for skiing and"
+                 " the Northern Lights.",
+     "food": "In Canada, try poutine (fries with cheese curds and gravy), Montreal bagels and smoked meat, "
+             "butter tarts, Nanaimo bars, BeaverTails pastries, anything with maple syrup, Pacific salmon in "
+             "Vancouver and lobster in the Maritimes.",
+     "transport": "Canada is huge, so fly between regions, then rent a car for the Rockies or the Maritimes. "
+                  "VIA Rail links Quebec City, Montreal, Ottawa and Toronto, and its scenic Canadian train "
+                  "crosses the Rockies to Vancouver. Cities have good transit, like Toronto's subway and "
+                  "Vancouver's SkyTrain.",
      "attractions": "Canada's highlights are Banff and Jasper in the Rockies (Lake Louise, Moraine Lake and the "
                     "Icefields Parkway), Niagara Falls, Vancouver and Vancouver Island, Old Quebec City, Montreal's "
                     "food scene and Toronto's CN Tower. In winter, see the Northern Lights in Yellowknife or the "

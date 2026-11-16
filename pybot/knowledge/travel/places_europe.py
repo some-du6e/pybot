@@ -75,6 +75,12 @@ PLACES = [
 
     {"id": "france", "names": ["france"], "adj": ["french"],
      "not": ["french fries", "french toast", "french press", "french bulldog", "french braid", "french horn"],
+     "flight_time": "A nonstop flight from New York to Paris takes about 7 to 7.5 hours, and the return about "
+                    "8.5; from Chicago it's around 8.5 hours and from Los Angeles about 11. Overnight flights "
+                    "from the US land in the morning, so try to sleep on board.",
+     "stay": "In France, stay central in Paris (Le Marais or Saint-Germain), in an old-town hotel in Nice or "
+             "Avignon for the Riviera and Provence, and in a château hotel or a chambre d'hôte (B&B) in the "
+             "Loire Valley or Normandy for a memorable countryside stay.",
      "overview": "France is a great choice. Spend a few days in Paris, then add a region: Provence and the "
                  "Riviera for sun, the Loire Valley for châteaux, or Normandy for Mont-Saint-Michel and the D-Day "
                  "beaches. TGV trains link the big cities, and a few words of French go a long way.",
@@ -164,6 +170,18 @@ PLACES = [
     {"id": "uk", "names": ["england", "united kingdom", "great britain", "britain", "uk"], "adj": ["british"],
      "not": ["english muffin", "english language", "english class", "english teacher", "english homework",
              "learn english", "speak english", "british shorthair", "english bulldog", "new england"],
+     "flight_time": "A nonstop flight from New York to London takes about 7 hours (the return is closer to 8),"
+                    " from Chicago about 8 and from Los Angeles about 10.5. Most US flights leave in the "
+                    "evening and land the next morning.",
+     "food": "In Britain, try fish and chips, a full English breakfast, a Sunday roast with Yorkshire pudding,"
+             " a Cornish pasty, a ploughman's lunch in a pub, chicken tikka masala, and afternoon tea with "
+             "scones, clotted cream and jam. Sticky toffee pudding is the classic dessert.",
+     "souvenirs": "Popular British souvenirs include tea and shortbread, Paddington Bear, a red phone box or "
+                  "double-decker bus model, Harry Potter gifts, Scottish tartan or cashmere, and Cadbury "
+                  "chocolate.",
+     "culture": "To experience British culture, spend an evening in a traditional pub, take afternoon tea, see"
+                " a West End show or a football match, and stroll a Cotswolds village. Queue politely, say "
+                "please and thank you often, and expect plenty of self-deprecating humour.",
      "overview": "The UK is a great choice. Spend a few days in London, then add Edinburgh, the Cotswolds, Bath "
                  "or the Lake District. Trains link the cities (book ahead for cheaper fares), contactless cards "
                  "work everywhere, and pack a rain jacket in any season.",
@@ -179,6 +197,12 @@ PLACES = [
 
     {"id": "scotland", "names": ["scotland", "edinburgh", "scottish highlands", "isle of skye"], "adj": ["scottish"],
      "not": ["scottish fold"],
+     "overview": "Scotland is a great choice. Spend a few days in Edinburgh, then head to the Highlands by car"
+                 " or tour for Glencoe, Loch Ness and the Isle of Skye. Visit May to September, pack a "
+                 "waterproof jacket and midge repellent, and book Skye accommodation early.",
+     "food": "In Scotland, try haggis with neeps and tatties, Cullen skink (smoked haddock soup), fresh salmon"
+             " and seafood, a full Scottish breakfast, shortbread, cranachan for dessert, and a dram of single"
+             " malt whisky.",
      "attractions": "Scotland's highlights are Edinburgh's castle, the Royal Mile and Arthur's Seat, the Highlands "
                     "and Glencoe, Loch Ness, the Isle of Skye, the Glenfinnan Viaduct (the \"Harry Potter\" "
                     "bridge), and whisky distilleries in Speyside or on Islay.",
@@ -188,6 +212,22 @@ PLACES = [
 
     {"id": "ireland", "names": ["ireland", "dublin"], "adj": ["irish"],
      "not": ["northern ireland assembly", "irish setter", "irish stew recipe", "irish coffee"],
+     "overview": "Ireland is a great choice. Spend a couple of days in Dublin, then rent a car (they drive on "
+                 "the left) for the west coast: the Cliffs of Moher, Galway, the Ring of Kerry or the Dingle "
+                 "Peninsula. Visit May to September for the longest days, and pack a rain jacket whatever the "
+                 "forecast.",
+     "food": "In Ireland, try a full Irish breakfast, Irish stew, seafood chowder with brown soda bread, "
+             "oysters in Galway, boxty (potato pancakes), and a pint of Guinness in a traditional pub. Many "
+             "pubs serve hearty food all day.",
+     "culture": "To experience Irish culture, find a pub with a traditional music session (Galway, Doolin and "
+                "Dublin have plenty), catch a Gaelic football or hurling match, visit the Aran Islands, where "
+                "Irish is still spoken, and chat with locals; the Irish love a good conversation.",
+     "transport": "Renting a car is the best way to explore Ireland's countryside; they drive on the left and "
+                  "rural roads are narrow. Irish Rail and Bus Éireann link Dublin with Galway, Cork and "
+                  "Killarney, and day tours from Dublin reach the Cliffs of Moher and the Giant's Causeway.",
+     "souvenirs": "Popular Irish souvenirs include an Aran wool sweater, a Claddagh ring, Waterford Crystal, "
+                  "Irish whiskey, Belleek pottery, a tin whistle and Irish linen. Avoca shops are great for "
+                  "blankets and crafts.",
      "attractions": "Ireland's highlights are Dublin (the Book of Kells at Trinity College, the Guinness "
                     "Storehouse, Temple Bar), the Cliffs of Moher, the Ring of Kerry and the Dingle Peninsula "
                     "drives, Galway's pubs and live music, Killarney National Park, and the Giant's Causeway in "
@@ -236,6 +276,8 @@ PLACES = [
     {"id": "italy", "names": ["italy"], "adj": ["italian"],
      "not": ["italian dressing", "italian sausage", "italian seasoning", "italian bread", "italian greyhound",
              "italian restaurant"],
+     "flight_time": "A nonstop flight from New York to Rome takes about 8.5 to 9 hours, and the return about "
+                    "10. From the West Coast, expect 12 hours or more, usually with a connection in Europe.",
      "overview": "Italy is a great choice. For a first trip, combine Rome, Florence and Venice by high-speed "
                  "train, book big sights like the Colosseum, the Vatican and the Uffizi ahead, and go in spring "
                  "or early autumn to avoid the summer heat and crowds.",
@@ -275,6 +317,15 @@ PLACES = [
                 "uses type F and L plugs, and a crossbody bag helps in crowds."},
 
     {"id": "venice", "names": ["venice"], "parent": "italy", "not": ["venice beach", "venice california"],
+     "best_time": "The best times to visit Venice are April to June and September to October, with mild "
+                  "weather and fewer crowds than summer. Carnival in February is magical but busy, and winter "
+                  "brings acqua alta (high tides) and the quietest streets.",
+     "food": "In Venice, go for cicchetti (small bites) with a spritz at a bacaro wine bar, sarde in saor "
+             "(sweet-and-sour sardines), black squid-ink risotto, fegato alla veneziana (liver and onions), "
+             "and tiramisù, which comes from the Veneto region.",
+     "stay": "In Venice, stay near St. Mark's or the Rialto to be central, in quieter Dorsoduro or Cannaregio "
+             "for a local feel, or on the Lido for beaches. Staying in the city itself, not in Mestre, lets "
+             "you enjoy the evenings after the day-trippers leave.",
      "overview": "Venice is magical. Stay at least one night so you see it after the day-trippers leave (they pay "
                  "an access fee on peak days), buy a vaporetto pass, and explore beyond St. Mark's: the "
                  "Dorsoduro and Cannaregio neighbourhoods, plus the islands of Murano and Burano.",
@@ -301,6 +352,9 @@ PLACES = [
     {"id": "spain", "names": ["spain"], "adj": ["spanish"],
      "not": ["spanish class", "spanish homework", "learn spanish", "spanish rice", "spanish omelette recipe",
              "spanish teacher"],
+     "stay": "In Madrid, stay around Sol, Huertas or Malasaña to walk to the sights; in Barcelona, the Gothic "
+             "Quarter, El Born or Eixample; and in Seville, Santa Cruz near the cathedral. Paradores, historic"
+             " castles and monasteries turned into state-run hotels, make a memorable splurge.",
      "overview": "Spain is a great choice. Combine Madrid, Barcelona and Andalusia (Seville and Granada) by "
                  "high-speed train, book the Sagrada Família and the Alhambra well ahead, and embrace late "
                  "dinners and tapas. Spring and autumn beat the summer heat.",
@@ -355,6 +409,18 @@ PLACES = [
                     "Rastro flea market and a tapas crawl through La Latina are great local experiences."},
 
     {"id": "portugal", "names": ["portugal", "lisbon", "porto", "algarve"], "adj": ["portuguese"],
+     "overview": "Portugal is a great choice. Spend a few days in Lisbon with a day trip to Sintra, take the "
+                 "train to Porto for the port cellars and the Douro Valley, and finish on the Algarve's "
+                 "beaches. Spring and autumn are ideal, and it's one of Western Europe's best-value countries.",
+     "transport": "Trains link Lisbon and Porto in about three hours, and buses reach the Algarve. In Lisbon, "
+                  "ride the metro and the historic Tram 28, and expect hills everywhere. Rent a car for the "
+                  "Douro Valley or the Algarve coast.",
+     "stay": "In Lisbon, stay in Baixa or Chiado to walk everywhere, Alfama for old-town charm and fado, or "
+             "Príncipe Real for boutique hotels. In Porto, Ribeira and the area by São Bento station are "
+             "convenient, and on the Algarve, Lagos is a lively base.",
+     "souvenirs": "Popular Portuguese souvenirs include hand-painted azulejo tiles, cork goods, tinned "
+                  "sardines in colourful packaging, port wine, Barcelos rooster figures and ceramics. Lisbon's"
+                  " Feira da Ladra flea market is fun to browse.",
      "attractions": "Portugal's highlights are Lisbon's Alfama district and Belém (have a custard tart at "
                     "Pastéis de Belém), the fairytale palaces of Sintra, Porto's riverside and port-wine cellars, "
                     "the Douro Valley vineyards, and the golden cliffs and beaches of the Algarve.",
@@ -367,6 +433,18 @@ PLACES = [
 
     {"id": "amsterdam", "names": ["amsterdam", "netherlands", "holland"], "adj": ["dutch"],
      "not": ["dutch oven", "go dutch", "dutch braid"],
+     "overview": "Amsterdam is a great choice. Book the Anne Frank House and the Van Gogh Museum ahead, take a"
+                 " canal cruise, rent a bike, and explore the Jordaan. Visit in April or May for the tulips at"
+                 " Keukenhof, and watch the bike lanes when you walk.",
+     "food": "In Amsterdam, try a fresh stroopwafel at the Albert Cuyp market, raw herring with onions, "
+             "bitterballen with a beer, Dutch apple pie, poffertjes (mini pancakes), and an Indonesian "
+             "rijsttafel, a Dutch colonial-era feast of many small dishes.",
+     "stay": "In Amsterdam, stay in the canal ring or the Jordaan for charm and walkability, De Pijp for a "
+             "lively, local feel near the Albert Cuyp market, or the Museum Quarter by the Rijksmuseum and "
+             "Vondelpark. Hotels are pricey and fill up, so book early.",
+     "souvenirs": "Popular Dutch souvenirs include Delft Blue pottery, stroopwafels, Gouda or Edam cheese, "
+                  "certified tulip bulbs, wooden clogs and Miffy goods. The cheese shops of the Nine Streets "
+                  "and the Albert Cuyp market are good places to shop.",
      "attractions": "Amsterdam's highlights are the canal ring (take a canal cruise), the Rijksmuseum, the Van "
                     "Gogh Museum, the Anne Frank House (tickets are released online and sell out fast), the "
                     "Jordaan neighbourhood, Vondelpark and the A'DAM Lookout. In spring, the Keukenhof tulip "
@@ -380,6 +458,11 @@ PLACES = [
 
     {"id": "germany", "names": ["germany", "berlin", "munich"], "adj": ["german"],
      "not": ["german shepherd", "german chocolate", "learn german", "german class"],
+     "overview": "Germany is a great pick. Combine Berlin for history and nightlife, Munich for beer gardens "
+                 "and Neuschwanstein Castle, and the Rhine Valley or the Black Forest, linked by fast ICE "
+                 "trains. Summer is best for beer gardens, and December for the Christmas markets.",
+     "food": "In Germany, try bratwurst and currywurst, schnitzel, pretzels, sauerbraten, spätzle and Black "
+             "Forest cake, with a beer in a Munich beer garden. Berlin is also famous for its döner kebabs.",
      "attractions": "Germany's highlights are Berlin (the Brandenburg Gate, the Reichstag dome, the East Side "
                     "Gallery and Museum Island), Munich and its beer gardens, fairy-tale Neuschwanstein Castle, "
                     "the castles and vineyards of the Rhine Valley, the Black Forest, and the Christmas markets "
@@ -393,6 +476,12 @@ PLACES = [
 
     {"id": "switzerland", "names": ["switzerland", "zurich", "geneva", "interlaken", "zermatt", "lucerne"],
      "adj": ["swiss"], "not": ["swiss cheese", "swiss army", "swiss roll", "swiss chard"],
+     "overview": "Switzerland is stunning. Base yourself in Lucerne and Interlaken or Zermatt, ride a scenic "
+                 "train like the Glacier Express, and price a Swiss Travel Pass. It's expensive, so picnic "
+                 "from Migros or Coop supermarkets. June to September is best for hiking.",
+     "food": "In Switzerland, try cheese fondue and raclette, rösti (crispy potato cakes), Zürcher "
+             "Geschnetzeltes (veal in cream sauce), and Swiss chocolate from makers like Lindt, Sprüngli or "
+             "Läderach. Mountain huts serve hearty meals with Alpine views.",
      "attractions": "Switzerland's highlights are the Matterhorn from Zermatt, the Jungfrau region (Interlaken, "
                     "Grindelwald and Lauterbrunnen), Lucerne with Mount Pilatus and Rigi, the Glacier Express "
                     "and Bernina Express scenic trains, Chillon Castle on Lake Geneva, and Zurich's old town.",
@@ -419,6 +508,23 @@ PLACES = [
 
     {"id": "greece", "names": ["greece", "santorini", "mykonos", "athens", "crete", "greek islands"],
      "adj": ["greek"], "not": ["greek yogurt", "greek salad recipe", "greek mythology", "greek god", "greek gods"],
+     "flight_time": "From the US East Coast, nonstop flights to Athens take about 9.5 to 10.5 hours (many are "
+                    "seasonal); otherwise connect in Europe for 12 to 15 hours in total. Flights from Athens "
+                    "to the islands then take under an hour.",
+     "stay": "On Santorini, stay in Oia or Imerovigli for caldera views and sunsets, Fira for nightlife and "
+             "buses, or Kamari and Perissa for beaches and lower prices. In Athens, Plaka and Koukaki are "
+             "walkable and close to the Acropolis, and on other islands a room near the main port town makes "
+             "ferries easy.",
+     "souvenirs": "Good souvenirs from Greece include olive oil and olive-oil soap, Greek honey, ouzo, mastiha"
+                  " from Chios, handmade leather sandals, evil-eye (mati) charms, worry beads (komboloi) and "
+                  "ceramics. Small family shops in Plaka and on the islands are the best places to buy.",
+     "culture": "To experience Greek culture, linger over long, late dinners at a taverna, share meze, join a "
+                "village festival (panigyri) if one is on, and visit the ancient sites early in the day. "
+                "Greeks are warm and hospitable, and a few words like kalimera (good morning) and efcharistó "
+                "(thank you) go a long way.",
+     "packing": "For Greece in summer, pack light, breathable clothes, swimwear, a sun hat, sunglasses and "
+                "strong sunscreen, sandals plus sturdy shoes for ancient sites and island paths, and a light "
+                "layer for windy ferry decks. Bring something that covers shoulders and knees for monasteries.",
      "overview": "Greece is a great choice. Spend a day or two in Athens for the Acropolis, then hop to two or "
                  "three islands by ferry, for example Santorini, Naxos and Crete. Go in June or September for warm "
                  "seas without the peak crowds, and book Santorini stays early.",
@@ -445,6 +551,20 @@ PLACES = [
                 "Mykonos. Naxos and Milos are great for quieter coves."},
 
     {"id": "iceland", "names": ["iceland", "reykjavik", "reykjavík"], "adj": ["icelandic"],
+     "flight_time": "Nonstop flights from the US East Coast to Reykjavík (Keflavík) take about 5.5 to 6 hours,"
+                    " from the Midwest about 6 to 7 and from Seattle or Denver about 7.5. Icelandair lets you "
+                    "add a stopover in Iceland on the way to Europe at no extra airfare.",
+     "stay": "In Iceland, central Reykjavík is the best base for the Golden Circle and day tours, with hotels "
+             "and guesthouses near the restaurants. On the Ring Road, stay in towns like Vík, Höfn and "
+             "Akureyri, book farm stays and guesthouses early for summer, or rent a campervan for flexibility.",
+     "souvenirs": "Popular Icelandic souvenirs include a lopapeysa (hand-knitted wool sweater), wool blankets "
+                  "and mittens, Blue Lagoon skincare, lava-stone jewellery, flaky sea salt, Icelandic "
+                  "chocolate and a bottle of Brennivín. Look for \"handknitted in Iceland\" labels, since many "
+                  "cheaper sweaters are imported.",
+     "culture": "To experience Icelandic culture, soak in a neighbourhood geothermal pool like the locals "
+                "(shower without a swimsuit first, as the rules require), browse the Kolaportið flea market, "
+                "catch live music in Reykjavík, and try lamb soup and skyr. Icelanders are informal and go by "
+                "first names.",
      "overview": "Iceland is incredible. Rent a car to drive the Golden Circle and the south coast, soak in a hot "
                  "spring, and pack waterproof layers whatever the season. Summer brings the midnight sun and open "
                  "roads; September to March is your chance for the Northern Lights.",
@@ -489,6 +609,9 @@ PLACES = [
                   "winters cool and rainy."},
 
     {"id": "europe", "names": ["europe"], "adj": ["european"],
+     "flight_time": "From the US East Coast, nonstop flights to Western Europe take about 6.5 to 9 hours (New "
+                    "York to London or Paris is about 7), and from the West Coast about 10 to 12. Flights home"
+                    " take an hour or so longer because of headwinds.",
      "overview": "Europe is a great choice. Pick a region rather than trying to see everything: three or four "
                  "cities in two weeks, linked by train, like Paris, Amsterdam and Berlin or Rome, Florence and "
                  "Venice. Travel in May, June or September for good weather without the summer crowds.",

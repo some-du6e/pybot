@@ -35,6 +35,9 @@ TABLES = (places_europe, places_asia, places_americas, places_africa_oceania)
 # Aspect detectors, run on the normalized ask clause (then the whole message when the ask
 # is generic). The aspect whose match starts first wins; ties go to the earlier entry.
 ASPECTS = [
+    ("flight_time", [r"how long (is|does|will|would) (the|a|my|our)? ?(flight|flights|plane ride)",
+                     r"how long (does it take |will it take |is it )?to fly", r"flight (duration|time|length)",
+                     r"how many hours (is the flight|to fly|of flying|on the plane)", r"long haul flight"]),
     ("duration", [r"how many (days|nights|weeks)", r"how long (should|do|would|can) (i|we) (stay|spend|need|be|go)",
                   r"how much time (should|do|would) (i|we) (spend|need|allow)", r"itinerar\w*",
                   r"is (a week|one week|two weeks|\w+ days) enough", r"(days|nights) (is|are) enough"]),
@@ -80,7 +83,8 @@ ASPECTS = [
     ("culture", [r"cultur\w*", r"immers\w*", r"like a local", r"live like", r"authentic", r"traditions?",
                  r"traditional (experiences?|activities|things)", r"local life", r"festivals?", r"meet locals"]),
     ("language", [r"languages?", r"phrases?", r"(do|does|will) (they|people|locals|everyone|most people) speak",
-                  r"speak english", r"learn (some|a few|basic) \w+", r"words? (in|of) (japanese|french|italian|spanish|thai|greek)"]),
+                  r"speak english", r"learn (some|a few|basic) \w+", r"(do not|can not) speak",
+                  r"language barrier", r"communicat\w*", r"words? (in|of) (japanese|french|italian|spanish|thai|greek)"]),
     ("packing", [r"\bpack\b", r"packing", r"\bwear\b", r"\bclothes\b", r"clothing", r"outfits?", r"dress code",
                  r"what (to|should i|should we|do i need to) bring(?! back| home)", r"bring with", r"luggage", r"suitcase"]),
     ("islands", [r"(which|what) (\w+ )?islands? (should|to|would|is|are|do)", r"best (\w+ )?islands?\b(?! to)",
@@ -103,14 +107,15 @@ ASPECTS = [
                      r"tourist (spots|places|sites)", r"top spots", r"highlights", r"activities",
                      r"(where|which places) (should|can|could) (i|we) (go|visit)", r"what is there to (do|see)",
                      r"(which|what) (\w+ )?(cities|city|islands?|places|parks|towns|areas|regions|countries) (should|to|would|can|are worth)",
-                     r"(should|must) (i |we )?not miss", r"can not miss", r"fun things", r"museums?"]),
+                     r"(should|must) (i |we )?not miss", r"can not miss", r"fun things", r"museums?",
+                     r"(best|good) way to see"]),
 ]
 
 # An aspect the place has no cell for borrows this one's.
 FALLBACK = {"crafts": "souvenirs", "etiquette": "culture", "car": "transport", "islands": "attractions", "hotels": "stay"}
 
 # Asks that only ever mean a trip, so the place may sit anywhere in the message.
-TRIP_ASPECTS = frozenset(("best_time", "stay", "souvenirs", "crafts", "daytrips", "islands"))
+TRIP_ASPECTS = frozenset(("best_time", "stay", "souvenirs", "crafts", "daytrips", "islands", "flight_time"))
 
 # Words that make the trip real when they appear anywhere in the message.
 TRIP_WORDS = frozenset((
@@ -127,6 +132,8 @@ _TO_PLACE = re.compile(r"(?:^| )(?:to|visit|visiting|visited|around|exploring|ex
 # "Greek island", "Hawaiian beaches": an adjective before these means the place itself.
 _PLACE_NOUNS = frozenset(("island", "islands", "beach", "beaches", "city", "cities", "town", "towns", "village",
                           "villages", "destination", "destinations", "coast", "countryside", "resort", "resorts"))
+
+_SAFE = re.compile(r"\b(safe|unsafe|dangerous)\b")
 
 # Asks that need live data or a booking system: not ours.
 _LIVE = re.compile(r"\b(book|booking|flights?|airlines?|tickets?|reservations?|reserve|prices?|deals?|near me"
@@ -158,7 +165,8 @@ GENERIC = frozenset((
     "february", "march", "april", "may", "june", "july", "august", "september", "october", "november",
     "december", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "tomorrow",
     "suggest", "ideas", "options", "anything", "something", "others", "other", "else", "are", "my", "your",
-    "?", "which", "who", "why", "tell", "give", "share", "let", "think", "hear", "say", "us", "please"))
+    "?", "which", "who", "why", "tell", "give", "share", "let", "think", "hear", "say", "us", "please",
+    "problem", "issue", "okay", "ok", "fine", "hard", "difficult", "easy", "possible", "worth"))
 
 # Comparisons and asks we should not answer from the table.
 _SKIP_FOCUS = re.compile(r"\b(visa|visas|passport|vaccin\w*|insurance|jet lag|jetlag)\b")
@@ -287,7 +295,8 @@ class TravelDestinations(object):
 
     def propose(self, turn, ctx):
         focus = turn.focus or turn.text
-        if _LIVE.search(focus) or _SKIP_FOCUS.search(focus):
+        flight_time = find_aspect(focus) == "flight_time"
+        if (_LIVE.search(focus) and not flight_time) or _SKIP_FOCUS.search(focus):
             return []
         trip = bool(TRIP_WORDS & turn.wordset) or bool(_TRIP_PHRASE.search(turn.text))
         places = find_places(turn)
@@ -307,12 +316,18 @@ class TravelDestinations(object):
             place_words.update(name.split())
         in_focus = any((" " + name + " ") in (" " + focus + " ") for _, _, _, name in places)
         aspect = find_aspect(focus)
+        # "Is street food safe in Thailand?" asks about safety, whatever it names first.
+        if turn.qtype == "yesno" and _SAFE.search(focus):
+            aspect = "safety"
         # A bare ask ("What are my options?") takes its aspect from the rest of the message.
         bare = _bare(focus, place_words)
         if aspect is None and bare:
             aspect = find_aspect(turn.text)
         if aspect is not None:
             if not (trip or in_focus or aspect in TRIP_ASPECTS):
+                return []
+            # Flight times are written for flights from the US: "from London" means another origin.
+            if aspect == "flight_time" and any(" ".join(turn.words[max(0, i - 1):i]) == "from" for i, _, _, _ in places):
                 return []
             for rank, pid in enumerate(ranked):
                 text, depth, direct = _cell(pid, aspect)

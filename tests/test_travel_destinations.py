@@ -61,6 +61,22 @@ class TravelDestinationsTest(unittest.TestCase):
         self.says("I'm off to Mexico next week!", "Yucatán")
         self.says("I'm planning a trip to Paris. Any tips?", "Louvre")
 
+    def test_more_places(self):
+        self.says("We're heading to Australia in March. What foods should we try?", "meat pie")
+        self.says("Going to Morocco soon, what souvenirs are worth buying?", "argan")
+        self.says("I'm taking the kids to Disney World. Where should we stay?", "Early Theme Park Entry")
+        self.says("Planning a trip to Costa Rica, how do we get around?", "4x4")
+        self.says("I'm visiting Ireland next summer. Any tips?", "Cliffs of Moher")
+
+    def test_flight_time_assumes_a_us_origin(self):
+        self.says("I'm planning a trip to Japan from the US. How long is the flight?", "11 to 12 hours")
+        self.says("Going to Hawaii, how long does it take to fly there?", "5 to 6 hours")
+        self.not_ours("I'm flying from London to Tokyo. How long is the flight?")
+
+    def test_safety_and_language_follow_ups(self):
+        self.says("Is street food safe in Thailand?", "busy stalls")
+        self.says("I'm going to Japan but I don't speak Japanese. Will that be a problem?", "arigatou")
+
     def test_near_misses(self):
         self.not_ours("My friend Paris is coming for dinner. What should I cook?")
         self.not_ours("Paris Hilton just released a new song. What do you think?")
