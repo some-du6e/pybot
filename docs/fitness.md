@@ -30,7 +30,8 @@ Who owns what:
   good general point at 0.03 to 0.05, so a new entry here must beat that, not a shrug. Entries
   pay off when the ask is narrower than the topic: "which machines for legs", "is soreness normal".
 
-Conventions: lead with the move, machine or name that was asked for, then sets, reps or minutes.
+Conventions: no double-quote characters in replies (write 5 ft 7, not 5'7"): a reply with inch
+marks won only in one judging position and the gate rejected it as steering. Lead with the move, machine or name that was asked for, then sets, reps or minutes.
 Keep answers to 300 to 420 characters. Broad entries (`home.full_body`, `gym.beginner`,
 `equip.home_gym`) carry `not` lists that hand body-part, equipment and comparison asks to the
 narrower entries, because the context sentence ("I'm new to the gym") is often not the ask.

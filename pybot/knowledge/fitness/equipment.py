@@ -139,8 +139,9 @@ ENTRIES = [
      "not": ["dog", "dogs", "cat", "cats", "pregnan*", "labor", "birth", "desk chair", "office chair"],
      "answers": ["Try ball crunches, forearm planks on the ball, hamstring curls (lie on your back with your heels "
                  "on the ball and roll it toward you), wall squats with the ball behind your back, and back "
-                 "extensions over the ball. Choose a size that puts your knees at 90 degrees when you sit: 55 cm "
-                 "if you're about 5'1\" to 5'7\", 65 cm up to 6'2\"."]},
+                 "extensions over the ball. Choose a size that puts your knees at about 90 degrees when you sit on "
+                 "it: a 55 cm ball suits people about 155 to 170 cm (5 ft 1 to 5 ft 7) tall, and a 65 cm ball "
+                 "fits up to about 188 cm (6 ft 2)."]},
 
     {"id": "fitness.equip.soreness",
      "any": ["sore", "soreness", "doms", "aching muscles", "achy muscles", "muscle ache*", "muscles ache",
