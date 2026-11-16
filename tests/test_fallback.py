@@ -1,0 +1,159 @@
+import unittest
+
+from pybot import Bot
+from pybot.core import registry
+from pybot.core.bot import warm
+from pybot.modules import fallback
+from pybot.understanding.live import is_live
+from pybot.understanding.normalize import make_turn
+
+
+def _module():
+    warm()
+    return [m for m in registry.modules() if m.name == "fallback"][0]
+
+
+def topic_id(msg):
+    t = _module().topic(make_turn(msg))
+    return t.id if t else None
+
+
+def propose(msg, seed=0):
+    from pybot.core.types import Context
+    return _module().propose(make_turn(msg), Context(seed, {}, []))[0]
+
+
+class LiveAndLocalTest(unittest.TestCase):
+    LIVE = [
+        "When is the next bus to the airport?",
+        "What's the weather like today in Boston?",
+        "Are there any good pizza places near me?",
+        "Is it going to rain tomorrow?",
+        "What festivals are happening this weekend in my town?",
+        "Is the pharmacy on Main Street open today?",
+        "What shipping options do you offer?",
+        "I'm visiting my aunt. What's the fastest way to get to the city center from the station?",
+        "Are there any farmers markets in my area?",
+        "What's the traffic like on the highway right now?",
+        "How much are tickets for the science museum?",
+    ]
+
+    def test_live_asks_keep_the_honest_reply(self):
+        for msg in self.LIVE:
+            self.assertTrue(is_live(make_turn(msg)), msg)
+            c = propose(msg)
+            self.assertIn(c.text, fallback.GENERIC_Q + fallback.GENERIC_S, msg)
+            self.assertEqual(c.score, 0.01)
+
+    def test_time_words_alone_are_not_live(self):
+        for msg in ["I'm cooking for friends tonight. Any tips for plating?",
+                    "I'm going hiking tomorrow, what should I pack?",
+                    "My mom's birthday is this weekend. Any gift ideas?"]:
+            self.assertFalse(is_live(make_turn(msg)), msg)
+            self.assertNotIn(propose(msg).text, fallback.GENERIC_Q + fallback.GENERIC_S, msg)
+
+    def test_local_crafts_abroad_are_not_local(self):
+        self.assertFalse(is_live(make_turn("I'm visiting Peru next month. What local dishes should I try?")))
+
+
+class EveryAreaTest(unittest.TestCase):
+    CASES = [
+        ("My terrier keeps barking at the mailman, how do I stop it?", "pets.barking"),
+        ("We just brought home a rescue kitten. How do I help her settle in?", "pets.new_pet"),
+        ("My twin daughters argue all the time, is that normal?", "family.siblings"),
+        ("Any ideas for celebrating my parents' 40th anniversary?", "family.anniversary"),
+        ("There's black mildew in the corner of my shower, how do I get rid of it?", "home.bathroom"),
+        ("My kitchen sink drains really slowly. What can I try before calling a plumber?", "home.plumbing"),
+        ("Any ideas for a healthy snack I can take to the office?", "food.snacks"),
+        ("What are some classic Thai dishes I should try?", "food.thai"),
+        ("What oil should I use to deep fry fish?", "cooking.frying"),
+        ("How long do I boil potatoes for mash?", "cooking.potatoes"),
+        ("I rolled my ankle playing football, what should I do?", "health.sprain"),
+        ("How much water should a grown man drink in a day?", "health.hydration"),
+        ("What should I eat to build muscle?", "fitness.muscle"),
+        ("I keep skipping the gym. How do I stay motivated to work out?", "fitness.motivation"),
+        ("Why do I keep having nightmares about falling?", "sleep.dreams"),
+        ("My laptop has gotten really slow, what can I do?", "tech.slow_device"),
+        ("Is it safe to use the same password everywhere?", "tech.security"),
+        ("How do I ask my boss for a raise?", "work.raise"),
+        ("Any tips for a video job interview next week?", "work.interview"),
+        ("Any tips for taking better notes in lectures?", "edu.notes"),
+        ("What are good apps to help my 5 year old learn to read?", "edu.kids_apps"),
+        ("How can I find coupon codes before I buy things online?", "shop.deals"),
+        ("How do I beat jet lag after a long flight to Tokyo?", "travel.jet_lag"),
+        ("What should I put in my carry-on for a two-week trip?", "travel.packing"),
+        ("How often should I change the oil in my car?", "transport.car_care"),
+        ("Is it worth buying an electric car if I can charge at home?", "transport.ev"),
+        ("How should I prepare for a hurricane?", "weather.storm_safety"),
+        ("Why is the sky blue?", "weather.sky_blue"),
+        ("Can you recommend a good board game for four players?", "ent.board_games"),
+        ("I want to start knitting, where do I begin?", "hobbies.needlework"),
+        ("Is ukulele easier than guitar for a beginner?", "music.instrument"),
+        ("Who is the greatest basketball player of all time?", "sports.basketball"),
+        ("What should I wear to a job interview at a bank?", "fashion.interview"),
+        ("How do I keep my wool suit from wrinkling on a trip?", "fashion.suit_care"),
+        ("Can you explain how the water cycle works?", "school.water_cycle"),
+        ("What are the three types of rock?", "school.rocks"),
+        ("How do polar bears stay warm in the Arctic?", "school.polar_bears"),
+        ("What's the time difference between New York and London?", "school.time_zones"),
+    ]
+
+    def test_unseen_messages_find_their_topic(self):
+        for msg, want in self.CASES:
+            self.assertEqual(topic_id(msg), want, msg)
+
+    def test_topical_replies_are_short_and_low(self):
+        for msg, _ in self.CASES:
+            c = propose(msg)
+            self.assertLess(c.score, 0.1, msg)
+            self.assertLessEqual(len(c.text), 300, msg)
+            self.assertTrue(c.note, msg)
+
+    def test_real_answers_still_win(self):
+        # a module with a real answer beats the topical fallback
+        c = Bot(seed=1).respond("hello")
+        self.assertEqual(c.module, "smalltalk")
+
+
+class NearMissTest(unittest.TestCase):
+    def test_prefixes_do_not_leak(self):
+        self.assertEqual(topic_id("My little brother swallowed a coin, what should I do?"), "health.swallowed")
+        self.assertEqual(topic_id("What are the basics of lab safety for my chemistry class?"), "school.lab_safety")
+        self.assertNotEqual(topic_id("For example, how do I make my resume stand out?"), "edu.study")
+        self.assertNotEqual(topic_id("How do you pronounce quinoa?"), "school.parts_of_speech")
+        self.assertNotEqual(topic_id("I woke up with a stiff neck this morning"), "cooking.stir_fry")
+        self.assertNotEqual(topic_id("I'm unclear on how to set up my new router"), "family.general")
+        self.assertNotEqual(topic_id("We are raising a puppy and want to feed him well"), "pets.toxic_food")
+
+    def test_context_words_do_not_steal_the_topic(self):
+        self.assertEqual(topic_id("I have a new puppy at home and house training is going badly."), "pets.house_training")
+        self.assertEqual(topic_id("I'm going to a music festival in July. What should I pack?"), "ent.festival_packing")
+        self.assertNotEqual(topic_id("I'm planning a trip to the Grand Canyon. When should I visit?"), "school.landforms")
+        self.assertNotEqual(topic_id("I want to learn a musical instrument but can't pick one."), "ent.theater")
+        self.assertNotEqual(topic_id("My team at work keeps missing deadlines because nobody communicates."), "sports.coaching")
+
+    def test_no_topic_keeps_the_old_reply(self):
+        c = propose("Hmm, what about that thing I mentioned?")
+        self.assertIn(c.text, fallback.GENERIC_Q)
+
+    def test_good_news_gets_congratulations(self):
+        self.assertTrue(propose("We just adopted a puppy! Any tips for the first week?").text.startswith("Congratulations!"))
+
+
+class TableTest(unittest.TestCase):
+    def test_topics_are_well_formed(self):
+        seen = set()
+        for mod in registry.data_modules("pybot.topics"):
+            for t in getattr(mod, "TOPICS", ()):
+                self.assertNotIn(t["id"], seen)
+                seen.add(t["id"])
+                self.assertTrue(t.get("any"), t["id"])
+                self.assertTrue(t.get("tip") or t.get("fact"), t["id"])
+                for k in ("tip", "list", "howto", "fact", "yesno"):
+                    for text in ((t[k],) if isinstance(t.get(k), str) else t.get(k) or ()):
+                        self.assertLessEqual(len(text), 300, t["id"] + "." + k)
+        self.assertGreater(len(seen), 300)
+
+
+if __name__ == "__main__":
+    unittest.main()
