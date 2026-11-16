@@ -316,7 +316,9 @@ ENTRIES = [
                "main course", "recipe", "recipes"]],
      "not": HOWTO + NOT_FOOD_FOR + NOT_HEALTH + CUISINE_WORDS + NOT_PARTY_PLANNING + [
          "restaurant", "restaurants", "near me", "reservation", "dessert", "desserts", "drinks", "wine",
-         "make with", "cook with", "do with", "use up", "using up", "leftover", "leftovers"],
+         "make with", "cook with", "do with", "use up", "using up", "leftover", "leftovers", "tips", "tip",
+         "advice", "presentation", "present", "plating", "plate", "plates", "garnish", "budget", "how much food",
+         "how many"],
      "weight": 0.16,
      "answers": [_meal]},
     {"id": "food.meals.breakfast_kind",

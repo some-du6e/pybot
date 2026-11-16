@@ -100,6 +100,7 @@ NEAR_MISSES = [
     "Which nuts and bolts do I need for a bookshelf?",
     "My son has a fever. What's the best way to treat it?",
     "I want to cook a healthy meal for my family tonight, but I'm not sure where to start.",
+    "Friends are coming for dinner and I want the plates to look impressive. Any tips?",
 ]
 
 
