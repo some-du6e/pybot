@@ -63,4 +63,25 @@ ENTRIES = [
                  "ahead, use a large regulated exchange such as Coinbase or Kraken, turn on two-factor "
                  "authentication, and never share your wallet's recovery phrase; anyone promising guaranteed "
                  "returns is running a scam."]},
+    {"id": "technology.ai.learn_ai",
+     "any": ["learn about ai", "learn ai", "learning ai", "learn about artificial intelligence",
+             "learning about artificial intelligence", "learn machine learning", "learning machine learning",
+             "study ai", "get into ai", "get started with ai", "ai course*", "machine learning course*",
+             "learn more about ai", "learn more about artificial intelligence", "learning about ai",
+             "learn artificial intelligence", "understand ai", "understand artificial intelligence"],
+     "not": ["kid", "kids", "child", "children", "job", "jobs", "career", "degree"],
+     "answers": ["For a gentle start, Andrew Ng's free AI for Everyone course on Coursera and Elements of AI from the "
+                 "University of Helsinki explain the ideas without any math or code. If you want to build things, "
+                 "learn Python first, then try Google's free Machine Learning Crash Course or fast.ai's Practical "
+                 "Deep Learning. Using a chatbot like ChatGPT or Claude yourself is the quickest way to get a feel "
+                 "for what AI can and can't do."]},
+    {"id": "technology.crypto.blockchain_how",
+     "any": ["blockchain", "blockchains", "block chain"],
+     "also": [["how does", "how do", "how it works", "work", "works", "explain", "used for", "uses", "secure",
+               "safe", "why"]],
+     "answers": ["A blockchain is a shared record book copied across thousands of computers. New transactions are "
+                 "grouped into blocks, and each block is locked to the one before it with a cryptographic "
+                 "fingerprint, so changing an old entry would mean redoing every later block on most of those "
+                 "computers at once. That's what lets Bitcoin keep track of who owns what without a bank keeping "
+                 "the ledger."]},
 ]

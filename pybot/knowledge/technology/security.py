@@ -121,7 +121,8 @@ ENTRIES = [
                "pick", "remember", "remembering", "how long", "best", "tips", "weak", "same", "reuse", "reusing",
                "how often", "many", "keep track", "hard to guess", "unique", "write down", "writing down",
                "store", "storing", "change my", "changing", "forget", "forgetting", "keep forgetting",
-               "hard to remember", "too many", "lots of", "so many", "all my"]],
+               "hard to remember", "too many", "lots of", "so many", "all my", "organized", "organize",
+               "organised", "organise", "keep them", "manage my", "managing my", "secure place"]],
      "not": ["forgot", "forgotten", "reset", "wifi password", "wi fi password", "locked out", "password manager*",
              "manager", "managers"],
      "answers": ["Length beats complexity: use a passphrase of four or more random words, like "
@@ -155,7 +156,7 @@ ENTRIES = [
                  "settings."]},
     {"id": "technology.security.phishing",
      "any": ["phishing", "phish", "phished", "smishing", "scam email*", "scam text*", "fake email*", "fake text*",
-             "suspicious email*", "suspicious text*", "suspicious link*", "suspicious message*", "spam text*", "email scam*", "text scam*", "fraudulent email*", "weird email*", "strange email*"],
+             "suspicious email*", "suspicious text*", "suspicious link*", "suspicious message*", "email scam*", "text scam*", "fraudulent email*", "weird email*", "strange email*"],
      "answers": ["Phishing is a scam message, usually an email or text, that pretends to be from your bank, a "
                  "delivery company or a service you use, to get you to click a link and type your password or card "
                  "details into a fake site. Warning signs are urgency (\"your account will be closed\"), odd sender "
@@ -398,4 +399,59 @@ ENTRIES = [
                  "adult content and see usage. Add YouTube Kids or your router's filters for the rest, and keep "
                  "devices out of bedrooms at night. Talking with kids about what to do if something online upsets "
                  "them matters as much as any setting."]},
+    {"id": "technology.security.small_business",
+     "any": ["cyber attack*", "cyberattack*", "cyber security", "cybersecurity", "ransomware", "hackers",
+             "hacking", "hacked", "data breach*", "cyber threats", "cyber crime", "cybercrime", "phishing",
+             "malware", "online security", "it security", "computer security", "network security",
+             "data security"],
+     "also": [["my business", "small business", "my company", "our company", "our business", "my shop",
+               "my store", "employees", "my staff", "our staff", "my office", "our office", "my team"]],
+     "not": ["home security", "security guard*", "security camera*", "alarm", "alarms", "locks", "door",
+             "doors", "insurance", "social security", "job security", "theft", "shoplift*"],
+     "answers": ["Most attacks on small businesses start with a phishing email or a reused password, so turn on "
+                 "two-factor authentication for email, banking and admin accounts, give everyone a password "
+                 "manager, and keep every device and app updating automatically. Back up your data daily with one "
+                 "copy kept offline, teach staff to spot phishing, and give each person access only to what they "
+                 "need."]},
+    {"id": "technology.security.public_computer",
+     "any": ["public computer*", "shared computer*", "library computer*", "hotel computer*", "computer at the library",
+             "someone else's computer", "a friend's computer", "computers at the library", "business center",
+             "internet cafe*"],
+     "answers": ["Use a private or incognito window, never tick \"remember me\" or let the browser save a password, "
+                 "and sign out of every account and close the browser when you're done. Avoid banking or anything "
+                 "sensitive on a shared computer, since it could have a keylogger, and delete anything you "
+                 "downloaded or printed to the desktop."]},
+    {"id": "technology.security.deepfakes",
+     "any": ["deepfake", "deepfakes", "deep fake", "deep fakes", "ai generated video*", "ai generated image*",
+             "ai generated photo*", "ai video*", "ai image*", "voice clon*", "cloned voice", "ai voice*",
+             "fake video*", "fake photo*", "fake images"],
+     "also": [["spot", "tell", "detect", "identify", "recognize", "know if", "real or fake", "is it real",
+               "how can i", "how do i", "protect", "avoid", "worried", "scared", "concerned", "fooled", "dangerous",
+               "signs"]],
+     "answers": ["Look for what AI still gets wrong: blurry or flickering edges around the face and hair, odd "
+                 "blinking, teeth or hands, lighting that doesn't match, and lips slightly out of sync with the "
+                 "voice. Checking the source matters more than spotting glitches: see whether reputable news outlets "
+                 "report it, and if an urgent call or video asks for money, hang up and call the person back on a "
+                 "number you know."]},
+    {"id": "technology.security.spam_texts",
+     "any": ["spam text*", "spam messages", "junk text*", "spam sms", "text spam", "texts from unknown numbers",
+             "random texts", "getting texts from", "spam messaging", "unwanted texts", "weird texts"],
+     "answers": ["Don't reply, not even STOP unless it's a company you signed up with, and never tap the links. "
+                 "Forward them to 7726 (it spells SPAM) in the US or UK so your carrier can block the sender, then "
+                 "block the number and delete the message. Turning on Filter Unknown Senders on iPhone or spam "
+                 "protection in Google Messages keeps most of them out of sight."]},
+    {"id": "technology.security.targeted_ads",
+     "any": ["ad preferences", "ads i do not like", "see ads", "seeing ads", "showing ads", "showing me ads",
+             "targeted ads", "personalized ads", "personalised ads", "ads based on", "ads for things",
+             "change my ads", "fewer ads", "less ads", "ads about", "ads are", "ads keep", "same ads",
+             "ads following me", "ads that follow"],
+     "also": [["facebook", "instagram", "google", "youtube", "tiktok", "phone", "online", "browser", "website",
+               "websites", "social media", "internet", "app", "apps"]],
+     "not": ["pop up", "pop ups", "popups", "popup", "ad blocker*", "run ads", "my business", "advertise my",
+             "tv", "commercials"],
+     "answers": ["On Facebook and Instagram, go to Settings > Accounts Center > Ad preferences, where you can hide "
+                 "advertisers and topics and limit ads based on your activity elsewhere; the three dots on any ad "
+                 "also let you hide it. Google has the same at myadcenter.google.com, where you can turn off "
+                 "personalized ads, and a browser that blocks trackers, like Firefox, Safari or Brave, cuts down "
+                 "ads that follow you around."]},
 ]

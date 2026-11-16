@@ -109,7 +109,9 @@ ENTRIES = [
                "stopped working", "not working", "is down", "went down", "keeps going down", "connected but",
                "does not work", "will not work", "keeps disconnecting", "lost connection", "trouble connecting",
                "problems connecting", "problem connecting", "issues connecting", "keeps saying",
-               "no connection"]],
+               "no connection", "works on my phone", "but not my laptop", "but not on my laptop",
+               "not my computer", "but not my computer", "only my laptop", "only on my laptop", "one device",
+               "only one device", "except my", "every device but"]],
      "not": ["dating", "social network*", "networking", "public", "hotel", "airport"] + VIDEO_CALL + NOT_PEOPLE,
      "answers": [WIFI_DROPS]},
     {"id": "technology.troubleshoot.phone_signal",
@@ -310,4 +312,16 @@ ENTRIES = [
                  "and undo anything you installed just before it started. On Windows, search the stop code shown "
                  "on the blue screen to find the culprit; if it keeps happening, back up your files now and have "
                  "it checked."]},
+    {"id": "technology.troubleshoot.computer_noise",
+     "any": ["noise", "noises", "noisy", "loud", "making a noise", "buzzing", "clicking", "grinding", "whirring",
+             "beeping", "humming", "fan is loud", "fan noise", "loud fan", "rattling", "squealing", "whining"],
+     "also": [COMPUTER + ["fan", "hard drive"]],
+     "not": VIDEO_CALL + ["neighbor*", "neighbour*", "kids", "keyboard sounds", "typing", "music", "speaker*",
+                          "headphones", "office", "coworker*", "car", "fridge", "washing machine", "window",
+                          "street", "traffic", "outside", "soundproof*", "insulat*", "house", "apartment",
+                          "blinds", "curtain*"],
+     "answers": ["A whirring or roaring sound is usually the fan working hard because of dust or a demanding app: "
+                 "check Task Manager or Activity Monitor for anything hogging the processor, and blow the vents "
+                 "clean with compressed air. Clicking, grinding or buzzing from inside can mean a failing hard "
+                 "drive or fan, so back up your files right away and have it looked at."]},
 ]

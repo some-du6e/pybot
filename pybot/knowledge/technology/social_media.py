@@ -7,6 +7,26 @@ SOCIAL = ["social media", "facebook", "instagram", "tiktok", "twitter", "snapcha
 KIDS = ["kid", "kids", "kid's", "child", "children", "child's", "toddler*", "son", "daughter", "teen", "teens",
         "teenager*", "baby", "year old", "students"]
 
+_GET_STARTED = (
+    ("tiktok", "Start by watching for a few days: TikTok's For You feed learns what you like from what you watch "
+               "and skip, so follow a few creators in your interests. When you post, keep videos short (15 to 60 "
+               "seconds), hook people in the first two seconds, use trending sounds and three to five specific "
+               "hashtags, and check Settings > Privacy to choose who can see and comment on your videos."),
+    ("", "Set up your profile with a clear photo and a short bio, then follow friends and a handful of accounts "
+         "in your interests so your feed and Explore page fill with things you like. Post a few photos or a short "
+         "video to start, use three to five specific hashtags, and decide in Settings > Privacy whether your "
+         "account is public or private. Stories, which vanish after 24 hours, are a low-pressure way to share "
+         "everyday moments."),
+)
+
+
+def get_started_answer(turn, ctx):
+    for name, text in _GET_STARTED:
+        if not name or turn.has(name):
+            return text
+    return _GET_STARTED[-1][1]
+
+
 ENTRIES = [
     {"id": "technology.social.analytics",
      "any": ["social media analytics", "analytics", "instagram insights", "metrics"],
@@ -137,4 +157,14 @@ ENTRIES = [
                  "and post consistently: behind-the-scenes clips, customer stories and short how-to videos beat "
                  "sales pitches. Reply to comments and messages quickly, and keep your hours and contact details "
                  "current, including on your Google Business Profile."]},
+    {"id": "technology.social.get_started",
+     "any": ["new to instagram", "new to tiktok", "new to facebook", "new to twitter", "start using instagram",
+             "start using tiktok", "get started on instagram", "get started with instagram", "get started on tiktok",
+             "get started with tiktok", "how to use instagram", "how do i use instagram", "how to use tiktok",
+             "how do i use tiktok", "how does instagram work", "how does tiktok work", "just joined instagram",
+             "just joined tiktok", "beginner on instagram", "beginner on tiktok", "just made an instagram",
+             "just made a tiktok", "just created an instagram", "joined instagram", "joined tiktok",
+             "first time on instagram", "first time on tiktok", "start an instagram", "start a tiktok"],
+     "not": KIDS + ["business", "followers", "privacy"],
+     "answers": [get_started_answer]},
 ]

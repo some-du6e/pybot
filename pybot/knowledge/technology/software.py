@@ -212,4 +212,28 @@ ENTRIES = [
                  "Backgrounds & effects under the arrow next to Stop Video in Zoom, where you can blur what's "
                  "behind you or pick an image. Blur looks the most natural, and a plain wall behind you with light "
                  "facing you makes any background look better."]},
+    {"id": "technology.software.zoom_vs_teams",
+     "any": ["zoom or", "or zoom", "zoom vs", "zoom versus", "microsoft teams or", "or microsoft teams", "teams vs",
+             "zoom and microsoft teams", "zoom and teams", "teams and zoom", "between zoom and", "google meet or",
+             "or google meet", "teams or slack", "slack or teams", "slack vs"],
+     "also": [["zoom", "microsoft teams", "teams", "google meet", "slack", "meeting", "meetings", "call", "calls",
+               "video", "remote", "work", "company", "team", "office", "colleagues"]],
+     "not": CAMERA_ZOOM + ["sports", "soccer", "football", "basketball", "baseball", "hockey", "league",
+                          "play", "players", "coach*", "fans"],
+     "answers": ["Zoom is easier for meeting people outside your organization and has the smoothest video and "
+                 "big-meeting features, while Microsoft Teams wins if you already use Microsoft 365, since chat, "
+                 "files and Office documents live in one place. Google Meet is simplest for teams on Gmail and "
+                 "Google Workspace. For a team that works together every day, Teams (or Slack plus Zoom) usually "
+                 "fits better; for occasional client calls, Zoom."]},
+    {"id": "technology.software.remote_work_tools",
+     "any": ["working from home", "work from home", "remote work", "working remotely", "remote job",
+             "remote jobs", "home office", "work remotely", "wfh"],
+     "also": [["software", "apps", "app", "tools", "programs", "tech", "technology", "need to install",
+               "online tools"]],
+     "not": ["laptop", "desk", "chair", "monitor", "setup", "set up", "furniture", "lighting", "find", "finding",
+             "get a", "jobs for", "job search", "apply", "hiring"],
+     "answers": ["Most remote jobs run on a short list: a video call app (Zoom, Teams or Google Meet), a chat tool "
+                 "(Slack or Teams), Microsoft 365 or Google Workspace for documents, and cloud storage such as "
+                 "OneDrive or Google Drive. Add a password manager and, if your employer requires it, their VPN; "
+                 "your company will usually tell you exactly which ones it uses and set up the accounts."]},
 ]

@@ -266,4 +266,53 @@ ENTRIES = [
                  "internet, such as Comcast Xfinity, AT&T, Verizon or Spectrum in the US, or BT and Virgin Media in "
                  "the UK. You pay it monthly for a plan with a set speed, and it supplies the line (fiber, cable, "
                  "DSL or wireless) and usually the modem or router."]},
+    {"id": "technology.internet.blog_platform",
+     "any": ["blog", "blogs", "blogging", "blogger"],
+     "also": [["platform", "platforms", "start", "starting", "create", "creating", "make", "set up", "host",
+               "best", "which", "site", "website", "how do i", "where", "free", "should i use", "newsletter"]],
+     "not": ["read", "reading", "follow", "favorite", "recommend a blog", "good blogs", "travel blogs",
+             "food blogs", "vlog*"],
+     "answers": ["WordPress.com and Substack are the easiest free places to start: Substack is built around a "
+                 "newsletter that readers subscribe to, while WordPress gives you a full site you can grow, and "
+                 "self-hosted WordPress later gives you complete control. Medium is the simplest of all and comes "
+                 "with readers built in, and Squarespace or Wix suit a polished personal or business blog."]},
+    {"id": "technology.internet.wifi_generations",
+     "any": ["wifi 6", "wi fi 6", "wifi 6e", "wi fi 6e", "wifi 7", "wi fi 7", "wifi 5", "wi fi 5", "802 11ax",
+             "802 11ac", "802 11be"],
+     "answers": ["Wi-Fi 6 is today's mainstream standard: compared with Wi-Fi 5 it's faster, copes much better with "
+                 "lots of devices at once and saves battery on phones, which matters in a busy home. Wi-Fi 6E adds "
+                 "the less crowded 6 GHz band and Wi-Fi 7 is faster still, but you only benefit if your devices "
+                 "support them, so a Wi-Fi 6 router is the sweet spot for most homes."]},
+    {"id": "technology.internet.gps",
+     "any": ["gps"],
+     "also": [["how does", "how do", "work", "works", "how it works", "know where", "accurate", "accuracy",
+               "satellite*", "explain", "track", "find my location", "without internet", "offline"]],
+     "not": ["dog", "dogs", "cat", "cats", "pet", "pets", "collar", "car", "buy", "buying", "watch", "smartwatch"],
+     "answers": ["GPS works with about 30 satellites orbiting Earth, each constantly broadcasting its position and "
+                 "the exact time from an onboard atomic clock. Your phone listens for at least four of them and "
+                 "works out where you are from how long each signal took to arrive, usually to within about 5 "
+                 "meters, and it works without internet; Wi-Fi and cell towers just help it lock on faster."]},
+    {"id": "technology.internet.large_files",
+     "any": ["large file", "large files", "big file", "big files", "big attachment*", "large attachment*",
+             "file is too big", "file too large", "file too big", "file is too large", "attachment is too big",
+             "attachment too big", "send large", "send big", "share large", "transfer large", "share big",
+             "send a large", "send a big", "send a video"],
+     "not": ["text", "texting"],
+     "answers": ["Upload it to Google Drive, OneDrive, Dropbox or iCloud and send a share link instead of attaching "
+                 "it, since most email services cap attachments at 20 to 25 MB. WeTransfer sends up to a few GB "
+                 "free with no account, and between Apple devices AirDrop is the quickest. Zipping a folder of "
+                 "files first keeps them together in one download."]},
+    {"id": "technology.internet.email_problems",
+     "any": ["email", "emails", "e mail", "gmail", "outlook", "inbox", "email account"],
+     "also": [["not sending", "will not send", "not receiving", "not getting", "stuck in my outbox",
+               "stuck in the outbox", "outbox", "bounc*", "not going through", "not syncing", "stopped working",
+               "not working", "can not send", "not loading", "not coming through", "not showing up",
+               "keeps failing", "error"]],
+     "not": ["spam", "phishing", "scam*", "hacked", "password", "job", "interview", "recruiter", "reply",
+             "replied", "respond*", "boss", "coworker*"],
+     "answers": ["Check the Outbox for stuck messages, make sure you're online, and look for an oversized "
+                 "attachment: most providers cap them at 20 to 25 MB, so share big files as a cloud link instead. "
+                 "In an app like Outlook or Apple Mail, confirm the account password hasn't changed, or remove and "
+                 "re-add the account; sending from the provider's website shows whether the app is the problem. "
+                 "Missing incoming mail is often sitting in Spam or a filter."]},
 ]

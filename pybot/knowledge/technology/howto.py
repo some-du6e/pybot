@@ -233,4 +233,12 @@ ENTRIES = [
                  "store. The catch is software: Microsoft Office, Adobe apps and some games don't run on it, so "
                  "check the programs you rely on first. You can try it from a USB stick without installing "
                  "anything."]},
+    {"id": "technology.howto.typing",
+     "any": ["typing speed", "type faster", "typing faster", "touch typing", "touch type", "typing skills",
+             "learn to type", "improve my typing", "typing practice", "words per minute", "wpm",
+             "type without looking", "learn typing", "typing better"],
+     "answers": ["Learn touch typing with free sites like Keybr, TypingClub or Monkeytype for 15 minutes a day: keep "
+                 "your fingers on the home row (ASDF and JKL;), look at the screen instead of the keyboard, and "
+                 "focus on accuracy before speed. Most people go from hunting and pecking to 40 to 60 words a "
+                 "minute within a few weeks of daily practice."]},
 ]

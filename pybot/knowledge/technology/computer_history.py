@@ -126,4 +126,12 @@ ENTRIES = [
                  "which is why she's called the first programmer. The first widely used programming language was "
                  "FORTRAN, created by John Backus's team at IBM in 1957 for scientific calculations, and COBOL "
                  "followed for business in 1959."]},
+    {"id": "technology.history.first_video_game",
+     "any": ["first video game", "first video games", "first computer game", "oldest video game",
+             "history of video games", "video games invented", "video game was invented", "invented video games",
+             "first arcade game", "first game console", "first gaming console", "first console"],
+     "answers": ["Tennis for Two, made by physicist William Higinbotham in 1958 on a lab oscilloscope, is often "
+                 "called the first video game, and Spacewar! (1962) was the first played on several computers. "
+                 "Pong (1972) was the first big arcade hit, and the Magnavox Odyssey (1972) was the first home "
+                 "console, followed by the Atari 2600 (1977) and the Nintendo Entertainment System (1985)."]},
 ]

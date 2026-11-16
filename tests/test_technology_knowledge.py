@@ -165,6 +165,26 @@ HITS = [
     ("How long does it take to learn programming?", "technology.programming.how_hard"),
     ("What does a front end developer do compared to back end?", "technology.programming.front_back_end"),
     ("What does ISP stand for?", "technology.internet.isp"),
+    # round 4
+    ("Which platform is best for starting a blog?", "technology.internet.blog_platform"),
+    ("How can my small business avoid cyber attacks?", "technology.security.small_business"),
+    ("How can I learn touch typing?", "technology.howto.typing"),
+    ("What apps do I need for working remotely?", "technology.software.remote_work_tools"),
+    ("My laptop fan is really loud all of a sudden.", "technology.troubleshoot.computer_noise"),
+    ("My Gmail is not sending emails.", "technology.internet.email_problems"),
+    ("The wifi works on every device except my laptop.", "technology.troubleshoot.wifi_drops"),
+    ("Is Wi-Fi 6 worth it over Wi-Fi 5?", "technology.internet.wifi_generations"),
+    ("What was the first video game ever made?", "technology.history.first_video_game"),
+    ("How does GPS work without internet?", "technology.internet.gps"),
+    ("Is it safe to check email on a library computer?", "technology.security.public_computer"),
+    ("How can I tell if a video is a deepfake?", "technology.security.deepfakes"),
+    ("I just joined Instagram. Any tips?", "technology.social.get_started"),
+    ("Why do I keep seeing ads for things I searched for on Google?", "technology.security.targeted_ads"),
+    ("Can you explain how blockchain works?", "technology.crypto.blockchain_how"),
+    ("Should our company use Zoom or Google Meet?", "technology.software.zoom_vs_teams"),
+    ("I want to learn about AI. Where do I begin?", "technology.ai.learn_ai"),
+    ("I keep getting spam texts from random numbers.", "technology.security.spam_texts"),
+    ("How do I send a big file that's too large for email?", "technology.internet.large_files"),
 ]
 
 # Plain definition asks: in the full bot the glossary module usually answers these first.
@@ -219,6 +239,14 @@ MISSES = [
     "How long does it take to learn Spanish?",
     "Who founded the Red Cross?",
     "How do I change the background on my phone's lock screen?",
+    "Is it better to work in teams or alone?",
+    "How do I protect my small business from lawsuits?",
+    "How can I reduce noise from the street coming through my windows?",
+    "Any tips for getting better at ping pong?",
+    "My dog's GPS collar keeps losing signal.",
+    "What's a good travel blog to read about Japan?",
+    "My neighbors are so loud at night.",
+    "How do I write a professional email to my boss?",
 ]
 
 
