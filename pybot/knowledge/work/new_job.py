@@ -6,13 +6,17 @@ excluded; the lab entry adds its setting as a second group and outranks the gene
 FIRST = ["first day", "first week", "first days", "first few days", "first month", "first 90 days",
          "starting a new job", "start a new job", "starting my new job", "start my new job", "new job tomorrow",
          "new job on monday", "new job next week", "first shift", "starting a new position", "new position",
-         "start a new position", "starting a new role", "new role", "onboarding", "orientation day"]
+         "start a new position", "starting a new role", "new role", "onboarding", "orientation day", "my new job",
+         "a new job", "the new job"]
 JOB = ["job", "work", "office", "position", "role", "workplace", "company", "boss", "manager", "coworkers",
        "co workers", "colleagues", "team", "career", "employer", "onboarding", "orientation", "laboratory", "lab",
        "hospital", "restaurant", "store", "shift", "hired", "new hire", "intern", "internship"]
 NOT_FIRST = ["school", "class", "classes", "kindergarten", "college", "university", "preschool", "daycare", "camp",
              "semester", "high school", "student", "baby", "puppy", "kitten", "pregnancy", "pregnant", "period",
-             "diet", "gym", "workout", "workouts", "trip", "vacation", "cruise"]
+             "diet", "gym", "workout", "workouts", "trip", "vacation", "cruise", "got a new job", "got the job",
+             "landed", "find a new job", "finding a new job", "looking for a new job", "looking for a job",
+             "search for a new job", "searching for a new job", "apply", "applying", "interview", "resume", "cv",
+             "offer", "commute", "commuting"]
 
 
 def _first(key, also, answer, extra_not=()):

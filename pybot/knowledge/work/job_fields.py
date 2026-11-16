@@ -15,12 +15,32 @@ ASK_STRONG = [
     "careers can i", "what jobs", "which jobs", "what careers", "which careers", "main jobs",
     "common jobs", "popular jobs", "job titles",
 ]
+SKILL_ASK = ["skills do i need", "skills i need", "skills are needed", "skills are required", "skills should i have",
+             "skills should i learn", "skills will i need", "skills would i need", "skills does it take",
+             "skills do you need", "skills are important", "skills required", "skills needed"]
 # Looser asks, only used together with a named field.
 ASK = ASK_STRONG + ["jobs in", "careers in", "roles in", "positions in", "what roles", "some jobs",
                     "some careers", "good jobs", "best jobs", "good careers", "best careers",
                     "good career", "job ideas", "career ideas", "other jobs", "other careers", "jobs are in",
                     "careers are in", "jobs exist", "careers exist", "roles exist", "job roles", "jobs does",
-                    "jobs do"]
+                    "jobs do", "job involve", "jobs involve", "job entail", "work involve", "options besides",
+                    "options other than", "jobs besides", "careers besides"]
+# "What are some options?" is everywhere ("...a hotel in Rome. What are some options?"), so option asks
+# also need a job noun, and list asks ("what are some...") need the field named with "jobs" ("office jobs").
+OPTION_ASK = ["what are some options", "what are my options", "what options", "other options", "some options",
+              "any options", "options are there", "options do i have"]
+JOB_NOUN = ["job", "jobs", "career", "careers", "profession", "professions", "employment", "line of work"]
+LIST_ASK = ["what are some", "what are the", "what are", "list some", "name some", "examples of", "suggest some",
+            "recommend some", "any ideas"]
+# Words that are only safe as a field right before "jobs" ("office jobs", "it jobs", "nursing jobs").
+LIST_EXTRA = {"business": ["office", "admin", "administrative", "desk"], "tech": ["it", "computer", "data"],
+              "healthcare": ["health", "nurse", "nursing", "doctor"], "hospitality": ["food", "kitchen", "hotel"],
+              "trades": ["construction", "blue collar"], "education": ["teacher", "school", "teaching"],
+              "creative": ["writing", "design"], "government": ["city", "state", "federal"]}
+NOT_OPTIONS = ["shoes", "clothes", "wear", "uniform", "scrubs", "outfit", "lunch", "snacks", "gift", "gifts", "app",
+               "apps", "insurance", "treatment", "payment", "pay for", "loan", "loans", "financing", "medicare",
+               "medicaid", "daycare", "vacation", "trip", "hotel", "stay", "visit", "field trip", "commute",
+               "commuting", "getting to", "get to work", "parking", "childcare options"]
 NOT_FIELD = ["applied", "resume", "cv", "cover letter", "interview", "interviews", "heard back",
              "hear back", "from home", "remote", "remotely", "online jobs"]
 
@@ -225,6 +245,16 @@ FIELDS = [
 ENTRIES = [
     {"id": "work.jobs.%s" % key, "any": ASK, "also": [words], "not": NOT_FIELD, "answers": [answer]}
     for key, words, answer in FIELDS
+] + [
+    {"id": "work.jobs.%s_options" % key, "any": OPTION_ASK, "also": [words, JOB_NOUN],
+     "not": NOT_FIELD + NOT_OPTIONS, "answers": [answer]}
+    for key, words, answer in FIELDS
+] + [
+    {"id": "work.jobs.%s_list" % key, "any": LIST_ASK,
+     "also": [[w + suffix for w in words + LIST_EXTRA.get(key, [])
+               for suffix in (" jobs", " careers", " positions", " roles")]],
+     "not": NOT_FIELD + NOT_OPTIONS, "answers": [answer]}
+    for key, words, answer in FIELDS
 ]
 
 ENTRIES += [
@@ -239,6 +269,40 @@ ENTRIES += [
                  "(accountants, marketing, HR), skilled trades (electricians, plumbers), sales and customer "
                  "service, hospitality, and creative work (design, writing). Which of those sounds closest to "
                  "your interests or skills?"]},
+    {"id": "work.skills.tech",
+     "any": SKILL_ASK, "also": [["tech", "technology", "software", "it industry", "it job", "it jobs", "in it",
+                                 "programming", "coding", "computer", "computers", "developer", "cybersecurity"]],
+     "answers": ["Most tech jobs ask for one programming language (Python or JavaScript are good first picks), SQL for "
+                 "working with data, comfort with Git and cloud basics like AWS, and solid troubleshooting. Just as "
+                 "important are clear communication and teamwork, and a portfolio of projects shows all of it better "
+                 "than a list."]},
+    {"id": "work.skills.healthcare",
+     "any": SKILL_ASK, "also": [["healthcare", "health care", "medical", "nursing", "hospital", "clinic"]],
+     "answers": ["Healthcare jobs need clinical knowledge for the role, accuracy with details like medication and "
+                 "records, and CPR/BLS certification, plus empathy, calm under pressure and clear communication with "
+                 "patients and teammates. Comfort with electronic health record systems such as Epic helps too."]},
+    {"id": "work.skills.marketing",
+     "any": SKILL_ASK, "also": [["marketing", "advertising", "social media", "digital marketing"]],
+     "answers": ["Marketing jobs call for strong writing, a feel for your audience, and data skills like Google "
+                 "Analytics and A/B testing, plus hands-on tools such as Canva, Meta and Google Ads, email platforms "
+                 "and basic SEO. A small portfolio of campaigns or posts you created proves it."]},
+    {"id": "work.skills.customer_facing",
+     "any": SKILL_ASK, "also": [["retail", "customer service", "hospitality", "restaurant", "store", "sales",
+                                 "call center"]],
+     "answers": ["Customer-facing jobs reward friendly communication, patience with difficult customers, problem "
+                 "solving, reliability and teamwork, plus basics like handling a register or a point-of-sale system "
+                 "and knowing the products. In sales, add listening, persuasion and following up."]},
+    {"id": "work.skills.finance",
+     "any": SKILL_ASK, "also": [["finance", "financial", "accounting", "banking", "bank"]],
+     "answers": ["Finance and accounting jobs need strong Excel (formulas, pivot tables, modeling), accuracy, an "
+                 "understanding of financial statements, and software like QuickBooks, plus clear communication to "
+                 "explain the numbers. Many roles value the CPA or CFA later on."]},
+    {"id": "work.skills.trades",
+     "any": SKILL_ASK, "also": [["trades", "trade", "construction", "electrician", "plumber", "plumbing",
+                                 "carpentry", "welding", "mechanic", "hvac"]],
+     "answers": ["The trades need practical math (measurements, angles, load calculations), reading blueprints, safe "
+                 "use of tools, physical stamina and careful problem solving, plus reliability and good communication "
+                 "with customers. Most of it is learned on the job in an apprenticeship."]},
     {"id": "work.jobs.in_demand",
      "any": ["in demand jobs", "jobs in demand", "in demand careers", "careers in demand", "in demand fields",
              "jobs with a future", "careers with a future", "future proof", "fastest growing jobs",

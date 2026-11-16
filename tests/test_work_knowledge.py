@@ -107,6 +107,40 @@ class WorkKnowledgeTest(unittest.TestCase):
             ("I'm returning to work after ten years at home with my kids. Any advice?", "work.career.return_to_work"),
         ])
 
+    def test_applications_and_tough_questions(self):
+        self.check([
+            ("What should I avoid doing in a job interview?", "work.interview.mistakes"),
+            ("What should I not put on a resume?", "work.resume.mistakes"),
+            ("It's been ten days since I sent my application and the company hasn't replied. Do I follow up?",
+             "work.search.application_follow_up"),
+            ("What's a good reason for leaving my current job that I can give employers?",
+             "work.interview.why_you_left"),
+            ("How do I answer why should we hire you?", "work.interview.why_here"),
+            ("What should I say when they ask for my salary expectations?", "work.interview.salary_expectations"),
+            ("Which skills are employers looking for these days?", "work.search.skills_employers_want"),
+            ("Is it worth applying if I'm underqualified for the job?", "work.search.qualifications_gap"),
+            ("I got an offer but I'm still waiting to hear back from another company I liked more.",
+             "work.offer.waiting_on_another"),
+            ("Any advice for making friends at my new job?", "work.first_day.impression"),
+        ])
+
+    def test_options_skills_and_search_situations(self):
+        self.check([
+            ("What skills would I need to get a job in software?", "work.skills.tech"),
+            ("Which skills are needed for a career in accounting?", "work.skills.finance"),
+            ("I'd love a job in healthcare but not as a nurse. What other options do I have?",
+             "work.jobs.healthcare_options"),
+            ("What are some well-paid office jobs?", "work.jobs.business_list"),
+            ("What are some outdoor jobs for someone who loves nature?", "work.jobs.environment_list"),
+            ("What are some common work from home jobs?", "work.remote.find"),
+            ("How does a staffing agency work for job seekers?", "work.search.temp_agencies"),
+            ("Are there jobs that will train me on the job?", "work.search.on_the_job_training"),
+            ("How do I find local jobs in my town?", "work.search.local"),
+            ("Which career would suit an organized, detail-oriented person?", "work.career.choose_path"),
+            ("Is freelancing worth it? What are the downsides?", "work.side.freelancing_pros_cons"),
+            ("I work remotely now. What do I need for a good home office setup?", "work.remote.setup"),
+        ])
+
     def test_job_titles_glossary(self):
         self.check([
             ("Can you tell me what a paralegal does?", "glossary.does:paralegal"),
@@ -139,6 +173,15 @@ class WorkKnowledgeTest(unittest.TestCase):
             "How do I hire a good plumber for my bathroom?",
             "What jobs did people have in ancient Rome?",
             "Can you enlist my help with a math problem?",
+            "When can I resume my workout after a cold? What mistakes should I avoid?",
+            "I applied to college two weeks ago and haven't heard back.",
+            "My visa application has no response yet. Should I follow up?",
+            "I'm planning a trip to Rome and want to stay in a hotel. What are some options?",
+            "I work in healthcare and need better health insurance. What are my options?",
+            "What are some good shoes for working in a hospital?",
+            "What are some common yoga positions for fitness?",
+            "What are some good role models in sports?",
+            "I'm interested in medicine, but I don't want to be a doctor. What else is there?",
         ]:
             with self.subTest(msg=msg):
                 self.assertFalse(entry(msg).startswith("work."), entry(msg))

@@ -47,7 +47,8 @@ ENTRIES = [
      "also": [["typical", "usual", "usually", "standard", "normal", "average", "common", "how many", "what time",
                "regular", "most office", "most jobs", "most people work", "start and end", "start and finish"]],
      "not": NOT_STUDY + NOT_EXERCISE + ["remote", "remotely", "from home", "full time", "part time", "flexible",
-                                        "job categories", "types of jobs", "kinds of jobs", "night shift"],
+                                        "job categories", "types of jobs", "kinds of jobs", "night shift",
+                                        "what are some", "examples of", "list of", "jobs are there"],
      "answers": ["Most office jobs run Monday to Friday, roughly 9 a.m. to 5 p.m. with a 30- to 60-minute lunch "
                  "break, which comes to 35 to 40 hours a week. Many employers now allow flexible start times "
                  "between about 7 and 10 a.m. or a hybrid mix of office and home days."]},

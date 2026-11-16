@@ -13,7 +13,8 @@ _FORMS = ("become {a} {t}", "becoming {a} {t}", "be {a} {t}", "train to be {a} {
 _PLURAL = ("degree do {t}s need", "education do {t}s need", "qualifications do {t}s need", "training do {t}s need",
            "school do {t}s need", "license do {t}s need", "do {t}s need a degree", "do {t}s need a license")
 _NOT = ["used to be", "costume", "halloween", "dress up", "dressed up", "pretend", "role play", "minecraft", "sims",
-        "for a day"]
+        "for a day", "do not want to be", "not want to become", "without becoming", "besides", "other than",
+        "instead of", "rather than"]
 
 
 def _triggers(titles, extra):

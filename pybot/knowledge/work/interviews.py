@@ -18,6 +18,11 @@ def _iv(key, also, answer, extra_not=()):
             "not": NOT_INTERVIEW + list(extra_not), "answers": [answer]}
 
 
+_SALARY = ("Research the range for the role first on Glassdoor, Payscale or LinkedIn Salary. If they ask early, you "
+           "can say you'd like to learn more about the role before naming a number; otherwise give a range with "
+           "your real target near the bottom, like \"Based on my research, roles like this pay $55,000 to "
+           "$65,000.\"")
+
 _WEAKNESS = ("For strengths, name two that match the job and back each with a quick example. For a weakness, pick "
              "a real but manageable one and show how you're working on it, like \"I used to over-prepare, so now I "
              "set time limits on drafts.\" Avoid clichés like \"I'm a perfectionist\" or \"I work too hard.\"")
@@ -83,11 +88,7 @@ ENTRIES = [
         "portfolio or work samples if they fit the role. Have the interviewer's name, the address and your list "
         "of questions handy, and put your phone on silent."),
     _iv("salary", ["salary", "pay", "expectations", "expected salary", "compensation", "how much money", "wage",
-                   "wages"],
-        "Research the range for the role first on Glassdoor, Payscale or LinkedIn Salary. If they ask early, you "
-        "can say you'd like to learn more about the role before naming a number; otherwise give a range with "
-        "your real target near the bottom, like \"Based on my research, roles like this pay $55,000 to "
-        "$65,000.\""),
+                   "wages"], _SALARY),
     _iv("arrival", ["early", "arrive", "arrival", "on time", "late", "what time"],
         "Arrive 10 to 15 minutes early; much earlier can put pressure on the interviewer, so wait nearby if you "
         "get there sooner. If something comes up and you'll be late, call or email as soon as you know, "
@@ -107,6 +108,36 @@ ENTRIES = [
         "you answer, and note everyone's names so you can thank them individually afterward. In a group "
         "interview with other candidates, share ideas, listen and build on others' points rather than talking "
         "over them."),
+    {"id": "work.interview.mistakes",
+     "any": INTERVIEW,
+     "also": [["mistakes", "mistake", "avoid", "red flags", "not to do", "not say", "never say", "should not say",
+               "should not do", "do not say", "do not do", "worst thing", "turn off", "turn offs"]],
+     "not": NOT_INTERVIEW,
+     "answers": ["The most common mistakes are arriving late or unprepared, knowing little about the company, rambling "
+                 "instead of giving clear examples, criticizing a former boss, and having no questions at the end. "
+                 "Also avoid checking your phone, bringing up salary too early, and forgetting a thank-you email "
+                 "afterward."]},
+    {"id": "work.interview.why_you_left",
+     "any": ["why i left", "why you left", "why did you leave", "reason for leaving", "reasons for leaving",
+             "left my last job", "leaving my last job", "left my previous job", "leaving my current job",
+             "why i am leaving", "why i want to leave", "fired from my last job"],
+     "also": [["explain", "answer", "say", "tell", "interview", "interviews", "employer", "employers", "asked",
+               "ask", "question", "respond"]],
+     "answers": ["Keep it short, honest and positive, and point forward: \"I learned a lot there, but I want more "
+                 "chances to grow in project management, which is why this role appeals to me.\" If you were let go, "
+                 "say so in a sentence and focus on what you learned, and never criticize a former boss or team."]},
+    {"id": "work.interview.why_here",
+     "any": ["why do you want to work here", "why do you want this job", "why should we hire you",
+             "why should i hire you", "why this company", "why do you want to work for us",
+             "why do you want to work for", "why are you interested in this"],
+     "answers": ["Connect three things: something specific you admire about the company (a product, its mission or its "
+                 "growth), how the role fits your skills, and what you want to learn there. For \"Why should we hire "
+                 "you?\", give your two strongest qualifications for this exact job with a quick example of each."]},
+    {"id": "work.interview.salary_expectations",
+     "any": ["salary expectations", "salary expectation", "expected salary", "desired salary", "salary requirements",
+             "salary range should i", "what salary should i ask", "how much should i ask for"],
+     "not": ["raise", "promotion"],
+     "answers": [_SALARY]},
     {"id": "work.interview.weakness_question",
      "any": ["greatest weakness", "biggest weakness", "weakness question", "weaknesses question", "greatest strength",
              "biggest strength", "my weaknesses", "my weakness", "my strengths", "strengths and weaknesses question"],

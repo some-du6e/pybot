@@ -45,6 +45,78 @@ ENTRIES = [
      "answers": ["A job search commonly takes about three to six months, and longer for senior or specialized "
                  "roles, while hiring for a single job usually runs three to six weeks from application to offer. "
                  "Applying steadily to well-matched jobs and using referrals tends to shorten it."]},
+    {"id": "work.search.application_follow_up",
+     "any": ["applied", "application", "applications", "applying", "sent my resume", "submitted my resume"],
+     "also": [["heard back", "hear back", "hearing back", "no response", "no reply", "not heard", "follow up",
+               "following up", "status", "waiting", "nothing back"],
+              ["job", "jobs", "position", "role", "employer", "company", "hiring", "recruiter", "weeks ago",
+               "week ago", "days ago", "resume"]],
+     "not": ["college", "university", "school", "scholarship", "visa", "passport", "loan", "mortgage", "credit card",
+             "apartment", "rental", "permit", "interview", "interviews", "rejected", "rejection"],
+     "answers": ["It's normal to wait one to two weeks. After that, a short, polite email to the recruiter or hiring "
+                 "manager restating your interest and asking about the timeline is fine, and one more nudge a week "
+                 "later is the limit. Keep applying elsewhere meanwhile, since many companies never reply to "
+                 "applicants they don't move forward with."]},
+    {"id": "work.search.how_many_applications",
+     "any": ["how many jobs should i apply", "how many jobs to apply", "how many applications",
+             "how many jobs do i need to apply", "how many jobs should i be applying", "how many places should i apply",
+             "how many companies should i apply"],
+     "answers": ["There's no magic number, but 5 to 10 well-tailored applications a week is a solid pace for most people. "
+                 "If 20 or so tailored applications bring no interviews, rework your resume rather than sending more, "
+                 "and spend some of the time on referrals, which convert far better than cold applications."]},
+    {"id": "work.search.qualifications_gap",
+     "any": ["not fully qualified", "not qualified", "underqualified", "under qualified", "do not meet all",
+             "do not meet every", "meet all the requirements", "meet all of the requirements", "meet every requirement",
+             "missing some requirements", "overqualified", "over qualified", "not enough experience for"],
+     "also": [["job", "jobs", "position", "role", "apply", "applying", "posting", "listing", "employer", "hire",
+               "hired"]],
+     "answers": ["Yes, it's usually worth applying. Job postings are wish lists, so if you meet roughly 60 to 70% of the "
+                 "requirements, including the most important ones, send it and use your cover letter to show how "
+                 "you'll close the gaps. If you're overqualified, explain why this particular role is what you want "
+                 "now."]},
+    {"id": "work.search.skills_employers_want",
+     "any": ["skills employers", "employers look for", "employers looking for", "employers want", "employers value",
+             "skills do employers", "skills are employers", "skills companies want", "skills companies look for",
+             "skills are in demand", "in demand skills", "skills in demand", "most valuable skills",
+             "most important skills for a job", "skills should i learn to get"],
+     "answers": ["Employers most often ask for communication, teamwork, problem solving, reliability and adaptability, "
+                 "plus everyday digital skills like Excel, email and video calls. Sought-after technical skills include "
+                 "data analysis, project management, sales, coding and cloud tools; show each one with a specific "
+                 "example on your resume and in interviews."]},
+    {"id": "work.offer.waiting_on_another",
+     "any": ["waiting on another", "waiting to hear from another", "waiting for another offer", "another company",
+             "other company", "another interview", "another job i applied", "other job i applied",
+             "waiting on a second", "waiting to hear back from another"],
+     "also": [["offer", "offers"]],
+     "not": ["two offers", "two job offers", "both offers", "negotiate", "negotiating"],
+     "answers": ["Tell the company you prefer that you have an offer with a deadline and ask, politely, whether they can "
+                 "speed up their decision; many will. At the same time ask the first employer for a few more days to "
+                 "decide, which is a normal request, and avoid accepting one offer while planning to back out later."]},
+    {"id": "work.search.local",
+     "any": ["local jobs", "local job", "jobs near me", "jobs in my area", "jobs in my city", "jobs in my town",
+             "jobs around here", "jobs nearby", "job near me", "work near me", "jobs close to home", "local employers"],
+     "also": [["find", "finding", "ways", "how", "where", "search", "searching", "look", "looking", "tips"]],
+     "answers": ["Search Indeed, LinkedIn or Google with your town's name and a distance filter, and check the careers "
+                 "pages of big local employers like hospitals, school districts, universities and the city or county "
+                 "government. Local Facebook groups, community boards and walking into shops with a resume still "
+                 "work, and your local American Job Center offers free listings and help."]},
+    {"id": "work.search.on_the_job_training",
+     "any": ["on the job training", "paid training", "jobs that train", "train you on the job", "will train",
+             "training provided", "jobs with training", "trains you", "train me", "no training needed",
+             "earn while you learn"],
+     "also": [["job", "jobs", "career", "careers", "work", "options", "ideas", "what are some", "employers"]],
+     "answers": ["Jobs that commonly train you on the job include skilled-trade apprenticeships (electrician, plumber, "
+                 "HVAC), truck driving with company-paid CDL school, retail and restaurant work, warehouse and "
+                 "manufacturing roles, bank teller, customer service, and pharmacy technician. Many hospitals, "
+                 "utilities and city governments also hire paid trainees."]},
+    {"id": "work.search.temp_agencies",
+     "any": ["temp agency", "temp agencies", "staffing agency", "staffing agencies", "temp work", "temp job",
+             "temp jobs", "temping", "recruitment agency", "recruitment agencies", "recruiting agency",
+             "employment agency", "employment agencies", "temp to hire"],
+     "answers": ["A temp or staffing agency places you in short-term or temp-to-hire jobs with its client companies: you "
+                 "apply and interview with the agency, and it pays you while you're on assignment. It's free for job "
+                 "seekers because employers pay the agency, and it's a quick way to get experience and sometimes a "
+                 "permanent offer; big names include Robert Half, Adecco, Kelly and Randstad."]},
     {"id": "work.search.networking",
      "any": ["networking", "network"],
      "also": [["job", "jobs", "career", "careers", "professional", "professionally", "industry", "linkedin",
@@ -124,7 +196,8 @@ ENTRIES = [
     {"id": "work.search.no_experience",
      "any": ["no experience", "no work experience", "without experience", "little experience", "lack of experience",
              "not much experience", "never had a job", "never worked", "entry level", "zero experience",
-             "any experience"],
+             "any experience", "a lot of experience", "much experience", "require experience", "requires experience",
+             "experience required", "without much experience", "need experience", "experience needed"],
      "also": [["job", "jobs", "hired", "work", "position", "positions", "career", "employer", "employers", "apply",
                "get into"]],
      "not": ["resume", "cv", "cover letter", "interview", "interviews", "graduate", "graduated", "grad",
@@ -169,7 +242,8 @@ ENTRIES = [
               ["job", "jobs", "position", "role", "employer", "company", "salary", "work", "career", "hired",
                "hiring", "offer letter"]],
      "not": ["negotiate", "negotiating", "negotiation", "counter", "counteroffer", "two offers", "two job offers",
-             "both offers", "compare", "house", "car", "apartment", "rent"],
+             "both offers", "compare", "house", "car", "apartment", "rent", "another company", "other company",
+             "waiting on another", "waiting to hear from another", "another interview"],
      "answers": ["Before you say yes, check the salary, benefits, start date, schedule, remote policy and who you'd "
                  "report to, and ask for the offer in writing. It's normal to ask for a day or two to decide and to "
                  "negotiate politely if something doesn't fit; once you accept, confirm by email and give your "

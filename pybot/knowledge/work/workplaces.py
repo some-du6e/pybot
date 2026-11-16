@@ -65,20 +65,27 @@ ENTRIES = [
             ["find", "finding", "sites", "websites", "where can i", "types", "kinds", "what jobs", "which jobs"]),
     _remote("find", ["find", "finding", "looking for", "search", "searching", "sites", "websites", "where", "get a",
                      "land", "apply", "types", "kinds", "kind of", "what jobs", "which jobs", "ideas", "popular",
-                     "best", "good", "legit", "legitimate", "scam", "scams", "examples", "options"],
+                     "best", "good", "legit", "legitimate", "scam", "scams", "examples", "options", "common",
+                     "what are some"],
             "Popular remote jobs include customer service rep, virtual assistant, software developer, online tutor or "
             "teacher, writer or editor, bookkeeper, graphic designer, and data entry or transcription. Look on "
             "FlexJobs, We Work Remotely and Remote.co, or on LinkedIn and Indeed with the remote filter, and steer "
             "clear of listings that ask you to pay upfront.",
             ["tips", "productive", "productivity", "pros", "cons", "advantages", "disadvantages"]),
     _remote("tips", ["tips", "productive", "productivity", "focus", "focused", "motivated", "motivation", "routine",
-                     "distraction", "distractions", "distracted", "set up", "setup", "lonely", "isolated", "isolation",
+                     "distraction", "distractions", "distracted", "lonely", "isolated", "isolation",
                      "organized", "discipline", "boundaries", "balance", "advice", "stay on track"],
             "Keep set start and finish times, work from a dedicated spot rather than the couch or bed, and get dressed "
             "as if you were going in. Plan your top three tasks each morning, take a real lunch break away from the "
             "screen, and use a timer, like 50 minutes on and 10 off, to stay focused; a short walk before and after "
             "work can stand in for the commute.",
-            ["pros", "cons", "advantages", "disadvantages"]),
+            ["pros", "cons", "advantages", "disadvantages", "desk", "chair", "monitor", "equipment"]),
+    _remote("setup", ["desk", "chair", "setup", "set up", "home office", "monitor", "equipment", "workstation",
+                      "ergonomic"],
+            "A comfortable home office needs a desk at about elbow height, an adjustable chair with lower-back "
+            "support, and a screen at arm's length with the top at eye level; a laptop stand plus a separate keyboard "
+            "and mouse does the job. Add good light from the side or front, a headset with a mic for calls, and "
+            "reliable Wi-Fi or an Ethernet cable."),
     _remote("pros_cons", ["pros", "cons", "benefits", "advantages", "disadvantages", "downsides", "drawbacks",
                           "better", "good idea", "worth", "is it good", "is remote work"],
             "Remote work saves commuting time and money and gives you more flexibility and focus, but it can get "

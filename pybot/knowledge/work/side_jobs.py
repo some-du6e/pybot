@@ -51,6 +51,15 @@ ENTRIES = [
                  "set your rate by checking what others charge. Find first clients through your network, LinkedIn, or "
                  "platforms like Upwork and Fiverr, use a simple written agreement for each job, and set aside about "
                  "25 to 30% of income for taxes since nobody withholds them for you."]},
+    {"id": "work.side.freelancing_pros_cons",
+     "any": ["freelance", "freelancing", "freelancer", "freelancers", "self employed", "independent contractor"],
+     "also": [["pros", "cons", "advantages", "disadvantages", "downsides", "drawbacks", "benefits", "worth it",
+               "good idea", "risks", "risky"]],
+     "not": ["tax", "taxes"],
+     "answers": ["Freelancing gives you control over your hours, clients and rates, and you can often work from anywhere, "
+                 "but income can be irregular, you pay for your own health insurance and retirement, and finding "
+                 "clients and handling taxes is on you. Many people start part-time alongside a job until they have "
+                 "steady clients and a few months of savings."]},
     {"id": "work.side.internships",
      "any": ["internship", "internships", "intern position", "intern positions", "become an intern"],
      "not": ["first day", "first week", "medical internship", "unpaid", "paid or unpaid"],

@@ -94,6 +94,14 @@ ENTRIES = [
             "In the US, UK and Canada, leave the photo off: most employers prefer that to avoid bias, and photos "
             "can confuse applicant tracking software. In parts of Europe, Asia and the Middle East a professional "
             "headshot on a CV is still common, so follow the norm for the country you're applying in."),
+    {"id": "work.resume.mistakes",
+     "any": RESUME + ["resume mistakes", "resume errors", "resume red flags", "resume mistake"],
+     "also": [["mistakes", "mistake", "errors", "avoid", "red flags", "wrong", "not to include", "not to put",
+               "should not", "do not put", "never put", "leave off", "not put", "should i not", "not include"]],
+     "not": NOT_RESUME,
+     "answers": ["The most common mistakes are typos, one generic resume sent to every job, listing duties instead of "
+                 "results, an unprofessional email address, and going past two pages. Also leave off photos, your "
+                 "age or marital status, salary history, and \"references available upon request.\""]},
     {"id": "work.resume.vs_cv",
      "any": RESUME + ["resume", "resumes"],
      "also": [["cv", "cvs", "curriculum vitae"], ["same", "difference", "different", "vs", "versus", "compare",

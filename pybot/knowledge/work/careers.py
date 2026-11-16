@@ -38,7 +38,10 @@ ENTRIES = [
              "not sure what career", "what kind of job should", "what type of job should",
              "what type of work i want", "what kind of work i want", "what kind of job i want",
              "what type of job i want", "what kind of career", "what type of career", "career quiz",
-             "career test", "career assessment"],
+             "career test", "career assessment", "job would suit", "jobs would suit", "job suits me", "suit my personality",
+             "fit my personality", "match my personality", "for my personality", "job would be good for me",
+             "career would suit", "career suits me", "what job would", "what career would", "which career would",
+             "job would fit me", "career would fit me"],
      "not": ASK_STRONG + ["career change", "change careers", "changing careers", "switch careers", "switching careers",
                           "certification", "certifications", "cv", "resume"],
      "answers": ["Start with three questions: what you enjoy, what you're good at, and what matters most to you in a "
