@@ -38,5 +38,9 @@ that also fits), then longer names.
 - Bare modifiers ("wet", "dry", "red", "digital") need an `also` group so "wet and dry food"
   fires but "wet and dry cleaning" doesn't.
 - Confusable words (its/it's, a/an, then/than, affect/effect) need `"tight": True`.
-- Search the tables before adding: `rg -n '"id": "' pybot/compare/`. Keep each file under 64 KB.
+- Search before adding, here and in other modules: `rg -n '"id": "' pybot/compare/`. Device
+  buying pairs (cameras, phones, computers, audio, gaming) belong to `modules/devices.py`, and
+  some cooking and work pairs are knowledge entries (pan materials, flours, soda vs powder, resume
+  vs CV). Don't duplicate them: compare scores 0.82 with priority -1, so a topic module that ties
+  wins, but a lower-scoring knowledge entry would lose. Keep each file under 64 KB.
 - Write answers in your own words; `tests/test_compare.py` checks ids, sides and lengths.

@@ -375,13 +375,6 @@ PAIRS = [
                "cost more upfront but save hundreds over time, especially with a second child, and "
                "cut waste, at the price of more laundry. Many families use cloth at home and "
                "disposables when out."},
-    {"id": "work.resume_cv",
-     "sides": [["resume", "resumes", "résumé", "résumés"], ["cv", "cvs", "curriculum vitae"]],
-     "answer": "In the US and Canada, a resume is a one or two page summary of your experience and "
-               "skills, tailored to each job, while a CV (curriculum vitae) is a longer, complete "
-               "record of your academic and professional history, used for academic, research and "
-               "medical roles. In the UK, Europe and much of the world, 'CV' simply means what "
-               "Americans call a resume."},
     {"id": "work.resume_cover_letter",
      "sides": [["resume", "resumes", "cv", "résumé"], ["cover letter", "cover letters"]],
      "answer": "Your resume is a structured list of your experience, skills and education. A cover "
@@ -389,13 +382,6 @@ PAIRS = [
                "this particular job and how your background fits it, telling the story behind one "
                "or two highlights. Recruiters skim resumes; a good cover letter gives them a reason "
                "to call."},
-    {"id": "work.full_part_time",
-     "sides": [["full time", "full time job", "full timer"], ["part time", "part time job", "part timer"]],
-     "answer": "Full-time work is usually 35 to 40 hours a week and is more likely to come with "
-               "benefits like health insurance, paid leave and a retirement plan. Part-time means "
-               "fewer hours, often under 30 a week, which leaves room for study, family or a second "
-               "job, but usually brings fewer benefits and less pay. Exact definitions vary by "
-               "employer and country."},
     {"id": "work.employee_contractor",
      "sides": [["employee", "employees", "w2", "w 2", "staff", "employed"],
                ["contractor", "contractors", "independent contractor", "freelancer", "freelancers",

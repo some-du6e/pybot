@@ -2,67 +2,6 @@
 internet, TVs and audio, software, security and gaming."""
 
 PAIRS = [
-    {"id": "camera.dslr_mirrorless",
-     "sides": [["dslr", "dslrs", "slr", "slrs"], ["mirrorless", "mirrorless camera", "mirrorless cameras"]],
-     "answer": "A DSLR bounces light off a mirror into an optical viewfinder, while a mirrorless "
-               "camera skips the mirror and shows the sensor's image on an electronic viewfinder or "
-               "screen. That makes mirrorless bodies smaller and lighter, with better video and "
-               "subject-tracking autofocus; DSLRs offer longer battery life and cheap used lenses. "
-               "Nearly all new models today are mirrorless."},
-    {"id": "camera.interchangeable_compact",
-     "sides": [["dslr", "dslrs", "mirrorless", "interchangeable lens"],
-               ["point and shoot", "point and shoots", "compact camera", "compact cameras", "compact"]],
-     "answer": "A point-and-shoot is a small camera with a built-in zoom lens and mostly automatic "
-               "settings, easy to pocket and use. A DSLR or mirrorless camera has a much bigger "
-               "sensor and interchangeable lenses, giving sharper low-light shots, blurry "
-               "backgrounds and full manual control, but it's bulkier and pricier. Today a good "
-               "phone has largely replaced the point-and-shoot."},
-    {"id": "camera.camera_phone",
-     "sides": [["camera", "cameras", "regular camera", "real camera", "dedicated camera",
-                "digital camera", "proper camera"],
-               ["smartphone camera", "phone camera", "smartphone", "phone", "smartphones", "phones",
-                "iphone camera", "camera phone"]],
-     "not": ["app", "apps", "security", "doorbell", "webcam", "dashcam"],
-     "answer": "A dedicated camera has a far bigger sensor and real optical zoom or swappable lenses, "
-               "so it wins in low light, for sports and wildlife, and for natural background blur. "
-               "A smartphone camera is always in your pocket and uses clever processing for great "
-               "everyday photos and video, with instant editing and sharing. For travel snaps and "
-               "social media a phone is plenty; for serious photography, get a camera."},
-    {"id": "camera.digital_film",
-     "sides": [["digital"], ["film", "analog", "analogue"]],
-     "also": [["camera", "cameras", "photography", "photo", "photos", "photograph", "photographs"]],
-     "answer": "A digital camera records images on a sensor and saves them as files, so you can "
-               "check shots instantly, take thousands for free, and edit or share them right away. "
-               "A film camera exposes light-sensitive film that has to be developed, so every shot "
-               "costs money and you wait for results, but many people love film's grain, colors and "
-               "slower, more deliberate style."},
-    {"id": "camera.exposure_triangle",
-     "sides": [["iso"], ["aperture", "f stop", "f number", "f stops"], ["shutter speed", "shutter"]],
-     "answer": "They're the three settings that control exposure. Aperture is the size of the lens "
-               "opening (f/1.8 is wide, f/16 narrow) and also sets how blurry the background gets. "
-               "Shutter speed is how long the sensor is exposed (1/1000 s freezes motion, 1/30 s "
-               "blurs it). ISO is the sensor's sensitivity: higher ISO brightens dark scenes but "
-               "adds grainy noise."},
-    {"id": "camera.optical_digital_zoom",
-     "sides": [["optical", "optical zoom"], ["digital", "digital zoom"]],
-     "also": [["zoom", "zooming"]],
-     "answer": "Optical zoom uses the lens itself to magnify the scene, so you keep full image "
-               "quality. Digital zoom just crops and enlarges part of the picture, the same as "
-               "zooming in afterwards, so it gets blurrier the more you use it. When comparing "
-               "cameras or phones, the optical zoom figure is the one that counts."},
-    {"id": "camera.prime_zoom_lens",
-     "sides": [["prime", "prime lens", "prime lenses", "primes"], ["zoom", "zoom lens", "zoom lenses", "zooms"]],
-     "also": [["lens", "lenses"]],
-     "answer": "A prime lens has one fixed focal length, like 50 mm, so you zoom with your feet, but "
-               "it's usually sharper, lighter, cheaper and has a wider aperture for low light and "
-               "blurry backgrounds. A zoom lens covers a range, like 24 to 70 mm, so you can reframe "
-               "without moving, which is handy for travel and events."},
-    {"id": "camera.full_frame_crop",
-     "sides": [["full frame"], ["crop sensor", "crop", "aps c", "apsc", "crop sensors"]],
-     "answer": "A full-frame sensor matches a 35 mm film frame, so it gathers more light: cleaner "
-               "low-light images, shallower depth of field and a wider view from the same lens. A "
-               "crop sensor (APS-C) is smaller, which makes cameras and lenses lighter and cheaper "
-               "and gives telephoto lenses extra reach, handy for wildlife and sports on a budget."},
     {"id": "camera.raw_jpeg",
      "sides": [["raw", "raw files", "raw format"], ["jpeg", "jpg", "jpegs", "jpgs"]],
      "answer": "A JPEG is a finished, compressed image that the camera has already processed, so "
@@ -76,61 +15,12 @@ PAIRS = [
                "but blurs sharp edges and can't do transparency. PNG is lossless and supports "
                "transparent backgrounds, so it's better for logos, screenshots, text and graphics, "
                "though photos saved as PNG get much larger."},
-    {"id": "phone.iphone_android",
-     "sides": [["iphone", "iphones", "ios", "apple", "apple phone"],
-               ["android", "androids", "samsung", "pixel", "google pixel", "android phone", "galaxy"]],
-     "not": ["watch", "watches", "tablet", "tablets", "ipad"],
-     "answer": "iPhones run Apple's iOS, which is simple and polished, gets updates for many years, "
-               "and works seamlessly with Macs, AirPods and the Apple Watch. Android phones, from "
-               "Samsung, Google Pixel and many others, come at every price and let you customize "
-               "far more, from the home screen to default apps. If you already use Apple gear, get "
-               "an iPhone; for choice and value, Android."},
-    {"id": "computer.mac_pc",
-     "sides": [["mac", "macs", "macbook", "macbooks", "macos", "imac", "apple laptop", "apple computer"],
-               ["pc", "pcs", "windows", "windows laptop", "windows pc", "windows computer", "dell", "hp",
-                "lenovo"]],
-     "answer": "Macs run Apple's macOS: they're polished, well built, keep their value and work "
-               "beautifully with an iPhone, but cost more and come in fewer models. Windows PCs come "
-               "in every size and price from many brands, run more software, and are far better for "
-               "gaming and upgrades. For creative work and simplicity, a Mac; for gaming, budget or "
-               "choice, a PC."},
     {"id": "computer.windows_linux",
      "sides": [["windows"], ["linux", "ubuntu"]],
      "answer": "Windows is the most common desktop system, preinstalled on most PCs, with the "
                "widest support for games and commercial software. Linux is free and open source, "
                "comes in many versions (distros) like Ubuntu and Mint, is very secure and light "
                "enough to revive old computers, but some programs and games don't run on it."},
-    {"id": "computer.laptop_desktop",
-     "sides": [["laptop", "laptops", "notebook computer"],
-               ["desktop", "desktops", "desktop computer", "desktop computers", "desktop pc", "tower"]],
-     "answer": "A laptop is portable, with the screen, keyboard and battery built in, so you can work "
-               "anywhere. A desktop gives you more power for the money, a bigger screen and "
-               "keyboard, better cooling, and parts you can repair or upgrade, but it stays on your "
-               "desk. Pick a laptop if you move around; a desktop for gaming, video editing or a "
-               "home office."},
-    {"id": "computer.laptop_tablet",
-     "sides": [["laptop", "laptops", "computer", "chromebook"], ["tablet", "tablets", "ipad", "ipads"]],
-     "answer": "A tablet is a light touchscreen that's great for browsing, streaming, reading and "
-               "drawing, with long battery life. A laptop has a proper keyboard, more power and a "
-               "full desktop operating system, so it's better for typing, schoolwork, office "
-               "software and multitasking. If you mostly watch and read, go tablet; if you write or "
-               "work a lot, laptop."},
-    {"id": "computer.tablet_ereader",
-     "sides": [["tablet", "tablets", "ipad", "ipads"],
-               ["e reader", "ereader", "e readers", "ereaders", "kindle", "kindles", "kobo"]],
-     "answer": "An e-reader like a Kindle uses an E Ink screen that looks like paper, so it's easy on "
-               "the eyes, readable in bright sun, and lasts weeks per charge, but it really only "
-               "does books. A tablet like an iPad has a bright color screen for apps, video, games "
-               "and comics, but its backlight is more tiring for long reading and it needs charging "
-               "daily."},
-    {"id": "computer.chromebook_laptop",
-     "sides": [["chromebook", "chromebooks"],
-               ["laptop", "laptops", "windows laptop", "regular laptop", "macbook", "windows"]],
-     "answer": "A Chromebook runs Google's ChromeOS, built around the Chrome browser and web apps, "
-               "so it's cheap, quick to start, hard for viruses to touch, and great for browsing, "
-               "Google Docs and schoolwork. A regular Windows laptop or MacBook runs full desktop "
-               "software like Photoshop, many games and specialist programs. Get a Chromebook if "
-               "you live in the browser."},
     {"id": "computer.macbook_air_pro",
      "sides": [["macbook air", "air"], ["macbook pro", "pro"]],
      "also": [["macbook", "macbooks", "mac"]],
@@ -139,14 +29,6 @@ PAIRS = [
                "The Pro adds a brighter screen, more ports, fans for sustained performance and "
                "stronger chip options, which pays off for video editing, coding and other heavy "
                "work. Most people are happiest with the Air."},
-    {"id": "computer.ssd_hdd",
-     "sides": [["ssd", "ssds", "solid state", "solid state drive", "solid state drives"],
-               ["hdd", "hdds", "hard drive", "hard drives", "hard disk", "hard disk drive"]],
-     "answer": "An SSD stores data on flash memory chips with no moving parts, so it's several times "
-               "faster (quick boot-ups and app launches), silent and tougher if dropped. An HDD "
-               "stores data on spinning magnetic platters, so it's slower and more fragile but much "
-               "cheaper per terabyte. A common setup: an SSD for the system and an HDD for big "
-               "backups."},
     {"id": "computer.ram_storage",
      "sides": [["ram", "memory"], ["storage", "rom", "disk space", "hard drive space", "hard drive", "ssd"]],
      "not": ["foam", "card", "cards", "loss", "short term", "long term", "mattress", "brain", "game"],
@@ -246,24 +128,6 @@ PAIRS = [
                "1080), so images look sharper, especially on screens over about 50 inches or when "
                "you sit close. On a small TV across the room the difference is hard to see, and 4K "
                "streaming needs about 25 Mbps of internet."},
-    {"id": "audio.wired_wireless_headphones",
-     "sides": [["wired"], ["wireless", "bluetooth"]],
-     "also": [["headphones", "headphone", "earbuds", "earbud", "earphones", "headset", "headsets",
-               "airpods", "buds"]],
-     "answer": "Wireless headphones connect over Bluetooth, so there's no cord to snag and you can "
-               "move freely, but they need charging and can add a slight audio delay. Wired "
-               "headphones plug straight in, never run flat, have zero lag and give the best sound "
-               "for the money, which is why musicians and many gamers prefer them. Note that many "
-               "new phones have no headphone jack."},
-    {"id": "audio.noise_cancelling_isolating",
-     "sides": [["noise cancelling", "noise canceling", "noise cancellation", "anc",
-                "active noise cancelling", "active noise cancellation"],
-               ["noise isolating", "noise isolation", "passive"]],
-     "answer": "Noise-isolating headphones block sound physically with a snug seal, like foam ear "
-               "tips, which works best on higher sounds like voices. Active noise cancelling uses "
-               "microphones and electronics to create opposite sound waves that erase steady, low "
-               "noise like plane engines and air conditioning, but it needs battery power and costs "
-               "more."},
     {"id": "audio.spotify_apple_music",
      "sides": [["spotify"], ["apple music"]],
      "answer": "Both have about the same catalog of 100 million-plus songs. Spotify has the best "
@@ -271,43 +135,6 @@ PAIRS = [
                "device. Apple Music has no free tier but includes lossless and spatial audio at no "
                "extra cost and fits neatly with iPhone, Siri and Apple Watch. Try the free trials "
                "and keep whichever recommends better music for you."},
-    {"id": "smarthome.echo_google",
-     "sides": [["echo", "echo dot", "amazon echo", "alexa", "amazon alexa"],
-               ["google home", "google nest", "nest", "google assistant", "nest mini", "nest hub",
-                "google speaker"]],
-     "answer": "The main difference is the assistant. Echo speakers use Amazon's Alexa, which works "
-               "with the widest range of smart home gadgets and makes Amazon shopping easy. Google "
-               "Nest (Home) speakers use Google Assistant, which is better at general questions, "
-               "follow-ups and Google Calendar, Maps and YouTube. Pick the one that matches the "
-               "services you already use."},
-    {"id": "wearable.smartwatch_tracker",
-     "sides": [["smartwatch", "smartwatches", "smart watch", "smart watches", "apple watch"],
-               ["fitness tracker", "fitness trackers", "fitness band", "tracker", "trackers", "fitbit"]],
-     "answer": "A fitness tracker is a slim band focused on steps, heart rate and sleep, with a small "
-               "screen and a battery that lasts a week or more. A smartwatch, like an Apple Watch "
-               "or Galaxy Watch, does all that plus apps, notifications, replies, payments, GPS and "
-               "calls, but it's bulkier and usually needs charging every day or two."},
-    {"id": "gaming.xbox_playstation",
-     "sides": [["xbox", "xboxes", "xbox series x"], ["playstation", "ps5", "ps4", "playstation 5"]],
-     "answer": "They're similarly powerful and play most of the same big games. PlayStation's draw is "
-               "its exclusive story games, like God of War and Spider-Man. Xbox's draw is Game "
-               "Pass, a subscription library of hundreds of games, plus close ties to Windows PCs. "
-               "Choose by the exclusives you want and which console your friends play on."},
-    {"id": "gaming.pc_console",
-     "sides": [["pc", "gaming pc", "computer", "pcs"],
-               ["console", "consoles", "xbox", "playstation", "ps5", "nintendo switch", "switch"]],
-     "also": [["game", "games", "gaming", "gamer", "play", "playing"]],
-     "answer": "A console is cheaper up front, plug-and-play on the TV, and great for couch "
-               "multiplayer and exclusive games. A gaming PC costs more but can be upgraded, runs "
-               "games at higher frame rates and settings, gets frequent cheap game sales and mods, "
-               "and doubles as a work computer. Casual players usually prefer a console; "
-               "enthusiasts, a PC."},
-    {"id": "software.hardware_software",
-     "sides": [["hardware"], ["software"]],
-     "answer": "Hardware is the physical parts of a computer you can touch: the screen, keyboard, "
-               "processor, memory and drives. Software is the programs and instructions that run on "
-               "it, like the operating system, apps and games. Hardware is the body; software tells "
-               "it what to do."},
     {"id": "software.app_website",
      "sides": [["app", "apps", "mobile app", "mobile apps"], ["website", "websites", "web app", "web version", "browser"]],
      "answer": "A website runs in your browser, so it works on any device with nothing to install "
@@ -345,12 +172,6 @@ PAIRS = [
                "strict but fast, and runs big business systems and Android apps. JavaScript, "
                "despite the name, is unrelated to Java; it's the language of web pages and runs in "
                "every browser."},
-    {"id": "code.frontend_backend",
-     "sides": [["front end", "frontend"], ["back end", "backend"]],
-     "answer": "The front end is the part of a website or app you see and click, built with HTML, "
-               "CSS and JavaScript. The back end runs on servers behind the scenes, handling data, "
-               "accounts, payments and logic, with languages like Python, Java or Node.js and a "
-               "database. Full-stack developers work on both."},
     {"id": "ai.ai_ml_dl",
      "sides": [["ai", "artificial intelligence"], ["machine learning", "ml"], ["deep learning"]],
      "answer": "Artificial intelligence is the broad goal of making computers do things that "
@@ -358,13 +179,6 @@ PAIRS = [
                "images. Machine learning is the main way it's done today: instead of following "
                "hand-written rules, the system learns patterns from lots of data. Deep learning is a "
                "type of machine learning that uses large neural networks."},
-    {"id": "tech.vr_ar",
-     "sides": [["vr", "virtual reality"], ["ar", "augmented reality"], ["mixed reality", "mr", "xr"]],
-     "answer": "Virtual reality puts you inside a completely computer-made world with a headset that "
-               "blocks out your surroundings, great for games and simulations. Augmented reality "
-               "layers digital images over the real world you still see, like Pokémon GO or apps "
-               "that preview furniture in your room through the phone camera. Mixed reality "
-               "headsets do both."},
     {"id": "security.virus_malware",
      "sides": [["virus", "viruses", "computer virus", "computer viruses"], ["malware"]],
      "answer": "Malware is the umbrella term for any malicious software, including viruses, worms, "
@@ -400,12 +214,6 @@ PAIRS = [
                "credit check or contract, so it's easy to control costs. Postpaid bills you at the "
                "end of each month and often adds perks like phone financing, family discounts and "
                "priority data, but it may need a credit check and can bring surprise charges."},
-    {"id": "phone.esim_sim",
-     "sides": [["esim", "e sim", "esims"], ["sim", "sim card", "physical sim", "sim cards"]],
-     "answer": "A SIM card is the small physical chip you slot into your phone to connect to your "
-               "carrier. An eSIM does the same job but is built into the phone, so you activate a "
-               "plan by scanning a QR code or through an app, with nothing to insert or lose. eSIMs "
-               "make it easy to add a local data plan when traveling."},
     {"id": "media.streaming_downloading",
      "sides": [["streaming", "stream"], ["downloading", "download", "downloaded"]],
      "also": [["music", "movie", "movies", "show", "shows", "video", "videos", "songs", "song",
@@ -414,25 +222,12 @@ PAIRS = [
                "instantly and uses no storage, but it needs a steady connection and uses data the "
                "whole time. Downloading saves the whole file to your device first, so you can watch "
                "or listen offline, like on a plane, but it takes up space."},
-    {"id": "device.usb_c_lightning",
-     "sides": [["usb c", "type c", "usbc", "usb type c"], ["lightning", "lightning cable", "lightning port"]],
-     "answer": "Both are small reversible plugs. Lightning was Apple's own connector for older "
-               "iPhones and AirPods, while USB-C is the universal standard on most Android phones, "
-               "laptops and, since the iPhone 15, iPhones too. USB-C also supports faster charging "
-               "and data transfer, so one cable can charge almost everything."},
     {"id": "device.hdmi_displayport",
      "sides": [["hdmi"], ["displayport", "display port"]],
      "answer": "Both carry high-quality video and audio. HDMI is on nearly every TV, console and "
                "soundbar, so it's the easy choice for home entertainment. DisplayPort is mainly on "
                "computers and monitors and usually supports higher refresh rates for gaming, plus "
                "chaining several monitors from one port."},
-    {"id": "device.inkjet_laser",
-     "sides": [["inkjet", "inkjets", "ink jet", "inkjet printer", "inkjet printers"],
-               ["laser", "laser printer", "laser printers"]],
-     "answer": "Inkjet printers spray liquid ink, so they're cheap to buy and great for color photos, "
-               "but cartridges are pricey and can dry out if you rarely print. Laser printers fuse "
-               "toner powder with heat, so they're fast, crisp for text and much cheaper per page, "
-               "and toner doesn't dry out. For mostly documents, laser; for photos, inkjet."},
     {"id": "device.mechanical_membrane_keyboard",
      "sides": [["mechanical", "mechanical keyboard", "mechanical keyboards"],
                ["membrane", "membrane keyboard", "regular keyboard", "regular", "normal keyboard"]],

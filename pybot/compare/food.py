@@ -2,23 +2,6 @@
 appliances, dairy, produce, dishes, cuisines, diets, coffee, tea and drinks."""
 
 PAIRS = [
-    {"id": "baking.soda_powder",
-     "sides": [["baking soda", "bicarbonate of soda", "bicarb", "sodium bicarbonate", "bicarbonate"],
-               ["baking powder"]],
-     "answer": "Baking soda is pure sodium bicarbonate and needs an acid in the recipe, like "
-               "buttermilk, yogurt, lemon juice or brown sugar, to fizz and make things rise. Baking "
-               "powder is baking soda with the acid already mixed in, so it works with plain milk. "
-               "Soda is about three to four times stronger: to swap, use roughly 1 tsp of baking "
-               "powder for every 1/4 tsp of soda."},
-    {"id": "baking.flour_types",
-     "sides": [["bread flour", "strong flour"], ["all purpose flour", "all purpose", "plain flour", "ap flour"],
-               ["cake flour", "pastry flour"], ["self rising flour", "self raising flour", "self rising",
-                                                "self raising"]],
-     "answer": "It's mostly about protein. Bread flour has the most, about 12 to 14%, which builds "
-               "strong gluten for chewy, well-risen bread and pizza. All-purpose sits in the middle, "
-               "around 10 to 12%, and handles nearly everything. Cake flour has the least, about 7 "
-               "to 9%, for soft, tender cakes. Self-rising flour has baking powder and salt already "
-               "mixed in."},
     {"id": "baking.butter_margarine",
      "sides": [["butter"], ["margarine", "marg", "spread", "vegan butter", "plant butter"]],
      "answer": "Butter is churned cream, so it's a natural dairy fat with richer flavor that browns "
@@ -26,14 +9,6 @@ PAIRS = [
                "oils, so it spreads straight from the fridge and has less saturated fat; modern "
                "versions no longer contain trans fats. For baking flavor butter usually wins, and "
                "only use a margarine labeled for baking."},
-    {"id": "baking.butter_oil",
-     "sides": [["butter"], ["oil", "vegetable oil", "canola oil", "olive oil", "coconut oil", "sunflower oil"]],
-     "not": ["margarine", "ghee", "peanut", "skin", "hair"],
-     "answer": "Butter adds rich flavor, and when creamed with sugar it traps air for fluffy cakes "
-               "and crisp-edged cookies. Oil is pure liquid fat, so it makes cakes moister and keeps "
-               "them soft for days, as in carrot or chocolate cake, but adds little flavor. To swap, "
-               "use about 3/4 cup of oil for each cup of melted butter. For frying, oil handles "
-               "higher heat."},
     {"id": "baking.salted_unsalted_butter",
      "sides": [["salted", "salted butter"], ["unsalted", "unsalted butter"]],
      "also": [["butter"]],
@@ -115,38 +90,6 @@ PAIRS = [
                "tough cuts like brisket, ribs or pork shoulder with smoky indirect heat around "
                "110°C (225°F) for hours until tender. In the UK and Australia, 'barbecue' often "
                "just means grilling outdoors."},
-    {"id": "grill.gas_charcoal",
-     "sides": [["gas grill", "gas grills", "gas", "propane"], ["charcoal", "charcoal grill", "charcoal grills", "briquettes"]],
-     "answer": "Gas grills light at the turn of a knob, heat up in about 10 minutes and make it easy "
-               "to control temperature, so they're ideal for quick weeknight cooking. Charcoal takes "
-               "longer to light and manage but gets hotter and adds the smoky flavor many people "
-               "love, and the grills are cheaper. For convenience, gas; for flavor and searing, "
-               "charcoal."},
-    {"id": "cookware.stainless_nonstick",
-     "sides": [["stainless steel", "stainless", "steel"], ["non stick", "nonstick", "teflon", "ceramic", "coated"]],
-     "also": [["pan", "pans", "skillet", "skillets", "cookware", "pot", "pots", "frying", "fry"]],
-     "answer": "Non-stick pans have a slick coating that lets eggs, pancakes and fish slide right "
-               "out with little oil and easy cleanup, but the coating wears out in a few years and "
-               "shouldn't be overheated or scraped with metal. Stainless steel lasts a lifetime, can "
-               "go in the oven and dishwasher, and browns meat beautifully for pan sauces, but food "
-               "sticks unless you preheat it with oil."},
-    {"id": "cookware.cast_iron",
-     "sides": [["cast iron"], ["non stick", "nonstick", "teflon"], ["stainless steel", "stainless"],
-               ["carbon steel"]],
-     "also": [["pan", "pans", "skillet", "skillets", "cookware", "frying", "pot", "pots", "dutch oven"]],
-     "answer": "Cast iron holds heat brilliantly for searing steaks, goes from stovetop to oven to "
-               "campfire and lasts generations, but it's heavy and needs drying and oiling to keep "
-               "its seasoning. Non-stick is light and easy for eggs and delicate fish but wears out. "
-               "Stainless steel is the low-maintenance all-rounder for browning and sauces. Many "
-               "cooks keep one of each."},
-    {"id": "knife.chef_santoku",
-     "sides": [["chef knife", "chefs knife", "chef's knife", "chef knives", "chef's knives"],
-               ["santoku", "santokus", "santoku knife"]],
-     "answer": "A chef's knife has a curved blade, usually 8 inches (20 cm), that rocks back and "
-               "forth for mincing herbs and handles everything from carving to chopping. A santoku "
-               "is a Japanese-style knife with a shorter, flatter blade and rounded tip, made for "
-               "straight up-and-down slicing and thin, precise vegetable cuts. Either can be your "
-               "main knife; choose the one that feels best in your hand."},
     {"id": "oven.convection_conventional",
      "sides": [["convection", "convection oven", "fan oven", "fan assisted", "fan forced", "fan"],
                ["conventional", "conventional oven", "regular oven", "regular", "standard", "standard oven",

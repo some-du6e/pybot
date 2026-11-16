@@ -140,7 +140,7 @@ def _listed(words, sides):
 class Compare(object):
     name = "compare"
     keywords = frozenset(_KEYWORDS.split())
-    priority = 10
+    priority = -1
 
     def __init__(self):
         self._pairs = None

@@ -18,7 +18,7 @@ class CompareMatchTest(unittest.TestCase):
         self.assertNotEqual(ask(msg).module, "compare", msg)
 
     def test_difference_between(self):
-        self.assertPair("What's the difference between baking soda and baking powder?", "baking.soda_powder")
+        self.assertPair("What's the difference between a latte and a cappuccino?", "coffee.espresso_drinks")
         self.assertPair("Is there any real difference between a sweet potato and a yam?", "produce.sweet_potato_yam")
 
     def test_reversed_order_gives_same_pair(self):
@@ -40,13 +40,13 @@ class CompareMatchTest(unittest.TestCase):
         self.assertPair("What sets a cheetah apart from a leopard?", "animals.cheetah_leopard_jaguar")
         self.assertPair("How can I tell a moth from a butterfly?", "animals.butterfly_moth")
         self.assertPair("I keep mixing up affect and effect.", "grammar.affect_effect")
-        self.assertPair("Are a cv and a resume the same thing?", "work.resume_cv")
+        self.assertPair("Are a hare and a rabbit the same thing?", "animals.rabbit_hare")
         self.assertPair("Is a mile longer than a kilometer?", "measurement.kilometer_mile")
-        self.assertPair("I can't decide between a Mac and a PC for college.", "computer.mac_pc")
+        self.assertPair("I can't decide between a hostel and a hotel for my trip.", "stay.hotel_hostel")
 
     def test_choices(self):
         self.assertPair("Should I get a cat or a dog?", "pets.cat_dog")
-        self.assertPair("Mirrorless or DSLR for someone just starting out?", "camera.dslr_mirrorless")
+        self.assertPair("Yoga or pilates for someone just starting out?", "fitness.yoga_pilates")
         self.assertPair("Is it smarter to lease or buy my next car?", "car.lease_buy")
         self.assertPair("Can I use olive oil instead of vegetable oil?", "oil.olive_vegetable")
 
