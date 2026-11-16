@@ -31,18 +31,18 @@ class _Phrase(object):
         self.star = raw.endswith("*")
         self.text = normalize(raw.rstrip("*"))
         self.nwords = len(self.text.split())
-        self._rx = None
+        self._rx = re.compile(r"(?:^| )" + re.escape(self.text) + r"[a-z0-9']*(?= |$)") if self.star and self.text else None
 
-    def first(self):
-        return self.text.split()[0] if self.text else ""
+    def fixed_words(self):
+        """Words that must appear exactly (a starred last word is only a prefix)."""
+        words = self.text.split()
+        return words[:-1] if self.star else words
 
     def match(self, turn):
         if not self.text:
             return False
         if not self.star:
             return (" " + self.text + " ") in turn.padded
-        if self._rx is None:
-            self._rx = re.compile(r"(?:^| )" + re.escape(self.text) + r"[a-z0-9']*(?= |$)")
         return self._rx.search(turn.text) is not None
 
 
@@ -55,7 +55,7 @@ class _Entry(object):
         self.also = [[_Phrase(p) for p in group] for group in e.get("also", ())]
         self.not_ = [_Phrase(p) for p in e.get("not", ())]
         self.answers = list(e.get("answers", ()))
-        self.weight = float(e.get("weight", 0.0))
+        self.weight = max(-0.2, min(0.2, float(e.get("weight", 0.0))))
 
 
 class Knowledge(object):
@@ -68,22 +68,31 @@ class Knowledge(object):
         self._exact = {}
         self._prefix = {}
 
+    def warm(self):
+        if self._entries is None:
+            self._load()
+
     def _load(self):
-        self._entries = []
-        for raw in registry.knowledge_entries():
-            e = _Entry(raw)
-            if not e.any or not e.answers:
-                continue
-            idx = len(self._entries)
-            self._entries.append(e)
+        """Index each trigger phrase under its rarest exact word (or, for a single starred word,
+        its prefix), so common words like "how" or "my" do not make every entry a candidate.
+        Built in locals and published at the end, so an interrupted load leaves nothing half-built."""
+        entries = [e for e in (_Entry(raw) for raw in registry.knowledge_entries()) if e.any and e.answers]
+        df = {}
+        for e in entries:
             for p in e.any:
-                f = p.first()
-                if not f:
-                    continue
-                if p.star and p.nwords == 1:
-                    self._prefix.setdefault(f, set()).add(idx)
-                else:
-                    self._exact.setdefault(f, set()).add(idx)
+                for w in set(p.fixed_words()):
+                    df[w] = df.get(w, 0) + 1
+        exact, prefix = {}, {}
+        for idx, e in enumerate(entries):
+            for p in e.any:
+                fixed = p.fixed_words()
+                if fixed:
+                    key = min(fixed, key=lambda w: (df.get(w, 0), w))
+                    exact.setdefault(key, set()).add(idx)
+                elif p.text:
+                    prefix.setdefault(p.text, set()).add(idx)
+        self._exact, self._prefix = exact, prefix
+        self._entries = entries
 
     def _candidates(self, turn):
         found = set()
@@ -91,7 +100,7 @@ class Knowledge(object):
             s = self._exact.get(w)
             if s:
                 found |= s
-            for k in range(3, len(w) + 1):
+            for k in range(2, len(w) + 1):
                 s = self._prefix.get(w[:k])
                 if s:
                     found |= s
@@ -121,11 +130,13 @@ class Knowledge(object):
             longest = max(p.nwords for p in hits)
             score = 0.45 + min(0.2, 0.1 * (len(hits) - 1)) + min(0.2, 0.1 * groups) + min(0.1, 0.02 * longest) + e.weight
             score = max(0.3, min(0.92, score))
-            if best is None or score > best[0]:
-                best = (score, e)
+            # Ties go to the more specific entry (more matched words and groups, fewer triggers), then id.
+            key = (round(score, 6), sum(p.nwords for p in hits) + groups, -len(e.any), e.id)
+            if best is None or key > best[0]:
+                best = (key, e)
         if best is None:
             return []
-        score, e = best
+        score, e = best[0][0], best[1]
         ans = pick(ctx.rng, e.answers)
         if callable(ans):
             ans = ans(turn, ctx)

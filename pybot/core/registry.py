@@ -1,20 +1,30 @@
 """Find every module and knowledge file without a central list, so agents never conflict
-on a registry file. Anything under pybot/modules/ that defines MODULE (one instance) or
-MODULES (a list) is a module. Anything under pybot/knowledge/ that defines ENTRIES is data
-for the knowledge module."""
+on a registry file. Any .py file under pybot/modules/ that defines MODULE (one instance) or
+MODULES (a list) is a module. Any .py file under pybot/knowledge/ that defines ENTRIES is data
+for the knowledge module. Subdirectories are found with or without an __init__.py."""
 
 import importlib
-import pkgutil
+import os
 
 _cache = {}
 
 
-def _walk(package_name):
+def _names(package_name):
     pkg = importlib.import_module(package_name)
+    base = os.path.dirname(pkg.__file__)
     names = []
-    for info in pkgutil.walk_packages(pkg.__path__, package_name + "."):
-        names.append(info.name)
-    for name in sorted(names):
+    for root, dirs, files in os.walk(base):
+        dirs[:] = sorted(d for d in dirs if not d.startswith((".", "__")))
+        rel = os.path.relpath(root, base)
+        prefix = package_name if rel == "." else package_name + "." + rel.replace(os.sep, ".")
+        for f in sorted(files):
+            if f.endswith(".py") and f != "__init__.py":
+                names.append(prefix + "." + f[:-3])
+    return sorted(names)
+
+
+def _walk(package_name):
+    for name in _names(package_name):
         yield importlib.import_module(name)
 
 
