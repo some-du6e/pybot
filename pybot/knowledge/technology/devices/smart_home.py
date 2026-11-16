@@ -6,6 +6,9 @@ _SPEAKERS = ["@smart_speaker", "@smart_display", "alexa", "google assistant", "s
 
 DEVICES = [
     {"id": "smart_speaker",
+     "tips": ["Fun! Set it up in the Alexa or Google Home app, link your music service, and try routines, like one "
+               "phrase that reads the weather and your calendar. In the privacy settings, turn on auto-delete for "
+               "voice recordings, and use the mute button whenever you want the mics off."],
      "names": ["smart speaker", "amazon echo", "echo dot", "echo speaker", "alexa speaker", "alexa device",
                "google home", "google home mini", "google nest", "nest mini", "nest audio", "homepod",
                "homepod mini", "voice assistant speaker", "home assistant speaker", "alexa", "echo"],
@@ -96,6 +99,18 @@ DEVICES = [
                "motion, people or packages, and save clips you can review. Popular options are Ring, Arlo, Google "
                "Nest Cam, Wyze (a great budget pick) and Eufy, which stores footage locally without a subscription, "
                "so check whether recordings need a monthly plan before you buy."]},
+    {"id": "home_security",
+     "names": ["home security system", "smart security system", "home alarm system", "smart alarm system",
+               "smart home security", "diy security system", "security system", "home security", "alarm system",
+               "simplisafe", "ring alarm", "adt"],
+     "about": ["A smart home security system links door and window sensors, motion detectors, cameras and a video "
+               "doorbell to a base station that sounds a siren and alerts your phone, and you can add professional "
+               "24/7 monitoring for a monthly fee. Popular DIY kits like SimpliSafe and Ring Alarm install in about an "
+               "hour with no drilling; ADT and Vivint are the professionally installed options."],
+     "popular": ["Popular home security systems are SimpliSafe (easy DIY setup, optional monitoring), Ring Alarm "
+                 "(cheap, works with Ring doorbells and Alexa), Abode and Eufy for no-subscription setups, and ADT and "
+                 "Vivint for professional installation. Start with entry sensors on doors, a motion sensor and a "
+                 "video doorbell."]},
     {"id": "robot_vacuum",
      "names": ["robot vacuum", "robotic vacuum", "robot vacuum cleaner", "roomba", "robot hoover", "robovac",
                "robot mop", "roborock"],

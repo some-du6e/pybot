@@ -15,16 +15,18 @@ import re
 
 from ..compose.text import pick
 from ..core.types import Candidate
-from ..knowledge.technology.devices import audio_video, cameras, computers, phones, smart_home, wearables
+from ..knowledge.technology.devices import (audio_video, cameras, computers, gaming, phones, smart_home,
+                                            wearables)
 from ..understanding.normalize import normalize
 
 # Data files, in matching order for facets and pairs. Add a new file here.
-DATA = (cameras, wearables, smart_home, phones, computers, audio_video)
+DATA = (cameras, wearables, smart_home, phones, computers, audio_video, gaming)
 
 FACET_SCORE = 0.8
 PAIR_SCORE = 0.82
 STRONG_SCORE = 0.74   # device heads the subject and the ask names the intent ("popular", "purpose")
 WEAK_SCORE = 0.66     # device heads the subject, intent only from the question type
+TIPS_SCORE = 0.7      # "I just got a new X! Any tips?"
 
 # Intent cues, searched in the padded ask clause.
 _TYPES = re.compile(r" (?:types?|kinds?|sorts?|categor\w*|varieties|variety|different (?!from|than)\w+)(?= )")
@@ -54,6 +56,13 @@ _PROBLEM = re.compile(
     r"|keeps? \w+ing|kept \w+ing|broken|broke|cracked|smashed|shattered|freez\w*|frozen|crash\w*"
     r"|repair\w*|fix\w*|glitch\w*|errors?|overheat\w*|drain\w*|stuck|died|dead|dying|water damage"
     r"|dropped|lost|stolen|virus\w*|malware|hacked|slow\w*|lag\w*|trouble with|problems?|issues?)(?= )")
+# Just got the device: a vague ask or a plain statement gets first-steps tips, not a buying guide.
+_NEW_OWNER = re.compile(r" (?:i (?:just |finally |recently )?(?:got|bought|received|ordered|picked up|treated myself to)"
+                        r"|we (?:just |finally )?(?:got|bought)|my (?:brand )?new|got my first|bought my first"
+                        r"|was given|got (?:a|an) new|for my birthday|for christmas|as a (?:gift|present))(?= )")
+_TIPS_ASK = re.compile(r" (?:tips?|advice|suggestions?|pointers|recommendations|what should i (?:know|do|try)"
+                       r"|where (?:do|should) i (?:start|begin)|get(?:ting)? started|how (?:do i|to|should i) "
+                       r"(?:use|start|begin|set)|first things?|make the most|any ideas)(?= )")
 _OWNED = re.compile(r" (?:i (?:just |recently )?(?:got|bought|received|ordered)|my new|got a new|bought a new|was given"
                     r"|have had|i have (?:a|an|the|my)|as a (?:gift|present))(?= )")
 
@@ -349,7 +358,12 @@ class Devices(object):
             if all(g.match(turn.text, found) for g in f.also):
                 return [Candidate(pick(ctx.rng, f.answers), FACET_SCORE, self.name, f.id)]
 
-        if intent is None or not found:
+        if not found:
+            return []
+        tips = self._tips(turn, ctx, found, padded, focus)
+        if tips is not None:
+            return tips
+        if intent is None:
             return []
         if not (explicit and intent in ("popular", "choose")):
             if _PROBLEM.search(padded):
@@ -369,6 +383,19 @@ class Devices(object):
                 score = STRONG_SCORE if explicit else WEAK_SCORE
                 return [Candidate(pick(ctx.rng, d[key]), score, self.name, dev + "." + key)]
         return []
+
+    def _tips(self, turn, ctx, found, padded, focus):
+        """First-steps tips for a device the user just got. None when this is not that kind of
+        message, so the other intents get their turn."""
+        if not _NEW_OWNER.search(padded) or _PROBLEM.search(padded):
+            return None
+        if turn.qtype != "statement" and not _TIPS_ASK.search(focus):
+            return None
+        dev = self._head_device(turn, found) or self._context_device(turn, found)
+        if dev is None or not self.devices[dev].get("tips"):
+            return None
+        d = self.devices[dev]
+        return [Candidate(pick(ctx.rng, d["tips"]), TIPS_SCORE, self.name, dev + ".tips")]
 
 
 MODULE = Devices()

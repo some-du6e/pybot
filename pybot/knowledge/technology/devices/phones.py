@@ -8,6 +8,10 @@ IGNORE = ["phone call", "phone number", "phone interview", "phone plan", "phone 
 
 DEVICES = [
     {"id": "smartphone",
+     "tips": ["Congrats on the new phone! Move your data with the built-in transfer tool (Quick Start on iPhone, "
+               "Smart Switch on Samsung, or the setup copy option on other Android phones), turn on automatic cloud "
+               "backup, and set up Face ID or a fingerprint plus Find My device. A case and a screen protector are "
+               "worth it from day one."],
      "names": ["smartphone", "smart phone", "phone", "cell phone", "cellphone", "mobile phone", "iphone",
                "android phone", "android", "samsung phone", "galaxy phone", "pixel phone", "google pixel",
                "samsung galaxy", "galaxy s", "new phone", "handset"],
@@ -55,6 +59,48 @@ PAIRS = [
 ]
 
 FACETS = [
+    {"id": "phones.upgrade",
+     "any": ["upgrade", "upgrading", "replace my phone", "replace my iphone", "new model", "latest model",
+             "latest iphone", "newest iphone", "latest phone", "newest phone", "how often should i get a new",
+             "how often should i buy a new", "how often should i replace", "time for a new phone",
+             "time to get a new phone", "need a new phone", "get a new phone or"],
+     "also": [["@smartphone", "@foldable_phone"]],
+     "not": ["upgrade my plan", "data plan", "storage upgrade"],
+     "skip_intent": ["popular"],
+     "answers": ["Upgrade when your phone stops getting software and security updates, it's too slow for the apps "
+                 "you use, or the camera no longer does what you want. If the only problem is battery life, a "
+                 "battery replacement is far cheaper. Most people upgrade every three to four years; jumping from "
+                 "a one-year-old model rarely brings a big difference."]},
+    {"id": "phones.lifespan",
+     "any": ["how long do", "how long does", "how long should", "how long will", "how long can", "lifespan",
+             "life span", "how many years"],
+     "also": [["@smartphone", "@foldable_phone"], ["last", "lasts", "keep", "lifespan", "life span", "years"]],
+     "not": ["battery", "batteries", "charge", "charging", "update", "updates", "take", "takes", "screen time",
+             "warranty", "contract"],
+     "answers": ["A smartphone usually lasts three to five years. iPhones, Pixels and recent Samsung Galaxy phones "
+                 "get six or seven years of software updates, so the battery is usually the first thing to fade, "
+                 "after two to three years, and replacing it is a cheap way to get another couple of years. A "
+                 "case and a screen protector help it get there."]},
+    {"id": "phones.seniors",
+     "any": ["senior", "seniors", "elderly", "older person", "older people", "older adult", "older adults",
+             "grandma", "grandpa", "grandmother", "grandfather", "grandparent", "grandparents", "my mom",
+             "my mum", "my dad", "my parents", "my mother", "my father", "aging parent", "aging parents"],
+     "also": [["@smartphone"]],
+     "intent": ["popular", "choose"],
+     "answers": ["For an older relative, an iPhone or Samsung Galaxy works well with a few settings: larger text, "
+                 "Assistive Access on iPhone or Easy mode on Samsung for a simpler home screen, and emergency SOS "
+                 "set up. If they just want calls and texts, a simple phone like the Lively Flip has big buttons "
+                 "and an urgent-response button."]},
+    {"id": "phones.transfer_data",
+     "any": ["transfer", "transferring", "move my data", "move everything", "copy my contacts", "move my contacts",
+             "move my photos", "switch from android", "switch from iphone", "switching from android",
+             "switching from iphone", "switch to iphone", "switch to android"],
+     "also": [["@smartphone", "phone", "phones"]],
+     "not": ["money", "bank", "transfer money"],
+     "answers": ["The easiest way is the setup tool on the new phone: Quick Start on iPhone (hold the old iPhone "
+                 "next to it), Samsung Smart Switch, or the copy-data step on Pixel and other Android phones, using "
+                 "a cable or Wi-Fi. Going from Android to iPhone, use Apple's Move to iOS app. Back up the old phone "
+                 "first, and keep it until you've checked photos, messages and two-factor apps."]},
     {"id": "phones.trends",
      "any": ["upcoming", "future of", "in the future", "trend", "trends", "trending", "latest technology",
              "latest tech", "latest features", "latest innovations", "new technology", "new technologies", "new tech",

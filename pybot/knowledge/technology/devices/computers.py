@@ -9,6 +9,9 @@ _COMPUTERS = ["@laptop", "@desktop", "@chromebook", "@gaming_pc", "computer", "c
 
 DEVICES = [
     {"id": "laptop",
+     "tips": ["Nice, enjoy it! Run all the system updates first, sign in to your cloud storage so your files sync, "
+               "and set up backups (Time Machine on a Mac, OneDrive or an external drive on Windows). Uninstall "
+               "trial apps you won't use, and keep it out of hot cars and bags to protect the battery."],
      "names": ["laptop", "notebook computer", "macbook", "macbook air", "macbook pro", "thinkpad", "ultrabook",
                "windows laptop", "new computer", "laptop computer", "2 in 1 laptop",
                "two in one laptop", "surface laptop", "surface pro", "dell xps"],
@@ -35,6 +38,10 @@ DEVICES = [
                "bigger screen and easy upgrades, which suits home offices, gaming and video editing."]},
     {"id": "gaming_pc",
      "names": ["gaming pc", "gaming computer", "gaming laptop", "gaming rig", "gaming desktop"],
+     "about": ["A gaming PC is a computer built to run games smoothly, mainly thanks to a powerful graphics card "
+               "(GPU), plus a fast processor, plenty of RAM and a high refresh-rate screen. It plays games from "
+               "Steam and other stores, often with better graphics than consoles, and doubles as a computer for "
+               "streaming, video editing and work."],
      "choose": ["The graphics card matters most for gaming: an NVIDIA GeForce RTX 60-class card, such as an RTX "
                 "4060 or 5060, or an AMD Radeon equivalent handles most games smoothly at 1080p, and a 70-class card "
                 "suits 1440p. Pair it with a recent Intel Core i5 or AMD Ryzen 5 or better, 16 to 32 GB of RAM, a 1 "
@@ -44,6 +51,9 @@ DEVICES = [
                  "building your own for the best value. Look for an NVIDIA GeForce RTX or AMD Radeon graphics card "
                  "and 16 GB of RAM or more."]},
     {"id": "chromebook",
+     "tips": ["Enjoy it! Sign in with your Google account and everything from Chrome, Gmail and Drive syncs over. "
+               "Install the Android apps you need from the Play Store, pin your favorite web apps to the shelf, and "
+               "note its update expiry date in Settings, About ChromeOS."],
      "names": ["chromebook", "chrome book", "chromeos", "chrome os"],
      "about": ["A Chromebook is a laptop that runs Google's ChromeOS instead of Windows or macOS. It's built around "
                "the Chrome browser and web apps like Google Docs, Gmail and YouTube, also runs Android apps, starts "
@@ -53,6 +63,9 @@ DEVICES = [
                  "Spin, ASUS Chromebook Plus and HP Chromebook x360. Look for the Chromebook Plus label, which means "
                  "at least 8 GB of RAM and a faster chip, and check how many years of updates are left."]},
     {"id": "tablet",
+     "tips": ["Enjoy it! Sign in with your Apple or Google account so apps and photos sync, turn on automatic "
+               "updates and backups, and set up Screen Time or Family Link if kids will use it. A case with a stand "
+               "makes it much nicer for watching videos and video calls."],
      "names": ["tablet", "ipad", "ipad air", "ipad pro", "ipad mini", "android tablet", "galaxy tab",
                "samsung tablet", "samsung galaxy tab", "fire tablet", "amazon fire", "kindle fire", "drawing tablet",
                "kids tablet"],
@@ -69,6 +82,9 @@ DEVICES = [
                 "11 to 13 inches for movies, drawing and work), at least 128 GB of storage if you download shows, "
                 "and whether you'll want a stylus or keyboard case."]},
     {"id": "e_reader",
+     "tips": ["Happy reading! Borrow e-books free from your library with Libby or OverDrive, send documents and "
+               "articles to it by email, and set the font size and warm light for reading in bed. The battery lasts "
+               "weeks, so you'll only need to charge it now and then."],
      "names": ["e reader", "ereader", "e book reader", "ebook reader", "kindle", "kindle paperwhite", "kobo",
                "e ink", "eink", "e ink reader"],
      "not": ["kindle fire", "fire tablet"],
@@ -155,6 +171,12 @@ PAIRS = [
                  "the text size, look up words and buy or borrow books instantly, and e-books are often cheaper. "
                  "Paper books need no charging, are easy to flip through, lend and resell, and many people remember "
                  "what they read a little better. Lots of readers use both: e-books for travel, paper at home."]},
+    {"id": "computers.kindle_vs_kobo",
+     "a": ["kindle", "kindles"], "b": ["kobo", "kobos", "nook"],
+     "answers": ["A Kindle ties you to Amazon's huge store, Kindle Unlimited and Audible, with polished hardware like "
+                 "the Paperwhite. A Kobo reads more formats, such as EPUB from other shops, and has library borrowing "
+                 "through OverDrive built in, which suits people who buy from different stores or borrow a lot. Both "
+                 "have glare-free E Ink screens, warm lights and weeks of battery."]},
     {"id": "computers.ssd_vs_hdd",
      "a": ["ssd", "ssds", "solid state drive", "solid state"], "b": ["hdd", "hdds", "hard drive", "hard drives",
                                                                      "hard disk", "hard disk drive"],

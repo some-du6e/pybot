@@ -3,6 +3,9 @@ clothing. Format: docs/technology.md."""
 
 DEVICES = [
     {"id": "smartwatch",
+     "tips": ["Nice choice! Fill in your health profile (age, height, weight) so heart-rate and calorie numbers are "
+               "accurate, turn off notifications from apps you don't need, and switch on fall detection and "
+               "emergency SOS. Wear it snug, a finger's width above the wrist bone, for better heart-rate readings."],
      "names": ["smartwatch", "smart watch", "apple watch", "galaxy watch", "samsung galaxy watch", "pixel watch",
                "garmin watch",
                "wear os watch", "fitbit sense"],
@@ -18,6 +21,9 @@ DEVICES = [
                 "charging every day or two, Garmin lasts a week or more), fitness features like GPS and heart-rate "
                 "tracking, and a size that feels comfortable all day."]},
     {"id": "fitness_tracker",
+     "tips": ["Nice! Fill in your profile in the app so calories and distance are accurate, set a daily step or "
+               "activity goal you can actually hit, and wear it to bed for sleep tracking. Wear it snug, a finger's "
+               "width above the wrist bone, for better heart-rate readings."],
      "names": ["fitness tracker", "activity tracker", "fitness band", "fitness watch", "fitbit", "step tracker",
                "step counter", "pedometer", "health tracker", "whoop", "whoop band", "smart band", "mi band"],
      "about": ["A fitness tracker is a slim wristband that counts steps, measures heart rate, and logs workouts, "
@@ -48,9 +54,12 @@ DEVICES = [
                  "assistant), Xreal and Viture glasses that act as a large virtual screen for your phone, laptop or "
                  "console, and Amazon's Echo Frames, which bring Alexa and audio to everyday frames."]},
     {"id": "vr_headset",
+     "tips": ["Have fun! Clear a play space of about 2 by 2 metres, draw the guardian boundary, and start with "
+               "seated or slow games to avoid motion sickness. Beat Saber, Supernatural and FitXR make great "
+               "workouts, and take a break every 20 to 30 minutes at first."],
      "names": ["vr headset", "virtual reality headset", "vr goggles", "mixed reality headset", "meta quest",
                "oculus", "oculus quest", "quest 3", "quest 3s", "vision pro", "apple vision pro", "psvr", "psvr2",
-               "playstation vr", "vr set", "virtual reality set"],
+               "playstation vr", "vr set", "virtual reality set", "virtual reality", "vr", "vr gaming"],
      "about": ["A VR headset covers your eyes with screens and tracks your head and hands, so you feel inside a "
                "3D world for games, workouts, movies and social apps. Mixed-reality headsets like the Meta Quest "
                "3 can also show your real room through cameras and blend virtual objects into it."],
@@ -109,6 +118,33 @@ PAIRS = [
 ]
 
 FACETS = [
+    {"id": "wearables.watch_kids",
+     "any": ["kid", "kids", "child", "children", "son", "daughter", "year old", "tween", "teen", "teenager",
+             "grandkids"],
+     "also": [["@smartwatch", "@fitness_tracker"]],
+     "intent": ["popular", "choose"],
+     "answers": ["For kids, look for a watch with GPS tracking, calls to approved contacts and no open internet: "
+                 "the Gabb Watch, Verizon Gizmo Watch and Bark Watch are popular, and an Apple Watch with Family "
+                 "Setup works without the child having an iPhone. For younger kids who just want step games, the "
+                 "Fitbit Ace or Garmin Bounce are fun options."]},
+    {"id": "wearables.watch_health",
+     "any": ["health problems", "health issues", "heart problems", "heart attack", "afib", "atrial fibrillation",
+             "ecg", "ekg", "blood pressure", "blood oxygen", "oxygen level", "oxygen levels", "fall detection",
+             "detect a fall", "detect falls", "sleep apnea", "irregular heartbeat", "irregular heart rhythm",
+             "save my life", "save lives", "medical"],
+     "also": [["@smartwatch", "@fitness_tracker", "@smart_ring", "@wearables"]],
+     "answers": ["Smartwatches can flag some health problems early: the Apple Watch, Galaxy Watch, Pixel Watch and "
+                 "some Fitbits have ECG apps that check for atrial fibrillation, irregular-rhythm alerts, blood-oxygen "
+                 "readings and fall detection that can call emergency services, and recent models warn about signs "
+                 "of sleep apnea. They're screening tools, not a diagnosis, so share any alerts with your doctor."]},
+    {"id": "wearables.watch_battery",
+     "any": ["battery life", "battery last", "battery lasts", "charge it every", "how often do i need to charge",
+             "how often do you charge", "how long does the battery", "how long do the batteries"],
+     "also": [["@smartwatch", "@fitness_tracker", "@smart_ring"]],
+     "answers": ["It depends on the type: an Apple Watch lasts about 18 to 36 hours, Samsung Galaxy and Google Pixel "
+                 "Watches a day or two, Garmin sports watches one to two weeks, and simple fitness bands like the "
+                 "Fitbit Charge or Xiaomi Smart Band one to three weeks. Always-on displays and GPS workouts drain it "
+                 "fastest."]},
     {"id": "wearables.watch_sleep_tracking",
      "any": ["track my sleep", "track sleep", "sleep tracking", "tracks sleep", "monitor my sleep", "monitor sleep"],
      "also": [["@smartwatch", "@fitness_tracker", "@smart_ring", "@wearables"]],

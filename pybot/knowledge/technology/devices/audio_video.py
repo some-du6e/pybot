@@ -6,6 +6,9 @@ IGNORE = ["tv show", "tv shows", "tv series", "on tv", "tv time", "watching tv",
 
 DEVICES = [
     {"id": "headphones",
+     "tips": ["Nice! Install the maker's app to update the firmware, tune the EQ and pick noise-cancelling modes, "
+               "and try the different ear-tip sizes for a good seal, which improves bass and noise cancelling. Keep "
+               "the volume below about 60% for long listening to protect your hearing."],
      "names": ["headphones", "headphone", "earbuds", "earbud", "earphones", "earphone", "airpods", "airpods pro",
                "wireless earbuds", "bluetooth headphones", "wireless headphones", "noise cancelling headphones",
                "noise canceling headphones", "over ear headphones", "in ear headphones", "headset", "galaxy buds",
@@ -39,6 +42,9 @@ DEVICES = [
                "the volume, and add a subwoofer for deeper bass. Sonos, Samsung, Bose, Sony and Vizio are popular "
                "brands."]},
     {"id": "tv",
+     "tips": ["Enjoy it! Switch the picture mode from Vivid or Standard to Movie, Cinema or Filmmaker mode for the "
+               "most natural picture, turn off motion smoothing for films, and update the TV's software. If dialogue "
+               "sounds thin, a soundbar is the best upgrade."],
      "names": ["tv", "television", "smart tv", "4k tv", "oled tv", "qled tv", "led tv", "flat screen",
                "flat screen tv", "new tv", "samsung tv", "lg tv", "sony tv", "tcl tv", "hisense tv"],
      "popular": ["Reliable TV brands are LG and Sony for OLED sets with perfect blacks, Samsung for bright QLED and "
@@ -102,9 +108,18 @@ PAIRS = [
                  "angles, ideal for movie nights in a dim room. QLED and other LED TVs use a backlight, so they get "
                  "brighter, which suits sunny rooms, cost less at big sizes and carry no burn-in risk. For a dark "
                  "living room choose OLED; for a bright room or a tighter budget, QLED or Mini-LED."]},
+    {"id": "tv.smart_vs_regular",
+     "a": ["smart tv", "smart tvs", "smart television"],
+     "b": ["regular tv", "normal tv", "non smart tv", "dumb tv", "old tv", "ordinary tv", "standard tv",
+           "regular television", "streaming stick", "fire stick", "roku", "chromecast"],
+     "answers": ["A smart TV connects to the internet and runs apps like Netflix, YouTube and Disney+ itself, so you "
+                 "only need one remote. A regular TV just shows what you plug in, but adding a cheap streaming stick "
+                 "such as a Roku, Fire TV Stick or Chromecast makes it smart, and sticks often get updates longer and "
+                 "run faster than the menus built into TVs."]},
     {"id": "tv.4k_vs_8k",
      "a": ["4k"], "b": ["8k", "1080p", "full hd", "hd"],
-     "also": [["@tv", "tv", "tvs", "television", "screen", "monitor", "resolution", "video", "movies"]],
+     "also": [["@tv", "tv", "tvs", "television", "screen", "screens", "monitor", "resolution", "video", "movies",
+               "pixels", "camera", "streaming", "gaming", "console", "netflix", "youtube", "display", "projector"]],
      "answers": ["4K TVs have four times the pixels of Full HD (1080p), and almost all streaming, Blu-ray and console "
                  "games are made in 4K, so it's the standard to buy. 8K doubles that again, but there's barely any 8K "
                  "content and you can't see the difference at normal viewing distances unless the screen is huge. "
@@ -136,6 +151,14 @@ FACETS = [
                  "Pro and Beats Fit Pro have secure wing tips, the Jabra and Jaybird sports models are rugged, and "
                  "Shokz bone-conduction headphones leave your ears open so you can hear traffic on runs. For "
                  "swimming, you need a waterproof model like the Shokz OpenSwim."]},
+    {"id": "audio.headphones_kids",
+     "any": ["kid", "kids", "child", "children", "toddler", "son", "daughter", "year old", "grandkids"],
+     "also": [["@headphones"]],
+     "intent": ["popular", "choose", "about"],
+     "answers": ["For kids, choose volume-limited headphones capped at 85 decibels, which protects young ears: "
+                 "favorites are the Puro BT2200, JLab JBuddies, Onanoff BuddyPhones and LilGadgets, many with soft, "
+                 "bendable headbands that survive being sat on. Over-ear styles are safer and comfier than earbuds "
+                 "for young children."]},
     {"id": "tv.size",
      "any": ["what size", "how big", "size tv", "size of tv", "screen size", "inch tv", "inches"],
      "also": [["@tv", "tv", "television"]],

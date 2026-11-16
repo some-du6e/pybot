@@ -3,6 +3,10 @@ exposure settings (ISO, aperture, shutter speed). Format: docs/technology.md."""
 
 DEVICES = [
     {"id": "camera",
+     "tips": ["Congrats on the new camera! Start in aperture-priority mode (A or Av): you pick the f-number for "
+               "more or less background blur and the camera handles the rest. Update the firmware, shoot RAW plus "
+               "JPEG if you'll edit, and get a spare battery and a fast SD card. Practise in soft morning or evening "
+               "light first."],
      "names": ["camera", "digital camera", "dedicated camera", "real camera", "proper camera",
                "regular camera", "standalone camera", "photo camera", "camera for photography"],
      "not": ["security camera", "doorbell", "webcam", "dashcam", "dash cam", "trail camera"],
@@ -25,11 +29,18 @@ DEVICES = [
     {"id": "phone_camera",
      "names": ["phone camera", "smartphone camera", "cell phone camera", "mobile phone camera", "camera phone",
                "iphone camera", "phone's camera", "smartphone's camera"],
+     "popular": ["The phones with the best cameras are the iPhone Pro models, Google's Pixel Pro phones (excellent "
+                 "night and portrait shots) and Samsung's Galaxy S Ultra, which has the longest zoom. Vivo, Oppo and "
+                 "Xiaomi's camera flagships are also superb where they're sold."],
      "about": ["Modern phone cameras use several lenses (wide, ultra-wide and zoom) and heavy computational "
                "processing, such as night mode, HDR and portrait blur, to make small sensors produce great "
                "photos instantly. The iPhone Pro, Google Pixel and Samsung Galaxy S Ultra lines are known for "
                "the best cameras."]},
     {"id": "mirrorless",
+     "tips": ["Congrats on the new camera! Start in aperture-priority mode (A or Av), turn on eye-detection "
+               "autofocus, and update the firmware. Shoot RAW plus JPEG if you'll edit, and carry a spare battery, "
+               "since mirrorless cameras drain them faster than DSLRs. A 50 mm f/1.8 prime is a great cheap second "
+               "lens."],
      "names": ["mirrorless", "mirrorless camera", "mirrorless cameras"],
      "about": ["A mirrorless camera is an interchangeable-lens camera without the mirror box of a DSLR: light "
                "goes straight to the sensor and you see the image on an electronic viewfinder or the screen. That "
@@ -39,6 +50,9 @@ DEVICES = [
                  "Z50 and Fujifilm X-S20 or X-T30. Step-up and full-frame favorites include the Sony a7 IV, Canon "
                  "EOS R6 and Nikon Z6, all with great autofocus and video."]},
     {"id": "dslr",
+     "tips": ["Congrats on the new camera! Start in aperture-priority mode (A or Av) so you control background blur "
+               "while the camera sets the rest, and learn the focus points through the viewfinder. Shoot RAW plus "
+               "JPEG if you'll edit, and a 50 mm f/1.8 prime is the best cheap second lens."],
      "names": ["dslr", "dslr camera", "digital slr", "slr", "slr camera"],
      "about": ["A DSLR (digital single-lens reflex) is a camera with interchangeable lenses and a mirror that "
                "reflects light into an optical viewfinder, so you see exactly what the lens sees. DSLRs have long "
@@ -47,6 +61,16 @@ DEVICES = [
      "popular": ["Popular DSLRs are the Canon EOS Rebel series (such as the Rebel T7) and EOS 90D, and the Nikon "
                  "D3500, D5600 and D7500. They're great value secondhand, but new buyers usually get more for their "
                  "money from a mirrorless camera like the Canon EOS R50 or Sony a6400."]},
+    {"id": "compact_camera",
+     "names": ["point and shoot", "point and shoot camera", "compact camera", "pocket camera",
+               "digital compact", "travel camera", "bridge camera", "travel zoom camera"],
+     "about": ["A point-and-shoot or compact camera is a small camera with a built-in zoom lens and automatic "
+               "settings: you just frame and press the button. Compared with a phone, the better ones, like the Sony "
+               "RX100 or Canon PowerShot G7 X, have bigger sensors and real optical zoom, and bridge cameras such as "
+               "the Panasonic FZ series reach far-off wildlife."],
+     "popular": ["Favorite compact cameras are the Sony RX100 series and Canon PowerShot G7 X for pocketable "
+                 "quality, the Ricoh GR and Fujifilm X100 for street photography, and travel-zoom models like the "
+                 "Panasonic Lumix ZS series. For waterproof adventures, the OM System Tough TG-7 is the classic pick."]},
     {"id": "film_camera",
      "names": ["film camera", "analog camera", "analogue camera", "35mm camera", "35 mm camera"],
      "about": ["A film camera exposes a roll of light-sensitive film, usually 24 or 36 shots, which you then "
@@ -54,6 +78,9 @@ DEVICES = [
                "slower, more deliberate shooting. Easy starter options are a secondhand Canon AE-1, Pentax K1000 "
                "or Olympus point-and-shoot with Kodak Gold or Portra film."]},
     {"id": "action_camera",
+     "tips": ["Have fun! Update the firmware in the app, use a fast microSD card, and turn on stabilisation. Mount "
+               "it on a helmet, chest or handlebar for the most exciting angles, and bring a spare battery, since 4K "
+               "video drains them in about an hour."],
      "names": ["action camera", "action cam", "gopro", "go pro", "insta360", "osmo action"],
      "about": ["An action camera is a tiny, tough, waterproof camera that shoots stabilised 4K video from a "
                "helmet, handlebar, chest mount or selfie stick, which makes it ideal for biking, surfing, skiing "
@@ -68,6 +95,9 @@ DEVICES = [
                "popular and cheapest to run, with credit-card-sized prints; Instax Square and Wide give bigger "
                "photos, and Polaroid's Now and Go models use the classic square Polaroid film."]},
     {"id": "drone",
+     "tips": ["Exciting! Learn the rules first: in the US, take the free FAA TRUST test and register drones over "
+               "250 g, fly below 400 feet, keep it in sight, and stay away from airports and crowds. Practise in an "
+               "open field in calm weather and set the return-to-home height before your first flight."],
      "names": ["drone", "camera drone", "quadcopter"],
      "not": ["bee", "bees", "military"],
      "about": ["A camera drone is a small remote-controlled quadcopter that films stabilised aerial video and "
@@ -122,6 +152,19 @@ PAIRS = [
                  "it's usually sharper, lighter and lets in more light (f/1.8 or wider) for low light and blurry "
                  "backgrounds. A zoom lens covers a range such as 24-70 mm, so one lens handles wide shots and "
                  "close-ups, which is handier for travel and events."]},
+    {"id": "camera.optical_vs_digital_zoom",
+     "a": ["optical zoom", "optical"], "b": ["digital zoom", "digital"],
+     "also": [["zoom", "zooming", "zoom lens"]],
+     "answers": ["Optical zoom uses the lens itself to magnify the scene, so you keep full detail. Digital zoom just "
+                 "crops and enlarges part of the image, so it gets blurrier the further you go. On phones, the 2x, 3x "
+                 "or 5x telephoto lenses are optical, and beyond that it's digital, though clever processing helps."]},
+    {"id": "camera.compact_vs_interchangeable",
+     "a": ["@compact_camera"], "b": ["@dslr", "@mirrorless", "interchangeable lens"],
+     "answers": ["A point-and-shoot has a fixed zoom lens and automatic settings in a pocketable body, so it's simple "
+                 "and always ready. A mirrorless camera or DSLR has a bigger sensor and interchangeable lenses, which "
+                 "means much better low-light shots, background blur and fast action, but it's bulkier and costs "
+                 "more once you add lenses. Choose a compact for travel snaps, an interchangeable-lens camera to grow "
+                 "into photography."]},
     {"id": "camera.full_frame_vs_crop",
      "a": ["full frame"], "b": ["crop sensor", "aps c", "crop"],
      "answers": ["A full-frame sensor is the size of a 35 mm film frame, so it gathers more light: cleaner photos "
@@ -140,6 +183,15 @@ FACETS = [
                  "In a digital camera that surface is a sensor with millions of pixels that turn light into "
                  "electrical signals, saved as a photo; in a film camera, the light causes a chemical change in the "
                  "film."]},
+    {"id": "camera.underwater",
+     "any": ["underwater", "under water", "snorkel", "snorkeling", "snorkelling", "scuba", "diving", "dive",
+             "waterproof camera", "waterproof cameras", "in the water", "in the pool", "surfing"],
+     "also": [["@camera", "@action_camera", "@compact_camera", "@phone_camera", "photo", "photos", "pictures",
+               "video", "videos", "footage"]],
+     "answers": ["For underwater photos, a waterproof action camera like a GoPro Hero (waterproof to 10 m without a "
+                 "case) or a rugged compact such as the OM System Tough TG-7 (15 m) is the easiest choice, and a dive "
+                 "housing takes either deeper. On a budget, a waterproof phone pouch works for snorkelling. Shoot in "
+                 "shallow water with the sun behind you and get close to your subject for the best colours."]},
     {"id": "camera.iso",
      "any": ["iso"],
      "also": [["@camera", "@mirrorless", "@dslr", "@phone_camera", "photo", "photos", "photography", "picture",
@@ -170,6 +222,27 @@ FACETS = [
                  "background blur), shutter speed (how long light comes in, which freezes or blurs motion) and ISO "
                  "(how sensitive the sensor is; higher is brighter but grainier). A good way to learn is aperture "
                  "priority mode (A or Av): you pick the f-number and the camera sets the rest."]},
+    {"id": "camera.exposure",
+     "any": ["exposure", "overexposed", "underexposed", "over exposed", "under exposed", "exposure compensation"],
+     "also": [["@camera", "@mirrorless", "@dslr", "@phone_camera", "photo", "photos", "photography", "picture",
+               "pictures", "shot", "shots", "image", "images", "too dark", "too bright"]],
+     "not": ["sun exposure", "exposure therapy", "radiation", "media exposure", "exposure to"],
+     "answers": ["Exposure is how much light reaches the camera's sensor, which decides how bright or dark a photo "
+                 "is. It's set by three things: aperture (how wide the lens opens), shutter speed (how long light "
+                 "comes in) and ISO (how sensitive the sensor is). Too much light gives a washed-out, overexposed "
+                 "photo; too little, a dark, underexposed one."]},
+    {"id": "camera.photo_tips",
+     "any": ["better photos", "better pictures", "better photographs", "better shots", "good photos",
+             "good pictures", "great photos", "great pictures", "nicer photos", "nicer pictures", "nice photos",
+             "nice pictures", "photography tips", "photo tips", "improve my photos", "improve my pictures",
+             "improve my photography", "take photos of", "take pictures of", "photograph my", "photos of my",
+             "pictures of my"],
+     "not": ["passport photo", "print", "printing", "frame", "album", "edit", "editing", "delete", "storage",
+             "back up", "backup", "send", "share", "transfer", "organize", "organise"],
+     "answers": ["Clean the lens, then use soft natural light, like near a window or in the hour after sunrise or "
+                 "before sunset, with the sun behind you or to the side. Turn on the grid to put your subject on a "
+                 "third rather than dead centre, get closer instead of zooming, and for kids or pets, crouch to their "
+                 "eye level and use burst mode to catch the moment."]},
     {"id": "camera.megapixels",
      "any": ["megapixel", "megapixels", "mp", "resolution"],
      "also": [["@camera", "@mirrorless", "@dslr", "@phone_camera", "@smartphone", "photo", "photos", "print",
