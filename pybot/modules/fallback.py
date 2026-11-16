@@ -92,9 +92,11 @@ class _Topic(object):
         self.order = order
 
     def hits(self, text, focus):
-        """How specifically this topic matches, or None when it does not apply: words covered
-        by its `any` triggers (words in the ask clause count twice) plus one per `also` group,
-        then characters matched. `also` words only gate the topic, so broad groups don't inflate it."""
+        """How specifically this topic matches, or None when it does not apply: one point per
+        distinct `any` trigger matched (a quarter more per extra word, double in the ask clause)
+        plus one per `also` group, then characters matched. `also` words only gate the topic,
+        so broad groups don't inflate it, and a long phrase in the context can't outweigh the
+        thing actually asked about."""
         if self.any is None or (self.not_ is not None and self.not_.search(text)):
             return None
         found = set(m.strip() for m in self.any.findall(text))
@@ -103,8 +105,8 @@ class _Topic(object):
         for g in self.also:
             if g.search(text) is None:
                 return None
-        words = sum(len(m.split()) * (2 if (" " + m + " ") in focus else 1) for m in found)
-        return words + len(self.also), sum(len(m) for m in found)
+        points = sum((0.75 + 0.25 * len(m.split())) * (2 if (" " + m + " ") in focus else 1) for m in found)
+        return points + len(self.also), sum(len(m) for m in found)
 
 
 class Fallback(object):

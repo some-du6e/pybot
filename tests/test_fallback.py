@@ -37,6 +37,15 @@ class LiveAndLocalTest(unittest.TestCase):
         "What's the traffic like on the highway right now?",
         "How much are tickets for the science museum?",
         "I'm looking for music festivals this summer. Do you know any good ones?",
+        "Should I bring an umbrella today?",
+        "Is there a storm warning for tonight?",
+        "When does the last train to Brooklyn leave?",
+        "Are there any delays on the Red Line?",
+        "What time does Target close on Sundays?",
+        "Is the new Zelda game out yet?",
+        "Who won the game last night?",
+        "Where is my package? It was supposed to come yesterday.",
+        "Is it cold outside right now?",
     ]
 
     def test_live_asks_keep_the_honest_reply(self):
@@ -48,6 +57,8 @@ class LiveAndLocalTest(unittest.TestCase):
 
     def test_time_words_alone_are_not_live(self):
         for msg in ["I'm cooking for friends tonight. Any tips for plating?",
+                    "I've got a big game tomorrow and I'm really nervous. Any tips?",
+                    "A storm is coming tonight. How should I prepare?",
                     "I'm going hiking tomorrow, what should I pack?",
                     "My mom's birthday is this weekend. Any gift ideas?"]:
             self.assertFalse(is_live(make_turn(msg)), msg)
@@ -107,6 +118,19 @@ class EveryAreaTest(unittest.TestCase):
         ("Do I need to book a cab in advance for a 5am flight?", "transport.taxi"),
         ("Can you suggest some hidden gem destinations in Europe?", "travel.hidden_gems"),
         ("What are some benefits of buying in bulk at Costco?", "food.bulk"),
+        ("How much should I keep in an emergency fund?", "money.emergency_fund"),
+        ("What's the fastest way to pay off my credit card debt?", "money.debt"),
+        ("How do I cook a steak in a pan?", "cooking.steak"),
+        ("I'm out of eggs. What can I use instead of eggs in muffins?", "cooking.substitutes"),
+        ("How do I write a resignation letter?", "work.quitting"),
+        ("My car won't start this morning. How do I jump start it?", "transport.jump_start"),
+        ("The airline lost my luggage. What should I do?", "travel.lost_luggage"),
+        ("What causes thunder and lightning?", "weather.storm_science"),
+        ("My dog is the jealous type. How do I introduce him to our new kitten?", "pets.introductions"),
+        ("My kitchen trash can smells awful. How do I get rid of the odor?", "home.odors"),
+        ("I'm new to the gym. Which machines should I use for my legs?", "fitness.legs"),
+        ("I want to eat healthier but I can't control my portions.", "food.portions"),
+        ("What color tie goes with a black suit for a wedding?", "fashion.wedding"),
     ]
 
     def test_unseen_messages_find_their_topic(self):

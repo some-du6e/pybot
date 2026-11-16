@@ -160,7 +160,7 @@ TOPICS = [
     _primer("school.maps", ["latitude", "longitude", "equator", "hemisphere*", "prime meridian", "compass rose"],
             "Lines of latitude run east to west and measure distance north or south of the equator, while lines of longitude run from pole to pole and measure east or west of the Prime Meridian in Greenwich, London. Together they give every place on Earth a unique coordinate."),
     _primer("school.time_zones", ["time zone*", "time difference*"],
-            "The world is split into 24 time zones, each about 15 degrees of longitude wide and roughly an hour apart. For example, New York (Eastern Time) is 3 hours ahead of California (Pacific Time), and London is usually 5 hours ahead of New York."),
+            "New York (Eastern Time) is 3 hours ahead of California (Pacific Time) and usually 5 hours behind London. Worldwide there are 24 main time zones, each about 15 degrees of longitude wide and roughly an hour apart."),
     _primer("school.community", ["community", "communities", "city council", "local government", "mayor"],
             "A community is a group of people who live in the same place or share something in common; communities can be rural, suburban or urban. Local government, like a city council and mayor, runs shared services such as schools, parks, police and fire services, roads, libraries and trash collection."),
     _primer("school.culture", ["cultural diversity", "different cultures", "cultures", "culture"],
@@ -177,9 +177,9 @@ TOPICS = [
             "Even numbers divide exactly by 2 (2, 4, 6), odd numbers don't (1, 3, 5), and prime numbers have exactly two factors, 1 and themselves (2, 3, 5, 7, 11, 13). In a number pattern, find the rule between the terms, like adding 2 or doubling, and apply it to get the next number."),
     _primer("school.slope", ["slope", "gradient", "graphing", "linear equation*", "y intercept", "x axis", "y axis"],
             "Slope measures how steep a line is: rise over run, the change in y divided by the change in x between two points. A line going up from left to right has a positive slope, going down a negative one, a flat line has slope 0, and in y = mx + b, m is the slope."),
-    _primer("school.measurement", ["measurement*", "metric system", "units of measure*", "accuracy", "precision", "tape measure", "measuring tape", "measure the length", "measure length", "ruler", "meter and a yard", "yard and a meter"],
+    _primer("school.measurement", ["measurement*", "metric system", "units of measure*", "accuracy", "precision", "meter and a yard", "yard and a meter"],
             "The metric system uses meters for length, grams for mass and liters for volume; 1 inch is 2.54 cm, and a yard (3 feet) is about 0.91 m, a bit shorter than a meter. Accuracy is how close a measurement is to the true value, and precision is how consistently repeated measurements agree."),
-    _primer("school.estimate_length", ["without a tape measure", "do not have a tape measure", "no tape measure", "estimate the length", "estimate length", "pace it", "measure my room", "measure a room", "measure the room"],
+    _primer("school.estimate_length", ["tape measure", "measuring tape", "measure the length", "measure length", "ruler", "what tool", "without a tape measure", "do not have a tape measure", "no tape measure", "estimate the length", "estimate length", "pace it", "measure my room", "measure a room", "measure the room"],
             "Use a tape measure or a laser measure for rooms. Without one, pace it out (an adult step is roughly 75 cm, or 2.5 feet), count floor tiles of a known size, or use an object you know, like a sheet of A4 paper (29.7 cm long) or US letter paper (11 inches)."),
 
     # ---- Language and communication ----
@@ -195,4 +195,17 @@ TOPICS = [
             "The color wheel arranges colors in a circle: the primary colors red, yellow and blue mix to make the secondary colors orange, green and purple. Colors opposite each other, like red and green or blue and orange, are complementary and make each other stand out."),
     _primer("school.dinosaurs", ["dinosaur*", "t rex", "tyrannosaurus", "fossil*"],
             "Dinosaurs ruled Earth for about 165 million years, until an asteroid hit near Mexico 66 million years ago and wiped most of them out. Famous ones include Tyrannosaurus rex, Triceratops, Stegosaurus and Brachiosaurus, and we know them from fossils; birds are their living descendants."),
+
+    _primer("school.light_pollution", ["light pollution"],
+            "Light pollution is mainly caused by too much badly aimed outdoor lighting: streetlights, billboards, buildings and car parks that shine up or sideways instead of down. It hides the stars, confuses migrating birds and sea turtles and can disturb sleep; shielded, warmer lights and timers reduce it."),
+    _primer("school.soil_pollution", ["soil pollution", "soil contamination", "land pollution", "contaminated soil"],
+            "Soil pollution is mainly caused by people: overuse of pesticides and chemical fertilizers, industrial waste and spills, mining, leaking landfills and dumps, and litter like plastics. It harms crops, groundwater and the creatures that live in the soil."),
+    _primer("school.air_pollution", ["air pollution", "air quality", "smog"],
+            "Air pollution comes mostly from burning fossil fuels in cars, power plants and factories, plus wildfires, farming and dust. It forms smog and tiny particles that harm the lungs and heart; cleaner engines, renewable energy and fewer car trips reduce it."),
+    _primer("school.water_pollution", ["water pollution", "polluted water", "ocean pollution", "plastic in the ocean", "river pollution"],
+            "Water pollution comes from sewage, farm runoff full of fertilizer and pesticides, industrial chemicals, oil spills and plastic waste. It kills fish, causes algae blooms that use up oxygen, and makes water unsafe to drink; treating wastewater and cutting plastic use help."),
+    _primer("school.mars", ["mars", "mars rover*", "perseverance", "curiosity rover", "red planet"],
+            "Mars is the fourth planet from the Sun, red because of iron oxide (rust) in its dust. NASA's Perseverance rover has explored Jezero Crater since 2021, collecting rock samples and searching for signs of ancient life, while the older Curiosity rover keeps climbing Mount Sharp."),
+    _primer("school.cross_cultural", ["communication in different cultures", "different cultures communicate", "cultural differences in communication", "communication styles", "cross cultural", "intercultural"],
+            "Communication styles vary a lot between cultures: people in the US, Germany and the Netherlands tend to be direct and explicit, while in Japan, China and many Arab countries meaning relies more on context, tone and politeness. Eye contact, personal space and gestures differ too."),
 ]

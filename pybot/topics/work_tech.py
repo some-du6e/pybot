@@ -310,4 +310,15 @@ TOPICS = [
      "also": [SHOP + ["item", "product", "receipt", "purchase", "bought"]],
      "tip": "Keep receipts and original packaging, check the return window (often 14 to 30 days), and return unworn items with tags attached. For faulty goods you're usually entitled to a repair, replacement or refund, so contact the seller first, then the manufacturer's warranty.",
      "ask": "What are you trying to return?"},
+
+    # ---- more Work ----
+    {"id": "work.quitting",
+     "any": ["resign*", "quit my job", "quitting my job", "two weeks notice", "leave my job", "leaving my job", "hand in my notice"],
+     "tip": "Tell your manager in person first, then follow up with a short, polite letter: your last day (usually two weeks' notice), thanks for the opportunity and an offer to help with the handover. Keep it positive, since references matter, and check your contract for the notice period.",
+     "ask": "Do you have a new job lined up?"},
+    {"id": "work.customers",
+     "any": ["customer*", "client*"],
+     "also": [["difficult", "angry", "rude", "upset", "complain*", "deal with", "handle", "handling", "unhappy"]],
+     "tip": "Stay calm, let them finish, and acknowledge the problem ('I understand why that's frustrating'). Then explain what you can do, offer a clear next step or a choice, and follow through; if they become abusive, it's fine to bring in a manager.",
+     "ask": "What kind of situation is it?"},
 ]
