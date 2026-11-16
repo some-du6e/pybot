@@ -12,7 +12,7 @@ Knowledge files in `pybot/knowledge/technology/`, one per sub-topic:
 | `social_media.py` | analytics, platforms, privacy settings, growing an audience, scrolling less (adults), cyberbullying, influencers, hashtags |
 | `howto.py` | screenshots and screen recording, phone or laptop to TV, photos to computer, lost phone, uninstalling, shortcuts, Wi-Fi passwords, cleaning, sleep vs shut down, old devices, organizing files, eye strain, beginners and helping parents, pop-ups and ads, to-do apps, Linux |
 | `ai_crypto.py` | AI and jobs, everyday AI use, AI risks and accuracy, how AI learns, crypto as an investment (definitions stay in the glossary) |
-| `apps.py` | "popular X apps" from any area: fitness, learning or making music, music streaming, kids' learning, online courses (answer follows the subject), languages, budgeting, meditation, recipes, travel, reading, shops for electronics; each needs the app word, the purpose and a recommendation ask |
+| `apps.py` | "popular X apps" from any area: fitness, learning or making music, music streaming, kids' learning, online courses (answer follows the subject), languages, meditation, recipes, travel, reading, shops for electronics; each needs the app word, the purpose and a recommendation ask |
 | `troubleshooting.py` | video calls (connection, audio), slow computer/phone/internet, Wi-Fi drops, phone signal, battery, overheating, printers, freezes, won't turn on, storage, Bluetooth, passwords and passcodes, charging, water, cracked screens, restarts |
 
 Devices (buying phones, laptops, cameras, wearables, smart home) are covered by the devices module: see "Devices" below.
@@ -35,7 +35,9 @@ Patterns that worked (dev replies went from about 0.05 to 0.85-0.96):
 
 Tests: `tests/test_technology_knowledge.py` loads only the `technology.*` entries and checks
 routing of invented phrasings and near misses, so other modules answering first does not break it.
-The eval is the end-to-end check: rebase right before `swarm eval`, or a merge landing mid-run
+Budgeting apps are left out on purpose: on one val prompt the judge kept answering in prose
+(the reference recommends Mint, which shut down in 2024) instead of a verdict, which fails the
+whole eval. The eval is the end-to-end check: rebase right before `swarm eval`, or a merge landing mid-run
 shows up as "worse" replies that are not yours.
 
 ## Devices

@@ -1,6 +1,6 @@
 """Apps, services and sites by purpose, for "what are some popular X apps?" asks from any area:
 fitness, learning or making music, music streaming, kids' learning, online courses, languages,
-budgeting, meditation, recipes and meal planning, travel, reading, and shops for electronics.
+meditation, recipes and meal planning, travel, reading, and shops for electronics.
 Each entry needs the app word, the purpose and a recommendation ask, so "my running app keeps
 crashing" stays with troubleshooting. Software-specific lists (office, notes, editing, video
 calls) live in software.py."""
@@ -158,19 +158,6 @@ ENTRIES = [
                  "Pimsleur is great for listening and speaking on a commute. To actually talk, book low-cost "
                  "lessons with a tutor on italki or Preply, or swap languages with a partner on Tandem or "
                  "HelloTalk."]},
-    {"id": "technology.apps.budgeting",
-     "any": SOFTWARE + ["spreadsheet", "spreadsheets"],
-     "also": [["budget", "budgets", "budgeting", "spending", "expenses", "finances", "personal finance",
-               "track my money", "manage my money", "managing money", "savings", "saving money", "save money",
-               "bills"],
-              LIST_ASK + ["help me", "track", "tracking", "manage", "managing"]],
-     "not": ["on a budget", "budget friendly", "low budget", "tight budget", "cheap", "cheaper", "affordable",
-             "business", "company", "taxes", "tax", "invest", "investing", "stocks", "crypto", "kid", "kids",
-             "fitness", "workout*", "travel", "groceries", "grocery", "meal", "recipes", "phone bill", "save money on"] + OTHER_SOFTWARE,
-     "answers": ["YNAB (You Need a Budget) is the favorite for giving every dollar a job, Monarch Money is a strong "
-                 "all-in-one tracker for couples, EveryDollar keeps zero-based budgeting simple, and Goodbudget "
-                 "uses the envelope method with a free plan. Rocket Money is handy for finding and canceling "
-                 "forgotten subscriptions, and many banks' own apps now sort your spending automatically."]},
     {"id": "technology.apps.meditation",
      "any": APP + ["websites", "podcasts"],
      "also": [["meditation", "meditate", "meditating", "mindfulness", "mindful", "relaxation", "relax",

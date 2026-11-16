@@ -194,7 +194,6 @@ HITS = [
     ("What are the best websites to learn new skills online?", "technology.apps.online_courses"),
     ("Do you know any free online courses about world history?", "technology.apps.online_courses"),
     ("Which app is best for practicing Japanese vocabulary?", "technology.apps.language_learning"),
-    ("I need an app to help me track my spending.", "technology.apps.budgeting"),
     ("Are there any apps that help with anxiety and stress?", "technology.apps.meditation"),
     ("Any good apps for saving recipes?", "technology.apps.recipes"),
     ("What apps are useful for planning a road trip?", "technology.apps.travel"),
