@@ -1,0 +1,238 @@
+"""Hobbies, books, arts and crafts, photography and collecting."""
+
+LISTS = [
+    {"id": "hobby.hobbies",
+     "any": ["hobby", "hobbies", "pastime*", "new interest*"],
+     "not": ["creative", "art", "arts", "garden*", "home", "indoor*", "outdoor*", "senior*", "retire*", "cheap",
+             "free", "budget", "kids", "children", "couple*", "money"],
+     "answers": ["Popular hobbies include reading, gardening, cooking and baking, hiking, photography, drawing "
+                 "or painting, knitting, playing an instrument, board games, yoga, birdwatching and learning a "
+                 "language. Try a beginner class or a cheap starter kit before buying lots of gear."]},
+    {"id": "hobby.creative",
+     "any": ["hobby", "hobbies", "activit*", "pastime*", "things to do"],
+     "also": [["creative", "artistic", "art", "arts", "crafty", "make things"]],
+     "answers": ["Creative hobbies to try are drawing or watercolor painting, photography, knitting or crochet, "
+                 "pottery, creative writing or journaling, playing an instrument, baking and cake decorating, "
+                 "calligraphy and digital art on a tablet. Watercolor and crochet are cheap to start and easy "
+                 "to do at home."]},
+    {"id": "hobby.gardeners",
+     "any": ["hobby", "hobbies", "activit*", "pastime*"],
+     "also": [["garden*"]],
+     "answers": ["If you love gardening, you might also enjoy birdwatching, flower arranging, beekeeping, nature "
+                 "photography, composting, foraging, botanical drawing, or growing bonsai or orchids. Many "
+                 "gardeners also love visiting botanical gardens and joining plant swaps."]},
+    {"id": "hobby.indoor",
+     "any": ["hobby", "hobbies", "activit*", "pastime*", "things to do"],
+     "also": [["home", "indoor*", "inside", "apartment", "rainy day*", "stuck inside"]],
+     "not": ["kids", "children", "family"],
+     "answers": ["Great hobbies to do at home are reading, baking, knitting or crochet, drawing and painting, "
+                 "puzzles, learning an instrument, indoor plants, home workouts or yoga, writing or journaling, "
+                 "and learning a language with an app. A jigsaw puzzle or a new recipe each week is an easy "
+                 "start."]},
+    {"id": "hobby.outdoor",
+     "any": ["hobby", "hobbies", "activit*", "pastime*", "things to do"],
+     "also": [["outdoor*", "outside", "nature"]],
+     "not": ["kids", "children", "family", "wedding*", "party", "dog*"],
+     "answers": ["Popular outdoor hobbies are hiking, cycling, camping, kayaking or paddleboarding, fishing, "
+                 "gardening, rock climbing, birdwatching, geocaching and running. Hiking and birdwatching are "
+                 "the cheapest to start, since you mostly need good shoes and curiosity."]},
+    {"id": "hobby.seniors",
+     "any": ["hobby", "hobbies", "activit*", "pastime*", "things to do"],
+     "also": [["senior*", "retire*", "older adult*", "elderly", "grandparent*"]],
+     "answers": ["Good hobbies for seniors are gardening, walking groups, swimming or water aerobics, tai chi, "
+                 "painting, knitting, book clubs, card and board games, volunteering, genealogy and learning an "
+                 "instrument. Group activities add friendship too, which is great for health."]},
+    {"id": "hobby.cheap",
+     "any": ["hobby", "hobbies", "activit*", "pastime*", "things to do"],
+     "also": [["cheap", "free", "budget", "inexpensive", "affordable", "low cost"]],
+     "not": ["kids", "children", "family"],
+     "answers": ["Cheap or free hobbies include walking and hiking, running, reading with a library card, "
+                 "drawing, journaling, bodyweight workouts, learning a language on Duolingo, birdwatching, "
+                 "cooking new recipes, volunteering and joining free community events."]},
+    {"id": "hobby.art_styles",
+     "any": ["art style*", "style* of art", "painting style*", "art movement*", "style* of painting",
+             "types of art", "kinds of art", "art form*", "forms of art", "art genre*", "type of art"],
+     "answers": ["Popular art styles include realism, impressionism (soft light and visible brushstrokes, like "
+                 "Monet), expressionism, abstract art, pop art (Warhol), surrealism (Dali), cubism (Picasso) and "
+                 "minimalism. For a beginner painter, impressionist landscapes and loose abstracts are fun and "
+                 "forgiving."]},
+    {"id": "hobby.paint_types",
+     "any": ["types of paint*", "kinds of paint*", "paints", "painting medium*", "art medium*", "mediums",
+             "paint type*"],
+     "not": ["wall*", "house", "room", "exterior", "interior", "car", "finish*", "spray"],
+     "answers": ["The main types of paint for art are acrylic (dries fast and is easy for beginners), "
+                 "watercolor (light and transparent), oil (rich and slow-drying, great for blending), gouache "
+                 "(opaque watercolor) and pastels or ink as dry and liquid alternatives. Acrylics are the most "
+                 "forgiving place to start."]},
+    {"id": "hobby.famous_artists",
+     "any": ["famous artist*", "famous painter*", "painters", "artists"],
+     "also": [["art", "paint*", "famous", "painter*", "great", "artists"]],
+     "not": ["music*", "song*", "singer*", "band*", "makeup", "tattoo*", "rap*", "hip hop", "record*"],
+     "answers": ["Some of the most famous painters are Leonardo da Vinci (Mona Lisa), Vincent van Gogh (The "
+                 "Starry Night), Pablo Picasso, Claude Monet, Michelangelo, Rembrandt, Frida Kahlo and Georgia "
+                 "O'Keeffe. Monet's water lilies and Van Gogh's sunflowers are great introductions."]},
+    {"id": "hobby.crafts",
+     "any": ["craft", "crafts", "crafting activit*", "crafting", "craft project*", "craft idea*", "diy project*",
+             "handicraft*", "arts and crafts"],
+     "not": ["supplies", "material*", "tools", "souvenir*", "beer*", "local craft*", "traditional craft*",
+             "kids", "children"],
+     "answers": ["Popular crafts include knitting and crochet, sewing and embroidery, scrapbooking, pottery, "
+                 "jewelry making, candle making, woodworking, paper crafts like origami and card making, and "
+                 "painting. Embroidery, crochet and paint-by-numbers kits are cheap and easy ways to start."]},
+    {"id": "hobby.kids_crafts",
+     "any": ["craft*", "arts and crafts", "art project*", "diy project*"],
+     "also": [["kid", "kids", "child", "children", "toddler*", "preschool*"]],
+     "answers": ["Easy crafts for kids are paper plate animals, salt dough ornaments, painted rocks, homemade "
+                 "slime, toilet-roll creatures, friendship bracelets, collages from magazines, and potato or "
+                 "sponge stamping. Keep a box of glue sticks, paper, pipe cleaners and pom-poms ready."]},
+    {"id": "hobby.craft_supplies",
+     "any": ["supplies", "material*", "tools", "essentials", "things i need"],
+     "also": [["craft*", "art", "arts", "drawing", "painting", "sketch*", "creative"]],
+     "not": ["school supplies", "garden*"],
+     "answers": ["Basic art and craft supplies are acrylic paints and brushes, colored pencils and markers, a "
+                 "sketchbook, scissors, a glue gun and glue sticks, cardstock and colored paper, yarn, beads, "
+                 "washi tape and a cutting mat with a craft knife. Start small and add supplies as projects "
+                 "need them."]},
+    {"id": "hobby.knitting",
+     "any": ["knitting*", "crochet*", "stitch*"],
+     "also": [["knit*", "crochet*", "pattern*", "project*", "beginner*", "stitch*"]],
+     "not": ["embroider*", "medical", "wound", "cut"],
+     "answers": ["Good beginner knitting and crochet projects are a simple garter-stitch scarf, a dishcloth, a "
+                 "chunky blanket, a beanie on circular needles, granny squares and amigurumi toys. The basic "
+                 "stitches to learn first are knit and purl, or chain, single and double crochet."]},
+    {"id": "hobby.underwater_cameras",
+     "any": ["camera*"],
+     "also": [["underwater", "snorkel*", "diving", "scuba", "waterproof", "reef", "swimming"]],
+     "answers": ["For underwater photos, a GoPro or similar action camera in its waterproof housing, a rugged "
+                 "waterproof compact like the OM System Tough TG-7, or a waterproof pouch for your phone all "
+                 "work well. Near a reef, shoot close to your subject and near the surface, where the colors "
+                 "are brightest, and a red filter helps."]},
+    {"id": "hobby.photography",
+     "any": ["photography", "kinds of photo*", "types of photo*", "photo style*", "photography style*",
+             "photography genre*", "things to photograph", "subjects to photograph"],
+     "not": ["camera*", "editing", "app*", "software", "tips"],
+     "answers": ["Popular types of photography are portrait, landscape, street, wildlife, macro (close-ups), "
+                 "astrophotography, sports, food and travel photography. Landscape and street photography are "
+                 "great places to start, since you can practice anywhere with any camera."]},
+    {"id": "hobby.cameras",
+     "any": ["camera*"],
+     "not": ["security camera*", "dash cam*", "doorbell*", "web cam*", "webcam*", "phone camera*", "ring"],
+     "answers": ["The main camera types are smartphones, compact point-and-shoots, mirrorless cameras (light "
+                 "with interchangeable lenses, the most popular choice now), DSLRs, action cameras like GoPro "
+                 "and instant cameras like Fujifilm Instax. A beginner mirrorless kit such as the Sony a6400, "
+                 "Canon EOS R50 or Nikon Z50 is a great start."]},
+    {"id": "hobby.collecting",
+     "any": ["collect*", "collectible*", "collectable*", "things to collect"],
+     "not": ["data", "rain*", "water", "trash", "garbage", "debt*", "tax*"],
+     "answers": ["Popular things to collect are stamps, coins, trading cards (sports and Pokemon), vinyl "
+                 "records, books, comics, vintage toys, postcards, rocks and minerals, and sneakers. The most "
+                 "fun collections follow something you already love."]},
+    {"id": "hobby.books",
+     "any": ["book", "books", "novel*", "something to read", "things to read", "a good read"],
+     "not": ["genre*", "award*", "prize*", "cook book*", "cookbook*", "textbook*", "comic*", "kids", "children",
+             "audiobook*", "e book*", "ebook*", "reader*", "booking", "hotel*", "flight*", "appointment*",
+             "recipe*", "photo book*", "scrapbook*", "guest book*", "address book*",
+             "history", "business", "self help", "parenting", "club*", "fantasy", "romance", "mystery",
+             "thriller*", "sci fi", "science fiction", "horror", "classic*"],
+     "answers": ["Much-loved books worth reading are To Kill a Mockingbird, 1984, Pride and Prejudice, The "
+                 "Hobbit, The Kite Runner, and modern favorites like Where the Crawdads Sing, Project Hail Mary "
+                 "and The Midnight Library. Tell me a genre you enjoy and I can suggest more like it."]},
+    {"id": "hobby.classic_books",
+     "any": ["book*", "novel*", "literature", "read"],
+     "also": [["classic*", "everyone should read", "must read*", "great"]],
+     "answers": ["Classic novels everyone should read include Pride and Prejudice, To Kill a Mockingbird, 1984, "
+                 "The Great Gatsby, Jane Eyre, Of Mice and Men, Frankenstein and One Hundred Years of Solitude. "
+                 "Of Mice and Men and The Great Gatsby are short, gripping places to start."]},
+    {"id": "hobby.fantasy_books",
+     "any": ["book*", "novel*", "series", "read"],
+     "also": [["fantasy"]],
+     "answers": ["Popular fantasy books include The Lord of the Rings and The Hobbit, the Harry Potter series, "
+                 "A Song of Ice and Fire, the Mistborn trilogy, The Name of the Wind, the Discworld novels and "
+                 "Fourth Wing. Mistborn and The Hobbit are great entry points for new fantasy readers."]},
+    {"id": "hobby.mystery_books",
+     "any": ["book*", "novel*", "read"],
+     "also": [["mystery", "mysteries", "thriller*", "crime", "detective*", "suspense"]],
+     "answers": ["Great mystery and thriller books include Gone Girl, The Girl with the Dragon Tattoo, Agatha "
+                 "Christie's And Then There Were None and Murder on the Orient Express, The Silent Patient, Big "
+                 "Little Lies and The Thursday Murder Club. Agatha Christie is the perfect place to start."]},
+    {"id": "hobby.romance_books",
+     "any": ["book*", "novel*", "read"],
+     "also": [["romance", "romantic", "love stor*"]],
+     "answers": ["Popular romance novels include Pride and Prejudice, The Notebook, Outlander, Beach Read, The "
+                 "Hating Game, Me Before You, It Ends with Us and People We Meet on Vacation. Emily Henry's "
+                 "books are favorites for funny, modern romance."]},
+    {"id": "hobby.scifi_books",
+     "any": ["book*", "novel*", "read"],
+     "also": [["sci fi", "science fiction", "scifi", "space"]],
+     "answers": ["Great science fiction books include Dune, Project Hail Mary, The Hitchhiker's Guide to the "
+                 "Galaxy, Ender's Game, The Martian, Foundation, The Left Hand of Darkness and The Three-Body "
+                 "Problem. The Martian and Project Hail Mary are fun, page-turning starts."]},
+    {"id": "hobby.kids_books",
+     "any": ["book*", "stories", "read"],
+     "also": [["kid", "kids", "child", "children", "toddler*", "son", "daughter", "bedtime", "young reader*"]],
+     "answers": ["Beloved children's books include The Very Hungry Caterpillar, Where the Wild Things Are, "
+                 "Goodnight Moon and the Gruffalo for little ones, and Charlotte's Web, Matilda, the Harry "
+                 "Potter series, Diary of a Wimpy Kid and Percy Jackson for older kids."]},
+    {"id": "hobby.self_help_books",
+     "any": ["book*", "read"],
+     "also": [["self help", "self improvement", "personal growth", "personal development", "productivity",
+               "motivat*", "habits"]],
+     "answers": ["Popular self-help books include Atomic Habits by James Clear, The 7 Habits of Highly Effective "
+                 "People, How to Win Friends and Influence People, Mindset by Carol Dweck, The Power of Now and "
+                 "Deep Work by Cal Newport. Atomic Habits is the most practical place to start."]},
+    {"id": "hobby.book_genres",
+     "any": ["genre*", "types of book*", "kinds of book*", "types of novel*", "kinds of novel*", "book type*",
+             "types of literature", "literary genre*", "types of fiction", "categories of book*"],
+     "also": [["book*", "novel*", "literature", "literary", "fiction", "reading", "read"]],
+     "answers": ["The main book genres are fiction, including literary fiction, mystery and thriller, romance, "
+                 "fantasy, science fiction, historical fiction and horror, and nonfiction, like biography and "
+                 "memoir, self-help, history, science and true crime. Mysteries and fantasy are top picks for a "
+                 "real page-turner."]},
+    {"id": "hobby.literary_awards",
+     "any": ["literary award*", "book award*", "literary prize*", "book prize*", "awards for books", "prizes for books",
+             "writing award*", "award*", "prize*"],
+     "also": [["book*", "literary", "literature", "novel*", "writing", "author*", "fiction"]],
+     "answers": ["The best-known literary awards are the Nobel Prize in Literature, the Pulitzer Prize for "
+                 "Fiction, the Booker Prize, the National Book Award, the Women's Prize for Fiction, and the "
+                 "Hugo and Nebula Awards for science fiction and fantasy. Their shortlists are a great source "
+                 "of next reads."]},
+    {"id": "hobby.authors",
+     "any": ["author*", "writer*", "novelist*"],
+     "not": ["award*", "prize*", "songwriter*", "screenwriter*"],
+     "answers": ["Famous authors include William Shakespeare, Jane Austen, Charles Dickens, Mark Twain, Leo "
+                 "Tolstoy, Agatha Christie, J.K. Rowling, Stephen King, Toni Morrison and Gabriel Garcia "
+                 "Marquez. Each one is a great doorway into a whole style of writing."]},
+    {"id": "hobby.poets",
+     "any": ["poet", "poets", "poem*", "poetry"],
+     "not": ["type*", "kind*", "form*", "write*", "writing"],
+     "answers": ["Famous poets include William Shakespeare, Emily Dickinson, Robert Frost, Maya Angelou, Langston "
+                 "Hughes, Walt Whitman, William Wordsworth, Edgar Allan Poe and Mary Oliver. Robert Frost's 'The "
+                 "Road Not Taken' and Maya Angelou's 'Still I Rise' are classic first reads."]},
+    {"id": "hobby.instruments_learn",
+     "any": ["instrument*"],
+     "also": [["learn*", "beginner*", "adult*", "easiest", "easy", "start", "pick up", "take up"]],
+     "not": ["weather", "science", "measur*"],
+     "answers": ["Good instruments to learn as a beginner are the ukulele (four soft strings, quick to sound "
+                 "good), keyboard or piano, acoustic guitar, cajon or hand drums, harmonica and recorder. The "
+                 "ukulele and keyboard give the fastest results, and both are affordable to start."]},
+    {"id": "hobby.gardening_types",
+     "any": ["type* of gardening", "kinds of gardening", "gardening style*", "garden style*", "types of garden*",
+             "kinds of garden*", "garden type*"],
+     "answers": ["Popular types of gardening are vegetable gardening, flower gardening, container and balcony "
+                 "gardening, raised beds, herb gardens, indoor houseplants, hydroponics, permaculture and "
+                 "native or pollinator gardens. Containers or one raised bed are the easiest way to start."]},
+    {"id": "hobby.birds",
+     "any": ["bird*", "birdwatching", "bird watching"],
+     "also": [["watch*", "spot*", "garden", "backyard", "feeder*", "common", "see"]],
+     "not": ["pet*", "cage*", "own", "keep"],
+     "answers": ["Common backyard birds in North America include the American robin, northern cardinal, blue "
+                 "jay, black-capped chickadee, mourning dove, house finch and downy woodpecker; in Britain, look "
+                 "for robins, blue tits, blackbirds and goldfinches. A feeder with sunflower seeds attracts the "
+                 "most species."]},
+    {"id": "hobby.chess_openings",
+     "any": ["chess opening*", "opening*", "chess strateg*"],
+     "also": [["chess"]],
+     "answers": ["Popular chess openings for beginners are the Italian Game (1.e4 e5 2.Nf3 Nc6 3.Bc4), the "
+                 "Ruy Lopez, the Queen's Gambit, the London System, and the Sicilian Defense against 1.e4. "
+                 "Focus on controlling the center, developing knights and bishops, and castling early."]},
+]

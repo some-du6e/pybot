@@ -1,0 +1,213 @@
+"""Games, movies, TV, shows, festivals and parks."""
+
+LISTS = [
+    {"id": "ent.board_games",
+     "any": ["board game*", "tabletop game*", "family game*"],
+     "not": ["video"],
+     "answers": ["Catan, Ticket to Ride, Carcassonne, Pandemic and Codenames are some of the most popular "
+                 "board games. Ticket to Ride and Codenames are the easiest to teach new players, Catan is "
+                 "great for trading and strategy, and in Pandemic everyone works together as a team."]},
+    {"id": "ent.card_games",
+     "any": ["card game*"],
+     "not": ["trading card*"],
+     "answers": ["Classic card games include Uno, Go Fish and Crazy Eights for kids, Rummy, Hearts and Spades "
+                 "for adults, and poker or blackjack if you like betting games. Exploding Kittens and Sushi Go! "
+                 "are fun modern picks for a group, and Solitaire is the go-to when you are on your own."]},
+    {"id": "ent.party_games",
+     "any": ["party game*", "group game*", "games for parties", "games to play at a party"],
+     "answers": ["Great party games are charades, Pictionary, Codenames, Telestrations, Two Truths and a Lie, "
+                 "and Heads Up! on a phone. For a big group, Mafia or Werewolf works brilliantly and needs "
+                 "nothing more than a few cards or slips of paper."]},
+    {"id": "ent.video_game_genres",
+     "any": ["genre*", "type of game", "types of game*", "kinds of game*", "kind of game"],
+     "also": [["game", "games", "gaming", "video game*", "gamer"]],
+     "not": ["board game*", "card game*"],
+     "answers": ["Popular video game genres are action-adventure (The Legend of Zelda), role-playing games "
+                 "(The Witcher 3, Final Fantasy), shooters (Call of Duty), sports (EA Sports FC), strategy "
+                 "(Civilization), sandbox games (Minecraft), battle royale (Fortnite) and cozy life sims "
+                 "(Stardew Valley). If you love stories, try an RPG; for quick fun with friends, a shooter "
+                 "or Mario Kart."]},
+    {"id": "ent.video_games",
+     "any": ["video game*", "computer game*", "pc game*", "console game*", "switch game*",
+             "playstation game*", "xbox game*", "game to play", "games to play", "new game", "mobile game*"],
+     "not": ["board game*", "card game*", "party game*", "genre*"],
+     "answers": ["Some hugely popular games that stay fun for years are Minecraft, The Legend of Zelda: "
+                 "Breath of the Wild, Mario Kart 8 Deluxe, Stardew Valley, Fortnite, Red Dead Redemption 2 "
+                 "and Elden Ring. For something relaxing, Stardew Valley is hard to beat; for playing with "
+                 "friends, Mario Kart or Fortnite."]},
+    {"id": "ent.esports",
+     "any": ["esport*", "e sport*", "competitive gaming", "pro gaming"],
+     "answers": ["The biggest esports are League of Legends, Counter-Strike 2, Dota 2, Valorant and Fortnite, "
+                 "with Rocket League and EA Sports FC for sports fans. The League of Legends World "
+                 "Championship is the most-watched event, and you can stream most tournaments free on Twitch "
+                 "or YouTube."]},
+    {"id": "ent.movie_genres",
+     "any": ["genre*", "type of movie", "types of movie*", "kinds of movie*", "kind of movie",
+             "types of film*", "kinds of film*", "film genre*", "movie genre*"],
+     "also": [["movie*", "film*", "cinema"]],
+     "answers": ["The main movie genres are action, comedy, drama, thriller, horror, science fiction, fantasy, "
+                 "romance, animation and documentary. For an easy crowd-pleaser pick an action comedy or an "
+                 "animated film; for something gripping, a thriller like Gone Girl or a sci-fi film like "
+                 "Inception."]},
+    {"id": "ent.movies",
+     "any": ["movie*", "film*"],
+     "not": ["genre*", "festival*", "theater*", "theatre*", "snack*", "director*", "studio*",
+             "streaming", "camera*", "actor*", "actress*"],
+     "weight": -0.02,
+     "answers": ["Modern favorites that almost everyone enjoys are The Shawshank Redemption, The Dark Knight, "
+                 "Inception, Parasite, Spider-Man: Into the Spider-Verse, Top Gun: Maverick and Everything "
+                 "Everywhere All at Once. If you tell me what you're in the mood for, funny, scary or "
+                 "feel-good, I can narrow it down."]},
+    {"id": "ent.family_movies",
+     "any": ["movie*", "film*"],
+     "also": [["family", "kids", "kid", "children", "animated", "animation", "pixar", "disney"]],
+     "not": ["genre*", "festival*"],
+     "answers": ["Great family movies include Toy Story, Finding Nemo, Coco, Frozen, The Incredibles, Paddington "
+                 "2, Moana and Spider-Man: Into the Spider-Verse. Paddington 2 and Coco are wonderful for all "
+                 "ages, and Pixar films reliably work for both kids and grown-ups."]},
+    {"id": "ent.horror_movies",
+     "any": ["movie*", "film*"],
+     "also": [["horror", "scary", "spooky", "halloween"]],
+     "not": ["genre*", "festival*"],
+     "answers": ["Popular horror movies include The Shining, Get Out, Hereditary, A Quiet Place, The Conjuring, "
+                 "It, Scream and Halloween. A Quiet Place and Scream are great if you want scares with fun; "
+                 "Hereditary is for when you really want to be unsettled."]},
+    {"id": "ent.comedy_movies",
+     "any": ["movie*", "film*"],
+     "also": [["comedy", "comedies", "funny", "laugh"]],
+     "not": ["genre*", "festival*"],
+     "answers": ["Comedies people love include Superbad, Bridesmaids, The Grand Budapest Hotel, Groundhog Day, "
+                 "Monty Python and the Holy Grail, Mean Girls, Step Brothers and Paddington 2. Groundhog Day "
+                 "and The Grand Budapest Hotel are funny and clever at the same time."]},
+    {"id": "ent.christmas_movies",
+     "any": ["movie*", "film*"],
+     "also": [["christmas", "holiday", "festive", "xmas"]],
+     "not": ["genre*", "festival*"],
+     "answers": ["Classic Christmas movies include Home Alone, Elf, It's a Wonderful Life, Love Actually, The "
+                 "Polar Express, How the Grinch Stole Christmas, A Christmas Story and The Muppet Christmas "
+                 "Carol. Elf and Home Alone are perfect for a family movie night."]},
+    {"id": "ent.scifi_movies",
+     "any": ["movie*", "film*"],
+     "also": [["sci fi", "science fiction", "space", "scifi"]],
+     "not": ["genre*", "festival*"],
+     "answers": ["Great science fiction movies include Star Wars, Interstellar, Blade Runner 2049, The Matrix, "
+                 "Arrival, Alien, Back to the Future and Dune. The Matrix and Back to the Future are pure fun, "
+                 "while Arrival and Interstellar are big, thoughtful stories."]},
+    {"id": "ent.tv_shows",
+     "any": ["tv show*", "television show*", "tv series", "show", "shows", "series", "sitcom*",
+             "something to binge", "binge watch*", "shows to watch", "show to watch"],
+     "not": ["cooking", "baking", "reality", "talk show*", "game show*", "car show*", "dog show*",
+             "kids", "children", "anime", "fashion show*", "trade show*", "book*", "novel*", "broadway",
+             "theater*", "theatre*", "musical*", "world series"],
+     "answers": ["Shows that almost everyone enjoys include Breaking Bad, Stranger Things, The Office, "
+                 "Friends, Game of Thrones, Ted Lasso and The Crown. For something light, try Ted Lasso or "
+                 "The Office; for a gripping binge, Breaking Bad or Stranger Things."]},
+    {"id": "ent.kids_shows",
+     "any": ["tv show*", "show", "shows", "series", "cartoon*"],
+     "also": [["kids", "kid", "children", "child", "toddler*", "preschool*", "family"]],
+     "answers": ["Popular shows for kids include Bluey, Peppa Pig, Paw Patrol and Sesame Street for little ones, "
+                 "and Avatar: The Last Airbender, SpongeBob SquarePants and The Magic School Bus for older "
+                 "kids. Bluey is a favorite with parents too, since it's funny and kind."]},
+    {"id": "ent.cooking_shows",
+     "any": ["cooking show*", "baking show*", "food show*", "cooking competition*", "cooking series",
+             "culinary show*", "chef show*", "cooking program*"],
+     "answers": ["Popular cooking shows include The Great British Bake Off, MasterChef, Top Chef, Chopped, "
+                 "Hell's Kitchen and Nailed It!. If you'd rather relax than watch a competition, Chef's Table "
+                 "and Salt Fat Acid Heat on Netflix are beautiful looks at food and the people who make it."]},
+    {"id": "ent.reality_shows",
+     "any": ["reality show*", "reality tv", "reality series", "reality television", "reality program*"],
+     "not": ["cooking", "baking"],
+     "answers": ["Popular reality shows include Survivor, The Amazing Race, Love Island, The Great British Bake "
+                 "Off, Queer Eye, Shark Tank, RuPaul's Drag Race and The Bachelor. Queer Eye and Bake Off are "
+                 "the feel-good picks; Survivor and The Amazing Race are best for competition fans."]},
+    {"id": "ent.anime",
+     "any": ["anime*"],
+     "answers": ["Popular anime series include Attack on Titan, Demon Slayer, One Piece, My Hero Academia, "
+                 "Fullmetal Alchemist: Brotherhood, Death Note, Spy x Family and Jujutsu Kaisen. Studio Ghibli "
+                 "films like Spirited Away and My Neighbor Totoro are a great start too."]},
+    {"id": "ent.streaming_services",
+     "any": ["streaming service*", "streaming platform*", "streaming app*", "streaming site*",
+             "streaming option*", "streaming subscription*", "streaming"],
+     "not": ["music", "song*", "podcast*", "game*", "stream on twitch"],
+     "answers": ["The big streaming services are Netflix (the largest library), Disney+ (Disney, Pixar, Marvel "
+                 "and Star Wars), Max (HBO shows), Amazon Prime Video, Hulu, Apple TV+ and Paramount+. "
+                 "Disney+ is the best pick for families, and Max has many of the most acclaimed series."]},
+    {"id": "ent.podcasts",
+     "any": ["podcast*"],
+     "answers": ["Some of the most popular podcasts are The Daily (news), Stuff You Should Know (fun "
+                 "explainers), Serial (true crime), Radiolab (science), Conan O'Brien Needs a Friend (comedy), "
+                 "The Joe Rogan Experience and Freakonomics Radio. Stuff You Should Know is a great start if "
+                 "you like learning something new."]},
+    {"id": "ent.musicals",
+     "any": ["musical", "musicals", "broadway show*", "west end show*", "broadway"],
+     "answers": ["Some of the most popular musicals are Hamilton, The Lion King, Wicked, Les Miserables, The "
+                 "Phantom of the Opera, Mamma Mia! and Chicago. The Lion King and Wicked are great first "
+                 "musicals: spectacular staging and songs that are easy to love."]},
+    {"id": "ent.plays",
+     "any": ["play", "plays", "stage play*"],
+     "also": [["theater*", "theatre*", "stage", "shakespeare", "broadway", "watch", "see"]],
+     "not": ["video", "game*", "sport*", "instrument*", "music*"],
+     "answers": ["Famous plays worth seeing include Shakespeare's Romeo and Juliet, Hamlet and A Midsummer "
+                 "Night's Dream, Death of a Salesman, A Streetcar Named Desire, The Importance of Being "
+                 "Earnest, The Mousetrap and Our Town. A Midsummer Night's Dream is a fun first Shakespeare."]},
+    {"id": "ent.theme_parks",
+     "any": ["amusement park*", "theme park*", "fun park*"],
+     "answers": ["Some of the most popular theme parks are Walt Disney World and Universal Orlando in Florida, "
+                 "Disneyland in California, Cedar Point in Ohio (famous for roller coasters) and the Six Flags "
+                 "parks. In Europe, Disneyland Paris and Europa-Park in Germany are favorites, and Tokyo "
+                 "Disneyland is huge in Asia."]},
+    {"id": "ent.water_parks",
+     "any": ["water park*", "waterpark*"],
+     "answers": ["Famous water parks include Disney's Typhoon Lagoon and Blizzard Beach and Universal's "
+                 "Volcano Bay in Orlando, Schlitterbahn in Texas, Aquaventure at Atlantis in Dubai and the "
+                 "Bahamas, and Kalahari and Great Wolf Lodge indoor parks for year-round fun."]},
+    {"id": "ent.film_festivals",
+     "any": ["film festival*", "movie festival*", "cinema festival*"],
+     "answers": ["The biggest film festivals are Cannes (France, May), Venice (late summer), Berlin "
+                 "(February), Toronto (September) and Sundance (Utah, January), the top showcase for "
+                 "independent films. Toronto and Sundance sell plenty of tickets to the public, so they are "
+                 "the easiest to attend as a fan."]},
+    {"id": "ent.music_festivals",
+     "any": ["music festival*", "rock festival*", "concert festival*"],
+     "answers": ["Famous music festivals include Coachella (California), Glastonbury (England), Lollapalooza "
+                 "(Chicago), Tomorrowland (Belgium, electronic music), Bonnaroo (Tennessee), Austin City "
+                 "Limits and Primavera Sound (Barcelona). Tickets often sell out months ahead, so sign up "
+                 "for presale alerts."]},
+    {"id": "ent.festivals",
+     "any": ["festival*", "celebration*"],
+     "also": [["world", "culture*", "cultural", "countries", "country", "international", "famous", "traditional",
+               "around the globe"]],
+     "not": ["film", "movie*", "music", "food festival*", "anniversar*", "birthday*", "wedding*", "graduat*"],
+     "answers": ["Famous festivals around the world include Diwali (India's festival of lights), Chinese New "
+                 "Year, Carnival in Rio de Janeiro, Holi (the festival of colors), Day of the Dead in Mexico, "
+                 "Oktoberfest in Munich, La Tomatina in Spain and Songkran, Thailand's water festival."]},
+    {"id": "ent.comedians",
+     "any": ["comedian*", "stand up comed*", "comedy special*"],
+     "answers": ["Popular stand-up comedians include Dave Chappelle, John Mulaney, Ali Wong, Trevor Noah, "
+                 "Jerry Seinfeld, Hasan Minhaj, Taylor Tomlinson and Kevin Hart. John Mulaney's and Ali Wong's "
+                 "Netflix specials are great places to start."]},
+    {"id": "ent.magic_tricks",
+     "any": ["magic trick*", "card trick*"],
+     "answers": ["Easy magic tricks to learn are the classic 'pick a card' force, the rising card, a coin "
+                 "vanish (the French drop), the rubber band jump and the disappearing pen. Practice in front "
+                 "of a mirror, and never repeat the same trick for the same audience."]},
+    {"id": "ent.puzzles",
+     "any": ["puzzle*", "brain teaser*", "word game*", "logic game*"],
+     "not": ["jigsaw"],
+     "answers": ["Popular puzzles and word games include crosswords, sudoku, Wordle, jigsaw puzzles, the "
+                 "Rubik's Cube, logic grid puzzles, word searches and the NYT Connections game. Sudoku and "
+                 "Wordle are quick daily habits that keep your brain sharp."]},
+    {"id": "ent.outdoor_games",
+     "any": ["outdoor game*", "lawn game*", "backyard game*", "yard game*", "games to play outside"],
+     "answers": ["Fun outdoor games include cornhole, giant Jenga, ladder toss, croquet, badminton, frisbee or "
+                 "ultimate frisbee, kickball, capture the flag and water balloon fights. Cornhole and "
+                 "frisbee work for all ages and are easy to set up anywhere."]},
+    {"id": "ent.theater_etiquette",
+     "any": ["rule*", "etiquette", "thing* to know", "thing* i should know", "dos and donts", "manners",
+             "thing* to keep in mind"],
+     "also": [["theater*", "theatre*", "broadway", "opera", "ballet", "symphony", "orchestra", "musical*", "play"]],
+     "answers": ["Basic theater etiquette: arrive 15 to 30 minutes early, switch your phone off (no photos or "
+                 "filming), stay quiet during the show and save noisy snacks for intermission, don't leave or "
+                 "squeeze past people mid-scene, and applaud after songs and at the curtain call. Smart casual "
+                 "clothes are fine almost everywhere."]},
+]

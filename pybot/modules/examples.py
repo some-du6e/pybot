@@ -1,0 +1,285 @@
+"""Name real examples when the user asks for a list of kinds or options: "What are some popular
+board games?", "What types of mattresses are there?", "What are my options for car insurance?",
+"Can you suggest some herbal teas?".
+
+Rows are data in pybot/knowledge/lists/ (any file under pybot/knowledge/ may define
+LISTS = [...]). The phrase syntax is the knowledge module's: whole words on the normalized
+message, a trailing * matches any ending of the last word.
+
+    {"id": "food.herbal_teas",
+     "any": ["herbal tea*", "tisane*"],     # the category noun; one must be in the ask
+     "also": [["sleep", "bedtime"]],        # optional; each group must match the message
+     "not": ["iced"],                       # optional; none may match the message
+     "weight": 0.0,                         # optional, -0.05 .. 0.05
+     "answers": ["Popular herbal teas are ..."]}
+
+The ask clause (Turn.focus) must name the category. A bare ask that only says "options",
+"ones" or "types" ("I'm looking for a new herbal tea. What are some popular options?") takes
+the category from the rest of the message, at a lower score. Among matching rows the more
+specific one wins: more matched words and `also` groups. See docs/examples.md.
+"""
+
+import re
+
+from ..compose.text import pick
+from ..core import registry
+from ..core.types import Candidate
+from ..understanding.normalize import normalize
+
+SCORE_FOCUS = 0.72      # the ask names the category
+SCORE_CONTEXT = 0.62    # a bare ask; the category comes from the rest of the message
+
+# Words that do not name a category. A focus made only of these is a bare ask.
+GENERIC = frozenset("""
+    ? a about achievement alternative alternatives an and any are as at available be best better
+    big brand brands can celebrate celebrating choice choices choose classic common commonly
+    considered could couple current currently days different do does example examples exist
+    famous favorite favorites favourite few for from get give good great have hot i idea ideas
+    in is it key kind kinds know list lot lots main major many mark me mention milestone model
+    models more most much my name nice now nowadays occasion of offer on one ones option options
+    or other our out pick picks please popular recommend recommendation recommendations right
+    several share should so some sort sorts style styles suggest suggestion suggestions tell
+    than that the there these they this those to today top trending trendy try type types
+    typical us usual usually varieties variety various version versions way ways we well what
+    whats which will with would year years you your
+""".split())
+
+# Live or local asks ("near me", "this weekend") need current local data: leave them alone.
+_LIVE = re.compile(r"\b(?:near me|nearby|near my|close to me|around me|in my area|in our area"
+                   r"|around here|in my (?:city|town|neighborhood|neighbourhood|state)|this weekend"
+                   r"|tonight|happening|coming up|upcoming|in theaters|in theatres|currently playing"
+                   r"|playing (?:right )?now|on sale)\b")
+# Advice asks that really want examples: "can you suggest some", "any recommendations".
+_SUGGEST = re.compile(r"\b(?:suggest\w*|recommend\w*|recs|ideas?|know (?:of )?(?:any|some|a few)"
+                      r"|examples?|options?|(?:what|which) (?:kind|kinds|type|types|sort|sorts) of"
+                      r"|(?:are|is) there (?:any|some)|any good)\b")
+# "What podcasts should I listen to?", "What dog breeds are best for apartments?"
+_PICK = re.compile(r"^(?:what|which) (?:\w+ ){1,4}(?:should|could|can|would|do|will|must) (?:i|we) "
+                   r"(?:listen to|read|watch|try|play|get|buy|eat|visit|see|cook|make|use|wear|bring|pack"
+                   r"|need|grow|plant|learn|consider|look for|check out|choose from)\b"
+                   r"|^(?:what|which) .*\b(?:are|is) (?:the )?(?:best|good|great|ideal|popular|easiest"
+                   r"|safest|most popular|recommended)\b")
+_NOT_LIST = re.compile(r"\b(?:tips?|advice|how|help|steps?|should i do|hacks?|tricks?)\b")
+# "Which board games are fun?" and "Which positions are there?" are typed as fact asks.
+_FACT_LIST = re.compile(r"^(?:which|what) .*\b(?:popular|common|famous|good|best|recommended|well known"
+                        r"|fun|great|easy|easiest|nice|worth|cool|interesting|important|main|major"
+                        r"|different|are there|out there|exist|are available)\b")
+# "Is there a list of the noble gases?", "Got any podcast recs?"
+_YESNO_LIST = re.compile(r"^(?:is there|are there) (?:a list of|any|some|many|several|different|other"
+                         r"|a few)\b|^(?:got|have you got) any\b")
+# A bare ask after a how-to or a problem ("ideas on how to display my collection. Any
+# suggestions?") wants tips, not examples.
+_HOWTO_CONTEXT = re.compile(r"\b(?:how to|how i can|how do i|how can i|ideas (?:on|for) how|ideas to|trouble"
+                            r"|having (?:a hard time|issues|problems|difficulty|some issues)|struggl\w*"
+                            r"|organiz\w*|keep(?:ing)? (?:my|it|them|the)|ways to (?:improve|get better|boost)"
+                            r"|improv(?:e|ing) my)\b")
+# A trailing qualifier ("for beginners", "to try") does not name a category.
+_QUALIFIER = re.compile(r" (?:for|to|that|which|with|under|in|on|at|if|when|from|i|we) .*$")
+
+
+class _Phrase(object):
+    """Whole words on the normalized message. A word ending in * matches any ending ("type* of
+    dog*" matches "types of dogs"); other words also match their possessive ("sister's")."""
+
+    __slots__ = ("text", "nwords", "content", "words", "_rx")
+
+    def __init__(self, raw):
+        words, stars = [], []
+        for tok in raw.split():
+            parts = normalize(tok.rstrip("*")).split()
+            words.extend(parts)
+            stars.extend([False] * (len(parts) - 1) + [tok.endswith("*")] if parts else [])
+        pieces = [re.escape(w) + (r"[a-z0-9']*" if st else r"(?:'s)?") for w, st in zip(words, stars)]
+        self.text = " ".join(words)
+        self.nwords = len(words)
+        self.content = sum(1 for w in words if w not in GENERIC)
+        self.words = list(zip(words, stars))
+        self._rx = re.compile(r"(?:^| )" + " ".join(pieces) + r"(?= |$)") if words else None
+
+    def key(self, df):
+        """Index key: its rarest word, preferring words that name something. ("prefix", stem)
+        for a starred word, ("exact", word) otherwise."""
+        w, st = min(self.words, key=lambda ws: (ws[0] in GENERIC, df.get(ws[0], 0), ws[0]))
+        return ("prefix" if st else "exact"), w
+
+    def search(self, s):
+        return self._rx is not None and self._rx.search(s) is not None
+
+
+class _Row(object):
+    __slots__ = ("id", "any", "also", "not_", "answers", "weight")
+
+    def __init__(self, raw, source):
+        self.id = raw.get("id") or source
+        self.any = [p for p in (_Phrase(t) for t in raw.get("any", ())) if p.text]
+        self.also = [[_Phrase(p) for p in group] for group in raw.get("also", ())]
+        self.not_ = [_Phrase(p) for p in raw.get("not", ())]
+        self.answers = list(raw.get("answers", ()))
+        self.weight = max(-0.05, min(0.05, float(raw.get("weight", 0.0))))
+
+
+_ENDINGS = ("", "s", "es", "ing", "ed", "er", "ers", "y", "ies", "ion", "ions", "al", "ally", "ic", "ical",
+            "ity", "ities", "ive", "ment", "ments", "ness", "ous", "ary", "aries", "ory", "ories", "ist",
+            "ists", "ism", "ian", "ians", "ize", "ise", "ized", "ised", "ful", "ly")
+
+
+def _routing_words(stems, rows):
+    """Words that can start a starred phrase: the stem with common endings, plus every word in
+    the rows themselves (phrases and answers) that begins with the stem."""
+    vocab = set()
+    for row in rows:
+        for text in row.answers:
+            if isinstance(text, str):
+                vocab.update(normalize(text).split())
+        for p in row.any + [q for group in row.also for q in group]:
+            vocab.update(w for w, _ in p.words)
+    out = set()
+    for stem in stems:
+        out.update(stem + e for e in _ENDINGS)
+        if stem.endswith(("e", "y")):
+            out.update(stem[:-1] + e for e in ("ing", "ies", "ied", "ier", "iest", "ion", "ions"))
+        out.update(w for w in vocab if w.startswith(stem))
+    return out
+
+
+def _load():
+    rows = []
+    for mod in registry._walk("pybot.knowledge"):
+        for raw in getattr(mod, "LISTS", ()):
+            row = _Row(raw, mod.__name__)
+            if row.any and row.answers:
+                rows.append(row)
+    df = {}
+    for row in rows:
+        for p in row.any:
+            for w, _ in p.words:
+                df[w] = df.get(w, 0) + 1
+    exact, prefix = {}, {}
+    for idx, row in enumerate(rows):
+        for p in row.any:
+            kind, word = p.key(df)
+            (prefix if kind == "prefix" else exact).setdefault(word, set()).add(idx)
+    return rows, exact, prefix
+
+
+def is_list_ask(turn):
+    """True when the ask wants a few examples of a kind of thing."""
+    q, focus = turn.qtype, turn.focus or turn.text
+    if q == "list":
+        return True
+    if q == "advice":
+        return bool(_SUGGEST.search(focus) or _PICK.match(focus)) and not _NOT_LIST.search(focus)
+    if q == "fact":
+        return bool(_FACT_LIST.match(focus) or _PICK.match(focus))
+    if q == "yesno":
+        return bool(_YESNO_LIST.match(focus)) and not _NOT_LIST.search(focus)
+    return False
+
+
+def is_bare(focus):
+    """True when the ask clause names no category of its own ("what are my options?")."""
+    head = _QUALIFIER.sub("", " " + focus).strip()
+    return all(w in GENERIC for w in head.split())
+
+
+class Examples(object):
+    name = "examples"
+    priority = 2
+
+    def __init__(self):
+        self._data = None
+        self._keywords = frozenset()
+
+    @property
+    def keywords(self):
+        """Every first word of a category phrase (and the usual endings of a starred one)."""
+        self.warm()
+        return self._keywords
+
+    def warm(self):
+        if self._data is not None:
+            return
+        rows, exact, prefix = _load()
+        self._keywords = frozenset(set(exact) | _routing_words(prefix, rows))
+        self._data = rows, exact, prefix
+
+    def rows(self):
+        self.warm()
+        return self._data[0]
+
+    def _candidates(self, turn):
+        rows, exact, prefix = self._data
+        found = set()
+        for w in turn.wordset:
+            s = exact.get(w)
+            if s:
+                found |= s
+            for k in range(2, len(w) + 1):
+                s = prefix.get(w[:k])
+                if s:
+                    found |= s
+        return found
+
+    def match(self, turn):
+        """(row, score) for the best row, or None."""
+        self.warm()
+        if not is_list_ask(turn):
+            return None
+        focus = turn.focus or turn.text
+        if _LIVE.search(focus):
+            return None
+        text = turn.text
+        bare = None
+        howto = None
+        best = None
+        rows = self._data[0]
+        for idx in sorted(self._candidates(turn)):
+            row = rows[idx]
+            if any(p.search(text) for p in row.not_):
+                continue
+            groups = 0
+            for group in row.also:
+                if not any(p.search(text) for p in group):
+                    groups = -1
+                    break
+                groups += 1
+            if groups < 0:
+                continue
+            hits = [p for p in row.any if p.search(focus)]
+            level, score = 1, SCORE_FOCUS
+            if not hits:
+                if bare is None:
+                    bare = is_bare(focus)
+                if not bare:
+                    continue
+                if howto is None:
+                    howto = bool(_HOWTO_CONTEXT.search(text))
+                if howto:
+                    continue
+                hits = [p for p in row.any if p.search(text)]
+                if not hits:
+                    continue
+                level, score = 0, SCORE_CONTEXT
+            # The more specific row wins: content words in the matched phrase count double,
+            # then `also` groups, then the row's weight.
+            spec = 2 * max(p.content for p in hits) + groups
+            score += 0.02 * min(2, groups) + row.weight
+            key = (level, spec, row.weight, -len(row.any), row.id)
+            if best is None or key > best[0]:
+                best = (key, row, score)
+        if best is None:
+            return None
+        return best[1], round(best[2], 4)
+
+    def propose(self, turn, ctx):
+        found = self.match(turn)
+        if found is None:
+            return []
+        row, score = found
+        ans = pick(ctx.rng, row.answers)
+        if callable(ans):
+            ans = ans(turn, ctx)
+        return [Candidate(ans, score, self.name, row.id)]
+
+
+MODULE = Examples()
