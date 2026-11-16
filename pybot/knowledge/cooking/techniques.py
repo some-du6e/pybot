@@ -1,0 +1,288 @@
+"""Everyday cooking techniques: onions (caramelizing, chopping, tears), garlic, thickening sauces,
+fixing salty or spicy dishes, resting meat, eggs (poached, scrambled, omelettes), pancakes, dried beans,
+tofu, herbs and spices, stock, gravy and vinaigrette.
+"""
+
+from ._shared import NOT_FOOD_FOR, has
+
+MEATS = ["meat", "steak", "steaks", "roast", "chicken", "turkey", "brisket", "pork", "lamb", "beef", "prime rib",
+         "tenderloin"]
+
+# Spice pairings: (trigger words, suggestion), checked in order.
+PAIRINGS = [
+    (("chicken", "turkey"),
+     "For chicken, you can't go wrong with garlic, paprika (smoked is great), thyme, rosemary, oregano and lemon "
+     "zest; for something warmer, try cumin, coriander and a little chili, or a spoon of curry powder."),
+    (("steak", "steaks", "beef", "burger", "burgers"),
+     "A good steak needs little more than salt, coarse black pepper and garlic; for roasts and burgers add rosemary, "
+     "thyme or onion powder, and for tacos or chili use cumin, chili powder, smoked paprika and oregano."),
+    (("pork",),
+     "Pork loves garlic, sage, fennel seed, smoked paprika, mustard and a little brown sugar; Chinese five-spice, or "
+     "cumin with chili, work beautifully too."),
+    (("fish", "salmon", "shrimp", "seafood", "cod", "tilapia"),
+     "For fish and seafood, keep it bright: lemon, dill, parsley, garlic and black pepper; paprika, cumin and chili "
+     "for blackened fish or tacos; or ginger, soy and sesame for an Asian twist."),
+    (("lamb",),
+     "Lamb pairs with rosemary, garlic, mint, cumin and coriander, or oregano and lemon for a Greek style."),
+    (("potato", "potatoes"),
+     "For potatoes, try garlic, rosemary, thyme and paprika, with plenty of salt and a little Parmesan at the end."),
+    (("vegetables", "veggies", "vegetable", "broccoli", "cauliflower", "carrots"),
+     "For roasted vegetables, garlic, cumin, smoked paprika, chili flakes and thyme all work, with a squeeze of lemon "
+     "or a grating of Parmesan at the end."),
+    (("tofu",),
+     "Tofu soaks up bold flavors: soy sauce, ginger, garlic, chili and sesame, or smoked paprika and cumin for a "
+     "smoky, meaty taste."),
+    (("rice",),
+     "For rice, try cumin seeds, turmeric, a bay leaf or a few cardamom pods in the cooking water, or butter and "
+     "chopped parsley stirred in at the end."),
+    (("egg", "eggs"),
+     "Eggs love chives, black pepper, paprika, dill and a pinch of chili flakes; everything bagel seasoning is a fun "
+     "shortcut."),
+]
+
+
+def _onion_tears(turn, ctx):
+    if has(turn, ("why",)):
+        return ("Cutting an onion breaks its cells, and an enzyme turns its sulfur compounds into a gas "
+                "(syn-propanethial-S-oxide) that drifts up and irritates your eyes, so they make tears to wash it "
+                "away. A very sharp knife crushes fewer cells, chilling the onion slows the gas, and cutting near a "
+                "fan carries it away.")
+    return ("Use a very sharp knife, since a dull blade crushes more cells and releases more of the gas that stings your "
+            "eyes. Chill the onion in the fridge for 30 minutes (or the freezer for 10) before cutting, leave the "
+            "root end for last because it holds the most of the irritating compounds, and work near a fan or an open "
+            "window. Swimming goggles look silly but work every time.")
+
+
+def _spice_pairings(turn, ctx):
+    for words, text in PAIRINGS:
+        if has(turn, words):
+            return text + " Season with salt first, since it makes every other spice taste brighter."
+    return ("Garlic, black pepper, paprika, cumin, oregano and thyme cover most dishes; add salt first, since it makes "
+            "every other spice taste brighter.")
+
+
+ENTRIES = [
+    {"id": "cooking.tech.caramelize_onions",
+     "any": ["caramelize", "caramelized", "caramelizing", "caramelise", "caramelised", "caramelising"],
+     "also": [["onion", "onions", "shallots"]],
+     "not": NOT_FOOD_FOR,
+     "answers": ["Caramelizing onions takes patience, not heat: slice them thinly, cook them in a tablespoon or two of "
+                 "butter or oil with a pinch of salt over medium-low heat, and stir every few minutes for 30 to 45 "
+                 "minutes until they're deep golden brown and jammy. If they start to stick or scorch, add a splash "
+                 "of water and scrape up the brown bits. Turning up the heat just burns them."]},
+
+    {"id": "cooking.tech.onion_tears",
+     "any": ["cry", "crying", "cries", "tears", "teary", "tear up", "eyes water", "eyes watering", "eyes burn",
+             "eyes sting", "sting my eyes", "burn my eyes", "eyes to water"],
+     "also": [["onion", "onions"]],
+     "answers": [_onion_tears]},
+
+    {"id": "cooking.tech.dice_onion",
+     "any": ["chop", "chopping", "dice", "dicing", "diced", "cut", "cutting", "slice", "slicing", "mince",
+             "mincing"],
+     "also": [["onion", "onions"]],
+     "not": ["cry", "crying", "tears", "eyes", "cut out", "cut back", "cut down", "allergy", "allergic",
+             "green onions", "rings"] + NOT_FOOD_FOR,
+     "answers": ["Cut the onion in half through the root, peel it, and lay each half flat side down. Make vertical cuts "
+                 "from front to back, stopping just short of the root so the layers hold together, then slice across "
+                 "those cuts to get even dice; the closer the cuts, the finer the dice. Curl the fingertips of your "
+                 "guiding hand under (the \"claw\") so the knife rides against your knuckles."]},
+
+    {"id": "cooking.tech.garlic",
+     "any": ["mince", "mincing", "minced", "chop", "chopping", "crush", "crushing", "peel", "peeling", "prep"],
+     "also": [["garlic", "garlic cloves", "clove of garlic", "cloves of garlic"]],
+     "not": ["bread", "breath", "smell", "smells", "hands", "supplement", "supplements", "health"] + NOT_FOOD_FOR,
+     "answers": ["Press the clove under the flat of your knife to crack the skin, peel it off, then slice it thinly and "
+                 "rock the knife back and forth over the slices until fine; a pinch of salt helps it break down into "
+                 "a paste. A garlic press or a Microplane is quicker. Add minced garlic to the pan near the end, "
+                 "since it burns and turns bitter in under a minute over high heat."]},
+
+    {"id": "cooking.tech.thicken",
+     "any": ["thicken", "thickening", "thicker", "thickener", "too thin", "too watery", "too runny", "runny",
+             "watery"],
+     "also": [["sauce", "sauces", "soup", "soups", "gravy", "stew", "stews", "chili", "curry", "curries",
+               "pan sauce", "pasta sauce", "tomato sauce", "broth"]],
+     "not": ["hair", "eyebrows", "beard", "frosting", "smoothie", "nails", "paint", "stool", "eyes"] + NOT_FOOD_FOR,
+     "answers": ["The quickest fix is a cornstarch slurry: whisk 1 tablespoon of cornstarch into 2 tablespoons of cold "
+                 "water, stir it into the simmering liquid and cook a minute or two until it thickens; that handles "
+                 "about 2 cups (500 ml). You can also simmer it uncovered so it reduces, whisk in a roux of equal "
+                 "parts butter and flour cooked for 2 minutes, or, for soups, blend part of the soup and stir it back "
+                 "in."]},
+
+    {"id": "cooking.tech.too_salty",
+     "any": ["too salty", "too much salt", "oversalted", "over salted", "salty", "added too much salt"],
+     "also": [["soup", "soups", "sauce", "sauces", "stew", "chili", "curry", "gravy", "dish", "dinner", "cooked",
+               "cooking", "made", "added", "recipe", "rice", "pasta", "potatoes", "meat", "broth", "beans", "fix"]],
+     "not": ["diet", "eat too much", "eating too much", "blood pressure", "health", "healthy", "craving", "cravings",
+             "crave", "intake", "snacks", "chips", "sodium", "sweat", "ocean", "sea", "water"] + NOT_FOOD_FOR,
+     "answers": ["Dilute it: add more unsalted liquid (water, unsalted stock, cream or canned tomatoes), or bulk it up "
+                 "with more of the unsalted main ingredients like vegetables, beans, rice or pasta. A squeeze of lemon "
+                 "or a dash of vinegar doesn't remove salt but balances it, so the dish tastes less salty, and a "
+                 "pinch of sugar helps in tomato sauces. The old raw-potato trick barely works, sadly."]},
+
+    {"id": "cooking.tech.too_spicy",
+     "any": ["too spicy", "too hot", "too much spice", "too much chili", "too much chilli", "too much heat",
+             "too much cayenne", "tone down the spice", "less spicy", "make it less spicy", "reduce the spice",
+             "reduce the heat"],
+     "also": [["dish", "curry", "chili", "soup", "sauce", "food", "made", "cooked", "cooking", "recipe", "stew",
+               "salsa", "dinner", "meal", "fix"]],
+     "not": ["weather", "outside", "room", "house", "temperature", "summer", "shower", "bath", "coffee", "tea",
+             "drink", "oven", "pan", "grill", "stove", "burner"] + NOT_FOOD_FOR,
+     "answers": ["Stir in something creamy, sweet or sour to tame the heat: yogurt, sour cream, coconut milk or cream, a "
+                 "spoonful of peanut butter, a pinch of sugar or honey, or a squeeze of lime. You can also make the "
+                 "batch bigger with more of the unspiced base, like tomatoes, beans, broth or vegetables. Serve it with "
+                 "rice, bread or a cooling yogurt sauce on the side, since dairy eases the burn better than water."]},
+
+    {"id": "cooking.tech.rest_meat",
+     "any": ["rest", "resting", "rested", "let it rest", "let it sit"],
+     "also": [MEATS],
+     "not": ["rest day", "rest days", "workout", "exercise", "gym", "muscle", "muscles", "sleep", "the rest",
+             "rest of", "eat", "eating", "diet", "vegetarian", "vegan", "after eating", "marinate", "marinade",
+             "dough", "batter"] + NOT_FOOD_FOR,
+     "answers": ["Resting lets the juices that were pushed toward the center settle back through the meat, so they stay "
+                 "in it instead of running across the board when you slice. Rest steaks and chops about 5 minutes, a "
+                 "whole chicken 10 to 15, and big roasts or a turkey 20 to 30, loosely tented with foil. The "
+                 "temperature also rises about 5 F (3 C) while it rests, so take it off the heat a little early."]},
+
+    {"id": "cooking.tech.poach_eggs",
+     "any": ["poach", "poached", "poaching"],
+     "also": [["egg", "eggs"]],
+     "not": NOT_FOOD_FOR,
+     "answers": ["Bring a pot of water to a bare simmer, with small bubbles rather than a rolling boil, and add a splash "
+                 "of vinegar. Crack a very fresh egg into a small cup (or a fine sieve to drain the watery white), stir "
+                 "the water into a gentle whirlpool and slide the egg into the center. Cook 3 to 4 minutes for a runny "
+                 "yolk, then lift it out with a slotted spoon and blot it on a paper towel."]},
+
+    {"id": "cooking.tech.scrambled_eggs",
+     "any": ["scrambled eggs", "scrambled egg", "scramble eggs", "scramble an egg", "scrambling eggs",
+             "scramble the eggs", "scramble some eggs"],
+     "also": [["how", "fluffy", "creamy", "soft", "perfect", "best", "tips", "make", "making", "cook", "cooking",
+               "dry", "rubbery", "watery", "secret", "better"]],
+     "not": ["ideas", "breakfast ideas", "what to eat", "calories", "healthy", "how about"] + NOT_FOOD_FOR,
+     "answers": ["Whisk 2 or 3 eggs with a pinch of salt until no streaks remain, melt a knob of butter in a non-stick "
+                 "pan over medium-low heat, and pour them in. Stir slowly with a spatula, pushing the curds from the "
+                 "edges to the middle, and take the pan off the heat while they still look a little wet, since they "
+                 "keep cooking on the plate. Low heat is the whole secret; a splash of milk or cream makes them extra "
+                 "soft."]},
+
+    {"id": "cooking.tech.omelette",
+     "any": ["omelette", "omelettes", "omelet", "omelets"],
+     "also": [["how", "make", "making", "cook", "cooking", "fold", "flip", "perfect", "fluffy", "tips", "best",
+               "stick", "sticking", "breaks", "falls apart"]],
+     "not": ["calories", "healthy", "restaurant"] + NOT_FOOD_FOR,
+     "answers": ["Whisk 2 or 3 eggs with a pinch of salt, melt a little butter in an 8 inch (20 cm) non-stick pan over "
+                 "medium heat, and pour them in. Stir for a few seconds, then let them set, pushing the edges toward "
+                 "the center and tilting the pan so raw egg runs underneath. When the top is almost set, add cheese, "
+                 "ham or cooked vegetables to one half, fold the other half over and slide it out, about 2 to 3 "
+                 "minutes in all."]},
+
+    {"id": "cooking.tech.pancakes",
+     "any": ["pancake", "pancakes", "flapjacks", "hotcakes"],
+     "also": [["fluffy", "fluffier", "flat", "rubbery", "tough", "dense", "thin", "how to make", "make", "making",
+               "perfect", "tips", "flip", "flipping", "when to flip", "temperature", "heat", "burn", "burnt",
+               "burning", "raw", "gummy", "batter", "stick", "sticking", "cook", "cooking"]],
+     "not": ["egg substitute", "without eggs", "no eggs", "instead of eggs", "buttermilk", "toppings", "topping",
+             "ideas", "restaurant", "near me", "calories", "healthy", "healthier", "protein", "pancake mix",
+             "box mix", "pancake day", "pancake tuesday", "shrove", "pan"] + NOT_FOOD_FOR,
+     "answers": ["For fluffy pancakes, stir the batter only until the flour disappears (a few lumps are fine), let it "
+                 "rest 5 to 10 minutes, and make sure your baking powder is fresh. Cook on a lightly buttered pan or "
+                 "griddle over medium heat, about 375 F (190 C), and flip once bubbles pop on the surface and the "
+                 "edges look set, usually after 2 to 3 minutes; the second side needs about a minute. If they brown "
+                 "before the middle cooks, turn the heat down."]},
+
+    {"id": "cooking.tech.dried_beans",
+     "any": ["dried beans", "dry beans", "soak beans", "soaking beans", "soak the beans", "cook beans",
+             "cooking beans", "beans from scratch", "chickpeas", "black beans", "kidney beans", "pinto beans",
+             "lentils"],
+     "also": [["soak", "soaking", "soaked", "cook", "cooking", "cooked", "boil", "simmer", "how long", "overnight",
+               "from scratch", "dried", "dry", "tender", "hard", "still hard"]],
+     "not": ["canned", "calories", "protein", "salad", "recipe", "recipes", "ideas", "hummus", "grow", "growing",
+             "instant pot", "pressure cooker"] + NOT_FOOD_FOR,
+     "answers": ["Soak dried beans overnight in plenty of cold water (or boil them 2 minutes and let them sit an hour), "
+                 "then drain, cover with fresh water by 2 inches (5 cm) and simmer gently with the lid ajar. Black "
+                 "beans take about 1 to 1 1/2 hours, chickpeas 1 1/2 to 2, and kidney beans 1 to 1 1/2 after a 10 "
+                 "minute hard boil, which makes them safe to eat. Lentils need no soaking and cook in 20 to 30 "
+                 "minutes."]},
+
+    {"id": "cooking.tech.tofu",
+     "any": ["tofu"],
+     "also": [["crispy", "crisp", "cook", "cooking", "make", "making", "how to", "fry", "frying", "bake", "baking",
+               "press", "pressing", "soggy", "prepare", "season", "marinate", "air fryer", "bland"]],
+     "not": ["calories", "protein", "healthy", "recipe ideas"] + NOT_FOOD_FOR,
+     "answers": ["Use firm or extra-firm tofu and press it for 15 to 30 minutes between towels under something heavy, "
+                 "then cut it into cubes and toss with a tablespoon each of soy sauce and cornstarch. Pan-fry in a hot, "
+                 "oiled pan for 2 to 3 minutes per side, or bake at 400 F (200 C) for 25 to 30 minutes, flipping "
+                 "halfway, until golden and crisp. Add any sauce at the very end so it stays crunchy."]},
+
+    {"id": "cooking.tech.fresh_vs_dried_herbs",
+     "any": ["dried herbs", "fresh herbs", "dried basil", "dried oregano", "dried thyme", "dried parsley",
+             "dried rosemary", "fresh basil", "fresh thyme", "fresh parsley", "fresh rosemary", "fresh cilantro",
+             "dried dill", "fresh dill", "dry herbs"],
+     "also": [["instead", "substitute", "convert", "conversion", "ratio", "how much", "swap", "replace", "vs",
+               "versus", "difference", "when to add", "add", "use"]],
+     "not": ["grow", "growing", "garden", "plant", "store", "storing", "keep fresh", "keep them fresh", "dry them",
+             "drying", "how to dry", "preserve", "freeze"],
+     "answers": ["Use about a third as much dried herb as fresh: 1 teaspoon of dried for 1 tablespoon of fresh. Add "
+                 "dried herbs early in cooking so they have time to soften and release their flavor, and stir in "
+                 "tender fresh herbs like basil, parsley, cilantro and dill at the end; woody ones like rosemary, "
+                 "thyme and sage can go in early either way."]},
+
+    {"id": "cooking.tech.spice_basics",
+     "any": ["spice", "spices", "spice rack", "seasoning", "seasonings", "herbs and spices"],
+     "also": [["essential", "essentials", "basic", "basics", "starter", "every kitchen", "must have", "must haves",
+               "stock", "need", "beginner", "beginners", "pantry", "rack", "collection", "first"]],
+     "not": ["cast iron", "wok", "pan", "skillet", "grill", "grates", "spice girls", "spice up", "spice things up",
+             "relationship", "life", "spicy", "pumpkin spice", "latte", "chicken", "beef", "steak", "pork", "fish",
+             "salmon", "vegetables", "potatoes", "lamb", "tofu", "rice"],
+     "answers": ["A great starter spice rack: kosher salt, black peppercorns, garlic powder, onion powder, smoked or "
+                 "sweet paprika, ground cumin, chili flakes, cinnamon, dried oregano and bay leaves, plus an Italian "
+                 "herb blend. That covers roast chicken, chili, tacos, pasta sauce and most baking. Buy small jars, "
+                 "keep them away from the stove's heat, and replace ground spices after about a year, when they "
+                 "smell faint."]},
+
+    {"id": "cooking.tech.spice_pairings",
+     "any": ["spice", "spices", "seasoning", "seasonings", "herbs", "rub", "dry rub", "flavor", "flavour"],
+     "also": [["chicken", "turkey", "beef", "steak", "steaks", "burger", "burgers", "pork", "fish", "salmon",
+               "shrimp", "seafood", "lamb", "potato", "potatoes", "vegetables", "veggies", "broccoli",
+               "cauliflower", "tofu", "rice", "eggs"],
+              ["what", "which", "best", "good", "goes with", "go with", "go well", "pair", "pairs", "recommend",
+               "ideas", "should i use", "add"]],
+     "not": ["cast iron", "wok", "skillet", "spicy food", "too spicy", "season tickets", "hunting", "winter",
+             "summer", "spring", "autumn", "harvest", "grow", "growing", "garden", "plant", "planting", "wine",
+             "grill grates"] + NOT_FOOD_FOR,
+     "answers": [_spice_pairings]},
+
+    {"id": "cooking.tech.stock",
+     "any": ["stock", "broth", "bone broth", "chicken stock", "beef stock", "vegetable stock", "homemade stock"],
+     "also": [["make", "making", "homemade", "from scratch", "how", "bones", "carcass", "simmer", "simmering",
+               "how long"]],
+     "not": ["stock market", "stocks", "in stock", "stock up", "stocking", "invest", "investing", "shares",
+             "out of stock", "stock photo", "stock photos", "stock image", "stock images", "stock options",
+             "drink", "drinking", "sipping", "benefits", "health", "healthy", "pantry", "fridge", "kitchen",
+             "store"] + NOT_FOOD_FOR,
+     "answers": ["For chicken stock, cover a roast chicken carcass or about 2 lb (1 kg) of wings or backs with cold "
+                 "water, add an onion, a carrot, a celery stick, a bay leaf and a few peppercorns, and simmer very "
+                 "gently, uncovered, for 3 to 4 hours, skimming off any foam. Strain and chill it, then lift off the "
+                 "fat; it keeps 4 days in the fridge or about 6 months frozen. For beef stock, roast the bones first "
+                 "and simmer 6 to 8 hours."]},
+
+    {"id": "cooking.tech.gravy",
+     "any": ["gravy"],
+     "also": [["make", "making", "how", "homemade", "lumpy", "from drippings", "drippings", "from scratch",
+               "without drippings", "easy", "simple"]],
+     "not": ["gravy train", "thin", "thicken", "runny", "watery", "too thin"] + NOT_FOOD_FOR,
+     "answers": ["Pour off all but about 2 tablespoons of fat from the roasting pan, whisk in 2 tablespoons of flour "
+                 "over medium heat and cook for a minute until golden, then slowly whisk in 2 cups (500 ml) of warm "
+                 "stock, scraping up the browned bits. Simmer 5 minutes until it coats a spoon and season with salt "
+                 "and pepper. No drippings? Use 2 tablespoons of butter instead, and if it's lumpy, strain it or "
+                 "blitz it with a stick blender."]},
+
+    {"id": "cooking.tech.vinaigrette",
+     "any": ["vinaigrette", "vinaigrettes", "salad dressing", "salad dressings", "homemade dressing",
+             "dressing for salad", "dressing for my salad", "make dressing", "make a dressing"],
+     "not": ["store bought", "brand", "calories", "healthy", "healthiest", "ranch", "caesar"] + NOT_FOOD_FOR,
+     "answers": ["A basic vinaigrette is 3 parts oil to 1 part vinegar or lemon juice: whisk 1 tablespoon of red wine "
+                 "vinegar with 1 teaspoon of Dijon mustard, a pinch of salt and pepper and a little minced shallot or "
+                 "garlic, then slowly whisk in 3 tablespoons of olive oil, or shake it all in a jar. The mustard keeps "
+                 "it from separating, and a drizzle of honey balances sharper vinegars."]},
+]
