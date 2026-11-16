@@ -175,7 +175,12 @@ _SIDE_TRAIL = re.compile(r"(?:\s+(?:exactly|really|actually|again|for me|in simp
 _SIDE_QUAL = re.compile(r" (?:in|on|at|during|within|when|while|for|according to|that|which|because) ")
 _SIDE_HEAD = frozenset("animal animals material materials music type types kind kinds thing things one ones "
                        "product products item items food foods plant plants cell cells method methods style "
-                       "styles process processes system systems option options form forms".split())
+                       "styles process processes system systems option options form forms rock rocks pan pans "
+                       "camera cameras car cars tree trees change changes trait traits".split())
+_SIDE_MOD = re.compile(r"^(?:regular|normal|standard|typical|traditional|ordinary|real|plain|basic) ")
+# "between igneous, sedimentary, and metamorphic rocks": three sides, read from the raw text
+# because normalizing drops the commas.
+_THREE = re.compile(r"\b(?:between|compare|comparing|of) ([a-z0-9' -]+?), ([a-z0-9' -]+?),? and ([a-z0-9' -]+)")
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+|(?<=[.!?][\"'])\s+")
 
 
@@ -248,6 +253,9 @@ class _Glossary(object):
                 tries.append(" ".join(w[:-1]))
         if head and len(s.split()) == 1:
             tries.append(s + " " + head)
+        for t in list(tries):
+            if _SIDE_MOD.match(t):
+                tries.append(_SIDE_MOD.sub("", t))
         for t in tries:
             e = self.pick(t, wordset)
             if e:
@@ -403,15 +411,38 @@ class Compare(object):
                     break
         return out
 
+    def _resolve_pair(self, a, b, wordset):
+        """Glossary entries for both sides, or None. A side whose name has several senses
+        ("metal") takes its sense from the other side's definition ("nonmetal ... conductors")."""
+        g = self._glossary
+        head = b.split()[-1] if b.split() else ""
+        tb = g.resolve(b, wordset)
+        ta = g.resolve(a, wordset, head=head)
+        if ta is None and tb is not None:
+            ta = g.resolve(a, wordset | frozenset(normalize(tb[1]).split()), head=head)
+        if tb is None and ta is not None:
+            tb = g.resolve(b, wordset | frozenset(normalize(ta[1]).split()))
+        if ta is None or tb is None:
+            return None
+        return ta, tb
+
     def _from_glossary(self, turn):
+        if any(_EXPLICIT.search(sent) for sent in turn.sentences):
+            m = _THREE.search(turn.raw.lower())
+            if m:
+                parts = [p.strip() for p in m.groups()]
+                head = normalize(parts[2]).split()[-1:] or [""]
+                found = [self._glossary.resolve(normalize(p), turn.wordset, head=head[0]) for p in parts[:2]]
+                found.append(self._glossary.resolve(normalize(parts[2]), turn.wordset))
+                if all(found) and len(set(f[0] for f in found)) == 3:
+                    text = " ".join(_lead(f[1], limit=160) for f in found)
+                    note = "glossary:" + "|".join(f[0] for f in found)
+                    return [Candidate(text, SCORE_GLOSSARY, self.name, note)]
         for a, b in self._sides(turn):
-            tb = self._glossary.resolve(b, turn.wordset)
-            if tb is None:
+            pair = self._resolve_pair(a, b, turn.wordset)
+            if pair is None:
                 continue
-            head = b.split()[-1] if b.split() else ""
-            ta = self._glossary.resolve(a, turn.wordset, head=head)
-            if ta is None:
-                continue
+            ta, tb = pair
             if ta == tb:
                 text = "They're the same thing. " + _lead(ta[1])
             else:
