@@ -117,6 +117,40 @@ def _meal(turn, ctx):
 
 # ---- vegetarian and vegan -----------------------------------------------------------------------------------------
 
+# ---- one idea ("I'm looking for a simple breakfast idea"): one concrete dish and how to make it ----------------------
+
+ONE_IDEA = [
+    (("breakfast", "brunch"),
+     "Try scrambled eggs on toast: whisk two eggs with a pinch of salt, cook them gently in a little butter over low "
+     "heat, stirring, and take them off while still glossy, about 3 minutes. Add spinach or cheese if you like; for a "
+     "no-cook option, Greek yogurt with berries and granola works too."),
+    (("lunch",),
+     "Try a loaded wrap: spread hummus on a tortilla, add sliced chicken or falafel, spinach, cucumber and tomato, roll "
+     "it tight and cut it in half. It takes 5 minutes, packs well, and a piece of fruit on the side makes it a meal."),
+    (("dinner", "supper"),
+     "Try a one-pan chicken dinner: toss chicken thighs, potato chunks and broccoli with olive oil, garlic, paprika and "
+     "salt on a sheet pan and roast at 425 F (220 C) for about 30 minutes, adding the broccoli for the last 15. One "
+     "pan, almost no washing up."),
+    (("dessert", "sweet"),
+     "Try a mug brownie: stir 4 tablespoons each of flour and sugar, 2 of cocoa, a pinch of salt, 3 tablespoons of "
+     "milk and 2 of oil together in a big mug, then microwave for about a minute. Top it with a scoop of vanilla ice "
+     "cream."),
+    (("snack",),
+     "Apple slices with a spoonful of peanut butter: sweet, crunchy and filling thanks to the protein and fiber, and "
+     "ready in a minute. Greek yogurt with honey or a small handful of almonds are good alternatives."),
+]
+_IDEA_MEALS = ["breakfast", "brunch", "lunch", "dinner", "supper", "dessert", "snack"]
+ONE_IDEA_ASKS = (["a %s %s idea" % (adj, meal) for adj in ("simple", "quick", "easy", "good", "healthy", "fast")
+                  for meal in _IDEA_MEALS]
+                 + ["an easy %s idea" % meal for meal in _IDEA_MEALS]
+                 + ["a %s idea" % meal for meal in _IDEA_MEALS]
+                 + ["something %s for %s" % (adj, meal) for adj in ("simple", "quick", "easy", "fast")
+                    for meal in ("breakfast", "brunch", "lunch", "dinner", "supper", "dessert")]
+                 + ["one %s idea" % meal for meal in _IDEA_MEALS] + ["a simple snack", "a quick snack",
+                                                                     "an easy snack", "a simple dessert",
+                                                                     "a quick dessert", "an easy dessert"])
+
+
 # ---- ideas for one ingredient ("what can I make with chicken?") ------------------------------------------------------
 
 _LEFTOVER_POULTRY = (
@@ -310,6 +344,13 @@ ENTRIES = [
         + SPECIAL_DINNER + list(KIDS),
      "weight": -0.1,
      "answers": [_meal]},
+    {"id": "food.meals.one_idea",
+     "any": ONE_IDEA_ASKS,
+     "also": [_IDEA_MEALS + ["sweet"]],
+     "not": NOT_FOOD_FOR + NOT_HEALTH + CUISINE_WORDS + SPECIAL_DINNER + ["ideas", "options", "list", "some",
+                                                                         "a few", "several", "week", "weekly"],
+     "weight": 0.16,
+     "answers": [lambda turn, ctx: first(turn, ONE_IDEA, ONE_IDEA[0][1])]},
     {"id": "food.meals.special_dinner",
      "any": SPECIAL_DINNER,
      "also": [["dinner", "dinners", "meal", "meals", "cook", "make", "menu", "dish", "dishes", "food", "serve",

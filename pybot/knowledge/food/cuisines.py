@@ -16,7 +16,7 @@ from ._shared import NOT_FOOD_FOR
 FOOD_WORDS = ["dish", "dishes", "food", "foods", "cuisine", "cuisines", "meal", "meals", "recipe", "recipes",
               "cooking", "cook", "restaurant", "restaurants", "menu", "specialty", "specialties", "speciality",
               "specialities", "delicacy", "delicacies", "eat", "eating", "takeout", "take out", "takeaway",
-              "street food", "snack", "snacks", "flavors", "flavours", "ingredients", "lunch", "dinner"]
+              "street food", "snack", "snacks", "lunch", "dinner", "like"]
 SWEET_WORDS = ["dessert", "desserts", "sweets", "pastry", "pastries", "cake", "cakes", "treat", "treats", "cookies",
                "sweet tooth", "something sweet", "sweet dish", "sweet dishes", "sweet food", "sweet foods"]
 BREAKFAST_WORDS = ["breakfast", "breakfasts", "brunch"]
@@ -430,6 +430,120 @@ CUISINES = [
 ]
 
 
+# Key flavors and ingredients, for "what spices are in Indian food?", "is Thai food spicy?", "what are the main
+# ingredients in Mexican cooking?". Each starts with the base flavors, then the heat level.
+FLAVORS = {
+    "italian": "Italian cooking is built on a few great ingredients: olive oil, garlic, tomatoes, basil and oregano, "
+               "Parmesan and mozzarella, cured meats and good bread or pasta. In the north, butter, rice and cream "
+               "are more common. It's rarely spicy, apart from chili flakes in dishes like arrabbiata.",
+    "mexican": "Mexican food's base is corn, beans, chilies, tomatoes, onion, garlic, lime and cilantro, with cumin, "
+               "oregano and dried chilies like ancho and chipotle for depth. Heat varies a lot: many dishes are mild "
+               "and the spice comes from salsas you add yourself.",
+    "japanese": "Japanese cooking is about clean, savory umami: soy sauce, miso, dashi (kelp and bonito broth), mirin, "
+                "rice vinegar, sake, seaweed and fresh fish, with ginger, wasabi and sesame as accents. It's rarely "
+                "spicy, apart from wasabi and shichimi chili pepper.",
+    "indian": "Indian cooking layers spices: cumin, coriander, turmeric, garam masala, cardamom, cloves, cinnamon, "
+              "mustard seeds and chili, usually fried in oil or ghee with onion, garlic and ginger to start. Heat "
+              "ranges from mild kormas to fiery vindaloos, so you can ask for mild.",
+    "chinese": "Chinese cooking relies on soy sauce, ginger, garlic, scallions, rice wine, sesame oil and vinegar, "
+               "with oyster and hoisin sauce, star anise and five-spice. Heat depends on the region: Cantonese food "
+               "is mild, while Sichuan and Hunan dishes are very spicy, with numbing Sichuan pepper.",
+    "thai": "Thai food balances sweet, sour, salty and spicy in every dish, using fish sauce, lime, palm sugar, "
+            "chilies, lemongrass, galangal, kaffir lime leaves, Thai basil and coconut milk. Much of it is quite "
+            "spicy, but most restaurants will make it mild if you ask.",
+    "french": "French cooking leans on butter, cream, wine, shallots, garlic and fresh herbs like thyme, tarragon and "
+              "parsley (fines herbes), with rich stocks and classic sauces like béchamel and hollandaise. Southern "
+              "French food uses more olive oil, tomatoes and herbes de Provence. It's almost never spicy.",
+    "greek": "Greek food is built on olive oil, lemon, garlic, oregano, dill and mint, with feta, yogurt, olives, "
+             "tomatoes, eggplant and grilled meat or fish. It's fresh and herby rather than spicy.",
+    "korean": "Korean cooking is bold and savory-spicy: gochujang (chili paste), gochugaru (chili flakes), doenjang "
+              "(soybean paste), soy sauce, garlic, sesame oil and scallions, with kimchi at almost every meal. Many "
+              "dishes are spicy, but barbecue, bibimbap without the sauce and japchae are mild.",
+    "vietnamese": "Vietnamese food is fresh and bright: fish sauce, lime, rice noodles, and piles of fresh herbs like "
+                  "mint, cilantro and Thai basil, with lemongrass, garlic and chili. It's usually mild, with chili "
+                  "and sauces on the table so you choose the heat.",
+    "spanish": "Spanish cooking runs on olive oil, garlic, smoked paprika (pimentón), saffron, tomatoes, peppers and "
+               "onions, with cured ham, chorizo and seafood. It's flavorful but rarely spicy hot.",
+    "middle_eastern": "Middle Eastern cooking uses olive oil, lemon, garlic, tahini, chickpeas, parsley and mint, with "
+                      "spices like cumin, coriander, sumac, za'atar and cinnamon. It's aromatic rather than hot.",
+    "turkish": "Turkish cooking uses olive oil, yogurt, tomatoes, peppers, eggplant, mint and parsley, with spices "
+               "like cumin, sumac, paprika and pul biber (mild chili flakes). Some kebabs, like Adana, are spicy, but "
+               "most dishes are gently seasoned.",
+    "moroccan": "Moroccan food is warmly spiced rather than hot: cumin, cinnamon, ginger, turmeric, paprika and saffron "
+                "(often blended as ras el hanout), with preserved lemons, olives, dried fruit, honey, mint and "
+                "cilantro. Harissa adds heat on the side.",
+    "ethiopian": "Ethiopian food gets its flavor from berbere, a fiery blend of chilies, fenugreek, cardamom, "
+                 "coriander and other spices, and niter kibbeh, spiced clarified butter. Many stews are spicy, while "
+                 "alicha dishes are mild and turmeric-based.",
+    "caribbean": "Caribbean food is bold and often spicy: scotch bonnet peppers, allspice, thyme, garlic, scallions "
+                 "and ginger, with coconut milk, lime, rice and beans and plantains. Jerk seasoning is the famous "
+                 "fiery one.",
+    "cajun": "Cajun and Creole cooking starts with the 'holy trinity' of onion, celery and bell pepper, plus garlic, "
+             "a dark roux and spices like cayenne, paprika, thyme and black pepper. It's flavorful and can be "
+             "quite spicy.",
+    "persian": "Persian cooking is fragrant rather than hot: saffron, dried lime, turmeric, cinnamon and rose water, "
+               "with lots of fresh herbs, pomegranate, walnuts, dried fruit and fluffy basmati rice.",
+    "west_african": "West African cooking builds on tomatoes, onions and hot peppers like scotch bonnet, with palm "
+                    "oil, ginger, garlic, peanuts and smoked fish or crayfish for depth. Many dishes are spicy.",
+    "peruvian": "Peruvian food mixes Andean, Spanish, Chinese and Japanese influences: ají amarillo (a fruity yellow "
+                "chili), lime, red onion, cilantro, potatoes and corn. Ají peppers give a gentle to medium heat.",
+    "brazilian": "Brazilian food centers on black beans, rice, cassava, coconut milk, dendê (palm) oil, lime and "
+                 "grilled meats, with garlic and onion as the base. It's generally mild, with hot pepper sauce on "
+                 "the side.",
+    "filipino": "Filipino cooking balances sour, salty and sweet: vinegar, soy sauce, calamansi (a small citrus), "
+                "garlic, onion, bay leaves, fish sauce (patis) and coconut milk. It's usually mild.",
+    "indonesian": "Indonesian food uses sweet soy sauce (kecap manis), sambal chili paste, shallots, garlic, "
+                  "lemongrass, galangal, turmeric, coconut milk and peanuts. Sambal on the side brings plenty of heat.",
+    "malaysian": "Malaysian cooking mixes Malay, Chinese and Indian flavors: coconut milk, lemongrass, chili sambal, "
+                 "belacan (shrimp paste), tamarind, pandan and curry spices. Many dishes are spicy.",
+    "german": "German cooking is hearty and mild: pork, potatoes, cabbage, bread and sausages, seasoned with mustard, "
+              "caraway, juniper, marjoram, dill and vinegar for tang. It's almost never spicy.",
+    "british": "British cooking is simple and mild: roast meats with gravy, potatoes, root vegetables and peas, with "
+               "mustard, horseradish, mint sauce, thyme and sage as the main seasonings.",
+    "american": "American food draws on many cuisines; the core flavors are smoky barbecue, butter, cheese, black "
+                "pepper, garlic and ketchup-sweet sauces, with regional heat from Cajun spice, Tex-Mex chilies and "
+                "Nashville hot chicken.",
+    "mediterranean": "Mediterranean cooking is built on olive oil, lemon, garlic, tomatoes, beans, whole grains, fish "
+                     "and fresh herbs like oregano, basil, parsley and mint. It's fresh and mild, and one of the "
+                     "healthiest ways to eat.",
+    "tex_mex": "Tex-Mex leans on cumin, chili powder, garlic, yellow cheese, beef, flour tortillas and canned or fresh "
+               "chilies, heavier and cheesier than food in Mexico. Heat ranges from mild queso to spicy salsas.",
+    "southern": "Southern cooking uses butter, bacon fat, buttermilk, cornmeal, smoked pork, black pepper and hot "
+                "sauce, with greens, beans and biscuits. It's comforting more than spicy.",
+}
+# Mild dishes for "I don't like spicy food" asks about the spicier cuisines.
+MILD = {
+    "thai": "For mild Thai food, try pad see ew (wide noodles with soy and Chinese broccoli), pad thai, massaman curry, "
+            "chicken satay with peanut sauce, cashew chicken, khao pad (fried rice) or tom kha gai (coconut chicken "
+            "soup), and ask for \"no chili\" or \"mai pet.\" Mango sticky rice is a safe, sweet finish.",
+    "indian": "For mild Indian food, go for butter chicken, chicken korma, tikka masala, dal makhani, palak paneer, "
+              "biryani and tandoori chicken, with naan and a cooling raita or mango lassi. Ask for mild, since most "
+              "restaurants adjust the heat.",
+    "korean": "For mild Korean food, try bulgogi, galbi (barbecued short ribs), japchae, bibimbap with the gochujang on "
+              "the side, Korean fried chicken in soy garlic sauce, and kimbap (rice rolls).",
+    "mexican": "Most Mexican food can be mild: try tacos with grilled chicken or carne asada, quesadillas, enchiladas "
+               "with green sauce, tamales, pozole and guacamole, and add salsa only to taste.",
+    "chinese": "For mild Chinese food, try Cantonese dishes like sweet and sour chicken, char siu (barbecue pork), "
+               "beef with broccoli, chow mein, fried rice, wonton soup and dim sum, and skip the Sichuan and Hunan "
+               "specials.",
+}
+MILD_WORDS = ("mild", "not spicy", "do not like spicy", "do not like spice", "is not spicy", "are not spicy",
+              "less spicy", "without spice", "no spice", "cannot handle spice", "cannot handle spicy", "not too spicy",
+              "nothing spicy", "do not eat spicy", "hate spicy", "sensitive to spice")
+
+
+def _flavor_answer(key, text):
+    mild = MILD.get(key)
+    if not mild:
+        return text
+    return lambda turn, ctx: mild if turn.has_any(MILD_WORDS) else text
+
+
+FLAVOR_WORDS = ["mild", "ingredient", "ingredients", "spice", "spices", "spicy", "spiciness", "hot", "heat", "flavor",
+                "flavors", "flavour", "flavours", "seasoning", "seasonings", "herbs", "taste", "tastes",
+                "season their food", "staples", "pantry"]
+
+
 def _entries(key, names, dishes, sweets, breakfast, extra_not):
     """Dishes, desserts and breakfast entries for one cuisine. Desserts and breakfast are narrower than any
     list row, so they carry +0.12 and win over a generic dessert or breakfast list."""
@@ -440,10 +554,11 @@ def _entries(key, names, dishes, sweets, breakfast, extra_not):
                         n + " breakfast", n + " meal*", n + " cooking", n + " recipe*", n + " sweets",
                         n + " street food", n + " specialt*", n + " pastr*", n + " cake*"]
     nots = NOT_FOOD_FOR + NOT_CUISINE + list(extra_not)
+    flavors = FLAVORS.get(key)
     out = [{"id": "food.cuisine." + key,
             "any": phrases,
             "also": [FOOD_WORDS],
-            "not": nots + SWEET_WORDS + BREAKFAST_WORDS,
+            "not": nots + SWEET_WORDS + BREAKFAST_WORDS + (FLAVOR_WORDS if flavors else []),
             "weight": -0.1 if key in COVERED else 0.0,
             "answers": [dishes]}]
     if sweets:
@@ -452,6 +567,10 @@ def _entries(key, names, dishes, sweets, breakfast, extra_not):
     if breakfast:
         out.append({"id": "food.cuisine." + key + ".breakfast", "any": phrases, "also": [BREAKFAST_WORDS],
                     "not": nots, "weight": 0.16, "answers": [breakfast]})
+    if flavors:
+        out.append({"id": "food.cuisine." + key + ".flavors", "any": phrases, "also": [FLAVOR_WORDS],
+                    "not": nots + ["hot dog", "hot dogs", "hot pot", "too spicy", "spicy food make", "heartburn",
+                                   "stomach", "allergy"], "weight": 0.16, "answers": [_flavor_answer(key, flavors)]})
     return out
 
 
