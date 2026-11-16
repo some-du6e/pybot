@@ -46,7 +46,12 @@ _EXPLICIT = re.compile(
     r"|confus\w*|different (?:from|than|to)|(?:decide|deciding|choose|choosing|pick|picking"
     r"|torn|stuck|debating|undecided) between)\b"
     r"|\b(?:is|are|was|were|how) (?:\w+ ){1,8}different\b"
-    r"|\btell (?:\w+ ){1,5}(?:from|apart)\b")
+    r"|\btell (?:\w+ ){1,5}(?:from|apart)\b"
+    r"|\bseparat(?:e|es|ed|ing) (?:\w+ ){1,5}from\b|\bin common\b"
+    r"|\b(?:another|other|different|same) (?:name|word|term) for\b")
+# "which one should I use, X or Y", "I never know whether to say X or Y": an "or" choice with
+# a choice word is as strong as the parser's comparison ask.
+_CHOICE_WORD = re.compile(r"\b(?:which|whether|should (?:i|we)|better|prefer|recommend|go with|choose|pick)\b")
 # "can i use baking powder instead of baking soda", "what can i substitute for butter"
 _SWAP = re.compile(r"\b(?:instead of|in place of|substitut\w*|swap\w*|replac\w*|stand in for)\b")
 # "is a mile longer than a kilometer", "are dogs smarter than cats"
@@ -66,7 +71,8 @@ _KEYWORDS = ("difference differences differ differs differed differing different
              "compares comparing comparison comparisons alike similar similarity similarities "
              "same apart interchangeable interchangeably mix mixing mixed confuse confused "
              "confusing confusion or than better worse between tell instead substitute substitutes "
-             "substituting substitution swap replace replacing")
+             "substituting substitution swap replace replacing separate separates separated "
+             "separating common another name word term whether which prefer choose pick")
 
 
 def _plurals(word):
@@ -133,6 +139,12 @@ def _joined(words, sides, joiners):
     return False
 
 
+def _negated(words, sides):
+    """True for "won't eat wet or dry food": a negation just before the pair."""
+    first = min(s for found in sides.values() for (s, e) in found)
+    return any(w in _NEGATION for w in words[max(0, first - 3):first])
+
+
 def _listed(words, sides):
     """True for "any vitamins or supplements", "some cats or dogs": a request for examples,
     not a choice between the two."""
@@ -151,6 +163,9 @@ _SIDES = [re.compile(p) for p in (
     r"\b(?:is|are|was|were) (?P<a>.+?) (?:the same as|similar to|different from|different than) (?P<b>.+)",
     r"\b(?:is|are|was|were) (?P<a>.+?) and (?P<b>.+?) (?:the same|similar|different|alike)\b",
     r"\b(?:mix|mixing|mixed) up (?P<a>.+?) and (?P<b>.+)",
+    r"\bseparat(?:e|es|ed|ing) (?P<a>.+?) from (?P<b>.+)",
+    r"\b(?:is|are) (?P<a>.+?) (?:just )?(?:another|a different|the same) (?:name|word|term) for (?P<b>.+)",
+    r"\bwhat do (?P<a>.+?) and (?P<b>.+?) have in common",
     r"^(?P<a>[a-z0-9' ]+?) (?:vs|versus|v) (?P<b>.+)",
 )]
 _SIDE_LEAD = re.compile(r"^(?:(?:a|an|the|some|my|your|our|their|between|like)\s+)+")
@@ -331,8 +346,8 @@ class Compare(object):
             explicit = _EXPLICIT.search(sent) is not None
             comparative = _COMPARATIVE.search(sent) is not None
             swap = _SWAP.search(sent) is not None
+            choice = _CHOICE_WORD.search(sent) is not None
             asks = sent.endswith("?") or turn.question
-            negated = any(w in _NEGATION for w in words)
             found = self._matches(words, padded)
             if explicit and not found and _REFERS.intersection(words):
                 referential = True
@@ -343,9 +358,9 @@ class Compare(object):
                     score = SCORE_PARSED
                 elif swap:
                     score = SCORE_SWAP
-                elif asks and not negated and _joined(words, sides, _JOIN_OR) \
-                        and not _listed(words, sides):
-                    score = SCORE_CHOICE
+                elif _joined(words, sides, _JOIN_OR) and not _listed(words, sides) \
+                        and not _negated(words, sides) and (asks or choice):
+                    score = SCORE_PARSED if choice else SCORE_CHOICE
                 else:
                     continue
                 key = (score, self._rank(idx, sides, words))

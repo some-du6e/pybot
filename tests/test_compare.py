@@ -44,6 +44,14 @@ class CompareMatchTest(unittest.TestCase):
         self.assertPair("Is a mile longer than a kilometer?", "measurement.kilometer_mile")
         self.assertPair("I can't decide between a hostel and a hotel for my trip.", "stay.hotel_hostel")
 
+    def test_more_shapes(self):
+        self.assertPair("What separates a hare from a rabbit?", "animals.rabbit_hare")
+        self.assertPair("Is a cappuccino just another name for a latte?", "coffee.espresso_drinks")
+        self.assertPair("What do frogs and toads have in common?", "animals.frog_toad")
+        self.assertPair("I can never remember whether to write fewer or less.", "grammar.fewer_less")
+        self.assertPair("Which one should I use for brownies, white sugar or brown sugar?", "sugar.white_brown")
+        self.assertQuiet("My dog does not like wet or dry food.")
+
     def test_choices(self):
         self.assertPair("Should I get a cat or a dog?", "pets.cat_dog")
         self.assertPair("Yoga or pilates for someone just starting out?", "fitness.yoga_pilates")
