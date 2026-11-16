@@ -138,6 +138,9 @@ class Fallback(object):
         wanted = SLOTS.get(_kind(turn), ("tip",))[0]
         best, best_key = None, None
         for t in self._topics:
+            if t.general and wanted == "fact" and "fact" not in t.slots:
+                # An area tip doesn't answer a question of fact; the honest reply does better (val).
+                continue
             n = t.hits(text, focus)
             if n:
                 # Equal matches: prefer the topic that has the slot this kind of ask wants.

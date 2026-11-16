@@ -178,6 +178,12 @@ class NearMissTest(unittest.TestCase):
         self.assertNotEqual(topic_id("I want to learn a musical instrument but can't pick one."), "ent.theater")
         self.assertNotEqual(topic_id("My team at work keeps missing deadlines because nobody communicates."), "sports.coaching")
 
+    def test_area_defaults_do_not_answer_questions_of_fact(self):
+        # only the Family default matches, and its general tip can't answer this
+        self.assertIn(propose("What is the oldest family business in the world?").text, fallback.GENERIC_Q)
+        # but it still helps with a vague ask
+        self.assertNotIn(propose("Things have been tense with my in-laws lately. Any advice?").text, fallback.GENERIC_Q)
+
     def test_no_topic_keeps_the_old_reply(self):
         c = propose("Hmm, what about that thing I mentioned?")
         self.assertIn(c.text, fallback.GENERIC_Q)

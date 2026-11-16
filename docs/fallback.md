@@ -8,7 +8,10 @@
   `fact` (what / why / explain / compare / how much). A missing slot falls back to `tip`.
   The follow-up `ask` is added except after a `fact`, and only if the reply stays within 300 chars.
 - School primers (`topics/school.py`) use one text for every ask and no follow-up.
-- Ids ending in `.general` are area defaults and lose to any matching subtopic.
+- Ids ending in `.general` are area defaults and lose to any matching subtopic. They are skipped
+  for questions of fact (what / why / how much ...), where their general tip doesn't answer and the
+  honest reply scored better on val; dropping them for advice asks too lost 0.14 on val.
+- Follow-up questions help: removing them lost 0.45 on dev and 0.66 on val.
 - Live and local asks (`understanding/live.py`: next bus, weather today, near me, in my city,
   ticket prices, "what X do you offer") keep the old ask-for-details reply word for word: it
   scores 0.6 to 0.9 against references that invent local facts. Messages with no topic keep it too.
@@ -20,6 +23,14 @@ Whole words on the normalized message with "'s" dropped; a bare word also matche
 matched "raising"). Score = words covered by `any` matches (words in the ask clause count twice)
 + 1 per `also` group; ties go to the topic that has the slot the ask wants, then to more
 characters matched, then file order. Keep `also` words out of `any`, or the topic gates itself.
+
+## The judge-order gate
+
+The gate re-judges winning changed replies with the order swapped and fails on any that win in
+only one order. Near-ties do this: a reply that answers a different facet than asked (lifting
+advice for "what should I eat to gain muscle"), or one that restates the reference. To find a
+hidden val flip, move topic files out of `pybot/topics/` into `.swarm/` and re-run `swarm eval`
+(cached judgments make it quick); a broad `sleep.general` default was the culprit once.
 
 ## Adding topics
 
