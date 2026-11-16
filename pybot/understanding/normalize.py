@@ -61,4 +61,11 @@ def make_turn(raw):
     text = normalize(raw)
     words = [w for w in text.split() if w != "?"]
     question = "?" in text or (bool(words) and words[0] in _QUESTION_START)
-    return Turn(raw, text, words, question)
+    turn = Turn(raw, text, words, question)
+    p = _asks.parse(raw)
+    turn.sentences, turn.focus, turn.qtype = p.sentences, p.focus, p.qtype
+    turn.subject, turn.topic, turn.asks = p.subject, p.topic, p.asks
+    return turn
+
+
+from . import asks as _asks  # noqa: E402  (asks imports normalize() from this module)

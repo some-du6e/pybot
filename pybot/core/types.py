@@ -30,9 +30,19 @@ class Turn(object):
     words     tokens of `text`
     wordset   frozenset(words)
     question  True when the message asks something
+
+    Filled by make_turn from understanding/asks.py (see docs/understanding.md):
+    sentences normalized sentences, in order
+    focus     normalized text of the ask clause ("any easy lunch ideas ?")
+    qtype     kind of ask: definition, used_for, list, comparison, howto, advice, yesno,
+              why, when, quantity, opinion, explain, fact, request or statement
+    subject   what the ask is about, articles stripped ("easy lunch"); "" if unknown
+    topic     what the context clauses are about ("peru with mum in may"); "" if none
+    asks      ((qtype, subject), ...) for every ask in the message, in order
     """
 
-    __slots__ = ("raw", "text", "padded", "words", "wordset", "question", "tags")
+    __slots__ = ("raw", "text", "padded", "words", "wordset", "question", "tags",
+                 "sentences", "focus", "qtype", "subject", "topic", "asks")
 
     def __init__(self, raw, text, words, question):
         self.raw = raw
@@ -42,6 +52,12 @@ class Turn(object):
         self.wordset = frozenset(words)
         self.question = question
         self.tags = set()
+        self.sentences = (text,) if text else ()
+        self.focus = text
+        self.qtype = "statement"
+        self.subject = ""
+        self.topic = ""
+        self.asks = ()
 
     def has(self, phrase):
         """Whole-word phrase test on the normalized text."""
