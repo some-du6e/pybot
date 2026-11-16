@@ -33,6 +33,18 @@ def _boards(turn, ctx):
             "boards with food-grade mineral oil now and then, and replace any board with deep grooves.")
 
 
+def _handle_raw(turn, ctx):
+    if has(turn, ("chicken", "poultry", "turkey")):
+        return ("Keep raw chicken in the fridge until you cook it, sealed on the bottom shelf so juices can't drip. Wash "
+                "your hands with soap for 20 seconds before and after touching it, use a separate cutting board and "
+                "knife, and don't rinse it, which only splashes bacteria around the sink. Cook it until the thickest "
+                "part reaches 165 F (74 C), and never put cooked chicken back on the plate that held it raw.")
+    return ("Keep raw meat cold and sealed on the bottom shelf of the fridge, wash your hands with soap for 20 seconds "
+            "before and after handling it, and give it its own cutting board and knife. Never put cooked food back on "
+            "a plate that held raw meat, and cook it through: 165 F (74 C) for poultry, 160 F (71 C) for ground meat, "
+            "and 145 F (63 C) for steaks, chops and fish.")
+
+
 def _refreeze(turn, ctx):
     lead = "Yes, if it was thawed in the fridge. " if is_yesno(turn) else "If it was thawed in the fridge, "
     return lead + ("Raw or cooked meat thawed that way can go back in the freezer within a day or two, though the "
@@ -75,6 +87,17 @@ ENTRIES = [
      "answers": ["The surest test is an instant-read thermometer in the thickest part: " + TEMPS + " Without one, "
                  "chicken juices should run clear and the meat shouldn't be pink at the bone, and fish should be "
                  "opaque and flake easily with a fork."]},
+
+    {"id": "cooking.safety.handle_raw_meat",
+     "any": ["handle", "handling", "safely", "food safety", "safety tips", "prevent food poisoning",
+             "avoid food poisoning", "avoid getting sick", "salmonella", "bacteria", "germs", "hygiene", "hygienic"],
+     "also": [["chicken", "raw chicken", "raw meat", "poultry", "meat", "turkey", "ground beef", "pork", "seafood",
+               "raw fish"]],
+     "not": NOT_ILLNESS + ["can not handle", "handle eating", "thaw", "thawing", "defrost", "defrosting", "wash",
+                           "washing", "rinse", "cutting board", "cutting boards", "internal temperature",
+                           "steak doneness", "medium rare", "grill", "grilling", "smoker", "raw diet", "vegan",
+                           "vegetarian", "ethical", "farm", "farms", "factory"] + NOT_FOOD_FOR,
+     "answers": [_handle_raw]},
 
     {"id": "cooking.safety.cutting_boards",
      "any": ["cutting board", "cutting boards", "chopping board", "chopping boards", "butcher block"],

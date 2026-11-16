@@ -117,6 +117,18 @@ def _flour_swap(turn, ctx):
             "yeast recipes; the bread will just be a little softer and less chewy.")
 
 
+def _pizza(turn, ctx):
+    if turn.has("dough") and has(turn, ("make", "making", "homemade", "recipe", "scratch", "knead", "kneading")):
+        return ("For two 12 inch (30 cm) pizzas, mix 500 g (4 cups) of bread or all-purpose flour, 325 ml (1 1/3 cups) of "
+                "warm water, 7 g (one packet) of instant yeast, 10 g (2 teaspoons) of salt and a tablespoon of olive "
+                "oil. Knead 8 to 10 minutes until smooth, then let it rise until doubled, 1 to 2 hours, or overnight in "
+                "the fridge for better flavor. Bake as hot as your oven goes on a preheated stone or tray.")
+    return ("Bake pizza as hot as your oven goes, usually 475 to 500 F (245 to 260 C), on a pizza stone or steel (or an "
+            "upside-down baking sheet) preheated for 45 minutes to an hour; it takes about 8 to 12 minutes. Stretch "
+            "the dough by hand rather than rolling it, go light on the sauce and toppings so the middle isn't soggy, "
+            "and let cold dough sit at room temperature for 30 minutes first so it stretches easily.")
+
+
 def _sourdough(turn, ctx):
     if turn.has("starter") or not has(turn, ("bread", "loaf", "bake", "baking")):
         return ("Stir 50 g of whole wheat or all-purpose flour with 50 g of lukewarm water in a jar, cover it loosely and "
@@ -317,7 +329,8 @@ ENTRIES = [
              "healthiest", "white bread", "whole wheat", "rye", "ducks", "birds", "not rise", "did not rise",
              "does not rise", "will not rise", "flat", "dense", "why does", "why do", "why did", "why is",
              "why will", "what makes", "science",
-             "carbon dioxide", "chemistry", "chemical", "meatloaf", "cake", "cakes"] + NOT_FOOD_FOR,
+             "carbon dioxide", "chemistry", "chemical", "meatloaf", "cake", "cakes", "knead", "kneading",
+             "kneaded"] + NOT_FOOD_FOR,
      "answers": ["A simple first loaf needs just flour, water, yeast and salt: about 500 g (4 cups) of bread flour, "
                  "350 ml (1 1/2 cups) of warm water, 7 g (one packet) of instant yeast and 10 g (2 teaspoons) of "
                  "salt. Knead for 8 to 10 minutes until smooth and stretchy, let it rise until doubled (1 to 2 hours), "
@@ -382,11 +395,39 @@ ENTRIES = [
      "not": ["order", "ordering", "delivery", "near me", "restaurant", "place", "places", "healthy", "healthier",
              "calories", "toppings", "topping", "frozen pizza", "reheat", "reheating", "leftover", "leftovers",
              "party", "slice", "slices", "how many pizzas", "dominos", "pizza hut", "pizza oven"] + NOT_FOOD_FOR,
-     "answers": ["Bake pizza as hot as your oven goes, usually 475 to 500 F (245 to 260 C), on a pizza stone or steel "
-                 "(or an upside-down baking sheet) preheated for 45 minutes to an hour; it takes about 8 to 12 "
-                 "minutes. Stretch the dough by hand rather than rolling it, go light on the sauce and toppings so the "
-                 "middle isn't soggy, and let cold dough sit at room temperature for 30 minutes first so it stretches "
-                 "easily."]},
+     "answers": [_pizza]},
+
+    {"id": "cooking.bake.melt_chocolate",
+     "any": ["melt chocolate", "melting chocolate", "melt the chocolate", "melted chocolate", "chocolate melt",
+             "chocolate seized", "chocolate seize", "chocolate seizing", "melt chocolate chips",
+             "melting chocolate chips", "chocolate went grainy", "chocolate is grainy"],
+     "not": ["fountain", "car", "summer", "hot car", "dog", "dogs"],
+     "answers": ["Chop the chocolate into small, even pieces and melt it gently: in the microwave at 50 percent power in "
+                 "20 to 30 second bursts, stirring between each, or in a heatproof bowl over barely simmering water "
+                 "without letting the bowl touch it. Keep every drop of water out, since even a little makes chocolate "
+                 "seize into a grainy lump; if it does, stir in a teaspoon of hot water or neutral oil to rescue it for "
+                 "baking."]},
+
+    {"id": "cooking.bake.room_temperature",
+     "any": ["room temperature", "soften butter", "softened butter", "soften the butter", "softening butter"],
+     "also": [["butter", "eggs", "egg", "ingredients", "milk", "cream cheese", "baking", "bake", "cake", "cookies",
+               "recipe", "recipes", "batter"]],
+     "not": ["wine", "beer", "store", "storing", "leave", "left", "how long can", "safe", "fridge", "water",
+             "aquarium", "fish", "bottle", "formula", "leftover", "leftovers", "spoil", "spoiled", "go bad"]
+            + NOT_FOOD_FOR,
+     "answers": ["Room-temperature butter traps tiny air bubbles when you cream it with sugar, which makes cakes and "
+                 "cookies lighter, and room-temperature eggs and milk blend in smoothly instead of making the batter "
+                 "curdle. Take them out 30 to 60 minutes ahead; in a hurry, cut the butter into small cubes or grate "
+                 "it, and set the eggs in a bowl of warm water for 10 minutes."]},
+
+    {"id": "cooking.bake.knead",
+     "any": ["knead", "kneading", "kneaded"],
+     "not": ["massage", "paws", "making biscuits", "muscles", "back"] + NOT_FOOD_FOR,
+     "answers": ["Push the dough away with the heel of your hand, fold it back over, give it a quarter turn and repeat "
+                 "for 8 to 10 minutes, until it's smooth, springy and only slightly tacky. To check, stretch a small "
+                 "piece thin: if it lets light through without tearing (the windowpane test), the gluten is ready. "
+                 "Add as little extra flour as you can, and a stand mixer with a dough hook does the job in 5 to 7 "
+                 "minutes."]},
 
     {"id": "cooking.bake.sourdough",
      "any": ["sourdough starter", "sourdough"],

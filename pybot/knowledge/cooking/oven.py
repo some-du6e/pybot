@@ -6,7 +6,7 @@ Cakes, bread and pizza live in baking.py, safe internal temperatures in safety.p
 stovetop chicken and steak in frying.py.
 """
 
-from ._shared import NOT_FOOD_FOR
+from ._shared import NOT_FOOD_FOR, has
 
 ROAST = ["roast", "roasts", "roasting", "roasted", "oven", "ovens", "sheet pan", "oven roast", "oven roasted"]
 STOVETOP = ["in a pan", "on the stove", "stovetop", "stove top", "skillet", "frying pan", "pan fry", "pan fried",
@@ -14,6 +14,34 @@ STOVETOP = ["in a pan", "on the stove", "stovetop", "stove top", "skillet", "fry
 OTHER_METHODS = ["grill", "grilled", "grilling", "barbecue", "bbq", "air fryer", "air fry", "slow cooker",
                  "crock pot", "crockpot", "instant pot", "pressure cooker", "smoker", "deep fry", "deep fried", "fry",
                  "fried", "frying"]
+
+def _roast_vegetables(turn, ctx):
+    if has(turn, ("potato", "potatoes", "spuds")) and has(turn, ("crispy", "crisp", "crispier", "crunchy")):
+        return ("For crispy roast potatoes, cut them into chunks, boil them in salted water for 8 to 10 minutes until the "
+                "edges soften, then drain and shake them in the pot to rough up the surfaces. Tip them into a pan of "
+                "oil or fat that has been heating in a 425 F (220 C) oven, turn them to coat, and roast 40 to 50 "
+                "minutes, flipping once, until deep golden and crunchy.")
+    return ("Roast most vegetables at 425 F (220 C). Cut them into even pieces, toss with a little oil and salt, and "
+            "spread them in a single layer with some space so they brown instead of steaming. Dense ones like "
+            "potatoes, carrots, squash and beets take 30 to 45 minutes; broccoli, cauliflower, Brussels sprouts, "
+            "peppers and zucchini take 15 to 25. Turn them once halfway through.")
+
+
+def _lamb(turn, ctx):
+    if has(turn, ("chop", "chops", "rack", "cutlets")):
+        return ("Lamb chops cook fast: season them well and sear in a very hot pan or on the grill for 3 to 4 minutes per "
+                "side for medium-rare, about 130 to 135 F (54 to 57 C) inside. A whole rack of lamb takes about 15 to "
+                "20 minutes at 425 F (220 C) after browning. Rest it 5 minutes; garlic, rosemary and a squeeze of "
+                "lemon are the classic partners.")
+    if has(turn, ("shoulder", "slow", "pulled", "tender")):
+        return ("Lamb shoulder loves long, slow cooking: rub it with garlic, rosemary, salt and olive oil, add a splash of "
+                "stock or wine, cover tightly and roast at 300 F (150 C) for about 4 hours, until it pulls apart with a "
+                "fork. Uncover for the last 20 to 30 minutes at 400 F (200 C) to crisp the outside.")
+    return ("Roast a bone-in leg of lamb at 350 F (175 C) for about 20 minutes per pound, until the thickest part reads "
+            "130 to 135 F (54 to 57 C) for medium-rare or 140 F (60 C) for medium. Cut small slits all over and push "
+            "in slivers of garlic and sprigs of rosemary first, rub it with olive oil and salt, and rest it 15 to 20 "
+            "minutes before carving.")
+
 
 ENTRIES = [
     {"id": "cooking.oven.roast_vegetables",
@@ -25,10 +53,7 @@ ENTRIES = [
      "not": ["chicken", "turkey", "beef", "pork", "lamb", "ham", "pot roast", "steak", "salmon", "fish",
              "baked potato", "baked potatoes", "bake potatoes", "whole potatoes", "jacket potato", "jacket potatoes",
              "garden", "grow", "growing", "plant", "planting"] + OTHER_METHODS + NOT_FOOD_FOR,
-     "answers": ["Roast most vegetables at 425 F (220 C). Cut them into even pieces, toss with a little oil and "
-                 "salt, and spread them in a single layer with some space so they brown instead of steaming. Dense "
-                 "ones like potatoes, carrots, squash and beets take 30 to 45 minutes; broccoli, cauliflower, "
-                 "Brussels sprouts, peppers and zucchini take 15 to 25. Turn them once halfway through."]},
+     "answers": [_roast_vegetables]},
 
     {"id": "cooking.oven.best_roasting_vegetables",
      "any": ["best vegetables", "good vegetables", "which vegetables", "what vegetables", "what veggies",
@@ -179,4 +204,33 @@ ENTRIES = [
                  "recipe temperature by about 25 F (15 C), or keep it and start checking 5 to 10 minutes early. "
                  "The fan is great for roasting vegetables and meat and for crisp cookies; for delicate cakes, "
                  "custards and quick breads, many bakers switch it off."]},
+
+    {"id": "cooking.oven.meatloaf",
+     "any": ["meatloaf", "meat loaf"],
+     "also": [ROAST + ["cook", "cooking", "bake", "baking", "how long", "temperature", "done", "dry", "moist",
+                       "fall apart", "falls apart", "falling apart", "make", "making", "tips"]],
+     "not": ["recipe ideas", "sides", "side dish", "side dishes", "serve with", "leftover", "leftovers"]
+            + NOT_FOOD_FOR,
+     "answers": ["Bake a 2 lb (900 g) meatloaf at 350 F (175 C) for about 1 hour to 1 hour 15 minutes, until the center "
+                 "reaches 160 F (71 C). Mix in breadcrumbs soaked in milk and an egg so it stays moist and holds "
+                 "together, shape it free-form on a lined sheet pan so the outside browns, glaze it with ketchup and "
+                 "brown sugar for the last 15 minutes, and rest it 10 minutes before slicing."]},
+
+    {"id": "cooking.oven.meatballs",
+     "any": ["meatball", "meatballs"],
+     "also": [ROAST + ["cook", "cooking", "bake", "baking", "how long", "temperature", "fry", "frying", "pan", "done",
+                       "dry", "tender", "soft", "fall apart", "falling apart", "make", "making", "tips", "tough"]],
+     "not": ["ikea", "restaurant", "near me", "recipe ideas", "sides", "leftover", "leftovers"] + NOT_FOOD_FOR,
+     "answers": ["For tender meatballs, mix the meat with breadcrumbs soaked in milk, an egg, grated onion or garlic and "
+                 "Parmesan, without overworking it. Roll them about 1 1/2 inches (4 cm) across and bake them on a lined "
+                 "sheet at 400 F (200 C) for 18 to 22 minutes, or brown them in a pan for 8 to 10 minutes and finish "
+                 "simmering in sauce, until they reach 160 F (71 C) inside."]},
+
+    {"id": "cooking.oven.lamb",
+     "any": ["lamb", "leg of lamb", "lamb chops", "rack of lamb", "lamb shoulder", "lamb roast", "roast lamb"],
+     "also": [ROAST + ["cook", "cooking", "cooked", "bake", "how long", "temperature", "degrees", "medium rare",
+                       "per pound", "tender", "make", "making", "sear", "pan", "grill", "slow"]],
+     "not": ["mary had", "lambs", "sheep", "farm", "farming", "baby lamb", "spring lamb born", "lamb of god",
+             "silence of the lambs"] + NOT_FOOD_FOR,
+     "answers": [_lamb]},
 ]

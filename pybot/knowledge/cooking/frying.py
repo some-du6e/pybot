@@ -160,6 +160,55 @@ ENTRIES = [
                  "golden and 165 F (74 C) in the center. Thighs take about the same time and stay juicier. Let the "
                  "chicken rest 5 minutes before slicing so the juices stay in."]},
 
+    {"id": "cooking.fry.pan_fish",
+     "any": ["salmon", "salmon fillet", "salmon fillets", "fish fillet", "fish fillets", "cod", "tilapia", "halibut",
+             "sea bass", "trout", "white fish", "fish"],
+     "also": [["pan", "skillet", "stove", "stovetop", "stove top", "pan fry", "pan fried", "pan frying", "pan sear",
+               "pan seared", "crispy skin", "frying pan"]],
+     "not": ["fishing", "fish tank", "tank", "aquarium", "goldfish", "betta", "pond", "river", "oven", "bake",
+             "baked", "baking", "deep fry", "deep fried", "batter", "battered", "fish and chips", "sheet pan",
+             "air fryer"] + NOT_GRILL + NOT_FOOD_FOR,
+     "answers": ["Pat the fillets very dry and season them, then heat a tablespoon of oil in a non-stick or "
+                 "well-seasoned pan over medium-high heat until it shimmers. Lay the fish in skin side down, press it "
+                 "flat for 10 seconds, and cook without moving it for 4 to 5 minutes, until the skin is crisp and the "
+                 "flesh is opaque most of the way up, then flip for 1 to 2 minutes. It's done when it flakes easily, "
+                 "about 145 F (63 C)."]},
+
+    {"id": "cooking.fry.shrimp",
+     "any": ["shrimp", "prawns", "prawn"],
+     "also": [["cook", "cooking", "cooked", "how long", "pan", "saute", "saut", "grill", "grilling", "boil",
+               "boiling", "overcook", "overcooked", "rubbery", "tough", "done", "devein", "peel", "peeling", "sear"]],
+     "not": ["allergy", "allergic", "aquarium", "tank", "pet shrimp", "thaw", "thawing", "defrost", "frozen",
+             "restaurant", "near me"] + NOT_FOOD_FOR,
+     "answers": ["Shrimp cook in just a few minutes, so have everything else ready first. Pat them dry, then saute them "
+                 "in a hot pan with a little oil or butter for 1 to 2 minutes per side (grill them about the same, or "
+                 "boil them for 2 to 3 minutes), until they turn pink and opaque and curl into a loose C shape. A "
+                 "tight O shape means they're overcooked and rubbery."]},
+
+    {"id": "cooking.fry.sausages",
+     "any": ["sausage", "sausages", "bratwurst", "brats", "hot dogs", "hot dog", "kielbasa", "italian sausage"],
+     "also": [["cook", "cooking", "how long", "pan", "fry", "frying", "bake", "baking", "oven", "grill", "grilling",
+               "boil", "boiling", "done", "pink", "temperature", "burst", "split", "splitting"]],
+     "not": ["hot dog stand", "my dog", "your dog", "a dog", "the dog", "dog food", "eating contest", "calories",
+             "healthy", "restaurant", "near me"] + [w for w in NOT_FOOD_FOR if w not in ("dog", "dogs")],
+     "answers": ["Cook fresh sausages gently so they don't burst: in a pan over medium-low heat with a splash of oil for "
+                 "12 to 15 minutes, turning often, or on a lined tray in a 400 F (200 C) oven for 20 to 25 minutes, "
+                 "turning once. They're done at 160 F (71 C) inside, or 165 F (74 C) for chicken and turkey sausage. "
+                 "Precooked sausages and hot dogs just need 5 to 8 minutes to heat through."]},
+
+    {"id": "cooking.fry.homemade_fries",
+     "any": ["french fries", "fries", "homemade fries", "oven fries", "potato wedges", "wedges"],
+     "also": [["make", "making", "homemade", "crispy", "crisp", "crispier", "soggy", "how", "at home",
+               "double fry", "bake", "oven"]],
+     "not": ["restaurant", "mcdonalds", "fast food", "calories", "healthy", "healthier", "near me", "order",
+             "oil", "oils", "air fryer", "air fry", "frozen", "lemon wedges", "lime wedges", "wedges of",
+             "golf", "shoes", "heels", "sandals"] + NOT_FOOD_FOR,
+     "answers": ["For crispy homemade fries, cut russet potatoes into 1/4 to 1/2 inch (1 cm) sticks, soak them in cold "
+                 "water for 30 minutes to rinse off starch, and dry them thoroughly. Fry them twice: first at 325 F "
+                 "(160 C) for 5 to 6 minutes until soft but pale, then at 375 F (190 C) for 2 to 3 minutes until "
+                 "golden, and salt them right away. For oven fries, toss them in oil and bake at 425 F (220 C) for "
+                 "30 to 35 minutes, flipping once."]},
+
     {"id": "cooking.fry.fried_rice",
      "any": ["fried rice"],
      "not": ["restaurant", "restaurants", "order", "near me", "calories", "takeout"] + NOT_FOOD_FOR,

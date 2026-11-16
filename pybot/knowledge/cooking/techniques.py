@@ -97,6 +97,46 @@ ENTRIES = [
                  "a paste. A garlic press or a Microplane is quicker. Add minced garlic to the pan near the end, "
                  "since it burns and turns bitter in under a minute over high heat."]},
 
+    {"id": "cooking.tech.juicy_chicken",
+     "any": ["chicken", "chicken breast", "chicken breasts"],
+     "also": [["juicy", "dry", "moist", "tender", "rubbery", "tough", "overcooked", "stringy", "chewy"]],
+     "not": ["oven", "bake", "baked", "baking", "roast", "roasted", "roasting", "grill", "grilled", "grilling",
+             "pan", "skillet", "slow cooker", "crock pot", "instant pot", "air fryer", "fried", "fry", "soup",
+             "salad", "sandwich", "coop", "backyard", "hens", "skin", "food", "kibble", "dry food"] + NOT_FOOD_FOR,
+     "answers": ["Salt or brine the chicken ahead, even 30 minutes helps, and pound breasts to an even thickness so the "
+                 "thin end doesn't dry out before the thick end is done. Cook it hot and fast, in a hot pan or a 425 F "
+                 "(220 C) oven, take it off as soon as the thickest part reads 160 to 165 F (71 to 74 C), and rest it "
+                 "5 minutes before slicing. Thighs are far more forgiving than breasts if yours keep drying out."]},
+
+    {"id": "cooking.tech.vegetables_well",
+     "any": ["vegetables", "veggies", "vegetable"],
+     "also": [["cook", "cooking", "prepare", "preparing", "make", "making"],
+              ["how", "best way", "tips", "mushy", "soggy", "tasty", "tastier", "taste better", "taste good",
+               "flavorful", "delicious", "boring", "bland", "flavor", "flavour"]],
+     "not": ["grow", "growing", "garden", "kids", "kid", "children", "child", "picky", "eat more", "get my",
+             "healthy", "healthier", "diet", "nutrients", "vitamins", "roast", "roasted", "roasting", "steam",
+             "steamed", "steaming", "grill", "grilled", "grilling", "boil", "boiled", "boiling", "stir fry", "soup",
+             "frozen", "canned", "store", "storing", "keep fresh", "vegetarian", "vegan", "recipes", "recipe"]
+            + NOT_FOOD_FOR,
+     "answers": ["Use high heat so vegetables brown instead of going soft and watery: roast them at 425 F (220 C) for 20 "
+                 "to 40 minutes, or saute them over medium-high heat for 5 to 8 minutes, in a single layer with a "
+                 "little oil and salt. Cook them just until tender-crisp, then finish with something bright, like a "
+                 "squeeze of lemon, garlic, chili flakes or a little Parmesan."]},
+
+    {"id": "cooking.tech.soup_basics",
+     "any": ["soup", "soups"],
+     "also": [["make", "making", "homemade", "from scratch", "how long", "simmer", "simmering", "tips", "how do i",
+               "how to", "basic", "first time", "beginner"]],
+     "not": ["too salty", "salty", "too thin", "thicken", "watery", "runny", "ideas", "restaurant", "near me",
+             "canned", "can of", "store", "storing", "freeze", "freezing", "reheat", "leftover", "leftovers",
+             "calories", "healthy", "sick", "cold", "flu", "soup kitchen", "volunteer", "chicken soup for the soul",
+             "spicy", "too spicy"] + NOT_FOOD_FOR,
+     "answers": ["Most soups follow the same pattern: soften a chopped onion, carrot and celery stick in olive oil for 5 "
+                 "to 8 minutes, add garlic and spices for a minute, then pour in about 4 cups (1 liter) of stock with "
+                 "your main ingredients, like vegetables, beans, lentils or chicken. Simmer 20 to 30 minutes until "
+                 "everything is tender, season with salt at the end, and blend part or all of it if you want it "
+                 "creamy."]},
+
     {"id": "cooking.tech.thicken",
      "any": ["thicken", "thickening", "thicker", "thickener", "too thin", "too watery", "too runny", "runny",
              "watery"],

@@ -43,6 +43,14 @@ ROUTES = [
     ("How long should I marinate chicken?", "cooking.grill.marinate"),
     ("I added too much salt to my soup. How do I fix it?", "cooking.tech.too_salty"),
     ("What spices go well with chicken?", "cooking.tech.spice_pairings"),
+    ("What are some food safety tips when handling raw meat?", "cooking.safety.handle_raw_meat"),
+    ("How do I make my roast potatoes really crispy?", "cooking.oven.roast_vegetables"),
+    ("How do I keep meatballs from falling apart?", "cooking.oven.meatballs"),
+    ("How long should I boil hot dogs?", "cooking.fry.sausages"),
+    ("How do I make crispy french fries at home?", "cooking.fry.homemade_fries"),
+    ("How do I keep chicken from getting dry?", "cooking.tech.juicy_chicken"),
+    ("How long do I knead bread dough?", "cooking.bake.knead"),
+    ("How do I make pizza dough from scratch?", "cooking.bake.pizza"),
 ]
 
 # Messages from other areas that mention cooking words but must not get a cooking answer.
@@ -67,6 +75,11 @@ NEAR_MISSES = [
     "How can I keep my kitchen knives organized?",
     "What should the water temperature be in my fish tank?",
     "I want to start playing basketball, what equipment do I need?",
+    "My dog ate a hot dog, is that okay?",
+    "Why does my cat knead my blanket?",
+    "I have a cold. Is chicken soup good for me?",
+    "How do I handle a difficult coworker?",
+    "What wedges should I use for golf?",
 ]
 
 
