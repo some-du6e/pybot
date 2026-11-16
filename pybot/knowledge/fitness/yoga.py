@@ -57,7 +57,7 @@ ENTRIES = [
      "any": ["at home", "home", "youtube", "video", "videos", "app", "apps", "online", "channel", "channels"],
      "also": [["yoga"]],
      "not": _POSE + _STRESS + ["mat", "mats", "pilates", "sleep", "bed", "back pain", "teacher training",
-                               "instructor", "studio near", "near me"],
+                               "instructor", "studio", "studios", "near me", "near my"],
      "answers": ["Yoga With Adriene on YouTube is the go-to: free, friendly sessions from 10 to 40 minutes, "
                  "including a '30 Days of Yoga' series for beginners. The Down Dog app builds a new class each "
                  "time for your level and the time you have, and Glo and Alo Moves offer paid classes with top "

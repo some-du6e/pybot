@@ -17,7 +17,9 @@ EXERCISE = ["exercise", "exercises", "exercising", "workout", "workouts", "work 
 
 PAIN = ["pain", "painful", "hurt", "hurts", "hurting", "injury", "injuries", "injured", "sprain", "sprained",
         "strain", "strained", "pulled", "broken", "fracture", "swollen", "swelling", "numb", "numbness",
-        "tingling", "cramp", "cramps", "surgery", "doctor", "physio", "physical therapy", "arthritis"]
+        "tingling", "cramp", "cramps", "surgery", "doctor", "physio", "physical therapy", "arthritis", "broke",
+        "fractured", "torn", "dislocated", "bruised", "chest pain", "dizzy", "faint", "short of breath",
+        "breathless", "asthma", "wheezing"]
 
 # Messages about the motivation, weight-loss and muscle-gain topics of the sibling fitness task.
 OTHER_TASK = ["motivated", "motivation", "motivate", "unmotivated", "lose weight", "losing weight",

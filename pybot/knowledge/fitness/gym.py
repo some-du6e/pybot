@@ -19,7 +19,7 @@ _BODY_NOT = ["stretch", "stretches", "stretching", "flexibility", "stiff", "rest
              "jeans", "pants", "shorts", "sleeve", "sleeves", "dress", "shirt", "chicken", "dog", "dogs", "cat",
              "cats", "puppy", "table", "chair", "fat", "flabby", "slim", "slimmer", "thinner", "lose", "losing",
              "leg room", "legroom", "chest of drawers", "chest freezer", "toy chest", "treasure chest", "cold",
-             "cough", "an arm and a leg"]
+             "cough", "an arm and a leg", "tight", "tightness", "breath", "breathing", "heart"]
 
 
 def _pick(machine_text, other_text):
@@ -52,7 +52,8 @@ ENTRIES = [
              "motivated", "motivation", "headphones", "earbuds", "music", "playlist", "shoes", "sneakers",
              "clothes", "outfit", "outfits", "how often", "how many days", "how many times", "how many reps",
              "how many sets", "sets and reps", "or at home", "or home", "at home or", "cardio or",
-             "or cardio", "near me"] + PAIN,
+             "or cardio", "near me", "business", "open a gym", "opening a gym", "own gym", "run a gym", "gym owner",
+             "kid", "kids", "child", "children", "my son", "my daughter", "teen", "teenager"] + PAIN,
      "answers": ["Start with three full-body sessions a week on non-consecutive days. Warm up with 5 to 10 minutes "
                  "on the treadmill or bike, then do 3 sets of 10 to 12 reps of a few basics: goblet squats or the "
                  "leg press, chest press or push-ups, lat pulldown or seated row, dumbbell Romanian deadlifts and a "
@@ -105,7 +106,8 @@ ENTRIES = [
      "any": ["how many reps", "how many sets", "how many repetitions", "sets and reps", "reps and sets",
              "number of reps", "number of sets", "rep range", "rest between sets", "rest in between sets",
              "between sets", "how many times should i lift", "how heavy should i lift", "heavy or light"],
-     "not": ["tennis", "volleyball", "badminton", "tv", "television", "dishes", "lego", "sheets"],
+     "not": ["tennis", "volleyball", "badminton", "tv", "television", "dishes", "lego", "sheets", "concert",
+             "band", "dj"],
      "answers": ["For most goals, do 3 sets of 8 to 12 reps with a weight that makes the last two reps hard, "
                  "resting 60 to 90 seconds between sets. For pure strength, go heavier for 3 to 6 reps with 2 to 3 "
                  "minutes of rest; for endurance, go lighter for 15 to 20 reps with 30 to 60 seconds. Once you can "
@@ -126,7 +128,8 @@ ENTRIES = [
              "teenagers", "toddler", "year old", "year olds", "dog", "dogs", "puppy", "cat", "cats", "rest day*",
              "eat", "protein",
              "calories", "water", "sleep", "steps", "stretch*", "run", "running", "walk", "walking", "yoga",
-             "pilates", "swim", "swimming", "plank", "abs", "core"],
+             "pilates", "swim", "swimming", "plank", "abs", "core", "wash", "washing", "clothes", "replace",
+             "shoes", "sneakers", "clean", "cleaning", "open", "bag"],
      "answers": ["Aim for at least 150 minutes of moderate cardio a week, like 30 minutes of brisk walking five "
                  "days a week, or 75 minutes of vigorous exercise such as running, plus strength training for all "
                  "major muscles on 2 or more days. As a beginner, 3 or 4 sessions of 30 to 45 minutes is plenty. "
@@ -152,7 +155,8 @@ ENTRIES = [
      "also": [_GYM + ["fitness class", "fitness classes", "exercise class", "exercise classes", "workout class",
                       "workout classes"]],
      "not": ["help with", "helps with", "for anxiety", "for my anxiety", "depression", "dog", "dogs", "puppy",
-             "my child", "my son", "my daughter"] + PAIN,
+             "my child", "my son", "my daughter", "kid", "kids", "gym class", "shoes", "sneakers", "bag",
+             "clothes", "leggings"] + PAIN,
      "answers": ["Almost everyone feels that way at first, and most people are too focused on their own workout to "
                  "notice yours. Go at a quiet time like mid-morning or early afternoon, bring a written plan so "
                  "you're never wandering, start with the machines and cardio area, and wear headphones. Book the "
@@ -163,7 +167,9 @@ ENTRIES = [
              "pick a gym", "picking a gym", "find a gym", "finding a gym", "good gym", "right gym", "which gym",
              "a new gym", "look for in a gym", "sign up for a gym", "signing up for a gym", "best gym"],
      "not": ["near me", "nearby", "around here", "in my area", "open now", "today", "or at home", "or work out at home",
-             "or home", "at home or", "home workouts or", "cancel", "cancelling", "canceling"],
+             "or home", "at home or", "home workouts or", "cancel", "cancelling", "canceling", "bag", "bags",
+             "shoes", "sneakers", "clothes", "outfit", "leggings", "headphones", "earbuds", "playlist", "music",
+             "equipment", "gift"],
      "answers": ["Pick the gym closest to your home or work, since convenience decides whether you'll keep going. "
                  "Visit at the time you'd train to see how crowded it is, and check the opening hours, equipment, "
                  "classes and cleanliness. Ask about joining fees, contract length and how to cancel, and use a free "

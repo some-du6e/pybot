@@ -40,7 +40,7 @@ ENTRIES = [
                "recommend", "adjustable", "set of"]],
      "not": _COMPARE + ["barbell", "barbells", "kettlebell", "kettlebells", "machine", "machines", "lose",
                         "losing", "weight loss", "gain", "cardio", "baby", "luggage", "suitcase", "parcel", "package",
-                        "scale", "scales"],
+                        "scale", "scales", "fishing", "blanket", "curtain", "curtains", "tire", "tires", "wheel"],
      "answers": ["Adjustable dumbbells save the most space and money: the Bowflex SelectTech 552 (5 to 52.5 lb, about "
                  "2 to 24 kg) and PowerBlock are popular picks, and cheaper spin-lock sets work fine. Most beginners "
                  "start with about 2 to 5 kg (5 to 12 lb) for arm moves like curls and presses and 5 to 10 kg (10 to "
@@ -74,7 +74,8 @@ ENTRIES = [
      "also": [["exercise", "exercises", "workout", "workouts", "work out", "use", "using", "moves", "good",
                "worth", "effective", "strength", "train", "training", "routine", "fitness", "resistance"]],
      "not": ["music", "concert", "wedding", "rubber bands for", "hair", "watch", "tracker", "fitbit", "garmin",
-             "wedding band", "boy band", "rock band", "playlist", "songs"],
+             "wedding band", "boy band", "rock band", "playlist", "songs", "braces", "orthodont*", "teeth", "office",
+             "craft", "crafts"],
      "answers": ["Bands work your whole body: banded squats, glute bridges and side steps for your legs, rows and "
                  "pull-aparts for your back, chest presses with the band behind you, and bicep curls and overhead "
                  "presses for your arms. Do 3 sets of 12 to 15 slow reps. A set of 3 to 5 bands of different "
@@ -92,7 +93,8 @@ ENTRIES = [
              "spin bike*", "indoor bike*", "rowing machine*", "rower", "cardio machine*", "peloton", "pelotons"],
      "also": [["buy", "get", "which", "best", "better", "or", "vs", "versus", "worth", "home", "should i",
                "recommend", "good", "choose", "pick", "difference"]],
-     "not": ["app", "apps", "repair", "fix", "broken", "noise", "noisy", "squeak*", "belt", "clean"],
+     "not": ["app", "apps", "repair", "fix", "broken", "noise", "noisy", "squeak*", "belt", "clean", "crew",
+             "boat", "regatta", "olympic", "olympics"],
      "answers": ["A treadmill suits walkers and runners and burns the most calories, but it's big, loud and pricey. "
                  "An exercise bike is quieter, smaller and easier on your knees, and a rowing machine works your "
                  "legs, back and arms at once and often folds away. Ellipticals are the most joint-friendly. Pick "
@@ -100,7 +102,7 @@ ENTRIES = [
 
     {"id": "fitness.equip.soreness",
      "any": ["sore", "soreness", "doms", "aching muscles", "achy muscles", "muscle ache*", "muscles ache",
-             "muscles are aching", "tight muscles", "muscle knots", "knots", "foam roller", "foam rollers",
+             "muscles are aching", "tight muscles", "muscle knots", "foam roller", "foam rollers",
              "foam rolling", "massage gun", "massage guns", "theragun", "percussion massager"],
      "also": [["workout", "workouts", "work out", "working out", "exercise", "exercising", "gym", "training",
                "lifting", "leg day", "muscle", "muscles", "legs", "arms", "recover", "recovery", "relieve",

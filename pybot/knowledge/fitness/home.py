@@ -52,7 +52,9 @@ ENTRIES = [
              "how long should", "how much time", "pregnant", "pregnancy", "postpartum", "after giving birth",
              "after having", "while my kids", "while the kids", "while my son", "while my daughter", "nap",
              "naps", "napping", "babysit", "no time", "find time", "time to work out", "time to exercise",
-             "time for", "busy", "family history", "family doctor", "dog", "dogs", "puppy", "cat", "cats"] + PAIN,
+             "time for", "busy", "family history", "family doctor", "dog", "dogs", "puppy", "cat", "cats", "brain",
+             "breathing", "speech", "math", "maths", "homework", "reading", "writing", "spelling", "memory",
+             "mindfulness", "eyes", "fine motor", "occupational"] + PAIN,
      "answers": ["Turn it into a game so the kids stay keen: animal walks (bear crawls, frog jumps and crab walks), "
                  "a living-room obstacle course, freeze dance, relay races, and 'Simon says' with squats, lunges, "
                  "jumping jacks and planks. Keep it to 15 to 20 minutes, let each child pick a move, and join in "
@@ -80,7 +82,7 @@ ENTRIES = [
      "not": ["yoga", "pilates", "video game*", "gaming", "edit", "editing", "camera", "record", "recording",
              "film", "filming", "make videos", "making videos", "upload*", "my channel", "my own channel",
              "start a channel", "starting a channel", "grow my", "subscribers", "views", "tv channel*",
-             "cable"] + PAIN,
+             "cable", "instructor", "certification", "certified", "become a", "course"] + PAIN,
      "answers": ["YouTube has great free options: Fitness Blender and MadFit have workouts of every length and "
                  "level, Joe Wicks (The Body Coach) does short, upbeat HIIT for beginners, and Caroline Girvan is "
                  "excellent for dumbbell strength. For a structured plan, the free Nike Training Club app has guided "

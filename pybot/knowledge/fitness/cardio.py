@@ -22,7 +22,8 @@ ENTRIES = [
      "not": ["system", "disease", "diseases", "heart attack", "respiration", "bacteria", "anaerobic", "kids",
              "children", "home", "at home", "house", "apartment", "indoors", "indoor", "living room", "bedroom",
              "machine", "machines", "treadmill", "elliptical", "bike", "weights", "weight training",
-             "strength training", "lifting", "class", "classes"] + PAIN,
+             "strength training", "lifting", "class", "classes", "pregnant", "pregnancy", "depression", "anxiety",
+             "mental", "mood", "blood pressure", "diabetes", "heart disease", "cholesterol"] + PAIN,
      "answers": ["Brisk walking, running, cycling, swimming, rowing and dancing are all great cardio, and swimming "
                  "and cycling are the easiest on your joints. Aim for 150 minutes a week, like 30 minutes five days "
                  "a week, at a pace where you can talk but not sing. To build fitness faster, add intervals once a "

@@ -56,7 +56,8 @@ ENTRIES = [
      "also": [EXERCISE + _SHAPE + ["flat", "flatter", "defined", "crunches", "sit ups"]],
      "not": ["fat", "lose", "losing", "weight", "bloat", "bloated", "bloating", "upset", "sick", "core values",
              "core subjects", "apple core", "core memory", "core memories", "processor", "cpu", "cores", "hardcore",
-             "core curriculum", "stomach bug", "stomach flu", "acid", "food", "eat", "eating", "full stomach",
+             "core curriculum", "core skills", "core strength of", "team", "company", "business", "brand",
+             "principles", "stomach bug", "stomach flu", "acid", "food", "eat", "eating", "full stomach",
              "empty stomach", "belly button", "pregnant", "pregnancy", "dog", "dogs", "cat", "cats", "ache",
              "aches", "nausea", "nauseous", "throw up", "vomit*"] + PAIN,
      "answers": ["Planks, dead bugs, bird dogs and side planks build a strong core safely, and glute bridges support "
