@@ -332,10 +332,10 @@ PAIRS = [
     {"id": "soccer.442_433",
      "sides": [["4 4 2", "442"], ["4 3 3", "433"], ["3 5 2", "352"], ["4 2 3 1", "4231"]],
      "answer": "A 4-4-2 uses two strikers and a flat four-man midfield, so it's simple, compact and "
-               "balanced, good for direct play and defending in two solid lines. A 4-3-3 uses three "
-               "central midfielders and a front three with two wingers, so it controls possession, "
-               "presses high and stretches the pitch, but needs fit, technical midfielders. Pick the "
-               "one that fits your players."},
+               "balanced, good for direct play and defending in two solid banks of four. A 4-3-3 uses one "
+               "central striker flanked by two wingers, with three central midfielders behind them, "
+               "so it controls possession, presses high and stretches the pitch, but needs fit, "
+               "technical midfielders and quick wide players."},
     {"id": "sport.soccer_football",
      "sides": [["soccer"], ["football", "american football"]],
      "answer": "Most of the world calls the game played with a round ball and mostly feet 'football', "
