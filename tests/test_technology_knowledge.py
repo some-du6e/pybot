@@ -43,7 +43,7 @@ HITS = [
     ("What's a good free app to edit photos on my phone?", "technology.software.photo_editing"),
     ("What video editing software is good for beginners?", "technology.software.video_editing"),
     ("Which video call app is best for talking to my family abroad?", "technology.software.video_call_apps"),
-    ("I have my first Zoom interview next week. Any tips?", "technology.software.video_call_tips"),
+    ("I have a big video meeting with a client tomorrow. Any tips?", "technology.software.video_call_tips"),
     ("What's the difference between hardware and software?", "technology.software.software_vs_hardware"),
     # programming
     ("Which programming language should I learn first?", "technology.programming.languages"),
