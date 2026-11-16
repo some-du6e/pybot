@@ -1,0 +1,135 @@
+"""Answer from knowledge entries (pybot/knowledge/**/*.py, ENTRIES lists).
+
+Entry format (see SWARM.md for guidance):
+
+    {"id": "pets.dogs.potty_training",                 # unique, dotted
+     "any": ["potty train*", "house train*", "housebreak*"],   # at least one must match
+     "also": [["dog", "dogs", "puppy", "puppies"]],    # optional; each group needs one match
+     "not": ["cat", "cats"],                           # optional; none may match
+     "answers": ["Take your puppy out first thing in the morning...", "..."],  # variants
+     "weight": 0.0}                                    # optional, -0.2 .. +0.2
+
+Phrases are matched as whole words on the normalized message (lowercase, contractions
+expanded: write "do not", not "don't"). A trailing * matches any ending of the last word:
+"train*" matches train, trains, trained, training. An answer may also be a function
+(turn, ctx) -> str for replies that need the user's own words.
+"""
+
+import re
+
+from ..compose.text import pick
+from ..core import registry
+from ..core.types import Candidate
+from ..understanding.normalize import normalize
+
+
+class _Phrase(object):
+    __slots__ = ("text", "star", "nwords", "_rx")
+
+    def __init__(self, raw):
+        raw = raw.strip()
+        self.star = raw.endswith("*")
+        self.text = normalize(raw.rstrip("*"))
+        self.nwords = len(self.text.split())
+        self._rx = None
+
+    def first(self):
+        return self.text.split()[0] if self.text else ""
+
+    def match(self, turn):
+        if not self.text:
+            return False
+        if not self.star:
+            return (" " + self.text + " ") in turn.padded
+        if self._rx is None:
+            self._rx = re.compile(r"(?:^| )" + re.escape(self.text) + r"[a-z0-9']*(?= |$)")
+        return self._rx.search(turn.text) is not None
+
+
+class _Entry(object):
+    __slots__ = ("id", "any", "also", "not_", "answers", "weight")
+
+    def __init__(self, e):
+        self.id = e.get("id") or e.get("source", "?")
+        self.any = [_Phrase(p) for p in e.get("any", ())]
+        self.also = [[_Phrase(p) for p in group] for group in e.get("also", ())]
+        self.not_ = [_Phrase(p) for p in e.get("not", ())]
+        self.answers = list(e.get("answers", ()))
+        self.weight = float(e.get("weight", 0.0))
+
+
+class Knowledge(object):
+    name = "knowledge"
+    always = True
+    priority = 0
+
+    def __init__(self):
+        self._entries = None
+        self._exact = {}
+        self._prefix = {}
+
+    def _load(self):
+        self._entries = []
+        for raw in registry.knowledge_entries():
+            e = _Entry(raw)
+            if not e.any or not e.answers:
+                continue
+            idx = len(self._entries)
+            self._entries.append(e)
+            for p in e.any:
+                f = p.first()
+                if not f:
+                    continue
+                if p.star and p.nwords == 1:
+                    self._prefix.setdefault(f, set()).add(idx)
+                else:
+                    self._exact.setdefault(f, set()).add(idx)
+
+    def _candidates(self, turn):
+        found = set()
+        for w in turn.wordset:
+            s = self._exact.get(w)
+            if s:
+                found |= s
+            for k in range(3, len(w) + 1):
+                s = self._prefix.get(w[:k])
+                if s:
+                    found |= s
+        return found
+
+    def propose(self, turn, ctx):
+        if self._entries is None:
+            self._load()
+        best = None
+        for idx in sorted(self._candidates(turn)):
+            e = self._entries[idx]
+            hits = [p for p in e.any if p.match(turn)]
+            if not hits:
+                continue
+            if any(p.match(turn) for p in e.not_):
+                continue
+            groups = 0
+            ok = True
+            for group in e.also:
+                if any(p.match(turn) for p in group):
+                    groups += 1
+                else:
+                    ok = False
+                    break
+            if not ok:
+                continue
+            longest = max(p.nwords for p in hits)
+            score = 0.45 + min(0.2, 0.1 * (len(hits) - 1)) + min(0.2, 0.1 * groups) + min(0.1, 0.02 * longest) + e.weight
+            score = max(0.3, min(0.92, score))
+            if best is None or score > best[0]:
+                best = (score, e)
+        if best is None:
+            return []
+        score, e = best
+        ans = pick(ctx.rng, e.answers)
+        if callable(ans):
+            ans = ans(turn, ctx)
+        return [Candidate(ans, score, self.name, e.id)]
+
+
+MODULE = Knowledge()
