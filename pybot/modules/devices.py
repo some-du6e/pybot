@@ -36,14 +36,16 @@ _POPULAR = re.compile(
     r"|which ones?|which (?!is better|one is better)\w+ (?:should|would|do|is|are)"
     r"|(?:a|any|some) good|good ones?|most reliable|worth (?:buying|getting) (?:right now|today)"
     r"|(?:what|which) (?:[a-z0-9']+ ){1,3}(?:is|are|would be) (?:good|best|great|ideal|right|better) for"
-    r"|(?:should|would|could) i (?:get|buy|go for|purchase)|to (?:get|buy) (?:for|as)"
+    r"|(?<!why )(?:should|would|could) i (?:get|buy|go for|purchase)|to (?:get|buy) (?:for|as)"
     r"|go for)(?= )")
 _CHOOSE = re.compile(
     r" (?:look for|looking for in|where (?:to|do|should|can|would|could) (?:i |we |you )?(?:begin|start)|start with"
     r"|(?:how|what) (?:to|do|should|can|would) (?:i |we |you )?(?:choose|pick|decide|select|consider|know)"
     r"|choos\w+|pick(?:ing)?|select(?:ing)?|consider\w*|factors?|specs?|specifications?|features to"
     r"|what (?:matters|is important|should i know)|buying (?:guide|tips|advice)|tips (?:for|on) (?:buying|getting|choosing)"
-    r"|before (?:buying|getting|i buy|i get)|need to know|how much should i spend)(?= )")
+    r"|before (?:buying|getting|i buy|i get)|need to know|how much should i spend"
+    r"|i (?:really )?(?:need|want) (?:a |an )?new|i (?:need|want) to (?:buy|get)|shopping for|in the market for"
+    r"|looking to (?:buy|get)|help me (?:choose|pick|find|decide))(?= )")
 _ABOUT = re.compile(
     r" (?:purpose|benefits?|advantages?|pros|point (?:of|in)|worth|useful|good for|used for|use (?:it|them|one) for"
     r"|what (?:can|does|do|will) (?!i |we |you |people )(?:a |an |the |my )?[a-z ]{0,30}?(?:do|offer)"
@@ -51,6 +53,7 @@ _ABOUT = re.compile(
     r"|how (?:does|do) (?:a |an |the )?[a-z ]{0,30}?work|tell me (?:about|more)|learn (?:more )?about|what (?:is|are) (?:it|they|that|those|these)"
     r"|what exactly|mean|meaning|definition|explain|main (?:use|uses|job|function|reason)"
     r"|(?:do|does|will|would|can) (?:they|it|these|those|one) (?:really |actually )?(?:work|help|handle)"
+    r"|thoughts|what do you think|your (?:opinion|take|view)|opinions?|any good|good idea"
     r"|what (?:is|are) (?:a |an |the )?(?:[a-z0-9']+ ){1,3}\?)(?= |$)")
 _COMPARE = re.compile(r" (?:difference|differences|differ\w*|vs|versus|compare\w*|comparison|better|worse"
                       r"|between|instead of|rather than|switch\w*|or)(?= )")
@@ -73,6 +76,10 @@ _PRONOUN_WORK = re.compile(r" (?:do|does|will|would|can|could) (?:they|it|these|
 _OWNED = re.compile(r" (?:i (?:just |recently )?(?:got|bought|received|ordered)|my new|got a new|bought a new|was given"
                     r"|have had|i have (?:a|an|the|my)|as a (?:gift|present))(?= )")
 
+# A bare fragment that starts with a quality: "good headphones under 100?"
+_BARE_POPULAR = re.compile(r"(?:good|best|top|cheap|budget|affordable|decent|great|recommended) ")
+_GIFT = re.compile(r" (?:a |an )?(?:good|great|nice|thoughtful|useful|cool) (?:gift|present|idea)(?= )")
+
 # A facet that asks for a "popular" intent also takes "what kinds of X should I get".
 _INTENT_GROUP = {"types": "popular"}
 
@@ -89,7 +96,8 @@ should i to go kid kids child children student students family home portable wir
 main job function reason really decent solid cool whole different modern latest it them they one ones
 mom mum dad parents parent mother father wife husband son daughter grandma grandpa grandmother grandfather
 friend boyfriend girlfriend partner brother sister me him us myself gift present make making turn
-turning
+turning makes sells offers features feature things thing qualities know before most very thinking
+considering planning wanting hoping trying
 """.split())
 
 # Words that may follow the device in the subject. Anything else is a head noun ("phone case").
@@ -97,7 +105,8 @@ _FOLLOW = frozenset("""
 for with that which who to under below around in on from if or and as at by than brand brands
 model models option options type types kind kinds worth these today nowadays now right is are do
 does should would can could will i you me my of out there available market overall money budget
-beginner beginners line lineup series technology tech system systems really work works
+beginner beginners line lineup series technology tech system systems really work works good great nice
+decent better best gift present idea be make thoughts opinions
 """.split())
 
 
@@ -331,7 +340,10 @@ class Devices(object):
     @staticmethod
     def _intent(turn):
         focus = " " + turn.focus + " "
-        for rx, intent in ((_TYPES, "types"), (_CHOOSE, "choose"), (_POPULAR, "popular"), (_ABOUT, "about")):
+        if _BARE_POPULAR.match(turn.focus):
+            return "popular", True
+        for rx, intent in ((_GIFT, "about"), (_TYPES, "types"), (_CHOOSE, "choose"), (_POPULAR, "popular"),
+                           (_ABOUT, "about")):
             if rx.search(focus):
                 return intent, True
         q = turn.qtype

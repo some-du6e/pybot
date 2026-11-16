@@ -143,6 +143,16 @@ FACETS = [
                  "some Fitbits have ECG apps that check for atrial fibrillation, irregular-rhythm alerts, blood-oxygen "
                  "readings and fall detection that can call emergency services, and recent models warn about signs "
                  "of sleep apnea. They're screening tools, not a diagnosis, so share any alerts with your doctor."]},
+    {"id": "wearables.heart_rate_sensor",
+     "any": ["track heart rate", "track my heart rate", "measure heart rate", "measure my heart rate",
+             "tracks heart rate", "measures heart rate", "heart rate sensor", "heart rate monitor", "read my pulse",
+             "measure my pulse", "know my heart rate", "track your heart rate", "measure your heart rate",
+             "detect heart rate", "monitor heart rate", "monitor my heart rate"],
+     "also": [["@smartwatch", "@fitness_tracker", "@smart_ring", "@wearables", "@headphones"]],
+     "answers": ["Most smartwatches and fitness bands shine green LED lights into your wrist and use a light sensor to "
+                 "measure how much bounces back: blood absorbs green light, so the reading rises and falls with each "
+                 "heartbeat (this is called photoplethysmography). Many also have electrical sensors for an ECG. "
+                 "It's accurate at rest; for intense intervals, a chest strap is more precise."]},
     {"id": "wearables.watch_battery",
      "any": ["battery life", "battery last", "battery lasts", "charge it every", "how often do i need to charge",
              "how often do you charge", "how long does the battery", "how long do the batteries"],

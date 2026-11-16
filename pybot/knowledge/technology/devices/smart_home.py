@@ -178,7 +178,9 @@ FACETS = [
                  "devices on a separate guest Wi-Fi network, and check what data each app collects. For cameras and "
                  "speakers, use the privacy shutter or mute button when you want them off."]},
     {"id": "smart_home.energy_saving",
-     "any": ["save energy", "saving energy", "save money", "energy bill", "energy bills", "electric bill",
+     "any": ["save energy", "saving energy", "save money", "save me money", "save us money", "saves money",
+             "saving money", "cut my bills", "lower my bill", "cheaper bills", "energy bill", "energy bills",
+             "electric bill",
              "electricity bill", "lower my bills", "energy efficient", "energy efficiency", "save on energy",
              "reduce energy", "energy savings"],
      "also": [["@smart_home", "@smart_lighting", "@smart_plug", "@smart_thermostat"]],
