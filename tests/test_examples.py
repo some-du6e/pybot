@@ -97,7 +97,7 @@ class ExamplesModuleTest(unittest.TestCase):
 
     def test_one_fact_ask_scores_low(self):
         found = MODULE.match(make_turn("What is the longest bone in the human body?"))
-        self.assertTrue(found is None or found[1] <= 0.35)
+        self.assertTrue(found is None or found[1] < 0.05)
 
     def test_now_pointer(self):
         now = self.respond("What are some popular TV shows right now?").text

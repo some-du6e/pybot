@@ -28,8 +28,8 @@ from ..understanding.normalize import normalize
 
 SCORE_FOCUS = 0.72      # the ask names the category
 SCORE_CONTEXT = 0.62    # a bare ask; the category comes from the rest of the message
-SCORE_ONE_FACT = 0.35   # "what is the longest bone in the body?": the list holds the
-                        # answer, but a specific fact from another module should win
+SCORE_ONE_FACT = 0.04   # "what is the longest bone in the body?": the list holds the answer,
+                        # but a specific fact, even the topic fallback's (0.05), should win
 
 # Words that do not name a category. A focus made only of these is a bare ask.
 GENERIC = frozenset("""

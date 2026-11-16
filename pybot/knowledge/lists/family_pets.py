@@ -137,7 +137,7 @@ LISTS = [
                  "a stroller or baby carrier, and a baby thermometer. Babies outgrow clothes fast, so skip "
                  "buying lots of newborn sizes."]},
     {"id": "family.kids_chores",
-     "any": ["chore*", "household task*", "jobs"],
+     "any": ["chore*", "household task*", "household job*", "jobs around the house", "jobs at home"],
      "also": [_KIDS],
      "answers": ["Age-appropriate chores for kids: toddlers can put toys away and help feed a pet; ages 5 to 7 "
                  "can make their bed, set the table and sort laundry; ages 8 to 12 can load the dishwasher, "
