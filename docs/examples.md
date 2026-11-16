@@ -12,12 +12,18 @@ words on each, plus one useful tip, in 160 to 400 characters.
    ("suggest", "recommend", "any ideas", "know any", "what kind of X", "what X should I
    read/watch/get", "what X are best for"), or a fact/yes-no ask shaped like one ("which X
    are popular", "is there a list of X"). Tips, how-to and "help" asks never fire.
-2. Live or local asks ("near me", "this weekend", "playing now") are left to other modules.
-3. A row's `any` phrase must be in the ask clause (`turn.focus`): score 0.72. A bare ask
+2. Live or local asks ("near me", "happening", "playing now") are left to other modules.
+   A stated need ("I'm looking for a new mattress.", "I need some new podcasts.") fires at only
+   0.55, so a specific answer from another module wins; one-fact asks ("what is the longest
+   bone...") score 0.04, below even the topic fallback.
+3. Guards: an ask about one aspect ("the benefits of green tea", "the parts of a bicycle",
+   "pros and cons") only gets a row whose phrases name that aspect; a capitalized qualifier
+   in the ask ("sports in Brazil", "Japanese snacks") only gets a row that mentions it.
+4. A row's `any` phrase must be in the ask clause (`turn.focus`): score 0.72. A bare ask
    ("What are some popular options?", "Do you have any recommendations?") may take the
    category from the rest of the message instead, at 0.62, unless that context is a how-to or a
    problem ("I need ideas on how to store my yarn stash").
-4. Each `also` group adds 0.02. Among matching rows the most specific wins: content words in
+5. Each `also` group adds 0.02. Among matching rows the most specific wins: content words in
    the matched phrase (generic words like "types of" don't count), then `also` groups, then
    `weight`.
 
@@ -33,7 +39,9 @@ pybot/knowledge/lists/`) so you extend a row instead of adding a rival.
  "also": [["sleep", "bedtime"]],                # optional; each group must match the message
  "not": ["iced"],                               # optional; none may match the message
  "weight": 0.0,                                 # optional, -0.05 .. 0.05, breaks ties
- "answers": ["Popular herbal teas are chamomile (calming before bed), ..."]}
+ "answers": ["Popular herbal teas are chamomile (calming before bed), ..."],
+ "now": "...",       # optional: appended for "right now / these days" asks (where to see current hits)
+ "pick": "..."}      # optional: put first for "which should I get" asks (one clear recommendation)
 ```
 
 - Phrases use the knowledge syntax on normalized text, and a `*` may end any word:

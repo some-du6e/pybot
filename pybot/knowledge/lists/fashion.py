@@ -28,7 +28,8 @@ LISTS = [
              "gym shoe*", "workout shoe*", "athletic footwear", "shoe brand*", "running sneaker*"],
      "answers": ["Popular athletic shoe brands are Nike, Adidas, New Balance, Asics, Brooks, Hoka and "
                  "Saucony. For running, Brooks, Asics and Hoka are known for comfort and support, while Nike "
-                 "and Adidas lead for everyday sneakers. A running store can check your gait and fit."]},
+                 "and Adidas lead for everyday sneakers. A running store can check your gait and fit."],
+     "pick": "The best pair is the one that fits your foot: try a few on at a running store, ideally late in the day."},
     {"id": "fashion.dress_shoes",
      "any": ["dress shoe*", "formal shoe*", "oxford*", "brogue*"],
      "answers": ["Classic dress shoes are Oxfords (the most formal, with closed lacing), Derbys, brogues, monk "

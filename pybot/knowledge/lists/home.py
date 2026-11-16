@@ -6,7 +6,8 @@ LISTS = [
      "answers": ["The main types of mattresses are memory foam (contours to your body and absorbs motion), "
                  "innerspring (bouncy and cooler, the traditional kind), hybrid (coils topped with foam, a mix "
                  "of both), latex (responsive and durable) and adjustable airbeds. Side sleepers usually like a "
-                 "softer foam or hybrid; back and stomach sleepers do better on medium-firm."]},
+                 "softer foam or hybrid; back and stomach sleepers do better on medium-firm."],
+     "pick": "If you're unsure, a medium-firm hybrid suits most sleepers, and buying from a brand with a 100-night trial takes the risk out."},
     {"id": "home.pillows",
      "any": ["pillow*"],
      "not": ["throw pillow*", "decor*"],
@@ -27,7 +28,8 @@ LISTS = [
      "answers": ["There are two main types: front-loaders, which use less water and energy and are gentler on "
                  "clothes, and top-loaders, which cost less and are easier on your back. Top-loaders come with "
                  "an agitator (faster, rougher on fabric) or a high-efficiency impeller, and compact or "
-                 "washer-dryer combos suit small spaces."]},
+                 "washer-dryer combos suit small spaces."],
+     "pick": "If you have the space, a front-loader is usually the better long-term buy because it cleans well and saves water and energy."},
     {"id": "home.dishwashers",
      "any": ["dishwasher*"],
      "answers": ["The main dishwasher types are built-in models (the standard 24-inch size under the counter), "
@@ -38,14 +40,16 @@ LISTS = [
      "not": ["magnet*", "food*", "leftover*", "store*"],
      "answers": ["The main refrigerator styles are top-freezer (cheapest and most efficient), bottom-freezer, "
                  "side-by-side, French door (the most popular, with a bottom freezer drawer), counter-depth "
-                 "and compact mini fridges. French door models give the best access to fresh food."]},
+                 "and compact mini fridges. French door models give the best access to fresh food."],
+     "pick": "A French door model is the most popular all-rounder; top-freezer models are the cheapest and most efficient."},
     {"id": "home.vacuums",
      "any": ["vacuum*", "hoover*"],
      "not": ["space", "physics", "flask*", "tube*"],
      "answers": ["The main types of vacuum cleaners are uprights (powerful, great for carpets), canisters "
                  "(flexible for stairs and hard floors), cordless stick vacuums (light and handy, like Dyson or "
                  "Shark), robot vacuums (Roomba, Roborock) and handhelds for quick cleanups. A cordless stick "
-                 "suits most apartments."]},
+                 "suits most apartments."],
+     "pick": "For most homes a cordless stick vacuum is the handiest pick, with a robot vacuum as a nice extra for daily upkeep."},
     {"id": "home.kitchen_appliances",
      "any": ["kitchen appliance*", "small appliance*", "kitchen gadget*", "countertop appliance*"],
      "answers": ["Popular kitchen appliances are an air fryer, a slow cooker or Instant Pot, a blender, a food "
@@ -156,7 +160,8 @@ LISTS = [
      "any": ["flooring*", "floors", "floor type*", "types of floor*", "floor option*"],
      "answers": ["Common flooring types are hardwood, engineered wood, laminate, luxury vinyl plank (waterproof "
                  "and affordable), ceramic or porcelain tile, carpet and natural stone. Luxury vinyl is popular "
-                 "for kitchens and bathrooms, while hardwood adds the most value to a home."]},
+                 "for kitchens and bathrooms, while hardwood adds the most value to a home."],
+     "pick": "For busy homes and kitchens, luxury vinyl plank is the best value: waterproof, tough and affordable."},
     {"id": "home.countertops",
      "any": ["countertop*", "counter top*", "worktop*"],
      "not": ["appliance*"],

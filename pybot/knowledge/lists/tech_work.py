@@ -72,7 +72,8 @@ LISTS = [
      "not": ["cookie*", "game*"],
      "answers": ["The main web browsers are Google Chrome (the most used), Safari (built into Apple devices), "
                  "Microsoft Edge, Mozilla Firefox (privacy-friendly and open source), Brave (blocks ads and "
-                 "trackers by default) and Opera. Firefox or Brave are good picks if privacy matters most."]},
+                 "trackers by default) and Opera. Firefox or Brave are good picks if privacy matters most."],
+     "pick": "Chrome is the safe default, and Firefox or Brave are the best picks if privacy matters most."},
     {"id": "tech.operating_systems",
      "any": ["operating system*", "os options", "types of os"],
      "answers": ["The main operating systems are Windows (most PCs), macOS (Apple computers), Linux (free and "
@@ -91,7 +92,8 @@ LISTS = [
      "answers": ["Popular cloud storage services are Google Drive (15 GB free, shared with Gmail), Apple "
                  "iCloud (best for iPhone users), Microsoft OneDrive (included with Microsoft 365), Dropbox "
                  "(simple and reliable) and privacy-focused Proton Drive or Sync.com. Pick the one built into "
-                 "the devices you already use."]},
+                 "the devices you already use."],
+     "pick": "Usually the easiest choice is the one built into your phone: iCloud for iPhone, Google Drive for Android."},
     {"id": "tech.video_calls",
      "any": ["video conferenc*", "video call app*", "video chat app*", "video calling app*", "video meeting*",
              "video call*", "meeting software", "meeting app*"],
@@ -104,7 +106,8 @@ LISTS = [
      "not": ["car", "center console*"],
      "answers": ["The main gaming consoles are the PlayStation 5, Xbox Series X and Series S, and the Nintendo "
                  "Switch 2 and the original Switch, plus handheld gaming PCs like the Steam Deck. Nintendo is "
-                 "best for families and exclusives like Mario and Zelda, PlayStation for big story games."]},
+                 "best for families and exclusives like Mario and Zelda, PlayStation for big story games."],
+     "pick": "For families and casual play the Nintendo Switch is the easiest pick; for big new games, a PlayStation 5 or Xbox Series X."},
     {"id": "tech.note_apps",
      "any": ["note taking app*", "notes app*", "note app*", "note taking tool*", "note taking software"],
      "answers": ["Popular note-taking apps are Notion (notes, to-dos and databases in one), Evernote, Microsoft "
@@ -228,7 +231,8 @@ LISTS = [
      "weight": -0.01,
      "answers": ["Popular online learning platforms are Coursera and edX (university courses, many free to "
                  "audit), Khan Academy (free, great for school subjects), Udemy (affordable practical courses), "
-                 "LinkedIn Learning (career skills), Skillshare (creative skills) and Duolingo for languages."]},
+                 "LinkedIn Learning (career skills), Skillshare (creative skills) and Duolingo for languages."],
+     "pick": "For free school-level learning start with Khan Academy; for university-style courses, Coursera or edX."},
     {"id": "edu.kids_apps",
      "any": ["educational app*", "learning app*", "app", "apps", "games", "websites", "sites", "educational game*",
              "learning game*"],

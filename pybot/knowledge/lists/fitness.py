@@ -106,7 +106,8 @@ LISTS = [
      "answers": ["Popular fitness apps are Nike Training Club (free guided workouts), Strava (running and "
                  "cycling), MyFitnessPal (food and calorie tracking), Peloton (classes with or without the "
                  "bike), Fitbod (strength plans that adapt to you) and Couch to 5K for new runners. Apple "
-                 "Fitness+ is handy if you have an Apple Watch."]},
+                 "Fitness+ is handy if you have an Apple Watch."],
+     "pick": "For a free start, Nike Training Club for workouts and Strava for running and cycling are hard to beat."},
     {"id": "fitness.workout_videos",
      "any": ["workout video*", "fitness video*", "exercise video*", "youtube channel*", "youtube workout*",
              "online workout*", "video*"],
@@ -127,7 +128,8 @@ LISTS = [
      "answers": ["Popular yoga styles are Hatha (gentle, great for beginners), Vinyasa (flowing, linked to "
                  "breath), Yin (slow, long stretches), Ashtanga (a set, vigorous sequence), hot or Bikram "
                  "yoga, restorative and Iyengar (precise, with props). Hatha or a beginner Vinyasa class is the "
-                 "best place to start."]},
+                 "best place to start."],
+     "pick": "For a first class, choose Hatha or a beginner Vinyasa class."},
     {"id": "fitness.yoga_poses",
      "any": ["pose*", "asana*", "yoga position*"],
      "also": [["yoga", "stretch*", "beginner*", "pose*"]],
@@ -144,7 +146,8 @@ LISTS = [
      "any": ["martial art*", "combat sport*", "fighting style*", "self defense class*", "self defense"],
      "answers": ["Popular martial arts include karate, taekwondo, judo, Brazilian jiu-jitsu, boxing, Muay "
                  "Thai, kung fu and Krav Maga. Boxing and Muay Thai are great for fitness, BJJ and Krav Maga "
-                 "for self-defense, and karate and taekwondo are classic picks for kids."]},
+                 "for self-defense, and karate and taekwondo are classic picks for kids."],
+     "pick": "Visit two or three local gyms for a free trial class and pick the one whose coaches you like best."},
     {"id": "fitness.home_gym",
      "any": ["home gym*", "gym equipment", "exercise equipment", "workout equipment", "fitness equipment",
              "equipment", "piece* of equipment", "gear"],
@@ -152,7 +155,8 @@ LISTS = [
      "not": ["cardio*", "sport*", "soccer", "football", "basketball", "hik*", "camp*", "ski*", "golf*"],
      "answers": ["Good home gym basics are adjustable dumbbells, resistance bands, a yoga mat, a kettlebell, a "
                  "pull-up bar, a jump rope and a stability ball. Adjustable dumbbells save space and cover "
-                 "most strength exercises, and bands are perfect for warm-ups and travel."]},
+                 "most strength exercises, and bands are perfect for warm-ups and travel."],
+     "pick": "If you only buy one thing, make it a set of adjustable dumbbells."},
     {"id": "fitness.running_injuries",
      "any": ["injur*", "aches", "pains", "problems"],
      "also": [["run", "running", "runner*", "jog*", "marathon*"]],

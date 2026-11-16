@@ -219,7 +219,8 @@ LISTS = [
      "answers": ["The main types of bicycles are road bikes (fast and light, for pavement), mountain bikes "
                  "(sturdy with suspension for trails), hybrid bikes (comfortable all-rounders, great for "
                  "commuting), gravel bikes, cruisers, folding bikes, BMX bikes and electric bikes. A hybrid is "
-                 "the best all-round choice for most people."]},
+                 "the best all-round choice for most people."],
+     "pick": "For most people a hybrid is the best first bike: comfortable, upright and happy on roads and light trails."},
     {"id": "transport.car_insurance",
      "any": ["insurance*", "coverage", "policy", "policies"],
      "also": [["car", "cars", "auto", "vehicle*", "motor", "driver*", "driving"]],
@@ -227,7 +228,8 @@ LISTS = [
                  "others, required in most places), collision (repairs your car after a crash), comprehensive "
                  "(theft, fire, hail, vandalism or hitting an animal), uninsured motorist cover, and personal "
                  "injury protection. 'Full coverage' usually means liability plus collision and "
-                 "comprehensive."]},
+                 "comprehensive."],
+     "pick": "Liability is the legal minimum in most places, and for a newer or financed car, full coverage is worth it."},
     {"id": "transport.insurance_types",
      "any": ["insurance*", "types of insurance", "kinds of insurance", "insurance policies"],
      "not": ["car", "cars", "auto", "vehicle*", "motor", "health insurance", "life insurance", "pet insurance",
@@ -323,7 +325,8 @@ LISTS = [
      "any": ["motorcycle*", "motorbike*", "motor bike*"],
      "answers": ["The main types of motorcycles are cruisers (like Harley-Davidsons), sport bikes, standard or "
                  "naked bikes, touring bikes, adventure and dual-sport bikes, dirt bikes and scooters. A "
-                 "standard bike or a small cruiser in the 300 to 650cc range makes a good first motorcycle."]},
+                 "standard bike or a small cruiser in the 300 to 650cc range makes a good first motorcycle."],
+     "pick": "For a first motorcycle, a light standard bike in the 300 to 500cc range is the safest, most forgiving choice."},
     {"id": "transport.trains",
      "any": ["high speed train*", "bullet train*", "train journey*", "rail journey*", "train route*",
              "train ride*", "train trip*", "scenic train*", "railway*", "train travel", "railroad*"],

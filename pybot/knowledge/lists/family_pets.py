@@ -150,13 +150,15 @@ LISTS = [
              "shelter*", "rescue*", "food*", "toy*", "treat*", "health", "disease*", "illness*", "sign*"],
      "answers": ["Popular dog breeds include the Labrador Retriever, Golden Retriever, French Bulldog, German "
                  "Shepherd, Poodle, Beagle and Dachshund. Labs and Goldens are famously friendly with families, "
-                 "and Poodles are a good pick if allergies are a concern."]},
+                 "and Poodles are a good pick if allergies are a concern."],
+     "pick": "For a first family dog, a Labrador or Golden Retriever is the classic friendly choice."},
     {"id": "pets.small_dog_breeds",
      "any": ["dog breed*", "breed*", "dogs", "type* of dog*"],
      "also": [_DOG, ["small", "little", "apartment*", "tiny", "toy breed*"]],
      "answers": ["Popular small dog breeds are the French Bulldog, Cavalier King Charles Spaniel, Shih Tzu, "
                  "Pomeranian, Dachshund, Chihuahua, Yorkshire Terrier and Boston Terrier. Cavaliers and Shih "
-                 "Tzus are calm and affectionate, which makes them great for apartments."]},
+                 "Tzus are calm and affectionate, which makes them great for apartments."],
+     "pick": "For a calm apartment companion, a Cavalier King Charles Spaniel or Shih Tzu is a great pick."},
     {"id": "pets.large_dog_breeds",
      "any": ["dog breed*", "breed*", "dogs", "type* of dog*"],
      "also": [_DOG, ["large", "big", "giant"]],
@@ -192,7 +194,8 @@ LISTS = [
      "not": ["food*", "toy*", "dog*", "cat*"],
      "answers": ["Good low-maintenance pets are betta fish, leopard geckos, hamsters, guinea pigs, rabbits, "
                  "budgies and adult cats. Guinea pigs are friendly and rarely bite, which makes them great for "
-                 "kids, while a betta fish is the easiest of all."]},
+                 "kids, while a betta fish is the easiest of all."],
+     "pick": "If you want the easiest start, a betta fish or a pair of guinea pigs is hard to beat."},
     {"id": "pets.seniors",
      "any": ["pet", "pets", "animal*", "dog*", "cat*", "companion*"],
      "also": [["senior citizen*", "seniors", "elderly", "older people", "older adult*", "retire*", "grandparent*",

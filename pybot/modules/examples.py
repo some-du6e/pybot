@@ -28,6 +28,8 @@ from ..understanding.normalize import normalize
 
 SCORE_FOCUS = 0.72      # the ask names the category
 SCORE_CONTEXT = 0.62    # a bare ask; the category comes from the rest of the message
+SCORE_WANT = 0.55       # "I'm looking for a new mattress.": a specific answer from another module
+                        # should win, but a list beats a generic fallback
 SCORE_ONE_FACT = 0.04   # "what is the longest bone in the body?": the list holds the answer,
                         # but a specific fact, even the topic fallback's (0.05), should win
 
@@ -62,7 +64,8 @@ _PICK = re.compile(r"^(?:what|which) (?:\w+ ){1,4}(?:should|could|can|would|do|w
                    r"|need|grow|plant|learn|consider|look for|check out|choose from)\b"
                    r"|^(?:what|which) .*\b(?:are|is) (?:the )?(?:best|good|great|ideal|popular|easiest"
                    r"|safest|most popular|recommended)\b"
-                   r"|^what (?:should|can|could) (?:i|we) (?:bring|pack|make|cook|bake|serve)\b")
+                   r"|^what (?:should|can|could) (?:i|we) (?:bring|pack|make|cook|bake|serve)\b"
+                   r"|^who (?:should|could|can|would) (?:i|we) (?:listen to|read|watch|follow|check out)\b")
 _NOT_LIST = re.compile(r"\b(?:tips?|advice|how|help|steps?|should i do|hacks?|tricks?)\b")
 # "Which board games are fun?" and "Which positions are there?" are typed as fact asks.
 _FACT_LIST = re.compile(r"^(?:which|what) .*\b(?:popular|common|famous|good|best|recommended|well known"
@@ -75,11 +78,20 @@ _WAYS = re.compile(r"\b(?:ways to|how to|how (?:can|could|should|do|would) (?:i|
                    r"|save energy|reduce waste|go green|stay warm|keep warm|stay cool|keep cool)\b")
 # "What is the longest bone in the body?" asks for one fact, not a list.
 # "What's popular right now?" gets the row's `now` pointer appended.
+# "What kind of bike should I get?" gets the row's `pick`, a recommendation, first.
+_CHOOSE = re.compile(r"\b(?:should (?:i|we) (?:get|buy|choose|pick|use|try|start with|go with|learn|take|adopt)"
+                     r"|do (?:i|we) need|would you recommend|do you recommend|best for (?:me|us|a beginner|beginners)"
+                     r"|which (?:one|is best|is better)|(?:what|which) kind of \w+ (?:should|do|would))\b")
 _NOW = re.compile(r"\b(?:right now|these days|currently|at the moment|this year|this season|lately"
                   r"|nowadays|trending|latest|new releases?|this month|this week)\b")
 _ONE_FACT = re.compile(r"^(?:what|which) (?:is|was) the (?:main|most important|key|primary|largest|biggest"
                        r"|smallest|only|first|last|tallest|longest|fastest) (?:\w+ ){0,3}(?:that|which|who|of|in"
                        r"|on|for|to)\b")
+# "I'm looking for some new podcasts.", "I need a new mattress.": a stated need for a kind of thing.
+_WANT = re.compile(r"^(?:i am|we are) (?:looking for|searching for|hunting for|in the market for"
+                   r"|on the lookout for) (?:some|a|an|new|good|great|nice|fun|few)\b"
+                   r"|^(?:i|we) (?:need|want|would like) (?:to (?:find|try|get|buy|read|watch|play|listen to) )?"
+                   r"(?:some|a|an) (?:new |good |great |nice |fun |few )*\w+")
 # "Is there a list of the noble gases?", "Got any podcast recs?"
 _YESNO_LIST = re.compile(r"^(?:is there|are there) (?:a list of|any|some|many|several|different|other"
                          r"|a few)\b|^(?:got|have you got) any\b")
@@ -143,7 +155,7 @@ class _Phrase(object):
 
 
 class _Row(object):
-    __slots__ = ("id", "any", "also", "not_", "answers", "weight", "now", "vocab", "phrase_words")
+    __slots__ = ("id", "any", "also", "not_", "answers", "weight", "now", "pick", "vocab", "phrase_words")
 
     def __init__(self, raw, source):
         self.id = raw.get("id") or source
@@ -153,7 +165,9 @@ class _Row(object):
         self.answers = list(raw.get("answers", ()))
         self.weight = max(-0.05, min(0.05, float(raw.get("weight", 0.0))))
         self.now = raw.get("now", "")
-        words = set(normalize(" ".join(a for a in self.answers + [self.now] if isinstance(a, str))).split())
+        self.pick = raw.get("pick", "")
+        texts = self.answers + [self.now, self.pick]
+        words = set(normalize(" ".join(a for a in texts if isinstance(a, str))).split())
         phrase_words = set()
         for p in self.any + [q for group in self.also for q in group]:
             phrase_words.add(p.text)
@@ -206,20 +220,29 @@ def _load():
     return rows, exact, prefix
 
 
-def is_list_ask(turn):
-    """True when the ask wants a few examples of a kind of thing."""
+def list_ask_strength(turn):
+    """2 when the ask wants a few examples of a kind of thing, 1 for a stated need ("I'm looking
+    for a new mattress.") that a list answers less directly, 0 otherwise."""
     q, focus = turn.qtype, turn.focus or turn.text
     if q in ("list", "howto", "advice") and _WAYS.search(focus):
-        return True
+        return 2
     if q == "list":
-        return True
+        return 2
+    if q in ("advice", "yesno", "statement") and _NOT_LIST.search(focus):
+        return 0
     if q == "advice":
-        return bool(_SUGGEST.search(focus) or _PICK.match(focus)) and not _NOT_LIST.search(focus)
+        return 2 if _SUGGEST.search(focus) or _PICK.match(focus) else 1 if _WANT.match(focus) else 0
     if q == "fact":
-        return bool(_FACT_LIST.match(focus) or _PICK.match(focus))
+        return 2 if _FACT_LIST.match(focus) or _PICK.match(focus) else 0
     if q == "yesno":
-        return bool(_YESNO_LIST.match(focus)) and not _NOT_LIST.search(focus)
-    return False
+        return 2 if _YESNO_LIST.match(focus) else 0
+    if q == "statement":
+        return 1 if _WANT.match(focus) else 0
+    return 0
+
+
+def is_list_ask(turn):
+    return list_ask_strength(turn) > 0
 
 
 # Capitalized words that are not proper-noun qualifiers.
@@ -290,7 +313,8 @@ class Examples(object):
     def match(self, turn):
         """(row, score) for the best row, or None."""
         self.warm()
-        if not is_list_ask(turn):
+        strength = list_ask_strength(turn)
+        if not strength:
             return None
         focus = turn.focus or turn.text
         if _LIVE.search(focus):
@@ -345,6 +369,8 @@ class Examples(object):
         score = best[2]
         if _ONE_FACT.match(focus):
             score = min(score, SCORE_ONE_FACT)
+        elif strength < 2:
+            score = min(score, SCORE_WANT)
         return best[1], round(score, 4)
 
     def propose(self, turn, ctx):
@@ -357,6 +383,8 @@ class Examples(object):
             ans = ans(turn, ctx)
         if row.now and _NOW.search(turn.focus or turn.text):
             ans = ans + " " + row.now
+        if row.pick and _CHOOSE.search(turn.focus or turn.text):
+            ans = row.pick + " " + ans
         return [Candidate(ans, score, self.name, row.id)]
 
 

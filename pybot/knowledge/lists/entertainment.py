@@ -135,7 +135,8 @@ LISTS = [
      "not": ["music", "song*", "podcast*", "game*", "stream on twitch"],
      "answers": ["The big streaming services are Netflix (the largest library), Disney+ (Disney, Pixar, Marvel "
                  "and Star Wars), Max (HBO shows), Amazon Prime Video, Hulu, Apple TV+ and Paramount+. "
-                 "Disney+ is the best pick for families, and Max has many of the most acclaimed series."]},
+                 "Disney+ is the best pick for families, and Max has many of the most acclaimed series."],
+     "pick": "If you pick just one, Netflix has the biggest library, and Disney+ is the best value for families."},
     {"id": "ent.podcasts",
      "any": ["podcast*"],
      "answers": ["Some of the most popular podcasts are The Daily (news), Stuff You Should Know (fun "
@@ -244,4 +245,22 @@ LISTS = [
                  "exciting lately?', 'What do you like to do on weekends?', 'Been anywhere fun recently?', 'Read "
                  "or watched anything good?' and 'How do you know the host?'. Open questions about their "
                  "interests keep things flowing."]},
+    {"id": "ent.science_podcasts",
+     "any": ["podcast*"],
+     "also": [["science", "space", "nature", "learn*", "educational", "interesting"]],
+     "answers": ["Great science podcasts are Radiolab, Science Vs (myth-busting with evidence), Ologies with Alie "
+                 "Ward (a different -ology every episode), StarTalk with Neil deGrasse Tyson, Hidden Brain "
+                 "(psychology), Short Wave from NPR (10-minute episodes) and The Infinite Monkey Cage."]},
+    {"id": "ent.true_crime_podcasts",
+     "any": ["podcast*"],
+     "also": [["true crime", "crime", "mystery", "murder*"]],
+     "answers": ["Popular true crime podcasts are Serial, Crime Junkie, My Favorite Murder, Casefile, Up and "
+                 "Vanished, In the Dark and Morbid. Serial's first season is the classic that started the "
+                 "boom."]},
+    {"id": "ent.comedy_podcasts",
+     "any": ["podcast*"],
+     "also": [["comedy", "funny", "laugh*", "hilarious"]],
+     "answers": ["Funny podcasts worth a listen are Conan O'Brien Needs a Friend, SmartLess, My Brother, My Brother "
+                 "and Me, Comedy Bang! Bang!, How Did This Get Made? and Off Menu. SmartLess is an easy favorite "
+                 "with celebrity guests."]},
 ]

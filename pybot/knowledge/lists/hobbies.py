@@ -129,7 +129,8 @@ LISTS = [
      "answers": ["The main camera types are smartphones, compact point-and-shoots, mirrorless cameras (light "
                  "with interchangeable lenses, the most popular choice now), DSLRs, action cameras like GoPro "
                  "and instant cameras like Fujifilm Instax. A beginner mirrorless kit such as the Sony a6400, "
-                 "Canon EOS R50 or Nikon Z50 is a great start."]},
+                 "Canon EOS R50 or Nikon Z50 is a great start."],
+     "pick": "For most beginners a mirrorless camera with a kit lens is the best buy: small, light and great in auto mode while you learn."},
     {"id": "hobby.collecting",
      "any": ["collect*", "collectible*", "collectable*", "things to collect"],
      "not": ["data", "rain*", "water", "trash", "garbage", "debt*", "tax*"],
@@ -224,7 +225,8 @@ LISTS = [
      "not": ["weather", "science", "measur*"],
      "answers": ["Good instruments to learn as a beginner are the ukulele (four soft strings, quick to sound "
                  "good), keyboard or piano, acoustic guitar, cajon or hand drums, harmonica and recorder. The "
-                 "ukulele and keyboard give the fastest results, and both are affordable to start."]},
+                 "ukulele and keyboard give the fastest results, and both are affordable to start."],
+     "pick": "If you want quick results, start with the ukulele or keyboard."},
     {"id": "hobby.gardening_types",
      "any": ["type* of gardening", "kinds of gardening", "gardening style*", "garden style*", "types of garden*",
              "kinds of garden*", "garden type*"],

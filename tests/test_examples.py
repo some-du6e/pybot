@@ -139,7 +139,7 @@ class ExamplesModuleTest(unittest.TestCase):
                 with self.subTest(row=r.id):
                     self.assertTrue(120 <= len(a) <= 450, len(a))
                     self.assertIsNone(dated.search(a))
-                    self.assertLessEqual(len(a) + len(r.now), 470)
+                    self.assertLessEqual(len(a) + max(len(r.now), len(r.pick)), 520)
 
     def test_routes_by_keyword(self):
         self.assertIn("mattresses", MODULE.keywords)
