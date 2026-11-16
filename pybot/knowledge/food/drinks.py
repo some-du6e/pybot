@@ -35,7 +35,7 @@ _HERBAL = (
     "to the stomach) and lemon balm. All are caffeine-free, so a sampler box is an easy way to find a favorite.")
 
 _TEA_VARIANTS = [
-    (("sleep", "bed", "bedtime", "before bed", "insomnia", "relax", "relaxing", "calm", "calming", "stress",
+    (("sleep", "asleep", "fall asleep", "sleepy", "sleeping", "bed", "bedtime", "before bed", "insomnia", "relax", "relaxing", "calm", "calming", "stress",
       "anxiety", "wind down", "unwind", "evening", "night"),
      "For winding down, chamomile is the classic, with lavender, lemon balm, passionflower and valerian root (the "
      "strongest, with an earthy taste) close behind; many bedtime blends mix several. Drink it 30 to 60 minutes "
@@ -44,7 +44,8 @@ _TEA_VARIANTS = [
       "after a meal", "after dinner"),
      "Peppermint is the go-to for bloating and an upset stomach, ginger for nausea, and fennel or chamomile for gas and "
      "cramps after a heavy meal. Steep 5 to 10 minutes with a lid on to keep the oils in."),
-    (("cold", "colds", "sore throat", "throat", "cough", "flu", "congestion", "sick"),
+    (("have a cold", "with a cold", "got a cold", "for a cold", "colds", "sore throat", "throat", "cough", "flu",
+      "congestion", "sick", "stuffy nose"),
      "For a cold or sore throat, try ginger tea with lemon and honey, chamomile, peppermint (its menthol helps a "
      "stuffy nose), or licorice root. Drink it warm rather than scalding; the honey does a lot of the soothing."),
     (("caffeine", "energy", "morning", "wake up", "awake", "focus", "boost"),
@@ -245,7 +246,8 @@ ENTRIES = [
              "chilly", "warming", "hot drink", "hot drinks", "warm drink", "warm drinks", "winter drinks"],
      "also": [DRINK_WORDS],
      "not": NOT_FOOD_FOR + NOT_DRINK_KIND + ["cup holder", "thermos", "mug warmer", "hot water", "warm water",
-                                             "hot tub", "sore throat", "cold or flu", "a cold", "sick", "sleep",
+                                             "hot tub", "sore throat", "cold or flu", "have a cold", "with a cold",
+                                             "got a cold", "sick", "sleep",
                                              "warm milk", "hot dog", "hot sauce", "spicy", "too hot", "while hot"],
      "weight": 0.16,
      "answers": ["Cozy picks: hot chocolate (try it with a pinch of cinnamon or chili), chai latte, matcha latte, "

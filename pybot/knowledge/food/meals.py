@@ -91,8 +91,16 @@ _DATE_DINNER = (
     "For a date-night dinner at home: steak with a pan sauce and roasted potatoes, shrimp scampi with linguine, "
     "salmon with lemon butter and asparagus, or homemade pasta with a simple tomato sauce. Finish with chocolate lava "
     "cakes or strawberries dipped in chocolate.")
+# A dinner for guests or a date: narrower than any dinner-ideas list.
+SPECIAL_DINNER = ["dinner party", "dinner guests", "guests", "hosting", "host a dinner", "entertaining", "impress",
+                  "date night", "romantic", "anniversary", "valentine", "valentines", "for two"]
+NOT_PARTY_PLANNING = ["wear", "wearing", "outfit", "dress", "invite", "invites", "invitation", "invitations", "decorate",
+                      "decorations", "decor", "games", "music", "playlist", "conversation", "etiquette", "seating",
+                      "table setting", "set the table", "thank you", "host gift", "hostess gift", "as a guest", "gift",
+                      "gifts"]
+
 _MEAL_VARIANTS = [
-    (("dinner party", "guests", "hosting", "host a", "entertaining", "impress"), _PARTY_DINNER),
+    (("dinner party", "dinner guests", "guests", "hosting", "host a dinner", "entertaining", "impress"), _PARTY_DINNER),
     (("date night", "date", "romantic", "anniversary", "valentine", "valentines", "for two"), _DATE_DINNER),
     (("cheap", "budget", "inexpensive", "affordable", "low cost", "on a budget", "save money", "broke",
       "student", "students"), _BUDGET),
@@ -208,7 +216,8 @@ def _veg(turn, ctx):
             "stir-fry. Beans, lentils, eggs, tofu or cheese give each one enough protein to keep you full.")
 
 
-SOUP_SICK = ["a cold", "have a cold", "with a cold", "flu", "sick", "sore throat", "under the weather"]
+SOUP_SICK = ["have a cold", "with a cold", "got a cold", "had a cold", "cold or flu", "cold and flu", "flu", "sick",
+             "sore throat", "under the weather", "feeling ill"]
 SOUP_WINTER = ["winter", "cold", "chilly", "cold weather", "hearty", "filling", "warm", "warming"]
 
 
@@ -297,10 +306,18 @@ ENTRIES = [
          "delivery", "takeout", "meal prep", "meal plan", "meal planning", "plan meals", "plan my meals", "chicken",
          "beef", "pork", "salmon", "fish", "shrimp", "tofu", "pasta", "rice", "eggs", "potatoes", "leftover",
          "leftovers", "soup", "salad", "sandwich", "pizza", "baby", "toddler", "family", "families", "picky",
-         "where to start", "where do i start", "not sure where", "tips", "advice", "how do i", "wear", "wearing",
-         "outfit", "dress", "invite", "invites", "invitation", "invitations", "decorate", "decorations", "decor",
-         "games", "music", "playlist", "conversation", "etiquette", "seating", "table setting", "set the table",
-         "thank you", "host gift", "hostess gift", "what to bring as a guest"] + list(KIDS),
+         "where to start", "where do i start", "not sure where", "tips", "advice", "how do i"] + NOT_PARTY_PLANNING
+        + SPECIAL_DINNER + list(KIDS),
+     "weight": -0.1,
+     "answers": [_meal]},
+    {"id": "food.meals.special_dinner",
+     "any": SPECIAL_DINNER,
+     "also": [["dinner", "dinners", "meal", "meals", "cook", "make", "menu", "dish", "dishes", "food", "serve",
+               "main course", "recipe", "recipes"]],
+     "not": HOWTO + NOT_FOOD_FOR + NOT_HEALTH + CUISINE_WORDS + NOT_PARTY_PLANNING + [
+         "restaurant", "restaurants", "near me", "reservation", "dessert", "desserts", "drinks", "wine",
+         "make with", "cook with", "do with", "use up", "using up", "leftover", "leftovers"],
+     "weight": 0.16,
      "answers": [_meal]},
     {"id": "food.meals.breakfast_kind",
      "any": BREAKFAST_KINDS,
@@ -322,6 +339,7 @@ ENTRIES = [
              "why", "wash", "washing", "dishwasher", "dish soap", "satellite dish", "petri dish", "egg allergy",
              "chicken pox", "chickens", "hens", "coop", "garden", "grow", "growing", "plant", "planting", "seeds"]
             + NOT_FOOD_FOR + NOT_HEALTH,
+     "weight": -0.1,
      "answers": [_ingredient]},
     {"id": "food.meals.vegetarian",
      "any": ["vegetarian", "vegan", "veggie meal", "veggie meals", "veggie dinner", "veggie dish", "veggie dishes",
@@ -414,6 +432,7 @@ ENTRIES = [
                        "guests", "menu"]],
      "not": HOWTO + NOT_FOOD_FOR + ["conversation starter", "conversation starters", "starter kit", "starter pack",
                                     "sourdough starter", "fire starter", "dessert", "desserts"],
+     "weight": -0.1,
      "answers": [lambda turn, ctx: (
          "Good potluck dishes travel well and feed a crowd: a baked pasta or mac and cheese, chili in a slow cooker, a "
          "big grain or pasta salad, enchiladas, a fruit platter, or brownies and cookies. Bring a serving spoon, and "

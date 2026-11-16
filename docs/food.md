@@ -1,0 +1,40 @@
+# Food
+
+Knowledge files in `pybot/knowledge/food/`, one per sub-topic:
+
+| file | covers |
+|---|---|
+| `cuisines.py` | about 45 cuisines by adjective (Thai, Peruvian, Cajun, Middle Eastern...): dishes, desserts and breakfast for each; types of cuisine; the most popular cuisine |
+| `desserts.py` | desserts for an occasion or need (Christmas, Thanksgiving, Halloween, Easter, romantic, no-bake, vegan, crowd, summer, kids, healthy, quick, chocolate, fruit), birthday and wedding cakes, Christmas cookies, pies, ice cream flavors and toppings |
+| `meals.py` | breakfast and brunch, quick/budget/healthy meal ideas, date-night and dinner-party menus, ideas for one ingredient ("what can I make with ground beef / overripe bananas"), vegetarian and vegan mains, soups (sick, winter), salads and dressings, sandwiches, pasta, pizza, party food, potlucks, picnics |
+| `drinks.py` | juice (healthy ones), tea by need (sleep, stomach, sore throat, energy, green tea), smoothies (protein, green), coffee drinks, mocktails, cocktails, wine pairing and styles, beer styles, hot and summer drinks, soda swaps |
+| `snacks.py` | snacks by occasion (party, movie night, late night, protein, kids, travel, sweet, salty), healthy snacks, popcorn, nuts |
+| `eating_out.py` | how eateries differ (`PLACES`: bistro, brasserie, diner, café, pub, gastropub, trattoria, izakaya... composed into "A is ..., while B is ..."), types of restaurants, tipping in the US, fine-dining basics |
+| `favorites.py` | the bot's own pick when asked "what's your favorite cuisine / dessert / fruit", "do you like spicy food?" |
+
+`_shared.py` holds `PICKS` (words that make a food word an ask for names or ideas), `HOWTO`
+(how-to and problem words, which belong to `pybot/knowledge/cooking/`), `NOT_FOOD_FOR` (pets,
+babies, pregnancy; "a baby shower" still matches) and `first(turn, rows, default)`.
+
+## Living next to the examples module
+
+`pybot/knowledge/lists/food.py` and `lists/ideas.py` (examples module, 0.72 on list asks, priority 2)
+already answer plain list asks: popular desserts, types of tea, breakfast foods, quick dinners. So:
+
+- General entries here that repeat an examples row carry `"weight": -0.1`. They answer only the
+  phrasings examples misses ("what's Greek food like?", "what should I order at an Indian place?")
+  and never fight it on a plain list ask.
+- Narrow entries carry `+0.16`: the ask has an occasion or need word (`also` = the category) and
+  the answer fits it better than a general list ("tea for a sore throat", "movie night snacks",
+  "Italian desserts", "a typical French breakfast", "Christmas desserts").
+- New cuisine? Add a row to `CUISINES`. If `lists/food.py` gets a row for it, add the key to
+  `COVERED` so the dishes entry yields.
+
+On dev the general entries changed almost nothing; the gains came from the gaps (more cuisines,
+cuisine desserts and breakfasts, wine pairing, tipping, ingredient ideas, favorites, place
+comparisons), where main answered with a generic topic fallback.
+
+Near misses worth keeping in tests: languages ("learning Spanish", "French phrases"), German
+shepherds and pet food, browser cookies, tipping points, pie charts, Thai massage, Russian twists,
+treating acne or a fever, "what should I eat before a marathon / with the flu", "a cold winter
+night" (not a cold), and outfit questions for dinner parties and fancy restaurants (Fashion).
