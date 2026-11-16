@@ -493,4 +493,36 @@ TERMS = [
      "def": "Nuclear energy is energy stored in the nucleus of an atom. Nuclear power plants split uranium atoms "
             "(fission) to release heat, which boils water into steam that turns turbines; it makes no carbon "
             "emissions but leaves radioactive waste that has to be stored safely."},
+
+    {"term": "magnetic levitation", "aka": ["maglev", "maglev train", "maglev trains", "magnetic levitation train"],
+     "def": "Magnetic levitation (maglev) uses powerful magnets to lift an object and hold it up in the air with no "
+            "contact. Maglev trains float about a centimeter above their track, so with no wheel friction they reach "
+            "over 400 km/h; Shanghai's airport maglev runs at about 300 km/h."},
+    {"term": "electric motor",
+     "def": "An electric motor turns electricity into motion. Current flowing through coils of wire creates a magnetic "
+            "field that pushes against permanent magnets, making the shaft spin; motors run fans, washing machines "
+            "and electric cars."},
+    {"term": "generator", "sense": ["electricity", "electric", "power", "energy", "magnet", "magnets", "turbine",
+                                    "coil", "outage", "backup", "fuel"],
+     "def": "A generator turns motion into electricity, the opposite of a motor: spinning a coil of wire inside a "
+            "magnetic field makes current flow. Power plants use giant ones turned by steam, water or wind."},
+    {"term": "solar cell", "aka": ["photovoltaic cell", "photovoltaic"],
+     "def": "A solar cell, or photovoltaic cell, is a thin slice of material, usually silicon, that turns sunlight "
+            "directly into electricity. Many cells wired together make a solar panel."},
+    {"term": "states of energy", "aka": ["forms of energy", "types of energy", "kinds of energy"], "no_plural": True,
+     "def": "The main forms of energy are kinetic (motion), potential (stored), thermal (heat), chemical (in food and "
+            "fuel), electrical, light (radiant), sound and nuclear. Energy constantly changes from one form to "
+            "another, like a battery's chemical energy becoming light in a flashlight."},
+    {"term": "conservation of energy", "aka": ["law of conservation of energy"],
+     "def": "The law of conservation of energy says energy can't be created or destroyed, only changed from one form to "
+            "another. When you brake a bike, its motion energy doesn't vanish; it turns into heat in the brakes."},
+    {"term": "series circuit",
+     "def": "A series circuit has only one path for electricity, with every part connected one after another. If one "
+            "bulb breaks, the whole circuit stops, like old strings of holiday lights."},
+    {"term": "parallel circuit",
+     "def": "A parallel circuit has several separate paths for electricity, so each device gets its own branch. If one "
+            "bulb goes out, the others stay lit, which is how homes are wired."},
+    {"term": "simple circuit",
+     "def": "A simple circuit is the most basic electric loop: a power source such as a battery, wires, and one device "
+            "like a bulb, often with a switch. Electricity flows only when the loop is complete."},
 ]

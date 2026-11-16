@@ -70,6 +70,26 @@ class GlossaryAnswers(unittest.TestCase):
         self.assertIn("egg wash", ask("what's a pastry brush for").text)
         self.assertIn("direction", ask("What is a compass used for?").text)
 
+    def test_explain_and_how_it_works(self):
+        self.assertIn("heat", ask("How does a heat pump work?").text)
+        self.assertIn("immune", ask("How do vaccines work?").text)
+        self.assertIn("sunlight", ask("Can you tell me about photosynthesis?").text)
+        self.assertIn("legs", ask("Do you know anything about restless leg syndrome?").text)
+        self.assertIn("steep", ask("I'm stuck on the concept of slope in algebra. Can you explain it to me?").text)
+        self.assertIn("fraction", ask("We're doing fractions in math class. Can you explain them?").text)
+        self.assertEqual(ask("Can you explain the water cycle?").score, 0.70)
+
+    def test_live_values_need_no_article(self):
+        self.assertIn("grains", ask("What is a pollen count?").text)
+        self.assertIn("ultraviolet", ask("What does UV index mean?").text)
+
+    def test_what_it_does(self):
+        self.assertIn("nutrients", ask("I was wondering what the digestive system does.").text)
+        self.assertIn("declutter", ask("What do professional organizers do?").text)
+        self.assertIn("space", ask("My son wants to be an astronaut. What do they do?").text)
+        self.assertIn("oxygen", ask("What is the main function of the lungs?").text)
+        self.assertIn("short", ask("What's the significance of cherry blossoms in Japan?").text)
+
     def test_qualifier_after_the_name(self):
         self.assertIn("food chain", ask("What are consumers in a food chain?").text)
         self.assertIn("work", ask("What does adaptability mean at work?").text)
@@ -116,6 +136,18 @@ class GlossaryNearMisses(unittest.TestCase):
                     "What is the moon made of?",
                     "What was the score last night?",
                     "I want to strengthen my core. What is it?",
+                    "Can you tell me about your day?",
+                    "Can you explain how to change a tire?",
+                    "How does the stock market work?",
+                    "What does a cat do all day?",
+                    "What do you do for fun?",
+                    "Tell me about the best places to visit in Italy.",
+                    "What's the pollen count?",
+                    "What is the UV index today?",
+                    "What's the weather forecast for tomorrow?",
+                    "What is the exchange rate for euros?",
+                    "What is the time zone in Tokyo?",
+                    "I'm interested in learning about communication in different cultures. Can you tell me about it?",
                     "Can you explain it? I mix up mass and weight, what is the difference?"):
             self.assertNotEqual(ask(msg).module, "glossary", msg)
 

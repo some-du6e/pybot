@@ -392,4 +392,117 @@ TERMS = [
      "def": "A credit card lets you borrow money up to a limit to pay for things, then pay it back later. Paying the "
             "full balance each month avoids interest, which is often 20% or more a year, and builds your credit "
             "score."},
+
+    {"term": "differentiated instruction", "aka": ["differentiated learning", "differentiated teaching"],
+     "def": "Differentiated instruction means a teacher adjusts content, activities and assessments to fit students' "
+            "different readiness, interests and learning needs, instead of teaching everyone the same way. Examples "
+            "include tiered assignments, flexible small groups and letting students choose how to show what they "
+            "learned."},
+    {"term": "project based learning", "aka": ["project-based learning", "pbl"],
+     "def": "Project-based learning is teaching through extended, hands-on projects that tackle a real question or "
+            "problem, like designing a school garden, so students learn content and skills such as research and "
+            "teamwork along the way."},
+    {"term": "flipped classroom",
+     "def": "A flipped classroom swaps the usual order: students watch short lecture videos at home and use class time "
+            "for practice, discussion and projects with the teacher's help."},
+    {"term": "montessori", "aka": ["montessori school", "montessori method"],
+     "def": "Montessori is an education approach created by Maria Montessori in Italy in 1907, where children learn "
+            "through hands-on materials, choose their own activities and work at their own pace in mixed-age "
+            "classrooms."},
+    {"term": "iep", "aka": ["individualized education program", "individualised education plan", "504 plan"],
+     "def": "An IEP (Individualized Education Program) is a legal plan in US public schools for a student with a "
+            "disability, setting out their goals and the special services and accommodations they'll get. A 504 plan "
+            "gives accommodations, like extra test time, without specialized instruction."},
+    {"term": "ged", "aka": ["ged test", "general educational development"],
+     "def": "The GED is a set of four tests (math, reading and writing, science and social studies) that adults who "
+            "didn't finish high school can take to earn a high school equivalency credential."},
+    {"term": "valedictorian", "aka": ["salutatorian"],
+     "def": "The valedictorian is the student with the top academic record in a graduating class, who usually gives a "
+            "speech at graduation; the salutatorian is second."},
+    {"term": "dean's list", "aka": ["deans list"],
+     "def": "The dean's list is an academic honor at colleges for students who earn a high GPA in a term, often 3.5 or "
+            "above, while taking a full course load."},
+    {"term": "office hours",
+     "def": "Office hours are set times when a professor or teacher is available to meet students, answer questions "
+            "and go over material. Going early in the term is one of the best ways to improve your grades."},
+    {"term": "semester", "aka": ["trimester", "quarter system"],
+     "def": "A semester is half of a school year, usually about 15 to 18 weeks. Some schools use trimesters (three "
+            "terms) or quarters (four terms) instead."},
+    {"term": "major", "sense": ["college", "university", "degree", "study", "studying", "minor", "school",
+                                "choose", "choosing", "student"],
+     "def": "In college, your major is your main field of study, like biology or business, which makes up a large "
+            "share of your courses; a minor is a smaller second focus."},
+    {"term": "rubric",
+     "def": "A rubric is a scoring guide that lists what an assignment will be graded on and describes what each "
+            "level of quality looks like, so students know exactly what's expected."},
+    {"term": "tutoring", "aka": ["tutor"],
+     "def": "Tutoring is one-on-one or small-group teaching outside class, from a teacher, peer or professional, to "
+            "help a student understand material, catch up or prepare for tests."},
+    {"term": "study group",
+     "def": "A study group is a small group of classmates who meet to review material, quiz each other and work "
+            "through problems together. Three to five people with a set agenda works best."},
+    {"term": "side hustle",
+     "def": "A side hustle is a way of earning extra money alongside your main job, like freelancing, tutoring, "
+            "selling crafts online, pet sitting or driving for a delivery app."},
+    {"term": "passive income",
+     "def": "Passive income is money that keeps coming in with little ongoing effort once set up, like rent from a "
+            "property, dividends from investments or royalties from a book."},
+    {"term": "pto", "aka": ["paid time off"],
+     "def": "PTO (paid time off) is time away from work that you're still paid for, covering vacation, personal days "
+            "and sometimes sick days, usually earned as you work."},
+    {"term": "severance", "aka": ["severance pay", "severance package"],
+     "def": "Severance is pay and benefits an employer gives when it lets you go, often a week or two of salary for "
+            "each year worked, sometimes in exchange for signing a release."},
+    {"term": "non compete", "aka": ["non-compete", "non compete agreement", "noncompete"],
+     "def": "A non-compete agreement is a contract clause that stops you from working for a competitor or starting a "
+            "rival business for a set time and area after leaving a job. How enforceable it is depends on where you "
+            "live."},
+    {"term": "mentor", "aka": ["mentorship", "mentoring"],
+     "def": "A mentor is a more experienced person who guides you in your career or studies, sharing advice, feedback "
+            "and connections. Many workplaces run mentorship programs, or you can simply ask someone you admire for "
+            "a coffee chat."},
+    {"term": "upskilling", "aka": ["reskilling"],
+     "def": "Upskilling is learning new skills to get better at your current job, like a marketer learning data "
+            "analysis; reskilling is learning skills for a different job altogether."},
+    {"term": "professional development",
+     "def": "Professional development is ongoing learning to grow in your career: courses, certifications, "
+            "conferences, workshops, mentoring and new projects. Many employers pay for some of it."},
+    {"term": "professional certification", "aka": ["professional certifications", "certification",
+                                                   "certifications"], "no_plural": True,
+     "def": "A professional certification is a credential showing you've met a standard in a field, earned by passing "
+            "an exam or completing training, like PMP for project managers, CPA for accountants or CompTIA for IT. "
+            "It can boost your resume and pay."},
+    {"term": "quiet quitting",
+     "def": "Quiet quitting means doing only what your job requires and no more, without staying late or taking on "
+            "extra work, often as a response to burnout."},
+    {"term": "coworking space", "aka": ["co working space", "coworking"],
+     "def": "A coworking space is a shared office where freelancers, remote workers and small teams rent a desk or room "
+            "by the day or month, with Wi-Fi, meeting rooms and coffee included."},
+    {"term": "agile", "aka": ["agile methodology", "scrum"],
+     "sense": ["project", "projects", "team", "teams", "software", "work", "management", "sprint", "sprints",
+               "methodology", "development"],
+     "def": "Agile is a way of managing projects, especially in software, by working in short cycles called sprints, "
+            "delivering small pieces often and adjusting based on feedback. Scrum is a popular agile framework with "
+            "daily stand-up meetings."},
+    {"term": "human resources", "aka": ["hr", "hr department"],
+     "def": "Human resources (HR) is the department that handles a company's people: hiring, onboarding, pay and "
+            "benefits, training, workplace policies and employee concerns."},
+    {"term": "job offer", "aka": ["offer letter"],
+     "def": "A job offer is an employer's formal invitation to hire you, setting out the role, pay, benefits and start "
+            "date. It's normal to ask for a day or two to decide and to negotiate salary politely."},
+    {"term": "health insurance",
+     "def": "Health insurance is a plan that helps pay medical costs in exchange for a monthly premium. Key terms are "
+            "the deductible (what you pay before coverage kicks in), copays and the out-of-pocket maximum."},
+    {"term": "deductible",
+     "def": "A deductible is the amount you pay yourself each year before your insurance starts paying. With a $1,000 "
+            "deductible, you cover the first $1,000 of costs; higher deductibles usually mean lower premiums."},
+    {"term": "renters insurance", "aka": ["renter's insurance", "renters' insurance", "tenant insurance"],
+     "def": "Renters insurance covers your belongings against theft, fire and water damage in a rented home, plus "
+            "liability if someone is hurt there. It usually costs about $15 to $30 a month."},
+    {"term": "security deposit", "aka": ["rental deposit", "damage deposit"],
+     "def": "A security deposit is money a renter pays the landlord upfront, often one month's rent, held against "
+            "unpaid rent or damage and returned when you move out. Photograph the place on move-in day."},
+    {"term": "down payment", "aka": ["deposit on a house"],
+     "def": "A down payment is the upfront share of a home's price paid in cash, with the rest covered by a mortgage. "
+            "Twenty percent avoids mortgage insurance, but many loans allow 3 to 5%."},
 ]

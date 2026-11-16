@@ -523,4 +523,74 @@ TERMS = [
      "def": "An ocean current is a steady flow of seawater in one direction, driven by wind, Earth's spin and "
             "differences in temperature and saltiness. The Gulf Stream carries warm water from the Gulf of Mexico "
             "across the Atlantic, keeping western Europe milder."},
+
+    {"term": "wind speed",
+     "def": "Wind speed is how fast the air is moving, measured with an anemometer in km/h, mph, meters per second or "
+            "knots. A gentle breeze is about 10 to 20 km/h, and anything over about 60 km/h is a gale; forecasts "
+            "often give gusts too, short bursts that are stronger than the average."},
+    {"term": "anemometer",
+     "def": "An anemometer is an instrument that measures wind speed, usually with small cups that spin faster as the "
+            "wind gets stronger."},
+    {"term": "beaufort scale", "aka": ["beaufort wind scale"],
+     "def": "The Beaufort scale rates wind strength from 0 (calm) to 12 (hurricane force) by its effects, like smoke "
+            "drifting at 1, small branches moving at 5 and trees uprooting at 10."},
+    {"term": "geological time scale", "aka": ["geologic time scale", "geological time", "geologic time"],
+     "def": "The geological time scale divides Earth's 4.6-billion-year history into eons, eras, periods and epochs, "
+            "based on rock layers and fossils. The dinosaurs lived in the Mesozoic Era, and we live in the Cenozoic "
+            "Era, in the Holocene epoch."},
+    {"term": "heat wave", "aka": ["heatwave"],
+     "def": "A heat wave is a stretch of several days of unusually hot weather for a place, often with high humidity. "
+            "Drink plenty of water, stay in shade or air conditioning during the hottest hours and check on elderly "
+            "neighbors."},
+    {"term": "polar vortex",
+     "def": "The polar vortex is a large swirl of cold air that normally circles high above the North Pole. When it "
+            "weakens or stretches, frigid Arctic air can spill south, bringing extreme cold snaps to North America, "
+            "Europe or Asia."},
+    {"term": "cold snap", "aka": ["cold spell"],
+     "def": "A cold snap is a sudden, short spell of very cold weather, often lasting a few days. Protect pipes from "
+            "freezing, bring pets inside and cover tender plants."},
+    {"term": "weather forecast", "aka": ["forecast", "weather forecasting"],
+     "sense": ["weather", "rain", "meteorologist", "predict", "prediction", "accurate", "tomorrow", "week",
+               "forecasts", "made", "work"],
+     "def": "A weather forecast is a prediction of the weather for the coming hours and days, made by meteorologists "
+            "using satellites, radar, weather stations and computer models. Forecasts are usually reliable about five "
+            "to seven days ahead."},
+    {"term": "meteorologist",
+     "def": "A meteorologist is a scientist who studies the atmosphere and weather and makes forecasts, using data from "
+            "satellites, radar, weather balloons and computer models."},
+    {"term": "weather watch", "aka": ["weather warning", "storm watch", "storm warning", "tornado watch",
+                                      "tornado warning", "watch and warning"],
+     "def": "A weather watch means conditions are right for dangerous weather, like a tornado or storm, so stay alert; "
+            "a warning means it's happening or about to, so take action and get to safety right away."},
+    {"term": "storm surge",
+     "def": "A storm surge is a rise in sea level pushed ashore by a hurricane's strong winds and low pressure. It can "
+            "flood coastal areas several meters deep and is often the deadliest part of a hurricane."},
+    {"term": "flash flood", "aka": ["flash flooding"],
+     "def": "A flash flood is a flood that rises within minutes or a few hours of heavy rain, a dam break or fast snow "
+            "melt, often in valleys and dry riverbeds. Never drive through floodwater; just 30 cm can sweep a car "
+            "away."},
+    {"term": "typhoon", "aka": ["cyclone", "tropical cyclone"],
+     "def": "Typhoon and cyclone are other names for a hurricane: a huge rotating tropical storm with winds of at least "
+            "119 km/h. They're called typhoons in the western Pacific and cyclones in the Indian Ocean and South "
+            "Pacific."},
+    {"term": "nor'easter", "aka": ["noreaster", "nor easter"],
+     "def": "A nor'easter is a powerful storm along the US East Coast, named for its strong northeast winds. In winter "
+            "it can dump heavy snow from Washington to Boston, and it brings coastal flooding and big waves."},
+    {"term": "air quality index", "aka": ["aqi", "air quality"],
+     "def": "The air quality index (AQI) rates how polluted the air is, from 0 to 500. Up to 50 is good, over 100 is "
+            "unhealthy for sensitive groups like people with asthma, and over 150 is unhealthy for everyone, so limit "
+            "time outdoors."},
+    {"term": "pollen count",
+     "def": "The pollen count measures how many pollen grains are in a cubic meter of air over a day. High counts, "
+            "common on warm, dry, windy days in spring, mean a rough day for hay fever sufferers."},
+    {"term": "microclimate",
+     "def": "A microclimate is a small area whose climate differs from its surroundings, like a sunny, sheltered "
+            "garden corner, a frost pocket in a valley or a city that's warmer than nearby countryside."},
+    {"term": "weather balloon",
+     "def": "A weather balloon is a large helium or hydrogen balloon that carries instruments high into the atmosphere "
+            "to measure temperature, humidity, pressure and wind, sending data back for forecasts."},
+    {"term": "seasons of the year", "aka": ["season of the year"],
+     "def": "The seasons of the year are spring, summer, autumn (fall) and winter. They happen because Earth's axis is "
+            "tilted, so each hemisphere gets more direct sunlight for part of the year (summer) and less for another "
+            "part (winter)."},
 ]

@@ -442,4 +442,40 @@ TERMS = [
     {"term": "butterfly life cycle", "aka": ["life cycle of a butterfly", "life cycle of butterflies"],
      "def": "A butterfly's life cycle has four stages: an egg laid on a leaf, a caterpillar (larva) that eats and "
             "grows, a pupa inside a chrysalis where it transforms, and finally the adult butterfly."},
+
+    {"term": "seed dispersal", "aka": ["dispersal of seeds", "dispersal"],
+     "def": "Seed dispersal is how plants spread their seeds away from the parent plant so new plants have room to "
+            "grow. Seeds travel by wind (dandelion fluff, maple helicopters), water (coconuts), animals (burrs that "
+            "stick to fur, berries eaten and pooped out) or by bursting from pods."},
+    {"term": "muscular system", "aka": ["muscle system"],
+     "def": "The muscular system is all of your body's more than 600 muscles. Skeletal muscles pull on bones to move "
+            "you, smooth muscles move food and blood through organs, and cardiac muscle keeps your heart beating; "
+            "muscles also hold your posture and make heat."},
+    {"term": "cell membrane", "aka": ["plasma membrane"],
+     "def": "The cell membrane is the thin, flexible outer layer that surrounds every cell, controlling what goes in "
+            "and out, like a security gate letting in nutrients and water and letting out waste."},
+    {"term": "cell wall",
+     "def": "A cell wall is a stiff outer layer outside the membrane of plant cells (and fungi and bacteria) that gives "
+            "them shape and support. Animal cells don't have one."},
+    {"term": "chloroplast", "aka": ["chloroplasts"],
+     "def": "A chloroplast is the tiny green part inside plant cells where photosynthesis happens. It's packed with "
+            "chlorophyll, which captures sunlight to make sugar."},
+    {"term": "mitochondria", "aka": ["mitochondrion"], "no_plural": True,
+     "def": "Mitochondria are the powerhouses of the cell: tiny structures that turn food and oxygen into energy the "
+            "cell can use. Busy cells like muscle cells have thousands of them."},
+    {"term": "respiration", "aka": ["cellular respiration"],
+     "sense": ["cell", "cells", "energy", "oxygen", "glucose", "plants", "biology", "science", "breathing",
+               "cellular", "body"],
+     "def": "Respiration is how living cells release energy from food: they combine sugar (glucose) with oxygen and "
+            "give off carbon dioxide and water. It happens in the mitochondria of nearly every living thing, day and "
+            "night."},
+    {"term": "classification", "aka": ["classifying living things", "taxonomy"],
+     "sense": ["animals", "living", "things", "species", "biology", "kingdom", "kingdoms", "organisms", "science",
+               "plants"],
+     "def": "Classification is how scientists sort living things into groups by shared features, from broad to narrow: "
+            "kingdom, phylum, class, order, family, genus and species. A memory trick is \"King Philip Came Over For "
+            "Good Soup.\""},
+    {"term": "food chain energy", "aka": ["energy flow", "energy transfer in a food chain"],
+     "def": "Energy flows through a food chain from the Sun to producers like plants, then to the animals that eat "
+            "them. Only about 10% passes on at each step, because the rest is used for living or lost as heat."},
 ]

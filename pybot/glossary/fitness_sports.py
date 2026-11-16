@@ -390,4 +390,125 @@ TERMS = [
             "strength and balance against them. Its name means \"the gentle way.\""},
     {"term": "taekwondo", "aka": ["tae kwon do"],
      "def": "Taekwondo is a Korean martial art and Olympic sport known for its high, fast and spinning kicks."},
+
+    {"term": "grand slam", "sense": ["tennis", "golf", "baseball", "wimbledon", "open", "tournament",
+                                      "tournaments", "player"],
+     "def": "In tennis, a Grand Slam is one of the four biggest tournaments, the Australian Open, French Open, "
+            "Wimbledon and US Open, or winning all four. In baseball, a grand slam is a home run hit with the bases "
+            "loaded, worth four runs."},
+    {"term": "wimbledon",
+     "def": "Wimbledon is the oldest tennis tournament in the world, played on grass in London every summer since 1877. "
+            "It's one of the four Grand Slams, famous for its all-white dress code and strawberries and cream."},
+    {"term": "tour de france",
+     "def": "The Tour de France is the world's most famous bike race, held each July over about three weeks and 3,500 "
+            "km around France, ending in Paris. The overall leader wears the yellow jersey."},
+    {"term": "world series",
+     "def": "The World Series is the championship of Major League Baseball, a best-of-seven series played each October "
+            "between the American League and National League champions."},
+    {"term": "stanley cup",
+     "def": "The Stanley Cup is the trophy awarded to the National Hockey League champion each June, after a best-of-"
+            "seven final. It's the oldest trophy in North American pro sports, from 1893."},
+    {"term": "march madness",
+     "def": "March Madness is the US college basketball tournament held each March and April, where 68 teams play "
+            "single-elimination games until a champion is crowned. Filling out a bracket is a national pastime."},
+    {"term": "cricket", "sense": ["sport", "sports", "bat", "ball", "game", "play", "playing", "wicket", "match",
+                                  "team", "india", "england", "rules", "bowler", "batsman"],
+     "def": "Cricket is a bat-and-ball sport played by two teams of 11 on an oval field. A bowler throws the ball at "
+            "the wicket and the batter tries to hit it and score runs; it's hugely popular in India, England, "
+            "Australia and Pakistan."},
+    {"term": "rugby",
+     "def": "Rugby is a full-contact team sport played with an oval ball, where players run with it, pass it backward "
+            "and kick it to score tries by grounding it over the opponent's goal line. Rugby union has 15 players a "
+            "side and rugby league 13."},
+    {"term": "lacrosse",
+     "def": "Lacrosse is a fast team sport where players use sticks with a net pocket to catch, carry and throw a "
+            "rubber ball into the opponent's goal. It was first played by Indigenous peoples of North America."},
+    {"term": "curling",
+     "def": "Curling is a winter sport where teams slide heavy granite stones across ice toward a target called the "
+            "house, while teammates sweep the ice to steer them. It's nicknamed chess on ice."},
+    {"term": "badminton",
+     "def": "Badminton is a racket sport played over a high net with a feathered shuttlecock, which can be smashed at "
+            "over 400 km/h, the fastest of any racket sport."},
+    {"term": "table tennis", "aka": ["ping pong", "ping-pong"],
+     "def": "Table tennis (ping-pong) is a racket sport where players hit a light plastic ball back and forth across a "
+            "net on a table. Games go to 11 points, and it's great for reflexes and hand-eye coordination."},
+    {"term": "squash", "sense": ["sport", "racket", "court", "play", "playing", "game", "ball", "racquet"],
+     "def": "Squash is a fast racket sport played by two players in a four-walled court, hitting a small rubber ball "
+            "against the front wall. It's one of the most intense workouts of any sport."},
+    {"term": "water polo",
+     "def": "Water polo is a team sport played in a pool, where two teams of seven swim, pass and throw a ball into the "
+            "opponent's goal, without touching the bottom."},
+    {"term": "bouldering",
+     "def": "Bouldering is rock climbing on short walls or boulders, usually under about 4.5 meters, without ropes, "
+            "with thick crash pads below. It's a great full-body workout and climbing gyms make it easy to start."},
+    {"term": "rock climbing", "aka": ["climbing", "indoor climbing", "sport climbing"],
+     "def": "Rock climbing is climbing natural rock or indoor walls using your hands and feet, usually with a rope, "
+            "harness and a partner who belays (manages the rope). Indoor gyms are the best place for beginners to "
+            "learn."},
+    {"term": "stand up paddleboarding", "aka": ["paddleboarding", "paddle boarding", "paddleboard", "stand up paddle boarding"],
+     "def": "Stand-up paddleboarding (SUP) is standing on a large board and paddling with a long paddle across calm "
+            "water. It's easy to learn and works your balance and core."},
+    {"term": "snorkeling", "aka": ["snorkelling", "snorkel"],
+     "def": "Snorkeling is swimming at the surface wearing a mask and a breathing tube (snorkel), often with fins, to "
+            "watch fish and coral below. It needs no training, unlike scuba diving."},
+    {"term": "scuba diving", "aka": ["scuba"],
+     "def": "Scuba diving is swimming underwater while breathing from an air tank on your back. You need a "
+            "certification course, like PADI Open Water, which teaches you to dive safely to about 18 meters."},
+    {"term": "cross country skiing", "aka": ["cross-country skiing", "nordic skiing"],
+     "def": "Cross-country skiing is gliding across snowy, mostly flat or rolling terrain using your own power, with "
+            "long, narrow skis and poles. It's one of the best full-body endurance workouts there is."},
+    {"term": "ultramarathon", "aka": ["ultra marathon", "ultra"],
+     "def": "An ultramarathon is any running race longer than a marathon's 42.2 km, commonly 50 km, 100 km or 100 "
+            "miles, often on trails."},
+    {"term": "ironman", "aka": ["ironman triathlon"],
+     "def": "An Ironman is a long-distance triathlon: a 3.8 km swim, 180 km bike ride and full 42.2 km marathon run, "
+            "done back to back, usually within 17 hours."},
+    {"term": "yellow card", "aka": ["red card", "yellow and red cards"],
+     "def": "In soccer, a referee shows a yellow card as a warning for a foul or bad conduct; two yellows, or one red "
+            "card for a serious offense, send the player off, and the team plays a player short."},
+    {"term": "free kick", "aka": ["corner kick"],
+     "def": "A free kick in soccer is an unopposed kick awarded to a team after a foul, taken from where the foul "
+            "happened, with defenders 9.15 meters away. A corner kick is taken from the corner when defenders put "
+            "the ball over their own goal line."},
+    {"term": "mvp", "aka": ["most valuable player"],
+     "def": "MVP stands for most valuable player, the award for the best player of a game, season or tournament."},
+    {"term": "playoffs", "aka": ["playoff", "postseason"],
+     "def": "Playoffs are the knockout games after a regular season that decide a league's champion, usually as series "
+            "between the top teams."},
+    {"term": "relay race", "aka": ["relay"],
+     "def": "A relay race is a team race where each runner (or swimmer) covers one leg and then hands off, in "
+            "running by passing a baton, like the 4 × 100 meter relay."},
+    {"term": "hurdles",
+     "def": "Hurdles is a track race where runners jump a series of barriers spaced along the course, like the 110 m "
+            "hurdles for men and 100 m hurdles for women."},
+    {"term": "pole vault",
+     "def": "The pole vault is a track and field event where athletes sprint, plant a long flexible pole and swing "
+            "themselves up over a high bar. The world record is over 6 meters."},
+    {"term": "heptathlon",
+     "def": "The heptathlon is a seven-event track and field contest, usually for women, over two days: 100 m hurdles, "
+            "high jump, shot put, 200 m, long jump, javelin and 800 m."},
+    {"term": "sports nutrition",
+     "def": "Sports nutrition is eating and drinking to fuel exercise and recovery: carbs for energy before and during "
+            "long sessions, protein afterward to repair muscle, and enough fluids and electrolytes."},
+    {"term": "carb loading", "aka": ["carbohydrate loading"],
+     "def": "Carb loading means eating more carbohydrates than usual for one to three days before an endurance event "
+            "like a marathon, so your muscles store extra fuel."},
+    {"term": "active recovery",
+     "def": "Active recovery is light, easy movement on rest days or after hard workouts, like walking, gentle cycling, "
+            "swimming or yoga, to boost blood flow and ease soreness."},
+    {"term": "mobility", "aka": ["mobility training", "mobility exercises"],
+     "sense": ["exercise", "exercises", "stretching", "joints", "flexibility", "workout", "training", "fitness",
+               "hips", "range"],
+     "def": "Mobility is how freely your joints move through their full range of motion with control. Mobility work, "
+            "like hip circles, deep squats and thoracic rotations, keeps you moving well and lowers injury risk."},
+    {"term": "flexibility", "sense": ["stretch", "stretching", "yoga", "muscles", "exercise", "fitness", "body",
+                                      "joints", "workout", "improve"],
+     "def": "Flexibility is how far your muscles and joints can stretch, like reaching your toes. Regular stretching, "
+            "yoga and Pilates improve it, which helps posture and everyday movement."},
+    {"term": "endurance", "aka": ["stamina"],
+     "def": "Endurance (stamina) is your ability to keep going over time, whether running, cycling or climbing stairs. "
+            "Steady cardio a few times a week, gradually lengthened, builds it."},
+    {"term": "fitness assessment", "aka": ["fitness test"],
+     "def": "A fitness assessment is a set of simple tests, like a timed run, push-ups, sit-and-reach and resting heart "
+            "rate, that measures your starting fitness so you can set goals and track progress."},
 ]

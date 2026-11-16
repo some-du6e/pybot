@@ -32,9 +32,20 @@ _ASKS = (
     ("it", re.compile(r"(?:^| )what is the (?:main |real )?(?:purpose|point) of (?:it|that|this|them)$")),
     ("it", re.compile(r"(?:^| )(?:can|could|would) you (?:please )?(?:tell me|explain) what (?:it|that|this|they) "
                       r"(?:is|are|means|mean)$")),
+    ("it", re.compile(r"(?:^| )what (?:does|do) (?:it|that|this|they|those|these) do$")),
+    ("it", re.compile(r"(?:^| )(?:(?:can|could|would) you (?:please )?)?(?:explain|describe) (?:it|that|this|them)"
+                      r"(?: to me| more| a bit| a little| further| in more detail| simply)*$")),
+    ("it", re.compile(r"(?:^| )(?:(?:can|could|would) you (?:please )?)?tell me (?:a bit |a little |more |something )?"
+                      r"about (?:it|that|this|them)$")),
     ("use", re.compile(r".*(?:^| )what (?:is|are) (?P<s>.+?) (?:used for|used in|good for|for)$")),
     ("use", re.compile(r".*(?:^| )what (?:do|does|can|would) (?:you|people|we|i|someone|one) use (?P<s>.+?) for$")),
-    ("use", re.compile(r".*(?:^| )what is the (?:main |real |actual )?(?:purpose|point|use|function) of (?P<s>.+)$")),
+    ("does", re.compile(r".*(?:^| )what is the (?:main |real |actual |primary |basic )?(?:purpose|point|use|function|"
+                        r"job|role) of (?P<s>.+)$")),
+    ("does", re.compile(r".*(?:^| )what (?:the )?(?:main |real |actual |primary |basic )?(?:purpose|point|use|function|"
+                        r"job|role) of (?P<s>.+?) (?:is|are)$")),
+    ("does", re.compile(r".*(?:^| )(?:i was wondering|i wonder|wondering|do you know|can you tell me|i want to know|"
+                        r"not sure|curious about) what (?P<s>.+?) (?:does|do)$")),
+    ("does", re.compile(r".*(?:^| )what (?:does|do) (?P<s>.+?) do$")),
     ("def", re.compile(r".*(?:^| )what (?:does|do) (?P<s>.+?) (?:mean|stand for)(?: (?:in|at|for|when|to|exactly) .+)?$")),
     ("def", re.compile(r".*(?:^| )what is (?:meant by|the meaning of|the definition of|the term|the word) (?P<s>.+)$")),
     ("def", re.compile(r"^(?:please )?(?:define|definition of|meaning of) (?P<s>.+)$")),
@@ -49,10 +60,18 @@ _ASKS = (
     ("def", re.compile(r".*(?:^| )(?:do you know|i do not know|i am not sure|not sure|i wonder|i was wondering|"
                        r"i would like to know|i want to know|i need to know|i am curious|asked me|asked us|asked)"
                        r" what (?P<s>.+?) (?:is|are|means|mean|was|were)(?: and .+)?$")),
+    ("def", re.compile(r".*(?:^| )what is the (?:significance|symbolism|importance|origin) of (?P<s>.+)$")),
+    ("explain", re.compile(r".*(?:^| )(?:(?:can|could|would) you (?:please )?)?(?:tell me|teach me) (?:a bit |a little |"
+                           r"something |more |all )?about (?P<s>.+)$")),
+    ("explain", re.compile(r".*(?:^| )(?:do|did) you know (?:anything|much|something|a lot) about (?P<s>.+)$")),
+    ("explain", re.compile(r".*(?:^| )how (?:does|do) (?P<s>.+?) (?:work|works|function)(?: exactly)?$")),
+    ("explain", re.compile(r".*(?:^| )(?:can|could|would) you (?:please )?explain (?P<s>.+?)(?: to me)?$")),
     ("def", re.compile(r".*(?:^| )what (?:exactly |actually |really )?(?:is|are|was|were) (?P<s>.+)$")),
 )
+_SCORE_CAP = {"explain": 0.70}
 
-_LEAD = re.compile(r"^(?:(?:a|an|the|exactly|actually|really|so called|word|term|phrase|expression)\s+)+")
+_LEAD = re.compile(r"^(?:(?:a|an|the|exactly|actually|really|so called|word|term|phrase|expression|concept of|"
+                   r"idea of|notion of|process of|topic of|basics of)\s+)+")
 _TRAIL = re.compile(r"(?:\s+(?:exactly|actually|really|again|anyway|though|then|please|for me|briefly|in short|"
                     r"in simple terms|in simple words|in plain english|in a nutshell|in layman's terms|in general|"
                     r"for kids|for a kid|for children|for a child|for beginners|for a beginner|to me|to a kid|"
@@ -64,18 +83,27 @@ _QUALIFIER = re.compile(r" (?:in|on|at|during|within|when|while|inside|among|for
 _NOT_AFTER_THE = frozenset(("time", "weather", "matter", "date", "day", "temperature", "forecast", "score", "news",
                             "point", "answer", "problem", "deal", "plan", "catch", "rush", "difference", "price",
                             "cost", "population", "capital", "result", "word", "story"))
+# Names people ask about for a current value ("what's the weather forecast for tomorrow", "the
+# exchange rate for euros", "the time zone in tokyo"): with "the" and a qualifier, that is not a definition ask.
+_LIVE = frozenset(("weather forecast", "forecast", "air quality", "air quality index", "aqi", "uv index", "pollen count",
+                   "heat index", "wind chill", "humidity", "wind speed", "dew point", "exchange rate",
+                   "currency exchange rate", "interest rate", "time zone", "tide", "tides", "high tide", "low tide",
+                   "rush hour", "weather", "temperature", "air pressure", "barometric pressure"))
 # Words that may come right before a name the user mentioned earlier ("i am worried about climate change").
 _INTRO = frozenset("about of on in into with called named try trying tried doing using use learning learn studying study "
                    "practicing practising started starting start considering consider heard hearing read reading seen saw "
                    "watching playing buying buy getting get taking take joining join is are was were like love enjoy "
                    "discovered mentioned recommended suggested for exploring explore curious understand understanding "
-                   "research researching into tried joined bought got found watched noticed".split())
+                   "research researching into tried joined bought got found watched noticed be become becoming as".split())
 _SKIP_BEFORE = frozenset(("a", "an", "the", "this", "these", "that", "those", "some", "something", "so", "thing"))
 _CONTEXT_TRAIL = re.compile(r"(?:\s+(?:in school|at school|in class|in my class|in science class|in my science class|"
-                            r"in science|in biology|in math|in maths|in history|in geography|in english|lately|recently|"
-                            r"a lot|these days|right now|for a while|online|on the news|on tv|on social media|"
-                            r"from a friend|from my friend|from friends|everywhere|so much|a bit|a little|more|today|"
-                            r"this year|this week|at the moment|better|further|properly))+$")
+                            r"lately|recently|a lot|these days|right now|for a while|online|on the news|on tv|"
+                            r"on social media|from a friend|from my friend|from friends|everywhere|so much|a bit|"
+                            r"a little|more|today|this year|this week|at the moment|better|further|properly))+$")
+# A school subject after the name is a qualifier: "the concept of slope in algebra".
+_SUBJECT_TRAIL = re.compile(r" (?:in|for) (?:my |our )?(?:science|biology|chemistry|physics|math|maths|algebra|geometry|"
+                            r"calculus|statistics|graphing|history|geography|english|grammar|literature|art|music|"
+                            r"economics|spanish|french|computer science)(?: class| lessons?| homework)?$")
 # Generic last words dropped when the whole phrase is not a name: "park and ride options", "hiit workouts".
 _HEAD_NOUN = re.compile(r" (?:options?|services?|programs?|programmes?|apps?|methods?|techniques?|systems?|"
                         r"platforms?|classes|class|lessons?|workouts?|exercises?|sessions?|things?|stuff|concept|"
@@ -113,9 +141,10 @@ class _Term(object):
 
 class Glossary(object):
     name = "glossary"
-    # Every ask pattern below contains one of these words.
+    # Every ask pattern contains one of these words.
     keywords = frozenset(("what", "heard", "hear", "hearing", "read", "reading", "seen", "define", "definition",
-                          "meaning", "know", "familiar"))
+                          "meaning", "know", "familiar", "explain", "describe", "tell", "teach", "how", "does",
+                          "purpose", "function"))
     priority = 3
 
     def __init__(self):
@@ -163,8 +192,9 @@ class Glossary(object):
                 best, best_hits = t, hits
         return best or plain
 
-    def _resolve(self, subject, wordset):
-        """Entry for an asked-about phrase, trying the whole phrase, then the part before a qualifier."""
+    def _resolve(self, subject, wordset, qualifiers=True):
+        """Entry for an asked-about phrase, trying the whole phrase, then the part before a qualifier
+        (when `qualifiers`), the phrase without a generic last word, and two names joined by "and"."""
         s = _TRAIL.sub("", subject.strip())
         had_the = s.startswith("the ")
         if had_the:
@@ -172,15 +202,17 @@ class Glossary(object):
             if t:
                 return t, 0.78
         s = _LEAD.sub("", s).strip()
-        if not s or (had_the and s in _NOT_AFTER_THE):
+        if not s or (had_the and (s in _NOT_AFTER_THE or s in _LIVE)):
             return None, 0.0
         t = self._pick(s, wordset)
         if t:
             return t, 0.78
-        m = _QUALIFIER.search(" " + s + " ")
+        m = _QUALIFIER.search(" " + s + " ") if qualifiers else None
         if m and m.start() > 0:
             head = _TRAIL.sub("", s[:m.start() - 1].strip())
-            if head and not (had_the and head in _NOT_AFTER_THE):
+            if had_the and (head in _NOT_AFTER_THE or head in _LIVE):
+                return None, 0.0
+            if head:
                 t = self._pick(head, wordset)
                 if t:
                     return t, 0.74
@@ -200,7 +232,16 @@ class Glossary(object):
         """A name the user mentioned at the end of a context sentence ("i am interested in smart clothing")."""
         if _COMPARE.search(" " + sentence + " "):
             return None
-        words = _CONTEXT_TRAIL.sub("", sentence).split()
+        sentence = _CONTEXT_TRAIL.sub("", sentence)
+        t = None
+        m = _SUBJECT_TRAIL.search(sentence)
+        if m:
+            t = self._name_at_end(sentence[:m.start()].split(), wordset)
+        if t is None:
+            t = self._name_at_end(sentence.split(), wordset)
+        return t
+
+    def _name_at_end(self, words, wordset):
         for n in range(min(self._longest, len(words)), 0, -1):
             name = " ".join(words[-n:])
             if name not in self._index:
@@ -225,6 +266,23 @@ class Glossary(object):
         sentences = [s.replace(" ?", "").replace("?", "").strip() for s in sentences]
         sentences = [s for s in sentences if s]
         wordset = turn.wordset
+        found = self._from_sentences(sentences, wordset)
+        return [found] if found else []
+
+    def _answer(self, t, mode, score):
+        score = min(score, _SCORE_CAP.get(mode, score))
+        if mode in ("use", "does"):
+            # "What is X used for?" needs a definition that says what X is for; "what does X do?" and
+            # "the function of X" are answered by any definition, since it says what X is and does.
+            if t.use:
+                return Candidate(t.use, score, self.name, "glossary.use:" + t.term)
+            if mode == "use" and not _SAYS_USE.search(t.definition):
+                return None
+            return Candidate(t.definition, score - 0.04, self.name, "glossary." + mode + ":" + t.term)
+        text = "Yes! " + t.definition if mode == "heard" else t.definition
+        return Candidate(text, score, self.name, "glossary." + mode + ":" + t.term)
+
+    def _from_sentences(self, sentences, wordset):
         for i in range(len(sentences) - 1, -1, -1):
             s = sentences[i]
             for mode, rx in _ASKS:
@@ -236,26 +294,20 @@ class Glossary(object):
                     for c in before:
                         t = self._mentioned(c, wordset) if c else None
                         if t:
-                            return [Candidate(t.definition, 0.72, self.name, "glossary.it:" + t.term)]
+                            return Candidate(t.definition, 0.72, self.name, "glossary.it:" + t.term)
                     break
-                found, score = self._resolve(m.group("s"), wordset)
+                # "Tell me about X in Y": Y is part of what they want, so a bare definition of X won't do.
+                found, score = self._resolve(m.group("s"), wordset, qualifiers=(mode != "explain"))
                 if not found:
                     continue
                 if isinstance(found, tuple):
                     text = " ".join(_first_sentence(t.definition) for t in found)
-                    return [Candidate(text, score, self.name, "glossary.pair")]
-                t = found
-                if mode == "use":
-                    if t.use:
-                        return [Candidate(t.use, score, self.name, "glossary.use:" + t.term)]
-                    if not _SAYS_USE.search(t.definition):
-                        break
-                    return [Candidate(t.definition, score - 0.04, self.name, "glossary.use:" + t.term)]
-                text = t.definition
-                if mode == "heard":
-                    text = "Yes! " + text
-                return [Candidate(text, score, self.name, "glossary." + mode + ":" + t.term)]
-        return []
+                    return Candidate(text, min(score, _SCORE_CAP.get(mode, score)), self.name, "glossary.pair")
+                c = self._answer(found, mode, score)
+                if c is None:
+                    break
+                return c
+        return None
 
 
 def _first_sentence(text):

@@ -3,9 +3,9 @@
 `pybot/modules/glossary.py` answers definition asks from the tables in `pybot/glossary/`
 (one file per subject: physical_science, earth_space, life_science, maths, language,
 society_arts, body_health, technology, fitness_sports, music_arts, study_work, home_life,
-food_cooking, travel_transport). It scores 0.78 on an exact name, 0.74 when a qualifier or a
-generic last word was dropped, and 0.72 when "it" pointed back to a name. On a miss it
-returns nothing.
+food_cooking, travel_transport, environment, pets). It scores 0.78 on an exact name, 0.74 when
+a qualifier or a generic last word was dropped, 0.72 when "it" pointed back to a name and 0.70
+for "tell me about / how does X work". On a miss it returns nothing.
 
 ## Shapes it understands
 
@@ -21,8 +21,21 @@ returns nothing.
 - Trailing qualifiers are dropped: "in simple terms", "in school", "in a food chain",
   "and how does it work". So are generic last words: "HIIT workouts", "park and ride options".
 
+- `what does X do`, `the function/role/purpose of X`, `what is the significance of X` answer
+  with the `use` text or the definition.
+- `tell me about X`, `do you know anything about X`, `can you explain X`, `how does X work`
+  score 0.70 and take the name only as written: "tell me about communication in different
+  cultures" is not a definition of communication, and a generic definition scored below the
+  fallback there.
+
 Near misses stay quiet because the name must match exactly: "what is the best X", "what is X
 like", "what is the matter/time/weather", "what's a good X", "what is the capital of Y".
+Names in `_LIVE` (pollen count, UV index, humidity, weather forecast, exchange rate, time zone)
+after "the" are asks for a current reading ("what's the pollen count?"), so they get no
+definition; on val those definitions lost to the fallback's request for details.
+
+The module parses its own shapes rather than using `turn.qtype`/`turn.subject`: as a fallback
+for the shared parser's definition/explain asks it changed one val reply, for the worse.
 
 ## Adding terms
 

@@ -430,4 +430,38 @@ TERMS = [
      "def": "a.m. stands for ante meridiem, Latin for \"before midday\", and covers midnight to noon; p.m. stands for "
             "post meridiem, \"after midday\", and covers noon to midnight. So 7 a.m. is morning and 7 p.m. is "
             "evening."},
+
+    {"term": "slope", "aka": ["gradient", "slope of a line"],
+     "sense": ["line", "lines", "graph", "graphing", "math", "maths", "algebra", "rise", "run", "equation", "steep",
+               "coordinate", "linear", "formula", "y", "x", "calculate", "find"],
+     "def": "In math, the slope of a line measures how steep it is: the rise (change in y) divided by the run (change "
+            "in x). A line going from (0, 0) to (2, 6) rises 6 over a run of 2, so its slope is 3; lines going up to "
+            "the right have positive slopes and lines going down have negative ones."},
+    {"term": "geometric shapes", "aka": ["geometric shape", "2d shapes", "3d shapes", "basic shapes",
+                                         "two dimensional shapes", "three dimensional shapes"], "no_plural": True,
+     "def": "Geometric shapes are figures defined by points, lines, curves and angles. Flat 2D shapes include circles, "
+            "triangles, squares, rectangles and hexagons; solid 3D shapes include cubes, spheres, cylinders, cones and "
+            "pyramids."},
+    {"term": "coordinate plane", "aka": ["coordinate grid", "cartesian plane", "x and y axis", "x axis", "y axis"],
+     "def": "A coordinate plane is a grid formed by a horizontal x-axis and a vertical y-axis crossing at the origin "
+            "(0, 0). Every point is named by an ordered pair, like (3, 2): 3 steps right, then 2 steps up."},
+    {"term": "linear equation",
+     "def": "A linear equation is an equation whose graph is a straight line, often written y = mx + b, where m is the "
+            "slope and b is where the line crosses the y-axis. y = 2x + 1, for example, rises 2 for every 1 step "
+            "right."},
+    {"term": "inequality", "sense": ["math", "maths", "algebra", "greater", "less", "symbol", "solve", "equation",
+                                     "number", "numbers"],
+     "def": "In math, an inequality compares two values that aren't equal, using symbols like < (less than), > (greater "
+            "than), ≤ and ≥. x + 2 > 5 means x must be bigger than 3."},
+    {"term": "statistics",
+     "def": "Statistics is the branch of math about collecting, organizing and interpreting data, using tools like "
+            "averages, graphs and probability to spot patterns and make decisions."},
+    {"term": "long division",
+     "def": "Long division is a step-by-step method for dividing large numbers by hand: divide, multiply, subtract and "
+            "bring down the next digit, repeating until no digits are left. Whatever is left over at the end is the "
+            "remainder."},
+    {"term": "times tables", "aka": ["times table", "multiplication table", "multiplication tables"],
+     "no_plural": True,
+     "def": "Times tables are lists of the multiples of a number, like the 7 times table: 7, 14, 21, 28 and so on up to "
+            "7 × 12 = 84. Knowing them by heart makes multiplication, division and fractions much faster."},
 ]

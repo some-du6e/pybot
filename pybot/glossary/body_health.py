@@ -9,7 +9,7 @@ TERMS = [
     {"term": "bone",
      "def": "A bone is a hard, living organ made mostly of calcium and collagen that forms part of the skeleton. The "
             "femur in your thigh is the longest bone in your body, and the tiny stapes in your ear is the smallest."},
-    {"term": "muscle", "aka": ["muscular system"],
+    {"term": "muscle", "aka": ["muscles"], "no_plural": True,
      "def": "A muscle is body tissue that contracts and relaxes to make movement happen. There are three kinds: "
             "skeletal muscles that move your bones, smooth muscles in organs like the stomach, and cardiac muscle in "
             "the heart."},
@@ -386,4 +386,113 @@ TERMS = [
     {"term": "sleep hygiene",
      "def": "Sleep hygiene means the habits that help you sleep well: a regular bedtime and wake time, a cool, dark, "
             "quiet bedroom, no caffeine late in the day, and screens off for the last hour before bed."},
+
+    {"term": "restless legs syndrome", "aka": ["restless leg syndrome", "rls", "restless legs"],
+     "def": "Restless legs syndrome is a condition that causes an uncomfortable, crawling urge to move your legs, "
+            "usually in the evening or when lying down, which can make it hard to fall asleep. Regular exercise, "
+            "cutting caffeine and alcohol, stretching or a warm bath before bed help, and a doctor can check for "
+            "low iron, a common cause."},
+    {"term": "sleep cycle", "aka": ["sleep cycles", "stages of sleep", "sleep stages"], "no_plural": True,
+     "def": "A sleep cycle is one round of the stages of sleep, light sleep, deep sleep and REM sleep, lasting about 90 "
+            "minutes. Most adults go through four to six cycles a night, and waking at the end of one helps you "
+            "feel less groggy."},
+    {"term": "sleep paralysis",
+     "def": "Sleep paralysis is briefly being unable to move or speak while falling asleep or waking up, sometimes with "
+            "vivid, scary sensations. It happens when your brain wakes before REM sleep's natural muscle freeze wears "
+            "off, and it passes in seconds to a couple of minutes."},
+    {"term": "white noise", "aka": ["white noise machine", "sound machine", "pink noise", "brown noise"],
+     "def": "White noise is a steady hiss that contains all sound frequencies evenly, like a fan or TV static. It masks "
+            "sudden sounds such as traffic or snoring so they're less likely to wake you; pink and brown noise are "
+            "deeper, softer versions."},
+    {"term": "weighted blanket",
+     "def": "A weighted blanket is a heavy blanket filled with glass beads or pellets, usually about 10% of your body "
+            "weight. The gentle, even pressure feels like a hug and helps some people relax and sleep better."},
+    {"term": "sleep debt",
+     "def": "Sleep debt is the gap between the sleep you need and the sleep you actually get, which adds up over days. "
+            "An hour short each night for a week is like missing a whole night, and it's repaid best with earlier "
+            "bedtimes rather than long lie-ins."},
+    {"term": "chronotype", "aka": ["night owl", "early bird", "morning person", "night person"],
+     "def": "A chronotype is your body's natural timing for sleep and alertness: early birds feel best in the morning, "
+            "night owls in the evening. It's partly genetic, and it shifts later in the teenage years."},
+    {"term": "narcolepsy",
+     "def": "Narcolepsy is a long-term sleep disorder where the brain can't regulate sleep and wakefulness properly, "
+            "causing overwhelming daytime sleepiness and sudden sleep attacks. Doctors treat it with medication and "
+            "planned naps."},
+    {"term": "sleepwalking", "aka": ["sleep walking", "somnambulism"],
+     "def": "Sleepwalking is getting up and walking or doing other activities while still deeply asleep, usually early "
+            "in the night. It's common in children; gently guide a sleepwalker back to bed rather than startling "
+            "them."},
+    {"term": "lucid dreaming", "aka": ["lucid dream", "lucid dreams"], "no_plural": True,
+     "def": "Lucid dreaming is being aware that you're dreaming while it's happening, and sometimes being able to "
+            "steer the dream. Keeping a dream journal and doing reality checks during the day make it more likely."},
+    {"term": "migraine", "aka": ["migraines"],
+     "def": "A migraine is an intense, throbbing headache, often on one side, that can last hours to days, frequently "
+            "with nausea and sensitivity to light and sound. Some people see an aura, like flashing lights, "
+            "beforehand; triggers include stress, poor sleep and skipped meals."},
+    {"term": "inflammation",
+     "def": "Inflammation is the body's response to injury or infection: redness, heat, swelling and pain as the "
+            "immune system rushes blood and cells to the area to heal it. Long-lasting inflammation, though, is "
+            "linked to diseases like heart disease."},
+    {"term": "antibodies", "aka": ["antibody"], "no_plural": True,
+     "def": "Antibodies are Y-shaped proteins made by your immune system that latch onto specific germs and mark them "
+            "for destruction. Vaccines teach your body to make them before you ever get sick."},
+    {"term": "telehealth", "aka": ["telemedicine", "virtual doctor visit", "virtual visit"],
+     "def": "Telehealth means seeing a doctor or therapist remotely, by video call, phone or app, instead of in person. "
+            "It's handy for minor illnesses, prescriptions, mental health sessions and follow-ups."},
+    {"term": "urgent care", "aka": ["urgent care center", "walk in clinic"],
+     "def": "Urgent care is a walk-in clinic for illnesses and injuries that need prompt care but aren't emergencies, "
+            "like sprains, minor cuts, flu or ear infections. It's usually faster and cheaper than the ER; go to the "
+            "ER for chest pain, stroke signs or severe injuries."},
+    {"term": "physical therapy", "aka": ["physiotherapy", "physio", "physical therapist"],
+     "def": "Physical therapy (physiotherapy) helps you recover strength, movement and function after an injury, "
+            "surgery or illness, through targeted exercises, stretching and hands-on treatment from a trained "
+            "therapist."},
+    {"term": "acupuncture",
+     "def": "Acupuncture is a traditional Chinese practice where very thin needles are placed at specific points on the "
+            "body. Many people use it for pain, like back pain and headaches."},
+    {"term": "aromatherapy", "aka": ["essential oils", "essential oil"],
+     "def": "Aromatherapy uses scented plant oils, called essential oils, like lavender, peppermint and eucalyptus, to "
+            "promote relaxation and well-being, usually through a diffuser or diluted in massage oil. Never swallow "
+            "them, and keep them away from pets."},
+    {"term": "spf", "aka": ["sun protection factor", "sunscreen"],
+     "def": "SPF (sun protection factor) shows how well a sunscreen blocks UVB rays, which cause sunburn. SPF 30 blocks "
+            "about 97% and SPF 50 about 98%; choose broad-spectrum, apply generously and reapply every two hours."},
+    {"term": "heat stroke", "aka": ["heatstroke", "heat exhaustion"],
+     "def": "Heat stroke is a dangerous rise in body temperature, above about 40 °C (104 °F), when the body can't cool "
+            "itself in extreme heat. Confusion, hot dry skin and fainting are signs; call emergency services and cool "
+            "the person with water and shade. Heat exhaustion is the milder warning stage."},
+    {"term": "hypothermia",
+     "def": "Hypothermia is when your body temperature drops below about 35 °C (95 °F) from cold exposure. Shivering, "
+            "confusion and slurred speech are signs; get the person somewhere warm, remove wet clothes and call for "
+            "help."},
+    {"term": "concussion",
+     "def": "A concussion is a mild brain injury from a blow or jolt to the head, common in sports and falls. Symptoms "
+            "include headache, dizziness, confusion and nausea; rest and a doctor's check before returning to sport "
+            "are essential."},
+    {"term": "sprain",
+     "def": "A sprain is a stretched or torn ligament, the tissue connecting bones at a joint, often in the ankle or "
+            "wrist. Rest, ice, compression and elevation (RICE) help in the first couple of days."},
+    {"term": "shin splints",
+     "def": "Shin splints are pain along the inner edge of the shinbone, common in runners who increase mileage too "
+            "fast. Rest, ice, supportive shoes and building up gradually help them heal."},
+    {"term": "posture",
+     "def": "Posture is how you hold your body when sitting, standing and moving. Good posture keeps your ears over "
+            "your shoulders and your shoulders over your hips, which eases strain on your back and neck."},
+    {"term": "ergonomics", "aka": ["ergonomic"],
+     "def": "Ergonomics is designing workspaces and tools to fit the body and prevent strain. At a desk, that means a "
+            "screen at eye level, elbows at about 90 degrees, feet flat on the floor and regular breaks to move."},
+    {"term": "sedentary lifestyle", "aka": ["sedentary"],
+     "def": "A sedentary lifestyle means spending most of the day sitting or lying down with little physical activity. "
+            "It raises the risk of heart disease, diabetes and back pain; breaking up sitting with a few minutes of "
+            "movement every hour helps."},
+    {"term": "blood sugar", "aka": ["blood glucose", "glucose"],
+     "def": "Blood sugar (glucose) is the main sugar in your blood and your body's key fuel. Insulin keeps it in a "
+            "healthy range; meals with fiber, protein and healthy fat keep it steadier than sugary snacks."},
+    {"term": "insulin",
+     "def": "Insulin is a hormone made by the pancreas that lets your cells take in sugar from the blood for energy. "
+            "People with type 1 diabetes don't make it, so they take insulin by injection or pump."},
+    {"term": "hypertension", "aka": ["high blood pressure"],
+     "def": "Hypertension, or high blood pressure, means blood pushes too hard against artery walls, consistently "
+            "around 130/80 or above. It often has no symptoms but raises the risk of heart attack and stroke; less "
+            "salt, exercise and medicine help."},
 ]

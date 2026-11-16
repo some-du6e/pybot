@@ -336,4 +336,45 @@ TERMS = [
     {"term": "monochromatic", "aka": ["monochrome", "monochromatic color scheme"],
      "def": "Monochromatic means using different tints, tones and shades of a single color, like an outfit or room in "
             "light blue, mid blue and navy. It looks calm and put-together."},
+
+    # society
+    {"term": "cultural diversity", "aka": ["diversity of cultures", "multiculturalism", "multicultural society"],
+     "def": "Cultural diversity means many different cultures living side by side, with their own languages, "
+            "religions, foods, traditions and ways of seeing the world, like in big cities such as Toronto or London "
+            "where hundreds of languages are spoken. It brings fresh ideas and perspectives, and respect and "
+            "curiosity help everyone get along."},
+    {"term": "diversity and inclusion", "aka": ["inclusion", "diversity equity and inclusion", "dei"],
+     "def": "Diversity and inclusion means welcoming people of different backgrounds, like race, gender, age, ability, "
+            "religion and culture, and making sure everyone is treated fairly and feels they belong and can take part."},
+    {"term": "globalization", "aka": ["globalisation"],
+     "def": "Globalization is the way countries are becoming more connected through trade, travel, technology and "
+            "culture, so products, ideas and people move around the world faster. It's why your phone might be "
+            "designed in California, assembled in China and sold everywhere."},
+    {"term": "stereotype", "aka": ["stereotypes", "stereotyping"],
+     "def": "A stereotype is an oversimplified belief that everyone in a group is the same, like assuming all teenagers "
+            "are lazy. Stereotypes ignore individual differences and can lead to prejudice and unfair treatment."},
+    {"term": "prejudice",
+     "def": "Prejudice is an unfair opinion about a person or group formed without good reason or knowledge, often "
+            "based on race, religion, gender or nationality. Acting on it is discrimination."},
+    {"term": "discrimination",
+     "def": "Discrimination is treating people unfairly because of who they are, such as their race, gender, age, "
+            "religion or disability, like refusing someone a job or a home. Many countries have laws against it."},
+    {"term": "human rights",
+     "def": "Human rights are the basic rights and freedoms every person has, simply for being human, like life, "
+            "freedom of speech and religion, education, fair trials and freedom from slavery and torture. The United "
+            "Nations set them out in the Universal Declaration of Human Rights in 1948."},
+    {"term": "equality", "sense": ["rights", "people", "gender", "racial", "fair", "fairness", "society", "women",
+                                   "equal", "opportunity", "pay", "everyone"],
+     "def": "Equality means every person has the same rights, status and opportunities, regardless of race, gender, "
+            "religion or background, like equal pay for equal work and equal treatment under the law."},
+    {"term": "empathy",
+     "def": "Empathy is understanding and sharing another person's feelings, imagining what it's like to be in their "
+            "shoes. Listening without judging and asking how someone feels are ways to practice it."},
+    {"term": "etiquette",
+     "def": "Etiquette is the set of customs for polite behavior in a society or situation, like saying please and "
+            "thank you, keeping your phone away at dinner, or arriving on time for a wedding."},
+    {"term": "united nations", "aka": ["the un", "u n"],
+     "def": "The United Nations is an international organization founded in 1945, after World War II, to keep peace, "
+            "protect human rights and help countries cooperate. Nearly every country, 193 in all, is a member, and "
+            "its headquarters is in New York."},
 ]

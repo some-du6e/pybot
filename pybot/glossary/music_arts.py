@@ -426,4 +426,122 @@ TERMS = [
      "def": "Composting is turning food scraps and garden waste into rich, crumbly soil called compost. Mix \"greens\" "
             "(vegetable peels, coffee grounds, grass) with \"browns\" (dry leaves, cardboard), keep it damp and turn "
             "it every week or two; it's ready in about 2 to 6 months."},
+
+    # awards, shows and screen terms
+    {"term": "oscars", "aka": ["the oscars", "academy awards", "oscar", "academy award"],
+     "def": "The Oscars, or Academy Awards, are the most famous film awards, given every year in Los Angeles since 1929 "
+            "for achievements like Best Picture, Best Actor and Best Director."},
+    {"term": "emmys", "aka": ["emmy", "emmy awards", "emmy award"],
+     "def": "The Emmys are the top American awards for television, honoring the best shows, actors and production work "
+            "each year."},
+    {"term": "grammys", "aka": ["grammy", "grammy awards", "grammy award"],
+     "def": "The Grammys are the biggest awards in the music industry, given each year by the Recording Academy for "
+            "categories like Album of the Year, Record of the Year and Best New Artist."},
+    {"term": "broadway",
+     "def": "Broadway is the theater district in Midtown Manhattan, New York, with 41 large professional theaters "
+            "staging famous musicals and plays like Hamilton, Wicked and The Lion King. London's equivalent is the "
+            "West End."},
+    {"term": "west end",
+     "def": "The West End is London's main theater district, home to long-running musicals and plays like Les "
+            "Misérables and The Phantom of the Opera."},
+    {"term": "film festival",
+     "def": "A film festival is an event where new movies are screened, often before release, with premieres, awards "
+            "and talks. Cannes, Venice, Toronto and Sundance are among the most famous."},
+    {"term": "blockbuster",
+     "def": "A blockbuster is a big-budget movie that's hugely popular and earns a fortune at the box office, like "
+            "Avatar or the Avengers films, often released in summer."},
+    {"term": "box office",
+     "def": "The box office is the ticket sales a movie or show earns, and the booth where tickets are sold. Box "
+            "office numbers are how films are ranked by commercial success."},
+    {"term": "sequel", "aka": ["prequel"],
+     "def": "A sequel is a movie, book or show that continues the story of an earlier one, like Toy Story 2. A prequel "
+            "tells what happened before the original story."},
+    {"term": "spin off", "aka": ["spin-off", "spinoff"],
+     "def": "A spin-off is a new show or movie built around characters or a world from an existing one, like Better "
+            "Call Saul from Breaking Bad."},
+    {"term": "reboot", "aka": ["remake"],
+     "sense": ["movie", "movies", "film", "films", "show", "series", "tv", "franchise", "original", "version"],
+     "def": "A reboot or remake is a new version of an existing film, show or series that starts the story fresh, often "
+            "with a new cast, like the many Spider-Man reboots."},
+    {"term": "cameo", "sense": ["movie", "movies", "film", "show", "actor", "actress", "appearance", "celebrity",
+                                "tv", "marvel", "role"],
+     "def": "A cameo is a brief appearance by a well-known person in a film or show, often as themselves, like Stan "
+            "Lee's quick appearances in Marvel movies."},
+    {"term": "miniseries", "aka": ["mini series", "limited series"],
+     "def": "A miniseries (or limited series) is a TV show that tells one complete story over a set number of episodes, "
+            "usually 3 to 10, with no further seasons planned."},
+    {"term": "mockumentary",
+     "def": "A mockumentary is a comedy filmed like a documentary, with fake interviews and handheld cameras, like The "
+            "Office, Parks and Recreation and This Is Spinal Tap."},
+    {"term": "true crime",
+     "def": "True crime is a genre of books, podcasts, documentaries and shows about real crimes, investigations and "
+            "trials, like the podcast Serial or the series Making a Murderer."},
+    {"term": "rom com", "aka": ["romcom", "rom-com", "romantic comedy"],
+     "def": "A rom-com (romantic comedy) is a light, funny movie or show about two people falling in love, usually with "
+            "a happy ending, like When Harry Met Sally or Crazy Rich Asians."},
+    {"term": "thriller", "aka": ["thrillers", "thriller movie"],
+     "def": "A thriller is a suspenseful story, in a book or film, built on tension, danger and twists, often involving "
+            "crime, spies or a race against time."},
+    {"term": "science fiction", "aka": ["sci fi", "sci-fi", "scifi"],
+     "def": "Science fiction (sci-fi) is a genre of stories about imagined science and technology, space travel, time "
+            "travel, robots or the future, like Star Wars, Dune and The Martian."},
+    {"term": "fantasy", "sense": ["book", "books", "genre", "novel", "novels", "movie", "movies", "story", "stories",
+                                  "magic", "dragons", "read", "reading", "fiction", "series"],
+     "def": "Fantasy is a genre of stories set in imaginary worlds with magic, mythical creatures and quests, like The "
+            "Lord of the Rings, Harry Potter and A Song of Ice and Fire."},
+    {"term": "horror", "sense": ["movie", "movies", "film", "films", "genre", "book", "books", "scary", "watch",
+                                 "story", "stories"],
+     "def": "Horror is a genre of films and books made to frighten and unsettle, with monsters, ghosts, killers or "
+            "creeping dread, like The Shining or Get Out."},
+    {"term": "superhero movie", "aka": ["superhero movies", "superhero film", "superhero films"], "no_plural": True,
+     "def": "A superhero movie follows characters with extraordinary powers or skills who fight villains, often based "
+            "on Marvel or DC comics, like Black Panther, Spider-Man and The Dark Knight."},
+    {"term": "marvel cinematic universe", "aka": ["mcu"],
+     "def": "The Marvel Cinematic Universe (MCU) is a connected series of superhero movies and shows from Marvel "
+            "Studios, starting with Iron Man in 2008, including the Avengers films, with characters crossing over "
+            "between stories."},
+    {"term": "audiobook", "aka": ["audiobooks", "audio book"],
+     "def": "An audiobook is a recording of a book read aloud, often by a professional narrator or the author. Apps "
+            "like Audible, Libby (free with a library card) and Spotify let you listen while commuting or exercising."},
+    {"term": "comic con", "aka": ["comic-con", "comiccon"],
+     "def": "Comic-Con is a big fan convention celebrating comics, movies, TV, games and pop culture, with panels, "
+            "celebrity guests, merchandise and cosplay. San Diego Comic-Con is the most famous."},
+    {"term": "fan fiction", "aka": ["fanfiction", "fanfic"],
+     "def": "Fan fiction is stories written by fans using characters and worlds from existing books, movies, shows or "
+            "games, often shared online on sites like Archive of Our Own."},
+    {"term": "meme", "aka": ["memes", "internet meme"],
+     "def": "A meme is an idea, joke or image that spreads quickly online, usually a picture or video with a caption "
+            "that people remix and share, like the distracted boyfriend photo."},
+    {"term": "going viral", "aka": ["viral", "went viral", "go viral"],
+     "def": "Going viral means a post, video or meme spreads rapidly online as huge numbers of people share it, reaching "
+            "millions of views in days."},
+    {"term": "music festival", "aka": ["music festivals"],
+     "def": "A music festival is an event, often over a weekend and outdoors, where many artists perform on several "
+            "stages, like Coachella, Glastonbury and Lollapalooza."},
+    {"term": "vinyl", "aka": ["vinyl record", "vinyl records", "record player", "turntable"],
+     "sense": ["music", "record", "records", "album", "albums", "listen", "listening", "collect", "collecting",
+               "player", "sound"],
+     "def": "Vinyl records are discs with a spiral groove that a turntable's needle reads to play music. They've made a "
+            "big comeback for their warm sound, large artwork and the ritual of playing a whole album."},
+    {"term": "concerto",
+     "def": "A concerto is a piece of classical music for a solo instrument, like piano or violin, accompanied by an "
+            "orchestra, usually in three movements."},
+    {"term": "duet",
+     "def": "A duet is a piece of music performed by two singers or players, or the performance itself."},
+    {"term": "open mic", "aka": ["open mic night", "open mike"],
+     "def": "An open mic is an event, often at a bar or café, where anyone can sign up to perform music, comedy or "
+            "poetry for a few minutes, a friendly way to try performing."},
+    {"term": "cover song", "aka": ["cover"],
+     "sense": ["song", "songs", "music", "band", "artist", "sing", "singing", "version", "original", "play"],
+     "def": "A cover song is a new performance or recording of a song originally made by someone else, like Whitney "
+            "Houston's version of Dolly Parton's I Will Always Love You."},
+    {"term": "remix",
+     "def": "A remix is a new version of a song made by rearranging or adding to the original recording, such as "
+            "changing the beat or tempo, often for dance clubs."},
+    {"term": "busking", "aka": ["busker", "street performer", "street performance"],
+     "def": "Busking is performing music or other entertainment in public places, like streets and subway stations, "
+            "for tips from passers-by."},
+    {"term": "marching band",
+     "def": "A marching band is a group of musicians who play while marching in formation, at parades, football games "
+            "and competitions, with brass, woodwinds, drums and often a color guard."},
 ]

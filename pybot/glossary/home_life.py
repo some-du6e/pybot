@@ -433,4 +433,204 @@ TERMS = [
             "Value at Walmart. It's often made in the same factories as name brands and costs 20 to 30% less."},
     {"term": "showrooming",
      "def": "Showrooming is checking out a product in a physical store, then buying it cheaper online."},
+
+    # more fashion
+    {"term": "business attire", "aka": ["business formal", "business professional", "professional attire",
+                                        "business wear"],
+     "def": "Business attire is formal office dress. For men that means a matching dark suit (navy, charcoal or gray), "
+            "a collared dress shirt, a tie, a belt and polished leather dress shoes; for women, a suit, a tailored "
+            "dress or a blouse with dress trousers or a skirt and closed-toe shoes."},
+    {"term": "blazer",
+     "def": "A blazer is a tailored jacket, a bit more relaxed than a suit jacket, worn over a shirt or T-shirt. A navy "
+            "blazer goes with jeans, chinos or dress pants and instantly smartens up an outfit."},
+    {"term": "cardigan",
+     "def": "A cardigan is a knitted sweater that opens down the front with buttons or a zip. It layers easily over "
+            "shirts, tees and dresses."},
+    {"term": "chinos",
+     "def": "Chinos are lightweight cotton twill trousers, usually in khaki, navy or olive, a step smarter than jeans. "
+            "They work for business casual with a shirt or casually with sneakers."},
+    {"term": "jumpsuit", "aka": ["romper", "playsuit"],
+     "def": "A jumpsuit is a one-piece outfit with a top and trousers joined together; a romper (playsuit) is the "
+            "shorts version. Dress one up with heels or down with sneakers."},
+    {"term": "trench coat",
+     "def": "A trench coat is a classic double-breasted, belted raincoat, usually in beige cotton gabardine, first "
+            "designed for soldiers in World War I. It's a timeless layer for spring and fall."},
+    {"term": "peacoat", "aka": ["pea coat"],
+     "def": "A peacoat is a short, double-breasted wool coat, usually navy, with wide lapels, originally worn by "
+            "sailors. It's warm and smart for winter."},
+    {"term": "loafers", "aka": ["loafer"], "no_plural": True,
+     "def": "Loafers are slip-on leather shoes without laces, smart enough for the office and comfortable enough for "
+            "weekends; penny loafers have a strap across the top."},
+    {"term": "chelsea boots", "aka": ["chelsea boot"], "no_plural": True,
+     "def": "Chelsea boots are ankle-high, slip-on boots with elastic side panels, in leather or suede. They go with "
+            "jeans, chinos and even suits."},
+    {"term": "little black dress", "aka": ["lbd"],
+     "def": "The little black dress is a simple, elegant black dress, popularized by Coco Chanel in the 1920s, that "
+            "can be dressed up or down for almost any occasion."},
+    {"term": "maxi dress", "aka": ["maxi dresses", "maxi skirt"], "no_plural": True,
+     "def": "A maxi dress is a long dress that reaches the ankles or floor, often flowy and lightweight, popular for "
+            "summer."},
+    {"term": "wrap dress",
+     "def": "A wrap dress closes by wrapping one side over the other and tying at the waist, creating a flattering V "
+            "neckline. Diane von Furstenberg made it famous in 1974."},
+    {"term": "boho style", "aka": ["boho", "bohemian style", "boho chic"],
+     "def": "Boho (bohemian) style is relaxed and free-spirited: flowy dresses, peasant blouses, fringe, earthy colors, "
+            "paisley prints, layered jewelry and natural fabrics."},
+    {"term": "preppy style", "aka": ["preppy"],
+     "def": "Preppy style is a classic, polished look inspired by elite American schools: polo shirts, oxford "
+            "button-downs, chinos, cable-knit sweaters, blazers and loafers."},
+    {"term": "quiet luxury", "aka": ["old money aesthetic", "old money style", "stealth wealth"],
+     "def": "Quiet luxury is a style of understated, high-quality clothing without visible logos: well-cut basics in "
+            "neutral colors and fine fabrics like cashmere and silk."},
+    {"term": "cottagecore",
+     "def": "Cottagecore is a romantic, countryside-inspired aesthetic: floral prairie dresses, puff sleeves, knitwear, "
+            "baking bread and picnics in meadows."},
+    {"term": "y2k fashion", "aka": ["y2k style", "y2k aesthetic"],
+     "def": "Y2K fashion revives styles from around the year 2000: low-rise jeans, baby tees, butterfly clips, "
+            "platform sneakers, tinted sunglasses and shiny, colorful accessories."},
+    {"term": "layering", "sense": ["clothes", "clothing", "outfit", "outfits", "wear", "fashion", "style", "cold",
+                                   "winter", "fall", "jacket", "sweater"],
+     "def": "Layering is wearing several pieces on top of each other, like a tee under a shirt under a jacket, to stay "
+            "comfortable as temperatures change and to add depth to an outfit."},
+    {"term": "dress code",
+     "def": "A dress code is a set of rules about what to wear somewhere, like at work, school or an event. Common ones, "
+            "from most to least formal: white tie, black tie, cocktail, business formal, business casual, smart casual "
+            "and casual."},
+    {"term": "semi formal", "aka": ["semi-formal"],
+     "def": "Semi-formal is a dress code between casual and formal: a suit (tie optional) for men, and a cocktail "
+            "dress, dressy skirt or smart jumpsuit for women."},
+    {"term": "color analysis", "aka": ["seasonal color analysis", "colour analysis"],
+     "def": "Color analysis finds the clothing and makeup colors that flatter you most based on your skin tone, hair "
+            "and eyes, often sorting people into seasons: spring, summer, autumn and winter."},
+    {"term": "sneakers", "aka": ["trainers", "sneaker"], "no_plural": True,
+     "def": "Sneakers are casual athletic shoes with rubber soles, worn for sports and everyday style. Clean white "
+            "leather sneakers go with almost everything."},
+    {"term": "hoodie", "aka": ["hoodies", "hooded sweatshirt"],
+     "def": "A hoodie is a sweatshirt with a hood, often with a front pouch pocket, a comfy casual staple."},
+    # more home and garden
+    {"term": "professional organizer", "aka": ["professional organizers", "home organizer", "professional organiser"],
+     "def": "A professional organizer helps people declutter and organize their homes or offices: sorting belongings, "
+            "deciding what to keep, setting up storage systems and routines, and sometimes managing moves. They "
+            "usually charge by the hour."},
+    {"term": "mold", "aka": ["mould", "black mold"],
+     "sense": ["house", "home", "wall", "walls", "bathroom", "shower", "damp", "basement", "ceiling", "smell",
+               "clean", "remove", "health", "food", "bread"],
+     "def": "Mold is a fungus that grows in damp places, like bathrooms, basements and around leaks, as fuzzy black, "
+            "green or white spots. Fix the moisture source, improve ventilation and clean small patches with soap and "
+            "water; large areas need a professional."},
+    {"term": "drywall", "aka": ["plasterboard", "sheetrock", "gypsum board"],
+     "def": "Drywall is the panels of gypsum plaster pressed between paper that make up most interior walls and "
+            "ceilings. Small holes are easy to patch with spackle."},
+    {"term": "grout",
+     "def": "Grout is the cement-like paste that fills the gaps between tiles, sealing them and holding them in place. "
+            "Scrubbing it with a baking soda paste and sealing it yearly keeps it clean."},
+    {"term": "caulk", "aka": ["caulking"],
+     "def": "Caulk is a flexible sealant squeezed from a tube to fill gaps and cracks, like around bathtubs, sinks and "
+            "windows, keeping out water and drafts."},
+    {"term": "circuit breaker", "aka": ["breaker box", "fuse box", "electrical panel", "tripped breaker"],
+     "def": "A circuit breaker is a switch in your home's electrical panel that cuts power automatically when a circuit "
+            "overloads or shorts, preventing fires. If one trips, unplug some devices and flip it back on."},
+    {"term": "gfci outlet", "aka": ["gfci", "gfi outlet", "gfi"],
+     "def": "A GFCI outlet has test and reset buttons and cuts power in a split second if it detects current leaking, "
+            "for example through water or a person, preventing shocks. They're required near sinks, bathrooms and "
+            "outdoors."},
+    {"term": "water heater", "aka": ["hot water heater", "tankless water heater"],
+     "def": "A water heater heats and stores hot water for your taps, shower and appliances, usually in a gas or "
+            "electric tank; tankless models heat water on demand. Tanks typically last about 8 to 12 years."},
+    {"term": "hvac", "aka": ["hvac system"],
+     "def": "HVAC stands for heating, ventilation and air conditioning, the system that controls a building's "
+            "temperature and air quality. Changing the filter every one to three months keeps it efficient."},
+    {"term": "sump pump",
+     "def": "A sump pump sits in a pit in the lowest part of a basement and pumps out water that collects there, "
+            "preventing flooding."},
+    {"term": "smart lock", "aka": ["smart door lock", "keyless entry"],
+     "def": "A smart lock lets you lock and unlock your door with a phone app, code, fingerprint or voice assistant "
+            "instead of a key, and can give temporary access to guests."},
+    {"term": "video doorbell", "aka": ["smart doorbell", "ring doorbell"],
+     "def": "A video doorbell has a camera, microphone and speaker, so you can see and talk to whoever's at the door "
+            "from your phone, even when you're away. Ring and Google Nest are popular brands."},
+    {"term": "smart plug",
+     "def": "A smart plug fits into a normal outlet and lets you switch whatever is plugged into it on and off from "
+            "your phone or by voice, or on a schedule, like a lamp at sunset."},
+    {"term": "open floor plan", "aka": ["open plan", "open concept"],
+     "def": "An open floor plan combines the kitchen, dining and living areas into one large space without walls, "
+            "making a home feel bigger and more social."},
+    {"term": "accent wall", "aka": ["feature wall"],
+     "def": "An accent wall is one wall painted or decorated differently from the others, with a bold color, wallpaper, "
+            "wood or tile, to create a focal point."},
+    {"term": "backsplash",
+     "def": "A backsplash is the protective wall covering behind a sink or stove, usually tile, glass or stone, that "
+            "guards against splashes and adds style to a kitchen or bathroom."},
+    {"term": "shiplap",
+     "def": "Shiplap is wooden boards with grooved edges that fit together horizontally on walls, popular in farmhouse "
+            "style for a cozy, rustic look."},
+    {"term": "raised garden bed", "aka": ["raised bed", "raised beds", "raised garden beds"], "no_plural": True,
+     "def": "A raised garden bed is a bottomless frame, usually wood, filled with soil above ground level. It drains "
+            "well, warms up earlier in spring and is easier on your back."},
+    {"term": "mulch", "aka": ["mulching"],
+     "def": "Mulch is a layer of material, like wood chips, straw or shredded leaves, spread over soil around plants. "
+            "A 5 to 8 cm layer keeps moisture in, blocks weeds and protects roots."},
+    {"term": "companion planting",
+     "def": "Companion planting is growing plants side by side that help each other, like basil with tomatoes, or the "
+            "Three Sisters: corn, beans and squash."},
+    {"term": "hydroponics", "aka": ["hydroponic", "hydroponic gardening"],
+     "def": "Hydroponics is growing plants without soil, with their roots in nutrient-rich water. Indoor systems grow "
+            "lettuce and herbs fast all year."},
+    {"term": "xeriscaping", "aka": ["xeriscape"],
+     "def": "Xeriscaping is landscaping with drought-tolerant plants, mulch and efficient watering to save water, "
+            "common in dry climates."},
+    {"term": "succulent", "aka": ["succulents"],
+     "def": "A succulent is a plant with thick, fleshy leaves or stems that store water, like aloe, jade and echeveria. "
+            "They love bright light and need watering only when the soil is completely dry."},
+    {"term": "houseplant", "aka": ["houseplants", "indoor plant", "indoor plants"],
+     "def": "A houseplant is a plant grown indoors for decoration and cleaner-feeling air. Pothos, snake plants, ZZ "
+            "plants and spider plants are nearly impossible to kill."},
+    {"term": "home inspection", "aka": ["home inspector"],
+     "def": "A home inspection is a professional check of a house's condition before you buy it, covering the roof, "
+            "foundation, plumbing, electrics, heating and more, so you know about problems before closing."},
+    {"term": "hoa", "aka": ["homeowners association", "homeowners' association"],
+     "def": "An HOA (homeowners association) is an organization in a neighborhood or condo building that sets rules, "
+            "collects monthly fees and maintains shared areas like pools and landscaping."},
+    # more family and shopping
+    {"term": "grandparents rights", "aka": ["grandparents' rights", "grandparent rights", "grandparent visitation"],
+     "def": "Grandparents' rights are laws in many US states, and in some other countries, that let grandparents ask a "
+            "court for visitation or custody of their grandchildren, usually when parents have divorced, a parent "
+            "has died, or it's in the child's best interest. The rules vary a lot by state."},
+    {"term": "love languages", "aka": ["love language", "five love languages"], "no_plural": True,
+     "def": "The five love languages, from Gary Chapman's book, are ways people give and feel love: words of "
+            "affirmation, quality time, gifts, acts of service and physical touch."},
+    {"term": "family tradition", "aka": ["family traditions"],
+     "def": "A family tradition is something a family does together regularly that becomes part of its identity, like "
+            "Sunday pancakes, a yearly camping trip, holiday recipes or a game night."},
+    {"term": "visual merchandising",
+     "def": "Visual merchandising is how stores design their displays, windows, lighting and layouts to draw shoppers "
+            "in and encourage them to buy: featuring products at eye level, grouping items into outfits or themes "
+            "and changing window displays with the seasons."},
+    {"term": "gift card", "aka": ["gift cards", "gift certificate"],
+     "def": "A gift card is a prepaid card or code worth a set amount to spend at a store, restaurant or online shop. "
+            "In the US, most can't expire within five years of purchase."},
+    {"term": "layaway",
+     "def": "Layaway is when a store holds an item for you while you pay for it in installments, and you take it home "
+            "once it's fully paid, with no interest."},
+    {"term": "flash sale",
+     "def": "A flash sale is a big discount offered for a very short time, often a few hours, usually online."},
+    {"term": "rain check",
+     "def": "A rain check is a voucher a store gives when an advertised sale item is sold out, letting you buy it at the "
+            "sale price later. Figuratively, it means postponing an invitation."},
+    {"term": "dropshipping", "aka": ["drop shipping"],
+     "def": "Dropshipping is an online business model where a shop sells products it doesn't stock; when you order, "
+            "the supplier ships straight to you, so the store never handles the goods."},
+    {"term": "bogo", "aka": ["buy one get one", "buy one get one free"],
+     "def": "BOGO means buy one, get one: a deal where buying one item gets you a second free or discounted, like BOGO "
+            "50% off."},
+    {"term": "outlet store", "aka": ["outlet", "outlet mall", "factory outlet"],
+     "sense": ["store", "stores", "shopping", "shop", "mall", "brand", "brands", "discount", "clothes", "buy"],
+     "def": "An outlet store sells a brand's goods at lower prices, often past-season stock, overstock or lines made "
+            "specially for outlets, frequently grouped in outlet malls."},
+    {"term": "warehouse club", "aka": ["costco", "sam's club", "bulk store"],
+     "def": "A warehouse club, like Costco or Sam's Club, is a membership store selling groceries and goods in bulk at "
+            "low prices. The annual fee pays off if you buy a lot of staples."},
+    {"term": "wish list", "aka": ["wishlist", "gift registry", "registry"],
+     "def": "A wish list or gift registry is a list of items someone would like, often kept on a store website, so "
+            "friends and family can buy gifts for a birthday, wedding or baby."},
 ]

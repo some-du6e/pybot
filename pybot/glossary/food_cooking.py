@@ -523,4 +523,100 @@ TERMS = [
     {"term": "superfood bowl", "aka": ["acai bowl", "açaí bowl", "smoothie bowl"],
      "def": "An açaí bowl is a thick smoothie of frozen açaí berries blended with banana and other fruit, served in a "
             "bowl and topped with granola, fresh fruit, coconut and honey."},
+
+    # cuisines
+    {"term": "japanese cuisine", "aka": ["japanese food", "japanese cooking"],
+     "def": "Japanese cuisine is built on rice, seafood, soy, seasonal vegetables and dashi, a savory broth of kelp and "
+            "bonito flakes. Famous dishes include sushi, ramen, tempura, miso soup, udon and teriyaki, and meals "
+            "focus on fresh ingredients and beautiful presentation."},
+    {"term": "italian cuisine", "aka": ["italian food", "italian cooking"],
+     "def": "Italian cuisine centers on simple, high-quality ingredients: pasta, tomatoes, olive oil, garlic, basil, "
+            "cheeses like Parmesan and mozzarella, and cured meats. It's very regional, from Neapolitan pizza and Roman "
+            "carbonara to risotto in the north."},
+    {"term": "mexican cuisine", "aka": ["mexican food", "mexican cooking"],
+     "def": "Mexican cuisine is based on corn, beans and chilies, with tortillas, avocado, tomatoes, lime and cilantro. "
+            "Classics include tacos, tamales, enchiladas, mole sauce, pozole and guacamole, and it's on UNESCO's list "
+            "of cultural heritage."},
+    {"term": "chinese cuisine", "aka": ["chinese food", "chinese cooking"],
+     "def": "Chinese cuisine is hugely varied by region: Cantonese dim sum, fiery Sichuan dishes with numbing "
+            "peppercorns, Beijing's Peking duck and Shanghai's soup dumplings. Rice, noodles, soy sauce, ginger, "
+            "garlic and stir-frying in a wok are common threads."},
+    {"term": "indian cuisine", "aka": ["indian food", "indian cooking"],
+     "def": "Indian cuisine is known for its layered spices, like cumin, coriander, turmeric, cardamom and garam "
+            "masala, and its many vegetarian dishes. Favorites include curries, dal, biryani, tandoori chicken, "
+            "samosas and breads like naan and roti."},
+    {"term": "thai cuisine", "aka": ["thai food", "thai cooking"],
+     "def": "Thai cuisine balances sweet, sour, salty, spicy and bitter flavors, using lemongrass, lime, chili, fish "
+            "sauce, basil and coconut milk. Popular dishes include pad thai, green curry, tom yum soup and mango "
+            "sticky rice."},
+    {"term": "french cuisine", "aka": ["french food", "french cooking"],
+     "def": "French cuisine is famous for its techniques and sauces, butter, cheese, wine and bread. Classic dishes "
+            "include coq au vin, beef bourguignon, ratatouille, quiche, croissants and crème brûlée, and many cooking "
+            "terms come from French."},
+    {"term": "greek cuisine", "aka": ["greek food", "greek cooking"],
+     "def": "Greek cuisine is Mediterranean cooking with lots of olive oil, vegetables, lemon, herbs like oregano, feta "
+            "cheese and seafood. Favorites include moussaka, souvlaki, spanakopita, Greek salad, tzatziki and "
+            "baklava."},
+    {"term": "korean cuisine", "aka": ["korean food", "korean cooking"],
+     "def": "Korean cuisine is bold and savory, built on rice, fermented foods like kimchi and gochujang chili paste, "
+            "garlic and sesame. Popular dishes include Korean barbecue, bibimbap, bulgogi, tteokbokki and "
+            "japchae, served with many small side dishes called banchan."},
+    {"term": "spanish cuisine", "aka": ["spanish food", "spanish cooking"],
+     "def": "Spanish cuisine is Mediterranean cooking rich in olive oil, garlic, seafood, peppers and cured ham like "
+            "jamón ibérico. Famous dishes include paella, tapas, gazpacho, tortilla española (potato omelet) and "
+            "churros with chocolate."},
+    {"term": "vietnamese cuisine", "aka": ["vietnamese food"],
+     "def": "Vietnamese cuisine is fresh and herby, balancing salty fish sauce, lime, chili and sugar. Favorites "
+            "include pho noodle soup, banh mi sandwiches, fresh spring rolls and bun cha grilled pork with noodles."},
+    {"term": "middle eastern cuisine", "aka": ["middle eastern food", "lebanese food", "lebanese cuisine"],
+     "def": "Middle Eastern cuisine features chickpeas, lentils, olive oil, lemon, garlic, sesame and spices like "
+            "cumin and sumac. Dishes include hummus, falafel, shawarma, tabbouleh, kebabs and flatbreads."},
+    {"term": "american cuisine", "aka": ["american food"],
+     "def": "American cuisine blends influences from immigrants and regions: burgers, hot dogs and barbecue, Southern "
+            "fried chicken and biscuits, Tex-Mex, New England clam chowder, Cajun gumbo and apple pie."},
+    {"term": "cuisine",
+     "def": "A cuisine is a style of cooking tied to a country, region or culture, with its own ingredients, "
+            "techniques and dishes, like Italian, Japanese or Mexican cuisine."},
+    # more foods and drinks
+    {"term": "rice cakes", "aka": ["rice cake", "puffed rice cakes"], "no_plural": True,
+     "def": "Rice cakes are light, crunchy discs of puffed rice pressed together, about 35 calories each. On their own "
+            "they're low in protein and fiber, so top them with peanut butter and banana, avocado, hummus or cottage "
+            "cheese for a more filling snack; in Korean cooking, rice cakes (tteok) are chewy cylinders instead."},
+    {"term": "granola",
+     "def": "Granola is a crunchy mix of rolled oats, nuts and seeds baked with honey or syrup and oil, often with "
+            "dried fruit. It's great with yogurt or milk, though store-bought versions can be high in sugar."},
+    {"term": "oatmeal", "aka": ["porridge", "overnight oats"],
+     "def": "Oatmeal, or porridge, is oats cooked with water or milk into a creamy hot cereal. Overnight oats skip the "
+            "cooking: soak oats in milk or yogurt in the fridge overnight. Both are rich in filling fiber."},
+    {"term": "greek yogurt", "aka": ["greek yoghurt", "strained yogurt"],
+     "def": "Greek yogurt is yogurt strained to remove much of the liquid whey, making it thick, tangy and about twice "
+            "as high in protein as regular yogurt."},
+    {"term": "edamame",
+     "def": "Edamame are young green soybeans, usually steamed in the pod and sprinkled with salt. They're a protein-"
+            "rich snack popular in Japanese restaurants."},
+    {"term": "avocado toast",
+     "def": "Avocado toast is toasted bread topped with mashed avocado, salt, pepper and often lemon, chili flakes, a "
+            "poached egg or tomatoes, a popular breakfast and brunch dish."},
+    {"term": "trail mix",
+     "def": "Trail mix is a snack of nuts, seeds and dried fruit, often with chocolate pieces, handy for hiking because "
+            "it's light, filling and full of energy."},
+    {"term": "jerky", "aka": ["beef jerky"],
+     "def": "Jerky is lean meat, usually beef, sliced thin, marinated and dried, making a chewy, protein-packed snack "
+            "that keeps for months."},
+    {"term": "hors d'oeuvres", "aka": ["hors d oeuvres", "appetizers", "appetizer", "starters"], "no_plural": True,
+     "def": "Hors d'oeuvres, or appetizers, are small bites served before a meal or at parties, like bruschetta, "
+            "stuffed mushrooms, shrimp cocktail or cheese and crackers."},
+    {"term": "mocktail", "aka": ["mocktails", "virgin cocktail"],
+     "def": "A mocktail is an alcohol-free mixed drink made to taste like a cocktail, using juices, sparkling water, "
+            "herbs and syrups, like a virgin mojito."},
+    {"term": "herbal tea", "aka": ["herbal teas", "tisane"],
+     "def": "Herbal tea is an infusion of herbs, flowers, fruit or spices rather than tea leaves, like chamomile, "
+            "peppermint, rooibos and ginger. Most are naturally caffeine-free, and chamomile is a classic before "
+            "bed."},
+    {"term": "green tea",
+     "def": "Green tea is made from tea leaves that are heated soon after picking so they don't oxidize, keeping a "
+            "fresh, grassy flavor. It has about a third of the caffeine of coffee and is rich in antioxidants."},
+    {"term": "electrolyte drink", "aka": ["sports drink", "sports drinks"],
+     "def": "A sports drink contains water, sugar and electrolytes like sodium and potassium to replace what you lose "
+            "in sweat. It helps during long or hot workouts over about an hour; for shorter ones, water is enough."},
 ]
