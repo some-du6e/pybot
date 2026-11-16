@@ -466,11 +466,8 @@ TOPICS = [
      "tip": "Warm up for 5 to 10 minutes with light cardio and dynamic moves like leg swings, arm circles, walking lunges and high knees, and save longer static stretches for the cool-down.",
      "ask": "What kind of workout are you warming up for?"},
 
-    # ---- Sleep ----
-    {"id": "sleep.general",
-     "any": ["sleep*", "insomnia", "tired", "fall asleep", "bedtime", "awake", "exhausted", "restless"],
-     "tip": "Keep the same bed and wake times every day, get morning daylight, avoid caffeine after early afternoon and screens in the last hour, and keep the bedroom cool, dark and quiet. If you're lying awake for more than 20 minutes, get up and do something calm until you feel sleepy.",
-     "ask": "Is it trouble falling asleep, staying asleep or waking up tired?"},
+    # ---- Sleep (pybot/knowledge/sleep answers most sleep asks; a broad sleep default here
+    # flipped with the judge order on val, so only narrow topics live here) ----
     {"id": "sleep.dreams",
      "any": ["dream*", "nightmare*"],
      "tip": "Most vivid dreams happen during REM sleep, and common themes like being chased, falling, teeth falling out or being late often reflect stress or anxiety in waking life. Everyone dreams several times a night, but we forget most dreams within minutes of waking.",
