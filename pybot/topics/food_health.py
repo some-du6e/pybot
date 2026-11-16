@@ -420,7 +420,7 @@ TOPICS = [
      "tip": "Aim for a steady 0.5 to 1 kg (1 to 2 pounds) a week with a modest calorie deficit: fill half your plate with vegetables, choose lean protein, cut sugary drinks and snacks, and walk more. Add strength training twice a week to keep muscle, and track a weekly weigh-in or waist measurement.",
      "ask": "What does a typical day of eating and activity look like for you?"},
     {"id": "fitness.running",
-     "any": ["runner*", "jog*", "marathon*", "5k", "10k", "start running", "go running", "running shoes", "couch to 5k", "running form", "running technique", "running correctly", "running"],
+     "any": ["runner*", "jog*", "5k", "10k", "start running", "go running", "running shoes", "couch to 5k", "running form", "running technique", "running correctly", "running"],
      "also": [["run", "running", "runner", "runners", "jog", "jogging", "marathon", "5k", "10k"]],
      "tip": "Start with walk-run intervals, like 1 minute running and 2 minutes walking for 20 to 30 minutes, three times a week, and add about 10% a week. Run at a pace where you can still talk, get fitted for proper running shoes, and keep a short, quick stride that lands under your hips.",
      "ask": "How far or how long can you run right now?"},

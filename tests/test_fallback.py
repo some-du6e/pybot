@@ -131,6 +131,17 @@ class EveryAreaTest(unittest.TestCase):
         ("I'm new to the gym. Which machines should I use for my legs?", "fitness.legs"),
         ("I want to eat healthier but I can't control my portions.", "food.portions"),
         ("What color tie goes with a black suit for a wedding?", "fashion.wedding"),
+        ("How can I keep my apartment cool without AC?", "home.keep_cool"),
+        ("How do I get a red wine stain out of my carpet?", "home.carpet"),
+        ("What's the best way to hang a heavy mirror?", "home.hanging"),
+        ("Is it worth putting solar panels on my house?", "home.solar"),
+        ("How do I drive safely on icy roads?", "transport.winter_driving"),
+        ("The check engine light came on. What does it mean?", "transport.warning_lights"),
+        ("How long is a marathon?", "sports.marathon"),
+        ("What's a good sport for my 5 year old?", "sports.kids"),
+        ("Can you recommend some good horror movies?", "ent.horror"),
+        ("Which streaming service has the best shows?", "ent.streaming"),
+        ("What music streaming app is best?", "music.streaming"),
     ]
 
     def test_unseen_messages_find_their_topic(self):
