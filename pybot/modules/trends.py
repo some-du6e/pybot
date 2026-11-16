@@ -306,7 +306,9 @@ class Trends(object):
             for phrases, answer in row.still:
                 if any(p.search(focus) for p in phrases):
                     return [Candidate(answer, SCORE_STILL, self.name, row.id + ".still")]
-            return [Candidate(row.answer, SCORE_STILL_ROW, self.name, row.id)]
+            if _VERDICT.search(focus) or _STILL.search(focus):
+                # "Are bootcut jeans still in?" with no verdict for that item: what is in instead.
+                return [Candidate(row.answer, SCORE_STILL_ROW, self.name, row.id)]
         score = SCORE_FOCUS if level else SCORE_CONTEXT
         return [Candidate(row.answer, score, self.name, row.id)]
 
