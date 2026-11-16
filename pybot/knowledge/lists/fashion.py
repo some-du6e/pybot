@@ -73,6 +73,24 @@ LISTS = [
                  "white sneakers, trench coats, slip skirts and quiet-luxury basics in neutral tones, with pops "
                  "of color like burgundy or cobalt. Adding one trendy piece to classic basics is the easiest "
                  "way to look current."]},
+    {"id": "fashion.summer_trends",
+     "any": ["trend*", "in style", "in fashion", "fashionable", "popular look*", "styles", "looks", "outfit*",
+             "what to wear", "what people are wearing"],
+     "also": [["summer", "spring", "warm weather", "hot weather", "beach"]],
+     "not": ["hair*", "nail*", "makeup", "decor*", "home", "food", "drink*", "color*", "colour*"],
+     "answers": ["Summer looks that come back every year are breezy linen shirts and trousers, flowy midi dresses "
+                 "and skirts, crochet and knit tops, white and soft pastel colors, relaxed shorts, strappy sandals "
+                 "or espadrilles, and straw bags and hats. A linen set or a simple slip dress is an easy way to "
+                 "look current."]},
+    {"id": "fashion.fall_trends",
+     "any": ["trend*", "in style", "in fashion", "fashionable", "popular look*", "styles", "looks", "outfit*",
+             "what to wear", "what people are wearing"],
+     "also": [["fall", "autumn", "winter", "cold weather"]],
+     "not": ["hair*", "nail*", "makeup", "decor*", "home", "food", "drink*", "color*", "colour*"],
+     "answers": ["Fall and winter looks that come back every year are long wool coats, chunky knit sweaters, "
+                 "leather or suede jackets, knee-high and Chelsea boots, turtlenecks, plaid and houndstooth, and "
+                 "rich colors like burgundy, olive, camel and chocolate brown. Layering a sweater over a collared "
+                 "shirt is an easy classic."]},
     {"id": "fashion.loungewear",
      "any": ["loungewear", "lounge wear", "comfortable clothes", "comfy clothes", "clothes to wear at home",
              "clothes for home", "pajama*", "sweatpants", "joggers", "lounge set*", "comfortable outfit*"],

@@ -87,12 +87,21 @@ LISTS = [
                  "sponge stamping. Keep a box of glue sticks, paper, pipe cleaners and pom-poms ready."]},
     {"id": "hobby.craft_supplies",
      "any": ["supplies", "material*", "tools", "essentials", "things i need"],
-     "also": [["craft*", "art", "arts", "drawing", "painting", "sketch*", "creative"]],
-     "not": ["school supplies", "garden*"],
+     "also": [["craft*", "art", "arts", "drawing", "sketch*", "creative"]],
+     "not": ["school supplies", "garden*", "paint*", "watercolor*", "acrylic*"],
      "answers": ["Basic art and craft supplies are acrylic paints and brushes, colored pencils and markers, a "
                  "sketchbook, scissors, a glue gun and glue sticks, cardstock and colored paper, yarn, beads, "
                  "washi tape and a cutting mat with a craft knife. Start small and add supplies as projects "
                  "need them."]},
+    {"id": "hobby.painting_supplies",
+     "any": ["supplies", "material*", "tools", "things i need", "what i need", "equipment", "kit", "essentials",
+             "art supplies", "painting supplies"],
+     "also": [["paint*", "watercolor*", "acrylic*", "oil paint*"]],
+     "not": ["house", "wall*", "room", "car", "fence", "nail*", "face"],
+     "answers": ["To start painting you need a set of acrylic paints (forgiving and quick to dry) or watercolors, "
+                 "three or four brushes (a large flat, a medium round and a small detail brush), canvas panels or "
+                 "thick watercolor paper, a palette or old plate, a jar of water and paper towels. A pencil for "
+                 "sketching and a cheap tabletop easel are nice extras."]},
     {"id": "hobby.knitting",
      "any": ["knitting*", "crochet*", "stitch*"],
      "also": [["knit*", "crochet*", "pattern*", "project*", "beginner*", "stitch*"]],

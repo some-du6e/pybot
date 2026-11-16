@@ -64,6 +64,14 @@ _NOT_LIST = re.compile(r"\b(?:tips?|advice|how|help|steps?|should i do|hacks?|tr
 _FACT_LIST = re.compile(r"^(?:which|what) .*\b(?:popular|common|famous|good|best|recommended|well known"
                         r"|fun|great|easy|easiest|nice|worth|cool|interesting|important|main|major"
                         r"|different|are there|out there|exist|are available)\b")
+# "What are some ways to celebrate?", "How can we mark it?": the rows for celebrations and
+# pastimes answer these, though the parser calls some of them how-to asks.
+_WAYS = re.compile(r"\b(?:ways to|how to|how (?:can|could|should|do|would) (?:i|we)) (?:celebrate|mark|honor"
+                   r"|honour|spend|enjoy|relax|unwind|de stress|destress|stay active|have fun|pass the time)\b")
+# "What is the main part of a plant that makes food?" asks for one fact, not a list.
+_ONE_FACT = re.compile(r"^(?:what|which) (?:is|was) the (?:main|most important|key|primary|largest|biggest"
+                       r"|smallest|only|first|last|tallest|longest|fastest) (?:\w+ ){0,3}(?:that|which|who|of|in"
+                       r"|on|for|to)\b")
 # "Is there a list of the noble gases?", "Got any podcast recs?"
 _YESNO_LIST = re.compile(r"^(?:is there|are there) (?:a list of|any|some|many|several|different|other"
                          r"|a few)\b|^(?:got|have you got) any\b")
@@ -165,6 +173,10 @@ def _load():
 def is_list_ask(turn):
     """True when the ask wants a few examples of a kind of thing."""
     q, focus = turn.qtype, turn.focus or turn.text
+    if _ONE_FACT.match(focus):
+        return False
+    if q in ("list", "howto", "advice") and _WAYS.search(focus):
+        return True
     if q == "list":
         return True
     if q == "advice":
@@ -253,7 +265,7 @@ class Examples(object):
                 if not bare:
                     continue
                 if howto is None:
-                    howto = bool(_HOWTO_CONTEXT.search(text))
+                    howto = bool(_HOWTO_CONTEXT.search(text.replace(focus.rstrip(" ?"), " ")))
                 if howto:
                     continue
                 hits = [p for p in row.any if p.search(text)]

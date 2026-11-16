@@ -1,9 +1,39 @@
 """Family life and pets: traditions, celebrations, parenting, breeds, pet health and supplies."""
 
+import re
+
 _DOG = ["dog", "dogs", "puppy", "puppies", "pup", "pups"]
 _CAT = ["cat", "cats", "kitten", "kittens", "kitty"]
 _PET = _DOG + _CAT + ["pet", "pets"]
 _KIDS = ["kid", "kids", "child", "children", "toddler*", "son", "daughter", "teen*"]
+
+# Traditional anniversary gifts: (theme, gift idea).
+_ANNIVERSARY = {1: ("paper", "a framed print or a book of love letters"), 5: ("wood", "a carved keepsake"),
+                10: ("tin", "a tin keepsake box"), 15: ("crystal", "crystal glasses"), 20: ("china", "a china set"),
+                25: ("silver", "a silver frame or jewelry"), 30: ("pearl", "pearl earrings or a necklace"),
+                35: ("coral", "coral jewelry"), 40: ("ruby", "ruby jewelry"), 45: ("sapphire", "a sapphire piece"),
+                50: ("gold", "something gold, like a locket or watch"), 55: ("emerald", "emerald jewelry"),
+                60: ("diamond", "diamond jewelry")}
+_ORDINALS = {"first": 1, "fifth": 5, "tenth": 10, "fifteenth": 15, "twentieth": 20, "twenty fifth": 25,
+             "thirtieth": 30, "thirty fifth": 35, "fortieth": 40, "forty fifth": 45, "fiftieth": 50,
+             "fifty fifth": 55, "sixtieth": 60}
+_ORDINAL_RX = re.compile(r"\b(?:(\d{1,2})(?:st|nd|rd|th)|(" + "|".join(sorted(_ORDINALS, key=len, reverse=True))
+                         + r"))\b(?= (?:wedding )?anniversar)")
+_ANNIVERSARY_IDEAS = ("a family dinner or party, renewing their vows, a weekend trip somewhere meaningful, and a "
+                      "photo book or video of messages from friends and family")
+
+
+def _anniversary(turn, ctx):
+    m = _ORDINAL_RX.search(turn.text)
+    years = (int(m.group(1)) if m.group(1) else _ORDINALS[m.group(2)]) if m else 0
+    if years in _ANNIVERSARY:
+        theme, gift = _ANNIVERSARY[years]
+        return ("Congratulations, %d years is a wonderful milestone! Lovely ways to celebrate are %s. The "
+                "traditional theme for year %d is %s, so %s makes a thoughtful gift." % (years, _ANNIVERSARY_IDEAS,
+                                                                                         years, theme, gift))
+    return ("Lovely ways to celebrate a big anniversary are %s, plus a gift tied to the traditional theme: "
+            "silver for the 25th, pearl for the 30th, ruby for the 40th and gold for the 50th." % _ANNIVERSARY_IDEAS)
+
 
 LISTS = [
     # ---- family
@@ -46,13 +76,10 @@ LISTS = [
                  "recommend aiming for authoritative: loving, consistent and fair."]},
     {"id": "family.anniversary",
      "any": ["anniversar*"],
-     "answers": ["Lovely ways to celebrate a big anniversary are a family dinner or party, renewing their vows, "
-                 "a weekend trip somewhere meaningful, a photo book or video of messages from friends and "
-                 "family, and a gift tied to the traditional theme: silver for the 25th, pearl for the 30th, "
-                 "ruby for the 40th and gold for the 50th."]},
+     "answers": [_anniversary]},
     {"id": "family.graduation",
      "any": ["graduat*"],
-     "answers": ["Popular ways to celebrate a graduation are a party or open house with family and friends, a "
+     "answers": ["Congratulations to the graduate! Popular ways to celebrate are a party or open house with family and friends, a "
                  "dinner at their favorite restaurant, a trip, a photo shoot in cap and gown, and gifts like "
                  "money toward college, a laptop, or a memory book filled with notes from loved ones."]},
     {"id": "family.birthday_parties",

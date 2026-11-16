@@ -7,6 +7,7 @@ import unittest
 
 from pybot import Bot
 from pybot.core import bot as core_bot
+from pybot.core.types import Context
 from pybot.modules.examples import MODULE, is_bare
 from pybot.understanding.normalize import make_turn
 
@@ -42,6 +43,11 @@ HITS = [
     ("What are the benefits of riding a bike to work?", "fitness.benefits_cycling"),
     ("We need a gift for my brother's birthday. Any ideas?", "shop.gifts_him"),
     ("What are some traditional foods in Korea?", "food.korean"),
+    ("Our 40th anniversary is next month. What are some ways to celebrate?", "family.anniversary"),
+    ("How could we mark my grandparents' anniversary?", "family.anniversary"),
+    ("What supplies do I need to start watercolor painting?", "hobby.painting_supplies"),
+    ("I want to refresh my wardrobe for summer. What styles are in fashion?", "fashion.summer_trends"),
+    ("What are some good brands of cat food?", "pets.cat_food"),
 ]
 
 # Messages that must not get a list reply.
@@ -56,6 +62,7 @@ MISSES = [
     "Do you have any tips for buying a mattress?",             # tips, not types
     "I just adopted a kitten!",                                # news, not an ask
     "What are some ways to save money on groceries?",          # how-to ask
+    "What is the main part of a plant that makes food?",       # one fact
 ]
 
 
@@ -88,6 +95,12 @@ class ExamplesModuleTest(unittest.TestCase):
         self.assertEqual(self.respond("What are some popular movies?").note, "ent.movies")
         self.assertEqual(self.respond("What are some popular music genres?").note, "music.genres")
 
+    def test_anniversary_names_the_theme(self):
+        text = self.respond("My parents' 30th wedding anniversary is in June. Any ideas to celebrate?").text
+        self.assertIn("pearl", text)
+        self.assertIn("30 years", text)
+        self.assertNotIn("years", self.respond("What are some ways to celebrate an anniversary?").text[:40])
+
     def test_is_bare(self):
         self.assertTrue(is_bare("what are some popular options ?"))
         self.assertTrue(is_bare("what types are available for beginners ?"))
@@ -99,8 +112,11 @@ class ExamplesModuleTest(unittest.TestCase):
         ids = [r.id for r in rows]
         self.assertEqual(len(ids), len(set(ids)))
         dated = re.compile(r"\b(?:right now|this year|this season|currently|these days|latest)\b", re.I)
+        sample = make_turn("What are some nice ways to celebrate?")
         for r in rows:
             for a in r.answers:
+                if callable(a):
+                    a = a(sample, Context(1, {}, []))
                 with self.subTest(row=r.id):
                     self.assertTrue(120 <= len(a) <= 450, len(a))
                     self.assertIsNone(dated.search(a))
