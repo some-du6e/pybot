@@ -35,7 +35,7 @@ _ALWAYS = _rx(r"forecast\w*|weather like|current weather|weather today|weather t
               r"|is it going to (?:rain|snow|storm|be sunny|be hot|be cold)|will it (?:rain|snow|be)|is (?:a|the) storm coming|storm coming"
               r"|upcoming|coming soon"
               r"|do you (?:offer|sell|carry|ship|deliver|provide|accept|stock)|what \w+(?: \w+)? do you (?:have|offer|sell|carry|provide)")
-_NOW = _rx(r"upcoming|coming up|happening|this (?:weekend|week|evening|afternoon|morning|month)|tonight|today|tomorrow"
+_NOW = _rx(r"upcoming|coming up|happening|this (?:weekend|week|evening|afternoon|morning|month|summer|winter|spring|fall|autumn|year)|tonight|today|tomorrow"
            r"|right now|currently|at the moment|now|soon")
 _LIVE_NOUN = _rx(r"weather|forecast\w*|rain\w*|snow\w*|storms?|temperature|wind|windy|sunny|traffic|events?|festivals?"
                  r"|concerts?|shows?|playing|showing|open|sales?|deals?|games?|match(?:es)?|tickets?|delay\w*|cancel\w*")

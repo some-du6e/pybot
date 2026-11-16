@@ -51,6 +51,7 @@ TOPICS = [
      "tip": "Banana, strawberries, blueberries, mango, pineapple and raspberries are the most popular smoothie fruits. Frozen fruit makes it thick and cold, and a handful of spinach, oats, Greek yogurt or a spoon of peanut butter makes it more filling.",
      "ask": "Are you after something fruity or more of a meal replacement?"},
     {"id": "food.healthy_eating",
+     "not": ["dog", "cat", "puppy", "kitten", "pet", "rabbit", "hamster"],
      "any": ["eat healthier", "eating healthier", "eat healthy", "eating healthy", "healthy eating", "healthy diet", "balanced diet", "nutrient*", "nutrition*", "superfood*", "clean eating", "eat better", "eat well", "good foods", "healthy food*"],
      "tip": "Fill half your plate with vegetables and fruit, choose whole grains like oats and brown rice, include protein such as fish, beans, eggs or chicken, and swap sugary drinks for water. Nutrient-dense staples are leafy greens, berries, salmon, eggs, beans, nuts, sweet potatoes and Greek yogurt.",
      "ask": "Are you aiming for weight loss, more energy, or just eating better overall?"},
