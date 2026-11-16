@@ -358,7 +358,7 @@ ENTRIES = [
                  "your number at donotcall.gov. Don't answer or press any keys on robocalls, since that marks your "
                  "number as live, and hang up on anyone who asks for codes, gift cards or your bank details."]},
     {"id": "technology.security.secure_device",
-     "any": ["secure", "security", "safe", "protect", "protected", "protecting"],
+     "any": ["secure", "security", "protect", "protected", "protecting", "safe from hackers", "safe from viruses"],
      "also": [["new laptop", "new computer", "new phone", "new iphone", "new pc", "new mac", "my laptop",
                "my computer", "my phone", "my iphone", "my android", "my pc", "my mac", "my tablet", "my ipad",
                "my devices", "my macbook", "my chromebook", "the laptop", "the computer"]],
@@ -366,7 +366,8 @@ ENTRIES = [
                      "plane", "flight", "kid", "kids", "child", "children", "toddler*", "eyes", "sleep", "bed",
                      "charg*", "battery", "water", "drop", "drops", "dropped", "case", "screen protector",
                      "wifi", "wi fi", "public", "radiation", "theft", "stolen", "steal*", "lost", "backpack",
-                     "password", "passwords", "passcode", "shopping", "card", "cards", "bank"],
+                     "password", "passwords", "passcode", "shopping", "card", "cards", "bank", "damage",
+                     "scratch*", "crack*", "screen", "sun", "heat", "rain"],
      "answers": ["Install all updates first and turn on automatic updates, then check that the built-in protection "
                  "is on (Windows Security or Defender on a PC; Macs, iPhones and Android phones have theirs on by "
                  "default). Set a strong PIN or password with fingerprint or face unlock, turn on Find My or Find "
@@ -389,8 +390,7 @@ ENTRIES = [
      "also": [["kid", "kids", "kid's", "child", "children", "child's", "children's", "son", "daughter", "teen",
                "teens", "teenager", "teenagers", "teenager's", "toddler", "preteen", "tween", "tweens"],
               ["safe", "safety", "protect", "monitor", "monitoring", "dangers", "danger", "predators",
-               "inappropriate", "controls", "restrict*", "block", "filter*", "limit", "limits", "limiting",
-               "too much time", "spending too much", "worried", "concerned"]],
+               "inappropriate", "controls", "restrict*", "block", "filter*", "limit what", "parental"]],
      "not": ["outside", "playground", "street", "car", "pool", "food", "eat", "eating", "sleep", "bedtime",
              "school bus", "neighborhood", "first phone", "own phone", "old enough", "how old"],
      "answers": ["Phones and tablets have free controls built in: Screen Time on iPhone and iPad (Settings > Screen "

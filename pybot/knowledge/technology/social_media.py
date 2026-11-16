@@ -94,7 +94,8 @@ ENTRIES = [
              "good things about", "positive effects", "negative effects", "effects of social media",
              "impact of social media", "affect*", "healthy", "unhealthy", "mental health", "good or bad",
              "benefits", "advantages", "disadvantages", "downsides", "harmful", "toxic"],
-     "also": [SOCIAL],
+     "also": [["social media", "facebook", "instagram", "tiktok", "twitter", "snapchat", "social network*",
+               "socials", "social apps"]],
      "not": KIDS + ["privacy", "private", "analytics", "followers", "business", "marketing", "post", "posting",
                     "algorithm*", "career", "job", "jobs", "marketplace"],
      "answers": ["Social media is great for keeping up with faraway friends and family, finding communities around "

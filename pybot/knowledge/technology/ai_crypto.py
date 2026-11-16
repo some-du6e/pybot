@@ -3,8 +3,8 @@ jobs, using AI tools day to day, AI risks and accuracy, how AI and chatbots work
 crypto is a good investment."""
 
 AI = ["ai", "artificial intelligence", "chatgpt", "chat gpt", "chatbot", "chatbots", "ai chatbot*",
-      "machine learning", "large language model*", "llm", "llms", "generative ai",
-      "neural network*", "robots", "automation"]
+      "machine learning", "large language model*", "llm", "llms", "generative ai", "neural network*"]
+AI_OR_ROBOTS = AI + ["robots", "automation"]
 JOBS = ["take my job", "take our jobs", "take over jobs", "take jobs", "take away jobs", "replace my job",
         "replace jobs", "replace workers", "replace humans", "replace people", "replace me", "steal jobs",
         "jobs at risk", "job at risk", "lose my job", "future of work", "affect jobs", "affect my job",
@@ -15,7 +15,7 @@ JOBS = ["take my job", "take our jobs", "take over jobs", "take jobs", "take awa
 ENTRIES = [
     {"id": "technology.ai.jobs",
      "any": JOBS,
-     "also": [AI],
+     "also": [AI_OR_ROBOTS],
      "answers": ["AI is more likely to change most jobs than to erase them: it's taking over repetitive tasks like "
                  "drafting routine text, sorting data and answering simple customer questions, while work built "
                  "on judgment, hands-on skill and dealing with people holds up best. The best protection is to "
