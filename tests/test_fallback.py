@@ -36,6 +36,7 @@ class LiveAndLocalTest(unittest.TestCase):
         "Are there any farmers markets in my area?",
         "What's the traffic like on the highway right now?",
         "How much are tickets for the science museum?",
+        "I'm looking for music festivals this summer. Do you know any good ones?",
     ]
 
     def test_live_asks_keep_the_honest_reply(self):
@@ -96,6 +97,15 @@ class EveryAreaTest(unittest.TestCase):
         ("What are the three types of rock?", "school.rocks"),
         ("How do polar bears stay warm in the Arctic?", "school.polar_bears"),
         ("What's the time difference between New York and London?", "school.time_zones"),
+        ("My cat is bored. What kind of pet toys are safest?", "pets.toys"),
+        ("What are some healthy food options for an older dog?", "pets.food"),
+        ("What are the benefits of adopting an older cat from a shelter?", "pets.adopt_senior"),
+        ("What are good brands of running sneakers?", "fashion.sneakers"),
+        ("What colors of scarves are in style this winter?", "fashion.scarves"),
+        ("Any tips for finding parking at a busy mall?", "transport.parking"),
+        ("Do I need to book a cab in advance for a 5am flight?", "transport.taxi"),
+        ("Can you suggest some hidden gem destinations in Europe?", "travel.hidden_gems"),
+        ("What are some benefits of buying in bulk at Costco?", "food.bulk"),
     ]
 
     def test_unseen_messages_find_their_topic(self):
@@ -135,6 +145,14 @@ class NearMissTest(unittest.TestCase):
     def test_no_topic_keeps_the_old_reply(self):
         c = propose("Hmm, what about that thing I mentioned?")
         self.assertIn(c.text, fallback.GENERIC_Q)
+
+    def test_wanting_to_learn_gets_the_explanation(self):
+        text = propose("I'm a teacher and I'm interested in learning more about flipped classrooms.").text
+        self.assertIn("at home", text)
+
+    def test_list_slots_answer_the_topic_not_one_question(self):
+        # a list ask about senior pets' health must not get the adoption pitch
+        self.assertNotIn("second chance", propose("What are some common health issues in senior cats?").text)
 
     def test_good_news_gets_congratulations(self):
         self.assertTrue(propose("We just adopted a puppy! Any tips for the first week?").text.startswith("Congratulations!"))

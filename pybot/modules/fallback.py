@@ -39,6 +39,15 @@ _NEWS = re.compile(r"(?:^| )(?:i|we) (?:just |finally )?(?:got|adopted|bought|br
                    r"(?:puppy|kitten|dog|cat|pet|baby|car|house|home|apartment|bike)(?= |$)"
                    r"|(?:^| )(?:i|we) (?:just )?(?:got engaged|got married|got promoted|got the job|got a new job|graduated)(?= |$)")
 _POSSESSIVE = re.compile(r"'s(?= |$)")
+# "I'm interested in learning more about X." parses as a statement but wants an explanation.
+_LEARN = re.compile(r"(?:^| )(?:interested in|want to|would like to|keen to|hoping to) (?:learn|learning|know|knowing|find out|hear)"
+                    r"(?: a bit| a little)?(?: more)? about ")
+
+
+def _kind(turn):
+    if turn.qtype == "statement" and _LEARN.search(turn.text):
+        return "explain"
+    return turn.qtype
 
 
 def _forms(word):
@@ -124,7 +133,7 @@ class Fallback(object):
             self._load()
         text = _POSSESSIVE.sub("", turn.text)
         focus = " " + _POSSESSIVE.sub("", turn.focus or turn.text) + " "
-        wanted = SLOTS.get(turn.qtype, ("tip",))[0]
+        wanted = SLOTS.get(_kind(turn), ("tip",))[0]
         best, best_key = None, None
         for t in self._topics:
             n = t.hits(text, focus)
@@ -137,7 +146,7 @@ class Fallback(object):
 
     def compose(self, turn, topic, ctx):
         slot = "tip"
-        for name in SLOTS.get(turn.qtype, ("tip",)):
+        for name in SLOTS.get(_kind(turn), ("tip",)):
             if name in topic.slots:
                 slot = name
                 break

@@ -41,11 +41,19 @@ _LIVE_NOUN = _rx(r"weather|forecast\w*|rain\w*|snow\w*|storms?|temperature|wind|
                  r"|concerts?|shows?|playing|showing|open|sales?|deals?|games?|match(?:es)?|tickets?|delay\w*|cancel\w*")
 
 
+# "Are there any big ones?", "Do you know any?": an availability ask about something named earlier.
+_EXISTS = re.compile(r"^(?:are there|is there|do you know|do you have any|know of|where can i|any (?:good|big|popular) ones)")
+
+
 def scope(turn):
-    """The text the ask is about: the ask clause, or the whole message for a bare ask."""
+    """The text the ask is about: the ask clause, or the whole message for a bare ask or an
+    availability ask that points back at the context."""
     if turn.subject and turn.subject == turn.topic:
         return turn.text
-    return turn.focus or turn.text
+    focus = turn.focus or turn.text
+    if _EXISTS.match(focus):
+        return turn.text
+    return focus
 
 
 def is_live(turn):
