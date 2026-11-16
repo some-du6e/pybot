@@ -1,0 +1,376 @@
+"""What to wear to an occasion: funerals, black tie and formal events, cocktail and holiday
+parties, dates, concerts and festivals, graduations, proms, weddings (as a guest), religious
+services, daytime events, nights out, the theater and photo shoots.
+
+Every entry needs the occasion (`any`) and a word about clothes (the WEAR group), so "I'm going
+to a funeral, how do I comfort my friend?" stays out. A yes/no ask about something casual
+("Can I wear jeans to a funeral?") gets a direct yes or no first. Job interviews, first days at
+work and office dress codes belong to the work files; definitions of dress codes ("what does
+black tie mean?") are glossary terms.
+"""
+
+from ._shared import WEAR, color_of, has, has_phrase
+
+COLOR_ASK = ["what color", "what colors", "what colour", "what colours", "which color", "which colors",
+             "color to wear", "colors to wear"]
+GATE = WEAR + COLOR_ASK
+
+CASUAL = {"jeans": "jeans", "denim": "jeans", "shorts": "shorts", "sneakers": "sneakers", "trainers": "sneakers",
+          "flip flops": "flip-flops", "sandals": "sandals", "t shirt": "T-shirts", "t shirts": "T-shirts",
+          "tee": "T-shirts", "leggings": "leggings", "hoodie": "hoodies", "sweatpants": "sweatpants",
+          "joggers": "joggers"}
+SMART_CASUAL = ("jeans", "sneakers")      # the casual pieces a relaxed occasion can say yes to
+BRIGHT = ("red", "pink", "yellow", "orange", "purple", "green", "blue")
+MUTED = ("navy", "charcoal", "gray", "black", "brown")
+MEN = ["man", "men", "male", "guy", "guys", "gentleman", "gentlemen", "husband", "boyfriend", "son"]
+WOMEN = ["woman", "women", "female", "girl", "girls", "lady", "ladies", "wife", "girlfriend", "daughter"]
+DRESS_NOUN = ["a dress", "what dress", "which dress", "dresses", "a gown", "skirt"]
+
+
+def _casual_item(turn):
+    """The casual piece a yes/no ask is about ("can I wear jeans to ..."), as a plural, or ""."""
+    if turn.qtype != "yesno":
+        return ""
+    for word, shown in sorted(CASUAL.items()):
+        if (" " + word + " ") in turn.padded:
+            return shown
+    return ""
+
+
+def _occasion(default, casual, bright=None, muted=None, items=None):
+    """An answer that opens with yes or no for yes/no asks about casual pieces or colors. `casual`
+    answers asks about the pieces in `items` (all of CASUAL when None, for a no)."""
+    def answer(turn, ctx):
+        item = _casual_item(turn)
+        if item and casual and (items is None or item in items):
+            return casual.replace("{item}", item)
+        if turn.qtype == "yesno":
+            c = color_of(turn)
+            if c in BRIGHT and bright:
+                return bright.replace("{color}", c)
+            if c in MUTED and muted:
+                return muted.replace("{color}", c)
+        return default
+    return answer
+
+
+def _wedding_guest(turn, ctx):
+    if has(turn, ["beach", "tropical", "destination", "seaside", "island"]):
+        return ("For a beach wedding, go light and breathable: a flowy sundress or maxi dress with flat sandals or "
+                "wedges for women, and a linen or cotton suit, or chinos with a linen shirt, in tan, light gray or "
+                "soft blue for men, with the tie optional. Skip stilettos, which sink into sand, and still avoid white.")
+    if has(turn, WOMEN) or has_phrase(turn, DRESS_NOUN):
+        return ("A cocktail or midi dress, a dressy jumpsuit, or a skirt with a silk blouse suits most weddings, with "
+                "heels, wedges or dressy flats. Go light and floaty for daytime, richer colors and fabrics for the "
+                "evening, and floor-length only for black tie. Avoid white, ivory and anything too revealing.")
+    if has(turn, MEN) or has_phrase(turn, ["for men", "a suit", "what suit"]):
+        return ("A suit in navy, gray or charcoal with a dress shirt, a tie and leather shoes is right for most "
+                "weddings; go lighter, like tan or light gray, for a summer or daytime one, and save the tuxedo for "
+                "black tie. Check the dress code on the invitation, and avoid an all-white look.")
+    if has(turn, ["evening", "night", "winter", "december", "january"]):
+        return ("For an evening or winter wedding, dress a step up: a dark suit and tie, or a tuxedo if it's black "
+                "tie, for men, and a cocktail or floor-length dress in a rich color or velvet, with a wrap or smart "
+                "coat, for women. Jewel tones like emerald, burgundy and navy look great, and black is fine at night.")
+    return ("Check the invitation for the dress code first. Most weddings call for cocktail attire: a midi or "
+            "knee-length dress, a dressy jumpsuit, or a skirt and silk top for women, and a suit or a blazer with "
+            "dress trousers and a tie for men. Avoid white and ivory, and when unsure, dress up rather than down.")
+
+
+def _black_tie(turn, ctx):
+    if turn.qtype == "yesno" and has(turn, ["suit", "suits"]):
+        return ("Only if the invitation says 'black tie optional' or 'formal'. True black tie means a tuxedo with a "
+                "white formal shirt, a black bow tie and polished black shoes; if you can't rent one, a well-fitted "
+                "black or midnight-navy suit with a white shirt and a dark tie is the closest substitute.")
+    return ("Black tie means a tuxedo for men: a black or midnight-navy dinner jacket and trousers, a white formal "
+            "shirt, a black bow tie and polished black shoes. Women wear a floor-length evening gown, or an elegant "
+            "cocktail dress or dressy separates, with heels and fine jewelry. 'Black tie optional' allows a dark suit "
+            "and tie.")
+
+
+# Care, repair and shopping asks about an outfit for an occasion belong to other entries.
+NOT_CARE = ["stain*", "spill*", "spilled", "wash*", "clean*", "iron*", "wrinkle*", "shrink*", "shrunk", "smell*",
+            "repair*", "sew*", "mend*", "alter*", "tailor*", "where to buy", "where can i buy", "where can i find",
+            "where do i buy", "cost*", "price*", "how much", "afford*", "pack my", "packing"]
+
+NOT_WEDDING = ["wedding dress*", "wedding gown*", "bride", "brides", "bridal", "bridesmaid*", "groom", "grooms",
+               "groomsmen", "my wedding", "our wedding", "my own wedding", "plan* a wedding", "plan* my wedding",
+               "keep my suit", "looking good", "look good", "wrinkle*", "clean*", "iron*", "steam*", "stain*",
+               "spill*", "care for", "take care", "maintain*", "store", "pack", "packing", "tie", "ties", "necktie*",
+               "bow tie*", "gift*", "present", "speech", "toast", "budget", "rent", "renting", "afford"]
+
+ENTRIES = [
+    {"id": "fashion.occasion.funeral",
+     "any": ["funeral", "funerals", "memorial service*", "memorial", "celebration of life", "a wake", "the wake",
+             "burial", "graveside service"],
+     "also": [GATE],
+     "not": ["plan* a funeral", "plan* the funeral", "cost*", "speech", "eulogy", "flowers", "card",
+             "memorial day", "in the wake"] + NOT_CARE,
+     "weight": 0.2,
+     "answers": [_occasion(
+         "Stick to dark, muted colors like black, navy, charcoal or dark gray. Men can wear a dark suit, or dress "
+         "trousers and a blazer, with a white or light shirt and a plain tie; women a modest dress, or a skirt or "
+         "trousers with a blouse or cardigan, and closed-toe shoes. Skip bright colors and loud patterns unless the "
+         "family asks for them.",
+         "Usually not: {item} are too casual for most funerals. Dark dress trousers or a skirt with a plain shirt, "
+         "blouse or sweater, in black, navy or gray, shows respect, unless the family has said casual dress is "
+         "welcome.",
+         bright="It's best to skip {color} unless the family has asked guests to wear color, as some celebrations "
+                "of life do. Black, navy, charcoal and dark gray are the respectful choices, with a muted accent at "
+                "most.",
+         muted="Yes, {color} is fine for a funeral: dark, muted colors like black, navy, charcoal and gray are all "
+               "respectful. Pair it with a white or light shirt or blouse, simple accessories and closed-toe shoes.")]},
+
+    {"id": "fashion.occasion.black_tie",
+     "any": ["black tie", "white tie", "tuxedo", "tuxedos", "tux", "gala", "galas", "ball gown*", "evening gown*",
+             "a ball", "charity ball", "masquerade ball"],
+     "also": [GATE],
+     "not": ["rent", "renting", "buy", "buying", "cost*", "price*", "how much", "clean*", "wash*", "basketball",
+             "football", "soccer", "ball game"] + NOT_CARE,
+     "weight": 0.2,
+     "answers": [_black_tie]},
+
+    {"id": "fashion.occasion.formal",
+     "any": ["formal event*", "formal occasion*", "formal dinner*", "formal party", "formal parties", "formal affair*",
+             "formal function*", "formal wear", "formalwear", "formal attire", "formal outfit*", "something formal",
+             "dressy event*", "fancy event*", "awards ceremony", "award ceremony", "awards dinner", "banquet*",
+             "charity dinner*", "charity event*", "fundraiser*", "formal reception"],
+     "also": [GATE],
+     "not": ["business formal", "formal business", "interview*", "office", "work", "rent", "renting"] + NOT_CARE,
+     "weight": 0.2,
+     "answers": [_occasion(
+         "For a formal event, men should wear a dark suit in navy, charcoal or black with a crisp white shirt, a silk "
+         "tie and polished leather shoes, or a tuxedo if the invitation says black tie. Women can wear a floor-length "
+         "gown, an elegant cocktail dress or a tailored dressy jumpsuit with heels. Keep accessories refined and "
+         "everything pressed.",
+         "No, {item} are too casual for a formal event. Go for a dark suit with a dress shirt and tie, or an elegant "
+         "dress or dressy jumpsuit, with polished shoes.")]},
+
+    {"id": "fashion.occasion.cocktail",
+     "any": ["cocktail party", "cocktail parties", "cocktail attire", "cocktail event*", "cocktail hour",
+             "semi formal", "semiformal", "dressy casual", "dinner party", "dinner parties", "engagement party",
+             "anniversary party", "rehearsal dinner", "evening party", "evening reception"],
+     "also": [GATE],
+     "not": ["recipe*", "menu", "food", "drinks to serve", "host*", "plan*", "guest list", "games"] + NOT_CARE,
+     "weight": 0.2,
+     "answers": [_occasion(
+         "Cocktail or semi-formal attire means a knee-length or midi dress, a dressy jumpsuit, or a silky top with a "
+         "skirt or tailored trousers and heels for women, and a dark suit, or a blazer with dress trousers, a "
+         "collared shirt and leather shoes for men, with the tie optional. It's a step up from business casual but "
+         "less formal than black tie.",
+         "Usually not: {item} are too casual for cocktail or semi-formal dress. Tailored trousers or a skirt with a "
+         "smart top, or a blazer and collared shirt, keep it relaxed but dressy.")]},
+
+    {"id": "fashion.occasion.holiday_party",
+     "any": ["holiday party", "holiday parties", "christmas party", "christmas parties", "office party",
+             "office christmas party", "work party", "work christmas party", "company party", "company holiday party",
+             "end of year party", "new year eve", "new years eve", "new year party", "new years party", "nye party"],
+     "also": [GATE],
+     "not": ["recipe*", "menu", "food", "games", "host*", "plan*", "gift*", "secret santa"] + NOT_CARE,
+     "weight": 0.2,
+     "answers": [_occasion(
+         "Go festive but polished: a jewel-tone or velvet dress, a sequined or satin top with tailored trousers, or "
+         "a dark suit or blazer with a nice shirt or fine-knit sweater. For an office party, keep hemlines and "
+         "necklines work-appropriate, and add one sparkly or metallic accessory for fun.",
+         "Dark, neat {item} can work for a casual office get-together, but for a holiday party, dress them up with a "
+         "blazer or a sparkly or velvet top and smart shoes, or choose tailored trousers instead.", items=SMART_CASUAL)]},
+
+    {"id": "fashion.occasion.restaurant",
+     "any": ["fancy restaurant*", "nice restaurant*", "upscale restaurant*", "fine dining", "expensive restaurant*",
+             "michelin", "steakhouse"],
+     "also": [GATE],
+     "not": NOT_CARE,
+     "weight": 0.2,
+     "answers": [_occasion(
+         "Smart casual to semi-formal is the safe bet: dress trousers or dark jeans with a button-down shirt and a "
+         "blazer, or a dress, or a nice top with a skirt or trousers, with leather shoes, loafers or heels. Check "
+         "the restaurant's website, since some fine-dining places still require jackets for men.",
+         "Dark, neat {item} are fine at many upscale restaurants if you dress them up with a collared shirt or "
+         "blouse, a blazer and leather shoes, but check the website, since some still require jackets.", items=SMART_CASUAL)]},
+
+    {"id": "fashion.occasion.date",
+     "any": ["first date", "a date", "date night", "dinner date", "coffee date", "lunch date", "second date",
+             "blind date", "our anniversary", "anniversary dinner", "valentine*"],
+     "also": [GATE],
+     "not": ["save the date", "due date", "release date", "expiration date", "up to date", "date of birth",
+             "gift*", "where to go", "ideas", "restaurant", "plan*"] + NOT_CARE,
+     "weight": 0.2,
+     "answers": [_occasion(
+         "Wear something you feel confident and comfortable in, one notch smarter than everyday: dark jeans or "
+         "chinos with a nice shirt or knit, or a simple dress or a pretty top with jeans, plus clean shoes and a "
+         "jacket. Match the venue, relaxed for coffee or a walk and dressier for a nice restaurant, and skip "
+         "anything brand new you haven't tested for comfort.",
+         "Yes, well-fitting dark {item} are a great date choice. Dress them up with a crisp shirt, a nice top or a "
+         "fitted knit, clean shoes and a jacket, and go a notch dressier for a fancy restaurant.", items=SMART_CASUAL)]},
+
+    {"id": "fashion.occasion.concert",
+     "any": ["concert", "concerts", "a gig", "music festival*", "festival", "festivals", "rave", "raves",
+             "coachella", "glastonbury", "lollapalooza", "rock show", "outdoor show"],
+     "also": [GATE],
+     "not": ["film festival*", "food festival*", "beer festival*", "wine festival*", "diwali", "holi",
+             "religious", "cultural", "christmas", "renaissance", "orchestra", "symphony", "classical", "pack",
+             "packing", "bring"] + NOT_CARE,
+     "weight": 0.2,
+     "answers": [_occasion(
+         "Go for comfortable layers you can stand and dance in: jeans or shorts, a band tee or simple top, a light "
+         "jacket or flannel you can tie around your waist, and broken-in closed-toe shoes or boots. Carry a small "
+         "crossbody bag, and add a hat and sunscreen for outdoor shows or an extra layer for after dark.",
+         "Yes, {item} are perfect for a concert. Pair them with a band tee or simple top, a light layer for later "
+         "and comfortable closed-toe shoes you can stand in for hours.", items=SMART_CASUAL)]},
+
+    {"id": "fashion.occasion.graduation",
+     "any": ["graduation", "graduations", "graduation ceremony", "commencement", "convocation", "graduation party"],
+     "also": [GATE],
+     "not": ["interview*", "job*", "office", "gift*", "speech", "cap and gown rental", "decorate"] + NOT_CARE,
+     "weight": 0.2,
+     "answers": [_occasion(
+         "Smart casual to semi-formal is right for a graduation: a sundress, a skirt and blouse or dressy trousers "
+         "for women, and chinos or dress trousers with a button-down shirt, plus a blazer or tie if you like, for "
+         "men. If you're the graduate, wear something light under the gown and comfortable shoes you can walk "
+         "across the stage in.",
+         "Neat, dark {item} can pass at a casual party, but for the ceremony itself, chinos or dress trousers with a "
+         "button-down, or a dress or skirt and blouse, look more respectful in photos.", items=SMART_CASUAL)]},
+
+    {"id": "fashion.occasion.prom",
+     "any": ["prom", "proms", "homecoming", "formal dance", "school dance*", "winter formal", "spring formal",
+             "senior ball", "school formal", "military ball"],
+     "also": [GATE],
+     "not": ["ask* her", "ask* him", "date to", "promise", "promote", "promotion"] + NOT_CARE,
+     "weight": 0.2,
+     "answers": [_occasion(
+         "Most people wear a floor-length or cocktail-length gown, or a tux or a slim dark suit with a tie or bow tie. "
+         "Pick a color you love, coordinate your corsage or boutonniere with your date if you like, and break in your "
+         "shoes beforehand, since you'll dance for hours. Renting a tux or buying a gown second-hand saves money.",
+         "Not usually: {item} are too casual for most dances unless the theme is casual. A cocktail dress, a suit or a "
+         "tux is the norm, but a dressy jumpsuit or smart separates are fine too.")]},
+
+    {"id": "fashion.occasion.wedding_guest",
+     "any": ["wedding", "weddings", "wedding guest*", "wedding reception", "wedding ceremony"],
+     "also": [GATE],
+     "not": NOT_CARE + NOT_WEDDING + ["wear white", "wearing white", "white dress", "wear black", "wearing black", "black dress",
+                           "jeans", "denim", "wear red", "wearing red", "red dress"],
+     "weight": 0.2,
+     "answers": [_wedding_guest]},
+
+    {"id": "fashion.occasion.wedding_white",
+     "any": ["wear white", "wearing white", "in white", "white dress", "white outfit", "all white", "wear ivory",
+             "wear cream", "white suit"],
+     "also": [["wedding", "weddings", "wedding guest*"]],
+     "not": ["bride", "bridal", "my wedding", "our wedding", "wedding dress*", "wedding gown*"] + NOT_CARE,
+     "weight": 0.2,
+     "answers": ["It's best not to: white, ivory and cream are traditionally saved for the bride, and very pale "
+                 "outfits can read as white in photos. Choose any other color, or a print where white isn't "
+                 "the main shade, unless the couple has asked guests to wear white."]},
+
+    {"id": "fashion.occasion.wedding_black",
+     "any": ["wear black", "wearing black", "in black", "black dress", "all black", "black outfit", "a black suit"],
+     "also": [["wedding", "weddings", "wedding guest*"]],
+     "not": ["black tie", "bride", "bridal", "my wedding", "our wedding", "tie", "ties", "necktie*", "shoes",
+             "keep my suit", "wrinkle*", "clean*"] + NOT_CARE,
+     "weight": 0.2,
+     "answers": ["Yes, black is fine at most weddings today, especially evening and formal ones, and a black "
+                 "cocktail dress or a black suit looks elegant. For a daytime or summer wedding, brighten it with "
+                 "colorful accessories, and check the dress code, since a few traditions see black as mourning."]},
+
+    {"id": "fashion.occasion.wedding_jeans",
+     "any": ["jeans", "denim"],
+     "also": [["wedding", "weddings", "wedding guest*", "wedding reception"]],
+     "not": ["bride", "my wedding", "our wedding", "denim jacket"] + NOT_CARE,
+     "weight": 0.2,
+     "answers": ["Usually not: jeans are too casual for most weddings, even relaxed ones, unless the couple says "
+                 "the dress code is casual. Chinos or dress trousers with a nice shirt and a blazer, or a simple "
+                 "sundress or midi skirt, look relaxed but still respectful."]},
+
+    {"id": "fashion.occasion.wedding_red",
+     "any": ["wear red", "wearing red", "red dress", "red outfit", "in red"],
+     "also": [["wedding", "weddings", "wedding guest*"]],
+     "not": ["bride", "my wedding", "our wedding"] + NOT_CARE,
+     "weight": 0.2,
+     "answers": ["Usually yes: red is fine at most Western weddings, especially in a classic cut. At Chinese, Indian "
+                 "and some other weddings red is the bride's color, so skip it there unless the couple says "
+                 "otherwise; a deeper shade like burgundy or red accessories are a safe middle ground."]},
+
+    {"id": "fashion.occasion.religious",
+     "any": ["church", "mass", "temple", "mosque", "synagogue", "religious service*", "worship service",
+             "bar mitzvah", "bat mitzvah", "christening", "baptism", "first communion", "easter service",
+             "sunday service", "gurdwara"],
+     "also": [GATE],
+     "not": ["wedding", "funeral", "history", "built", "architecture"] + NOT_CARE,
+     "weight": 0.2,
+     "answers": [_occasion(
+         "Dress neatly and modestly: trousers or a knee-length skirt or dress with a blouse, sweater or collared "
+         "shirt suits most churches and synagogues, with shoulders covered and nothing too short or low-cut. Mosques "
+         "and many temples also ask you to cover your arms and legs, women to cover their hair, and everyone to "
+         "remove shoes, so bring a scarf.",
+         "It depends on the place: many churches are relaxed about neat, dark {item}, but for a ceremony, a formal "
+         "service or a mosque or temple, trousers or a long skirt with a modest top is the respectful choice.", items=SMART_CASUAL)]},
+
+    {"id": "fashion.occasion.daytime",
+     "any": ["baby shower*", "bridal shower*", "brunch", "garden party", "garden parties", "tea party",
+             "afternoon tea", "high tea", "luncheon", "kentucky derby", "derby party", "day party", "picnic"],
+     "also": [GATE],
+     "not": ["recipe*", "menu", "food", "games", "host*", "plan*", "gift*", "guest list", "decorat*", "theme*"] + NOT_CARE,
+     "weight": 0.2,
+     "answers": [_occasion(
+         "Daytime events like a shower, brunch or garden party call for smart casual: a sundress, a midi skirt or "
+         "nice trousers with a blouse for women, and chinos with a button-down or polo for men. Light colors and "
+         "florals suit the mood, and flats, block heels or wedges are easier than stilettos on grass.",
+         "Yes, neat {item} are fine for a relaxed daytime event. Dress them up with a pretty blouse, a button-down or "
+         "a light blazer and nice flats or loafers.", items=SMART_CASUAL)]},
+
+    {"id": "fashion.occasion.night_out",
+     "any": ["night out", "nightclub", "nightclubs", "clubbing", "the club", "a club", "dance club", "bar hopping",
+             "girls night", "girls night out", "a bar", "the bar", "rooftop bar", "going out tonight"],
+     "also": [GATE],
+     "not": ["book club", "golf", "country club", "chess club", "running club", "club meeting", "club soda",
+             "chocolate bar", "granola bar", "bar exam", "mitzvah"] + NOT_CARE,
+     "weight": 0.2,
+     "answers": [_occasion(
+         "Pair one standout piece with simple basics: dark jeans or leather trousers with a silky top or a sharp "
+         "shirt, or a slip dress or little black dress, plus a jacket and shoes you can stand in all night. Check "
+         "the dress code first, since many clubs turn away sneakers, sportswear and shorts.",
+         "Dark, fitted {item} are fine at most bars, but many clubs turn away sneakers, shorts and sportswear, so "
+         "pair them with a sharp top and leather shoes or boots, and check the dress code.", items=SMART_CASUAL)]},
+
+    {"id": "fashion.occasion.party",
+     "any": ["party", "parties", "birthday party", "house party", "housewarming"],
+     "also": [GATE],
+     "not": ["costume*", "halloween", "theme*", "themed", "kids party", "child*", "toddler*", "my son", "my daughter",
+             "recipe*", "food", "menu", "games", "host*", "plan*", "gift*", "decorat*", "guest list", "political",
+             "pool party", "pool parties", "third party"] + NOT_CARE,
+     "weight": 0.2,
+     "answers": [_occasion(
+         "For most parties, aim for smart casual with one fun piece: dark jeans or nice trousers with a silky top, a "
+         "patterned shirt or a fitted knit, or a simple dress, plus a jacket and shoes you can stand in for hours. "
+         "Check the invite or ask the host about a dress code or theme, and dress up a notch for evening parties.",
+         "Yes, dark, well-fitting {item} are fine for most parties. Dress them up with a nice top or shirt, a jacket "
+         "and clean shoes, or ask the host if it's dressier.", items=SMART_CASUAL)]},
+
+    {"id": "fashion.occasion.theater",
+     "any": ["theater", "theatre", "the opera", "opera", "ballet", "symphony", "broadway", "a play", "a musical",
+             "the orchestra", "philharmonic", "west end", "classical concert"],
+     "also": [GATE],
+     "not": ["home theater", "movie theater", "movie theatre", "cinema", "ticket*", "costume*", "dancer*",
+             "ballet class*", "ballet shoes", "leotard*", "play date*", "playdate*"] + NOT_CARE,
+     "weight": 0.2,
+     "answers": [_occasion(
+         "Smart casual is fine for most performances today: dark jeans or trousers with a nice shirt or sweater, or "
+         "a dress or skirt, and comfortable smart shoes. Dress up a notch for the opera, the ballet, opening nights "
+         "and evening galas, with a suit or a cocktail dress, and bring a light layer, since theaters are often "
+         "chilly.",
+         "Yes, neat dark {item} are fine at most theaters today; pair them with a nice shirt, blouse or sweater and "
+         "smart shoes, and dress up more for the opera or an opening night.", items=SMART_CASUAL)]},
+
+    {"id": "fashion.occasion.photos",
+     "any": ["family photo*", "family picture*", "photo shoot*", "photoshoot*", "photo session*", "headshot*",
+             "engagement photo*", "engagement picture*", "picture day", "maternity photo*", "senior photo*",
+             "senior picture*", "portrait*", "holiday photo*", "holiday picture*", "christmas photo*",
+             "christmas picture*", "christmas card*", "group photo*", "family portrait*", "professional photo*",
+             "linkedin photo*", "profile picture*", "graduation photo*", "graduation picture*", "family pics"],
+     "also": [GATE],
+     "not": ["camera*", "edit*", "lighting", "pose", "poses", "posing", "photographer* cost"] + NOT_CARE,
+     "weight": 0.2,
+     "answers": ["Choose solid colors or subtle patterns in coordinating, not matching, tones like navy, cream, olive, "
+                 "rust or dusty blue, and skip neon, big logos, busy prints and stark white, which can glare. Make "
+                 "sure everything fits and is pressed; for headshots, a solid top with a simple neckline keeps the "
+                 "focus on your face."]},
+]
