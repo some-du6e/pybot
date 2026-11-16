@@ -136,4 +136,72 @@ LISTS = [
      "answers": ["Game-day favorites are buffalo wings, nachos, sliders, chili, pizza, seven-layer dip, "
                  "pigs in a blanket and guacamole with chips. Make a big batch of chili or wings in advance "
                  "so you can watch the game instead of cooking."]},
+    {"id": "sports.big_events",
+     "any": ["sporting event*", "sports event*", "events", "tournament*", "competition*"],
+     "also": [["sport*", "sporting", "biggest", "famous", "major", "world"]],
+     "not": ["cycling", "bike*", "tennis", "local", "kids"],
+     "answers": ["The biggest sporting events are the FIFA World Cup, the Summer and Winter Olympics, the Super Bowl, "
+                 "the UEFA Champions League final, the Tour de France, Wimbledon and the other tennis Grand Slams, "
+                 "the Cricket World Cup, the NBA Finals and the World Series. The World Cup final draws the most "
+                 "viewers on Earth."]},
+    {"id": "sports.racket_sports",
+     "any": ["racket sport*", "racquet sport*", "paddle sport*"],
+     "answers": ["Popular racket sports are tennis, badminton, squash, table tennis (ping pong), pickleball, padel "
+                 "and racquetball. Pickleball and padel are the fastest growing because they're easy to learn and "
+                 "very social."]},
+    {"id": "sports.individual_sports",
+     "any": ["individual sport*", "solo sport*", "sports i can do alone", "sports to do alone", "sports to do on my own"],
+     "answers": ["Great individual sports are running, swimming, cycling, tennis, golf, martial arts, climbing, "
+                 "gymnastics, skiing and snowboarding, surfing and skateboarding. Running and swimming need the "
+                 "least gear, and climbing gyms are friendly places to start."]},
+    {"id": "sports.soccer_gear",
+     "any": ["equipment", "gear", "things i need", "what i need", "essentials", "items"],
+     "also": [["soccer", "football"]],
+     "not": ["american football", "nfl"],
+     "answers": ["For soccer you need cleats (molded studs for grass, turf shoes for artificial pitches), shin "
+                 "guards, long socks, a size 5 ball (size 4 for ages 8 to 12), comfortable athletic clothes and a "
+                 "water bottle. Goalkeepers also need padded gloves."]},
+    {"id": "sports.basketball_gear",
+     "any": ["equipment", "gear", "things i need", "what i need", "essentials", "items", "shoes"],
+     "also": [["basketball"]],
+     "answers": ["For basketball you need supportive high-top or mid-top basketball shoes, a ball (size 7 for men, "
+                 "6 for women and teens, 5 for younger kids), breathable shorts and a top, good socks and a water "
+                 "bottle. Ankle braces and a mouthguard help if you've had injuries."]},
+    {"id": "sports.baseball_gear",
+     "any": ["equipment", "gear", "things i need", "what i need", "essentials", "items"],
+     "also": [["baseball", "softball", "t ball", "tee ball"]],
+     "answers": ["For baseball you need a glove sized for your position and age, a bat of the right length and "
+                 "weight, a batting helmet, cleats, baseball pants, a protective cup for boys, and a bag to carry it "
+                 "all. Catchers add a mask, chest protector and shin guards."]},
+    {"id": "sports.basketball_players",
+     "any": ["basketball player*", "players", "nba player*", "basketball legend*", "athlete*"],
+     "also": [["basketball", "nba"]],
+     "answers": ["Some of the greatest basketball players are Michael Jordan (six NBA titles), LeBron James (the "
+                 "league's all-time leading scorer), Kareem Abdul-Jabbar, Magic Johnson, Larry Bird, Kobe Bryant, "
+                 "Stephen Curry (who changed the game with three-pointers), Tim Duncan and Bill Russell."]},
+    {"id": "sports.soccer_players",
+     "any": ["soccer player*", "football player*", "players", "footballer*", "soccer legend*", "athlete*"],
+     "also": [["soccer", "football", "footballer*"]],
+     "not": ["american football", "nfl", "quarterback*"],
+     "answers": ["Some of the greatest soccer players are Lionel Messi, Cristiano Ronaldo, Pele, Diego Maradona, "
+                 "Johan Cruyff, Zinedine Zidane, Ronaldo Nazario and Franz Beckenbauer, and today Kylian Mbappe and "
+                 "Erling Haaland are among the biggest stars."]},
+    {"id": "sports.tennis_players",
+     "any": ["tennis player*", "players", "athlete*"],
+     "also": [["tennis"]],
+     "answers": ["Some of the greatest tennis players are Novak Djokovic, Rafael Nadal and Roger Federer, Serena and "
+                 "Venus Williams, Steffi Graf, Martina Navratilova, Rod Laver and Pete Sampras, with Carlos Alcaraz "
+                 "and Jannik Sinner leading the new generation."]},
+    {"id": "sports.teams",
+     "any": ["sports team*", "teams", "clubs", "franchise*"],
+     "also": [["famous", "popular", "best", "biggest", "most successful", "world"]],
+     "not": ["local", "kids", "school", "high school", "near"],
+     "answers": ["Famous sports teams include Real Madrid, FC Barcelona and Manchester United in soccer, the New "
+                 "York Yankees in baseball, the Boston Celtics and Los Angeles Lakers in basketball, the Dallas "
+                 "Cowboys and New England Patriots in American football, and New Zealand's All Blacks in rugby."]},
+    {"id": "sports.stadiums",
+     "any": ["stadium*", "arena*", "sports venue*"],
+     "answers": ["Famous stadiums include Wembley in London, the Maracana in Rio, Camp Nou in Barcelona, Santiago "
+                 "Bernabeu in Madrid, Old Trafford in Manchester, Yankee Stadium and Madison Square Garden in New "
+                 "York, Lambeau Field in Wisconsin and the Melbourne Cricket Ground."]},
 ]

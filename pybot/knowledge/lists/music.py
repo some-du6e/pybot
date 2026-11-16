@@ -187,4 +187,56 @@ LISTS = [
      "answers": ["Essential metal bands are Metallica, Iron Maiden, Black Sabbath, Judas Priest, Slipknot, System "
                  "of a Down, Tool, Ghost and Gojira. Metallica's Master of Puppets and Iron Maiden's The Number of "
                  "the Beast are classic first albums."]},
+    {"id": "music.learning_apps",
+     "any": ["app*", "website*", "resource*", "course*", "lesson*", "ways to learn"],
+     "also": [["guitar*", "piano*", "instrument*", "music theory", "singing", "ukulele*", "drum*", "learn music"]],
+     "answers": ["Popular apps for learning an instrument are Simply Piano and Flowkey for piano, Fender Play and "
+                 "Yousician for guitar, Justin Guitar (free online lessons), Melodics for drums and keys, and "
+                 "Musictheory.net for theory. A few lessons with a real teacher early on help you avoid bad "
+                 "habits."]},
+    {"id": "music.production_software",
+     "any": ["software", "app*", "program*", "daw*", "tools"],
+     "also": [["music production", "produce music", "make music", "making music", "beat*", "recording", "record music",
+               "mixing"]],
+     "answers": ["Popular music production software includes GarageBand (free on Apple devices), FL Studio "
+                 "(loved for beats), Ableton Live, Logic Pro (Mac), Pro Tools, Reaper (cheap and powerful) and free "
+                 "BandLab in your browser. GarageBand or BandLab are the easiest starts."]},
+    {"id": "music.christmas_songs",
+     "any": ["song*", "music", "carol*", "playlist*"],
+     "also": [["christmas", "xmas", "holiday"]],
+     "answers": ["Favorite Christmas songs are All I Want for Christmas Is You (Mariah Carey), Last Christmas (Wham!), "
+                 "Jingle Bell Rock, Rockin' Around the Christmas Tree, White Christmas (Bing Crosby), It's Beginning "
+                 "to Look a Lot Like Christmas, Feliz Navidad and Silent Night."]},
+    {"id": "music.wedding_songs",
+     "any": ["song*", "music", "playlist*"],
+     "also": [["wedding*", "first dance", "reception", "bride", "groom"]],
+     "answers": ["Popular first dance songs are Perfect (Ed Sheeran), At Last (Etta James), Thinking Out Loud (Ed "
+                 "Sheeran), All of Me (John Legend), Can't Help Falling in Love (Elvis Presley), A Thousand Years "
+                 "(Christina Perri) and Make You Feel My Love (Adele). For the dance floor, Uptown Funk and "
+                 "September never fail."]},
+    {"id": "music.love_songs",
+     "any": ["song*", "music", "playlist*"],
+     "also": [["love", "romantic", "valentine*"]],
+     "not": ["wedding*", "first dance", "i love", "we love", "love to", "love listening"],
+     "answers": ["Classic love songs are Can't Help Falling in Love (Elvis Presley), Your Song (Elton John), "
+                 "Wonderful Tonight (Eric Clapton), At Last (Etta James), I Will Always Love You (Whitney Houston), "
+                 "Perfect (Ed Sheeran) and Lover (Taylor Swift)."]},
+    {"id": "music.famous_musicians",
+     "any": ["musician*", "singer*", "artist*", "band*"],
+     "also": [["famous", "greatest", "all time", "best", "legendary", "influential", "history"]],
+     "not": ["painter*", "paint*", "art", "makeup", "tattoo*", "martial"],
+     "answers": ["Some of the most influential musicians of all time are the Beatles, Michael Jackson, Elvis "
+                 "Presley, Bob Dylan, Aretha Franklin, Queen, Beyonce, Mozart and Beethoven, Louis Armstrong, Bob "
+                 "Marley and Taylor Swift."]},
+    {"id": "music.speakers",
+     "any": ["speaker*", "bluetooth speaker*", "sound system*", "soundbar*"],
+     "not": ["public speak*", "guest speaker*", "motivational"],
+     "answers": ["Popular Bluetooth speakers are the JBL Flip and Charge, Bose SoundLink Flex, UE Boom, Sonos Roam "
+                 "and Anker Soundcore for budget picks. For home sound, Sonos speakers and soundbars from Sonos, "
+                 "Bose or Samsung are favorites."]},
+    {"id": "music.record_players",
+     "any": ["record player*", "turntable*", "vinyl player*"],
+     "answers": ["Popular record players for beginners are the Audio-Technica AT-LP60X and AT-LP120X, the Fluance "
+                 "RT81, the U-Turn Orbit and the Pro-Ject Debut Carbon. Avoid cheap suitcase players, which can wear "
+                 "out records, and pair the turntable with decent powered speakers."]},
 ]

@@ -363,4 +363,85 @@ LISTS = [
                  "and never need plugging in, while plug-in hybrids can do short trips on electricity alone. "
                  "Regenerative braking also means less brake wear, so they're a good middle step before going "
                  "fully electric."]},
+    {"id": "transport.car_safety_features",
+     "any": ["safety feature*", "safety tech*", "safety system*", "features"],
+     "also": [["car", "cars", "vehicle*", "suv*", "truck*"]],
+     "answers": ["Important car safety features are automatic emergency braking, blind-spot monitoring, lane-keeping "
+                 "assist, a backup camera, rear cross-traffic alert, adaptive cruise control, plenty of airbags and "
+                 "stability control. Check a model's crash ratings from the IIHS or NHTSA before you buy."]},
+    {"id": "transport.family_cars",
+     "any": ["car*", "vehicle*", "suv*", "minivan*"],
+     "also": [["family", "families", "kids", "children", "baby", "car seat*"]],
+     "not": ["insurance", "rental*", "seat* for", "games", "game*", "snack*", "trip*", "sick*"],
+     "answers": ["Popular family cars are minivans like the Honda Odyssey, Toyota Sienna and Kia Carnival, and "
+                 "SUVs like the Toyota Highlander, Honda CR-V and Pilot, Kia Telluride, Hyundai Palisade and Subaru "
+                 "Outback. Minivans' sliding doors make car seats and parking lots much easier."]},
+    {"id": "transport.fuel_efficient_cars",
+     "any": ["car*", "vehicle*", "suv*", "models"],
+     "also": [["fuel efficient", "fuel economy", "good gas mileage", "gas mileage", "mpg", "economical", "save gas",
+               "efficient"]],
+     "not": ["insurance", "rental*"],
+     "answers": ["Popular fuel-efficient cars are the Toyota Prius, Toyota Corolla and Camry Hybrid, Honda Civic and "
+                 "Accord Hybrid, Hyundai Elantra Hybrid, Kia Niro and the Toyota RAV4 Hybrid if you want an SUV. "
+                 "Hybrids save the most in city driving."]},
+    {"id": "transport.car_accessories",
+     "any": ["accessor*", "gadget*", "car gear", "things for my car", "car essentials", "essentials"],
+     "also": [["car", "cars", "vehicle*", "truck*"]],
+     "not": ["emergency", "road trip*", "winter"],
+     "answers": ["Useful car accessories are a phone mount, a dash cam, a portable jump starter, a tire inflator, "
+                 "seat-back organizers, all-weather floor mats, a sunshade and a trunk organizer. A dash cam and "
+                 "jump starter are the two that most often save the day."]},
+    {"id": "transport.emergency_kit",
+     "any": ["emergency kit*", "essentials", "things to keep", "items", "kit", "supplies"],
+     "also": [["car", "vehicle*", "road trip*", "trunk", "winter driving", "breakdown"]],
+     "not": ["accessor*", "snack*", "game*"],
+     "answers": ["A good car emergency kit has jumper cables or a jump starter, a flashlight, a first aid kit, "
+                 "water and snacks, a blanket, a phone charger, a tire gauge and inflator, reflective triangles, "
+                 "gloves and a multi-tool. In winter add an ice scraper, a small shovel and cat litter for "
+                 "traction."]},
+    {"id": "transport.bike_accessories",
+     "any": ["accessor*", "gear", "essentials", "equipment", "things i need", "items"],
+     "also": [["bike", "bikes", "bicycle*", "cycling", "cyclist*", "biking"]],
+     "not": ["motor*"],
+     "answers": ["Essential bike gear is a well-fitted helmet, front and rear lights, a strong lock, a pump and a "
+                 "spare tube or patch kit, a water bottle and cage, and padded shorts for longer rides. A bell, "
+                 "fenders and a rack or pannier bag make commuting much easier."]},
+    {"id": "transport.airlines",
+     "any": ["airline*", "carrier*"],
+     "not": ["budget", "cheap", "low cost", "food", "pet*", "dog*", "cat*", "luggage", "bag*"],
+     "answers": ["Highly rated airlines include Singapore Airlines, Qatar Airways, Emirates, ANA and Japan "
+                 "Airlines, Cathay Pacific, Turkish Airlines and Air New Zealand. In the US, Delta and Alaska "
+                 "Airlines regularly score best for on-time flights and service."]},
+    {"id": "transport.budget_airlines",
+     "any": ["airline*", "carrier*", "flight*"],
+     "also": [["budget", "cheap", "low cost", "low fare*", "discount"]],
+     "answers": ["Popular budget airlines are Southwest, Spirit, Frontier, JetBlue and Allegiant in the US, "
+                 "Ryanair, easyJet and Wizz Air in Europe, and AirAsia in Asia. Fares are low, but bags, seats and "
+                 "snacks cost extra, so compare the total price."]},
+    {"id": "transport.navigation_apps",
+     "any": ["app*", "tool*"],
+     "also": [["traffic", "navigation", "directions", "gps", "parking", "driving", "commute", "transit", "map*"]],
+     "not": ["travel*", "trip*", "vacation*", "budget*"],
+     "answers": ["Useful driving and transit apps are Google Maps (directions and transit), Waze (live traffic and "
+                 "police or hazard alerts), Apple Maps, Citymapper and Transit for buses and trains, and "
+                 "SpotHero or ParkMobile for finding and paying for parking. GasBuddy finds the cheapest fuel "
+                 "nearby."]},
+    {"id": "transport.boats",
+     "any": ["boat*", "watercraft"],
+     "not": ["ride*", "tour*", "cruise*", "sick*"],
+     "answers": ["Common types of boats are sailboats, motorboats and speedboats, fishing boats, pontoon boats "
+                 "(great for families on lakes), yachts, kayaks and canoes, jet skis, and ferries and cargo ships "
+                 "for transport. A pontoon or small motorboat is the easiest to rent for a day."]},
+    {"id": "transport.scooters",
+     "any": ["scooter*", "e scooter*", "electric scooter*"],
+     "not": ["kid*", "child*"],
+     "answers": ["Popular electric scooters are the Segway Ninebot Max (great range), Xiaomi Mi Electric Scooter, "
+                 "Unagi and Apollo models, and for short city hops, shared scooters from Lime or Bird. Look for at "
+                 "least 25 miles of range, good brakes and a helmet."]},
+    {"id": "transport.busiest_airports",
+     "any": ["airport*"],
+     "also": [["busiest", "biggest", "largest", "best", "famous", "major"]],
+     "answers": ["The world's busiest airports include Hartsfield-Jackson Atlanta, Dubai International, Dallas/Fort "
+                 "Worth, London Heathrow, Tokyo Haneda, Denver, Istanbul, Los Angeles and Chicago O'Hare. Singapore "
+                 "Changi is famous as one of the best, with its indoor waterfall."]},
 ]

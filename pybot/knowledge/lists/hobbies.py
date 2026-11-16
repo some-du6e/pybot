@@ -253,4 +253,56 @@ LISTS = [
                  "Z114, a 6 or 8 inch Dobsonian (the best value for planets and galaxies), and the Celestron "
                  "StarSense Explorer range, which uses your phone to find objects. A pair of 10x50 binoculars is "
                  "a great cheap start."]},
+    {"id": "hobby.drawing_supplies",
+     "any": ["supplies", "material*", "tools", "things i need", "what i need", "kit", "essentials", "art supplies"],
+     "also": [["draw*", "sketch*", "illustrat*"]],
+     "answers": ["Basic drawing supplies are a set of graphite pencils (2H to 6B), a kneaded eraser and a regular "
+                 "eraser, a sharpener, a sketchbook with smooth paper, a few fineliner pens, and blending stumps. "
+                 "Colored pencils like Prismacolor or Faber-Castell are a great next step."]},
+    {"id": "hobby.sewing_supplies",
+     "any": ["supplies", "material*", "tools", "things i need", "what i need", "kit", "essentials", "machine*"],
+     "also": [["sew*", "quilt*", "embroider*"]],
+     "answers": ["Sewing basics are sharp fabric scissors, pins and a pincushion, hand needles, all-purpose thread, "
+                 "a seam ripper, a measuring tape, tailor's chalk and an iron. A simple machine like the Brother "
+                 "CS7000X or Singer Heavy Duty is plenty for beginners."]},
+    {"id": "hobby.woodworking_tools",
+     "any": ["tool*", "supplies", "equipment", "things i need", "what i need", "essentials"],
+     "also": [["woodwork*", "carpentry", "wood carving", "whittling"]],
+     "answers": ["Starter woodworking tools are a tape measure and combination square, a good handsaw or circular "
+                 "saw, a cordless drill and driver, clamps (you can never have too many), chisels, sandpaper or a "
+                 "random orbit sander, wood glue, and safety glasses and ear protection."]},
+    {"id": "hobby.fishing_gear",
+     "any": ["gear", "equipment", "supplies", "things i need", "what i need", "essentials", "tackle"],
+     "also": [["fishing", "fish", "angling"]],
+     "not": ["aquarium*", "tank*", "pet*"],
+     "answers": ["Beginner fishing gear is a medium spinning rod and reel combo, 6 to 10 lb line, a few hooks, "
+                 "sinkers and bobbers, soft plastic lures or live bait like worms, needle-nose pliers, a tackle box "
+                 "and a fishing license. Ask at a local tackle shop what's biting nearby."]},
+    {"id": "hobby.couples",
+     "any": ["hobby", "hobbies", "activit*", "things to do"],
+     "also": [["couple*", "partner", "together", "my wife", "my husband", "my boyfriend", "my girlfriend"]],
+     "not": ["kid*", "child*", "family"],
+     "answers": ["Fun hobbies for couples are cooking new recipes together, dance classes, hiking, tennis or "
+                 "pickleball, pottery, gardening, board games, a book club for two, learning a language, "
+                 "volunteering and planning small trips. Taking a class together gives you a shared goal."]},
+    {"id": "hobby.relaxing",
+     "any": ["hobby", "hobbies", "pastime*"],
+     "also": [["relax*", "calm*", "stress*", "anxiety", "mindful*", "peaceful", "unwind"]],
+     "answers": ["Relaxing hobbies include knitting or crochet, gardening, jigsaw puzzles, reading, journaling, "
+                 "watercolor painting, yoga, baking, birdwatching and coloring books for adults. Repetitive, "
+                 "hands-on hobbies like knitting are especially calming."]},
+    {"id": "hobby.social",
+     "any": ["hobby", "hobbies", "activit*", "ways to meet people", "clubs"],
+     "also": [["meet people", "make friends", "social", "new people", "lonely"]],
+     "answers": ["Social hobbies that help you meet people are joining a running or walking club, a sports league "
+                 "like volleyball or pickleball, a choir or community theater, a book club, dance classes, "
+                 "volunteering, board game cafes, climbing gyms and classes at a community center. Going to the same "
+                 "group weekly is what turns faces into friends."]},
+    {"id": "hobby.money_hobbies",
+     "any": ["hobby", "hobbies"],
+     "also": [["money", "earn", "profit*", "income", "side hustle*", "sell"]],
+     "answers": ["Hobbies that can earn money are photography, baking, knitting or crafts sold on Etsy, "
+                 "woodworking, writing or blogging, graphic design, tutoring, gardening (selling plants or "
+                 "produce), reselling thrift finds, and music lessons. Start by selling to friends to test "
+                 "demand."]},
 ]

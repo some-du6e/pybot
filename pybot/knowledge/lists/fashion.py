@@ -214,4 +214,32 @@ LISTS = [
                  "and moons, script with a name or date, animals, mandalas and geometric patterns, butterflies, "
                  "and traditional designs like roses, anchors and swallows. Start small, in a spot that's easy to "
                  "cover if you're unsure."]},
+    {"id": "fashion.sustainable_brands",
+     "any": ["brand*", "company", "companies", "label*", "stores", "fashion", "clothing", "clothes"],
+     "also": [["sustainable", "ethical", "eco friendly", "eco", "slow fashion", "organic", "fair trade",
+               "environmentally friendly"]],
+     "answers": ["Popular sustainable fashion brands are Patagonia (repairs and resells its gear), Everlane, "
+                 "Reformation, Eileen Fisher, Pact (organic cotton basics), Veja sneakers, People Tree and "
+                 "Thought. Buying secondhand on Vinted, ThredUp or Depop is the most sustainable option of all."]},
+    {"id": "fashion.work_outfits",
+     "any": ["outfit*", "clothes", "pieces", "essentials", "staples", "wardrobe"],
+     "also": [["work", "office", "business casual", "professional", "workplace", "job interview*"]],
+     "not": ["workout*", "work out", "working out"],
+     "answers": ["Business casual staples are tailored trousers or chinos, button-down shirts and blouses, a "
+                 "blazer, knit sweaters and cardigans, a simple sheath or wrap dress, dark jeans for casual Fridays, "
+                 "and loafers, flats or low heels. Neutral colors like navy, gray, black and camel mix easily."]},
+    {"id": "fashion.mens_staples",
+     "any": ["wardrobe essential*", "essentials", "staples", "basics", "pieces", "clothes", "clothing"],
+     "also": [["men", "man", "mens", "guy*", "male", "boyfriend", "husband"]],
+     "not": ["gift*", "present*", "shoe*"],
+     "answers": ["Men's wardrobe staples are well-fitting dark jeans, chinos, white and navy T-shirts, an oxford "
+                 "button-down shirt, a merino or cotton sweater, a navy blazer, a casual jacket like a bomber or "
+                 "denim jacket, white leather sneakers, brown boots or loafers, and a simple watch."]},
+    {"id": "fashion.womens_shoes",
+     "any": ["shoe*", "footwear", "heels", "flats"],
+     "also": [["women", "woman", "womens", "ladies", "her", "my wife", "my girlfriend"]],
+     "not": ["athletic", "running", "gym", "sport*", "gift*"],
+     "answers": ["Popular women's shoe styles are white sneakers, ballet flats, block heels, ankle boots, loafers, "
+                 "mules, strappy sandals, knee-high boots and classic pumps. Block heels and loafers are the "
+                 "comfiest dressy options."]},
 ]

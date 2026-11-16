@@ -250,4 +250,80 @@ LISTS = [
      "answers": ["Vegetables that cope with shade are leafy greens like lettuce, spinach, kale, chard and arugula, "
                  "plus peas, radishes, beets and herbs like parsley, mint and chives; they need about 3 to 4 hours "
                  "of sun. For flowers, try hostas, ferns, impatiens, begonias, astilbe and bleeding hearts."]},
+    {"id": "home.diy_projects",
+     "any": ["diy project*", "diy idea*", "home project*", "home improvement project*", "weekend project*",
+             "easy projects", "upgrades"],
+     "also": [["diy", "home", "house", "apartment", "weekend", "easy", "cheap", "budget"]],
+     "not": ["energy*", "efficien*", "remodel*", "renovat*", "kid*", "craft*"],
+     "answers": ["Easy DIY home projects are painting an accent wall, swapping cabinet handles and light "
+                 "fixtures, adding peel-and-stick backsplash or wallpaper, putting up floating shelves, re-caulking "
+                 "the tub, installing a smart thermostat and building raised garden beds. Paint gives the biggest "
+                 "change for the money."]},
+    {"id": "home.office_essentials",
+     "any": ["essential*", "things i need", "items", "setup", "must haves", "equipment", "furniture", "gear"],
+     "also": [["home office", "work from home", "working from home", "desk setup", "remote work"]],
+     "answers": ["Home office essentials are a comfortable adjustable chair, a desk at elbow height, a monitor at "
+                 "eye level (or a laptop stand with a separate keyboard and mouse), good lighting, noise-cancelling "
+                 "headphones, a reliable router and cable organizers. Sitting near a window helps your mood "
+                 "too."]},
+    {"id": "home.storage_ideas",
+     "any": ["storage idea*", "storage solution*", "organizing product*", "organization idea*", "storage option*",
+             "ways to store", "storage"],
+     "also": [["home", "small", "apartment", "closet*", "kitchen*", "bedroom*", "space", "garage", "bathroom*"]],
+     "not": ["cloud", "data", "food storage", "online"],
+     "answers": ["Smart storage ideas are under-bed boxes, over-the-door organizers, floating shelves, a storage "
+                 "ottoman or bed with drawers, clear stackable bins with labels, drawer dividers, hooks and "
+                 "pegboards on walls, and vertical shelving inside cupboards. Decluttering first means you need "
+                 "less storage."]},
+    {"id": "home.sofas",
+     "any": ["sofa*", "couch*", "sectional*", "loveseat*"],
+     "not": ["clean*", "stain*", "scratch*", "cat*", "dog*", "potato*"],
+     "answers": ["Popular sofa styles are the sectional (great for families and movie nights), the classic "
+                 "three-seater, the loveseat for small spaces, the sleeper sofa for guests, the Chesterfield, the "
+                 "mid-century modern sofa with slim legs, and the modular sofa you can rearrange. Performance "
+                 "fabrics resist stains."]},
+    {"id": "home.paint_finishes",
+     "any": ["paint finish*", "finish*", "sheen*", "types of paint", "kinds of paint", "paint type*"],
+     "also": [["paint*", "wall*", "room*", "trim", "ceiling*"]],
+     "not": ["art", "canvas", "acrylic*", "watercolor*", "nail*", "car"],
+     "answers": ["The main paint finishes are flat or matte (hides flaws, best for ceilings and low-traffic rooms), "
+                 "eggshell (a soft glow, good for living rooms and bedrooms), satin (wipeable, great for kitchens, "
+                 "bathrooms and kids' rooms), semi-gloss (trim, doors and cabinets) and high-gloss for a shiny "
+                 "statement."]},
+    {"id": "home.rugs",
+     "any": ["rug", "rugs", "carpet*"],
+     "not": ["clean*", "stain*", "red carpet", "carpet cleaner*", "flooring"],
+     "answers": ["Popular rug types are wool rugs (soft and durable), jute and sisal (natural texture, great for "
+                 "living rooms), washable rugs like Ruggable (perfect with kids or pets), Persian and Oriental "
+                 "rugs, shaggy rugs for cozy bedrooms and flat-weave or kilim rugs for busy areas. A rug should "
+                 "be big enough for the front legs of the furniture to sit on it."]},
+    {"id": "home.household_pests",
+     "any": ["pest*", "bug*", "insect*", "critter*", "infestation*"],
+     "also": [["home", "house", "kitchen", "apartment", "household", "basement", "indoors", "inside"]],
+     "not": ["garden*", "plant*", "vegetable*", "yard"],
+     "answers": ["Common household pests are ants, cockroaches, mice and rats, bed bugs, termites, fruit flies, "
+                 "spiders, silverfish and moths. Sealing cracks, storing food in airtight containers, fixing leaks "
+                 "and taking out trash often prevent most of them; call a pro for termites and bed bugs."]},
+    {"id": "home.bathroom_upgrades",
+     "any": ["upgrade*", "idea*", "improvement*", "makeover", "update*"],
+     "also": [["bathroom*"]],
+     "answers": ["Popular bathroom upgrades are a new vanity and mirror, better lighting, a rainfall shower head, "
+                 "fresh grout or new tile, a heated towel rail, open shelving for storage, a modern toilet and "
+                 "new fixtures in brushed brass or matte black. Paint and hardware alone can make it feel new."]},
+    {"id": "home.kitchen_upgrades",
+     "any": ["upgrade*", "idea*", "improvement*", "makeover", "update*"],
+     "also": [["kitchen*"]],
+     "not": ["gadget*", "tool*", "appliance*", "utensil*"],
+     "answers": ["Popular kitchen upgrades are painting or refacing cabinets, new hardware, a tile backsplash, "
+                 "under-cabinet lighting, a new faucet, quartz countertops, an island or rolling cart for extra "
+                 "workspace, and open shelving. Lighting and hardware are the cheapest big changes."]},
+    {"id": "home.outdoor_plants",
+     "any": ["plant*", "shrub*", "bush*", "trees", "landscaping plant*"],
+     "also": [["yard", "backyard", "front yard", "garden", "landscap*", "outdoor*", "patio", "balcony"]],
+     "not": ["vegetable*", "veggie*", "pest*", "bug*", "shade", "shady", "indoor*", "houseplant*", "part*",
+             "flower*"],
+     "weight": -0.02,
+     "answers": ["Easy outdoor plants are lavender, hydrangeas, boxwood shrubs, hostas for shade, ornamental "
+                 "grasses, daylilies, black-eyed Susans, coneflowers and Japanese maples. Native plants for your "
+                 "area need the least water and care and attract bees and butterflies."]},
 ]

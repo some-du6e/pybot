@@ -422,4 +422,43 @@ LISTS = [
      "answers": ["Signs of a happy cat are slow blinks at you, purring, kneading, a tail held high with a little "
                  "curl at the tip, head bumps and cheek rubs, a healthy appetite, and sleeping where it can see "
                  "you. Showing you its belly is a big sign of trust, even if it doesn't want it rubbed."]},
+    {"id": "pets.cat_litter",
+     "any": ["litter*", "cat litter*", "kitty litter*"],
+     "also": [["type*", "kind*", "best", "brand*", "popular", "good", "option*", "different"]],
+     "answers": ["The main types of cat litter are clumping clay (the most popular and easiest to scoop), silica "
+                 "crystals (great odor control), pine pellets, wheat, corn or walnut litters (natural and "
+                 "biodegradable) and recycled paper (gentle after surgery). Most cats prefer fine, unscented "
+                 "clumping litter."]},
+    {"id": "pets.fish_tank_supplies",
+     "any": ["supplies", "equipment", "essentials", "things i need", "what i need", "items", "setup"],
+     "also": [["fish", "aquarium*", "fish tank*", "tank"]],
+     "answers": ["For a fish tank you need the tank itself (20 gallons is an easy start), a filter, a heater for "
+                 "tropical fish, a thermometer, a water conditioner to remove chlorine, gravel or sand, a light, a "
+                 "test kit and fish food. Cycle the tank for a few weeks before adding fish."]},
+    {"id": "pets.small_pet_supplies",
+     "any": ["supplies", "essentials", "things i need", "what i need", "items", "setup", "checklist"],
+     "also": [["hamster*", "guinea pig*", "rabbit*", "bunny", "bunnies", "gerbil*", "rat", "rats"]],
+     "answers": ["Small pet essentials are a large cage or pen (bigger than pet shops suggest), paper-based bedding, "
+                 "a hide house, a water bottle and heavy food bowl, species-specific food plus unlimited hay for "
+                 "rabbits and guinea pigs, chew toys, and a wheel for hamsters. Guinea pigs also need vitamin C "
+                 "every day."]},
+    {"id": "pets.pet_insurance",
+     "any": ["pet insurance*", "insurance*", "insurer*", "plan*"],
+     "also": [["pet", "pets", "dog*", "cat*", "puppy", "kitten*"]],
+     "not": ["car", "health insurance", "travel"],
+     "answers": ["Popular pet insurance companies include Trupanion, Healthy Paws, Embrace, Lemonade, Nationwide, "
+                 "Pets Best and ASPCA Pet Health Insurance. Most cover accidents and illnesses with a deductible, "
+                 "and signing up while your pet is young avoids pre-existing condition exclusions."]},
+    {"id": "pets.active_dogs",
+     "any": ["dog breed*", "breed*", "dogs", "type* of dog*"],
+     "also": [_DOG, ["active", "runner*", "running", "hiking", "athletic", "energetic", "outdoorsy", "jogging"]],
+     "answers": ["Great breeds for active owners are Border Collies, Australian Shepherds, Labrador Retrievers, "
+                 "Vizslas, Weimaraners, German Shorthaired Pointers, Siberian Huskies and Belgian Malinois. They "
+                 "need at least an hour or two of exercise a day, plus training games for their minds."]},
+    {"id": "pets.calm_dogs",
+     "any": ["dog breed*", "breed*", "dogs", "type* of dog*"],
+     "also": [_DOG, ["calm", "lazy", "quiet", "low energy", "relaxed", "couch potato*", "first time owner*", "first dog"]],
+     "answers": ["Calm, easygoing breeds are the Cavalier King Charles Spaniel, Basset Hound, Bulldog, Greyhound "
+                 "(a famous couch potato), Shih Tzu, Bernese Mountain Dog, Great Dane and Newfoundland. An adult "
+                 "dog from a shelter is also a great way to know its energy level upfront."]},
 ]

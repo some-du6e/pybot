@@ -263,4 +263,63 @@ LISTS = [
      "answers": ["Funny podcasts worth a listen are Conan O'Brien Needs a Friend, SmartLess, My Brother, My Brother "
                  "and Me, Comedy Bang! Bang!, How Did This Get Made? and Off Menu. SmartLess is an easy favorite "
                  "with celebrity guests."]},
+    {"id": "ent.documentaries",
+     "any": ["documentar*", "docuseries", "docs"],
+     "answers": ["Popular documentaries are Planet Earth and Our Planet (nature), Free Solo (climbing), The Last "
+                 "Dance (Michael Jordan), My Octopus Teacher, Making a Murderer (true crime), 13th, Won't You Be My "
+                 "Neighbor? and Jiro Dreams of Sushi. Planet Earth II is a stunning place to start."]},
+    {"id": "ent.classic_movies",
+     "any": ["movie*", "film*"],
+     "also": [["classic*", "old", "black and white", "all time", "greatest", "must see", "everyone should see"]],
+     "not": ["genre*", "festival*", "horror", "christmas"],
+     "answers": ["Classic movies everyone should see include Casablanca, The Godfather, Citizen Kane, Singin' in "
+                 "the Rain, The Wizard of Oz, Psycho, 12 Angry Men, Star Wars, Jaws and Back to the Future. The "
+                 "Godfather and Casablanca top most all-time lists."]},
+    {"id": "ent.action_movies",
+     "any": ["movie*", "film*"],
+     "also": [["action", "thriller*", "adventure"]],
+     "not": ["genre*", "festival*", "horror"],
+     "answers": ["Great action movies include Mad Max: Fury Road, Die Hard, The Dark Knight, John Wick, Mission: "
+                 "Impossible - Fallout, Top Gun: Maverick, Gladiator and Raiders of the Lost Ark. Mad Max: Fury "
+                 "Road is often called the best action film of the century."]},
+    {"id": "ent.disney_movies",
+     "any": ["movie*", "film*"],
+     "also": [["disney", "pixar", "marvel", "animated"]],
+     "not": ["genre*", "festival*"],
+     "answers": ["Popular Disney and Pixar movies are The Lion King, Frozen, Moana, Encanto, Coco, Toy Story, "
+                 "Finding Nemo, Up, Inside Out and Beauty and the Beast. Coco and Inside Out are favorites with "
+                 "kids and grown-ups alike."]},
+    {"id": "ent.museums",
+     "any": ["museum*"],
+     "not": ["near me", "local", "new york", "nyc", "london", "paris"],
+     "answers": ["The world's most famous museums include the Louvre in Paris (home of the Mona Lisa), the British "
+                 "Museum in London, the Metropolitan Museum of Art in New York, the Vatican Museums, the Prado in "
+                 "Madrid, the Uffizi in Florence, the Smithsonian museums in Washington and the Rijksmuseum in "
+                 "Amsterdam."]},
+    {"id": "ent.youtube_channels",
+     "any": ["youtube channel*", "youtubers", "channels"],
+     "also": [["youtube", "youtuber*", "channel*"]],
+     "not": ["workout*", "fitness", "exercise*", "yoga", "history", "cooking", "recipe*", "tv"],
+     "answers": ["Popular YouTube channels worth following are Kurzgesagt (beautiful science explainers), "
+                 "Veritasium, Mark Rober (engineering fun), Crash Course, MrBeast, Binging with Babish (cooking), "
+                 "Marques Brownlee (tech reviews) and Yes Theory. Kurzgesagt and Mark Rober are great for curious "
+                 "minds."]},
+    {"id": "ent.game_shows",
+     "any": ["game show*", "quiz show*", "talk show*"],
+     "answers": ["Popular game shows are Jeopardy!, Wheel of Fortune, Family Feud, The Price Is Right, Who Wants to "
+                 "Be a Millionaire? and Deal or No Deal, and popular talk shows include The Tonight Show, Jimmy "
+                 "Kimmel Live!, The Graham Norton Show and The Kelly Clarkson Show."]},
+    {"id": "ent.nintendo_games",
+     "any": ["game*"],
+     "also": [["nintendo", "switch", "mario", "zelda"]],
+     "not": ["board*", "card*", "outdoor"],
+     "answers": ["Popular Nintendo Switch games are Mario Kart 8 Deluxe, The Legend of Zelda: Breath of the Wild "
+                 "and Tears of the Kingdom, Super Mario Odyssey, Animal Crossing: New Horizons, Super Smash Bros. "
+                 "Ultimate, Pokemon Scarlet and Violet, and Stardew Valley. Mario Kart is perfect for families."]},
+    {"id": "ent.mobile_games",
+     "any": ["mobile game*", "phone game*", "games for my phone", "app games", "iphone game*", "android game*",
+             "games on my phone"],
+     "answers": ["Popular mobile games are Candy Crush, Clash of Clans and Clash Royale, Pokemon GO, Wordle-style "
+                 "word games, Monument Valley, Among Us, Genshin Impact, Subway Surfers and chess on Chess.com. "
+                 "Monument Valley is a beautiful puzzle game with no ads."]},
 ]
