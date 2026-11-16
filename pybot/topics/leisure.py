@@ -565,7 +565,7 @@ TOPICS = [
      "fact": "Business attire for men means a matching suit in navy, charcoal or gray, a collared dress shirt, a conservative tie, a leather belt and polished dark shoes like oxfords. Business casual drops the tie and suit for chinos or trousers, a button-down or polo, and loafers.",
      "ask": "What kind of company is it?"},
     {"id": "fashion.suit_care",
-     "any": ["suit", "suits"],
+     "any": ["suit", "suits", "keep my suit", "suit looking", "looking good", "look good", "wrinkle*", "crisp", "fresh"],
      "also": [["care", "look* good", "looking good", "wrinkle*", "clean*", "press*", "steam*", "keep", "maintain*", "store*", "crisp"]],
      "tip": "Hang it on a wide, shaped hanger, brush it after wearing, and give it a day's rest between wears. Steam out wrinkles instead of ironing, dry clean only a few times a year, and carry it in a garment bag on the day.",
      "ask": "Is it wool or a synthetic blend?"},

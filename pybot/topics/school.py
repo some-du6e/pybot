@@ -160,7 +160,7 @@ TOPICS = [
     _primer("school.maps", ["latitude", "longitude", "equator", "hemisphere*", "prime meridian", "compass rose"],
             "Lines of latitude run east to west and measure distance north or south of the equator, while lines of longitude run from pole to pole and measure east or west of the Prime Meridian in Greenwich, London. Together they give every place on Earth a unique coordinate."),
     _primer("school.time_zones", ["time zone*", "time difference*"],
-            "New York (Eastern Time) is 3 hours ahead of California (Pacific Time) and usually 5 hours behind London. Worldwide there are 24 main time zones, each about 15 degrees of longitude wide and roughly an hour apart."),
+            "The world is split into 24 time zones, each about 15 degrees of longitude wide and roughly an hour apart. For example, New York (Eastern Time) is 3 hours ahead of California (Pacific Time), and London is usually 5 hours ahead of New York."),
     _primer("school.community", ["community", "communities", "city council", "local government", "mayor"],
             "A community is a group of people who live in the same place or share something in common; communities can be rural, suburban or urban. Local government, like a city council and mayor, runs shared services such as schools, parks, police and fire services, roads, libraries and trash collection."),
     _primer("school.culture", ["cultural diversity", "different cultures", "cultures", "culture"],
