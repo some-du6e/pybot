@@ -26,7 +26,8 @@ class DevicesHitTest(unittest.TestCase):
         ("Do Alexa devices record everything we say at home?", "smart_home.always_listening"),
         ("What can a video doorbell do?", "video_doorbell.about"),
         ("I'm thinking about buying a VR headset. What are some good ones?", "vr_headset.popular"),
-        ("What are smart glasses?", "smart_glasses.about"),
+        ("What can smart glasses do?", "smart_glasses.about"),
+        ("My daughter is 11. Is it time for her first phone?", "phones.kids_first_phone"),
         ("I'm looking for a good gaming laptop. Any recommendations?", "gaming_pc.popular"),
         ("Which laptop is best for gaming on a budget?", "computers.laptop_budget"),
         ("What's the difference between an SSD and a hard drive?", "computers.ssd_vs_hdd"),
@@ -85,6 +86,7 @@ class DevicesNearMissTest(unittest.TestCase):
         "How do I change the ring on my doorbell?",
         "What is a smart goal?",
         "I'm getting a new laptop. What antivirus should I use?",
+        "What was the first phone ever made?",
     ]
 
     def test_misses(self):

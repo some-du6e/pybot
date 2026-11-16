@@ -78,8 +78,11 @@ FACETS = [
      "any": ["first phone", "first smartphone", "first cell phone", "phone for my kid", "phone for my son",
              "phone for my daughter", "phone for my child", "phone for a kid", "phone for kids", "phone for a child",
              "kids phone", "kid phone"],
-     "also": [["@smartphone", "phone", "phones"]],
-     "not": ["first phone call"],
+     "also": [["@smartphone", "phone", "phones"],
+              ["kid", "kids", "child", "children", "son", "daughter", "teen", "teens", "teenager", "tween",
+               "year old", "grade", "middle school", "elementary", "my boy", "my girl"]],
+     "not": ["first phone call", "invented", "invent", "inventor", "history", "ever made", "who made",
+             "who created", "when was", "what was the first"],
      "answers": ["For a child's first phone, many parents start with a basic or kid-focused phone such as a Gabb "
                  "or Bark Phone, or a hand-me-down smartphone locked down with parental controls: Apple's Screen "
                  "Time or Google Family Link let you limit apps, set downtime and see their location. A smartwatch "
