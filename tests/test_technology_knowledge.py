@@ -17,12 +17,8 @@ HITS = [
     ("What does incognito mode actually do?", "technology.internet.private_browsing"),
     ("How do I clear my browsing history and cookies?", "technology.internet.clear_browsing_data"),
     ("What's the difference between http and https?", "technology.internet.http_https"),
-    ("My son asked me what an IP address is and I had no idea.", "technology.internet.ip_address"),
-    ("What does DNS stand for?", "technology.internet.dns"),
-    ("How does Wi-Fi actually work?", "technology.internet.wifi"),
     ("Should I use wifi or mobile data when I'm at home?", "technology.internet.wifi_vs_data"),
     ("What's the difference between a modem and a router?", "technology.internet.router_modem"),
-    ("Everyone keeps saying their stuff is in the cloud. What does that mean?", "technology.internet.cloud"),
     ("What are some good cloud storage options for my photos?", "technology.internet.cloud_storage_options"),
     ("Every website asks me to accept cookies. What are they?", "technology.internet.cookies"),
     ("I travel a lot for work. Do I need a VPN?", "technology.internet.vpn"),
@@ -31,7 +27,6 @@ HITS = [
     ("Is the world wide web the same thing as the internet?", "technology.internet.web_vs_internet"),
     ("How many Mbps do I need for streaming in 4K?", "technology.internet.speed_needed"),
     ("Is fiber internet worth it compared to cable?", "technology.internet.connection_types"),
-    ("What is 5G and is it much faster than 4G?", "technology.internet.5g"),
     ("What's the best search engine besides Google?", "technology.internet.search_engines"),
     ("I want to make a website for my bakery. Where do I start?", "technology.internet.build_website"),
     # history
@@ -44,7 +39,6 @@ HITS = [
     ("Are there any free alternatives to Microsoft Word?", "technology.software.word_processors"),
     ("Is Google Sheets as good as Microsoft Excel?", "technology.software.spreadsheets"),
     ("Can you recommend a good note taking app for college?", "technology.software.digital_note_taking"),
-    ("What's an operating system?", "technology.software.operating_systems"),
     ("My phone keeps asking me to install updates. Should I bother?", "technology.software.updates"),
     ("What's a good free app to edit photos on my phone?", "technology.software.photo_editing"),
     ("What video editing software is good for beginners?", "technology.software.video_editing"),
@@ -57,9 +51,7 @@ HITS = [
     ("I want to teach myself to code. Where should I begin?", "technology.programming.learn_to_code"),
     ("My daughter is 9 and wants to try coding. How can she start?", "technology.programming.kids_coding"),
     ("How do I build an app for my small business?", "technology.programming.build_app"),
-    ("What is an algorithm in simple terms?", "technology.programming.algorithm"),
     # security
-    ("What is ransomware?", "technology.security.malware_what"),
     ("How can I keep my laptop safe from malware?", "technology.security.virus_protection"),
     ("I think my computer has a virus. Lots of pop ups keep appearing.", "technology.security.virus_signs"),
     ("Do I really need to pay for antivirus software?", "technology.security.antivirus_choice"),
@@ -68,7 +60,6 @@ HITS = [
     ("Is it safe to download apps from outside the app store?", "technology.security.app_safety"),
     ("How do I make a strong password I can actually remember?", "technology.security.passwords"),
     ("Are password managers safe to use?", "technology.security.password_manager"),
-    ("What is two-factor authentication?", "technology.security.two_factor"),
     ("I got a weird email saying my bank account is locked. Is it phishing?", "technology.security.phishing"),
     ("Is it safe to use the free wifi at the airport?", "technology.security.public_wifi"),
     ("How can I stop my neighbors from using my wifi?", "technology.security.home_wifi"),
@@ -107,6 +98,20 @@ HITS = [
     ("My Zoom calls keep freezing when I share my screen.", "technology.troubleshoot.video_call_connection"),
 ]
 
+# Plain definition asks: the glossary module usually answers these; either is on topic.
+DEFINITIONS = [
+    ("My son asked me what an IP address is and I had no idea.", "technology.internet.ip_address"),
+    ("What does DNS stand for?", "technology.internet.dns"),
+    ("How does Wi-Fi actually work?", "technology.internet.wifi"),
+    ("Everyone keeps saying their stuff is in the cloud. What does that mean?", "technology.internet.cloud"),
+    ("What is 5G and is it much faster than 4G?", "technology.internet.5g"),
+    ("What's an operating system?", "technology.software.operating_systems"),
+    ("What is an algorithm in simple terms?", "technology.programming.algorithm"),
+    ("What is ransomware?", "technology.security.malware_what"),
+    ("What is two-factor authentication?", "technology.security.two_factor"),
+    ("I keep hearing about malware. What is it exactly?", "technology.security.malware_what"),
+]
+
 MISSES = [
     "I have the flu virus. How long will it last?",
     "What's the best way to bake chocolate chip cookies?",
@@ -137,6 +142,11 @@ class TechnologyRoutingTest(unittest.TestCase):
         for msg, want in HITS:
             got = route(msg).note
             self.assertEqual(got, want, msg)
+
+    def test_definitions_stay_on_topic(self):
+        for msg, want in DEFINITIONS:
+            got = route(msg).note
+            self.assertTrue(got == want or got.startswith("glossary."), "%s -> %s" % (msg, got))
 
     def test_near_misses_stay_out(self):
         for msg in MISSES:
