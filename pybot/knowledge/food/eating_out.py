@@ -157,6 +157,7 @@ ENTRIES = [
              "types of eating places", "kinds of eating places", "categories of restaurants"],
      "not": ["near me", "open now", "reservation", "work", "job", "jobs", "career", "open a restaurant",
              "start a restaurant", "own restaurant", "business"] + NOT_FOOD_FOR,
+     "weight": -0.1,
      "answers": [TYPES]},
     {"id": "food.eating_out.tipping",
      "any": ["how much to tip", "how much should i tip", "how much do i tip", "how much do you tip",

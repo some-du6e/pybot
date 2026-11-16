@@ -4,26 +4,31 @@ restaurant?", "Any traditional Greek desserts?", "What's a typical Japanese brea
 Entries match the adjective ("thai", "greek") with a food word. Country names ("food in Japan") are
 answered by the travel destinations module at 0.8, and "what is Thai cuisine?" by the glossary, so
 these entries take the remaining asks: popular dishes, desserts and breakfasts. Each row gives three
-or more named dishes with a few words on each; desserts and breakfast are picked when the message
-asks for them.
+or more named dishes with a few words on each.
+
+Each cuisine becomes up to three entries: dishes (weight -0.1 where pybot/knowledge/lists/food.py has
+a row for the cuisine, so the examples module answers plain list asks), and desserts and breakfast
+(+0.12, narrower than any generic dessert or breakfast list).
 """
 
-from ._shared import NOT_FOOD_FOR, has
+from ._shared import NOT_FOOD_FOR
 
 FOOD_WORDS = ["dish", "dishes", "food", "foods", "cuisine", "cuisines", "meal", "meals", "recipe", "recipes",
               "cooking", "cook", "restaurant", "restaurants", "menu", "specialty", "specialties", "speciality",
               "specialities", "delicacy", "delicacies", "eat", "eating", "takeout", "take out", "takeaway",
-              "street food", "snack", "snacks", "flavors", "flavours", "ingredients", "breakfast", "brunch",
-              "lunch", "dinner", "dessert", "desserts", "sweets", "pastry", "pastries", "cake", "cakes",
-              "treat", "treats", "cookies"]
-SWEET_WORDS = ("dessert", "desserts", "sweet", "sweets", "pastry", "pastries", "cake", "cakes", "treat", "treats",
-               "cookies", "sweet tooth")
-BREAKFAST_WORDS = ("breakfast", "breakfasts", "brunch")
+              "street food", "snack", "snacks", "flavors", "flavours", "ingredients", "lunch", "dinner"]
+SWEET_WORDS = ["dessert", "desserts", "sweets", "pastry", "pastries", "cake", "cakes", "treat", "treats", "cookies",
+               "sweet tooth", "something sweet", "sweet dish", "sweet dishes", "sweet food", "sweet foods"]
+BREAKFAST_WORDS = ["breakfast", "breakfasts", "brunch"]
+NOT_SWEET = ["sweet and sour", "sweet potato", "sweet potatoes", "sweet chili", "sweet corn", "sweet soy"]
+# Cuisines with their own row in pybot/knowledge/lists/food.py (examples module, 0.72 on list asks): our
+# dishes entry yields to it there and still answers other phrasings ("what's Thai food like?").
+COVERED = {"spanish", "italian", "mexican", "japanese", "chinese", "indian", "thai", "french", "greek", "korean",
+           "american"}
 # Words for a language, not a cuisine: "I'm learning Spanish, what words should I know?"
 LANG = ["language", "languages", "speak", "speaking", "speaker", "speakers", "lesson", "lessons", "word", "words",
         "phrase", "phrases", "say", "translate", "translation", "fluent", "verb", "verbs", "grammar", "pronounce",
         "pronunciation", "accent", "subtitles", "class", "classes", "teacher", "course", "duolingo", "learn to speak"]
-
 # How-to asks ("how do I cook pad thai?") want steps, not a list of dishes.
 NOT_CUISINE = ["dog food", "cat food", "pet food", "how do i", "how to", "how can i", "how long", "recipe for"]
 
@@ -425,32 +430,32 @@ CUISINES = [
 ]
 
 
-def _answer(dishes, sweets, breakfast):
-    def answer(turn, ctx):
-        text = turn.padded.replace(" sweet and sour ", " ").replace(" sweet potato", " ")
-        if breakfast and any((" " + w + " ") in text for w in BREAKFAST_WORDS):
-            return breakfast
-        if sweets and any((" " + w + " ") in text for w in SWEET_WORDS):
-            return sweets
-        return dishes
-    return answer
-
-
-def _entry(key, names, dishes, sweets, breakfast, extra_not):
+def _entries(key, names, dishes, sweets, breakfast, extra_not):
+    """Dishes, desserts and breakfast entries for one cuisine. Desserts and breakfast are narrower than any
+    list row, so they carry +0.12 and win over a generic dessert or breakfast list."""
     phrases = list(names)
     for n in names:
         if len(n.split()) == 1:
             phrases += [n + " food", n + " foods", n + " dish*", n + " cuisine", n + " restaurant*", n + " dessert*",
                         n + " breakfast", n + " meal*", n + " cooking", n + " recipe*", n + " sweets",
-                        n + " street food", n + " specialt*"]
-    return {"id": "food.cuisine." + key,
+                        n + " street food", n + " specialt*", n + " pastr*", n + " cake*"]
+    nots = NOT_FOOD_FOR + NOT_CUISINE + list(extra_not)
+    out = [{"id": "food.cuisine." + key,
             "any": phrases,
             "also": [FOOD_WORDS],
-            "not": NOT_FOOD_FOR + NOT_CUISINE + list(extra_not),
-            "answers": [_answer(dishes, sweets, breakfast)]}
+            "not": nots + SWEET_WORDS + BREAKFAST_WORDS,
+            "weight": -0.1 if key in COVERED else 0.0,
+            "answers": [dishes]}]
+    if sweets:
+        out.append({"id": "food.cuisine." + key + ".sweets", "any": phrases, "also": [SWEET_WORDS + ["sweet"]],
+                    "not": nots + BREAKFAST_WORDS + NOT_SWEET, "weight": 0.16, "answers": [sweets]})
+    if breakfast:
+        out.append({"id": "food.cuisine." + key + ".breakfast", "any": phrases, "also": [BREAKFAST_WORDS],
+                    "not": nots, "weight": 0.16, "answers": [breakfast]})
+    return out
 
 
-ENTRIES = [_entry(*row) for row in CUISINES]
+ENTRIES = [e for row in CUISINES for e in _entries(*row)]
 
 ENTRIES += [
     {"id": "food.cuisine.types",
@@ -463,6 +468,7 @@ ENTRIES += [
                "favourite", "good", "famous", "world", "around the world", "international", "some", "recommend*",
                "suggest*", "list", "which", "what"]],
      "not": ["your favorite", "your favourite", "your fav", "you like", "difference", "vs", "versus"] + NOT_FOOD_FOR,
+     "weight": -0.1,
      "answers": ["Some of the most loved cuisines are Italian (pizza, pasta, risotto), Chinese (dumplings, stir-fries, "
                  "Peking duck), Japanese (sushi, ramen, tempura), Mexican (tacos, enchiladas, mole), Indian (curries, "
                  "biryani, naan), Thai (pad thai, green curry), French (coq au vin, pastries) and Mediterranean "
@@ -473,6 +479,7 @@ ENTRIES += [
              "most popular kind of food", "most eaten food", "most popular dish in the world",
              "most famous dish in the world", "world's most popular food", "worlds most popular food"],
      "not": ["your favorite", "your favourite", "you like"] + NOT_FOOD_FOR,
+     "weight": -0.1,
      "answers": ["Italian is usually named the world's favorite cuisine in international surveys, thanks to pizza and "
                  "pasta, with Chinese and Japanese close behind and Mexican, Indian and Thai near the top too. As single "
                  "dishes, pizza, pasta, sushi, burgers and fried rice are eaten almost everywhere."]},

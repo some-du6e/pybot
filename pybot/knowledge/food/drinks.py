@@ -11,14 +11,15 @@ NOT_COMPARE = ["difference", "differences", "vs", "versus", "compared", "same as
 
 # ---- juice --------------------------------------------------------------------------------------------------------
 
-def _juice(turn, ctx):
-    if turn.has_any(HEALTHY + ("healthiest", "vitamin", "vitamins", "nutrients", "sugar")):
-        return ("The most nutritious picks are vegetable-based or low in sugar: tomato or mixed vegetable juice, beet, "
-                "green juices with cucumber and celery, or tart cherry and pomegranate. Fruit juice keeps much of the "
-                "sugar but little of the fiber, so stick to a small glass (about 150 ml) a day.")
-    return ("Orange juice is the classic, followed by apple, grape, cranberry, pineapple and grapefruit. For something "
-            "fresher, try a green juice (apple, cucumber, celery and spinach), carrot and ginger, or watermelon in "
-            "summer; tropical blends of mango, passion fruit and guava are popular too.")
+JUICE_HEALTH = list(HEALTHY) + ["healthiest", "vitamin", "vitamins", "nutrients", "sugar"]
+_JUICE = ("Orange juice is the classic, followed by apple, grape, cranberry, pineapple and grapefruit. For something "
+          "fresher, try a green juice (apple, cucumber, celery and spinach), carrot and ginger, or watermelon in "
+          "summer; tropical blends of mango, passion fruit and guava are popular too.")
+_JUICE_HEALTHY = ("The most nutritious picks are vegetable-based or low in sugar: tomato or mixed vegetable juice, beet, "
+                  "green juices with cucumber and celery, or tart cherry and pomegranate. Fruit juice keeps much of the "
+                  "sugar but little of the fiber, so stick to a small glass (about 150 ml) a day.")
+NOT_JUICE = ["juicer", "juicers", "lemon juice", "lime juice", "juice cleanse", "juice fast", "battery", "phone",
+             "juice wrld", "juice box", "pickle juice", "instead of", "substitute", "marinade", "cooking", "recipe for"]
 
 
 # ---- tea ----------------------------------------------------------------------------------------------------------
@@ -59,11 +60,27 @@ _TEA_VARIANTS = [
 ]
 
 
+_HERBAL_WORDS = ("herbal", "herb", "caffeine free", "decaf", "tisane", "tisanes", "chamomile", "peppermint",
+                 "rooibos", "hibiscus", "fruit tea", "fruit teas")
+TEA_NEEDS = sorted({p for phrases, _ in _TEA_VARIANTS[:-1] for p in phrases})
+TEA_WORDS = ["tea", "teas", "herbal tea", "herbal teas", "herb tea", "tisane", "tisanes", "chamomile", "rooibos",
+             "peppermint tea", "hibiscus tea", "green tea", "green teas"]
+NOT_TEA = NOT_FOOD_FOR + NOT_COMPARE + ["tea party", "tea tree", "tea towel", "tea towels", "tea light", "tea lights",
+                                        "bubble tea", "boba", "kombucha", "tea bag", "tea bags", "teapot", "kettle",
+                                        "stain", "stains", "iced tea", "sweet tea", "high tea", "afternoon tea",
+                                        "milk tea", "chai", "matcha latte", "how long", "how much", "how many cups",
+                                        "too much", "pregnant", "boston tea"]
+
+
 def _tea(turn, ctx):
-    return first(turn, _TEA_VARIANTS, _TEA_DEFAULT)
+    return _HERBAL if turn.has_any(_HERBAL_WORDS) else _TEA_DEFAULT
 
 
 # ---- smoothies ----------------------------------------------------------------------------------------------------
+
+SMOOTHIE_NEEDS = ["protein", "post workout", "after a workout", "after workout", "gym", "muscle", "green", "spinach",
+                  "kale", "vegetable", "vegetables", "veggies", "greens"]
+
 
 def _smoothie(turn, ctx):
     if turn.has_any(("protein", "post workout", "after a workout", "after workout", "gym", "muscle")):
@@ -117,34 +134,51 @@ def _wine(turn, ctx):
                  "white with fish.")
 
 
+DRINK_WORDS = ["drink", "drinks", "beverage", "beverages", "something to drink", "something to sip", "sip on"]
+# Drinks with their own entries: "a hot tea for winter" is a tea ask, "iced coffee" a coffee one.
+NOT_DRINK_KIND = ["tea", "teas", "coffee", "smoothie", "smoothies", "juice", "juices", "wine", "beer", "water bottle",
+                  "mocktail", "mocktails", "difference", "vs"]
+
+NOT_SMOOTHIE = ["blender", "blenders", "bad for", "too thick", "too thin", "freeze", "how long", "store"]
+
 ENTRIES = [
     {"id": "food.drinks.juice",
      "any": ["juice", "juices", "juice options", "types of juice", "juice flavors", "fruit juice", "fruit juices"],
-     "also": [PICKS + ["flavor", "flavors", "flavour", "flavours", "drink", "healthy", "healthiest", "thirsty",
-                       "breakfast", "try", "buy"]],
-     "not": NOT_FOOD_FOR + NOT_COMPARE + ["juicer", "juicers", "lemon juice", "lime juice", "juice cleanse",
-                                          "juice fast", "battery", "phone", "juice wrld", "juice box", "pickle juice",
-                                          "instead of", "substitute", "marinade", "cooking", "recipe for"],
-     "answers": [_juice]},
+     "also": [PICKS + ["flavor", "flavors", "flavour", "flavours", "drink", "thirsty", "breakfast", "try", "buy"]],
+     "not": NOT_FOOD_FOR + NOT_COMPARE + NOT_JUICE + JUICE_HEALTH,
+     "weight": -0.1,
+     "answers": [_JUICE]},
+    {"id": "food.drinks.healthy_juice",
+     "any": JUICE_HEALTH,
+     "also": [["juice", "juices", "fruit juice", "fruit juices"]],
+     "not": NOT_FOOD_FOR + NOT_COMPARE + NOT_JUICE,
+     "weight": 0.16,
+     "answers": [_JUICE_HEALTHY]},
     {"id": "food.drinks.tea",
-     "any": ["tea", "teas", "herbal tea", "herbal teas", "herb tea", "tisane", "tisanes", "chamomile", "rooibos",
-             "peppermint tea", "hibiscus tea", "green tea", "green teas", "types of tea", "kinds of tea"],
-     "also": [PICKS + ["try", "drink", "sleep", "bed", "bedtime", "relax", "stomach", "digestion", "bloating", "cold",
-                       "sore throat", "throat", "morning", "energy", "caffeine", "flavor", "flavors", "brand", "brands"]],
-     "not": NOT_FOOD_FOR + NOT_COMPARE + ["tea party", "tea tree", "tea towel", "tea towels", "tea light",
-                                          "tea lights", "bubble tea", "boba", "kombucha", "tea bag", "tea bags",
-                                          "teapot", "kettle", "stain", "stains", "iced tea", "sweet tea",
-                                          "high tea", "afternoon tea", "milk tea", "chai", "matcha latte",
-                                          "how long", "how much", "how many cups", "too much", "pregnant",
-                                          "boston tea"],
+     "any": TEA_WORDS + ["types of tea", "kinds of tea"],
+     "also": [PICKS + ["try", "drink", "flavor", "flavors"]],
+     "not": NOT_TEA + TEA_NEEDS,
+     "weight": -0.1,
      "answers": [_tea]},
+    {"id": "food.drinks.tea_for",
+     "any": TEA_NEEDS,
+     "also": [TEA_WORDS],
+     "not": NOT_TEA,
+     "weight": 0.16,
+     "answers": [lambda turn, ctx: first(turn, _TEA_VARIANTS, _TEA_DEFAULT)]},
     {"id": "food.drinks.smoothies",
      "any": ["smoothie", "smoothies", "smoothie ideas", "smoothie recipes", "smoothie bowl", "smoothie bowls"],
      "also": [PICKS + ["fruit", "fruits", "ingredient", "ingredients", "combo", "combos", "combination",
                        "combinations", "recipe", "recipes", "add", "put", "make", "blend", "flavor", "flavors",
-                       "protein", "green", "breakfast"]],
-     "not": NOT_FOOD_FOR + NOT_COMPARE + ["blender", "blenders", "bad for", "too thick", "too thin", "freeze",
-                                          "how long", "store"],
+                       "breakfast"]],
+     "not": NOT_FOOD_FOR + NOT_COMPARE + NOT_SMOOTHIE + SMOOTHIE_NEEDS,
+     "weight": -0.1,
+     "answers": [_smoothie]},
+    {"id": "food.drinks.smoothie_kind",
+     "any": SMOOTHIE_NEEDS,
+     "also": [["smoothie", "smoothies", "shake", "shakes"]],
+     "not": NOT_FOOD_FOR + NOT_COMPARE + NOT_SMOOTHIE + ["protein powder brand", "milkshake"],
+     "weight": 0.16,
      "answers": [_smoothie]},
     {"id": "food.drinks.coffee",
      "any": ["coffee drink", "coffee drinks", "espresso drink", "espresso drinks", "types of coffee",
@@ -154,6 +188,7 @@ ENTRIES = [
      "not": NOT_FOOD_FOR + NOT_COMPARE + ["coffee table", "coffee maker", "coffee machine", "grinder", "caffeine",
                                           "quit", "quitting", "too much", "pregnant", "near me", "sleep", "beans",
                                           "brand", "brands"],
+     "weight": -0.1,
      "answers": ["Popular coffee drinks: espresso (a strong 1-ounce shot), americano (espresso topped up with hot "
                  "water), cappuccino (espresso with equal parts steamed milk and foam), latte (more milk, a thin layer "
                  "of foam), flat white (a stronger, velvety latte), mocha (with chocolate) and macchiato (espresso "
@@ -165,6 +200,7 @@ ENTRIES = [
              "alcohol free cocktail", "alcohol free cocktails", "virgin cocktail", "virgin cocktails",
              "sober drinks", "zero proof"],
      "not": NOT_FOOD_FOR + ["what is a mocktail", "beer", "wine"],
+     "weight": -0.1,
      "answers": ["Good alcohol-free drinks: a virgin mojito (lime, mint, a little sugar and soda water), a Shirley "
                  "Temple, a virgin piña colada, sparkling lemonade with crushed berries, a cucumber and mint cooler, or "
                  "iced hibiscus tea with orange. Serve them in nice glasses with plenty of ice and a garnish so they "
@@ -176,6 +212,7 @@ ENTRIES = [
                                           "virgin", "cocktail dress", "cocktail dresses", "cocktail attire",
                                           "cocktail party attire", "molotov", "cocktail of", "medication",
                                           "medications", "pills", "drugs", "chemical", "chemicals", "wear"],
+     "weight": -0.1,
      "answers": ["Classic cocktails worth knowing: the margarita (tequila, lime, triple sec), mojito (rum, mint, lime, "
                  "soda), old fashioned (whiskey, sugar, bitters), martini, negroni (gin, Campari, sweet vermouth), "
                  "Moscow mule (vodka, ginger beer, lime), daiquiri and Aperol spritz. A margarita or mojito is the "
@@ -204,20 +241,26 @@ ENTRIES = [
                  "hefeweizen). For a beginner, a pilsner, wheat beer or amber ale is easy to like; IPAs are hoppy and "
                  "bitter, and stouts taste roasty, like coffee."]},
     {"id": "food.drinks.hot",
-     "any": ["hot drink", "hot drinks", "warm drink", "warm drinks", "hot beverage", "hot beverages", "warm beverage",
-             "warm beverages", "cozy drink", "cozy drinks", "winter drink", "winter drinks", "fall drinks",
-             "autumn drinks", "something warm to drink"],
-     "not": NOT_FOOD_FOR + ["cup holder", "thermos", "mug warmer"],
+     "any": ["hot", "warm", "cozy", "cosy", "winter", "fall", "autumn", "cold day", "cold days", "cold weather",
+             "chilly", "warming", "hot drink", "hot drinks", "warm drink", "warm drinks", "winter drinks"],
+     "also": [DRINK_WORDS],
+     "not": NOT_FOOD_FOR + NOT_DRINK_KIND + ["cup holder", "thermos", "mug warmer", "hot water", "warm water",
+                                             "hot tub", "sore throat", "cold or flu", "a cold", "sick", "sleep",
+                                             "warm milk", "hot dog", "hot sauce", "spicy", "too hot", "while hot"],
+     "weight": 0.16,
      "answers": ["Cozy picks: hot chocolate (try it with a pinch of cinnamon or chili), chai latte, matcha latte, "
                  "mulled cider or mulled wine, golden milk (warm milk with turmeric, ginger and honey), and herbal teas "
                  "like peppermint or rooibos. A London fog, Earl Grey with steamed milk and vanilla, is a nice change."]},
     {"id": "food.drinks.summer",
-     "any": ["refreshing drink", "refreshing drinks", "summer drink", "summer drinks", "cold drink", "cold drinks",
-             "cool drink", "cool drinks", "iced drinks", "drinks for summer", "drinks for a hot day",
-             "drink on a hot day", "drinks for hot weather", "thirst quenching", "thirst quencher", "cool down drink",
-             "something cold to drink", "something refreshing to drink", "refreshing beverage",
-             "refreshing beverages", "summer beverages"],
-     "not": NOT_FOOD_FOR + ["alcohol", "cocktail", "cocktails", "sore throat", "teeth", "tooth", "sensitive"],
+     "any": ["summer", "summertime", "refreshing", "hot day", "hot days", "hot weather", "heatwave", "heat wave",
+             "cool down", "cool off", "thirst quenching", "thirst quencher", "iced", "cold drink", "cold drinks",
+             "summer drinks", "refreshing drinks"],
+     "also": [DRINK_WORDS],
+     "not": NOT_FOOD_FOR + NOT_DRINK_KIND + ["alcohol", "alcoholic", "cocktail", "cocktails", "sore throat", "teeth",
+                                             "tooth", "sensitive", "dehydrat", "dehydrated", "dehydration",
+                                             "electrolyte", "electrolytes", "hydrated", "hydration", "sports drink",
+                                             "heat stroke", "heatstroke"],
+     "weight": 0.16,
      "answers": ["Refreshing summer drinks: fresh lemonade (try it with mint or strawberries), iced tea, agua fresca "
                  "(watermelon or cantaloupe blended with lime and water), cucumber-mint infused water, iced coffee or "
                  "cold brew, and coconut water. Frozen fruit makes great ice cubes that don't water things down."]},
@@ -228,6 +271,7 @@ ENTRIES = [
              "healthier drink", "healthier drinks", "healthy beverage", "healthy beverages", "healthiest drink",
              "healthiest drinks", "instead of sugary drinks", "sugary drinks", "soft drinks"],
      "not": NOT_FOOD_FOR + ["baby", "toddler", "kids", "teeth"],
+     "weight": 0.05,
      "answers": ["Sparkling water with a squeeze of lime or a splash of juice gives you the fizz without the sugar. "
                  "Unsweetened iced tea, kombucha, water infused with cucumber, berries or mint, and coconut water are "
                  "good swaps too. Cutting one can of soda a day saves about 35 to 40 grams of sugar."]},

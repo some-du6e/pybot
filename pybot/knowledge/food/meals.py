@@ -57,16 +57,16 @@ _BREAKFAST_VARIANTS = [
      "bread, crêpes with Nutella, or overnight oats with cocoa and banana."),
 ]
 
+# Narrower than a plain breakfast list: these win over the examples module's breakfast rows.
+BREAKFAST_KINDS = ["brunch", "for brunch", "brunch ideas", "brunch food", "brunch menu", "brunch recipes",
+                   "brunch dishes", "sweet", "sweet breakfast"] + list(KIDS)
+
 # ---- lunch and dinner ---------------------------------------------------------------------------------------------
 
 _LUNCH = (
     "Easy lunches that travel well: a grain bowl with rice or quinoa, roasted vegetables, chickpeas and a lemony "
     "dressing; a wrap with hummus, chicken or falafel and greens; pasta salad; last night's leftovers; or soup or "
     "chili in a thermos. Add a piece of fruit and some nuts to round it out.")
-_SCHOOL_LUNCH = (
-    "Lunchbox ideas kids actually eat: turkey and cheese pinwheel wraps, pasta salad, mini muffins, cheese cubes with "
-    "crackers, cucumber and carrot sticks with hummus, apple slices, yogurt, and a small treat. Bento boxes with "
-    "little compartments make it fun.")
 _QUICK = (
     "Fast, easy meals: a veggie omelet or frittata, quesadillas with cheese and beans, pasta aglio e olio (garlic, "
     "olive oil and chili flakes, done in 15 minutes), a stir-fry with egg and frozen vegetables over rice or noodles, "
@@ -91,17 +91,9 @@ _DATE_DINNER = (
     "For a date-night dinner at home: steak with a pan sauce and roasted potatoes, shrimp scampi with linguine, "
     "salmon with lemon butter and asparagus, or homemade pasta with a simple tomato sauce. Finish with chocolate lava "
     "cakes or strawberries dipped in chocolate.")
-_FAMILY_DINNER = (
-    "Family dinners most kids will eat: tacos where everyone builds their own, spaghetti and meatballs, homemade "
-    "pizza, chicken fajitas, baked chicken drumsticks with corn and potatoes, mac and cheese with broccoli, or "
-    "breakfast for dinner with pancakes and eggs.")
-
 _MEAL_VARIANTS = [
     (("dinner party", "guests", "hosting", "host a", "entertaining", "impress"), _PARTY_DINNER),
     (("date night", "date", "romantic", "anniversary", "valentine", "valentines", "for two"), _DATE_DINNER),
-    (("school lunch", "school lunches", "lunchbox", "lunch box", "packed lunch for my", "lunches for my kids",
-      "lunch for my kids"), _SCHOOL_LUNCH),
-    (KIDS + ("family", "picky"), _FAMILY_DINNER),
     (("cheap", "budget", "inexpensive", "affordable", "low cost", "on a budget", "save money", "broke",
       "student", "students"), _BUDGET),
     (HEALTHY, _HEALTHY_MEALS),
@@ -216,12 +208,16 @@ def _veg(turn, ctx):
             "stir-fry. Beans, lentils, eggs, tofu or cheese give each one enough protein to keep you full.")
 
 
+SOUP_SICK = ["a cold", "have a cold", "with a cold", "flu", "sick", "sore throat", "under the weather"]
+SOUP_WINTER = ["winter", "cold", "chilly", "cold weather", "hearty", "filling", "warm", "warming"]
+
+
 def _soup(turn, ctx):
-    if turn.has_any(("a cold", "have a cold", "with a cold", "flu", "sick", "sore throat", "under the weather")):
+    if turn.has_any(SOUP_SICK):
         return ("Chicken noodle soup is the classic when you're sick: the warm broth soothes your throat and keeps you "
                 "hydrated. Ginger and garlic soups, miso soup, Vietnamese pho with lots of chili and lime, and a simple "
                 "lentil soup are good too.")
-    if turn.has_any(("winter", "cold", "chilly", "cold weather", "hearty", "filling", "warm", "warming")):
+    if turn.has_any(SOUP_WINTER):
         return ("Hearty winter soups: beef and barley, minestrone, split pea with ham, potato leek, French onion with "
                 "melted cheese, lentil and sausage, and chicken and dumplings. Serve with crusty bread and they're a "
                 "full meal.")
@@ -231,7 +227,7 @@ def _soup(turn, ctx):
 
 
 def _salad(turn, ctx):
-    if turn.has_any(("dressing", "dressings")):
+    if turn.has_any(("dressing", "dressings", "vinaigrette")):
         return ("Classic dressings: a vinaigrette (3 parts oil to 1 part vinegar or lemon, with a little mustard and "
                 "salt), ranch, Caesar, blue cheese, honey mustard, balsamic, and sesame-ginger for Asian-style salads. "
                 "Shake a vinaigrette in a jar and it keeps a week in the fridge.")
@@ -265,15 +261,20 @@ def _pizza(turn, ctx):
             "Hawaiian (ham and pineapple), supreme, BBQ chicken and meat lovers.")
 
 
+NOT_SOUP = HOWTO + NOT_FOOD_FOR + CUISINE_WORDS + ["soup kitchen", "alphabet soup", "too salty", "thicken", "thick",
+                                                 "watery", "bland", "freeze", "chicken soup for the soul", "stock",
+                                                 "broth"]
+
 ENTRIES = [
     {"id": "food.meals.breakfast",
      "any": ["breakfast", "breakfasts", "brunch", "breakfast ideas", "breakfast foods", "breakfast food",
              "breakfast options", "brunch ideas", "breakfast recipes"],
      "also": [PICKS + ["eat", "have", "make", "cook", "food", "foods", "something", "morning", "start the day",
                        "start my day"]],
-     "not": HOWTO + NOT_FOOD_FOR + NOT_MEDICAL + CUISINE_WORDS + ["skip", "skipping", "skipped", "bed and breakfast",
-                                                    "breakfast nook", "breakfast bar", "breakfast table",
-                                                    "breakfast tea", "breakfast club", "most important meal"],
+     "not": HOWTO + NOT_FOOD_FOR + NOT_MEDICAL + CUISINE_WORDS + BREAKFAST_KINDS + [
+         "skip", "skipping", "skipped", "bed and breakfast", "breakfast nook", "breakfast bar", "breakfast table",
+         "breakfast tea", "breakfast club", "most important meal"],
+     "weight": -0.1,
      "answers": [lambda turn, ctx: first(turn, _BREAKFAST_VARIANTS, _BREAKFAST_DEFAULT)]},
     {"id": "food.meals.ideas",
      "any": ["quick meal", "quick meals", "easy meal", "easy meals", "fast meal", "fast meals", "simple meal",
@@ -285,8 +286,7 @@ ENTRIES = [
              "what should i make for lunch", "what should i cook", "what to cook", "what to make for dinner",
              "what can i cook", "make for dinner", "cook for dinner", "have for dinner", "make for lunch",
              "have for lunch", "dinner tonight", "lunch for work", "work lunch", "work lunches", "packed lunch",
-             "packed lunches", "school lunch", "school lunches", "lunchbox ideas", "lunch box ideas",
-             "dinner party menu", "dinner party food", "family dinner", "family dinners", "date night dinner",
+             "packed lunches", "dinner party", "dinner party menu", "dinner party food", "dinner guests", "date night dinner",
              "romantic dinner", "cheap meals", "cheap meal", "budget meals", "budget meal", "healthy meals",
              "healthy meal", "healthy dinner", "healthy dinners", "healthy lunch", "healthy lunches", "hungry",
              "starving"],
@@ -296,8 +296,20 @@ ENTRIES = [
          "hunger", "appetite", "hungry games", "hunger games", "restaurant", "restaurants", "near me", "order",
          "delivery", "takeout", "meal prep", "meal plan", "meal planning", "plan meals", "plan my meals", "chicken",
          "beef", "pork", "salmon", "fish", "shrimp", "tofu", "pasta", "rice", "eggs", "potatoes", "leftover",
-         "leftovers", "soup", "salad", "sandwich", "pizza", "baby", "toddler"],
+         "leftovers", "soup", "salad", "sandwich", "pizza", "baby", "toddler", "family", "families", "picky",
+         "where to start", "where do i start", "not sure where", "tips", "advice", "how do i", "wear", "wearing",
+         "outfit", "dress", "invite", "invites", "invitation", "invitations", "decorate", "decorations", "decor",
+         "games", "music", "playlist", "conversation", "etiquette", "seating", "table setting", "set the table",
+         "thank you", "host gift", "hostess gift", "what to bring as a guest"] + list(KIDS),
      "answers": [_meal]},
+    {"id": "food.meals.breakfast_kind",
+     "any": BREAKFAST_KINDS,
+     "also": [["breakfast", "breakfasts", "brunch"]],
+     "not": HOWTO + NOT_FOOD_FOR + NOT_MEDICAL + CUISINE_WORDS + ["skip", "skipping", "skipped", "bed and breakfast",
+                                                                  "breakfast tea", "most important meal",
+                                                                  "sweet potato", "sweet potatoes"],
+     "weight": 0.16,
+     "answers": [lambda turn, ctx: first(turn, _BREAKFAST_VARIANTS, _BREAKFAST_DEFAULT)]},
     {"id": "food.meals.with_ingredient",
      "any": ["what can i make with", "what can i cook with", "what to make with", "what to cook with",
              "what should i make with", "what should i cook with", "what can i do with", "what to do with",
@@ -322,28 +334,42 @@ ENTRIES = [
          "diet", "become", "becoming", "going vegan", "go vegan", "going vegetarian", "go vegetarian", "turn vegan",
          "restaurant", "restaurants", "near me", "leather", "shoes", "cosmetics", "makeup", "dessert", "desserts",
          "difference", "vs", "versus", "snack", "snacks", "breakfast", "cheese", "baking", "bake"],
+     "weight": -0.1,
      "answers": [_veg]},
     {"id": "food.meals.comfort",
      "any": ["comfort food", "comfort foods", "comfort meal", "comfort meals", "comforting meal", "comforting food",
              "comforting dinner", "cozy dinner", "cozy meal", "cozy meals"],
      "also": [PICKS + ["eat", "make", "cook", "craving", "rainy", "cold", "winter", "bad day"]],
      "not": ["what is comfort food", "emotional eating", "stress eating"] + NOT_FOOD_FOR,
+     "weight": -0.1,
      "answers": ["Mac and cheese, chicken noodle soup, mashed potatoes with gravy, grilled cheese with tomato soup, "
                  "lasagna, chili, pot pie and meatloaf top most comfort food lists; for something sweet, warm brownies, "
                  "apple crumble or a mug of hot chocolate."]},
     {"id": "food.meals.soups",
      "any": ["soup", "soups", "types of soup", "kinds of soup", "soup ideas", "soup recipes"],
-     "also": [PICKS + ["make", "cook", "winter", "cold", "sick", "flu", "warm"]],
-     "not": HOWTO + NOT_FOOD_FOR + CUISINE_WORDS + ["soup kitchen", "alphabet soup", "too salty", "thicken",
-                                                    "thick", "watery", "bland", "freeze", "chicken soup for the soul",
-                                                    "stock", "broth"],
+     "also": [PICKS + ["make", "cook"]],
+     "not": NOT_SOUP + SOUP_SICK + SOUP_WINTER,
+     "weight": -0.1,
+     "answers": [_soup]},
+    {"id": "food.meals.soup_kind",
+     "any": SOUP_SICK + SOUP_WINTER,
+     "also": [["soup", "soups"]],
+     "not": NOT_SOUP,
+     "weight": 0.16,
      "answers": [_soup]},
     {"id": "food.meals.salads",
      "any": ["salad", "salads", "salad dressing", "salad dressings", "types of salad", "salad ideas"],
-     "also": [PICKS + ["make", "lunch", "dinner", "side", "dressing", "dressings"]],
-     "not": HOWTO + NOT_FOOD_FOR + CUISINE_WORDS + ["fruit salad", "word salad", "potato salad", "pasta salad",
+     "also": [PICKS + ["make", "lunch", "dinner", "side"]],
+     "not": HOWTO + NOT_FOOD_FOR + CUISINE_WORDS + ["dressing", "dressings", "vinaigrette", "fruit salad", "word salad", "potato salad", "pasta salad",
                                                     "egg salad", "tuna salad", "chicken salad", "wilted", "soggy",
                                                     "wash", "washing", "spinner"],
+     "weight": -0.1,
+     "answers": [_salad]},
+    {"id": "food.meals.salad_dressing",
+     "any": ["dressing", "dressings", "salad dressing", "salad dressings", "vinaigrette"],
+     "also": [["salad", "salads", "greens", "lettuce", "vinaigrette"]],
+     "not": HOWTO + NOT_FOOD_FOR + ["window dressing", "wound", "dressing room", "cross dressing"],
+     "weight": 0.16,
      "answers": [_salad]},
     {"id": "food.meals.sandwiches",
      "any": ["sandwich", "sandwiches", "types of sandwiches", "sandwich ideas", "sandwich fillings", "wraps",
@@ -353,6 +379,7 @@ ENTRIES = [
                                                     "subscription", "subtitle", "subtitles", "sub teacher",
                                                     "substitute teacher", "sub for", "gift wrap", "wrapping",
                                                     "soggy", "near me"],
+     "weight": -0.1,
      "answers": ["Classic sandwiches: the BLT, club sandwich, grilled cheese, Reuben (corned beef, sauerkraut and Swiss "
                  "on rye), Philly cheesesteak, Cuban, Vietnamese banh mi and the humble PB&J. For a fresh twist, try a "
                  "caprese on ciabatta or a chicken pesto panini."]},
@@ -365,6 +392,7 @@ ENTRIES = [
                                     "overcooked", "mushy", "homemade pasta", "fresh pasta", "pasta maker",
                                     "pasta machine", "gluten", "pasta salad", "healthy", "healthier", "calories",
                                     "carbs", "leftover"],
+     "weight": -0.1,
      "answers": [_pasta]},
     {"id": "food.meals.pizza",
      "any": ["pizza", "pizzas", "pizza toppings", "pizza topping", "types of pizza", "pizza styles",
@@ -374,6 +402,7 @@ ENTRIES = [
      "not": HOWTO + NOT_FOOD_FOR + ["dough", "oven", "bake", "baking", "stone", "crust recipe", "near me",
                                     "deliver", "delivery", "place", "places", "restaurant", "restaurants", "pizzeria",
                                     "frozen pizza", "reheat", "leftover", "slice of", "cutter"],
+     "weight": -0.1,
      "answers": [_pizza]},
     {"id": "food.meals.party_food",
      "any": ["appetizer", "appetizers", "finger food", "finger foods", "party food", "party foods", "party snacks",
@@ -399,6 +428,7 @@ ENTRIES = [
                "what to", "make", "sandwiches", "dishes"]],
      "not": ["picnic table", "picnic blanket", "picnic tables", "spot", "spots", "park near", "where", "weather",
              "rain", "ants"] + NOT_FOOD_FOR,
+     "weight": -0.1,
      "answers": ["Good picnic food travels well and tastes good cold: sandwiches or wraps, pasta or potato salad, a "
                  "cheese, cracker and grape board, watermelon and berries, veggie sticks with hummus, cookies or "
                  "brownies, and lemonade or iced tea. Keep anything with mayo, meat or dairy in a cooler with ice "

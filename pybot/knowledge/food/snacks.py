@@ -50,6 +50,14 @@ SNACK_VARIANTS = [
 ]
 
 
+# Occasions narrower than a plain snack list (the last row, healthy, is the examples module's own row).
+SNACK_OCCASIONS = sorted({p for phrases, _ in SNACK_VARIANTS[:-1] for p in phrases})
+SNACK_WORDS = ["snack", "snacks", "snacking", "something to munch", "munchies", "munch on", "nibble on",
+               "something to nibble", "nibbles"]
+NOT_SNACK = NOT_FOOD_FOR + ["why", "stop snacking", "snacking too much", "snack too much", "binge eating",
+                            "emotional eating", "snack bar", "vending", "snack time", "business", "sell", "selling"]
+
+
 def _snack(turn, ctx):
     return first(turn, SNACK_VARIANTS, _SNACK_DEFAULT)
 
@@ -66,12 +74,18 @@ def _popcorn(turn, ctx):
 
 ENTRIES = [
     {"id": "food.snacks.ideas",
-     "any": ["snack", "snacks", "snacking", "snack ideas", "snack options", "healthy snack", "healthy snacks",
-             "something to munch", "munchies", "munch on", "nibble on", "something to nibble"],
+     "any": SNACK_WORDS + ["snack ideas", "snack options", "healthy snack", "healthy snacks"],
      "also": [PICKS + ["eat", "have", "grab", "bring", "pack", "make", "buy", "keep", "munch", "something", "craving",
-                       "hungry", "work", "office", "school", "movie", "night", "trip"]],
-     "not": [w for w in NOT_FOOD_FOR if w not in ("toddler", "toddlers")] + ["why", "stop snacking", "snacking too much", "snack too much", "binge eating",
-                            "emotional eating", "snack bar", "vending", "snack time", "business", "sell", "selling"],
+                       "hungry", "work", "office", "school"]],
+     "not": NOT_SNACK + SNACK_OCCASIONS,
+     "weight": -0.1,
+     "answers": [_snack]},
+    {"id": "food.snacks.occasion",
+     "any": SNACK_OCCASIONS,
+     "also": [SNACK_WORDS],
+     "not": [w for w in NOT_SNACK if w not in ("toddler", "toddlers")] + ["dog", "dogs", "cat", "cats", "pet",
+                                                                          "pets", "sweet potato", "car seat"],
+     "weight": 0.16,
      "answers": [_snack]},
     {"id": "food.snacks.popcorn",
      "any": ["popcorn"],
