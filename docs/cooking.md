@@ -23,7 +23,13 @@ Conventions:
   entries exclude the other methods in `not`, so "fry chicken wings" never gets the oven answer.
 - Definition asks ("what is a Dutch oven?") belong to the glossary (`pybot/glossary/food_cooking.py`),
   which wins them at 0.78. The equipment entries here answer how-to, buying and care questions.
-- Meal ideas, healthy cooking, cooking shows and family recipes are a separate task, not here.
+- Technique answers stay off idea asks ("any ideas for cooking with spinach?", "muffin flavor
+  suggestions?", "what sides go with chili?"): add `IDEA_ASKS` from `_shared.py` to the `not`
+  list of any entry whose answer is a method. Without it, round 2 changed 12 val replies (9 slightly
+  worse); with it, none. "Making pasta tonight" means a dish, so only dough phrases ("fresh pasta",
+  "pasta dough") reach the fresh-pasta entry.
+- Meal ideas, healthy cooking, cooking shows and family recipes are task #37, not here. Those
+  entries are where idea asks should land.
 
 Near misses worth keeping in tests: grilling someone with questions, cooking up a plan, car oil,
 essential oils, Turkey the country, browser cookies, icing an injury, quitting smoking, cast iron
