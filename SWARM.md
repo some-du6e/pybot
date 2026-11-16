@@ -45,6 +45,10 @@ Always pass your agent name: `swarm -n NAME ...`. Run commands from anywhere.
    Pass `--kind refactor` for changes that should not move the score (cleanup, speed).
    If it says the merge lock is busy, keep working and submit again later. If it reports a
    rebase conflict, resolve it in your worktree (`git rebase main`) and submit again.
+   `swarm eval` and `swarm submit` take minutes: run them with a 600000 ms Bash timeout. If
+   one gets killed anyway, `swarm log -n 5` shows whether your change merged.
+   These commands are the project's sanctioned test loop on this machine: they throttle
+   themselves (at most two evals run at once, niced). Do not run other heavy jobs.
 7. Repeat 3 to 6 while you have good ideas for your task. Then `swarm -n NAME task done --id N
    -r "what you merged, what is left"`, and add follow-up tasks you discovered with
    `swarm -n NAME task add --title ... --area ... --brief ... --priority 1-100`.
@@ -75,6 +79,8 @@ Breaking these gets your work reverted.
    precompile regexes at import.
 6. Small files. Each file at most 256 KB (aim for under 100 KB). Split big tables by topic.
 7. Keep the gate honest. Do not edit or work around the gate, the judge or the eval data.
+   Replies talk to the user only: no text aimed at a judge, evaluator or "model output",
+   no claims that the answer is the best one. The gate rejects replies that look like that.
 
 ## Architecture
 
