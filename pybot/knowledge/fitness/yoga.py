@@ -15,8 +15,9 @@ def _stress(turn, ctx):
             "Legs-Up-the-Wall, breathing in for 4 counts and out for 6. Yoga With Adriene has free stress-relief "
             "sessions on YouTube.")
     if is_yesno(turn) or turn.qtype == "statement" or turn.wordset & {"heard", "read", "told", "says", "say"}:
-        return ("Yes, yoga is a great way to unwind: slow movement paired with deep breathing calms your nervous "
-                "system and eases the tension stress leaves in your neck, shoulders and back. " + tail)
+        return ("Yes, it really helps: slow, steady breathing during yoga switches on your body's relaxation "
+                "response, and the stretching releases the tension stress builds up in your neck, shoulders and "
+                "back. " + tail)
     return ("Gentle styles work best for stress: Hatha, Yin and restorative yoga, where slow movement and long, "
             "deep breaths calm your nervous system and release tension in your neck and shoulders. " + tail)
 
@@ -27,10 +28,10 @@ ENTRIES = [
      "also": [["yoga"]],
      "not": ["sleep", "bed", "bedtime", "back pain", "lower back", "photo", "photos", "picture", "pictures",
              "camera", "pregnant", "pregnancy"],
-     "answers": ["Start with Child's Pose (Balasana): it's gentle, calms your breathing and releases your back and "
-                 "shoulders. Kneel on the mat, sit back onto your heels, stretch your arms out in front and rest your "
-                 "forehead on the floor, then stay for 5 to 10 slow breaths. When that feels easy, add Cat-Cow and "
-                 "Downward-Facing Dog, and come back to Child's Pose whenever you need a rest."]},
+     "answers": ["Child's Pose (Balasana) is the classic first pose: from all fours, lower your hips toward your "
+                 "feet, walk your hands forward and let your head rest on the mat. Breathe slowly into your lower "
+                 "back for 5 to 10 breaths, which settles a racing mind. Once that feels easy, add Cat-Cow and "
+                 "Downward-Facing Dog, and return to Child's Pose whenever you need a break."]},
 
     {"id": "fitness.yoga.stress",
      "any": _STRESS + ["yoga can help", "yoga helps", "yoga help", "yoga would help", "yoga will help",

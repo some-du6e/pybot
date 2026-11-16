@@ -18,9 +18,9 @@ _MACHINES = ["treadmill", "treadmills", "elliptical", "ellipticals", "exercise b
 
 
 def _soreness(turn, ctx):
-    tools = ("A foam roller is the best-value tool: roll each sore muscle slowly for 30 to 60 seconds, pausing on "
-             "tender spots, which eases tightness and boosts blood flow. A massage gun like the Theragun Mini does "
-             "the same with less effort, and a lacrosse ball gets into knots in your glutes and shoulders.")
+    tools = ("Get a foam roller first: roll each sore muscle slowly for 30 to 60 seconds, pausing on tender spots, "
+             "to ease tightness and get blood moving. A massage gun like the Theragun Mini does the same with less "
+             "effort, and a lacrosse ball digs into knots in your glutes and shoulders.")
     if is_yesno(turn) or turn.wordset & {"normal", "usual", "supposed"}:
         return ("Yes, that's normal: it's called DOMS (delayed onset muscle soreness), and it peaks 24 to 72 hours "
                 "after a new or harder workout, then fades as your body adapts over a couple of weeks. Keep moving "
