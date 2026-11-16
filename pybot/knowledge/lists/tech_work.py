@@ -339,7 +339,8 @@ LISTS = [
      "any": ["gift*", "present*"],
      "also": [["sister", "mom", "mother", "mum", "wife", "girlfriend", "grandma", "grandmother", "aunt", "her",
                "woman", "women", "niece", "daughter", "best friend"]],
-     "not": ["personalized", "personalised", "custom", "baby", "graduat*", "wedding"],
+     "not": ["personalized", "personalised", "custom", "baby", "graduat*", "wedding", "new mom", "new mother",
+             "newborn"],
      "answers": ["Gift ideas she'll love are a cozy cashmere or knit scarf, a nice candle, a skincare or spa "
                  "set, dainty jewelry, a good book or Kindle, a framed photo or photo book, a class or "
                  "experience like pottery or a concert, and her favorite treats in a gift basket."]},
@@ -427,4 +428,18 @@ LISTS = [
      "answers": ["The biggest electronics sales usually come on Black Friday and Cyber Monday, Amazon Prime Day "
                  "in July, back-to-school season, and after big product launches when older models drop in "
                  "price. Price trackers like CamelCamelCamel and Honey help you spot a real deal."]},
+    {"id": "shop.new_parent_gifts",
+     "any": ["gift*", "present*"],
+     "also": [["new mom", "new mother", "new parent*", "new dad", "baby shower", "newborn", "new baby",
+               "just had a baby"]],
+     "answers": ["Thoughtful gifts for a new mom are freezer meals or a meal delivery gift card, a cozy robe and "
+                 "slippers, a big insulated water bottle, a baby carrier or nursing pillow, a photo book or "
+                 "framed newborn photo, and above all an offer of help: babysitting, laundry or a grocery run."]},
+    {"id": "tech.budget_apps",
+     "any": ["app*", "tool*", "software", "program*"],
+     "also": [["budget*", "money", "finance*", "saving*", "expense*", "spending"]],
+     "not": ["coding", "programming", "kid*", "child*", "school"],
+     "answers": ["Popular budgeting apps are YNAB (You Need a Budget, great for zero-based budgeting), Monarch "
+                 "Money, Rocket Money (finds and cancels forgotten subscriptions), EveryDollar, PocketGuard and "
+                 "Goodbudget for the envelope method. A simple spreadsheet works well too if you prefer free."]},
 ]

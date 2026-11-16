@@ -344,4 +344,11 @@ LISTS = [
                  "checking tire pressure monthly and rotating tires, topping up washer fluid and coolant, "
                  "replacing wiper blades yearly, checking brakes and lights, and replacing the air filter. "
                  "Keeping tires inflated also saves fuel."]},
+    {"id": "transport.car_problems",
+     "any": ["car problem*", "problems", "issues", "car trouble", "things that go wrong", "repairs"],
+     "also": [["car", "cars", "vehicle*", "engine"]],
+     "not": ["insurance", "rental*", "sick*", "motion"],
+     "answers": ["Common car problems are a dead battery, flat or worn tires, warning lights like the check-engine "
+                 "light, squeaky or grinding brakes, overheating, oil leaks, a failing alternator or starter, and "
+                 "worn wiper blades. Regular oil changes and tire checks prevent many of them."]},
 ]

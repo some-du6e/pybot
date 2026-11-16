@@ -34,7 +34,8 @@ LISTS = [
      "not": ["app*", "class*", "video*", "equipment", "machine*", "song*", "music", "playlist*", "cardio*",
              "stretch*", "flexib*", "leg*", "abs", "core", "arm*", "back pain", "breath*", "eye*", "brain",
              "kegel*", "pregnan*", "senior*", "older", "elderly", "kids", "children", "dog*", "cat*",
-             "team building", "benefit*", "clothes", "outfit*", "shoe*"],
+             "team building", "benefit*", "clothes", "outfit*", "shoe*", "arthritis", "joint*", "pain", "injur*",
+             "knee*", "back", "hip*", "heart", "condition*", "disab*"],
      "weight": -0.02,
      "answers": ["Good basic exercises are squats, lunges, push-ups, rows, deadlifts (or hip hinges), an "
                  "overhead press and planks. Together they work every major muscle group; start light, focus "
@@ -251,4 +252,17 @@ LISTS = [
      "answers": ["Regular exercise strengthens your heart and lungs, helps control weight, builds muscle and bone, "
                  "lowers the risk of diabetes and heart disease, boosts your mood and energy, and helps you sleep "
                  "better. About 150 minutes of moderate activity a week brings most of the benefits."]},
+    {"id": "fitness.joint_friendly",
+     "any": ["exercise*", "workout*", "activit*", "sport*"],
+     "also": [["arthritis", "joint pain", "bad knee*", "knee pain", "low impact", "joints", "hip pain", "sore joints"]],
+     "answers": ["Joint-friendly exercises are swimming and water aerobics, walking, stationary cycling, tai chi, "
+                 "yoga or chair yoga, and light strength work with resistance bands. Warm water is especially "
+                 "soothing for arthritic joints; start slowly and stop if a movement causes sharp pain."]},
+    {"id": "fitness.back_pain_stretches",
+     "any": ["stretch*", "exercise*", "moves", "pose*"],
+     "also": [["back pain", "lower back", "back ache*", "backache*", "sore back", "bad back"]],
+     "answers": ["Gentle stretches for lower back pain are knee-to-chest, cat-cow, child's pose, the figure-four "
+                 "(piriformis) stretch, pelvic tilts, a lying spinal twist and sphinx pose. Hold each for 20 to "
+                 "30 seconds and move slowly; see a doctor if the pain is severe, follows an injury or runs down "
+                 "your leg."]},
 ]

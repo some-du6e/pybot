@@ -28,12 +28,15 @@ from ..understanding.normalize import normalize
 
 SCORE_FOCUS = 0.72      # the ask names the category
 SCORE_CONTEXT = 0.62    # a bare ask; the category comes from the rest of the message
+SCORE_ONE_FACT = 0.35   # "what is the main part of a plant that makes food?": the list holds the
+                        # answer, but a specific fact from another module should win
 
 # Words that do not name a category. A focus made only of these is a bare ask.
 GENERIC = frozenset("""
     ? a about achievement alternative alternatives an and any are as at available be best better
     big brand brands can celebrate celebrating choice choices choose classic common commonly
-    considered could couple current currently days different do does example examples exist
+    considered could couple current currently days design designs different do does example examples
+    exist
     famous favorite favorites favourite few for from get give good great have hot i idea ideas
     in is it key kind kinds know list lot lots main major many mark me mention milestone model
     models more most much my name nice now nowadays occasion of offer on one ones option options
@@ -67,8 +70,12 @@ _FACT_LIST = re.compile(r"^(?:which|what) .*\b(?:popular|common|famous|good|best
 # "What are some ways to celebrate?", "How can we mark it?": the rows for celebrations and
 # pastimes answer these, though the parser calls some of them how-to asks.
 _WAYS = re.compile(r"\b(?:ways to|how to|how (?:can|could|should|do|would) (?:i|we)) (?:celebrate|mark|honor"
-                   r"|honour|spend|enjoy|relax|unwind|de stress|destress|stay active|have fun|pass the time)\b")
+                   r"|honour|spend|enjoy|relax|unwind|de stress|destress|stay active|have fun|pass the time"
+                   r"|save energy|reduce waste|go green|stay warm|keep warm|stay cool|keep cool)\b")
 # "What is the main part of a plant that makes food?" asks for one fact, not a list.
+# "What's popular right now?" gets the row's `now` pointer appended.
+_NOW = re.compile(r"\b(?:right now|these days|currently|at the moment|this year|this season|lately"
+                  r"|nowadays|trending|latest|new releases?|this month|this week)\b")
 _ONE_FACT = re.compile(r"^(?:what|which) (?:is|was) the (?:main|most important|key|primary|largest|biggest"
                        r"|smallest|only|first|last|tallest|longest|fastest) (?:\w+ ){0,3}(?:that|which|who|of|in"
                        r"|on|for|to)\b")
@@ -115,7 +122,7 @@ class _Phrase(object):
 
 
 class _Row(object):
-    __slots__ = ("id", "any", "also", "not_", "answers", "weight")
+    __slots__ = ("id", "any", "also", "not_", "answers", "weight", "now", "vocab")
 
     def __init__(self, raw, source):
         self.id = raw.get("id") or source
@@ -124,6 +131,11 @@ class _Row(object):
         self.not_ = [_Phrase(p) for p in raw.get("not", ())]
         self.answers = list(raw.get("answers", ()))
         self.weight = max(-0.05, min(0.05, float(raw.get("weight", 0.0))))
+        self.now = raw.get("now", "")
+        words = set(normalize(" ".join(a for a in self.answers + [self.now] if isinstance(a, str))).split())
+        for p in self.any + [q for group in self.also for q in group]:
+            words.update(w for w, _ in p.words)
+        self.vocab = frozenset(words)
 
 
 _ENDINGS = ("", "s", "es", "ing", "ed", "er", "ers", "y", "ies", "ion", "ions", "al", "ally", "ic", "ical",
@@ -136,11 +148,7 @@ def _routing_words(stems, rows):
     the rows themselves (phrases and answers) that begins with the stem."""
     vocab = set()
     for row in rows:
-        for text in row.answers:
-            if isinstance(text, str):
-                vocab.update(normalize(text).split())
-        for p in row.any + [q for group in row.also for q in group]:
-            vocab.update(w for w, _ in p.words)
+        vocab |= row.vocab
     out = set()
     for stem in stems:
         out.update(stem + e for e in _ENDINGS)
@@ -173,8 +181,6 @@ def _load():
 def is_list_ask(turn):
     """True when the ask wants a few examples of a kind of thing."""
     q, focus = turn.qtype, turn.focus or turn.text
-    if _ONE_FACT.match(focus):
-        return False
     if q in ("list", "howto", "advice") and _WAYS.search(focus):
         return True
     if q == "list":
@@ -186,6 +192,27 @@ def is_list_ask(turn):
     if q == "yesno":
         return bool(_YESNO_LIST.match(focus)) and not _NOT_LIST.search(focus)
     return False
+
+
+# Capitalized words that are not proper-noun qualifiers.
+_NOT_PROPER = frozenset("""
+    i earth sun moon solar system english mom dad mum grandma grandpa god internet mr mrs ms dr
+    january february march april may june july august september october november december monday
+    tuesday wednesday thursday friday saturday sunday
+""".split())
+_CAP = re.compile(r"(?<![.!?:;\"(\[]\s)(?<![.!?:;\"(\[])(?<!^)\b([A-Z][a-z']+)\b")
+
+
+def proper_nouns(turn):
+    """Lowercased capitalized words inside the ask clause, other than sentence starts: "sports in
+    Brazil", "Japanese snacks". A row that never mentions them can't answer that ask."""
+    focus = set((turn.focus or "").split())
+    out = set()
+    for m in _CAP.finditer(turn.raw or ""):
+        w = m.group(1).lower().replace("'s", "")
+        if w in focus and w not in _NOT_PROPER:
+            out.add(w)
+    return out
 
 
 def is_bare(focus):
@@ -244,9 +271,12 @@ class Examples(object):
         bare = None
         howto = None
         best = None
+        proper = proper_nouns(turn)
         rows = self._data[0]
         for idx in sorted(self._candidates(turn)):
             row = rows[idx]
+            if proper and not proper <= row.vocab:
+                continue
             if any(p.search(text) for p in row.not_):
                 continue
             groups = 0
@@ -281,7 +311,10 @@ class Examples(object):
                 best = (key, row, score)
         if best is None:
             return None
-        return best[1], round(best[2], 4)
+        score = best[2]
+        if _ONE_FACT.match(focus):
+            score = min(score, SCORE_ONE_FACT)
+        return best[1], round(score, 4)
 
     def propose(self, turn, ctx):
         found = self.match(turn)
@@ -291,6 +324,8 @@ class Examples(object):
         ans = pick(ctx.rng, row.answers)
         if callable(ans):
             ans = ans(turn, ctx)
+        if row.now and _NOW.search(turn.focus or turn.text):
+            ans = ans + " " + row.now
         return [Candidate(ans, score, self.name, row.id)]
 
 

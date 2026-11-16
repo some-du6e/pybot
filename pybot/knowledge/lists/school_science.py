@@ -443,4 +443,15 @@ LISTS = [
      "answers": ["Eco-friendly habits that make a difference are walking, cycling or taking transit, eating more "
                  "plant-based meals, cutting food waste, using reusable bags and bottles, switching to LED "
                  "bulbs, washing clothes cold, buying second-hand and recycling properly."]},
+    {"id": "weather.stay_warm",
+     "any": ["stay warm", "keep warm", "staying warm", "keeping warm", "stay cozy"],
+     "answers": ["To stay warm, dress in layers (a thermal base, a fleece or wool middle and a windproof coat), "
+                 "cover your head, hands and feet, drink warm drinks and keep moving. At home, seal drafts, close "
+                 "thick curtains at night and use a heated blanket; wool socks and a hat make a surprising "
+                 "difference."]},
+    {"id": "weather.stay_cool",
+     "any": ["stay cool", "keep cool", "staying cool", "beat the heat", "cool down"],
+     "answers": ["To stay cool in hot weather, drink water often, wear loose, light-colored cotton or linen, keep "
+                 "blinds closed during the day, use fans with a bowl of ice in front, take cool showers and stay "
+                 "in the shade from about 11 am to 3 pm. Cold wet cloths on your wrists and neck help fast."]},
 ]

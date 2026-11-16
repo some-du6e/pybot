@@ -132,6 +132,7 @@ LISTS = [
     {"id": "home.vegetables_to_grow",
      "any": ["vegetable*", "veggie*", "crop*", "produce"],
      "also": [["grow*", "garden*", "plant*", "beginner*", "balcony", "raised bed*"]],
+     "not": ["shade", "shady", "pest*", "bug*"],
      "answers": ["Easy vegetables for beginners are lettuce and salad greens, radishes, zucchini, cherry "
                  "tomatoes, green beans, peas, spinach and kale, plus herbs like basil and mint. Radishes and "
                  "lettuce are ready in about a month, which keeps you motivated."]},
@@ -232,4 +233,16 @@ LISTS = [
                  "and they cool too), boilers with radiators, electric baseboard heaters, radiant floor "
                  "heating, and wood or pellet stoves. Heat pumps are the most efficient option in most "
                  "climates."]},
+    {"id": "home.garden_pests",
+     "any": ["pest*", "bug*", "insect*", "critter*"],
+     "also": [["garden*", "plant*", "vegetable*", "yard", "crop*", "tomato*", "rose*"]],
+     "answers": ["Common garden pests are aphids, slugs and snails, Japanese beetles, caterpillars like tomato "
+                 "hornworms, spider mites, whiteflies, cutworms and squash bugs. Ladybugs and lacewings eat "
+                 "aphids, and handpicking plus a spray of mild soapy water handles most small outbreaks."]},
+    {"id": "home.shade_plants",
+     "any": ["plant*", "vegetable*", "veggie*", "flower*", "crop*", "herb*"],
+     "also": [["shade", "shady", "little sun", "no sun", "not much sun", "partial sun", "north facing"]],
+     "answers": ["Vegetables that cope with shade are leafy greens like lettuce, spinach, kale, chard and arugula, "
+                 "plus peas, radishes, beets and herbs like parsley, mint and chives; they need about 3 to 4 hours "
+                 "of sun. For flowers, try hostas, ferns, impatiens, begonias, astilbe and bleeding hearts."]},
 ]

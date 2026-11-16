@@ -34,7 +34,8 @@ LISTS = [
      "answers": ["Some hugely popular games that stay fun for years are Minecraft, The Legend of Zelda: "
                  "Breath of the Wild, Mario Kart 8 Deluxe, Stardew Valley, Fortnite, Red Dead Redemption 2 "
                  "and Elden Ring. For something relaxing, Stardew Valley is hard to beat; for playing with "
-                 "friends, Mario Kart or Fortnite."]},
+                 "friends, Mario Kart or Fortnite."],
+     "now": "For this month's big releases, the Steam top sellers page or your console store's charts are the quickest check."},
     {"id": "ent.esports",
      "any": ["esport*", "e sport*", "competitive gaming", "pro gaming"],
      "answers": ["The biggest esports are League of Legends, Counter-Strike 2, Dota 2, Valorant and Fortnite, "
@@ -56,8 +57,9 @@ LISTS = [
      "weight": -0.02,
      "answers": ["Modern favorites that almost everyone enjoys are The Shawshank Redemption, The Dark Knight, "
                  "Inception, Parasite, Spider-Man: Into the Spider-Verse, Top Gun: Maverick and Everything "
-                 "Everywhere All at Once. If you tell me what you're in the mood for, funny, scary or "
-                 "feel-good, I can narrow it down."]},
+                 "Everywhere All at Once. Tell me your mood, funny, scary or feel-good, and I can narrow "
+                 "it down."],
+     "now": "For what's in theaters this week, Rotten Tomatoes or your local cinema's app shows the lineup."},
     {"id": "ent.family_movies",
      "any": ["movie*", "film*"],
      "also": [["family", "kids", "kid", "children", "animated", "animation", "pixar", "disney"]],
@@ -101,7 +103,8 @@ LISTS = [
              "theater*", "theatre*", "musical*", "world series"],
      "answers": ["Shows that almost everyone enjoys include Breaking Bad, Stranger Things, The Office, "
                  "Friends, Game of Thrones, Ted Lasso and The Crown. For something light, try Ted Lasso or "
-                 "The Office; for a gripping binge, Breaking Bad or Stranger Things."]},
+                 "The Office; for a gripping binge, Breaking Bad or Stranger Things."],
+     "now": "To see what's trending this week, check the Top 10 row on Netflix or your streaming app."},
     {"id": "ent.kids_shows",
      "any": ["tv show*", "show", "shows", "series", "cartoon*"],
      "also": [["kids", "kid", "children", "child", "toddler*", "preschool*", "family"]],
@@ -124,7 +127,8 @@ LISTS = [
      "any": ["anime*"],
      "answers": ["Popular anime series include Attack on Titan, Demon Slayer, One Piece, My Hero Academia, "
                  "Fullmetal Alchemist: Brotherhood, Death Note, Spy x Family and Jujutsu Kaisen. Studio Ghibli "
-                 "films like Spirited Away and My Neighbor Totoro are a great start too."]},
+                 "films like Spirited Away and My Neighbor Totoro are a great start too."],
+     "now": "Crunchyroll's Popular tab shows what's airing and trending each season."},
     {"id": "ent.streaming_services",
      "any": ["streaming service*", "streaming platform*", "streaming app*", "streaming site*",
              "streaming option*", "streaming subscription*", "streaming"],
@@ -137,7 +141,8 @@ LISTS = [
      "answers": ["Some of the most popular podcasts are The Daily (news), Stuff You Should Know (fun "
                  "explainers), Serial (true crime), Radiolab (science), Conan O'Brien Needs a Friend (comedy), "
                  "The Joe Rogan Experience and Freakonomics Radio. Stuff You Should Know is a great start if "
-                 "you like learning something new."]},
+                 "you like learning something new."],
+     "now": "Apple Podcasts and Spotify both show a Top Podcasts chart that updates daily."},
     {"id": "ent.musicals",
      "any": ["musical", "musicals", "broadway show*", "west end show*", "broadway"],
      "answers": ["Some of the most popular musicals are Hamilton, The Lion King, Wicked, Les Miserables, The "
@@ -210,4 +215,33 @@ LISTS = [
                  "filming), stay quiet during the show and save noisy snacks for intermission, don't leave or "
                  "squeeze past people mid-scene, and applaud after songs and at the curtain call. Smart casual "
                  "clothes are fine almost everywhere."]},
+    {"id": "ent.two_player_games",
+     "any": ["board game*", "game*", "card game*", "tabletop game*"],
+     "also": [["two player*", "2 player*", "for two", "for 2", "two people", "couple*", "my partner", "my wife",
+               "my husband", "my boyfriend", "my girlfriend"]],
+     "not": ["video", "online", "xbox", "playstation", "switch", "pc"],
+     "answers": ["Great two-player board games are 7 Wonders Duel, Jaipur, Patchwork, Lost Cities, Codenames: "
+                 "Duet, Azul and Splendor (both play well with two), plus classics like chess, backgammon and "
+                 "cribbage. 7 Wonders Duel and Jaipur were designed just for two."]},
+    {"id": "ent.date_movies",
+     "any": ["movie*", "film*"],
+     "also": [["date night", "romantic", "romance", "couple*", "valentine*", "date"]],
+     "not": ["genre*", "festival*", "release date*", "up to date"],
+     "answers": ["Great date-night movies are La La Land, Crazy, Stupid, Love, The Princess Bride, About Time, "
+                 "10 Things I Hate About You, Crazy Rich Asians, Before Sunrise and The Notebook. La La Land and "
+                 "The Princess Bride please almost everyone."]},
+    {"id": "ent.halloween_costumes",
+     "any": ["costume*", "fancy dress", "dress up idea*"],
+     "answers": ["Popular Halloween costumes are witches, vampires, superheroes like Spider-Man and Wonder Woman, "
+                 "pirates, ghosts, zombies, princesses, dinosaurs, Wednesday Addams and Harry Potter characters. "
+                 "Group costumes, like the Scooby-Doo gang or the Ghostbusters, are fun for friends and "
+                 "families."]},
+    {"id": "ent.conversation_starters",
+     "any": ["conversation starter*", "topics to talk about", "things to talk about", "ice breaker*",
+             "icebreaker*", "conversation topic*", "questions to ask"],
+     "not": ["interview*", "doctor*", "vet*", "landlord*", "teacher*"],
+     "answers": ["Good conversation starters are 'What's been the best part of your week?', 'Working on anything "
+                 "exciting lately?', 'What do you like to do on weekends?', 'Been anywhere fun recently?', 'Read "
+                 "or watched anything good?' and 'How do you know the host?'. Open questions about their "
+                 "interests keep things flowing."]},
 ]

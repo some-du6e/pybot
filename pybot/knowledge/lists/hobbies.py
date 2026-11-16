@@ -145,7 +145,8 @@ LISTS = [
              "thriller*", "sci fi", "science fiction", "horror", "classic*"],
      "answers": ["Much-loved books worth reading are To Kill a Mockingbird, 1984, Pride and Prejudice, The "
                  "Hobbit, The Kite Runner, and modern favorites like Where the Crawdads Sing, Project Hail Mary "
-                 "and The Midnight Library. Tell me a genre you enjoy and I can suggest more like it."]},
+                 "and The Midnight Library. Tell me a genre you enjoy and I can suggest more like it."],
+     "now": "The New York Times best-seller list is the quickest way to see what people are reading this week."},
     {"id": "hobby.classic_books",
      "any": ["book*", "novel*", "literature", "read"],
      "also": [["classic*", "everyone should read", "must read*", "great"]],
@@ -244,4 +245,10 @@ LISTS = [
      "answers": ["Popular chess openings for beginners are the Italian Game (1.e4 e5 2.Nf3 Nc6 3.Bc4), the "
                  "Ruy Lopez, the Queen's Gambit, the London System, and the Sicilian Defense against 1.e4. "
                  "Focus on controlling the center, developing knights and bishops, and castling early."]},
+    {"id": "hobby.telescopes",
+     "any": ["telescope*", "stargazing gear", "astronomy gear", "astronomy equipment"],
+     "answers": ["Good beginner telescopes are tabletop Dobsonians like the Sky-Watcher Heritage 130P or Zhumell "
+                 "Z114, a 6 or 8 inch Dobsonian (the best value for planets and galaxies), and the Celestron "
+                 "StarSense Explorer range, which uses your phone to find objects. A pair of 10x50 binoculars is "
+                 "a great cheap start."]},
 ]

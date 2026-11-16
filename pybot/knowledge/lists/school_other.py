@@ -390,9 +390,10 @@ LISTS = [
                  "Aztecs and the Inca."]},
     {"id": "hist.inventions",
      "any": ["invention*", "inventions that changed the world"],
-     "answers": ["Some of the most important inventions are the wheel, the printing press, the compass, the "
-                 "steam engine, the light bulb, the telephone, vaccines, the airplane, the computer and the "
-                 "internet. The printing press (around 1440) spread knowledge faster than anything before it."]},
+     "answers": ["The printing press is often named the most important: Gutenberg's machine (around 1440) made books "
+                 "cheap and spread knowledge fast. Other world-changing inventions are the wheel, the compass, the "
+                 "steam engine, electric light, vaccines, the telephone, the airplane, the computer and the "
+                 "internet."]},
     {"id": "hist.inventors",
      "any": ["inventor*", "famous scientist*", "scientists"],
      "answers": ["Famous inventors and scientists include Thomas Edison (light bulb, phonograph), Alexander "
@@ -425,4 +426,51 @@ LISTS = [
                  "indoors (homes, temples, some restaurants), don't tip, keep quiet on trains, don't eat while "
                  "walking, and never stand chopsticks upright in rice. Learning a few phrases like 'arigatou "
                  "gozaimasu' goes a long way."]},
+    {"id": "hist.women_scientists",
+     "any": ["scientist*", "inventor*", "mathematician*", "women in science", "astronaut*", "engineer*"],
+     "also": [["female", "women", "woman", "girls", "lady", "ladies"]],
+     "answers": ["Famous women in science include Marie Curie (radioactivity, two Nobel Prizes), Rosalind Franklin "
+                 "(the structure of DNA), Ada Lovelace (the first computer program), Katherine Johnson (NASA "
+                 "orbit math), Jane Goodall (chimpanzees), Rachel Carson (environmental science), Grace Hopper "
+                 "(programming) and Jennifer Doudna (CRISPR gene editing)."]},
+    {"id": "sci.kids_experiments",
+     "any": ["science experiment*", "experiment*", "science project*", "science activit*", "stem activit*"],
+     "not": ["animal*", "lab rat*"],
+     "answers": ["Fun science experiments for kids are the baking soda and vinegar volcano, Mentos in soda, "
+                 "growing salt or sugar crystals, a homemade lava lamp with oil, water and a fizzy tablet, oobleck "
+                 "(cornstarch and water), invisible ink with lemon juice, and making a rainbow with a glass of "
+                 "water in sunlight."]},
+    {"id": "lang.spanish_phrases",
+     "any": ["phrase*", "words", "expression*", "greeting*", "things to say", "basic*"],
+     "also": [["spanish"]],
+     "answers": ["Handy Spanish phrases are hola (hello), buenos dias (good morning), por favor (please), gracias "
+                 "(thank you), de nada (you're welcome), como estas? (how are you?), donde esta el bano? (where "
+                 "is the bathroom?), cuanto cuesta? (how much is it?) and no entiendo (I don't understand)."]},
+    {"id": "lang.french_phrases",
+     "any": ["phrase*", "words", "expression*", "greeting*", "things to say", "basic*"],
+     "also": [["french"]],
+     "answers": ["Useful French phrases are bonjour (hello), bonsoir (good evening), s'il vous plait (please), "
+                 "merci (thank you), excusez-moi (excuse me), parlez-vous anglais? (do you speak English?), ou sont "
+                 "les toilettes? (where is the bathroom?), l'addition, s'il vous plait (the check, please) and au "
+                 "revoir (goodbye)."]},
+    {"id": "lang.italian_phrases",
+     "any": ["phrase*", "words", "expression*", "greeting*", "things to say", "basic*"],
+     "also": [["italian"]],
+     "answers": ["Useful Italian phrases are ciao (hi or bye), buongiorno (good morning), per favore (please), "
+                 "grazie (thank you), prego (you're welcome), scusi (excuse me), quanto costa? (how much is it?), "
+                 "dov'e il bagno? (where is the bathroom?) and il conto, per favore (the check, please)."]},
+    {"id": "lang.japanese_phrases",
+     "any": ["phrase*", "words", "expression*", "greeting*", "things to say", "basic*"],
+     "also": [["japanese"]],
+     "answers": ["Useful Japanese phrases are konnichiwa (hello), arigatou gozaimasu (thank you very much), "
+                 "sumimasen (excuse me or sorry), onegaishimasu (please), hai and iie (yes and no), eigo wa "
+                 "hanasemasu ka? (do you speak English?), ikura desu ka? (how much is it?) and toire wa doko desu "
+                 "ka? (where is the toilet?)."]},
+    {"id": "lang.german_phrases",
+     "any": ["phrase*", "words", "expression*", "greeting*", "things to say", "basic*"],
+     "also": [["german"]],
+     "answers": ["Useful German phrases are hallo (hello), guten Morgen (good morning), bitte (please, and "
+                 "you're welcome), danke (thank you), entschuldigung (excuse me), sprechen Sie Englisch? (do you "
+                 "speak English?), wie viel kostet das? (how much is it?), wo ist die Toilette? (where is the "
+                 "toilet?) and tschuss (bye)."]},
 ]

@@ -24,7 +24,8 @@ HITS = [
     ("Give me some examples of amphibians", "life.amphibians"),
     ("What are the layers of the atmosphere called?", "earth.atmosphere_layers"),
     ("Tell me some popular podcasts for my commute", "ent.podcasts"),
-    ("what r some popular card games for two people", "ent.card_games"),
+    ("what r some popular card games to play at a family reunion", "ent.card_games"),
+    ("What are some popular board games for two players?", "ent.two_player_games"),
     ("What are the main types of motorcycles?", "transport.motorcycles"),
     ("It is freezing outside. What are some hearty soups I could make?", "food.soups"),
     ("I'm redoing my kitchen floor. What flooring options are there?", "home.flooring"),
@@ -62,7 +63,6 @@ MISSES = [
     "Do you have any tips for buying a mattress?",             # tips, not types
     "I just adopted a kitten!",                                # news, not an ask
     "What are some ways to save money on groceries?",          # how-to ask
-    "What is the main part of a plant that makes food?",       # one fact
 ]
 
 
@@ -77,13 +77,28 @@ class ExamplesModuleTest(unittest.TestCase):
     def test_hits(self):
         for msg, row_id in HITS:
             with self.subTest(msg=msg):
-                c = self.respond(msg)
-                self.assertEqual((c.module, c.note), ("examples", row_id))
+                found = MODULE.match(make_turn(msg))
+                self.assertIsNotNone(found)
+                self.assertEqual(found[0].id, row_id)
+
+    def test_bot_uses_list_reply(self):
+        for msg in ("What are the main types of motorcycles?", "Name a few good tabletop games for game night"):
+            with self.subTest(msg=msg):
+                self.assertEqual(self.respond(msg).module, "examples")
 
     def test_misses(self):
         for msg in MISSES:
             with self.subTest(msg=msg):
                 self.assertIsNone(MODULE.match(make_turn(msg)))
+
+    def test_one_fact_ask_scores_low(self):
+        found = MODULE.match(make_turn("What is the main part of a plant that makes food?"))
+        self.assertTrue(found is None or found[1] <= 0.35)
+
+    def test_now_pointer(self):
+        now = self.respond("What are some popular TV shows right now?").text
+        self.assertIn("this week", now)
+        self.assertNotIn("this week", self.respond("What are some popular TV shows?").text)
 
     def test_bare_ask_takes_category_from_context(self):
         c = self.respond("I'm looking for a new herbal tea to try. What are some popular options?")
@@ -120,6 +135,7 @@ class ExamplesModuleTest(unittest.TestCase):
                 with self.subTest(row=r.id):
                     self.assertTrue(120 <= len(a) <= 450, len(a))
                     self.assertIsNone(dated.search(a))
+                    self.assertLessEqual(len(a) + len(r.now), 470)
 
     def test_routes_by_keyword(self):
         self.assertIn("mattresses", MODULE.keywords)

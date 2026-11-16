@@ -187,4 +187,23 @@ LISTS = [
                  "broad-spectrum sunscreen (SPF 30 or higher) every morning. Popular extras are vitamin C "
                  "serum, hyaluronic acid for hydration, niacinamide for oily skin and retinol at night for "
                  "aging."]},
+    {"id": "health.flu_symptoms",
+     "any": ["sign*", "symptom*"],
+     "also": [["flu", "influenza"]],
+     "answers": ["Common flu symptoms are a sudden fever, chills, body aches, a dry cough, sore throat, headache, "
+                 "tiredness and a runny or stuffy nose; children may also vomit. Rest, fluids and fever reducers "
+                 "help, and see a doctor quickly if you have trouble breathing or are in a high-risk group."]},
+    {"id": "health.cold_symptoms",
+     "any": ["sign*", "symptom*"],
+     "also": [["cold", "colds"]],
+     "not": ["flu", "influenza", "weather", "cold water", "hypotherm*"],
+     "answers": ["Common cold symptoms are a runny or stuffy nose, sneezing, a sore or scratchy throat, a mild "
+                 "cough, a slight headache, and sometimes a low fever. They usually build over a day or two and "
+                 "clear within a week to ten days; rest, fluids, honey and saline rinses help."]},
+    {"id": "health.phobias",
+     "any": ["phobia*", "fears", "common fear*", "irrational fear*"],
+     "answers": ["Common phobias are arachnophobia (spiders), acrophobia (heights), claustrophobia (tight spaces), "
+                 "aerophobia (flying), ophidiophobia (snakes), glossophobia (public speaking), cynophobia (dogs) "
+                 "and trypophobia (clusters of small holes). Gradual exposure with a therapist helps most "
+                 "phobias."]},
 ]

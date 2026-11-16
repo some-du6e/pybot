@@ -15,14 +15,16 @@ LISTS = [
              "wedding*", "party", "makeup", "nail*", "martial", "art", "arts"],
      "answers": ["Artists with huge, lasting followings include Taylor Swift, The Weeknd, Beyonce, Ed Sheeran, "
                  "Billie Eilish, Drake, Bad Bunny and BTS, plus timeless bands like the Beatles and Queen. "
-                 "Tell me a song you love and I can suggest artists with a similar sound."]},
+                 "Tell me a song you love and I can suggest artists with a similar sound."],
+     "now": "For this week's biggest hits, check the Billboard Hot 100 or Spotify's Today's Top Hits playlist."},
     {"id": "music.songs",
      "any": ["song", "songs", "hit song*", "music hits", "chart hits", "tune", "tunes"],
      "not": ["genre*", "karaoke", "wedding*", "lullab*", "kids", "children", "birthday", "workout*",
              "christmas", "road trip*"],
      "answers": ["Songs that became huge hits and are still everywhere include Blinding Lights by The Weeknd, "
                  "Shape of You by Ed Sheeran, Bad Guy by Billie Eilish, Anti-Hero by Taylor Swift, Flowers by "
-                 "Miley Cyrus, Uptown Funk by Mark Ronson and Bruno Mars, and As It Was by Harry Styles."]},
+                 "Miley Cyrus, Uptown Funk by Mark Ronson and Bruno Mars, and As It Was by Harry Styles."],
+     "now": "For this week's biggest songs, check the Billboard Hot 100 or Spotify's Top 50 playlist."},
     {"id": "music.workout_songs",
      "any": ["song*", "music", "playlist*"],
      "also": [["workout*", "gym", "running", "run", "exercise*", "lifting", "cardio"]],
@@ -70,6 +72,7 @@ LISTS = [
                  "often counted as a fifth group."]},
     {"id": "music.guitars",
      "any": ["guitar*"],
+     "not": ["song*", "chord*", "tune*", "lesson*"],
      "answers": ["The main types of guitar are the classical guitar (soft nylon strings), the acoustic "
                  "steel-string guitar (bright and loud, great for pop and folk), the electric guitar (needs an "
                  "amp, for rock and blues) and the bass guitar. Beginners often start on a classical or "
@@ -95,4 +98,22 @@ LISTS = [
      "answers": ["Good things to bring to a concert are your ticket (on your phone, fully charged), ID, "
                  "earplugs, a small portable charger, some cash or a card, and comfortable shoes. Check the "
                  "venue's bag policy first, since many only allow small clear bags."]},
+    {"id": "music.guitar_songs",
+     "any": ["song*", "tune*", "pieces"],
+     "also": [["guitar*", "chords"]],
+     "answers": ["Easy guitar songs for beginners are Knockin' on Heaven's Door (Bob Dylan), Horse with No Name "
+                 "(America, just two chords), Wonderwall (Oasis), Three Little Birds (Bob Marley), Riptide (Vance "
+                 "Joy), Stand by Me and Sweet Home Alabama. Most use the same few chords: G, C, D, E minor and A "
+                 "minor."]},
+    {"id": "music.piano_songs",
+     "any": ["song*", "tune*", "pieces"],
+     "also": [["piano*", "keyboard*"]],
+     "answers": ["Easy piano pieces for beginners are Ode to Joy, Heart and Soul, Chopsticks, the opening of Fur "
+                 "Elise, Let It Be (the Beatles), Someone Like You (Adele), Hallelujah and River Flows in You by "
+                 "Yiruma. Learning the right hand melody first, then adding simple chords, makes them easier."]},
+    {"id": "music.classic_rock",
+     "any": ["rock band*", "rock artist*", "rock music", "rock song*", "classic rock", "rock group*", "rock and roll"],
+     "answers": ["Classic rock bands everyone should hear are the Beatles, the Rolling Stones, Led Zeppelin, Pink "
+                 "Floyd, Queen, the Who, AC/DC, Fleetwood Mac and the Eagles. Great starting albums are Queen's "
+                 "Greatest Hits, Pink Floyd's The Dark Side of the Moon and Fleetwood Mac's Rumours."]},
 ]

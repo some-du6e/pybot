@@ -85,11 +85,26 @@ LISTS = [
     {"id": "family.birthday_parties",
      "any": ["birthday*", "party idea*", "party theme*", "parties"],
      "also": [["birthday*", "party", "parties", "celebrat*", "theme*"]],
-     "not": ["gift*", "present*", "cake*"],
-     "answers": ["Fun birthday party ideas include a themed party (superheroes, dinosaurs, unicorns, Harry "
-                 "Potter), a backyard movie night, a pizza-making or baking party, bowling or a trampoline "
-                 "park, a scavenger hunt or a craft party, and for adults an escape room or a dinner with "
-                 "friends."]},
+     "not": ["gift*", "present*", "cake*", "surprise"],
+     "answers": ["Fun birthday ideas are a dinner with close friends at a favorite restaurant, a backyard barbecue "
+                 "or garden party, a themed party (a favorite decade, movie or game), an experience like an escape "
+                 "room, cooking class or concert, a weekend trip, or a cozy game night. For kids, a themed party "
+                 "with a craft or a scavenger hunt is always a hit."]},
+    {"id": "family.surprise_party",
+     "any": ["party*", "celebration*", "idea*", "surprise*", "ways"],
+     "also": [["surprise"]],
+     "answers": ["Great surprise party ideas: gather close friends and family at a favorite restaurant or a "
+                 "backyard dinner, decorate with photos from through the years, collect a video of messages from "
+                 "people who can't come, pick a theme they love (a decade, a movie, a garden tea party), and have "
+                 "someone they trust bring them along on a believable pretext."]},
+    {"id": "family.kids_birthday",
+     "any": ["birthday*", "party idea*", "party theme*", "parties", "party"],
+     "also": [["kid", "kids", "child", "children", "son", "daughter", "toddler*", "year old", "boy", "girl"]],
+     "not": ["gift*", "present*", "cake*", "surprise"],
+     "answers": ["Fun kids' birthday ideas are a themed party (dinosaurs, superheroes, unicorns, space or Harry "
+                 "Potter), a backyard treasure hunt, a pizza-making or cupcake-decorating party, a craft or slime "
+                 "party, a trip to a trampoline park, bowling alley or swimming pool, and a movie sleepover for "
+                 "older kids. Two hours is plenty for little ones."]},
     {"id": "family.activities",
      "any": ["family activit*", "activit*", "things to do", "thing to do", "fun ideas", "outings", "family fun",
              "ways to spend time", "family day*"],
@@ -300,6 +315,15 @@ LISTS = [
                  "bristle brush), a gentle pet shampoo such as an oatmeal formula, nail clippers, ear cleaner "
                  "and a pet toothbrush with enzyme toothpaste. For eco-friendly picks, look for plant-based, "
                  "biodegradable shampoos and bamboo-handled brushes."]},
+    {"id": "pets.eco_grooming",
+     "any": ["grooming product*", "grooming supplies", "grooming tool*", "shampoo*", "grooming item*", "products",
+             "brush*"],
+     "also": [_PET + ["grooming"], ["eco*", "natural", "organic", "green", "sustainable", "biodegradable",
+                                     "environment*", "plant based", "non toxic"]],
+     "answers": ["Popular eco-friendly grooming picks are plant-based, biodegradable shampoos like Earthbath, "
+                 "Burt's Bees for Pets and 4-Legger, bamboo-handled brushes and combs, compostable poop bags, and "
+                 "refillable or bulk shampoo to cut plastic. Look for formulas free of sulfates, parabens and "
+                 "artificial fragrance, which are gentler on sensitive skin too."]},
     {"id": "pets.puppy_supplies",
      "any": ["supplies", "essentials", "things i need", "things i will need", "items", "stuff", "checklist"],
      "also": [_DOG],
@@ -332,4 +356,53 @@ LISTS = [
      "answers": ["Owning a pet lowers stress and loneliness, gets you moving (dog owners walk far more), can "
                  "lower blood pressure, and adds routine and fun to your days. Adopting from a shelter also "
                  "saves a life and usually costs less than buying from a breeder."]},
+    {"id": "family.wedding_themes",
+     "any": ["wedding theme*", "wedding idea*", "theme*", "wedding decor*", "wedding style*"],
+     "also": [["wedding*", "reception*"]],
+     "answers": ["Popular wedding themes are rustic barn or farmhouse, boho with dried flowers and macrame, "
+                 "classic black-tie elegance, garden or greenhouse, beach, vintage, minimalist modern, and "
+                 "seasonal looks like a winter wonderland or an autumn harvest. Choosing a theme that suits your "
+                 "venue makes the decor feel natural."]},
+    {"id": "family.baby_names",
+     "any": ["baby name*", "names for a baby", "names for my baby", "name*"],
+     "also": [["baby", "babies", "newborn", "boy name*", "girl name*", "son", "daughter", "pregnant", "expecting"]],
+     "not": ["dog*", "cat*", "pet*", "puppy", "kitten*"],
+     "answers": ["Popular baby names in the US include Olivia, Emma, Charlotte, Amelia and Sophia for girls, and "
+                 "Liam, Noah, Oliver, James and Elijah for boys. Classic names like Henry, Theodore, Eleanor and "
+                 "Violet have been climbing too. Saying the full name out loud with your surname is a good "
+                 "test."]},
+    {"id": "pets.dog_names",
+     "any": ["name*", "names for a dog", "dog name*", "puppy name*"],
+     "also": [_DOG],
+     "answers": ["Popular dog names are Luna, Bella, Daisy, Lucy and Bailey for girls, and Max, Charlie, Cooper, "
+                 "Milo and Buddy for boys. Short names with one or two syllables, like Max or Luna, are easiest "
+                 "for a dog to learn, and avoid names that sound like commands such as 'sit' or 'no'."]},
+    {"id": "pets.cat_names",
+     "any": ["name*", "cat name*", "kitten name*"],
+     "also": [_CAT],
+     "answers": ["Popular cat names are Luna, Bella, Lily, Nala and Cleo for girls, and Oliver, Leo, Milo, "
+                 "Simba and Charlie for boys. Food names like Mochi, Pepper or Biscuit are fun too, and cats "
+                 "respond best to names with a clear 'ee' sound."]},
+    {"id": "pets.dog_tricks",
+     "any": ["trick*", "command*", "cue*", "things to teach"],
+     "also": [_DOG],
+     "answers": ["Popular dog tricks to teach are sit, down, stay, shake or paw, spin, roll over, play dead, high "
+                 "five, speak and 'leave it'. Teach one at a time in 5-minute sessions with small treats, and "
+                 "always end on a success."]},
+    {"id": "pets.cat_behaviors",
+     "any": ["behavio*", "habit*", "body language", "signs", "things cats do"],
+     "also": [_CAT],
+     "not": ["ill*", "sick*", "disease*", "pain"],
+     "answers": ["Common cat behaviors are kneading (a comforting habit from kittenhood), slow blinking (a sign "
+                 "of trust), headbutting and rubbing to mark you with their scent, scratching to keep claws "
+                 "healthy, chattering at birds, bringing you 'gifts', and night-time zoomies. A thrashing tail "
+                 "usually means irritation."]},
+    {"id": "pets.dog_behaviors",
+     "any": ["behavio*", "habit*", "body language", "things dogs do"],
+     "also": [_DOG],
+     "not": ["ill*", "sick*", "disease*", "pain", "problem*", "aggress*", "bark*", "bite*", "biting"],
+     "answers": ["Common dog behaviors are tail wagging (a loose, wide wag means happy), play bows with the front "
+                 "end down, leaning on you for comfort, sniffing everything to read the news, circling before "
+                 "lying down, digging, and the post-bath zoomies. A tucked tail or yawning and lip licking can "
+                 "signal stress."]},
 ]

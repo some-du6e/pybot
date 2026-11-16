@@ -6,7 +6,7 @@ _HEALTHY = ["healthy", "healthier", "healthiest", "nutritious", "nutrient*", "ba
 LISTS = [
     {"id": "food.breakfast",
      "any": ["breakfast*", "brunch*"],
-     "not": ["cereal brand*"],
+     "not": ["cereal*", "granola", "muesli"],
      "answers": ["Popular breakfast foods include eggs (scrambled, fried or in an omelet), pancakes and "
                  "waffles, oatmeal, yogurt with granola and fruit, avocado toast, bacon or sausage, and "
                  "breakfast burritos. For something quick and filling, Greek yogurt with berries or peanut "
@@ -102,7 +102,7 @@ LISTS = [
                  "while black tea is stronger and pairs well with milk."]},
     {"id": "food.coffee_drinks",
      "any": ["coffee*", "espresso drink*", "cafe drink*", "coffee shop drink*"],
-     "not": ["maker*", "machine*", "grinder*", "table*", "shop near*", "brand*"],
+     "not": ["maker*", "machine*", "grinder*", "table*", "shop near*", "brand*", "bean*", "roast*"],
      "answers": ["Popular coffee drinks are espresso, americano (espresso and hot water), cappuccino (espresso, "
                  "steamed milk and thick foam), latte (more milk, less foam), flat white, mocha (with "
                  "chocolate), macchiato and cold brew. A latte is the gentlest start if you're new to "
@@ -312,7 +312,8 @@ LISTS = [
                  "lentils, tofu and nuts give you plenty of protein."]},
     {"id": "food.proteins",
      "any": ["protein*", "source* of protein", "protein source*", "high protein food*"],
-     "not": ["powder*", "shake*", "bar", "bars", "dog*", "cat*", "pet*", "cell*", "dna"],
+     "not": ["powder*", "shake*", "bar", "bars", "dog*", "cat*", "pet*", "cell*", "dna", "vegetarian*", "vegan*",
+             "plant based", "meat free", "without meat", "no meat"],
      "answers": ["Good protein sources are chicken breast, fish like salmon and tuna, eggs, Greek yogurt, "
                  "cottage cheese, lean beef, tofu and tempeh, lentils, chickpeas, beans and nuts. Vegetarians "
                  "can mix beans, lentils, tofu and dairy to get plenty."]},
@@ -357,4 +358,80 @@ LISTS = [
      "answers": ["Popular cooking herbs are basil, parsley, cilantro (coriander), rosemary, thyme, mint, "
                  "oregano, dill and chives. Basil, mint and parsley are also easy to grow on a sunny "
                  "windowsill."]},
+    {"id": "food.cereals",
+     "any": ["cereal*", "granola*", "muesli"],
+     "answers": ["Popular breakfast cereals include Cheerios, Honey Nut Cheerios, Frosted Flakes, Cinnamon Toast "
+                 "Crunch, Lucky Charms, Froot Loops, Special K, Raisin Bran and granola or muesli. For a healthier "
+                 "bowl, pick one with at least 3 grams of fiber and under 10 grams of sugar, or try plain oats "
+                 "with fruit."]},
+    {"id": "food.coffee_beans",
+     "any": ["bean*", "roast*"],
+     "also": [["coffee"]],
+     "answers": ["The two main coffee beans are Arabica (smoother and sweeter, about 60% of the world's coffee) "
+                 "and Robusta (stronger and more bitter, with nearly twice the caffeine), plus rarer Liberica and "
+                 "Excelsa. Beans are also sold by roast: light (bright and fruity), medium, and dark (bold and "
+                 "smoky)."]},
+    {"id": "food.vegetarian_protein",
+     "any": ["protein*", "source* of protein", "protein source*"],
+     "also": [["vegetarian*", "vegan*", "plant based", "meat free", "without meat", "no meat", "plant protein*"]],
+     "answers": ["Great vegetarian protein sources are lentils, chickpeas and beans, tofu, tempeh and edamame, "
+                 "eggs, Greek yogurt and cottage cheese, quinoa, nuts and seeds, and peanut butter. Pairing beans "
+                 "with grains, like rice and beans, gives you all the essential amino acids."]},
+    {"id": "food.lunch",
+     "any": ["lunch*"],
+     "not": ["kid*", "child*", "school", "break*"],
+     "answers": ["Easy lunch ideas are grain bowls with rice or quinoa, roasted veggies and chicken or chickpeas, "
+                 "wraps with hummus and turkey, pasta salad, soup in a thermos, leftovers from dinner, bento-style "
+                 "boxes with cheese, crackers, fruit and veggies, and big salads topped with a protein so they keep "
+                 "you full."]},
+    {"id": "food.kids_lunch",
+     "any": ["lunch*", "lunchbox*", "lunch box*"],
+     "also": [["kid*", "child*", "school", "son", "daughter", "toddler*"]],
+     "answers": ["Kid-friendly packed lunches are mini sandwiches or wraps, pasta salad, cheese cubes with "
+                 "crackers, cucumber and carrot sticks with hummus, apple slices or grapes, yogurt tubes, "
+                 "homemade muffins, and leftover pizza or quesadillas. Bento-style boxes with a little of "
+                 "everything get picky eaters to try more."]},
+    {"id": "food.picnic",
+     "any": ["food*", "snack*", "thing* to bring", "dish*", "idea*", "recipe*", "what to bring", "bring"],
+     "also": [["picnic*"]],
+     "answers": ["Great picnic foods are sandwiches or wraps, pasta or grain salads, cheese and crackers, cut "
+                 "fruit like grapes and watermelon, veggies with hummus, chips, deviled eggs, cookies or brownies, "
+                 "and lemonade or iced tea. Pack a cooler with ice packs and skip mayonnaise-heavy dishes on hot "
+                 "days."]},
+    {"id": "food.camping_food",
+     "any": ["recipe*", "food*", "meal*", "dish*", "snack*", "breakfast*", "dinner*"],
+     "also": [["camping", "campfire", "camp", "campsite"]],
+     "answers": ["Easy camping meals are foil-packet dinners (sausage or chicken with potatoes and veggies), "
+                 "campfire chili, hot dogs and burgers, breakfast burritos made ahead, one-pot pasta, skillet "
+                 "quesadillas, and s'mores or banana boats for dessert. Chop and pack everything at home to save "
+                 "time at camp."]},
+    {"id": "food.side_dishes",
+     "any": ["side dish*", "sides", "side*"],
+     "not": ["steak*", "side effect*", "side hustle*", "side job*", "outside", "side of the"],
+     "answers": ["Popular side dishes include roasted vegetables, mashed potatoes, rice pilaf, a garden salad, "
+                 "garlic bread, corn on the cob, coleslaw, mac and cheese and green beans with almonds. Roasting "
+                 "any vegetable at high heat with olive oil and salt is the easiest crowd-pleaser."]},
+    {"id": "food.steak_sides",
+     "any": ["side dish*", "sides", "side*", "goes with", "go with", "serve with"],
+     "also": [["steak*"]],
+     "answers": ["Great sides for steak are baked or mashed potatoes, crispy roast potatoes or fries, creamed "
+                 "spinach, garlic butter mushrooms, grilled asparagus, a wedge or Caesar salad, mac and cheese, "
+                 "and corn on the cob. A simple green salad balances a rich steak nicely."]},
+    {"id": "food.oatmeal_toppings",
+     "any": ["topping*", "add in*", "mix in*"],
+     "also": [["oatmeal", "oats", "porridge", "overnight oats"]],
+     "answers": ["Popular oatmeal toppings are sliced banana, berries, a spoonful of peanut or almond butter, "
+                 "chopped nuts, chia or flax seeds, cinnamon, a drizzle of honey or maple syrup, Greek yogurt, and "
+                 "grated apple with cinnamon. Stirring in a scoop of protein powder or an egg white adds staying "
+                 "power."]},
+    {"id": "food.sports_drinks",
+     "any": ["sports drink*", "electrolyte drink*", "electrolyte*", "hydration drink*"],
+     "answers": ["Popular sports drinks are Gatorade, Powerade, BodyArmor and electrolyte mixes like Liquid I.V., "
+                 "Nuun and LMNT. For workouts under an hour plain water is enough; sports drinks help in long, hot "
+                 "or very sweaty sessions."]},
+    {"id": "food.energy_drinks",
+     "any": ["energy drink*"],
+     "answers": ["Popular energy drinks are Red Bull, Monster, Celsius, Rockstar and Bang, with roughly 80 to 300 "
+                 "mg of caffeine a can. Keep it to one a day at most, avoid them late in the day, and never mix "
+                 "them with alcohol."]},
 ]

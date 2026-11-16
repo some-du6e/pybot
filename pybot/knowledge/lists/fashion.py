@@ -61,9 +61,9 @@ LISTS = [
                  "scarf brightens a dark coat."]},
     {"id": "fashion.scarves",
      "any": ["scarf", "scarves", "shawl*", "pashmina*"],
-     "answers": ["Popular scarf styles are chunky knit and blanket scarves for winter, infinity scarves, "
-                 "cashmere wraps and silk square scarves for spring. Camel, cream, gray, black, burgundy and "
-                 "classic plaid go with almost every coat, and a bright red or mustard adds a pop of color."]},
+     "answers": ["The most popular scarf colors are camel, cream, gray, black, burgundy and classic plaid, which go "
+                 "with almost any coat, plus a bright red or mustard for a pop of color. Chunky knit and blanket "
+                 "scarves are the cozy winter picks, while silk squares and light cotton wraps suit spring."]},
     {"id": "fashion.trends",
      "any": ["fashion trend*", "trend*", "in style", "in fashion", "fashionable", "runway*", "fashion look*",
              "what people are wearing", "stylish"],
@@ -72,7 +72,8 @@ LISTS = [
      "answers": ["Styles that keep coming back are wide-leg trousers, oversized blazers, straight-leg jeans, "
                  "white sneakers, trench coats, slip skirts and quiet-luxury basics in neutral tones, with pops "
                  "of color like burgundy or cobalt. Adding one trendy piece to classic basics is the easiest "
-                 "way to look current."]},
+                 "way to look current."],
+     "now": "For each season's runway looks, Vogue Runway and the 'new in' pages of big stores show what's current."},
     {"id": "fashion.summer_trends",
      "any": ["trend*", "in style", "in fashion", "fashionable", "popular look*", "styles", "looks", "outfit*",
              "what to wear", "what people are wearing"],
@@ -170,9 +171,9 @@ LISTS = [
      "any": ["fashion brand*", "clothing brand*", "clothes brand*", "designer brand*", "brands of clothes",
              "brands of clothing", "fashion label*", "clothing store*", "clothes store*", "fashion house*",
              "luxury brand*", "places to buy clothes", "stores to buy clothes"],
-     "answers": ["Popular clothing brands range from affordable Uniqlo, H&M, Zara and Gap to mid-range Levi's, "
-                 "J.Crew and Madewell, sporty Nike, Adidas and Lululemon, and luxury houses like Gucci, "
-                 "Prada, Chanel and Ralph Lauren. Uniqlo is great for quality basics at a fair price."]},
+     "answers": ["Brands worth checking out are Uniqlo and Everlane for quality basics, Zara and H&M for affordable "
+                 "trends, Reformation and Ganni for fresh, playful pieces, COS, Aritzia and & Other Stories for "
+                 "modern minimalist style, Levi's and Madewell for denim, and Patagonia for outdoor-inspired wear."]},
     {"id": "fashion.styles",
      "any": ["fashion style*", "clothing style*", "styles of fashion", "style of fashion", "aesthetic*",
              "personal style*", "types of style*", "fashion aesthetic*", "styles of clothing"],
@@ -200,4 +201,16 @@ LISTS = [
                  "Armani, Ralph Lauren, Calvin Klein, Vera Wang, Donatella Versace and Alexander McQueen. "
                  "Chanel's little black dress and Dior's 'New Look' changed how women dressed in the 20th "
                  "century."]},
+    {"id": "fashion.hairstyles",
+     "any": ["hairstyle*", "haircut*", "hair style*", "hair cut*", "hairdo*", "hair idea*"],
+     "answers": ["Popular hairstyles include the bob and the longer lob, layered cuts with curtain bangs, the "
+                 "pixie cut, beach waves, sleek ponytails and braids, and for men the fade, crew cut, textured "
+                 "crop and buzz cut. A stylist can suggest the version that suits your face shape and hair "
+                 "texture."]},
+    {"id": "fashion.tattoos",
+     "any": ["tattoo*"],
+     "answers": ["Popular tattoo designs are fine-line flowers and botanicals, small symbols like hearts, stars "
+                 "and moons, script with a name or date, animals, mandalas and geometric patterns, butterflies, "
+                 "and traditional designs like roses, anchors and swallows. Start small, in a spot that's easy to "
+                 "cover if you're unsure."]},
 ]
