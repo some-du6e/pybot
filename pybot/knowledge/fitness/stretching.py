@@ -6,6 +6,11 @@ from ._shared import PAIN
 
 def _routine(turn, ctx):
     words = turn.wordset
+    if words & {"morning", "mornings", "wake", "waking"}:
+        return ("A 5 to 10-minute morning routine wakes your body up: 5 slow cat-cows, a child's pose, a standing "
+                "forward fold, a low lunge for each hip, a doorway chest stretch and slow neck and shoulder rolls, "
+                "holding each for 20 to 30 seconds and breathing deeply. Doing it before you check your phone "
+                "makes it easy to remember.")
     if "before" in words and "after" not in words:
         return ("Before a workout, skip long static holds and do 5 minutes of dynamic stretches instead: leg "
                 "swings, arm circles, hip circles, walking lunges and torso twists, 10 each, which warm up your "
@@ -53,6 +58,17 @@ ENTRIES = [
              "sitting all day", "sit all day", "yoga", "dog", "dogs", "cat", "cats", "canvas", "dough",
              "neck"] + PAIN,
      "answers": [_routine]},
+
+    {"id": "fitness.stretch.cool_down",
+     "any": ["cool down", "cooldown", "cooling down", "cool off after", "wind down after"],
+     "also": [["workout", "workouts", "work out", "working out", "exercise", "exercising", "run", "running",
+               "gym", "training", "lifting", "hiit", "after", "best way", "how", "should i", "routine"]],
+     "not": ["warm up and", "and warm up", "difference", "dog", "dogs", "car", "engine", "room", "house",
+             "laptop", "computer", "argument", "angry"],
+     "answers": ["Spend 5 to 10 minutes winding down: walk or pedal easily until your breathing and heart rate "
+                 "settle, then hold static stretches for 20 to 30 seconds each for the muscles you worked, like "
+                 "your quads, hamstrings, calves, hips and chest. Finish with a few slow, deep breaths and a drink "
+                 "of water."]},
 
     {"id": "fitness.stretch.desk",
      "any": ["desk", "desk job", "sitting all day", "sit all day", "sitting for long", "sit for long",

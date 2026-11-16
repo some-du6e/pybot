@@ -44,7 +44,7 @@ ENTRIES = [
                "trying", "get into", "getting into", "learn", "learning", "which type", "what type", "which kind",
                "what kind", "type of", "types of", "kind of", "kinds of", "style", "styles", "class", "classes",
                "how often", "tips", "advice", "how do i"]],
-     "not": _POSE + _STRESS + ["pilates", "mat", "mats", "pants", "leggings", "clothes", "wear", "outfit",
+     "not": _POSE + _STRESS + ["pilates", "mat", "mats", "pants", "leggings", "clothes", "wear", "outfit", "bring",
                                "teacher training", "instructor", "become a", "certified", "sleep", "bed",
                                "back pain", "lower back", "home", "youtube", "video", "videos", "app", "apps",
                                "online", "benefit", "benefits", "pregnant", "pregnancy", "dog", "dogs"],
@@ -83,6 +83,27 @@ ENTRIES = [
                  "fold, a reclined butterfly, a gentle supine twist on each side and Legs-Up-the-Wall, holding each "
                  "for 1 to 2 minutes while you breathe out longer than you breathe in. Finish with a few minutes in "
                  "Corpse Pose, lights low and screens away."]},
+
+    {"id": "fitness.yoga.wear",
+     "any": ["wear", "wearing", "clothes", "clothing", "outfit", "what to bring", "what should i bring",
+             "bring to"],
+     "also": [["yoga", "pilates"]],
+     "not": ["dog", "dogs", "teacher", "instructor", "brand", "brands", "buy", "pants to buy"],
+     "answers": ["Wear fitted, stretchy clothes you can move in, like leggings or fitted shorts and a T-shirt or "
+                 "tank that won't ride up when you fold forward. You'll be barefoot, so skip socks or bring grippy "
+                 "ones. Bring water, a small towel and your own mat if you have one (most studios rent them), and "
+                 "arrive 10 minutes early to tell the teacher you're new."]},
+
+    {"id": "fitness.yoga.pilates",
+     "any": ["pilates"],
+     "also": [["benefit", "benefits", "good for", "good", "worth", "try", "trying", "start", "starting",
+               "beginner", "beginners", "new to", "help", "helps", "what does", "should i", "reformer",
+               "mat pilates", "at home", "how often"]],
+     "not": ["yoga", "instructor", "teacher training", "become a", "certified", "near me", "pregnan*"],
+     "answers": ["Pilates builds deep core strength, better posture and flexibility with slow, controlled, "
+                 "low-impact moves, which makes it great for back health and toning without bulk. Mat classes "
+                 "need only a mat, while reformer classes use a spring-loaded machine for extra resistance. Two or "
+                 "three sessions a week usually shows results within a month."]},
 
     {"id": "fitness.yoga.mat",
      "any": ["mat", "mats"],

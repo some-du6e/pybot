@@ -46,13 +46,41 @@ ENTRIES = [
                  "chair squats, wall push-ups and resistance bands, keeps your muscles and balance strong too."]},
 
     {"id": "fitness.cardio.hiit",
-     "any": ["hiit", "high intensity interval*", "interval training", "interval workout*", "tabata"],
+     "any": ["hiit", "high intensity interval*", "interval training", "interval workout*", "tabata",
+             "hiit workout*", "hiit routine*", "hiit session*", "hiit class*", "beginner hiit"],
      "also": [["workout", "workouts", "routine", "beginner", "beginners", "start", "good", "how often", "how long",
                "ideas", "examples", "exercises", "session", "sessions", "at home", "try"]],
      "answers": ["A simple beginner HIIT session: 30 seconds hard, 30 seconds easy, for 10 to 20 minutes. Pick 4 or "
                  "5 moves like jumping jacks, squats, mountain climbers, high knees and burpees, and cycle through "
                  "them after a 5-minute warm-up. Two or three sessions a week is plenty, with easier days in "
                  "between, because HIIT is hard on the body."]},
+
+    {"id": "fitness.cardio.fun",
+     "any": ["fun", "fun way", "fun ways", "more fun", "enjoyable", "enjoy", "boring", "bored", "get bored",
+             "hate the gym", "hate going to the gym", "do not like the gym", "not a gym person", "hate running",
+             "do not like running", "hate exercise", "hate exercising", "something different", "mix it up",
+             "switch it up", "new ways"],
+     "also": [["exercise", "exercising", "workout", "workouts", "work out", "working out", "fitness", "active",
+               "get fit", "stay fit", "in shape", "cardio"]],
+     "not": ["kids", "children", "family", "my son", "my daughter", "dog", "dogs", "puppy", "music", "playlist",
+             "podcast*", "while i", "class at school", "motivated", "motivation", "vacation", "trip", "holiday",
+             "travel", "visit", "visiting", "date", "party", "birthday", "weekend", "city", "town", "rainy day",
+             "snow day", "summer", "winter"] + PAIN,
+     "answers": ["Pick something that feels like play: a dance or Zumba class, a team sport like soccer or "
+                 "volleyball, hiking, swimming, cycling with friends, indoor rock climbing, martial arts, or active "
+                 "video games like Ring Fit Adventure or Beat Saber. Rotating two or three keeps it fresh, and doing "
+                 "it with a friend or a class makes it social."]},
+
+    {"id": "fitness.cardio.endurance",
+     "any": ["endurance", "stamina", "get tired quickly", "get winded", "tire easily", "out of breath quickly"],
+     "also": [["improve", "improving", "build", "building", "increase", "increasing", "boost", "better", "more",
+               "low", "poor", "exercise", "exercises", "workout", "workouts", "cardio", "fitness"]],
+     "not": ["mental", "focus", "study", "studying", "work day", "at work", "job", "sex", "sexual", "bed",
+             "pregnan*", "sick", "illness", "covid", "dog", "dogs", "phone", "battery", "car"] + PAIN,
+     "answers": ["Build it gradually: do 3 to 5 cardio sessions a week, most at an easy pace where you can still "
+                 "talk, and make one of them 5 to 10 minutes longer each week. Add one interval session, like 6 to "
+                 "8 rounds of 1 minute hard and 2 minutes easy, and two days of strength work. Most people notice "
+                 "much better stamina within 4 to 6 weeks."]},
 
     {"id": "fitness.cardio.swimming",
      "any": ["swimming", "swim", "swims", "laps"],

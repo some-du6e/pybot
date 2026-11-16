@@ -78,15 +78,49 @@ ENTRIES = [
     {"id": "fitness.moves.back",
      "any": ["back exercise*", "exercises for my back", "exercises for the back", "exercises for your back",
              "back workout*", "back muscles", "back strength", "strengthen my back", "strengthen your back",
-             "strengthening my back", "stronger back", "strong back", "upper back", "back day", "posture",
-             "lats"],
+             "strengthening my back", "stronger back", "strong back", "upper back", "back day", "lats"],
      "also": [EXERCISE + _SHAPE + ["improve", "better", "fix", "correct"]],
      "not": ["yoga", "pose", "poses", "sleep", "sleeping", "dog", "dogs", "cat", "cats", "horse", "chair",
-             "desk", "office", "sit all day", "sitting all day", "lower back"] + PAIN,
+             "desk", "office", "sit all day", "sitting all day", "lower back", "posture"] + PAIN,
      "answers": ["Rows are the heart of back training: dumbbell rows, seated cable rows or band rows, plus the lat "
                  "pulldown or assisted pull-ups at the gym. At home, add supermans, bird dogs, reverse flys and band "
                  "pull-aparts. Do 3 sets of 10 to 15 reps two or three times a week, pulling with your shoulder "
                  "blades rather than your arms. A stronger upper back helps your posture too."]},
+
+    {"id": "fitness.moves.posture",
+     "any": ["posture", "improve my posture", "better posture", "fix my posture", "bad posture", "poor posture",
+             "correct my posture", "slouch", "slouching", "hunched", "hunching", "rounded shoulders",
+             "stand up straight", "sit up straight"],
+     "also": [["exercise", "exercises", "workout", "workouts", "stretch", "stretches", "strengthen", "improve",
+               "improving", "better", "fix", "fixing", "correct", "help", "tips", "advice", "how"]],
+     "not": ["yoga pose", "yoga posture", "sleep", "sleeping", "dog", "dogs", "cat", "cats", "horse", "riding",
+             "interview", "confidence", "body language", "chair to buy", "buy"] + PAIN,
+     "answers": ["Strengthen your upper back and core and open up your chest: rows, band pull-aparts, reverse flys, "
+                 "wall angels, bird dogs and planks two or three times a week, plus a doorway chest stretch every "
+                 "day. Set your screen at eye level, keep your feet flat and shoulders relaxed, and get up every 30 "
+                 "minutes, because the habit of checking in matters as much as the exercises."]},
+
+    {"id": "fitness.moves.balance",
+     "any": ["balance", "stability", "unsteady", "wobbly", "steadier"],
+     "also": [["exercise", "exercises", "workout", "workouts", "improve", "improving", "better", "train",
+               "training", "strengthen", "work on", "fall", "falls", "falling", "older", "seniors", "legs",
+               "core", "yoga", "tai chi"]],
+     "not": ["work life", "work-life", "life balance", "balance sheet", "bank balance", "account balance",
+             "balanced diet", "balance my", "hormone*", "budget", "credit", "ph balance", "tire", "tires",
+             "wheel", "wheels", "bike", "skateboard", "surfboard", "chemical", "equation*", "school and",
+             "work and", "job and", "study", "studying", "career"],
+     "answers": ["Stand on one leg while you brush your teeth, working up to 30 seconds a side, then try it with "
+                 "your eyes closed or on a cushion. Heel-to-toe walking, single-leg deadlifts, step-ups, lunges and "
+                 "yoga or tai chi all build balance, and strong legs and a strong core help most. A few minutes "
+                 "most days makes a real difference within a month."]},
+
+    {"id": "fitness.moves.deadlift",
+     "any": ["deadlift", "deadlifts", "deadlifting", "romanian deadlift*", "dead lift", "dead lifts"],
+     "also": [_FORM + ["back", "lower back", "start", "beginner", "beginners", "learn"]],
+     "answers": ["Stand with the bar over your mid-foot and your feet hip-width apart. Hinge at your hips and bend "
+                 "your knees to grip the bar just outside your legs, then flatten your back, brace your core and "
+                 "pull your shoulders down. Push the floor away and stand tall with the bar close to your legs, "
+                 "then lower it the same way. Learn it light, with a kettlebell or an empty bar."]},
 
     {"id": "fitness.moves.back_pain",
      "any": ["back pain", "lower back", "sore back", "backache", "back ache", "stiff back", "bad back",

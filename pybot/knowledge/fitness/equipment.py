@@ -11,6 +11,18 @@ _SPORTS = ["football", "soccer", "basketball", "baseball", "hockey", "tennis", "
            "baby", "kitchen", "cooking", "office", "studio", "camera", "photography", "music"]
 
 
+def _soreness(turn, ctx):
+    tools = ("A foam roller is the best-value tool: roll each sore muscle slowly for 30 to 60 seconds, pausing on "
+             "tender spots, which eases tightness and boosts blood flow. A massage gun like the Theragun Mini does "
+             "the same with less effort, and a lacrosse ball gets into knots in your glutes and shoulders.")
+    if is_yesno(turn) or turn.wordset & {"normal", "usual", "supposed"}:
+        return ("Yes, that's normal: it's called DOMS (delayed onset muscle soreness), and it peaks 24 to 72 hours "
+                "after a new or harder workout, then fades as your body adapts over a couple of weeks. Keep moving "
+                "gently, with a walk or easy bike ride, drink water and sleep well; a foam roller helps too. Sharp "
+                "or one-sided pain is different and worth getting checked.")
+    return tools + " Light movement such as a 20-minute walk, water and sleep help the soreness fade in 2 or 3 days."
+
+
 def _jump_rope(turn, ctx):
     head = "Yes, jumping rope is one of the most efficient cardio workouts: " if is_yesno(turn) else \
         "Jumping rope is one of the most efficient cardio workouts: "
@@ -111,8 +123,5 @@ ENTRIES = [
              "ears", "knee", "knees", "ankle", "ankles", "wrist", "wrists", "joint", "joints", "shin", "shins",
              "foot", "feet", "heel", "heels", "chest", "back pain", "lower back", "neck", "head", "headache",
              "stomach", "breast", "nipple", "sore loser", "dog", "dogs", "cat", "cats", "horse", "baby"],
-     "answers": ["A foam roller is the best-value tool: roll each sore muscle slowly for 30 to 60 seconds, pausing "
-                 "on tender spots, which eases tightness and boosts blood flow. A massage gun like the Theragun Mini "
-                 "does the same with less effort, and a lacrosse ball gets into knots in your glutes and shoulders. "
-                 "Light movement such as a 20-minute walk, water and sleep help the soreness fade in 2 or 3 days."]},
+     "answers": [_soreness]},
 ]

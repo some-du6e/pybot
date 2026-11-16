@@ -34,6 +34,19 @@ def _pick(machine_text, other_text):
     return answer
 
 
+def _beginner(turn, ctx):
+    words = turn.wordset
+    if words & {"home", "house", "apartment", "garage"} and not words & {"gym", "gyms"}:
+        return ("Three full-body sessions a week with a pair of dumbbells works well at home: goblet squats, "
+                "Romanian deadlifts, floor or bench presses, bent-over rows, shoulder presses and a plank, 3 sets of "
+                "10 to 12 reps each, on non-consecutive days. Pick a weight where the last two reps are hard, and "
+                "add weight or reps as it gets easier.")
+    return ("Start with three full-body sessions a week on non-consecutive days. Warm up with 5 to 10 minutes on "
+            "the treadmill or bike, then do 3 sets of 10 to 12 reps of a few basics: goblet squats or the leg "
+            "press, chest press or push-ups, lat pulldown or seated row, dumbbell Romanian deadlifts and a plank. "
+            "Choose a weight where the last two reps feel hard, and add a little each week.")
+
+
 ENTRIES = [
     {"id": "fitness.gym.beginner",
      "any": _GYM + ["lifting weights", "lift weights", "lifted weights", "weightlifting", "weight lifting",
@@ -53,11 +66,11 @@ ENTRIES = [
              "clothes", "outfit", "outfits", "how often", "how many days", "how many times", "how many reps",
              "how many sets", "sets and reps", "or at home", "or home", "at home or", "cardio or",
              "or cardio", "near me", "business", "open a gym", "opening a gym", "own gym", "run a gym", "gym owner",
-             "kid", "kids", "child", "children", "my son", "my daughter", "teen", "teenager"] + PAIN,
-     "answers": ["Start with three full-body sessions a week on non-consecutive days. Warm up with 5 to 10 minutes "
-                 "on the treadmill or bike, then do 3 sets of 10 to 12 reps of a few basics: goblet squats or the "
-                 "leg press, chest press or push-ups, lat pulldown or seated row, dumbbell Romanian deadlifts and a "
-                 "plank. Choose a weight where the last two reps feel hard, and add a little each week."]},
+             "kid", "kids", "child", "children", "my son", "my daughter", "teen", "teenager", "climbing",
+             "bouldering", "boxing", "martial arts", "jiu jitsu", "karate", "gymnastics", "trampoline", "dance",
+             "how much weight", "how heavy", "what weight", "which weight", "partner", "buddy", "crossfit",
+             "in the morning", "morning workout*", "best time", "what time"] + PAIN,
+     "answers": [_beginner]},
 
     {"id": "fitness.gym.legs",
      "any": _LEGS,
@@ -169,7 +182,7 @@ ENTRIES = [
      "not": ["near me", "nearby", "around here", "in my area", "open now", "today", "or at home", "or work out at home",
              "or home", "at home or", "home workouts or", "cancel", "cancelling", "canceling", "bag", "bags",
              "shoes", "sneakers", "clothes", "outfit", "leggings", "headphones", "earbuds", "playlist", "music",
-             "equipment", "gift"],
+             "equipment", "gift", "buddy", "buddies", "partner", "partners"],
      "answers": ["Pick the gym closest to your home or work, since convenience decides whether you'll keep going. "
                  "Visit at the time you'd train to see how crowded it is, and check the opening hours, equipment, "
                  "classes and cleanliness. Ask about joining fees, contract length and how to cancel, and use a free "
@@ -185,6 +198,81 @@ ENTRIES = [
                  "main lifts and leave you with a plan you can follow alone. Look for a recognized certification "
                  "such as NASM, ACE or ACSM, ask about their experience with beginners and your goals, and book a "
                  "trial session first. Expect roughly $40 to $100 an hour; small-group training costs less."]},
+
+    {"id": "fitness.gym.how_much_weight",
+     "any": ["how much weight", "how heavy", "what weight", "which weight", "right weight", "how many pounds",
+             "how many kilos", "starting weight", "weight to start", "weight should i use", "weight should i lift",
+             "weight to lift", "weight to use"],
+     "also": [["lift", "lifting", "lifts", "weights", "gym", "workout", "workouts", "exercise", "exercises",
+               "squat", "squats", "bench", "curl", "curls", "deadlift", "deadlifts", "press", "reps", "sets",
+               "strength training", "weight training", "kettlebell", "barbell"]],
+     "not": ["dumbbell", "dumbbells", "lose", "losing", "weight loss", "gain", "baby", "luggage", "suitcase",
+             "backpack", "bag", "carry-on", "parcel", "package", "dog", "dogs", "cat", "cats", "pregnan*",
+             "healthy weight", "ideal weight"],
+     "answers": ["Pick a weight you can lift 10 to 12 times with good form, where the last 2 reps feel hard but "
+                 "doable. If you could easily do 15 or more, go heavier; if your form breaks before 8, go lighter. "
+                 "Start light on any new move while you learn it, then add a small step, about 1 to 2 kg (2.5 to 5 "
+                 "lb), once you can finish all your sets at the top of the range."]},
+
+    {"id": "fitness.gym.workout_partner",
+     "any": ["workout partner*", "workout buddy", "workout buddies", "gym buddy", "gym buddies", "gym partner*",
+             "exercise partner*", "exercise buddy", "exercise buddies", "training partner*", "fitness buddy",
+             "fitness buddies", "someone to work out with", "people to work out with", "someone to exercise with",
+             "people to exercise with"],
+     "not": ["dog", "dogs", "dating"],
+     "answers": ["Ask friends, coworkers or family first, since plenty of people want the accountability too. "
+                 "Otherwise, join a group class, a running club or a free weekly parkrun, or a local fitness group "
+                 "on Meetup or Facebook, and chat with the regulars who train at your usual time. Agree on a fixed "
+                 "schedule so neither of you can quietly skip."]},
+
+    {"id": "fitness.gym.effective",
+     "any": ["more effective", "most out of my workout*", "most of my workout*", "better results",
+             "see results", "seeing results", "not seeing any results", "no results", "plateau", "plateaued",
+             "stopped improving", "not getting stronger", "stuck at the same", "progress faster",
+             "improve my workout*", "make my workout* better", "get better results"],
+     "also": [["workout", "workouts", "work out", "working out", "exercise", "exercising", "gym", "training",
+               "lifting", "lift", "strength", "routine"]],
+     "not": ["lose", "losing", "weight loss", "fat", "diet", "calories", "eat", "eating", "studying", "study",
+             "work meetings", "team"],
+     "answers": ["Follow a plan instead of improvising, and use progressive overload: add a little weight, a rep or "
+                 "a set each week, and track every session so you can see it. Build workouts around compound moves "
+                 "like squats, deadlifts, presses and rows, keep rests to 1 to 2 minutes, and train each muscle "
+                 "twice a week. Sleep and enough protein matter as much as the workout itself."]},
+
+    {"id": "fitness.gym.crossfit",
+     "any": ["crossfit", "cross fit"],
+     "also": [["beginner", "beginners", "start", "starting", "try", "trying", "good", "safe", "worth", "should i",
+               "is it", "first", "new", "join", "joining", "tips", "out of shape"]],
+     "answers": ["Yes, if you pick a box that coaches beginners well: most good CrossFit gyms start you with an "
+                 "on-ramp or foundations course that teaches the lifts, and every workout can be scaled to your "
+                 "level. It's intense and social, mixing weightlifting, gymnastics moves and cardio, so ease in "
+                 "with 2 or 3 classes a week and never trade good form for a faster time."]},
+
+    {"id": "fitness.gym.best_time",
+     "any": ["best time", "what time", "time of day", "morning or evening", "morning or night", "morning or afternoon",
+             "evening or morning", "night or morning", "at night or", "in the morning or"],
+     "also": [["work out", "workout", "workouts", "exercise", "exercising", "gym", "train", "training", "lift",
+               "lifting", "run", "running"]],
+     "not": ["eat", "eating", "meal", "protein", "dog", "dogs", "baby", "kids", "children", "best time to visit",
+             "best time to go to", "year", "season", "vacation", "trip", "travel", "busy", "crowded", "quiet",
+             "open", "opening"],
+     "answers": ["The best time is the one you'll stick to. Morning workouts are easier to keep consistent and can "
+                 "lift your energy for the day, while late afternoon is when strength, flexibility and reaction "
+                 "time usually peak. Just avoid hard exercise in the hour or two before bed if it keeps you awake, "
+                 "and keep the time regular so it becomes a habit."]},
+
+    {"id": "fitness.gym.morning",
+     "any": ["in the morning", "morning workout*", "morning exercise*", "early morning", "before work",
+             "wake up early", "waking up early", "mornings"],
+     "also": [["work out", "working out", "workout", "workouts", "exercise", "exercising", "gym", "training", "lift",
+               "lifting", "fitness"]],
+     "not": ["best time", "what time", "time of day", "or evening", "or night", "or afternoon", "stretch",
+             "stretches", "stretching", "yoga", "eat", "breakfast", "sore", "stiff", "tired after", "kids",
+             "children"],
+     "answers": ["Lay out your clothes and shoes the night before, go to bed 30 minutes earlier, and put your alarm "
+                 "across the room. Drink a glass of water, warm up for 5 minutes since your body is stiff after "
+                 "sleep, and keep the first sessions short, around 20 minutes. If you feel weak training on an empty "
+                 "stomach, have a banana or a slice of toast first."]},
 
     {"id": "fitness.gym.cardio_weights_order",
      "any": ["before or after", "after or before", "cardio first", "weights first", "lift first", "lifting first",

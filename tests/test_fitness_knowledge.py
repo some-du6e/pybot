@@ -33,6 +33,12 @@ ROUTES = [
     ("What should I look for when choosing a gym?", "fitness.gym.choose"),
     ("Is hiring a personal trainer worth the money?", "fitness.gym.personal_trainer"),
     ("Should I do cardio before or after lifting weights?", "fitness.gym.cardio_weights_order"),
+    ("How do I figure out how heavy I should lift on squats?", "fitness.gym.how_much_weight"),
+    ("Where can I find a gym buddy to keep me accountable?", "fitness.gym.workout_partner"),
+    ("I've hit a plateau at the gym. How do I keep progressing?", "fitness.gym.effective"),
+    ("Is CrossFit safe for someone who is out of shape?", "fitness.gym.crossfit"),
+    ("Is it better to exercise in the morning or evening?", "fitness.gym.best_time"),
+    ("How do I get into the habit of morning workouts?", "fitness.gym.morning"),
     ("Is it better to lift first or do cardio first?", "fitness.gym.cardio_weights_order"),
     ("How do I squat properly without hurting my knees?", "fitness.moves.squat"),
     ("I can't even do one pushup. How do I build up to them?", "fitness.moves.push_up"),
@@ -40,7 +46,11 @@ ROUTES = [
     ("What's the right way to do lunges?", "fitness.moves.lunge"),
     ("How do I strengthen my core?", "fitness.moves.core"),
     ("How do I build my glutes?", "fitness.moves.glutes"),
-    ("What exercises can help improve my posture?", "fitness.moves.back"),
+    ("What exercises can help improve my posture?", "fitness.moves.posture"),
+    ("I slouch at my computer all the time. How do I fix it?", "fitness.moves.posture"),
+    ("How do I get stronger back muscles?", "fitness.moves.back"),
+    ("I'm wobbly on one leg. How can I work on my balance?", "fitness.moves.balance"),
+    ("Can you walk me through deadlift form?", "fitness.moves.deadlift"),
     ("What stretches help with lower back pain?", "fitness.moves.back_pain"),
     ("How do I do a yoga pose properly as a beginner?", "fitness.yoga.poses"),
     ("Can yoga help with anxiety?", "fitness.yoga.stress"),
@@ -49,9 +59,12 @@ ROUTES = [
     ("Is doing yoga every day good for you?", "fitness.yoga.benefits"),
     ("Is there a yoga routine that helps you sleep?", "fitness.yoga.sleep"),
     ("What thickness of yoga mat should I buy?", "fitness.yoga.mat"),
+    ("What do people usually wear to a yoga class?", "fitness.yoga.wear"),
+    ("Is Pilates good for beginners with a weak core?", "fitness.yoga.pilates"),
     ("I can't touch my toes. How do I get more flexible?", "fitness.stretch.flexibility"),
     ("What stretches should I do after a workout?", "fitness.stretch.routine"),
     ("Should I stretch before exercising?", "fitness.stretch.routine"),
+    ("How should I cool down after a hard run?", "fitness.stretch.cool_down"),
     ("I sit at a desk all day. What exercises can I do at work?", "fitness.stretch.desk"),
     ("What equipment do I need to set up a home gym in my garage?", "fitness.equip.home_gym"),
     ("What weight dumbbells should a beginner start with?", "fitness.equip.dumbbells"),
@@ -66,6 +79,8 @@ ROUTES = [
     ("I have bad knees. What exercise can I do?", "fitness.cardio.low_impact"),
     ("I'm over 60 and want to start exercising. How should I begin?", "fitness.cardio.low_impact"),
     ("Can you give me a beginner HIIT workout?", "fitness.cardio.hiit"),
+    ("I hate the gym. How else can I stay in shape?", "fitness.cardio.fun"),
+    ("How can I build up my stamina? I get winded on the stairs.", "fitness.cardio.endurance"),
     ("Is swimming a good workout?", "fitness.cardio.swimming"),
     ("Is cycling a good workout?", "fitness.cardio.cycling"),
     ("Is walking enough exercise to stay healthy?", "fitness.cardio.walking"),
@@ -113,6 +128,11 @@ NEAR_MISSES = [
     "Which stretch of the coast is best for a road trip?",
     "My chest feels tight during workouts. Should I worry?",
     "I want to open my own gym business. Where do I start?",
+    "What are some fun active things to do on vacation in Hawaii?",
+    "My company wants better work-life balance. Any tips?",
+    "How do I check my bank balance online?",
+    "I want to try rock climbing at an indoor gym. Any tips for a beginner?",
+    "How much weight can I bring in my carry-on bag?",
 ]
 
 
@@ -143,6 +163,16 @@ class FitnessKnowledgeTest(unittest.TestCase):
     def test_answers_name_real_things(self):
         self.assertIn("Child's Pose", self.ask("What's an easy yoga pose for a beginner?").text)
         self.assertIn("foam roller", self.ask("How can I ease sore muscles after the gym?").text)
+
+    def test_soreness_normal_question_says_yes(self):
+        text = self.ask("I'm sore two days after my first workout. Is that normal?").text
+        self.assertTrue(text.startswith("Yes"))
+        self.assertIn("DOMS", text)
+        self.assertFalse(self.ask("What helps with sore muscles after lifting?").text.startswith("Yes"))
+
+    def test_home_lifting_routine_uses_dumbbells(self):
+        self.assertIn("dumbbells", self.ask("I want to start strength training at home. Where do I start?").text)
+        self.assertIn("treadmill", self.ask("I just joined a gym. What routine should a beginner follow?").text)
 
     def test_spelling_variants(self):
         self.assertEqual(self.ask("How do I do pushups correctly?").note, "fitness.moves.push_up")

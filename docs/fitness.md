@@ -5,12 +5,12 @@ Knowledge files in `pybot/knowledge/fitness/`, one per sub-topic:
 | file | covers |
 |---|---|
 | `home.py` | full-body circuit without equipment, home cardio, family workouts with kids, how much activity kids need, workout videos (YouTube channels), quick workouts for busy days, staying fit while traveling |
-| `gym.py` | beginner routine, leg and upper-body work (machine answer when the message mentions machines or the gym), which machines first, sets and reps, how often to train, first visit and etiquette, gym nerves, choosing a gym, personal trainers, whether to do cardio or weights first |
-| `moves.py` | squat, push-up, plank and lunge form; core, glutes, back and posture; gentle exercise for back pain |
-| `yoga.py` | first poses (Child's Pose), yoga for stress, getting started and which style, yoga at home, benefits, yoga before bed, choosing a mat |
-| `stretching.py` | flexibility, stretches before and after a workout, desk stretches |
-| `equipment.py` | starting a home gym, which dumbbells and what weight, dumbbell, kettlebell and band workouts, jump rope, cardio machines, foam rollers and massage guns for soreness |
-| `cardio.py` | good cardio in general, low-impact options (bad knees, seniors), HIIT sessions, benefits of swimming, cycling, walking and strength training, class types |
+| `gym.py` | beginner routine (a dumbbell version for home), leg and upper-body work (machine answer when the message mentions machines or the gym), which machines first, sets and reps, how much weight to lift, how often to train, first visit and etiquette, gym nerves, choosing a gym, workout partners, plateaus, CrossFit, best time of day, morning workouts, personal trainers, whether to do cardio or weights first |
+| `moves.py` | squat, push-up, plank, lunge and deadlift form; core, glutes, back, posture and balance; gentle exercise for back pain |
+| `yoga.py` | first poses (Child's Pose), yoga for stress, getting started and which style, yoga at home, benefits, yoga before bed, what to wear, choosing a mat, Pilates on its own |
+| `stretching.py` | flexibility, stretches before and after a workout and in the morning, cooling down, desk stretches |
+| `equipment.py` | starting a home gym, which dumbbells and what weight, dumbbell, kettlebell and band workouts, jump rope, cardio machines, soreness (DOMS is normal; foam rollers and massage guns) |
+| `cardio.py` | good cardio in general, low-impact options (bad knees, seniors), HIIT sessions, fun ways to exercise, endurance, benefits of swimming, cycling, walking and strength training, class types |
 
 `_shared.py` holds `EXERCISE` (an `also` group without bare "fit", "train" or "routine"), `PAIN`
 (a `not` list for injury and health questions) and `is_yesno(turn)`.
@@ -24,7 +24,10 @@ Who owns what:
   ("cardio before or after weights?"), which has weight 0.1 so it beats the general comparison.
 - Definitions ("what is a kettlebell?") are the glossary's (`pybot/glossary/fitness_sports.py`).
 - Fitness apps and trackers are technology's (`knowledge/technology/apps.py`, `devices/wearables.py`).
-- Running, motivation, weight loss, muscle gain and team sports are a separate fitness task.
+- Running, motivation, weight loss, muscle gain, team sports and warm-ups are a separate fitness task.
+- With no answer, the topic fallback (`pybot/topics/food_health.py`, fitness.*) replies with a
+  good general point at 0.03 to 0.05, so a new entry here must beat that, not a shrug. Entries
+  pay off when the ask is narrower than the topic: "which machines for legs", "is soreness normal".
 
 Conventions: lead with the move, machine or name that was asked for, then sets, reps or minutes.
 Keep answers to 300 to 420 characters. Broad entries (`home.full_body`, `gym.beginner`,
