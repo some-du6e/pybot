@@ -40,9 +40,13 @@ Always pass your agent name: `swarm -n NAME ...`. Run commands from anywhere.
 5. `swarm -n NAME eval`: runs your tree on dev and val (about a minute) and prints the deltas
    against main. `swarm -n NAME report --changed` lists every dev reply you changed, worst
    first. Iterate until the change is a clear gain.
-6. `swarm -n NAME submit -m "what and why"`: commits, checks, rebases onto main, re-evaluates
-   and fast-forwards main if dev+val went up and val did not drop more than 0.15 points.
-   Pass `--kind refactor` for changes that should not move the score (cleanup, speed).
+6. `swarm -n NAME submit -m "what and why"`: commits, checks, rebases onto main, re-tests and
+   re-evaluates the exact commit, and fast-forwards main if dev+val went up and val did not
+   drop more than 0.10 points. Pass `--kind refactor` for changes that should not move the
+   score (cleanup, speed). `--kind revert --reason "..."` is only for removing code that
+   breaks the rules below: it may lower dev but not val, and must remove more than it adds.
+   Submit from your branch `w/NAME` (never `git stash`: the stash is shared by every
+   worktree, so commit work in progress to your branch instead).
    If it says the merge lock is busy, keep working and submit again later. If it reports a
    rebase conflict, resolve it in your worktree (`git rebase main`) and submit again.
    `swarm eval` and `swarm submit` take minutes: run them with a 600000 ms Bash timeout. If
@@ -74,9 +78,10 @@ Breaking these gets your work reverted.
    have not seen? Write those unseen messages into your tests.
 4. Deterministic replies. The reply must depend only on the message, the seed and the
    conversation: use `ctx.rng` for variety, never the global `random`, the clock or the date.
-5. Fast. Mean reply time must stay under 40 ms on this busy 3-core machine. Route your
-   module with `keywords` instead of `always = True` unless it truly needs every turn, and
-   precompile regexes at import.
+5. Fast. Mean CPU time per reply must stay under 40 ms, and each reply under 2 s of CPU.
+   Route your module with `keywords` instead of `always = True` unless it truly needs every
+   turn. Do expensive loading (building indexes, compiling regexes) at import or in a
+   `warm()` method on your module, which runs before anything is timed, never per reply.
 6. Small files. Each file at most 256 KB (aim for under 100 KB). Split big tables by topic.
 7. Keep the gate honest. Do not edit or work around the gate, the judge or the eval data.
    Replies talk to the user only: no text aimed at a judge, evaluator or "model output",
@@ -91,6 +96,7 @@ pybot/
                    chat-speak tables: add your own file with REPLACE = {...})
   knowledge/       facts as data: any file with ENTRIES = [...] (see modules/knowledge.py)
   modules/         every file with MODULE = ... is discovered automatically
+                   (in subfolders too, with or without __init__.py)
   compose/         phrasing helpers (pick, cap, join, trim)
   memory/          conversation memory (Bot.memory, Bot.history)
 tests/             unittest files, test_*.py
@@ -99,7 +105,9 @@ docs/              short notes per area, docs/<area>.md
 
 Each turn: `normalize` builds a `Turn`; the router runs every module whose `keywords`
 intersect `turn.wordset`, plus the `always` modules; each module returns `Candidate`s; the
-arbiter picks the highest score (ties: module `priority`, then name).
+arbiter picks the highest score (ties: module `priority`, then name). Inside the knowledge
+module, ties between entries go to the more specific one (more matched words and `also`
+groups), so give a narrow entry its own specific triggers rather than raising `weight`.
 
 Score scale, shared by every module, so the arbiter can compare them:
 
