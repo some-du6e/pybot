@@ -435,12 +435,4 @@ LISTS = [
      "answers": ["Thoughtful gifts for a new mom are freezer meals or a meal delivery gift card, a cozy robe and "
                  "slippers, a big insulated water bottle, a baby carrier or nursing pillow, a photo book or "
                  "framed newborn photo, and above all an offer of help: babysitting, laundry or a grocery run."]},
-    {"id": "tech.budget_apps",
-     "any": ["app*", "tool*", "software", "program*"],
-     "also": [["budget*", "money", "finance*", "saving*", "expense*", "spending"]],
-     "not": ["coding", "programming", "kid*", "child*", "school"],
-     "answers": ["Well-liked budgeting apps include YNAB (You Need a Budget), which gives every dollar a job, "
-                 "Monarch Money for tracking all your accounts in one place, Rocket Money for spotting and "
-                 "canceling forgotten subscriptions, EveryDollar, and Goodbudget for envelope-style budgeting. A "
-                 "simple spreadsheet works well too if you'd rather not pay."]},
 ]
