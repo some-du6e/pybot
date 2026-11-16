@@ -46,7 +46,7 @@ ASPECTS = [
     ("money", [r"tipping", r"(do|should|must) (i|we|you|people) tip", r"how much (should|do) (i|we|you) tip",
                r"tip (the|in|at|waiters?|servers?|drivers?|staff)", r"currency", r"\bcash\b", r"credit cards?",
                r"\batms?\b", r"exchange (rate|money|currency)", r"pay (with|by) card", r"what money"]),
-    ("photo", [r"photo\w*", r"camera\w*", r"pictures?", r"\bpics\b", r"instagram\w*", r"videos?", r"selfies?",
+    ("photo", [r"photo\w*", r"camera\w*", r"lens(es)?", r"pictures?", r"\bpics\b", r"instagram\w*", r"videos?", r"selfies?",
                r"\bdrone\w*"]),
     ("crafts", [r"crafts?", r"handicrafts?", r"handmade", r"artisan\w*"]),
     ("souvenirs", [r"souvenirs?", r"keepsakes?", r"mementos?", r"bring (back|home)", r"take (back|home)",
@@ -54,6 +54,11 @@ ASPECTS = [
                    r"gifts? (to bring|from|for (my )?(family|friends|coworkers|colleagues|people) back)"]),
     ("car", [r"rent(ing)? a car", r"car rentals?", r"rental cars?", r"hire a car", r"car hire", r"need a car",
              r"(types|kinds) of cars?", r"cars? (are )?available", r"\bdriv(e|ing)\b", r"road trip"]),
+    ("transit", [r"(main|biggest|busiest|largest|oldest|longest|deepest) (subway|metro|train|rail|transit|underground"
+                 r"|tube|bus)( (system|station|line|network))?", r"(subway|metro|underground|tube|transit|rail) "
+                 r"(system|network) (called|named)", r"how many (subway |metro |tube |train )?(stations|lines)",
+                 r"what is the (name of the )?(subway|metro|underground|tube)( system)?",
+                 r"what (subway|metro|transit|rail) (system|network)", r"(biggest|busiest|largest) (\w+ )?stations?"]),
     ("transport", [r"get(ting)? around", r"get(ting)? from", r"travel(l?ing)? (around|between)", r"move around",
                    r"transport\w*", r"transit", r"\bmetro\b", r"subway", r"underground", r"the tube",
                    r"rail pass", r"train pass", r"\bjr pass", r"eurail", r"interrail", r"\btrains?\b",

@@ -18,10 +18,14 @@ PLACES = [
                   "weather is comfortable for walking and the parks look their best. December is magical with "
                   "the Rockefeller Center tree and holiday windows but crowded and pricey; January and February "
                   "are coldest and cheapest, and July and August hot and humid.",
-     "transport": "The New York City Subway, run by the MTA, is the main way to get around: it runs 24/7 across "
-                  "472 stations, and Times Square-42nd Street is its biggest, busiest hub. Tap a contactless card "
-                  "or phone at the turnstile (OMNY), and rides are free after 12 paid trips in seven days. Walk, "
-                  "Citi Bike or hail a yellow cab for the rest.",
+     "transport": "The subway is the fastest way around New York: it runs 24/7, you tap a contactless card or "
+                  "phone at the turnstile (OMNY), and rides are free after 12 paid trips in seven days. "
+                  "Manhattan is very walkable, and yellow cabs, Ubers and Citi Bikes fill the gaps. Skip renting "
+                  "a car.",
+     "transit": "New York's subway is the New York City Subway, run by the MTA: it runs 24/7 with 472 "
+                "stations, more than any other metro, and Times Square-42nd Street is its biggest and busiest "
+                "station. Pay by tapping a contactless card or phone at the turnstile (OMNY); rides are free after "
+                "12 paid trips in seven days.",
      "stay": "For a first visit to New York, stay in Midtown near Times Square or Bryant Park to be close to "
              "Broadway and most subway lines: popular picks include the New York Marriott Marquis, citizenM Times "
              "Square and the Moxy Times Square. The West Village and Lower Manhattan are quieter, and Long Island "

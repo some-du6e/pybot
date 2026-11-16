@@ -89,6 +89,9 @@ PLACES = [
                   "Harajuku, Ueno and Tokyo Station, and the Tokyo Metro fills the gaps. Tap a Suica or Pasmo "
                   "card at the gates and avoid the 8 to 9 am rush. Taxis are clean but pricey, and trains stop "
                   "around midnight.",
+     "transit": "Tokyo has two subway systems, Tokyo Metro and Toei, plus JR lines like the Yamanote loop; "
+                "together they make the world's busiest rail network, and Shinjuku Station is the busiest station "
+                "on earth, with about 3.5 million passengers a day. One Suica or Pasmo card works on all of them.",
      "stay": "Shinjuku is Tokyo's most convenient base, with its huge station; Shibuya is lively and central; "
              "Ginza and the area around Tokyo Station suit a quieter, upscale stay; and Asakusa and Ueno are "
              "cheaper and more traditional. Pick a hotel a few minutes' walk from a JR Yamanote line station.",
