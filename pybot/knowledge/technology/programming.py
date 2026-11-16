@@ -35,6 +35,10 @@ _DOMAINS = (
      "automation and AI. If you mainly want to build websites, start with HTML, CSS and JavaScript instead, and "
      "for kids Scratch is a fun, visual way in."),
 )
+LEARN_TO_CODE = ("Pick one language and build small projects from day one; Python is the friendliest start. "
+                 "Free courses that work well are freeCodeCamp, The Odin Project for web development, Harvard's "
+                 "CS50 on edX and Codecademy's free lessons. Aim for 30 to 60 minutes a day and make something you "
+                 "actually want, like a simple game or a budget tracker, since that's where it sticks.")
 _DEFAULT = ("It depends on what you want to build: Python for beginners, data and AI; JavaScript with HTML and CSS "
             "for websites; Swift or Kotlin for iPhone or Android apps; C# with Unity for games; and SQL for "
             "working with databases. Python is the usual first pick because it reads almost like plain English.")
@@ -69,10 +73,16 @@ ENTRIES = [
              "coding course*", "programming course*", "programming classes", "coding for beginners",
              "programming for beginners", "beginner programmer", "new to coding", "new to programming"],
      "not": HUMAN_LANGUAGE + ["kid", "kids", "child", "children", "son", "daughter"],
-     "answers": ["Pick one language and build small projects from day one; Python is the friendliest start. Free "
-                 "courses that work well are freeCodeCamp, The Odin Project for web development, Harvard's CS50 "
-                 "on edX and Codecademy's free lessons. Aim for 30 to 60 minutes a day and make something you "
-                 "actually want, like a simple game or a budget tracker, since that's where it sticks."]},
+     "answers": [LEARN_TO_CODE]},
+    {"id": "technology.programming.learn_to_code_general",
+     "any": ["programming", "coding", "computer programming", "computer science", "software development",
+             "web development"],
+     "also": [["learn", "learning", "start", "begin", "beginner", "beginners", "where do i start",
+               "where should i start", "where can i start", "get started", "how do i start", "teach myself",
+               "resources", "course", "courses", "classes", "class", "books", "tutorials", "websites", "self study"]],
+     "not": HUMAN_LANGUAGE + ["kid", "kids", "child", "children", "son", "daughter", "teen", "teens", "language",
+                              "languages", "tv", "degree", "career", "job", "jobs", "salary", "bootcamp*"],
+     "answers": [LEARN_TO_CODE]},
     {"id": "technology.programming.kids_coding",
      "any": ["coding", "programming", "learn to code", "write code", "writing code", "coder", "coders"],
      "also": [["kid", "kids", "child", "children", "son", "daughter", "teen", "teens", "teenager*", "year old",

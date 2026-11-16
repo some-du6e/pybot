@@ -10,10 +10,11 @@ NETWORK = ["internet", "online", "web", "website", "websites", "browser", "brows
 ENTRIES = [
     {"id": "technology.internet.web_browser",
      "any": ["browser", "browsers"],
-     "answers": ["A web browser is the app you use to visit websites: you type an address or a search, and it "
-                 "fetches the page from the internet and displays it. The most popular are Google Chrome, Apple "
-                 "Safari, Microsoft Edge and Mozilla Firefox, all free, and Firefox or Brave are good picks if "
-                 "privacy matters most to you."]},
+     "answers": ["The big browsers are all free: Google Chrome (fast, with the most extensions, synced to your "
+                 "Google account), Microsoft Edge (built into Windows, just as fast and lighter on memory), Apple "
+                 "Safari (the quickest and most battery-friendly on Macs and iPhones) and Mozilla Firefox, which "
+                 "with Brave is the best for privacy. Using the one that matches your phone keeps your bookmarks "
+                 "and passwords in sync."]},
     {"id": "technology.internet.private_browsing",
      "any": ["incognito", "private browsing", "private window", "private tab", "inprivate"],
      "answers": ["Private or incognito mode stops your browser from saving your history, cookies and form entries "
@@ -227,4 +228,34 @@ ENTRIES = [
                  "template, drag in your text and photos, and publish, usually for $15 to $30 a month with a domain "
                  "name included. For an online shop, Shopify is built for selling. If you'd rather code it "
                  "yourself, learn HTML and CSS and host the site free on GitHub Pages."]},
+    {"id": "technology.internet.how_email_works",
+     "any": ["how does email work", "how email works", "how do emails work", "how does e mail work",
+             "email actually work", "emails actually work", "how email actually works", "how does an email get",
+             "where do emails go"],
+     "answers": ["When you hit send, your email app hands the message to your provider's mail server, which looks "
+                 "up the recipient's domain (the part after the @) and passes the message across the internet to "
+                 "their provider's server. It waits there until their app downloads it, with spam and virus "
+                 "filters checking it along the way, and the whole trip usually takes a few seconds."]},
+    {"id": "technology.internet.how_search_works",
+     "any": ["search engine", "search engines", "google search", "google"],
+     "also": [["how does", "how do", "how it works", "how they work", "work", "works", "rank", "ranks", "ranking",
+               "decide", "decides", "results"]],
+     "not": ["google drive", "google docs", "google sheets", "google home", "google photos", "google maps",
+             "google meet", "google pixel", "pixel", "nest", "chromecast", "google tv", "account", "seo",
+             "my business", "my website", "my site"],
+     "answers": ["A search engine sends automated programs called crawlers to read billions of web pages and stores "
+                 "what they find in a giant index. When you search, it pulls the matching pages from that index "
+                 "in a fraction of a second and ranks them by how well they match your words, how trustworthy the "
+                 "site is and how many other sites link to it, which is why the top results are usually the most "
+                 "useful."]},
+    {"id": "technology.internet.email_inbox",
+     "any": ["organize my email", "organize my emails", "organize my inbox", "organizing my inbox", "inbox zero",
+             "clean up my inbox", "clean my inbox", "manage my email", "manage my emails", "managing email",
+             "managing my email", "email overload", "too many emails", "overflowing inbox", "inbox is overflowing",
+             "inbox is full", "organise my inbox", "organize email", "keep up with email", "keep up with my email",
+             "drowning in email*", "email is out of control", "inbox is a mess"],
+     "answers": ["Unsubscribe from everything you don't read (Gmail and Outlook show an unsubscribe button at the "
+                 "top of newsletters), then archive everything older than a month in one go. Set up filters or "
+                 "rules that label receipts, newsletters and notifications and skip the inbox, and check email at "
+                 "a few set times a day, replying right away to anything that takes under two minutes."]},
 ]

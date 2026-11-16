@@ -57,7 +57,8 @@ ENTRIES = [
     {"id": "technology.troubleshoot.video_call_audio",
      "any": VIDEO_CALL,
      "also": [["echo", "echoing", "hear me", "can not hear", "no sound", "audio", "microphone", "mic",
-               "muffled", "feedback", "hear myself", "background noise", "noise", "noisy", "volume"]],
+               "muffled", "feedback", "hear myself", "background noise", "noise", "noisy", "volume", "hearing",
+               "hear people", "hear them", "hear anyone", "hear others", "hear the", "sound", "mute", "muted"]],
      "not": CAMERA_ZOOM + ["secure", "security", "safe", "privacy", "hack*", "freez*", "frozen", "choppy"],
      "answers": ["Echo usually means someone's speakers are feeding back into their microphone, so the quickest "
                  "fix is headphones or earbuds with a mic. If people can't hear you, check the app's audio "
@@ -106,7 +107,9 @@ ENTRIES = [
                "goes out", "on and off", "keeps losing", "lose connection", "losing connection", "unstable",
                "intermittent*", "can not connect", "will not connect", "not connecting", "no internet",
                "stopped working", "not working", "is down", "went down", "keeps going down", "connected but",
-               "does not work", "will not work", "keeps disconnecting", "lost connection"]],
+               "does not work", "will not work", "keeps disconnecting", "lost connection", "trouble connecting",
+               "problems connecting", "problem connecting", "issues connecting", "keeps saying",
+               "no connection"]],
      "not": ["dating", "social network*", "networking", "public", "hotel", "airport"] + VIDEO_CALL + NOT_PEOPLE,
      "answers": [WIFI_DROPS]},
     {"id": "technology.troubleshoot.phone_signal",

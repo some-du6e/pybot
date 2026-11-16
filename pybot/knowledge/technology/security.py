@@ -119,7 +119,8 @@ ENTRIES = [
      "also": [["strong", "stronger", "strongest", "secure", "safe", "good", "create", "creating", "make", "choose",
                "pick", "remember", "remembering", "how long", "best", "tips", "weak", "same", "reuse", "reusing",
                "how often", "many", "keep track", "hard to guess", "unique", "write down", "writing down",
-               "store", "storing", "change my", "changing"]],
+               "store", "storing", "change my", "changing", "forget", "forgetting", "keep forgetting",
+               "hard to remember", "too many", "lots of", "so many", "all my"]],
      "not": ["forgot", "forgotten", "reset", "wifi password", "wi fi password", "locked out", "password manager*",
              "manager", "managers"],
      "answers": ["Length beats complexity: use a passphrase of four or more random words, like "
@@ -153,8 +154,7 @@ ENTRIES = [
                  "settings."]},
     {"id": "technology.security.phishing",
      "any": ["phishing", "phish", "phished", "smishing", "scam email*", "scam text*", "fake email*", "fake text*",
-             "suspicious email*", "suspicious text*", "suspicious link*", "suspicious message*", "spam email*",
-             "spam text*", "email scam*", "text scam*", "fraudulent email*", "weird email*", "strange email*"],
+             "suspicious email*", "suspicious text*", "suspicious link*", "suspicious message*", "spam text*", "email scam*", "text scam*", "fraudulent email*", "weird email*", "strange email*"],
      "answers": ["Phishing is a scam message, usually an email or text, that pretends to be from your bank, a "
                  "delivery company or a service you use, to get you to click a link and type your password or card "
                  "details into a fake site. Warning signs are urgency (\"your account will be closed\"), odd sender "
@@ -166,7 +166,8 @@ ENTRIES = [
                "calls", "website", "websites", "social media", "facebook", "marketplace", "shopping", "gift card*",
                "crypto", "avoid", "protect", "spot", "recognize", "common", "tell if", "elderly", "grandparent*",
                "parents", "mom", "dad"]],
-     "not": ["phishing", "phish", "smishing", "insurance fraud", "tax fraud"],
+     "not": ["phishing", "phish", "smishing", "insurance fraud", "tax fraud", "scam website*", "fake website*",
+             "scam site*", "fake site*", "website is a scam", "site is a scam", "website legit", "site legit"],
      "answers": ["The common ones are phishing messages, fake shops with prices too good to be true, and someone "
                  "who rushes you to pay by gift card, wire transfer or crypto. Slow down: real companies and "
                  "government agencies never ask for gift cards or your passwords, so check the website address, "
@@ -241,7 +242,7 @@ ENTRIES = [
              "my privacy", "protect my privacy", "privacy concerns", "privacy concern", "personal information",
              "personal data", "my information", "my info", "digital footprint", "tracked online", "being tracked",
              "track me", "tracking me", "data collection", "collecting my data", "sell my data", "selling my data",
-             "my data", "privacy"],
+             "privacy"],
      "also": [["online", "internet", "web", "website", "websites", "app", "apps", "phone", "computer", "browser",
                "browsing", "google", "data", "digital", "companies", "advertis*", "ads", "tracked", "tracking",
                "track", "footprint"]],
@@ -271,7 +272,7 @@ ENTRIES = [
              "keep my child safe online", "kids online safety", "child online safety", "online safety for kids",
              "online safety for my", "protect my kids online", "protect my child online",
              "monitor my kid*", "monitor my child*", "monitor my son", "monitor my daughter",
-             "block websites for", "inappropriate content", "safe for my kids", "safe for kids online"],
+             "block websites for", "inappropriate content", "safe for kids online"],
      "answers": ["Phones have free controls built in: Screen Time on iPhone and iPad (Settings > Screen Time) and "
                  "Google Family Link on Android let you set daily limits, approve app downloads, filter adult "
                  "content and see usage. Add YouTube Kids or your router's filters for the rest, and keep devices "
@@ -297,4 +298,103 @@ ENTRIES = [
                  "with one kept somewhere else. In practice, turn on automatic cloud backup (iCloud on iPhone and "
                  "Mac, Google One on Android, OneDrive on Windows) and also copy everything to an external drive "
                  "every month or so with Time Machine or Windows File History."]},
+    {"id": "technology.security.cloud_safety",
+     "any": ["the cloud", "cloud storage", "icloud", "google drive", "dropbox", "onedrive", "google photos",
+             "cloud backup*", "in the cloud", "cloud service*"],
+     "also": [["safe", "safety", "secure", "security", "private", "privacy", "hack*", "trust", "risky", "risk",
+               "risks", "can anyone see", "who can see"]],
+     "not": ["rain", "weather"],
+     "answers": ["For most people it's safer than keeping files only on one phone or laptop: Apple, Google, "
+                 "Microsoft and Dropbox encrypt your files and keep copies in several data centers, so a lost or "
+                 "broken device doesn't take them with it. The weak point is your account, so use a strong unique "
+                 "password and two-factor authentication, and keep a second copy of anything irreplaceable on an "
+                 "external drive."]},
+    {"id": "technology.security.shopping_online",
+     "any": ["shop online", "shopping online", "online shopping", "buy online", "buying online", "buy things online",
+             "buying things online", "order online", "ordering online", "pay online", "paying online",
+             "card online", "credit card online", "debit card online", "online purchases", "online purchase",
+             "online store", "online stores", "online shop", "online shops", "save my credit card",
+             "saving my credit card", "save my card", "card information", "card info", "card details",
+             "payment information", "payment details", "card number", "online payment*", "online banking"],
+     "also": [["safe", "safely", "safety", "secure", "security", "scam*", "fraud", "protect", "risk", "risky",
+               "trust", "trustworthy", "legit", "careful", "hack*", "stolen", "steal"]],
+     "not": ["kid", "kids", "child", "children", "scam website*", "fake website*", "tell if", "how can i tell",
+             "how do i tell", "how do i know if", "check if"],
+     "answers": ["Stick to stores you know or ones with plenty of independent reviews, check that the address bar "
+                 "shows the real site, and pay by credit card or PayPal rather than debit card or bank transfer, "
+                 "since they offer stronger fraud protection. Saving your card is reasonably safe on big trusted "
+                 "sites, but skip it on small ones. Be wary of prices far below everyone else's or sites that only "
+                 "take wire transfers, crypto or gift cards, and turn on purchase alerts in your banking app."]},
+    {"id": "technology.security.website_check",
+     "any": ["website safe", "site safe", "website is safe", "site is safe", "website legit", "site legit",
+             "website is legit", "site is legit", "website legitimate", "website is legitimate", "trust a website",
+             "trust this website", "trust this site", "fake website*", "scam website*", "safe website*",
+             "legit website*", "legitimate website*", "website is real", "website is fake", "site is fake",
+             "website is a scam", "site is a scam", "website trustworthy", "website is trustworthy",
+             "trust a site", "website is safe to", "site is safe to", "safe to buy from", "legit to buy from",
+             "check a website", "check if a website", "tell if a website", "know if a website", "fake site*",
+             "fake online store*", "fake shop*"],
+     "answers": ["Check the address bar carefully for the real domain (amaz0n-deals.shop is not Amazon) and don't "
+                 "rely on the padlock alone, since scam sites have them too. Search the site's name with "
+                 "\"scam\" or \"reviews\", look for a real address and phone number, and be wary of prices far "
+                 "below everyone else's or payment only by bank transfer, crypto or gift cards. Google's Safe "
+                 "Browsing site status page can check a link for you."]},
+    {"id": "technology.security.spam_email",
+     "any": ["spam", "junk mail", "junk email*", "unwanted email*", "promotional emails", "marketing emails",
+             "unsubscribe", "unsubscribing", "spammy"],
+     "not": ["spam text*", "spam call*", "food", "eat", "eating", "musubi", "recipe*", "robocall*", "spam musubi",
+             "canned", "phone calls", "calls"],
+     "answers": ["Mark spam as junk instead of just deleting it, so your email's filter learns what to catch, and "
+                 "use the unsubscribe link at the bottom of newsletters from companies you recognize. Don't reply "
+                 "to or click anything in obvious spam, since that confirms your address is live. Giving shops a "
+                 "separate sign-up address, or Gmail's yourname+shops@gmail.com trick, keeps your main inbox "
+                 "cleaner."]},
+    {"id": "technology.security.spam_calls",
+     "any": ["spam call*", "robocall*", "robo call*", "scam call*", "telemarketer*", "unknown numbers",
+             "unknown callers", "unwanted calls", "junk calls", "spam phone calls", "do not call list"],
+     "answers": ["Turn on your phone's built-in filter (Silence Unknown Callers on iPhone, Caller ID and spam "
+                 "protection in the Android Phone app) and your carrier's free call-blocking app, and in the US add "
+                 "your number at donotcall.gov. Don't answer or press any keys on robocalls, since that marks your "
+                 "number as live, and hang up on anyone who asks for codes, gift cards or your bank details."]},
+    {"id": "technology.security.secure_device",
+     "any": ["secure", "security", "safe", "protect", "protected", "protecting"],
+     "also": [["new laptop", "new computer", "new phone", "new iphone", "new pc", "new mac", "my laptop",
+               "my computer", "my phone", "my iphone", "my android", "my pc", "my mac", "my tablet", "my ipad",
+               "my devices", "my macbook", "my chromebook", "the laptop", "the computer"]],
+     "not": VIRUS + ["hack*", "app", "apps", "car", "hot", "cold", "heat", "travel*", "airport", "luggage", "bag",
+                     "plane", "flight", "kid", "kids", "child", "children", "toddler*", "eyes", "sleep", "bed",
+                     "charg*", "battery", "water", "drop", "drops", "dropped", "case", "screen protector",
+                     "wifi", "wi fi", "public", "radiation", "theft", "stolen", "steal*", "lost", "backpack",
+                     "password", "passwords", "passcode", "shopping", "card", "cards", "bank"],
+     "answers": ["Install all updates first and turn on automatic updates, then check that the built-in protection "
+                 "is on (Windows Security or Defender on a PC; Macs, iPhones and Android phones have theirs on by "
+                 "default). Set a strong PIN or password with fingerprint or face unlock, turn on Find My or Find "
+                 "My Device, and switch on two-factor authentication for your Apple, Google or Microsoft account. "
+                 "Install apps only from official stores and set up automatic backups."]},
+    {"id": "technology.security.acting_strange",
+     "any": ["acting weird", "acting strange", "acting strangely", "acting up", "acting funny", "behaving strangely",
+             "behaving weird", "doing weird things", "doing strange things", "something is wrong with my",
+             "something wrong with my", "weird things", "strange things", "glitchy", "glitching"],
+     "also": [DEVICE + ["app", "apps"]],
+     "not": ["dog", "cat", "kid", "kids", "son", "daughter", "husband", "wife", "friend", "car", "tv"],
+     "answers": ["Restart it first, then think about what changed: if it began after you installed an app, "
+                 "uninstall that app and install any pending system and app updates. Check the battery and storage "
+                 "settings for apps you don't recognize, and if pop-ups or slowness continue, run a malware scan "
+                 "(Malwarebytes has free versions for Android, Windows and Mac) or back up and reset the "
+                 "device."]},
+    {"id": "technology.security.kids_online",
+     "any": ["online", "internet", "web", "social media", "apps", "youtube", "tiktok", "instagram", "screen",
+             "screens", "phone", "phones", "tablet", "ipad", "games", "gaming", "video games", "devices"],
+     "also": [["kid", "kids", "kid's", "child", "children", "child's", "children's", "son", "daughter", "teen",
+               "teens", "teenager", "teenagers", "teenager's", "toddler", "preteen", "tween", "tweens"],
+              ["safe", "safety", "protect", "monitor", "monitoring", "dangers", "danger", "predators",
+               "inappropriate", "controls", "restrict*", "block", "filter*", "limit", "limits", "limiting",
+               "too much time", "spending too much", "worried", "concerned"]],
+     "not": ["outside", "playground", "street", "car", "pool", "food", "eat", "eating", "sleep", "bedtime",
+             "school bus", "neighborhood", "first phone", "own phone", "old enough", "how old"],
+     "answers": ["Phones and tablets have free controls built in: Screen Time on iPhone and iPad (Settings > Screen "
+                 "Time) and Google Family Link on Android let you set daily limits, approve app downloads, filter "
+                 "adult content and see usage. Add YouTube Kids or your router's filters for the rest, and keep "
+                 "devices out of bedrooms at night. Talking with kids about what to do if something online upsets "
+                 "them matters as much as any setting."]},
 ]
