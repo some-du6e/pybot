@@ -74,7 +74,7 @@ ASPECTS = [
                r"|dominant|strongest) (\w+ ){0,2}(teams?|clubs?|franchises?|nations?|countries|country)",
                r"(which|what) (team|club|country|nation|franchise) (has|have|won|is the most|holds)",
                r"which (teams|clubs|countries) (have|won)"]),
-    ("draft", [r"drafts?", r"drafted", r"draft picks?"]),
+    ("draft", [r"draft(s|ed|ing)?", r"draft picks?"]),
     ("officiating", [r"(become|becoming|be|being|work as|start as|train as) (a |an )?(\w+ )?(referee|ref|umpire|official|linesman|line judge)",
                      r"officiat\w*", r"referee(ing)? (course|certification|license|licence|training)", r"(get|getting) certified (as|to) (ref|referee|umpire)"]),
     ("qualify", [r"qualif\w*", r"how (do|does|can) (athletes|players|teams|someone|you|i) (get|make it) (in|into|to) the"]),
@@ -111,6 +111,19 @@ ASPECTS = [
     ("comeback", [r"(getting|get|coming|come|going|go) back (in|into|to)", r"return(ing)? to (\w+ )?(after|following)",
                   r"after (a|years|a long|some|many|several|a few) (\w+ )?(break|time off|years off|years away|layoff|hiatus)",
                   r"(have not|haven't|hasn't|has not) played (in|for) (years|a while|a long time|ages)", r"(rusty|out of practice)"]),
+    ("maintenance", [r"how often (should|do|must|can|would) (i|you|we|one|my \w+|he|she|they|(\w+ )?(players|athletes|skaters|runners"
+                     r"|cyclists|riders|golfers|swimmers|skiers|people|pros|teams)) (need to |have to )?(restring|re string|regrip|re grip"
+                     r"|sharpen|wax|lube|lubricate|tune|resole)",
+                     r"how often (should|do|must|can|would) (i|you|we|one|my \w+|he|she|they|(\w+ )?(players|athletes|skaters|runners"
+                     r"|cyclists|riders|golfers|swimmers|skiers|people|pros|teams)) (need to |have to )?(replace|change|clean|wash|oil|service"
+                     r"|buy|get) (my |the |a |new |a new |your |his |her |our )?(\w+ ){0,2}(shoes|sneakers|rackets?|racquets?|strings|grips?|clubs|chains?|bikes?|bicycles?|skates|skis|boards?|snowboards?|surfboards?|wetsuits?|gloves?|pads|helmets?|balls?|cleats|boots|goggles|bats?|mitts?|sticks?|tires|tyres|gear|equipment|ropes?|harness|swimsuits?|uniforms?|jerseys?)",
+                     r"(when|how) (should|do|can|will) (i|you|we) (know (when|if) (it is time )?to )?(replace|change|restring|regrip"
+                     r"|sharpen|wax|resole|retire|get new|buy new|get a new|buy a new)",
+                     r"(restring\w*|re string\w*|regrip\w*|re grip\w*|resol(e|ed|ing)|lube|lubricat\w*)",
+                     r"(replac\w*|chang\w*|sharpen\w*|wax\w*|clean\w*|wash\w*|oil(ing)?|servic\w*|tune up|tun(e|ing)|maintain\w*"
+                     r"|take care of|taking care of|care for|look after|stor(e|ing)|dry(ing)?) (my|the|your|his|her|our|their)"
+                     r" (\w+ ){0,2}(shoes|sneakers|rackets?|racquets?|strings|grips?|clubs|chains?|bikes?|bicycles?|skates|skis|boards?|snowboards?|surfboards?|wetsuits?|gloves?|pads|helmets?|balls?|cleats|boots|goggles|bats?|mitts?|sticks?|tires|tyres|gear|equipment|ropes?|harness|swimsuits?|uniforms?|jerseys?)",
+                     r"(how long|how many miles|how many hours) (do|does|will|should|can|would) (\w+ ){0,3}(shoes|sneakers|rackets?|racquets?|strings|grips?|clubs|chains?|bikes?|bicycles?|skates|skis|boards?|snowboards?|surfboards?|wetsuits?|gloves?|pads|helmets?|balls?|cleats|boots|goggles|bats?|mitts?|sticks?|tires|tyres|gear|equipment|ropes?|harness|swimsuits?|uniforms?|jerseys?) last"]),
     ("frequency", [r"how often", r"every (how many|few) years", r"how frequently", r"(is|are) (it|they|\w+) (held|played) every"]),
     ("host", [r"host\w*", r"where (are|were|is|was|will) (the )?(\w+ ){0,3}(held|hosted|played|be held|take place|taking place)",
               r"(which|what) (city|cities|country|countries) (will|is|are|has|have|was|were|hosted)",
@@ -152,7 +165,8 @@ ASPECTS = [
                     r"|hoop|basket|rim|net|ball|goal|pool|track|course|ring|table|marathon|race|puck|bat|racket|board|mound|bases|hole)",
                     r"how (many )?(yards|meters|metres|feet|miles|kilometers|kilometres|km) (is|are|long|in|between)",
                     r"what size (is|are) (a|an|the) (\w+ ){0,2}(court|field|pitch|rink|pool|track|course|ring|table|goal|hoop|basket)",
-                    r"how far (is it )?(between|from)"]),
+                    r"how far (is it )?(between|from)", r"how far (do|does|did|will|is|are) (the |a |an |they )?(\w+ ){0,2}(run|race|ride"
+                    r"|swim|cycle|travel|go)", r"(what is|whats) (the )?(\w+ ){0,2}(distance|length)( of (a|an|the) \w+)?(?= \?|$)"]),
     ("format", [r"how long (is|are|does|do|will|would|can|did) (a|an|the|each|one|typical|average|most|pro|professional|an average)? ?"
                 r"(\w+ ){0,3}(game|games|match|matches|round|rounds|race|races|bout|bouts|fight|fights|inning|innings|period|periods"
                 r"|half|halves|quarter|quarters|set|sets|test|tests|event|meet|tournament|grand prix|tour|stage)( last| take| go)?\b",
@@ -170,7 +184,8 @@ ASPECTS = [
                  r"points? (system|work|works)", r"how (are|is) (the )?(points|score|scores|goals) (awarded|counted|given|worked out|calculated)",
                  r"how (do|does|can|is) (you|a team|one|a player|someone|a fighter|a boxer|a match|a game|the match|the game) (win|won|decided)",
                  r"win (a|the) (game|match|set|point|bout|fight|race)",
-                 r"how (is|are) (\w+ ){0,3}(scored|judged|decided|won|counted|graded)"]),
+                 r"how (is|are) (\w+ ){0,3}(scored|judged|decided|won|counted|graded)",
+                 r"(perfect|maximum|highest possible|best possible|max) (score|game|break|round|mark)"]),
     ("rules", [r"(basic|main|key|simple|important|official|general|major) rules", r"rules", r"how (do|does|can|would) (you|one|people|they|it) play\b",
                r"how is (it|\w+) played", r"how to play", r"how (does|do) (it|the game|a game|the sport|this sport|that sport) work",
                r"(explain|understand) (the )?(game|sport|basics)", r"what (is|are) the (basics|objective|goal|aim|point|object) (of|in)",
@@ -338,6 +353,12 @@ ASPECTS = [
                  r"(tips|advice|drills|exercises|ways) (to|for|on) (improv\w*|get better|getting better|play better|playing better|up my|my game)",
                  r"improve (my|our|your|his|her|their) (\w+ )?(game|skills?|technique|play|performance|form|level)", r"get better at",
                  r"(drills|practice ideas|training tips|practice tips)", r"improve at", r"better (player|golfer|swimmer|runner|skier|boxer)"]),
+    ("lessons", [r"(need|take|taking|get|getting|book|booking|have) (\w+ ){0,2}lessons?", r"lessons? (worth|necessary|needed|required"
+                 r"|a good idea)", r"(do|should|would|will|must) (i|we|you|my \w+|he|she|beginners) (need|take|get|have) (a |an |some |any )?"
+                 r"(lesson|lessons|instructor|coach|class|classes)", r"(teach myself|learn on my own|self taught|without lessons"
+                 r"|without a coach|without an instructor)", r"(instructor|coach) (worth it|necessary)",
+                 r"worth (it )?(getting|taking|paying for|hiring|booking|having) (a |an |some )?(\w+ )?(lessons?|instructor|coach"
+                 r"|class|classes)"]),
     ("beginner", [r"(basic|main|key|first|fundamental|essential|core) (skills|techniques|moves)",
                   r"what (skills|techniques) (should|do|does|must) (i|you|beginners|a beginner|my \w+) (learn|need|practice|know)",
                   r"(how|where) (do|does|can|should|would|could) (i|we|you|one|my \w+|someone|beginners|adults|he|she|they) (start|get started|begin|get into|learn"
@@ -358,7 +379,7 @@ ASPECTS = [
 ]
 
 # Aspects whose answer is about the past or all time: a "right now" ask wants live facts.
-TIMELY = frozenset(["records", "goat", "famous", "teams", "events", "season"])
+TIMELY = frozenset(["records", "goat", "goat_women", "famous", "teams", "events", "season"])
 _NOW = re.compile(r"(?:^| )(?:right now|currently|current|this (?:season|year|week|weekend|month)|today|tonight|last night"
                   r"|yesterday|latest|these days|at the moment|this past|last (?:season|year|week|weekend|game|match))(?= |$|\?)")
 
@@ -586,6 +607,13 @@ GENERIC = {
     "late_start": ("Plenty of people take up a sport in their 30s, 40s and later. Join an adult beginner class or a "
                    "recreational league, build fitness gradually with two or three sessions a week, warm up well, and "
                    "judge your progress against yourself, not against people who started as kids."),
+    "maintenance": ("Clean and air-dry your gear after every use, store it away from heat and direct sun, and check it "
+                    "now and then. Replace protective gear like helmets, mouthguards and pads as soon as it's cracked, "
+                    "worn or doesn't fit, and sports shoes once the cushioning goes flat, usually after six months to a "
+                    "year of regular use."),
+    "lessons": ("A few lessons are worth it for most sports: a coach gets your basic technique and safety right from "
+                "the start, which is much easier than unlearning bad habits later. Group lessons cost less than private "
+                "ones and are a good way to meet people to play with, and two or three are often enough to get going."),
     # What to eat and drink, by when (_nutrition_kind picks the key): before is the default.
     "nutrition": ("Have a carb-rich meal with a little lean protein two to four hours before, like pasta with "
                   "chicken, a turkey sandwich or oatmeal with a banana, then a light snack such as a banana or a "
@@ -640,6 +668,11 @@ _PARTY = re.compile(r"(?:^| )(?:party|parties|tailgat\w*|potluck|appetizers?|dip
                     r"|recipes?|watch party|viewing party|watch|watching)(?= |$|\?)")
 # "I hurt my knee at practice. How should I treat it?": the injury is in the context.
 _TREAT_IT = re.compile(r"(?:^| )(?:treat|ice|wrap|tape|heal|rehab|look after|take care of|deal with|fix) (?:it|this|that|them)(?= |$|\?)")
+_WOMEN = re.compile(r"(?:^| )(?:female|women|women's|womens|woman|ladies|lady|girls|wnba|lpga|wta|nwsl)(?= |$|\?)")
+# "I'm a big fan of women's soccer. Who is the greatest player?": a women's game named anywhere.
+_WOMENS_SPORT = re.compile(r"(?:^| )(?:(?:women's|womens|women|female|ladies|girls) (?:\w+ )?(?:soccer|football|basketball|tennis"
+                           r"|golf|hockey|cricket|rugby|volleyball|softball|sports?|league|leagues|world cup|national team)"
+                           r"|wnba|lpga|wta|nwsl)(?= |$|\?)")
 _SPORT_WORD = frozenset(["sport", "sports"])   # "sports drinks" is not a game
 _FORMATION_CODE = re.compile(r"(?:^| )([2-5](?: [1-5]){2,4})(?= |$|\?)")
 _IT_ASK = re.compile(r"(?:^| )(?:it|they|this|that|them)(?= |$|\?)")
@@ -888,9 +921,14 @@ class Sports(object):
         for _, _, _, name in found:
             name_words.update(name.split())
         if turn.qtype == "comparison":
-            if _ASPECT_RX["hydration"].search(focus) and (sports or (_GAME_CUES - _SPORT_WORD) & turn.wordset):
-                # "Are sports drinks better than water for practice?" is the hydration answer.
-                return [Candidate(GENERIC["hydration"], SCORE_GENERIC, self.name, "generic.hydration")]
+            # "Are sports drinks better than water for practice?", "Should I take golf lessons or teach myself?"
+            # weigh two options of one piece of advice: the advice answers.
+            choice = find_aspect(focus)[0]
+            if choice in ("hydration", "lessons") and (sports or (_GAME_CUES - _SPORT_WORD) & turn.wordset):
+                for sid in self._rank(sports, focus):
+                    if _BY_ID[sid].get(choice):
+                        return [Candidate(_BY_ID[sid][choice], SCORE_CELL, self.name, "%s.%s" % (sid, choice))]
+                return [Candidate(GENERIC[choice], SCORE_GENERIC, self.name, "generic.%s" % choice)]
             return self._comparison(sports, athletes)
         # The athlete's own sport counts as named.
         for i, aid, name in athletes:
@@ -932,6 +970,8 @@ class Sports(object):
                 return []   # bulking up and Super Bowl party food are not game-day fuel
             if aspect == "nutrition":
                 aspect = _nutrition_kind(focus, text)
+        if aspect in ("goat", "famous") and (_WOMEN.search(focus) or _WOMENS_SPORT.search(text)):
+            aspect = "goat_women"   # the greatest-ever cells lead with men
         if aspect in TIMELY and _NOW.search(focus):
             return []
         if aspect in HOWTO_ASPECTS and _WHY_ASK.search(focus):

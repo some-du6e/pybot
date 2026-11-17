@@ -109,8 +109,9 @@ LISTS = [
                  "(numbered 3 to 9), wedges (pitching, sand and lob) and the putter. A beginner set with a "
                  "driver, a hybrid, a few irons, a wedge and a putter is plenty."]},
     {"id": "sports.famous_athletes",
-     "any": ["athlete*", "sports star*", "sportsmen", "sportswomen", "sports player*", "sports figure*",
+     "any": ["athlete*", "sports star*", "sportsmen", "sports player*", "sports figure*",
              "sports legend*", "sportspeople"],
+     "not": ["female", "women", "woman", "women's", "womens", "ladies", "sportswomen"],   # sports.female_athletes
      "answers": ["Some of the most famous athletes of all time are Michael Jordan (basketball), Serena Williams "
                  "(tennis), Usain Bolt (sprinting), Lionel Messi and Cristiano Ronaldo (soccer), Michael Phelps "
                  "(swimming), Simone Biles (gymnastics), Muhammad Ali (boxing) and Wayne Gretzky (hockey)."]},
