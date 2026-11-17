@@ -148,3 +148,6 @@ trip time from here, bike rental, driving school). "How can I avoid traffic on m
 - The user's own game or fight is live only as a schedule ask: "When is my next game?" is, but "How do
   I calm my nerves before my next game?" and "What should I eat before my next match?" are advice
   (`_OWN_NEXT` respects the advice flag; they had been getting the team-schedule pointer).
+- "How did the X do" counts only when "do" ends the ask or comes before a time or a preposition
+  ("...do last night?", "...do against the Bears?"). "How did the Romans do math?" and "How did the
+  Vikings do it?" are history questions, and they had been getting the live-scores reply.
