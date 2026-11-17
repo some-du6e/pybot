@@ -21,7 +21,8 @@ from ..core import registry
 from ..core.types import Candidate
 from ..understanding.normalize import normalize
 
-_SENTENCES = re.compile(r"(?<=[.!?;:])\s+|\n+")
+# Not after one letter and a period, so "What does e.g. mean?" and "P.S." stay one sentence.
+_SENTENCES = re.compile(r"(?<=[.!?;:])(?<!\b[A-Za-z]\.)\s+|\n+")
 
 # Frames that embed "what X is": "I don't really understand what X is", "I'm not quite sure what it means".
 _NOT_KNOW = (r"(?:i (?:do not|did not|never) (?:really |quite |fully |exactly |even )?(?:know|knew|understand|understood"
@@ -96,6 +97,10 @@ _ASKS = (
                        r"(?: (?:in|at|for|when|to|exactly) .+)?$")),
     ("def", re.compile(r".*(?:^| )what is (?:meant by|the meaning of|the definition of) (?P<s>.+)$")),
     ("def", re.compile(r".*(?:^| )what is (?P<s>the (?:term|word) .+)$")),
+    # "What does it mean when someone says it's raining cats and dogs?", "what does it mean to call it a day?"
+    ("def", re.compile(r".*(?:^| )what (?:does|do) (?:it|that) mean (?:when|if) (?:someone|somebody|people|you|they|"
+                       r"a person|he|she|my \w+) (?:says?|tells? (?:you|me|someone) (?:to )?)(?P<s>.+)$")),
+    ("def", re.compile(r".*(?:^| )what (?:does|do) (?:it|that) mean to (?P<s>.+)$")),
     # "What do people mean by X?", "what does my teacher mean by X?"
     ("def", re.compile(r".*(?:^| )what (?:do|does|did) (?!(?:it|that|this) )(?:\w+ ){1,2}?mean by (?P<s>.+)$")),
     ("def", re.compile(r"^(?:please )?(?:(?:can|could|would|will) you (?:please )?)?(?:define|(?:(?:give|tell) me )?"
@@ -152,8 +157,11 @@ _SCORE_CAP = {"explain": 0.70, "about": 0.70, "symbol": 0.74}
 
 _LEAD = re.compile(r"^(?:(?:a|an|the|exactly|actually|really|so called|concept of|idea of|notion of|process of|"
                    r"topic of|basics of)\s+)+")
-# "the word serendipity", "the term ad hoc": a word that names the next one. See _drop_lead.
-_META = re.compile(r"^(?:words?|terms?|phrases?|expressions?)\s+")
+# "the word serendipity", "the idiom piece of cake", "the french word merci": words that name the
+# next one. See _drop_lead.
+_META = re.compile(r"^(?:(?:english|french|spanish|italian|german|japanese|chinese|latin|greek|hawaiian|hindi|"
+                   r"arabic|hebrew|swahili|korean|portuguese|russian|old) )?(?:words?|terms?|phrases?|"
+                   r"expressions?|idioms?|sayings?)\s+")
 _TRAIL = re.compile(r"(?:\s+(?:exactly|actually|really|again|anyway|though|then|please|for me|briefly|in short|"
                     r"in simple terms|in simple words|in plain english|in a nutshell|in layman's terms|in general|"
                     r"for kids|for a kid|for children|for a child|for beginners|for a beginner|to me|to a kid|"
@@ -166,7 +174,7 @@ _QUALIFIER = re.compile(r" (?:in|on|at|during|within|when|while|inside|among|for
 _NOT_AFTER_THE = frozenset(("time", "weather", "matter", "date", "day", "temperature", "forecast", "score", "news",
                             "point", "answer", "problem", "deal", "plan", "catch", "rush", "difference", "price",
                             "cost", "population", "capital", "result", "word", "story", "year", "month",
-                            "week"))
+                            "week", "eta"))
 # "I'm riding the bus every day now. What's the etiquette?" asks for that place's manners, not what
 # etiquette means: with "the", the definition only backs up answers that know the place (0.5, below
 # transport_modes cells and knowledge entries about it, above the ask-for-details fallback).
@@ -185,7 +193,8 @@ _INTRO = frozenset("about of on in into with called named try trying tried doing
                    "discovered mentioned recommended suggested for exploring explore curious understand understanding "
                    "research researching into tried joined bought got found watched noticed be become becoming as "
                    "write writing wrote uses celebrate celebrates celebrated celebrating understood across explained "
-                   "taught covered covering discussed discussing learned learnt encountered introduced".split())
+                   "taught covered covering discussed discussing learned learnt encountered introduced "
+                   "saying says said texting texted texts seeing".split())
 # "I keep hearing the term inflation": a word naming the name ("term", "word") is skipped like an article,
 # but only after "the", "this" or "that": in "a word cloud" or "word art" it is part of the name.
 _NAMING = frozenset(("term", "word", "phrase", "expression", "concept", "acronym", "abbreviation"))
