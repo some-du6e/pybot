@@ -194,7 +194,9 @@ ASPECTS = [
     ("safety", [r"(is|are) (\w+ ){0,3}(safe|dangerous|risky)", r"how (safe|dangerous) (is|are)", r"safety", r"dangers", r"risks"]),
     ("made_of", [r"(made|make) (of|from|out of)", r"materials?", r"what (is|are) (\w+ ){0,3}made", r"what (is|is it) inside",
                  r"what (wood|metal)"]),
-    ("equipment", [r"equipment", r"\bgear\b", r"what (should|do|does|to|can|would) (i|you|we|my \w+|one|kids|beginners|a beginner|he|she) wear",
+    ("equipment", [r"(information|info|advice|tips|help) (about|on|with|for) (choosing |buying |picking )?(a |the |some |new |good )?(\w+ ){0,2}"
+                   r"(cleats|rackets?|racquets?|clubs|bats?|gloves?|skis|skates|helmets?|paddles?|sticks?|boards?|balls)",
+                   r"equipment", r"\bgear\b", r"what (should|do|does|to|can|would) (i|you|we|my \w+|one|kids|beginners|a beginner|he|she) wear",
                    r"what to wear",
                    r"what (\w+ )?(clubs|club|rackets?|racquets?|bats?|balls?|shoes|skates|skis|boards?|gloves?|sticks?|bikes?|helmets?"
                    r"|paddles?|bows?|darts|wetsuit|goggles|cleats|pads) (should|do|does|will|would) (i|you|we|my \w+|one|a beginner"
@@ -224,6 +226,10 @@ ASPECTS = [
                          r"best position for (me|a beginner|beginners|my \w+|someone|kids|a kid)"]),
     ("fitness_level", [r"out of shape", r"not (very |that |really |in )?(fit|athletic|sporty)", r"unfit",
                        r"not in (good |great |the best )?shape", r"never been (very )?(sporty|athletic|active)"]),
+    ("join_league", [r"(join|joining|sign up for|signing up for|find|finding|looking for|look for|start|starting) (a |an |the |some )?"
+                     r"(local |adult |youth |kids |rec |recreational |beginner |social |coed |women's |men's |weekly )?(\w+ )?"
+                     r"(league|leagues|club|clubs)",
+                     r"(youth|adult|kids|rec|recreational|local|beginner|social|coed) (\w+ )?(leagues?|clubs?)"]),
     ("late_start", [r"too (old|late) (to|for)", r"(am i|i am|is it) (\w+ ){0,2}too (old|late)", r"never too (old|late)",
                     r"(start|starting|begin|beginning|learn|learning|take up|taking up|pick up|picking up|get into|getting into|try|trying)"
                     r" (\w+ ){0,3}(at|in my|in your|in their) (\d\d|thirties|forties|fifties|sixties|seventies|30s|40s|50s|60s|70s"
@@ -386,13 +392,19 @@ _BARE = frozenset("""? a about all an and any anything are as at be bit can coul
     advice suggestions pointers recommendations recommend suggest basics basic overview introduction intro
     curious wondering fan big huge love interesting
     okay ok fine problem normal possible still do be good deal handle overcome over past through comfortable worried
-    worry concern issue""".split())
+    worry concern issue racing looking""".split())
 # An ask about a person already named: "What did she win?", "Is he the greatest?"
 _PRONOUN = re.compile(r"(?:^| )(?:he|she|him|her|his|hers|himself|herself)(?= |$|\?)")
 _TEAM_PRONOUN = re.compile(r"(?:^| )(?:they|them|their|theirs|the team|the club|this team|that team)(?= |$|\?)")
 # "I'm interested in learning more about lacrosse." wants the overview.
 _LEARN = re.compile(r"(?:^| )(?:interested in|curious about|want to (?:learn|know)|would like to (?:learn|know)|learning about"
-                    r"|learn more about|know more about|tell me about|getting into|new to)(?= |$|\?)")
+                    r"|learn more about|know more about|tell me about|getting into|new to|looking for (?:some )?(?:information|info)"
+                    r"|(?:information|info) (?:about|on)|reading (?:up )?(?:about|on)|researching|(?:big|huge|massive) fan of"
+                    r"|(?:love|enjoy|like) (?:watching|following|playing)|really into)(?= |$|\?)")
+# Names in the ask that are an event, league or trophy, not the sport itself ("What is the Ryder Cup?").
+_EVENTISH = re.compile(r"(?:^| )(?:cup|open|masters|series|bowl|championships?|league|tour|games|olympics?|derby|classic"
+                       r"|grand prix|grands prix|madness|final four|playoffs|draft|nba|wnba|nfl|mlb|nhl|pga|lpga|wwe|aew|ufc|mls"
+                       r"|fifa|uefa|ncaa|ipl|ryder|wimbledon|roland garros|daytona|indy|le mans|stanley|super)(?= |$)")
 
 # American football is the default meaning of "football" (the references are American); these
 # words say the message means soccer.
@@ -486,6 +498,10 @@ GENERIC = {
     "fitness_level": ("You don't need to be fit to start, since the sport will get you fit. Pick a beginner class or a "
                       "relaxed league, keep the first sessions short, take breaks whenever you need them, and add a "
                       "little more each week."),
+    "join_league": ("Your city's parks and recreation department and local clubs run leagues for kids and adults by age "
+                    "and level, usually with spring, summer and fall seasons. The sport's national association has a club "
+                    "finder and Meetup lists social and beginner leagues; ask about skill level, cost and how many games "
+                    "a season before you sign up."),
     "late_start": ("Plenty of people take up a sport in their 30s, 40s and later. Join an adult beginner class or a "
                    "recreational league, build fitness gradually with two or three sessions a week, warm up well, and "
                    "judge your progress against yourself, not against people who started as kids."),
@@ -788,14 +804,16 @@ class Sports(object):
         # "Tell me about cricket.", "I'm interested in learning more about lacrosse." An event or
         # league named in the ask ("What is the Ryder Cup?") is not the sport: leave it to the glossary.
         core = set(_BY_ID[ranked[0]].get("core") or _BY_ID[ranked[0]].get("names", ())[:1])
-        if any(n and n not in core and (" " + n + " ") in (" " + focus + " ") for _, s, n in sports if s == ranked[0]):
+        if any(n and n not in core and _EVENTISH.search(n) and (" " + n + " ") in (" " + focus + " ")
+               for _, s, n in sports if s == ranked[0]):
             return []
         cell = _BY_ID[ranked[0]].get("overview")
-        if not cell or turn.qtype not in ("explain", "definition", "statement"):
+        if not cell or turn.qtype not in ("explain", "definition", "statement", "advice"):
             return []
-        if turn.qtype == "statement" and not _LEARN.search(text):
+        # "I'm looking for information about the Winter Olympics." reads as advice; it wants the overview.
+        if turn.qtype in ("statement", "advice") and not _LEARN.search(text):
             return []
-        score = SCORE_STATEMENT if turn.qtype == "statement" else SCORE_OVERVIEW
+        score = SCORE_OVERVIEW if turn.qtype in ("explain", "definition") else SCORE_STATEMENT
         return [Candidate(cell, score, self.name, "%s.overview" % ranked[0])]
 
     def _rank(self, sports, focus):

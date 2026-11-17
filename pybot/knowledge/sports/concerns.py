@@ -1,7 +1,7 @@
 """Worries before starting: "I want to start surfing, but I'm not a strong swimmer. Is that okay?",
 "I'm scared of falling", "I'm short, can I still be good?", "What position should I try?", "Is it
 expensive?", "Do I need to spar?". Each entry extends the sport with the same id (no "names": see
-pybot/modules/sports.py) with `fear`, `swim_skill`, `height`, `position_choice` or `cost` cells and
+pybot/modules/sports.py) with `fear`, `swim_skill`, `height`, `position_choice`, `cost` or `join_league` cells and
 extra skill rows; GENERIC in the module answers fear, swim_skill, height and fitness_level for
 sports without a cell."""
 
@@ -103,6 +103,9 @@ SPORTS = [
      "position_choice": "Try a few: fast players often suit the wings, fit all-rounders central midfield, good tacklers "
                         "and talkers defense, and natural finishers up front. If you're unsure, start in defense or "
                         "midfield, where you learn the whole game.",
+     "join_league": "For kids, AYSO and US Youth Soccer clubs run recreational leagues by age, with travel and club teams "
+                    "for more serious players, and your city's parks department often has a cheaper rec league. Adults "
+                    "can find coed rec, small-sided and indoor leagues through local clubs or Meetup.",
      "cost": "Soccer is one of the cheapest sports: a ball, shin guards and cleats cost under $100, and adult rec "
              "leagues usually charge $50 to $150 a season."},
     {"id": "tennis",
@@ -130,6 +133,9 @@ SPORTS = [
                    "lessons on freestyle breathing, and know that you may switch to breaststroke or rest on a lane rope "
                    "or a safety kayak."},
     {"id": "bowling",
+     "join_league": "Bowling leagues usually meet once a week for a season of 10 to 35 weeks, with teams of three to five "
+                    "and handicaps so mixed levels compete fairly. Ask your local alley about beginner, social or short "
+                    "summer leagues, which welcome new bowlers.",
      "cost": "A game usually costs about $4 to $8 a person plus $3 to $6 for shoe rental, and many alleys have cheaper "
              "hourly lane rates or weekday deals."},
     {"id": "cycling",

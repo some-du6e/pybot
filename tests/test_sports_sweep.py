@@ -90,6 +90,15 @@ CASES = [
     ("I'm going ice skating for the first time. What should I wear?", "figure_skating.equipment"),
     ("Which position should my son play in soccer?", "soccer.position_choice"),
     ("I want to start playing baseball. What position should I try?", "baseball.position_choice"),
+    # statements: "I'm looking for information about X.", "I'm a big fan of X."
+    ("I'm looking for information about soccer cleats.", "soccer.equipment"),
+    ("I'm looking for some info on tennis rackets for kids.", "tennis.equipment"),
+    ("I'm interested in learning more about sumo wrestling.", "sumo.overview"),
+    ("I'm looking for information about the Winter Olympics.", "winter_olympics.overview"),
+    ("I'm a big fan of Formula 1 racing.", "formula1.overview"),
+    ("I'm looking for information about youth soccer leagues.", "soccer.join_league"),
+    ("I'm thinking about joining a bowling league.", "bowling.join_league"),
+    ("How do I find an adult volleyball league?", "generic.join_league"),
     # tryouts, injuries
     ("My daughter has volleyball tryouts next week. How can she prepare?", "generic.tryouts"),
     ("I sprained my ankle playing basketball. How long until I can play again?", "generic.injury_time"),
