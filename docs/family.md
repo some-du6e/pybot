@@ -26,9 +26,22 @@ Answers live in `pybot/knowledge/family/`, one file per sub-topic:
   graduations, New Year's Eve, family costumes, questions for parents, volunteering together).
 - `words.py`: shared trigger groups (KIDS, PARENTS, GRAND, SIB, STEP, INLAW, RELATIVES, FAMILY).
   `normalize()` keeps possessives attached ("grandma's"), so the groups include the "'s" forms.
+- `aspects.py`, `aspects_more.py`: aspect rows of the dev topics, each pairing the topic with the
+  ask in `also` groups (storing, dividing or valuing heirlooms; a late relative's tradition or a new
+  one; potluck sign-up, amount, transport; picnic and lunchbox food safety; kids' walks and crafts;
+  surprise secrecy; graduation card; budget anniversary and toast; grandparents' video calls, photos,
+  childcare pay and thanks; parents far away; politics at the table; bossy or hurtful siblings; pets
+  with toddlers and after a loss; reunion dates and costs; family gift exchanges; chosen family).
+- `situations.py`: parents pushing for perfect grades; a relative who shuts down in arguments.
+  `parent_asks.py` has curfews, yelling, feeling heard, carers' rules and twin or by-marriage facts.
 
 ## What we learned
 
+- Vague ask words ("cheap", "tips", "ideas") do not tie an entry to the ask clause, so an entry that
+  matched a content word there ("date ideas") outranks the right one. Give an aspect row an `also`
+  group the ask itself names ("date", "celebrate", "keep", "safe").
+- Guessed aspects barely move val: the 27 rows of `aspects.py` lifted most dev twins from about 0.1
+  to 0.8 but changed 5 val replies (+0.13 pp), and the 12 rows of `aspects_more.py` changed none.
 - List asks ("What are some ...") go to the examples module at 0.72+, above most knowledge
   entries (0.5 to 0.7). A narrow list row beats the general rows in `lists/family_pets.py` only
   with more content words in the matched phrase or more `also` groups; when it can only tie, it
