@@ -19,6 +19,15 @@ Where pet replies come from, in the order the arbiter usually ranks them:
   walks, beds, bowls, feeders, cameras, trackers, cat flaps). Product asks need a SHOP word, and
   litter box problems ("stopped using it") stay with `cats.py`. Before it, "a good brand of cat
   litter" got cat food brands (pet_species reads "brand" first and finds no product).
+- `pet_feeding.py`: how to feed (cat food for dogs, wet plus dry, free-feeding, meal times, always
+  hungry, storage, the same food daily), food for a condition (kidney, urinary, diabetes,
+  pancreatitis, liver, heart, thyroid: the vet diets), breed size, coat, teeth, protein, pregnancy,
+  budget, and "pet food" asks naming no species. `pets.food.recommend` returns "" for cats and for
+  dog brand asks: its triggers match two or three at once and would beat the brand cells.
+- `pet_vet.py` (dental cleanings, vet costs, emergencies, questions for the vet), `dog_problems.py`
+  (noise fear, cat and dog together, adult house soiling), `adoption.py` (why adopt from a
+  shelter), `cat_care.py` (cat vet prep), `pet_outings.py` (daycare, pet-friendly restaurants and
+  hotels).
 - `pybot/knowledge/lists/family_pets.py`: "popular X" lists for the examples module (breeds,
   brands, toys, supplies), about 0.54 to 0.64.
 - `pybot/topics/home_life.py` and `pets_worries.py`: fallback topic rows (0.05), one tip per
@@ -83,3 +92,13 @@ Notes:
 - When the ask defers ("Any tips?"), the aspect comes from the last context clause that names one,
   read earliest-first: "We just moved and need a vet" -> choosing a vet, "how often to clean his
   cage" -> cleaning. Taking the last-matching aspect instead ("cage") lost a val reply.
+- Which path answers val Pets prompts (ablations on 2026-11-17, one path off at a time): pet_species
+  5 (all better with it), pets knowledge entries 8 (7 better), pets examples lists 4 (3 better),
+  pets fallback tips 7 (4 better, 2 worse than the ask-for-details reply). Bisecting the 30 fallback
+  topics (6 evals) put 2 of those on `pets.food` and 1 on `pets.vet_visit`; the feeding and vet
+  files above then won one of them (val +0.11). Shapes probed and added for unseen chat (cat gear,
+  adoption benefits, dog problems, outings, spaying) moved no dev or val reply.
+- pet_species treats "I'm having issues/problems/trouble with my cat. <problem>" and asks like "What
+  age is best?" or "What's healthy?" as bare, so the aspect comes from the other sentence (before,
+  the opener was the ask and nothing answered). `spay` is its own aspect (cat, rabbit cells; other
+  rows fall back to `vet`), and dogs borrow the pet row's `groomer` cell.
