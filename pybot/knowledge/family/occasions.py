@@ -148,7 +148,8 @@ ENTRIES = [
      "any": ["citizen", "citizenship", "naturalized", "naturalised", "naturalization", "naturalisation",
              "oath ceremony"],
      "also": [CELEBRATE + ["congratulat*"]],
-     "not": WEAR + ["dual", "apply*", "application", "test", "exam", "requirements", "how long", "how do i become",
+     "not": WEAR + ["dual", "apply*", "application", "study for", "prepare for", "practice test", "test questions",
+                    "how to pass", "pass the", "requirements", "how long", "how do i become",
                     "how to become", "senior citizen*", "global citizen", "digital citizen*", "good citizen",
                     "citizen science", "citizen scientist"],
      "answers": ["Many families go to the citizenship ceremony with flags and flowers, then hold a party or barbecue "

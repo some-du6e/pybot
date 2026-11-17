@@ -286,7 +286,10 @@ ENTRIES = [
      "also": [DOG, ["what", "how", "changes", "expect", "signs", "care", "help", "normal", "tips", "should"]],
      # Health problems of older dogs are pets.dogs.senior_health.
      "not": NOT_DOG + ["adopt*", "rescue*", "shelter*", "food", "feed*", "kibble", "diet", "treats", "puppy",
-                       "puppies", "new puppy", "arthritis", "stiff*", "limp*", "sleep*"] + _HEALTH_ISSUES + _ONE_ASK,
+                       "puppies", "new puppy", "arthritis", "stiff*", "limp*", "sleep*",
+                       # after a death: pets.loss.grief
+                       "died", "passed away", "passed on", "put down", "put to sleep", "loss of",
+                       "grief", "griev*", "mourn*", "rainbow bridge"] + _HEALTH_ISSUES + _ONE_ASK,
      "answers": ["From about 7, or earlier for giant breeds, expect a slower pace, more sleep, some stiffness, graying "
                  "around the muzzle and sometimes cloudy eyes or poorer hearing. Book vet checks every 6 months, keep "
                  "them lean, switch to shorter, gentler walks, and add soft bedding and rugs on slippery floors. "

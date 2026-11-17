@@ -2,6 +2,12 @@
 and other relationship words are in home_life.py; birth order and sandwich generation in lifestyle.py.)"""
 
 TERMS = [
+    {"term": "family",
+     "def": "A family is a group of people connected by birth, marriage or adoption who care for and support each "
+            "other. It can be parents and children living together, a wider circle of grandparents, aunts, uncles "
+            "and cousins, or close friends who feel like family.",
+     "use": "A family gives people love, security and a sense of belonging: it's where most of us learn our values, "
+            "get support through hard times and share the traditions that connect generations."},
     # relatives
     {"term": "aunt", "aka": ["auntie", "aunty"],
      "def": "An aunt is the sister of your mother or father, or the wife of your uncle. Her children are your first "

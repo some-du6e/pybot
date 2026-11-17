@@ -121,7 +121,7 @@ LISTS = [
     {"id": "meals.family_dinners",
      "any": ["meal*", "dinner*", "supper*", "recipe*", "dish*"],
      "also": [["family", "families", "kid*", "child*", "picky"]],
-     "not": ["camp*", "breakfast*", "lunch*", "dessert*", "thanksgiving", "christmas", "budget", "cheap"],
+     "not": ["camp*", "breakfast*", "lunch*", "dessert*", "thanksgiving", "christmas", "budget", "cheap", "picnic*"],
      "answers": ["Family-friendly dinners are spaghetti bolognese, homemade pizza, tacos, chicken stir-fry, "
                  "baked salmon with potatoes, chili, sheet-pan fajitas and mac and cheese with peas. Letting kids "
                  "build their own tacos or pizzas gets picky eaters to try new things."]},

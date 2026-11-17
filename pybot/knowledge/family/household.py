@@ -40,7 +40,10 @@ ENTRIES = [
      "any": ["quality time", "spend time together", "spend more time together", "more time together",
              "family time", "bond as a family", "closer as a family", "family bonding", "bond together"],
      "also": [_TOGETHER],
-     "not": GRAND + ["dog", "cat", "pet", "work", "job", "balance", "balancing", "career", "office"],
+     "not": GRAND + ["dog", "cat", "pet", "work", "job", "balance", "balancing", "career", "office",
+                      # the user is the child: family.parents.closer
+                      "with my parents", "with my mom", "with my mum", "with my dad", "with my mother",
+                      "with my father", "with my folks"],
      "answers": ["Quality time is mostly regular, phone-free moments: family dinners a few nights a week, a weekly "
                  "game or movie night, bedtime chats, and weekend walks, bike rides or cooking together. Short "
                  "one-on-one dates with each child, even 20 minutes doing what they choose, make everyone feel "

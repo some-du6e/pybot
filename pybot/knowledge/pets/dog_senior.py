@@ -17,7 +17,9 @@ ENTRIES = [
              "how will i know when", "is it time"],
      "also": [DOG],
      "not": NOT_DOG + PUPPY + ["passed away", "died", "lost my dog", "lost our dog", "pick him up", "pick her up",
-                               "calm", "crate", "walk*", "food", "bowl", "feed*", "toy*"],
+                               "calm", "crate", "walk*", "food", "bowl", "feed*", "toy*",
+                               # after the goodbye: pets.loss.grief
+                               "had to put", "grief", "griev*", "mourn*", "cope with the loss"],
      "answers": ["There's rarely a perfect moment, but a quality-of-life check helps: is your dog still eating, "
                  "drinking, getting up, keeping clean, enjoying a favorite thing, and having more good days than bad? "
                  "When the bad days win or pain can't be controlled, talk to your vet; many owners choose a calm "

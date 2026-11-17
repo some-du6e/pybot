@@ -188,7 +188,9 @@ ENTRIES = [
      "any": ["closer to my", "closer with my", "get closer", "bond with my", "bond better", "improve my relationship",
              "improve our relationship", "better relationship", "strengthen my relationship",
              "strengthen our relationship", "connect with my", "relationship with my", "spend more time with my",
-             "things to do with my", "fun things to do with", "activities with my", "do with my"],
+             "things to do with my", "fun things to do with", "activities with my", "do with my",
+             "quality time with my", "more quality time", "time with my parents", "time with my mom",
+             "time with my mum", "time with my dad", "time with my mother", "time with my father"],
      "also": [PARENTS],
      "not": STEP + KIDS + GRAND + INLAW + ["my kids", "my children", "baby", "newborn"],
      "answers": ["Do something together that they enjoy, like a walk, a game, fishing, cooking their favorite meal "
