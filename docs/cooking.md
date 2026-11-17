@@ -13,6 +13,9 @@ Knowledge files in `pybot/knowledge/cooking/`, one per sub-topic:
 | `grilling.py` | grilling tips, steak, burgers, chicken, vegetables, lighting charcoal or gas, smoking, ribs, marinating |
 | `techniques.py` | how to cook each common vegetable, juicy chicken, onions, garlic, thickening, too salty or spicy, butter vs oil, resting meat, eggs, pancakes, dried beans, tofu, fresh pasta, soup, stew, chili, herbs and spices, stock, gravy, vinaigrette |
 | `healthy.py` | where to start cooking healthier, one balanced meal or plate, less sugar and natural sweeteners in baking, healthier baking, oven-frying instead of deep-frying, less oil, less salt, nutrient-friendly methods, the healthiest oil, frozen vegetables, sneaking in vegetables, general healthy swaps, lighter versions of a named dish |
+| `hosting.py` | barbecue menu, quantities (reads "for 20 people") and hosting tips, hosting a brunch, cooking for a crowd or a big family dinner, a birthday dinner at home, Christmas, Easter, New Year's Eve and Hanukkah dinners, a meal to bring someone ill or with a new baby |
+| `media.py` | Bake Off, MasterChef (and shows like it), Chopped, Top Chef, Hell's Kitchen, Nailed It!, baking competition shows, short bios of famous chefs by name, famous chefs in general, cookbooks to learn from, cooking YouTube channels, cooking classes, the best way to learn to cook |
+| `planning.py` | freezer meals, meal-prep containers, a shopping list from a meal plan, whether cooking at home is cheaper, a recipe rut, a weekend recipe, cold-weather dishes, sheet-pan and one-pot dinners, trying other cuisines, cooking with kids, cooking at home instead of takeout, organizing recipes, storing fresh herbs |
 | `swaps.py` | single-ingredient swaps with ratios: sour cream, mayo, heavy cream, oil in baking (applesauce), rice, pasta, breadcrumbs, wine, milk, whole-wheat flour, brown and powdered sugar, cornstarch |
 
 `_shared.py` holds `NOT_FOOD_FOR` (pets, babies, pregnancy: "can dogs eat boiled eggs?" is not
@@ -34,6 +37,12 @@ Conventions:
   rows answer those. They answer "where do I start", "how do I make X healthier" and one-meal asks.
   Specific entries (less sugar, oven-fry, less oil, one ingredient) beat the general ones through
   `not` lists on the general entries, not through weight.
+- Occasion menus beat food.meals.special_dinner through its `NOT_OCCASION_MENU` list (barbecue,
+  brunch, appetizers, holidays, birthdays, crowds), so the dinner-party answer keeps to dinner parties.
+- Show entries skip live asks (who won, new season, where to stream); "on Netflix" asks go to the
+  live module before any of these.
+- In eval, the hosting, media and planning entries changed no val replies: those sub-topics are rare
+  in val, so they are written for unseen prompts. Healthy cooking and swaps also changed no val reply.
 - Comments and docstrings must not quote example prompts: the gate flagged invented ones that
   matched eval text. Describe the intent instead.
 
