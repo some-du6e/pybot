@@ -12,8 +12,9 @@ Answers only when the message names a venue and the ask wants an aspect that ven
 no cell, no answer, so a knowledge entry (pybot/knowledge/entertainment/outings.py, stage.py), the
 fashion entries for what to wear, or the topic fallback speaks. Cells exist only where those have
 no answer. Asks about one ride, passes, VIP packages and ride records are left to those entries
-("defer" below), and live asks (open today, what's playing, line-ups, tickets left, near me, this
-year) to the live module.
+("defer" below), and live asks (open today, what's playing, line-ups, tickets left, near me) to the
+live module. Kinds of entertainment (TV, films, video games, board games, podcasts, in
+pybot/knowledge/venues/media.py) answer asks about the kind as a whole: worth it, why popular, cost.
 
 Scores: 0.60 when the aspect comes from the context, 0.64 when the ask names it, 0.68 when the ask
 names the venue too, so these beat a list of venues (examples, 0.62), a yes/no verdict about
