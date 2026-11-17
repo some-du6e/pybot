@@ -5,12 +5,15 @@ import unittest
 
 from pybot import Bot
 from pybot.core import registry
+from pybot.core.types import Context
 from pybot.modules.glossary import MODULE as GLOSSARY
+from pybot.understanding.normalize import make_turn
 
 
 def note(msg):
-    c = Bot(seed=3).respond(msg)
-    return c.module + ":" + c.note
+    """The glossary's own answer, as "glossary:<note>", or "" when it stays quiet."""
+    found = GLOSSARY.propose(make_turn(msg), Context(1, {}, []))
+    return "glossary:" + found[0].note if found else ""
 
 
 class GlossaryCauses(unittest.TestCase):
@@ -91,6 +94,8 @@ class GlossaryCauses(unittest.TestCase):
             "Why is my cat so lazy?",
             "What makes you happy?",
             "Why do people celebrate Halloween?",
+            "What causes glass to break?",
+            "What causes salt to melt ice?",
         ]:
             with self.subTest(msg=msg):
                 self.assertNotIn("glossary.cause", note(msg))
@@ -98,7 +103,11 @@ class GlossaryCauses(unittest.TestCase):
     def test_cause_only_names_give_no_definition(self):
         for msg in ["What are goosebumps?", "Have you heard of brain freeze?", "What is glass?"]:
             with self.subTest(msg=msg):
-                self.assertNotIn("glossary", note(msg).split(":")[0])
+                self.assertEqual(note(msg), "")
+
+    def test_the_cause_answer_wins(self):
+        c = Bot(seed=3).respond("What could cause a sinkhole?")
+        self.assertEqual((c.module, c.note), ("glossary", "glossary.cause:sinkhole"))
 
     def test_definitions_are_unchanged(self):
         self.assertEqual(note("What was the Cold War?"), "glossary:glossary.def:cold war")
