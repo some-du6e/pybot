@@ -160,9 +160,9 @@ SPORTS = [
      "scoring": "A basket from inside the three-point arc is worth 2 points, one from beyond it 3, and each free throw "
                 "1. Free throws come after a shooting foul or once a team is over its foul limit, and the team with more "
                 "points at the end wins.",
-     "rules": "You move the ball by dribbling or passing: running with it is traveling, and stopping and restarting a "
-              "dribble is a double dribble. The NBA gives a team 24 seconds to shoot, players foul out after six "
-              "personal fouls (five in college), and pushing, holding or hitting an arm are fouls.",
+     "rules": "Two teams of five try to shoot the ball through the other team's hoop, 10 feet up, for 2 points, or 3 "
+              "from beyond the arc. You move the ball by dribbling or passing, since running with it is traveling, "
+              "pushing, holding or hitting an arm are fouls, and the NBA gives a team 24 seconds to shoot.",
      "origin": "Basketball was invented in December 1891 by James Naismith, a Canadian PE teacher at the YMCA training "
                "school in Springfield, Massachusetts, who nailed two peach baskets to a gym balcony to give his class "
                "an indoor winter game. The NBA was founded in 1946.",
