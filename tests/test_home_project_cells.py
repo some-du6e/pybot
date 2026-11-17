@@ -108,6 +108,22 @@ class HomeProjectCellsTest(unittest.TestCase):
         self.says("How high should I hang a mirror over the bathroom sink?", "hang_mirror.height", "15 to 25 cm")
         self.says("How do I turn my attic into a bedroom?", "attic_convert.how", "headroom")
 
+    def test_renovations(self):
+        self.says("We're about to renovate our first house. Where do we even begin?", "home_renovation.how", "structural")
+        self.says("Which home improvements pay off the most when you sell?", "home_renovation.value", "front door")
+        self.says("Any tips for renovating a house on a tight budget?", "home_renovation.budget", "open-box")
+        self.says("What mistakes do people make when they remodel a home?", "home_renovation.mistakes", "contingency")
+        self.says("How long does it take to renovate a whole house?", "home_renovation.time", "months")
+        self.says("Is it possible to renovate a home while living in it? Any tips?", "home_renovation.living", "phases")
+        self.says("What are some quick home improvements I can do in a weekend?", "home_renovation.ideas", "cabinet hardware")
+        self.says("We want to build an addition onto our house. How much does that cost?", "home_addition.cost",
+                  "square foot")
+        self.not_ours("Should I do my own home improvements or hire a pro?",
+                      "What home improvements make a house more energy efficient?",
+                      "Where is the nearest home improvement store?",
+                      "Can I deduct home improvements on my taxes?",
+                      "What are your favorite home renovation TV shows?")
+
     def test_rooms(self):
         self.says("How can I make our guest bedroom feel more welcoming?", "guest_room.cozy", "Wi-Fi")
         self.says("Any ideas to make a tiny bathroom feel bigger?", "bathroom.bigger", "floating vanity")

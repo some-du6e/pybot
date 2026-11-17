@@ -205,4 +205,58 @@ PROJECTS = [
             "with seals, add a second layer of drywall with a damping compound such as Green Glue, and use resilient "
             "channels if you're building walls. Put a drum kit on a floating riser of plywood on rubber pucks, and use "
             "mesh heads or practice pads to cut the volume. Acoustic panels only tame echo."},
+
+    {"id": "home_addition",
+     "names": [r"(add|adding|build|building|put on|putting on) (a |an |another |one more |a new |an extra )?(room|bedroom"
+               r"|bathroom|addition|extension|second story|second storey|second floor|sunroom|family room|master suite"
+               r"|primary suite)( (to|onto|on to) (my |our |the )?(house|home))?", r"(home|house) (addition|extension)s?"],
+     "not": [r"basement", r"attic", r"garage"],
+     "words": "room addition extension house home bedroom bathroom story",
+     "plan": "Check zoning first, since setbacks, height limits and lot coverage decide whether you can build out or up, "
+             "and talk to an architect or design-build firm about matching the roof line and the rest of the house. "
+             "You'll need permits and engineered plans, and possibly more heating, electrical or septic capacity. "
+             "Building up costs more than building out but keeps the yard.",
+     "cost": "Additions usually cost about $100 to $300 a square foot, so a 200 square foot room typically runs $25,000 "
+             "to $60,000, and more for a bathroom or kitchen, a second story or high-end finishes. Design, permits and "
+             "engineering add another 10 to 15%.",
+     "time": "Most additions take three to six months of construction, plus one to three months beforehand for design, "
+             "engineering and permits."},
+
+    {"id": "home_renovation",
+     "names": [r"home (improvement|improvements|renovation|renovations|remodel|remodeling|reno|renos|upgrades|updates"
+               r"|makeover)", r"(renovat\w*|remodel\w*|redo|redoing|gut|gutting|improve|improving|update|updating|upgrade"
+               r"|upgrading|fix up|fixing up|modernize|modernizing) ~(house|home|place|condo|older home|old house|fixer upper)",
+               r"(whole|entire) (house|home) (renovation|remodel|reno|makeover)", r"fixer uppers?",
+               r"improvements (to|for|on) (my |our |the )?(house|home)"],
+     "not": [r"energy", r"efficien\w*", r"insulat\w*", r"solar", r"heating", r"cooling", r"security", r"safe(ty|r)?",
+             r"smell\w*", r"clean\w*", r"organi[sz]\w*", r"declutter\w*", r"loan", r"loans", r"mortgage", r"insurance",
+             r"tax\w*", r"tv show", r"shows?", r"stores?", r"shops?", r"centers?", r"warehouse"],
+     "words": "home house renovation renovations remodel improvement improvements project projects place upgrades",
+     "diy": "",  # compare's home.diy_professional
+     "how": "Start with a list of what bothers you most and a budget with 10 to 20% set aside for surprises. Fix anything "
+            "structural or safety-related first, such as the roof, wiring, plumbing, damp and windows, then tackle one "
+            "room at a time, starting with the one you use most, usually the kitchen or a bathroom. Get three quotes for "
+            "big jobs and check what needs a permit.",
+     "value": "The projects that pay back the most when you sell are usually the cheaper ones: fresh neutral paint, a new "
+              "front door or garage door, curb appeal like landscaping and outdoor lighting, and a minor kitchen refresh "
+              "with paint, hardware and new counters. Full kitchen and bathroom remodels make a home nicer to live in "
+              "but typically recoup only about half to two thirds of their cost.",
+     "budget": "Put the money where it shows: paint, new cabinet hardware and light fixtures, updated faucets, a "
+               "refreshed front door and entry, and better lighting. Do the demolition, painting and finishing "
+               "yourself, shop open-box and secondhand, and keep the plumbing and walls where they are, since moving "
+               "them is what makes renovations expensive.",
+     "mistakes": "The common ones are starting without a detailed plan and a 10 to 20% contingency, hiring the cheapest "
+                 "contractor without checking license, insurance and references, skipping permits, changing your mind "
+                 "halfway, which adds cost and time, and doing the pretty upgrades before fixing the roof, wiring, "
+                 "plumbing or damp.",
+     "time": "It depends on the scope: a cosmetic refresh of paint, flooring and fixtures takes a few weeks, a kitchen or "
+             "bathroom remodel six to twelve weeks of work, and a whole-house renovation usually four to twelve months, "
+             "plus time beforehand for design, permits and ordering materials.",
+     "ideas": "Easy upgrades with a big payoff are fresh paint, new cabinet hardware, modern light fixtures and switch "
+              "plates, a new faucet or shower head, recaulking the tub, a peel-and-stick backsplash, and new house "
+              "numbers, a mailbox and a doormat out front. Each takes an afternoon to a weekend.",
+     "living": "Work in phases so one bathroom and a basic kitchen always work, seal off the work zone with plastic "
+               "sheeting and a zip door, and set up a temporary kitchen with a microwave, kettle and fridge in another "
+               "room. Agree working hours and daily cleanup with the contractor, protect the floors along the path, and "
+               "plan to be away for the dustiest jobs, like sanding floors."},
 ]

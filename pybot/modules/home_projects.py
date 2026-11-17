@@ -6,7 +6,7 @@ Tables live in pybot/knowledge/home_projects/ (layout in docs/home.md):
 - PROJECTS rows name a job (`names`: regexes on the normalized text, `~` is a gap of up to four
   words; `not`: other senses; `words`: words an ask about the job may use freely) and hold one
   reply per aspect: how, start, prep, plan, tools, which, time, cost, budget, mistakes, diy,
-  safety, nodrill, worth, often, height, choose, ideas, yesno. No row answers "lifespan" ("How long does vinyl plank last?").
+  safety, nodrill, worth, value, living, often, height, choose, ideas, yesno. No row answers "lifespan" ("How long does vinyl plank last?").
 - ROOMS rows name a room or space and hold one reply per goal: renter, calm, cozy, comfort, bigger,
   brighter, shared, storage, organize, quiet, kids, accessible, pets, shade, update, functional,
   private, decorate, budget, small.
@@ -52,7 +52,8 @@ KEYWORDS = frozenset("""
     backyards garden gardens teen teenager teenager's teen's cabinetry island islands wall walls knock load bearing
     floor plan layout attic attics loft shed sheds pavers dimmer dimmers switch switches outlet outlets gfci toilet
     toilets fan fans paneling panelling panels pine soundproof soundproofing drums drum mantel mantels mantelpiece
-    carpet carpets carpeting
+    carpet carpets carpeting improvement improvements renovation renovations upgrades fixer addition extension
+    sunroom improve improving modernize
 """.split())
 
 _ASPECTS = [
@@ -115,9 +116,16 @@ _ASPECTS = [
     ("plan", [r"(what|things|anything) (\w+ ){0,4}(consider|think about|keep in mind|plan for|look for|know)",
               r"consider\w*", r"keep in mind", r"(know|think about) before", r"factors"]),
     ("ideas", [r"ideas", r"options", r"inspiration", r"styles", r"designs", r"design", r"trends?", r"trendy",
-               r"alternatives?", r"(popular|trendy|common) (choices|ones|looks"
+               r"alternatives?", r"(easy|simple|quick|small|weekend|beginner) (home |house )?(improvements?|upgrades?|updates?"
+               r"|fixes|changes)", r"(popular|trendy|common) (choices|ones|looks"
                r"|materials|kinds|types)", r"what (is|are) (popular|trendy|in style)",
                r"what (are|would be) (some|a few|good) (good|easy|simple|fun|quick|beginner|cheap|small)"]),
+    ("value", [r"(add|adds|adding|increase|increases|boost|boosts|raise|raises) (\w+ ){0,3}(value|resale)",
+               r"(best|good|highest|most) (return|roi|value)", r"worth the (money|investment)", r"pay (off|back)",
+               r"(before|when|if|once) (you|i|we|they) (sell|list)( (it|the house|the home|my house|our house))?",
+               r"(to|when|before) sell(ing)? (my|our|the|a) (house|home)", r"resale", r"buyers? (like|want|love)"]),
+    ("living", [r"(while|and) (still )?living (in|there)", r"live (in|there) (during|while|through)",
+                r"stay(ing)? (in the house|home) (during|while)"]),
     ("height", [r"how high", r"what height", r"how (far|much space|much room) (above|from|between|off)",
                 r"how low"]),
     ("choose", [r"(decide|deciding|choose|choosing|pick|picking) (between|whether)", r"whether (to|i should|we should)",
