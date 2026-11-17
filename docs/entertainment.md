@@ -80,3 +80,9 @@ opera surtitles and ballet. Those now have rows of their own in `topics/entertai
 `ent.theater`'s fact leads with where theater began: val +0.11, 2 better and 0 worse, Entertainment
 val 37.8 to 40.5. A row that keeps answering other senses of its trigger is worth splitting even when
 removing it measures neutral.
+
+The outing rows had the same problem in other areas: "my child is exhibiting signs of anxiety" got
+`ent.museums`, "an emotional roller coaster" and "Disney princess costume" `ent.theme_parks`, Holi and
+cultural festivals the music-festival packing list, gig work and a school band concert `ent.concerts`'s
+ticket tips. Their `not` lists now hold those senses, and school concerts and recitals have
+`ent.school_concert`. "Is Disney+ worth it?" can't be told from the parks: normalizing drops the "+".
