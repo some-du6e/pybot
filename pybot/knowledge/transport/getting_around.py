@@ -61,7 +61,10 @@ ENTRIES = [
                  "minutes door to door, plus a few minutes for crossings."]},
     {"id": "transport.walking.kids_to_school",
      "any": ["walk to school", "walking to school", "walk home from school", "walk to the bus stop",
-             "walk by themselves", "walk by himself", "walk by herself", "walk on their own", "walk alone"],
+             "walk by themselves", "walk by himself", "walk by herself", "walk on their own", "walk alone",
+             "cross the street alone", "cross the road alone", "cross streets alone", "cross roads alone",
+             "cross the street by", "cross the road by", "cross the street on their own", "cross the road on their own",
+             "cross by themselves", "cross on their own", "cross alone"],
      "also": [["kid", "kids", "child", "children", "son", "daughter", "my boy", "my girl", "year old", "year olds"]],
      "weight": 0.1,
      "answers": ["Around age 10 is when most kids can judge traffic well enough to walk to school alone, depending "

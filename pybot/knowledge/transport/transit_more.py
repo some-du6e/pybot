@@ -93,7 +93,8 @@ ENTRIES = [
                "billion", "billions", "dig", "digging", "dug", "tunnel", "tunnels", "tunneling", "tunnelling",
                "boring machine", "boring machines", "built", "build", "building"]],
      "not": ["fare", "fares", "ticket", "tickets", "ride cost", "pass", "minecraft", "game", "safe", "scared",
-             "claustrophob*"],
+             "claustrophob*", "stuck", "stopped", "trapped", "delay", "delayed", "evacuate", "evacuated",
+             "broke down", "breaks down"],
      "answers": ["Most new lines go deep under busy streets, so crews dig with giant tunnel boring machines that "
                  "grind through the ground and line the tunnel with concrete rings as they go, or open up the street "
                  "and roof it over (cut and cover). The stations are the costly part: moving pipes and cables, "
