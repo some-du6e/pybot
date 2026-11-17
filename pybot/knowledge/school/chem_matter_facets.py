@@ -262,22 +262,23 @@ def _separate(turn, ctx):
 
 # ---- atoms ----
 
-_ATOM_SEE = ("Not with an ordinary microscope: an atom is thousands of times smaller than a wave of visible light, so "
-             "light can't show it. Scientists image atoms with special instruments such as scanning tunneling "
-             "microscopes, which feel a surface with a needle tip just one atom wide and turn the bumps into a picture.")
+_ATOM_SEE = ("Not with the microscope in a school lab: atoms are thousands of times smaller than the light waves "
+             "it uses, so they're simply too small to show up. Special instruments such as scanning tunneling "
+             "microscopes get around that by running an ultra-sharp tip over a surface and mapping the bumps, "
+             "which is how we have real pictures of atoms.")
 _ATOM_WHO = ("The idea is ancient: the Greek thinker Democritus imagined atoms about 2,400 years ago. John Dalton turned "
              "it into science around 1803, J.J. Thomson discovered the electron in 1897, and Ernest Rutherford found "
              "the nucleus in 1911.")
 _ATOM_HOLD = ("Electric attraction holds an atom together: the negative electrons are pulled toward the positive protons "
               "in the nucleus. Inside the nucleus, the strong nuclear force, the strongest force in nature, grips the "
               "protons and neutrons tightly, even though the protons' matching charges push them apart.")
-_ATOM_INSIDE = ("An atom has a tiny, heavy center called the nucleus, made of protons, which carry a positive charge, and "
-                "neutrons, which carry none, with much lighter, negative electrons buzzing around it in a cloud. The "
-                "nucleus holds nearly all the mass but is so small that if an atom were a football stadium, the nucleus "
-                "would be a pea at the center; the rest is mostly empty space.")
-_ATOM_SIZE = ("Unimaginably small: an atom is about a ten-millionth of a millimeter across, so a million of them in a row "
-              "would barely span the width of a human hair. A single drop of water holds around 5 sextillion atoms, a "
-              "5 followed by 21 zeros.")
+_ATOM_INSIDE = ("At the center sits the nucleus, a tight clump of protons, which are positively charged, and "
+                "neutrons, which have no charge, while far lighter, negatively charged electrons whizz around it in a "
+                "cloud. Nearly all the mass is in that nucleus, yet the atom is mostly empty space: if the nucleus "
+                "were a grape, the electron cloud around it would stretch across a small town.")
+_ATOM_SIZE = ("Tiny beyond imagining: about ten million of them side by side would stretch just one millimeter. A "
+              "single drop of water holds something like 5 sextillion atoms, a 5 with 21 zeros after it, far more "
+              "than all the grains of sand on Earth's beaches.")
 
 
 def _atom(turn, ctx):
@@ -297,10 +298,10 @@ def _atom(turn, ctx):
 
 def _dissolve(turn, ctx):
     s = "salt" if "salt" in turn.wordset and "sugar" not in turn.wordset else "sugar"
-    return ("The %s doesn't vanish: water molecules tug the crystals apart into single %s molecules, far too small to "
-            "see, and spread them evenly through the water. It's all still there, which is why the water tastes %s "
-            "and weighs more, and if the water evaporates, the %s comes back as crystals."
-            % (s, s, "salty" if s == "salt" else "sweet", s))
+    return ("The %s is still in there, just broken down past the point of seeing it: water molecules pull the "
+            "crystals apart grain by grain until single %s molecules are spread all through the glass. Taste it and "
+            "it's %s, weigh it and it's heavier, and leave it out until the water's gone and crystals form again."
+            % (s, s, "salty" if s == "salt" else "sweet"))
 
 
 # ---- density: compute when the ask gives a mass and a volume ----
@@ -308,9 +309,9 @@ def _dissolve(turn, ctx):
 _MASS = re.compile(r"(\d+(?:\.\d+)?) ?(kg|kilograms?|kilos?|g|grams?)\b")
 _VOLUME = re.compile(r"(\d+(?:\.\d+)?) ?(cm3|cm 3|cc|cubic centimeters?|cubic centimetres?|ml|milliliters?|millilitres?"
                      r"|liters?|litres?|l|m3|m 3|cubic meters?|cubic metres?)\b")
-_DENSITY_HOW = ("Divide the mass by the volume: density = mass ÷ volume. A 200 g block that takes up 100 cubic "
-                "centimeters has a density of 2 g/cm³. For an odd shape, find its volume by dropping it into a measuring "
-                "cup of water and seeing how much the level rises; water itself is 1 g/cm³, so anything denser sinks in it.")
+_DENSITY_HOW = ("Divide the mass by the volume. Say a stone weighs 300 g and pushes the water in a measuring jug up "
+                "by 120 ml: 300 ÷ 120 gives 2.5 grams per cubic centimeter. Water works out to exactly 1, so anything "
+                "that comes out above 1 sinks in it and anything below floats.")
 
 
 def _num(x):
@@ -342,17 +343,18 @@ def _density(turn, ctx):
 def _exo_endo(turn, ctx):
     exo, endo = "exothermic" in turn.wordset, "endothermic" in turn.wordset
     if endo and not exo:
-        return ("An endothermic reaction soaks up heat from its surroundings, so they get colder: an instant cold pack, "
-                "baking soda fizzing with vinegar, which feels slightly cool, and photosynthesis, which takes in the "
-                "Sun's energy, are examples. An exothermic reaction does the opposite and gives off heat, like burning "
-                "wood.")
+        return ("Endothermic means the reaction pulls heat in from its surroundings, so things around it get colder. "
+                "Squeezing an instant cold pack, mixing baking soda with vinegar (the cup cools a little) and "
+                "photosynthesis, which takes in sunlight's energy, are examples. The opposite kind, exothermic, "
+                "releases heat, like a campfire.")
     if exo and not endo:
-        return ("An exothermic reaction gives off heat, so its surroundings warm up: burning wood or gas, iron slowly "
-                "rusting, and the iron powder reacting with air inside a hand warmer are all exothermic. An endothermic "
-                "reaction does the opposite and soaks up heat, like the instant cold pack you squeeze for a sprain.")
-    return ("Exothermic reactions give off heat, so their surroundings warm up, like burning wood or the iron powder in "
-            "a hand warmer. Endothermic reactions soak heat up, so things get colder, like an instant cold pack or "
-            "baking soda with vinegar; photosynthesis is endothermic too, taking in the Sun's energy.")
+        return ("Exothermic means the reaction releases heat, so whatever's around it gets warmer. A campfire, a gas "
+                "stove flame and the iron powder in a hand warmer slowly reacting with air are all examples. The "
+                "opposite kind, endothermic, pulls heat in, which is how an instant cold pack turns icy when you "
+                "squeeze it.")
+    return ("Exothermic reactions release heat and warm up whatever's around them, like a campfire or the iron powder "
+            "in a hand warmer. Endothermic ones pull heat in and leave their surroundings colder, like an instant cold "
+            "pack or baking soda with vinegar; photosynthesis is endothermic too, storing sunlight's energy.")
 
 
 _KITCHEN_NOT = ["egg", "eggs", "yolk*", "laundry", "clothes", "darks", "parents", "divorce*", "kids rooms", "twins",
@@ -591,16 +593,17 @@ ENTRIES = [
      "not": ["planet", "freddie", "queen", "retrograde", "astrolog*", "tuna", "fish", "sushi", "ford", "zodiac", "orbit",
              "sun", "space", "fillings", "vaccine*", "poison*"],
      "ask": "",
-     "answers": ["Yes, mercury is a metal, and the only one that's liquid at room temperature: it doesn't freeze until "
-                 "-39 °C (-38 °F). It's shiny and conducts electricity like other metals and was long used in "
-                 "thermometers, but its vapor is toxic, so mercury thermometers have mostly been replaced."]},
+     "answers": ["It is: mercury counts as a metal even though it's runny, being the one metal that stays liquid on a "
+                 "normal day, since it only freezes at -39 °C (-38 °F). It shines and carries electricity like any "
+                 "metal, and it once filled thermometers, until people stopped using it because its vapor is "
+                 "poisonous."]},
     {"id": "school.chem.noble_gases",
      "any": ["noble gas", "noble gases", "inert gas", "inert gases"],
      "ask": "",
-     "answers": ["The noble gases are the elements in the far-right column of the periodic table: helium, neon, argon, "
-                 "krypton, xenon and radon. Their outer shell of electrons is already full, so they hardly ever react "
-                 "with anything, which is why helium is safe in party balloons, neon glows in signs and argon fills "
-                 "light bulbs."]},
+     "answers": ["They're the elements in the last column on the right of the periodic table: helium, neon, argon, "
+                 "krypton, xenon and radon. Each already has a complete set of outer electrons, so it has no reason to "
+                 "grab, give away or share any and almost never forms compounds. That makes them handy where nothing "
+                 "should react: helium in balloons, argon inside light bulbs, neon in glowing signs."]},
     {"id": "school.chem.why_react",
      "any": ["react", "reacts", "reactive", "reactivity"],
      "also": [["element", "elements", "metals", "atoms", "sodium", "noble gas*", "gold", "potassium", "chlorine"],
@@ -608,10 +611,10 @@ ENTRIES = [
      "not": ["allerg*", "skin", "food", "dog", "cat", "people", "person", "partner", "kid", "kids", "child*",
              "medication*", "drug*", "vaccine*", "body", "javascript", "framework", "web"],
      "ask": "",
-     "answers": ["It comes down to the outer shell of electrons. Atoms are most stable with a full outer shell, so "
-                 "elements that are one electron short or over, like chlorine and sodium, grab or shed electrons "
-                 "eagerly and react fast, while noble gases like helium and neon already have a full shell and barely "
-                 "react at all."]},
+     "answers": ["Reactions are atoms trading or sharing their outermost electrons, and an atom is most settled with a "
+                 "full outer shell. Sodium has one spare electron it sheds easily and chlorine is one short, so both "
+                 "react eagerly, while helium, neon and the other noble gases already have full shells and barely "
+                 "react with anything."]},
     {"id": "school.chem.exo_endo",
      "any": ["exothermic", "endothermic"],
      "ask": "",
@@ -640,10 +643,9 @@ ENTRIES = [
      "not": ["voice", "squeaky", "inhale*", "breath*", "safe", "how long", "last", "deflat*", "buy", "store", "tank",
              "price*", "cost", "refill*", "danger*"],
      "ask": "",
-     "answers": ["Helium is much lighter than air: a balloonful weighs about a seventh as much as the same amount of "
-                 "air. The heavier air around the balloon pushes up on it harder than gravity pulls the helium and "
-                 "rubber down, the same buoyancy that makes a cork bob up in water, so it rises until the thinner air "
-                 "higher up balances it."]},
+     "answers": ["Helium weighs about a seventh as much as the same volume of air, so a helium balloon is lighter than "
+                 "the air it shoves aside. The surrounding air pushes up on it harder than gravity pulls down on the "
+                 "gas and rubber, and up it goes, the same way a beach ball held underwater shoots to the surface."]},
     {"id": "school.matter.water_expands_freezing",
      "any": ["expand*", "gets bigger", "get bigger", "takes up more space", "take up more space", "take up more room",
              "takes up more room", "burst*", "crack*", "split*"],
@@ -652,10 +654,10 @@ ENTRIES = [
      "not": ["how do i", "how can i", "how to", "prevent*", "stop", "keep", "fix", "thaw*", "what should", "plumber",
              "insurance", "lips", "skin", "teeth"],
      "ask": "",
-     "answers": ["When water freezes, its molecules lock into a six-sided crystal pattern held by hydrogen bonds, and "
-                 "that open, honeycomb-like structure takes up about 9% more room than the jumbled molecules of liquid "
-                 "water. That's why ice floats, why a full bottle or can splits in the freezer and why frozen pipes "
-                 "burst."]},
+     "answers": ["Freezing water molecules lock into a six-sided lattice, linked by hydrogen bonds that hold them "
+                 "farther apart than in the liquid, so the same water needs about 9% more space as ice. That extra "
+                 "push is strong enough to split a full glass bottle or soda can in the freezer and burst water pipes, "
+                 "and the lighter ice floats."]},
     {"id": "school.matter.boiling_bubbles",
      "any": ["bubble", "bubbles", "bubbling"],
      "also": [["boil*", "boiling water", "pot of water", "kettle"],
@@ -663,10 +665,10 @@ ENTRIES = [
      "not": ["pasta", "boil over", "boils over", "foam", "starch", "milk", "soup", "rice", "oil", "fry*", "beer", "soda",
              "champagne", "fish tank", "aquarium", "kidney", "skin", "blister*", "urine", "pee", "jam", "sugar"],
      "ask": "",
-     "answers": ["Those big bubbles are water vapor: at the bottom of the pot, where it's hottest, some water turns into "
-                 "gas and forms pockets of steam that rise and burst at the surface. The tiny bubbles that appear "
-                 "before it boils are different: they're air that was dissolved in the water, pushed out as it warms "
-                 "up."]},
+     "answers": ["The big bubbles that roll up when water boils are steam: water at the hot bottom of the pot turns "
+                 "into gas, and those pockets of water vapor rise and pop at the surface. The little bubbles that "
+                 "cling to the pot before it boils are something else, air that had been dissolved in the cold water "
+                 "and comes out as it heats."]},
     {"id": "school.heat.pot_handles",
      "any": ["handle", "handles", "made of metal", "made from metal", "metal pots", "metal pans"],
      "also": [["pot", "pots", "pan", "pans", "saucepan*", "kettle*", "frying pan*", "skillet*", "cookware"],
@@ -674,16 +676,16 @@ ENTRIES = [
      "not": ["loose", "fix", "repair", "tighten", "broken", "broke", "melted", "melt", "replace", "clean*", "oven safe",
              "in the oven", "dishwasher", "buy", "best", "recommend*", "nonstick", "non stick", "cast iron"],
      "ask": "",
-     "answers": ["Metal conducts heat very well, so a metal pot passes the stove's heat quickly and evenly into the "
-                 "food. Plastic and wood are insulators that heat moves through slowly, which is why handles are made "
-                 "of them: they stay cool enough to hold while the pot itself is sizzling."]},
+     "answers": ["Pots are metal because metal lets the burner's heat flow through it fast and evenly into the food. "
+                 "Handles are plastic or wood because those let heat crawl through only very slowly, so they stay cool "
+                 "enough to grab while the pan is sizzling."]},
     {"id": "school.heat.ice_melts_metal",
      "any": ["melt*"],
      "also": [["metal", "aluminum", "steel", "copper", "tray", "pan", "plate", "spoon"], ["ice", "ice cube*"],
               ["faster", "quicker", "sooner", "slower", "quickly", "why", "how come"]],
      "not": ["chocolate", "butter", "cheese", "snow", "cook*", "candle", "wax", "crayon*", "plastic"],
      "ask": "",
-     "answers": ["Metal conducts heat far better than plastic or wood, so it keeps feeding the room's warmth into the "
-                 "ice and melts it quickly, even though both trays start at the same temperature. Plastic is an "
-                 "insulator, so heat reaches the ice slowly and it lasts longer."]},
+     "answers": ["Metal moves heat far faster than plastic or wood, so a metal tray keeps pouring the room's warmth "
+                 "into the ice and it melts quickly, even though both trays started out equally warm. A plastic tray "
+                 "passes heat along slowly, so ice sitting on it lasts longer."]},
 ]

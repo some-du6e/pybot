@@ -107,7 +107,7 @@ class ChemMatterFacets(unittest.TestCase):
         self.assertIn("strong nuclear force", reply("What holds an atom together?")[1])
         self.assertIn("= 3 g/cm³", reply("What is the density of a rock with a mass of 300 g and a volume of 100 cm3?")[1])
         self.assertIn("floats in water", reply("Find the density of a 40 g block with a volume of 50 ml.")[1])
-        self.assertTrue(reply("What's an endothermic reaction?")[1].startswith("An endothermic"))
+        self.assertTrue(reply("What's an endothermic reaction?")[1].startswith("Endothermic means"))
 
     def test_second_aspect_near_misses(self):
         for msg in ["Is Mercury the closest planet to the sun?",

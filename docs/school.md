@@ -214,3 +214,22 @@ illness are other asks and stay out; minerals with other senses (an iron) need a
   of hidden twin references: tell famous stories in your own order and words.
 - Test files that build a full `Bot` can pass the 120 s test limit when swiss is loaded; call the module
   (glossary, knowledge, word_origins) directly where you can.
+
+## Physics and chemistry facets (task #591)
+
+- `knowledge/school/chem_matter_facets.py`: atomic number (names the element's number), periodic table layout,
+  inventor and symbols, balancing equations (why or how), lab spills, chemicals in the eye, why each lab rule,
+  rust on pans, stainless and cars (plain "why does iron rust?" stays `school.chemistry.rust`), "is X a physical or
+  chemical change?" (a process table where earlier rows win, so "boiling an egg" is cooking), separating a mixture
+  by the pair named, atoms, density computed from a mass and a volume, freezing expansion, pot handles and more.
+- `knowledge/school/forces_magnets_facets.py`: ice (car or feet), orbits (Moon or satellites), friction by surface,
+  treads, cutting and weakening magnets, Earth's field origin and protection (flips are
+  `school.earth.magnetic_reversal`, true north is a compare answer), maglev (definitions stay with the glossary
+  through `not_qtypes`), magnets in machines, newtons, wet floors.
+- Twins are relayed asks ("My kid asked me why...", "...can you explain?", "How do I explain that?") that parse as
+  advice, howto or yesno, so a knowledge answer got the context's follow-up ("Do you prefer sweet or tangy?" after
+  juice: 0.35, against 0.75 for the same answer without it). Fact entries need `"ask": ""`.
+- "Why doesn't a magnet stick to all metals?": the rule first, then the object named, beat leading with the object.
+- `swarm eval` compares with today's main: rebase first, or new merges by others show up as your losses.
+- The copy gate flagged textbook sentences written from scratch (a worked density example, "the only metal liquid
+  at room temperature"); say standard facts in your own order and examples.
