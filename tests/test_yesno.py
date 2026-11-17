@@ -312,3 +312,48 @@ class VerdictModuleTest(unittest.TestCase):
         # the ask names its own subject (stream water), so the hiking safety cell must not answer
         c = Bot(seed=0).respond("I'm going hiking next week. Is it safe to drink water from streams?")
         self.assertNotEqual(c.module, "verdicts", c.text)
+
+
+class EnoughTest(unittest.TestCase):
+    # computed verdicts on the user's own numbers
+    CASES = [
+        ("I go to bed at 11 PM and wake up at 6 AM. Is that enough sleep?", "Yes, that's about 7 hours"),
+        ("I usually fall asleep around midnight and get up at 8. Is that enough?", "Yes, that's about 8 hours"),
+        ("I only get 5 hours of sleep a night. Is that bad?", "Yes, it's on the short side"),
+        ("Is 10 hours of sleep too much?", "Yes, a little"),
+        ("My 10-year-old sleeps 8 hours a night. Is that enough?", "Probably not: 8 hours is less than the 9 to 12"),
+        ("I'm 16 and I sleep 7 hours. Am I getting enough sleep?", "Probably not: 7 hours is less than the 8 to 10"),
+        ("I work 10 hours a day and sleep 6. Is that okay?", "Probably not: 6 hours"),
+        ("I had a bad week. I sleep 8 hours a night. Is that enough?", "Yes, 8 hours"),
+        ("I drink 4 glasses of water a day. Is that enough?", "Probably not: about 1 liter"),
+        ("I drink about 2 liters of water every day. Is that enough?", "Yes, 2 liters"),
+        ("I work out 3 times a week for 30 minutes. Is that enough?", "It's a good start"),
+        ("I run 20 minutes every day. Is that enough exercise?", "Yes, that's about 140 minutes"),
+        ("I walk about 5,000 steps a day. Is that enough?", "It's a good start: 5,000 steps"),
+    ]
+    LEFT_ALONE = [
+        "How many hours of sleep do I need?",
+        "I sleep 8 hours but I'm still tired. Is that normal?",
+        "I study 3 hours a day. Is that enough?",
+        "Is it bad to sleep with the TV on?",
+    ]
+
+    def test_computed_verdicts(self):
+        for msg, start in self.CASES:
+            c = Bot(seed=0).respond(msg)
+            self.assertEqual(c.module, "enough", "%s -> %s %s" % (msg, c.module, c.text))
+            self.assertTrue(c.text.startswith(start), "%s -> %s" % (msg, c.text))
+            self.assertLessEqual(len(c.text), 320, msg)
+
+    def test_no_number_no_answer(self):
+        for msg in self.LEFT_ALONE:
+            self.assertNotEqual(Bot(seed=0).respond(msg).module, "enough", msg)
+
+
+class SchoolCellTest(unittest.TestCase):
+    def test_plants_need(self):
+        for msg, start in [("Do plants need sunlight to grow?", "Yes, plants need light"),
+                           ("Do plants need water to survive?", "Yes, every plant needs water"),
+                           ("Does a plant need soil to grow?", "Not always")]:
+            text = Bot(seed=0).respond(msg).text
+            self.assertTrue(text.startswith(start), "%s -> %s" % (msg, text))
