@@ -23,7 +23,7 @@ NEEDS = [
          "photos and recent reviews. Recent reviews with photos of the food tell you more than the star rating alone, "
          "and booking ahead helps on weekend evenings.",
      ]},
-    # Other bars, pubs and nightlife are in venues.py (places.nightlife); a bar for the game is this one.
+    # Other bars, pubs and nightlife are in leisure.py (places.nightlife); a bar for the game is this one.
     {"id": "places.bar",
      "any": [r"sports bars?", r"places? to watch the (?:game|match|fight)"],
      "not": _HOURS,
