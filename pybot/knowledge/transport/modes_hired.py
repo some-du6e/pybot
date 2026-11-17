@@ -8,7 +8,7 @@ MODES = [
      "names": [r"taxis?", r"taxicabs?", r"cabs?", r"minicabs?"],
      "not": [r"cab (sav|sauv|franc)\w*", r"(truck|tractor|crew|double|extended|king|regular) cab", r"cab of (the|my|a) truck",
              r"taxi (driver|drivers) (job|jobs|salary|license|licence)", r"(become|becoming|be) an? (taxi|cab) driver",
-             r"water taxis?", r"taxi (way|ways)|taxiway\w*|taxi(ing|s)? (to|on) the runway"],
+             r"water taxis?", r"taxi (way|ways)|taxiway\w*|taxi(ing|s)? (to|on) the runway", r"(driverless|self driving|autonomous|robo) ?(taxis?|cabs?)|robotaxis?|waymo"],
      "carried": False,
      "safety": "Licensed taxis are generally safe. Use an official taxi rank or book through the company or a taxi app, "
                "check the driver's ID and that the meter is running, sit in the back, and share your trip details with a "
@@ -44,7 +44,7 @@ MODES = [
      "not": [r"uber ?eats", r"(drive|driving|work|working) (for|as an?) (uber|lyft|rideshare)",
              r"(uber|lyft|rideshare) driver (job|jobs|pay|salary|earnings|requirements|account)",
              r"(become|becoming|be) an? (uber|lyft|rideshare) driver", r"door ?dash",
-             r"ride ?shar(e|ing) with (my )?(coworkers|colleagues|neighbors|neighbours|friends)"],
+             r"ride ?shar(e|ing) with (my )?(coworkers|colleagues|neighbors|neighbours|friends)", r"(driverless|self driving|autonomous) (uber|ubers|lyft|lyfts|rides?|ride ?shar\w*)|robotaxis?|waymo"],
      "carried": False,
      "safety": "Uber and Lyft are generally safe, and a few habits help: match the license plate, car and driver photo in "
                "the app before you get in, ask the driver who they're picking up instead of giving your name, sit in the "

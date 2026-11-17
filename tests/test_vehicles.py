@@ -123,13 +123,33 @@ class InsuranceAircraftCarsTest(unittest.TestCase):
         self.says("What are the different kinds of trains?", "vehicles.trains.types", "Shinkansen")
         self.says("Where do electric trains get their electricity from?", "vehicles.trains.electric_power", "pantograph")
 
+    def test_kinds_of_car_and_other_rides(self):
+        self.says("Are convertibles any good as an everyday car?", "vehicles.cars.convertible", "trunk")
+        self.says("Is a sports car a sensible first car?", "vehicles.cars.sports_car", "insurance")
+        self.says("Can you recommend a compact car that's easy to park?", "vehicles.cars.small_city_car", "hatchback")
+        self.says("How old does a car have to be to count as a classic?", "vehicles.cars.classic", "25 years")
+        self.says("Are driverless taxis like Waymo actually safe?", "vehicles.cars.self_driving_safety", "per mile")
+        self.says("What should I look for in an electric scooter for commuting?", "vehicles.scooter.choose", "range")
+        self.says("How much does it cost to charter a private jet?", "vehicles.aircraft.private_jet_cost", "flight hour")
+        self.says("My grandpa stopped driving. How can he get to his appointments?",
+                  "vehicles.rides.older_or_disabled", "paratransit")
+        self.says("What do I need to get started with Nordic walking?", "vehicles.walking.nordic_gear", "poles")
+        self.says("Does Nordic walking burn more calories than normal walking?", "vehicles.walking.nordic_benefits", "20%")
+        # A kind of car is not cars in general, but cars in general still are.
+        c = ask("I'm thinking of buying a sports car. Is it a good idea?")
+        self.assertNotEqual(c.module, "transport_modes", c.note)
+        self.says("Is owning a car worth it in a big city?", "car.worth", "car-free")
+
     def test_cars_and_trains_near_misses(self):
         for msg in ("I'm starting a food truck. What should I consider?",
                     "What are the different types of exercises to train my legs?",
                     "How do I train my puppy to walk on a leash?",
                     "I'm going hiking at high altitude. How do I avoid altitude sickness?",
                     "I feel like I'm living my life on autopilot. How do I change that?",
-                    "We're hiking a trail this weekend. What should we bring?"):
+                    "We're hiking a trail this weekend. What should we bring?",
+                    "I'm buying a convertible car seat for my toddler. Which one is best?",
+                    "My kid wants a scooter for his birthday. Which one should I get?",
+                    "Do seniors get discounts on the bus?"):
             c = ask(msg)
             self.assertFalse(c.note.startswith("vehicles."), "%s -> %s" % (msg, c.note))
 

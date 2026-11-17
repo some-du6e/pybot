@@ -72,6 +72,60 @@ ENTRIES = [
                  "a full charge. Make sure it can use the fast chargers near you, and have a mechanic check the brakes, "
                  "tires and suspension, which wear like any car's."],
      "ask": ""},
+    {"id": "vehicles.cars.sports_car",
+     "any": ["sports car*", "sport car*", "supercar*", "muscle car*"],
+     "also": [["good idea", "worth it", "worth buying", "worth getting", "should i", "pros", "cons", "downsides",
+               "practical", "everyday", "daily driver", "first car", "thinking of buying", "thinking about buying",
+               "thinking of getting", "thinking about getting", "considering", "expensive", "insurance", "insure"]],
+     "not": ["toy*", "racing game*", "video game*", "kid*", "child*"],
+     "answers": ["A sports car is great fun if you love driving and have another way to haul people and stuff, but "
+                 "expect insurance that's often 20 to 50% higher, premium fuel, a firm ride, little cargo space and poor "
+                 "snow handling. Many drivers find a sporty hatchback or a used Mazda MX-5 Miata gives most of the fun "
+                 "for far less money."],
+     "ask": "Would it be your only car?"},
+    {"id": "vehicles.cars.convertible",
+     "any": ["convertible", "convertibles", "convertible car*", "cabriolet*", "soft top*", "drop top*"],
+     "also": [["practical", "worth it", "good idea", "should i", "pros", "cons", "downsides", "everyday", "daily",
+               "winter", "snow", "rain", "safe", "safety", "thinking of buying", "thinking about buying",
+               "thinking of getting", "thinking about getting", "considering", "leak*", "noisy", "noise"]],
+     "not": ["car seat*", "crib*", "sofa*", "couch*", "laptop*", "note*", "bond*", "stroller*", "backpack*", "bag*",
+             "pants", "dress*", "jacket*", "bra", "bras"],
+     "answers": ["A convertible works as an everyday car more than you'd think: modern soft tops are well insulated, "
+                 "and most have roll bars or pop-up hoops for safety. The trade-offs are a smaller trunk, more road "
+                 "noise, tighter back seats, higher insurance and a roof that needs care, so it suits sunny climates "
+                 "and anyone who can live without much cargo space."],
+     "ask": "Would it be your main car?"},
+    {"id": "vehicles.cars.small_city_car",
+     "any": ["small car*", "compact car*", "city car*", "little car*", "small cars for the city", "car for the city",
+             "car for city driving", "car for a city", "easy to park", "subcompact*"],
+     "also": [["recommend*", "suggest*", "good", "best", "which", "what", "looking for", "options", "buy", "buying", "get"]],
+     "not": ["toy*", "rental*", "rent", "insurance", "parking ticket*", "parking spot*", "garage*"],
+     "answers": ["Good small cars for the city include the Mini Cooper, Toyota Yaris or Corolla Hatchback, Honda Fit "
+                 "(the Jazz outside the US), Hyundai i10 or Venue, Kia Picanto or Soul, Fiat 500 and Volkswagen Polo, "
+                 "and small EVs like the Fiat 500e are ideal for short trips. A hatchback gives the most room for its "
+                 "size and is the easiest to park."],
+     "ask": "New or used, and what's your budget?"},
+    {"id": "vehicles.cars.classic",
+     "any": ["classic car*", "vintage car*", "antique car*", "collector car*", "count as a classic",
+             "considered a classic", "become a classic", "becomes a classic", "classic status", "classic plate*"],
+     "also": [["what makes", "what is", "what are", "what counts", "how old", "considered", "qualify", "qualifies",
+               "definition", "define", "mean", "means", "count as"],
+              ["car", "cars", "vehicle", "vehicles", "auto", "automobile*"]],
+     "answers": ["A car usually counts as a classic once it's about 20 to 25 years old and kept or restored close to "
+                 "original because it's admired, collectible or historically important, like a 1960s Ford Mustang or a "
+                 "Volkswagen Beetle. Many US states and insurers use 25 years as the line for classic plates and "
+                 "cheaper classic car insurance, and antique often means 45 years or more."],
+     "ask": ""},
+    {"id": "vehicles.cars.self_driving_safety",
+     "any": ["self driving", "driverless", "autonomous car*", "autonomous vehicle*", "robotaxi*", "robo taxi*", "waymo",
+             "full self driving", "autopilot"],
+     "also": [["safe", "safety", "safer", "dangerous", "accident*", "crash*", "trust", "risk*", "reliable"]],
+     "not": ["plane*", "airplane*", "pilot*", "flight*", "boat*", "ship*"],
+     "answers": ["The best fully driverless services look safer than human drivers so far: Waymo's robotaxis, which have "
+                 "driven tens of millions of miles in cities like Phoenix and San Francisco, report far fewer injury "
+                 "crashes per mile than people. Driver-assist systems in ordinary cars, like Tesla's Autopilot and Full "
+                 "Self-Driving, are different: they still need you watching the road, ready to take over."],
+     "ask": ""},
     {"id": "vehicles.trains.types",
      "any": ["types of train*", "kinds of train*", "type of train*", "kind of train*", "main types", "different types",
              "different kinds", "sorts of train*", "types of rail", "types of railway*"],

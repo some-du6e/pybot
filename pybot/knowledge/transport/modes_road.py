@@ -26,7 +26,10 @@ MODES = [
              r"|accidents|crash|crashes|maintenance|battery|batteries|alarm|key|keys|radio|stereo|audio|charger|chargers|mount|wax"
              r"|polish|detailing|registration|title|lease|leasing|repair|repairs|mechanic|parts|show|shows|meet|racing|race"
              r"|races|game|games|toy|toys|seat|booster)", r"booster seats?",
-             r"(toy|race|racing|matchbox|rc|remote control|slot) cars?", r"(used|new|second hand) cars?", r"oil change",
+             r"(toy|race|racing|matchbox|rc|remote control|slot) cars?", r"(used|new|second hand) cars?", 
+             # A kind of car is not cars in general: "Is a sports car a good idea?" is not about owning one.
+             r"(sports|small|compact|city|classic|vintage|antique|collector|luxury|self driving|driverless|autonomous|safe"
+             r"|safest|convertible) cars?", r"oil change",
              r"tires?|tyres?", r"check engine", r"brakes?", r"(driving|drivers|driver s) (test|lesson|lessons|license|licence|school"
              r"|instructor|exam)", r"learn(ing)? to drive", r"(hard|usb|flash|external|thumb|disk|network|google|test) drives?",
              r"drive (me|you|him|her|them|us) (crazy|nuts|mad)", r"drive (traffic|sales|growth|engagement|results|change)",

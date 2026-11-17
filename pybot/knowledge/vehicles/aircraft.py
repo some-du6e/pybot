@@ -88,6 +88,17 @@ ENTRIES = [
                  "like your breath on a frosty day. They linger and spread when the upper air is humid, and fade "
                  "quickly when it's dry."],
      "ask": ""},
+    {"id": "vehicles.aircraft.private_jet_cost",
+     "any": ["private jet*", "business jet*", "charter a jet", "charter a plane", "charter flight*", "chartering",
+             "jet charter*", "private plane*", "private flight*", "charter jet*", "semi private"],
+     "also": [["cost", "costs", "how much", "price", "prices", "pricing", "expensive", "rent", "renting", "charter",
+               "hire", "afford", "cheap", "cheaper"]],
+     "not": ["pilot*", "license", "licence", "lessons", "fuel economy"],
+     "answers": ["Chartering a private jet costs roughly $3,000 to $5,000 per flight hour for a light jet seating 4 to 7, "
+                 "$5,000 to $8,000 for a midsize, and $8,000 to $15,000 or more for a large cabin jet, plus fees. "
+                 "Empty-leg flights, when a jet repositions, can be far cheaper, and seats on shared semi-private "
+                 "services start at a few hundred dollars."],
+     "ask": ""},
     {"id": "vehicles.aircraft.busiest_airport",
      "any": ["busiest", "biggest", "largest", "most passengers", "most traffic", "most flights"],
      "also": [["airport", "airports"]],

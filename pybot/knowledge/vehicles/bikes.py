@@ -1,5 +1,5 @@
-"""Bikes: fixing a flat, tire pressure, the chain, shifting, brakes, sizing (adults and kids),
-storage, and which bike to get. Every entry needs a bike word, and none fires for exercise bikes,
+"""Bikes and e-scooters: fixing a flat, tire pressure, the chain, shifting, brakes, sizing (adults
+and kids), and which bike, e-bike or e-scooter to get. Every entry needs a bike word, and none fires for exercise bikes,
 motorbikes or cars. Bike types as definitions ("What is a gravel bike?") are glossary terms."""
 
 BIKE = ["bike", "bikes", "bicycle", "bicycles", "biking", "cycling", "cyclist", "cyclists", "mountain bike*",
@@ -196,4 +196,16 @@ ENTRIES = [
                  "shopping. Look for a battery of at least 400 to 500 Wh for 30 miles or more, and expect about $1,500 "
                  "to $3,000 for a reliable brand with local service."],
      "ask": "How far would you ride on a typical day?"},
+    {"id": "vehicles.scooter.choose",
+     "any": ["e scooter*", "escooter*", "electric scooter*", "scooter", "scooters", "kick scooter*"],
+     "also": [["what kind", "which kind", "what type", "which type", "which one", "which scooter", "what scooter",
+               "best scooter", "good scooter", "choose", "choosing", "pick", "look for", "which brand", "what brand",
+               "which model", "what model", "features", "what to buy"]],
+     "not": KIDS + ["mobility scooter*", "vespa*", "moped*", "motor scooter*", "gas scooter*", "50cc", "125cc",
+                    "license", "licence", "insurance", "stolen", "lock*", "rain", "winter", "law*", "legal*", "rules"],
+     "answers": ["For commuting, look for a real-world range of at least 20 to 25 miles (expect about a third less than "
+                 "advertised), 10-inch air-filled tires and some suspension for rough streets, two brakes, bright "
+                 "lights, IP54 or better water resistance, and a weight you can carry if it folds. A reliable commuter "
+                 "model like a Segway Ninebot Max costs about $500 to $1,000."],
+     "ask": "How long is your ride?"},
 ]
