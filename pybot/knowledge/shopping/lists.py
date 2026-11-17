@@ -107,10 +107,10 @@ ENTRIES = [
      "any": _MASTER,
      "also": [LIST + ["master list", "list of", "lists", "running list"]],
      "not": _NOT_SHOPPING + _SHARE,
-     "answers": ["Keep a master list of what you buy every week, like milk, eggs, bread, coffee, fruit and toilet "
-                 "paper, and copy it before each trip, or save it as a reusable list in an app like AnyList or Google "
-                 "Keep and just uncheck items to start over. Glance at the fridge and pantry first and cross off what "
-                 "you still have."],
+     "answers": ["Write one master list of everything you buy most weeks, such as milk, eggs, fruit, toilet paper "
+                 "and dish soap, and save it as a reusable list in an app like AnyList or Google Keep, where you "
+                 "just uncheck items to start a new week, or print a stack of copies for the fridge. Look through "
+                 "the fridge and pantry before each trip and cross off what you still have."],
      "ask": "Want help putting your staples together?"},
     {"id": "shopping.list.help",
      "any": _HELP_ASKS,

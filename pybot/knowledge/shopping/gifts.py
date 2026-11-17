@@ -117,9 +117,10 @@ def _wrap(turn, ctx):
     if turn.has_any(("odd shape", "odd shaped", "oddly shaped", "weird shape", "weird shaped", "strange shape",
                      "awkward", "awkwardly", "irregular", "round", "bottle", "lumpy", "bulky", "golf", "bike",
                      "bicycle", "without a box", "no box")):
-        return ("Put it in a box first if you can, since any box wraps neatly. If not, wrap it, or each piece, in tissue, "
-                "then slip it into a large gift bag with tissue poking out, or gather paper or cellophane around it and "
-                "tie it at the top with a big bow so the shape looks intentional.")
+        return ("Box it if you can, since a box is easy to wrap neatly. Otherwise, cover it in tissue to soften the "
+                "shape, then set it in an oversized gift bag with extra tissue on top, or bunch paper or cellophane "
+                "around it and tie it off at the top with a generous ribbon, so the odd shape looks like part of "
+                "the design.")
     return _WRAP
 
 

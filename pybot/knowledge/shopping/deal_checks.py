@@ -26,10 +26,10 @@ def _real(turn, ctx):
                 "rarely sold for. Look up the real price history on Keepa or CamelCamelCamel for Amazon, or the "
                 "price-tracking graph in Google Shopping, and compare two or three other stores. If it has sold for "
                 "this much or less before, the discount isn't special.")
-    return ("Look up the item's price history before the timer runs out: Keepa and CamelCamelCamel chart Amazon "
-            "prices over months, and Google Shopping tracks other stores. If it has been this cheap before or "
-            "another store matches it, the countdown is just there to rush you. A good deal is a price near its "
-            "all-time low on something you already meant to buy.")
+    return ("Before the clock runs out, pull up its price chart: Keepa and CamelCamelCamel show months of Amazon "
+            "prices, and Google Shopping covers other stores. A countdown on a price the item has already hit, or "
+            "that a rival store beats, is only there to hurry you. A real bargain sits near the lowest price the "
+            "item has ever had, on something you meant to buy anyway.")
 
 
 def _extension(turn, ctx):
@@ -40,10 +40,10 @@ def _extension(turn, ctx):
                 "back talk you into buying more.")
     if turn.has_any(("safe", "safety", "secure", "privacy", "private", "data", "permission", "permissions", "legit",
                      "trust", "trustworthy", "scam", "scams", "virus", "malware", "hack", "hacked", "spy", "track me")):
-        return ("The well-known ones, like Honey, Capital One Shopping, Rakuten and Keepa, are safe to install, but "
-                "they work by reading the pages you shop on, so get them only from the official Chrome or Firefox "
-                "store, check the permissions they ask for, and skip unknown ones that want access to every site. "
-                "They do find coupons and cheaper sellers, but compare the price yourself before you buy.")
+        return ("The big names, such as Honey, Capital One Shopping, Rakuten and Keepa, are safe, but because they "
+                "read the pages you shop on, install them only from the official Chrome or Firefox add-on store, "
+                "look at what access they request, and avoid little-known ones that want to see every site. They do "
+                "turn up coupons and cheaper sellers; just double-check the final price yourself.")
     return ("The most useful free ones are Keepa or CamelCamelCamel for Amazon price history and price-drop alerts, "
             "Honey or Capital One Shopping to test coupon codes and show cheaper sellers at checkout, and Rakuten "
             "for a few percent cash back at thousands of stores. Install them from the official browser store and "
@@ -80,10 +80,10 @@ def _points(turn, ctx):
     if turn.has_any(("expire", "expires", "expired", "expiring", "expiration", "expiry", "go away", "disappear",
                      "lose them", "lose my", "keep saving", "save them", "saving them", "hold on", "hoard",
                      "how long", "last forever", "use them or lose")):
-        return ("Many store programs do expire points, often after 6 to 12 months without a purchase, or at the end "
-                "of each month, quarter or year (grocery fuel points are usually the shortest). Check the terms in "
-                "the store's app or your account. One small purchase usually resets an inactivity clock, but since "
-                "programs can cut what points are worth, it's better to redeem them than to hoard.")
+        return ("Often, yes. Plenty of programs wipe points after 6 to 12 months with no activity, and some, like "
+                "grocery fuel rewards, lapse at the end of every month or quarter; the store's app or account page "
+                "shows your dates. Any purchase on the card usually restarts an inactivity timer, but stores can "
+                "also devalue points, so cash them in regularly rather than stockpiling.")
     return ("Spend points on things you'd buy anyway, like groceries, fuel or gift cards, load the store app's "
             "digital coupons before each trip, and watch for bonus-point weeks. Check when your points expire in "
             "the app, and redeem them regularly instead of saving them up, since programs can change what they're "

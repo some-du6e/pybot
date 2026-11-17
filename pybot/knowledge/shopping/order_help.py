@@ -22,10 +22,10 @@ def _tracking(turn, ctx):
         return ("'Label created' means the seller printed a shipping label but the carrier hasn't scanned the box "
                 "yet, so tracking stays blank. Give it 2 or 3 business days; if it still hasn't moved, ask the "
                 "seller to confirm it was handed over, since until it is, the problem is theirs to fix.")
-    return ("That's usually normal: packages often go several days without a new scan while they travel between "
-            "hubs, especially over weekends and holidays. Give it 2 or 3 more business days. If it still hasn't "
-            "moved after about a week, contact the seller, who can open a trace with the carrier and send a "
-            "replacement or refund.")
+    return ("Usually that's nothing to worry about: a parcel can ride a truck or plane for days between scans, and "
+            "weekends and holidays stretch the gap. Wait about three more business days. If there's still no new "
+            "scan after roughly a week, ask the seller to file a lost-package claim with the carrier; as the "
+            "carrier's customer, they can resend it or refund you.")
 
 
 TIP = ["how much to tip", "how much should i tip", "how much do i tip", "how much do you tip", "how much tip",
@@ -52,10 +52,10 @@ def _tip(turn, ctx):
         return ("For food delivery, tip 15 to 20% of the order, and at least $3 to $5 even on a small one; add more "
                 "for bad weather, a long drive or a big order. On DoorDash and Uber Eats the driver keeps the whole "
                 "tip, and a low one can mean nobody accepts your order quickly.")
-    return ("For grocery delivery, 15 to 20% of the order is the usual tip, with at least $5 on small orders. Tip "
-            "more for heavy items like cases of water or cat litter, big orders, stairs or bad weather. On "
-            "Instacart and Shipt the shopper keeps the whole tip, and you can still change it in the app after "
-            "delivery if the service was great or poor.")
+    return ("The usual tip is 15 to 20% of the grocery total, and no less than about $5 when the order is small. Go "
+            "higher when the shopper hauls heavy things like water cases or cat litter, climbs stairs, or delivers "
+            "in rain or snow. Instacart and Shipt shoppers keep every cent of the tip, and you can adjust it in the "
+            "app after delivery.")
 
 
 GROCERY_APP = ["instacart", "shipt", "shopper", "shoppers", "grocery delivery", "groceries delivered",

@@ -107,10 +107,10 @@ _WHERE_KEEP = ("where should i keep", "where to keep", "where do i keep", "where
 
 def _emergency(turn, ctx):
     if turn.has_any(_WHERE_KEEP):
-        return ("A high-yield savings account is the best home for it: it's FDIC insured, you can reach it in a day or "
-                "two, and online banks like Ally, Marcus, SoFi or Capital One 360 pay far more interest than checking. "
-                "Keep it separate from your everyday account so it doesn't get spent, and don't put it in stocks, "
-                "which can drop just when you need it.")
+        return ("Put it in a high-yield savings account: it's FDIC insured, you can reach it in a day or two, and "
+                "online banks like Ally, Marcus, SoFi or Capital One 360 pay far more interest than checking. Keep "
+                "it separate from your everyday account so it doesn't get spent, and don't put it in stocks, which "
+                "can drop just when you need it.")
     return ("Aim for three to six months of essential expenses (rent, bills, groceries, insurance, minimum debt "
             "payments), or closer to six if your income is irregular or you're the only earner. Start with a "
             "first goal of $1,000 or one month's costs, keep it in a high-yield savings account, and automate a "
@@ -121,10 +121,10 @@ def _budget_apps(turn, ctx):
     if turn.has_any(("safe", "safely", "secure", "security", "risky", "risk", "nervous", "worried", "scared",
                      "hack", "hacked", "privacy", "trust", "link my bank", "linking my bank", "connect my bank",
                      "connecting my bank", "linking", "my login", "password")):
-        return ("Generally, yes: reputable apps like YNAB, Monarch and Rocket Money connect through services like Plaid "
-                "with read-only access and bank-level encryption, so they can see your transactions but can't move money. "
-                "Turn on two-factor login, and if you'd rather not link at all, Goodbudget or a spreadsheet works with "
-                "manual entry.")
+        return ("Generally, yes. Big-name apps like YNAB, Monarch and Rocket Money link through secure services "
+                "such as Plaid, which let the app view your transactions but never move money, and your bank login "
+                "stays encrypted. Turn on two-step sign-in, and if you'd rather not link at all, Goodbudget or a "
+                "spreadsheet lets you enter spending by hand.")
     return ("Popular budgeting apps are YNAB (You Need a Budget), Monarch Money, EveryDollar and Goodbudget for "
             "digital envelopes, and many banks' own apps now sort your spending for free. A simple spreadsheet "
             "with one row per expense works too if you'd rather not link your accounts.")

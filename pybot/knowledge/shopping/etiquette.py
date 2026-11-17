@@ -14,9 +14,10 @@ def _browse(turn, ctx):
     opener = "Not at all" if turn.has_any(("rude", "bad", "impolite", "frowned", "annoy", "annoyed", "annoying",
                                              "weird", "embarrassing", "awkward", "guilty", "judge", "judged")) \
         else "Of course"
-    return (opener + ": trying things on and browsing is part of shopping, and staff expect plenty of people to "
-            "leave empty-handed. Just hang things back up or hand them to the fitting-room attendant, stay within "
-            "the item limit, and a friendly 'just looking, thanks' is all you need if someone offers help.")
+    return (opener + ": shop staff see far more browsers than buyers, and trying things on is how people "
+            "decide. Put clothes back on their hangers or leave them with the fitting-room attendant, take in only as "
+            "many items as the room allows, and if a salesperson comes over, 'just looking, thanks' is all you need "
+            "to say.")
 
 
 ENTRIES = [

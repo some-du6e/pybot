@@ -48,7 +48,9 @@ ROUTES = [
     ("How do I take good photos of jewelry to sell online?", "shopping.sell.photos"),
     # outlets, store windows, metals and accessories, bulk staples, shoe sizes
     ("Should I buy shoes at the outlet or the regular store?", "shopping.trip.outlet"),
-    ("Why do mannequins in shop windows wear complete outfits?", "shopping.retail.window_displays"),
+    ("Why do mannequins in shop windows wear complete outfits?", "shopping.retail.mannequin_outfits"),
+    ("How can I recreate an outfit from a store window without spending much?", "shopping.retail.copy_the_look"),
+    ("Should I wear gold or silver jewelry with a navy dress?", "fashion.accessories.metal_by_color"),
     ("How many accessories is too many?", "fashion.accessories.how_many"),
     ("How should I store rice I bought in bulk?", "shopping.bulk.storage"),
     ("How do I convert EU shoe sizes to US sizes?", "shopping.sizes.shoe_conversion"),
@@ -101,9 +103,10 @@ class ShoppingDealChecksTest(unittest.TestCase):
         self.assertIn("gift bag", self.ask("How do I wrap a gift that's a bottle of wine?").text)
 
     def test_windows_and_metals_follow_the_ask(self):
-        self.assertIn("thrift", self.ask("How can I recreate an outfit from a store window without spending much?").text)
+        self.assertIn("Google Lens",
+                      self.ask("How can I recreate an outfit from a store window without spending much?").text)
         self.assertIn("odd numbers", self.ask("How do I design a window display for my boutique?").text)
-        self.assertIn("Both work with black",
+        self.assertIn("Either one works with black",
                       self.ask("I'm wearing a little black dress to a gala. Gold or silver earrings?").text)
         self.assertIn("mixing", self.ask("Is it okay to mix gold and silver jewelry?").text)
 

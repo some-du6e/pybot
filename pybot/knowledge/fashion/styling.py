@@ -454,24 +454,6 @@ def _dress_better(turn, ctx):
             "finishing touch like a watch, belt or scarf.")
 
 
-_MIX = ("mix", "mixing", "mixed", "combine", "combining", "together", "both")
-
-
-def _metals(turn, ctx):
-    # "Gold or silver with my black dress?" picks one; "Can I mix them?" is the default.
-    if turn.has_any(("gold or silver", "silver or gold")) and not turn.has_any(_MIX):
-        if turn.has_any(("black",)):
-            return ("Both work with black: gold looks warmer and more festive, especially for evening or a wedding, "
-                    "and silver looks crisp and modern. Pick one and keep it delicate, like small earrings and a thin "
-                    "bracelet, so the dress stays the star.")
-        return ("Gold flatters warm colors like red, cream, olive, brown and emerald, and silver suits cool ones like "
-                "navy, gray, blue, purple and white. When the outfit could go either way, match the metal on your bag "
-                "or shoes, or follow your skin: gold for warm undertones, silver for cool.")
-    return ("Yes, mixing gold and silver is fine today; make it look intentional by repeating each metal at "
-            "least twice, or anchor it with a piece that combines both, like a two-tone watch or ring. If you "
-            "prefer one, gold tends to flatter warm skin tones and silver or platinum cool ones.")
-
-
 ENTRIES = [
     {"id": "fashion.style.tie_color",
      "any": ["tie", "ties", "necktie", "neckties"],
@@ -593,7 +575,9 @@ ENTRIES = [
      "also": [["jewelry", "jewellery", "rings", "ring", "necklace*", "earrings", "bracelet*", "watch", "wear",
                "wearing", "accessor*", "mix", "mixing", "skin"]],
      "not": ["price*", "invest*", "stock*", "coin*", "bullion", "olympic*", "medal*", "ounce*"],
-     "answers": [_metals]},
+     "answers": ["Yes, mixing gold and silver is fine today; make it look intentional by repeating each metal at "
+                 "least twice, or anchor it with a piece that combines both, like a two-tone watch or ring. If you "
+                 "prefer one, gold tends to flatter warm skin tones and silver or platinum cool ones."]},
 
     {"id": "fashion.style.skin_tone",
      "any": ["skin tone", "skin tones", "undertone*", "complexion", "my coloring", "color season", "color analysis",

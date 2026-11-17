@@ -12,9 +12,9 @@ def _off_registry(turn, ctx):
         return ("Cash, a check or a gift card to the registry store are all welcome, and many couples would gladly take "
                 "them over another item. Put it in a card with a warm note, or use the registry's cash fund if it "
                 "has one.")
-    return ("Not rude at all: a registry is a guide, not a rule. A thoughtful gift that fits their home or interests, "
-            "or a gift card to the registry store so they can finish the list, is completely fine. Add a warm note "
-            "and a gift receipt so it's easy to exchange.")
+    return ("It isn't rude, and plenty of guests do it: a registry is a list of suggestions, not a rule. Choose "
+            "something that suits their home or hobbies, or get a gift card from the registry's store so they can "
+            "buy what's left. A heartfelt card and a gift receipt cover the rest.")
 
 
 _HER = ("she", "her", "sister", "mom", "mother", "mum", "wife", "girlfriend", "daughter", "aunt", "niece",
@@ -87,7 +87,8 @@ ENTRIES = [
      "any": ["off the registry", "off registry", "not on the registry", "not on their registry",
              "not on her registry", "not on his registry", "outside the registry", "something not on",
              "instead of the registry", "skip the registry", "have to buy from", "have to use the registry",
-             "have to get something from", "only buy from", "rude to buy", "rude if i buy", "rude if i get", "rude to get", "rude to give", "rude not to",
+             "have to get something from", "only buy from", "rude to buy", "rude if i buy", "rude if i get",
+             "rude to get", "rude to give", "rude not to",
              "okay to buy", "ok to buy", "fine to buy", "alright to buy", "okay to get", "ok to get",
              "not on the list", "not on their list", "not on the wedding registry", "not on the baby registry",
              "not listed", "off list", "off the list", "off their list", "buy something else",

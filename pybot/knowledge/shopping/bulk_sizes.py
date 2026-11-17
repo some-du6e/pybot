@@ -19,10 +19,10 @@ ENTRIES = [
              "moths", "shelf life"],
      "also": [BULK, STAPLE],
      "not": ["cooked", "leftover", "leftovers", "fridge", "recipe", "recipes", "how to cook", "cook it"],
-     "answers": ["Move it into airtight containers, like food-grade buckets with screw-on lids, big glass jars or sealed "
-                 "bins, and keep them somewhere cool, dark and dry. Freezing flour or rice for 3 or 4 days first kills "
-                 "any pantry-bug eggs. Stored that way, white rice keeps for years, white flour about a year, and "
-                 "brown rice and whole-wheat flour about 6 months, longer in the freezer."],
+     "answers": ["Decant it into sealed containers, such as food-grade buckets with gasket lids or large glass "
+                 "jars, and store them in a cupboard away from heat, light and damp. A few days in the freezer "
+                 "before storing kills any weevil or moth eggs. Kept like that, white rice lasts for years, white "
+                 "flour about a year, and brown rice and whole-wheat flour around six months, or longer frozen."],
      "ask": ""},
     {"id": "shopping.sizes.shoe_conversion",
      "any": ["eu size", "eu sizes", "european size", "european sizes", "uk size", "uk sizes", "us size", "us sizes",
