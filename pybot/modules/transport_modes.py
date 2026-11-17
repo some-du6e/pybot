@@ -106,6 +106,10 @@ ASPECTS = [
     ("benefits", r"benefits?|advantages?|pros|perks?|upsides?|good (idea|option|choice|way)|reasons? (to|for|why)"
                  r"|why (should|would|do) (i|we|people|you|anyone)|what is (good|great|nice) about|plus side"),
     ("health", r"exercise|healthy|healthier|health|fitness|calories|lose weight|weight loss|good for you"),
+    ("decide", r"should (i|we) (get|buy|take|use|try|ride|rent|book|switch to|consider|start|go with|choose|own)"
+               r"|(would|do) you recommend|(is it|it is|is that) (a )?(good|smart|wise|bad|great) (idea|choice|move)"
+               r"|do you think (i|we) should|thinking (of|about) (getting|buying|switching)"),
+    ("opinion", r"what do you think (of|about)|your (opinion|thoughts|take|view) on|how do you feel about|thoughts on"),
     ("tickets", r"tickets?|how (do|can|should|would) (i|we|you) pay|pay(ing)? (for|with|by|on)|(bus|train|rail|metro|subway|transit"
                 r"|monthly|weekly|day|travel|commuter) pass(es)?|book(ing)? (\w+ )?(in advance|ahead|early)|in advance|ahead of time"
                 r"|reserv(e|ed|ation|ations)|contactless|tap (in|on|my|your|a)|travel cards?|transit cards?|validat\w*"
@@ -125,9 +129,11 @@ ASPECTS = [
              r"|keep in mind|make the most of|best practices"),
 ]
 
-# An aspect a mode has no cell for may borrow this one's.
-FALLBACK = {"tips": "first_time", "first_time": "tips", "learn": "first_time", "how_it_works": "first_time",
-            "worth": "benefits", "health": "benefits", "packing": "tips", "history": "records"}
+# An aspect a mode has no cell for may borrow these, in order. "Should I get an e-bike?" is best
+# answered by a worth-it verdict, then by both sides, then by the upside alone.
+FALLBACK = {"tips": ("first_time",), "first_time": ("tips",), "learn": ("first_time",), "how_it_works": ("first_time",),
+            "worth": ("benefits",), "health": ("benefits",), "packing": ("tips",), "history": ("records",),
+            "decide": ("worth", "pros_cons", "benefits"), "opinion": ("pros_cons", "benefits")}
 
 # Generic asks ("any tips?", "what should I know?") take a situational aspect from the context
 # when there is one: "Flying with my dog next week, any advice?" is a pets ask.
@@ -246,10 +252,13 @@ def _record_key(text):
 
 
 def _cell(mode, aspect, text):
-    """(reply, aspect used) for this aspect on this mode, or (None, None)."""
-    a, seen = aspect, set()
-    while a and a not in seen:
-        seen.add(a)
+    """(reply, aspect used) for this aspect on this mode, or (None, None). Borrowed aspects are
+    tried in FALLBACK order, then their own fallbacks."""
+    queue, i = [aspect], 0
+    while i < len(queue):
+        a = queue[i]
+        i += 1
+        queue.extend(b for b in FALLBACK.get(a, ()) if b not in queue)
         if a == "records":
             records = mode.get("records") or {}
             key = "oldest" if aspect == "history" else _record_key(text)
@@ -261,7 +270,6 @@ def _cell(mode, aspect, text):
                 return "Pros: %s Cons: %s" % (_first(pros), _first(cons)), a
         elif mode.get(a):
             return mode[a], a
-        a = FALLBACK.get(a)
     return None, None
 
 
