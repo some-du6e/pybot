@@ -24,6 +24,23 @@ far below one that leads with it.
   clause (or the ask points back with it/they): that beats single-word knowledge matches
   (0.45 to 0.49) that answer another facet, and loses to every specific answer.
 
+- `modules/verdicts.py` scores 0.6 for a cell keyed to the sub-question (`"okay:freez*+rice"`,
+  every `+` group must match), and when the best topic has no cell it takes a keyed cell from
+  the next one or two topics named in the ask ("Should I stretch before running?").
+- `modules/popular.py` (tables in `pybot/knowledge/popular/`): "Is X popular?" for hobbies,
+  music, games, foods, travel and gadgets, at 0.62. Sports stay with the sports module.
+- `modules/enough.py`: "Is that enough?" with the user's own numbers, computed against the
+  guideline for their age group: sleep (hours, or bedtime to wake time), water (glasses,
+  liters, ounces) and exercise (sessions x minutes, or steps). Scores 0.7.
+
+## Measured
+
+Merging the parser and cells moved dev and val by about +0.02 each: dev and val have only
+about 30 yes/no asks each, spread over 30 different subjects, so a subject table rarely
+meets them. The popularity table and freezer cells changed no dev or val reply at all. The
+computed enough module and the plant cells fixed two dev asks (+0.18 dev). Shapes with a
+computed or textbook answer travel further than subject rows.
+
 ## What to add next
 
 - Cells on more topics. Only write one when the topic decides the answer; key it with
