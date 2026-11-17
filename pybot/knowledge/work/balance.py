@@ -11,7 +11,9 @@ from ._people import BOSS, COWORKER, FAMILY, SCHOOL, WORK
 NOT_HERE = SCHOOL + ["yoga", "balance board", "balance exercises", "my balance", "lose my balance", "balance a budget",
                      "bank balance", "balance sheet", "account balance", "wheel balanc*", "balance bike", "tire*",
                      "hormone*", "ph balance"]
-WORK_TIME = WORK + ["work time", "work emails", "work email", "work calls", "work phone", "work laptop"]
+WORK_TIME = WORK + ["work time", "work emails", "work email", "work calls", "work phone", "work laptop",
+                    "busy with work", "busy at work", "with work", "from work", "work long hours",
+                    "working long hours", "work late", "working late", "work so much", "work a lot"]
 
 ENTRIES = [
     {"id": "work.balance.boundaries",

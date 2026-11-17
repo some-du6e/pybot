@@ -445,8 +445,12 @@ ENTRIES = [
      "any": ["tell my kids", "tell our kids", "tell the kids", "tell my children", "tell our children",
              "tell my son", "tell my daughter", "explain to my", "talk to my kids", "talk to our kids",
              "help my kids", "help our kids", "help my children", "help my son", "help my daughter",
-             "affect my kids", "affect the kids", "kids cope", "children cope"],
-     "also": [["divorc*", "separat*", "splitting up", "split up"]],
+             "affect my kids", "affect the kids", "kids cope", "children cope", "explain divorce",
+             "explain our divorce", "explain the divorce", "explain a divorce", "explaining divorce",
+             "explain our separation", "explain the separation", "talk to my children", "talk to our children",
+             "talk to the children", "talk with my kids", "talk with our kids", "talk with my children",
+             "break the news", "break it to"],
+     "also": [["divorc*", "separat*", "splitting up", "split up"], KIDS],
      "answers": ["Tell them together if you can, with a simple, honest reason that doesn't blame anyone, and "
                  "explain what will change and what will stay the same, like their school and friends. Reassure "
                  "them it's not their fault and that you both love them. Keep routines steady and never make them "

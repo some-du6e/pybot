@@ -168,7 +168,8 @@ ENTRIES = [
              "shut me out", "ignores me", "ignoring me", "does not want to", "withdrawn", "stays in their room",
              "stays in his room", "stays in her room", "attitude", "moody", "rude to me", "talks back",
              "back talk"],
-     "also": [["teen", "teens", "teenager", "teenagers", "teen's", "teenager's", "adolescent*", "13 year old",
+     "also": [["teen", "teens", "teenager", "teenagers", "teen's", "teenager's", "teenage", "teenaged",
+               "adolescent*", "13 year old",
                "14 year old", "15 year old", "16 year old", "17 year old"]],
      "answers": ["Some pulling away is a normal part of growing up, so try not to take it personally. Catch them in "
                  "low-pressure moments, like car rides, late-night snacks or walks, and listen more than you "
