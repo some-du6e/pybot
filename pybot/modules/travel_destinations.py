@@ -63,7 +63,11 @@ ASPECTS = [
                   r"(see|visit|do|fit|cover)",
                   # "How do we divide our days between Rome and Florence?"
                   r"(split|divide|spread|balance|allocate|share|break up) (up )?(our|my|the) (time|days|nights|week|weeks)",
-                  r"how (many days|many nights|long) (in|at|for) each", r"(days|nights|time) (in|at) each"]),
+                  r"how (many days|many nights|long) (in|at|for) each", r"(days|nights|time) (in|at) each",
+                  # "Can you suggest a day-by-day plan?", "the best way to spend 48 hours in Amsterdam"
+                  r"day by day", r"(how|best way to) (should |would |could |can |do )?(i |we )?spend (my |our |the |a "
+                  r"|\d+ |one |two |three |four |five |six |seven )?(\w+ )?(days?|hours|nights?|weekend|week)\b",
+                  r"plan (my|our|the) (\w+ )?(days?|week|weekend)\b"]),
     ("budget", [r"on a budget", r"budget", r"cheap\w*", r"inexpensive", r"affordable", r"expensive", r"pricey",
                 r"save money", r"how much (does|will|would|is) (it|a trip|the trip|a week|a holiday|a vacation)( \w+){0,3} cost",
                 r"what (does|will|would) (a|an|the) (trip|week|holiday|vacation|\w+ day trip)( \w+){0,3} cost",
@@ -238,6 +242,10 @@ ASPECTS = [
                      r"(which|what) (\w+ )?(country|countries|city|cities|place|places|park|parks|region|regions"
                      r"|town|towns|area|areas) (is|are) (the )?(best|nicest|most beautiful|worth\w*)",
                      r"(should|must) (i |we )?not miss", r"can not miss", r"fun things", r"museums?",
+                     # "Which temple should I prioritize?"
+                     r"(which|what) (\w+ ){0,2}(should|do|would|could) (i|we) prioriti[sz]e",
+                     r"(which|what) (temples?|shrines?|castles?|palaces?|churches|cathedrals?|neighbou?rhoods?"
+                     r"|landmarks?|ruins|markets?) (should|to|would|do|are|is)\b",
                      r"(best|good) way to see"]),
 ]
 
