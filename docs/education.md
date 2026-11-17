@@ -50,3 +50,15 @@ Notes:
 - `fundraisers.py`: bake sales, club/team/class-trip, elementary/PTA, a teacher's classroom, and
   running one. A plain "school fundraiser ideas" ask keeps the `edu.fundraiser` topic list.
 - Batch 1 eval after rebasing: dev 0 changed, val 1 better and 0 worse (+0.14 val).
+- `admissions.py`: what colleges look for, how many to apply to, whether activities and grades
+  matter, what a good SAT/ACT/PSAT score is (a function picks the test), test-optional, early
+  decision, "why this college" essays, interviews, waitlisted, deferred, rejected (parents get their
+  own answer), transferring and grad school. `senior_year.py`: the ceremony, what to wear under the
+  gown, regalia colors, cords, why "commencement", senior traditions, yearbook messages, senior
+  quotes, photo spots, decorating the cap and announcements. `glossary/education_more.py`: about 50
+  admissions, graduation, fundraiser, teaching and classroom-tool terms.
+- Traps: `live/shopping.py` `shop.admission` answered "rolling admission" with ticket prices (its
+  `not` now has college words); "do my grades matter" got the physics primer on matter (sense row);
+  an entry whose `any` phrase also satisfies its own `also` group ("how many colleges" + "colleges")
+  fires on "How many colleges are there in the US?".
+- Batch 2 eval after rebasing: dev 0 changed, val 1 better and 0 worse (+0.10 val).
