@@ -21,7 +21,7 @@ MODES = [
      "keywords": ["bike", "bikes", "bicycle", "bicycles", "bicycling", "cycling", "biking", "cyclist", "cyclists", "cycle",
                   "citi"],
      "names": [r"bikes?", r"bicycl\w*", r"cycling", r"biking", r"cyclists?",
-               r"(i|we|to|and|or|you|they) cycl(e|ed) (to|into|around|home)", r"(by|on a|ride a|riding a) cycle",
+               r"(i|we|to|and|or|you|they) cycl(e|ed) (to|into|around|home|in|on|across|along|up|down|every|each|daily|more|safely)", r"(by|on a|ride a|riding a) cycle",
                r"citi ?bikes?"],
      "not": [r"(exercise|stationary|spin|spinning|indoor|air|assault|peloton|recumbent exercise) (bike|bikes|cycling|cycle)",
              r"peloton", r"mountain bik\w*", r"bmx", r"tour de france", r"(cycling|bike) (race|races|racing|team|teams|shorts"
@@ -55,6 +55,9 @@ MODES = [
      "security": "Use a solid U-lock or D-lock through the frame and back wheel to a fixed bike rack, and add a cable for "
                  "the front wheel if it's quick-release. Lock up in busy, well-lit spots, take lights and bags with you, "
                  "register the serial number (on Bike Index, for example), and bring the bike inside overnight.",
+     "storage": "Keep a bike indoors or in a dry garage or shed, off the floor on a wall hook or vertical stand if space is "
+                "tight; turning the handlebars sideways slims it for a hallway. Before a winter break, clean it, lube the "
+                "chain so nothing rusts, and top the tires up every month or so.",
      "weather": "Cycling in the rain is fine with fenders, a waterproof jacket and pants, and bright lights. Brake earlier "
                 "and more gently, since wet brakes take longer to bite, take corners slowly, and avoid painted lines, "
                 "metal covers and wet leaves. In snow or ice, wider or studded tires at lower pressure help a lot.",
@@ -141,6 +144,9 @@ MODES = [
      "security": "E-bikes are a top target for thieves, so use a heavy U-lock through the frame and back wheel plus a chain "
                  "or cable for the front, lock up to something solid in a busy, well-lit spot, and take the battery and "
                  "display with you. A hidden GPS tracker and insurance are worth it for an expensive bike.",
+     "storage": "Store an e-bike somewhere dry, and look after the battery: if you won't ride for a few weeks, leave it "
+                "about 40 to 70% charged, keep it indoors away from freezing cold and heat, and top it up every month or "
+                "two. Clean and lube the chain before a long break.",
      "kids": "Many US states set a minimum age of 16 for Class 3 e-bikes, and helmets are often required for young riders, "
              "while Class 1 e-bikes are usually fine for teens. For kids, pick a smaller, lower-powered model and make "
              "sure they ride a regular bike confidently first."},

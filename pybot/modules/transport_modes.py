@@ -44,6 +44,15 @@ ASPECTS = [
     ("pets", r"dogs?|cats?|pets?|pupp(y|ies)|kittens?|service animals?|emotional support animals?"),
     ("documents", r"passports?|visas?|documents?|paperwork|birth certificate|real id|(photo|government) id|what id"
                   r"|international (driving|drivers|driver s) (permit|license|licence)|\bidp\b"),
+    # Bike sizing and which bike to buy: answered by pybot/knowledge/vehicles/bikes.py (STAND_DOWN).
+    ("size", r"(what|which|right|correct|proper) size (of )?(\w+ )?(bike|bicycle|frame|e bike|ebike)s?|(bike|bicycle|frame) siz(e|es|ing)"
+             r"|siz(e|ing) (a|my|the|your|his|her) (\w+ )?(bike|bicycle|frame)|(what|which) size (should|do|does|would|will) (i|he|she|we|they"
+             r"|my \w+) (need|get|buy|ride|have)|inseam"),
+    ("choose", r"(what|which) (kind|type|sort|style)s? of (\w+ )?(bike|bicycle|e bike|ebike)s? (should|would|do|to|is|are|for|suits?)"
+               r"|(what|which) (\w+ )?(bike|bicycle|e bike|ebike)s? (should|would|do) (i|we) (get|buy|choose|pick)"
+               r"|(best|good|great|decent|right) (\w+ )?(bike|bicycle|e bike|ebike)s? (for|to (buy|get|start))|(choos|pick)(e|ing) (a|an|the|my"
+               r"|our|between) (\w+ )?(bike|bicycle|e bike|ebike)s?|(bike|bicycle) for (a |my )?"
+               r"(\w+ )?(beginner|beginners|commut\w*|long rides|fitness)"),
     ("kids", r"kids?|child(ren)?|toddlers?|bab(y|ies)|infants?|newborns?|strollers?|prams?|pushchairs?|car seats?"
              r"|booster seats?|boosters?|my (son|daughter|little one|boy|girl)|teens?|teenagers?|minors?"
              r"|\d+ year olds?|(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve) year olds?"),
@@ -84,9 +93,13 @@ ASPECTS = [
     ("maintenance", r"maint(ain|ains|ained|aining|enance)|tune ?ups?|upkeep|servicing|(take|taking) care of (my|the|an?|it)"
                     r"|look(ing)? after (my|the|an?|it)|lubricat\w*|lube"),
     ("security", r"stolen|steal\w*|theft|thie(f|ves)|lock(s|ing)?|locked"),
+    ("storage", r"(how|where|way|place|can i|should i|do i|to) stor(e|ing)|stor(e|ing) (my|a|an|the|our|your|it|them|bikes?|e bikes?"
+                r"|ebikes?|scooters?)|storage|where (should|can|do|could) (i|we) (keep|put|park) (my|a|the|our|it|them|\w+ (bike|bikes"
+                r"|bicycle|e bike|ebike|scooter)s?)"),
     ("weather", r"rain(y|ing)?|snow(y|ing)?|winter|cold (weather|days|mornings)|in the cold|freezing|ice|icy|wet|heat ?wave"
                 r"|hot (weather|days)|in the heat|wind(y)?|bad weather|storms?|thunderstorms?|turbulence|weather"),
-    ("gear", r"gear|helmets?|equipment|accessor(y|ies)|protective|what (should|do) i (need to )?wear|what to wear"
+    ("gear", r"(?<!fixed )(?<!single )(?<!low )(?<!lower )(?<!high )(?<!higher )(?<!easy )(?<!easier )(?<!first )(?<!top )gear"
+             r"(?! (ratio|ratios|shift\w*|chang\w*|lever|levers|stick|box|cable|cables))|helmets?|equipment|accessor(y|ies)|protective|what (should|do) i (need to )?wear|what to wear"
              r"|lights|reflective|reflectors?"),
     ("how_it_works", r"how (does|do) (an? |the )?(\w+ ){0,3}(work|fly|stay up|stay in the air|float)|how (it|they|this) works?"
                      r"|what makes (an? |the )?(\w+ ){0,2}(fly|float|go)|why (do|does|can) (an? |the )?(\w+ ){0,2}(fly|float|stay up)"),
@@ -143,6 +156,10 @@ SITUATIONAL = ("motion_sickness", "ears", "pets", "kids", "luggage", "weather", 
 
 # Aspects read only from the ask clause, never from the context.
 ASK_ONLY = frozenset(("decide", "opinion"))
+
+# Asks another module answers better: when the ask clause's first aspect is one of these, this
+# module says nothing ("What size bike does my son need?" is not a kids-on-a-bike ask).
+STAND_DOWN = frozenset(("size", "choose"))
 
 # Superlative -> key of a mode's "records" cell. History asks ("the first car") read "oldest".
 RECORD_KEYS = [("fastest", r"fastest|quickest"), ("busiest", r"busiest|most crowded"),
@@ -330,6 +347,8 @@ class TransportModes(object):
         focus = turn.focus or text
         focus_ids = set(mid for _, _, mid in find_modes(focus))
         focus_aspects = find_aspects(focus)
+        if focus_aspects and focus_aspects[0] in STAND_DOWN:
+            return []
         if focus_aspects and all(a in GENERIC for a in focus_aspects):
             context = [a for a in find_aspects(text) if a in SITUATIONAL and a not in focus_aspects]
             order, from_focus = [(a, False) for a in context] + [(a, True) for a in focus_aspects], True
