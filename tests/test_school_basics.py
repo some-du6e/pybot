@@ -126,8 +126,8 @@ class SchoolBasicsTest(unittest.TestCase):
                                                  "Who was the first person to walk on the Moon?"])
         self.lands("school.space.moon_distance", ["How far away is the Moon from Earth?"])
         self.lands("school.space.day_and_night", ["What causes day and night?", "Why does the sun rise in the east?"])
-        self.lands("school.space.year_orbit", ["How long does it take the Earth to go around the Sun?",
-                                               "Why do we have leap years?"])
+        self.lands("school.space.year_orbit", ["How long does it take the Earth to go around the Sun?"])
+        self.lands("school.time.leap_year", ["Why do we have leap years?"])
         self.lands("school.space.stars_made_of", ["What are stars made of?", "Why is the sun so hot?"])
         self.lands("school.space.sun_distance", ["How far is the sun from earth?"])
 
@@ -211,7 +211,8 @@ class SchoolBasicsTest(unittest.TestCase):
         self.lands("school.space.moon_craters", ["Why does the Moon have craters?"])
         self.lands("school.space.astronaut_training", ["I'm interested in astronauts. How do they train?"])
         self.lands("school.chemistry.rust", ["Why does iron rust?"])
-        self.lands("school.colors.mixing", ["What happens when you mix blue and yellow?", "How do you make purple paint?"])
+        self.lands("school.colors.mixing", ["What happens when you mix blue and yellow?"])
+        self.lands("school.colors.make_purple", ["How do you make purple paint?"])
         self.lands("school.health.largest_organ", ["What is the largest organ in the body?"])
         self.lands("school.health.why_protein", ["Why is protein important?"])
         self.lands("school.health.fiber_foods", ["What foods are high in fiber?"])

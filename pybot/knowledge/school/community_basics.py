@@ -47,10 +47,10 @@ ENTRIES = [
                  "Sites like VolunteerMatch and Idealist list opportunities near you, and a one-off event, like a "
                  "park clean-up, is an easy way to try it before signing up for regular shifts."]},
     {"id": "school.community.why_rules",
+     # Laws on their own are school.civics.why_laws (civics_basics.py).
      "any": ["rules important", "rules are important", "rules matter", "need rules", "have rules",
-             "rules in a community", "rules in the community", "rules in our community", "laws important",
-             "laws are important", "need laws", "have laws", "follow rules", "follow the rules", "follow laws",
-             "follow the law", "obey the law", "obey laws", "importance of rules", "importance of laws"],
+             "rules in a community", "rules in the community", "rules in our community", "follow rules",
+             "follow the rules", "importance of rules"],
      "also": [["why", "importance", "important", "what would happen", "what happens", "purpose", "point of",
                "reason", "reasons"]],
      "not": _FAMILY + ["game", "games", "sport*", "soccer", "football", "basketball", "chess", "card*", "house rules",

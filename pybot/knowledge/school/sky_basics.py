@@ -95,8 +95,8 @@ ENTRIES = [
                  "bigger and brighter than other stars because it's about 150 million km away instead of trillions."]},
     {"id": "school.space.sun_temperature",
      "any": ["how hot is the sun", "temperature of the sun", "sun's temperature", "hot is the sun", "sun temperature",
-             "how hot the sun is", "temperature on the sun", "why is the sun so hot", "why is the sun hot",
-             "sun so hot", "the sun get so hot", "core of the sun", "sun's core", "surface of the sun"],
+             "how hot the sun is", "temperature on the sun", "core of the sun", "sun's core", "surface of the sun"],
+     # "why is the sun so hot" is a cause ask: school.space.stars_made_of leads with fusion.
      "not": ["sunburn", "car", "skin", "outside", "today", "tomorrow", "weather", "beach", "pool", "dog", "cat",
              "pavement", "sidewalk", "summer", "feel"],
      "answers": ["The Sun's surface is about 5,500°C (10,000°F), and its core is around 15 million °C (27 million °F). "

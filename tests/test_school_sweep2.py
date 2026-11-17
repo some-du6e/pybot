@@ -110,7 +110,7 @@ LANDS = [
     ('Why are glaciers melting?', 'school.climate.ice_melting'),
     ('Who are some community helpers?', 'school.community.helpers'),
     ('How can kids help their community?', 'school.community.help_community'),
-    ('Why do we need laws?', 'school.community.why_rules'),
+    ('Why do we need laws?', 'school.civics.why_laws'),
     ('What happens in winter?', 'school.seasons.winter_happens'),
     ('What months are summer?', 'school.seasons.summer_months'),
     ('When does winter begin?', 'school.seasons.winter_start'),
