@@ -72,7 +72,10 @@ ENTRIES = [
     {"id": "music.concert.photography",
      "any": ["photo*", "picture*", "pics", "camera*", "shoot", "shooting", "film", "filming", "record video*"],
      "also": [["concert*", "gig", "gigs", "live show*", "live music", "on stage", "festival*", "performance*"]],
-     "not": ["ticket*", "allowed to bring", "how much", "price*", "sell", "selling", "photo booth*", "wedding*"],
+     # Whether filming is rude or a camera is allowed in is the venue's photos cell (venues/live_music.py).
+     "not": ["ticket*", "allowed to bring", "how much", "price*", "sell", "selling", "photo booth*", "wedding*",
+             "rude", "annoying", "etiquette", "polite", "allowed", "permitted", "banned", "policy", "bring",
+             "whole concert", "whole show", "entire concert", "entire show"],
      "weight": 0.15,
      "ask": "",
      "answers": ["For concert photos, use a fast shutter speed (1/250 s or faster) to freeze movement and a wide "

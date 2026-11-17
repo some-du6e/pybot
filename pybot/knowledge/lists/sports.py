@@ -219,6 +219,8 @@ LISTS = [
                  "Cowboys and New England Patriots in American football, and New Zealand's All Blacks in rugby."]},
     {"id": "sports.stadiums",
      "any": ["stadium*", "arena*", "sports venue*"],
+     # A stadium show or tour is a concert, and what to bring or wear is a packing ask, not a list.
+     "not": ["show", "shows", "concert*", "gig", "gigs", "tour", "bring", "pack", "packing", "wear"],
      "answers": ["Famous stadiums include Wembley in London, the Maracana in Rio, Camp Nou in Barcelona, Santiago "
                  "Bernabeu in Madrid, Old Trafford in Manchester, Yankee Stadium and Madison Square Garden in New "
                  "York, Lambeau Field in Wisconsin and the Melbourne Cricket Ground."]},

@@ -182,6 +182,7 @@ VENUES = [
      "names": [r"virtual (concerts?|shows?|gigs?|music events?|festivals?)", r"online (concerts?|gigs?|music festivals?)",
                r"live ?stream(ed|s)? (concerts?|shows?|gigs?|performances?)", r"streamed (concerts?|shows?|gigs?)",
                r"(concerts?|gigs?) online", r"(concert|show) live ?streams?", r"in game concerts?",
+               r"(streaming|streams|streamed) (a |the |their |his |her |this |that )?(live )?(concerts?|gigs?)",
                r"(fortnite|roblox|metaverse) (concerts?|shows?)"],
      "keywords": ["virtual", "online", "livestream", "livestreamed", "live", "stream", "streamed", "streams", "game",
                   "fortnite", "roblox", "metaverse"],

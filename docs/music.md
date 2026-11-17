@@ -81,3 +81,14 @@ Probes: `tests/probes_music.py` (110 invented asks over every facet, plus near m
   space, so "cajón" is matched by the alias "caj n".
 - On the dev rows that came from val, the misses were facts about instrument families and world
   music, not more recommendation lists.
+
+## Gear and standing crowds (task #488, Music twins)
+
+- `knowledge/music/instrument_gear.py`: whether a MIDI keyboard makes sound, hooking one up, quiet
+  drum practice, key count and weighted keys, small hands, analog vs digital synths, a first synth.
+  Software asks ("which free app to make beats") stay with the music software rows.
+- `knowledge/music/concert_going.py`: short or stuck behind tall people, pushing to the front,
+  staying together in a crowd. Filming etiquette and camera policy are the venue `photos` cell:
+  `music.concert.photography` (weight 0.15) now steps aside on rude/allowed/bring asks.
+- "stadium show" and "arena shows" count as concerts in `ent.outings` (`_CONCERT`), and the
+  famous-stadiums list row skips show, concert and packing asks.

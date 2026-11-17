@@ -8,7 +8,8 @@ _EXPECT = ["expect", "first time", "never been", "what is it like", "what it is 
 _LENGTH = ["how long", "length", "last", "lasts", "hours", "minutes", "running time", "runtime"]
 _COASTER = ["roller coaster*", "rollercoaster*", "coaster", "coasters", "thrill ride*", "big rides", "theme park rides",
             "amusement park rides"]
-_CONCERT = ["concert", "concerts", "gig", "gigs", "live show", "arena show"]
+_CONCERT = ["concert", "concerts", "gig", "gigs", "live show", "live shows", "arena show", "arena shows",
+            "stadium show", "stadium shows"]
 
 # Signature rides by park: "What are the best rides at Universal?" (first match wins).
 _RIDES = [
@@ -328,8 +329,11 @@ ENTRIES = [
     # ---- concerts and festivals ----
     {"id": "ent.outings.concert_bring",
      "any": _CONCERT + ["first concert"],
-     "also": [["bring", "pack", "take with", "what to take", "need to take", "allowed in", "bag"]],
+     "also": [["bring", "pack", "take with", "take in", "what to take", "need to take", "allowed in", "bag"]],
      "not": ["festival*"],
+     # "What should I bring?" reads as a list ask, and a list row for the word "show" or "stadium" (0.62)
+     # beat this at 0.59 on "my first big stadium show".
+     "weight": 0.05,
      "answers": ["Bring your ticket on your phone (screenshot it in case the signal is bad), ID, a charged phone and "
                  "a small power bank, earplugs, and a card or a little cash. Check the venue's bag policy first: "
                  "many arenas allow only small or clear bags and don't let in water bottles."],
