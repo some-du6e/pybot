@@ -42,6 +42,7 @@ ROUTES = [
     ("Should I be counting calories to eat better?", "food.nutrition.count_calories"),
     ("I'm always hungry an hour after lunch. What keeps you full longer?", "food.nutrition.filling"),
     ("What healthy staples should I keep in my pantry?", "food.nutrition.pantry"),
+    ("We order takeout too much. How can we cut back on takeout?", "food.nutrition.less_fast_food"),
     # storage and safety
     ("Should tomatoes be refrigerated or left on the counter?", "food.storage.fridge_or_not"),
     ("My lettuce keeps wilting in two days. How do I store it?", "food.storage.produce_fresh"),

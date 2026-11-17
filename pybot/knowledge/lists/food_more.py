@@ -12,7 +12,8 @@ LISTS = [
      "any": ["soft drink", "soft drinks", "soda", "sodas", "fizzy drink", "fizzy drinks", "carbonated drink",
              "carbonated drinks", "soda brand", "soda brands", "cola", "colas"],
      "not": _FOOD_PETS + ["instead", "alternative", "alternatives", "swap", "swaps", "quit", "stop", "cut",
-                          "healthy", "healthier", "healthiest", "sugar", "diet", "baking soda", "soda water",
+                          "healthy", "healthier", "healthiest", "sugar", "diet", "less", "fewer", "reduce", "addicted",
+                          "habit", "teeth", "baking soda", "soda water",
                           "club soda", "caustic soda", "washing soda"],
      "answers": ["The best-selling soft drinks are Coca-Cola and Pepsi, followed by Diet Coke, Dr Pepper, Sprite, "
                  "Mountain Dew and Fanta. Ginger ale, root beer, cream soda and lemon-lime sodas like 7UP are "
@@ -20,8 +21,7 @@ LISTS = [
 
     {"id": "food.exotic_fruits",
      "any": ["exotic fruit", "exotic fruits", "tropical fruit", "tropical fruits", "unusual fruit", "unusual fruits",
-             "rare fruit", "rare fruits", "uncommon fruit", "uncommon fruits", "interesting fruits", "new fruits",
-             "fruits to try", "fruit to try", "different fruits"],
+             "rare fruit", "rare fruits", "uncommon fruit", "uncommon fruits", "weird fruits", "strange fruits"],
      "not": _FOOD_PETS + ["grow", "growing", "plant", "plants", "tree", "trees", "garden", "smoothie", "smoothies"],
      "answers": ["Exotic fruits worth trying include dragon fruit (mild and speckled with seeds), lychee and rambutan "
                  "(sweet, floral and juicy), mangosteen, passion fruit, star fruit, jackfruit, guava, persimmon and "
@@ -49,8 +49,11 @@ LISTS = [
      "any": ["fast food chain", "fast food chains", "fast food restaurant", "fast food restaurants",
              "fast food place", "fast food places", "fast food joint", "fast food joints", "fast food brand",
              "fast food brands", "fast food"],
+     # "I'm trying to eat less fast food" wants help cutting back, not a list of chains.
      "not": _FOOD_PETS + ["healthy", "healthier", "healthiest", "bad for", "calories", "job", "jobs", "work at",
-                          "working at", "hiring"],
+                          "working at", "hiring", "less", "cut", "cutting", "stop", "stopping", "quit", "quitting",
+                          "avoid", "instead", "alternative", "alternatives", "addicted", "craving", "cravings",
+                          "too much", "every day", "habit", "eat out", "eating out", "money", "budget"],
      "answers": ["The biggest fast food chains are McDonald's, Starbucks, Chick-fil-A, Taco Bell, Wendy's, Burger "
                  "King, Subway, Domino's, Dunkin' and Chipotle. Chick-fil-A and Popeyes are known for chicken, "
                  "In-N-Out and Five Guys for burgers, and Chipotle and Panera for fresher fast-casual meals."]},

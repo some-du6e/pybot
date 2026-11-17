@@ -218,6 +218,19 @@ ENTRIES = [
                  "vinegar, spices and low-sodium broth. Add frozen vegetables and berries to the freezer and you can "
                  "always throw together a healthy meal."]},
 
+    {"id": "food.nutrition.less_fast_food",
+     "any": ["less fast food", "cut back on fast food", "cut down on fast food", "cutting back on fast food",
+             "cutting down on fast food", "stop eating fast food", "quit fast food", "quit eating fast food",
+             "too much fast food", "eat out less", "eating out less", "less takeout", "less takeaway",
+             "cut back on takeout", "cut down on takeout", "stop ordering takeout", "stop ordering food",
+             "too much takeout", "order less takeout", "stop eating out", "eat out so much", "eating out so much",
+             "order takeout so much", "addicted to fast food"],
+     "not": NOT_FOOD_FOR + ["money", "budget", "save", "saving", "restaurant recommendations"],
+     "answers": ["Make cooking easier than ordering: plan a few simple dinners for the week and keep quick backups "
+                 "at home, like eggs, frozen vegetables, pasta and canned beans. Batch-cook on the weekend, pack lunch "
+                 "the night before, keep healthy snacks handy so you're not starving at 6 pm, and when you do eat "
+                 "out, pick grilled options and water instead of fries and soda."]},
+
     {"id": "food.nutrition.healthiest_fruits",
      "any": ["healthiest fruit", "healthiest fruits", "most nutritious fruit", "most nutritious fruits",
              "healthy fruit", "healthy fruits", "good fruits", "best fruits", "best fruit", "nutritious fruit",
