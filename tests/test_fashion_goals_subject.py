@@ -54,6 +54,7 @@ LANDS = [
     ("Which boyfriend jeans are in style right now?", "fashion.jeans"),
     ("Which dress pants are in style right now?", "fashion.pants"),
     ("Are maxi skirts trending right now?", "fashion.skirts"),
+    ("I wear a medium in one store and a large in another. Why do sizes vary so much?", "fashion.goal.sizes_vary"),
     # categories with trend rows of their own
     ("What's trending in streetwear these days?", "fashion.streetwear"),
     ("What's in style for formal wear this year?", "fashion.formal_wear"),
@@ -89,6 +90,7 @@ NEAR_MISSES = [
     ("Who's winning the NBA game right now?", "fashion."),
     ("What e-bikes are popular right now?", "fashion."),
     ("What are some fun date night ideas right now?", "fashion."),
+    ("Why do pizza sizes vary so much between restaurants?", "fashion.goal.sizes_vary"),
     ("What are the trending graduation party ideas this year?", "fashion."),
 ]
 

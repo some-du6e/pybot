@@ -82,6 +82,24 @@ ENTRIES = [
                  "with one delicate necklace. Keep the metals consistent and add one statement piece, like bold "
                  "earrings, when an outfit needs it."]},
 
+    # "Different stores have different sizes for the same measurements": no standard sizing, so go by the chart.
+    {"id": "fashion.goal.sizes_vary",
+     "ask": "Which kind of clothes are you shopping for?",
+     "any": ["different sizes", "different sizing", "sizes vary", "sizing varies", "size varies", "sizes differ",
+             "sizing differs", "sizes are different", "sizing is different", "sizes are inconsistent",
+             "sizing is inconsistent", "inconsistent siz*", "vanity sizing", "sizes are all over",
+             "sizing is all over", "size in one store", "size at one store", "different size in every",
+             "different size at every", "same size fits differently", "sizes are not the same", "no standard size*"],
+     "also": [["clothes", "clothing", "shopping", "store", "stores", "shop", "shops", "brand", "brands", "jeans",
+               "pants", "trousers", "dress", "dresses", "shirt*", "tops", "measurements", "medium", "small", "large"]],
+     "not": ["ring", "rings", "bra", "bras", "tv", "screen*", "monitor*", "pizza*", "coffee", "drink*", "font*",
+             "paper", "battery", "batteries", "tire*", "bike*", "shoe*", "sneaker*", "boots", "baby", "babies"],
+     "weight": 0.1,
+     "answers": ["That's normal: there's no standard sizing, and every brand cuts to its own chart, so a medium in "
+                 "one store can be a large in another. Measure your chest or bust, waist, hips and inseam, compare "
+                 "them with each store's size chart instead of the label, read reviews for 'runs small' or 'runs "
+                 "large', and note your size in the brands that fit you."]},
+
     {"id": "fashion.goal.tailor",
      "ask": "What do you want altered?",
      "any": ["tailor", "tailors", "seamstress*", "alterations", "alteration shop*", "get it altered",
