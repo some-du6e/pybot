@@ -673,6 +673,7 @@ TOPICS = [
      "ask": "Which artists do you like?"},
     {"id": "sports.collectibles",
      "any": ["vintage sports", "sports memorabilia", "memorabilia", "trading card*", "baseball card*", "sports card*", "collectible*", "signed ball*", "game worn"],
+     "not": ["sports car", "sports cars", "car", "cars"],
      "tip": "The most valuable sports collectibles are rare trading cards, like the 1909 T206 Honus Wagner and the 1952 Topps Mickey Mantle, which have sold for millions, along with game-worn jerseys, signed balls and early championship rings. Condition and authentication, such as PSA grading, drive the price.",
      "ask": "Which sport do you collect?"},
     {"id": "sports.easy_to_learn",

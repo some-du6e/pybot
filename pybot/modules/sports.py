@@ -81,6 +81,7 @@ ASPECTS = [
                      r"officiat\w*", r"referee(ing)? (course|certification|license|licence|training)", r"(get|getting) certified (as|to) (ref|referee|umpire)"]),
     ("qualify", [r"qualif\w*", r"how (do|does|can) (athletes|players|teams|someone|you|i) (get|make it) (in|into|to) the"]),
     ("paid", [r"(get|gets|getting) paid", r"how much (do|does|are) (\w+ ){0,3}(paid|earn|make)", r"prize money", r"salar(y|ies)",
+              r"how much (\w+ ){1,3}(earn|make|get paid)", r"(average|typical) (pay|salary|income|earnings)",
               r"(earn|make) money"]),
     ("scholarship", [r"scholarships?", r"(play|playing|recruited|recruiting|recruit) (\w+ )?(in|at|for) (a )?college", r"college recruit\w*",
                      r"get recruited", r"ncaa eligibility"]),
@@ -619,6 +620,9 @@ GENERIC = {
     "late_start": ("Plenty of people take up a sport in their 30s, 40s and later. Join an adult beginner class or a "
                    "recreational league, build fitness gradually with two or three sessions a week, warm up well, and "
                    "judge your progress against yourself, not against people who started as kids."),
+    "paid": ("It varies hugely: top stars in the NBA, NFL, MLB and European soccer earn tens of millions a year plus "
+             "endorsements, and the average NBA salary is over $10 million, but minor leaguers, most women's pro players "
+             "and athletes in smaller sports earn far less, often under $100,000, and many Olympians rely on sponsors."),
     "live": ("I can't see live scores or schedules, but the ESPN app, the league's or team's own app, or a quick web "
              "search shows the latest scores, results and who's playing next, and you can turn on alerts for your team."),
     "watch": ("Big events are usually on a national TV network, with earlier rounds or extra coverage on cable or "
@@ -704,6 +708,10 @@ _LIVE_SPORTS = re.compile(r"(?:^| )(?:scores?|results?|standings|who is playing|
                           r"|next (?:game|match|race|fight|bout)|tonight|this weekend|last night|yesterday|today|right now"
                           r"|this season|currently|latest|upcoming)(?= |$|\?)")
 _BUY_ASK = re.compile(r"(?:^| )(?:buy|get|find|where|cost|costs|price|prices|cheap|cheapest|book|how much)(?= |$|\?)")
+_ITEM_ASK = re.compile(r"(?:^| )(?:worth|value|valuable|appraise\w*|signed|autograph\w*|jersey|jerseys|memorabilia"
+                       r"|rookie card|card|cards)(?= |$|\?)")
+_TRIVIA_ASK = re.compile(r"(?:^| )(?:mascots?|troph(?:y|ies)|rivalr(?:y|ies)|superstitions?|superstitious|quotes?|hall of fame)(?= |$|\?)")
+_COACH_ASK = re.compile(r"(?:^| )(?:coach|coaches|manager|managers|coaching)(?= |$|\?)")
 _CHOICE = re.compile(r"(?:^| )(?:or|between|versus|vs|which (?:one|is|would|should|sport|of))(?= |$)")
 _KID_CHOICE = ("Both are great choices, and the best one is the sport your child enjoys and wants to keep playing. Let "
                "them try a season or a few practices of %s and %s, ideally with friends, and see which one they ask to "
@@ -1026,6 +1034,10 @@ class Sports(object):
         if aspect in ("types", "events") and _EVENTS_ASK.search(focus) and ranked and not _BY_ID[ranked[0]].get(aspect):
             # "The different events in golf" are its tournaments; "the main events" in gymnastics, its apparatus.
             aspect = "events" if aspect == "types" else "types"
+        if aspect in ("goat", "famous") and _COACH_ASK.search(focus):
+            return []   # the greatest coaches are a knowledge entry; the cells are about players
+        if aspect in (None, "popular", "famous", "goat", "records", "teams", "events") and _TRIVIA_ASK.search(focus):
+            return []   # "the most famous mascot in baseball": knowledge/sports/fan_culture.py
         if aspect in ("goat", "famous") and (_WOMEN.search(focus) or _WOMENS_SPORT.search(text)):
             aspect = "goat_women"   # the greatest-ever cells lead with men
         if aspect == "places" and _ASPECT_RX["watch_place"].search(focus):
@@ -1144,8 +1156,8 @@ class Sports(object):
     def _athlete(self, turn, focus, athletes, aspect, bare):
         """The athlete's bio when the ask is about them: named in the ask ("Who is Usain Bolt?"),
         or named before a bare or he/she ask ("I love Serena Williams. What did she win?")."""
-        if aspect in ("skill", "tickets", "watch", "watch_place", "spectator"):
-            return None
+        if aspect in ("skill", "tickets", "watch", "watch_place", "spectator") or _ITEM_ASK.search(focus):
+            return None   # "How much is a signed Michael Jordan jersey worth?" asks about the jersey
         pad = " " + focus + " "
         named = [aid for _, aid, name in athletes if (" " + name + " ") in pad]
         first = _BY_ID[named[0] if named else athletes[0][1]]
