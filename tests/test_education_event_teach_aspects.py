@@ -147,6 +147,14 @@ class EducationEventTeachAspectsTest(unittest.TestCase):
             note, _ = route(msg)
             self.assertEqual(note, "", msg)
 
+    def test_tassel_side_ask_leads_with_the_side(self):
+        from pybot.modules.knowledge import MODULE
+        found = MODULE.propose(make_turn("Is my tassel supposed to go on the left or right before the ceremony?"),
+                               Context(1, {}, []))
+        self.assertTrue(found[0].text.startswith("It starts on the right"))
+        found = MODULE.propose(make_turn("What does moving the tassel mean at graduation?"), Context(1, {}, []))
+        self.assertTrue(found[0].text.startswith("Moving the tassel marks"))
+
     def test_khan_adult_keeps_general_answer(self):
         note, text = route("Is Khan Academy good for an adult relearning algebra?")
         self.assertEqual(note, "education.verdict.khan_academy")

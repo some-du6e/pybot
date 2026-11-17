@@ -8,6 +8,24 @@ _WHY = ["why", "significance", "meaning", "mean", "means", "symbol*", "tradition
         "where did", "how did", "started", "start", "point of", "reason"]
 _GRAD = ["graduation", "graduations", "graduate", "graduates", "graduating", "commencement", "grads"]
 
+_TASSEL_HOW = ("which side", "what side", "which way", "left or right", "right or left", "start on", "starts on",
+               "goes on", "go on", "supposed to go", "where does", "where do", "when do i move", "when do we move",
+               "when do you move", "when to move", "when should i move", "do i move", "do we move")
+
+
+def _tassel(turn, ctx):
+    padded = " %s " % turn.text
+    if any(" %s " % p in padded for p in _TASSEL_HOW):
+        return ("It starts on the right side of your cap, then moves to the left when the speaker cues the class, "
+                "usually all together right after the degrees or diplomas are conferred; some schools have you "
+                "switch it as you cross the stage. If you already hold a degree, it often sits on the left from "
+                "the start. Your rehearsal will confirm your school's cue.")
+    return ("Moving the tassel marks the moment you officially become a graduate: you start with it on the right "
+            "side of the cap and switch it to the left, usually all together once the degrees or diplomas are "
+            "conferred. Graduates who already hold a degree, like master's students, often wear it on the left "
+            "from the start.")
+
+
 ENTRIES = [
     {"id": "education.graduation.cap_and_gown",
      "any": ["cap and gown", "caps and gowns", "graduation gown", "graduation gowns", "graduation robe",
@@ -27,10 +45,7 @@ ENTRIES = [
              "flip the tassel", "flipping the tassel", "switch the tassel", "move my tassel", "turn my tassel"],
      "not": ["earring*", "loafer*", "corn", "curtain*", "pillow*", "bag", "purse", "keychain", "diy", "make a tassel",
              "making tassels", "yarn", "decorat*"],
-     "answers": ["Moving the tassel marks the moment you officially become a graduate: you start with it on the right "
-                 "side of the cap and switch it to the left, usually all together once the degrees or diplomas are "
-                 "conferred. Graduates who already hold a degree, like master's students, often wear it on the left "
-                 "from the start."]},
+     "answers": [_tassel]},
     {"id": "education.graduation.throw_caps",
      "any": ["throw their caps", "throw caps", "throwing caps", "throw their hats", "throw hats", "toss their caps",
              "toss caps", "tossing caps", "caps in the air", "hats in the air", "cap toss", "cap in the air"],
