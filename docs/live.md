@@ -139,3 +139,9 @@ trip time from here, bike rental, driving school). "How can I avoid traffic on m
   modules/trends.py). It and the gaming picks now get the ask-for-details fallback.
 - Eval: 0 of 1198 dev and val replies changed. No prompt in either set has these shapes, so this
   work is for unseen prompts.
+- The pool's sports asks with one more word in the middle had been missing their need or taking the
+  wrong one. Fixed: "their next home / away / big game" and "the next big fight" (`events.sports`,
+  `events.fight_schedule`), "Who's leading the league / in first place / top of the table"
+  (`events.scores`), "the score of the match today" (scores, not the schedule), "a sports bar to watch
+  the game tonight" (`places.bar`, not the TV-channel reply) and "how much snow is on the slopes"
+  (`weather.ski`, which had been getting a maths answer about slope). Also 0 of 1198 replies changed.
