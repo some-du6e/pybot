@@ -43,6 +43,7 @@ ROUTES = [
     ("I need to lose 15 pounds. Where do I begin?", "fitness.weight.goal"),
     ("How long does it take to lose weight?", "fitness.weight.how_long"),
     ("How do I get a flat stomach?", "fitness.weight.belly_fat"),
+    ("What's the quickest way to lose belly fat?", "fitness.weight.belly_fat"),
     ("How can I lose arm fat?", "fitness.weight.spot_fat"),
     ("I'm dieting but the scale won't budge. What am I doing wrong?", "fitness.weight.plateau"),
     ("How many calories a day should I eat to lose weight?", "fitness.weight.calories"),

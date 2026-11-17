@@ -47,10 +47,10 @@ ENTRIES = [
      "also": [RUN + ["exercise", "exercising", "workout", "workouts", "swim", "swimming", "sprint*"]],
      "not": ["sew*", "knit*", "crochet*", "embroider*", "quilt*", "cross stitch", "wound", "cut", "surgery",
              "stitches in", "got stitches", "need stitches", "running stitch"],
-     "answers": ["Slow to a walk, breathe out fully and slowly, and press your fingers firmly into the sore spot, or "
-                 "raise the arm on that side over your head and lean away from it, until it fades. To prevent "
-                 "stitches, avoid big meals and gulps of water in the two hours before a run, warm up gradually, "
-                 "and breathe deeply from your belly."]},
+     "answers": ["Side stitches usually come from eating or drinking too close to a run, or from quick, shallow "
+                 "breathing that irritates your diaphragm. When one hits, slow to a walk, breathe out fully and press "
+                 "your fingers into the sore spot until it fades. To prevent them, skip big meals and gulps of water "
+                 "in the two hours before, warm up gradually and breathe deeply from your belly."]},
 
     {"id": "fitness.running.how_often",
      "any": ["how often", "how many times a week", "how many days a week", "how many times per week",

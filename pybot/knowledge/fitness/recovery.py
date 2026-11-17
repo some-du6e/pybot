@@ -34,10 +34,10 @@ ENTRIES = [
              "rest days a week"],
      "not": _NOT_PEOPLE + ["work", "job", "school", "vacation", "holiday", "between sets", "sets", "pregnan*",
                            "what is a rest day", "what are rest days", "injur*", "surgery", "sick", "cold", "flu"],
-     "answers": ["Take at least one or two full rest days a week, and avoid training the same muscles hard on "
-                 "back-to-back days; most people do well with three to five workouts a week. Rest days are when your "
-                 "muscles repair and get stronger, and light activity like walking, stretching or easy yoga keeps "
-                 "you loose without getting in the way of recovery."]},
+     "answers": ["Rest days are when your muscles repair and get stronger, so take at least one or two a week and "
+                 "avoid training the same muscles hard on back-to-back days; most people do well with three to five "
+                 "workouts a week. Light activity like walking, stretching or easy yoga on those days keeps you loose "
+                 "without getting in the way of recovery."]},
 
     {"id": "fitness.recovery.overtraining",
      "any": ["overtrain*", "over train*"],
@@ -81,7 +81,10 @@ ENTRIES = [
 
     {"id": "fitness.recovery.warmup_lifting",
      "any": ["warm up", "warmup", "warm ups", "warmups", "warming up", "warm my muscles up", "warm-up sets",
-             "warm up sets"],
+             "warm up sets", "warm up before lifting", "warm up for lifting", "warm up before weights",
+             "warm up before lifting weights", "warm up before squats", "warm up before squatting",
+             "warm up before bench*", "warm up before deadlift*", "warm up before strength training",
+             "warm up before weight training", "warm up before leg day"],
      "also": [["lift", "lifting", "lifts", "weights", "weight training", "strength training", "weightlifting",
                "squat", "squats", "bench", "bench press", "deadlift*", "barbell", "dumbbell*", "leg day"]],
      "not": _NOT_PEOPLE + ["run", "running", "game", "match", "car", "engine"],
