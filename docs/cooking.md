@@ -24,6 +24,7 @@ Knowledge files in `pybot/knowledge/cooking/`, one per sub-topic:
 | `spices.py` | how long spices keep and how to store them, spices for chili, an all-purpose blend |
 | `kitchen_tips.py` | reheating (pizza, rice, fries, steak, pasta), a burnt pot, ripening avocados, freezing bread, fridge life of cooked and raw food, a cake sticking to the pan, whole-wheat bread, the beef cut for stew, wine to cook with, keeping food warm, cooking frozen vegetables, and side dishes by main course (id prefix `meals.sides`, since cooking tests keep `cooking.*` off side-dish asks) |
 | `swaps.py` | single-ingredient swaps with ratios: sour cream, mayo, heavy cream, oil in baking (applesauce), rice, pasta, breadcrumbs, wine, milk, whole-wheat flour, brown and powdered sugar, cornstarch |
+| `diets.py` | cooking for someone with a nut, egg, dairy or shellfish allergy, celiac disease, keto, diabetes, kosher, halal or pescatarian diet, mixed dietary needs at one table, and gluten-free baking (any baked good). Each needs a cooking or hosting word (`COOKING`), so symptom, diet and swap asks keep their own entries |
 
 `items_proteins.py`, `items_dishes.py` and `items_produce.py` hold ITEMS rows for `modules/cook_items.py`: one
 row per food (chicken cuts, steak, salmon, eggs, rice, pasta, potatoes, avocado, lasagna, chili, cookies,
@@ -35,6 +36,8 @@ other cells 0.8. A row with no cell for the aspect, or an ask with words the cel
 ask to the entries here. Add a cell only where today's reply is a recipe, a generic list or the wrong food:
 the first eval also answered cells that `boiling.py`, `oven.py`, `baking.py`, `food.keeps.*` and the freezing
 verdicts already answer per food, those swaps came out worse, and they were cut.
+
+`cook_items` also reads a problem told before a vague ask (`VAGUE_ASK`: what went wrong, why, any tips, how do I fix it): the aspect and the cell's alternative come from the statement, so a dish that came out mushy, flat or watery gets its texture or thicken cell. "Keep it from sticking or burning" is a texture ask, not storage, and an ask naming herbs or spices is a season ask even when a `use` pattern matched first. On the first eval these shapes changed no dev or val reply (they are written for unseen prompts); the soup herbs by kind, the extra mains in `meals.sides.for_main` (lentils, beans, tofu, lamb, meatloaf, pizza, quiche, sausages, stir-fry) and gluten-free baking fixed dev replies. `tests/probes_cooking.py` holds 111 invented probes.
 
 `_shared.py` holds `NOT_FOOD_FOR` (pets, babies, pregnancy: "can dogs eat boiled eggs?" is not
 a cooking question) and `is_yesno(turn)`, used by answers that open with "Yes," only for yes/no asks.
