@@ -578,6 +578,125 @@ SENSES = [
         r"@ (?:my|the|a|our|his|her) (?:laptop|computer|phone|motherboard|circuit|circuits|tv|charger|hair"
         r"|brain|nerves)",
     )),
+    # Major surgery, C major, a major problem: not a college major.
+    ("major", ("edu.",), (
+        r"@ (?:surgery|operation|problem|problems|issue|issues|concern|concerns|change|changes|life change"
+        r"|decision|decisions|event|events|holiday|holidays|city|cities|league|leagues|depression|depressive"
+        r"|key|scale|chord|chords|award|awards|brand|brands|role|factor|factors|risk|risks|reason|reasons"
+        r"|difference|differences|purchase|purchases|repair|repairs|accident|injury|illness|storm|storms"
+        r"|earthquake|disaster|disasters|news|upgrade|sale|sales|airline|airlines|airport|airports|retailer"
+        r"|retailers|milestone|milestones|landmark|landmarks|attraction|attractions|sights|cause|causes"
+        r"|deal|step|steps|part|parts|source|sources)",
+        r"(?:[b-g]|[a-g] flat|[a-g] sharp) @",
+    )),
+    # A dress code, a promo code, a zip code: not programming.
+    ("code codes", ("tech.",), (
+        r"(?:dress|promo|promotion|promotional|discount|coupon|zip|postal|area|country|bar|qr|tax|building"
+        r"|fire|health|penal|morse|secret|access|door|gate|alarm|garage|lock|honor|moral|color|colour|cheat"
+        r"|referral|gift|voucher|confirmation|booking|tracking|error|airport|iata|ethics|conduct) @",
+        r"@ (?:of conduct|of ethics|of honor|red|blue|brown|word|words|name|names)",
+    )),
+    # A pet peeve, a pet project: not an animal.
+    ("pet pets", ("pets.",), (r"@ (?:peeve|peeves|project|projects|name|names|theory|cause|hate|hates)",)),
+    # A writing, parenting or learning style: not clothes.
+    ("style styles", ("fashion.",), (
+        r"(?:writing|parenting|learning|teaching|leadership|management|communication|coaching|cooking"
+        r"|fighting|swimming|dance|dancing|music|musical|art|painting|drawing|architectural|architecture"
+        r"|design|decorating|decor|interior|garden|play|playing|living|attachment|conflict|work|working"
+        r"|citation|essay|apa|mla|chicago|font|speaking|presentation|singing|negotiation|thinking|study"
+        r"|studying|investment|investing|driving|beer|wine|pizza|cuisine|love|sleeping|breathing) @",
+        r"@ of (?:writing|parenting|learning|teaching|leadership|management|communication|play|music|art"
+        r"|cooking|dance|government|architecture|decorating|beer|wine|yoga|swimming|martial arts|karate)",
+        r"@ guide",
+    )),
+    # Summer camp, boot camp: not tent camping.
+    ("camp camps", ("travel.",), (
+        r"(?:summer|day|sleepaway|sleep away|overnight|boot|band|music|art|science|sports|soccer|basketball"
+        r"|football|baseball|tennis|swim|horse|riding|theater|theatre|drama|space|coding|computer|math|church"
+        r"|bible|weight loss|training|spring training|fitness|refugee|concentration|dance|cheer|cheerleading"
+        r"|surf|scout|scouts|youth|kids|kid|language|stem|robotics|chess|golf|hockey|volleyball|lacrosse) @",
+        r"@ (?:counselor|counselors|counsellor|counsellors|director|nurse|fees|registration|forms|form)",
+    )),
+    # What to bring to a party, an interview or a doctor's visit: not packing for a trip.
+    ("bring take", ("travel.",), (
+        r"@ (?:to|for|on) (?:a |an |the |my |our |her |his |their |your |this |that )?(?:[a-z]+ )?"
+        r"(?:party|parties|potluck|potlucks|shower|showers|wedding|weddings|funeral|funerals|wake|dinner"
+        r"|dinners|barbecue|bbq|cookout|game|games|meeting|meetings|interview|interviews|doctor|doctors"
+        r"|appointment|appointments|class|classes|exam|exams|housewarming|birthday|play date|playdate|sleepover"
+        r"|sleepovers|office|work|school|first day|church|recital|tailgate|graduation|reunion|book club"
+        r"|hospital|visit|visits|date|dentist|vet|therapy|session|daycare|preschool|kindergarten|orientation)",
+    )),
+    # A ski slope: not the slope of a line.
+    ("slope slopes", ("school.",), (
+        r"(?:ski|skiing|snowboard|snowboarding|beginner|bunny|steep|icy|grassy|slippery|black diamond|blue"
+        r"|green|red|easy|gentle) @", r"(?:hit|hitting) the @", r"@ (?:at|in) (?:the|a) (?:resort|mountain|mountains)",
+    )),
+    # A life coach, coach class, a coach bag: not a sports coach.
+    ("coach coaches coaching", ("sports.",), (
+        r"(?:life|career|business|executive|health|wellness|dating|relationship|parenting|sleep|leadership"
+        r"|nutrition|voice|vocal|writing|financial|money|success|mindset|performance|birth|study|academic"
+        r"|interview|speaking|public speaking) @",
+        r"@ (?:class|seat|seats|ticket|tickets|bus|buses|trip|tour|tours|travel|fare|fares|bag|bags|purse|purses"
+        r"|handbag|handbags|wallet|outlet|section|or business|or first class|or premium|vs business|versus business)",
+        r"(?:economy|business|first class|premium economy) (?:or|vs|versus) @",
+        r"(?:by|take|taking|took|ride|riding|fly|flying|flew|book|booked|in) (?:a |the )?@(?! (?:my|our|his|her|a|the|kids|team))",
+    )),
+    # The World Series, a series of classes: not a TV series.
+    ("series", ("ent.",), (
+        r"(?:world|little league world|lecture|concert|speaker|workshop|webinar|race|playoff|test) @",
+        r"@ of (?:workshops|classes|lectures|events|tests|steps|questions|exercises|injections|shots"
+        r"|treatments|seminars|lessons|games|races)",
+    )),
+    # An eye exam, a physical exam, a vet exam: not studying for a test.
+    ("exam exams examination", ("edu.",), (
+        r"(?:eye|physical|medical|dental|vision|annual|wellness|breast|pelvic|skin|vet|veterinary|hearing"
+        r"|prostate|rectal|driving|road|health|home inspection) @", r"@ (?:room|table|gloves)",
+    )),
+    # A gear shift, a shift in mindset: not a work shift.
+    ("shift shifts shifting shifted", ("work.",), (
+        r"(?:gear|stick|manual|paradigm|mood|mindset|tectonic|red|blue|culture|cultural|power|attitude"
+        r"|sleep) @",
+        r"@ (?:gears|gear|key|knob|lever|stick|dress|dresses|in mood|in attitude|in perspective|in focus)",
+        r"@ (?:my|the|your|our) (?:focus|mindset|attention|thinking|perspective|weight|furniture|blame)",
+    )),
+    # A store promotion or promo code: not a job promotion.
+    ("promotion promotions promo promos", ("work.",), (
+        r"(?:a|any|the) @ (?:going on|on|at|for)",
+        r"@ (?:code|codes|offer|offers|deal|deals|price|prices|sale|sales|email|emails|going on)",
+        r"(?:sales|store|holiday|special|limited time|seasonal|black friday|marketing|social media|product"
+        r"|brand|event|cross|retail) @",
+        r"@ (?:at|on|from) (?:target|walmart|amazon|costco|best buy|the store|the mall|the grocery store"
+        r"|starbucks|mcdonalds|ikea|macys|sephora|ulta)",
+    )),
+    # The post office, a doctor's office, the box office: not the workplace.
+    ("office offices", ("work.",), (
+        r"(?:post|doctor|doctors|dentist|dentists|box|ticket|front|registrar|admissions|principal"
+        r"|principals|tourist|tourism|tourist information|lost and found|passport|dmv|government|vet|vets"
+        r"|veterinary|county|city|oval|leasing|rental|insurance|pediatrician|pediatricians|eye doctor) @",
+        r"(?:run|running|ran|runs) for @",
+    )),
+    # Drawing blood, a bath or the line: not drawing pictures.
+    ("draw draws drawing drew drawn", ("hobbies.",), (
+        r"@ (?:blood|a bath|the line|a line|attention|the curtains|curtains|a crowd|crowds|conclusions"
+        r"|a conclusion|names|straws|a card|cards|the winner|a winner|interest|on my experience"
+        r"|on your experience|from experience|up a plan|up plans|up a contract|up a budget|money|a salary"
+        r"|a pension|water|breath|a breath|closer|near|to a close|the short straw|a blank)",
+        r"(?:luck of the|prize|raffle|lottery|quick) @",
+    )),
+    # A turn signal, mixed signals, hand signals: not phone or wifi signal.
+    ("signal signals", ("tech.",), (
+        r"(?:turn|traffic|hand|smoke|distress|mixed|warning|danger|social|body|nonverbal|non verbal|buying"
+        r"|hunger|bat|stop) @",
+        r"@ (?:light|lights|lever|stalk|fluid|to (?:my|the|your|our|him|her|them|someone|people))",
+    )),
+    # A baby or bridal shower, a meteor shower, rain showers: not the bathroom.
+    ("shower showers", ("home.",), (
+        r"(?:baby|bridal|wedding|couples|couple|gender reveal|meteor|rain|april|scattered|thunder|snow|sun"
+        r"|golden|gift|sprinkle) @",
+        r"@ (?:gift|gifts|games|game|invitations|invites|invitation|favors|favours|decorations|themes"
+        r"|cake|cakes|registry|hostess|host|for (?:my|a|the|our|her|his) (?:sister|friend|cousin|coworker"
+        r"|daughter|niece|best friend|baby|bride|friends))",
+    )),
     # "relative to", relative humidity: not family.
     ("relative", ("family.",), (
         r"@ (?:to|humidity|pronoun|pronouns|clause|clauses|velocity|motion|density|terms|size|position"
