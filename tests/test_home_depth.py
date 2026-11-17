@@ -152,7 +152,10 @@ class HomeDepthHits(unittest.TestCase):
         for msg, term in [("What is a furnace?", "furnace"), ("What's a strike plate?", "strike plate"),
                           ("What is a glass break sensor?", "glass break sensor"),
                           ("What is creosote?", "creosote"), ("What does a heat exchanger do?", "heat exchanger"),
-                          ("What is the four box method?", "four box method")]:
+                          ("What is the four box method?", "four box method"),
+                          ("What is a mudroom used for?", "mudroom"), ("What is a powder room?", "powder room"),
+                          ("Can you tell me about crawl spaces?", "crawl space"),
+                          ("What does en suite mean in a listing?", "en suite")]:
             c = ask(msg)
             self.assertEqual(c.module, "glossary", "%r -> %s %s" % (msg, c.module, c.note))
             self.assertTrue(c.note.endswith(term), "%r -> %s" % (msg, c.note))
