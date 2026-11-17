@@ -19,10 +19,14 @@ words on each, plus one useful tip, in 160 to 400 characters.
 3. Guards: an ask about one aspect ("the benefits of green tea", "the parts of a bicycle",
    "pros and cons") only gets a row whose phrases name that aspect; a capitalized qualifier
    in the ask ("sports in Brazil", "Japanese snacks") only gets a row that mentions it.
-4. A row's `any` phrase must be in the ask clause (`turn.focus`): score 0.72. A bare ask
-   ("What are some popular options?", "Do you have any recommendations?") may take the
-   category from the rest of the message instead, at 0.62, unless that context is a how-to or a
-   problem ("I need ideas on how to store my yarn stash").
+4. A row's `any` phrase must be in the ask clause (`turn.focus`): score 0.52, so a knowledge
+   entry that matched two signals (0.57+) wins ("popular cakes for a birthday" gets the occasion
+   answer, not every cake); 0.72 lost 0.19 on val. A bare ask ("What are some popular options?",
+   "Do you have any recommendations?") may take the category from the rest of the message
+   instead, at 0.62, unless that context is a how-to or a problem ("I need ideas on how to store
+   my yarn stash"), or the category is the subject of a sentence about the user's own thing ("My
+   shoes smell bad", "my bread always comes out dense"); a replacement cue ("finally died",
+   "worn out", "anymore") keeps the list.
 5. Each `also` group adds 0.02. Among matching rows the most specific wins: content words in
    the matched phrase (generic words like "types of" don't count), then `also` groups, then
    `weight`.

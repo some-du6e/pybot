@@ -27,8 +27,12 @@ from ..core.types import Candidate
 from ..understanding import senses
 from ..understanding.normalize import normalize
 
-SCORE_FOCUS = 0.72      # the ask names the category
-SCORE_CONTEXT = 0.62    # a bare ask; the category comes from the rest of the message
+SCORE_FOCUS = 0.52      # the ask names the category. A list that matched only the category noun is
+                        # a topical answer, so a knowledge entry that matched two signals (0.57+) or
+                        # one phrase of four words or more (0.53+) wins, and usually leads with the
+                        # top pick. At 0.72 the list beat it: val +0.19 at 0.52 (docs/generalization.md)
+SCORE_CONTEXT = 0.62    # a bare ask; the category comes from the rest of the message. Here the list
+                        # does beat a knowledge entry matched in the context: 0.44 lost 0.19 on val
 SCORE_WANT = 0.55       # "I'm looking for a new mattress.": a specific answer from another module
                         # should win, but a list beats a generic fallback
 SCORE_ONE_FACT = 0.04   # "what is the longest bone in the body?": the list holds the answer,
