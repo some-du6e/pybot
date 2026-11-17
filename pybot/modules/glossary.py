@@ -45,7 +45,7 @@ _ASKS = (
                         r"job|role) of (?P<s>.+?) (?:is|are)$")),
     ("does", re.compile(r".*(?:^| )(?:i was wondering|i wonder|wondering|do you know|can you tell me|i want to know|"
                         r"not sure|curious about) what (?P<s>.+?) (?:does|do)$")),
-    ("does", re.compile(r".*(?:^| )what (?:does|do) (?P<s>.+?) do$")),
+    ("does", re.compile(r".*(?:^| )what (?:does|do) (?P<s>.+?) do(?: (?P<q>(?:in|on|at|during|within|inside) .+))?$")),
     ("def", re.compile(r".*(?:^| )what (?:does|do) (?P<s>.+?) (?:mean|stand for)(?: (?:in|at|for|when|to|exactly) .+)?$")),
     ("def", re.compile(r".*(?:^| )what is (?:meant by|the meaning of|the definition of|the term|the word) (?P<s>.+)$")),
     ("def", re.compile(r"^(?:please )?(?:define|definition of|meaning of) (?P<s>.+)$")),
@@ -64,7 +64,8 @@ _ASKS = (
     ("explain", re.compile(r".*(?:^| )(?:(?:can|could|would) you (?:please )?)?(?:tell me|teach me) (?:a bit |a little |"
                            r"something |more |all )?about (?P<s>.+)$")),
     ("explain", re.compile(r".*(?:^| )(?:do|did) you know (?:anything|much|something|a lot) about (?P<s>.+)$")),
-    ("explain", re.compile(r".*(?:^| )how (?:does|do) (?P<s>.+?) (?:work|works|function)(?: exactly)?$")),
+    ("explain", re.compile(r".*(?:^| )how (?:does|do) (?P<s>.+?) (?:work|works|function)(?: exactly)?"
+                           r"(?: (?P<q>(?:in|on|at|during|within|inside) .+))?$")),
     ("explain", re.compile(r".*(?:^| )(?:can|could|would) you (?:please )?explain (?P<s>.+?)(?: to me)?$")),
     ("def", re.compile(r".*(?:^| )what (?:exactly |actually |really )?(?:is|are|was|were) (?P<s>.+)$")),
 )
@@ -300,6 +301,10 @@ class Glossary(object):
                 found, score = self._resolve(m.group("s"), wordset, qualifiers=(mode != "explain"))
                 if not found:
                     continue
+                # "What does a point guard do in basketball?": a trailing "in Y" may only name X's own field.
+                q = m.groupdict().get("q")
+                if q and (isinstance(found, tuple) or not _names_field(found, q)):
+                    continue
                 if isinstance(found, tuple):
                     text = " ".join(_first_sentence(t.definition) for t in found)
                     return Candidate(text, min(score, _SCORE_CAP.get(mode, score)), self.name, "glossary.pair")
@@ -308,6 +313,19 @@ class Glossary(object):
                     break
                 return c
         return None
+
+
+# Words a field qualifier may hold besides the field itself: "in a game of tennis", "in the body".
+_FIELD_FILLER = frozenset("a an the of my your our his her their its this that game games match matches sport sports "
+                          "team teams class school".split())
+
+
+def _names_field(t, qualifier):
+    """True when every content word of `qualifier` ("in basketball", "in a cell") is in the term's
+    definition or its sense words, so the definition still answers the question."""
+    words = [w for w in qualifier.split()[1:] if w not in _FIELD_FILLER]
+    known = set(w[:-2] if w.endswith("'s") else w for w in normalize(t.definition).split()) | t.sense
+    return bool(words) and all(w in known or w.rstrip("s") in known or w + "s" in known for w in words)
 
 
 def _first_sentence(text):

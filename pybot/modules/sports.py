@@ -317,6 +317,8 @@ SPECTATE_ASPECTS = frozenset([None, "beginner", "learn_time", "improve", "equipm
 # "My daughter has volleyball tryouts next week. How can she prepare?"
 _TRYOUT = re.compile(r"(?:^| )(?:try ?outs?|trying out|try out)(?= |$|\?)")
 TRYOUT_ASPECTS = frozenset([None, "training", "improve", "beginner"])
+# "What does the setter do?", "What does a center back do?" ask about a role (the glossary), not technique.
+_ROLE_ASK = re.compile(r"^(?:what|who) (?:does|do) (?:a|an|the) (?:\w+ ){1,3}do(?= |$|\?)")
 # "Is 30 too old to start soccer?" wants "No, ..."; "Can adults learn to skate?" wants "Yes, ...".
 _TOO_LATE = re.compile(r"(?:^| )too (?:old|late)(?= |$|\?)")
 
@@ -700,6 +702,8 @@ class Sports(object):
             if c is not None:
                 return [c]
         if aspect == "skill":
+            if _ROLE_ASK.search(focus):
+                return []
             return [Candidate(skill[0], SCORE_SKILL, self.name, "%s.skill" % skill[1])]
         if aspect is not None and aspect != "skill":
             for rank, sid in enumerate(ranked):
