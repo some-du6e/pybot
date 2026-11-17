@@ -207,6 +207,9 @@ MODES = [
                     "escalators take several minutes to ride. Moscow's Park Pobedy, at 84 m, is one of the deepest too."}},
 
     {"id": "tram",
+     "etiquette": "Let people off first, then move inside rather than standing by the doors, hold on since trams brake "
+                  "suddenly, and offer priority seats to those who need them. Keep bags off seats and music in headphones, "
+                  "and validate your ticket as soon as you board.",
      "tickets": "Buy a ticket at the stop's machine or in the transit app, or tap a contactless card where it's accepted. "
                 "If you have a paper ticket, stamp it in the validator on board, since inspectors in much of Europe fine "
                 "riders with unvalidated tickets.",

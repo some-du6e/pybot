@@ -125,6 +125,24 @@ class TransportModesTest(unittest.TestCase):
         self.says("Does the bus take cash or do I need a card?", "bus.tickets", "exact change")
         self.says("Any ideas to pass the time on a long flight?", "plane.productive", "download")
 
+    def test_cruises_and_rvs(self):
+        self.says("Booked my very first cruise! Any advice?", "cruise.first_time", "midship")
+        self.says("Do cruise ships make you seasick?", "cruise.motion_sickness", "stabilizers")
+        self.says("How do gratuities work on a cruise?", "cruise.tipping", "per day")
+        self.says("Does my 4 year old need a passport for a Caribbean cruise?", "cruise.documents", "birth certificate")
+        self.says("Are cruises fun for toddlers?", "cruise.kids", "kids' clubs")
+        self.says("Can we bring our dog on a cruise ship?", "cruise.pets", "Queen Mary 2")
+        self.says("Do I need a special license to drive a camper van?", "rv.rules", "license")
+        self.says("Is it hard to drive a motorhome?", "rv.first_time", "practice")
+        self.not_ours("Is cruise control safe to use in the rain?")
+        self.not_ours("What's your favorite Tom Cruise movie?")
+
+    def test_more_cells(self):
+        self.says("What are the drawbacks of sleeper trains?", "sleeper.downsides", "narrow")
+        self.says("Are pets allowed on FlixBus?", "coach.pets", "service animals")
+        self.says("What's the etiquette for parking a shared e-scooter?", "e_scooter.etiquette", "sidewalk")
+        self.says("What ID do I need to fly domestically?", "plane.documents", "REAL ID")
+
     def test_trip_asks_belong_to_the_destination(self):
         # "Any tips?" with a destination is about the trip, not about flying or trains.
         self.not_ours("I'm flying to Rome next month. Any tips?")

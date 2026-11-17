@@ -111,6 +111,12 @@ MODES = [
                    "built in 1829, set the pattern for steam locomotives."}},
 
     {"id": "high_speed",
+     "downsides": "High-speed tickets can be expensive if you book late, the network only links major cities, and seats "
+                  "usually need a reservation on busy routes. Some lines, like Eurostar, add airport-style security that "
+                  "eats into the time savings.",
+     "pets": "It depends on the line: Eurostar only carries guide and assistance dogs, while France's TGV, Germany's ICE "
+             "and Italy's high-speed trains take small pets in carriers and bigger dogs on a leash, sometimes with a "
+             "ticket. Japan's Shinkansen allows small pets in a carrier for a small fee.",
      "arrive": "Be on the platform about 10 to 15 minutes before a Shinkansen or TGV leaves, since high-speed trains depart "
                "on time and stop only briefly; allow longer at big stations. Eurostar has airport-style checks that close "
                "30 minutes before departure, so arrive 60 to 90 minutes early.",
@@ -148,6 +154,15 @@ MODES = [
      "records": {"fastest": _FASTEST_TRAIN, "biggest": _BIGGEST_HSR, "longest": _BIGGEST_HSR}},
 
     {"id": "sleeper",
+     "downsides": "Sleeper trains can be pricey for a private cabin, beds are narrow, and shared couchettes mean strangers, "
+                  "snoring and less sleep than in a hotel. Departures are limited to a route or two a night, and delays can "
+                  "mean a late arrival.",
+     "etiquette": "In a shared couchette, keep the lights and talking low once people start to sleep, store your bags "
+                  "under the bunks or in the racks, and agree on the window and the light with your neighbors. Lower-bunk "
+                  "passengers usually let others sit on their bunk until bedtime.",
+     "pets": "Some sleeper trains take pets: ÖBB's Nightjet allows dogs in booked whole compartments, and Amtrak takes small "
+             "pets on some routes, but many other night trains only carry service animals. Check the operator and book "
+             "the pet's place with your ticket.",
      "food": "Most sleeper trains have a dining or cafe car, or an attendant selling drinks and snacks, and many sleeper "
              "fares include a simple breakfast. Bring your own snacks and water too, since the cafe may close late at "
              "night.",
@@ -182,6 +197,17 @@ MODES = [
      "records": {"longest": _LONGEST_TRAIN}},
 
     {"id": "coach",
+     "downsides": "Intercity buses are slower than trains, get stuck in traffic, and seats are tighter, so overnight rides "
+                  "can be tiring. Stations and curbside stops are sometimes on the edge of town, and restrooms are basic.",
+     "etiquette": "Keep your bag under your seat or in the rack rather than on the seat next to you, use headphones, keep "
+                  "calls short and quiet, and recline slowly, especially at night. Skip smelly food, and be back on time "
+                  "at rest stops, since drivers may leave without you.",
+     "pets": "Most intercity buses, including Greyhound and FlixBus in the US, don't allow pets, only service animals, "
+             "though some operators in Europe take small pets in carriers. Check before you book, or take a train or "
+             "drive with a pet.",
+     "kids": "Kids usually ride intercity buses at a discount, and young children may need to travel with an adult (often "
+             "under 15 or 16, depending on the company). Bring snacks, headphones and downloaded shows, and sit near the "
+             "front if they get motion sick.",
      "food": "Snacks and drinks are fine on most intercity buses, but skip hot or smelly food, and alcohol is usually "
              "banned. Bring water and snacks, since rest stops can be a couple of hours apart.",
      "arrive": "Arrive 15 to 30 minutes before an intercity bus leaves, so you can find the stop and load your bag into the "

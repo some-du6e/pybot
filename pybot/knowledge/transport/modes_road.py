@@ -1,5 +1,5 @@
 """Personal vehicles: cars (owning one, not driving skills or upkeep), electric cars, hybrids,
-motorcycles and mopeds."""
+motorcycles, mopeds and RVs."""
 
 _CAR_SICK = (
     "To prevent car sickness, sit in the front seat (or the middle of the back seat for kids) and look out at the road "
@@ -207,4 +207,34 @@ MODES = [
              "less than for a car.",
      "benefits": "Mopeds and scooters are cheap to buy and run (often 80 to 100 mpg or better), easy to park, and great for "
                  "short city trips. They're easier to learn than a motorcycle, and many need only a car license."},
+    {"id": "rv",
+     "keywords": ["rv", "rvs", "motorhome", "motorhomes", "camper", "campers", "campervan", "campervans", "trailer", "trailers",
+                  "recreational"],
+     "names": [r"rvs?", r"motor ?homes?", r"camper ?vans?", r"campers?(?= (trip|trips|van|vans|rental|rentals))",
+               r"travel trailers?", r"recreational vehicles?", r"(fifth|5th) wheel( trailers?)?"],
+     "carried": False,
+     "first_time": "For a first RV trip, rent a smaller Class C motorhome or a camper van, practice turning, backing up and "
+                   "parking in an empty lot, and plan short driving days of three to four hours. Book campgrounds with "
+                   "hookups ahead, learn the water, power and waste tank routine at pickup, and know your RV's height for "
+                   "bridges and drive-thrus.",
+     "rules": "In the US you can drive most rental RVs with a regular driver's license, since only very heavy vehicles, "
+              "over about 26,000 lb in most states, need a special license. Towing a trailer has its own weight and brake "
+              "rules by state, and in Europe a standard car license usually covers camper vans up to 3.5 tonnes.",
+     "cost": "Renting an RV usually costs about $100 to $300 a night for a camper van or Class C motorhome, more in summer, "
+             "plus mileage, generator and cleaning fees. Add campground fees of about $30 to $80 a night with hookups, and "
+             "fuel, since big motorhomes get only about 8 to 12 mpg.",
+     "safety": "RVs are safe to drive if you take it slowly: they're tall, heavy and need much longer to stop, so leave "
+               "extra following distance, take turns and ramps slowly, and pull over in high winds. Check tire pressure "
+               "and that everything inside is latched before each drive, and never let anyone ride in a towed trailer.",
+     "pets": "RVs are great for traveling with pets: bring their bed, food and a crate or harness for driving, and check "
+             "that campgrounds are pet-friendly (most are, with leash rules). Never leave pets in the RV in hot weather "
+             "unless the air conditioning is running reliably, and expect a pet fee from some rental companies.",
+     "kids": "RV trips are great with kids, but everyone needs a seat belt while you drive, so check how many belted seats "
+             "the RV has and whether your child's car seat fits one. Plan short driving days and campgrounds with pools "
+             "or playgrounds.",
+     "benefits": "An RV lets you bring your kitchen and bed along, change plans on the fly, and stay right in national "
+                 "parks and campgrounds, which makes it great for families and pets and cheaper than hotels on long trips.",
+     "downsides": "RVs are expensive to run, with big ones getting only 8 to 12 mpg, tiring to drive and park, and "
+                  "campgrounds in popular parks book up months ahead. You also have to deal with the water, power and "
+                  "waste tanks."},
 ]

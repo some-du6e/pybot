@@ -8,6 +8,12 @@ _COMMUTE = [r"to work|to school|to class|to the office|to campus|commut\w*|erran
 
 MODES = [
     {"id": "bicycle",
+     "etiquette": "Ride with traffic, pass other cyclists and walkers on the left with a ring of your bell or a quick 'on "
+                  "your left', and give pedestrians priority on shared paths. Signal turns, don't block crosswalks at red "
+                  "lights, and lock your bike where it won't block sidewalks or doors.",
+     "pets": "Small dogs can ride in a secure front basket or a rear carrier made for pets, and bigger dogs in a dog bike "
+             "trailer; get them used to it slowly, and use a harness, never a collar, to clip them in. Running a dog "
+             "alongside the bike is only for fit, well-trained dogs on quiet paths, with a proper bike leash.",
      "incentives": "Many employers and governments encourage cycling: the UK's Cycle to Work scheme saves about 25 to 40% "
                    "on a bike through salary sacrifice, many employers offer secure bike parking, showers or cash "
                    "stipends, and some US states and cities run rebates for e-bikes. Ask your HR team what your workplace "
@@ -140,6 +146,9 @@ MODES = [
              "sure they ride a regular bike confidently first."},
 
     {"id": "e_scooter",
+     "etiquette": "Ride in bike lanes or on the road where allowed, not on sidewalks, give pedestrians plenty of room, and "
+                  "slow down in crowds. When you're done, park a shared scooter upright at a rack or the curb edge, never "
+                  "blocking a sidewalk, ramp or doorway, and ride solo, since scooters are built for one.",
      "maintenance": "Check the tire pressure weekly (or look for damage on solid tires), test both brakes before you ride, "
                     "and tighten the folding latch and stem bolts if anything wobbles. Wipe it down instead of hosing it, "
                     "keep it out of heavy rain, and charge it regularly rather than running the battery flat.",

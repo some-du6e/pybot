@@ -42,6 +42,7 @@ ASPECTS = [
                 r"|tip (the|my|your|a|an|our) (\w+ )?(driver|drivers|cabbie|captain|crew)|tip (taxi|cab|uber|lyft) drivers"
                 r"|expected to tip|do (you|people) tip"),
     ("pets", r"dogs?|cats?|pets?|pupp(y|ies)|kittens?|service animals?|emotional support animals?"),
+    ("documents", r"passports?|visas?|documents?|paperwork|birth certificate|real id|(photo|government) id|what id"),
     ("kids", r"kids?|child(ren)?|toddlers?|bab(y|ies)|infants?|newborns?|strollers?|prams?|pushchairs?|car seats?"
              r"|booster seats?|boosters?|my (son|daughter|little one|boy|girl)|teens?|teenagers?|minors?"
              r"|\d+ year olds?|(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve) year olds?"),
@@ -117,7 +118,9 @@ ASPECTS = [
                    r"|new to|beginners?|newbie|what (should|do) (i|we) (need to )?(know|expect)|what to expect|getting started|get started"
                    r"|how (do|does|can|should|would) (i|we|you|one|someone) (use|ride|take|catch|board|get on|navigate|start|begin|go about)"
                    r"|how to (use|ride|take|catch|board|navigate)|what is it like|(read|reading|understand) (a|the) (\w+ )?map"
-                   r"|how (do|will|can) (i|we|you) know (when|where|which)|which (direction|platform)"),
+                   r"|how (do|will|can) (i|we|you) know (when|where|which)|which (direction|platform)"
+                   r"|(is it|it is) (hard|difficult|easy|tricky|scary) to (drive|ride|use|learn|get used to|handle|park)"
+                   r"|how (hard|difficult|easy) is it to (drive|ride|use|learn|handle|park)"),
     ("tips", r"tips|advice|hacks?|tricks|pointers|anything (i|we) should know|things to know"
              r"|keep in mind|make the most of|best practices"),
 ]
@@ -158,7 +161,7 @@ _INTENT = re.compile(r"\b(take|taking|took|ride|riding|rode|use|using|try|trying
                      r"|planning to|switch to|switching to|start|starting|commute by|commuting by|travel by|traveling by"
                      r"|travelling by|go by|going by|fly|flying|order|ordering|call|calling|on|by)( (a|an|the|my|our|some|\w+))?\s*$")
 # "Flying to Denver next week, any tips?" asks about the trip; "taking the bus to work" does not.
-_DESTINATION = re.compile(r"^( (out|off|back|over|down|up))? (to|for) (?!(work|school|class|classes|the office|my office|the airport|the station|campus|college"
+_DESTINATION = re.compile(r"^( (out|off|back|over|down|up))? to (?!(work|school|class|classes|the office|my office|the airport|the station|campus|college"
                           r"|uni|university|home|the first time|my first|first|a first|commut\w*)\b)[a-z]")
 # Records answer world-level asks; "the oldest subway in the US" is about somewhere else.
 _WORLD = re.compile(r"\b(world|ever|earth|of all time|in history|globally|planet)\b")

@@ -31,6 +31,9 @@ MODES = [
      "luggage": "A standard taxi fits about two large suitcases plus carry-ons, so for a family or lots of bags, book a "
                 "minivan or XL taxi ahead. Drivers usually help load the bags, and some cities add a small luggage "
                 "charge.",
+     "downsides": "Taxis usually cost more than rideshare apps or transit, the meter keeps running in traffic, and they can "
+                  "be hard to find late at night or outside city centers. In some places drivers take long routes or "
+                  "refuse card payment, so ask for the meter and check how to pay first.",
      "etiquette": "Sit in the back unless it's normal to ride up front (as in Australia), say where you're going clearly, "
                   "and keep food and loud calls to a minimum. Wear your seatbelt, have your payment ready, and tip the "
                   "usual amount for the country."},
@@ -107,6 +110,9 @@ MODES = [
              "times and snacks in the car."},
 
     {"id": "car_rental",
+     "documents": "To rent a car you'll need your valid driver's license, a credit card in the driver's name and often a "
+                  "second ID; abroad, many countries also want an International Driving Permit alongside your license, "
+                  "and some agencies ask for your passport and return flight details.",
      "insurance": "You often don't need the counter's insurance: your own US auto policy usually extends to rentals, and "
                   "many credit cards include collision damage cover when you pay with them. Check both before you go; if "
                   "you have neither, or you're renting abroad, the rental company's collision damage waiver (about $15 "
@@ -138,6 +144,9 @@ MODES = [
              "before buying the counter's, return the car with a full tank, and keep your receipts."},
 
     {"id": "car_sharing",
+     "downsides": "Car sharing works best for short, planned trips: cars can be scarce at busy times, you pay by the hour "
+                  "and per mile beyond a daily limit, and late returns carry fees. You also need to leave the car clean and "
+                  "fueled for the next person.",
      "keywords": ["share", "sharing", "zipcar", "turo", "getaround", "club"],
      "names": [r"car ?shar(e|ing)( service| services| app| apps| program| programs| club| clubs)?", r"car clubs?", r"zipcars?",
                r"turo", r"getaround"],

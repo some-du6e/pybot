@@ -1,8 +1,12 @@
-"""Planes and ferries. Airport logistics (arrival times, security lines, layovers, lost bags) and
-fear of flying are a separate area; these rows cover the mode itself."""
+"""Planes, ferries and cruise ships. Airport logistics (arrival times, security lines, layovers,
+lost bags) and fear of flying are a separate area; these rows cover the mode itself."""
 
 MODES = [
     {"id": "plane",
+     "documents": "For US domestic flights, adults need a REAL ID-compliant driver's license or another accepted ID like a "
+                  "passport, since REAL ID enforcement began in May 2025; kids under 18 flying with an adult don't need "
+                  "ID at security. International flights need a passport, plus a visa or travel authorization where the "
+                  "destination requires one.",
      "ears": "To ease ear pain on a plane, swallow, yawn or chew gum during the descent, when it's worst, or pinch your nose "
              "and gently blow with your mouth closed to pop your ears. Stay awake for landing, and if you're congested, a "
              "decongestant nasal spray about an hour before landing helps; babies do best feeding or sucking a pacifier.",
@@ -24,7 +28,7 @@ MODES = [
                   "flights", "flying", "fly", "air", "airline", "airlines", "aircraft", "concorde"],
      "names": [r"planes?", r"air ?planes?", r"aeroplanes?", r"airliners?", r"flights?", r"flying", r"air travel",
                r"airlines?", r"by air", r"aircraft", r"fly(ing)? (to|from|with|home|back|out|alone|economy|business"
-               r"|internationally|long haul|across|abroad|overseas)", r"concorde"],
+               r"|internationally|domestic\w*|long haul|across|abroad|overseas)", r"concorde"],
      "not": [r"inclined planes?", r"coordinate planes?", r"(geometric|flat|cartesian|xy|horizontal|vertical) planes?",
              r"planes? (shape|shapes|figure|figures|geometry|mirror|mirrors|of symmetry|wood|tool)", r"flight of (stairs|steps|fancy)",
              r"flight attendants? (job|jobs|career|careers|training|school|salary)", r"(become|becoming|be) an? (pilot|flight attendant)",
@@ -136,4 +140,62 @@ MODES = [
      "luggage": "Foot passengers can usually bring suitcases on board and leave them in the luggage racks, and bikes often "
                 "travel cheaply or free. If you drive on, take what you'll need for the crossing with you, since car "
                 "decks are closed while the ferry is at sea."},
+    {"id": "cruise",
+     "keywords": ["cruise", "cruises", "cruising"],
+     "names": [r"cruises?", r"cruise ships?", r"cruise lines?", r"cruising"],
+     "not": [r"cruise control", r"(cruise|cruising) (altitude|speed|speeds)", r"tom cruise", r"cruise missiles?",
+             r"cruising (around|the strip|down the)"],
+     "carried": False,
+     "first_time": "For a first cruise, try a 3- to 5-night trip on a big-ship line like Royal Caribbean or Carnival to "
+                   "see if you like it, and pick a midship cabin if you worry about seasickness. Fly into the port city "
+                   "the day before, keep a carry-on with essentials for boarding day, and book popular shore excursions "
+                   "and specialty dining early, since drinks, Wi-Fi and gratuities are usually extra.",
+     "motion_sickness": "Most people feel little motion on a big modern cruise ship, which has stabilizers, but if you're "
+                        "prone to it, book a cabin low and in the middle of the ship, where it moves least, and choose "
+                        "calmer routes like the Caribbean. Get fresh air on deck, look at the horizon, and pack Bonine or "
+                        "Dramamine, or ask your doctor about a scopolamine patch.",
+     "tipping": "Most cruise lines add automatic gratuities of about $16 to $20 per person per day to your onboard "
+                "account, which covers your cabin steward and dining staff, and drinks usually carry an 18 to 20% service "
+                "charge. Extra cash tips for great service, for porters at the terminal and for tour guides on excursions "
+                "are appreciated.",
+     "packing": "Pack for a cruise like a resort trip: swimwear, a cover-up, sunscreen, comfortable shoes for shore days, "
+                "a light jacket for evenings, and one or two dressier outfits for formal nights. Keep medicines, "
+                "seasickness remedies and travel documents in your carry-on, and leave irons and surge-protector power "
+                "strips at home, since most lines ban them.",
+     "kids": "Cruises are great for families: lines like Disney, Royal Caribbean, Carnival and Norwegian have free kids' "
+             "clubs by age group, usually from about 3, plus pools, waterslides and family cabins. Most lines require "
+             "babies to be at least 6 months old, or 12 months on some longer voyages, so check before you book.",
+     "safety": "Yes, cruising is very safe: serious accidents are rare, ships follow strict international safety rules, "
+               "and everyone attends a muster drill at the start of the trip. The most common problems are stomach bugs "
+               "like norovirus, so wash your hands often, plus slips on wet decks and too much sun or alcohol.",
+     "documents": "For a closed-loop cruise that starts and ends at the same US port, US citizens can usually sail with a "
+                  "birth certificate and a government photo ID instead of a passport, but a passport is strongly "
+                  "recommended in case you have to fly home from a foreign port. Other cruises, and non-US citizens, "
+                  "need a passport and sometimes visas, and kids need the same documents as adults.",
+     "cost": "Mainstream cruises often cost about $70 to $200 per person per night for an inside cabin, with balconies and "
+             "suites much more, and the fare covers your cabin, most meals and entertainment. Budget extra for "
+             "gratuities, drinks, Wi-Fi, specialty dining and shore excursions, which can add a third or more to the trip.",
+     "food": "Food is included in your cruise fare at the main dining room, the buffet and several casual spots, often "
+             "around the clock, while specialty restaurants, alcohol, soda and premium coffee usually cost extra. Many "
+             "lines let you bring a bottle or two of wine on board when you embark, so check the policy.",
+     "etiquette": "Cruise etiquette is mostly common sense: be on time for the muster drill and back on board well before "
+                  "the all-aboard time, don't save pool chairs with towels for hours, and follow the dress code on formal "
+                  "nights. Keep balcony noise down at night, and tip the crew who look after you.",
+     "pets": "Pets aren't allowed on almost any cruise, only service animals; the main exception is Cunard's Queen Mary 2, "
+             "which has kennels for dogs and cats on its transatlantic crossings.",
+     "accessibility": "Most big cruise ships have accessible cabins with roll-in showers, elevators to every deck and pool "
+                      "lifts, but there are only a few such cabins, so book early and tell the line about your needs. "
+                      "Some ports use small tender boats that can't take wheelchairs, so check each stop.",
+     "benefits": "A cruise bundles your hotel, meals, entertainment and travel between destinations into one price, so you "
+                 "unpack once and wake up somewhere new, and it's easy to plan for families or groups with different "
+                 "interests.",
+     "downsides": "Time in each port is short, often 6 to 10 hours, extras like drinks, Wi-Fi and excursions add up fast, "
+                  "big ships can feel crowded, and stomach bugs and seasickness do happen.",
+     "eco": "Cruises have a big carbon footprint, several times higher per traveler per day than a typical land vacation, "
+            "and ships burn heavy fuel near ports. Choosing a newer ship that plugs into shore power, a shorter itinerary "
+            "and a port you can reach without flying all help.",
+     "records": {
+         "biggest": "The biggest cruise ship is Royal Caribbean's Icon of the Seas, launched in 2024 at about 250,800 gross "
+                    "tons, with room for about 7,600 passengers and 2,350 crew; its sister ship Star of the Seas, launched "
+                    "in 2025, is about the same size."}},
 ]
