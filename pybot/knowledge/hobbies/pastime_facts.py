@@ -4,6 +4,29 @@ identifying birds, and pottery without a kiln (ENTRIES, read by the knowledge mo
 _CHESS_PIECES = ["chess", "chess pieces", "knight", "knights", "bishop", "bishops", "rook", "rooks", "pawn", "pawns"]
 
 ENTRIES = [
+    {"id": "hobbies.crafts.yarn_storage",
+     "any": ["storage", "storing", "store my", "store all", "store them", "store it", "store the", "store your",
+             "organiz*", "organis*", "declutter*", "tangled", "tangling", "tangles"],
+     "also": [["yarn", "yarn stash", "skein*", "wool stash"]],
+     "not": ["craft store", "craft stores", "business"],
+     "answers": ["Sort skeins by color or weight into clear plastic bins or zip-top bags, which keep out dust and "
+                 "moths, and tuck in cedar blocks or lavender sachets. Cube shelves with clear bins or an over-the-door "
+                 "shoe organizer show off the colors, and winding loose skeins into balls or cakes with a ball winder "
+                 "stops the tangles."],
+     "ask": "What do you knit or crochet most?"},
+    {"id": "hobbies.reading.focus",
+     "any": ["zone out", "zoning out", "zones out", "lose focus", "losing focus", "stay focused", "staying focused",
+             "concentrate", "concentrating", "concentration", "distracted", "mind wanders", "mind wandering",
+             "reread*", "re read*", "focus"],
+     "also": [["reading", "read", "book", "books", "paragraph", "paragraphs", "page", "pages", "novel", "novels",
+               "chapter*"]],
+     "not": ["dyslexi*", "glasses", "eyes", "exam", "exams", "test", "textbook*", "homework", "studying", "study",
+             "lecture*", "class", "meeting*", "emails", "kid", "kids", "child", "son", "daughter"],
+     "answers": ["Read in short sessions of 20 to 30 minutes somewhere quiet, with your phone in another room, and "
+                 "read actively: ask yourself a question before each chapter and sum up each section in a line, in "
+                 "your head or in the margin. Reading a page aloud helps when you drift, and if a book keeps losing "
+                 "you, it's fine to switch to one that grips you."],
+     "ask": ""},
     {"id": "hobbies.crafts.candle_safety",
      "any": ["safe", "safety", "dangerous", "danger", "fire hazard", "hazardous", "risky", "toxic"],
      "also": [["candle making", "making candles", "make candles", "make my own candles", "candlemaking",
@@ -44,9 +67,10 @@ ENTRIES = [
     {"id": "hobbies.crafts.storage",
      "any": ["storage", "storing", "store my", "store all", "store them", "store it", "store the", "store your",
              "store craft*", "organiz*", "organis*", "declutter*"],
-     "also": [["craft*", "art supplies", "yarn", "yarn stash", "fabric stash", "beads", "sewing supplies",
-               "sewing stuff", "scrapbook*", "washi tape", "paintbrushes"]],
-     "not": ["craft store", "craft stores", "beer", "beers", "softener", "aircraft", "business", "inventory"],
+     "also": [["craft*", "art supplies", "fabric stash", "beads", "sewing supplies", "sewing stuff", "scrapbook*",
+               "washi tape", "paintbrushes"]],
+     "not": ["craft store", "craft stores", "beer", "beers", "softener", "aircraft", "business", "inventory", "yarn",
+             "skein*"],
      "answers": ["Clear, labeled stackable bins keep supplies visible, and a rolling cart with drawers holds paints, "
                  "tools and small kits right where you work. Hang a pegboard for scissors, tape and ribbon, sort beads "
                  "and buttons into tackle boxes or jars, and file paper and fabric upright on shelves or in magazine "

@@ -200,6 +200,8 @@ _FACETS = (
 )
 _FALL = {"class": "start"}
 _SOFT = frozenset(("solve",))   # facets a row may lack without ending the search
+# A short ask with a pronoun points back at its context: "How should I be cleaning and storing them?"
+_POINTS_BACK = re.compile(r"\b(?:it|them|these|those)\b")
 # A bare ask after a context that names the facet: "I've been painting for years but I'm not improving.
 # What should I do?" is an improve ask.
 _BARE_ASK = re.compile(r"^(?:so |and |but |ok |okay )?(?:what (?:should|can|could|do) i do(?: about it| now| next)?|"
@@ -418,7 +420,8 @@ class HobbyTalk(object):
         if not _HOWTO.search(focus):
             return None
         row = self._item(self.skills, focus, others, hobby, turn)
-        if row is None and len(focus.split()) <= 6:
+        n = len(focus.split())
+        if row is None and (n <= 6 or n <= 12 and _POINTS_BACK.search(focus)):
             # "My fingers hurt. Is that normal?": the trouble is named before a bare ask.
             row = self._item(self.skills, others, others, hobby, turn)
             if row is not None and row.get("focus_only"):

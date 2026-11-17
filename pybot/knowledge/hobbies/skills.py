@@ -232,6 +232,8 @@ SKILLS = [
      "names": ["clean my brushes", "clean brushes", "cleaning brushes", "clean paint brushes", "clean my paint brushes",
                "clean paintbrushes", "clean my paintbrushes", "cleaning paintbrushes", "cleaning my brushes",
                "brush cleaning", "wash my brushes", "wash brushes", "washing brushes", "care for my brushes",
+               "paint brushes", "paintbrushes", "acrylic brushes", "watercolor brushes", "oil brushes",
+               "art brushes", "artist brushes", "brushes stiff", "stiff brushes", "brushes are stiff",
                "take care of my brushes", "brushes clean", "brush care"],
      "not": ["makeup", "make up", "teeth", "tooth", "hair", "toilet", "dog", "cat", "grill", "bbq"],
      "text": "Wipe off the extra paint with a paper towel, then rinse acrylic and watercolor brushes in lukewarm water and "
