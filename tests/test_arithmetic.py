@@ -141,6 +141,57 @@ class ArithmeticTest(unittest.TestCase):
         self.silent("I got 3 out of 4 job interviews, what percentage of people get hired?")
         self.silent("9 out of 10 dentists recommend it, is that true?")
 
+    def story(self, msg, *parts):
+        c = ask(msg)
+        self.assertEqual(c.module, "arithmetic", "%r -> %s: %s" % (msg, c.module, c.text[:80]))
+        for p in parts:
+            self.assertIn(p, c.text, "%r -> %s" % (msg, c.text))
+        self.assertLess(len(c.text), 450, msg)
+
+    def test_money_stories(self):
+        self.story("How much should I tip on a $40 haircut?", "$6 to $8")
+        self.story("The meal came to $75, how much is an 18% tip?", "$13.50", "$88.50")
+        self.story("Four of us are splitting a $130 dinner bill, how much does each person pay?", "$32.50 each")
+        self.story("Can you split $250 between 5 roommates?", "$50 each")
+        self.story("These boots cost $120 and they're 25% off this week. How much will I pay?", "$90")
+        self.story("How much do I save on a $64 sweater at 50% off?", "You save $32")
+        self.story("What will a $30 game cost with 7% sales tax?", "$32.10")
+        self.story("I'm buying 4 concert tickets at $35 each, what's the total?", "4 tickets", "$140")
+        self.story("If someone makes $18 an hour, how much is that a year?", "$37,440")
+        self.story("My job offer is $65,000 a year. What does that work out to per hour?", "$31.25 an hour")
+        self.story("I spend $6 a day on coffee, how much is that a year?", "$2,190")
+        self.story("If we put away $300 a month, how much will we have in 2 years?", "$7,200")
+        self.story("How long will it take me to save $2,000 if I save $100 a week?", "20 weeks")
+        self.story("My rent went from $1,200 to $1,350. What percent increase is that?", "12.5% increase")
+
+    def test_trip_stories(self):
+        self.story("How long will it take to drive 420 miles at 70 mph?", "6 hours")
+        self.story("If I bike 15 miles at 12 mph, how long will it take?", "1 hour 15 minutes")
+        self.story("How far will I get in 2 hours at 55 mph?", "110 miles")
+        self.story("We covered 180 km in 2 hours. What was our average speed?", "90 km/h")
+        self.story("My car gets 25 mpg. How many gallons of gas will a 400 mile road trip take?", "16 gallons")
+        self.story("How much gas for 350 miles at 35 mpg if gas is $3.50 a gallon?", "10 gallons", "$35")
+        self.story("I ran 5 km in 30 minutes, what's my pace?", "6:00 per kilometer")
+
+    def test_stories_with_numbers_but_no_sum_stay_silent(self):
+        for msg in (
+                "I drive 300 miles a week for work, any tips for staying comfortable?",
+                "My car gets 30 mpg, is that good?",
+                "I make $20 an hour, should I ask for a raise?",
+                "I spend $200 a month on groceries for 2 people, is that a lot?",
+                "Is a 20% tip on $100 too much for a haircut?",
+                "The store has 30% off everything this weekend, what should I buy?",
+                "How do I split a bill fairly with roommates?",
+                "I want to save $5000 for a vacation, any tips?",
+                "Tickets are $12 each, is that a good deal?",
+                "Is $15 an hour a good wage in Texas?",
+                "I walk 3 miles in 45 minutes every day, is that good exercise?",
+                "My commute is 20 miles and takes 40 minutes, how can I make it faster?",
+                "I tip 20% everywhere, is that too much?",
+                "We share a $2,000 apartment, how do we handle chores?",
+        ):
+            self.silent(msg)
+
     def test_neighbors(self):
         self.says("What number comes after 49?", "50 comes after 49")
         self.says("what comes before 100", "99 comes just before 100")

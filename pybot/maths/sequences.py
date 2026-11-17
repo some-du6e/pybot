@@ -25,7 +25,8 @@ _SEQ_FILLER = _CALC_FILLER | frozenset("""
 next number numbers pattern patterns sequence series term terms comes come coming missing continue
 complete completes fill blank blanks rule rules find figure out which after following follows goes go
 here there trying to a an in of this these that it list puzzle give show look at for and or on
-logic spot guess solve should would could might be the next one ones up following
+logic spot guess solve should would could might be the next one ones up following any idea ideas
+clue thoughts think sure explain why stuck hint
 """.split())
 
 _PLURAL_STEPS = {"twos": 2, "threes": 3, "fours": 4, "fives": 5, "sixes": 6, "sevens": 7, "eights": 8,
@@ -427,7 +428,7 @@ def _rule_sentence(vals, rule):
         if d == Q(0):
             return "Every number in the pattern is the same."
         how = "adds %s" % _t(d) if d > Q(0) else "takes away %s" % _t(-d)
-        return "The pattern %s each time: %s." % (how, shown)
+        return "The pattern %s each time: %s.%s" % (how, shown, _family(vals, d))
     if name == "geom":
         return "Each number %s: %s." % (_ratio_words(detail), shown)
     if name == "squares":
@@ -463,6 +464,20 @@ def _rule_sentence(vals, rule):
         evens, de, odds, do = detail
         return "Two patterns take turns: %s (%s each time) and %s (%s each time)." % (
             _seq_text(evens), _gap(de), _seq_text(odds), _gap(do))
+    return ""
+
+
+def _family(vals, d):
+    """' These are the even numbers.' for counting patterns a learner will recognise."""
+    if not (d.is_int() and d.n > 0 and all(v.is_int() and v.n > 0 for v in vals)):
+        return ""
+    step, first = d.n, vals[0].n
+    if step == 2:
+        return " These are the %s numbers." % ("even" if first % 2 == 0 else "odd")
+    if 3 <= step <= 12 and first % step == 0:
+        return " These are the multiples of %d, the %d times table." % (step, step)
+    if step in (25, 50, 100, 1000) and first % step == 0:
+        return " That's counting in %ds." % step
     return ""
 
 

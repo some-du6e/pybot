@@ -11,10 +11,11 @@ Italian). Primes, factors, rounding, Roman numerals and number words are not han
 import re
 
 from ..core.types import Candidate
-from ..maths import calc, explain, sequences
+from ..maths import calc, explain, sequences, stories
 from ..maths.numbers import NUMBER_WORDS
 
 SCORE = 0.95
+SCORE_STORY = 0.9
 SCORE_UNSURE = 0.6
 
 # Digits survive normalization as words ("12 + 8" -> "12 8"), so the module routes on number words.
@@ -74,6 +75,9 @@ class Arithmetic(object):
             text = explain.reply(res, clause.lower())
             if text:
                 return [Candidate(text, SCORE, self.name, "arithmetic." + res.kind)]
+        text = stories.story_reply(raw)
+        if text:
+            return [Candidate(text, SCORE_STORY, self.name, "arithmetic.story")]
         return []
 
 
