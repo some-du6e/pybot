@@ -23,7 +23,7 @@ HITS = [
     ("What toys are kids into right now?", "life.toys", "list"),
     ("What's the latest craze among teenagers?", "life.kids_crazes", "list"),
     ("What hairstyles are trending?", "beauty.hair", "list"),
-    ("What nail colors are in this fall?", "beauty.nails", "list"),
+    ("What nail colors are in this fall?", "beauty.nails.colors", "list"),
     ("What's popular in K-pop right now?", "media.kpop", "list"),
     ("What are the trendy wedding colors this year?", "life.wedding_colors", "list"),
     ("Which handbags are in style at the moment?", "fashion.handbags", "list"),
@@ -126,8 +126,63 @@ MISSES = [
     "Is it cool if I bring my dog to work?",
 ]
 
+# Color asks answer for the item, even when only the context names it; an item the ask names
+# wins over one from the context, and the first item mentioned wins among context items.
+COLOR_HITS = [
+    ("I need a new raincoat before spring. What colors are popular this season?", "fashion.coats.colors"),
+    ("Shopping for a watch for my dad. Which colors are trending lately?", "fashion.watches.colors"),
+    ("My old sneakers are falling apart. What colours are in at the moment?", "fashion.sneakers.colors"),
+    ("I want to buy a leather bag for work. What colors are popular right now?", "fashion.handbags.colors"),
+    ("Thinking of getting new frames for my glasses. What colors are trendy?", "fashion.glasses.colors"),
+    ("I finally want a proper suit. Which colors are in style lately?", "fashion.suits.colors"),
+    ("Buying my first bow tie. What colors are popular this year?", "fashion.ties.colors"),
+    ("My jeans are worn out. What washes are popular right now?", "fashion.jeans.colors"),
+    ("I want a new lipstick. Which shades are trending right now?", "beauty.makeup.colors"),
+    ("I'm getting a manicure to go with my dress. What colors are in this fall?", "beauty.nails.colors"),
+    ("I'm shopping for a hat to go with my coat. What colors are big right now?", "fashion.hats.colors"),
+    ("I have a navy blazer already. What shoe colors are trending?", "fashion.shoes.colors"),
+    ("What are the trendy swimsuit colors this summer?", "fashion.swimwear.colors"),
+]
+
+# Watches, suits and ties as things you wear, not TV, verbs or games.
+ITEM_HITS = [
+    ("I'm looking for a nice watch for my husband. What's trending these days?", "fashion.watches"),
+    ("Saving up for a luxury watch. Which styles are popular right now?", "fashion.watches"),
+    ("I need a new suit for interviews. What styles are in right now?", "fashion.suits"),
+    ("Are double-breasted suits in style?", "fashion.suits"),
+    ("I'm buying a tie for a wedding. What's trending?", "fashion.ties"),
+]
+ITEM_NOT = [
+    ("I'm hosting a watch party. What shows are popular right now?", "media.tv"),
+    ("What are people watching these days?", "media.tv"),
+    ("What's the most popular tie knot right now?", None),
+    ("We had a tie game last night. What sports are popular right now?", None),
+    ("What hairstyles are trending that would suit me?", "beauty.hair"),
+    ("I'm looking for a new bathing suit. What styles are trending?", "fashion.swimwear"),
+    ("Is the show Suits still popular?", None),
+    ("I'm looking for a new smartwatch. What's popular right now?", None),
+]
+
 
 class TrendsTest(unittest.TestCase):
+
+    def test_color_asks_answer_for_the_item(self):
+        for msg, note in COLOR_HITS:
+            with self.subTest(msg=msg):
+                c = Bot(seed=1).respond(msg)
+                self.assertEqual((c.module, c.note), ("trends", note))
+
+    def test_wearable_watches_suits_ties(self):
+        for msg, row_id in ITEM_HITS:
+            with self.subTest(msg=msg):
+                found = MODULE.describe(msg)
+                self.assertEqual(found and found[0], row_id)
+        for msg, row_id in ITEM_NOT:
+            with self.subTest(msg=msg):
+                found = MODULE.describe(msg)
+                self.assertNotIn(found and found[0], ("fashion.watches", "fashion.suits", "fashion.ties"))
+                if row_id:
+                    self.assertEqual(found and found[0], row_id)
 
     def test_hits(self):
         for msg, row_id, kind in HITS:
@@ -144,7 +199,7 @@ class TrendsTest(unittest.TestCase):
 
     def test_answers_are_short_and_dateless(self):
         for row in MODULE.rows():
-            texts = [row.answer, row.howto] + [a for _, a in row.still]
+            texts = [row.answer, row.howto, row.colors] + [a for _, a in row.still]
             for t in texts:
                 if not t:
                     continue

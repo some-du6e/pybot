@@ -33,6 +33,9 @@ TRENDS = [
                "gracefully. Copper is the standout trend if you want something new that still looks "
                "natural."},
     {"id": "beauty.nails", "rank": 2,
+     "colors": "Lately the big nail colors are milky and sheer pinks, soft nudes and glazed chrome, with deep "
+               "burgundy, chocolate brown and cherry red in fall and winter and pastels like lilac, mint and "
+               "butter yellow in spring. A sheer pink or milky white goes with everything.",
      "any": ["nail*", "manicure*", "mani", "manis", "pedicure*", "acrylics", "gel polish", "polish"],
      "not": ["nail gun", "hammer*", "screw*", "nail biting", "bite my nails", "biting", "fungus", "nailed",
              "nail it", "nails in", "toenail fungus", "ingrown", "furniture polish", "shoe polish"],
@@ -41,6 +44,9 @@ TRENDS = [
                "with deep burgundy in fall and pastels in spring. A sheer pink or milky white goes with "
                "everything."},
     {"id": "beauty.makeup", "rank": 2,
+     "colors": "Lately the big lip shades are rosy and peachy nudes, my-lips-but-better pinks, brown-toned "
+               "berries and cherry red, often glossy or as a lip oil with a brown liner, while eyes stick to "
+               "soft browns, bronze and champagne shimmer. A sheer berry or rosy nude suits almost everyone.",
      "any": ["makeup", "make up", "lipstick*", "lip gloss*", "lip color*", "lip oil*", "eyeshadow*",
              "blush", "mascara", "eyeliner", "cosmetics", "beauty", "brows", "eyebrow*", "concealer",
              "bronzer", "contour*"],

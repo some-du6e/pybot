@@ -17,6 +17,9 @@ Rows live in pybot/trends/ (any .py file, subfolders too) as TRENDS = [...]:
                                                 # or a broad area (music, food), 0 fashion overall
      "answer": "Lately straight-leg ... (what is in, then how to wear it)",
      "howto": "...",                            # optional: "how do I keep up with X trends?"
+     "colors": "Lately the big denim washes ...",  # optional: "what colors are popular?" about the
+                                                # item, even when only the context names it ("I'm
+                                                # looking for a new hat. What colors are in?")
      "timely": True,                            # optional: a time cue alone is enough ("any music
                                                 # festivals this summer?", "anything good on TV lately?")
      "still": [{"any": ["skinny jeans", "skinny"],   # optional: "are skinny jeans still in?"
@@ -93,6 +96,9 @@ _VERDICT = re.compile(r"\b(?:out of style|out of fashion|outdated|dated|old fash
 _STILL = re.compile(r"\b(?:still|anymore|any more|over)\b")
 _HOWTO = re.compile(r"\b(?:how (?:do|can|could|should|would) (?:i|we|you|one)|how to|ways? to|tips?|advice"
                     r"|ideas? (?:for|on))\b")
+# A list ask about colors: an item row's `colors` answers it, even when only the context names the
+# item ("I'm looking for a new watch. What colors are popular right now?").
+_COLOR_ASK = re.compile(r"\b(?:colou?rs?|colou?rways?|palettes?|hues?|shades?|washes)\b")
 # Live, local or dated asks: leave them to other modules. These anywhere in the message...
 _LIVE_ANY = re.compile(r"\b(?:weather|forecast|traffic|showtimes?|show times|box office|stock market|stocks"
                        r"|crypto\w*|bitcoin|exchange rates?|near me|nearby|close to me|around here"
@@ -161,7 +167,8 @@ def _phrases(raw):
 
 
 class _Row(object):
-    __slots__ = ("id", "any", "also", "not_", "rank", "answer", "howto", "still", "vocab", "stems", "timely")
+    __slots__ = ("id", "any", "also", "not_", "rank", "answer", "howto", "colors", "still", "vocab", "stems",
+                 "timely")
 
     def __init__(self, raw, source):
         self.id = raw.get("id") or source
@@ -171,6 +178,7 @@ class _Row(object):
         self.rank = int(raw.get("rank", 1))
         self.answer = raw.get("answer", "")
         self.howto = raw.get("howto", "")
+        self.colors = raw.get("colors", "")
         self.timely = bool(raw.get("timely", False))
         self.still = [(_phrases(s.get("any", ())), s.get("answer", "")) for s in raw.get("still", ())]
         # Words a rank-0 row allows in the ask clause: its own phrases plus `ok`.
@@ -266,6 +274,7 @@ class Trends(object):
             return None
         bare = None
         best = None
+        color_ask = kind == "list" and _COLOR_ASK.search(focus) is not None
         for idx, row in enumerate(self._rows):
             if kind == "howto" and not row.howto or kind == "timely" and not row.timely:
                 continue
@@ -281,6 +290,12 @@ class Trends(object):
                 continue
             found = [p for p in row.any if p.search(focus)]
             level = 1
+            in_focus = 1
+            if not found and color_ask and row.colors:
+                # "I'm looking for a new hat. What colors are in?": the item's colors beat the
+                # general palettes, but an item the ask names beats one from the context.
+                found = [p for p in row.any if p.search(text)]
+                in_focus = 0
             if not found:
                 if bare is None:
                     bare = _bare(focus)
@@ -297,7 +312,10 @@ class Trends(object):
                 continue    # "what's in style in education?" is not about fashion overall
             if level and row.rank > 0:
                 # The ask clause names a specific area: the higher rank wins, then `also` groups.
-                key = (1, row.rank, groups, max(hits), -idx)
+                # Items only the context names rank by first mention: "I'm getting my nails done
+                # to match my dress. What colors are in?" asks about nails.
+                first = 0 if in_focus else -min(i for i in (p.find(text) for p in found) if i >= 0)
+                key = (1, row.rank, in_focus, first, groups, max(hits), -idx)
             else:
                 # Found in the rest of the message, or only a fashion-wide word ("styles") in the
                 # ask: the area the user named first wins ("I need new jeans. What styles are in?").
@@ -327,6 +345,8 @@ class Trends(object):
                 # "Are bootcut jeans still in?" with no verdict for that item: what is in instead.
                 return [Candidate(row.answer, SCORE_STILL_ROW, self.name, row.id)]
         score = SCORE_FOCUS if level else SCORE_CONTEXT
+        if kind == "list" and row.colors and _COLOR_ASK.search(focus):
+            return [Candidate(row.colors, score, self.name, row.id + ".colors")]
         return [Candidate(row.answer, score, self.name, row.id)]
 
     def describe(self, text):

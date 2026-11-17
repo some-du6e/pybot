@@ -54,7 +54,12 @@ TRENDS = [
              "watch band*", "watch brand*", "watches", "wristwatch*", "anime*", "movie*", "film*",
              "streaming service*", "streaming platform*", "streamer*", "twitch", "youtube*", "watch out",
              "broadway", "musical*", "theater", "theatre", "west end",
-             "watch my", "watch our", "watch for"],
+             "watch my", "watch our", "watch for",
+             # the watch on your wrist: "I'm looking for a new watch. What's trending?"
+             "new watch", "nice watch", "luxury watch*", "dress watch*", "dive watch*", "gold watch*",
+             "silver watch*", "steel watch*", "men's watch*", "mens watch*", "women's watch*",
+             "womens watch*", "ladies watch*", "wrist watch*", "smart watch*", "smartwatch*",
+             "apple watch*", "watch style*", "watch strap*", "watch face*", "watch dial*"],
      "answer": "Shows that have had everyone talking lately include The Bear, Severance, The Last of Us, "
                "Wednesday, Squid Game, Shogun, The White Lotus and Adolescence, with Stranger Things still a "
                "favorite. Netflix and most streaming apps also have a Top 10 row that shows what's "
