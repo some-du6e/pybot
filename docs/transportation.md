@@ -15,14 +15,23 @@ Where transport answers come from, most specific first:
 `pybot/modules/transport_modes.py` finds a travel mode (regex `names` in each MODES row) and an
 aspect (ASPECTS in the module, priority order), then answers from the row's cell. Rows by group:
 `modes_city.py` (transit, bus, school bus, subway, tram), `modes_rail.py` (train, high-speed,
-sleeper, coach), `modes_road.py` (car, EV, hybrid, motorcycle, moped), `modes_micro.py` (bicycle,
-e-bike, e-scooter, walking), `modes_hired.py` (taxi, rideshare, carpool, rental car, car sharing),
-`modes_air_water.py` (plane, ferry). Format in `knowledge/transport/__init__.py`.
+sleeper, coach), `modes_road.py` (car, EV, hybrid, motorcycle, moped, RV), `modes_micro.py`
+(bicycle, e-bike, e-scooter, walking), `modes_hired.py` (taxi, rideshare, carpool, rental car, car
+sharing), `modes_air_water.py` (plane, ferry, cruise). Format in `knowledge/transport/__init__.py`.
 
 - No cell, no answer. A specific ask without a cell ("carpool safety") stays silent instead of
   falling back to generic tips, so the tuned topic fallback answers it.
 - Generic asks ("any tips?") take a situational aspect from the context: "Flying with my dog,
-  any advice?" is plane x pets.
+  any advice?" is plane x pets. A generic ask with a destination ("flying to Rome, any tips?",
+  a known place or "to <somewhere>" that is not a commute) is a trip ask and is left alone.
+- Verdict asks ("Should I get an e-bike?", "Would you recommend car sharing?") read worth, then
+  pros and cons, then benefits; opinion asks ("What do you think of e-scooters?") read worth or
+  benefits. Measured on val: a "Pros: ... Cons: ..." reply to an opinion ask lost 3 of 4. Both
+  are taken from the ask clause only ("which kind should I get?" is a list ask).
+- Records ("fastest train") answer only world-level or unscoped asks: "the oldest subway in the
+  US" is not the world's oldest.
+- When the best-ranked mode has no cell, the next mode named in the message may answer ("the ferry
+  terminal with my car" asks about the ferry), but never a mode being dropped ("than driving").
 - The mode after "instead of", "rather than" or "than" is not the one asked about; a bike or
   scooter after "take my" is luggage on the other mode ("bike on the train").
 - Cells may open with "Yes, ": it is dropped for asks that are not yes/no questions.
