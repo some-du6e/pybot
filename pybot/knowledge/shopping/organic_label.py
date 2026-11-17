@@ -12,7 +12,9 @@ ENTRIES = [
                             "mean", "means", "meaning", "made with organic", "100%", "100 percent", "sticker",
                             "stickers"]],
      "not": ["organic chemistry", "organic compound*", "organic matter", "organic growth", "organic traffic",
-             "organic reach", "fertilizer for my", "compost"],
+             "organic reach", "fertilizer for my", "compost", "shape*", "drawing*", "draw", "art", "artist*",
+             "painting*", "design*", "architecture", "style", "search", "followers", "marketing", "chemistry",
+             "molecule*", "carbon", "material*", "teacher"],
      "answers": ["The green USDA Organic seal means at least 95% of the ingredients were grown without synthetic "
                  "pesticides or fertilizers, GMOs or sewage sludge, and animals were raised without antibiotics or "
                  "growth hormones and with access to the outdoors, checked by a certifier. '100% organic' means all "

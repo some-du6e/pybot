@@ -53,6 +53,9 @@ NEAR_MISSES = [
     ("How do I bargain at a flea market?", "shopping.deal.haggle_big_store"),
     ("What's a good personalized gift for my sister?", "shopping.gift.personalized_lead_time"),
     ("What is organic chemistry?", "shopping.organic.label"),
+    ("My art teacher says my drawing needs more organic shapes. What does that mean?", "shopping.organic.label"),
+    ("I have $3,000 saved for emergencies in my checking account. Where should I keep it instead?",
+     "shopping.money.checking_balance"),
     ("Is 30% off better than 20% off?", "discount_stack"),
     ("I ran 5 miles then took a day off. Is that 20% more than last week?", "discount_stack"),
 ]

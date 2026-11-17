@@ -22,7 +22,8 @@ ENTRIES = [
     {"id": "shopping.money.checking_balance",
      "any": ["checking account", "in checking", "in my checking", "current account", "in my current account"],
      "also": [["how much", "how much money", "keep", "leave", "too much", "enough", "minimum"]],
-     "not": ["emergency", "open", "opening", "close", "closing", "fee", "fees", "overdraft fee*", "joint", "kid",
+     "not": ["emergenc*", "where should i keep", "where to keep", "where do i keep", "where should i put", "saved up",
+             "savings", "open", "opening", "close", "closing", "fee", "fees", "overdraft fee*", "joint", "kid",
              "kids", "teen", "child", "children", "switch", "best bank"],
      "answers": ["Keep enough in checking to cover a month or two of bills and everyday spending, plus a cushion of a "
                  "few hundred dollars so you never overdraw. Anything beyond that, like your emergency fund or "
