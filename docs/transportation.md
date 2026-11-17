@@ -130,3 +130,17 @@ pin about 100 invented phrasings and near misses.
   a lot of traffic?", "Is there a bus that goes there?", "Is it still running?" and highway construction
   are cues in `understanding/live.py`. `transit.which_line` scores 0.78 so a place's own transport cell
   (0.80) answers "I'm in Rome. Is there a bus that goes to the Vatican?".
+
+## Twins (task #564)
+
+- Dev twins asked one aspect each of the 45 real topics; the hidden val twins ask another. Aspect files:
+  `commute_aspects.py`, `transit_aspects.py` (rescued from parked/L5x-w8), `rail_scenic.py` (region and
+  named-route cells), `metro_world.py` (art, deepest and busiest stations), `air_ops.py` (ATC delays,
+  holding, radio, controller pay), `ride_aspects.py`, `bike_walk_aspects.py`, `transit_more.py`,
+  `commute_more.py`, `walk_ride_more.py`, `trip_more.py`.
+- Twins open with a context sentence ("My parents...", "I just started a new job...", "My kids...") whose
+  words fire Family, Work or Travel entries; most 0.01 scores were that, not a weak transport answer. A
+  transport entry wins only when it outscores them, so put the aspect words and the mode words in `any`
+  as well as in `also` groups: each extra hit adds 0.1 (see the scoring line in modules/knowledge.py).
+- transport_modes scores 0.76 and travel_destinations 0.80; a one-hit entry with two groups is 0.69, so
+  aspect entries carry weight 0.1 or the extra hits above.
