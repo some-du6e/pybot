@@ -74,7 +74,8 @@ ENTRIES = [
      "any": NOISE,
      "also": [["ac", "a c", "ac unit*", "air conditioner*", "air conditioning", "central air", "window unit*",
                "mini split*", "heat pump*", "condenser"]],
-     "not": NOT_SHOP + ["car", "car's", "phone", "laptop", "fridge", "refrigerator"],
+     "not": NOT_SHOP + ["car", "car's", "phone", "laptop", "fridge", "refrigerator", "dc", "milan", "adapter",
+                       "charger", "power supply"],
      "answers": ["A buzzing outdoor unit that won't start often has a failing capacitor or contactor, and hissing or "
                  "bubbling can mean a refrigerant leak; both are jobs for a technician. Squealing usually points to "
                  "a worn fan motor or belt, rattling to loose panels or twigs in the fan, and a click at startup is "
@@ -118,7 +119,9 @@ ENTRIES = [
              "back", "neck", "bones", "knuckle*", "foundation", "neighbor*", "neighbour*", "party", "music", "dog*",
              "cat*", "baby", "kid*", "mouse", "mice", "rat", "rats", "squirrel*", "raccoon*", "bat", "bats",
              "pipes", "furnace", "ac", "fridge", "water heater", "stomach", "tummy", "belly", "ear", "ears", "head",
-             "chest", "breathing", "snor*", "body", "jaw", "hip", "hips", "shoulder*", "car", "car's"],
+             "chest", "breathing", "snor*", "body", "jaw", "hip", "hips", "shoulder*", "car", "car's", "owl*",
+             "bird*", "animal*", "coyote*", "fox", "foxes", "frog*", "cricket*", "insect*", "bug*", "wildlife",
+             "traffic", "street", "road", "outside", "soundproof*", "reduce", "block out", "white noise", "upstairs"],
      "answers": ["Creaks and pops at night are usually the house cooling down: wood framing, roof trusses, ducts and "
                  "pipes expand in the day's warmth and contract as the temperature drops, which is normal, especially "
                  "in a new house that's still settling. Noises right as the heat comes on are ducts warming up. New "

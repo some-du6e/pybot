@@ -89,7 +89,7 @@ ENTRIES = [
      "any": ["signs", "warning sign*", "need repair*", "needs repair*", "needs to be repaired", "need to be repaired",
              "needs fixing", "going bad", "going out", "dying", "failing", "about to fail", "on its way out",
              "something wrong", "need a new", "need to replace"],
-     "also": [HVAC + ["heater", "heating"]],
+     "also": [HVAC + ["heater"]],
      "not": NOT_CAR + ["filter*", "water heater*", "space heater*"],
      "answers": ["A system that needs repair usually tells you: strange noises (banging, squealing, grinding), short "
                  "cycling on and off every few minutes, weak airflow or rooms that won't reach temperature, a burning "
@@ -139,7 +139,8 @@ ENTRIES = [
      "not": ["gas", "rotten egg*", "sulfur", "sulphur", "car", "car's", "hair", "food", "cooking", "oven", "stove", "microwave",
              "dryer", "dishwasher", "space heater*", "water heater*", "sweat*", "armpit*", "feet", "shoes", "pet*",
              "dog*", "cat*", "smoke smell", "cigarette*", "mold", "mould", "musty", "fridge", "trash", "garbage",
-             "summer", "hot weather", "heat wave", "heatwave", "humid*"],
+             "summer", "hot weather", "heat wave", "heatwave", "humid*", "heat up", "heating up", "reheat*", "fish",
+             "garlic", "onion*"],
      "answers": ["A dusty, burning smell for the first hour or so after the heat comes on for the season is normal: "
                  "it's dust burning off the heat exchanger or elements. If it lasts longer, smells like melting "
                  "plastic or hot metal, or comes with smoke, switch the system off and call a technician. A musty "

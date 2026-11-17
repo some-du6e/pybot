@@ -65,10 +65,12 @@ ENTRIES = [
              "stay clutter free", "staying clutter free", "keep it that way", "stay tidy", "messy again",
              "cluttered again", "from coming back", "keep the clutter", "stop clutter", "prevent clutter",
              "keep clutter", "clutter from building", "clutter coming back", "maintain it", "keep things tidy"],
-     "also": [["declutter*", "organiz*", "organis*", "clutter*", "tidy", "messy", "house", "home", "apartment",
-               "room", "place", "flat"]],
-     "not": ["desk", "email", "inbox", "files", "computer", "schedule", "calendar", "work", "school", "notes",
-             "garden", "car", "car's", "kid*", "child*", "son", "daughter", "teen*", "roommate*", "dog", "cat"],
+     "also": [["house", "home", "apartment", "room", "place", "flat", "closet*", "garage", "kitchen", "declutter*",
+               "decluttered", "clutter", "cluttered"]],
+     "not": ["desk", "email", "inbox", "files", "computer", "schedule", "calendar", "work*", "job", "office",
+             "school*", "homework", "study*", "studies", "class*", "assignment*", "college", "university",
+             "student*", "notes", "planner", "garden", "car", "car's", "kid*", "child*", "son", "daughter", "teen*",
+             "roommate*", "dog", "cat", "life", "thoughts", "mind"],
      "answers": ["Give everything a home, and use a one in, one out rule so each new thing replaces an old one. Do a "
                  "10-minute reset each evening to put things back, keep a donation bag in a closet so outgrown "
                  "things go straight in, and stop paper at the door by sorting mail over the recycling bin. A quick "
@@ -107,7 +109,9 @@ ENTRIES = [
                "practice", "advice", "where do i"]],
      "not": ["design", "decor*", "style", "aesthetic", "art", "music", "makeup", "shoes", "running", "barefoot",
              "app", "apps", "phone", "website", "logo", "wardrobe", "capsule", "painting", "architecture",
-             "tattoo*", "workout*"],
+             "tattoo*", "workout*", "pack", "packing", "travel*", "trip", "trips", "luggage", "suitcase*", "carry on",
+             "backpack*", "vacation", "parent*", "kid*", "baby", "budget*", "money", "financ*", "diet", "eating",
+             "meal*", "skincare", "skin care", "photography", "writing"],
      "answers": ["Start with one category you have too much of, like clothes or kitchen gadgets, and keep only what "
                  "you use or love, asking whether you'd buy it again today. Then slow what comes in: wait 30 days "
                  "before non-essential purchases, follow a one in, one out rule, and unsubscribe from store emails. "

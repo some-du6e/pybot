@@ -226,7 +226,7 @@ ENTRIES = [
                                        "quickest way to clean the")
                  for o in ("house", "home", "apartment", "room", "place", "flat")],
      "not": ["teeth", "car", "car's", "face", "skin", "hair", "dog*", "cat*", "computer", "laptop", "phone", "fish tank*",
-             "data", "inbox"],
+             "data", "inbox", "paint*", "read", "book"],
      "answers": ["Clean top to bottom and dry to wet: declutter first, then dust high spots like fans, shelves and "
                  "frames, wipe surfaces and mirrors, clean the kitchen or bathroom fixtures, and vacuum, then mop, the "
                  "floor last so falling dust gets picked up. Spray cleaners on the tub, toilet or stove first and let "

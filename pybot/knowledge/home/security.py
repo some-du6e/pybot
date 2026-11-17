@@ -13,7 +13,8 @@ HOME_SEC = ["security", "home", "house", "property", "outdoor", "outside", "fron
 NOT_PHOTO = ["photo*", "picture*", "photograph*", "instagram", "vlog*", "youtube", "lens", "lenses", "dslr",
              "mirrorless", "selfie*", "webcam*", "zoom", "video call*", "dash cam*", "dashcam*", "trail cam*",
              "action cam*", "gopro", "baby monitor*", "pet cam*", "laptop", "speed camera*", "traffic camera*",
-             "body cam*", "camera roll", "camera app"]
+             "body cam*", "camera roll", "camera app", "film*", "filming", "record myself", "workout*", "stream*",
+             "twitch", "content", "nursery"]
 ALARM = ["security system*", "alarm system*", "home security", "alarm company", "alarm companies", "adt",
          "simplisafe", "vivint", "ring alarm", "abode", "burglar alarm*", "house alarm*", "home alarm*",
          "security company", "security companies", "alarm monitoring", "alarm", "alarms"]
@@ -70,7 +71,8 @@ ENTRIES = [
              "keep thieves", "break ins", "burglaries", "home security tips", "security tips", "safer from burglar*",
              "protect my home from", "protect my house from", "protect our home from", "harder to break into",
              "less of a target", "home invasion*"],
-     "not": NOT_ONLINE + ["car", "car's", "bike", "bicycle", "sliding", "patio door*", "garage", "window*", "renter*",
+     "not": NOT_ONLINE + ["business", "store", "office", "school", "work", "workplace",
+                          "car", "car's", "bike", "bicycle", "sliding", "patio door*", "garage", "window*", "renter*",
                           "renting", "rental", "landlord", "vacation", "holiday", "away", "travel*", "abroad",
                           "trip", "hotel", "phone", "iphone", "android", "app", "apps", "data", "privacy"],
      "answers": ["The cheapest upgrades do the most: swap the short screws in your door strike plates and hinges for "
@@ -189,7 +191,8 @@ ENTRIES = [
              "somebody broke into", "someone broke in", "somebody broke in", "burglars broke in", "thieves broke in",
              "had a break in", "burglarized", "burgled", "got robbed", "were robbed", "was robbed", "been robbed"],
      "not": ["car", "car's", "truck", "vehicle", "van", "computer", "account", "email", "phone", "hacked", "online", "wallet",
-             "purse", "on the street", "mugged", "store", "shop", "business", "office", "bike", "bicycle"],
+             "purse", "on the street", "mugged", "store", "shop", "business", "office", "bike", "bicycle", "vacation",
+             "trip", "travel*", "abroad", "hotel", "airbnb", "subway", "train", "bus"],
      "answers": ["I'm sorry, that's frightening. If anyone might still be inside, leave and call 911; otherwise call "
                  "the police non-emergency line and don't touch anything until they've seen it. Photograph the "
                  "damage and list what's missing, with serial numbers and receipts if you have them, for the police "

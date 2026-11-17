@@ -17,7 +17,8 @@ ENTRIES = [
     {"id": "home.hazard.bath_small_child",
      "any": ["bath", "baths", "bathtub*", "tub", "bathroom", "bath time", "bathtime", "toilet", "toilets"],
      "also": [KIDS, SAFETY],
-     "not": ["potty", "toilet train*", "potty train*", "bath toy*", "bubble bath", "bath bomb*", "remodel*", "renovat*"],
+     "not": ["potty", "toilet train*", "potty train*", "bath toy*", "bubble bath", "bath bomb*", "remodel*", "renovat*",
+             "public", "school", "restaurant", "airplane", "plane", "travel*"],
      "answers": ["Never leave a young child in the bath, even for a second: drowning can happen silently in an inch or "
                  "two of water. Gather towels and soap first, drain the tub right after, and set the water heater to "
                  "49 C (120 F), testing the water with your elbow. Add a non-slip mat, a soft spout cover and a toilet "
@@ -54,7 +55,8 @@ ENTRIES = [
                "meter", "where it is coming from", "where is it coming from"]],
      "not": ["car", "car's", "tire*", "oil", "gas", "air leak*", "battery", "breast*", "bladder", "boat", "tent", "faucet",
              "tap", "roof", "tooth", "data", "memory", "news", "radiator", "ac", "air conditioner*", "fridge",
-             "dishwasher", "washing machine", "detector*", "sensor*", "alarm*", "shut off valve*"],
+             "dishwasher", "washing machine", "detector*", "sensor*", "alarm*", "shut off valve*", "pool",
+             "air mattress", "inflatable", "tube", "kayak", "raft"],
      "answers": ["Turn off every tap and water appliance, note the water meter reading, and check it again after an "
                  "hour or two: if it moved, there's a leak somewhere. Other signs are a jump in the water bill, stains "
                  "or bubbling paint on walls and ceilings, warped or soft floors, a musty smell and the sound of "
@@ -190,7 +192,7 @@ ENTRIES = [
                "sleep*", "danger*", "hazard*"]],
      "not": ["make candle*", "making candle*", "candle making", "gift*", "birthday", "smell", "scent*", "wax melt*",
              "toxic", "health", "breathe", "breathing", "lung*", "chemical*", "paraffin", "soy", "best candle*",
-             "light a candle", "church", "vigil", "prayer"],
+             "light a candle", "church", "vigil", "prayer", "car", "car's", "melt*", "heat"],
      "answers": ["Never leave a candle burning in an empty room or while you sleep; candles start thousands of home "
                  "fires a year, many in bedrooms. Keep them at least 30 cm (12 inches) from anything that can burn, "
                  "on a sturdy heat-proof holder out of reach of kids and pets, trim the wick to about 6 mm (1/4 inch) "

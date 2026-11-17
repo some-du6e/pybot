@@ -146,6 +146,8 @@ class HomeDepthNearMisses(unittest.TestCase):
 
     def test_school_work_and_tech(self):
         self.miss("I'm struggling to organize my schoolwork. Any tips?",
+                  "How do I stay organized with homework and classes?",
+                  "Any tips for minimalist packing for a week-long trip?",
                   "How do I organize my study notes?",
                   "How can I make my phone more secure?",
                   "What are some good security tips for traveling abroad?",

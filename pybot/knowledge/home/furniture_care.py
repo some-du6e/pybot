@@ -44,7 +44,8 @@ ENTRIES = [
              "lemon oil", "orange oil", "furniture oil", "teak oil", "linseed oil", "danish oil"],
      "also": [WOOD],
      "not": FLOORS + ["nail*", "shoe*", "silver", "car", "car's", "cutting board*", "cast iron", "butcher block*", "outdoor",
-                      "patio", "garden", "candle*", "ski*", "surfboard*", "hair", "brows", "legs"],
+                      "patio", "garden", "candle*", "ski*", "surfboard*", "hair", "brows", "legs", "wax off",
+                      "get wax", "remove wax", "crayon*"],
      "answers": ["Skip everyday silicone polish sprays: they build up a cloudy, sticky film and attract dust. Dust "
                  "weekly with a dry or barely damp microfiber cloth instead, and once or twice a year rub in a paste "
                  "wax, like Briwax or Minwax, on sealed wood for protection and shine. Oiled finishes, common on teak "
@@ -75,6 +76,17 @@ ENTRIES = [
                  "water or a drop of mild soap, and condition it every 6 to 12 months so it doesn't dry out and "
                  "crack. Keep it out of direct sun and at least 60 cm (2 feet) from radiators, blot spills right away "
                  "instead of rubbing, and skip baby wipes, vinegar and all-purpose sprays, which strip the finish."]},
+
+    {"id": "home.furniture.candle_wax",
+     "any": ["candle wax", "wax drips", "dripped wax", "wax spill*", "spilled wax", "melted wax", "wax off",
+             "get wax", "remove wax", "wax stain*", "wax on my"],
+     "also": [WOOD + ["tablecloth", "table cloth"]],
+     "not": FLOORS + ["carpet*", "rug*", "clothes", "shirt", "jeans", "car", "car's", "skin", "hair", "ear*", "legs",
+                      "ski*", "surfboard*"],
+     "answers": ["Let the wax harden, or hold an ice cube in a bag on it for a minute, then lift it off gently with a "
+                 "plastic scraper or an old card, never a knife. Warm any thin film left behind with a hair dryer on "
+                 "low and wipe it up with a soft cloth as it melts, then clean the spot with a little furniture "
+                 "polish or a damp cloth and a drop of dish soap to bring the shine back."]},
 
     {"id": "home.furniture.sticky_residue",
      "any": ["sticky residue", "sticker residue", "tape residue", "label residue", "glue residue", "adhesive residue",
@@ -147,7 +159,7 @@ ENTRIES = [
              "drag furniture", "dragging furniture", "slide furniture", "sliding furniture", "chair legs",
              "furniture legs", "furniture marks", "furniture dents"],
      "also": [FLOORS + ["scratch*", "dent*", "mark*", "carpet", "protect*"]],
-     "not": ["moving company", "movers", "moving house", "move house", "pack*"],
+     "not": PETS + ["moving company", "movers", "moving house", "move house", "pack*"],
      "answers": ["Stick felt pads under every chair and table leg and replace them when they wear thin or pick up "
                  "grit. To move heavy pieces, slide them on furniture sliders or a folded moving blanket instead of "
                  "dragging, lift anything with legs, and use hard plastic sliders on carpet. A rug under the dining "
