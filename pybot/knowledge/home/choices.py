@@ -165,7 +165,7 @@ ENTRIES = [
                  "similar things on tables, keep small bills and change ready, and take payment apps too. Expect early "
                  "birds and haggling, and book a donation pickup for whatever's left."]},
     {"id": "home.choose.attract_birds",
-     "any": ["birds", "songbirds", "hummingbirds", "butterflies", "pollinators", "bees", "wildlife"],
+     "any": ["birds", "songbirds", "hummingbirds", "wildlife"],  # pollinators: home.garden.pollinators
      "also": [["attract", "attracts", "attracting", "bring in", "draw", "more", "encourage", "invite", "welcome",
                "friendly"],
               ["garden", "yard", "backyard", "plant", "plants", "flowers", "balcony", "patio", "lawn"]],
