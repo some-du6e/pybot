@@ -37,10 +37,15 @@ def _bullying(turn, ctx):
                 "hurts. Look for the cause, like stress at home, wanting to fit in or being picked on themselves, "
                 "help them apologize and make amends, and praise kinder ways to handle frustration. Keep in close "
                 "touch with the teacher.")
-    return ("Stay calm, listen, and tell them it's not their fault and you're glad they told you. Write down what "
-            "happened, when and who was involved, then talk to the teacher or principal and ask about the school's "
-            "anti-bullying plan. Coach them to walk away, stay near friends and tell an adult, and watch for changes "
-            "in sleep, appetite or mood.")
+    t = turn.text
+    boy = re.search(r"\b(?:son|boy|stepson|grandson|nephew)\b", t)
+    girl = re.search(r"\b(?:daughter|girl|stepdaughter|granddaughter|niece)\b", t)
+    obj, pos, sub = (("him", "his", "he") if boy and not girl else ("her", "her", "she") if girl and not boy
+                     else ("them", "their", "they"))
+    return ("Stay calm, listen, and tell %s it's not %s fault and you're glad %s told you. Write down what happened, "
+            "when and who was involved, then talk to the teacher or principal and ask about the school's "
+            "anti-bullying plan. Coach %s to walk away, stay near friends and tell an adult, and watch for changes in "
+            "sleep, appetite or mood." % (obj, pos, sub, obj))
 
 
 ENTRIES = [
