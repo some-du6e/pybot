@@ -56,7 +56,11 @@ ASPECTS = [
              r"rotten", r"mou?ld", r"mou?ldy", r"smells? (funny|weird|bad|off|sour|strange)", r"slimy",
              r"(is|are) (it|they|\w+) (still )?fresh"]),
     ("soften", [r"soften\w*", r"come to room temperature", r"bring ~to room temperature"]),
-    ("store", [r"stor(e|es|ing|ed|age)", r"keep ~(fresh|fresher|crisp|longer|from)", r"last longer", r"stay fresh\w*",
+    # "Keep it from sticking or burning" asks for a texture, not storage.
+    ("store", [r"stor(e|es|ing|ed|age)",
+               r"keep ~(fresh|fresher|crisp|longer|from(?! (stick\w*|burn\w*|spread\w*|sink\w*|crack\w*|clump\w*|"
+               r"fall\w* apart|break\w* apart|curdl\w*|overcook\w*|boil\w* over)))",
+               r"last longer", r"stay fresh\w*",
                r"refrigerat\w*", r"(in|on) the (fridge|refrigerator|counter|pantry)", r"leave ~out",
                r"room temperature", r"turn\w* brown", r"(from|stop\w*|prevent\w*) ~brown\w*", r"wilt\w*"]),
     ("ripe", [r"ripe", r"ripen\w*", r"ripeness", r"unripe",
@@ -94,8 +98,10 @@ ASPECTS = [
                r"accompan\w*"]),
     ("texture", [r"(crisp|crispy|crispier|crunchy|crunchier|juicy|juicier|tender|moist|moister|fluffy|fluffier|chewy|"
                  r"chewier|creamy|creamier|flaky|fudgy|fudgier|gooey)",
-                 r"(dry|soggy|mushy|sticky|tough|rubbery|gummy|greasy|dense|grainy|flat|chewy|hard|burnt|stuck)( out)?",
-                 r"(stick|sticking|sticks|stuck|spread|spreads|spreading|sink|sinks|sank|crack|cracks|cracked|"
+                 r"(dry|soggy|mushy|sticky|tough|rubbery|gummy|gluey|lumpy|greasy|dense|grainy|flat|chewy|hard|"
+                 r"burnt|burn|burns|burned|burning|stuck)( out)?",
+                 r"(stick|sticking|sticks|stuck|clump|clumps|clumped|clumping|spread|spreads|spreading|sink|sinks|"
+                 r"sank|crack|cracks|cracked|"
                  r"fall apart|falls apart|falling apart)"]),
     ("method", [r"best (way|method|technique)", r"how (should|do|can|would) (i|we|you) (cook|prepare)",
                 r"how to (cook|prepare)", r"(what|which) is the (best |easiest )?(way|method)"]),
@@ -124,6 +130,28 @@ BLOCK = _rx([r"thaw\w*", r"defrost\w*", r"marinat\w*", r"brin(e|es|ed|ing)", r"r
              r"bab(y|ies)(?! (spinach|carrots?|potatoes|back|bella|kale|arugula|corn|greens|bok choy))", r"toddlers?",
              r"infants?", r"pregnan\w*", r"breastfeed\w*", r"allerg\w*", r"diabet\w*"])
 
+# An ask that only points back at what the message said before it (what went wrong, why, how do I fix
+# it, any tips): the statement carries the aspect, as in a dish that came out mushy, flat or too runny.
+_PRON = r"(?:it|this|that|them|these|those|they)"
+VAGUE_ASK = re.compile(
+    r"^(?:(?:so|and|but|ok|okay|please|honestly) )?(?:"
+    r"what (?:went|is going|has gone|could have gone|might have gone|goes) wrong(?: with %(p)s)?"
+    r"|what (?:did|do|am|have|could|might|was|is) i (?:be )?(?:do|doing|done|did|mess|messing|messed) (?:wrong|up)"
+    r"|what (?:happened|is happening|is wrong|is going on)(?: with %(p)s)?"
+    r"|why(?: is %(p)s| does %(p)s(?: keep)? happen(?:ing)?| did %(p)s happen| does %(p)s keep happening"
+    r"| does %(p)s do %(p)s| is %(p)s happening| do %(p)s do %(p)s)?"
+    r"|what (?:causes|caused|could cause|is causing|would cause|might cause) %(p)s"
+    r"|(?:how|what) (?:do|can|could|should|would) (?:i|we|you) (?:fix|save|rescue|stop|prevent|avoid|improve|"
+    r"do about) %(p)s(?: from happening)?(?: next time)?"
+    r"|how (?:do|can|could|should) (?:i|we) (?:get %(p)s right|do (?:it )?better|make %(p)s better)"
+    r"|(?:can|could) (?:i|we|you) (?:fix|save|rescue) %(p)s"
+    r"|(?:is|are) %(p)s (?:salvageable|fixable|ruined)"
+    r"|is there (?:a|any) (?:way to fix %(p)s|fix|trick|secret)"
+    r"|what (?:can|should|do|could) (?:i|we) do(?: about %(p)s)?(?: now| differently| next time)?"
+    r"|any (?:tips|advice|ideas|suggestions|help)(?: for (?:fixing|preventing|avoiding) %(p)s)?"
+    r"|tips|advice|help|help me|please help|what is the (?:secret|trick)"
+    r")(?: here| now)?(?: \?)?$" % {"p": _PRON})
+
 # A swap anywhere in the message: "I ran out of ricotta. What cheese can I use?" is not the lasagna cheese ask.
 SWAP = _rx([r"instead of" + NOT_TEXTURE, r"substitut\w*", r"replac(e|es|ed|ing|ement)", r"(ran|run) out of", r"swap\w*",
             r"in place of"])
@@ -148,7 +176,7 @@ _FILLER = frozenset("""
     leftover leftovers left over cooked uncooked safe safely ok okay fine
     like love loves enjoy want wants anyone everyone people person
     less more too very so always often sometimes every why what how when
-    per side sides each through
+    per side sides each through together middle center centre inside outside bottom top edges
 """.split())
 
 
@@ -218,7 +246,7 @@ def _method_named(row, text):
     return bool(METHODS.search(row["_names"].sub(" ", text)))
 
 
-def _cell(row, name, turn):
+def _cell(row, name, turn, ask):
     """(reply, aspect used, [matches of the chosen alternative's regex in the ask]) or None. A list
     alternative with an empty reply keeps the module out ("How long do I grill a whole chicken?")."""
     for alt in (name,) + FALLBACK.get(name, ()):
@@ -235,7 +263,7 @@ def _cell(row, name, turn):
                 continue
             if not text:
                 return None
-            return text, alt, (list(rx.finditer(turn.focus or turn.text)) if rx is not None else [])
+            return text, alt, (list(rx.finditer(ask)) if rx is not None else [])
     return None
 
 
@@ -272,6 +300,11 @@ class CookItems(object):
         if BLOCK.search(text) or SWAP.search(text):
             return []
         found = [(name, rx) for name, rx in _ASPECT_RX if rx.search(ask)]
+        if not found and ask != text and VAGUE_ASK.match(ask) and text.endswith(ask):
+            stated = text[:-len(ask)].strip()
+            found = [(name, rx) for name, rx in _ASPECT_RX if rx.search(stated)]
+            if found:
+                ask = stated
         if not found:
             return []
         names = [n for n, _ in found]
@@ -288,7 +321,7 @@ class CookItems(object):
         method_spans = list(METHODS.finditer(ask))
         name_spans = [m for r, m, in_ask in named if m is not None]
         for row, m, in_ask in named:
-            got = _cell(row, name, turn)
+            got = _cell(row, name, turn, ask)
             if got is None:
                 continue
             reply, used, alt_spans = got

@@ -28,7 +28,19 @@ ITEMS = [
      "amount": [(r"per person|per guest|people|guests|serving|servings|feed",
                  "Plan on about 1/2 cup (90 g) of uncooked rice per person for a main dish, or 1/3 cup (60 g) for a "
                  "side; 1 cup of raw rice makes about 3 cups cooked.")],
-     "texture": [(r"fluff\w*|sticky|mushy|gummy|clump\w*|stick\w*|stuck|wet|soggy|hard|crunchy|burnt?",
+     "texture": [(r"burn\w*|scorch\w*|stick\w* to ~(pot|pan|bottom)|stuck to ~(pot|pan|bottom)",
+                  "Rice burns when the heat stays too high or the water runs out: bring it to a boil, then turn the "
+                  "heat to the lowest setting, cover it tightly and leave the lid on for 15 to 18 minutes. A "
+                  "heavy-bottomed pot spreads the heat, and about 1 1/2 cups of water per cup of white rice is enough."),
+                 (r"mushy|gummy|gluey|soggy|wet|watery|sticky|stick\w*|stuck|clump\w*",
+                  "Mushy rice usually means too much water or stirring: rinse it until the water runs clear to wash "
+                  "off the surface starch, use about 1 1/2 cups of water per cup of long-grain white rice, and don't "
+                  "stir once it simmers. If it's already wet, leave it uncovered on low for a few minutes."),
+                 (r"hard(?! to)|crunchy|chalky",
+                  "Hard or crunchy rice needs a little more water or time: sprinkle in 2 to 3 tablespoons of water, "
+                  "cover it tightly and cook it on the lowest heat for 5 more minutes. Keep the lid on the whole time, "
+                  "since the steam is what finishes the grains."),
+                 (r"fluff\w*",
                   "For fluffy rice, rinse it in cold water until the water runs almost clear, use the right amount of "
                   "water, about 1 1/2 cups per cup of long-grain white rice, and simmer it covered on low without "
                   "lifting the lid or stirring. Let it rest off the heat for 10 minutes, then fluff it with a fork.")],
