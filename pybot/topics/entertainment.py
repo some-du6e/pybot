@@ -41,6 +41,40 @@ TOPICS = [
      "ask": "What are you going to see?"},
 ]
 
+BACKSTAGE = ("Backstage is mostly corridors, dressing rooms, a catering area and production offices, busy with "
+             "crew rather than parties; artists rest, warm up and do meet-and-greets there. Fans usually get in "
+             "through VIP or meet-and-greet packages, radio contests or a pass from the artist's team.")
+CONCERT = ["concert", "concerts", "gig", "gigs", "show", "shows", "tour", "live music"]
+
+TOPICS += [
+    {"id": "ent.festivals",
+     "any": ["music festival*", "festival*"],
+     "also": [["music", "band*", "lineup*", "line up", "coachella", "glastonbury", "lollapalooza", "bonnaroo",
+               "tomorrowland", "headliner*", "wristband*", "stage*", "edm", "rock", "camping"]],
+     "not": ["film festival*", "food festival*", "festival of lights", "diwali", "lantern*"],
+     "tip": "Famous music festivals include Glastonbury in England, Coachella in California, Lollapalooza in Chicago, Tomorrowland in Belgium and Primavera Sound in Barcelona. Most run three days; buy early-bird tickets, plan which stages you'll catch, and pace yourself with water and breaks.",
+     "ask": "Who are you hoping to see?"},
+    {"id": "ent.backstage",
+     "any": ["backstage", "behind the scenes", "meet and greet*", "meet the band", "meet the artist", "vip pass*",
+             "green room"],
+     "also": [CONCERT + ["band*", "singer*", "artist*", "musician*", "festival*", "theater", "theatre"]],
+     "tip": BACKSTAGE,
+     "fact": BACKSTAGE,
+     "ask": "Who would you love to meet?"},
+    {"id": "ent.concert_tickets",
+     "any": ["ticket", "tickets", "presale*", "resale", "ticketmaster", "stubhub", "sold out", "seats"],
+     "also": [CONCERT + ["festival*", "band*", "singer*"]],
+     "tip": "Buy from the official seller, usually Ticketmaster, AXS or the venue, and sign up for the artist's presale, since the best seats go first. If it sells out, use resale with a buyer guarantee, like StubHub or verified fan resale, and never pay a stranger by bank transfer.",
+     "ask": "Who are you going to see?"},
+    {"id": "ent.concert_outfit",
+     "any": ["wear", "wearing", "what to wear", "outfit*", "dress", "clothes", "shoes", "bring", "what to bring",
+             "what should i bring", "what should i wear", "bag", "bags"],
+     "also": [["concert", "concerts", "gig", "gigs"]],
+     "not": ["festival*"],
+     "tip": "Wear comfortable, broken-in shoes and light layers you can tie around your waist, since venues get hot once the crowd fills in; jeans and a band T-shirt are always safe. Bring earplugs, ID and a charged phone in a small bag that fits the venue's bag policy.",
+     "ask": "Who are you going to see?"},
+]
+
 YESNO = {
     "ent.tv": {
         "worth:netflix|hulu|disney|max|hbo|prime video|paramount|peacock|apple tv|streaming|subscription*": "Yes, if "
