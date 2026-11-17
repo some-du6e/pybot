@@ -398,6 +398,11 @@ _COACH = re.compile(r"(?:^| )(?:i coach|we coach|coaching|(?:a|the|new|youth|vol
                     r"|basketball|baseball|football|volleyball|hockey|softball|little league) coach|coach (?:of|for)"
                     r"|my (?:players|team|squad|athletes|kids team)|our (?:players|team|squad))(?= |$|\?)")
 COACH_ASPECTS = frozenset(["improve", "training", "beginner", "warmup"])
+# A captain or someone motivating the others: motivation and bounce-back asks get the team answer.
+_LEADER = re.compile(r"(?:^| )(?:captain|co captain|team leader)(?= |$)"
+                     r"|motivat\w* (?:my|the|our) (?:\w+ )?(?:team|teammates|players|squad|kids|girls|boys|athletes)(?= |$)"
+                     r"|keep (?:my|the|our) (?:\w+ )?(?:team|teammates|players|squad|kids) (?:motivated|going|positive)"
+                     r"|(?:team|player) morale|team spirit")
 
 # A child in the message: "Is my 11 year old too old to start gymnastics?" is an age ask.
 _KID = re.compile(r"(?:^| )(?:(?:my|our|his|her|their) (?:son|sons|daughter|daughters|kid|kids|child|children|boy|boys|girl"
@@ -480,9 +485,13 @@ GENERIC = {
     "motivation": ("Set small goals you control, like a skill to master this month or a fitness target, and track your "
                    "progress so you can see it. Train with friends or teammates who keep you accountable, mix in fun "
                    "games and new challenges, and remember why you started playing."),
-    "motivation_team": ("After a loss, give everyone a little time, then talk first about what went well and pick just one "
-                        "or two things to fix in the next practice. Set goals the players control, like effort, "
-                        "communication and hustle, and celebrate progress, not only wins."),
+    "motivation_team": ("Give the team a clear goal for the season and a small one for each practice, so everyone can see "
+                        "progress. Keep practices fun with competitive drills and small-sided games, give every player "
+                        "a role and specific praise for effort, and celebrate improvement, not only wins. Lead by "
+                        "example with your own energy, especially after mistakes."),
+    "bounce_back_team": ("After a loss, give everyone a little time, then talk first about what went well and pick just "
+                         "one or two things to fix in the next practice. Set goals the players control, like effort, "
+                         "communication and hustle, and celebrate progress, not only wins."),
     "officiating": ("Most sports train new referees through a short certification course run by the governing body or "
                     "your local association, often online plus a field session, followed by a background check. You "
                     "start with youth games, which pay per match, and a mentor or assessor helps you move up."),
@@ -848,8 +857,8 @@ class Sports(object):
                 if cell:
                     score = (SCORE_CELL if direct else SCORE_CELL - 0.04) - 0.03 * min(rank, 1)
                     return [Candidate(cell, score, self.name, "%s.%s" % (sid, aspect))]
-            if aspect in ("motivation", "bounce_back") and _COACH.search(text):
-                aspect = "motivation_team"
+            if aspect in ("motivation", "bounce_back") and (_COACH.search(text) or _LEADER.search(text)):
+                aspect += "_team"
             if aspect in GENERIC:
                 answer = GENERIC[aspect]
                 if aspect == "late_start":

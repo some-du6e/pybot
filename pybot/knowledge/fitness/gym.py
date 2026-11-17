@@ -3,7 +3,7 @@ how often to train, a first visit, gym nerves, choosing a gym, trainers, and whe
 or weights first. X-vs-Y questions (free weights vs machines, home vs gym, cardio vs strength)
 belong to the compare module (pybot/compare/health_fitness.py)."""
 
-from ._shared import EXERCISE, PAIN
+from ._shared import EXERCISE, OTHER_TASK, PAIN
 
 _GYM = ["gym", "gyms", "weight room", "fitness center", "fitness centre", "health club", "leisure centre"]
 _MACHINE = ["machine", "machines", "leg press", "leg curl", "leg extension", "chest press", "lat pulldown",
@@ -128,7 +128,7 @@ ENTRIES = [
 
     {"id": "fitness.gym.how_often",
      "any": ["how often should i exercise", "how often should i work out", "how often should i workout",
-             "how often should i go to the gym", "how often should i train", "how often should i lift",
+             "how often should i go to the gym", "how often should i train",
              "how often do i need to", "how often should you", "how many days a week", "how many times a week",
              "how many days per week", "how many times per week", "how many workouts", "how much exercise",
              "how much physical activity", "how long should i exercise", "how long should i work out",
@@ -142,7 +142,8 @@ ENTRIES = [
              "eat", "protein",
              "calories", "water", "sleep", "steps", "stretch*", "run", "running", "walk", "walking", "yoga",
              "pilates", "swim", "swimming", "plank", "abs", "core", "wash", "washing", "clothes", "replace",
-             "shoes", "sneakers", "clean", "cleaning", "open", "bag"],
+             "shoes", "sneakers", "clean", "cleaning", "open", "bag", "lift", "lifting", "lift weights",
+             "lifting weights", "weight training", "weightlifting", "muscle", "muscles"] + OTHER_TASK,
      "answers": ["Aim for at least 150 minutes of moderate cardio a week, like 30 minutes of brisk walking five "
                  "days a week, or 75 minutes of vigorous exercise such as running, plus strength training for all "
                  "major muscles on 2 or more days. As a beginner, 3 or 4 sessions of 30 to 45 minutes is plenty. "

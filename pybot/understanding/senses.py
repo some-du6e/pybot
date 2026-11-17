@@ -60,7 +60,9 @@ SENSES = [
         r"| have been| seems to be| seem to be| is always| will not| does not| do not| is constantly)? @",
         r"@ (?:water|nose|total|tally|joke|gag|commentary|mate|costs|cost|tab|theme|battle|order|stitch"
         r"|board|boards|sore|sores)",
-        r"(?:long|longest|long time) @", r"in the long @", r"up and @",
+        r"(?:longest|long time) @", r"(?:in|over|for) the long @", r"up and @",
+        r"long @ (?:show|shows|series|joke|gag|feud|tradition|program|programs|programme|issue|problem|debate"
+        r"|battle|argument|dispute|franchise|sitcom|soap|musical|play|game|games)",
         r"(?:test|trial|dry|chicken|school|milk|bank|supply|beer|grocery|ski|print|production) @",
         r"(?:feel|feeling|felt|am|is|are|look|looking|looks|so|very|really|a bit|a little|all) @ down",
     )),

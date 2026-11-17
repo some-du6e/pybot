@@ -224,8 +224,8 @@ SPORTS = [
      ]},
 
     {"id": "marathon",
-     "names": ["marathon", "marathons", "half marathon", "half marathons", "5k", "10k", "ultramarathon", "ultra marathon",
-               "boston marathon", "new york marathon", "london marathon", "running race", "road race"],
+     "names": ["marathon", "marathons", "ultramarathon", "ultra marathon", "boston marathon", "new york marathon",
+               "london marathon", "running race", "road race"],
      "not": ["movie marathon", "binge", "marathon session", "tv marathon", "netflix", "dance marathon"],
      "overview": "A marathon is a 42.195 km (26.2 mile) road race, and the half marathon is 21.1 km (13.1 miles). Big-city "
                  "marathons like Boston, London, Berlin, Chicago, New York and Tokyo draw tens of thousands of runners, "
@@ -270,6 +270,103 @@ SPORTS = [
           "Breathe deeply into your belly through both nose and mouth, in a steady rhythm like in for three steps and out "
           "for two. Slowing down until you can talk easily fixes most breathing trouble, and exhaling hard as your "
           "opposite foot lands can ease a side stitch."),
+     ]},
+
+    # Shorter races have their own training, times and fuel; a 5K plan is not a marathon plan.
+    {"id": "5k",
+     "names": ["5k", "5 k", "5km", "5 km", "five k", "parkrun", "parkruns", "fun run", "fun runs", "charity run",
+               "color run", "colour run", "turkey trot", "couch to 5k"],
+     "not": ["movie", "binge"],
+     "overview": "A 5K is a 5-kilometer (3.1-mile) race, the most popular first race: most runners finish in 25 to 40 "
+                 "minutes and walkers in about 45 to 60. Parkrun puts on free, timed 5Ks every Saturday morning in "
+                 "parks in over 20 countries.",
+     "training": "Give yourself 6 to 9 weeks of three runs a week: start with run-walk intervals, like 1 minute running "
+                 "and 90 seconds walking, and lengthen the running parts each week until you can jog 30 minutes "
+                 "nonstop. Keep most runs at a chatty pace, and take it easy for the last two or three days before "
+                 "the race.",
+     "beginner": "A couch-to-5K plan gets most beginners running 5 km in about 9 weeks with three runs a week, starting "
+                 "with 60 seconds of running and 90 seconds of walking. Keep the pace easy enough to talk, rest a day "
+                 "between runs, and get fitted for proper running shoes.",
+     "format": "Most people finish a 5K in 25 to 40 minutes, and around 30 minutes is a common first-race time; just "
+               "running the whole way is a great first goal. Strong club runners go under 20 minutes, and elite men "
+               "run under 13.",
+     "dimensions": "A 5K is 5 kilometers, or about 3.1 miles: twelve and a half laps of a standard 400 m track.",
+     "nutrition": "A 5K needs no special fuel: eat a light, familiar breakfast like toast with peanut butter or a banana "
+                  "one to two hours before, drink a glass of water, and don't try anything new on race day. Afterwards "
+                  "have water and a normal meal with carbs and protein.",
+     "injuries": "Most beginner injuries, like shin splints, runner's knee and sore calves, come from adding running "
+                 "too fast. Stick to three runs a week with rest days between, follow your plan's gradual build, and "
+                 "replace worn-out shoes.",
+     "benefits": "Training for a 5K builds heart and lung fitness, burns about 300 calories per race, lifts your mood "
+                 "and gives you a clear goal that keeps you consistent, and crossing your first finish line is a big "
+                 "confidence boost.",
+     "skills": [
+         ([r"pac(e|es|ing)", r"how fast (should|do) i (run|go)"],
+          "Start slower than feels natural, since race-day adrenaline pulls you out too fast, and settle into a pace "
+          "you could hold a few words of conversation at. Pick it up in the last kilometer if you feel good."),
+         ([r"breath\w*", r"side stitch\w*", r"stitch"],
+          "Breathe deeply into your belly through both nose and mouth in a steady rhythm, and slow down if you can't "
+          "say a short sentence. For a side stitch, exhale hard and press into the sore spot until it passes."),
+     ]},
+
+    {"id": "10k",
+     "names": ["10k", "10 k", "10km", "10 km", "ten k"],
+     "overview": "A 10K is a 10-kilometer (6.2-mile) race, the classic next step after a 5K: most recreational runners "
+                 "finish in 50 to 75 minutes, and big ones like the Peachtree Road Race and the Bolder Boulder draw "
+                 "tens of thousands.",
+     "training": "If you can already run 5 km, give yourself 8 to 10 weeks of three or four runs a week: mostly easy "
+                 "runs, one weekly long run that grows by about a kilometer at a time to 9 or 10 km, and later one "
+                 "session of intervals or a tempo run. Take an easier week every third or fourth week and ease off "
+                 "in the last five days.",
+     "beginner": "Build up to running 5 km comfortably first, then follow an 8 to 10-week 10K plan with three runs a "
+                 "week: two easy runs and a long run that grows each week. Walk breaks are fine, and keep the weekly "
+                 "increase to about 10%.",
+     "format": "Most recreational runners finish a 10K in 50 to 75 minutes, with an hour a common goal, and elite men "
+               "run under 27 minutes.",
+     "dimensions": "A 10K is 10 kilometers, or about 6.2 miles: 25 laps of a standard 400 m track.",
+     "nutrition": "For a 10K, a light carb breakfast two to three hours before, like oatmeal or a bagel with a banana, is "
+                  "plenty, and you won't need gels unless you'll be out more than an hour. Sip water at the aid "
+                  "stations, and don't try anything new on race day.",
+     "injuries": "Shin splints, runner's knee, IT band pain and Achilles soreness are the usual 10K training injuries, "
+                 "mostly from adding distance too fast. Build by about 10% a week, keep most runs easy and add two "
+                 "short strength sessions for hips and calves.",
+     "skills": [
+         ([r"pac(e|es|ing)", r"how fast (should|do) i (run|go)"],
+          "Run the first 2 or 3 km a little slower than goal pace, settle in through the middle, and only push in the "
+          "last 2 km. Even splits beat a fast start that leaves you walking."),
+     ]},
+
+    {"id": "half_marathon",
+     "names": ["half marathon", "half marathons", "21k", "21 km", "13 1 miles"],
+     "not": ["movie", "binge"],
+     "overview": "A half marathon is 21.1 km (13.1 miles), a popular goal between a 10K and a full marathon: most runners "
+                 "finish in about 2 to 2.5 hours, and big ones like the Great North Run draw over 50,000.",
+     "training": "If you can run 3 to 5 km now, give yourself 10 to 14 weeks: three or four runs a week, mostly at an "
+                 "easy, chatty pace, with one long run that grows by about a mile a week to 10 or 11 miles (16 to 18 "
+                 "km) two weeks before race day, then a taper. Practice drinking and taking gels on your long runs.",
+     "beginner": "Get comfortable running 5 km first, then follow a 12-week beginner half marathon plan with three runs "
+                 "a week: two short easy runs and a long run that grows each week to about 10 miles. Run-walk is "
+                 "perfectly fine, and keep the weekly increase to about 10%.",
+     "format": "Most runners finish a half marathon in about 2 to 2.5 hours, with under 2 hours a popular goal, and elite "
+               "men run under an hour.",
+     "dimensions": "A half marathon is 21.1 km (13.1 miles), exactly half of the 42.195 km (26.2-mile) marathon.",
+     "nutrition": "Eat a familiar, carb-rich dinner the night before and a light breakfast like oatmeal or a bagel with "
+                  "a banana two to three hours before the start. During the race, sip water or sports drink at aid "
+                  "stations and take a gel every 40 to 45 minutes after the first hour, all practiced on long runs.",
+     "injuries": "Common half marathon training injuries are runner's knee, shin splints, IT band pain, Achilles "
+                 "tendinopathy and plantar fasciitis, mostly from building mileage too fast. Increase by about 10% a "
+                 "week, take an easy week every month and strengthen your hips and calves.",
+     "benefits": "Half marathon training builds real endurance and heart health, burns roughly 100 calories per mile, "
+                 "and its 10 to 14-week build is long enough to change your fitness but short enough to fit around "
+                 "work and family.",
+     "skills": [
+         ([r"pac(e|es|ing)", r"how fast (should|do) i (run|go)"],
+          "Do most training at an easy pace you could chat at, and on race day start 10 to 15 seconds per mile slower "
+          "than goal pace for the first 2 or 3 miles. Even splits, or a slightly faster second half, give your best "
+          "time."),
+         ([r"breath\w*", r"side stitch\w*", r"stitch"],
+          "Breathe deeply into your belly in a relaxed rhythm, like in for three steps and out for two. If you're "
+          "gasping, you're going too fast: ease off until you can talk in short sentences."),
      ]},
 
     {"id": "cycling",

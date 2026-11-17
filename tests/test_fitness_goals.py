@@ -1,0 +1,153 @@
+import unittest
+
+from pybot import Bot
+
+# Invented messages (none taken from eval data) and the entry each should reach: running,
+# injuries, weight loss, muscle gain, recovery and team sports.
+ROUTES = [
+    ("What's the right running form for someone just starting out?", "fitness.running.form"),
+    ("My running technique feels clumsy. What should I change?", "fitness.running.form"),
+    ("I get so out of breath when I jog. How should I be breathing?", "fitness.running.breathing"),
+    ("Every time I go running I get a stitch in my side. Why?", "fitness.running.side_stitch"),
+    ("How many days a week should a new runner run?", "fitness.running.how_often"),
+    ("How far should I be running as a total beginner?", "fitness.running.how_far"),
+    ("I'm a slow jogger. What pace should I be running at?", "fitness.running.pace"),
+    ("Which running shoes should I buy for road running?", "fitness.running.shoes"),
+    ("Is it okay to go running on an empty stomach?", "fitness.running.eat_before"),
+    ("What's a good snack after my morning run?", "fitness.running.eat_after"),
+    ("What should I eat after a long run on the weekend?", "fitness.running.eat_after"),
+    ("How should I warm up before I go running?", "fitness.running.warmup"),
+    ("Do I stretch before or after running?", "fitness.running.stretch"),
+    ("Any tips for jogging in the summer heat?", "fitness.running.heat"),
+    ("What should I wear to run in the winter?", "fitness.running.cold"),
+    ("I stopped running two years ago. How do I start running again?", "fitness.running.comeback"),
+    ("How do I find a running group to join?", "fitness.running.club"),
+    ("Running uphill kills me. Any advice?", "fitness.running.hills"),
+    ("I can only jog for five minutes before I'm wiped out. How do I build stamina?", "fitness.running.stamina"),
+    ("Is it better to run on the treadmill or outdoors?", "fitness.running.treadmill_or_outside"),
+    ("Is running every day too much?", "fitness.running.every_day"),
+    ("My legs feel like lead when I run. What's wrong?", "fitness.running.heavy_legs"),
+    ("I'm running my first parkrun on Saturday. Any advice?", "fitness.running.first_race"),
+    ("How do I get rid of shin splints?", "fitness.injury.shin_splints"),
+    ("My shins ache after I go jogging. What can I do?", "fitness.injury.shin_pain"),
+    ("I have knee pain whenever I run more than a few miles.", "fitness.injury.runners_knee"),
+    ("My IT band is really tight. How do I fix it?", "fitness.injury.it_band"),
+    ("How long does plantar fasciitis take to heal?", "fitness.injury.plantar_fasciitis"),
+    ("I've got heel pain after running in the mornings.", "fitness.injury.heel_pain"),
+    ("My Achilles tendon is sore after my runs.", "fitness.injury.achilles"),
+    ("How can I stop getting blisters on my feet when I hike?", "fitness.injury.blisters"),
+    ("I've got bad knees. Is running a bad idea?", "fitness.injury.bad_knees"),
+    ("How do I avoid getting hurt when I start running?", "fitness.injury.prevent_running"),
+    ("How can I lift weights without hurting myself?", "fitness.injury.prevent_lifting"),
+    ("How do I get back to the gym after an injury?", "fitness.injury.comeback"),
+    ("I need to lose 15 pounds. Where do I begin?", "fitness.weight.goal"),
+    ("How long does it take to lose weight?", "fitness.weight.how_long"),
+    ("How do I get a flat stomach?", "fitness.weight.belly_fat"),
+    ("How can I lose arm fat?", "fitness.weight.spot_fat"),
+    ("I'm dieting but the scale won't budge. What am I doing wrong?", "fitness.weight.plateau"),
+    ("How many calories a day should I eat to lose weight?", "fitness.weight.calories"),
+    ("Which exercises help you lose weight fastest?", "fitness.weight.best_exercise"),
+    ("Is walking enough to lose weight?", "fitness.weight.walking"),
+    ("Is jogging a good way to lose weight?", "fitness.weight.running"),
+    ("I'm on a diet and the cravings are killing me. Any advice?", "fitness.weight.hunger"),
+    ("What foods should I eat if I want to lose weight?", "fitness.weight.diet"),
+    ("Can I burn fat and build muscle at the same time?", "fitness.weight.recomp"),
+    ("I want to lose weight quickly before my vacation. Any ideas?", "fitness.weight.fast"),
+    ("Does intermittent fasting help with fat loss?", "fitness.weight.fasting"),
+    ("How often should I exercise to lose weight?", "fitness.weight.cardio_amount"),
+    ("I keep giving up on losing weight. How do I stick with it?", "fitness.weight.motivation"),
+    ("How can I speed up my metabolism?", "fitness.weight.metabolism"),
+    ("How many grams of protein do I need for building muscle?", "fitness.muscle.protein"),
+    ("Is creatine worth taking for the gym?", "fitness.muscle.creatine"),
+    ("When will I start to see results from lifting weights?", "fitness.muscle.results"),
+    ("I'm really thin and can't gain weight. What should I do?", "fitness.muscle.gain_weight"),
+    ("How often should I lift weights as a beginner?", "fitness.muscle.how_often"),
+    ("Can you build muscle with just bodyweight exercises?", "fitness.muscle.no_gym"),
+    ("Is it better to lift heavy weights or do high reps to build muscle?", "fitness.muscle.heavy_or_light"),
+    ("What's a good meal after the gym?", "fitness.muscle.eat_after"),
+    ("What should I eat before my morning workout?", "fitness.muscle.eat_before"),
+    ("What's the best protein powder for a beginner?", "fitness.muscle.protein_powder"),
+    ("Will lifting weights make me look bulky?", "fitness.muscle.bulky"),
+    ("Do I really need rest days?", "fitness.recovery.rest_days"),
+    ("What are the signs of overtraining?", "fitness.recovery.overtraining"),
+    ("Can I go to the gym with a sore throat?", "fitness.recovery.when_sick"),
+    ("What helps muscle recovery after a hard workout?", "fitness.recovery.faster"),
+    ("How should I warm up before squats?", "fitness.recovery.warmup_lifting"),
+    ("I'm too tired to exercise after a long day at work. Help?", "fitness.recovery.tired_after_work"),
+    ("How much water should I drink during a workout?", "fitness.recovery.hydration"),
+    ("Will exercising at night mess up my sleep?", "fitness.recovery.evening_sleep"),
+    ("I've been going to the gym for two weeks. When will I notice a difference?", "fitness.muscle.results"),
+    ("I haven't worked out in a year. How do I ease back into it?", "fitness.motivation.comeback"),
+    ("I'm 35 and want to join a rec league for volleyball. Where do I look?", "fitness.teams.join_adult"),
+    ("I'm the new player on my basketball team. How do I fit in with my teammates?", "fitness.teams.teammate"),
+]
+
+# Messages that share a trigger word but are not about these topics: no fitness entry may answer.
+NEAR_MISSES = [
+    "I'm running a small bakery. How do I attract more customers?",
+    "I keep running late in the mornings. Any tips?",
+    "In the long run, is it smarter to lease or buy a car?",
+    "My dog is overweight. How do I help him lose weight?",
+    "How do I lose 5 pounds from my suitcase before the flight?",
+    "How can I motivate my team at work?",
+    "I'm a new manager. How do I become a better team player?",
+    "I want to join a book club. Where can I find one?",
+    "My stitches from surgery itch. Is that normal?",
+    "I'm learning to sew. How do I make neat stitches?",
+    "How do I get a grass stain out of my running shoes?",
+    "Who was Achilles in Greek mythology?",
+    "What is an Achilles heel?",
+    "How heavy is a gallon of water?",
+    "How much protein does my baby need?",
+    "I'm running for student council. How do I win?",
+    "My nose won't stop running. What should I do?",
+    "I want to run my own business someday. Where do I start?",
+    "How do I gain weight on my skinny puppy?",
+    "My toddler is too thin. Should I be worried?",
+]
+
+
+class FitnessGoalsTest(unittest.TestCase):
+    def ask(self, msg):
+        return Bot(seed=1).respond(msg)
+
+    def test_routes(self):
+        for msg, entry in ROUTES:
+            with self.subTest(msg=msg):
+                self.assertEqual(self.ask(msg).note, entry)
+
+    def test_near_misses(self):
+        for msg in NEAR_MISSES:
+            with self.subTest(msg=msg):
+                reply = self.ask(msg)
+                self.assertFalse(reply.module == "knowledge" and (reply.note or "").startswith("fitness."), reply.note)
+
+    def test_weight_goal_uses_the_users_number(self):
+        self.assertIn("20 pounds takes about 10 to 20 weeks", self.ask("I want to lose 20 pounds. How long?").text)
+        self.assertIn("5 kg takes about 5 to 10 weeks", self.ask("How quickly can I lose 5 kg?").text)
+        self.assertIn("doctor", self.ask("I need to lose 80 pounds. How do I start?").text)
+
+    def test_protein_uses_the_users_weight(self):
+        self.assertIn("110 to 155 g", self.ask("I weigh 70 kg and lift weights. How much protein do I need?").text)
+        self.assertIn("1.6 g of protein per kg", self.ask("How much protein should I eat to build muscle?").text)
+
+    def test_warmup_before_lifting_opens_with_yes_only_for_yes_no(self):
+        self.assertTrue(self.ask("Do I need to warm up before lifting?").text.startswith("Yes"))
+        self.assertTrue(self.ask("How do I warm up before lifting?").text.startswith("Spend"))
+
+    def test_race_distances_have_their_own_plans(self):
+        self.assertEqual(self.ask("I'm training for a 5K next month. Any tips?").note, "5k.training")
+        self.assertEqual(self.ask("How should I train for a 10K?").note, "10k.training")
+        self.assertEqual(self.ask("How should I prepare for my first half marathon?").note, "half_marathon.training")
+        self.assertEqual(self.ask("How long does it take to train for a marathon?").note, "marathon.training")
+        self.assertIn("3.1 miles", self.ask("How many miles is a 5K?").text)
+
+    def test_captain_gets_team_motivation(self):
+        reply = self.ask("I'm captain of our hockey team. How can I motivate everyone?")
+        self.assertEqual(reply.note, "generic.motivation_team")
+        self.assertEqual(self.ask("I coach a soccer team. How do I help the kids bounce back after a loss?").note,
+                         "generic.bounce_back_team")
+
+
+if __name__ == "__main__":
+    unittest.main()

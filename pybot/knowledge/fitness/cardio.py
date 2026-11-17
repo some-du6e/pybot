@@ -120,7 +120,8 @@ ENTRIES = [
      "also": [["good exercise", "enough exercise", "good workout", "a good way", "benefits", "benefit",
                "count as exercise", "is walking", "for exercise", "for fitness", "to get fit", "in shape",
                "how many steps", "10000 steps", "10 000 steps", "steps a day"]],
-     "not": ["dog", "dogs", "puppy", "walk my", "walking my", "baby", "toddler", "learn to walk", "walking boots",
+     "not": ["lose weight", "losing weight", "weight loss", "lose fat", "burn fat", "fat loss", "slim down",
+             "dog", "dogs", "puppy", "walk my", "walking my", "baby", "toddler", "learn to walk", "walking boots",
              "shoes", "tour", "tours", "city", "trail", "trails", "hike", "hiking", "sleepwalk*"] + PAIN,
      "answers": [_benefits(
          "Brisk walking counts as moderate exercise: 30 minutes five days a week meets the 150-minute weekly "
@@ -135,7 +136,7 @@ ENTRIES = [
              "weight lifting", "resistance training"],
      "also": [_BENEFIT + ["important", "should i", "do i need", "women", "older", "bulky", "bulk"]],
      "not": ["beginner", "beginners", "start", "starting", "new to", "routine", "plan", "program", "cardio",
-             "how often", "how many"] + PAIN,
+             "how often", "how many", "warm up", "warmup", "warming up", "warm ups"] + PAIN,
      "answers": [_benefits(
          "Strength training builds muscle and bone density, raises the calories you burn at rest, improves "
          "balance and posture, and makes everyday jobs like carrying shopping easier. Two sessions a week covering "
