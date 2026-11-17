@@ -1,7 +1,8 @@
 """Creative hobbies narrowed by what the user wants from one: "I want a creative pastime. Can
 you suggest something relaxing?" (format in __init__.py: rows have
-`names`, the qualifier phrases, and `text`). Used only when the message asks for something
-creative, so each list holds creative picks for that need."""
+`names`, the qualifier phrases, and `text`). Rows answer only when the message asks for something
+creative, so each list holds creative picks for that need, except rows with "creative": False,
+which answer any hobby need the examples lists don't cover (sporty, challenging, with kids)."""
 
 KINDS = [
     {"id": "untalented",
@@ -62,4 +63,22 @@ KINDS = [
      "text": "Creative hobbies that make useful things are sewing and mending, knitting or crochet (hats, scarves, "
              "blankets), woodworking (shelves, cutting boards), pottery (mugs, bowls), candle and soap making, and "
              "baking bread."},
+    {"id": "sporty", "creative": False,
+     "names": ["sporty", "athletic", "active", "physical", "keep fit", "stay fit", "get fit", "get in shape",
+               "stay active", "keep me active", "exercise"],
+     "text": "Sporty hobbies that are easy to pick up are swimming, cycling, running, pickleball, tennis, badminton, "
+             "bouldering at a climbing gym, martial arts and dance classes, or a recreational volleyball or soccer "
+             "league. A beginner class or league is the easiest way in, and it's social too."},
+    {"id": "challenging", "creative": False,
+     "names": ["challenging", "a challenge", "mentally stimulating", "keep my mind sharp", "keeps my mind sharp",
+               "keep my brain", "brain", "intellectual", "stimulating", "something difficult"],
+     "text": "Challenging hobbies that reward practice are learning an instrument or a new language, chess, coding, "
+             "rock climbing, woodworking, oil painting and training for a half marathon. Pick one with clear "
+             "milestones so you can see your progress."},
+    {"id": "family", "creative": False,
+     "names": ["with my kids", "with my children", "with my son", "with my daughter", "with the kids", "with kids",
+               "with my family", "family friendly", "whole family", "with my grandkids", "with my grandchildren"],
+     "text": "Hobbies to share with kids are baking, gardening, hiking with a nature scavenger hunt, board games, LEGO, "
+             "painting and simple crafts like origami, birdwatching, cycling and stargazing. Pick something where "
+             "they use their hands and see results quickly."},
 ]

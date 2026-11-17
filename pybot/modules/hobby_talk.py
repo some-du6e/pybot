@@ -456,11 +456,13 @@ class HobbyTalk(object):
                          "hobby.likes.%s" % row["id"])
 
     def _kinds(self, turn, ctx, focus, others, hobby):
-        if not hobby or not _CREATIVE.search(turn.text) or _NOT_HOBBY.search(turn.text):
+        if not hobby or _NOT_HOBBY.search(turn.text):
             return None
-        row = self.kinds.first(turn.text, True, turn.text)
-        if row is None:
+        creative = _CREATIVE.search(turn.text) is not None
+        rows = [r for r in self.kinds.all(turn.text, True, turn.text) if r.get("creative", True) == creative]
+        if not rows:
             return None
+        row = rows[0]
         if not _open_ask(focus, set(w for n in row["names"] for w in n.split())):
             return None   # the ask wants something else ("What supplies do I need?")
         return Candidate(follow_up.close(turn, ctx, row["text"], ""), SCORE_KINDS, self.name,

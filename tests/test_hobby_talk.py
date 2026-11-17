@@ -38,6 +38,35 @@ class TakeTest(unittest.TestCase):
         self.assertFalse(reply("I'm into crafts. What do you think about crochet?").text.startswith("Yes"))
 
 
+class SportTakeTest(unittest.TestCase):
+    def test_sport_takes_in_a_hobby_context(self):
+        for msg, want in [
+            ("I want a sporty pastime. What's your view on tennis?", "hobby.tennis.take"),
+            ("I need a new hobby to stay active. How about pickleball?", "hobby.pickleball.take"),
+            ("I'd like a hobby that gets me outside. Is kayaking a good choice?", "hobby.kayaking.take"),
+            ("I'm thinking of taking up karate as a hobby. What do you think?", "hobby.martial_arts.take"),
+            ("I want a fun new hobby. Thoughts on bowling?", "hobby.bowling.take"),
+        ]:
+            with self.subTest(msg=msg):
+                self.assertEqual(note(msg), want)
+
+    def test_hobby_needs(self):
+        for msg, want in [
+            ("I want a new hobby that keeps me active. Any ideas?", "hobby.kinds.sporty"),
+            ("I'd like a hobby that keeps my mind sharp. Any suggestions?", "hobby.kinds.challenging"),
+            ("I'm after a hobby I can share with my kids. What would you suggest?", "hobby.kinds.family"),
+        ]:
+            with self.subTest(msg=msg):
+                self.assertEqual(note(msg), want)
+
+    def test_sport_near_misses(self):
+        for msg in ["What do you think about tennis?", "Who is the best basketball player ever?",
+                    "I love watching golf. Who won the Masters?", "What do you think about jet skiing?",
+                    "I play soccer on weekends. How do I avoid shin splints?"]:
+            with self.subTest(msg=msg):
+                self.assertNotEqual(reply(msg).module, "hobby_talk", msg)
+
+
 class FacetTest(unittest.TestCase):
     def test_craft_facets(self):
         for msg, want in [
