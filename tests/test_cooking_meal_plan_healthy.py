@@ -20,6 +20,7 @@ NEAR_MISSES = [
     "How do I get started with meal planning?",
     "I've been meal prepping for a while. What are some healthy snacks for work?",
     "I'm diabetic. How should I plan my meals?",
+    "I want healthy meals on a tight budget. How do I meal plan cheaply?",
 ]
 
 
