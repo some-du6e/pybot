@@ -115,7 +115,7 @@ ENTRIES = [
              "fits right", "fit right", "too big", "too loose", "too tight"],
      "also": [["helmet", "helmets"]],
      "not": ["shoes", "shoe", "jeans", "dress", "pants", "shirt", "ring", "bra", "football", "hockey", "lacrosse"],
-     "weight": 0.1,
+     "weight": 0.2,   # over the transport module's bicycle "gear" cell, which takes any "helmet" ask
      "answers": ["A helmet fits when it sits level about two finger-widths above your eyebrows, the side straps form a V "
                  "just under each ear, and the buckled chin strap leaves room for only one finger underneath. It "
                  "shouldn't shift when you shake your head or push it side to side. Replace it after any crash, or "
