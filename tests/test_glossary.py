@@ -140,6 +140,36 @@ class GlossarySenses(unittest.TestCase):
         self.assertIn("droplets", ask("What is a cloud?").text)
 
 
+class TravelCultureTerms(unittest.TestCase):
+    """Holidays, festivals and customs asked about in a trip or a chat (none copied from the eval sets)."""
+
+    def test_festivals_and_customs(self):
+        for msg, needle in (("We're flying to Delhi in March, right around Holi. What is Holi exactly?", "colored powder"),
+                            ("Heading to Oaxaca in early November. What's Día de los Muertos?", "ofrendas"),
+                            ("What's Songkran? My Thai friend invited me.", "water"),
+                            ("Can you tell me what Oktoberfest is?", "Munich"),
+                            ("Our hotel in Kyoto is near a shrine. What is a torii?", "Shinto"),
+                            ("My coworker celebrates Diwali. What is it?", "lights"),
+                            ("what is ramadan", "dawn to sunset"),
+                            ("Have you heard of Kwanzaa?", "December 26"),
+                            ("I'm off to Marrakech. What's a riad?", "courtyard"),
+                            ("Going to Honolulu soon. What is a luau?", "feast"),
+                            ("What is a siesta in Spain?", "lunch"),
+                            ("What does pura vida mean?", "Costa Rica")):
+            r = ask(msg)
+            self.assertEqual(r.module, "glossary", msg)
+            self.assertIn(needle.lower(), r.text.lower(), msg)
+
+    def test_context_picks_the_meaning(self):
+        self.assertIn("Venice", ask("We're spending three days in Venice. What is a gondola?").text)
+        self.assertIn("cable car", ask("What is a gondola at a ski resort?").text)
+        self.assertIn("wild animals", ask("What's a safari?").text)
+        self.assertIn("browser", ask("What is Safari on my iPhone?").text)
+        # "carnival" is also a funfair, so without a festival word it stays quiet.
+        self.assertNotEqual(ask("What is a carnival?").module, "glossary")
+        self.assertIn("Lent", ask("What is Carnival in Brazil?").text)
+
+
 class GlossaryNearMisses(unittest.TestCase):
     def test_not_definition_questions(self):
         for msg in ("What is the best kettlebell for beginners?",

@@ -121,7 +121,7 @@ _INTRO = frozenset("about of on in into with called named try trying tried doing
                    "watching playing buying buy getting get taking take joining join is are was were like love enjoy "
                    "discovered mentioned recommended suggested for exploring explore curious understand understanding "
                    "research researching into tried joined bought got found watched noticed be become becoming as "
-                   "write writing wrote uses".split())
+                   "write writing wrote uses celebrate celebrates celebrated celebrating".split())
 _SKIP_BEFORE = frozenset(("a", "an", "the", "this", "these", "that", "those", "some", "something", "so", "thing"))
 _CONTEXT_TRAIL = re.compile(r"(?:\s+(?:in school|at school|in class|in my class|in science class|in my science class|"
                             r"lately|recently|a lot|these days|right now|for a while|online|on the news|on tv|"
