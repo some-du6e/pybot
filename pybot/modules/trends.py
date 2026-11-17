@@ -75,6 +75,13 @@ _LATEST = re.compile(r"\b(?:latest|newest|current|this season's|this year's|toda
 # "What's new in fashion?", "What's hot in home decor?", "the latest in skincare"
 _NEW_IN = re.compile(r"\b(?:(?:what is|what are|anything|something) (?:new|hot|popular|big|trending|in style)"
                      r" (?:in|for|on)|the latest (?:in|for|on))\b")
+# "What's playing in theaters?": recent hits and where this week's lineup is listed.
+_THEATERS = re.compile(r"\b(?:in theaters|in theatres|in cinemas|at the cinema|at the movies|on the big screen"
+                       r"|now playing|currently playing|now showing|showing in|playing in|out in)\b")
+# Rows marked "timely" (festivals, space news) answer any ask with a time cue: "any music
+# festivals this summer?". Not "what should I bring to a festival this summer?".
+_NOT_TIMELY = re.compile(r"\b(?:bring|pack|wear|how|tips?|prepare|budget|afford|first time|limit|stop|too much"
+                         r"|safe|allowed|old enough|age)\b")
 # Still-in asks want a verdict on one item. These words ask for one by themselves...
 _VERDICT = re.compile(r"\b(?:out of style|out of fashion|outdated|dated|old fashioned|in or out|out or in"
                       r"|coming back|comeback|back in style|back in fashion|go(?:es|ing)? out of style|passe)\b"
@@ -85,11 +92,12 @@ _STILL = re.compile(r"\b(?:still|anymore|any more|over)\b")
 _HOWTO = re.compile(r"\b(?:how (?:do|can|could|should|would) (?:i|we|you|one)|how to|ways? to|tips?|advice"
                     r"|ideas? (?:for|on))\b")
 # Live, local or dated asks: leave them to other modules. These anywhere in the message...
-_LIVE_ANY = re.compile(r"\b(?:weather|forecast|traffic|showtimes?|show times|in theaters|in theatres|in cinemas"
-                       r"|box office|stock market|stocks|crypto\w*|bitcoin|exchange rates?)\b")
+_LIVE_ANY = re.compile(r"\b(?:weather|forecast|traffic|showtimes?|show times|box office|stock market|stocks"
+                       r"|crypto\w*|bitcoin|exchange rates?|near me|nearby|close to me|around here"
+                       r"|in my (?:city|town|area|neighborhood|neighbourhood|state|country|region))\b")
 # ...and these in the ask clause ("I'm shopping this weekend. What's in style?" is still a trend ask).
-_LIVE = re.compile(r"\b(?:weather|forecast|temperature|traffic|showtimes?|show times|in theaters|in theatres"
-                   r"|in cinemas|at the cinema|playing (?:in|at|near)|currently playing|near me|nearby"
+_LIVE = re.compile(r"\b(?:weather|forecast|temperature|traffic|showtimes?|show times|what time|playing near"
+                   r"|near me|nearby"
                    r"|in my area|around here|this weekend|tonight|on sale|sales?|deals?"
                    r"|discounts?|coupons?|prices?|how much|cost|stocks?|stock market|shares|crypto\w*"
                    r"|bitcoin|exchange rates?|interest rates?|mortgage rates?|housing market|job market"
@@ -114,7 +122,7 @@ _GENERIC = frozenset("""
     latest like look looking me most my new newest now nowadays of on one ones or out people
     picks popular really recently right season some something stuff style styles that the these
     thing things this to today trend trending trends trendy types up what whats which with would
-    year you still anymore back coming comeback dated outdated advice tip tips idea ideas suggestion
+    year you there here still anymore back coming comeback dated outdated happening going advice tip tips idea ideas suggestion
     suggestions help give start begin recommend recommendations
 """.split())
 # A bare request after a trend sentence: "I want to try the latest trends. Any advice?"
@@ -150,7 +158,7 @@ def _phrases(raw):
 
 
 class _Row(object):
-    __slots__ = ("id", "any", "also", "not_", "rank", "answer", "howto", "still", "vocab", "stems")
+    __slots__ = ("id", "any", "also", "not_", "rank", "answer", "howto", "still", "vocab", "stems", "timely")
 
     def __init__(self, raw, source):
         self.id = raw.get("id") or source
@@ -160,6 +168,7 @@ class _Row(object):
         self.rank = int(raw.get("rank", 1))
         self.answer = raw.get("answer", "")
         self.howto = raw.get("howto", "")
+        self.timely = bool(raw.get("timely", False))
         self.still = [(_phrases(s.get("any", ())), s.get("answer", "")) for s in raw.get("still", ())]
         # Words a rank-0 row allows in the ask clause: its own phrases plus `ok`.
         words = set(normalize(" ".join(raw.get("ok", ()))).split())
@@ -178,8 +187,9 @@ class _Row(object):
 
 
 def trend_kind(turn):
-    """"howto", "still" or "list" for a trend ask, else None. Looks only at the ask clause, or at
-    the whole message when the ask is a bare request for advice."""
+    """"howto", "still", "list" or "timely" (a time cue alone, for festivals and news rows) for a
+    trend ask, else None. Looks only at the ask clause, or at the whole message when the ask is a
+    bare request for advice."""
     focus = turn.focus or turn.text
     strong = _STRONG.search(focus)
     if turn.qtype in ("howto", "advice") and strong and _HOWTO.search(focus):
@@ -197,6 +207,10 @@ def trend_kind(turn):
     m = _DOING.search(focus)
     if m and (_TIME_RX.search(focus) or m.group("e") and not _OCCASION.search(focus, m.end())):
         return "list"
+    if _THEATERS.search(focus):
+        return "list"
+    if _TIME_RX.search(focus) and not _NOT_TIMELY.search(focus):
+        return "timely"
     return None
 
 
@@ -250,7 +264,7 @@ class Trends(object):
         bare = None
         best = None
         for idx, row in enumerate(self._rows):
-            if kind == "howto" and not row.howto:
+            if kind == "howto" and not row.howto or kind == "timely" and not row.timely:
                 continue
             if any(p.search(text) for p in row.not_):
                 continue
@@ -290,7 +304,7 @@ class Trends(object):
                 best = (key, row, level)
         if best is None:
             return None
-        return best[1], kind, best[2]
+        return best[1], ("list" if kind == "timely" else kind), best[2]
 
     def propose(self, turn, ctx):
         found = self.match(turn)
