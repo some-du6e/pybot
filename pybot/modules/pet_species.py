@@ -685,12 +685,13 @@ class PetSpecies(object):
         defer = bool(_DEFER.search(focus))
         if (aspect is None and _bare(focus, species_words)) or defer:
             found = context_aspect(turn, focus)
-            # Adopting or fostering as context answers a process ask for any species ("I'm thinking about
-            # fostering a dog. What does it involve?"), not a care ask ("I'm adopting a kitten. Any tips?").
-            if found in _ASK_ONLY and not _PROCESS.search(focus):
+            # Fostering as context answers a process ask for any species ("I'm thinking about fostering
+            # a dog. What does it involve?"); adopting only for the generic pet row: letting "I want to
+            # adopt a cat. Where should I start?" take the adoption process lost on val (3 worse, 1 better).
+            if found in _ASK_ONLY and not ((sid == "pet" or found == "foster") and _PROCESS.search(focus)):
                 found = None
             # "I want to adopt a pet. Where should I start?": adopting is the plan, the ask is how.
-            if found is None and _PROCESS.search(focus) and re.search(r"\badopt\w*", text):
+            if found is None and sid == "pet" and _PROCESS.search(focus) and re.search(r"\badopt\w*", text):
                 found = "adopt"
             if found is not None:
                 aspect, from_context = found, True
