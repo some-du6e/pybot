@@ -42,7 +42,8 @@ ASPECTS = [
                 r"|tip (the|my|your|a|an|our) (\w+ )?(driver|drivers|cabbie|captain|crew)|tip (taxi|cab|uber|lyft) drivers"
                 r"|expected to tip|do (you|people) tip"),
     ("pets", r"dogs?|cats?|pets?|pupp(y|ies)|kittens?|service animals?|emotional support animals?"),
-    ("documents", r"passports?|visas?|documents?|paperwork|birth certificate|real id|(photo|government) id|what id"),
+    ("documents", r"passports?|visas?|documents?|paperwork|birth certificate|real id|(photo|government) id|what id"
+                  r"|international (driving|drivers|driver s) (permit|license|licence)|\bidp\b"),
     ("kids", r"kids?|child(ren)?|toddlers?|bab(y|ies)|infants?|newborns?|strollers?|prams?|pushchairs?|car seats?"
              r"|booster seats?|boosters?|my (son|daughter|little one|boy|girl)|teens?|teenagers?|minors?"
              r"|\d+ year olds?|(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve) year olds?"),
@@ -105,6 +106,10 @@ ASPECTS = [
     ("benefits", r"benefits?|advantages?|pros|perks?|upsides?|good (idea|option|choice|way)|reasons? (to|for|why)"
                  r"|why (should|would|do) (i|we|people|you|anyone)|what is (good|great|nice) about|plus side"),
     ("health", r"exercise|healthy|healthier|health|fitness|calories|lose weight|weight loss|good for you"),
+    ("decide", r"^((so|then|and|but) )?should (i|we) (get|buy|take|use|try|ride|rent|book|switch to|consider|start|go with"
+               r"|choose|own)|(would|do) you recommend|(is it|it is|is that) (a )?(good|smart|wise|bad|great) (idea|choice|move)"
+               r"|do you think (i|we) should"),
+    ("opinion", r"what do you think (of|about)|your (opinion|thoughts|take|view) on|how do you feel about|thoughts on"),
     ("tickets", r"tickets?|how (do|can|should|would) (i|we|you) pay|pay(ing)? (for|with|by|on)|(bus|train|rail|metro|subway|transit"
                 r"|monthly|weekly|day|travel|commuter) pass(es)?|book(ing)? (\w+ )?(in advance|ahead|early)|in advance|ahead of time"
                 r"|reserv(e|ed|ation|ations)|contactless|tap (in|on|my|your|a)|travel cards?|transit cards?|validat\w*"
@@ -128,7 +133,7 @@ ASPECTS = [
 # answered by a worth-it verdict, then by both sides, then by the upside alone.
 FALLBACK = {"tips": ("first_time",), "first_time": ("tips",), "learn": ("first_time",), "how_it_works": ("first_time",),
             "worth": ("benefits",), "health": ("benefits",), "packing": ("tips",), "history": ("records",),
-            "decide": ("worth", "pros_cons", "benefits"), "opinion": ("pros_cons", "benefits")}
+            "decide": ("worth", "pros_cons", "benefits"), "opinion": ("worth", "benefits")}
 
 # Generic asks ("any tips?", "what should I know?") take a situational aspect from the context
 # when there is one: "Flying with my dog next week, any advice?" is a pets ask.
