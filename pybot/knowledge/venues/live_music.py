@@ -9,8 +9,13 @@ VENUES = [
              r"|holiday|christmas|piano|violin|recital) concerts?", r"recitals?", r"symphony", r"philharmonic",
              r"orchestras?", r"concert (band|pianist|violinist|hall seating chart)"],
      "keywords": ["concert", "concerts", "gig", "gigs", "live", "arena", "stadium", "mosh", "moshpit"],
-     "elsewhere": ["bring", "arrive", "cost", "tickets", "dress"],
+     "elsewhere": ["bring", "arrive", "tickets", "dress"],
+     # Ticket prices by artist size: pybot/knowledge/entertainment/outings.py
+     "defer": {"cost": r"tickets?"},
      "cells": {
+         "cost": "A concert usually costs about $50 to $150 a ticket for a well-known artist, $20 to $40 for a club "
+                 "show, and $150 to $500 or more for good seats at the biggest stadium tours, plus fees. Parking, drinks "
+                 "and merch add up, so set a budget for the night.",
          "safety": "Stay hydrated, wear earplugs and keep your phone and cards in a front pocket or crossbody bag. "
                    "Agree on a meeting point, since phone signal often drops in big crowds; if the floor gets too "
                    "packed, move to the edges or the back, and tell security or staff right away if someone needs help.",
@@ -41,6 +46,18 @@ VENUES = [
          "records": "The biggest concert crowd on record is Rod Stewart's free New Year's Eve show on Copacabana Beach in "
                     "Rio in 1994, with about 3.5 million people, and Madonna drew about 1.6 million to the same beach in "
                     "2024. Taylor Swift's Eras Tour is the highest-grossing tour ever, at over $2 billion.",
+         "worth": "For most people a concert is worth it: hearing an artist you love live, with the whole crowd singing "
+                  "along, is something streaming can't match. Pick seats with a clear view, get there for the headliner, "
+                  "and go with friends who love the music too.",
+         "why_popular": "Concerts are popular because live music feels bigger than a recording: the volume, the lights, "
+                        "the crowd singing every word and the thrill of seeing an artist you love in person. It's a "
+                        "shared night out, and touring is now where most artists earn their money.",
+         "benefits": "Live music lifts your mood, eases stress and gives you a feeling of connection with the crowd "
+                     "around you. It's a fun social outing, a way to discover opening acts, and a memory you keep for "
+                     "years.",
+         "choose": "Pick an artist you already love or a genre you enjoy, check setlist.fm to see what they play live, "
+                   "and read reviews of the tour. Then choose a venue size you like: clubs feel intimate, while arenas "
+                   "have the big production.",
          "etiquette": "Don't push to get closer, keep your phone below head height, skip loud chatter during quiet songs, "
                       "and keep big signs and hats from blocking the view. In a mosh pit, pick up anyone who falls, and "
                       "give the people around you a little space.",
@@ -83,6 +100,15 @@ VENUES = [
          "cost": "A weekend ticket for a big festival usually costs about $300 to $600 (Coachella general admission is "
                  "around $500 to $600 with fees, Glastonbury about 375 pounds), while day tickets at smaller festivals "
                  "run $50 to $150. Travel, camping, food and drinks can easily double that.",
+         "worth": "Usually yes if you love several acts on the lineup: a weekend ticket costs about the same as three or "
+                  "four concerts and gets you dozens of artists, food, art and a big shared atmosphere. It's less worth "
+                  "it if you only care about one act, dislike crowds or hate camping.",
+         "why_popular": "Festivals are popular because you see dozens of artists in one trip, discover new music, and "
+                        "spend a few carefree days with friends, often with camping, art and food on top. For many "
+                        "people they're the highlight of the summer.",
+         "benefits": "Festivals pack loads of live music into one ticket, help you discover new artists, and are great "
+                     "for making memories and friends; time outdoors, dancing and a break from routine lift your mood, "
+                     "too.",
          "first_time": "For your first festival, plan the must-see acts in the festival app but leave time to wander, "
                        "since finding new bands is half the fun. Wear broken-in shoes, pack sunscreen, earplugs, a power "
                        "bank and a refillable bottle, set a meeting point with friends, and pace yourself with food, "
@@ -130,6 +156,12 @@ VENUES = [
                     "Marshmello and Eminem have played Fortnite too; Lil Nas X performed in Roblox, and BTS's Bang Bang "
                     "Con The Live set a record with about 756,000 paying viewers. Dua Lipa's Studio 2054 was another big "
                     "one.",
+         "worth": "They're worth it for the price: you get a front-row view from home for free or about $10 to $30, "
+                  "with no travel or crowds. They can't match the energy of being there, so they're best for artists "
+                  "you can't easily see live.",
+         "why_popular": "Virtual concerts took off in 2020 when venues closed, and they stay popular because anyone can "
+                        "watch from anywhere, often free, with close-up camera angles and live chat. In-game shows in "
+                        "Fortnite and Roblox reach millions of young fans at once.",
          "tips": "Test your stream and sound before it starts, cast it to your biggest screen, dim the lights and use "
                  "good headphones or speakers. Join the live chat or set up a watch party with friends, and check the "
                  "replay window in case you miss part of it.",

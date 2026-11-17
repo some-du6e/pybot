@@ -21,6 +21,9 @@ _CINEMA = {
     "alone": "Going to the movies alone is common and relaxing: you pick the film and the seat, single seats are easy "
              "to get even at busy shows, and nobody notices once the lights go down. Weekday matinees are the quietest "
              "and cheapest.",
+    "worth": "Seeing a film in a cinema is worth it for big spectacles like Dune, Oppenheimer or a Marvel movie, "
+             "since the giant screen and sound are hard to match at home. For smaller dramas and comedies, waiting a "
+             "few weeks for streaming saves money.",
     "kids": "Most cinemas let kids of any age into G and PG films, and in the US under-17s need a parent or guardian "
             "for R-rated films. Many chains run sensory-friendly or parent-and-baby screenings with the lights up and "
             "the volume down, which are great for a first visit.",
@@ -31,7 +34,9 @@ VENUES = [
      "names": [r"theat(er|re)s?", r"broadway( shows?| musicals?)?", r"off broadway", r"west end( shows?)?",
                r"musicals?", r"musical theat(er|re)", r"stage (shows?|plays?|productions?)",
                r"a play", r"the play", r"live theat(er|re)", r"opera house", r"the opera", r"an opera",
-               r"operas", r"the ballet", r"a ballet", r"playhouse"],
+               r"operas", r"the ballet", r"a ballet", r"playhouse", r"(?<=are )plays", r"(?<=about )plays",
+               r"(?<=see )plays", r"(?<=watch )plays", r"(?<=good )plays", r"(?<=famous )plays", r"(?<=popular )plays",
+               r"plays and musicals", r"musicals and plays"],
      "not": _MOVIE + [r"home theat(er|re)s?", r"surround sound", r"soundbars?", r"projectors?", r"drive in",
                       r"operating theat(er|re)", r"theat(er|re) of (war|operations)",
                       r"musical (instruments?|chairs|talent|tastes?|abilit(y|ies)|skills?|genres?|notes?|styles?"
@@ -40,8 +45,13 @@ VENUES = [
                       r"(a|the) play (date|dates|area|room|kitchen|mat|pen|yard|ground|time|group|structure|set|station)"],
      "keywords": ["theater", "theaters", "theatre", "theatres", "broadway", "west", "musicals", "musical", "stage",
                   "play", "plays", "opera", "operas", "ballet", "playhouse"],
-     "elsewhere": ["etiquette", "length", "cost", "tickets", "food", "dress"],
+     "elsewhere": ["etiquette", "length", "tickets", "food", "dress"],
+     # Cheap and discount tickets: pybot/knowledge/entertainment/stage.py
+     "defer": {"cost": r"cheap\w*|discount\w*|save money|saving money|lotter(y|ies)|rush tickets?|tkts|deals?"},
      "cells": {
+         "cost": "Broadway tickets usually cost about $80 to $200, and premium seats for hits like Hamilton can top "
+                 "$300, while touring shows and regional theaters are often $40 to $100 and community theater $15 to "
+                 "$30. Rush tickets, lotteries and the TKTS booth cut prices a lot.",
          "arrive": "Arrive 20 to 30 minutes before curtain to collect tickets, get through security, use the restroom "
                    "and find your seat. Latecomers are often held at the back until a suitable break, which can be 20 "
                    "minutes or more into the show.",
@@ -63,6 +73,17 @@ VENUES = [
          "alone": "Going to the theater alone is easy and common: single seats are often cheaper and easier to find, "
                   "even for sold-out shows, and nobody gives it a second thought. Chat with your neighbors at "
                   "intermission if you like, or just enjoy the show your way.",
+         "worth": "Yes, seeing a show live is worth it at least once: the voices, the orchestra and the staging hit "
+                  "very differently in person. You don't need top seats, since a matinee, rush tickets or the front of "
+                  "the balcony make a great night for much less.",
+         "why_popular": "Theater stays popular because it's live: real voices, real sets and an audience reacting "
+                        "together, and no two nights are exactly the same. Big musicals like Hamilton, Wicked and The Lion "
+                        "King add hit songs and spectacle that draw millions.",
+         "benefits": "Live theater builds empathy, sparks conversation and gives a real break from screens, and for kids "
+                     "it boosts vocabulary and imagination. It's also a lovely shared night out.",
+         "choose": "Pick by what you enjoy: musicals for big songs and dancing, plays for drama or comedy, and a "
+                   "long-running hit like The Lion King or Wicked for a first time. Read reviews, check the running time "
+                   "and age guidance, and look at the seating chart before you buy.",
          "first_time": "For a first visit, arrive 20 to 30 minutes early, switch your phone fully off and stay quiet "
                        "during the show, saving snacks and chat for intermission. Smart casual clothes are fine, clap "
                        "after big numbers and at the curtain call, and read the synopsis beforehand if it's a complex "
@@ -116,6 +137,9 @@ VENUES = [
          "cost": "Single tickets at most festivals cost about $15 to $35, like a pricier cinema ticket, while passes run "
                  "from about $100 to well over $1,000 at Sundance and Toronto. Many festivals add free outdoor screenings "
                  "and rush lines for unsold seats.",
+         "worth": "Yes, if you love movies: you see films months before release, often with the director or cast doing a "
+                  "Q&A, and discover gems that never reach cinemas. Toronto and Sundance are the easiest big festivals "
+                  "for the public, and small local festivals are cheap and relaxed.",
          "volunteer": "Most film festivals rely on volunteers who usher, scan tickets or staff info desks in exchange for "
                       "free screenings, and Toronto (TIFF), Sundance and Tribeca recruit big volunteer teams every year. "
                       "Applications open a few months before the festival on its website.",
@@ -141,6 +165,14 @@ VENUES = [
          "thrill": "Most escape rooms aren't scary: they're puzzle adventures like heists, mysteries or treasure hunts. "
                    "Some are horror-themed, with jump scares or live actors, and venues label the fear level on their "
                    "websites, so pick a non-horror room if you'd rather not be spooked.",
+         "worth": "Yes, escape rooms are great value for a group: about $25 to $45 each buys an hour of teamwork, "
+                  "puzzles and laughs that most people remember. They're best with friends, family or coworkers who like "
+                  "solving things together.",
+         "why_popular": "Escape rooms are popular because they turn a group into a team racing the clock, with puzzles "
+                        "everyone can help solve and a real thrill when the last lock opens. They're great for birthdays, "
+                        "team building and dates.",
+         "benefits": "They build teamwork, communication and problem-solving, which is why companies book them for team "
+                     "building, and they're a fun, screen-free challenge for families and friends.",
          "kids": "Many escape rooms welcome kids from about 8 to 10 with an adult, and teens of 14 to 16 can often play "
                  "without one. Pick a family-friendly, non-horror theme, and check the venue's age rules when you book.",
      }},

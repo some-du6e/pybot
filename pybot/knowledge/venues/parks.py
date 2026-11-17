@@ -32,9 +32,21 @@ VENUES = [
          "arrive": "Get there 30 to 60 minutes before opening, so you're through parking, bag check and the gates in "
                    "time for rope drop. The first hour after opening has the shortest lines of the day, so head "
                    "straight for the biggest rides.",
-         "cost": "Buy tickets online in advance, since gate prices are higher, and pick off-peak or multi-day tickets, "
-                 "which cost less per day. Check Costco, AAA, work perks and kids-go-free deals, get a season pass if "
-                 "you'll go twice, and pack snacks and a refillable bottle if the park allows them.",
+         "cost": "A one-day ticket usually costs about $50 to $90 at regional parks like Six Flags and about $110 to "
+                 "$200 at Disney World or Universal. Buy online ahead, since gate prices are higher, pick off-peak or "
+                 "multi-day tickets, which cost less per day, and check Costco, AAA and season-pass deals.",
+         "worth": "A theme park is worth it if you love rides and plan ahead: on a quieter weekday, arriving at opening "
+                  "with the app, you can fit 10 or more rides into a day. For a Disney or Universal trip, a multi-day "
+                  "ticket gives the best value per day.",
+         "why_popular": "Theme parks are popular because they mix thrills, themed worlds and characters people love, like "
+                        "Harry Potter or Star Wars, into a day that works for every age. Big parks keep adding rides, "
+                        "shows and seasonal events, so there's always something new.",
+         "benefits": "A park day is a break from routine full of laughs and adrenaline, it's great for family bonding, "
+                     "and you'll easily walk 15,000 to 20,000 steps. Working up to a big coaster is a safe way to face a "
+                     "fear, too.",
+         "choose": "Choose by who's going: Legoland and Magic Kingdom suit young kids, Cedar Point and Six Flags are for "
+                   "thrill seekers, and Universal and Disney mix both with famous films. Compare ticket prices, crowd "
+                   "calendars and travel time, and check the ride list against everyone's height.",
          "safety": "Theme parks are very safe: in the US the chance of a serious injury on a ride is about 1 in 15 "
                    "million rides. Follow each ride's height and health rules, keep loose items in a locker or zip "
                    "pocket, stay seated until the ride stops, drink water often in the heat, and agree on a meeting "

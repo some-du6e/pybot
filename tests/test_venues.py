@@ -53,6 +53,19 @@ CASES = [
     ("Are escape rooms scary?", "escape_room.thrill", "horror"),
     ("Are virtual concerts free to watch?", "virtual_concert.cost", "free"),
     ("What do I need to watch an online concert?", "virtual_concert.bring", "internet"),
+    # the kind as a whole, named in the ask or pointed back to
+    ("We're thinking about Coachella next year. Is it worth it?", "music_festival.worth", "lineup"),
+    ("Why do so many people love going to concerts?", "concert.why_popular", "live"),
+    ("My friend keeps asking me to see a musical. Are musicals worth the money?", "theater.worth", "matinee"),
+    ("What are the benefits of going to a theme park with the family?", "theme_park.kids", "height"),
+    ("Why are escape rooms so popular?", "escape_room.why_popular", "team"),
+    ("I'm curious about podcasts. Why are they so popular?", "podcasts.why_popular", "commuting"),
+    ("How much do video games usually cost these days?", None, None),
+    ("I'm looking for a new video game to play. How much does it usually cost?", "video_games.cost", "$60"),
+    ("How much do board games usually cost?", "board_games.cost", "Catan"),
+    ("Are TV shows bad for toddlers?", "tv.kids", "hour a day"),
+    ("How do I choose a good podcast to listen to?", "podcasts.choose", "episodes"),
+    ("How do I pick a good movie for movie night?", "films.choose", "mood"),
 ]
 
 # Asks other modules or entries answer, and words that only look like a venue.
@@ -81,15 +94,20 @@ NOT_VENUES = [
     "What are some good theme parks for young kids?",
     "Which music festival is best for a first-timer?",
     "Can you recommend a water park for toddlers?",
+    "I'm looking for a new TV show to watch. Is Netflix worth it?",
+    "I want to buy a new TV. Is it worth getting OLED?",
+    "I'm looking for a new movie to watch. Do you have any recommendations?",
+    "Are there any good movies for kids?",
+    "Is it worth buying a gaming chair?",
 ]
 
 
 class VenuesTest(unittest.TestCase):
     def test_cases(self):
         for msg, want, word in CASES:
-            got = Bot(seed=0).respond(msg)
             if want is None:
                 continue
+            got = Bot(seed=0).respond(msg)
             self.assertEqual((got.module, got.note), ("venues", want), msg + " -> " + got.text[:100])
             self.assertIn(word.lower(), got.text.lower(), msg)
 
