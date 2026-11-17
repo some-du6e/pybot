@@ -16,6 +16,8 @@ Knowledge files in `pybot/knowledge/cooking/`, one per sub-topic:
 | `hosting.py` | barbecue menu, quantities (reads "for 20 people") and hosting tips, hosting a brunch, cooking for a crowd or a big family dinner, a birthday dinner at home, Christmas, Easter, New Year's Eve and Hanukkah dinners, a meal to bring someone ill or with a new baby |
 | `media.py` | Bake Off, MasterChef (and shows like it), Chopped, Top Chef, Hell's Kitchen, Nailed It!, baking competition shows, short bios of famous chefs by name, famous chefs in general, cookbooks to learn from, cooking YouTube channels, cooking classes, the best way to learn to cook |
 | `planning.py` | freezer meals, meal-prep containers, a shopping list from a meal plan, whether cooking at home is cheaper, a recipe rut, a weekend recipe, cold-weather dishes, sheet-pan and one-pot dinners, trying other cuisines, cooking with kids, cooking at home instead of takeout, organizing recipes, storing fresh herbs |
+| `recipes.py` | short recipes for about 45 everyday dishes with no other entry (tomato sauce, chocolate chip cookies, lasagna, guacamole, mac and cheese, cheese sauce, caramel, no-churn ice cream, hummus, salsa, pesto, French toast, crepes, waffles, curry, risotto and its rice, carbonara, Alfredo, tacos and toppings, enchiladas, sushi, wings, bolognese, pot pie...), plus fixing an acidic tomato sauce. One table row per dish; `_dish()` adds the shared "make" trigger and not-list |
+| `kitchen_tips.py` | reheating (pizza, rice, fries, steak, pasta), a burnt pot, ripening avocados, freezing bread, fridge life of cooked and raw food, a cake sticking to the pan, whole-wheat bread, the beef cut for stew, wine to cook with, keeping food warm, cooking frozen vegetables, and side dishes by main course (id prefix `meals.sides`, since cooking tests keep `cooking.*` off side-dish asks) |
 | `swaps.py` | single-ingredient swaps with ratios: sour cream, mayo, heavy cream, oil in baking (applesauce), rice, pasta, breadcrumbs, wine, milk, whole-wheat flour, brown and powdered sugar, cornstarch |
 
 `_shared.py` holds `NOT_FOOD_FOR` (pets, babies, pregnancy: "can dogs eat boiled eggs?" is not
@@ -43,6 +45,11 @@ Conventions:
   live module before any of these.
 - In eval, the hosting, media and planning entries changed no val replies: those sub-topics are rare
   in val, so they are written for unseen prompts. Healthy cooking and swaps also changed no val reply.
+- The recipes and kitchen tips changed one val reply (better) where the other new files changed
+  none: dish how-tos ("how do I make X?") and quick kitchen fixes are where unseen prompts land.
+- A recipe row must skip words that make it another ask: storage, reheating, swaps, healthier
+  versions, nutrition, buying, restaurants and sides are in `NOT_RECIPE`. Test each dish word for
+  other senses ("curry favor", "salsa dancing", browser cookies, bird wings).
 - Comments and docstrings must not quote example prompts: the gate flagged invented ones that
   matched eval text. Describe the intent instead.
 
