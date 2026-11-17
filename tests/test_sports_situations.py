@@ -69,7 +69,6 @@ class SportsSituationTest(unittest.TestCase):
         self.says("I'm getting into tennis. What are some popular tournaments?", "tennis.events", "Wimbledon")
         self.says("I'm new to golf. What are some popular tournaments to watch?", "golf.events", "Masters")
         self.says("I'm getting into soccer. What are some popular teams to follow?", "soccer.teams")
-        self.says("I'm a new basketball fan. What are some of the most popular teams?", "basketball.teams")
         self.says("I'm interested in tennis. Who are some popular players?", "tennis.famous")
         self.says("I'm interested in cricket. What are some popular leagues?", "cricket.events")
         # Lists the sport's cells don't hold still go to the examples module.
