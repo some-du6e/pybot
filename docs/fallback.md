@@ -10,6 +10,10 @@
   ask gets the cell for its predicate, verdict first, or the tip when there is none.
   The follow-up `ask` is added except after a `fact`, and only if the reply stays within 300 chars.
 - School primers (`topics/school.py`) use one text for every ask and no follow-up.
+- Fact asks get the fact slot through `compose.answer.answer_first` (docs/compose.md): the
+  sentence or clause that answers the ask leads ("the first stage is the egg" for a first-stage
+  ask), plus one supporting unit. School primers get it for list and how-to asks too. So put
+  each specific fact in its own sentence or clause, worded the way people ask for it.
 - Ids ending in `.general` are area defaults and lose to any matching subtopic. They are skipped
   for questions of fact (what / why / how much ...), where their general tip doesn't answer and the
   honest reply scored better on val; dropping them for advice asks too lost 0.14 on val.
