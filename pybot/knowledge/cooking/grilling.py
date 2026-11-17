@@ -124,6 +124,20 @@ ENTRIES = [
              "charcoal ready", "light a gas grill", "light my gas grill"],
      "answers": [_lighting]},
 
+    # Heating the grill before cooking and how hot it should be: lid down, then the target by food.
+    {"id": "cooking.grill.preheat",
+     "any": ["preheat", "preheating", "preheated", "pre heat", "pre heating", "heat up the grill", "heat the grill",
+             "heat up my grill", "heat up a grill", "warm up the grill", "how hot", "grill temperature",
+             "temperature of the grill", "grill is ready", "grill ready", "grill hot enough", "hot enough"],
+     "also": [GRILL],
+     "not": ["oven", "pan", "skillet", "air fryer", "grill pan", "panini", "george foreman", "griddle",
+             "weather", "outside"] + NOT_PEOPLE_GRILLING + NOT_FOOD_FOR,
+     "weight": 0.15,
+     "answers": ["Preheat with the lid closed for 10 to 15 minutes: a gas grill on high, or charcoal until the coals "
+                 "are covered in gray ash, about 15 to 20 minutes after lighting. Aim for 450 to 500 F (230 to 260 C) "
+                 "for burgers and steaks and 350 to 400 F (175 to 200 C) for chicken, then scrape the hot grates "
+                 "clean and oil them so nothing sticks."]},
+
     {"id": "cooking.grill.smoking",
      "any": ["smoker", "smokers", "smoking meat", "smoke meat", "smoked meat", "smoke a brisket", "smoking a brisket",
              "smoked brisket", "brisket", "pulled pork", "pork shoulder", "pork butt", "wood chips", "smoking wood",

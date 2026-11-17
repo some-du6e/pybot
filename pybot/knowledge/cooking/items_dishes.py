@@ -132,7 +132,11 @@ ITEMS = [
               ("", "Simmer beef stew gently, covered, for 2 to 3 hours until the meat is fork-tender, adding potatoes "
                    "and carrots for the last 45 minutes so they don't fall apart. In a slow cooker, give it 8 hours "
                    "on low.")],
-     "use": [(r"meat|beef|cut|cuts", "Use beef chuck for stew: its fat and connective tissue melt during long cooking "
+     "use": [(r"(what|which) ~(vegetables?|veggies)",
+             "Classic stew vegetables are carrots, potatoes, onions and celery, with garlic, plus mushrooms, "
+             "parsnips or turnips for more depth. Cut them in big chunks so they hold up to the long simmer, and "
+             "stir in peas or green beans for the last 10 minutes so they stay bright."),
+            (r"meat|beef|cut|cuts", "Use beef chuck for stew: its fat and connective tissue melt during long cooking "
                                      "into tender, juicy meat. Cut it into 1 1/2 inch (4 cm) cubes yourself rather "
                                      "than buying mixed stew meat, which can stay dry."),
              (r"potato\w*", "Use Yukon Gold or red potatoes in stew: they hold their shape, where russets fall apart "

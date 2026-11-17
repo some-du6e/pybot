@@ -388,6 +388,30 @@ ENTRIES = [
                  "at a time, 3 to 5 in all, just until it holds together. Chill the disc for at least an hour before "
                  "rolling, and don't overwork it, which makes it tough. For a crisp bottom, blind bake at 400 F "
                  "(200 C) with pie weights for 15 to 20 minutes."]},
+    # "Crust" alone when the message is about a pie or tart: the Earth-science primer also takes "crust".
+    {"id": "cooking.bake.pie_crust_word",
+     "any": ["crust", "crusts"],
+     "also": [["pie", "pies", "tart", "tarts", "quiche", "galette", "pastry", "bake", "baking", "thanksgiving"]],
+     "not": ["store bought", "buy", "graham cracker", "pizza", "bread", "earth", "earths", "planet", "mantle",
+             "core", "layer", "layers", "plate", "plates", "rock", "rocks", "ocean"] + NOT_FOOD_FOR,
+     "answers": ["Keep everything cold: cut 1/2 cup (115 g) of cold butter into 1 1/4 cups (160 g) of flour with a pinch "
+                 "of salt until it looks like coarse crumbs with some pea-sized bits, then add ice water a tablespoon "
+                 "at a time, 3 to 5 in all, just until it holds together. Chill the disc for at least an hour before "
+                 "rolling, and don't overwork it, which makes it tough. For a crisp bottom, blind bake at 400 F "
+                 "(200 C) with pie weights for 15 to 20 minutes."]},
+    # Baking for a group at work, school or next door: what travels and shares well.
+    {"id": "cooking.bake.to_share",
+     "any": ["bake something", "bake for", "baking for", "baked goods", "what to bake", "what should i bake",
+             "what can i bake", "something to bake", "bake to bring", "bake and bring", "homemade treats",
+             "treats for", "something sweet for"],
+     "also": [["coworker", "coworkers", "co worker", "co workers", "colleague", "colleagues", "office", "at work",
+               "for work", "to work", "my team", "the team", "classroom", "my class", "neighbor", "neighbors",
+               "neighbour", "neighbours", "teacher", "teachers", "staff", "volunteers", "church", "meeting"]],
+     "not": ["bake sale", "fundrais*", "allerg*", "gluten"] + NOT_FOOD_FOR,
+     "weight": 0.1,
+     "answers": ["Bars and sturdy cookies travel best: brownies, blondies, lemon bars, chocolate chip or oatmeal "
+                 "cookies, or a sheet cake you can cut into squares. Banana bread or muffins suit a morning meeting. "
+                 "Bring them pre-cut with napkins, and add a small label if they contain nuts."]},
 
     {"id": "cooking.bake.measuring",
      "any": ["cup of flour", "cups of flour", "measure flour", "measuring flour", "measure the flour",
