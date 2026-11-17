@@ -12,6 +12,12 @@ Where the answers live:
 - `pybot/trends/media.py`, `pybot/trends/entertainment.py`: "popular right now" (0.72 to 0.76); the
   genre rows (horror films, sitcoms, crime shows, kids' games...) are rank 3, so they beat the general
   film, TV and games rows.
+- `pybot/modules/venues.py` with tables in `pybot/knowledge/venues/`: outing x aspect ("what should I
+  bring to a water park?", "best seats for a musical?", "festival alone?", "how do films get into
+  Sundance?"), 0.58 to 0.68. A venue answers only the aspects it has cells for; `elsewhere` lists the
+  aspects outings/stage/fashion entries already answer (concert bring, arrive and cost, theater length
+  and etiquette, what to wear), so asked, the module stays out. Few val asks are shaped like this (2 of
+  599 changed when it landed), so it is for unseen prompts; add a cell before adding a knowledge entry.
 - `pybot/topics/leisure.py`: fallback topic rows (0.05), the last resort.
 
 What #142 found (160 invented probes in `tests/probes_entertainment.py`, 60 dev-shaped siblings):
