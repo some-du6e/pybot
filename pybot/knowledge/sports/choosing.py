@@ -5,7 +5,10 @@ pybot/modules/knowledge.py), not sport tables: the sports module ignores this fi
 stay in pybot/knowledge/lists/sports.py; each entry here needs a sport word, its criterion and an
 ask word."""
 
-_SPORT = ["sport", "sports", "activity", "activities"]
+_SPORT = ["sport", "sports"]
+# Exercise-type criteria may also say "activity" ("low impact activities"); the others stay with "sport",
+# since "relaxing activities" or "cheap activities with friends" are not about sport.
+_MOVE = _SPORT + ["activity", "activities", "exercise", "exercises", "workout", "workouts"]
 _ASK = ["what", "which", "good", "best", "recommend", "suggest", "suggestions", "try", "ideas", "options", "should",
         "pick", "choose", "any"]
 _NOT = ["near me", "nearby", "in my area", "tonight", "this weekend", "tickets", "bar", "bars", "car", "cars",
@@ -21,7 +24,7 @@ ENTRIES = [
                  "cross-country and track, lacrosse, ultimate frisbee, field hockey or triathlon. Trail running and "
                  "orienteering add scenery and variety."]},
     {"id": "sports.choose.low_impact",
-     "any": _SPORT,
+     "any": _MOVE,
      "also": [["bad knees", "bad knee", "knee pain", "knee problems", "joint pain", "bad joints", "my joints",
                "arthritis", "bad back", "back pain", "bad hips", "hip pain", "low impact", "easy on the joints",
                "easy on my joints", "easy on the knees", "knee surgery", "knee replacement"], _ASK],
@@ -30,7 +33,7 @@ ENTRIES = [
                  "cycling, rowing, tai chi and golf. Pickleball and doubles tennis are moderate options if short "
                  "sideways steps feel fine; avoid sports with lots of jumping and sudden cutting."]},
     {"id": "sports.choose.calories",
-     "any": _SPORT,
+     "any": _MOVE,
      "also": [["most calories", "burn calories", "burns calories", "burn the most", "burns the most", "weight loss",
                "lose weight", "losing weight", "burn fat", "burns fat", "slim down"], _ASK],
      "not": _NOT,
@@ -103,7 +106,7 @@ ENTRIES = [
                  "tennis, running, climbing, archery or dance, where you build skills at your own pace. A small class "
                  "with a warm coach, and a friend who joins too, makes starting much easier."]},
     {"id": "sports.choose.overall_fitness",
-     "any": _SPORT,
+     "any": _MOVE,
      "also": [["overall fitness", "full body", "whole body", "all round", "all around fitness", "fittest", "best workout",
                "best exercise", "get in shape", "getting in shape", "stay fit", "most fit"], _ASK],
      "not": _NOT,
