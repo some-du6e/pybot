@@ -16,6 +16,7 @@ from ..compose.text import cap, pick
 from ..core import registry
 from ..core.types import Candidate
 from ..understanding import predicate, senses
+from ..understanding.common_words import COMMON
 from ..understanding.live import is_live
 from ..understanding.normalize import normalize
 from . import fallback_rank
@@ -151,7 +152,8 @@ class _Topic(object):
 def _index(topics):
     """({word: topic indexes}, {prefix: topic indexes}). Each `any` trigger is filed under the
     rarest thing it needs (one of its exact words, its last word's forms, or a starred last
-    word's prefix), so a topic is tested only when one of its triggers could match."""
+    word's prefix), avoiding COMMON words, so a topic is tested only when one of its triggers
+    could match."""
     df = {}
     for t in topics:
         for head, forms, star in t.needs:
@@ -160,9 +162,10 @@ def _index(topics):
     by_word, by_prefix = {}, {}
     for i, t in enumerate(topics):
         for head, forms, star in t.needs:
-            options = [(df[w], 0, (w,)) for w in head]
-            options.append((df["*" + star], 1, (star,)) if star else (sum(df[f] for f in set(forms)), 0, forms))
-            _, kind, keys = min(options)
+            options = [(w in COMMON, df[w], 0, (w,)) for w in head]
+            options.append((star in COMMON, df["*" + star], 1, (star,)) if star else
+                           (all(f in COMMON for f in forms), sum(df[f] for f in set(forms)), 0, forms))
+            _, _, kind, keys = min(options)
             for key in keys:
                 (by_prefix if kind else by_word).setdefault(key, set()).add(i)
     return by_word, by_prefix

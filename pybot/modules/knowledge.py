@@ -21,6 +21,7 @@ from ..compose.text import pick
 from ..core import registry
 from ..core.types import Candidate
 from ..understanding import senses
+from ..understanding.common_words import COMMON
 from ..understanding.normalize import normalize
 from . import follow_up
 
@@ -104,8 +105,8 @@ class Knowledge(object):
             self._load()
 
     def _load(self):
-        """Index each trigger phrase under its rarest exact word (or, for a single starred word,
-        its prefix), so common words like "how" or "my" do not make every entry a candidate.
+        """Index each trigger phrase under its rarest exact word, passing over COMMON ones (or,
+        for a single starred word, its prefix), so "how" or "my" do not make every entry a candidate.
         Built in locals and published at the end, so an interrupted load leaves nothing half-built."""
         made = {}  # the same `not` lists recur in hundreds of entries; a phrase never changes once built
 
@@ -126,7 +127,7 @@ class Knowledge(object):
             for pos, p in enumerate(e.any):
                 fixed = p.fixed_words()
                 if fixed:
-                    key = min(fixed, key=lambda w: (df.get(w, 0), w))
+                    key = min(fixed, key=lambda w: (w in COMMON, df.get(w, 0), w))
                     exact.setdefault(key, []).append((idx, pos))
                 elif p.text:
                     prefix.setdefault(p.text, []).append((idx, pos))

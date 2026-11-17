@@ -6,6 +6,7 @@ import unittest
 from pybot.core.bot import warm
 from pybot.core.types import Context
 from pybot.modules import examples, fallback, glossary, knowledge
+from pybot.understanding.common_words import COMMON
 from pybot.understanding.normalize import make_turn
 
 MESSAGES = [
@@ -112,6 +113,14 @@ class SpeedIndexTest(unittest.TestCase):
             for head, forms, star in t.needs:
                 for last in ([star + "ing"] if star else forms):
                     self.assertIn(i, f._candidates(" ".join(head + [last])), t.id)
+
+    def test_common_words_are_last_resort_keys(self):
+        """A phrase is filed under a COMMON word ("what") only when all its exact words are."""
+        k = knowledge.MODULE
+        for key, pairs in k._exact.items():
+            if key in COMMON:
+                for i, pos in pairs:
+                    self.assertTrue(set(k._entries[i].any[pos].fixed_words()) <= COMMON, k._entries[i].id)
 
     def test_index_skips_most_entries(self):
         turn = make_turn("how do i keep my sourdough starter alive")

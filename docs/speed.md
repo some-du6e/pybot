@@ -32,6 +32,9 @@ in your worktree's git-ignored `.swarm/` folder, time each `Bot(seed=i).reply(p)
   `also` phrases are a set test unless a word is blanked for the entry (senses.View).
 - `fallback.py` files each topic trigger under the rarest thing it needs (`_needs`: an exact
   word, the last word's plural forms, or a starred prefix) and runs only those topics.
+- Both pass over the words in `understanding/common_words.py` when a trigger has a rarer
+  one: template entries share triggers like "what jobs", and filing those under "what"
+  tested them on every question (299 -> 151 knowledge phrases tested a turn).
 - Both only skip what cannot match. `tests/test_speed_index.py` compares them with a full
   scan. If you change how triggers match (`_Phrase.match`, `_fragment`), keep
   `fixed_words` / `_needs` in step, or that test fails.
