@@ -378,4 +378,43 @@ TERMS = [
      "sense": _HOCKEY + ["league", "youth", "kids"],
      "def": "House league is local recreational youth hockey where every player gets a spot and teams play within the "
             "same rink or town, with the focus on fun and development rather than travel."},
+    # ---- Slang and stat abbreviations ----
+    {"term": "dangle", "aka": ["dangles", "dangling", "dangler"], "sense": _HOCKEY,
+     "def": "In hockey slang a dangle is a flashy stickhandling move that leaves a defender or the goalie grabbing "
+            "at air, and a player with great hands is a dangler. Dangles and snipes is the classic compliment."},
+    {"term": "snipe", "aka": ["snipes", "sniper", "snipers", "sniping"], "sense": _HOCKEY,
+     "def": "In hockey a snipe is a perfectly placed shot into a small gap, often the top corner, and a sniper is a "
+            "player who scores that way a lot."},
+    {"term": "bar down", "aka": ["bar-down", "bardown"],
+     "def": "Bar down is hockey slang for a shot that hits the underside of the crossbar and drops straight down "
+            "into the net, with that satisfying ping, one of the prettiest goals there is."},
+    {"term": "chirp", "aka": ["chirps", "chirping", "chirper"], "sense": _HOCKEY + ["trash talk", "opponent"],
+     "def": "In hockey slang a chirp is a bit of trash talk aimed at an opponent, a referee or even a teammate, and "
+            "chirping is part of the game's culture from youth leagues to the NHL."},
+    {"term": "celly", "aka": ["cellys", "cellies", "goal celebration"], "sense": _HOCKEY + ["goal", "score", "scored"],
+     "def": "A celly is hockey slang for a goal celebration, from a fist pump and a slide on one knee to a big group "
+            "hug along the boards."},
+    {"term": "light the lamp", "aka": ["lit the lamp", "lighting the lamp", "lamp lighter", "lamplighter"],
+     "def": "To light the lamp is to score a goal in hockey, named for the red light behind the net that switches on "
+            "when the puck goes in."},
+    {"term": "saucer pass", "aka": ["sauce", "saucer", "saucer passes"], "sense": _HOCKEY + ["pass", "passing"],
+     "def": "A saucer pass is a hockey pass flipped so the puck flies flat through the air, spinning like a flying "
+            "saucer, over sticks in the way, and lands flat for the receiver. Hockey players call it sauce."},
+    {"term": "grinder", "aka": ["grinders"], "sense": _HOCKEY,
+     "def": "A grinder is a hard-working hockey forward known for checking, winning battles along the boards and "
+            "blocking shots rather than scoring, usually on the third or fourth line."},
+    {"term": "apple", "aka": ["apples"], "sense": _HOCKEY,
+     "def": "In hockey slang an apple is an assist, so a player with a goal and two apples had three points."},
+    {"term": "biscuit", "sense": _HOCKEY,
+     "def": "Biscuit is hockey slang for the puck, as in putting the biscuit in the basket, scoring a goal."},
+    {"term": "barn", "sense": _HOCKEY,
+     "def": "In hockey slang the barn is the rink or arena, especially an old, loud one."},
+    {"term": "tilly", "aka": ["tillies"], "sense": _HOCKEY,
+     "def": "A tilly is hockey slang for a fight, from donnybrook, the word for a brawl."},
+    {"term": "shots on goal", "aka": ["sog", "shot on goal"], "sense": _HOCKEY + ["shot", "shots", "stat", "stats"],
+     "def": "Shots on goal, SOG in hockey stats, count shots that would have gone in if the goalie hadn't stopped "
+            "them; shots that miss the net or hit the post don't count."},
+    {"term": "pp", "aka": ["ppg", "pk", "shg", "eng"], "sense": _HOCKEY,
+     "def": "In hockey stats PP means power play and PPG a power-play goal, PK is the penalty kill, SHG a short-handed "
+            "goal and ENG an empty-net goal."},
 ]
