@@ -17,9 +17,9 @@ PIECES = [
      "trend pieces"),
 ]
 BLEND = [
-    ("How can I incorporate trends into my wardrobe without spending much?", "one or two trends"),
-    ("What is the best way to mix trendy and classic pieces?", "one or two trends"),
-    ("Any tips for adding trends to my style without looking try-hard?", "one or two trends"),
+    ("How can I incorporate trends into my wardrobe without spending much?", "one or two current pieces"),
+    ("What is the best way to mix trendy and classic pieces?", "one or two current pieces"),
+    ("Any tips for adding trends to my style without looking try-hard?", "one or two current pieces"),
 ]
 KEEP_UP = [
     ("I really like following fashion trends. How do I keep up with them?", "Follow a few stylists"),

@@ -36,9 +36,9 @@ def _trends_into_style(turn, ctx):
         return ("Follow a few stylists and fashion editors on Instagram, TikTok or Pinterest, skim Vogue, Elle or "
                 "Who What Wear, and check the 'new in' pages of stores like Zara, H&M and Uniqlo, which pick up "
                 "runway trends fast. Then add only the one or two trends that suit you each season.")
-    return ("Pick one or two trends that suit what you already love and wear them through easy, low-cost pieces "
-            "like a bag, shoes, a belt, jewelry or a top, keeping your classic basics as the base. Try each "
-            "trend in a color or cut you know flatters you, and skip anything you can't picture wearing in a "
+    return ("Keep the classics you already love as your base and add one or two current pieces a season, like "
+            "wide-leg trousers, a suede jacket or a burgundy knit, in colors and cuts you know suit you. Start with "
+            "easy, low-cost pieces like a bag, shoes or jewelry, and skip any trend you can't picture wearing in a "
             "year, so your style stays yours.")
 
 SUIT = ["suit", "suits", "tuxedo", "tux", "blazer", "sport coat", "jacket"]
@@ -383,10 +383,10 @@ def _dress_better(turn, ctx):
                 "shirt, plain tees, a crewneck sweater, a navy blazer, white leather sneakers and brown boots or "
                 "loafers, and have a tailor hem your trousers. Stick mostly to neutrals and add a good watch and a "
                 "leather belt.")
-    return ("Start with a few versatile basics in neutral colors that fit you well, like dark jeans, chinos or "
-            "tailored trousers, plain tees, a crisp white shirt, a knit sweater, a blazer or good jacket, and clean "
-            "sneakers or leather shoes. Have a tailor hem trousers, keep clothes pressed, then add personality with "
-            "one bold color, pattern or accessory.")
+    return ("Start with fit: well-fitting basics in neutral colors look more polished than anything trendy, so have "
+            "a tailor hem trousers and take in shirts. Build around a few quality pieces like dark jeans, tailored "
+            "trousers, crisp shirts, a blazer, a good coat and clean leather shoes, keep them pressed, and add one "
+            "finishing touch like a watch, belt or scarf.")
 
 
 ENTRIES = [

@@ -25,7 +25,7 @@ DRESS_BETTER = [
     ("I want to dress better. Which colors should I stick to?", "Neutrals look the most polished"),
     ("How can I look classy without designer clothes?", "tight palette of neutrals"),
     ("I want to dress better but I hate being uncomfortable.", "give up comfort"),
-    ("I'm trying to dress better, but I'm not sure where to start.", "add personality"),
+    ("I'm trying to dress better, but I'm not sure where to start.", "Start with fit"),
 ]
 
 # Finding your own style gets the personal-style tip, not the dress-better basics.
