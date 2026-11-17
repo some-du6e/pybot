@@ -1,6 +1,6 @@
-"""The one thing that matters most for a safety worry at home: "What's the most important thing to
-have for fire safety?" leads with working smoke alarms, where home.safety.fire_prevention gives the
-whole list (task #80, smoke alarms are a home_things row)."""
+"""Asks for the single essential item behind a fire-safety worry ("What does every house need first
+to stay safe from fires?") lead with working smoke alarms, where home.safety.fire_prevention gives the
+whole list (task #80; smoke alarms are a home_things row)."""
 
 MOST = ["most important", "most essential", "number one", "single most", "one thing", "first thing", "top priority",
         "must have", "must haves", "essential", "essentials"]
