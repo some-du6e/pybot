@@ -158,4 +158,68 @@ ENTRIES = [
                  "air crosses the top it has lost most of its moisture, and it warms as it sinks, so the leeward "
                  "side stays dry: a rain shadow, like the dry land east of the Cascades or the Sierra Nevada."],
      "ask": ""},
+
+    {"id": "weather.storms.thunder_heard_outdoors",
+     "any": ["heard thunder", "hear thunder", "hearing thunder", "thunder in the distance", "distant thunder",
+             "thunder far away", "thunder far off", "rumble of thunder", "thunder rumbling", "thunder rumble*",
+             "thunder starts", "thunder started"],
+     "also": [["dangerous", "danger", "safe", "close", "too close", "close enough", "worry", "worried", "should i",
+               "what should", "keep going", "turn back", "how far", "far away", "risk", "am i"]],
+     "not": ["dog", "dogs", "cat", "cats", "baby", "kid", "kids", "sleep*", "scared of thunder", "afraid of thunder"],
+     "answers": ["If you can hear thunder at all, you're close enough to be struck: lightning can reach about 10 miles "
+                 "(16 km) from a storm. Don't wait for it to get closer; on a hike, get off peaks, ridges and open "
+                 "ground, away from tall lone trees and water, and head for a building, a car or lower, denser "
+                 "forest. Wait 30 minutes after the last thunder before heading back out."],
+     "weight": 0.1,
+     "ask": ""},
+
+    {"id": "weather.seasons.dark_days_mood",
+     "any": ["dark early", "gets dark early", "getting dark early", "dark so early", "short days", "shorter days",
+             "short dark days", "dark days", "dark winter*", "lack of sunlight", "less sunlight", "less daylight",
+             "not enough sunlight", "not enough daylight", "lack of daylight", "lack of sun", "no sunlight",
+             "winter darkness", "long nights", "longer nights", "gray winter*", "grey winter*"],
+     "also": [["mood", "moods", "sad", "sadness", "down", "depress*", "gloomy", "blue", "low", "unhappy", "affect*",
+               "feel", "feeling", "energy", "motivation", "mental health"]],
+     "not": ["dog", "dogs", "cat", "cats", "plant*", "chicken*", "hens", "eggs", "garden*", "photo*"],
+     "answers": ["Yes, it really can: less daylight shifts your body clock and lowers serotonin, and for some people "
+                 "that adds up to seasonal affective disorder, while many more just feel the milder winter blues. "
+                 "Get outside in the morning light, try a 10,000-lux light box for 20 to 30 minutes after you wake "
+                 "up, keep exercising and seeing friends, and see a doctor if it drags on for weeks."],
+     "weight": 0.05,
+     "ask": ""},
+
+    {"id": "weather.storms.names_retired",
+     "any": ["retire", "retired", "retires", "retiring", "never use", "never be used", "never name", "never named",
+             "reuse", "reused", "reuses", "used again", "use again", "name again", "named again", "taken off the list",
+             "removed from the list"],
+     "also": [["hurricane*", "storm*", "typhoon*", "cyclone*", "katrina", "sandy", "harvey", "maria", "ian"],
+              ["name", "names", "named", "naming"]],
+     "answers": ["Yes: when a storm is so deadly or costly that using its name again would be hurtful or confusing, "
+                 "the World Meteorological Organization retires it and picks a replacement for that list, as it did "
+                 "with Katrina, Sandy, Harvey, Maria and Ian. Close to 100 Atlantic names have been retired since "
+                 "the 1950s; the rest of each list comes around again every six years."],
+     "weight": 0.1,
+     "ask": ""},
+
+    {"id": "weather.why.indoor_skydiving",
+     "any": ["indoor skydiving", "indoor sky diving", "vertical wind tunnel*", "skydiving wind tunnel*",
+             "skydiving simulator*", "ifly", "bodyflight", "body flight"],
+     "also": [["how", "work", "works", "float", "floating", "keep", "fast", "speed", "safe", "what is"]],
+     "answers": ["Huge fans push air straight up a tall tube at about 190 to 260 km/h (120 to 160 mph), the speed a "
+                 "skydiver falls at, so when the air pushing up on your body matches your weight, you float. Spread "
+                 "out flat you catch more air and rise, tuck in and you sink, and an instructor beside you and a "
+                 "padded net below keep it safe even for young kids."],
+     "ask": ""},
+
+    {"id": "weather.why.cloudy_photosynthesis",
+     "any": ["photosynthesi*", "plants grow", "plants still grow", "plant grow", "plants get enough light",
+             "plants need sun", "plants need sunlight", "get enough sun"],
+     "also": [["cloudy", "clouds", "overcast", "no sun", "no direct sun", "without sun", "without direct sun",
+               "gray days", "grey days", "dull", "shade", "shady", "rainy days"]],
+     "not": ["indoor plant*", "houseplant*", "grow light*", "aquarium", "fish tank"],
+     "answers": ["Yes, just more slowly: clouds scatter sunlight rather than stopping it, so plants still get plenty of "
+                 "diffuse light to photosynthesize, often 20 to 50% of a sunny day's. A gray week alone rarely makes "
+                 "plants droop; soggy soil from rain or overwatering, or a cold snap, is the likelier cause, so let "
+                 "the top few centimeters of soil dry before you water again."],
+     "ask": ""},
 ]

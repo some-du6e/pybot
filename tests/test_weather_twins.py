@@ -41,7 +41,7 @@ class WeatherTwinsTest(unittest.TestCase):
         self.lands("weather.storms.flying", ["Can a plane get struck by lightning? I fly tomorrow and I'm nervous."])
         self.lands("weather.storms.caught_in_hail", ["What do I do if I get caught out in hail on a walk?"])
         self.lands("weather.storms.signs_coming", ["What are the signs that a storm is coming?"])
-        self.lands("weather.storms.lightning_distance", ["We're at the lake and hear thunder. Is it too close to swim?"])
+        self.lands("weather.storms.thunder_heard_outdoors", ["We're at the lake and hear thunder. Is it too close to swim?"])
         self.avoids("weather.storms.driving_pull_over", ["Should I pull over if I feel sleepy while driving?"])
 
     def test_heat_and_cold(self):
@@ -63,6 +63,23 @@ class WeatherTwinsTest(unittest.TestCase):
         self.avoids("weather.snow.snowmaking", ["How do I make fake snow for a Christmas craft?"])
         self.avoids("weather.allergy.fall", ["I keep sneezing when I fall asleep. Why?"])
 
+
+    def test_gear(self):
+        self.lands("weather.gear.windproof_fabric", ["Does a fleece jacket keep the wind out?"])
+        self.lands("weather.gear.upf_clothing", ["Do UPF rash guards really work better than a normal tee?"])
+        self.lands("weather.gear.sweat_fabric", ["What material should my workout tops be if I sweat a lot?"])
+        self.lands("weather.gear.avalanche_kit", ["Do I need an avalanche beacon for backcountry snowshoeing?"])
+        self.lands("weather.gear.sailing_wind", ["How many knots of wind is too much for a beginner sailor?"])
+        self.avoids("weather.gear.windproof_fabric", ["How do I wash my windbreaker?"])
+        self.avoids("weather.gear.sweat_fabric", ["Should I buy cotton or polyester bed sheets?"])
+
+    def test_more_whys(self):
+        self.lands("weather.storms.thunder_heard_outdoors", ["We can hear thunder rumbling at the campsite. Are we safe?"])
+        self.lands("weather.seasons.dark_days_mood", ["Does the lack of daylight in winter affect your mood?"])
+        self.lands("weather.storms.names_retired", ["Why will they never use the name Katrina for a storm again?"])
+        self.lands("weather.why.indoor_skydiving", ["How does an indoor skydiving tunnel keep you floating?"])
+        self.lands("weather.why.cloudy_photosynthesis", ["Do plants still photosynthesize when it's overcast?"])
+        self.avoids("weather.seasons.dark_days_mood", ["Do my hens lay fewer eggs because of the short days?"])
 
 if __name__ == "__main__":
     unittest.main()

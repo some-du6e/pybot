@@ -96,9 +96,11 @@ ENTRIES = [
 
     {"id": "weather.climate.sea_level_future",
      "any": ["sea level*", "sea-level*", "seas", "ocean level*", "oceans rise", "ocean rise", "sea rise"],
-     "also": [["how much", "how high", "how many", "how far", "by 2050", "by 2100", "next 30 years", "next few decades",
-               "next 50 years", "next century", "in the future", "future", "projected", "projection*", "predict*",
-               "expected", "will rise", "going to rise", "could rise", "go up", "rise by", "lifetime"]],
+     "also": [["how much will", "how much could", "how much more", "how high will", "how high could", "by 2050",
+               "by 2100", "next 30 years", "next few decades", "next 50 years", "next century", "coming decades",
+               "over the next", "in the next", "by the end of the century", "in the future", "future", "projected",
+               "projection*", "predict*", "expected to", "will rise", "going to rise", "could rise", "might rise",
+               "rise by", "in my lifetime", "will sea", "will the sea", "will the seas", "will they rise"]],
      "not": ["fish", "fishing", "tide pool*", "swim*", "surf*"],
      "answers": ["Along most US coasts, NOAA expects about 25 to 30 cm (10 to 12 inches) more by 2050, a bit more on "
                  "the Gulf coast, and worldwide roughly 0.3 to 1 m (1 to 3 feet) by 2100, depending on how fast "

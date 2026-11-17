@@ -229,10 +229,10 @@ ENTRIES = [
                "tools", "device", "devices", "anemometer*", "gauge", "what is used", "record", "recorded"]],
      "not": ["wind turbine*", "wind power", "wind energy", "wind farm*", "body", "breath*", "lung*", "fart*",
              "woodwind*", "wind instrument*", "flute", "clarinet", "saxophone", "trumpet"],
-     "answers": ["With an anemometer: the classic kind has three or four cups on a spinning shaft, and the faster it "
-                 "spins, the stronger the wind, while newer sonic ones time sound pulses between sensors. A wind "
-                 "vane shows the direction, and official readings are taken 10 m (33 ft) above open ground, in mph, "
-                 "km/h, meters per second or knots, along with the gusts."],
+     "answers": ["With an anemometer: its three or four cups catch the wind and spin the shaft, faster as the wind "
+                 "picks up, and a magnet and sensor inside count the turns per second, which the station converts "
+                 "into mph, km/h or knots. Readings are averaged over a few seconds with the strongest gust shown "
+                 "too, a vane beside it points into the wind for direction, and official ones sit 10 m (33 ft) up."],
      "weight": 0.05,
      "ask": ""},
 ]
