@@ -14,7 +14,7 @@ Knowledge files in `pybot/knowledge/food/`, one per sub-topic:
 | `favorites.py` | the bot's own pick when asked "what's your favorite cuisine / dessert / fruit", "do you like spicy food?" |
 
 Definitions ("what is a bistro / moussaka / pavlova / horchata?") are in `pybot/glossary/food_world.py`:
-about 190 eateries, dining terms, world dishes, desserts and drinks. Names with a common second meaning
+about 200 eateries, dining terms, world dishes, desserts and drinks. Names with a common second meaning
 (mole, cobbler, madeleine, blondie, mimosa, margarita, chai, mocha, port, bratwurst) carry `sense` words,
 so "what is a mole on my skin?" stays quiet.
 
