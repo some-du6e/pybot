@@ -56,6 +56,17 @@ ROUTES = [
     ("Is a pub the same thing as a bar?", "food.eating_out.compare"),
     ("How much should I tip a waiter in the US?", "food.eating_out.tipping"),
     ("I'm going to a fancy restaurant for the first time. Any etiquette tips?", "food.eating_out.fine_dining"),
+    # facts and flavors
+    ("Where did pizza originally come from?", "food.facts.origin.pizza"),
+    ("Who invented the sandwich?", "food.facts.origin.sandwich"),
+    ("What's the origin of sushi?", "food.facts.origin.sushi"),
+    ("Which country do potatoes come from?", "food.facts.origin.potatoes"),
+    ("What is the hottest pepper in the world?", "food.facts.hottest_pepper"),
+    ("Why is saffron so expensive?", "food.facts.expensive_spice"),
+    ("What spices go into Indian cooking?", "food.cuisine.indian.flavors"),
+    ("Is Korean food usually spicy?", "food.cuisine.korean.flavors"),
+    ("I don't like spicy food. What should I order at a Thai place?", "food.cuisine.thai.flavors"),
+    ("I'm looking for a quick dinner idea.", "food.meals.one_idea"),
     # favorites
     ("What's your favorite dessert?", "food.favorites"),
     ("Do you like spicy food?", "food.favorites"),
@@ -103,6 +114,9 @@ NEAR_MISSES = [
     "Friends are coming for dinner and I want the plates to look impressive. Any tips?",
     "How do you eat with chopsticks without dropping everything?",
     "Do you prefer working from home or the office?",
+    "Where did Steph Curry start his career?",
+    "Where can I get good sushi?",
+    "Where should I store bread so it stays fresh?",
 ]
 
 

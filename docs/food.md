@@ -4,13 +4,19 @@ Knowledge files in `pybot/knowledge/food/`, one per sub-topic:
 
 | file | covers |
 |---|---|
-| `cuisines.py` | about 45 cuisines by adjective (Thai, Peruvian, Cajun, Middle Eastern...): dishes, desserts and breakfast for each; types of cuisine; the most popular cuisine |
+| `cuisines.py` | about 45 cuisines by adjective (Thai, Peruvian, Cajun, Middle Eastern...): dishes, desserts and breakfast for each, flavors and spice level for 30 (`FLAVORS`), mild picks for Thai, Indian, Korean, Mexican and Chinese (`MILD`); types of cuisine; the most popular cuisine |
 | `desserts.py` | desserts for an occasion or need (Christmas, Thanksgiving, Halloween, Easter, romantic, no-bake, vegan, crowd, summer, kids, healthy, quick, chocolate, fruit), birthday and wedding cakes, Christmas cookies, pies, ice cream flavors and toppings |
-| `meals.py` | breakfast and brunch, quick/budget/healthy meal ideas, date-night and dinner-party menus, ideas for one ingredient ("what can I make with ground beef / overripe bananas"), vegetarian and vegan mains, soups (sick, winter), salads and dressings, sandwiches, pasta, pizza, party food, potlucks, picnics |
+| `meals.py` | one idea for a singular ask ("a simple breakfast idea": one dish and how to make it), breakfast and brunch, quick/budget/healthy meal ideas, date-night and dinner-party menus, ideas for one ingredient ("what can I make with ground beef / overripe bananas"), vegetarian and vegan mains, soups (sick, winter), salads and dressings, sandwiches, pasta, pizza, party food, potlucks, picnics |
 | `drinks.py` | juice (healthy ones), tea by need (sleep, stomach, sore throat, energy, green tea), smoothies (protein, green), coffee drinks, mocktails, cocktails, wine pairing and styles, beer styles, hot and summer drinks, soda swaps |
 | `snacks.py` | snacks by occasion (party, movie night, late night, protein, kids, travel, sweet, salty), healthy snacks, popcorn, nuts |
 | `eating_out.py` | how eateries differ (`PLACES`: bistro, brasserie, diner, café, pub, gastropub, trattoria, izakaya... composed into "A is ..., while B is ..."), types of restaurants, tipping in the US, fine-dining basics |
+| `facts.py` | where about 45 foods come from or who invented them (pizza, sushi, the sandwich, potatoes...), the hottest pepper, saffron, the most eaten meat, fruit and drink |
 | `favorites.py` | the bot's own pick when asked "what's your favorite cuisine / dessert / fruit", "do you like spicy food?" |
+
+Definitions ("what is a bistro / moussaka / pavlova / horchata?") are in `pybot/glossary/food_world.py`:
+about 190 eateries, dining terms, world dishes, desserts and drinks. Names with a common second meaning
+(mole, cobbler, madeleine, blondie, mimosa, margarita, chai, mocha, port, bratwurst) carry `sense` words,
+so "what is a mole on my skin?" stays quiet.
 
 `_shared.py` holds `PICKS` (words that make a food word an ask for names or ideas), `HOWTO`
 (how-to and problem words, which belong to `pybot/knowledge/cooking/`), `NOT_FOOD_FOR` (pets,
@@ -29,6 +35,10 @@ already answer plain list asks: popular desserts, types of tea, breakfast foods,
   "Italian desserts", "a typical French breakfast", "Christmas desserts").
 - New cuisine? Add a row to `CUISINES`. If `lists/food.py` gets a row for it, add the key to
   `COVERED` so the dishes entry yields.
+
+Origin entries carry +0.2 because the glossary reads "what is the origin of sushi?" as a definition ask.
+Singular idea asks ("a quick dinner idea") get one dish with a method (+0.16); plural ones ("dinner ideas")
+stay with the examples lists.
 
 On dev the general entries changed almost nothing; the gains came from the gaps (more cuisines,
 cuisine desserts and breakfasts, wine pairing, tipping, ingredient ideas, favorites, place
