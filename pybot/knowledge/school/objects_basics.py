@@ -69,7 +69,8 @@ ENTRIES = [
              "cell phone work", "mobile phones work"],
      "also": [["how"], ["work", "works", "voice", "voices", "travel", "send", "sends"]],
      "not": _BUY_FIX + ["plan", "plans", "carrier", "battery", "screen", "storage", "charger", "case", "app", "apps",
-                        "scam*", "spam", "block", "interview", "anxiety", "etiquette"],
+                        "scam*", "spam", "block", "interview", "anxiety", "etiquette", "before the telephone",
+                        "before telephones", "before phones", "before the phone"],
      "answers": ["A phone's microphone turns the vibrations of your voice into an electrical signal. A cell phone then "
                  "sends that signal as radio waves to the nearest cell tower, the network passes it along to the "
                  "other person's phone, and its speaker turns the signal back into sound vibrations, all in a "

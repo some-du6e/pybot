@@ -207,7 +207,7 @@ ENTRIES = [
                  "to rise in the east and set in the west."]},
     {"id": "school.space.year_orbit",
      "any": ["go around the sun", "goes around the sun", "orbit the sun", "orbits the sun", "around the sun",
-             "travel around the sun", "circle the sun", "circles the sun", "leap year", "leap years", "orbit around the sun",
+             "travel around the sun", "circle the sun", "circles the sun", "orbit around the sun",
              "earth's orbit", "earth orbit", "revolve around the sun", "revolves around the sun"],
      "also": [["how long", "how many days", "how much time", "why", "leap", "days", "take", "takes", "one year",
                "a year", "how fast", "speed"]],

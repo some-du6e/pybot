@@ -155,4 +155,18 @@ ENTRIES = [
      "answers": ["The Sun is our main source of light: it makes its own light by fusing hydrogen into helium, and "
                  "its light reaches Earth in about 8 minutes. Other natural light sources include stars, lightning, "
                  "fire and glowing animals like fireflies, while the Moon only reflects sunlight."]},
+    {"id": "school.sound.recorded_voice",
+     "any": ["voice sound different", "voice sounds different", "voice sound weird", "voice sounds weird",
+             "voice sound strange", "voice sounds strange", "hate the sound of my voice", "voice on a recording",
+             "voice on recordings", "voice in a recording", "voice in recordings", "recorded voice", "voice recorded",
+             "recording of my voice", "voice on video", "voice in videos", "voice sound so different",
+             "voice sounds so different", "voice sound higher", "voice sounds higher", "voice sound so weird"],
+     "also": [["recording", "recordings", "recorded", "record", "video", "videos", "voicemail", "playback", "tape",
+               "played back", "on camera", "voice memo"]],
+     "not": ["hoarse", "lost my voice", "losing my voice", "sore throat", "cold", "laryngitis", "puberty",
+             "crack*", "singing lessons", "microphone for", "mic for", "best microphone", "app", "software"],
+     "answers": ["Your voice sounds different on a recording because you normally hear yourself two ways: through the "
+                 "air, like everyone else, and through the bones of your skull, which carry and boost the low tones. "
+                 "A recording only catches the sound that travels through the air, so it seems higher and thinner "
+                 "to you, but that's how you sound to other people."]},
 ]
