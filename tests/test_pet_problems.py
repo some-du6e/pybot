@@ -26,6 +26,13 @@ class PetProblemsTest(unittest.TestCase):
          "pets.cat_dog_peace"),
         ("My 5 year old lab has started having accidents in the house.", "pets.dogs.house_soiling"),
         ("How do I find a good groomer for my shih tzu?", "dog.groomer"),
+        ("Our cat has been acting really depressed since the move.", "cat.sad"),
+        ("My pet seems so down lately. How can I cheer them up?", "pet.sad"),
+        ("Why does my pet keep scratching himself?", "pet.fleas"),
+        ("I'd like a pet that doesn't need a lot of attention. What would you suggest?", "pet.busy"),
+        ("We're thinking about fostering a puppy. What does that involve?", "puppy.foster"),
+        ("We want to adopt a dog from a shelter. How does the process work?", "dog.adopt_process"),
+        ("What chores can a 10 year old handle for a family cat?", "pets.kids_chores"),
     ]
 
     def test_each_case_reaches_its_answer(self):
@@ -42,6 +49,10 @@ class PetProblemsTest(unittest.TestCase):
         ("I'm planning a trip and need someone to watch my cat. What are my options?", "pets.pet_insurance"),
         ("I'm planning a trip and need someone to watch my cat. What are my options?", "pets.cat_food"),
         ("How often should I take my poodle to the groomer?", "dog.groomer"),
+        ("I'm adopting a kitten next week. Any tips?", "kitten.adopt_process"),
+        ("My cat keeps scratching the couch. How do I stop it?", "cat.fleas"),
+        ("My cat seems down after my other cat died.", "cat.sad"),
+        ("What are the benefits of pets for children?", "pets.kids_chores"),
     ]
 
     def test_near_misses(self):

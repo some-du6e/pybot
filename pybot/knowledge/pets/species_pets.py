@@ -45,6 +45,14 @@ SPECIES = [
                    "Accident-and-illness plans from companies like Trupanion, Healthy Paws, Lemonade or Nationwide "
                    "usually cost about $15 to $40 a month for cats and $30 to $70 for dogs, and enrolling young keeps "
                    "more conditions covered."),
+     "fleas": ("Constant scratching is most often fleas, so check the coat for fleas or black specks near the tail, and "
+               "treat every pet in the home with a vet-recommended preventive like NexGard for dogs or Revolution for "
+               "cats. Allergies to food or pollen, dry skin and mites are the other usual causes, so see your vet if it "
+               "lasts or the skin looks red, scabby or bald."),
+     "sad": ("Pets can seem down after a change like a move, a new baby or pet, losing a companion or less time with "
+             "you, but low energy, hiding or eating less can also mean pain or illness, so check with your vet if it "
+             "lasts more than a day or two. Keep their routine steady, and add short daily play sessions, walks or "
+             "puzzle feeders and extra time together."),
      "foster": ("Fostering means caring for a shelter or rescue animal in your home until it's adopted, usually for a few "
                 "weeks to a few months. The rescue typically covers food, vet care and supplies, while you provide a safe "
                 "space, basic training and updates, and it's a great way to see if a pet fits your life."),
@@ -109,7 +117,7 @@ SPECIES = [
      "benefits": "", "breeds": "", "toys": "", "food": "", "feeding": "", "grooming": "",
      "good_pet": "", "illness": "", "health": "", "vet_visit": "", "introduce": "", "naming": "", "travel": "",
      "training": "", "weight": "", "supplies": "", "temperature": "", "cleaning": "", "nails": "", "bathing": "",
-     "teeth": "", "fleas": "", "toxic": "", "not_eating": "", "vomiting": "", "litter": "", "scratching": "",
+     "teeth": "", "toxic": "", "not_eating": "", "vomiting": "", "litter": "", "scratching": "",
      "sleep": "", "noise": "", "chewing": "", "companionship": "", "lifespan": "", "milk": "", "rental": "",
      "keep_happy": "", "choosing": "", "adopt": ""},
 ]

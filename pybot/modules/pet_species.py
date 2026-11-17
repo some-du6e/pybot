@@ -156,7 +156,11 @@ ASPECTS = [
                     r"off (his|her|its|their) food", r"not (interested in|touching|touched|eaten|finished|finishing) (\w+ ){0,2}(food|meals?|dinner|breakfast|bowl)",
                     r"(not|stopped|is not|has not) drinking", r"hunger strike", r"skipping meals",
                     r"(not|has not|have not|had not|stopped|no) (\w+ )?(pooped|pooping|poop|poops|droppings|pooed)\b"]),
-    ("fleas", [r"fleas?\b", r"\bticks?\b", r"\bmites?\b", r"\blice\b", r"parasites?", r"(has|got|have|had) worms",
+    # "My cat seems sad lately": mood, before illness (a row without a sad cell falls back to it).
+    ("sad", [r"(seems?|is|looks?|been|acting|feels?|getting) (so |really |very |a bit |a little |kind of )?(sad|unhappy"
+             r"|depressed|down|mopey|blue|withdrawn)\b", r"\bmoping\b", r"cheer (\w+ ){0,2}up\b"]),
+    ("fleas", [r"(keeps?|always|constantly|will not stop|won't stop|cannot stop) (\w+ )?scratch\w*(?! (\w+ )?(the|my|our|at the"
+               r"|on the) (furniture|couch|sofa|doors?|carpet|rug|chairs?|post|walls?|bed))", r"fleas?\b", r"\bticks?\b", r"\bmites?\b", r"\blice\b", r"parasites?", r"(has|got|have|had) worms",
                r"de ?worm\w*", r"(tape|round|heart|hook)worms?", r"itch\w*", r"scratch\w* (\w+ ){0,2}(a lot|constantly"
                r"|non ?stop|himself|herself|itself|themselves|at (his|her|its|their)|ears?|skin)",
                r"bald (spots?|patches?)|(losing|lost|losing his|losing her) (fur|hair)|hair loss|fur loss|scabs?\b"]),
@@ -234,7 +238,8 @@ ASPECTS = [
                     r"while (i am|we are) (at work|working|gone|out)", r"(work|working) (long hours|full time|all day)",
                     r"how long can (\w+ ){0,3}(be|stay) (alone|by)", r"home alone", r"alone (all day|during the day|while)"]),
     # Who has little time for a pet; mostly a refinement of "which pet?" (see _REFINE).
-    ("busy", [r"(work|working) (long hours|full time|all day|late|nights|double shifts)", r"long (work |working )?hours",
+    ("busy", [r"(does not|do not|will not|won't|doesn't|don't) need (\w+ )?(much|a lot of|lots of|constant|too much) (attention"
+              r"|time|care|work)", r"(work|working) (long hours|full time|all day|late|nights|double shifts)", r"long (work |working )?hours",
               r"busy (schedule|life|lifestyle|person|people|professional|family|job|week|days)",
               r"(i am|we are) (very |really |pretty |always |quite )?busy", r"travel (a lot|often|frequently|for work|constantly)",
               r"(away|gone|out) (a lot|all day|most of the day|often|for work)", r"not (home|around) (much|a lot|often)",
@@ -368,7 +373,7 @@ def food_aspect(sid, focus, aspect, yesno=False):
 
 
 # An aspect no row in the parent chain has a cell for borrows this one's.
-FALLBACK = {"spay": "vet", "choosing": "good_pet", "vacation": "left_alone", "sitter": "vacation", "keep_happy": "toys", "brand": "food", "feeding": "food", "treats": "food", "milk": "treats", "toxic": "treats", "not_eating": "illness",
+FALLBACK = {"spay": "vet", "sad": "illness", "choosing": "good_pet", "vacation": "left_alone", "sitter": "vacation", "keep_happy": "toys", "brand": "food", "feeding": "food", "treats": "food", "milk": "treats", "toxic": "treats", "not_eating": "illness",
             "vomiting": "illness", "health": "illness", "fleas": "health", "teeth": "health", "weight": "feeding",
             "temperature": "housing", "cleaning": "housing", "supplies": "housing", "nails": "grooming",
             "bathing": "grooming", "chewing": "toys", "toys": "exercise", "exercise": "toys", "litter": "training",
@@ -378,9 +383,9 @@ FALLBACK = {"spay": "vet", "choosing": "good_pet", "vacation": "left_alone", "si
 
 # Asks any pet shares: for every species but dogs (whose entries cover them), a row without its
 # own cell borrows the generic pet row's. No dog entry covers the ADOPTION asks or choosing a
-# groomer (pets.dogs.professional_grooming says how often), so dogs borrow those (DOG_BORROWS).
+# groomer (pets.dogs.professional_grooming says how often) or fostering, so dogs borrow those (DOG_BORROWS).
 ADOPTION = frozenset(("adopt_fee", "adopt_where", "adopt_questions", "adopt_process"))
-DOG_BORROWS = ADOPTION | {"groomer"}
+DOG_BORROWS = ADOPTION | {"groomer", "foster"}
 ANY_PET = frozenset(("vet_choose", "sitter", "microchip", "insurance", "adopt", "foster", "proofing", "groomer",
                      "moving")) | ADOPTION
 # Asks that count only in the ask clause: "I'm adopting a kitten next week. Any tips?" wants
@@ -391,7 +396,7 @@ _ASK_ONLY = frozenset(("adopt", "foster"))
 # (not "I'm thinking about adopting a pet. How do I choose?", which is about which pet).
 _PROCESS = re.compile(r"\b(where (do|should|can|would) (i|we) (start|begin|go|look)|how (does|do) (it|this|that|adoption|the"
                       r" process) work|what is the process|what (are|is) the (steps|process)|how do (i|we) (start|begin|go"
-                      r" about it))\b")
+                      r" about it)|what (does|would|will) (it|that|this) (involve|entail|take))\b")
 
 # Asks that defer to their context: "My rabbit stopped eating. Should I be worried?", "What should
 # I do?". They take the context's aspect even when they name one of their own (a vet visit).
@@ -680,10 +685,12 @@ class PetSpecies(object):
         defer = bool(_DEFER.search(focus))
         if (aspect is None and _bare(focus, species_words)) or defer:
             found = context_aspect(turn, focus)
-            if found in _ASK_ONLY and not (sid == "pet" and _PROCESS.search(focus)):
+            # Adopting or fostering as context answers a process ask for any species ("I'm thinking about
+            # fostering a dog. What does it involve?"), not a care ask ("I'm adopting a kitten. Any tips?").
+            if found in _ASK_ONLY and not _PROCESS.search(focus):
                 found = None
             # "I want to adopt a pet. Where should I start?": adopting is the plan, the ask is how.
-            if found is None and sid == "pet" and _PROCESS.search(focus) and re.search(r"\badopt\w*", text):
+            if found is None and _PROCESS.search(focus) and re.search(r"\badopt\w*", text):
                 found = "adopt"
             if found is not None:
                 aspect, from_context = found, True

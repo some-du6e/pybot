@@ -71,7 +71,10 @@ ENTRIES = [
      "also": [DOG],
      "not": NOT_DOG + ["breed*", "popular", "event*", "near me", "where can i", "senior", "older", "name*",
                        "cost*", "fee*", "versus", "vs", "or a breeder", "breeder or", "crate", "crates",
-                       "crate train*"],
+                       "crate train*",
+                       # how adopting works is pet_species' adoption cells (dogs borrow them)
+                       "process", "application*", "apply", "requirements", "how does it work", "what does it involve",
+                       "where should i start", "where do i start", "how do i start"],
      "answers": ["Give a rescue dog time: many follow the 3-3-3 rule, about 3 days to decompress, 3 weeks to learn the "
                  "routine and 3 months to feel at home. Keep the first weeks quiet and predictable, with a crate or "
                  "bed as a safe spot, short walks and few visitors, and start reward-based training gently. Ask the "

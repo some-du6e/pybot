@@ -97,6 +97,10 @@ SPECIES = [
      "weight": ("Ask your vet for her target weight, then feed measured meals, keep treats under 10% of calories, and "
                 "add puzzle feeders and two or three play sessions a day. Aim for slow loss of about 1% of body weight "
                 "a week, since crash diets can cause a dangerous liver condition in cats."),
+     "sad": ("Cats can seem down after a change like a move, a new pet or baby, losing a companion or less time with "
+             "you, but hiding, sleeping more or eating less can also mean pain or illness, which cats hide well, so "
+             "see your vet if it lasts more than a day or two. Keep her routine steady, add two short play sessions "
+             "a day with a wand toy, and give her quiet hiding spots and high perches."),
      "spay": ("Most vets spay or neuter cats at about 4 to 6 months, before the first heat, which can start as early "
               "as 5 months, and shelters safely do it as young as 8 weeks. It prevents litters, spraying, yowling and "
               "roaming, and spaying early sharply cuts the risk of mammary cancer. Most cats bounce back within a few "
