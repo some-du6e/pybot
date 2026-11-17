@@ -51,6 +51,36 @@ NEEDS = [
          "commerce and professional associations hold regular mixers. Have a one-line intro ready about what you "
          "do, and follow up on LinkedIn within a day or two.",
      ]},
+    # "What time does the show start tonight?", "Is the fair still on this weekend?", "Has the parade been
+    # postponed?": one event's timing, posted by whoever runs it.
+    {"id": "events.timing",
+     "any": [r"what time (?:does|do|will) (?:the |tonight's |today's |this )?(?:\w+ ){0,2}(?:start|begin|end|finish|kick off)",
+             r"when (?:does|do|will) (?:the |tonight's |today's |this )?(?:\w+ ){0,2}(?:start|begin|end|finish|kick off)",
+             r"(?:is|are) (?:the |tonight's |today's |this )?(?:\w+ ){0,2}still (?:on|happening|going ahead)",
+             r"(?:been |be |is |was )?(?:cancel\w*|postponed|rescheduled|called off|rained out)",
+             r"how long (?:will|does|is) (?:the |tonight's |today's |this )?(?:\w+ ){0,2}(?:last|run|go on|take)"],
+     "also": [[r"games?", r"match(?:es)?", r"shows?", r"concerts?", r"parades?", r"fireworks", r"festivals?", r"fairs?", r"markets?",
+               r"plays?", r"musicals?", r"races?", r"events?", r"performances?", r"gigs?", r"screenings?", r"exhibitions?",
+               r"tournaments?", r"recitals?", r"ceremon(?:y|ies)"]],
+     "not": _ADVICE + [r"meetings?", r"appointments?", r"classes", r"school", r"work", r"shift", r"flights?", r"trains?", r"bus(?:es)?"],
+     "answers": [
+         "The organizer's or venue's website and social accounts post start times, changes and cancellations first, "
+         "and your ticket or confirmation email has the details. Doors usually open 30 to 60 minutes before the "
+         "start, so check that too if you want a good spot.",
+     ]},
+    # Moon phases, eclipses and meteor showers: when, not whether the sky will be clear (weather.sky).
+    {"id": "sky.events",
+     "any": [r"(?:full|new|half|crescent|gibbous|super|blood|blue|harvest|strawberry|wolf) moons?", r"moon phases?",
+             r"phase of the moon", r"(?:what|which) phase", r"(?:solar |lunar |total )?eclipses?", r"meteor showers?", r"supermoons?",
+             r"perseids", r"geminids", r"leonids", r"comets?"],
+     "also": [[r"when", r"next", r"upcoming", r"tonight", r"today", r"tomorrow", r"phase", r"dates?", r"what time", r"which night",
+               r"calendar", r"schedule", r"this (?:week|weekend|month)", r"is there"]],
+     "not": [r"clear", r"cloud\w*", r"overcast", r"weather", r"forecast", r"how (?:do|does|is|are)", r"why", r"what (?:causes|is a)"],
+     "answers": [
+         "A full moon comes about every 29.5 days, and timeanddate.com shows tonight's moon phase and the dates of "
+         "upcoming full moons, eclipses and meteor showers for your location. Never look at a solar eclipse without "
+         "certified eclipse glasses.",
+     ]},
     {"id": "events.museum",
      "any": [r"museums?", r"art galler(?:y|ies)", r"galler(?:y|ies)", r"exhibits?", r"exhibitions?",
              r"free (?:museum )?(?:days?|admission|entry|nights?)", r"science cent(?:er|re)s?", r"planetariums?"],

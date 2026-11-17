@@ -193,6 +193,11 @@ _ALWAYS = _rx(
     r"|cutting) (?:out|off|down)"
     r"|when will (?:the |my |our )?(?:power|electricity|lights|internet|wifi|wi fi|service|it) (?:be |come )?(?:back|restored|fixed)"
     r"|(?:get|have) (?:it|them|this|my \w+(?: \w+)?) (?:fixed|repaired|serviced) (?:today|tonight|tomorrow|right now|now|this week)"
+    # moon phases, eclipses and meteor showers
+    r"|(?:next|upcoming) (?:full moon|new moon|(?:solar |lunar |total )?eclipse|meteor shower|supermoon|blood moon|blue moon)"
+    r"|(?:full moon|new moon|eclipse|meteor shower|supermoon) (?:tonight|today|tomorrow|this (?:week|weekend|month))"
+    r"|(?:what|which) (?:phase|moon phase) is (?:the moon|it)|(?:moon phase|phase of the moon) (?:tonight|today)"
+    r"|is (?:there|it) a (?:full|new) moon"
     # school closings and snow days
     r"|(?:is|are) there (?:any )?(?:school|classes) (?:today|tomorrow)|snow day (?:today|tomorrow)"
     r"|(?:will|is) (?:there be |it be |tomorrow be |it going to be )a snow day"

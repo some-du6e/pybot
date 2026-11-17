@@ -31,6 +31,7 @@ NEEDS = [
      ]},
     {"id": "transit.fare",
      "any": [r"fares?", r"bus fare", r"train fare", _VEHICLE + r" (?:tickets?|pass|passes)",
+             r"tickets? (?:still )?(?:available|left) (?:for|on) (?:the |my |a )?" + _VEHICLE,
              r"how much (?:is|does|do|are) (?:a |an |the )?" + _VEHICLE + r"(?: ride| ticket| fare| pass)?",
              r"(?:ride|riding|take|taking) the " + _VEHICLE + r" cost"],
      "not": [r"taxi", r"uber", r"lyft", r"cab", r"flight", r"plane", r"air fares?", r"airfares?"],

@@ -136,6 +136,15 @@ class LocalNeedsTest(unittest.TestCase):
         ("I'm a big tennis fan. When is the next big tournament on TV?", "events.tv_game"),
         ("My phone screen cracked. Where can I get it fixed today?", "places.repair_tech"),
         ("My laptop just died. Is there anywhere near me that can fix it?", "places.repair_tech"),
+        # one event's timing, and the sky calendar
+        ("What time does the show start tonight?", "events.timing"),
+        ("Is the parade still on this weekend? It looks like rain.", "events.timing"),
+        ("Has the concert been postponed?", "events.timing"),
+        ("How much does it cost to get into the fair this weekend?", "shop.admission"),
+        ("Is there a full moon tonight?", "sky.events"),
+        ("When is the next meteor shower?", "sky.events"),
+        ("When is the next solar eclipse?", "sky.events"),
+        ("Will the sky be clear tonight for the meteor shower?", "weather.sky"),
         # more places and services near the user
         ("I'm looking for a cozy place for dinner. Are there any good bistros near me?", "places.food"),
         ("Are there any casual dining spots in my area?", "places.food"),
@@ -233,6 +242,9 @@ class LocalNearMissTest(unittest.TestCase):
         "What's the best way to get around Paris?",
         "I'm going to Rome next month. What's the best way of getting around?",
         "Why does my wifi keep cutting out?",
+        "What causes a lunar eclipse?",
+        "Why does the moon have phases?",
+        "How often is there a full moon?",
     ]
 
     def test_not_live(self):

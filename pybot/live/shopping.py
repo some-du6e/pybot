@@ -68,7 +68,9 @@ NEEDS = [
     {"id": "shop.admission",
      "any": [r"admission", r"admission price", r"entry (?:fee|price|cost)", r"entrance fee", r"tickets? (?:cost|prices?)",
              r"price of (?:the )?tickets?", r"how much (?:are|is|do|does) (?:the )?(?:tickets?|admission|entry|it cost to get in)",
-             r"how much does it cost to (?:get in|go|visit|enter)"],
+             r"how much does it cost to (?:get in|go|visit|enter)", r"(?:cost|costs|price) to get (?:in|into)",
+             r"how much (?:is|does) it cost to get (?:in|into)", r"free (?:to (?:attend|get in|enter|go|watch|visit))",
+             r"(?:is|are) (?:the |it |this )?(?:\w+ ){0,2}free (?:this|today|tonight|tomorrow|on|to)"],
      "not": [r"bus", r"train", r"subway", r"metro", r"tram", r"ferry", r"plane", r"flights?", r"airline\w*",
              # college admission is not a ticket: "rolling admission", "applying for admission"
              r"rolling", r"colleges?", r"universit\w*", r"apply\w*", r"applicat\w*", r"admitted",
