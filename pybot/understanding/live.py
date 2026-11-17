@@ -34,10 +34,19 @@ def _rx(body):
     return re.compile(r"(?:^| )(?:" + body + r")(?= |$|\?)")
 
 
+# "Nearest" and "closest" measure from the user ("Where's the nearest pharmacy?", "the closest Walmart
+# to me"), but not when they measure from something else ("Which planet is closest to the sun?", "the
+# closest airport to Yosemite", "the closest relative of the whale"), round a number ("to the nearest
+# tenth") or rank people and matches ("my closest friend", "the closest thing to").
+_NEAR_MOST = (r"(?:nearest|closest)(?!(?: \w+){0,3} (?:to|of) (?!(?:me|us|here|home|where|my|our)\b))"
+              r"(?! (?:stars?|planets?|galaxy|galaxies|moons?|whole|tenths?|hundredths?|thousandths?|tens?|hundreds?"
+              r"|thousands?|millions?|dollars?|cents?|integer|decimal|percent|degrees?|inch|inches|minutes?|hours?"
+              r"|friends?|relatives?|family|cousins?|colleagues?|coworkers?|co workers?|ally|allies|companions?"
+              r"|confidants?|thing|match|equivalent|guess|estimate|answer|substitute|alternative|neighbou?rs?)\b)")
 # Places that only make sense relative to where the user is.
-_HERE_BODY = (r"near me|nearby|nearest|closest|close to me|around me|around here|in town|downtown"
+_HERE_BODY = (r"near me|nearby|" + _NEAR_MOST + r"|close to me|around me|around here|in town|downtown"
               r"|city cent(?:er|re)s?|town cent(?:er|re)|where i live|near where i live"
-              r"|near (?:my|our) (?:home|house|place|apartment|office|work|school|hotel)"
+              r"|(?:near|close to) (?:my|our) (?:home|house|place|apartment|office|work|school|hotel)"
               r"|in (?:my|our|the) (?:area|city|town|neighbou?rhood|region|state|county|zip code)"
               r"|(?:my|our) (?:city|town|area|neighbou?rhood)"
               r"|close by|near here|within walking distance")
