@@ -192,6 +192,9 @@ _CONTEXT_NOUNS = [
 
 # Comparisons and asks we should not answer from the table.
 _SKIP_FOCUS = re.compile(r"\b(visa|visas|passport|vaccin\w*|insurance|jet lag|jetlag)\b")
+# "What is a ryokan?", "What's the significance of cherry blossoms?" define a term: the glossary's ask.
+_DEFINE_FOCUS = re.compile(r"^what (?:is|are) (?:a|an) (?:\w+ ){0,2}\w+(?: \?)?$"
+                           r"|^what is the (?:significance|meaning|symbolism|origin) of ")
 
 _PLACES = None
 _BY_ID = None
@@ -318,7 +321,7 @@ class TravelDestinations(object):
     def propose(self, turn, ctx):
         focus = turn.focus or turn.text
         flight_time = find_aspect(focus) == "flight_time"
-        if (_LIVE.search(focus) and not flight_time) or _SKIP_FOCUS.search(focus):
+        if (_LIVE.search(focus) and not flight_time) or _SKIP_FOCUS.search(focus) or _DEFINE_FOCUS.search(focus):
             return []
         trip = bool(TRIP_WORDS & turn.wordset) or bool(_TRIP_PHRASE.search(turn.text))
         places = find_places(turn)

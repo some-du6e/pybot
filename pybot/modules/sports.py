@@ -339,8 +339,13 @@ SPECTATE_ASPECTS = frozenset([None, "beginner", "learn_time", "improve", "equipm
 # "My daughter has volleyball tryouts next week. How can she prepare?"
 _TRYOUT = re.compile(r"(?:^| )(?:try ?outs?|trying out|try out)(?= |$|\?)")
 TRYOUT_ASPECTS = frozenset([None, "training", "improve", "beginner"])
+# "Why is it important to warm up?" wants the reason (pybot/knowledge/fitness/exercise_science.py),
+# not these how-to answers.
+_WHY_ASK = re.compile(r"^(?:why|how come)(?= )|(?:^| )(?:important|importance|point of|purpose of|necessary)(?= |$)")
+HOWTO_ASPECTS = frozenset(["warmup", "recovery"])
 # "What does the setter do?", "What does a center back do?" ask about a role (the glossary), not technique.
-_ROLE_ASK = re.compile(r"^(?:what|who) (?:does|do) (?:a|an|the) (?:\w+ ){1,3}do(?= |$|\?)")
+_ROLE_ASK = re.compile(r"^(?:what|who) (?:does|do) (?:a|an|the) (?:\w+ ){1,3}do(?= |$|\?)"
+                       r"|^what (?:is|are) (?:a |an |the )?(?:\w+ ){0,2}\w+(?: \?)?$")
 # "Is 30 too old to start soccer?" wants "No, ..."; "Can adults learn to skate?" wants "Yes, ...".
 _TOO_LATE = re.compile(r"(?:^| )too (?:old|late)(?= |$|\?)")
 
@@ -733,6 +738,8 @@ class Sports(object):
             if context[0] == "skill":
                 aspect, skill = context
         if aspect in TIMELY and _NOW.search(focus):
+            return []
+        if aspect in HOWTO_ASPECTS and _WHY_ASK.search(focus):
             return []
         if aspect in COACH_ASPECTS and _COACH.search(text):
             aspect = "coaching"
