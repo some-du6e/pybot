@@ -68,6 +68,13 @@ ROUTES = [
     ("Is it warm enough to wear sandals this weekend?", "fashion.weather.should_i_wear", "70"),
     ("Heading out for a walk later. Do I need a coat?", "fashion.weather.should_i_wear", "50"),
     ("Do I need sunglasses when it's overcast?", "fashion.weather.should_i_wear", "uv"),
+    # Comfortable clothes for a setting: the setting's answer, not home loungewear.
+    ("What are some comfy clothes for a really hot summer day?", "fashion.comfort.setting", "linen"),
+    ("I need comfortable clothes for a long day of walking around the city.", "fashion.comfort.setting",
+     "cushioned"),
+    ("Any comfortable clothes for chilly autumn weekends?", "fashion.comfort.setting", "layer"),
+    ("What comfortable clothes should I wear for gardening?", "fashion.comfort.setting", "gloves"),
+    ("I want comfy clothes for lounging around the house. Any ideas?", "fashion.loungewear", "joggers"),
     # Trend asks about a fit, with the item only in the context.
     ("I'm shopping for jeans. What fits are popular right now?", "fashion.jeans", "straight"),
     # The weekend activities list steps aside for outfits.

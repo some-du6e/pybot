@@ -202,7 +202,13 @@ LISTS = [
              "clothes for home", "pajama*", "sweatpants", "joggers", "lounge set*", "comfortable outfit*"],
      "not": ["exercis*", "workout*", "work out", "working out", "gym", "running", "yoga", "hik*", "sport*",
              "to work", "for work", "at work", "office", "job", "workplace", "pregnan*", "maternity", "travel*",
-             "trip", "vacation", "plane", "flight", "camping", "camp", "outdoors", "trail*", "backpacking", "heatwave", "hot day", "car ride", "bus ride", "long drive", "sightseeing"],
+             "trip", "vacation", "plane", "flight", "camping", "camp", "outdoors", "trail*", "backpacking", "heatwave", "hot day", "car ride", "bus ride", "long drive", "sightseeing",
+             # Settings comfort.py answers ("comfortable clothes for hot weather / a long day on my feet / school"),
+             # and sleep (fashion.fabric.sleepwear): loungewear is for home and bare asks.
+             "hot", "heat", "summer", "humid*", "warm weather", "tropical", "cold", "freezing", "chilly", "winter",
+             "snow*", "fall", "autumn", "spring", "walking", "on my feet", "on your feet", "theme park",
+             "amusement park", "drive", "driving", "train ride", "school", "class", "classes", "college", "campus",
+             "university", "garden*", "yard work", "sleep*", "bed", "bedtime", "nurs*", "shift", "shifts", "scrubs"],
      "answers": ["Popular loungewear includes joggers or sweatpants, hoodies and sweatshirts, soft cotton "
                  "T-shirts, leggings, matching knit lounge sets, pajama sets and cozy cardigans. Look for soft, "
                  "breathable fabrics like cotton, modal or fleece."]},

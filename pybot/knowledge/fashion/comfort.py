@@ -34,6 +34,14 @@ _SETTINGS = [
     (["car ride", "long drive", "drive", "driving", "bus ride", "train ride"],
      "For a long ride, wear soft, stretchy layers: joggers or leggings, a cotton or modal tee, a hoodie or cardigan "
      "for the air conditioning, and slip-on shoes you can kick off. Skip tight waistbands and stiff denim."),
+    (["fall", "autumn", "spring", "mild", "in between weather", "transitional weather"],
+     "For fall and spring, comfortable layers work best: a soft tee or long-sleeve top, a cardigan, sweatshirt or "
+     "light jacket, stretchy jeans or joggers, and sneakers or ankle boots, so you can add or shed a layer as the "
+     "day warms up or cools down."),
+    (["garden", "gardening", "yard work", "yardwork"],
+     "For gardening, wear durable, breathable clothes you don't mind getting dirty: a cotton or quick-dry "
+     "long-sleeve shirt and a wide-brim hat against the sun, sturdy jeans or work pants, gardening gloves and "
+     "waterproof shoes or garden clogs. Knee pads or a kneeling pad save your knees."),
     (["school", "class", "classes", "college", "campus", "university"],
      "For school, comfortable and put together works best: jeans or joggers, a soft tee or sweatshirt, a hoodie or "
      "cardigan for chilly classrooms, and sneakers you can walk in all day."),
