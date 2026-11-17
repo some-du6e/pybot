@@ -73,7 +73,7 @@ ASPECTS = [
                 r"legends", r"who (are|were) (some|the) (\w+ )?(best|greatest|top|famous|biggest)(?! (teams?|clubs?|franchises?|nations?|countries|country|places|spots|courses|stadiums|leagues|events|races))",
                 r"who (are|were) (some|a few|any) (of )?(the )?(\w+ )?(best|greatest|top|most famous|famous|biggest|well known"
                 r"|notable|legendary|most successful|great)(?! (teams?|clubs?|franchises?|nations?|countries|country|places|spots|courses|stadiums|leagues|events|races))"]),
-    ("teams", [r"how many teams", r"(best|most successful|greatest|biggest|top|most popular|famous|winningest|most decorated"
+    ("teams", [r"how many teams", r"(best|most successful|greatest|biggest|top|most popular|popular|famous|winningest|most decorated"
                r"|dominant|strongest) (\w+ ){0,2}(teams?|clubs?|franchises?|nations?|countries|country)",
                r"(which|what) (team|club|country|nation|franchise) (has|have|won|is the most|holds)",
                r"which (teams|clubs|countries) (have|won)"]),
@@ -468,6 +468,35 @@ _DEFINE_IN = re.compile(r"^what (?:is|are) (?:a |an |the )?(?P<s>(?:\w+ ){0,2}\w
 # "Is 30 too old to start soccer?" wants "No, ..."; "Can adults learn to skate?" wants "Yes, ...".
 _TOO_LATE = re.compile(r"(?:^| )too (?:old|late)(?= |$|\?)")
 
+# A bare ask ("Any tips?") after a context that names a sport but no aspect: what the person is doing
+# says what the tips are for (_situation). Inferred aspects score a little under stated ones.
+_SIT_COACH = re.compile(r"(?:^| )(?:coach|coaching|coached) (?:a|an|my|our|the|his|her|their|this|youth|kids|junior)(?= )")
+_SIT_COMPETE = re.compile(r"(?:^| )(?:(?:playing|competing|racing|running|swimming|riding|skating|fighting|bowling|golfing|rowing"
+                          r"|entered|entering|signed up for|registered for|taking part in|participating in) (?:in )?(?:a|an|my|the"
+                          r"|our|this|next) (?:\w+ ){0,3}(?:event|tournament|match|race|competition|meet|championship|scramble"
+                          r"|outing|regatta|bout|fight|league game)|(?:my|a|his|her|our) (?:first|big|next|upcoming) (?:\w+ ){0,2}"
+                          r"(?:tournament|competition|race|meet|event|bout|fight|regatta))(?= |$|\?)")
+_SIT_IMPROVE = re.compile(r"(?:^| )(?:improv\w*|get(?:ting)? better|be better|better at|work(?:ing)? on|struggl\w*|having trouble"
+                          r"|trouble with|(?:can not|cannot) seem to|plateau\w*|stuck at|lower my|raise my|up my game"
+                          r"|to the next level)(?= |$|\?)")
+_SIT_GEAR = re.compile(r"(?:^| )(?:looking for|shopping for|buying|buy|need|getting|choosing|choose|picking|upgrading|replacing)"
+                       r" (?:a |an |some |my |new |a new |a good |good |a pair of |a new pair of |new pair of )?(?:(?:good|new|outdoor"
+                       r"|indoor|cheap|beginner|kids|youth|decent|first|right|best|used|leather|wooden|lightweight|budget"
+                       r"|affordable) )*(?:\w+ )?(?:ball|balls|basketball|football|volleyball|baseball|softball|bike|bicycle"
+                       r"|board|surfboard|snowboard|skateboard|racket|racquet|paddle|skis|skates|glove|gloves|bat|clubs"
+                       r"|helmet|shoes|sneakers|cleats|wetsuit|goggles|gear|equipment|kayak|stick|bow|darts|hoop)(?= |$|\?)")
+_SIT_START = re.compile(r"(?:^| )(?:learn\w* (?:to|how to)|new to|beginners?|novice|(?:just|recently) (?:started|began|took up|got"
+                        r" into|picked up|joined|signed up)|(?:starting|started|beginning) (?:out|up|to|a|an|with|in|on)?"
+                        r"|getting into|get into|got into|taking up|take up|took up|picking up|pick up"
+                        r"|(?:sign|signing|signed) (?:\w+ ){0,2}up (?:for|to)|(?:going|want|wants|would like|planning|plan|hoping"
+                        r"|decided|thinking about|thinking of|about) (?:to )?(?:try|trying|start|starting|learn|learning|take up"
+                        r"|taking up|begin)|first (?:lesson|class|session|practice)|never (?:played|tried|done))(?= |$|\?)")
+# What a "What are some popular X?" ask can list from a sport's own cells.
+LIST_ASPECTS = frozenset(["types", "events", "famous", "teams", "positions"])
+# "What is it?" and "How does it work?" after the same context still want the overview or the rules.
+INFER_SKIP = frozenset(["definition", "explain", "statement", "fact", "comparison", "quantity", "when", "why", "used_for",
+                        "opinion"])
+
 # A sport's own technique ask beats these broad advice aspects ("how can I improve my serve?").
 SKILL_BEATS = frozenset(["improve", "beginner", "training", "learn_time", "equipment", "first_time"])
 
@@ -572,6 +601,10 @@ GENERIC = {
     "bounce_back_team": ("After a loss, give everyone a little time, then talk first about what went well and pick just "
                          "one or two things to fix in the next practice. Set goals the players control, like effort, "
                          "communication and hustle, and celebrate progress, not only wins."),
+    "compete": ("Treat it like a normal practice: sleep well the night before, eat a familiar meal two or three hours "
+                "ahead, and arrive early to warm up and settle in. Once it starts, stick to your usual routine and think "
+                "about the next point, shot or lap rather than the result. Early nerves usually fade after the first few "
+                "minutes, so enjoy it."),
     "officiating": ("Most sports train new referees through a short certification course run by the governing body or "
                     "your local association, often online plus a field session, followed by a background check. You "
                     "start with youth games, which pay per match, and a mentor or assessor helps you move up."),
@@ -944,6 +977,20 @@ def _bare(text, name_words):
     return not [w for w in text.split() if w not in _BARE and w not in name_words]
 
 
+def _situation(text):
+    """The aspect a bare ask wants when the context names a sport but no aspect: coaching, watching,
+    competing in an event, working on their game, buying gear, or starting out (in that order)."""
+    if _COACH.search(text) or _SIT_COACH.search(text):
+        return "coaching"
+    if _WATCHING.search(text) and not _PLAYING.search(text):
+        return "spectator"
+    for aspect, rx in (("compete", _SIT_COMPETE), ("improve", _SIT_IMPROVE), ("equipment", _SIT_GEAR),
+                       ("beginner", _SIT_START)):
+        if rx.search(text):
+            return aspect
+    return None
+
+
 def _first_concern(text):
     """The worry the message states, earliest first: fear, can't swim, height, fitness, age."""
     best = None
@@ -1040,6 +1087,7 @@ class Sports(object):
             skills.extend(_BY_ID[sid]["_skills"])
         aspect, skill = find_aspect(focus, skills)
         bare = _bare(focus, name_words)
+        inferred = False
         if bare and _ROLE_ASK.search(focus):
             return []   # "I'm new to soccer. What does a center back do?" is the glossary's
         if bare:
@@ -1053,6 +1101,9 @@ class Sports(object):
             # "I'm going ice skating for the first time. What should I wear?" still asks what to wear.
             if whole[0] is not None and not (aspect in OWN_ASKS and whole[0] in SITUATIONS):
                 aspect, skill = whole
+            elif aspect is None and ranked and turn.qtype not in INFER_SKIP:
+                aspect = _situation(text)
+                inferred = aspect is not None
         elif aspect is None or aspect in SKILL_BEATS:
             # "I'm working on my serve. Any tips to improve?", "I'm worried there won't be enough snow.
             # Will the slopes be open?": the skill is in the context (an earlier aspect there wins).
@@ -1099,10 +1150,13 @@ class Sports(object):
         elif aspect in TRYOUT_ASPECTS and _TRYOUT.search(text):
             aspect = "tryouts"
         if aspect == "popular" and _LIST_POPULAR.search(focus):
-            # "What are some popular types?" can still take a types cell; other lists go to examples.
-            if not _ASPECT_RX["types"].search(focus):
+            # A list ask names what it lists after "popular": tournaments are events, players the famous
+            # ones, then teams, types and positions. Other lists ("popular brands") go to examples.
+            at = focus.find("popular")
+            listed = find_aspect(focus[at:], skills)[0] if at >= 0 else None
+            if listed not in LIST_ASPECTS:
                 return []
-            aspect = "types"
+            aspect = listed
         # A named athlete: "Who is Usain Bolt?", "Tell me about her." win over the sport's cells.
         if athletes:
             c = self._athlete(turn, focus, athletes, aspect, bare)
@@ -1134,7 +1188,7 @@ class Sports(object):
                 if cell and aspect == "late_start":
                     cell = _verdict(cell, focus, turn.qtype)
                 if cell:
-                    score = (SCORE_CELL if direct else SCORE_CELL - 0.04) - 0.03 * min(rank, 1)
+                    score = (SCORE_CELL if direct else SCORE_CELL - 0.04) - 0.03 * min(rank, 1) - 0.04 * inferred
                     return [Candidate(cell, score, self.name, "%s.%s" % (sid, aspect))]
             if aspect in ("motivation", "bounce_back") and (_COACH.search(text) or _LEADER.search(text)):
                 aspect += "_team"
@@ -1145,7 +1199,7 @@ class Sports(object):
                 if ranked:
                     # Where to watch and buy tickets are specific answers, which trends' popular-TV list (0.76) took.
                     score = SCORE_CELL if aspect in ("watch", "watch_place", "tickets") else SCORE_GENERIC
-                    return [Candidate(answer, score, self.name, "generic.%s" % aspect)]
+                    return [Candidate(answer, score - 0.04 * inferred, self.name, "generic.%s" % aspect)]
                 if _GAME_CUES & set(turn.words) and not _NOT_SPORT.search(text) and not _CHOOSE.search(focus):
                     return [Candidate(answer, SCORE_NO_SPORT, self.name, "generic.%s" % aspect)]
             return []
