@@ -1,5 +1,7 @@
 """Hobbies, books, arts and crafts, photography and collecting."""
 
+from .music_genres import GENRE_WORDS
+
 LISTS = [
     {"id": "hobby.hobbies",
      "any": ["hobby", "hobbies", "pastime*", "new interest*"],
@@ -67,7 +69,8 @@ LISTS = [
     {"id": "hobby.famous_artists",
      "any": ["famous artist*", "famous painter*", "painters", "artists"],
      "also": [["art", "paint*", "famous", "painter*", "great", "artists"]],
-     "not": ["music*", "song*", "singer*", "band*", "makeup", "tattoo*", "rap*", "hip hop", "record*"],
+     "not": ["music*", "song*", "singer*", "band*", "makeup", "tattoo*", "rap*", "record*", "listen*", "album*",
+             "concert*", "playlist*", "spotify", "similar"] + GENRE_WORDS,
      "answers": ["Some of the most famous painters are Leonardo da Vinci (Mona Lisa), Vincent van Gogh (The "
                  "Starry Night), Pablo Picasso, Claude Monet, Michelangelo, Rembrandt, Frida Kahlo and Georgia "
                  "O'Keeffe. Monet's water lilies and Van Gogh's sunflowers are great introductions."]},

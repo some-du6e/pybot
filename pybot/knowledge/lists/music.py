@@ -1,5 +1,7 @@
 """Music: genres, artists, instruments, services and dance."""
 
+from .music_genres import GENRE_WORDS
+
 LISTS = [
     {"id": "music.genres",
      "any": ["genre*", "type of music", "types of music", "kinds of music", "kind of music", "styles of music",
@@ -224,7 +226,7 @@ LISTS = [
     {"id": "music.famous_musicians",
      "any": ["musician*", "singer*", "artist*", "band*"],
      "also": [["famous", "greatest", "all time", "best", "legendary", "influential", "history"]],
-     "not": ["painter*", "paint*", "art", "makeup", "tattoo*", "martial"],
+     "not": ["painter*", "paint*", "art", "makeup", "tattoo*", "martial"] + GENRE_WORDS,
      "answers": ["Some of the most influential musicians of all time are the Beatles, Michael Jackson, Elvis "
                  "Presley, Bob Dylan, Aretha Franklin, Queen, Beyonce, Mozart and Beethoven, Louis Armstrong, Bob "
                  "Marley and Taylor Swift."]},
