@@ -33,7 +33,7 @@ ENTRIES = [
      "any": _LIGHTS,
      "also": [["why", "reason", "how come", "chosen", "picked", "chose"],
               ["red", "green", "yellow", "amber", "color", "colors", "colour", "colours"]],
-     "not": ["three", "four", "3", "4", "arrow", "arrows", "flashing", "blinking", "others", "some", "longer", "long",
+     "not": ["three", "four", "3", "4", "arrow", "arrows", "flash", "flashes", "flashing", "blink", "blinks", "blinking", "others", "some", "longer", "long",
              "so long", "wait"],
      "answers": ["Traffic lights borrowed their colors from railway signals: red has long meant danger and can be seen "
                  "from far away, so it means stop, and green became the go color after railroads dropped white, which "

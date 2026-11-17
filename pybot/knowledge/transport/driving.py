@@ -262,9 +262,15 @@ ENTRIES = [
      "ask": ""},
     {"id": "transport.driving.traffic_jams_why",
      "any": ["traffic jam", "traffic jams", "phantom jam*", "traffic congestion", "stop and go traffic", "gridlock",
-             "traffic backs up", "traffic slows"],
-     "also": [["why", "cause", "causes", "caused", "happen", "happens", "how come", "what makes", "reason", "reasons"]],
-     "not": ["now", "today", "right now", "current", "currently", "tonight", "this morning", "live", "avoid"],
+             "traffic backs up", "traffic slows", "backed up", "backs up", "slow down",
+             "slows down", "slowed down", "slowing down", "stop and go", "stop and start", "standstill",
+             "grinds to a halt", "no accident", "no crash", "for no reason", "out of nowhere", "crawl", "crawls",
+             "crawling"],
+     "also": [["why", "cause", "causes", "caused", "happen", "happens", "how come", "what makes", "reason", "reasons"],
+              ["traffic", "highway", "highways", "freeway", "freeways", "motorway", "motorways", "interstate", "gridlock",
+               "jam", "jams", "congestion", "rush hour"]],
+     "not": ["now", "today", "right now", "current", "currently", "tonight", "this morning", "live", "avoid", "sink",
+             "toilet", "drain", "drains", "pipe", "pipes", "computer", "phone", "internet", "wifi", "backup", "files"],
      "answers": ["Many jams start with no accident at all: in dense traffic, one driver brakes a little, the next brakes "
                  "harder, and the slowdown ripples backward as a stop-and-go wave, a so-called phantom jam. Lanes "
                  "merging, rubbernecking and simply more cars than the road can carry at rush hour do the rest. "

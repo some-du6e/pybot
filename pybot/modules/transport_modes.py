@@ -187,6 +187,11 @@ RECORD_KEYS = [("fastest", r"fastest|quickest"), ("busiest", r"busiest|most crow
 
 # Health asks are not about travel safety: "Is it safe to fly while pregnant?"
 _HEALTH = re.compile(r"\b(pregnan\w*|surgery|blood clots?|ear infection|covid|flu|a cold|heart condition|medical condition)\b")
+# In a lane-rule ask, "by myself" or "alone" counts the people in the car: "Can I use the carpool lane by myself in
+# an EV?" is answered by the HOV entries in knowledge/transport/road_rules.py, not by how safe EVs are or by the
+# general traffic-law cell.
+_LANE_RULE = re.compile(r"\b(carpool|car pool|hov|diamond|high occupancy) lanes?\b")
+_SAFE_WORD = re.compile(r"\b(safe|safer|safest|safety|safely|unsafe|dangerous|danger)\b")
 # A mode right after these is the one the user is moving away from: "instead of driving".
 _ALT = re.compile(r"\b(instead of|rather than|than|compared (to|with)|versus|vs|switch(ing)? from|moving from|no longer|not"
                   r"|stop(ped)?|quit|without|over)( (just|taking|using|driving"
@@ -389,6 +394,8 @@ class TransportModes(object):
         comparison = turn.qtype == "comparison" and len(modes) > 1
         for aspect, direct in order:
             if aspect == "safety" and _HEALTH.search(text):
+                return []
+            if aspect in ("safety", "rules") and _LANE_RULE.search(text) and not _SAFE_WORD.search(text):
                 return []
             reply = None
             for mid in _ranked(turn, found, focus_ids, aspect):

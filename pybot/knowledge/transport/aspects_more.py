@@ -124,7 +124,7 @@ ENTRIES = [
      "weight": 0.1},
     {"id": "transport.walking.daily_distance",
      "any": ["how many miles", "how many kilometers", "how many km", "how far", "too many miles", "too far",
-             "how much walking", "how many steps", "miles a day", "miles in one day", "miles in a day"],
+             "how much walking", "miles a day", "miles in one day", "miles in a day"],
      "also": [["walk", "walking", "on foot", "sightseeing", "exploring", "walking tour"],
               ["day", "a day", "one day", "in a day", "all day", "full day", "per day"]],
      "not": ["dog", "dogs", "puppy", "baby", "pregnant", "weight loss", "lose weight", "to lose", "commute",

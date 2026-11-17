@@ -11,7 +11,9 @@ _BUS = ["bus", "buses", "my bus", "the bus"]
 
 _PASS = ["monthly pass", "monthly passes", "month pass", "monthly bus pass", "monthly transit pass", "weekly pass",
          "weekly passes", "unlimited pass", "unlimited card", "unlimited metrocard", "monthly card", "monthly ticket",
-         "season ticket", "commuter pass", "30 day pass", "bus pass", "transit pass", "metro pass", "travelcard"]
+         "season ticket", "commuter pass", "30 day pass", "bus pass", "transit pass", "metro pass", "travelcard",
+         "metrocard", "weekly metrocard", "weekly card", "week pass", "7 day pass", "7 day card", "weekly ticket",
+         "travel pass", "subway pass", "pay per ride", "pay as you go", "fare cap", "fare capping"]
 _WORTH = ["worth", "worth it", "save", "saves", "saving", "cheaper", "pay off", "pays off", "better deal", "good deal",
           "should i get", "should i buy"]
 _QUICK = ["quicker", "faster", "fastest", "quickest", "less time", "save time"]
