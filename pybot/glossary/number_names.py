@@ -59,9 +59,6 @@ TERMS = [
      "def": "A number line is a straight line with numbers marked at equal steps, zero in the middle, positive "
             "numbers to the right and negative ones to the left. Adding means moving right and subtracting moving "
             "left, which makes it a great tool for learning both."},
-    {"term": "ordinal number", "aka": ["ordinal numbers", "ordinal"],
-     "def": "An ordinal number tells a position or order: first, second, third, 10th. Cardinal numbers like one, two "
-            "and three tell how many instead."},
     {"term": "cardinal number", "aka": ["cardinal numbers"],
      "def": "A cardinal number tells how many: one, two, three, 100. Ordinal numbers like first, second and third "
             "tell a position instead."},

@@ -81,7 +81,7 @@ TERMS = [
      "def": "The rainy season, or wet season, is the time of year when most of a region's rain falls, often for "
             "several months. Many tropical places, like India, Thailand and much of Africa, have a rainy season and "
             "a dry season instead of four seasons; in India it's the summer monsoon, from about June to September."},
-    {"term": "ordinal numbers", "aka": ["ordinal number", "ordinals"],
+    {"term": "ordinal numbers", "aka": ["ordinal number", "ordinals", "ordinal"],
      "def": "Ordinal numbers show position or order: first, second, third, fourth and so on, often written 1st, 2nd, "
             "3rd and 4th. Cardinal numbers (one, two, three) say how many, while ordinals say which place, like "
             "finishing 2nd in a race."},

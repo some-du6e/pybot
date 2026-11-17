@@ -19,7 +19,7 @@ class NumberNamesTest(unittest.TestCase):
             ("What does four score mean?", "glossary.def:four score"),
             ("What is the Fibonacci sequence?", "glossary.def:fibonacci sequence"),
             ("What's a number line?", "glossary.def:number line"),
-            ("What is an ordinal number?", "glossary.def:ordinal number"),
+            ("What is an ordinal number?", "glossary.def:ordinal numbers"),
         ]:
             self.assertEqual(note(msg), want, msg)
 
