@@ -431,6 +431,19 @@ _ITEMS = [
      "drop-off, a store take-back program (many electronics stores accept them free) or your town's hazardous "
      "waste day, and wipe your personal data first.", ["messy", "tangle*", "organiz*", "organis*", "hide",
                                                        "hiding", "clutter"]),
+    ("plastic_cups", ["plastic cup", "plastic cups", "solo cups", "red cups", "party cups", "clear cups",
+                      "smoothie cups", "iced coffee cups", "plastic drink cups"],
+     "Clear plastic cups marked 1, like iced-drink and smoothie cups, are accepted in some areas once rinsed, but "
+     "many programs don't take cups at all, and colored party cups marked 6 almost never are. Check the number on "
+     "the bottom against your local list; a reusable cup avoids the question.", []),
+    ("corks", ["cork", "corks", "wine cork", "wine corks"],
+     "Natural corks can't go in curbside recycling, but they're compostable if you chop them up, and some wine "
+     "shops and cork collection programs take them back. Plastic corks usually go in the trash.", []),
+    ("old_glasses", ["old glasses", "eyeglasses", "old eyeglasses", "prescription glasses", "reading glasses",
+                     "spectacles", "old sunglasses"],
+     "If you mean eyeglasses, donate them: many opticians and charities collect old pairs and pass them on to "
+     "people who need them. Drinking glasses can't go in the glass bin, because they melt at a different "
+     "temperature than bottles, so donate whole ones and wrap broken ones for the trash.", []),
     ("toys", ["toys", "old toys", "plastic toys"],
      "Most plastic toys can't go in curbside recycling, because they're made of mixed or unlabeled plastics. Donate "
      "toys that still work to charity shops, schools or toy libraries, and take electronic ones to an e-waste "

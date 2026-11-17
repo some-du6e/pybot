@@ -79,6 +79,9 @@ LANDS = [
     ("Are mugs and plates recyclable?", "school.recycle.ceramics"),
     ("What should I do with my old Christmas tree?", "school.recycle.christmas_tree"),
     ("Can I recycle plastic straws?", "school.recycle.straws"),
+    ("Can I recycle plastic cups?", "school.recycle.plastic_cups"),
+    ("Can wine corks be recycled?", "school.recycle.corks"),
+    ("What should I do with my old eyeglasses?", "school.recycle.old_glasses"),
     # recycling asks
     ("What can't be recycled?", "school.recycle.cant"),
     ("Why is recycling important?", "school.recycle.why"),
