@@ -100,9 +100,13 @@ ENTRIES = [
     {"id": "transport.car_buying.rent_under_25",
      "any": ["under 25", "under 21", "under twenty five", "young driver fee", "young renter fee", "underage fee",
              "too young to rent", "age to rent", "old do you have to be to rent", "old do i have to be to rent",
-             "minimum age to rent"],
+             "minimum age to rent", "my age", "because of my age", "due to my age", "i am 18", "i am 19", "i am 20",
+             "i am 21", "i am 22", "i am 23", "i am 24", "young driver*", "age limit*", "age requirement*",
+             "age restriction*", "age surcharge*"],
      "also": [["car", "cars", "rental car", "car rental", "car rentals", "hire car", "car hire", "hertz", "enterprise",
-               "avis", "suv", "van"]],
+               "avis", "suv", "van"],
+              ["rent", "rents", "renting", "rental*", "hire", "hire car", "car hire", "hertz", "enterprise", "avis",
+               "sixt", "budget"]],
      "answers": ["Yes, in most places: the big US companies rent to drivers from 20 or 21 (18 in New York and Michigan, "
                  "by law), but they add a young driver fee of about $20 to $40 a day and may limit you to smaller cars. "
                  "Hertz waives the fee for AAA members and several companies waive it for USAA members, so check your "

@@ -60,7 +60,10 @@ ASPECTS = [
                   r"how much time (should|do|would) (i|we) (spend|need|allow)", r"itinerar\w*",
                   r"is (a week|one week|two weeks|\w+ days) enough", r"(days|nights) (is|are) enough",
                   r"how many (islands|cities|towns|places|countries|stops|parks) (can|should|could|do) (i|we) "
-                  r"(see|visit|do|fit|cover)"]),
+                  r"(see|visit|do|fit|cover)",
+                  # "How should we split our time between Tokyo, Kyoto and Osaka?"
+                  r"(split|divide|spread|balance|allocate|share|break up) (up )?(our|my|the) (time|days|nights|week|weeks)",
+                  r"how (many days|many nights|long) (in|at|for) each", r"(days|nights|time) (in|at) each"]),
     ("budget", [r"on a budget", r"budget", r"cheap\w*", r"inexpensive", r"affordable", r"expensive", r"pricey",
                 r"save money", r"how much (does|will|would|is) (it|a trip|the trip|a week|a holiday|a vacation)( \w+){0,3} cost",
                 r"what (does|will|would) (a|an|the) (trip|week|holiday|vacation|\w+ day trip)( \w+){0,3} cost",
@@ -413,7 +416,8 @@ _CONTEXT_NOUNS = [
 ]
 
 # Comparisons and asks we should not answer from the table.
-_SKIP_FOCUS = re.compile(r"\b(visa|visas|passport|vaccin\w*|insurance|jet lag|jetlag)\b")
+# Duty-free prices and rental cleaning fees have their own answers (knowledge/travel/trip_aspects.py).
+_SKIP_FOCUS = re.compile(r"\b(visa|visas|passport|vaccin\w*|insurance|jet lag|jetlag|duty free|cleaning fees?)\b")
 # "What is a ryokan?", "What's the significance of cherry blossoms?", "What do cherry blossoms
 # symbolize?", "Why are cows sacred in India?", "What's the story behind the Trevi Fountain?" ask
 # what a thing is or means: the glossary's ask, not a trip cell.
