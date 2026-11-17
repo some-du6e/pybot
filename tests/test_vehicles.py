@@ -76,6 +76,64 @@ class BikeUpkeepTest(unittest.TestCase):
         self.assertNotEqual(c.module, "transport_modes", c.note)
 
 
+class InsuranceAircraftCarsTest(unittest.TestCase):
+    def says(self, msg, note, *needles):
+        c = ask(msg)
+        self.assertEqual(c.note, note, "%s -> %s %s" % (msg, c.module, c.note))
+        for n in needles:
+            self.assertIn(n, c.text, msg)
+        return c
+
+    def test_insurance(self):
+        self.says("Does comprehensive coverage pay if my car gets stolen?", "vehicles.insurance.comprehensive", "theft")
+        self.says("What exactly does collision coverage pay for?", "vehicles.insurance.collision", "guardrail")
+        self.says("My 17 year old just got her license. Why is adding her to our insurance so pricey?",
+                  "vehicles.insurance.new_driver", "good-student")
+        self.says("My car is 15 years old. Is it worth keeping full coverage?",
+                  "vehicles.insurance.old_car_full_coverage", "10%")
+        self.says("Will a speeding ticket make my car insurance go up?", "vehicles.insurance.after_accident", "20 to 25%")
+        self.says("What factors decide how much I pay for auto insurance?", "vehicles.insurance.price_factors", "credit")
+        self.says("How much car insurance am I legally required to have?", "vehicles.insurance.legal_minimum", "25/50/25")
+        self.says("How do I make a claim with my insurer after someone hit my car?", "vehicles.insurance.claim", "adjuster")
+
+    def test_insurance_near_misses(self):
+        for msg in ("What does my health insurance cover?", "Is travel insurance worth it for a short trip?",
+                    "Should I get pet insurance for my puppy?", "Do I need extra insurance on a rental car?"):
+            c = ask(msg)
+            self.assertFalse(c.note.startswith("vehicles.insurance"), "%s -> %s" % (msg, c.note))
+
+    def test_aircraft(self):
+        self.says("How does a helicopter stay in the air?", "vehicles.aircraft.helicopter_flight", "tail rotor")
+        self.says("I'm interested in helicopters. What are they used for?", "vehicles.aircraft.helicopter_uses", "rescue")
+        self.says("What are helicopters used for?", "glossary.use:helicopter", "rescue")
+        self.says("Which is better, Boeing or Airbus?", "vehicles.aircraft.boeing_airbus", "A320")
+        self.says("How many people fit on a 737?", "vehicles.aircraft.boeing_737", "one aisle")
+        self.says("How many passengers can a jumbo jet hold?", "vehicles.aircraft.boeing_747", "upper deck")
+        self.says("How high do airplanes fly?", "vehicles.aircraft.cruising_altitude", "35,000")
+        self.says("Is the plane flying on autopilot most of the time?", "vehicles.aircraft.autopilot", "takeoff")
+        self.says("What are those long white lines jets leave behind?", "vehicles.aircraft.contrails", "ice crystals")
+        self.says("Which airport is the busiest in the world?", "vehicles.aircraft.busiest_airport", "Atlanta")
+
+    def test_cars_and_trains(self):
+        self.says("I'm shopping for a pickup truck. What should I look for?", "vehicles.cars.pickup_buying", "tow")
+        self.says("What kinds of trucks are there?", "vehicles.cars.truck_types", "semi")
+        self.says("Is a minivan worth it for a family of five?", "vehicles.cars.minivan", "sliding doors")
+        self.says("Which cars have the best crash test ratings?", "vehicles.cars.safest", "IIHS")
+        self.says("Is a used Tesla a good idea? What should I check?", "vehicles.cars.used_ev", "battery")
+        self.says("What are the different kinds of trains?", "vehicles.trains.types", "Shinkansen")
+        self.says("Where do electric trains get their electricity from?", "vehicles.trains.electric_power", "pantograph")
+
+    def test_cars_and_trains_near_misses(self):
+        for msg in ("I'm starting a food truck. What should I consider?",
+                    "What are the different types of exercises to train my legs?",
+                    "How do I train my puppy to walk on a leash?",
+                    "I'm going hiking at high altitude. How do I avoid altitude sickness?",
+                    "I feel like I'm living my life on autopilot. How do I change that?",
+                    "We're hiking a trail this weekend. What should we bring?"):
+            c = ask(msg)
+            self.assertFalse(c.note.startswith("vehicles."), "%s -> %s" % (msg, c.note))
+
+
 class VehicleGlossaryTest(unittest.TestCase):
     def defines(self, msg, term):
         c = ask(msg)
@@ -96,6 +154,7 @@ class VehicleGlossaryTest(unittest.TestCase):
         self.defines("Have you heard of a tuk tuk?", "tuk tuk")
         self.defines("What is gap insurance?", "gap insurance")
         self.defines("What exactly is uninsured motorist coverage?", "uninsured motorist coverage")
+        self.defines("How does a car engine work?", "internal combustion engine")
 
     def test_other_senses_stay_quiet(self):
         for msg in ("What is a crossover?", "What is a convertible car seat?", "What is a black box in software testing?",

@@ -37,9 +37,9 @@ sharing), `modes_air_water.py` (plane, ferry, cruise). Format in `knowledge/tran
 - The mode after "instead of", "rather than" or "than" is not the one asked about; a bike or
   scooter after "take my" is luggage on the other mode ("bike on the train").
 - Cells may open with "Yes, ": it is dropped for asks that are not yes/no questions.
-- Stands down (STAND_DOWN) when the ask clause's first aspect is bike `size` or `choose` ("best bike for a
-  beginner", "what size should he get?"): the bicycle row's first_time and kids cells answered those off-facet,
-  and `knowledge/vehicles/bikes.py` has the answers. `storage` comes before `weather`, so "store my bike for
+- NO_FALLTHROUGH aspects (bike `size` and `choose`, `insurance`) end the search when the ask names them and
+  no mode has a cell: "best bike for a beginner" got the first-ride cell, "what size should he get?" the
+  kids cell and "worth keeping full coverage on my car?" the car's worth cell. `knowledge/vehicles/` answers. `storage` comes before `weather`, so "store my bike for
   the winter" reads the storage cell, not riding in the rain.
 - Skips live asks (fares, timetables, next bus, delays, "which bus should I take") but not place
   words alone ("in my city"), since the replies are general advice.

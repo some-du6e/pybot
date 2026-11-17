@@ -44,7 +44,7 @@ ASPECTS = [
     ("pets", r"dogs?|cats?|pets?|pupp(y|ies)|kittens?|service animals?|emotional support animals?"),
     ("documents", r"passports?|visas?|documents?|paperwork|birth certificate|real id|(photo|government) id|what id"
                   r"|international (driving|drivers|driver s) (permit|license|licence)|\bidp\b"),
-    # Bike sizing and which bike to buy: answered by pybot/knowledge/vehicles/bikes.py (STAND_DOWN).
+    # Bike sizing and which bike to buy: no cells, answered by pybot/knowledge/vehicles/bikes.py (NO_FALLTHROUGH).
     ("size", r"(what|which|right|correct|proper) size (of )?(\w+ )?(bike|bicycle|frame|e bike|ebike)s?|(bike|bicycle|frame) siz(e|es|ing)"
              r"|siz(e|ing) (a|my|the|your|his|her) (\w+ )?(bike|bicycle|frame)|(what|which) size (should|do|does|would|will) (i|he|she|we|they"
              r"|my \w+) (need|get|buy|ride|have)|inseam"),
@@ -157,9 +157,11 @@ SITUATIONAL = ("motion_sickness", "ears", "pets", "kids", "luggage", "weather", 
 # Aspects read only from the ask clause, never from the context.
 ASK_ONLY = frozenset(("decide", "opinion"))
 
-# Asks another module answers better: when the ask clause's first aspect is one of these, this
-# module says nothing ("What size bike does my son need?" is not a kids-on-a-bike ask).
-STAND_DOWN = frozenset(("size", "choose"))
+# Asks other modules answer when no mode has a cell: named in the ask clause with no cell, these
+# end the search instead of falling through to a later aspect. "What size bike does my son need?"
+# is not a kids-on-a-bike ask, and "Is it worth keeping full coverage on my car?" is not asking
+# whether a car is worth owning (pybot/knowledge/vehicles/ answers both).
+NO_FALLTHROUGH = frozenset(("size", "choose", "insurance"))
 
 # Superlative -> key of a mode's "records" cell. History asks ("the first car") read "oldest".
 RECORD_KEYS = [("fastest", r"fastest|quickest"), ("busiest", r"busiest|most crowded"),
@@ -347,8 +349,6 @@ class TransportModes(object):
         focus = turn.focus or text
         focus_ids = set(mid for _, _, mid in find_modes(focus))
         focus_aspects = find_aspects(focus)
-        if focus_aspects and focus_aspects[0] in STAND_DOWN:
-            return []
         if focus_aspects and all(a in GENERIC for a in focus_aspects):
             context = [a for a in find_aspects(text) if a in SITUATIONAL and a not in focus_aspects]
             order, from_focus = [(a, False) for a in context] + [(a, True) for a in focus_aspects], True
@@ -373,6 +373,8 @@ class TransportModes(object):
                 if reply is not None:
                     break
             if reply is None:
+                if direct and aspect in NO_FALLTHROUGH:
+                    return []
                 continue
             borrowed = used != aspect
             reply = pick(ctx.rng, reply)

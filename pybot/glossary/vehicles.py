@@ -146,6 +146,12 @@ TERMS = [
             "still common in Europe and much of the world."},
 
     # ---- car parts and safety
+    {"term": "internal combustion engine", "aka": ["car engine", "combustion engine", "gasoline engine", "gas engine",
+                                                   "petrol engine", "four stroke engine", "ice engine"],
+     "def": "A car engine is an internal combustion engine: in each cylinder a piston draws in air and fuel, squeezes "
+            "it, a spark plug ignites it, and the burst of hot gas drives the piston down before it pushes the "
+            "exhaust out, the four strokes. The pistons turn a crankshaft, which drives the wheels through the "
+            "transmission."},
     {"term": "catalytic converter", "aka": ["catalytic convertor"],
      "def": "A catalytic converter is the part of a car's exhaust that turns harmful gases, carbon monoxide, unburned "
             "fuel and nitrogen oxides, into carbon dioxide, water and nitrogen using platinum, palladium and "
