@@ -31,6 +31,8 @@ CELLS = {
         "etiquette": "In France, always say bonjour (bonsoir in the evening) when you walk into a shop or café, and "
                      "merci, au revoir when you leave; skipping it seems rude. Keep your voice down in restaurants, "
                      "and ask for l'addition when you want the bill, since it won't come on its own.",
+        "timezone": "France is on Central European Time (UTC+1, or UTC+2 in summer), usually 6 hours ahead of New "
+                    "York and 9 hours ahead of Los Angeles.",
     },
     "uk": {
         "tipping": "In the UK, tip 10 to 12.5% at restaurants when there's no service charge on the bill (many "
@@ -53,6 +55,8 @@ CELLS = {
         "money": "The UK uses the pound sterling (£, GBP), and contactless cards and phones work almost "
                  "everywhere, including buses and the Tube, so you'll need very little cash. Scotland and Northern "
                  "Ireland print their own notes, which are occasionally refused in England.",
+        "timezone": "The UK is on Greenwich Mean Time (UTC+0) in winter and British Summer Time (UTC+1) from late "
+                    "March to late October, usually 5 hours ahead of New York and 8 hours ahead of Los Angeles.",
     },
     "scotland": {
         "tipping": "Tipping in Scotland follows UK norms: 10 to 12.5% at restaurants when service isn't on the bill, "
@@ -72,6 +76,8 @@ CELLS = {
                   "lights. An alert app like AuroraWatch UK tells you when to look.",
         "money": "Scotland uses the British pound (£), with its own Scottish banknotes alongside Bank of England "
                  "ones; cards and contactless work almost everywhere, though small Highland shops may prefer cash.",
+        "timezone": "Scotland, like the rest of the UK, is on UTC+0 in winter and UTC+1 in summer, usually 5 hours "
+                    "ahead of New York and 8 hours ahead of Los Angeles.",
     },
     "ireland": {
         "tipping": "In Ireland, tip about 10 to 15% in restaurants for table service, unless a service charge is "
@@ -94,6 +100,8 @@ CELLS = {
                      "politely and a simple thanks go a long way.",
         "money": "Ireland uses the euro (€), while Northern Ireland, which is part of the UK, uses the pound; "
                  "cards and contactless work almost everywhere, even in pubs and taxis.",
+        "timezone": "Ireland is on the same time as the UK, UTC+0 in winter and UTC+1 in summer, usually 5 hours "
+                    "ahead of New York and 8 hours ahead of Los Angeles.",
     },
     "italy": {
         "tipping": "Tipping isn't expected in Italy: most restaurants add a coperto (cover charge) of €1 to €3 per "
@@ -124,6 +132,8 @@ CELLS = {
                      "ask for the bill (il conto) when you're ready, since it won't come on its own. Skip "
                      "cappuccino after a meal, and don't sit or snack on monuments like the Spanish Steps, which "
                      "can earn a fine.",
+        "timezone": "Italy is on Central European Time (UTC+1, or UTC+2 in summer), usually 6 hours ahead of New "
+                    "York and 9 hours ahead of Los Angeles.",
     },
     "venice": {
         "car": "You won't need a car in Venice: the historic centre has no roads, only canals and footbridges. "
@@ -158,6 +168,8 @@ CELLS = {
         "etiquette": "In Spain, greet people with hola or buenos días, and friends with two cheek kisses. Don't rush "
                      "meals (ask for la cuenta when you want the bill), keep beachwear for the beach, and expect "
                      "small-town shops to close from about 2 to 5 pm.",
+        "timezone": "Spain is on Central European Time (UTC+1, or UTC+2 in summer), usually 6 hours ahead of New "
+                    "York and 9 hours ahead of Los Angeles; the Canary Islands are an hour behind the mainland.",
     },
     "portugal": {
         "tipping": "Tipping in Portugal is modest: round up or leave 5 to 10% at restaurants for good service and a "
@@ -180,6 +192,8 @@ CELLS = {
                  "for what you eat.",
         "money": "Portugal uses the euro (€). Cards are widely accepted, but small cafés, markets and taxis may "
                  "want cash; Multibanco bank ATMs are everywhere, while Euronet machines charge high fees.",
+        "timezone": "Mainland Portugal and Madeira are on the same time as the UK, UTC+0 in winter and UTC+1 in "
+                    "summer, usually 5 hours ahead of New York; the Azores are an hour behind Lisbon.",
     },
     "amsterdam": {
         "tipping": "Tipping in the Netherlands is modest: service is included, so round up or leave 5 to 10% at "
@@ -196,6 +210,8 @@ CELLS = {
                      "old centre. The Dutch are direct, so don't take blunt answers personally.",
         "money": "The Netherlands uses the euro (€), and cards rule: many shops and cafés are card-only, and a few "
                  "still refuse credit cards, so a contactless debit card is handy.",
+        "timezone": "The Netherlands is on Central European Time (UTC+1, or UTC+2 in summer), usually 6 hours "
+                    "ahead of New York and 9 hours ahead of Los Angeles.",
     },
     "germany": {
         "tipping": "In Germany, round up or tip 5 to 10% at restaurants, and say the total you want to pay as you "
@@ -218,6 +234,8 @@ CELLS = {
         "money": "Germany uses the euro (€), and it loves cash more than most of Europe: some cafés, bakeries and "
                  "small restaurants still don't take cards, so carry some cash, though contactless is spreading "
                  "fast.",
+        "timezone": "Germany is on Central European Time (UTC+1, or UTC+2 in summer), usually 6 hours ahead of New "
+                    "York and 9 hours ahead of Los Angeles.",
     },
     "switzerland": {
         "tipping": "Tipping isn't expected in Switzerland, since service is included by law; locals round up or "
@@ -237,6 +255,8 @@ CELLS = {
                   "Migros, and free fountain water help.",
         "money": "Switzerland uses the Swiss franc (CHF), not the euro, though many shops and hotels take euros at "
                  "a poor rate and give change in francs. Cards and contactless work almost everywhere.",
+        "timezone": "Switzerland is on Central European Time (UTC+1, or UTC+2 in summer), usually 6 hours ahead of "
+                    "New York and 9 hours ahead of Los Angeles.",
     },
     "prague": {
         "tipping": "In Czechia, tip about 10% at restaurants and round up in cafés and pubs; tell the server the "
@@ -252,6 +272,8 @@ CELLS = {
         "money": "Czechia uses the Czech koruna (crown, CZK), not the euro. Cards and contactless work almost "
                  "everywhere; use bank ATMs, and avoid street exchange booths and Euronet ATMs, which give bad "
                  "rates.",
+        "timezone": "Czechia is on Central European Time (UTC+1, or UTC+2 in summer), usually 6 hours ahead of New "
+                    "York and 9 hours ahead of Los Angeles.",
     },
     "croatia": {
         "tipping": "In Croatia, tipping around 10% at restaurants is appreciated for good service, and rounding up "
@@ -269,6 +291,8 @@ CELLS = {
                   "September dates save money.",
         "money": "Croatia has used the euro (€) since 2023, when it replaced the kuna. Cards work in most places, "
                  "but keep some cash for small konobas, markets and island ferries.",
+        "timezone": "Croatia is on Central European Time (UTC+1, or UTC+2 in summer), usually 6 hours ahead of New "
+                    "York and 9 hours ahead of Los Angeles.",
     },
     "greece": {
         "tipping": "Tipping in Greece is appreciated but modest: leave 5 to 10% or round up at tavernas, give taxi "
@@ -295,6 +319,8 @@ CELLS = {
         "money": "Greece uses the euro (€). Cards are accepted in most hotels, restaurants and shops, but carry "
                  "cash for small tavernas, kiosks and island taxis, and use bank ATMs rather than Euronet "
                  "machines.",
+        "timezone": "Greece is on Eastern European Time (UTC+2, or UTC+3 in summer), usually 7 hours ahead of New "
+                    "York and 10 hours ahead of Los Angeles.",
     },
     "iceland": {
         "tipping": "Tipping isn't expected in Iceland, since service is included in prices, though leaving a little "
@@ -316,6 +342,8 @@ CELLS = {
                      "walk on the moss. Icelanders are informal, go by first names and don't expect tips.",
         "money": "Iceland uses the Icelandic króna (ISK), but you'll barely need cash: cards and phones work "
                  "everywhere, even for small purchases, and unstaffed gas stations need a card with a PIN.",
+        "timezone": "Iceland is on UTC+0 all year, with no daylight saving time: 5 hours ahead of New York in "
+                    "winter and 4 in summer, and the same as London in winter.",
     },
     "istanbul": {
         "tipping": "In Turkey, tip about 5 to 10% at restaurants in cash, round up taxi fares, and tip hammam "
@@ -337,6 +365,8 @@ CELLS = {
                      "displays of affection low-key in conservative neighbourhoods.",
         "money": "Turkey uses the Turkish lira (TRY). Cards are widely accepted in Istanbul, but carry cash for "
                  "bazaars, taxis and small shops, and pay in lira rather than euros or dollars for better prices.",
+        "timezone": "Turkey is on UTC+3 all year, with no daylight saving time: 8 hours ahead of New York in "
+                    "winter and 7 in summer, and 11 or 10 hours ahead of Los Angeles.",
     },
     "europe": {
         "tipping": "Tipping in Europe is much smaller than in the US: service is usually included, so round up or "
@@ -354,5 +384,8 @@ CELLS = {
         "language": "English will get you by in most of Europe's cities and tourist areas, especially in the "
                     "Netherlands, Scandinavia and Germany. It's less common in rural Spain, Italy and France, where "
                     "hello, please and thank you in the local language go a long way.",
+        "timezone": "Most of continental Europe is on Central European Time (UTC+1, or UTC+2 in summer), usually 6 "
+                    "hours ahead of New York; the UK, Ireland and Portugal are an hour behind that, and Greece and "
+                    "Finland an hour ahead.",
     },
 }

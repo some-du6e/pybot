@@ -30,6 +30,9 @@ CELLS = {
         "monsoon": "Japan's rainy season (tsuyu) runs from early June to mid-July across most of the country, while "
                    "Hokkaido barely gets one; typhoons are most likely from August to October, mainly in Okinawa "
                    "and the south. Tsuyu means humid drizzle more than all-day downpours, so trips still work.",
+        "timezone": "Japan is on Japan Standard Time (UTC+9) all year, with no daylight saving time: 14 hours "
+                    "ahead of New York in winter and 13 in summer, and 17 or 16 hours ahead of Los Angeles. When "
+                    "it's 8 pm in New York, it's 9 or 10 am the next day in Tokyo.",
     },
     "thailand": {
         "tipping": "Tipping isn't required in Thailand, but it's appreciated: leave the change or 20 to 50 baht at "
@@ -53,6 +56,8 @@ CELLS = {
                    "coast (Phuket, Krabi), with the heaviest rain in September; the Gulf islands like Koh Samui get "
                    "theirs from October to December. Rain usually comes in short afternoon downpours, and prices "
                    "drop.",
+        "timezone": "Thailand is on Indochina Time (UTC+7) all year, with no daylight saving time: 12 hours ahead "
+                    "of New York in winter and 11 in summer, and 15 or 14 hours ahead of Los Angeles.",
     },
     "bali": {
         "tipping": "Tipping in Bali isn't required, but it's appreciated: many restaurants add a 5 to 10% service "
@@ -77,6 +82,9 @@ CELLS = {
         "money": "Bali uses the Indonesian rupiah (IDR), with big numbers: a simple meal might cost 50,000 rupiah. "
                  "Cards work in hotels and nicer restaurants, but carry cash for warungs, markets and drivers, and "
                  "use ATMs attached to banks.",
+        "timezone": "Bali is on Central Indonesia Time (UTC+8), an hour ahead of Jakarta, with no daylight saving "
+                    "time: 13 hours ahead of New York in winter and 12 in summer, and 16 or 15 hours ahead of Los "
+                    "Angeles.",
     },
     "vietnam": {
         "tipping": "Tipping isn't required in Vietnam, but it's appreciated: leave small change or 5 to 10% at nicer "
@@ -99,6 +107,8 @@ CELLS = {
         "money": "Vietnam uses the dong (VND), with notes up to 500,000 dong (about $20). Cash rules at street "
                  "stalls, markets and taxis, while hotels and nicer restaurants take cards; the blue 20,000 and "
                  "500,000 notes look alike, so check before you pay.",
+        "timezone": "Vietnam is on Indochina Time (UTC+7) all year, with no daylight saving time: 12 hours ahead "
+                    "of New York in winter and 11 in summer, and 15 or 14 hours ahead of Los Angeles.",
     },
     "korea": {
         "tipping": "Tipping isn't expected in South Korea, and people may be puzzled if you leave extra; upscale "
@@ -123,6 +133,9 @@ CELLS = {
                      "eldest start eating first. Don't stick chopsticks upright in rice.",
         "money": "South Korea uses the won (KRW). Cards and phones work almost everywhere, even in taxis and "
                  "markets, but carry some cash for street food, and use a T-money card for transport.",
+        "timezone": "South Korea is on Korea Standard Time (UTC+9), the same as Japan, with no daylight saving "
+                    "time: 14 hours ahead of New York in winter and 13 in summer, and 17 or 16 hours ahead of Los "
+                    "Angeles.",
     },
     "china": {
         "tipping": "Tipping isn't customary in China and may even be refused in restaurants; the exception is "
@@ -141,6 +154,9 @@ CELLS = {
         "etiquette": "In China, use both hands to give or take business cards and gifts, don't stick chopsticks "
                      "upright in rice, and let the host order and pay at group meals. Haggle at markets but not in "
                      "fixed-price shops, and avoid gifts of clocks, which are linked to death.",
+        "timezone": "All of China runs on one time zone, China Standard Time (UTC+8), with no daylight saving "
+                    "time: 13 hours ahead of New York in winter and 12 in summer, and 16 or 15 hours ahead of Los "
+                    "Angeles.",
     },
     "india": {
         "tipping": "In India, tip about 10% at restaurants if no service charge is added, and give small amounts "
@@ -173,6 +189,9 @@ CELLS = {
         "money": "India uses the rupee (₹, INR). Cash is still essential for street food, rickshaws and markets, "
                  "while hotels and restaurants take cards; visitors can't bring rupees in from abroad, so use an "
                  "ATM on arrival.",
+        "timezone": "India uses a single time zone, India Standard Time (UTC+5:30), with no daylight saving time: "
+                    "10.5 hours ahead of New York in winter and 9.5 in summer, and 13.5 or 12.5 hours ahead of Los "
+                    "Angeles.",
     },
     "singapore": {
         "tipping": "Tipping isn't expected in Singapore: restaurants add a 10% service charge plus GST, and nobody "
@@ -189,6 +208,8 @@ CELLS = {
                      "tissues on a table means the seat is taken.",
         "money": "Singapore uses the Singapore dollar (SGD), and cards and contactless work almost everywhere, "
                  "including the MRT; some hawker stalls take only cash or QR payments, so carry a little cash.",
+        "timezone": "Singapore is on UTC+8 all year, with no daylight saving time: 13 hours ahead of New York in "
+                    "winter and 12 in summer, and 16 or 15 hours ahead of Los Angeles.",
     },
     "dubai": {
         "tipping": "In Dubai, many restaurants add a service charge, but tipping another 10 to 15% is common; round "
@@ -208,6 +229,8 @@ CELLS = {
                    "air-conditioned.",
         "money": "Dubai uses the UAE dirham (AED), pegged to the US dollar at about 3.67; cards are accepted "
                  "almost everywhere, but carry some cash for the souks, small shops and the abra water taxis.",
+        "timezone": "Dubai is on Gulf Standard Time (UTC+4) all year: 9 hours ahead of New York in winter and 8 in "
+                    "summer, and 12 or 11 hours ahead of Los Angeles.",
     },
     "maldives": {
         "tipping": "Maldives resorts add a 10% service charge, but many guests also tip their butler, room "
@@ -223,5 +246,8 @@ CELLS = {
                    "and still warm.",
         "money": "The Maldives uses the rufiyaa (MVR), but resorts price everything in US dollars and charge it to "
                  "your room, so you rarely need cash; bring small US bills for tips.",
+        "timezone": "The Maldives is on UTC+5 all year, 10 hours ahead of New York in winter and 9 in summer, "
+                    "though some resorts set their clocks an hour ahead on their own island time to give guests "
+                    "more daylight.",
     },
 }

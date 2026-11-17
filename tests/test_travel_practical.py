@@ -145,6 +145,20 @@ PRACTICAL = [
     ("I'm planning a trip to Switzerland. What currency do they use?", "switzerland.money", "Swiss franc"),
     ("I'm going to Peru. Should I bring cash or will cards work?", "peru.money", "sol"),
     ("What currency is used in the Czech Republic?", "prague.money", "koruna"),
+    # time zones: one place against the US, or two places compared (January and July)
+    ("What time zone is Japan in?", "japan.timezone", "UTC+9"),
+    ("I'm flying to Tokyo next week. How many hours ahead is Japan?", "japan.timezone", "14 hours ahead"),
+    ("I'm traveling to Italy. What's the time difference with the US?", "italy.timezone", "6 hours ahead"),
+    ("Is Hawaii behind California?", "hawaii.timezone", "2 hours behind Los Angeles"),
+    ("I need to call a client in New York and I'm in Seattle. What's the time difference?", "nyc.timezone",
+     "3 hours ahead"),
+    ("What's the time difference between Tokyo and Paris?", "tokyo.timezone_pair", "8 hours ahead of Paris"),
+    ("What's the time difference between London and New York?", "london.timezone_pair", "5 hours ahead"),
+    ("What's the time difference between Sydney and Los Angeles?", "australia.timezone_pair", "19 hours ahead"),
+    ("What's the time difference between India and New York?", "india.timezone_pair", "10.5 hours"),
+    ("How far ahead is Bali from London?", "bali.timezone_pair", "8 hours ahead of London"),
+    ("I'm moving to Spain next year. What's the time difference with New York?", "spain.timezone_pair", "6 pm"),
+    ("We're moving to Spain next year. What plugs do they use there?", "spain.plugs", "Type C"),
     # vacation rentals and B&Bs are where-to-stay asks
     ("I'm going to Paris next month and want to rent an apartment. Any tips?", "paris.stay", "Marais"),
     ("I'm planning a trip to Bali and want to stay in a villa. Any suggestions?", "bali.stay", "Ubud"),
@@ -176,7 +190,6 @@ STAND_DOWN = [
     "Which side of the road do they drive on in Hawaii?",
     "When is cherry blossom season in Peru?",
     "What time do restaurants serve dinner in Yellowstone?",
-    "We're moving to Spain next year. What plugs do they use there?",
     "What causes the northern lights in Iceland?",
     "I'm planning a trip to Japan from London. How long is the flight?",
 ]
@@ -190,6 +203,7 @@ NOT_PRACTICAL = [
     ("What should I pack for France?", "france.dress"),
     ("What should I pack for Spain in summer?", "spain.dress"),
     ("I'm traveling to Thailand. What dishes should I try?", "thailand.meals"),
+    ("I'm flying to Paris. How many hours ahead should I get to the airport?", "paris.timezone"),
     ("I'm planning a trip to Japan with my family. What are some popular tourist attractions?", "japan.kids"),
     ("We're taking the kids to Hawaii and they love the beach. Which ones are best?", "hawaii.kids"),
 ]

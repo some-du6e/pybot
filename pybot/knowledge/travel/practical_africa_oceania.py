@@ -21,6 +21,9 @@ CELLS = {
         "etiquette": "Australians are laid-back: use first names, take your turn shouting (buying) a round at the "
                      "pub, and bring something to share at a barbecue. Swim between the flags, wear sunscreen, and "
                      "respect Aboriginal sacred sites, such as Uluru, which visitors may no longer climb.",
+        "timezone": "Sydney and Melbourne are on UTC+10, or UTC+11 with daylight saving from October to April, "
+                    "about 14 to 16 hours ahead of New York; Brisbane skips daylight saving, and Perth is 2 to 3 "
+                    "hours behind Sydney.",
     },
     "new_zealand": {
         "tipping": "Tipping isn't expected in New Zealand; leave about 10% only for exceptional service.",
@@ -36,6 +39,9 @@ CELLS = {
                   "save money.",
         "money": "New Zealand uses the New Zealand dollar (NZD), and cards and contactless work almost everywhere, "
                  "even at small cafés, though some places add a small card surcharge.",
+        "timezone": "New Zealand is on UTC+12, or UTC+13 with daylight saving from late September to early April, "
+                    "about 16 to 18 hours ahead of New York and 19 to 21 ahead of Los Angeles, among the first "
+                    "places to see each new day.",
     },
     "egypt": {
         "tipping": "In Egypt, tipping (baksheesh) is expected for almost every service: leave about 10% at "
@@ -52,6 +58,8 @@ CELLS = {
                  "respectful and keeps the sun off.",
         "money": "Egypt uses the Egyptian pound (EGP). Cash is king for taxis, markets and tips, so carry small "
                  "notes; hotels and bigger restaurants take cards, and ATMs are common in cities.",
+        "timezone": "Egypt is on UTC+2, or UTC+3 in summer since it brought back daylight saving time in 2023, "
+                    "which keeps it usually 7 hours ahead of New York and 10 hours ahead of Los Angeles.",
     },
     "morocco": {
         "tipping": "Tipping is customary in Morocco: leave about 10% at restaurants, a few dirhams at cafés, and tip "
@@ -74,6 +82,8 @@ CELLS = {
         "money": "Morocco uses the dirham (MAD), a closed currency you get on arrival from ATMs or exchange "
                  "offices. You need cash in the souks, taxis and small restaurants, while riads and big hotels "
                  "take cards.",
+        "timezone": "Morocco stays on UTC+1 most of the year, switching back to UTC+0 during Ramadan: 6 hours "
+                    "ahead of New York in winter and 5 in summer.",
     },
     "south_africa": {
         "tipping": "In South Africa, tip 10 to 15% at restaurants, a few rand to car guards and petrol attendants, "
@@ -89,6 +99,8 @@ CELLS = {
                    "animals on rural roads.",
         "money": "South Africa uses the rand (ZAR). Cards and contactless are accepted almost everywhere, even at "
                  "markets, but carry some cash for tips to car guards and petrol attendants.",
+        "timezone": "South Africa is on South Africa Standard Time (UTC+2) all year, with no daylight saving time: "
+                    "7 hours ahead of New York in winter and 6 in summer, and 10 or 9 hours ahead of Los Angeles.",
     },
     "safari": {
         "tipping": "On safari, tip your guide about $10 to $20 per person per day and the camp staff about $5 to $10 "
@@ -111,5 +123,8 @@ CELLS = {
         "money": "On safari, US dollars are widely used for tips and some park fees in Kenya and Tanzania (bring "
                  "newer bills, printed after 2009), and lodges take cards; South Africa, Botswana and Namibia have "
                  "their own currencies, and cards work well there.",
+        "timezone": "East Africa (Kenya, Tanzania, Uganda) is on UTC+3 and southern Africa (South Africa, "
+                    "Botswana, Zambia) on UTC+2, neither with daylight saving time: Nairobi is 8 hours ahead of "
+                    "New York in winter and 7 in summer.",
     },
 }

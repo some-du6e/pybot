@@ -28,6 +28,9 @@ CELLS = {
         "etiquette": "In Mexico, greet people with buenos días or buenas tardes before asking anything, use usted "
                      "with older people, and expect a relaxed approach to time. In older buildings, put toilet "
                      "paper in the bin rather than flushing it.",
+        "timezone": "Mexico City is on UTC-6 all year, since Mexico dropped daylight saving in 2022: the same as "
+                    "Chicago in winter and an hour behind it in summer. Cancún and the Riviera Maya stay on UTC-5, "
+                    "matching New York in winter.",
     },
     "costa_rica": {
         "tipping": "In Costa Rica, a 10% service charge is included in restaurant bills by law, so extra tipping is "
@@ -50,6 +53,8 @@ CELLS = {
                   "instead of a rental car.",
         "money": "Costa Rica uses the colón (CRC), but US dollars are widely accepted in tourist areas, and cards "
                  "work in hotels and most restaurants; carry small bills in colones for sodas, buses and markets.",
+        "timezone": "Costa Rica is on UTC-6 all year, with no daylight saving time: the same as Chicago in winter "
+                    "and an hour behind it in summer, so 1 or 2 hours behind New York.",
     },
     "peru": {
         "tipping": "In Peru, tip about 10% at restaurants if service isn't included, and plan to tip your guides, "
@@ -67,6 +72,8 @@ CELLS = {
                   "entry tickets for Machu Picchu, which can add $150 or more.",
         "money": "Peru uses the sol (PEN). Cards work in hotels and nicer restaurants in Lima and Cusco, but carry "
                  "cash in soles for markets, taxis and small towns, with a few clean US dollars as a backup.",
+        "timezone": "Peru is on UTC-5 all year, with no daylight saving time: the same as New York in winter and "
+                    "an hour behind it in the US summer.",
     },
     "canada": {
         "tipping": "Tipping in Canada works like in the US: 15 to 20% at restaurants, a dollar or two per drink at "
@@ -88,16 +95,23 @@ CELLS = {
                   "Banff in summer.",
         "money": "Canada uses the Canadian dollar (CAD), nicknamed the loonie, and cards and tap payments work "
                  "almost everywhere; US dollars are sometimes accepted near the border, but at poor rates.",
+        "timezone": "Canada spans six time zones, from Newfoundland (UTC-3:30) to the Pacific: Toronto, Montreal "
+                    "and Ottawa share New York's Eastern Time, Calgary and Banff are on Mountain Time, and "
+                    "Vancouver matches Los Angeles.",
     },
     "alaska": {
         "aurora": "Fairbanks is one of the best places on earth to see the northern lights, from late August "
                   "to mid-April on dark, clear nights; Anchorage sees them less often because of city lights and "
                   "cloud.",
+        "timezone": "Most of Alaska is on Alaska Time (UTC-9, or UTC-8 in summer): 1 hour behind Los Angeles and 4 "
+                    "hours behind New York all year.",
     },
     "washington_dc": {
         "blossoms": "Washington, DC's cherry blossoms around the Tidal Basin usually peak in late March or early "
                     "April, and the National Cherry Blossom Festival runs for about four weeks from mid-March. Go "
                     "at sunrise on a weekday to beat the crowds.",
+        "timezone": "Washington, DC is on Eastern Time (UTC-5, or UTC-4 in summer), the same as New York: 3 hours "
+                    "ahead of California and usually 5 hours behind London.",
     },
     "caribbean": {
         "tipping": "In the Caribbean, many resorts and restaurants add a 10 to 15% service charge; if not, tip 15 to "
@@ -116,16 +130,68 @@ CELLS = {
         "money": "Most Caribbean islands accept US dollars, and Puerto Rico, the US Virgin Islands and Turks and "
                  "Caicos use them officially; others have their own currency, like the Jamaican dollar or the "
                  "Dominican peso, and cards work at resorts.",
+        "timezone": "Most Caribbean islands, including Puerto Rico, Aruba, Barbados and the Dominican Republic, "
+                    "are on Atlantic Time (UTC-4) all year, an hour ahead of New York in winter and the same in "
+                    "summer; Jamaica stays on UTC-5, and the Bahamas follow New York's clock.",
     },
     "nyc": {
         "etiquette": "New York etiquette is about keeping things moving: walk briskly and step aside if you stop, "
                      "let people off the subway before you board, don't block the doors or take extra seats, and "
                      "have your order ready at delis and coffee counters. Tip 18 to 22% at restaurants.",
+        "timezone": "New York is on Eastern Time (UTC-5, or UTC-4 in summer): 3 hours ahead of California, 1 hour "
+                    "ahead of Chicago, and usually 5 hours behind London.",
     },
     "hawaii": {
         "etiquette": "In Hawaii, respect the land and the culture: don't take lava rocks or sand, stay on marked "
                      "trails, keep your distance from sea turtles and monk seals, and use reef-safe sunscreen. "
                      "Drive with aloha (let people merge, skip the horn), and take your shoes off when you enter a "
                      "home.",
+        "timezone": "Hawaii is on Hawaii-Aleutian Standard Time (UTC-10) all year, with no daylight saving time: 2 "
+                    "hours behind Los Angeles and 5 behind New York in winter, and 3 and 6 hours behind in summer.",
+    },
+    "miami": {
+        "timezone": "Miami is on Eastern Time (UTC-5, or UTC-4 in summer), the same as New York: 3 hours ahead of "
+                    "California and usually 5 hours behind London.",
+    },
+    "disney_world": {
+        "timezone": "Orlando and Disney World are on Eastern Time (UTC-5, or UTC-4 in summer), the same as New "
+                    "York and 3 hours ahead of California.",
+    },
+    "chicago": {
+        "timezone": "Chicago is on Central Time (UTC-6, or UTC-5 in summer): 1 hour behind New York and 2 hours "
+                    "ahead of Los Angeles.",
+    },
+    "new_orleans": {
+        "timezone": "New Orleans is on Central Time (UTC-6, or UTC-5 in summer): 1 hour behind New York and 2 "
+                    "hours ahead of Los Angeles.",
+    },
+    "los_angeles": {
+        "timezone": "Los Angeles is on Pacific Time (UTC-8, or UTC-7 in summer): 3 hours behind New York, 2 behind "
+                    "Chicago, and usually 8 hours behind London.",
+    },
+    "san_francisco": {
+        "timezone": "San Francisco is on Pacific Time (UTC-8, or UTC-7 in summer): 3 hours behind New York, 2 "
+                    "behind Chicago, and usually 8 hours behind London.",
+    },
+    "las_vegas": {
+        "timezone": "Las Vegas is on Pacific Time (UTC-8, or UTC-7 in summer), the same as Los Angeles: 3 hours "
+                    "behind New York.",
+    },
+    "yosemite": {
+        "timezone": "Yosemite is on Pacific Time (UTC-8, or UTC-7 in summer), the same as the rest of California: "
+                    "3 hours behind New York.",
+    },
+    "yellowstone": {
+        "timezone": "Yellowstone is on Mountain Time (UTC-7, or UTC-6 in summer): 2 hours behind New York and 1 "
+                    "hour ahead of California.",
+    },
+    "grand_canyon": {
+        "timezone": "Arizona stays on Mountain Standard Time (UTC-7) all year, so the Grand Canyon matches Los "
+                    "Angeles in summer and is an hour ahead of it in winter, and 2 or 3 hours behind New York; the "
+                    "Navajo Nation does use daylight saving.",
+    },
+    "cancun": {
+        "timezone": "Cancún and the Riviera Maya are on UTC-5 all year, with no daylight saving time: the same as "
+                    "New York in winter and an hour behind it in summer.",
     },
 }

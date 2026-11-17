@@ -32,7 +32,7 @@ import re
 from ..core.types import Candidate
 from ..knowledge.travel import (places_africa_oceania, places_americas, places_asia, places_europe,
                                 practical_africa_oceania, practical_americas, practical_asia, practical_europe,
-                                places_more, trip_styles)
+                                places_more, time_zones, trip_styles)
 from ..understanding.normalize import normalize
 
 TABLES = (places_europe, places_asia, places_americas, places_africa_oceania)
@@ -67,6 +67,9 @@ ASPECTS = [
                r" (so |really |very )?(late|early)", r"late (dinners?|lunch(es)?|eaters?)",
                r"what time (is|are) (dinner|lunch|breakfast|meals?)",
                r"(restaurants?|kitchens?) (usually |typically |normally )?(open|close|start serving)( for dinner)?"]),
+    ("timezone", [r"time ?zones?", r"time difference", r"(how many )?hours? (ahead|behind)(?! (of time|should|do|to|for|i|we)\b)", r"what time is it (in|there)",
+                  r"how far (ahead|behind)", r"(ahead|behind) (of )?(new york|the us|us|london|california|the east coast"
+                  r"|the west coast|home|my time)"]),
     ("tipping", [r"tipping", r"tips? (are |is )?(expected|customary|required|necessary|included|mandatory|appreciated|normal"
                  r"|common|the norm)",
                  r"(do|should|must|will|would|are|can) (i|we|you|people|tourists|visitors|travell?ers|americans|locals|one)"
@@ -283,8 +286,8 @@ TRIP_ASPECTS = frozenset(("best_time", "stay", "souvenirs", "crafts", "daytrips"
 # whatever the reason for asking, so they need no trip cue; for an ambiguous name, "in Paris" or
 # "for Sydney" is enough to mean the place.
 PRACTICAL_ASPECTS = frozenset(("tipping", "plugs", "water", "driving", "dress", "meals", "language", "aurora",
-                               "blossoms", "foliage", "monsoon"))
-_IN_PLACE = re.compile(r"\b(in|for|to|around|across|throughout)$")
+                               "blossoms", "foliage", "monsoon", "timezone", "money"))
+_IN_PLACE = re.compile(r"\b(in|for|to|around|across|throughout|between|and|from|than)$")
 
 # US places: as a flight's origin ("from New York") they leave the US-based flight times valid.
 US_PLACES = frozenset(("nyc", "grand_canyon", "hawaii", "maui", "oahu", "kauai", "big_island", "las_vegas",
@@ -531,17 +534,19 @@ class TravelDestinations(object):
         trip = bool(TRIP_WORDS & turn.wordset) or bool(_TRIP_PHRASE.search(turn.text)) \
             or bool(_DEST_STRONG.search(turn.text))
         places = find_places(turn)
+        # Practical asks are about the place whatever brings you there, home included.
+        practical = (find_aspect(focus) in PRACTICAL_ASPECTS) or bool(find_aspect(focus, SEASONAL))
         # "I live in London" / "we're moving to Spain": that place is home, not a trip.
-        places = [x for x in places if not _HOME.search(" ".join(turn.words[max(0, x[0] - 3):x[0]]))]
-        if not places or (_RESIDENT.search(turn.text) and not trip):
+        if not practical:
+            places = [x for x in places if not _HOME.search(" ".join(turn.words[max(0, x[0] - 3):x[0]]))]
+        if not places or (_RESIDENT.search(turn.text) and not trip and not practical):
             return []
         trip = trip or any(_before_is_trip(turn, i) for i, _, adj, _ in places if not adj)
-        practical = (find_aspect(focus) in PRACTICAL_ASPECTS) or bool(find_aspect(focus, SEASONAL))
         places = [x for x in places if _place_ok(turn, x[0], x[1], x[2], x[3], trip, practical)]
         if not places:
             return []
         ranked = _ranked(turn, places)
-        if len(ranked) > 1 and turn.qtype == "comparison":
+        if len(ranked) > 1 and turn.qtype == "comparison" and find_aspect(focus) != "timezone":
             return []
         place_words = set()
         for _, _, _, name in places:
@@ -590,6 +595,15 @@ class TravelDestinations(object):
                 if origins - US_PLACES:
                     return []
                 ranked = [pid for pid in ranked if pid not in origins]
+            # "What's the time difference between Tokyo and Paris?" compares the two places' clocks.
+            roots = []
+            for pid in ranked:
+                root = _BY_ID[pid].get("parent") or pid
+                if root not in [r for r, _ in roots]:
+                    roots.append((root, pid))
+            if aspect == "timezone" and len(roots) > 1:
+                text = time_difference(places, roots[0][1], roots[1][1])
+                return [Candidate(text, 0.8, self.name, "%s.timezone_pair" % roots[0][1])] if text else []
             for rank, pid in enumerate(ranked):
                 text, depth, direct = _cell(pid, aspect)
                 if text:
@@ -606,6 +620,63 @@ class TravelDestinations(object):
                 score = (0.6 if turn.qtype != "statement" else 0.5) - 0.05 * depth
                 return [Candidate(text, score, self.name, "%s.overview" % pid)]
         return []
+
+
+def _utc(pid, name, july):
+    """UTC offset of the place in January or July, or None when the table has no entry."""
+    rule = time_zones.NAME_OFFSETS.get(name) or time_zones.OFFSETS.get(pid)
+    if rule is None:
+        return None
+    std, dst = rule
+    return std + (1 if (dst == "north" and july) or (dst == "south" and not july) else 0)
+
+
+def _hours(n):
+    n = abs(n)
+    text = ("%d" % n) if n == int(n) else ("%.1f" % n)
+    return text + (" hour" if n == 1 else " hours")
+
+
+def _clock(t):
+    """'8 pm the next day' for a time t in hours after midnight (any range)."""
+    day = " the next day" if t >= 24 else (" the day before" if t < 0 else "")
+    t %= 24
+    h, half = int(t), t != int(t)
+    if h == 0 and not half:
+        return "midnight" + day
+    if h == 12 and not half:
+        return "noon" + day
+    return "%d%s %s%s" % (h % 12 or 12, ":30" if half else "", "am" if h < 12 else "pm", day)
+
+
+def time_difference(places, a, b):
+    """'Tokyo is 8 hours ahead of Paris in January and 7 in July...' for places a and b, or None."""
+    names = {}
+    for _, pid, adj, name in places:
+        if not adj:
+            names.setdefault(pid, name)
+    na, nb = names.get(a) or _BY_ID[a]["names"][0], names.get(b) or _BY_ID[b]["names"][0]
+    jan_a, jan_b, jul_a, jul_b = _utc(a, na, False), _utc(b, nb, False), _utc(a, na, True), _utc(b, nb, True)
+    if None in (jan_a, jan_b, jul_a, jul_b):
+        return None
+    jan, jul = jan_a - jan_b, jul_a - jul_b
+    da = time_zones.DISPLAY.get(na) or na.title()
+    db = time_zones.DISPLAY.get(nb) or nb.title()
+    da = da[0].upper() + da[1:]
+    if jan == jul == 0:
+        return "%s and %s are on the same time all year." % (da, db)
+
+    def side(n):
+        return "%s %s" % (_hours(n), "ahead of" if n > 0 else "behind")
+    if jan == jul:
+        first = "%s is %s %s." % (da, side(jan), db)
+    elif jan and jul and (jan > 0) == (jul > 0):
+        first = "%s is %s %s in January and %s in July, since their daylight saving times differ." % (
+            da, side(jan), db, _hours(jul))
+    else:
+        parts = ["%s %s" % (side(n), db) if n else "on the same time as %s" % db for n in (jan, jul)]
+        first = "%s is %s in January and %s in July." % (da, parts[0], parts[1])
+    return first + " When it's noon in %s in January, it's %s in %s." % (db, _clock(12 + jan), da)
 
 
 def _before_is_trip(turn, i):
