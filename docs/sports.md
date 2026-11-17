@@ -182,3 +182,9 @@ Bare asks, popular lists, thin sports, comparisons (task #45, L0b-w4):
   entry), and entries for team sports and health, friends, the oldest team sport and players per team. One
   "sports and exercise" val prompt about team sports had only the fallback's join-a-league row (+0.78 wins).
   `sports.betting` no longer matches "sports better".
+- "What are some famous/well known X?" routes like "popular" lists (`_LIST_POPULAR`), and `places` matches
+  "famous ... spots/resorts/courses" at the end of an ask, so "famous surf spots" gets `surfing.places`, not the
+  popularity cell. The scuba and surfing place cells name the same spots as the travel rows, and
+  tests/test_travel_trips.py accepts either (#242).
+- The coaching aspect stands down for games for kids at a holiday, party, picnic or outing (`_FAMILY_GAMES`)
+  unless someone is coaching (#276).
