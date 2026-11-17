@@ -243,7 +243,8 @@ TOPICS = [
     {"id": "edu.reading",
      "any": ["reading comprehension", "understand what i read", "understanding what i read", "textbook*", "read faster", "speed reading", "reading skills"],
      "tip": "Preview first by skimming headings, bold words and summaries, then read with a question in mind. Pause after each section to sum it up in one sentence, note unfamiliar words, and reread only the parts you couldn't explain.",
-     "ask": "What are you reading for: school, work or fun?"},
+     # No question: textbooks and reading comprehension already say what the reading is for.
+     "ask": ""},
     {"id": "edu.online",
      "any": ["online course*", "online class*", "online learning", "learning platform*", "coursera", "edx", "udemy", "khan academy", "skillshare", "mooc*", "learn online", "online resources", "learn new skills"],
      "tip": "Popular platforms are Coursera and edX (university courses, many free to audit), Khan Academy (free, school subjects), Udemy (affordable practical courses), LinkedIn Learning, Skillshare for creative skills, and freeCodeCamp for coding.",
@@ -360,7 +361,3 @@ TOPICS = [
      "tip": "Stay calm, let them finish, and acknowledge the problem ('I understand why that's frustrating'). Then explain what you can do, offer a clear next step or a choice, and follow through; if they become abusive, it's fine to bring in a manager.",
      "ask": "What kind of situation is it?"},
 ]
-
-for _t in TOPICS:  # PROBE: measure val traffic
-    if _t["id"] in ("edu.reading", "edu.notes"):
-        _t["ask"] = ""
