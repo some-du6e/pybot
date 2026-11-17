@@ -94,12 +94,13 @@ def _need_spotter(turn, ctx):
                 "fails, so most people press them alone. A spotter helps when you go really heavy, and they should "
                 "help at your wrists, not your elbows.")
     if words & {"squat", "squats", "squatting"}:
-        return ("Not if you squat in a power rack with the safety bars set just below your lowest point: if a rep "
-                "fails, you sit down and let the bar rest on them. Without safeties, use a spotter or stop a couple "
-                "of reps short of failure.")
-    return ("For a barbell bench press, have a spotter or safety arms whenever you push near failure. Alone, bench in "
-            "a rack with the safeties set just below your chest, leave the collars off so you can tip the plates "
-            "off, and stop a rep or two before failure. Dumbbell presses are a safe solo option.")
+        return ("Not if you squat inside a rack or cage with its safety pins an inch or two under the bottom of "
+                "your squat: a failed rep then means sitting down and resting the bar on the pins. With no safeties, "
+                "get a spotter, or keep every set a couple of reps shy of failure.")
+    return ("For a barbell bench press, have a spotter or safety arms whenever you push near failure. On your "
+            "own, bench inside a rack with the arms an inch or two under your lowest point, leave the collars off "
+            "so you can tip the plates off, and stop a rep or two before failure. Dumbbell presses are a safe solo "
+            "option.")
 
 
 ENTRIES = [
