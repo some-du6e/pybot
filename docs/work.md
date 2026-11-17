@@ -53,8 +53,9 @@ How the entries are built:
 | balance.py       | boundaries, family time, balance in general, email after hours, saying no, taking time off, exercise, hobbies and self-care around a job |
 | breaks.py        | how long and how often, relaxing, meditating, creative ideas, games with coworkers, short walks |
 | commute.py       | making a commute enjoyable or productive, less stressful, cheaper; why cycle to work (modes in depth are transport's) |
-| environments.py  | what it's like to work in a restaurant, hospital, factory or warehouse, store, construction, call center, lab; first day in each (built on new_job.py's triggers plus a setting group) |
-| performance.py   | improving job performance in general, feeling stuck in a job or career |
+| environments.py  | what it's like to work in a restaurant, hospital, factory or warehouse, store, construction, call center, lab, startup; first day in each (built on new_job.py's triggers plus a setting group); what makes a good workplace; a comfortable or personal desk |
+| performance.py   | improving job performance in general, quality of work, feeling stuck in a job or career |
+| career_growth.py | personal brand, career coaches, networking at events, going back to school while working, internship tips, overtime, seasonal jobs, part-time pros/cons and benefits, four-day weeks, a freelancer's hours |
 
 - Every entry needs a person or setting at work (`also`) and carries `not` lists for family, school
   and sports. Bare "work" is never a gate word ("how does communication work in bees").
@@ -71,7 +72,11 @@ How the entries are built:
 - First round: vendor deadlines 0.08 -> 0.92, coworker and team communication 0.80/0.75 -> 0.95/0.90;
   only 2 val replies changed, so these asks are rare in val. Second round (skills, stress, balance,
   breaks): 7 better / 2 worse on val. Third round (commute, environments, performance): 3 better / 0
-  worse on val, no dev change.
+  worse on val, no dev change. Fourth round (career growth, hours, workplaces, new boss): first try 1
+  better / 2 worse on val; keeping "benefits" asks out of part-time pros/cons, "deal with a toxic
+  workplace" out of what-to-look-for, "presenting at a conference" out of networking and defining
+  what a career coach does made it 1 better / 0 worse. Loose `also` words like "benefits" and
+  "how do I" are where these entries go wrong.
 
 What the gate showed: the first round (the dev Work asks plus their obvious variants) gained +1.17
 total; later rounds of broader phrasings each changed only one hidden val reply (+0.05 to +0.06), so
