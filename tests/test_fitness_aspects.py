@@ -66,6 +66,9 @@ ROUTES = [
     ("Is it bad to work out every day?", "fitness.gym.every_day"),
     ("How soon can I work out after the flu?", "fitness.return.after_illness"),
     ("How do I ease back into the gym after being sick for two weeks?", "fitness.return.after_illness"),
+    ("What's a good stretch for tight hips?", "fitness.stretch.body_part"),
+    ("My hamstrings are super tight. How can I loosen them up?", "fitness.stretch.body_part"),
+    ("Any good stretches for a stiff neck?", "fitness.stretch.body_part"),
 ]
 
 # Same words, other topics: none of these may reach the entries above.
@@ -92,6 +95,9 @@ NEAR_MISSES = [
     "What's a good daily workout routine?",
     "How do I breathe better when I run?",
     "Should I put ice on my sprained ankle?",
+    "How do I loosen a tight screw on my chest of drawers?",
+    "My jeans feel tight around the hips. Should I size up?",
+    "My chest feels tight when I breathe. What should I do?",
 ]
 
 ENTRIES = {entry for _, entry in ROUTES}
@@ -130,6 +136,10 @@ class FitnessAspectsTest(unittest.TestCase):
 
     def test_while_sick_keeps_the_neck_check(self):
         self.assertEqual(self.ask("Can I go to the gym with a cold?").note, "fitness.recovery.when_sick")
+
+    def test_stretch_names_the_part(self):
+        self.assertIn("kneeling lunge", self.ask("What stretches help tight hip flexors?").text)
+        self.assertIn("wall", self.ask("What's a good stretch for tight calves?").text)
 
     def test_kettlebell_weight_follows_who_asks(self):
         self.assertIn("16 kg", self.ask("What kettlebell weight should my husband start with?").text)
