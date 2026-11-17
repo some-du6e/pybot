@@ -11,10 +11,12 @@ GENRE_WORDS = ["reggae", "jazz", "rock", "pop", "country", "blues", "punk", "met
                "house music", "soul", "funk", "disco", "gospel", "k pop", "kpop", "latin", "opera", "grunge", "emo",
                "lo fi", "lofi", "bluegrass", "afrobeats", "reggaeton", "hip hop", "rap", "rapper*", "are b", "rnb",
                "classical", "electronic", "christian", "worship", "oldies", "broadway", "musicals", "60s", "70s",
-               "80s", "90s", "ska", "swing", "celtic", "bollywood", "j pop", "salsa", "trap"]
+               "80s", "90s", "ska", "swing", "celtic", "bollywood", "j pop", "salsa", "trap", "dance", "dance music"]
 
+# Category nouns for the genre rows. "listen to" is one: "I'm into reggae. Who should I listen to?" names no
+# other, and the row's genre `also` group keeps it from answering a bare "What should I listen to?".
 _PICKS = ["music", "artist*", "band*", "song*", "album*", "musician*", "singer*", "record*", "track*",
-          "recommendation*", "suggestion*", "playlist*", "group*"]
+          "recommendation*", "suggestion*", "playlist*", "group*", "listen to"]
 
 LISTS = [
     {"id": "music.reggae",

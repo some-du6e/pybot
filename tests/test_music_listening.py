@@ -39,7 +39,8 @@ GENRES = [
     ("I'm into reggae. Can you suggest some artists?", "music.reggae"),
     ("Any good blues albums you'd recommend?", "music.blues"),
     ("Can you suggest some old school disco songs?", "music.disco"),
-    ("I want to get into bluegrass. Which bands should I listen to?", "music.bluegrass"),
+    ("I want to get into bluegrass. Which bands should I listen to?", ("music.bluegrass",
+                                                                         "music.genre_listen.bluegrass")),
     ("What are some good grunge bands besides Nirvana?", "music.grunge"),
     ("Can you recommend some 90s songs for a throwback playlist?", "music.nineties"),
     ("What are some good worship songs for church?", "music.gospel"),
@@ -48,6 +49,25 @@ GENRES = [
     ("Can you recommend some emo bands from the 2000s?", "music.emo"),
     ("I need some lo-fi playlists for working from home.", "music.lofi"),
     ("What are some great Broadway cast albums?", "music.musicals"),
+]
+
+# A stated taste, then an ask that names no category noun.
+TASTE_THEN_ASK = [
+    ("I've been really into country lately. What should I listen to next?", "music.genre_listen.country"),
+    ("I'm a big fan of blues. What can I listen to?", "music.genre_listen.blues"),
+    ("I love 90s music. Anything good to listen to?", "music.genre_listen.nineties"),
+    ("I'm into metal. Who should I listen to?", ("music.metal", "music.genre_listen.metal")),
+    ("I've gotten into classical recently. Who should I listen to?", ("music.classical_listen",
+                                                                        "music.genre_listen.classical_composers")),
+    ("I'm really into rock. Who should I check out?", ("music.rock_listen", "music.genre_listen.rock")),
+    ("Can you recommend some jazz bands?", "music.jazz"),
+    ("Any good hip hop groups you'd recommend?", "music.hip_hop"),
+]
+
+NOT_TASTE = [
+    ("I'm into rock climbing. What should I listen to while I climb?", "music.genre_listen.rock"),
+    ("I'm tired of jazz. What else should I listen to?", "music.genre_listen.jazz"),
+    ("I love classical guitar. What should I listen to?", "music.genre_listen.classical_composers"),
 ]
 
 NOT_GENRES = [
@@ -86,7 +106,17 @@ class MusicListening(unittest.TestCase):
         for msg, want in GENRES:
             bot.reset()
             got = bot.respond(msg)
-            self.assertEqual(got.note, want, msg + " -> " + got.text[:100])
+            self.assertIn(got.note, want if isinstance(want, tuple) else (want,), msg + " -> " + got.text[:100])
+
+    def test_taste_then_ask(self):
+        bot = Bot(seed=3)
+        for msg, want in TASTE_THEN_ASK:
+            bot.reset()
+            got = bot.respond(msg)
+            self.assertIn(got.note, want if isinstance(want, tuple) else (want,), msg + " -> " + got.text[:100])
+        for msg, wrong in NOT_TASTE:
+            bot.reset()
+            self.assertNotEqual(bot.respond(msg).note, wrong, msg)
 
     def test_genre_words_in_other_senses(self):
         bot = Bot(seed=3)

@@ -128,7 +128,8 @@ LISTS = [
                  "Pink Floyd, the Rolling Stones and Fleetwood Mac. Pink Floyd's The Dark Side of the Moon is a "
                  "great album to start with."]},
     {"id": "music.pop",
-     "any": ["music", "artist*", "singer*", "song*", "band*", "album*", "musician*"],
+     "any": ["music", "artist*", "singer*", "song*", "band*", "album*", "musician*", "group*", "listen to",
+             "recommendation*", "suggestion*"],
      "also": [["pop", "pop music", "pop songs"]],
      "not": ["k pop", "kpop", "popcorn"],
      "answers": ["If you like pop, check out Taylor Swift, Dua Lipa, Harry Styles, Olivia Rodrigo, Sabrina "
@@ -136,54 +137,63 @@ LISTS = [
                  "indie pop like Lorde, Maggie Rogers or Clairo, and Spotify's Pop Rising playlist is great for "
                  "new names."]},
     {"id": "music.hip_hop",
-     "any": ["music", "artist*", "rapper*", "song*", "album*", "musician*"],
+     "any": ["music", "artist*", "rapper*", "song*", "album*", "musician*", "band*", "group*", "listen to",
+             "recommendation*", "suggestion*"],
      "also": [["hip hop", "rap", "rapper*"]],
      "answers": ["If you like hip-hop, try Kendrick Lamar, Drake, J. Cole, Travis Scott, Doja Cat, Tyler, the "
                  "Creator and Megan Thee Stallion, plus classics like OutKast, Nas, Lauryn Hill and Tupac. Kendrick "
                  "Lamar's good kid, m.A.A.d city is a great album to start with."]},
     {"id": "music.country",
-     "any": ["music", "artist*", "singer*", "song*", "band*", "album*", "musician*"],
+     "any": ["music", "artist*", "singer*", "song*", "band*", "album*", "musician*", "group*", "listen to",
+             "recommendation*", "suggestion*"],
      "also": [["country"]],
      "not": ["countries", "country music festival*", "which country", "in the country", "other country"],
      "answers": ["Popular country artists are Luke Combs, Morgan Wallen, Chris Stapleton, Kacey Musgraves, Zach "
                  "Bryan, Carrie Underwood and Lainey Wilson, with Dolly Parton, Johnny Cash and Willie Nelson for "
                  "the classics. Chris Stapleton is a great start if you like soulful vocals."]},
     {"id": "music.jazz",
-     "any": ["music", "artist*", "album*", "musician*", "song*", "record*"],
+     "any": ["music", "artist*", "album*", "musician*", "song*", "record*", "band*", "group*", "listen to",
+             "recommendation*", "suggestion*"],
      "also": [["jazz"]],
      "answers": ["Great jazz to start with is Miles Davis's Kind of Blue, John Coltrane's A Love Supreme, Dave "
                  "Brubeck's Time Out, Ella Fitzgerald, Louis Armstrong and Billie Holiday, and modern artists like "
                  "Kamasi Washington, Norah Jones and Robert Glasper. Kind of Blue is the classic first album."]},
     {"id": "music.electronic",
-     "any": ["music", "artist*", "dj*", "song*", "album*", "musician*"],
+     "any": ["music", "artist*", "dj*", "song*", "album*", "musician*", "band*", "group*", "listen to",
+             "recommendation*", "suggestion*"],
      "also": [["edm", "electronic", "techno", "house music", "dance music"]],
      "answers": ["Popular electronic artists are Calvin Harris, David Guetta, Daft Punk, Avicii, Disclosure, Fred "
                  "again.., Skrillex, Kygo and Swedish House Mafia. For something more chilled, try ODESZA, Bonobo "
                  "or Tycho."]},
     {"id": "music.rnb",
-     "any": ["music", "artist*", "singer*", "song*", "album*", "musician*"],
+     "any": ["music", "artist*", "singer*", "song*", "album*", "musician*", "band*", "group*", "listen to",
+             "recommendation*", "suggestion*"],
      "also": [["r b", "r&b", "rnb", "soul"]],
      "answers": ["Popular R&B and soul artists are SZA, Frank Ocean, The Weeknd, Beyonce, Daniel Caesar, H.E.R., "
                  "Usher and Alicia Keys, with Marvin Gaye, Stevie Wonder, Aretha Franklin and Whitney Houston for "
                  "the classics. SZA's SOS is a great modern album to start with."]},
     {"id": "music.kpop",
-     "any": ["music", "artist*", "group*", "band*", "song*", "singer*", "idol*"],
+     "any": ["music", "artist*", "group*", "band*", "song*", "singer*", "idol*", "listen to", "recommendation*",
+             "suggestion*"],
      "also": [["k pop", "kpop", "korean pop", "korean music"]],
      "answers": ["Popular K-pop acts are BTS, BLACKPINK, Stray Kids, TWICE, SEVENTEEN, NewJeans, aespa, IVE and "
                  "EXO. BTS and BLACKPINK are the usual gateways, and their music videos are half the fun."]},
     {"id": "music.latin",
-     "any": ["music", "artist*", "singer*", "song*", "album*", "musician*"],
+     "any": ["music", "artist*", "singer*", "song*", "album*", "musician*", "band*", "group*", "listen to",
+             "recommendation*", "suggestion*"],
      "also": [["latin", "reggaeton", "spanish music", "salsa music", "spanish songs"]],
      "answers": ["Popular Latin artists are Bad Bunny, Shakira, Karol G, J Balvin, Daddy Yankee, Rosalia, Peso "
                  "Pluma and Marc Anthony for salsa. Bad Bunny's albums are the biggest gateway into reggaeton."]},
     {"id": "music.indie",
-     "any": ["music", "artist*", "band*", "song*", "album*", "musician*"],
+     "any": ["music", "artist*", "band*", "song*", "album*", "musician*", "group*", "listen to", "recommendation*",
+             "suggestion*"],
      "also": [["indie", "alternative"]],
      "answers": ["Great indie and alternative artists are Arctic Monkeys, Phoebe Bridgers, Tame Impala, The 1975, "
                  "Vampire Weekend, Mitski, Bon Iver, Hozier and Florence + the Machine. Tame Impala's Currents is "
                  "a great album to start with."]},
     {"id": "music.metal",
-     "any": ["music", "artist*", "band*", "song*", "album*", "musician*"],
+     "any": ["music", "artist*", "band*", "song*", "album*", "musician*", "group*", "listen to", "recommendation*",
+             "suggestion*"],
      "also": [["metal", "heavy metal"]],
      "not": ["metal detector*", "metals"],
      "answers": ["Essential metal bands are Metallica, Iron Maiden, Black Sabbath, Judas Priest, Slipknot, System "
