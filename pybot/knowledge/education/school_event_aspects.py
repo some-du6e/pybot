@@ -231,6 +231,45 @@ ENTRIES = [
                  "headband underneath or a strip of double-sided wig tape works. Try it on at home first."],
      "ask": "",
      "weight": 0.1},
+    {"id": "education.event.gown_keep_return",
+     "any": ["return", "returning", "give back", "keep", "keeping", "rent", "rented", "rental", "reuse", "sell",
+             "donate"],
+     "also": [["cap and gown", "caps and gowns", "gown", "gowns", "graduation robe", "graduation robes",
+               "regalia", "grad gown"],
+              ["graduation", "grad", "commencement", "after", "ceremony", "school", "college", "university"]],
+     "not": ["wedding", "bridesmaid", "prom dress", "hospital gown", "wrinkl*", "iron", "ironing", "steam",
+             "clean", "wash", "warm", "cool", "under", "wear", "keep it on", "falling off", "fall off"],
+     "answers": ["It depends on your school. Most high schools sell the cap and gown, so they're yours to keep, "
+                 "along with the tassel. Universities more often rent the gown and hood, and those must go back "
+                 "right after the ceremony, sometimes with a late fee. Check the order receipt or ask the "
+                 "graduation office, and if you keep yours, some schools collect gowns to donate."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "education.event.grad_party_invites",
+     "any": ["invitation", "invitations", "invites", "invite", "save the date", "save the dates"],
+     "also": [["graduation party", "grad party", "graduation open house", "grad open house", "open house",
+               "graduation celebration"],
+              ["when", "how early", "how far in advance", "how soon", "how many weeks", "send", "sending", "mail",
+               "what to say", "what to write", "wording", "word"]],
+     "answers": ["Send them three to four weeks ahead, or five to six weeks if the party falls in May or June, when "
+                 "families juggle several grad parties on the same weekends. Include the graduate's name and school, "
+                 "the date, start and end time for an open house, the address and an RSVP by a week before. A "
+                 "save the date in the spring helps relatives who travel."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "education.event.fundraiser_promo",
+     "any": ["advertise", "advertising", "promote", "promoting", "spread the word", "get the word out",
+             "get more people", "more people come", "more parents", "publicize", "publicise", "marketing", "turnout",
+             "get people to come", "get people to donate", "raise more"],
+     "also": [["fundraiser", "fundraisers", "fundraising", "fun run", "bake sale", "car wash", "raffle", "auction",
+               "silent auction", "book fair", "carnival", "school event", "pta event", "pto event"]],
+     "not": ["business", "my shop", "my store", "etsy", "instagram business"],
+     "answers": ["Announce it everywhere parents already look: the school newsletter, parent app and class group "
+                 "chats, plus flyers in backpacks and a sign at pickup. Post on the school's and local community "
+                 "Facebook pages with a clear goal, like 'new library books', send reminders a week and a day "
+                 "before, and ask kids to tell their families, since they're the best salespeople."],
+     "ask": "",
+     "weight": 0.1},
     {"id": "education.event.race_practice",
      "any": ["sack race", "sack races", "potato sack", "egg and spoon", "three legged", "3 legged", "relay race",
              "relay races", "relay", "baton", "tug of war", "wheelbarrow race", "obstacle course", "running race",

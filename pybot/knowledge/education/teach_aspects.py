@@ -152,6 +152,17 @@ ENTRIES = [
      "answers": [_tutor],
      "ask": "",
      "weight": 0.0},
+    {"id": "education.learn.online_vs_inperson_tutor",
+     "any": ["online tutoring", "online tutor", "online tutors", "virtual tutoring", "virtual tutor",
+             "tutoring online", "tutor online", "zoom tutoring"],
+     "also": [["in person", "face to face", "as good", "better", "worse", "vs", "versus", "or", "work", "works",
+               "effective", "worth"]],
+     "answers": ["For most kids it works about as well, as long as the tutor is good and the child can stay focused "
+                 "on a screen. Online gives you more tutors to choose from, often cheaper, and no driving, with "
+                 "shared whiteboards for math. In person suits younger children, kids with attention struggles, "
+                 "and hands-on subjects. A trial session of each is the easiest way to tell."],
+     "ask": "",
+     "weight": 0.1},
     {"id": "education.learn.scholarly_sources",
      "any": ["peer reviewed", "scholarly", "academic articles", "academic article", "academic sources",
              "academic papers", "journal articles", "journal article", "research articles", "research papers",

@@ -12,7 +12,9 @@ _IDS = ("education.event.", "education.teach.flipped_aspects", "education.teach.
         "education.teach.group_grading", "education.teach.tiered_reading", "education.learn.",
         "education.verdict.futurelearn", "education.verdict.khan_academy", "education.teach.group_forming",
         "education.platform.", "education.aspect.memory_palace", "education.aspect.read_before_lecture",
-        "education.aspect.annotate", "education.aspect.planner_or_app", "education.aspect.homework_timing")
+        "education.aspect.annotate", "education.aspect.planner_or_app", "education.aspect.homework_timing",
+        "education.aspect.rewrite_notes", "education.aspect.video_lecture_notes", "education.aspect.homework_triage",
+        "education.aspect.formula_sheet")
 
 
 def _only_these():
@@ -92,6 +94,23 @@ HITS = [
      "education.aspect.planner_or_app", None),
     ("Should my kids do their homework right after school or after they play outside?",
      "education.aspect.homework_timing", None),
+    ("I want to get more out of Duolingo. How many minutes per day is enough to make progress?",
+     "education.platform.duolingo_daily", "15 to 30"),
+    ("I'm scared of losing my Duolingo streak. Does it even matter for learning?",
+     "education.platform.duolingo_streak", None),
+    ("How many hours a week does a Coursera course take?", "education.platform.course_length", "4 to 6 weeks"),
+    ("How much time should my 4 year old spend on educational apps on the iPad?",
+     "education.platform.app_screen_time", None),
+    ("Is it worth rewriting my notes after every lecture?", "education.aspect.rewrite_notes", None),
+    ("I can't focus during recorded lectures. How should I take notes?", "education.aspect.video_lecture_notes",
+     "pause"),
+    ("I have four assignments all due Friday. How do I prioritize?", "education.aspect.homework_triage", None),
+    ("Should I make a cheat sheet of physics equations to study?", "education.aspect.formula_sheet", None),
+    ("Can I keep my cap and gown after commencement or do I return it?", "education.event.gown_keep_return", None),
+    ("How far in advance should I send grad party invitations?", "education.event.grad_party_invites", "weeks"),
+    ("How do we promote our school fun run so more families sign up?", "education.event.fundraiser_promo", None),
+    ("Is online tutoring as effective as in-person for a 9 year old?",
+     "education.learn.online_vs_inperson_tutor", None),
 ]
 
 MISSES = [
@@ -108,6 +127,10 @@ MISSES = [
     "Can I get a credit card with no credit history?",
     "Where can I buy a cute baseball cap for summer?",
     "My wedding planner app keeps crashing",
+    "How do I keep my graduation gown from wrinkling?",
+    "My essay is due tomorrow and I have not started. Where do I start with it?",
+    "How do I promote my Etsy shop?",
+    "How much screen time is too much for a teenager?",
 ]
 
 

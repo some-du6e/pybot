@@ -205,6 +205,56 @@ ENTRIES = [
                  "habit, and starting with the hardest subject while you're freshest makes the rest go faster."],
      "ask": "",
      "weight": 0.15},
+    {"id": "education.aspect.rewrite_notes",
+     "any": ["rewrite my notes", "rewriting my notes", "rewrite notes", "rewriting notes", "recopy my notes",
+             "copy my notes", "copying my notes", "type up my notes", "typing up my notes", "redo my notes",
+             "rewrite them", "neaten my notes"],
+     "also": [["class", "lecture", "lectures", "after", "worth", "should i", "does it help", "help", "study",
+               "studying", "waste of time", "exam", "exams", "test"]],
+     "answers": ["Only if you change them as you go. Copying word for word mostly practices neat handwriting, but "
+                 "condensing a page into a few key points, turning facts into questions or a quick diagram, and "
+                 "filling gaps from the textbook makes you think, which is what builds memory. Do it within a day "
+                 "of class, then test yourself on the short version."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "education.aspect.video_lecture_notes",
+     "any": ["video lecture", "video lectures", "recorded lecture", "recorded lectures", "online lecture",
+             "online lectures", "lecture videos", "lecture video", "youtube videos", "youtube lectures",
+             "zoom lecture", "zoom lectures", "watching videos", "videos for class", "pre recorded"],
+     "also": [["notes", "note", "note taking", "notetaking", "take notes", "taking notes", "remember", "focus",
+               "study", "learn", "learning", "retain"]],
+     "not": ["make a video", "making videos", "record a lecture", "recording lectures", "teacher", "i teach"],
+     "answers": ["Use the pause button the way you can't in class: watch a few minutes, pause, and write the main "
+                 "point in your own words instead of transcribing. Note timestamps next to tricky parts so you can "
+                 "jump back, play at 1.25x for easy stretches and normal speed for hard ones, and close other tabs. "
+                 "At the end, write a three-line summary from memory."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "education.aspect.homework_triage",
+     "any": ["which homework", "which assignment", "which assignments", "what to do first", "which to do first",
+             "do first", "prioritize", "prioritise", "prioritizing", "prioritising", "all due", "everything is due",
+             "all due tomorrow", "due at once", "due the same"],
+     "also": [["homework", "assignment", "assignments", "schoolwork", "essays", "essay", "worksheets", "projects",
+               "classes", "tests", "test", "exams"]],
+     "not": ["chores", "work project*", "my boss", "at work", "job", "clients", "emails", "laundry"],
+     "answers": ["List everything with its due date and how much it counts, then start with what's due first and "
+                 "worth the most. Knock out one quick task first for momentum, give each item a time limit, and aim "
+                 "for done rather than perfect on small assignments. If something truly can't fit, email the "
+                 "teacher before the deadline; asking early often gets an extension."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "education.aspect.formula_sheet",
+     "any": ["formula sheet", "formula sheets", "cheat sheet", "cheat sheets", "cheatsheet", "reference sheet",
+             "crib sheet", "equation sheet", "note card", "index card", "one page of notes"],
+     "also": [["formula", "formulas", "formulae", "equations", "equation", "math", "maths", "physics", "chemistry",
+               "statistics", "calculus", "algebra", "exam", "exams", "test", "tests", "study", "studying"]],
+     "not": ["keyboard", "excel", "shortcuts", "coding", "python", "spreadsheet", "cheat on", "cheating"],
+     "answers": ["Yes, making one is great study even if you can't bring it in, because choosing what goes on it "
+                 "forces you to sort the formulas. Group them by topic, write a one-line note on when to use each "
+                 "and a tiny example, and add the mistakes you keep making. Then practice problems with the sheet, "
+                 "and gradually without it."],
+     "ask": "",
+     "weight": 0.1},
     {"id": "education.aspect.highlighting",
      "any": ["highlight*", "highlighter*", "underlin*"],
      "also": [_READING + ["study", "studying", "class", "lecture", "lectures", "worth marking", "marking"]],
