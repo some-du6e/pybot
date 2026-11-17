@@ -435,7 +435,7 @@ TOPICS = [
      "any": ["vitamin*", "supplement*", "multivitamin*", "calcium", "b12", "omega 3*", "fish oil"],
      "also": [["getting older", "over 40", "over 50", "over 60", "over 65", "over 70", "after 50", "after 60", "as i age", "as we age", "older adults", "seniors", "aging", "ageing", "elderly", "older people"]],
      "tip": "After 50, vitamin D, calcium, B12 and omega-3s are the supplements doctors most often suggest, ideally after a blood test. Strength and balance exercises twice a week, regular screenings, staying social and plenty of protein make the biggest difference to healthy aging.",
-     "ask": "Is there a particular worry, like bones, heart or memory?"},
+     "ask": "Is there a specific vitamin you're wondering about?"},
     {"id": "health.aging",
      "any": ["getting older", "over 40", "over 50", "over 60", "over 65", "over 70", "after 50", "after 60", "as i age", "as we age", "older adults", "seniors", "aging", "ageing", "elderly", "older people"],
      "also": [["health", "healthy", "exercise*", "diet", "worried", "fit", "active", "strong", "sharp"]],
