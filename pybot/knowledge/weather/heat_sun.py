@@ -88,4 +88,16 @@ ENTRIES = [
                  "dust. Over a year it adds up, which is why cloudy Germany and the UK use lots of solar power. At "
                  "night they make nothing, so homes draw on the grid or a battery."],
      "ask": ""},
+
+    {"id": "weather.sun.energy_amount",
+     "any": ["how much energy", "how much power", "how much heat", "energy from the sun", "power from the sun",
+             "sun give us", "sun gives us", "sun gives off", "sun give off", "sun provide*", "sun's energy",
+             "energy of the sun", "solar energy reaches", "sunlight energy", "energy in sunlight"],
+     "also": [["sun", "sunlight", "sunshine", "solar"]],
+     "not": ["bill", "bills", "save", "saving", "my house", "my home", "panel cost*", "how much do solar panels"],
+     "answers": ["A huge amount: at midday on a clear day sunlight delivers about 1,000 watts on every square meter "
+                 "of ground, and the sunlight reaching Earth in about an hour and a half holds as much energy as the "
+                 "whole world uses in a year. Today's solar panels turn about 20% of the light that hits them into "
+                 "electricity."],
+     "ask": ""},
 ]

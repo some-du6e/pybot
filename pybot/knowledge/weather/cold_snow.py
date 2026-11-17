@@ -81,4 +81,14 @@ ENTRIES = [
                  "colder hollows on the ice sheet. The coldest place people live year-round is Oymyakon in Siberia, "
                  "which has dropped to about -68 °C (-90 °F)."],
      "ask": ""},
+
+    {"id": "weather.snow.white",
+     "any": ["why is snow white", "why snow is white", "why is the snow white", "what color is snow",
+             "what colour is snow", "snow look white", "snow looks white", "snow so white", "is snow white",
+             "snow white and not clear", "snow is not clear", "snow not clear"],
+     "answers": ["Snow is made of countless tiny ice crystals, and each one bounces light off its many faces in every "
+                 "direction. All the colors of sunlight get scattered about equally, so the mix reaches your eyes as "
+                 "white, even though a single ice crystal is clear. Deep snow can look faintly blue, because ice "
+                 "soaks up a little red light."],
+     "ask": ""},
 ]

@@ -76,4 +76,27 @@ ENTRIES = [
                  "Avoid sudden stops, and if you can barely see, pull well off the road, turn on your hazard "
                  "lights and wait for it to lift."],
      "ask": ""},
+
+    {"id": "weather.wind.windiest",
+     "any": ["windiest place*", "windiest spot*", "windiest city", "windiest on earth", "windiest in the world",
+             "windiest country", "strongest wind ever", "fastest wind ever", "highest wind speed ever",
+             "strongest winds ever", "wind speed record*", "strongest gust*", "fastest wind speed", "windiest"],
+     "not": ["month", "months", "season", "city in", "state", "uk", "usa", "america"],
+     "answers": ["Commonwealth Bay in Antarctica is usually called the windiest place on Earth, with winds averaging "
+                 "about 80 km/h (50 mph) for the whole year and gusts over 240 km/h (150 mph). The fastest gust ever "
+                 "measured outside a tornado was 408 km/h (253 mph), on Barrow Island, Australia, during Cyclone "
+                 "Olivia in 1996."],
+     "ask": ""},
+
+    {"id": "weather.wind.beach_swim",
+     "any": ["swim", "swimming", "go in the water", "go in the ocean", "go in the sea", "surf", "surfing",
+             "bodyboard*", "boogie board*"],
+     "also": [["strong wind*", "windy", "high wind*", "rough", "big waves", "choppy", "stormy", "storm",
+               "rip current*", "riptide*", "red flag*"],
+              ["beach", "ocean", "sea", "lake", "coast", "shore"]],
+     "not": ["pool", "dog", "dogs", "lessons", "learn to"],
+     "answers": ["Be careful: strong winds whip up big waves and rip currents, which cause most beach rescues. Swim "
+                 "only where a lifeguard is on duty, check the beach flags (red means stay out), and if a current "
+                 "pulls you out, swim parallel to the shore until you're free of it, then head back in."],
+     "ask": ""},
 ]

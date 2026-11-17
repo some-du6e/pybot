@@ -1,5 +1,5 @@
-"""Seasons and climate: winter low mood, a favorite season, and rising seas. Why we have seasons
-and what climate change is are school entries (school.seasons.*, school.climate.*)."""
+"""Seasons: winter low mood and a favorite season. Why we have seasons and when each starts are
+school entries (school.seasons.*); seasonal foods and allergies have their own entries."""
 
 ENTRIES = [
     {"id": "weather.seasons.winter_mood",
@@ -25,15 +25,5 @@ ENTRIES = [
      "answers": ["Autumn gets my vote: crisp air, trees turning red and gold, apple picking and cozy sweaters, "
                  "without summer's heat or winter's ice. Summer comes a close second for its long, light evenings "
                  "and beach days. Which season do you love most?"],
-     "ask": ""},
-
-    {"id": "weather.climate.sea_level",
-     "any": ["sea level", "sea levels", "sea level rise", "rising sea*", "rising ocean*", "ocean levels",
-             "oceans rising", "oceans are rising", "seas are rising", "sea is rising", "ocean is rising"],
-     "not": ["above sea level", "below sea level", "altitude", "elevation", "meters above", "feet above"],
-     "answers": ["Sea levels really are rising: about 21 to 24 cm (8 to 9 inches) worldwide since 1880, and now about "
-                 "4 mm a year, more than twice as fast as in the early 1990s. Two things drive it: melting "
-                 "glaciers and ice sheets pour in water, and seawater expands as it warms. Low-lying coasts and "
-                 "islands already see more flooding at high tide."],
      "ask": ""},
 ]

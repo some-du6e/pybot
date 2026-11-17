@@ -190,6 +190,27 @@ class TravelCultureTerms(unittest.TestCase):
         self.assertIn("Lent", ask("What is Carnival in Brazil?").text)
 
 
+class WeatherTerms(unittest.TestCase):
+    """pybot/glossary/weather_climate.py (task #313); messages are invented."""
+
+    def test_weather_terms(self):
+        for msg, needle in (("What exactly is absolute zero?", "-273.15"),
+                            ("My weather app shows a rain gauge reading. What is a rain gauge?", "container"),
+                            ("What's a sun dog? I saw two bright spots by the sun this morning.", "ice crystals"),
+                            ("What's graupel?", "pellets"),
+                            ("What is the Paris climate agreement?", "2015"),
+                            ("What are the dog days of summer?", "Sirius")):
+            r = ask(msg)
+            self.assertEqual(r.module, "glossary", msg)
+            self.assertIn(needle, r.text, msg)
+
+    def test_weather_senses(self):
+        self.assertIn("Rocky", ask("We get warm chinook winds here in Calgary. What is a chinook?").text)
+        self.assertNotEqual(ask("What is a Chinook?").module, "glossary")
+        self.assertIn("slope", ask("We're going skiing in the backcountry. What is an avalanche?").text)
+        self.assertNotEqual(ask("What is an avalanche?").module, "glossary")
+
+
 class GlossaryNearMisses(unittest.TestCase):
     def test_not_definition_questions(self):
         for msg in ("What is the best kettlebell for beginners?",

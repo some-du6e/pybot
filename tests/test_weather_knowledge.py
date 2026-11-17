@@ -126,5 +126,31 @@ class WeatherKnowledgeTest(unittest.TestCase):
         self.avoids("weather.climate.sea_level", ["How high above sea level is Denver?"])
 
 
+    # ---- climate change, temperature and the batch-2 singles ----
+    def test_climate_change(self):
+        self.lands("weather.climate.real", ["Is global warming actually happening?", "Is climate change a hoax?"])
+        self.lands("weather.climate.effects", ["What will climate change mean for the future?",
+                                               "I'm concerned about global warming. How does it affect us?"])
+        self.lands("weather.climate.what_can_i_do", ["How can I help fight climate change?"])
+        self.lands("weather.climate.too_late", ["Can we still stop global warming, or is it too late?"])
+
+    def test_temperature_knowledge(self):
+        self.lands("weather.temp.convert", ["What's the formula to change Fahrenheit into Celsius?"])
+        self.lands("weather.temp.why_fahrenheit", ["Which countries still use Fahrenheit?"])
+        self.lands("weather.temp.feels_like", ["Why does the weather app say it feels like 5 degrees when it's 10?"])
+        self.lands("weather.heat.heat_wave_safety", ["Any tips to stay safe during a heatwave?"])
+        self.avoids("weather.heat.heat_wave_safety", ["How do I keep my dog safe in a heat wave?"])
+        self.lands("weather.heat.city_hotter", ["Why are cities warmer than the countryside at night?"])
+        self.lands("home.climate.heating_on", ["What temperature should it be outside before I turn on the heat?"])
+
+    def test_rain_snow_wind_sun_singles(self):
+        self.lands("weather.rain.measured", ["What does an inch of rain mean, and how do they measure it?"])
+        self.lands("weather.rain.outdoor_plans", ["We have a barbecue on Saturday and it might rain. Any ideas?"])
+        self.lands("weather.rain.event_gear", ["It might rain at the fair tomorrow. What should we bring?"])
+        self.lands("weather.snow.white", ["What color is snow, really?"])
+        self.lands("weather.wind.windiest", ["What's the strongest wind ever recorded?"])
+        self.lands("weather.sun.energy_amount", ["How much energy do we get from the sun?"])
+
+
 if __name__ == "__main__":
     unittest.main()

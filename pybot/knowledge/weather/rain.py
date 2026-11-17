@@ -15,8 +15,8 @@ ENTRIES = [
              "wash my car", "car wash*", "dog", "dogs", "kid", "kids", "activities", "things to do"],
      "answers": ["It's fine if you slow down and give yourself room: turn on your headlights, leave at least twice "
                  "your usual gap and avoid sudden braking or sharp turns. If the car starts to hydroplane, ease off "
-                 "the gas and steer straight without slamming on the brakes. When you can't see the road or the "
-                 "car ahead, pull over somewhere safe, and never drive into a flooded road."],
+                 "the gas and steer straight without slamming on the brakes. When you can't see the road or the car "
+                 "ahead, pull over somewhere safe, and never drive into a flooded road."],
      "ask": "Are you driving far, or just around town?"},
 
     {"id": "weather.rain.smell",
@@ -77,5 +77,42 @@ ENTRIES = [
                  "about 11,800 mm (467 inches) of rain a year, most of it in the summer monsoon. Nearby Cherrapunji "
                  "holds the record for a single year: about 26,470 mm (1,042 inches) fell between August 1860 and "
                  "July 1861."],
+     "ask": ""},
+
+    {"id": "weather.rain.measured",
+     "any": ["rain gauge*", "measure rain*", "measure the rain", "measure how much rain", "rainfall measured",
+             "rain measured", "rain is measured", "rainfall is measured", "measuring rain*", "measure precipitation",
+             "precipitation measured", "inches of rain", "inch of rain", "millimeters of rain", "millimeter of rain",
+             "mm of rain", "centimeters of rain"],
+     "also": [["how", "what", "why", "mean", "means", "measure*", "gauge*"]],
+     "answers": ["With a rain gauge: an open container marked in millimeters or inches that collects what falls, so "
+                 "10 mm of rain means enough fell to cover flat ground 10 mm deep. Weather stations use automatic "
+                 "tipping-bucket gauges that count every small spill, and radar estimates rainfall over wide areas "
+                 "between the gauges."],
+     "ask": ""},
+
+    {"id": "weather.rain.outdoor_plans",
+     "any": ["picnic*", "barbecue*", "bbq*", "cookout*", "outdoor party", "garden party", "backyard party",
+             "outdoor wedding", "outdoor event*", "outdoor birthday", "birthday party", "pool party", "outdoor plans",
+             "plans outside", "outdoor gathering", "block party", "yard sale", "garage sale"],
+     "also": [["rain", "raining", "rainy", "might rain", "chance of rain", "showers", "storm", "storms",
+               "bad weather", "wet weather", "thunderstorm*"]],
+     "not": ["dog", "dogs", "recipe*", "food ideas", "what to cook", "what should i cook", "menu"],
+     "answers": ["Have a plan B ready: pick a spot with a covered shelter or pavilion, or put up a pop-up canopy, "
+                 "and pack a tarp, towels and a few umbrellas. Check the hourly forecast that morning, since showers "
+                 "often pass quickly, and agree on a backup such as moving indoors or onto a covered porch. Keep "
+                 "food in sealed containers so nothing gets soggy."],
+     "ask": "How many people are you expecting?"},
+
+    {"id": "weather.rain.event_gear",
+     "any": ["festival*", "concert*", "fair", "parade", "theme park", "amusement park", "zoo", "outdoor market",
+             "farmers market", "football game", "baseball game", "soccer game", "game", "match", "sightseeing",
+             "walking tour", "city tour"],
+     "also": [["rain", "raining", "rainy", "might rain", "chance of rain", "showers", "wet weather", "muddy", "mud"],
+              ["bring", "pack", "wear", "take", "what should i", "what do i need", "need", "prepare"]],
+     "answers": ["Bring a light poncho or a packable rain jacket, since many venues don't allow big umbrellas, plus "
+                 "waterproof shoes or boots you don't mind getting muddy and a spare pair of socks. A zip-top bag "
+                 "keeps your phone and tickets dry, and a plastic bag or small towel gives you something dry to sit "
+                 "on."],
      "ask": ""},
 ]
