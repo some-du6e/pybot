@@ -94,7 +94,55 @@ ENTRIES = [
                  "iPhone is a polished paid option, and most have a red night mode that protects your night vision."],
      "ask": ""},
 
+    {"id": "school.space.stars_die",
+     "any": ["stars die", "star die", "star dies", "stars burn out", "star burn out", "star burns out", "end of a star",
+             "stars end", "stars explode", "star explode", "star explodes", "supernova", "supernovas",
+             "when a star dies", "stars run out", "star runs out", "death of a star"],
+     "also": [["why", "how", "what happens", "what causes", "when"]],
+     "not": ["movie", "film", "song", "actor", "actress", "celebrity"],
+     "answers": ["Stars shine by fusing hydrogen into helium in their cores, and when that fuel runs low, after "
+                 "millions to billions of years, gravity wins. A star like the Sun swells into a red giant, puffs off "
+                 "its outer layers and leaves a small, hot white dwarf, while stars many times bigger explode as "
+                 "supernovas and leave a neutron star or a black hole. Our Sun has about 5 billion years left."],
+     "ask": ""},
+    {"id": "school.space.moon_one_side",
+     "any": ["one side", "same side", "dark side", "far side", "other side", "back of the moon", "always faces",
+             "always face", "face the same", "faces the same", "tidal locking", "tidally locked"],
+     "also": [["moon", "moon's"]],
+     "not": ["album", "pink floyd", "song", "bed", "pillow", "sleep", "honeymoon"],
+     "answers": ["The Moon spins once on its axis in exactly the time it takes to orbit Earth, about 27 days, so the "
+                 "same side always faces us. This is called tidal locking: long ago Earth's gravity slowed the Moon's "
+                 "spin until the two matched. The far side isn't dark, though; it gets as much sunlight as the near "
+                 "side, and people first saw it in photos from a Soviet probe in 1959."],
+     "ask": ""},
+    {"id": "school.space.sun_future",
+     "any": ["sun burn out", "sun ever burn out", "sun die", "sun dies", "sun explode", "sun run out",
+             "sun going to die", "sun's life", "life of the sun", "end of the sun", "sun stop shining", "sun burns out",
+             "sun runs out", "sun last", "sun going to explode", "sun stops shining"],
+     "not": ["sunscreen", "tan", "sunburn"],
+     "answers": ["Yes, but not for about 5 billion years: the Sun is roughly halfway through its life. When it runs low "
+                 "on hydrogen it will swell into a red giant, probably swallowing Mercury and Venus, then shed its "
+                 "outer layers and shrink into a white dwarf about the size of Earth that slowly cools. It's too small "
+                 "to explode as a supernova."],
+     "ask": ""},
+    {"id": "school.space.light_year_length",
+     "any": ["light year", "light-year", "light years", "light-years"],
+     "also": [["how long", "how far", "how big", "how many miles", "how many kilometers", "how many km", "distance",
+               "time or distance", "is a light year a"]],
+     "answers": ["A light-year is a distance, not a time: how far light travels in one year, about 9.46 trillion km "
+                 "(5.88 trillion miles). Light covers about 300,000 km every second, and even so the nearest star "
+                 "beyond the Sun, Proxima Centauri, is about 4.2 light-years away."],
+     "ask": ""},
     # ---- space ----
+    {"id": "school.space.humans_mars",
+     "any": ["been to mars", "gone to mars", "landed on mars", "walked on mars", "people on mars", "humans on mars",
+             "astronauts on mars", "person on mars", "humans go to mars", "people go to mars", "astronauts go to mars",
+             "humans to mars", "people to mars", "astronauts to mars", "first person on mars", "first human on mars"],
+     "not": ["how long", "live on mars", "living on mars", "colon*", "movie", "film", "book"],
+     "answers": ["No one has been to Mars yet; only robots have. Rovers like Curiosity and Perseverance are exploring "
+                 "it now, and NASA and SpaceX hope to send the first astronauts sometime in the 2030s, a trip of "
+                 "about seven months each way."],
+     "ask": ""},
     {"id": "school.space.weightless_feel",
      "any": ["feel like to be weightless", "feels like to be weightless", "like to be weightless", "feel weightless",
              "weightlessness feel", "weightlessness like", "feel like to float in space", "feel like in space",

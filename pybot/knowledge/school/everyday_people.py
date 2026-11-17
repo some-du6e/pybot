@@ -207,6 +207,16 @@ ENTRIES = [
                  "snooze button, keep your keys and wallet in one spot by the door, and leave your phone until you're "
                  "ready."]},
 
+    {"id": "school.time.first_calendars",
+     "any": ["first calendar", "first calendars", "start using calendars", "started using calendars",
+             "calendars invented", "invented the calendar", "calendar invented", "history of the calendar",
+             "oldest calendar", "first people to use a calendar", "where did the calendar come from",
+             "where does our calendar come from", "calendar come from"],
+     "answers": ["People have kept calendars for at least 5,000 years: the Sumerians and Babylonians counted lunar "
+                 "months, and the ancient Egyptians made a 365-day calendar tied to the Sun and the yearly Nile flood. "
+                 "Julius Caesar's Julian calendar of 46 BC added leap years, and the Gregorian calendar most of the "
+                 "world uses today replaced it in 1582."],
+     "ask": ""},
     # ---- language ----
     {"id": "school.language.pronunciation",
      "any": ["pronunciation", "my accent", "reduce my accent", "improve my accent", "speak more clearly",
@@ -250,6 +260,49 @@ ENTRIES = [
                  "(\"un-\" means not, \"-ful\" means full of), and check a dictionary app when you're still unsure. "
                  "Jotting new words in a notebook helps them stick."]},
 
+    {"id": "school.language.hardest_to_learn",
+     "any": ["hardest language", "hardest languages", "most difficult language", "most difficult languages",
+             "toughest language", "hardest language to learn", "most difficult language to learn",
+             "most complicated language", "most complex language", "hardest to learn language"],
+     "not": ["programming", "coding", "code", "computer"],
+     "answers": ["For English speakers the hardest are usually Mandarin, Cantonese, Japanese, Korean and Arabic, which "
+                 "the US Foreign Service Institute puts at about 2,200 class hours to reach working fluency, compared "
+                 "with about 600 to 750 for Spanish or French. Tones, new writing systems and very different grammar "
+                 "are what slow learners down."],
+     "ask": ""},
+    {"id": "school.language.english_word_count",
+     "any": ["words in the english language", "words are in english", "words does english have", "words in english",
+             "english have the most words", "how many english words", "words in the dictionary",
+             "words are there in english", "words in the english dictionary", "words are in the english language",
+             "words are in the english", "words exist in english", "words are in the dictionary"],
+     "also": [["how many", "number of", "most"]],
+     "answers": ["There's no exact count, but the Oxford English Dictionary lists more than 500,000 words and phrases, "
+                 "and counting technical and slang terms there are well over a million. A typical adult native "
+                 "speaker knows about 20,000 to 35,000 words, and about 3,000 common ones cover most everyday "
+                 "conversation."],
+     "ask": ""},
+    {"id": "school.language.accents_why",
+     "any": ["accents", "an accent", "accent"],
+     "also": [["why", "how come", "where do", "what causes", "how do people", "how do accents"]],
+     "not": ["fake", "lose my accent", "reduce my accent", "improve my accent", "get rid of my accent",
+             "pronunciation", "my accent", "punctuation", "accent wall", "accent color", "accent chair", "accent piece",
+             "accent pillow*", "accent mark*", "accent marks"],
+     "answers": ["Everyone has an accent: as children we pick up the sounds, rhythm and stress of the people around us, "
+                 "and groups that live apart drift into their own ways of speaking over generations. When you learn a "
+                 "language later in life you carry over sounds from your first one, which is why a French or Spanish "
+                 "speaker sounds different in English, and after about the early teens a new accent is much harder "
+                 "to pick up completely."],
+     "ask": ""},
+    {"id": "school.language.babies_talk",
+     "any": ["babies learn to talk", "babies learn to speak", "children learn to talk", "kids learn to talk",
+             "children learn language", "babies learn language", "toddlers learn to talk", "learn their first words",
+             "kids learn language", "children learn to speak", "how do babies learn", "babies learn words",
+             "humans learn language", "people learn language"],
+     "answers": ["Babies learn by listening: from birth they tune in to the sounds of the language around them, start "
+                 "babbling around 6 months, say first words near their first birthday and put two words together "
+                 "around age 2. Talking, reading and singing to them a lot, and answering their babbles as if it's a "
+                 "conversation, is what helps most."],
+     "ask": ""},
     # ---- health and hygiene ----
     {"id": "school.health.acne",
      "any": ["acne", "pimples", "pimple", "breakouts", "breaking out", "zits", "blackheads", "whiteheads",
@@ -273,6 +326,46 @@ ENTRIES = [
                  "washcloth after a shower. Skip cotton swabs, which push wax deeper and can hurt the eardrum. If an "
                  "ear feels blocked, a few drops of over-the-counter ear drops or mineral oil for a few days soften the "
                  "wax, and a doctor can safely remove stubborn buildup."],
+     "ask": ""},
+    {"id": "school.health.wash_face",
+     "any": ["wash my face", "wash your face", "washing my face", "wash face", "face washing", "cleanse my face",
+             "wash my face every", "washing your face"],
+     "also": [["how often", "how many times", "should i", "twice", "every day", "at night", "in the morning",
+               "too much", "too often"]],
+     "not": _PETS + ["baby", "newborn", "makeup remover", "acne"],
+     "answers": ["Twice a day suits most people, morning and night, with lukewarm water and a gentle cleanser, plus a "
+                 "rinse after you sweat. Washing more often, or with hot water and harsh scrubs, strips your skin's "
+                 "oils and can leave it drier or oilier. Pat it dry and follow with a moisturizer, and sunscreen in the "
+                 "morning."],
+     "ask": ""},
+    {"id": "school.health.nail_biting",
+     "any": ["bite my nails", "biting my nails", "nail biting", "nail-biting", "bite your nails", "biting your nails",
+             "chew my nails", "chewing my nails", "bites her nails", "bites his nails", "bite their nails"],
+     "not": _PETS,
+     "answers": ["It's not dangerous, but it isn't great: it moves germs from your hands into your mouth, damages the "
+                 "nails and the skin around them, which can get infected, and wears on your teeth. To stop, keep nails "
+                 "short and filed, try a bitter-tasting polish, notice your triggers like stress or boredom, and keep "
+                 "your hands busy with a stress ball or fidget instead."]},
+    {"id": "school.health.cavities_why",
+     "any": ["cavities", "cavity", "tooth decay", "teeth decay", "tooth rot"],
+     "also": [["why", "what causes", "how do", "cause", "causes", "happen", "get", "form"]],
+     "not": _PETS + ["fill", "filling", "fillings", "cost", "insurance", "chest cavity", "nasal", "sinus", "fix",
+                     "treat", "treatment", "dentist", "hurt", "hurts", "pain", "toothache", "baby teeth"],
+     "answers": ["Bacteria in the plaque on your teeth feed on sugar and starch from food and drinks and make acid, "
+                 "which slowly dissolves the hard enamel until a hole forms. Snacking and sipping sweet drinks all day "
+                 "keep that acid attack going. Brushing twice a day with fluoride toothpaste, flossing, and keeping "
+                 "sweets to mealtimes prevent most cavities."],
+     "ask": ""},
+    {"id": "school.health.germs_on_surfaces",
+     "any": ["germs live on surfaces", "germs live", "germs survive", "viruses live on surfaces",
+             "bacteria live on surfaces", "germs last", "viruses survive", "how long do germs", "how long do viruses",
+             "how long can germs", "how long can viruses", "germs stay alive", "cold virus live", "flu virus live",
+             "viruses last", "bacteria survive", "germs on surfaces", "germs on doorknobs"],
+     "not": _PETS,
+     "answers": ["It depends on the germ and the surface: cold and flu viruses usually survive a few hours to a day or "
+                 "two on hard surfaces like doorknobs, phones and counters, and less on fabric and paper, while some "
+                 "bacteria and stomach bugs like norovirus can last days to weeks. Cleaning often-touched surfaces "
+                 "with soap or a disinfectant and washing your hands are what break the chain."],
      "ask": ""},
     {"id": "school.health.foot_odor",
      "any": ["feet smell", "smelly feet", "foot odor", "foot odour", "feet stink", "stinky feet", "sweaty feet",

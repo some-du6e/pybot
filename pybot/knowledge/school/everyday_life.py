@@ -32,6 +32,16 @@ ENTRIES = [
                  "water helps less than you'd think; the cream does most of the work."],
      "ask": ""},
 
+    {"id": "school.seasons.animals",
+     "any": ["seasons affect animals", "seasons change animals", "animals in different seasons",
+             "animals react to the seasons", "animals react to seasons", "animals and the seasons",
+             "animals change with the seasons", "seasons affect wildlife", "animals adapt to the seasons",
+             "animals adapt to seasons", "animals do when the seasons change"],
+     "answers": ["Animals change with the seasons in a few big ways: many birds and some butterflies migrate somewhere "
+                 "warmer for winter, bears, bats and groundhogs hibernate, and squirrels store food in the fall. Others "
+                 "grow thicker coats or turn white, like the arctic fox and snowshoe hare, and spring brings the "
+                 "breeding season, when most babies are born while food is plentiful."],
+     "ask": ""},
     # ---- climate ----
     {"id": "school.climate.diet",
      "any": ["eating less meat", "eat less meat", "eating meat", "eat meat", "going vegan", "go vegan",
@@ -77,6 +87,37 @@ ENTRIES = [
                  "can't explain it, and nearly all climate scientists agree that humans are the cause."],
      "ask": ""},
 
+    {"id": "school.climate.governments",
+     "any": ["governments", "government", "countries", "politicians", "leaders", "world leaders"],
+     "also": [["climate change", "global warming", "emissions", "climate crisis"],
+              ["do", "doing", "can", "should", "help", "stop", "fight"]],
+     "not": ["cause", "caused", "causing", "hoax", "affect", "affects", "hit hardest"],
+     "answers": ["The biggest levers are cleaner electricity from wind, solar and nuclear power, a price on carbon or "
+                 "firm emission limits, and help for people switching to electric cars, heat pumps and better public "
+                 "transit. Governments also set efficiency standards for buildings and appliances, protect forests, "
+                 "fund research, and cooperate through deals like the 2015 Paris Agreement, which aims to keep warming "
+                 "well below 2 °C."],
+     "ask": ""},
+    {"id": "school.climate.droughts",
+     "any": ["drought", "droughts"],
+     "also": [["what causes", "cause", "causes", "why do", "why does", "what is a", "how do", "how does", "happen"]],
+     "not": ["lawn", "garden", "plants", "dog", "restrictions"],
+     "answers": ["A drought happens when a region gets much less rain or snow than usual for months or years, often "
+                 "because a high-pressure system parks over it and blocks storms, or because ocean patterns like El "
+                 "Niño and La Niña shift the rainfall. Heat makes it worse by drying out soil and plants faster, and "
+                 "heavy use of rivers and groundwater adds to the shortage. Climate change is making droughts hotter "
+                 "and more frequent in many places."],
+     "ask": ""},
+    {"id": "school.climate.why_hotter",
+     "any": ["some places hotter", "places hotter than others", "some places colder", "places colder than others",
+             "hotter near the equator", "colder at the poles", "hot at the equator", "equator hot", "equator so hot",
+             "poles cold", "poles so cold", "colder at the poles", "some countries hotter", "countries hotter than others",
+             "some places warmer", "places warmer than others"],
+     "answers": ["Mostly because of how directly sunlight hits: near the equator the Sun is high overhead and its "
+                 "energy lands on a small area, while near the poles it arrives at a low slant and spreads out, so "
+                 "each patch of ground gets less. Height matters too, since air gets about 6.5 °C colder per kilometer "
+                 "up, and so does the ocean, which keeps coasts milder than places far inland."],
+     "ask": ""},
     # ---- sound ----
     {"id": "school.sound.ears_ringing",
      "any": ["ringing", "ring", "rings", "tinnitus", "buzzing", "buzz"],

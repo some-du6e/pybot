@@ -337,6 +337,28 @@ LANDS = [
     ("What are some easy ways to save water at home?", "school.earth.save_water"),
     ("I'm a vegetarian. How can I get enough protein?", "school.nutrition.vegetarian_protein"),
     ("I just went vegan. Am I getting enough protein?", "school.nutrition.vegetarian_protein"),
+    # facts in the flat val subjects (time, language, astronomy, hygiene, seasons, climate)
+    ("I'm learning about stars. Why do stars die?", "school.space.stars_die"),
+    ("I'm curious about the Moon. Why do we only see one side of it?", "school.space.moon_one_side"),
+    ("What's on the dark side of the moon?", "school.space.moon_one_side"),
+    ("I'm interested in space exploration. Has anyone been to Mars?", "school.space.humans_mars"),
+    ("When will humans go to Mars?", "school.space.humans_mars"),
+    ("I'm curious about the Sun. Will the Sun ever burn out?", "school.space.sun_future"),
+    ("I'm curious about time. How long is a light-year?", "school.space.light_year_length"),
+    ("I'm interested in history. When did people start using calendars?", "school.time.first_calendars"),
+    ("I'm worried about germs. How long do germs live on surfaces?", "school.health.germs_on_surfaces"),
+    ("I'm worried about my health. How often should I wash my face?", "school.health.wash_face"),
+    ("I'm curious about hygiene. Is it bad to bite my nails?", "school.health.nail_biting"),
+    ("I'm looking for information about dental health. Why do cavities happen?", "school.health.cavities_why"),
+    ("I'm curious about climate. Why are some places hotter than others?", "school.climate.why_hotter"),
+    ("I'm curious about climate change. What can governments do about it?", "school.climate.governments"),
+    ("I'm learning about climate in school. What causes droughts?", "school.climate.droughts"),
+    ("I was wondering, how do seasons affect animals?", "school.seasons.animals"),
+    ("I'm learning about language. How do babies learn to talk?", "school.language.babies_talk"),
+    ("I'm interested in languages. What is the hardest language to learn?", "school.language.hardest_to_learn"),
+    ("I'm curious about language. How many words are in the English language?",
+     "school.language.english_word_count"),
+    ("I'm interested in languages. Why do people have accents?", "school.language.accents_why"),
 ]
 
 NEAR_MISSES = [
@@ -445,6 +467,12 @@ NEAR_MISSES = [
     "What sport should my kid try?",
     "How can I lower my water bill?",
     "What are some good vegetarian dinner recipes?",
+    "What's the hardest programming language?",
+    "How long does it take to get to Mars?",
+    "Why does the moon change shape?",
+    "How do I paint an accent wall?",
+    "How do I fix a cavity?",
+    "How do I protect my lawn during a drought?",
 ]
 
 # Entry ids this sweep added (events.general is the live module's, reached by a fix).
