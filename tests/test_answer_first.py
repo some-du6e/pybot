@@ -64,6 +64,9 @@ VESSELS = ("Blood travels around the body in tubes called blood vessels. Arterie
            "from the heart and veins bring it back, while tiny capillaries link the two.")
 GLACIERS = ("Glaciers are huge, slow rivers of ice that form where snow piles up for years. "
             "Together they hold about two thirds of Earth's fresh water.")
+FLUIDS = ("Most adults need about 2 liters of fluids a day, more in hot weather or when "
+          "exercising. Health guidelines put total water at about 2.7 liters for women and 3.7 "
+          "for men.")
 STORMS = ("Hurricanes are giant spinning storms that form over warm ocean water. Each season the "
           "World Meteorological Organization names them from a list in alphabetical order.")
 
@@ -137,6 +140,10 @@ class LeadsWithTheAnswerTest(unittest.TestCase):
             with self.subTest(msg=msg):
                 self.assertLessEqual(len(sentences(lead(text, msg))), 2)
 
+    def test_subject_is_not_said_twice(self):
+        out = lead(HEART, "How many times does the heart beat each day?")
+        self.assertIn(". It is a muscle about the size of your fist", out)
+
     def test_reply_keeps_the_facts_it_moves(self):
         out = lead(PLANETS, "What is the biggest planet?")
         self.assertIn("Our solar system has eight planets", out)
@@ -163,6 +170,8 @@ class LeavesTextAloneTest(unittest.TestCase):
         (CLOCKS, "How many time zones are there?"),
         (GLACIERS, "How much of Earth's fresh water is in glaciers?"),
         (KANGAROOS, "What is a marsupial?"),
+        # the opener already gives a number; a sibling number with one more ask word isn't better
+        (FLUIDS, "How much water should I drink each day?"),
         ("Jupiter is the biggest planet in our solar system.", "What is the biggest planet?"),
         ("", "What is the biggest planet?"),
     ]

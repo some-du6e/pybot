@@ -54,9 +54,10 @@ _IRREGULAR = {"fell": "fall", "fallen": "fall", "began": "begin", "begun": "begi
               "feet": "foot", "mice": "mouse", "geese": "goose", "leaves": "leaf",
               "wolves": "wolf", "lives": "life", "halves": "half"}
 
+# Number words count in lower case only: "the Hundred Years' War" names no number.
 _NUMBER = re.compile(r"\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve"
                      r"|twenty|thirty|forty|fifty|hundred|hundreds|thousand|thousands|million"
-                     r"|millions|billion|billions|dozen|half|quarter|percent)\b", re.I)
+                     r"|millions|billion|billions|dozen|half|quarter|percent)\b")
 _YEAR = re.compile(r"\b(?:1\d{3}|20\d{2}|\d{1,4} ?(?:BC|BCE|AD|CE)|AD \d{1,4})\b|\bcentur(?:y|ies)\b"
                    r"|\b\d+(?:,\d{3})* (?:years|million years) ago\b")
 _CAUSE = re.compile(r"\b(?:because|caused by|causes?|due to|so that|which is why|that is why"
@@ -110,8 +111,9 @@ _ABBREV = re.compile(r"(?:\b(?:e\.g|i\.e|etc|vs|mr|mrs|ms|dr|st|mt|jr|sr|prof|ap
                      r"|a\.m|p\.m)|\b[A-Z])\.$", re.I)
 _SPLIT_CLAUSE = re.compile(r"; |, (?=(?:and|but) )")
 
-MARGIN = 2.0      # without a better kind of fact, the winner must beat the opener by this much
+MARGIN = 2.0      # with no kind of fact to go on, the winner must beat the opener by this much
 MINIMUM = 2.0     # and score at least this much
+SAME_KIND = 4.0   # when the opener gives the same kind of fact, by this much
 
 
 def _stem(w):
@@ -371,7 +373,7 @@ def answer_first(text, turn, limit=300):
     kinded = [u for u in leads if u.kind > 0]
     if kinded:
         best = max(kinded, key=_order)
-        if best.kind < first.kind or (best.kind == first.kind and best.words < first.words + MARGIN):
+        if best.kind < first.kind or (best.kind == first.kind and best.words < first.words + SAME_KIND):
             return text
     elif leads and not ask.strict:
         best = max(leads, key=_order)
@@ -386,6 +388,10 @@ def answer_first(text, turn, limit=300):
     rest = [u for u in units if u.sent != best.sent and u.lead is not None and u.raw > 0]
     support = max(rest, key=_order) if rest else first
     extra = support.lead
-    if extra and support is not best and len(lead) + 1 + len(extra) <= limit:
+    if extra and subject and lead.startswith(subject + " ") and extra.startswith(subject + " "):
+        # "Climate change is melting ... Climate change is the warming ..." -> "... It is the ..."
+        extra = ("They" if _plural(subject) else "It") + extra[len(subject):]
+    # (the reply may grow by what stand_alone put back, "It" -> "Climate change")
+    if extra and support is not best and len(lead) + 1 + len(extra) <= max(limit, len(text) + 24):
         return lead + " " + extra
     return lead
