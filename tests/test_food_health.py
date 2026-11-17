@@ -1,0 +1,141 @@
+import unittest
+
+from pybot import Bot
+
+# Invented messages (none taken from eval data) and the entry or verdict each should reach.
+ROUTES = [
+    # groceries
+    ("Money is tight this month. How do I spend less at the supermarket?", "food.grocery.save"),
+    ("Are supermarket own brands really as good as the big names?", "food.grocery.store_brands"),
+    ("Is it worth buying generic groceries to save money?", "food.grocery.store_brands"),
+    ("What does the unit price on a shelf tag tell me?", "food.grocery.unit_price"),
+    ("Which things are worth buying in bulk for a family of five?", "food.grocery.bulk_items"),
+    ("I'm a student with little money. What healthy foods can I buy cheaply?", "food.grocery.cheap_healthy"),
+    ("What are the cheapest foods to stock up on when you're broke?", "food.grocery.cheap_staples"),
+    ("Is a supermarket loyalty card worth signing up for?", "food.grocery.loyalty"),
+    ("Which day of the week is best for grocery shopping?", "food.grocery.best_time"),
+    ("Does ordering groceries online actually save money?", "food.grocery.online"),
+    ("Is shopping at Lidl cheaper than a regular supermarket?", "food.grocery.discount_stores"),
+    ("How do I stop buying junk I don't need at the grocery store?", "food.grocery.impulse"),
+    ("How much should a couple spend on groceries each month?", "food.grocery.how_much"),
+    # labels
+    ("What's the best way to read the nutrition facts on a package?", "food.labels.read"),
+    ("What does the % daily value on a label actually mean?", "food.labels.daily_value"),
+    ("How much added sugar is okay per day?", "food.labels.sugar"),
+    ("I want to quit sugar. Where do I begin?", "food.labels.sugar"),
+    ("Is 3,000 mg of sodium a day too much?", "food.labels.sodium"),
+    # portions
+    ("How do I know what a normal portion size looks like?", "food.portions.hand_guide"),
+    ("How much rice should I make per person?", "food.portions.pasta_rice"),
+    ("How much chicken should I buy for six people?", "food.portions.meat"),
+    ("How many servings of vegetables should an adult eat a day?", "food.portions.fruit_veg"),
+    ("How much protein should I eat each day?", "food.portions.protein_needs"),
+    # healthy eating
+    ("I want to start eating better. What small changes should I make first?", "food.nutrition.start"),
+    ("I'm trying to eat healthier. Which foods should I stay away from?", "food.nutrition.eat_less"),
+    ("I keep hearing about clean eating. Is it worth trying?", "food.nutrition.eat_clean"),
+    ("Which foods count as whole grains?", "food.nutrition.whole_grains"),
+    ("How much fiber do I need every day?", "food.nutrition.fiber"),
+    ("I want to cut back on meat. What should I eat instead?", "food.nutrition.less_meat"),
+    ("Is organic produce worth the extra money?", "food.nutrition.organic"),
+    ("Is it better to eat three meals a day or several small ones?", "food.nutrition.meals_a_day"),
+    ("Should I be counting calories to eat better?", "food.nutrition.count_calories"),
+    ("I'm always hungry an hour after lunch. What keeps you full longer?", "food.nutrition.filling"),
+    ("What healthy staples should I keep in my pantry?", "food.nutrition.pantry"),
+    # storage and safety
+    ("Should tomatoes be refrigerated or left on the counter?", "food.storage.fridge_or_not"),
+    ("My lettuce keeps wilting in two days. How do I store it?", "food.storage.produce_fresh"),
+    ("Where should I keep potatoes so they don't sprout?", "food.storage.potatoes_onions"),
+    ("How can I stop my bananas ripening so fast?", "food.storage.bananas"),
+    ("How long can I keep ground beef in the freezer?", "food.storage.freezer"),
+    ("Is freezer burn safe to eat?", "food.storage.freezer"),
+    ("Can I still drink milk a few days after the sell by date?", "food.storage.past_date"),
+    ("Which foods don't freeze well?", "food.storage.what_freezes"),
+    ("Is it safe to eat from a dented can?", "food.storage.canned"),
+    ("There's a bit of mold on my cheddar. Can I cut it off?", "food.storage.mold"),
+    ("We throw away so much food every week. How can we waste less?", "food.storage.waste"),
+    ("What are the basic rules of food safety at home?", "food.safety.basics"),
+    # "is it healthy?" verdicts
+    ("Are avocados actually good for you?", "verdict.avocado"),
+    ("Are sweet potatoes healthy?", "verdict.sweet potato"),
+    ("I eat a lot of cheese. Is that bad for me?", "verdict.cheese"),
+    ("How healthy is quinoa?", "verdict.quinoa"),
+    ("What's the healthiest kind of yogurt?", "verdict.yogurt"),
+    ("Is it bad to drink soda every day?", "verdict.soda"),
+    ("Is salmon good for you?", "verdict.fish"),
+    ("Is it okay to eat eggs every day?", "verdict.eggs"),
+]
+
+# Openers follow the polarity of the ask.
+OPENERS = [
+    ("Are eggs healthy?", "Yes, "),
+    ("Are eggs bad for you?", "No, "),
+    ("Is bacon healthy?", "Not really."),
+    ("Is bacon bad for you?", "In large amounts, yes."),
+    ("Is peanut butter healthy?", "In moderation, yes."),
+    ("I heard potatoes are fattening. Is that true?", "No, "),
+]
+
+# Messages near these topics that belong elsewhere.
+NEAR_MISSES = [
+    "Are generic painkillers as good as brand name ones?",
+    "I'm trying to save money on my phone bill. Any tips?",
+    "What's the best day to book a flight?",
+    "How do I get mold off my bathroom ceiling?",
+    "Is chocolate bad for dogs?",
+    "What are some healthy treats for my puppy?",
+    "Is it okay to give my baby peanut butter?",
+    "Which vitamins should I take in winter?",
+    "Are vitamin supplements worth it?",
+    "What portion of my paycheck should I save?",
+    "How do I read the care label on a wool sweater?",
+    "How much salt goes in pasta water?",
+    "Is brown rice healthier than white rice?",
+    "What's the healthiest way to cook broccoli?",
+    "Is fiber internet worth it?",
+    "What's the best protein powder for building muscle?",
+    "My bananas are going brown. What can I bake with them?",
+    "I'm pregnant. Is tuna safe to eat?",
+    "How do I grow organic vegetables in pots?",
+    "I'm trying to reduce my plastic waste. Any ideas?",
+    "I think I have food poisoning. Should I see a doctor?",
+]
+
+OURS = ("food.grocery.", "food.labels.", "food.portions.", "food.nutrition.", "food.storage.", "food.safety.",
+        "verdict.")
+
+
+class FoodHealthTest(unittest.TestCase):
+    def ask(self, msg):
+        return Bot(seed=3).respond(msg)
+
+    def test_routes(self):
+        for msg, entry in ROUTES:
+            with self.subTest(msg=msg):
+                self.assertEqual(self.ask(msg).note, entry)
+
+    def test_openers_follow_polarity(self):
+        for msg, opener in OPENERS:
+            with self.subTest(msg=msg):
+                self.assertTrue(self.ask(msg).text.startswith(opener), self.ask(msg).text[:60])
+
+    def test_near_misses(self):
+        for msg in NEAR_MISSES:
+            with self.subTest(msg=msg):
+                note = self.ask(msg).note or ""
+                self.assertFalse(note.startswith(OURS), note)
+
+    def test_answers_name_real_things(self):
+        self.assertIn("2,300 mg", self.ask("How much sodium should I have a day?").text)
+        self.assertIn("20%", self.ask("How do I read a food label?").text)
+        self.assertIn("palm", self.ask("How big should a portion of food be?").text)
+        self.assertIn("Aldi", self.ask("What's the cheapest supermarket to shop at?").text)
+        self.assertIn("165 F", self.ask("How do I prevent food poisoning at home?").text)
+
+    def test_pronoun_needs_one_food(self):
+        self.assertEqual(self.ask("I love pasta, but is it bad for you?").note, "verdict.pasta")
+        self.assertNotEqual(self.ask("I love pasta and cheese, but is it bad for you?").note or "", "verdict.pasta")
+
+
+if __name__ == "__main__":
+    unittest.main()
