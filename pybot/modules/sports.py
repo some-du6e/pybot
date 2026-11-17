@@ -11,6 +11,7 @@ there may define SPORTS and ATHLETES lists.
      "weak": ["courts"],                   # optional: names that count only with a sport word
      "not": ["table tennis", "tennis elbow"],  # phrases that mean it is not this sport
      "skills": [(["serv(e|es|ing)"], "To improve your serve ...")],   # technique asks, regexes
+     "facts": [(["most aces"], "John Isner hit ...")],   # one narrow fact; beats the aspect cells
      "popular": "Yes, tennis is ...", "scoring": "Points go 15, 30, 40 ..."}   # one key per aspect
 
     {"id": "serena_williams", "names": ["serena williams"], "sport": "tennis",
@@ -815,15 +816,15 @@ def _load():
                 extensions.append(raw)
     for raw in extensions:
         # An entry without "names" extends the sport with that id: its cells fill gaps, and its
-        # "aka" (more names), "weak", "not" and "skills" lists are added after the sport's own, and
-        # "skills_first" rows before them.
+        # "aka" (more names), "weak", "not", "skills" and "facts" lists are added after the sport's own,
+        # and "skills_first" rows before them.
         base = defined.get(raw["id"])
         if base is None:
             continue
         for key, value in raw.items():
             if key == "aka":
                 base["names"] = list(base["names"]) + list(value)
-            elif key in ("weak", "not", "skills"):
+            elif key in ("weak", "not", "skills", "facts"):
                 base[key] = list(base.get(key, ())) + list(value)
             elif key == "skills_first":   # narrow rows that a sport's broad rows would shadow
                 base["skills"] = list(value) + list(base.get("skills", ()))
@@ -838,6 +839,7 @@ def _load():
             s["_not"] = [" " + normalize(p) + " " for p in s.get("not", ())]
             s["_cues"] = frozenset(normalize(w) for w in s.get("cues", ()))
             s["_skills"] = [(_compile(rxs), (answer, s["id"])) for rxs, answer in s.get("skills", ())]
+            s["_facts"] = [(_compile(rxs), answer) for rxs, answer in s.get("facts", ())]
             sports[s["id"]] = s
             for n, weak in [(n, False) for n in s.get("names", ())] + [(n, True) for n in s.get("weak", ())]:
                 key = normalize(n)
@@ -1003,6 +1005,13 @@ class Sports(object):
             parent = _BY_ID[sid].get("parent")
             if parent in _BY_ID and parent not in ranked:
                 ranked.append(parent)
+        if not athletes and not _NOW.search(focus):
+            # "Who is the tallest NBA player ever?", "Who has the most rebounds in NBA history?": one narrow
+            # fact the broad cells (records, origin, teams) would miss or bury.
+            for sid in ranked:
+                for rx, answer in _BY_ID[sid]["_facts"]:
+                    if rx.search(focus):
+                        return [Candidate(answer, SCORE_SKILL, self.name, "%s.fact" % sid)]
         skills = []
         for sid in ranked:
             skills.extend(_BY_ID[sid]["_skills"])
