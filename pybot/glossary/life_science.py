@@ -475,7 +475,9 @@ TERMS = [
      "def": "Classification is how scientists sort living things into groups by shared features, from broad to narrow: "
             "kingdom, phylum, class, order, family, genus and species. A memory trick is \"King Philip Came Over For "
             "Good Soup.\""},
-    {"term": "food chain energy", "aka": ["energy flow", "energy transfer in a food chain"],
+    {"term": "food chain energy", "aka": ["energy flow", "energy transfer in a food chain", "energy in an ecosystem",
+                                         "energy in ecosystems", "energy in a food chain", "energy in a food web",
+                                         "ecosystem energy", "energy flow in an ecosystem", "energy in the ecosystem"],
      "def": "Energy flows through a food chain from the Sun to producers like plants, then to the animals that eat "
             "them. Only about 10% passes on at each step, because the rest is used for living or lost as heat."},
 

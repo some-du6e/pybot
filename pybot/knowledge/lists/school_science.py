@@ -26,7 +26,8 @@ LISTS = [
     {"id": "sci.energy_sources",
      "any": ["sources of energy", "energy source*", "sources of power", "power source*", "ways to make electricity",
              "ways to generate electricity", "sources of electricity"],
-     "not": ["renewable*", "food*", "body", "tired", "snack*", "breakfast"],
+     "not": ["renewable*", "alternative*", "clean energy", "green energy", "clean power", "green power", "food*",
+             "body", "tired", "snack*", "breakfast"],
      "answers": ["The main sources of energy are fossil fuels (coal, oil and natural gas), nuclear power, and "
                  "renewables like solar, wind, hydroelectric, geothermal and biomass. Fossil fuels still supply "
                  "most of the world's energy, but solar and wind are growing fastest."]},
