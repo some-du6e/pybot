@@ -32,6 +32,8 @@ class PetProblemsTest(unittest.TestCase):
         ("I'd like a pet that doesn't need a lot of attention. What would you suggest?", "pet.busy"),
         ("We're thinking about fostering a puppy. What does that involve?", "puppy.foster"),
         ("What chores can a 10 year old handle for a family cat?", "pets.kids_chores"),
+        ("Which diseases are common in senior dogs?", "pets.dogs.senior_health"),
+        ("My beagle is getting older. What should I expect as he ages?", "pets.dogs.getting_old"),
     ]
 
     def test_each_case_reaches_its_answer(self):

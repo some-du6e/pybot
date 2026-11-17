@@ -10,6 +10,11 @@ _GET = ["get a dog", "getting a dog", "get a puppy", "getting a puppy", "adopt a
         "adopt a puppy", "adopting a puppy", "buy a puppy", "buying a puppy", "buy a dog", "buying a dog",
         "first dog", "new dog", "bring home a", "bringing home a"]
 
+# Asks about the health problems of a group of dogs, not one change in yours.
+_HEALTH_ISSUES = ["health issue*", "health problem*", "health concern*", "health risk*", "health condition*",
+                  "medical issue*", "medical problem*", "medical condition*", "common problems", "common issues",
+                  "common conditions", "disease*", "illnesses", "prone to", "what to watch for", "watch out for"]
+
 ENTRIES = [
     {"id": "pets.dogs.before_getting",
      "any": ["what should i know", "what do i need to know", "things to know", "before getting", "before i get",
@@ -267,13 +272,26 @@ ENTRIES = [
      "any": ["getting old", "getting older", "growing old", "old age", "aging", "ageing", "senior dog*",
              "older dog*", "old dog*", "elderly dog*"],
      "also": [DOG, ["what", "how", "changes", "expect", "signs", "care", "help", "normal", "tips", "should"]],
+     # Health problems of older dogs are pets.dogs.senior_health.
      "not": NOT_DOG + ["adopt*", "rescue*", "shelter*", "food", "feed*", "kibble", "diet", "treats", "puppy",
-                       "puppies", "new puppy", "arthritis", "stiff*", "limp*", "sleep*"],
+                       "puppies", "new puppy", "arthritis", "stiff*", "limp*", "sleep*"] + _HEALTH_ISSUES,
      "answers": ["From about 7, or earlier for giant breeds, expect a slower pace, more sleep, some stiffness, graying "
                  "around the muzzle and sometimes cloudy eyes or poorer hearing. Book vet checks every 6 months, keep "
                  "them lean, switch to shorter, gentler walks, and add soft bedding and rugs on slippery floors. "
                  "Confusion at night, drinking a lot or weight loss need a vet visit."],
      "ask": "How old is your dog now?"},
+    # "What are some common health issues in older dogs?": the problems, not the signs of aging. The
+    # getting_old answer (slower pace, graying) lost a val reply to the fallback here.
+    {"id": "pets.dogs.senior_health",
+     "any": _HEALTH_ISSUES,
+     "also": [DOG, ["senior", "seniors", "older", "old", "elderly", "aging", "ageing", "geriatric", "old age"]],
+     "not": NOT_DOG + PUPPY + ["adopt*", "food", "diet", "feed*", "kibble", "insurance", "breed*"],
+     "answers": ["Common health problems in older dogs are arthritis, dental disease, obesity, kidney and liver "
+                 "disease, heart disease, cancer, cataracts and hearing loss, and canine cognitive dysfunction, a kind "
+                 "of dementia. Watch for stiffness, drinking more, new lumps, bad breath, coughing or confusion at "
+                 "night, and book a senior check-up with blood work every 6 to 12 months."],
+     "ask": "How old is your dog, and have you noticed any changes?",
+     "weight": 0.1},
     {"id": "pets.dogs.professional_grooming",
      "any": ["groomer", "groomers", "professional groom*", "professionally groomed", "groomed professionally",
              "get groomed", "getting groomed", "getting my dog groomed", "getting him groomed",
