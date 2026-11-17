@@ -117,4 +117,46 @@ ENTRIES = [
                  "room it can escape to."],
      "ask": "",
      "weight": 0.1},
+
+    {"id": "pets.adopt.meet_and_greet",
+     "any": ["meet and greet", "meet the dog", "meet a shelter dog", "meet the new dog", "bring my dog", "bring our dog",
+             "take my dog", "introduce my dog", "meet my dog", "meet our dog", "dog meet", "bring my other dog",
+             "my current dog", "our current dog", "my other dog", "our other dog"],
+     "also": [["shelter", "shelters", "rescue", "rescues", "adopt", "adopting", "adoption", "foster*", "new dog"]],
+     "not": NOT_DOG + OTHER_PETS + ["cat", "cats", "kitten*", "died", "passed away", "vet", "groomer"],
+     "answers": ["Yes, and most shelters and rescues encourage it, some even require it: ask to book a dog-to-dog meet "
+                 "before you sign anything. It goes best on neutral ground, like the shelter yard or a quiet street, "
+                 "starting with a parallel walk at a distance, then a short sniff on loose leashes, with treats and "
+                 "breaks. Loose, wiggly bodies and play bows are good signs, while stiffness, staring or raised "
+                 "hackles mean the introduction needs to go slower."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "pets.adopt.fees",
+     "any": ["adoption fee*", "adoption cost*", "cost to adopt", "costs to adopt", "much to adopt",
+             "much does it cost to adopt", "price to adopt", "adoption price*", "fee to adopt", "fees to adopt",
+             "pay to adopt", "charge to adopt", "charge for adoption"],
+     "also": [["shelter", "shelters", "rescue", "rescues", "adopt", "adopting", "adoption", "humane society", "spca",
+               "pound", "dog", "cat", "pet", "puppy", "kitten"]],
+     "not": NOT_DOG + ["child", "baby", "children", "embryo*", "foster care", "highway"],
+     "answers": ["Most shelters charge about $50 to $150 for a cat and $100 to $300 for a dog, with puppies, kittens, "
+                 "small breeds and private rescues often higher, up to $500 or more. The fee usually includes the "
+                 "spay or neuter, first vaccines, a microchip and a health check, which would cost far more on your "
+                 "own, and many shelters run fee-waived events and cut fees for seniors and veterans."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "pets.kids.walk_alone",
+     "any": ["walk the dog", "walk our dog", "walking the dog", "walk the puppy", "walk our puppy", "walk him alone",
+             "walk her alone", "walk the dog alone", "walk our dog alone"],
+     "also": [["child", "kid", "kids", "son", "daughter", "my boy", "my girl", "year old", "children", "teen",
+               "teenager*", "tween*"],
+              ["alone", "by himself", "by herself", "on his own", "on her own", "without me", "without an adult",
+               "what age", "old enough", "how old"]],
+     "not": NOT_DOG + ["dog walker*", "year old dog", "year old puppy", "year old lab", "how often", "how long",
+                       "how far", "leave the dog alone", "leave him alone", "leave her alone"],
+     "answers": ["Around 10 to 12 is when many kids can walk a calm, leash-trained dog alone on a familiar route, as "
+                 "long as the dog weighs well under what the child does and does not pull or react to other dogs. "
+                 "Practice together first, teach them never to wrap the leash around a wrist and to cross the street "
+                 "to avoid off-leash dogs, and keep strong or reactive dogs an adult's job."],
+     "ask": "",
+     "weight": 0.1},
 ]

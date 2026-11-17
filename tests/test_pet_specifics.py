@@ -1,6 +1,6 @@
 """Pet asks with one specific angle: first aid, senior care, grooming, play, choosing a pet and cat
 health (pybot/knowledge/pets/pet_first_aid.py, pet_senior.py, pet_grooming.py, pet_play.py,
-pet_fit.py, cat_health.py, pet_vet_more.py, pet_behavior.py, pet_weight.py). All messages are invented."""
+pet_fit.py, cat_health.py, pet_vet_more.py, pet_behavior.py, pet_weight.py, pet_outdoors.py). All messages are invented."""
 
 import unittest
 
@@ -58,6 +58,26 @@ class PetSpecificsTest(unittest.TestCase):
         ("My dog won't let me brush him at all. How do I get him used to the brush?", "pets.grooming.brushing_hate"),
         ("How do I know if my cat is a healthy weight?", "pets.weight.check"),
         ("My cat got chubby after she was spayed, what should I do?", "pets.weight.after_neuter"),
+        ("How do I know if my dog has a food allergy or just dry skin?", "pets.food.allergy_signs"),
+        ("Does my cat need to skip breakfast before her dental cleaning?", "pets.vet.fasting"),
+        ("What are signs that my dog is hurting?", "pets.signs.pain"),
+        ("My kitten's eye looks goopy and half closed.", "pets.cats.eye_problem"),
+        ("Is it okay that my cat only eats kibble?", "pets.cats.dry_only"),
+        ("Is tuna every day bad for my cat?", "pets.cats.fish_daily"),
+        ("Why does my cat stare into space for minutes at a time?", "pets.cats.wall_staring"),
+        ("My partner is allergic to cats. Can we still adopt one?", "pets.cats.owner_allergy"),
+        ("Is it safe to let my dog rip apart plush toys?", "pets.toys.squeaky_safety"),
+        ("Do tennis balls wear down a dog's teeth?", "pets.toys.tennis_balls"),
+        ("My lab is obsessed with chewing sticks on walks. Is that bad?", "pets.dogs.sticks"),
+        ("Is it safe to give my puppy an ice cube?", "pets.dogs.ice_cubes"),
+        ("Should I still walk my dog when it's drizzling?", "pets.dogs.rain_walks"),
+        ("What can I put on my dog's cracked paw pads?", "pets.dogs.paw_pads"),
+        ("My dog suddenly started limping after the park. What should I do?", "pets.dogs.limping"),
+        ("Is it okay to go hiking with my senior dog?", "pets.senior.hiking"),
+        ("Can I bring my current dog to meet the rescue dog first?", "pets.adopt.meet_and_greet"),
+        ("How much does it cost to adopt a cat from a shelter?", "pets.adopt.fees"),
+        ("Is my 11 year old old enough to walk the dog by herself?", "pets.kids.walk_alone"),
+        ("Can I use baby shampoo on my puppy?", "pets.grooming.human_shampoo"),
     ]
 
     def test_each_case_reaches_its_answer(self):
@@ -93,6 +113,13 @@ class PetSpecificsTest(unittest.TestCase):
         ("How do I teach my puppy to be gentle with my toddler?", "pets.kids.gentle"),
         ("My dog won't let me brush his teeth. Any tips?", "pets.grooming.brushing_hate"),
         ("When should I spay my kitten?", "pets.weight.after_neuter"),
+        ("My dog eats too fast. How do I slow him down?", "pets.vet.fasting"),
+        ("What can I give my dog for pain?", "pets.signs.pain"),
+        ("What should I pack for my dog on a hike?", "pets.senior.hiking"),
+        ("My 13 year old dog limps in the mornings.", "pets.dogs.limping"),
+        ("Can my dog eat ice cream?", "pets.dogs.ice_cubes"),
+        ("Are bully sticks safe for puppies?", "pets.dogs.sticks"),
+        ("My cat is allergic to chicken. What food should I buy?", "pets.cats.owner_allergy"),
     ]
 
     def test_near_misses(self):

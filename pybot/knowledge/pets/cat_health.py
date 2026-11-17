@@ -90,4 +90,72 @@ ENTRIES = [
                  "hard before bed, give a late meal or use a timed feeder, and do not get up to answer it."],
      "ask": "",
      "weight": 0.05},
+
+    {"id": "pets.cats.eye_problem",
+     "any": ["eye", "eyes", "eyelid*", "third eyelid"],
+     "also": [CATS, ["red", "watery", "weepy", "goopy", "gunk*", "discharge", "squint*", "swollen", "cloudy", "crusty",
+                     "infect*", "tearing", "half closed", "pink", "irritated", "runny"]],
+     "not": NOT_DOG + OTHER_PETS + ["dog", "dogs", "puppy", "eye color*", "eye colour*", "blue eyes", "green eyes",
+                                    "dilated", "slow blink*", "eye contact", "stare*", "staring", "allergic to cats"],
+     "answers": ["A red, watery eye in a cat is most often conjunctivitis, frequently from the feline herpes virus, "
+                 "though a scratch or ulcer looks similar. Wipe away discharge with a cotton pad and warm water and "
+                 "book a vet visit within a day or two, or the same day if your cat is squinting, the eye looks "
+                 "cloudy or it is swollen shut. Never use human eye drops, which can make an ulcer worse."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "pets.cats.dry_only",
+     "any": ["only dry food", "dry food only", "just dry food", "only kibble", "just kibble", "kibble only",
+             "all dry food", "dry food diet", "only eats dry", "only eat dry", "only feed dry", "nothing but dry",
+             "only dry", "only feed her kibble", "only feed him kibble", "only feed kibble", "only eats kibble",
+             "only eat kibble", "eats only kibble", "eats only dry", "only eats dry food", "nothing but kibble"],
+     "also": [CATS],
+     "not": NOT_DOG + OTHER_PETS + ["dog", "dogs", "puppy"],
+     "answers": ["It is not bad as long as the food is complete and balanced, and plenty of cats live long lives on it. "
+                 "The drawback is water: dry food is about 10% moisture against 75 to 80% in wet, so dry-only cats "
+                 "take in less fluid overall, which raises the risk of urinary crystals and bladder trouble, "
+                 "especially in males. Adding one wet meal a day, or a water fountain, is an easy fix."],
+     "ask": "",
+     "weight": 0.15},
+    {"id": "pets.cats.fish_daily",
+     "any": ["fish", "tuna", "salmon", "sardine*", "seafood"],
+     "also": [CATS, ["every day", "daily", "everyday", "too much", "a lot", "all the time", "bad", "safe", "okay", "ok",
+                     "healthy", "only", "every meal"]],
+     "not": NOT_DOG + OTHER_PETS + ["dog", "dogs", "puppy", "fish oil", "fish tank*", "aquarium*", "my fish",
+                                    "pet fish", "fish food", "catfish", "allerg*", "fishing", "fish bowl*",
+                                    "fishbowl*", "kitten", "kittens"],
+     "answers": ["A fish-flavored cat food that is complete and balanced is fine every day, but plain tuna or other "
+                 "human fish daily is not: it lacks nutrients cats need, tuna builds up mercury, and raw fish breaks "
+                 "down thiamine, a B vitamin. Keep plain cooked fish to an occasional treat, choose tuna packed in "
+                 "water, and rotate in chicken or turkey flavors, since some cats get hooked on fish and refuse "
+                 "anything else."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "pets.cats.wall_staring",
+     "any": ["staring at the wall", "stares at the wall", "staring at walls", "stares at walls", "staring at nothing",
+             "stares at nothing", "staring into space", "stares into space", "staring at the ceiling",
+             "stares at the ceiling", "staring at a corner", "stares at the corner", "staring at the corner",
+             "stare at the wall", "stare at nothing", "stare into space", "stare at walls", "stare at the ceiling"],
+     "also": [CATS],
+     "not": NOT_DOG + OTHER_PETS + ["dog", "dogs", "puppy"],
+     "answers": ["Usually it is nothing: cats hear much higher sounds than we do and are often tracking a bug, a mouse "
+                 "in the wall or ticking pipes. Watch for other changes, though: in an older cat, staring along with "
+                 "confusion, night yowling or getting lost can be cognitive dysfunction or high blood pressure, and "
+                 "staring spells with twitching or a glassy, unresponsive look need a vet to rule out seizures."],
+     "ask": "",
+     "weight": 0.1},
+
+    {"id": "pets.cats.owner_allergy",
+     "any": ["allergic to cats", "allergic to my cat", "allergic to our cat", "allergic to the cat", "cat allerg*",
+             "allergies to cats", "is allergic to cats", "are allergic to cats", "sneeze around cats",
+             "allergic to her cat", "allergic to his cat"],
+     "also": [CATS],
+     "not": NOT_DOG + OTHER_PETS + ["dog", "dogs", "puppy", "food allerg*", "allergic to chicken", "allergic to fish",
+                                    "my cat is allergic", "my cat has allergies"],
+     "answers": ["Often yes, if the allergy is mild. The allergen is a protein called Fel d 1 in cat saliva and skin, so "
+                 "spend time with a few cats before adopting; some people react less to a female or a neutered male, "
+                 "or to breeds like the Siberian or Balinese. At home, keep the cat out of your bedroom, run a HEPA "
+                 "air purifier, wash hands after petting, and ask an allergist about allergy shots or a nasal spray; "
+                 "Purina's LiveClear food also cuts the allergen on the cat's coat."],
+     "ask": "",
+     "weight": 0.1},
 ]

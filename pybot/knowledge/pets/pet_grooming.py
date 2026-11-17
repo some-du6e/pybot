@@ -92,4 +92,23 @@ ENTRIES = [
          "soft rubber brush or grooming glove, which feels more like petting.")],
      "ask": "",
      "weight": 0.1},
+
+    {"id": "pets.grooming.human_shampoo",
+     "any": ["human shampoo", "my shampoo", "people shampoo", "regular shampoo", "baby shampoo", "dish soap",
+             "dawn dish soap", "head and shoulders", "body wash", "hand soap", "our shampoo", "my own shampoo",
+             "my conditioner", "human conditioner"],
+     "also": [PETS],
+     "not": NOT_DOG + OTHER_PETS,
+     "answers": [by_species(
+         "Better not: human shampoo is made for skin that is more acidic than a cat's, so it strips the coat's oils "
+         "and can leave the skin dry and itchy, and cats lick off whatever is left. Most cats rarely need a bath "
+         "at all; when one does, use a gentle, unscented cat shampoo and rinse very well.",
+         "Better not: human shampoo is made for skin that is more acidic than a dog's, so it strips the coat's oils "
+         "and can leave the skin dry, flaky and itchy, especially with regular use. In a pinch a gentle, unscented "
+         "baby shampoo once is fine, but a mild oatmeal dog shampoo costs little and is the safer habit; rinse very "
+         "well either way.",
+         "Better not: human shampoo is made for skin that is more acidic than a pet's, so it strips the coat's oils "
+         "and can leave the skin dry and itchy. Use a mild pet shampoo instead and rinse very well.")],
+     "ask": "",
+     "weight": 0.2},
 ]

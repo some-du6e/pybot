@@ -58,4 +58,67 @@ ENTRIES = [
                  "avoid for good."],
      "ask": "",
      "weight": 0.1},
+
+    {"id": "pets.food.allergy_signs",
+     "any": ["food allergy", "food allergies", "allergic to his food", "allergic to her food", "allergic to food",
+             "allergic to its food", "food sensitivit*", "food intoleran*", "allergic to chicken", "allergic to beef",
+             "allergic to fish", "allergic to grain*", "allergic to something in"],
+     "also": [PETS, ["signs", "symptoms", "how do i know", "how can i tell", "how do i tell", "how would i know",
+                     "does my cat have", "does my dog have", "could it be", "could she have", "could he have",
+                     "might have", "what does", "look like", "think"]],
+     # What to feed once the allergy is known is the food entries'.
+     "not": NOT_DOG + OTHER_PETS + ["elimination", "food trial", "what food", "which food", "best food",
+                                    "recommend*", "brand*", "what should i feed", "what can i feed",
+                                    "dietary restriction*", "allergic to cats", "allergic to dogs", "i am allergic"],
+     "answers": [by_species(
+         "The usual signs are itching around the head, face and neck, scabs, over-grooming or bald patches, and "
+         "sometimes vomiting, soft stool or repeat ear infections, all year round rather than in one season. Fleas "
+         "and pollen allergies look much the same, so the only reliable test is an 8 to 12 week elimination diet "
+         "with a prescription or novel-protein food; blood and hair tests for food allergy are not accurate.",
+         "The usual signs are itchy paws, ears, face, belly and rear end, constant paw licking and chewing, repeat "
+         "ear infections, and sometimes vomiting, gas or soft stool, all year round rather than in one season. "
+         "Fleas and pollen allergies look much the same, so the only reliable test is an 8 to 12 week elimination "
+         "diet with a prescription or novel-protein food; blood and saliva tests for food allergy are not "
+         "accurate.",
+         "The usual signs are year-round itching, over-grooming or licking, repeat ear infections, and sometimes "
+         "vomiting or soft stool. Fleas and pollen allergies look much the same, so the only reliable test is an "
+         "8 to 12 week elimination diet with a prescription or novel-protein food.")],
+     "ask": "",
+     "weight": 0.15},
+    {"id": "pets.vet.fasting",
+     "any": ["fast", "fasting", "fasted", "no food", "skip breakfast", "eat before", "food before", "feed him before",
+             "feed her before", "feed before", "withhold food", "empty stomach", "stop eating"],
+     "also": [PETS, ["bloodwork", "blood work", "blood test*", "blood draw", "lab work", "surgery", "anesthesia",
+                     "anaesthesia", "spay*", "neuter*", "dental cleaning", "dental", "sedation", "sedated",
+                     "procedure", "x ray*", "ultrasound", "operation"]],
+     "not": NOT_DOG + OTHER_PETS + ["eats too fast", "eating too fast", "eats so fast", "fast food", "recover*",
+                                    "after surgery", "after his surgery", "after her surgery", "after the surgery"],
+     "answers": ["Usually yes: for routine bloodwork most vets ask for no food for 8 to 12 hours, since a recent meal "
+                 "clouds the sample with fat and raises blood sugar, while water stays fine. Before anesthesia the "
+                 "usual rule is no food after midnight or about 8 hours before, but young puppies and kittens fast "
+                 "for less and diabetic pets need their own plan, so follow your clinic's instructions."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "pets.signs.pain",
+     "any": ["in pain", "hurting", "pain", "sore", "suffering"],
+     "also": [PETS, ["how can i tell", "how do i tell", "how do i know", "how would i know", "how can i know",
+                     "signs", "is my cat", "is my dog", "tell if", "know if", "tell when", "know when", "hide pain",
+                     "hides pain", "hiding pain", "show pain", "shows pain"]],
+     "not": NOT_DOG + OTHER_PETS + ["teething", "painkiller*", "pain relie*", "pain medic*", "pain pill*",
+                                    "medicine", "ibuprofen", "tylenol", "aspirin", "give my", "end of life",
+                                    "euthan*", "put down", "put to sleep", "growing pains", "pain in the"],
+     "answers": [by_species(
+         "Cats hide pain well, so look for changes: no longer jumping up to favorite spots, missing the litter "
+         "box, grooming less or over-licking one area, hiding, sitting hunched with the head low, squinting, or "
+         "grumpiness when touched. In an older cat these usually mean arthritis or dental pain, both very "
+         "treatable, so a vet visit is worth it, and never give human painkillers, which are toxic to cats.",
+         "Watch for limping or stiffness, not wanting to jump, climb stairs or be picked up, panting or "
+         "restlessness at rest, licking one spot, a hunched back, shaking, or snapping when one area is touched. "
+         "Many older dogs that just seem to slow down are actually in arthritis pain, so a vet visit and a "
+         "dog-safe pain reliever can change a lot; never give human painkillers.",
+         "Pets hide pain, so look for changes: moving or jumping less, hiding, licking one spot, a hunched "
+         "posture, less appetite, or grumpiness when touched. A vet visit is worth it, and never give human "
+         "painkillers.")],
+     "ask": "",
+     "weight": 0.1},
 ]

@@ -95,4 +95,54 @@ ENTRIES = [
                  "crowds."],
      "ask": "",
      "weight": 0.1},
+
+    {"id": "pets.toys.squeaky_safety",
+     "any": ["squeaky toy*", "squeaker*", "squeaky", "squeakies", "plush toy*", "stuffed toy*", "stuffed animal*",
+             "soft toy*", "plushie*"],
+     "also": [DOG + ["pet", "pets"], ["safe", "safety", "dangerous", "danger", "bad", "okay", "ok", "harmful", "risk*",
+                                      "swallow*", "eat", "eats", "eating", "rip*", "tear*", "destroy*", "worried",
+                                      "good idea", "choke", "choking"]],
+     "not": NOT_DOG + OTHER_PETS + ["kid", "kids", "child", "baby", "toddler*", "my son", "my daughter"],
+     "answers": ["They are fine with supervision: most dogs love them, but many work hard to dig the squeaker out, and "
+                 "a swallowed squeaker or a mouthful of stuffing can choke a dog or block the gut. Pick a size bigger "
+                 "than your dog's mouth, take the toy away once a seam opens, and for shredders try stuffing-free or "
+                 "tough-rated squeaky toys like Tuffy or the KONG Squeakair balls."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "pets.toys.tennis_balls",
+     "any": ["tennis ball", "tennis balls"],
+     "also": [DOG, ["teeth", "tooth", "enamel", "safe", "safety", "bad", "dangerous", "okay", "ok", "choke", "choking",
+                    "harmful", "worried", "wear", "chew*"]],
+     "not": NOT_DOG + OTHER_PETS + ["muffin tin", "puzzle*"],
+     "answers": ["They can be hard on teeth: the fuzzy felt traps sand and grit and works like sandpaper, so dogs who "
+                 "chew them for hours wear their teeth down, and a big dog can choke on a ball that is too small or "
+                 "splits. Use them for fetch only and then put them away, and give a rubber ball sized for your dog, "
+                 "like the Chuckit Ultra Ball, for chewing and play."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "pets.dogs.sticks",
+     "any": ["stick", "sticks", "twig*", "branch", "branches", "wood", "wooden"],
+     "also": [DOG, ["chew", "chews", "chewing", "eat", "eats", "eating", "safe", "bad", "okay", "ok", "dangerous",
+                    "swallow*", "carry*", "fetch", "obsessed"]],
+     "not": NOT_DOG + OTHER_PETS + ["chew stick*", "bully stick*", "dental stick*", "dentastix", "rawhide*",
+                                    "stick his tongue", "sticks his tongue", "sticky", "stick to", "stick with",
+                                    "toothbrush*", "stick around", "furniture", "floor*", "wood chip*", "crate"],
+     "answers": ["Not really: sticks splinter, and the sharp pieces can cut the gums, wedge across the roof of the "
+                 "mouth or pierce the throat, and dogs running onto a thrown stick are a classic vet emergency. Swap "
+                 "in a stick-shaped rubber toy like the West Paw Bumi or a Chuckit Bumper for fetch, and trade any "
+                 "stick your dog picks up on a walk for a treat."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "pets.dogs.ice_cubes",
+     "any": ["ice cube*", "ice", "ice water", "frozen treat*"],
+     "also": [DOG, ["give", "safe", "okay", "ok", "bad", "dangerous", "can i", "can dogs", "can my dog", "eat", "chew",
+                    "summer", "hot", "cool"]],
+     "not": NOT_DOG + OTHER_PETS + ["ice cream", "ice melt", "icy", "on ice", "ice pack*", "ice skat*", "ice fishing",
+                                    "slippery", "snow"],
+     "answers": ["Yes, a few ice cubes are a fine way to cool off on a hot day; the story that ice water causes bloat is "
+                 "a myth. Hand them out one at a time, crushed for small dogs, since hard chewers can chip a tooth, "
+                 "and try frozen treats like a KONG stuffed with yogurt or mashed banana. For a dog that is truly "
+                 "overheated, use cool rather than ice-cold water on the belly and paws and call a vet."],
+     "ask": "",
+     "weight": 0.1},
 ]

@@ -21,7 +21,9 @@ ENTRIES = [
      "also": [PETS],
      # Reading a result, or bloodwork before surgery, is another ask.
      "not": NOT_DOG + OTHER_PETS + ["came back", "results", "result", "elevated", "high", "low", "abnormal",
-                                    "anesthe*", "anaesthe*", "surgery", "dental", "spay*", "neuter*", "allerg*"],
+                                    "anesthe*", "anaesthe*", "surgery", "dental", "spay*", "neuter*", "allerg*",
+                                    "fast", "fasting", "fasted", "eat before", "food before", "feed him before",
+                                    "feed her before", "breakfast"],
      "answers": ["A senior panel measures kidney and liver values, blood sugar, thyroid hormone and red and white "
                  "cells, often with a urine sample and a blood pressure reading. For a pet past about 8 to 10 it is "
                  "usually money well spent, because kidney disease, an overactive thyroid and diabetes show in the "
