@@ -53,6 +53,8 @@ ROUTES = [
     ("I have a 10-hour flight tomorrow. Do I need special socks?", "fashion.gear.flight_socks"),
     ("Are compression stockings worth it for flying?", "fashion.gear.flight_socks"),
     ("What kind of shorts do cyclists wear on long rides?", "fashion.gear.cycling_shorts"),
+    ("Which shoes work best on bike pedals?", "fashion.gear.bike_shoes"),
+    ("I walk to work every day. What shoes would you recommend?", "fashion.shop.comfortable_shoes"),
     # verb "dress" and "suit" no longer pick the noun's entries
     ("I'm looking for a new dress for work. What styles are appropriate?", "fashion.style.work_dresses"),
     ("How do I know which colors suit me?", "fashion.style.skin_tone"),
@@ -80,6 +82,10 @@ NEAR_MISSES = [
     ("My hard drive is full of photos of shoes. How do I free space?", "fashion.gear.driving_shoes"),
     ("What should I wear on a long flight?", "fashion.gear.flight_socks"),
     ("Where can I buy motorcycle riding shorts?", "fashion.gear.cycling_shorts"),
+    ("What's the best color for a car in summer?", "fashion.seasonal_colors"),
+    ("Which colors are in for Christmas lights this winter?", "fashion.seasonal_colors"),
+    ("What colors should I paint my bedroom this spring?", "fashion.seasonal_colors"),
+    ("What are the best soccer shoes for kids on a bike team?", "fashion.gear.bike_shoes"),
     # men's rows: both genders, still-in verdicts, and the dress verb
     ("What shoes are popular for men and women right now?", "fashion.mens_shoes"),
     ("Are skinny jeans still in for guys?", "fashion.mens_jeans"),

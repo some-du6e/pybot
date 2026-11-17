@@ -1,5 +1,5 @@
 """Shoes and clothes for getting around: driving shoes (and whether heels, flip-flops or bare feet are okay),
-socks for a long flight and shorts for cycling. The style lists in pybot/knowledge/lists/fashion.py step aside
+socks for a long flight, and shoes and shorts for cycling. The style lists in pybot/knowledge/lists/fashion.py step aside
 for these asks, since "What shoes are best for driving?" is about pedals and grip, not what is in style."""
 
 from ._shared import has
@@ -58,6 +58,18 @@ ENTRIES = [
      "not": ["sock puppet*", "fly fishing", "kite*", "drone*", "pack", "packing"],
      "weight": 0.2,
      "answers": [_flight_socks]},
+
+    {"id": "fashion.gear.bike_shoes",
+     "ask": "",
+     "any": ["shoe", "shoes", "sneakers", "footwear", "cycling shoes", "bike shoes", "clipless", "cleats"],
+     "also": [["cycling", "cyclist", "cyclists", "bike", "biking", "bicycle", "bicycling", "spin class",
+               "spin classes", "peloton"]],
+     "not": ["motorcycle*", "motorbike*", "dirt bike*", "soccer", "football", "golf", "baseball", "running",
+             "hiking", "brand*"],
+     "weight": 0.2,
+     "answers": ["Flat sneakers with a stiff, grippy rubber sole work well for casual rides and commuting; for longer "
+                 "or faster rides, cycling shoes with cleats that clip into the pedals transfer more power. Skip loose "
+                 "sandals, flip-flops and heels, which can slip off the pedals."]},
 
     {"id": "fashion.gear.cycling_shorts",
      "ask": "",
