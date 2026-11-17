@@ -120,6 +120,58 @@ CASES = [
     ("Any tips for running a quiz night at the pub?", "ent.games.trivia_night"),
     ("Give me some quiz round ideas.", "ent.games.trivia_categories"),
     ("How do I host a board game night?", "ent.games.game_night_plan"),
+    ("What food should I put out for poker night?", "ent.games.game_night_snacks"),
+    # behind the scenes and how it works
+    ("What actually happens backstage during a musical?", "ent.insider.backstage_theater"),
+    ("What is a day on a movie set really like?", "ent.insider.film_set"),
+    ("What are the biggest anime conventions?", "ent.insider.conventions"),
+    ("First time at Comic-Con this summer. What should I pack?", "ent.insider.convention_bring"),
+    ("How does the TikTok algorithm choose videos for me?", "ent.insider.feed_algorithms"),
+    ("What's the business model of streaming services like Netflix?", "ent.insider.streaming_money"),
+    ("How does the Billboard Hot 100 work?", "ent.insider.charts"),
+    ("What does a game designer actually do?", "ent.insider.game_developer"),
+    ("Who invented movies?", "ent.insider.first_movie"),
+    ("What does MMORPG stand for?", "ent.insider.rpg_mmo"),
+    ("How is a TV series different from a film?", "ent.insider.movie_vs_series"),
+    # picks
+    ("Who is the most famous superhero?", "ent.picks.superheroes"),
+    ("Who are the best stand-up comedians?", "ent.picks.comedians"),
+    ("Who is the greatest magician of all time?", "ent.picks.magicians"),
+    ("My daughter finished Harry Potter. What books are similar?", "ent.picks.after_harry_potter"),
+    ("Which streaming service has the biggest library of films?", "ent.picks.most_movies_service"),
+    ("Is IMAX worth the extra money?", "ent.picks.imax"),
+    ("Are movie tickets cheaper on Tuesdays?", "ent.picks.cheap_movie_days"),
+    ("I never know what to watch next. How can I find good shows?", "ent.picks.discover_shows"),
+    ("Can you recommend a good crime series?", "ent.picks.tv_by_genre"),
+    ("What are some funny sitcoms to binge?", "ent.picks.tv_by_genre"),
+    ("What are the best Xbox games to play?", "ent.picks.games_by_platform"),
+    ("Any fun phone games for a long flight?", "ent.picks.games_by_platform"),
+    # facts
+    ("What is the best movie of all time?", "ent.facts.highest_rated_movie"),
+    ("Which movie is the highest grossing ever?", "ent.facts.highest_grossing_movie"),
+    ("What's the best selling board game ever?", "ent.facts.best_selling_board_game"),
+    ("How are Emmy winners picked?", "ent.facts.awards_how"),
+    ("When are the Tony Awards held?", "ent.facts.awards_when"),
+    ("Tell me about the Cannes Film Festival.", "ent.facts.film_festivals"),
+    ("Going to TIFF for the first time. What should I expect?", "ent.facts.film_festival_first_time"),
+    ("What is Valorant?", "ent.facts.games_what_is"),
+    ("What is the Super Bowl halftime show?", "ent.facts.halftime_show"),
+    ("What are the biggest K-pop groups?", "ent.facts.kpop_groups"),
+    # more outings and screen
+    ("Can we bring snacks into Universal Studios?", "ent.outings.theme_park_food"),
+    ("Taking my toddler to the aquarium for the first time. Any tips?", "ent.outings.zoo_with_kids"),
+    ("When are you supposed to clap at the symphony?", "ent.outings.symphony"),
+    ("We have tickets to see the ballet. What should we expect?", "ent.outings.ballet"),
+    ("What are fun activities to do with friends this weekend?", "ent.outings.group_activity"),
+    ("What do I need to set up karaoke at home?", "ent.outings.karaoke_gear"),
+    ("How do I start a vinyl record collection?", "ent.outings.vinyl_collecting"),
+    ("What are the best rides at Cedar Point?", "ent.outings.best_rides"),
+    ("How many days do you need at Disney World?", "ent.outings.disney_days"),
+    ("Are VIP concert packages worth it?", "ent.outings.vip_tickets"),
+    ("How much does a concert ticket usually cost?", "ent.outings.concert_ticket_cost"),
+    ("How much is a Hulu subscription?", "ent.screen.streaming_prices"),
+    ("How can I make movie nights at home feel like a real cinema?", "ent.screen.movies_at_home"),
+    ("How do I spot misinformation online?", "ent.screen.fake_news"),
 ]
 
 # Near misses: the word that triggers a new row is used in another sense or another area.
@@ -150,6 +202,24 @@ NEAR_MISSES = [
     "I want to read more about the history of Rome.",
     "Is Disney World or Universal better for little kids?",
     "What does a producer do in a food chain?",
+    "I'm looking for a new watch. Where can I find good ones?",
+    "I want a good watch for my teenage son.",
+    "I'm buying my wife a watch for our anniversary. Any ideas?",
+    "What's the best convention for nurses to attend?",
+    "My record player won't start. How do I fix it?",
+    "We're having a picnic at the park. What food should we bring?",
+    "My daughter wants to join the school orchestra. Any tips?",
+    "How do I read the charts in my math homework?",
+    "How can I digitize old movies from VHS tapes?",
+    "I'm visiting Cannes next month. Tell me about the city.",
+    "lol what is this?",
+    "Is ballet good exercise for adults?",
+]
+
+# A trigger stem must not match a longer word that only shares its letters (senses.PREFIX_EXCEPTIONS).
+PREFIX_SENSES = [
+    ("Can you recommend a good thriller to watch tonight?", "sports.extreme_sports", False),
+    ("I love a thrill. What extreme sports should I try?", "sports.extreme_sports", True),
 ]
 
 
@@ -168,7 +238,14 @@ class EntertainmentSweep(unittest.TestCase):
             got = bot.respond(msg)
             note = got.note or ""
             self.assertFalse(note.startswith(("ent.outings.", "ent.stage.", "ent.screen.", "ent.reading.",
-                                              "ent.games.")), msg + " -> " + note)
+                                              "ent.games.", "ent.insider.", "ent.picks.", "ent.facts.")),
+                             msg + " -> " + note)
+
+    def test_prefix_senses(self):
+        bot = Bot(seed=3)
+        for msg, note, same in PREFIX_SENSES:
+            bot.reset()
+            self.assertEqual(bot.respond(msg).note == note, same, msg)
 
     def test_probes_are_answered_briefly(self):
         bot = Bot(seed=3)

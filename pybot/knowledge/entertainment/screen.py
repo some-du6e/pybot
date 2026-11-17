@@ -3,8 +3,10 @@ mood or a person, reality TV, live TV without cable, record-holding shows, and c
 
 import re
 
+# Watching, not the watch on your wrist ("a good watch for my teenage son"): bare "watch" is never enough.
 _WATCH = ["movie", "movies", "film", "films", "to watch", "watch together", "something to watch", "tv show*",
-          "a show", "series", "netflix", "binge"]
+          "a show", "series", "netflix", "binge", "should i watch", "should we watch", "can i watch", "can we watch",
+          "could i watch", "could we watch"]
 
 # "What does PG-13 mean?": lead with the rating asked about, then the whole scale.
 _RATINGS = [
@@ -265,7 +267,7 @@ ENTRIES = [
      "any": ["rainy", "rainy day", "rainy afternoon", "rainy night", "rainy weekend", "cozy night", "cosy night",
              "cozy evening", "lazy sunday", "lazy day", "snow day", "snowed in", "sick day", "stay in tonight",
              "night in"],
-     "also": [["to watch", "movie", "movies", "film", "films", "tv show*", "shows", "binge", "series", "netflix"]],
+     "also": [_WATCH + ["shows"]],
      "not": ["kids", "children", "toddler*", "date"],
      "answers": ["Go for something cozy and long: a comfort series like Harry Potter or The Lord of the Rings, a "
                  "feel-good pick like Paddington 2 or The Princess Bride, or a twisty whodunit like Knives Out. For "
@@ -298,7 +300,8 @@ ENTRIES = [
      "answers": [_price]},
     {"id": "ent.screen.movies_at_home",
      "any": ["watch movies at home", "watch a movie at home", "home theater", "home theatre", "home cinema",
-             "movies at home", "watch films at home", "movie night at home", "cinema at home", "cinema experience at home"],
+             "movies at home", "watch films at home", "movie night at home", "movie nights at home", "cinema at home",
+             "cinema experience at home", "like a real cinema", "like a real movie theater", "home movie night*"],
      "not": ["snack*", "food", "popcorn", "eat", "kids", "family", "date", "what movie", "which movie", "recommend*",
              "streaming service*", "which service", "which app", "subscription*", "netflix", "hulu", "disney"],
      "answers": ["For a great movie night at home, watch in 4K on a decent TV or projector, add a soundbar for far "

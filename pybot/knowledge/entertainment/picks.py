@@ -1,4 +1,4 @@
-"""Picks with a reason: superheroes, famous comedians and magicians, family TV, what to
+"""Picks with a reason: superheroes, famous comedians and magicians, what to
 read after Harry Potter, which service has the most films, IMAX, cheap cinema days, finding shows."""
 
 ENTRIES = [
@@ -31,17 +31,6 @@ ENTRIES = [
      "answers": ["The most famous magicians are Harry Houdini, the legendary escape artist, David Copperfield, who made "
                  "the Statue of Liberty vanish on TV, David Blaine, Penn & Teller, Criss Angel and Dynamo. Shin Lim, "
                  "who won America's Got Talent, is a star of close-up card magic."]},
-    {"id": "ent.picks.family_tv",
-     "any": ["family show*", "family tv", "family series", "show for the family", "shows for the family",
-             "show to watch with my kids", "shows to watch with my kids", "show with my kids", "tv show with my kids",
-             "show the whole family", "shows the whole family", "show for kids and adults", "family friendly show*",
-             "family friendly series", "tv with my kids", "watch with my kids"],
-     "also": [["show", "shows", "series", "tv", "to watch", "watch with"]],
-     "not": ["movie", "movies", "film", "films", "game show*"],
-     "answers": ["Shows the whole family enjoys include Bluey (parents love it too), Avatar: The Last Airbender, "
-                 "Gravity Falls, The Mandalorian, Planet Earth and The Great British Bake Off, and Malcolm in the "
-                 "Middle or The Good Place for older kids. Common Sense Media lists the right age for each."],
-     "ask": "How old are your kids?"},
     {"id": "ent.picks.after_harry_potter",
      "any": ["harry potter"],
      "also": [["read next", "what to read", "books like", "similar", "what should i read", "read after",
@@ -187,4 +176,3 @@ ENTRIES += [
      "answers": [_platform],
      "ask": "What kinds of games do you usually enjoy?"},
 ]
-ENTRIES = [e for e in ENTRIES if e["id"] not in {"ent.picks.family_tv"}]  # ABLATION

@@ -307,7 +307,8 @@ ENTRIES = [
                "days should"]],
      "answers": [_disney_days]},
     {"id": "ent.outings.vip_tickets",
-     "any": ["vip ticket*", "vip package*", "meet and greet*", "vip experience*", "vip pass*", "vip access"],
+     "any": ["vip ticket*", "vip package*", "meet and greet*", "vip experience*", "vip pass*", "vip access",
+             "vip concert*"],
      "answers": ["VIP packages are sold through the artist's official site or Ticketmaster at presale, and usually "
                  "bundle premium seats or early entry with exclusive merch, a lounge and sometimes a meet-and-greet. "
                  "Join the artist's fan club or mailing list for presale codes, and expect two to five times the "
