@@ -1,12 +1,15 @@
 """Ideas and activities: seasons, dates, weekends, parties, holidays and meals to cook."""
 
+# "Inspiration for my winter wardrobe. Any ideas?" asks about clothes (knowledge/fashion/inspiration.py).
+WARDROBE = ["wardrobe", "style", "styles", "stylish", "clothing", "dress", "dresses", "look", "looks"]
+
 LISTS = [
     # ---- seasonal activities
     {"id": "ideas.fall_activities",
      "any": ["activit*", "things to do", "thing to do", "ideas", "fun things", "traditions"],
      "also": [["fall", "autumn"]],
      "not": ["fashion", "wear", "outfit*", "color*", "colour*", "decor*", "recipe*", "food*", "dish*",
-             "destination*", "getaway*", "travel*", "trip*", "vacation*"],
+             "destination*", "getaway*", "travel*", "trip*", "vacation*"] + WARDROBE,
      "answers": ["Fun fall activities are apple picking, visiting a pumpkin patch and carving jack-o'-lanterns, "
                  "corn mazes and hayrides, leaf-peeping hikes, baking apple pie or pumpkin bread, a bonfire with "
                  "s'mores, a cozy movie night, and fall festivals or football games."]},
@@ -14,7 +17,7 @@ LISTS = [
      "any": ["activit*", "things to do", "thing to do", "ideas", "fun things"],
      "also": [["winter", "snow", "snowy", "cold days"]],
      "not": ["fashion", "wear", "outfit*", "clothes", "sport*", "color*", "recipe*", "food*",
-             "warm", "warmer", "sunny", "tropical", "destination*", "getaway*", "travel*", "trip*"],
+             "warm", "warmer", "sunny", "tropical", "destination*", "getaway*", "travel*", "trip*"] + WARDROBE,
      "answers": ["Fun winter activities are sledding, building a snowman, ice skating, skiing or snowshoeing, "
                  "baking cookies, a hot chocolate bar, holiday light tours, board game nights, cozy movie "
                  "marathons and a winter picnic by a fire. Even a short walk in the snow lifts the mood."]},
@@ -22,7 +25,7 @@ LISTS = [
      "any": ["activit*", "things to do", "thing to do", "ideas", "fun things", "bucket list"],
      "also": [["summer", "summertime", "hot day*", "school holidays", "summer break", "summer vacation"]],
      "not": ["fashion", "wear", "outfit*", "clothes", "color*", "recipe*", "food*", "job*", "camp*",
-             "destination*", "getaway*", "travel*", "abroad"],
+             "destination*", "getaway*", "travel*", "abroad"] + WARDROBE,
      "answers": ["Fun summer activities are beach or lake days, picnics in the park, barbecues, swimming, bike "
                  "rides, camping, outdoor movies and concerts, berry picking, water balloon fights, stargazing and "
                  "homemade ice cream or popsicles. Early mornings and evenings are best for active plans."]},
@@ -30,7 +33,7 @@ LISTS = [
      "any": ["activit*", "things to do", "thing to do", "ideas", "fun things"],
      "also": [["spring", "springtime"]],
      "not": ["fashion", "wear", "outfit*", "clothes", "color*", "clean*", "break",
-             "destination*", "getaway*", "travel*", "trip*", "vacation*"],
+             "destination*", "getaway*", "travel*", "trip*", "vacation*"] + WARDROBE,
      "answers": ["Fun spring activities are planting a garden, visiting a botanical garden or cherry blossoms, "
                  "hiking to see wildflowers, picnics, bike rides, farmers markets, flying a kite, birdwatching "
                  "and an Easter egg hunt. Spring cleaning and decluttering feel great too."]},
