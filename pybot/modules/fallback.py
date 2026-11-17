@@ -160,7 +160,7 @@ class Fallback(object):
         view = senses.View(text)
         focus = " " + _POSSESSIVE.sub("", turn.focus or turn.text) + " "
         wanted = SLOTS.get(_kind(turn), ("tip",))[0]
-        sig = fallback_rank.Signals(text, focus, turn.text, " " + (turn.focus or turn.text) + " ")
+        sig = fallback_rank.Signals(text, focus, turn.text, " " + (turn.focus or turn.text) + " ", turn.question)
         found = []
         for t in self._topics:
             if t.general and wanted == "fact" and "fact" not in t.slots:

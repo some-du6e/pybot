@@ -122,7 +122,7 @@ for _cls, _words in SUBJECTS.items():
         _WORD_CLASS.setdefault(_w, _cls)
 _OWNED = re.compile(r"(?:^| )([a-z]+ )?(?:my|our) (?:(?:little|new|old|older|young|baby|youngest|oldest|"
                     r"elderly|senior|teenage|[0-9]+ year old) )?([a-z]+)('s)?(?= |$)")
-_HAVE = re.compile(r"(?:^| )(?:i|we) (?:have|got|adopted|own) (?:a|an|two|three) (?:[a-z]+ )?([a-z]+)(?= |$)")
+_HAVE = re.compile(r"(?:^| )(?:i|we) (?:have|got|adopted|own) (?:a|an|two|three) ([a-z]+)(?: ([a-z]+))?(?= |$)")
 
 
 def subject(text, focus):
@@ -137,8 +137,11 @@ def subject(text, focus):
             if cls and not (cls == "family" and (m.group(3) or m.group(1) in ("for ", "to ", "with "))):
                 found.append((cls, m.group(2)))
         if not in_focus:
-            found += [(_WORD_CLASS[m.group(1)], m.group(1)) for m in _HAVE.finditer(source)
-                      if m.group(1) in _WORD_CLASS]
+            for m in _HAVE.finditer(source):
+                # "a dog and a cat", "a senior dog": the first word that names a subject
+                word = next((w for w in m.groups() if w in _WORD_CLASS), None)
+                if word:
+                    found.append((_WORD_CLASS[word], word))
         found = [(c, w) for c, w in found if c != "body" or _AILMENT.search(text)]
         if not found:
             continue
@@ -180,11 +183,12 @@ class Signals(object):
     """Per-turn ranking signals, made once per rank() call."""
     __slots__ = ("subj", "strong", "focus", "head", "for_person")
 
-    def __init__(self, text, focus, raw_text, raw_focus):
+    def __init__(self, text, focus, raw_text, raw_focus, question=True):
         self.subj = subject(raw_text, raw_focus)
         self.strong = self.subj is not None and self.subj[0] in STRONG
         self.focus = focus
-        self.head = head(focus)
+        # A statement has no head: "I have a new puppy at home and house training is going badly."
+        self.head = head(focus) if question else focus
         self.for_person = [m.group() + " " for m in _FOR_PERSON.finditer(focus)]
 
     def asked(self, match, phrases):
