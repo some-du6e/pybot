@@ -2,7 +2,9 @@
 hard to stop or walk on ice, why the Moon and satellites don't fall, what friction does to a rolling
 ball, tire and shoe treads, a balloon let go, cutting a magnet, what makes a magnet, magnets losing
 strength, Earth's field (where it comes from, what it protects us from), maglev
-trains and floating toys, and dogs lining up north-south to poop.
+trains and floating toys, and dogs lining up north-south to poop; then newtons, why a feather falls
+slower, a world without friction, wet floors, magnets inside MRIs, motors, generators, card stripes and
+hard drives, magnetism through paper or water, magnets in space.
 
 forces_basics.py and heat_electricity_basics.py hold the basics (falling, floating, Newton's laws,
 compass, what magnets stick to, poles); the glossary defines friction, gravity and magnetism, and
@@ -123,6 +125,39 @@ def _maglev(turn, ctx):
             turn, "expensive", "cost", "costs", "everywhere", "common", "rare"):
         return _MAGLEV_WHY_NOT
     return _MAGLEV_HOW
+
+
+# ---- what magnets do inside machines ----
+
+_USES = [
+    (("mri", "mris"),
+     "An MRI scanner surrounds you with a huge magnet, tens of thousands of times stronger than Earth's field, that "
+     "lines up the hydrogen atoms in your body's water. Radio pulses knock them out of line, and as they swing back "
+     "they give off faint signals that a computer turns into detailed pictures of soft tissue, with no X-rays involved."),
+    (("generator", "generators", "dynamo", "dynamos"),
+     "A generator works like a motor in reverse: spinning a magnet past coils of wire, or coils past a magnet, pushes "
+     "electrons along the wire and makes an electric current. Power stations, wind turbines, dams and bike dynamos all "
+     "make electricity this way."),
+    (("motor", "motors"),
+     "An electric motor turns magnetism into spinning: current through a coil of wire makes the coil an electromagnet, "
+     "which is pushed and pulled by permanent magnets around it. The current's direction flips every half turn, so the "
+     "coil keeps getting pushed the same way round, and that spin drives the fan, drill or car wheel."),
+    (("card", "cards", "stripe", "strip"),
+     "The dark stripe holds millions of tiny magnetic particles, and the card's details are written by pointing them in "
+     "patterns of north and south, like rows of tiny bar magnets. The reader turns those patterns back into numbers, "
+     "which is why a strong magnet can scramble a stripe; chips and tap-to-pay aren't affected."),
+    (("drive", "drives"),
+     "A hard drive stores data as tiny magnetized patches on spinning platters: each patch points one way or the other "
+     "for a 1 or a 0, and a head floating just above the surface reads and flips them. A strong magnet can scramble it, "
+     "but SSDs and flash memory aren't affected."),
+]
+
+
+def _used_in(turn, ctx):
+    for words, text in _USES:
+        if turn.wordset & set(words):
+            return text
+    return _USES[0][1]
 
 
 ENTRIES = [
@@ -267,4 +302,71 @@ ENTRIES = [
                  "up along the north-south axis to do their business, an effect that vanished on days when Earth's "
                  "magnetic field was disturbed. Nobody knows for sure why it would matter to them, and the circling "
                  "itself is mostly about tamping down a comfortable, safe spot."]},
+    # ---- forces (second aspects) ----
+    {"id": "school.forces.newton_unit",
+     "any": ["a newton", "one newton", "1 newton", "newtons of force", "unit of force", "measured in newtons",
+             "what is a newton", "how much is a newton", "how big is a newton", "newton unit"],
+     "not": ["isaac", "laws", "law", "apple", "fig newton*", "cookie*"],
+     "ask": "",
+     "answers": ["A newton is the unit of force: the push it takes to speed up a 1 kg mass by 1 meter per second every "
+                 "second. It's small, about the weight of an apple resting in your hand, so a 50 kg person weighs roughly "
+                 "490 newtons on Earth. It's named after Isaac Newton."]},
+    {"id": "school.forces.feather_falls_slower",
+     "any": ["fall slower", "falls slower", "fall more slowly", "falls more slowly", "drop slower", "drops slower",
+             "float down", "floats down", "drift down", "drifts down", "fall slowly", "falls slowly", "fall so slowly",
+             "falls so slowly", "take longer to fall", "takes longer to fall", "slower than"],
+     "also": [["feather", "feathers", "paper", "sheet of paper", "leaf", "leaves", "balloon", "parachute", "tissue"]],
+     "not": ["hair", "autumn", "fall season", "rake", "tree", "trees"],
+     "ask": "",
+     "answers": ["Air resistance: a falling feather has to push air out of its way, and because it's so light and spread "
+                 "out, that push of air nearly matches its weight, so it drifts down slowly. A rock is heavy and compact, "
+                 "so air barely slows it. With no air, a feather and a hammer land together, as an astronaut showed on "
+                 "the Moon in 1971."]},
+    {"id": "school.forces.no_friction",
+     "any": ["no friction", "without friction", "friction did not exist", "friction disappeared", "friction disappear",
+             "friction went away", "world without friction", "zero friction"],
+     "not": ["relationship*", "coworker*", "team", "family", "marriage", "partner"],
+     "ask": "",
+     "answers": ["Everything would slide like a hockey puck that never stops: you couldn't walk, because your feet would "
+                 "slip instead of pushing off, cars couldn't start, turn or brake, and nails, screws and knots wouldn't "
+                 "hold. Anything set moving would keep going until it hit something, and you'd slide right off your "
+                 "chair."]},
+    {"id": "school.forces.wet_floor",
+     "any": ["wet floor*", "wet tile*", "wet surface*", "wet road*", "wet pavement", "wet bathroom floor", "floor is wet",
+             "road is wet", "roads are wet"],
+     "also": [["slip", "slips", "slipping", "slippery", "slide", "slides", "skid*", "grip"], ["why", "how come", "what makes"]],
+     "not": ["how do i", "how can i", "how to", "prevent", "stop", "mat", "mats", "tips", "elderly", "grandma", "grandpa",
+             "injur*", "fell", "lawyer", "sue", "store"],
+     "ask": "",
+     "answers": ["A film of water fills the tiny bumps in the floor and your shoe soles, so they can't catch on each "
+                 "other, and it works like a lubricant that lets the surfaces glide. On smooth tile, or a wet road under "
+                 "a car tire, the rubber can even ride up on that layer, which is why treads and grippy mats help."]},
+
+    # ---- magnets (second aspects) ----
+    {"id": "school.magnets.used_in",
+     "any": ["mri", "mris", "motor", "motors", "credit card*", "hard drive*", "generator*", "dynamo*", "magnetic stripe*",
+             "magnetic strip*"],
+     "also": [["magnet", "magnets", "magnetic", "magnetism", "electromagnet*"]],
+     "not": ["claustrophob*", "cost", "price", "insurance", "how long does", "tattoo*", "implant*", "pregnan*", "prepare",
+             "what to wear", "contrast", "boat", "oil", "vehicle*"],
+     "ask": "",
+     "answers": [_used_in]},
+    {"id": "school.magnets.through_things",
+     "any": ["through"],
+     "also": [["magnet", "magnets", "magnetic", "magnetism"],
+              ["paper", "water", "wood", "glass", "plastic", "hand", "hands", "table", "cardboard", "things", "materials",
+               "objects", "walls", "wall", "fabric", "skin", "body", "clothes"]],
+     "not": ["mri", "go through", "airport", "security", "metal detector*", "x ray", "pass through security"],
+     "ask": "",
+     "answers": ["Yes: magnetism passes through most things that aren't magnetic themselves, like paper, plastic, wood, "
+                 "glass, water and even your hand, which is how a fridge magnet holds up a photo and a magnet under a "
+                 "table can drag a paper clip across it. Only iron-type metals such as a steel sheet block or redirect "
+                 "the pull, and it fades fast with distance."]},
+    {"id": "school.magnets.in_space",
+     "any": ["in space", "outer space", "on the moon", "in a vacuum", "zero gravity", "on mars"],
+     "also": [["magnet", "magnets"], ["work", "works", "working", "still"]],
+     "ask": "",
+     "answers": ["Yes, magnets work in space just as they do on Earth, because magnetism doesn't need air or gravity. "
+                 "Spacecraft use them in motors and sensors, and many small satellites even turn themselves by pushing "
+                 "electromagnets against Earth's magnetic field."]},
 ]

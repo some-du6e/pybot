@@ -106,6 +106,7 @@ ENTRIES = [
      "any": ["ice float*", "ice cube float*", "ice cubes float*", "iceberg float*", "icebergs float*", "ice is lighter",
              "ice lighter", "ice less dense", "ice is less dense", "ice floats", "ice sink", "ice does not sink",
              "ice not sink", "lakes freeze from the top", "lake freeze from the top", "frozen water float*"],
+     "ask": "",
      "answers": ["Ice floats because it's about 9% less dense than liquid water. When water freezes, its molecules "
                  "lock into an open, six-sided pattern that takes up more space, so a block of ice weighs less than "
                  "the same volume of water. That's also why lakes freeze from the top down, letting fish survive "

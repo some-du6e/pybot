@@ -84,5 +84,41 @@ class ChemMatterFacets(unittest.TestCase):
             self.assertNotIn(reply(msg)[0], MINE, msg)
 
 
+    def test_second_aspects(self):
+        for msg, want in [
+            ("Just how tiny is an atom?", "school.chem.atom_facets"),
+            ("What are atoms made of?", "school.chem.atom_facets"),
+            ("Who discovered the atom?", "school.chem.atom_facets"),
+            ("Is mercury really a metal if it's a liquid?", "school.chem.mercury_metal"),
+            ("What are the noble gases?", "school.chem.noble_gases"),
+            ("Why don't noble gases react with anything?", "school.chem.why_react"),
+            ("Why is sodium so reactive?", "school.chem.why_react"),
+            ("Is burning wood exothermic or endothermic?", "school.chem.exo_endo"),
+            ("My kid asked where the salt goes when it dissolves in water.", "school.matter.dissolving_why"),
+            ("How do you calculate density?", "school.matter.density_calculate"),
+            ("How come helium balloons rise?", "school.matter.helium_balloon"),
+            ("Why do glass bottles crack when the water inside freezes?", "school.matter.water_expands_freezing"),
+            ("What are the bubbles in boiling water made of?", "school.matter.boiling_bubbles"),
+            ("Why do saucepans have wooden handles?", "school.heat.pot_handles"),
+            ("Why does an ice cube melt quicker on a metal plate?", "school.heat.ice_melts_metal"),
+        ]:
+            self.assertEqual(reply(msg)[0], want, msg)
+        self.assertIn("microscope", reply("Can you see an atom?")[1])
+        self.assertIn("strong nuclear force", reply("What holds an atom together?")[1])
+        self.assertIn("= 3 g/cm³", reply("What is the density of a rock with a mass of 300 g and a volume of 100 cm3?")[1])
+        self.assertIn("floats in water", reply("Find the density of a 40 g block with a volume of 50 ml.")[1])
+        self.assertTrue(reply("What's an endothermic reaction?")[1].startswith("An endothermic"))
+
+    def test_second_aspect_near_misses(self):
+        for msg in ["Is Mercury the closest planet to the sun?",
+                    "How do I fix a loose handle on my frying pan?",
+                    "Why does my pasta water boil over?",
+                    "How do I keep my pipes from freezing and bursting?",
+                    "Why does helium make your voice squeaky?",
+                    "Is my kid reacting badly to the new food?",
+                    "What's the difference between an atom and a molecule?",
+                    "Why does sugar dissolve faster in hot tea?"]:
+            self.assertNotIn(reply(msg)[0], MINE, msg)
+
 if __name__ == "__main__":
     unittest.main()

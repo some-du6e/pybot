@@ -78,5 +78,29 @@ class ForcesMagnetsFacets(unittest.TestCase):
             self.assertNotIn(reply(msg)[0], MINE, msg)
 
 
+    def test_second_aspects(self):
+        for msg, want in [
+            ("How much force is one newton?", "school.forces.newton_unit"),
+            ("Why does a sheet of paper fall slower than a book?", "school.forces.feather_falls_slower"),
+            ("What would the world be like without friction?", "school.forces.no_friction"),
+            ("How come wet tiles are so slippery?", "school.forces.wet_floor"),
+            ("How do magnets make an electric motor spin?", "school.magnets.used_in"),
+            ("Why is there a magnet in an MRI machine?", "school.magnets.used_in"),
+            ("How does the magnetic stripe on a credit card work?", "school.magnets.used_in"),
+            ("Does a magnet still work through a wooden table?", "school.magnets.through_things"),
+            ("Would a magnet still work in outer space?", "school.magnets.in_space"),
+        ]:
+            self.assertEqual(reply(msg)[0], want, msg)
+        self.assertIn("coil", reply("How do magnets make an electric motor spin?")[1])
+        self.assertIn("hydrogen", reply("Why is there a magnet in an MRI machine?")[1])
+
+    def test_second_aspect_near_misses(self):
+        for msg in ["Can I get an MRI if I have a tattoo?",
+                    "How do I keep my elderly dad from slipping on wet floors?",
+                    "Why do leaves fall in autumn?",
+                    "What are Newton's three laws?",
+                    "Can I take magnets through airport security?"]:
+            self.assertNotIn(reply(msg)[0], MINE, msg)
+
 if __name__ == "__main__":
     unittest.main()
