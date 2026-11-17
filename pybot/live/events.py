@@ -16,8 +16,29 @@ NEEDS = [
          "show what's on near you and when. The library and local news sites list free events too, and popular "
          "festivals are much less crowded early in the day.",
      ]},
+    {"id": "events.parade",
+     "any": [r"parades?", r"fireworks(?: shows?| displays?)?"],
+     "answers": [
+         "Your city's website, parks department or local news posts the time and route for parades and fireworks, "
+         "plus road closures and parking. Arrive early with a chair or blanket, since the best viewing spots fill up "
+         "an hour or more ahead.",
+     ]},
+    {"id": "events.job_fairs",
+     "any": [r"job fairs?", r"career fairs?", r"hiring events?", r"recruiting events?"],
+     "answers": [
+         "Your local job center, nearby colleges and Eventbrite list job and career fairs near you, and LinkedIn and "
+         "Indeed post hiring events too. Bring copies of your résumé and a 30-second introduction about the work "
+         "you're looking for.",
+     ]},
+    {"id": "events.signups",
+     "any": [r"tryouts?", r"try outs?", r"auditions?", r"sign ups?", r"signups?", r"registration", r"enroll\w*"],
+     "answers": [
+         "The club's, league's or school's website and social media post dates for tryouts and sign-ups, and the coach "
+         "or front office can tell you what to bring. Spots often fill early, so ask to join their email list.",
+     ]},
     {"id": "events.concerts",
-     "any": [r"concerts?", r"gigs?", r"live music", r"tour dates?", r"(?:who is|what bands are|which bands are) playing"],
+     "any": [r"concerts?", r"gigs?", r"live music", r"tour dates?", r"touring", r"on tour",
+             r"(?:who is|what bands are|which bands are) playing"],
      "not": _FAMOUS + [r"virtual", r"online", r"livestream\w*", r"streamed", r"tickets?"],
      "answers": [
          "I can't see current tour dates, but Songkick, Bandsintown or Ticketmaster list concerts near you, and they'll "
@@ -37,16 +58,17 @@ NEEDS = [
      # "What popular movies are in theaters?" wants a few names: the trends module has them.
      "not": _FAMOUS + [r"popular", r"trending", r"best", r"top", r"hits?", r"good", r"recommend\w*",
                        r"netflix", r"hulu", r"disney", r"prime video", r"streaming", r"stream", r"on tv", r"festivals?",
-                       r"radio", r"come out", r"coming out", r"release date", r"out yet"],
+                       r"radio", r"come out", r"coming out", r"release date", r"out yet",
+                       r"(?:a|the) play", r"plays", r"musicals?", r"broadway"],
      "answers": [
          "I can't see today's listings, but your cinema's website or app, Fandango, or a 'movies near me' search shows "
          "what's playing and the showtimes. Matinees and discount days are usually the cheapest way to see a new "
          "release.",
      ]},
     {"id": "events.theater",
-     "any": [r"musicals?", r"plays", r"theat(?:er|re) (?:shows?|productions?)", r"productions?", r"broadway",
+     "any": [r"musicals?", r"plays", r"(?:a|the) play", r"theat(?:er|re) (?:shows?|productions?)", r"productions?", r"broadway",
              r"west end", r"ballet", r"opera"],
-     "not": [r"school"],
+     "not": [r"school", r"learn\w*", r"lessons?", r"class(?:es)?", r"studios?"],
      "answers": [
          "I can't see current listings, but your local theater's website and your city's arts calendar show what's "
          "playing, and TodayTix covers big cities like New York and London. Matinees, rush tickets and day-of "

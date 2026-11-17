@@ -1,11 +1,15 @@
 """Local place asks: restaurants and bars near me, parks and trails, gyms and classes,
 groups and clubs, volunteering, doctors and vets, shops, local services and school teams."""
 
+# An ask about opening hours goes to shop.hours, not to finding the place.
+_HOURS = [r"open", r"opening", r"hours", r"closed", r"closing"]
+
 NEEDS = [
     {"id": "places.food",
      "any": [r"restaurants?", r"places to eat", r"(?:pizza|burger|sushi|taco|ramen|brunch|breakfast|lunch|dinner) (?:places?|spots?|joints?)",
              r"pizzerias?", r"diners?", r"cafes?", r"coffee shops?", r"bakery", r"bakeries", r"food trucks?",
              r"takeout", r"take away", r"takeaway", r"somewhere to eat", r"where to eat", r"good food"],
+     "not": _HOURS,
      "answers": [
          "I can't see where you are, but Google Maps or Yelp will show places near you sorted by rating, with menus, "
          "photos and recent reviews. Recent reviews with photos of the food tell you more than the star rating alone, "
@@ -13,6 +17,7 @@ NEEDS = [
      ]},
     {"id": "places.bar",
      "any": [r"sports bars?", r"bars?", r"pubs?", r"places? to watch the (?:game|match|fight)", r"breweries", r"brewery"],
+     "not": _HOURS,
      "answers": [
          "I can't see where you are, but searching 'sports bar' in Google Maps or Yelp shows the ones near you with "
          "ratings and photos. For a big game, call ahead to check they'll have it on with sound, and book a table, "
@@ -21,7 +26,7 @@ NEEDS = [
     {"id": "places.outdoors",
      "any": [r"parks?", r"hik\w*", r"trails?", r"walking routes?", r"nature reserves?", r"campgrounds?", r"camping spots?",
              r"beaches", r"beach", r"lakes?", r"playgrounds?", r"dog parks?"],
-     "not": [r"amusement", r"theme parks?", r"water parks?", r"parking", r"park (?:my|the) car", r"car park"],
+     "not": _HOURS + [r"amusement", r"theme parks?", r"water parks?", r"parking", r"park (?:my|the) car", r"car park"],
      "answers": [
          "AllTrails and your local or state park websites list parks and trails near you, with distance, difficulty "
          "and recent reviews from hikers. For a first outing, pick a well-rated loop under about 5 miles, and check "
@@ -30,16 +35,40 @@ NEEDS = [
     {"id": "places.fitness",
      "any": [r"gyms?", r"fitness (?:classes|class|centers?|studios?)", r"yoga (?:classes|class|studios?)", r"classes",
              r"pilates", r"spin classes", r"swimming pools?", r"pools?", r"martial arts", r"dance classes"],
-     "not": [r"cooking", r"art classes", r"painting", r"language", r"online classes", r"college", r"school"],
+     "not": _HOURS + [r"cooking", r"art classes", r"painting", r"language", r"online classes", r"college", r"school",
+                      r"pottery", r"dance", r"ballet", r"music", r"piano", r"guitar", r"singing", r"swim lessons"],
      "answers": [
          "Most gyms and studios run yoga, Pilates, spin, HIIT, strength and dance classes like Zumba, and Google Maps or "
          "ClassPass shows the ones near you with timetables and reviews. Community centers and the Y are often the "
          "cheapest, and most places give you a free or cheap first class.",
      ]},
+    {"id": "places.classes",
+     "any": [r"(?:pottery|art|painting|drawing|dance|ballet|music|piano|guitar|violin|singing|voice|cooking|baking|language"
+             r"|spanish|french|swim|swimming|sewing|knitting|photography|acting|drama|coding|ceramics) (?:class(?:es)?|lessons?"
+             r"|teachers?|tutors?|instructors?|studios?|schools?|courses?|workshops?)", r"tutors?", r"music teachers?", r"studios?"],
+     "not": _HOURS + [r"online"],
+     "answers": [
+         "Google Maps and Yelp show studios and teachers near you with reviews, and community centers, libraries and "
+         "local colleges often run cheaper classes. Ask about a trial lesson before you sign up for a whole term.",
+     ]},
+    {"id": "places.vaccine",
+     "any": [r"flu shots?", r"flu jabs?", r"vaccines?", r"vaccinations?", r"covid (?:shots?|tests?|boosters?)", r"boosters?"],
+     "answers": [
+         "Most pharmacies, your doctor's office and many clinics give flu shots, often without an appointment, and "
+         "vaccines.gov lists places near you in the US. Bring your insurance card, since most plans cover the flu shot "
+         "for free.",
+     ]},
+    {"id": "places.er_wait",
+     "any": [r"wait", r"waits", r"wait times?", r"how busy", r"how long"],
+     "also": [[r"emergency rooms?", r"er", r"urgent care", r"emergency department", r"hospitals?"]],
+     "answers": [
+         "Many hospitals post live emergency room wait times on their website, and urgent care clinics often let you "
+         "check in online and wait at home. For anything serious, go to the ER or call 911 rather than waiting.",
+     ]},
     {"id": "places.groups",
      "any": [r"groups?", r"clubs?", r"meetups?", r"(?:running|walking|hiking|book|chess|knitting|cycling) (?:groups?|clubs?)",
              r"people to (?:play|run|walk|hike) with", r"leagues?"],
-     "not": [r"support group", r"group chat", r"blood group", r"age group", r"food group"],
+     "not": _HOURS + [r"support group", r"group chat", r"blood group", r"age group", r"food group"],
      "answers": [
          "Meetup, local Facebook groups, your library and the community center are the best places to find groups "
          "near you, and most are free and welcome newcomers. If nothing fits, a post on Nextdoor often turns up "
@@ -54,7 +83,7 @@ NEEDS = [
     {"id": "places.doctor",
      "any": [r"doctors?", r"dentists?", r"gps?", r"physicians?", r"pediatricians?", r"therapists?", r"clinics?",
              r"urgent care", r"dermatologists?", r"optometrists?", r"eye doctors?", r"chiropractors?"],
-     "not": [r"vets?", r"veterinar\w*"],
+     "not": _HOURS + [r"vets?", r"veterinar\w*"],
      "answers": [
          "Your insurer's online directory lists in-network providers near you, so you avoid surprise bills, and Zocdoc "
          "or Google reviews help you choose. Ask whether they're taking new patients when you call, since many good "
@@ -68,7 +97,7 @@ NEEDS = [
          "offers after-hours or emergency care. A quick visit before you need them lets you see how the staff "
          "handle animals.",
      ]},
-    {"id": "places.shops",
+    {"id": "places.general",
      "any": [r"(?:grocery|hardware|pet|book|thrift|furniture|clothing|shoe|toy|craft|bike|music|electronics|liquor) (?:stores?|shops?)",
              r"supermarkets?", r"pharmac(?:y|ies)", r"drugstores?", r"malls?", r"shopping (?:centers?|districts?|malls?)",
              r"where (?:can|could) i (?:buy|find|get)", r"stores?", r"shops?"],

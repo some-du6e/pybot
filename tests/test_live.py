@@ -82,7 +82,7 @@ class NeedsTest(unittest.TestCase):
         ("Where can I volunteer near me on weekends?", "places.volunteer"),
         ("Can you recommend a pediatrician in my area?", "places.doctor"),
         ("Is there a good dog groomer nearby?", "places.vet"),
-        ("Where's the closest hardware store?", "places.shops"),
+        ("Where's the closest hardware store?", "places.general"),
         ("When is trash pickup in my neighborhood?", "places.recycling"),
         ("Can you recommend an electrician in my area?", "places.trades"),
         ("Are there any youth soccer leagues in our area?", "places.school_teams"),
@@ -103,6 +103,22 @@ class NeedsTest(unittest.TestCase):
         ("Is the bank open on Mondays?", "shop.hours"),
         ("What are the visiting hours at the nursing home?", "shop.hours"),
         ("Where can I watch the Champions League final?", "events.tv_game"),
+        ("Are there any pottery studios in my city that take walk-ins?", "places.classes"),
+        ("My daughter wants to learn ballet. Are there any studios nearby?", "places.classes"),
+        ("Where can I get a flu shot near me?", "places.vaccine"),
+        ("How long is the wait at the urgent care right now?", "places.er_wait"),
+        ("We're heading to the coast tomorrow. How's the surf looking?", "weather.surf"),
+        ("What is the water temperature at the beach today?", "weather.water"),
+        ("How much snow do the ski resorts have right now?", "weather.ski"),
+        ("Where can I find a fishing report for the lake?", "weather.fishing"),
+        ("Are the roads icy this morning?", "transit.roads"),
+        ("Is there a parade in town today?", "events.parade"),
+        ("Are there any career fairs coming up in my city?", "events.job_fairs"),
+        ("My son wants to play hockey. Are there any tryouts coming up?", "events.signups"),
+        ("Is my favorite singer touring this year?", "events.concerts"),
+        ("I want to see a play this weekend. What's showing at the local theater?", "events.theater"),
+        ("Is the community pool open yet?", "shop.hours"),
+        ("We're having a picnic on Saturday. Will the weather be nice?", "weather.general"),
     ]
 
     def test_live_asks_get_their_need(self):
@@ -155,6 +171,9 @@ class NearMissTest(unittest.TestCase):
         "What's the score of a perfect game in bowling?",
         "When did the first Star Wars movie come out?",
         "What is a good credit score?",
+        "Will the weather be nice in Lisbon in October?",
+        "What is the weather usually like in Seattle?",
+        "Is it safe to surf in the winter?",
     ]
 
     def test_not_live(self):
@@ -164,7 +183,7 @@ class NearMissTest(unittest.TestCase):
 
     def test_live_without_a_need_stays_silent(self):
         # Live, but no table says where to check: the fallback's ask-for-details reply answers.
-        msg = "Are there any pottery studios in my city that take walk-ins?"
+        msg = "Are there any escape rooms in my city that take walk-ins?"
         self.assertTrue(is_live(make_turn(msg)))
         self.assertNotEqual(Bot(0).respond(msg).module, "live")
 

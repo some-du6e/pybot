@@ -16,7 +16,7 @@ NEEDS = [
     {"id": "shop.hours",
      "any": [r"open", r"opening hours", r"closing time", r"business hours", r"store hours", r"hours of operation",
              r"what time does (?:the )?\w+(?: \w+){0,3} (?:open|close)", r"when does (?:the )?\w+(?: \w+){0,3} (?:open|close)",
-             r"still open", r"open late", r"closed", r"visiting hours",
+             r"still open", r"open late", r"open yet", r"closed", r"visiting hours",
              r"open (?:on )?(?:mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?|holidays?|weekends)"],
      "not": [r"open (?:a|an|my|the) (?:account|business|jar|bottle|file|door|window|app|bank account)",
              r"open to", r"open minded", r"open up", r"open floor", r"open relationship", r"opening a",

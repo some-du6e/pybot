@@ -40,13 +40,21 @@ NEEDS = [
          "monthly pass usually works out cheaper than single fares.",
      ]},
     {"id": "transit.traffic",
-     "any": [r"traffic", r"traffic congestion", r"current traffic", r"traffic situation", r"road conditions?",
-             r"roads? (?:closed|blocked|busy)", r"accidents? on"],
+     "any": [r"traffic", r"traffic congestion", r"current traffic", r"traffic situation", r"roads? (?:blocked|busy)",
+             r"accidents? on"],
      "not": [r"traffic laws?", r"traffic rules", r"traffic lights?", r"traffic tickets?", r"website traffic"],
      "answers": [
          "I can't see live traffic, but Google Maps, Waze or Apple Maps show current jams, crashes and roadwork, and "
          "give an arrival time that accounts for them. Check right before you leave and add a 15-minute buffer at "
          "rush hour.",
+     ]},
+    {"id": "transit.roads",
+     "any": [r"road closures?", r"road conditions?", r"(?:roads?|highways?|streets?) (?:icy|slippery|clear|closed|flooded|open|bad|safe|snowy)",
+             r"icy roads?", r"snowplow\w*", r"closed roads?", r"detours?"],
+     "answers": [
+         "I can't see the roads where you are, but your state's 511 site or transportation department map shows "
+         "closures, ice and plowing in real time, and Waze flags hazards other drivers report. If ice is likely, slow "
+         "down, leave extra space and brake gently.",
      ]},
     {"id": "transit.route",
      # Point to point only: "the best way to get around Paris" or "to get to Europe" is another ask.

@@ -68,6 +68,34 @@ NEEDS = [
          "of rain. Layers are the safe bet: a T-shirt, a sweater or fleece you can take off, and a light waterproof "
          "jacket if rain is likely.",
      ]},
+    {"id": "weather.surf",
+     "any": [r"surf", r"surf report", r"waves", r"swell", r"tides?", r"tide times?", r"high tide", r"low tide"],
+     "answers": [
+         "I can't see live conditions, but Surfline or a marine forecast from your weather service shows wave height, "
+         "swell, wind and tides hour by hour, and local surf shops post daily reports. Mornings are often cleanest, "
+         "before the afternoon wind picks up.",
+     ]},
+    {"id": "weather.water",
+     "any": [r"(?:water|sea|ocean|lake) temperature", r"how (?:cold|warm) is the (?:water|sea|ocean|lake)"],
+     "answers": [
+         "I can't see today's reading, but a marine forecast, Surfline or the beach's lifeguard posts show the water "
+         "temperature for most beaches. Below about 65°F (18°C), most swimmers get cold quickly without a wetsuit.",
+     ]},
+    {"id": "weather.ski",
+     "any": [r"snow report", r"ski report", r"snow conditions", r"slopes", r"lifts?", r"how much snow", r"snow"],
+     "also": [[r"ski\w*", r"snowboard\w*", r"resorts?", r"slopes", r"mountains?", r"tahoe", r"aspen", r"whistler"]],
+     "answers": [
+         "Each resort's website or app posts snow depth, new snow, and open lifts and runs every morning, and OnTheSnow "
+         "compares resorts side by side. Conditions change fast early and late in the season, so check the morning "
+         "you go.",
+     ]},
+    {"id": "weather.fishing",
+     "any": [r"fishing report", r"fish (?:biting|bite)", r"fishing conditions"],
+     "answers": [
+         "Your state's fish and wildlife agency and local bait and tackle shops post fishing reports on what's biting "
+         "and where. Early morning and evening are usually the best times, and make sure your fishing license is "
+         "current before you go.",
+     ]},
     {"id": "weather.uv",
      "any": [r"uv index", r"uv", r"sunburn risk"],
      "answers": [

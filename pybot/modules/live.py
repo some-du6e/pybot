@@ -14,7 +14,7 @@ import re
 from ..compose.text import pick
 from ..core import registry
 from ..core.types import Candidate
-from ..understanding.live import is_live, scope
+from ..understanding.live import is_live
 
 SCORE = 0.85
 
@@ -38,6 +38,10 @@ KEYWORDS = frozenset("""
     won winning score scores results standings release released season out lineup headlining performing
     track tracking order package parcel refund hotel hotels reserve reservation appointment schedule
     busy wait waits line queue crowded closed visiting
+    surf waves swell tide tides water sea ocean lake ski slopes resort resorts lifts fishing roads road icy
+    closures parade parades fair fairs job career tryouts tryout auditions audition registration signups
+    lessons lesson teacher teachers tutor tutors instructor studio studios shot shots flu vaccine vaccines
+    booster emergency er urgent hospital touring tour yet ballet dance pottery piano
     near nearby nearest closest around local town city area neighborhood neighbourhood restaurant
     restaurants bar bars pub cafe cafes coffee pizza food hike hiking trail trails gym gyms class
     classes yoga groups group club clubs volunteer volunteering doctor doctors dentist vet
@@ -106,10 +110,10 @@ class Live(object):
         if not is_live(turn):
             return None
         # The ask clause decides first ("...this weekend. Do you know any sports bars near me?"
-        # wants bars, not where the game is on); the context only fills in a bare ask.
+        # wants bars, not where the game is on); the rest of the message only fills in an ask
+        # that names no need ("I want to see a play. What's showing at the local theater?").
         focus = turn.focus or turn.text
-        wide = scope(turn)
-        for ask in ((focus, wide) if wide != focus else (focus,)):
+        for ask in ((focus, turn.text) if turn.text != focus else (focus,)):
             best = self._best(ask, turn.text)
             if best is not None:
                 return best

@@ -56,14 +56,19 @@ _ALWAYS = _rx(
     r"|when will (?:the )?(?:rain|snow|storm|heat|wind)\w*|umbrella (?:today|tonight|tomorrow)|jacket (?:today|tonight|tomorrow)"
     r"|(?:weather|forecast|rain|snow)(?: \w+){0,2} (?:for |over |on )?(?:the weekend|next week|saturday|sunday|monday|tuesday|wednesday|thursday|friday)"
     r"|what time (?:is|does) (?:the )?(?:sunset|sunrise|sun set|sun rise|sun go down|sun come up)"
+    r"|will the weather be|is the weather (?:going|supposed) to be|weather (?:going|supposed) to be"
+    r"|what is the (?:water|sea|ocean|lake) temperature|(?:water|sea|ocean) temperature (?:today|now|right now|this \w+)"
+    r"|fishing report|surf report|snow report|ski report|snow conditions|how is the surf|surf (?:like|looking)"
+    r"|waves (?:like|looking|today)|tide times?|when is (?:high|low) tide"
     # traffic and transit
     r"|traffic (?:like|today|right now|now|this morning|report)|current traffic|traffic situation|any traffic"
     r"|road closures?|is the (?:road|highway|bridge|airport|station) (?:closed|open)"
+    r"|(?:are|is) the (?:roads?|highways?|streets?) (?:icy|slippery|clear|closed|flooded|open|bad|safe|snowy)"
     r"|which (?:bus|train|tram|subway|line) (?:goes|should i take|do i take)|what (?:bus|train) (?:goes|should i take|do i take)"
     r"|bus fare|train fare|fares?|admission|ticket prices?|tickets? cost|price of (?:the )?tickets?"
     r"|how much (?:are|is|do|does)(?: the)? (?:tickets?|admission|entry|entrance)"
     r"|showtimes?|opening hours|opening times?|closing time|business hours|store hours|hours of operation|open today|still open"
-    r"|open late|still available|closes? on (?:sundays?|saturdays?|holidays?|weekends)|visiting hours"
+    r"|open late|open yet|still available|closes? on (?:sundays?|saturdays?|holidays?|weekends)|visiting hours"
     r"|(?:is|are) (?:the |my |our )?\w+(?: \w+)? (?:closed|open) (?:today|tonight|tomorrow|right now|now|this \w+|on \w+)"
     r"|open (?:on )?(?:mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|sundays?|saturdays?|holidays?|weekends|christmas"
     r"|easter|thanksgiving|new year's day|new year's eve|labor day|memorial day|independence day|july 4th"
@@ -89,6 +94,7 @@ _ALWAYS = _rx(
     r"|score of the (?:\w+ )?(?:game|match)|standings|(?:play|playing) next|how (?:did|are) the \w+(?: \w+)? (?:do|doing)"
     r"|what time is the (?:game|show|concert|parade|fireworks|match|event)"
     r"|how busy (?:is|are|will) (?:the|it)|how long is the (?:wait|line|queue)|wait times?|how long (?:are|is) the (?:lines?|waits?|queues?)"
+    r"|what is the wait|wait (?:time|times) at|touring|on tour"
     r"|where is my (?:order|package|parcel|delivery|refund)|track my|status of my|when will my"
     r"|check my (?:order|account|balance|booking|reservation)"
     r"|my (?:order|package|parcel|delivery|flight|booking|reservation|refund|payment) (?:status|arrive|arriving|be delivered|ship|shipped|go through|confirmed|delayed|on time)"
@@ -115,10 +121,11 @@ _SCHEDULE = _rx(r"upcoming|coming up|happening|tonight|today|tomorrow|this (?:we
 _HARD_NOUN = _rx(r"weather|forecast\w*|rain|raining|rainy|rainfall|snow|snowing|snowfall|snowy|storms?|temperature|wind|windy"
                  r"|sunny|traffic|(?:any|big|good|best|clearance|holiday) sales?|sales? (?:on|at|going on)|on sale|deals?"
                  r"|discounts?|tickets?|delays?|delayed|cancel\w*|open|thunderstorms?|bitcoin|crypto\w*|stock market|stocks|dow|nasdaq"
-                 r"|score|scores|results?|won|lineup")
+                 r"|score|scores|results?|won|lineup|crowded|surf|waves|tides?")
 _SOFT_NOUN = _rx(r"events?|festivals?|concerts?|gigs?|shows?|playing|showing|games?|match(?:es)?|musicals?|performances?"
                  r"|productions?|exhibitions?|exhibits?|fairs?|parades?|fireworks|screenings?|premieres?"
-                 r"|(?:school|the|a|class) play|(?:farmers?|flea|night|christmas) markets?|adoption (?:events?|days?|drives?|fairs?)")
+                 r"|(?:school|the|a|class) play|(?:farmers?|flea|night|christmas) markets?|adoption (?:events?|days?|drives?|fairs?)"
+                 r"|tryouts?|auditions?|sign ups?|signups?|registration")
 # "What's a popular show right now?" is a trend ask unless a schedule or place cue says otherwise.
 _TREND = _rx(r"popular|trending|hot|in style|in fashion|best|top|biggest|famous|cool|latest|new|good")
 # A weather ask with nothing after it ("What's the weather like?") is about here and now;
@@ -136,6 +143,11 @@ _CONCEPT = re.compile(r"^(?:how (?:do|does|is|are|can|could) (?:\w+ ){0,5}(?:wor
                       r"|decide|set|price|chosen|named|change|vary)\b"
                       r"|why (?:do|does|is|are|did|do we|does it) |what (?:causes|determines|affects|makes) "
                       r"|what (?:does|do) (?:\w+ ){1,4}mean\b|what (?:is|are) (?:a|an) \w+(?: \w+)? \??$)")
+
+# "Will the weather be nice in May?", "What's the bus fare usually?": a month, a season or "usually"
+# without a schedule or place cue asks about what is typical, not about now.
+_TYPICAL = _rx(r"in (?:january|february|march|april|may|june|july|august|september|october|november|december"
+               r"|spring|summer|autumn|fall|winter)|usually|typically|normally|on average|year round|all year")
 
 # "Are there any big ones?", "Do you know any?": an availability ask about something named earlier.
 _EXISTS = re.compile(r"^(?:are there|is there|do you know|do you have any|know of|where can i|any (?:good|big|popular) ones"
@@ -170,6 +182,8 @@ def _clauses(turn):
 
 def _live_clause(s, text, own):
     if _CONCEPT.match(s):
+        return False
+    if _TYPICAL.search(s) and not (_SCHEDULE.search(s) or _LOCAL.search(s)):
         return False
     if _ALWAYS.search(s) or _LOCAL.search(s) or _BARE_WEATHER.match(s):
         return True
