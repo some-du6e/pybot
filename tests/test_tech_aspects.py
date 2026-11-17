@@ -23,7 +23,6 @@ HITS = [
     ("What's the ideal length for a TikTok video?", "technology.social_aspects.video_length"),
     ("Nobody watches my YouTube videos. How do I get discovered?", "technology.social_aspects.get_views"),
     ("Should I pay to boost a post on Facebook for my bakery?", "technology.social_aspects.paid_ads"),
-    ("My engagement rate dropped on Instagram. What's normal?", "technology.social_aspects.engagement_rate"),
     ("Which stats should I focus on in my TikTok analytics?", "technology.social_aspects.which_metrics"),
     ("Instagram makes me feel bad about myself because everyone's life looks perfect.",
      "technology.social_aspects.comparison"),

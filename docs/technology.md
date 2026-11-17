@@ -21,7 +21,7 @@ Knowledge files in `pybot/knowledge/technology/`, one per sub-topic:
 | `troubleshooting.py` | video calls (connection, audio), slow computer/phone/internet, Wi-Fi drops, phone signal, battery, overheating, printers, freezes, won't turn on, storage, Bluetooth, passwords and passcodes, charging, water, cracked screens, restarts |
 | `video_calls.py` | video-call etiquette (camera on, mute, eating, leaving early), crosstalk, fatigue, lighting, backgrounds, robotic audio, gatecrashers, recording consent, camera not working |
 | `app_store.py` | app refunds, cancelling subscriptions and trials, kids' in-app purchases, publishing fees, which language apps use, no-code app and website builders |
-| `social_aspects.py` | how often to post, video length, getting views, paid ads, engagement rate, which metrics matter; comparing yourself, opening apps on autopilot, taking a break |
+| `social_aspects.py` | how often to post, video length, getting views, paid ads, which metrics matter (engagement rates: `entertainment/social_music_aspects.py`); comparing yourself, opening apps on autopilot, taking a break |
 | `web_basics.py` | 404 and 5xx errors, what a server does, 2.4/5/6 GHz, censorship by country, what's blocked in China, what clearing cache or cookies does, punch cards, ENIAC, antivirus on a Mac |
 
 Devices (buying phones, laptops, cameras, wearables, smart home) are covered by the devices module: see "Devices" below.

@@ -1,5 +1,5 @@
 """Social media asks beyond the primers in social_media.py: how often to post, how long videos should
-be, getting views, paid ads, engagement rates and which metrics matter for creators and small shops;
+be, getting views, paid ads and which metrics matter for creators and small shops;
 comparing yourself with others, opening apps on autopilot, and taking a break."""
 
 from .social_media import KIDS, SOCIAL
@@ -62,15 +62,6 @@ ENTRIES = [
                  "rather than likes. If a test brings in more than it costs, keep it going; if not, put the money "
                  "into better photos and regular posting instead."],
      "ask": "What does your business sell?"},
-    {"id": "technology.social_aspects.engagement_rate",
-     "any": ["engagement rate", "engagement rates", "good engagement", "engagement is low", "low engagement",
-             "engagement dropped", "engagement has dropped", "engagement is down", "engagement went down"],
-     "weight": 0.15,
-     "answers": ["Engagement rate is likes, comments, shares and saves divided by followers (or by reach), times "
-                 "100. On Instagram about 1 to 3% is typical and over 3% is good, while TikTok runs higher, often "
-                 "4 to 8%, and small accounts usually beat big ones. Comments, shares and saves count most, so ask "
-                 "a question in your captions and reply to every comment."],
-     "ask": ""},
     {"id": "technology.social_aspects.which_metrics",
      "any": ["metrics", "numbers", "stats", "statistics", "insights", "analytics", "kpi", "kpis"],
      "also": [SOCIAL + ["posts", "account", "page", "channel"],
