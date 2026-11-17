@@ -42,6 +42,7 @@ class SeasonalDecorTest(unittest.TestCase):
             ("Easter decorating ideas for the house?", "home.decor.easter"),
             ("What are some winter decor ideas for after the holidays?", "home.decor.winter"),
             ("Ideas for Fourth of July decorations on my porch?", "home.decor.fourth_of_july"),
+            ("How do I decorate my house for the winter holidays?", "home.furnish.christmas_decor"),
         ]:
             self.assertEqual(note(msg), want, msg)
 
