@@ -158,7 +158,7 @@ YESNO = {
         "safe:chicken|poultry|turkey": "No, chicken and turkey have to be cooked through: they're done at 74°C (165°F) "
             "in the thickest part, with no pink and clear juices. Undercooked poultry can carry salmonella and "
             "campylobacter.",
-        "safe:thaw*|defrost*": "Not on the counter: thaw meat in the fridge, in cold water changed every 30 minutes, "
+        "safe:thaw*|defrost*": "No, it isn't safe on the counter: thaw meat in the fridge, in cold water changed every 30 minutes, "
             "or in the microwave if you'll cook it straight away, so the outside never sits warm while the middle "
             "thaws.",
     },
@@ -195,7 +195,7 @@ YESNO = {
                 "adults can go every 2 to 3 years.",
     },
     "health.hydration": {
-        "enough": "For most adults, yes: about 8 glasses (2 liters) of fluid a day is a good target, a bit more in "
+        "enough": "Yes, for most adults: about 8 glasses (2 liters) of fluid a day is a good target, a bit more in "
                   "hot weather or when you exercise. Pale yellow pee is the easiest sign you're drinking enough.",
         "need:8|eight|glasses|liters|litres": "Not exactly: 8 glasses a day is a rough guide, and food, milk, tea and "
             "coffee all count toward it. Most adults need about 2 to 3 liters of fluid a day, more in heat or "
@@ -211,7 +211,7 @@ YESNO = {
         "safe": "Generally, yes, at the recommended dose, but more isn't better: high doses of vitamins A, D and E or "
                 "iron can be harmful, and some supplements interact with medicines. Check with a doctor or "
                 "pharmacist first.",
-        "works": "Only if you're low on something: a multivitamin won't prevent disease in people who eat well, but "
+        "works": "They help if you're low on something: a multivitamin won't prevent disease in people who eat well, but "
                  "vitamin D, B12 or iron make a real difference when a blood test shows a deficiency.",
         "not": ["dog", "dogs", "cat", "cats", "pet", "pets", "plant", "plants"],
     },
@@ -298,7 +298,7 @@ YESNO = {
     "fitness.walking": {
         "healthy": "Yes, brisk walking is real exercise: 30 minutes five days a week meets the 150-minute weekly "
                    "guideline and lowers the risk of heart disease, type 2 diabetes and depression.",
-        "enough": "For general health, yes: 150 minutes of brisk walking a week meets the activity guideline. Add two "
+        "enough": "Yes, for general health: 150 minutes of brisk walking a week meets the activity guideline. Add two "
                   "short strength sessions a week, like squats, push-ups and lunges, to keep muscles and bones strong.",
     },
     "fitness.warmup": {

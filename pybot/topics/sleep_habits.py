@@ -40,8 +40,10 @@ TOPICS = [
      },
      "ask": "Is it for jet lag or for falling asleep in general?"},
     {"id": "sleep.sleeping_in",
-     "any": ["sleep in", "sleeping in", "sleep late", "lie in", "catch up on sleep", "catching up on sleep",
-             "sleep debt", "oversleep*"],
+     "any": ["sleep in on", "sleeping in on", "sleep in late", "sleeping in late", "sleep in until", "sleep late",
+             "sleeping late", "lie in", "lie ins", "catch up on sleep", "catching up on sleep", "sleep debt",
+             "oversleep*", "sleep until noon", "sleep in on weekends"],
+     "not": ["baby", "babies", "toddler*", "newborn*", "infant*", "kid", "kids", "puppy", "puppies", "kitten*"],
      "tip": "Try to wake within about an hour of your usual time, even on weekends, so your body clock stays steady. "
             "If you're short on sleep, an earlier bedtime or a short early-afternoon nap helps more than a long lie-in.",
      "yesno": {

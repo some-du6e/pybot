@@ -105,6 +105,11 @@ _PHRASES = [
 ]
 _PHRASE_RX = [(f, n, re.compile(r"(?:^| )(?:" + p + r")(?= |$)")) for f, n, p in _PHRASES]
 
+# Families whose cells a negated ask can reach, directly or along CHAIN: their cells must open
+# with a verdict flip() understands, or with no yes or no at all.
+_NEG = set(f for f, n, _ in _PHRASES if n)
+FLIPPED = frozenset(fam for f, chain in CHAIN.items() for fam, rev in chain if f in _NEG or rev)
+
 # Leading words that carry no meaning ("so", "honestly", "quick question") and frames that wrap
 # the ask ("I was wondering if", "do you think").
 _LEAD = re.compile(r"^(?:(?:so|and|but|also|then|well|ok|okay|honestly|seriously|just curious|quick question|anyway"
@@ -195,9 +200,17 @@ def _strip(s):
     return re.sub(r"^(?:a|an|the|my|your|our|some) ", "", s)
 
 
+# "Is it hard to learn?": a bare verb like this leaves the subject in the context.
+_GENERIC_VP = frozenset(("learn", "use", "do", "make", "start", "begin", "maintain", "get", "keep", "try", "play", "pick",
+                         "up", "into", "go", "own", "have", "care", "for", "take", "it", "them", "one", "this", "that",
+                         "master", "find", "buy", "afford", "run", "manage", "set", "fix", "clean", "grow", "eat", "drink",
+                         "wear", "visit", "watch", "join", "with", "a", "the", "at", "home", "again", "once", "every", "day"))
+
+
 def _pred(family, neg, subject):
     subject = _strip(subject or "")
-    return Pred(family, neg, subject, pronoun=subject in _PRONOUN or subject == "")
+    pronoun = subject in _PRONOUN or subject == "" or set(subject.split()) <= _GENERIC_VP
+    return Pred(family, neg, subject, pronoun=pronoun)
 
 
 def parse(turn):

@@ -8,7 +8,7 @@ YESNO = {
             "want to upgrade later, a used mirrorless camera with a kit lens is a great next step.",
     },
     "tech.smart_home": {
-        "worth": "For many people, yes: smart plugs, a smart thermostat and smart bulbs are cheap ways to save energy "
+        "worth": "Yes, for many people: smart plugs, a smart thermostat and smart bulbs are cheap ways to save energy "
                  "and automate routines. Start with one ecosystem, like Alexa, Google Home or Apple Home, so "
                  "everything works together.",
         "worth:thermostat*": "Usually, yes: a smart thermostat costs about $100 to $250 and typically saves around 8 to "
@@ -20,7 +20,7 @@ YESNO = {
                 "one of them off-site or in the cloud.",
     },
     "tech.coding": {
-        "hard": "Not as hard as it looks: most beginners write simple programs within a few weeks of steady practice. "
+        "hard": "No, coding is easier than it looks: most beginners write simple programs within a few weeks of steady practice. "
                 "Start with Python or JavaScript, a free course like freeCodeCamp or CS50, and small projects you "
                 "care about.",
         "late": "No, people start coding at every age, and employers care about what you can build, not when you "
@@ -35,7 +35,7 @@ YESNO = {
                    "out of the bedroom.",
     },
     "tech.wearables": {
-        "worth": "For many people, yes, especially if you exercise: a smartwatch or fitness tracker counts steps, "
+        "worth": "Yes, for many people, especially if you exercise: a smartwatch or fitness tracker counts steps, "
                  "tracks heart rate, sleep and workouts, and shows notifications at a glance. A basic Fitbit or "
                  "Amazfit covers the essentials cheaply.",
     },

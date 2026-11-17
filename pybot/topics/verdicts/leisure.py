@@ -37,7 +37,7 @@ YESNO = {
                 "emergency medical care, cancellation and lost bags, often for about 4 to 8% of the trip cost.",
     },
     "travel.airport": {
-        "need:early|hours before|3 hours|three hours|2 hours|two hours|in advance": "For international flights, about "
+        "need:arrive*|get there|get to the airport|be at the airport|hours early|hours before|hours ahead|early": "For international flights, about "
             "3 hours ahead is the usual advice, and 2 hours for domestic ones. Allow more at busy airports and "
             "holidays, and a little less with no bags to check and fast-track security.",
     },
@@ -52,7 +52,7 @@ YESNO = {
                 "with other campers nearby.",
     },
     "travel.cruise": {
-        "worth": "For many people, yes: one price covers your cabin, meals and entertainment while you visit several "
+        "worth": "Yes, for many people: one price covers your cabin, meals and entertainment while you visit several "
                  "places without repacking. Budget for the extras, like drinks, Wi-Fi, tips and excursions, which can "
                  "add 30% or more.",
         "safe": "Yes, cruising is very safe: serious incidents are rare and ships follow strict safety rules. The main "
@@ -201,7 +201,7 @@ YESNO = {
                  "lifelong hobby. A cheap beginner instrument and 15 minutes a day are enough to start.",
     },
     "music.streaming": {
-        "worth": "For most regular listeners, yes: a paid plan removes ads, lets you play any song and download music "
+        "worth": "Yes, for most regular listeners: a paid plan removes ads, lets you play any song and download music "
                  "for offline listening. The free tier is fine for casual listening, and family and student plans "
                  "cut the price.",
     },

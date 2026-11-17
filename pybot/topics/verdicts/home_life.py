@@ -2,7 +2,7 @@
 
 YESNO = {
     "pets.dog_exercise": {
-        "enough": "For many dogs, yes, but it depends on breed and age: most adult dogs need 30 minutes to 2 hours of "
+        "enough": "Yes, for many dogs, though it depends on breed and age: most adult dogs need 30 minutes to 2 hours of "
                   "activity a day, so high-energy breeds like Border Collies, Labradors and Huskies need more than one "
                   "short walk.",
     },
@@ -43,7 +43,7 @@ YESNO = {
             "together. Dwarf hamsters can share, but often fall out.",
     },
     "family.celebrations": {
-        "polite:leav*|go home early|head home early|duck out": "No, leaving early is fine as long as you thank the host "
+        "polite:leav*|go home early|head home early|duck out": "Yes, leaving early is fine as long as you thank the host "
             "and say goodbye rather than slipping out; a quick heads-up when you arrive makes it smoother, and an "
             "early exit beats not coming at all.",
     },

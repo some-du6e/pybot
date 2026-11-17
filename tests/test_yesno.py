@@ -239,10 +239,10 @@ class CellTableTest(unittest.TestCase):
             self.assertIn(key.split(":")[0], predicate.FAMILIES, tid + " " + key)
             for text in ((value,) if isinstance(value, str) else value):
                 self.assertLessEqual(len(text), 250, tid + " " + key)
-                # an opening yes/no must be one the flip understands, or none at all
-                first = " ".join(text.split()[:3]).lower()
-                if not self.OPENERS.match(text):
-                    self.assertNotRegex(first, r"\b(?:yes|no)\b", tid + " " + key)
+                # a yes or no in the opening clause must be an opener the flip understands
+                first = re.split(r"[:;.]", text, 1)[0].lower()
+                if key.split(":")[0] in predicate.FLIPPED and not self.OPENERS.match(text):
+                    self.assertNotRegex(first, r"\b(?:yes|no|not)\b", tid + " " + key)
 
 
 if __name__ == "__main__":
