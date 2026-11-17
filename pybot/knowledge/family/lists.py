@@ -119,7 +119,7 @@ LISTS = [
      "any": ["game night", "family games", "family game*", "family board game*", "games for the family",
              "games for my family", "games for family", "games to play as a family", "games we can play together",
              "games to play together", "games"],
-     "also": [["family", "families", "game night", "together", "kids", "children"]],
+     "also": [["family", "families", "together", "kids", "children"]],
      "not": ["video game*", "xbox", "playstation", "nintendo", "console", "party", "parties", "birthday*",
              "outdoor", "outside", "car", "road trip", "drinking", "educational", "learning", "online", "app", "apps",
              "reunion*", "lawn", "yard", "pool", "beach", "baby shower*", "wedding*", "easter", "camping",

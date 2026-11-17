@@ -117,6 +117,7 @@ class FamilyKnowledgeTest(unittest.TestCase):
             ("What are some fun activities for a family reunion?", "family.reunion_activities"),
             ("What are some Thanksgiving traditions families love?", "family.thanksgiving_traditions"),
             ("What are some good conversation starters for dinner with the kids?", "family.conversation_starters"),
+            ("What games can we play at our family game night?", "family.game_night"),
         ])
 
     def test_near_misses(self):
@@ -132,6 +133,7 @@ class FamilyKnowledgeTest(unittest.TestCase):
             ("What should I wear to my high school reunion?", "family.celebrate.reunion_plan"),
             ("What are some fun games for a kids birthday party?", "family.game_night"),
             ("My phone died and I lost my mom's number.", "family.grief"),
+            ("Name a few good tabletop games for a game night with friends.", "family.game_night"),
         ])
 
     def test_round_two(self):
