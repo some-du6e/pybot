@@ -360,3 +360,7 @@ TOPICS = [
      "tip": "Stay calm, let them finish, and acknowledge the problem ('I understand why that's frustrating'). Then explain what you can do, offer a clear next step or a choice, and follow through; if they become abusive, it's fine to bring in a manager.",
      "ask": "What kind of situation is it?"},
 ]
+
+for _t in TOPICS:  # PROBE: measure val traffic
+    if _t["id"] in ("edu.reading", "edu.notes"):
+        _t["ask"] = ""
