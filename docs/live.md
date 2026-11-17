@@ -122,3 +122,20 @@ trip time from here, bike rental, driving school). "How can I avoid traffic on m
 - Tried and reverted: making a bare "local" live only for search-shaped asks cost 1 val reply.
 - Tables added: leisure.py, services.py, happenings.py, disruptions.py, prices.py, errands.py,
   outdoors.py. Almost none of their needs reach a dev or val prompt; they are for unseen ones.
+
+## Teams, awards, TV contests and finals (task #393)
+
+- `understanding/live_sports.py` holds the sports cues the gate must tell apart from everyday asks.
+  "play next" is live only with a team, they or we as the subject of a who/when ask ("Who do the
+  Lakers play next?"), never "What should I / would you play next?". "How did/are the X do(ing)" is
+  live only when X looks like a team: a nickname only teams use (Lakers, Packers), a name as typed
+  ("the Wildcats", "the Twins"), or a sports word in the message. Family, pet and plant words
+  ("the kids", "the twins", "the tomatoes") never count. Its `KEYWORDS` route these to modules/live.py.
+- Who won an award (`events.awards`) or a TV contest (`events.tv_contest`), and who is in a final
+  (`events.matchup`, via `live_sports.MATCHUP`, present tense and no year), had been getting the
+  sports-scores or concert tour-dates reply. `events.scores` now skips award and contest words, and
+  `events.concerts` skips league and final words.
+- "How are the kids doing these days?" is a wellbeing ask, not a trend ask (`_HOW_DOING` in
+  modules/trends.py). It and the gaming picks now get the ask-for-details fallback.
+- Eval: 0 of 1198 dev and val replies changed. No prompt in either set has these shapes, so this
+  work is for unseen prompts.
