@@ -67,7 +67,7 @@ ROUTES = [
     ("Our neighbor is moving overseas. Any farewell gift ideas?", "shopping.gift.farewell"),
     ("What gift do you give someone who has everything?", "shopping.gift.experiences"),
     ("What should I get my wife for her birthday? I'm stuck.", "shopping.gift.for_person"),
-    ("Can you help me pick something for my grandpa's birthday? I want to get him a gift.",
+    ("Can you help me pick something for my uncle's birthday? I want to get him a gift.",
      "shopping.gift.for_person"),
     ("What's a fun present for my nephew's 8th birthday?", "shopping.gift.kids"),
     ("We drew names for secret santa at work. What should I buy?", "shopping.gift.coworker"),
@@ -76,6 +76,19 @@ ROUTES = [
     ("Is regifting a bottle of wine tacky?", "shopping.gift.regift"),
     ("My aunt gave me a scarf I'll never wear. Can I exchange it?", "shopping.gift.return_gift"),
     ("Do gift cards ever expire?", "shopping.gift.gift_cards"),
+    # where to buy
+    ("Where is a good place to get a sofa that won't fall apart?", "shopping.where.furniture"),
+    ("Which websites are good for buying dresses?", "shopping.where.clothes"),
+    ("Where do you recommend I buy a tent and a sleeping bag?", "shopping.where.sports_gear"),
+    ("Best place to buy a new mattress online?", "shopping.where.mattress"),
+    ("What stores sell good cookware?", "shopping.where.kitchenware"),
+    ("Where can I get cheap paperbacks?", "shopping.where.books"),
+    ("Which store is best for skincare?", "shopping.where.beauty"),
+    ("Where should I buy a crib and a stroller?", "shopping.where.baby"),
+    ("Where do people buy prescription glasses online?", "shopping.where.glasses"),
+    ("Where can I buy yarn for knitting?", "shopping.where.crafts"),
+    ("Where is the best place to buy a washing machine?", "shopping.where.appliances"),
+    ("Which store has the best prices on dog food?", "shopping.where.pet_supplies"),
 ]
 
 # Near misses: the shopping entries must stay out of these.
@@ -108,6 +121,12 @@ NEAR_MISSES = [
     "My teacher gave me a bad grade. What should I do?",
     "My kids want to bake cookies. What recipe should we try?",
     "I'm going to the store for my mom. What should I get?",
+    "Which website should I use to book flights?",
+    "Where can I find a good personal trainer?",
+    "Where can I find dishes to make for a potluck?",
+    "Where can I buy shoes near me?",
+    "Where should I go on vacation this summer?",
+    "Where can I buy paint for my bedroom walls?",
 ]
 
 

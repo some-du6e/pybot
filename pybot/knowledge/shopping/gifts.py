@@ -274,7 +274,8 @@ ENTRIES = [
 
     # ---- by who they are
     # By relation, when no interest or occasion row fits. The examples lists by relation answer the
-    # same people when the ask names the gift ("any gift ideas?"), so this row sits just under them.
+    # same people when the ask names the gift ("any gift ideas?"), so this row and the coworker and
+    # kids rows sit under them even when "gift" and "gifts" both match.
     {"id": "shopping.gift.for_person",
      "any": GIFT + ["help me find something", "help me pick something", "help me choose something",
                     "something she would like", "something he would like", "something they would like",
@@ -288,7 +289,7 @@ ENTRIES = [
                         "coworkers", "co worker", "colleague", "colleagues", "boss", "teacher", "client", "clients",
                         "what should i get at", "what to get at", "grocery store", "store for", "for dinner",
                         "she got me", "he got me", "they got me", "gave me"] + KID_RECIPIENT,
-     "weight": -0.1,
+     "weight": -0.2,
      "answers": [_for_person],
      "ask": _WHO_ASK},
 
@@ -338,7 +339,7 @@ ENTRIES = [
                                 "secret santa", "gift exchange", "white elephant", "team"])],
      "not": NOT_GIFT + ["how much", "boss", "manager", "retiring", "retirement", "leaving", "farewell", "baby",
                         "wedding", "gave me", "got me"],
-     "weight": -0.1,
+     "weight": -0.2,
      "answers": ["Easy wins for coworkers are a nice mug with good coffee or tea, a small plant or succulent, "
                  "gourmet chocolates, a desk organizer, a cafe gift card, a candle, or a good notebook and pen. "
                  "Around $10 to $25 is the norm, and for a swap, stick to the group's limit."],
@@ -349,7 +350,7 @@ ENTRIES = [
      "not": NOT_GIFT + ["how much", "teen", "teens", "teenager", "teenage", "13 year old", "14 year old",
                         "15 year old", "16 year old", "17 year old", "baby shower", "newborn", "new baby",
                         "teacher", "parents of", "for the parents", "dog", "cat"],
-     "weight": -0.1,
+     "weight": -0.2,
      "answers": [_kids],
      "ask": "What are they into these days?"},
     _interest("get_well",
