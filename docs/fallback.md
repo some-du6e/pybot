@@ -98,8 +98,10 @@ the opening word). `tests/test_fallback_primers.py` lists asks that must not get
 - An area default (`.general`) is a parent too, and its question closes knowledge answers that
   have none. home.general (a room word alone also turns up in sleep, cooking and pet asks) and
   cooking.general (its tip only answered "how do I cook better", now `cooking.improve`) were
-  removed: val 5 better, 0 worse. Metered one at a time, the health, family, shop, fitness and
-  work defaults help (removing each made 1 to 4 val replies worse), so keep those.
+  removed: val 5 better, 0 worse. So was music.general (its tip only answered "how do I find new
+  music", now `music.discover`): val 3 better, 1 worse. Metered one at a time, the health, family, shop, fitness, work,
+  fashion and weather defaults help or break even, so keep those; travel.general is mixed (3
+  better, 2 worse without it).
 - Food, health and home rows split the same way (November): grilling, slow cooking, tea, juice,
   vegetarian, allergies, aging, mental health, yoga, childcare and appliances parents are general,
   and the old text lives in grill_types, pot_roast, herbal_tea, juice_kinds, vegetarian_mains,
