@@ -33,7 +33,11 @@ NOUNS = {
     "religion": ("religions", "faith", "faiths"),
     "war": ("wars",),
     "instrument": ("instruments", "musical instrument", "musical instruments", "instrument to learn"),
-    "painting": ("paintings", "artwork", "artworks", "work of art", "piece of art", "art piece"),
+    "painting": ("paintings", "artwork", "artworks", "work of art", "piece of art", "art piece", "art",
+                 "cave painting", "cave paintings", "cave art", "rock art"),
+    "painter": ("painters",),
+    "composer": ("composers", "classical composer", "classical composers"),
+    "alphabet": ("alphabets", "writing system", "writing systems", "script", "scripts"),
     "album": ("albums", "music album"),
     "song": ("songs", "single", "singles"),
     "artist": ("artists", "band", "bands", "musician", "musicians", "singer", "singers", "music act",
@@ -52,6 +56,8 @@ COUNTED = {
     "world cups": ("world cup", "world cup titles", "world cup wins", "world cup trophies",
                    "fifa world cups", "fifa world cup titles"),
     "oscars": ("oscar", "academy awards", "academy award"),
+    "words": ("word", "vocabulary words"),
+    "letters": ("letter", "letters in its alphabet", "letters in the alphabet"),
 }
 
 _CALMENT = ("The oldest person ever whose age was verified was Jeanne Calment of France, who lived to 122 "
@@ -137,6 +143,28 @@ RECORDS = [
      "text": "E is the most common letter in English, making up about 12% of the letters in ordinary text, "
              "followed by T, A and O; Q, J, X and Z are the rarest."},
 
+    {"id": "lang.shortest_word", "dims": ("short", "small"), "noun": "word", "holder": ("a", "i"),
+     "text": "The shortest words in English are one letter long: 'a' and 'I' are the only common ones, and "
+             "'O', as in 'O Canada', is a rarer third."},
+    {"id": "lang.most_words", "dims": ("most words",), "noun": "language", "holder": ("english",),
+     "text": "English is often said to have the most words: the Oxford English Dictionary lists about "
+             "600,000, including old and rare ones, though counting words in any language is tricky."},
+    {"id": "lang.longest_alphabet", "dims": ("most letters", "long", "big"), "noun": ("language", "alphabet"),
+     "holder": ("khmer",),
+     "text": "Khmer, the language of Cambodia, has the longest alphabet in the world, with 74 letters, while "
+             "Rotokas, spoken on an island of Papua New Guinea, has one of the shortest, with just 12."},
+    {"id": "lang.shortest_alphabet", "dims": ("short", "small"), "noun": "alphabet", "holder": ("rotokas",),
+     "text": "Rotokas, spoken on Bougainville island in Papua New Guinea, has one of the shortest alphabets "
+             "in the world, just 12 letters; Khmer has the longest, with 74."},
+    {"id": "lang.common_alphabet", "dims": ("common", "popular", "spoken"), "noun": "alphabet",
+     "holder": ("latin",),
+     "text": "The Latin alphabet, the one English uses, is the most widely used writing system in the world, "
+             "used by more than half of humanity for hundreds of languages, from Spanish to Vietnamese."},
+    {"id": "lang.oldest_alphabet", "dims": ("old",), "noun": "alphabet", "holder": ("phoenician", "proto sinaitic"),
+     "text": "The oldest alphabets grew from the Proto-Sinaitic script, used in Egypt and Sinai about 3,800 "
+             "years ago; its descendant, the Phoenician alphabet, spread around the Mediterranean and led to "
+             "the Greek, Latin, Hebrew and Arabic scripts."},
+
     # ---- history ----
     {"id": "hist.oldest_civilization", "dims": ("old",), "noun": "civilization",
      "holder": ("sumer", "sumerians", "mesopotamia"),
@@ -210,6 +238,19 @@ RECORDS = [
      "text": "The Mona Lisa, painted by Leonardo da Vinci in the early 1500s, is the most famous painting in "
              "the world. It hangs behind bulletproof glass in the Louvre in Paris, and its fame soared "
              "after it was stolen in 1911."},
+    {"id": "arts.oldest_painting", "dims": ("old",), "noun": "painting", "holder": ("sulawesi",),
+     "text": "The oldest known paintings are on cave walls in Sulawesi, Indonesia, showing animals and "
+             "people and dated to more than 45,000 years ago. Europe's famous Chauvet and Lascaux caves are "
+             "about 36,000 and 17,000 years old."},
+    {"id": "arts.famous_painter", "dims": ("famous", "popular"), "noun": "painter",
+     "holder": ("leonardo da vinci", "leonardo", "da vinci"),
+     "text": "Leonardo da Vinci, who painted the Mona Lisa, is probably the most famous painter in history, "
+             "along with Vincent van Gogh, known for The Starry Night, and Pablo Picasso."},
+    {"id": "arts.famous_composer", "dims": ("famous", "popular"), "noun": "composer",
+     "holder": ("mozart", "beethoven", "bach"),
+     "text": "Mozart and Beethoven are usually named the most famous composers of all time, with Bach close "
+             "behind: Beethoven's Fifth Symphony and Mozart's Eine kleine Nachtmusik are among the best-known "
+             "pieces ever written."},
     {"id": "arts.expensive_painting", "dims": ("expensive",), "noun": "painting", "holder": ("salvator mundi",),
      "text": "Salvator Mundi, a painting of Christ attributed to Leonardo da Vinci, is the most expensive "
              "painting ever sold, bought for about $450 million at auction in 2017."},

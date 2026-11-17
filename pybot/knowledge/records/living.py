@@ -39,6 +39,10 @@ NOUNS = {
     "flower": ("flowers", "bloom", "blossom"),
     "fruit": ("fruits",),
     "egg": ("eggs", "bird egg", "bird eggs", "egg laid", "egg of any bird"),
+    "predator": ("predators", "carnivore", "carnivores", "meat eater", "meat eaters", "apex predator",
+                 "apex predators", "hunter", "hunters"),
+    "land predator": ("land predators", "land carnivore", "land carnivores", "predator on land",
+                      "carnivore on land"),
     "living thing": ("living things", "organism", "organisms", "life form", "life forms",
                      "living organism", "living organisms", "thing alive", "things alive"),
 }
@@ -140,6 +144,27 @@ RECORDS = [
              "has the most legs of any animal: up to 1,306. It was the first millipede found with more "
              "than 1,000 legs."},
 
+    {"id": "animals.deadliest_africa", "dims": ("deadly",), "noun": ("animal", "land animal"), "where": ("africa",),
+     "holder": ("hippo", "hippopotamus"),
+     "text": "The hippopotamus is usually called Africa's most dangerous large animal, killing an estimated "
+             "500 people a year: it's fiercely territorial and can charge at about 30 km/h (19 mph) on land. "
+             "The mosquito, which spreads malaria, kills far more."},
+    {"id": "animals.predator_biggest", "dims": ("big", "heavy"), "noun": "predator", "where": ("", "earth", "sea"),
+     "holder": ("sperm whale",),
+     "text": "The sperm whale is the largest predator on Earth, with males up to about 16 meters (52 feet) "
+             "long, diving more than 1 km deep to hunt giant squid. On land, the biggest carnivores are the "
+             "polar bear and the Kodiak brown bear, with males up to about 700 kg (1,500 pounds)."},
+    {"id": "animals.land_predator_biggest", "dims": ("big", "heavy", "tall"), "noun": "land predator",
+     "holder": ("polar bear",),
+     "text": "The polar bear is the largest land predator, with big males weighing up to about 700 kg (1,500 "
+             "pounds) and standing about 3 meters (10 feet) tall on their hind legs; Alaska's Kodiak brown "
+             "bears are about as big."},
+    {"id": "animals.smartest_sea", "dims": ("smart",), "noun": "sea animal", "where": ("", "earth", "sea"),
+     "holder": ("dolphin", "dolphins"),
+     "text": "Dolphins are usually ranked the smartest animals in the sea: they recognize themselves in "
+             "mirrors, use sea sponges as tools and call each other with signature whistles that work like "
+             "names. Octopuses are the cleverest invertebrates."},
+
     # ---- land and sea ----
     {"id": "animals.biggest_land", "dims": ("big", "heavy"), "noun": ("land animal", "animal"),
      "where": ("", "earth", "land", "africa"), "holder": ("elephant",),
@@ -167,6 +192,10 @@ RECORDS = [
              "and lays the largest eggs of any living bird."},
     {"id": "animals.bird_fastest", "dims": ("fast",), "noun": ("bird", "flying bird"), "where": ("", "earth", "air"),
      "holder": ("peregrine falcon", "peregrine"), "text": _PEREGRINE},
+    {"id": "animals.bird_common", "dims": ("common",), "noun": "bird", "holder": ("chicken",),
+     "text": "The chicken is by far the most common bird, with more than 20 billion alive at any time, nearly "
+             "three for every person. Among wild birds, a 2021 study ranked the house sparrow, the European "
+             "starling and the ring-billed gull at more than a billion each."},
     {"id": "animals.bird_smallest", "dims": ("small",), "noun": "bird", "holder": ("bee hummingbird",),
      "text": "The bee hummingbird of Cuba is the smallest bird in the world, only about 5 to 6 cm (2 inches) "
              "long and under 2 grams, lighter than a penny. Its eggs are about the size of a coffee bean."},

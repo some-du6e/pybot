@@ -25,8 +25,8 @@ NOUNS = {
     "volcano": ("volcanoes", "volcanos", "active volcano", "active volcanoes"),
     "city": ("cities", "metropolis", "urban area", "metro area"),
     "capital city": ("capital", "capitals", "capital cities"),
-    "building": ("buildings", "skyscraper", "skyscrapers", "structure", "man made structure",
-                 "human made structure", "tower block"),
+    "building": ("buildings", "structure", "man made structure", "human made structure", "tower block"),
+    "skyscraper": ("skyscrapers",),
     "tower": ("towers",),
     "bridge": ("bridges",),
     "wall": ("walls",),
@@ -47,6 +47,9 @@ NOUNS = {
                 "train ride", "train route", "train trip"),
     "road": ("roads", "highway", "highways", "motorway"),
     "ship": ("ships", "boat", "boats", "vessel"),
+    "port": ("ports", "seaport", "seaports", "container port", "container ports", "harbor", "harbour",
+             "shipping port"),
+    "canal": ("canals",),
 }
 
 COUNTED = {
@@ -152,6 +155,11 @@ RECORDS = [
      "text": "The Amazon is the biggest river in the world by far: it carries about a fifth of all the "
              "fresh water that rivers pour into the oceans, more than the next seven largest rivers "
              "combined. The Nile is usually counted as slightly longer."},
+    {"id": "earth.river_deep", "dims": ("deep",), "noun": "river", "where": ("", "earth", "africa"),
+     "holder": ("congo",),
+     "text": "The Congo River in Central Africa is the deepest river in the world, with stretches more than "
+             "220 meters (720 feet) deep, enough to swallow a 60-story building. It's also Africa's second "
+             "longest river, after the Nile."},
     {"id": "earth.river_south_america", "dims": ("long",), "noun": "river", "where": ("south america",),
      "holder": ("amazon",),
      "text": "The Amazon is the longest river in South America, flowing about 6,400 km (4,000 miles) from "
@@ -290,6 +298,18 @@ RECORDS = [
      "text": "Algeria is the largest country in Africa, about 2.38 million square km (920,000 square "
              "miles), most of it covered by the Sahara. It took the title in 2011, when South Sudan split "
              "from Sudan."},
+    {"id": "earth.country_africa_small", "dims": ("small",), "noun": "country", "where": ("africa",),
+     "holder": ("seychelles",),
+     "text": "The Seychelles, an island nation in the Indian Ocean, is the smallest country in Africa, about "
+             "460 square km (175 square miles) with fewer than 150,000 people. On the mainland, the smallest "
+             "is The Gambia."},
+    {"id": "earth.country_young", "dims": ("young",), "noun": "country", "holder": ("south sudan",),
+     "text": "South Sudan is the youngest country in the world: it became independent from Sudan on July 9, "
+             "2011, after a vote in which almost 99% of voters chose to split."},
+    {"id": "earth.country_old", "dims": ("old",), "noun": "country", "holder": ("san marino", "egypt"),
+     "text": "There's no single answer, since borders and rulers changed so often, but Egypt, Iran, China and "
+             "Ethiopia trace their states back thousands of years, and San Marino, founded in 301, is the "
+             "oldest republic still existing."},
     {"id": "earth.country_south_america", "dims": ("big",), "noun": "country", "where": ("south america",),
      "holder": ("brazil",),
      "text": "Brazil is the largest country in South America, about 8.5 million square km (3.3 million "
@@ -481,11 +501,12 @@ RECORDS = [
              "Mumbai, the country's financial capital."},
 
     # ---- buildings and other things people built ----
-    {"id": "earth.building_tall", "dims": ("tall", "high", "big"), "noun": "building", "holder": ("burj khalifa",),
+    {"id": "earth.building_tall", "dims": ("tall", "high", "big"), "noun": ("building", "skyscraper"),
+     "holder": ("burj khalifa",),
      "text": "The Burj Khalifa in Dubai, United Arab Emirates, is the tallest building in the world, at 828 "
              "meters (2,717 feet) with 163 floors. It opened in 2010, and its tip can be seen from about "
              "95 km (60 miles) away."},
-    {"id": "earth.building_us", "dims": ("tall", "high", "big"), "noun": "building", "where": ("us",),
+    {"id": "earth.building_us", "dims": ("tall", "high", "big"), "noun": ("building", "skyscraper"), "where": ("us",),
      "holder": ("one world trade center", "freedom tower"),
      "text": "One World Trade Center in New York is the tallest building in the United States, at 541 "
              "meters (1,776 feet) to the tip of its spire, a height that honors the year of the "
@@ -503,6 +524,19 @@ RECORDS = [
      "holder": ("shanghai tower",),
      "text": "The Shanghai Tower is China's tallest building and the third tallest in the world, at 632 "
              "meters (2,073 feet), with a twisting shape that cuts the force of the wind."},
+    {"id": "earth.building_old", "dims": ("old",), "noun": "building", "holder": ("gobekli tepe", "göbekli tepe"),
+     "text": "The oldest known monumental building is Göbekli Tepe in Turkey, rings of carved stone pillars "
+             "raised about 11,500 years ago, before farming or writing. Among buildings still standing "
+             "whole, stone tombs like the Barnenez cairn in France date to about 4800 BC."},
+    {"id": "earth.skyscraper_old", "dims": ("old",), "noun": "skyscraper", "holder": ("home insurance building",),
+     "text": "The Home Insurance Building in Chicago, finished in 1885 with 10 floors on a steel frame, is "
+             "usually called the first skyscraper; it was torn down in 1931."},
+    {"id": "earth.port_busiest", "dims": ("busy", "big"), "noun": "port", "holder": ("shanghai",),
+     "text": "Shanghai is the world's busiest container port, handling about 50 million standard containers "
+             "a year, ahead of Singapore and Ningbo-Zhoushan, also in China."},
+    {"id": "earth.canal_long", "dims": ("long", "old", "big"), "noun": "canal", "holder": ("grand canal",),
+     "text": "The Grand Canal of China is the longest canal in the world, about 1,800 km (1,100 miles) from "
+             "Beijing to Hangzhou, and its oldest sections were dug about 2,500 years ago."},
     {"id": "earth.tower_tall", "dims": ("tall", "high"), "noun": "tower", "holder": ("skytree",),
      "text": "The Tokyo Skytree, 634 meters (2,080 feet), is the tallest tower in the world, built for TV "
              "and radio broadcasting. The Burj Khalifa in Dubai is taller, at 828 meters, but counts as a "

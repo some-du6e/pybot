@@ -37,6 +37,11 @@ NOUNS = {
     "night": ("nights", "night of the year", "night in the year"),
     "month": ("months", "month of the year", "month in the year", "months of the year"),
     "shape": ("shapes", "geometric shape"),
+    "force": ("forces", "fundamental force", "fundamental forces", "force in nature", "force of nature",
+              "forces of nature", "force in the universe", "basic force"),
+    "flame": ("flames", "fire", "fires", "color of fire", "colour of fire", "color flame", "colour flame",
+              "flame color", "flame colour", "color of flame", "colour of flame", "part of a flame",
+              "part of the flame", "part of a fire", "part of the fire"),
 }
 
 _FEMUR = ("The femur, or thigh bone, is the longest and strongest bone in the human body, about a quarter "
@@ -166,6 +171,25 @@ RECORDS = [
      "text": "Light is the fastest thing in the universe, traveling about 300,000 km (186,000 miles) per "
              "second in empty space, fast enough to circle Earth about seven and a half times in one second. "
              "Nothing with mass can reach that speed."},
+    {"id": "sci.smallest_thing", "dims": ("small", "light"), "noun": "thing", "where": ("", "earth", "space"),
+     "holder": ("quark", "quarks", "electron", "electrons"),
+     "text": "The smallest things we know of are elementary particles like electrons and quarks, which seem "
+             "to have no size at all. An atom, by comparison, is about a tenth of a nanometer across, so a "
+             "million of them would fit across the width of a hair."},
+    {"id": "sci.strongest_force", "dims": ("strong",), "noun": "force", "where": ("", "earth", "space"),
+     "holder": ("strong nuclear force", "strong force"),
+     "text": "The strong nuclear force is the strongest of nature's four fundamental forces, holding the "
+             "protons and neutrons of every atom's nucleus together. It's about 100 times stronger than "
+             "electromagnetism, but it only reaches across the width of a nucleus."},
+    {"id": "sci.weakest_force", "dims": ("weak",), "noun": "force", "where": ("", "earth", "space"),
+     "holder": ("gravity",),
+     "text": "Gravity is by far the weakest of nature's four fundamental forces: a small fridge magnet can "
+             "hold up a paper clip against the pull of the whole Earth. It still shapes the universe because "
+             "it reaches across any distance and only ever pulls."},
+    {"id": "sci.hottest_flame", "dims": ("hot",), "noun": "flame", "holder": ("blue",),
+     "text": "Blue flames are the hottest: a gas stove's blue flame burns at about 1,900 °C (3,500 °F), "
+             "while a candle's yellow-orange flame is around 1,000 °C (1,800 °F). In any flame, the hottest "
+             "spot is near the tip of the inner blue cone."},
     {"id": "sci.coldest_temperature", "dims": ("cold", "low"), "noun": "temperature",
      "holder": ("absolute zero",),
      "text": "The coldest possible temperature is absolute zero, -273.15 °C (-459.67 °F), or 0 kelvin, where "

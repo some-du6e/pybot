@@ -94,6 +94,17 @@ class RecordAnswers(unittest.TestCase):
         self.says("What is the smartest dog breed?", "Border Collie")
         self.says("What's the fastest breed of dog?", "greyhound")
 
+    def test_more_rows(self):
+        self.says("Which animal in Africa is the most dangerous?", "hippopotamus")
+        self.says("What's the most intelligent animal in the ocean?", "Dolphins")
+        self.says("What is the largest carnivore on land?", "polar bear")
+        self.says("Which river is the deepest?", "Congo")
+        self.says("What's the weakest of the fundamental forces?", "Gravity")
+        self.says("Which country is the newest?", "South Sudan")
+        self.says("What's the oldest skyscraper in the world?", "Home Insurance Building")
+        self.says("What alphabet is the most widely used?", "Latin")
+        self.says("What's the hottest part of a flame?", "inner blue cone")
+
     def test_calendar(self):
         self.says("What's the longest night of the year?", "December solstice")
         self.says("When is the shortest night of the year?", "June solstice")
