@@ -462,7 +462,8 @@ _LIST_POPULAR = re.compile(r"^(?:what|which) (?:\w+ ){0,3}(?:is|are|were|was) (?
 
 # Words that say the message is about sport even without a sport's name ("the big game tomorrow").
 _GAME_CUES = frozenset("""game games match matches tournament tournaments race races meet tryout tryouts season playoffs
-    playoff championship finals team teammates coach league competition sport sports athlete athletes""".split())
+    playoff championship finals team teammates coach league competition sport sports athlete athletes
+    referee referees refereeing umpire umpires officiating""".split())
 # Games and matches that are not sport.
 _NOT_SPORT = re.compile(r"(?:^| )(?:video games?|board games?|card games?|game night|gaming|chess|poker|dating|tinder|bumble"
                         r"|a match on|interview|presentation|exam|test|recital|concert|audition|speech|debate|spelling bee"
@@ -678,7 +679,12 @@ _WOMEN = re.compile(r"(?:^| )(?:female|women|women's|womens|woman|ladies|lady|gi
 _WOMENS_SPORT = re.compile(r"(?:^| )(?:(?:women's|womens|women|female|ladies|girls) (?:\w+ )?(?:soccer|football|basketball|tennis"
                            r"|golf|hockey|cricket|rugby|volleyball|softball|sports?|league|leagues|world cup|national team)"
                            r"|wnba|lpga|wta|nwsl)(?= |$|\?)")
-_SPORT_WORD = frozenset(["sport", "sports"])   # "sports drinks" is not a game
+_SPORT_WORD = frozenset(["sport", "sports"])
+_CHOICE = re.compile(r"(?:^| )(?:or|between|versus|vs|which (?:one|is|would|should|sport|of))(?= |$)")
+_KID_CHOICE = ("Both are great choices, and the best one is the sport your child enjoys and wants to keep playing. Let "
+               "them try a season or a few practices of %s and %s, ideally with friends, and see which one they ask to "
+               "go back to. Many kids play both in different seasons until they're about 12, which builds all-round "
+               "skills.")   # "sports drinks" is not a game
 _FORMATION_CODE = re.compile(r"(?:^| )([2-5](?: [1-5]){2,4})(?= |$|\?)")
 _IT_ASK = re.compile(r"(?:^| )(?:it|they|this|that|them)(?= |$|\?)")
 
@@ -937,6 +943,10 @@ class Sports(object):
         name_words = set()
         for _, _, _, name in found:
             name_words.update(name.split())
+        if _KID.search(text) and _CHOICE.search(focus):
+            choice = self._kid_choice(sports, athletes)
+            if choice is not None:
+                return [choice]
         if turn.qtype == "comparison":
             # "Are sports drinks better than water for practice?", "Should I take golf lessons or teach myself?"
             # weigh two options of one piece of advice: the advice answers.
@@ -946,7 +956,7 @@ class Sports(object):
                     if _BY_ID[sid].get(choice):
                         return [Candidate(_BY_ID[sid][choice], SCORE_CELL, self.name, "%s.%s" % (sid, choice))]
                 return [Candidate(GENERIC[choice], SCORE_GENERIC, self.name, "generic.%s" % choice)]
-            return self._comparison(sports, athletes)
+            return self._comparison(turn, sports, athletes)
         # The athlete's own sport counts as named.
         for i, aid, name in athletes:
             sid = _BY_ID[aid].get("sport")
@@ -1110,7 +1120,17 @@ class Sports(object):
             return Candidate(first["bio"], SCORE_BIO - 0.04, self.name, "%s.bio" % first["id"])
         return None
 
-    def _comparison(self, sports, athletes):
+    def _kid_choice(self, sports, athletes):
+        """"Should my son play soccer or basketball?": two sports to choose between for a child."""
+        names = []
+        for _, sid, name in sports:
+            if sid not in [n for n, _ in names] and not _BY_ID[sid].get("event"):
+                names.append((sid, name or _BY_ID[sid]["names"][0]))
+        if len(names) == 2 and not athletes:
+            return Candidate(_KID_CHOICE % (names[0][1], names[1][1]), SCORE_GENERIC, self.name, "generic.kid_choice")
+        return None
+
+    def _comparison(self, turn, sports, athletes):
         """"Who's better, Messi or Ronaldo?": the greatest-of-all-time debate for their sport."""
         sids = set(_BY_ID[aid].get("sport") for _, aid, _ in athletes)
         if len(set(aid for _, aid, _ in athletes)) >= 2 and len(sids) == 1:

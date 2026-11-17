@@ -11,7 +11,7 @@ _SPORT = ["sport", "sports"]
 # areas' asks (the fitness files hold workouts).
 _MOVE = _SPORT + ["activity", "activities"]
 _ASK = ["what", "which", "good", "best", "recommend", "suggest", "suggestions", "try", "ideas", "options", "should",
-        "pick", "choose", "any"]
+        "pick", "choose", "any", "looking for", "information", "info"]
 _NOT = ["near me", "nearby", "in my area", "tonight", "this weekend", "tickets", "bar", "bars", "car", "cars",
         "drink", "drinks", "bra", "watch", "shoes"]
 

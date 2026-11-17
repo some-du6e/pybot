@@ -49,7 +49,25 @@ class SportsGeneralTest(unittest.TestCase):
                   "tug of war")
         self.says("I want to try a new sport this summer. Any ideas?", "sports.new_to_try", "Pickleball")
 
+    def test_more_general_asks(self):
+        self.says("My dad is 70. What sports would you suggest for seniors?", "sports.choose.seniors")
+        self.says("What do I need to do to become a soccer referee?", "generic.officiating", "certification")
+        self.says("How do I become an umpire?", "generic.officiating", "certification")
+        self.says("Should my daughter try volleyball or swimming first?", "generic.kid_choice", "volleyball")
+        self.says("It's my first time at a sports bar. How should I act?", "sports.sports_bar_tips", "tip")
+        self.says("Why do so many people love watching sports?", "sports.why_love", "drama")
+        self.says("Which sporting event has the biggest audience in the world?", "sports.most_watched_world",
+                  "World Cup")
+        self.says("Do ice baths actually help after a game?", "sports.ice_baths", "soreness")
+        self.says("How can I teach my kids good sportsmanship?", "sports.sportsmanship", "shake hands")
+        self.says("What's a good GPS watch for marathon training?", "sports.sports_watch", "Forerunner")
+        self.says("Which sport is best for building muscle?", "sports.build_muscle", "Rowing")
+        self.says("Why do women's sports get less coverage?", "sports.womens_sports_attention", "coverage")
+        self.says("What does a sports medicine doctor do?", "sports.sports_medicine", "injuries")
+
     def test_near_misses(self):
+        self.not_note("Are there any good sports bars near me?", "sports.sports_bar")
+        self.not_note("My son plays soccer. Is it better than football for his knees?", "generic.kid_choice")
         self.not_note("What's a good app for checking my kids' test scores?", "sports.")
         self.not_note("I play the French horn in a band. Any practice tips?", "sports.country")
         self.not_note("What was the first sports car ever made?", "sports.choose.oldest")

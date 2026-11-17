@@ -209,6 +209,89 @@ ENTRIES = [
 ]
 
 ENTRIES += [
+    {"id": "sports.sports_bar_tips",
+     "any": ["sports bar*"],
+     "not": ["near me", "nearby", "in my area", "around here", "open now", "tonight", "best sports bar", "good sports bar",
+             "recommend a sports bar", "look for"],
+     "answers": ["Get there early for a big game, since the good tables go fast, and ask for a spot facing a screen with "
+                 "your game on, or call ahead to check they'll show it with sound. Order steadily rather than nursing "
+                 "one drink for hours, tip your server well, and cheer along with the room while keeping any trash talk "
+                 "friendly."]},
+    {"id": "sports.good_sports_bar",
+     "any": ["good sports bar", "great sports bar", "best sports bar", "look for in a sports bar", "makes a good sports bar",
+             "look for in a good one"],
+     "also": [["sports bar", "sports bars", "bar", "bars", "the game"]],
+     "not": ["near me", "nearby", "in my area", "around here"],
+     "answers": ["A good sports bar has plenty of big screens with clear sightlines, the main game on with sound, a lively "
+                 "crowd, solid bar food like wings and burgers, and game-day specials. The best ones let you reserve a "
+                 "table for big games and show several matchups at once."]},
+    {"id": "sports.sports_medicine",
+     "any": ["sports medicine", "sports doctor*", "sports physician*", "sports physio*"],
+     "answers": ["Sports medicine is the branch of medicine that prevents and treats injuries from sport and exercise, "
+                 "from sprains and ACL tears to concussions, and helps athletes recover and perform. Sports doctors, "
+                 "physical therapists and athletic trainers all work in it, often with team or school programs."]},
+    {"id": "sports.why_love",
+     "any": ["love sports so much", "like sports so much", "people love sports", "people like sports", "obsessed with sports",
+             "why do people watch sports", "why people watch sports", "appeal of sports", "why are sports so popular",
+             "why sports are so popular", "people care about sports", "love watching sports"],
+     "answers": ["Sports give real drama with no script: anything can happen, and you feel it live with friends, family and "
+                 "a whole city. A team gives people belonging and a shared identity that lasts a lifetime, and watching "
+                 "the best in the world do things at the edge of human ability is thrilling. Playing adds fitness, "
+                 "friendship and the fun of competing."]},
+    {"id": "sports.most_watched_world",
+     "any": ["most watched sporting event*", "most watched sports event*", "most watched event*", "most viewed sporting event*",
+             "biggest audience", "most watched sport*", "most viewed sport*", "largest audience"],
+     "answers": ["The FIFA World Cup final is the most-watched sporting event, with about 1.5 billion people tuning in to "
+                 "the 2022 final, and the Summer Olympics draw the biggest total audience across their two weeks. In the "
+                 "US, the Super Bowl is the biggest single broadcast every year, with well over 100 million viewers."]},
+    {"id": "sports.ice_baths",
+     "any": ["ice bath*", "cold plunge*", "cold water immersion", "cold tub*"],
+     "answers": ["Athletes take ice baths, usually 10 to 15 minutes at about 10 to 15°C (50 to 59°F), to ease muscle "
+                 "soreness and swelling after hard games or training: the cold narrows blood vessels and dulls nerve "
+                 "signals, and many feel fresher the next day. The trade-off is that regular ice baths right after "
+                 "strength training can blunt muscle gains, so many save them for competition weeks."]},
+    {"id": "sports.sportsmanship",
+     "any": ["sportsmanship", "good sport", "sore loser*", "good loser", "gracious loser", "good sportsman*", "sportsmanlike",
+             "unsportsmanlike", "lose gracefully", "losing gracefully", "handle losing", "deal with losing"],
+     "answers": ["Being a good sport means playing fair, respecting opponents, teammates and officials, and handling both "
+                 "wins and losses with grace. After a loss, shake hands and congratulate the other side even when it "
+                 "stings, keep your frustration off the field, and talk about what you can learn instead of blaming the "
+                 "referee or teammates."]},
+    {"id": "sports.sports_watch",
+     "any": ["sports watch*", "running watch*", "gps watch*", "triathlon watch*", "multisport watch*", "watch for running",
+             "watch for training", "watch for triathlon"],
+     "answers": ["Garmin's Forerunner line is the favorite of runners and triathletes, with accurate GPS, training plans "
+                 "and long battery life, while the Apple Watch is the best all-rounder if you have an iPhone. Coros and "
+                 "Polar are great value, and for hiking or ultras a Garmin Fenix or Coros Apex lasts for days."]},
+    {"id": "sports.sports_vacation",
+     "any": ["sports themed vacation*", "sports vacation*", "sports trip*", "sports holiday*", "sports travel",
+             "sports tourism", "sports themed trip*", "sports getaway*"],
+     "weight": 0.15,   # over the travel list of vacation types (0.60)
+     "answers": ["Plan it around a big event, like the Masters, Wimbledon, a Grand Prix or a Champions League match, or "
+                 "tour famous stadiums such as Fenway Park, Lambeau Field or Camp Nou. Baseball's spring training in "
+                 "Arizona or Florida is cheap and relaxed, or make it active with skiing in the Alps, surfing in Hawaii "
+                 "or golf in Scotland."]},
+    {"id": "sports.build_muscle",
+     "any": ["build muscle", "building muscle", "gain muscle", "muscle building", "build strength", "get stronger",
+             "build muscles", "most muscle"],
+     "also": [["sport", "sports"]],
+     "not": ["sports drink*", "sports bra*", "supplement*", "protein powder"],
+     "weight": 0.1,   # over the world's most popular sports list
+     "answers": ["Rowing, wrestling, gymnastics, rugby, swimming and rock climbing build the most muscle, since they make "
+                 "you push, pull and lift your own body weight against resistance. For real size and strength, pair "
+                 "your sport with two or three strength-training sessions a week and enough protein."]},
+    {"id": "sports.womens_sports_attention",
+     "any": ["less popular", "not as popular", "less attention", "less coverage", "paid less", "get paid less", "less money",
+             "pay gap", "fewer fans", "less viewers", "fewer viewers", "less watched", "underrated"],
+     "also": [["women's sports", "womens sports", "women's sport", "female sports", "female athletes", "women athletes",
+               "women's soccer", "women's basketball", "wnba", "women's teams", "women's leagues"]],
+     "answers": ["Mostly history and exposure: women were kept out of many sports and pro leagues for decades, and they "
+                 "still get only a small share of TV time and media coverage, so fewer fans got the chance to follow "
+                 "them. That's changing fast, with record crowds and TV audiences for the Women's World Cup, women's "
+                 "college basketball, the WNBA and the NWSL once games are easy to watch."]},
+]
+
+ENTRIES += [
     {"id": "sports.country.%s" % names[0].replace(" ", "_"),
      "any": names + [n + "'s" for n in names if not n.endswith("s")],
      "also": [["sport", "sports", "national sport", "popular sport", "favorite sport", "favourite sport", "athletes"]],
