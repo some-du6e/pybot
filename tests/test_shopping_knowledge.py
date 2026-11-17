@@ -84,6 +84,8 @@ ROUTES = [
      "shopping.buy.compare_prices"),
     ("How do I find the lowest price on a phone before I buy it?", "shopping.buy.compare_prices"),
     ("Heading to the supermarket later. Could you help me make a shopping list?", "shopping.list.help"),
+    ("Big grocery run tomorrow and I have to write a list. Could you help me out?", "shopping.list.help_bare"),
+    ("Writing my grocery list now. What healthy options should go on it?", "shopping.list.healthy"),
     # registries
     ("Where can I find my brother's wedding registry?", "shopping.gift.find_registry"),
     ("We're expecting our first child. What are the must haves for a baby registry?", "shopping.gift.baby_registry"),
@@ -178,6 +180,7 @@ NEAR_MISSES = [
     "How do I compare prices for flights to Rome?",
     "What's the best price for a used car?",
     "Can you help me make a packing list for a beach trip?",
+    "I need to write a list of pros and cons about moving. Can you help me?",
 ]
 
 
