@@ -214,6 +214,19 @@ LISTS = [
      "answers": ["Popular skirt styles are the satin midi slip skirt, A-line, pencil, pleated, wrap, denim mini and "
                  "flowy maxi skirts. A neutral satin or pleated midi works with sneakers, boots or heels, and a "
                  "denim skirt is the easiest casual pick."]},
+    {"id": "fashion.magazines",
+     "any": ["fashion magazine*", "style magazine*", "fashion blog*", "fashion publication*", "magazines about fashion"],
+     "answers": ["Popular fashion magazines are Vogue, Harper's Bazaar, Elle, Marie Claire, InStyle and W, with GQ and "
+                 "Esquire for men's style and Vanity Fair for culture and fashion. Most publish free online, and Vogue "
+                 "Runway covers every major collection."]},
+    {"id": "fashion.luxury_brands",
+     "any": ["luxury brand*", "luxury fashion brand*", "luxury fashion", "luxury label*", "luxury designer*",
+             "luxury clothing", "high end brand*", "high end fashion", "high fashion brand*", "designer label*",
+             "fashion house*"],
+     "weight": 0.05,
+     "answers": ["The best-known luxury fashion houses are Louis Vuitton, Chanel, Hermes, Gucci, Dior, Prada, Saint "
+                 "Laurent and Balenciaga, with Burberry, Versace, Fendi, Valentino and Bottega Veneta close behind. "
+                 "Hermes and Chanel bags hold their value best."]},
     {"id": "fashion.sunglasses",
      "any": ["sunglass*", "shades", "eyewear"],
      "answers": ["Popular sunglasses styles are aviators, wayfarers, round frames, cat-eye, oversized and "

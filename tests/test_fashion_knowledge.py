@@ -112,6 +112,40 @@ ROUTES = [
     ("My husband needs a new wallet. Any ideas?", "fashion.wallets"),
     ("Can you suggest a nice cologne for my boyfriend?", "fashion.fragrances"),
     ("I want to buy a nice watch for my dad. Any recommendations?", "fashion.watches"),
+    # round 3: more occasions
+    ("What do people wear on formal night on a cruise?", "fashion.occasion.cruise"),
+    ("Can I wear jeans on a golf course?", "fashion.occasion.golf"),
+    ("I have a court hearing next week. What should I wear?", "fashion.occasion.court"),
+    ("What's a good outfit for a baseball game?", "fashion.occasion.sports_game"),
+    ("What should my family wear to Disney World in July?", "fashion.occasion.theme_park"),
+    ("What should I wear to meet my boyfriend's parents?", "fashion.occasion.family_gathering"),
+    # styling pieces, face shape, maternity
+    ("What can I wear with black jeans?", "fashion.style.style_piece"),
+    ("How do I style a turtleneck for work?", "fashion.style.style_piece"),
+    ("Which glasses frames look good on a square face?", "fashion.fit.face_shape"),
+    ("My bump is growing. What clothes should I get?", "fashion.fit.maternity"),
+    # buying advice
+    ("Are expensive sunglasses worth it, or do cheap ones protect my eyes?", "fashion.shop.sunglasses"),
+    ("Should my first watch be automatic or quartz?", "fashion.shop.watch"),
+    ("What should I look for when choosing jeans?", "fashion.shop.jeans"),
+    ("What should I look for in snow boots for Minnesota winters?", "fashion.shop.boots"),
+    ("What should I consider before buying a designer bag?", "fashion.shop.handbag"),
+    ("How do I choose a swimsuit that gives good support?", "fashion.shop.swimsuit"),
+    ("What makes a good rain jacket for walking to work?", "fashion.shop.rain_jacket"),
+    # culture
+    ("Where are the big fashion weeks held each year?", "fashion.culture.fashion_week"),
+    ("Which city is the fashion capital of the world?", "fashion.culture.capitals"),
+    ("What is the Met Gala?", "fashion.culture.met_gala"),
+    ("When were blue jeans invented?", "fashion.culture.jeans_history"),
+    ("What did women wear in the 1950s?", "fashion.culture.decades"),
+    ("What was 90s grunge fashion like?", "fashion.culture.decades"),
+    ("Who made the little black dress famous?", "fashion.culture.little_black_dress"),
+    ("Where did neckties come from?", "fashion.culture.tie_history"),
+    ("When was the bikini invented?", "fashion.culture.origins"),
+    ("Why is fast fashion bad for the environment?", "fashion.culture.fast_fashion"),
+    ("How do I dress like a French woman?", "fashion.culture.national_style"),
+    ("What are some popular fashion magazines?", "fashion.magazines"),
+    ("Which luxury fashion houses are the most famous?", "fashion.luxury_brands"),
 ]
 
 MINE = ("fashion.occasion.", "fashion.style.", "fashion.care.", "fashion.fit.", "fashion.shop.")
@@ -170,6 +204,18 @@ NEAR_MISSES = [
     "How do I set up a digital wallet on my phone?",
     "Is this scented candle safe for my cat?",
     "What's a good movie to watch tonight?",
+    "I'm judging the science fair this year. Any tips for scoring projects?",
+    "We're hosting a game night. What board games are fun for adults?",
+    "What music was popular in the 1980s?",
+    "I'm in my 50s and want to start running. Any tips?",
+    "How do I make French toast?",
+    "What's the best Italian pizza dough recipe?",
+    "What should I look for when I watch a horror movie for the first time?",
+    "What haircut suits a round face?",
+    "I'm pregnant. Which foods should I avoid?",
+    "Is it fair that my sister gets a bigger allowance?",
+    "What's the history of Korean food?",
+    "What should I pack for a cruise to Alaska?",
 ]
 
 

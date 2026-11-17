@@ -71,6 +71,39 @@ def _shape(turn, ctx):
     return _SHAPE_DEFAULT
 
 
+_FACES = [
+    (["round face", "round faced", "face is round", "chubby face", "full face"],
+     "Angular frames balance a round face: rectangular, square and wayfarer styles, or browline and geometric frames, "
+     "add definition, while small round frames make it look rounder. Frames slightly wider than your face work best."),
+    (["square face", "square faced", "face is square", "strong jaw", "square jaw", "angular face"],
+     "Round, oval and aviator frames soften a square face and strong jaw, as do rimless or thin metal frames and cat-eye "
+     "styles; skip boxy, sharply angular frames."),
+    (["oval face", "oval faced", "face is oval"],
+     "Lucky you: an oval face suits almost any frame, so go bold with wide wayfarers, oversized squares, aviators or "
+     "geometric shapes, keeping the frame about as wide as the widest part of your face."),
+    (["heart shaped face", "heart shape face", "heart face", "pointed chin", "wide forehead"],
+     "Balance a heart-shaped face with frames that are wider at the bottom or light on top: aviators, round or oval "
+     "frames, rimless styles and soft cat-eyes, and avoid heavy, top-heavy brows."),
+    (["long face", "oblong face", "rectangular face", "narrow face", "face is long"],
+     "Tall, deep frames shorten a long face: oversized squares, round frames and aviators, or styles with decorative "
+     "temples and a low bridge that add width. Skip small, narrow frames."),
+    (["diamond face", "diamond shaped face", "high cheekbones"],
+     "Cat-eye, oval and rimless frames suit a diamond face with high cheekbones, as do browline frames that add width "
+     "at the brow; avoid narrow frames that sit at cheekbone level."),
+]
+_FACE_DEFAULT = ("Pick frames that contrast with your face shape: angular frames for round faces, round or aviator "
+                 "frames for square ones, bottom-heavy or rimless frames for heart shapes, and tall frames for long "
+                 "faces. Oval faces suit almost anything, and the frame should be about as wide as your face.")
+
+
+def _face(turn, ctx):
+    for words, text in _FACES:
+        for w in words:
+            if (" " + w + " ") in turn.padded:
+                return text
+    return _FACE_DEFAULT
+
+
 ENTRIES = [
     {"id": "fashion.fit.suit",
      "any": ["suit", "suits", "blazer", "blazers", "suit jacket*", "sport coat*", "sports coat*"],
@@ -230,4 +263,24 @@ ENTRIES = [
                  "room to wiggle your toes, a heel that doesn't slip and no pinching across the widest part of your "
                  "foot. Shop in the afternoon, when feet are largest, in the socks you'll wear, and fit the bigger "
                  "foot; insoles or heel grips fix shoes that are slightly big."]},
+
+    {"id": "fashion.fit.face_shape",
+     "any": ["face shape", "my face", "round face", "square face", "oval face", "heart shaped face", "heart face",
+             "long face", "oblong face", "diamond face", "narrow face", "chubby face", "strong jaw", "face type",
+             "shape of my face"],
+     "also": [["glasses", "sunglasses", "frames", "frame", "eyeglasses", "specs", "spectacles", "eyewear", "shades"]],
+     "not": ["hair*", "beard*", "makeup", "contour*", "haircut*", "mask*", "sunscreen", "acne", "skin"],
+     "answers": [_face]},
+
+    {"id": "fashion.fit.maternity",
+     "any": ["maternity", "pregnant", "pregnancy", "baby bump", "growing bump", "my bump", "bump is growing",
+             "belly is growing", "growing belly", "expecting a baby", "while expecting"],
+     "also": [WEAR + ["what to buy", "what should i buy", "fit", "fits", "bump", "wardrobe", "jeans", "leggings",
+                      "dresses"]],
+     "not": ["food", "eat*", "exercise*", "workout*", "doctor", "symptom*", "nausea", "test", "vitamin*", "sleep*",
+             "travel*", "fly*", "photos", "photo shoot*", "pain", "safe to", "is it safe"],
+     "answers": ["Stretchy basics carry you furthest: maternity jeans or leggings with a belly panel, a few longer tees "
+                 "and tanks, wrap and empire-waist dresses, open cardigans and a comfortable, supportive bra. Many "
+                 "stretchy regular dresses work too, so buy as you grow, borrow from friends or shop second-hand; Old "
+                 "Navy, H&M Mama, ASOS Maternity and Seraphine are popular."]},
 ]

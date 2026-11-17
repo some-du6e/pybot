@@ -213,6 +213,98 @@ FOOD = ["food", "wine", "cheese", "sauce", "dish", "dishes", "meal", "dinner", "
         "beef", "steak", "pork", "pasta", "rice", "salad", "dessert", "cake", "drink", "drinks", "beer", "flavor*",
         "flavour*", "recipe*", "cook*", "bake*", "pepper*", "onion*", "apple*"]
 
+# How to style one piece: the garment phrases and the answer, most specific first.
+_STYLE_PIECES = [
+    (["denim jacket", "jean jacket", "denim jackets", "jean jackets", "trucker jacket"],
+     "A denim jacket works over almost anything: a white tee with black jeans or chinos, a floral or slip dress, or a "
+     "hoodie for a relaxed layered look. If you wear it with jeans, pick a clearly different wash, and roll the "
+     "sleeves once for a casual finish."),
+    (["leather jacket", "leather jackets", "biker jacket", "moto jacket"],
+     "Wear a leather jacket over a plain white or black tee or a thin knit with dark jeans and boots for the classic "
+     "look, or use it to toughen up a floaty dress or skirt. Keep the rest simple and let the jacket be the statement."),
+    (["blazer", "blazers", "sport coat"],
+     "For a casual blazer look, pair it with a plain tee or fine knit, dark jeans or chinos and white leather sneakers "
+     "or loafers, and push the sleeves up a little. Over a slip dress or with wide-leg trousers it looks polished, and "
+     "an oversized blazer belted at the waist adds shape."),
+    (["white sneakers", "white trainers"],
+     "White sneakers go with nearly everything: jeans and a tee, chinos and an oxford shirt, a casual suit, a midi "
+     "skirt or a summer dress. Keep them clean, wear no-show socks with cropped trousers, and use them to dress down "
+     "smarter outfits."),
+    (["black jeans"],
+     "Black jeans pair with almost any top: a white tee or crisp shirt, a gray or camel sweater, a denim or leather "
+     "jacket, or a blazer for evenings. Chelsea boots, white sneakers or loafers all work, and an all-black outfit with "
+     "one textured piece looks sharp."),
+    (["wide leg pants", "wide leg trousers", "wide leg jeans", "palazzo pants", "wide leg"],
+     "Balance the volume with a fitted top, like a bodysuit, a tucked-in tee or a cropped knit, and add heels, platform "
+     "sneakers or pointed flats so the hem just skims the floor. A cropped jacket or blazer keeps the proportions "
+     "right."),
+    (["maxi dress", "maxi dresses", "maxi skirt", "maxi skirts"],
+     "Pair a maxi with flat sandals or sneakers for the day, or wedges and heels for the evening, and add a denim jacket "
+     "or cropped cardigan when it's cool. A belt at the waist adds shape, and a fitted tee or tank keeps a maxi skirt "
+     "balanced."),
+    (["slip dress", "slip dresses", "slip skirt"],
+     "Layer a slip dress over a fitted tee or under a chunky knit for the day, add a blazer or leather jacket for the "
+     "evening, and finish with sneakers, ankle boots or strappy heels to suit the occasion."),
+    (["chelsea boots"],
+     "Chelsea boots go with slim or straight jeans that end just above the boot, chinos and even a slim suit, and with "
+     "skinny jeans, midi skirts and dresses. Keep hems from bunching over the boot."),
+    (["ankle boots", "booties"],
+     "Ankle boots look best with slim or cropped jeans that end just above the boot, with dresses and skirts of any "
+     "length, and with tights in winter. Matching the boot to your tights or trousers lengthens your legs."),
+    (["cardigan", "cardigans"],
+     "Wear a fine-knit cardigan buttoned up as a top, or open over a tee or shirt with jeans. A long cardigan belted "
+     "over leggings or slim trousers is cozy and polished, and a cropped one balances a maxi skirt or wide-leg trousers."),
+    (["turtleneck", "turtlenecks", "roll neck"],
+     "A turtleneck works under a blazer or coat in place of a shirt and tie, under a slip dress or pinafore, or on its "
+     "own tucked into high-waisted trousers or jeans with a belt. Black, cream and camel are the most versatile."),
+    (["flannel", "flannels", "flannel shirt"],
+     "Wear a flannel open over a plain tee or hoodie with jeans and boots, tie it around your waist for a 90s look, or "
+     "button it up and tuck it into high-waisted jeans."),
+    (["hoodie", "hoodies"],
+     "Layer a hoodie under a denim jacket, a bomber or even a wool overcoat for a smart-casual mix, with joggers, cargo "
+     "pants or jeans and clean sneakers. A neutral, heavyweight hoodie looks the most polished."),
+    (["cargo pants", "cargo trousers", "cargos"],
+     "Balance baggy cargos with a fitted top, like a tank, bodysuit or cropped tee, or a tucked-in plain knit, and wear "
+     "them with chunky sneakers or boots. Keep the rest of the outfit simple and neutral."),
+    (["leggings"],
+     "Pair leggings with longer tops that cover your seat, like an oversized sweater, a tunic, a shirt dress or a long "
+     "cardigan, and add ankle boots or sneakers. Ponte leggings with a blazer and loafers look smart."),
+    (["midi skirt", "midi skirts", "pleated skirt"],
+     "Tuck a fitted top or knit into a midi skirt, or knot a tee at the waist, and add ankle boots, sneakers, flats or "
+     "heels to suit the day. A denim jacket or cropped cardigan keeps the proportions balanced."),
+    (["oversized sweater", "chunky sweater", "oversized hoodie", "oversized shirt"],
+     "Balance an oversized top with something slim below, like leggings, skinny jeans or a slip skirt, and try a front "
+     "tuck or a belt to show your waist. Ankle boots or sneakers finish the look."),
+    (["white shirt", "button down", "button up", "oxford shirt", "white button"],
+     "A white button-down goes with everything: tuck it into jeans or chinos with the sleeves rolled, wear it open over "
+     "a tee, layer it under a sweater with the collar out, or knot it at the waist over a skirt."),
+    (["little black dress", "black dress"],
+     "Dress a little black dress up with heels, statement earrings and a clutch, or down with a denim jacket, sneakers "
+     "or ankle boots and a crossbody bag. A blazer over it makes it office-ready."),
+    (["trench coat", "trench"],
+     "Wear a trench open over jeans and a striped tee or a sweater, belt it at the waist over a dress, or throw it over "
+     "a suit. Loafers, ankle boots or white sneakers suit it best."),
+    (["loafers"],
+     "Loafers work with cropped trousers, straight jeans and chinos, and look great with a midi skirt or a slip dress. "
+     "Wear them sockless or with no-show socks in summer, or with fine socks in winter."),
+    (["bomber jacket", "bomber"],
+     "Wear a bomber over a white tee or hoodie with slim jeans or joggers and sneakers, or over a slip dress or a "
+     "simple knit for contrast."),
+    (["overalls", "dungarees"],
+     "Pair overalls with a fitted tee, a striped top or a thin turtleneck, roll the hems once and add sneakers or ankle "
+     "boots; leave one strap down or add a cardigan for a relaxed look."),
+]
+STYLE_PIECES = sorted(set(p for words, _ in _STYLE_PIECES for p in words))
+
+
+def _style_piece(turn, ctx):
+    for words, text in _STYLE_PIECES:
+        for w in words:
+            if (" " + w + " ") in turn.padded:
+                return text
+    return ""
+
+
 TIE_NOT = ["black tie", "white tie", "bow tie*", "bowtie*", "tie a tie", "tie my", "how to tie", "how do i tie",
            "how do you tie", "knot*", "tie the knot", "tie dye*", "zip tie*", "cable tie*", "tie down", "tie up",
            "tie breaker", "tiebreaker", "tied", "family ties", "ties with", "ties to", "score", "game", "tie clip*"]
@@ -394,4 +486,16 @@ ENTRIES = [
          "a tailor hem trousers and take in shirts. Build around a few quality pieces like dark jeans, tailored "
          "trousers, crisp shirts, a blazer, a good coat and clean leather shoes, keep them pressed, and add one "
          "finishing touch like a watch, belt or scarf.")]},
+
+    {"id": "fashion.style.style_piece",
+     "any": ["how to style", "how do i style", "how should i style", "how can i style", "ways to style",
+             "how to wear", "how do i wear", "how should i wear", "how can i wear", "ways to wear", "what to wear with",
+             "what should i wear with", "what can i wear with", "what do i wear with", "what goes with",
+             "what goes well with", "what to pair with", "pair with", "style my", "outfit ideas with",
+             "outfits with", "dress up", "dress down", "wear it with", "style it", "style them", "wear them with",
+             "wear casually", "casually"],
+     "also": [STYLE_PIECES],
+     "not": DECOR + ["wedding", "funeral", "interview", "shoes", "socks", "belt", "tie", "ties"],
+     "weight": 0.15,
+     "answers": [_style_piece]},
 ]

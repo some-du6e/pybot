@@ -83,6 +83,33 @@ def _quality_brands(turn, ctx):
     return _BRANDS_DEFAULT
 
 
+LOOK = ["look for", "what to look for", "what should i look for", "choose", "choosing", "pick the right",
+        "find the right", "find a good", "what to consider", "things to consider", "how do i pick", "how to pick",
+        "how do i choose", "how to choose", "worth it", "worth the money", "tips for buying", "buying tips",
+        "before buying", "before i buy", "when buying", "when shopping", "shopping for", "what makes a good",
+        "how do i find", "important"]
+LIST_ASK = ["style", "styles", "trend*", "popular", "types of", "kinds of", "in fashion", "in style", "current",
+            "brands", "brand"]
+
+
+def _boots(turn, ctx):
+    if has(turn, ["snow", "winter", "cold", "ice", "icy"]):
+        return ("For snow, look for fully waterproof boots with insulation (200 to 400 g, or a rating for the cold you "
+                "expect), a grippy lugged rubber sole, a gusseted tongue to keep snow out and room for thick socks. "
+                "Sorel, Columbia, Kamik and The North Face make reliable pairs.")
+    if has(turn, ["rain", "rainy", "wellies", "wellington", "wellingtons"]):
+        return ("Good rain boots are natural rubber or neoprene with sealed seams, a grippy sole and enough room for "
+                "warm socks; ankle styles are easier to wear daily, tall ones keep puddles out. Hunter, Bogs, Sperry and "
+                "Kamik are popular picks.")
+    if has(turn, ["hiking", "hike", "hikes", "trail", "trails", "trekking"]):
+        return ("For hiking, look for waterproof uppers like Gore-Tex, ankle support, a grippy outsole such as Vibram, a "
+                "snug heel and a thumb's width at the toe; try them on in the afternoon with hiking socks and break them "
+                "in before a long trip. Merrell, Salomon, Keen and Lowa are popular.")
+    return ("Look for full-grain leather, a Goodyear-welted or stitched sole that can be resoled, a snug heel with room "
+            "for your toes, and decide between Chelsea boots (easy and sleek), lace-up work boots (sturdy) and chukkas or "
+            "desert boots (casual). Blundstone, Red Wing, Thursday, Dr. Martens and Clarks are reliable.")
+
+
 ENTRIES = [
     {"id": "fashion.shop.quality_brands",
      "any": ["brand", "brands", "label", "labels", "who makes", "companies", "company makes"],
@@ -224,4 +251,75 @@ ENTRIES = [
              "pain", "bunion*", "clean*", "wash*", "smell*"],
      "weight": 0.2,
      "answers": [_comfy_shoes]},
+
+    {"id": "fashion.shop.sunglasses",
+     "any": ["sunglasses", "sunnies", "sun glasses", "shades"],
+     "also": [LOOK + ["polarized", "uv", "uv400", "protect*", "expensive", "cheap", "good pair", "quality"]],
+     "not": LIST_ASK + ["face shape", "my face", "round face", "square face", "lamp*", "window*", "paint*",
+                        "of gray", "of grey", "invent*", "history"],
+     "answers": ["Make sure they block 100% of UV rays (UV400), which matters more than price, and choose polarized "
+                 "lenses to cut glare for driving and the beach. Gray lenses keep colors true, brown boost contrast, "
+                 "and frames should suit your face shape and sit snugly without pinching. Ray-Ban, Oakley, Warby "
+                 "Parker and Costa are reliable picks."]},
+
+    {"id": "fashion.shop.watch",
+     "any": ["watch", "watches", "wristwatch*", "timepiece*"],
+     "also": [LOOK + ["automatic", "quartz", "mechanical", "movement", "first watch", "invest*", "good watch",
+                      "nice watch", "quality"]],
+     "not": LIST_ASK + ["smartwatch*", "smart watch*", "apple watch", "fitbit", "garmin", "watch party", "to watch",
+                        "watch out", "watch my", "watch the", "watch a", "watch over", "bird watch*", "movie*", "show*",
+                        "tv", "film*", "binge", "series", "netflix", "game", "watch for", "watch while"],
+     "answers": ["Decide on the movement first: quartz is accurate, cheap and low-maintenance, while automatic "
+                 "(mechanical) watches are the enthusiast's choice and need servicing every 5 to 10 years. A 36 to "
+                 "42 mm case suits most wrists, sapphire crystal resists scratches, and 100 m water resistance covers "
+                 "swimming. Seiko, Tissot, Orient, Casio and Hamilton offer great value."]},
+
+    {"id": "fashion.shop.jeans",
+     "any": ["jeans", "denim", "pair of jeans"],
+     "also": [LOOK + ["new jeans", "good jeans", "best jeans", "perfect jeans", "right jeans", "perfect pair"]],
+     "not": LIST_ASK + ["wear with", "go with", "goes with", "wash*", "fit properly", "how should", "shoes",
+                        "jacket", "skirt", "shirt", "shorts", "wedding", "funeral", "invent*", "history",
+                        "too long", "too tight", "too big"],
+     "answers": ["Start with fit and rise: straight-leg is the most versatile cut, a mid or high rise is the most "
+                 "comfortable, and the waist should fit without a belt. One to two percent elastane adds comfort while "
+                 "100% cotton holds its shape and ages well, and a dark, even wash looks smartest. Try a few brands, "
+                 "since Levi's, Madewell, Uniqlo and AGOLDE all fit differently."]},
+
+    {"id": "fashion.shop.boots",
+     "any": ["boots", "boot", "pair of boots", "rain boots", "snow boots", "hiking boots", "wellies"],
+     "also": [LOOK + ["good pair", "last", "lasts", "durable", "invest*", "quality", "warmest", "waterproof"]],
+     "not": LIST_ASK + ["car boot*", "boot camp*", "computer", "reboot", "go with", "wear with", "clean*", "polish*",
+                        "break in", "breaking in", "smell*", "stretch*", "football boots", "soccer", "cowboy"],
+     "answers": [_boots]},
+
+    {"id": "fashion.shop.handbag",
+     "any": ["handbag*", "purse*", "tote", "totes", "tote bag*", "crossbody", "work bag*", "everyday bag*",
+             "designer bag*", "leather bag*"],
+     "also": [LOOK + ["invest*", "first designer", "last", "durable", "good quality"]],
+     "not": LIST_ASK + ["clean*", "care", "condition*", "organize*", "organise*", "what is in", "what to put",
+                        "carry on", "luggage", "diaper"],
+     "answers": ["Look for full-grain or top-grain leather, tight, even stitching, smooth zips and solid hardware, and a "
+                 "lined interior with pockets. Pick the size and strap for your day, a tote that fits a laptop for work "
+                 "or a crossbody for errands and travel, in a neutral that goes with everything. Coach, Longchamp, "
+                 "Madewell and Polene are great mid-range picks."]},
+
+    {"id": "fashion.shop.swimsuit",
+     "any": ["swimsuit*", "bathing suit*", "swimwear", "bikini*", "one piece", "one pieces", "tankini*",
+             "swim trunks", "board shorts"],
+     "also": [LOOK + ["flatter*", "body type", "support", "supportive", "big bust", "tummy", "my body", "my figure",
+                      "my shape", "curvy", "coverage", "modest", "tips", "advice", "confident"]],
+     "not": ["styles", "trend*", "popular", "types of", "wash*", "clean*", "invent*", "history", "pool rules",
+             "swim lesson*", "swimming lesson*"],
+     "answers": ["Choose by what you want from it: underwire or a halter neck for bust support, ruching, high-waisted "
+                 "bottoms or a one-piece with tummy control for coverage, and high-cut legs to lengthen your legs. "
+                 "Look for chlorine-resistant fabric with at least 15% spandex, a full lining and adjustable straps, "
+                 "and rinse it in cool water after every swim."]},
+
+    {"id": "fashion.shop.rain_jacket",
+     "any": ["raincoat*", "rain jacket*", "rain coat*", "waterproof jacket*", "rain shell*"],
+     "also": [LOOK + ["good", "best", "breathable", "recommend*", "suggest*", "need", "new", "quality"]],
+     "not": LIST_ASK + ["wash*", "clean*", "reproof*", "rewaterproof*", "dog", "kids", "toddler", "pack*"],
+     "answers": ["Look for a fully waterproof shell, like Gore-Tex or a rating of 10,000 mm or more, with taped seams, "
+                 "a hood with a brim, pit zips or vents so you don't overheat, and a length that covers your hips. "
+                 "Patagonia's Torrentshell, The North Face, Marmot, Columbia and Rains are reliable across budgets."]},
 ]

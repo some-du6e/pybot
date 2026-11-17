@@ -373,4 +373,83 @@ ENTRIES = [
                  "rust or dusty blue, and skip neon, big logos, busy prints and stark white, which can glare. Make "
                  "sure everything fits and is pressed; for headshots, a solid top with a simple neckline keeps the "
                  "focus on your face."]},
+
+    {"id": "fashion.occasion.cruise",
+     "any": ["cruise", "cruises", "cruise ship", "formal night", "elegant night", "captain dinner",
+             "captain's dinner"],
+     "also": [GATE],
+     "not": NOT_CARE + ["which cruise", "cruise line*", "book*", "seasick*", "excursion*", "cruise control"],
+     "weight": 0.2,
+     "answers": ["Days on a cruise are casual: shorts, sundresses, swimwear with a cover-up, sandals and a light layer "
+                 "for windy decks. Smart casual works for most dinners, like chinos and a collared shirt or a casual "
+                 "dress, and on formal or 'elegant' nights men wear a suit or a jacket and tie (a tux is optional) "
+                 "and women a cocktail dress or dressy separates."]},
+
+    {"id": "fashion.occasion.golf",
+     "any": ["golf", "golfing", "golf course*", "driving range"],
+     "also": [GATE],
+     "not": NOT_CARE + ["golf ball*", "golf club* to buy", "lesson*", "swing", "handicap", "tv", "watch golf"],
+     "weight": 0.2,
+     "answers": [_occasion(
+         "Most courses expect a collared polo or golf shirt tucked in, tailored golf trousers, chinos or knee-length "
+         "golf shorts, and golf shoes or clean soft-soled sneakers; denim, cargo and athletic shorts are usually out. "
+         "Women can wear a polo or sleeveless collared top with a skort, golf skirt or trousers. Check the club's "
+         "dress code, since private clubs are stricter.",
+         "Usually not: most golf courses don't allow {item}. Go for tailored golf trousers, chinos or golf shorts "
+         "with a collared polo and golf shoes or clean soft-soled sneakers.")]},
+
+    {"id": "fashion.occasion.court",
+     "any": ["court date", "court hearing", "court appearance", "to court", "in court", "jury duty", "courtroom",
+             "custody hearing", "traffic court"],
+     "also": [GATE],
+     "not": NOT_CARE + ["basketball", "tennis", "volleyball", "food court", "badminton", "squash"],
+     "weight": 0.2,
+     "answers": [_occasion(
+         "Dress as you would for a conservative job interview: a suit, or dress trousers with a collared shirt (a "
+         "tie and blazer for men if you have them), or a modest dress, skirt or trousers with a blouse or sweater, in "
+         "dark or neutral colors. Skip ripped jeans, shorts, hats, slogans and anything revealing, since looking "
+         "respectful matters in court.",
+         "It's best not to: {item} can look disrespectful in court. Wear dress trousers or chinos with a collared "
+         "shirt or blouse, or a modest dress, in dark or neutral colors.")]},
+
+    {"id": "fashion.occasion.sports_game",
+     "any": ["football game", "baseball game", "basketball game", "hockey game", "soccer game", "soccer match",
+             "football match", "rugby match", "cricket match", "sports game", "ball game", "ballgame", "tailgate",
+             "tailgating", "stadium", "nfl game", "nba game", "mlb game", "college game", "the game"],
+     "also": [GATE],
+     "not": NOT_CARE + ["game night", "board game*", "video game*", "play*", "my son", "my daughter", "kids",
+                        "uniform", "cleats", "referee", "coach*"],
+     "weight": 0.2,
+     "answers": ["Wear the team's colors or a jersey if you have one, with comfortable jeans or shorts and sneakers you "
+                 "can walk and climb stairs in. Dress in layers for an outdoor stadium, since it gets cold after dark: a "
+                 "hoodie or jacket, plus a hat, gloves and a blanket for late-season games, or sunscreen and a cap for "
+                 "day games."]},
+
+    {"id": "fashion.occasion.theme_park",
+     "any": ["theme park*", "disney*", "disneyland", "disney world", "amusement park*", "universal studios",
+             "six flags", "water park*", "fair", "state fair", "zoo", "aquarium"],
+     "also": [GATE],
+     "not": NOT_CARE + ["costume*", "princess", "character*", "fair price", "fair share", "not fair", "unfair",
+                        "is it fair", "fair to", "science fair", "job fair", "career fair", "craft fair", "book fair",
+                        "college fair", "trade fair"],
+     "weight": 0.2,
+     "answers": ["Go for comfort: broken-in sneakers with cushioned socks (you may walk 10 miles), breathable shorts or "
+                 "leggings, a moisture-wicking tee, a light rain jacket or poncho, sunglasses and a hat. Skip "
+                 "flip-flops, loose hats and dangly jewelry, which come off on rides, and carry a small crossbody "
+                 "bag."]},
+
+    {"id": "fashion.occasion.family_gathering",
+     "any": ["thanksgiving", "family reunion", "family dinner", "family gathering", "meeting her parents",
+             "meeting his parents", "meet her parents", "meet his parents", "meeting the parents", "meet the parents",
+             "meeting my boyfriend's parents", "meeting my girlfriend's parents", "meet my boyfriend's parents",
+             "meet my girlfriend's parents", "in laws", "christmas dinner", "easter dinner", "easter brunch",
+             "passover", "friendsgiving"],
+     "also": [GATE],
+     "not": NOT_CARE + ["recipe*", "menu", "food", "games", "host*", "plan*", "gift*", "cook*", "bake*", "dish*",
+                        "argument*", "fight*", "conversation*", "politics"],
+     "weight": 0.2,
+     "answers": ["Aim for smart casual and comfortable: nice jeans or chinos with a sweater, button-down or blouse, or "
+                 "a casual dress, plus clean shoes. When meeting a partner's parents, go one notch neater than usual "
+                 "and skip anything ripped, revealing or loud; for a holiday dinner, a cozy knit or a festive color "
+                 "suits the mood."]},
 ]
