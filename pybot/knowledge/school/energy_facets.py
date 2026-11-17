@@ -157,6 +157,18 @@ _CHANGE_NOT = ["bill", "bills", "cost", "save", "saving", "efficient", "efficien
                "how much electricity", "kwh", "watts", "drink*", "tired", "best", "buy"]
 
 
+def _spoon(turn, ctx):
+    """Lead with the comparison when the ask sets metal against wood or plastic."""
+    words = set(turn.text.split())
+    if not words.isdisjoint(("wood", "wooden", "plastic", "silicone", "bamboo")):
+        return ("Metal is a good conductor of heat, so it carries the soup's heat up the handle to your hand fast. "
+                "Wood and plastic are insulators: their particles pass heat along slowly, so a wooden spoon's "
+                "handle stays cool even when it's been sitting in the pot.")
+    return ("A metal spoon gets hot in soup because of conduction: the hot soup makes the metal particles at the "
+            "bottom vibrate faster, and they bump into their neighbors, passing the heat up the handle. Metals are "
+            "good conductors of heat, which is why wooden or plastic spoons stay cool.")
+
+
 def _conservation(turn, ctx):
     """'No.' only answers a yes/no ask ("Can energy be created?"), not "Where does the energy go?"."""
     lead = "No. " if turn.text.split(" ", 1)[0] in ("can", "is", "does", "do", "are", "could", "will") else ""
@@ -307,6 +319,30 @@ ENTRIES = _source_entries() + [
                  "the weather and the water cycle, and feeds plants through photosynthesis, which passes the energy "
                  "on to animals. Even coal, oil and gas are ancient sunlight stored by plants."]},
     # ---- electricity ----
+    {"id": "school.electricity.doorknob_shock",
+     "any": ["doorknob", "doorknobs", "door knob", "door knobs", "door handle", "door handles", "car door",
+             "metal door", "shocked touching", "shock touching", "shocked when i touch", "shock when i touch",
+             "zapped when i touch", "shocks in winter", "shocked in winter", "shock in winter", "static in winter",
+             "winter static", "shocked by everything", "shock myself", "keep getting shocked"],
+     "also": [["shock", "shocks", "shocked", "zap", "zapped", "zaps", "zapping", "static", "spark", "sparks"],
+              ["why", "what causes", "how come", "what makes", "keep", "always", "every time", "winter", "cause"]],
+     "not": ["outlet", "outlets", "plug", "wiring", "electrician", "appliance", "fridge", "washer", "dryer", "oven",
+             "pain", "nerve*", "numb*", "tingl*", "dog", "dogs", "cat", "cats", "collar"],
+     "weight": 0.15,
+     "answers": ["That's static electricity. As you walk, especially across carpet in dry winter air, your body "
+                 "picks up extra electrons, and when your hand nears a metal doorknob they jump the gap with a "
+                 "little snap of a spark. Dry air lets the charge build instead of leaking away, so a humidifier, "
+                 "or touching the knob with a key first, cuts the shocks."]},
+    {"id": "school.energy.fusion_when",
+     "any": ["fusion power", "fusion energy", "nuclear fusion", "fusion reactor", "fusion reactors", "fusion plant",
+             "fusion plants", "fusion electricity"],
+     "also": [["when", "how far", "how long", "how close", "how soon", "around the corner", "realistic",
+               "realistically", "years away", "decades away", "ready", "available", "happen", "possible", "close",
+               "anytime soon", "ever"]],
+     "answers": ["Fusion is still at the experiment stage. In 2022 the US National Ignition Facility got more energy "
+                 "out of a fusion reaction than its lasers put in, a first, but no machine yet makes more power "
+                 "than it uses overall. Big projects like ITER in France won't run full experiments until the late "
+                 "2030s, so fusion electricity in homes is likely decades off."]},
     {"id": "school.electricity.copper_wires",
      "any": ["copper"],
      "also": [["wire", "wires", "wiring", "cable", "cables", "electric", "electricity", "electrical"],
@@ -382,9 +418,7 @@ ENTRIES = _source_entries() + [
      "also": [["hot", "warm", "heat", "heats", "warms"], ["why", "how come", "what makes", "explain", "how does"]],
      "not": ["measure*", "teaspoon*", "tablespoon*", "baby", "feed*", "silver", "polish*", "clean*", "dishwasher",
              "microwave", "burn", "burned", "burnt"],
-     "answers": ["A metal spoon gets hot in soup because of conduction: the hot soup makes the metal particles at "
-                 "the bottom vibrate faster, and they bump into their neighbors, passing the heat up the handle. "
-                 "Metals are good conductors of heat, which is why wooden or plastic spoons stay cool."]},
+     "answers": [_spoon]},
     {"id": "school.heat.hot_air_rises",
      "any": ["hot air rise", "hot air rises", "warm air rise", "warm air rises", "heat rise", "heat rises",
              "hot air go up", "warm air go up", "hot air goes up", "warm air goes up", "heat go up", "heat goes up",

@@ -49,14 +49,22 @@ def _looks():
     return out
 
 
+_DECOR_TIP = (" In a room, let one be the main color and use the other as a small accent, like navy walls with "
+              "orange or copper cushions.")
+
+
 def _opposite(turn, ctx):
     """Lead with the asked color's partner. The color is read from the text, because the senses view
     blanks the word after "the opposite of" (a word question), so a trigger can't name it."""
+    words = set(turn.text.split())
+    tip = _DECOR_TIP if not words.isdisjoint(("paint", "painting", "room", "bedroom", "decorating", "walls")) else ""
     m = _COLOR_RX.search(turn.text)
     if not m:
-        return "On the color wheel, red is opposite green, blue is opposite orange and yellow is opposite purple. " + _PAIRS
+        return ("Complementary colors are the pairs that face each other across the color wheel: red and green, "
+                "blue and orange, yellow and purple. Side by side they make each other look brighter and bolder, "
+                "and mixed together they make a dull brown." + tip)
     color = m.group(1)
-    return "The opposite of %s on the color wheel is %s. %s" % (color, _OPPOSITE[color], _PAIRS)
+    return "The opposite of %s on the color wheel is %s. %s%s" % (color, _OPPOSITE[color], _PAIRS, tip)
 
 
 ENTRIES = _looks() + [
@@ -66,10 +74,30 @@ ENTRIES = _looks() + [
              "complementary colour", "complementary colors", "complementary colours"],
      "also": [["color wheel", "colour wheel", "color", "colour", "colors", "colours"]],
      "not": ["wear", "outfit", "clothes", "shirt", "dress", "pants", "jeans", "shoes", "tie", "suit", "hair",
-             "room", "wall", "walls", "decor*", "go with", "goes with", "match", "matches", "eyes", "makeup",
-             "sofa", "couch", "rug"],
+             "go with", "goes with", "match", "matches", "eyes", "makeup", "sofa", "couch", "rug"],
      "weight": 0.1,
      "answers": [_opposite]},
+    {"id": "school.light.what_called",
+     "any": ["frosted glass", "frosted window", "frosted windows", "frosted bathroom", "wax paper", "tissue paper",
+             "lets light in but", "lets light through but", "let light in but", "let light through but",
+             "lets some light", "let some light", "some light through"],
+     "also": [["called", "word for", "name for", "kind of material", "type of material", "what is it",
+               "what do you call", "why", "how come", "what makes"]],
+     "not": ["clean*", "replace", "install*", "privacy film", "buy", "cost"],
+     "answers": ["It's called translucent. The rough surface of frosted glass bends light every which way as it "
+                 "passes, so the room still gets daylight but anything behind it is just a blur. Clear glass is "
+                 "transparent, and a wooden door, which blocks light completely, is opaque."]},
+    {"id": "school.light.shadow_length",
+     "any": ["shadow", "shadows"],
+     "also": [["long", "longer", "longest", "short", "shorter", "shortest", "tiny", "small", "smaller", "big",
+               "bigger", "size", "length", "grow", "grows", "shrink", "shrinks", "stretch*"],
+              ["why", "how come", "what makes", "explain", "change", "changes"]],
+     "not": ["eye*", "dark circles", "makeup", "eyeshadow", "puppet*", "game", "movie", "film", "anime", "boxing",
+             "job shadow*", "shadowing", "shadow work", "shadow ban*", "x ray", "lung", "doctor"],
+     "weight": 0.05,
+     "answers": ["It's all about how high the Sun is. Around midday the Sun is high, almost straight above you, so "
+                 "its light comes down steeply and your shadow is short. In the morning and evening the Sun is low, "
+                 "its light hits you from the side at a slant, and your shadow stretches out long."]},
     {"id": "school.light.how_travels",
      "any": ["light travel", "light travels", "light move", "light moves", "light waves travel", "light get from",
              "light reach us", "light reach earth", "light get to earth", "light spread", "light spreads",

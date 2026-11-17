@@ -207,7 +207,9 @@ _FOOD_CHAINS = [
              "loses energy", "energy is passed", "energy passed", "energy pass", "energy passes",
              "energy transfer*", "energy flow*", "energy move*", "energy goes", "energy go",
              "percent of the energy", "percent of energy", "why are there fewer", "so few predators",
-             "fewer predators", "why are food chains short", "why are food chains so short"],
+             "fewer predators", "why are food chains short", "why are food chains so short", "10 rule",
+             "ten percent rule", "10 percent rule", "energy get passed", "energy gets passed", "so little energy",
+             "little energy", "energy at each level", "each level"],
      "also": [_CHAIN + ["predator", "predators", "prey", "herbivore*", "carnivore*"]],
      "not": _CHAIN_NOT + ["electricity", "solar panel*", "my energy", "low energy", "energy drink*"],
      "answers": ["Only about 10% of the energy at one level passes to the next. The other 90% is used for "

@@ -125,6 +125,19 @@ LANDS = [
     ("What happens to particles when you heat them?", "school.heat.particles"),
     ("How does the sun heat the Earth?", "school.heat.sun_heats_earth"),
     ("How does heat from the sun travel to Earth?", "school.heat.sun_heats_earth"),
+    # personal-context asks that name one variable
+    ("The thunder came 12 seconds after the lightning. How close is the storm?", "school.sound.thunder_distance"),
+    ("We counted to nine between the flash of lightning and the thunder. How far away is it?",
+     "school.sound.thunder_distance"),
+    ("Why does my violin string sound higher when I tighten the peg?", "school.sound.pitch_cause"),
+    ("Why does blowing over a bottle with more water make a higher sound?", "school.sound.pitch_cause"),
+    ("The gym at my school has bare walls and is really echoey. Why does that happen?", "school.sound.empty_room_echo"),
+    ("My son asked why wax paper lets some light through. What is that called?", "school.light.what_called"),
+    ("Why is my shadow so short at lunchtime and long after dinner?", "school.light.shadow_length"),
+    ("Why do I keep getting shocked by my car door?", "school.electricity.doorknob_shock"),
+    ("My wooden spoon stays cool but the metal one gets really hot. Why is that?", "school.heat.spoon_conduction"),
+    ("When will we have fusion power plants?", "school.energy.fusion_when"),
+    ("I'm repainting my bedroom. What's the opposite of blue on the color wheel?", "school.colors.opposite_on_wheel"),
     # glossary terms (pybot/glossary/physics_more.py)
     ("What is chemical energy?", "glossary.def:chemical energy"),
     ("I'm learning about energy. What is mechanical energy?", "glossary.def:mechanical energy"),
@@ -168,6 +181,11 @@ NEAR_MISSES = [
     "How can I save energy at home?",
     "Which energy companies have the cheapest green energy plans?",
     "How do I feel less tired and get more energy?",
+    "The holidays are right around the corner. Any tips for staying calm?",
+    "There's a great bakery just around the corner from my office. What should I order?",
+    "How do I clean frosted glass shower doors?",
+    "I have dark shadows under my eyes, what helps?",
+    "My outlet sparked when I plugged in the toaster, is that dangerous?",
 ]
 
 

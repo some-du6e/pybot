@@ -5,7 +5,79 @@ loudness, space and instruments; the glossary defines echo, pitch, frequency and
 
 _SOUND = ["sound", "sounds", "sound wave", "sound waves", "noise", "noises", "echo", "echoes"]
 
+import re
+
+_PITCH_BASE = ("Pitch depends on how fast something vibrates: fast vibrations make high sounds and slow ones make "
+               "low sounds.")
+# (words in the ask, the sentence that leads the answer)
+_PITCH_LEADS = [
+    (("tight", "tighter", "tighten", "tightening", "tension", "loose", "looser", "loosen", "tune", "tuning"),
+     "Tightening a string makes it snap back faster, so it vibrates more times each second, and more vibrations "
+     "per second (a higher frequency) is what we hear as a higher note. Loosening it lowers the pitch, which is "
+     "how a guitar is tuned."),
+    (("short", "shorter", "long", "longer", "length", "fret", "frets"),
+     "A shorter string or air column vibrates faster, so it sounds higher, and a longer one vibrates more slowly "
+     "and sounds lower. That's why pressing a guitar string against a fret raises the note."),
+    (("thick", "thicker", "thin", "thinner", "heavy", "heavier"),
+     "A thin, light string vibrates faster and sounds higher, while a thick, heavy one vibrates more slowly and "
+     "sounds lower, which is why a guitar's bass strings are the fat ones."),
+    (("bottle", "bottles", "glass", "glasses", "water"),
+     "In a bottle or glass, the more water there is, the shorter the air space above it: blowing across it makes "
+     "a higher note, while tapping it makes a lower one, because the water itself slows the glass's vibrations."),
+    (("big", "bigger", "small", "smaller", "large", "larger", "size", "tiny", "huge", "drum", "drums"),
+     "Big things vibrate more slowly than small ones, so a big drum or a large bell makes a low, deep sound, "
+     "while a small drum or a tiny bell sounds high."),
+]
+
+
+def _pitch(turn, ctx):
+    words = set(turn.text.split())
+    for cues, lead in _PITCH_LEADS:
+        if not words.isdisjoint(cues):
+            return lead
+    return (_PITCH_BASE + " Small, short, thin or tight things vibrate faster, so a tiny bell or a short, tight "
+            "string sounds high, while a big drum, a long thick string or a tuba sounds low.")
+
+
+_NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
+        "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
+        "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20, "thirty": 30}
+_SECONDS_RX = re.compile(r"\b(\d{1,2}|" + "|".join(_NUM) + r")(?: whole| full)? (?:seconds?|secs?|mississippi)\b"
+                         r"|count(?:ed|ing)? (?:to |up to )?(\d{1,2}|" + "|".join(_NUM) + r")\b")
+
+
+def _thunder_distance(turn, ctx):
+    """Divide the counted seconds by 3 for kilometers and by 5 for miles."""
+    m = _SECONDS_RX.search(turn.text)
+    rule = ("Light reaches you almost instantly, but sound covers only about a kilometer every 3 seconds, or a mile "
+            "every 5, so divide the seconds you count by 3 for kilometers or by 5 for miles.")
+    if not m:
+        return rule
+    raw = m.group(1) or m.group(2)
+    n = int(raw) if raw.isdigit() else _NUM[raw]
+    if not 0 < n <= 60:
+        return rule
+    km, mi = n / 3.0, n / 5.0
+    k, m_ = _round(km), _round(mi)
+    out = "That storm was about %s kilometer%s (%s mile%s) away. %s" % (k, "" if k == "1" else "s", m_,
+                                                                       "" if m_ == "1" else "s", rule)
+    if n < 30:
+        out += " Under 30 seconds means it's close enough to strike, so head indoors."
+    return out
+
+
+def _round(x):
+    return ("%.1f" % x).rstrip("0").rstrip(".") if x < 10 else "%d" % round(x)
+
+
 ENTRIES = [
+    {"id": "school.sound.thunder_distance",
+     "any": ["thunder"],
+     "also": [["lightning", "flash"], ["seconds", "second", "counted", "count", "counting", "mississippi"],
+              ["how far", "how close", "far away", "distance", "how many miles", "how many kilometers",
+               "how many km", "how near", "away"]],
+     "weight": 0.05,
+     "answers": [_thunder_distance]},
     {"id": "school.sound.reflection",
      "any": ["hits a wall", "hit a wall", "hits the wall", "hits walls", "hit walls", "hits a surface",
              "hits something", "hit something", "hit a hard surface", "hits a hard surface", "hit a surface",
@@ -29,13 +101,15 @@ ENTRIES = [
     {"id": "school.sound.empty_room_echo",
      "any": ["empty room", "empty rooms", "empty house", "empty hall", "empty halls", "empty gym", "empty apartment",
              "big room", "large room", "big rooms", "large rooms", "bare room", "canyon", "canyons", "cave", "caves",
-             "tunnel", "tunnels", "mountains"],
+             "tunnel", "tunnels", "mountains", "bare floors", "bare floor", "bare walls", "no furniture",
+             "hardwood floors", "hard floors", "tile floors", "high ceilings", "new apartment", "new house",
+             "so echoey", "super echoey", "really echoey", "very echoey", "echoes so much", "echoes a lot"],
      "also": [["echo", "echoes", "echoing", "echoey", "echoy", "echos", "echo back"]],
      "not": ["alexa", "amazon echo", "echo dot"],
      "answers": ["Hard, bare walls, floors and ceilings bounce sound back instead of soaking it up, so in an empty "
                  "room or a canyon the reflected sound reaches you a moment after the original, and you hear an "
-                 "echo. Furniture, rugs, curtains and even people absorb and scatter sound, so once a room is "
-                 "furnished the echo mostly disappears."]},
+                 "echo. Soft things like rugs, curtains, cushions, bookshelves and a sofa absorb and scatter sound, "
+                 "so even a big rug and some curtains make a room much less echoey."]},
     {"id": "school.sound.pitch_cause",
      "any": ["high pitch", "high pitched", "low pitch", "low pitched", "higher pitch", "lower pitch",
              "high sound", "high sounds", "low sound", "low sounds", "deep sound", "deep sounds", "higher sound*",
@@ -52,17 +126,14 @@ ENTRIES = [
      "not": ["voice", "voices", "my voice", "singing", "sing", "singer", "dog", "dogs", "cat", "cats", "bird",
              "birds", "ear", "ears", "ringing", "tinnitus", "car", "engine", "fridge", "laptop", "fan", "noise from",
              "whine", "whining", "tire", "tires", "brakes", "phone", "computer", "speaker", "speakers"],
-     "answers": ["Pitch depends on how fast something vibrates: fast vibrations make high sounds and slow ones make "
-                 "low sounds. Small, short, thin or tight things vibrate faster, so a tiny bell or a short, tight "
-                 "string sounds high, while a big drum, a long thick string or a tuba sounds low."]},
+     "answers": [_pitch]},
     {"id": "school.sound.around_corners",
-     "any": ["around a corner", "around corners", "round a corner", "round corners", "around the corner",
-             "around walls", "around obstacles", "bend around", "bends around", "through a doorway",
+     "any": ["around a corner", "around corners", "round a corner", "round corners", "around walls", "around obstacles", "bend around", "bends around", "through a doorway",
              "through the open door", "through an open door", "doorway", "doorways",
              "diffraction", "diffract*"],
      # "Talking" alone is not hearing ("everyone keeps talking about fusion like it's right around the
      # corner"), and "just/right around the corner" means "soon".
-     "also": [["sound", "sounds", "hear", "heard", "voice", "voices", "noise", "sound waves"],
+     "also": [["sound", "sounds", "hear", "heard", "hearing", "voice", "voices", "noise", "sound waves"],
               ["why", "how", "how come", "what lets", "what allows", "can"]],
      "not": ["construction", "driving me", "annoying", "neighbor*", "neighbour*", "bar", "club", "party", "store",
              "shop", "restaurant", "what can i do", "how do i", "light", "right around the corner",
