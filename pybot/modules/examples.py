@@ -103,6 +103,39 @@ _HOWTO_CONTEXT = re.compile(r"\b(?:how to|how i can|how do i|how can i|ideas (?:
                             r"|organiz\w*|keep(?:ing)? (?:my|it|them|the)|improv(?:e|ing) my"
                             r"|ways to (?!relax|unwind|celebrate|have fun|spend|stay active|de stress|destress"
                             r"|pass the time|mark|honor)\w+)\b")
+# "My shoes smell bad. Any ideas?", "My bread always comes out dense. Any suggestions?": when the
+# category is the subject of a sentence about the user's own thing, a bare ask wants a fix, not
+# kinds of the thing. A cue that it needs replacing ("My old rain jacket finally died", "my jeans
+# don't fit anymore") or a preference ("my favorite cookies are...") still wants options.
+_OWN_SUBJECT = re.compile(r"(?:^| )(?:my|our)(?: [a-z']+){0,2}$")
+_STATE_VERB = re.compile(r"^(?: (?:always|still|often|sometimes|just|really|never|suddenly|usually|all))*"
+                         r" (?:is|are|was|were|keeps?|kept|smells?|smelled|stinks?|tastes?|tasted|looks?|feels?"
+                         r"|gets?|got|turns?|turned|comes?|came|has|have|had|will not|would not|does not|do not"
+                         r"|did not|can not|seems?|spreads?|shrank|shrunk|fades?|faded|runs?|ran|drains?|leaks?"
+                         r"|makes?|made|starts?|started|stopped|tends?|goes|went)\b")
+_REPLACE_CUE = re.compile(r"\b(?:died|dies|dead|broke|broken|wore out|worn out|wearing out|gave out|fell apart"
+                          r"|falling apart|ripped|torn|outgr\w+|replac\w*|upgrad\w*|new one|anymore|any more"
+                          r"|no longer|finally|too old|boring|favou?rites?|usual|go to)\b")
+
+
+def _own_problem(turn, phrase):
+    """True when the context names the category only as the subject of a sentence about the
+    user's own thing ("my coffee always tastes bitter") and nothing says it needs replacing."""
+    focus = (turn.focus or "").strip()
+    seen = False
+    for sentence in turn.sentences:
+        if focus and sentence.endswith(focus):
+            sentence = sentence[:len(sentence) - len(focus)].strip()
+        m = phrase.find(sentence) if sentence else None
+        if m is None:
+            continue
+        if (not _OWN_SUBJECT.search(sentence[:m.start()]) or not _STATE_VERB.match(sentence[m.end():])
+                or _REPLACE_CUE.search(sentence)):
+            return False
+        seen = True
+    return seen
+
+
 # Asks about one aspect of a category ("the benefits of green tea", "the parts of a bicycle")
 # want that aspect, not kinds of the thing: only rows whose phrases name the aspect answer them.
 _ASPECT = re.compile(r"\b(?:benefits?|advantages?|disadvantages?|pros|cons|drawbacks?|downsides?|upsides?"
@@ -160,6 +193,9 @@ class _Phrase(object):
 
     def search(self, s):
         return self._rx is not None and self._rx.search(s) is not None
+
+    def find(self, s):
+        return self._rx.search(s) if self._rx is not None else None
 
 
 class _Row(object):
@@ -365,7 +401,7 @@ class Examples(object):
                 if howto:
                     continue
                 hits = [p for p in row.any if p.search(seen)]
-                if not hits:
+                if not hits or all(_own_problem(turn, p) for p in hits):
                     continue
                 level, score = 0, SCORE_CONTEXT
             # The more specific row wins: content words in the matched phrase count double,
