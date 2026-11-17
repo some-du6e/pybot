@@ -71,7 +71,7 @@ ENTRIES = [
              "changing the requirements", "changes the brief", "free work", "out of scope", "outside the scope",
              "extra work", "additional work", "outside the agreement", "beyond the agreement", "outside our agreement",
              "not in the contract", "not in our contract", "beyond what we agreed", "more than we agreed",
-             "not what we agreed", "unpaid extras"],
+             "not what we agreed", "unpaid extras", "push back", "original agreement", "our agreement"],
      "also": [CLIENT],
      "answers": ["Agree the scope, price and deadline in writing before you start, then treat every change as a "
                  "new request: 'Happy to add that; it adds two days and $300, shall I go ahead?' Capping the "

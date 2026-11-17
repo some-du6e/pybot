@@ -90,11 +90,14 @@ ENTRIES = [
      "any": ["workplace safety", "safety at work", "safety in the workplace", "work safety", "job safety",
              "safe at work", "safety rules", "safety tips", "safety procedures", "safety protocols", "osha",
              "unsafe at work", "unsafe working conditions", "stay safe", "staying safe", "be safe"],
-     "also": [WORK + ["osha", "warehouse", "factory", "construction site"]],
+     # Not the WORK list: its "to work" would take commute safety ("carpooling to work").
+     "also": [["at work", "in the workplace", "workplace*", "work place", "on the job", "job site", "jobsite",
+               "my job", "warehouse", "factory", "construction site", "osha", "office", "employer*", "coworker*",
+               "shift", "shifts", "work environment"]],
      "not": FAMILY + SCHOOL + ["home", "house", "kitchen", "pool", "beach", "hiking", "camping", "travel", "trip",
                                "car seat", "driving", "online", "internet", "password", "bike", "biking", "cycling",
                                "commute", "commuting", "walk", "walking", "run", "running", "hurt", "injured",
-                               "injury"],
+                               "injury", "carpool*", "car pool*", "rideshare", "ride share", "uber", "lyft"],
      "answers": ["Learn the emergency exits and evacuation plan, wear the protective gear the job calls for, keep "
                  "walkways clear and lift with your legs, and never run equipment you haven't been trained on. "
                  "Report hazards and any injury to your supervisor right away, even small ones; in the US, OSHA "

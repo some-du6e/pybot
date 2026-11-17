@@ -61,7 +61,8 @@ ENTRIES = [
     {"id": "work.skills.excel",
      "any": ["excel", "spreadsheet", "spreadsheets", "google sheets", "learn excel", "learning excel", "excel fast",
              "excel quickly", "get good at excel", "better at excel", "excel skills", "excel formulas", "pivot table*",
-             "vlookup", "xlookup", "excel basics", "excel course*"],
+             "vlookup", "xlookup", "excel basics", "excel course*", "with excel", "at excel", "in excel", "use excel",
+             "using excel", "make spreadsheets", "making spreadsheets", "build spreadsheets"],
      "also": [["learn", "learning", "get good", "get better", "improve", "quickly", "fast", "faster", "beginner",
                "clueless", "basics", "teach myself", "self taught", "course", "courses", "master", "skills",
                "tutorial*", "practice"]],
@@ -84,7 +85,8 @@ ENTRIES = [
     {"id": "work.focus.noise",
      "any": ["focus", "focused", "concentrate", "concentrating", "concentration", "productive", "deep work",
              "can not focus", "can not concentrate", "hard to focus", "hard to concentrate", "stay focused",
-             "staying focused", "get work done", "think straight"],
+             "staying focused", "get work done", "think straight", "staying focused when", "stay focused when",
+             "focus when", "focused when", "focus while", "focused while", "focus with", "focused with"],
      "also": [["noisy", "noise", "loud", "too loud", "so loud", "distracting", "people talking", "taking calls",
                "phone calls", "chatter", "conversations around me", "background noise"],
               WORK + ["coworking", "co working", "cubicle", "desk", "workspace", "open office", "open plan"]],
@@ -126,16 +128,21 @@ ENTRIES = [
     {"id": "work.energy.workweek",
      "any": ["exhausted", "tired", "drained", "worn out", "wiped out", "no energy", "low energy", "energy up",
              "keep my energy", "more energy", "afternoon slump", "afternoon crash", "crash in the afternoon",
-             "run down", "fatigue", "fatigued", "sluggish"],
+             "run down", "fatigue", "fatigued", "sluggish", "mid afternoon", "by mid afternoon", "sleep and diet",
+             "diet and sleep", "tired at work", "exhausted at work", "drained at work", "energy at work",
+             "energy through"],
      "also": [WORK + ["by friday", "workweek", "work week"]],
-     "not": ["newborn", "pregnan*", "anemi*", "thyroid", "covid", "toddler", "baby", "workout", "gym", "run",
+     # Break asks ("tired at work, what are good break activities?") belong to breaks.py.
+     "not": ["break", "breaks", "newborn", "pregnan*", "anemi*", "thyroid", "covid", "toddler", "baby", "workout", "gym", "run",
              "running", "training for", "marathon"] + FAMILY,
      "answers": ["Protect your sleep first: the same bedtime and wake time all week, Friday included, and 7 to 9 "
                  "hours a night. Eat a breakfast and lunch with protein and fiber instead of sugary snacks, drink "
                  "water, get outside for daylight at lunch, and stand up or walk for a few minutes every hour. Keep "
                  "weeknights low-key at first; most people adjust to a full-time schedule within a month or two."]},
     {"id": "work.breaks.lunch_paid",
-     "any": ["lunch break", "lunch breaks", "meal break", "meal breaks", "lunch hour", "break time", "breaks"],
+     "any": ["lunch break", "lunch breaks", "meal break", "meal breaks", "lunch hour", "break time", "breaks",
+             "usually paid", "paid lunch", "unpaid lunch", "paid break", "paid breaks", "unpaid break",
+             "unpaid breaks", "paid for lunch", "paid for breaks", "paid for my lunch"],
      "also": [["paid", "unpaid", "get paid", "paid for", "pay for", "on the clock", "count toward", "counts toward",
                "count as", "included in my hours"]],
      "answers": ["Usually not: in the US a meal break of 30 minutes or more when you're fully off duty is normally "
@@ -144,7 +151,8 @@ ENTRIES = [
                  "your offer letter or ask HR."]},
     {"id": "work.cert.pmp_hours",
      "any": ["pmp", "pmp exam", "pmp certification", "pmp test", "study for the pmp", "pass the pmp", "pmp prep",
-             "pmp study", "prepare for the pmp", "preparing for the pmp", "studying for the pmp"],
+             "pmp study", "prepare for the pmp", "preparing for the pmp", "studying for the pmp", "the pmp",
+             "for the pmp", "like the pmp"],
      "also": [["hours", "how long", "study", "studying", "prepare", "preparing", "prep", "time", "weeks", "months",
                "hard", "difficult", "pass"]],
      "answers": ["Most people study about 60 to 120 hours for the PMP, often 5 to 10 hours a week over two to three "
@@ -166,7 +174,9 @@ ENTRIES = [
                  "Keep it friendly and factual; most suppliers would rather meet you halfway than lose a reliable "
                  "customer."]},
     {"id": "work.jobs.healthcare_no_blood",
-     "any": ["blood", "needles", "needle", "squeamish", "gore", "bodily fluids", "faint"],
+     "any": ["blood", "needles", "needle", "squeamish", "gore", "bodily fluids", "faint", "sight of blood",
+             "see blood", "seeing blood", "afraid of blood", "hate blood", "scared of blood", "fear of blood",
+             "no blood", "around blood"],
      "also": [["healthcare", "health care", "medical", "medicine", "hospital", "nursing", "clinic"], JOB_NOUN],
      "answers": ["Plenty of healthcare jobs involve no blood at all: medical billing and coding, health information "
                  "technician, medical receptionist or office manager, pharmacy technician, physical or occupational "
