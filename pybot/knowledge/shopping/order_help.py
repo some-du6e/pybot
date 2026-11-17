@@ -1,5 +1,6 @@
-"""After you order: tracking that has stopped updating, and how much to tip a grocery or food delivery
-shopper or driver (package drivers included).
+"""After you order: tracking that has stopped updating, how much to tip a grocery or food delivery
+shopper or driver (package drivers included), and grocery delivery problems: unwanted substitutions,
+missing or damaged items, and whether a delivery membership pays off.
 
 A package marked delivered but missing is shopping.order.missing (orders.py); delivery speed and cost
 are shopping.online.* (online.py); restaurant tipping is food.eating_out.tipping.
@@ -57,7 +58,57 @@ def _tip(turn, ctx):
             "delivery if the service was great or poor.")
 
 
+GROCERY_APP = ["instacart", "shipt", "shopper", "shoppers", "grocery delivery", "groceries delivered",
+               "delivered groceries", "grocery order", "grocery orders", "amazon fresh", "walmart delivery",
+               "walmart plus", "walmart+", "doordash", "door dash", "uber eats", "gopuff", "grubhub", "delivery app",
+               "delivery apps", "delivery order", "delivery service", "delivery services"]
+
+
+def _membership(turn, ctx):
+    if turn.has_any(("doordash", "door dash", "dashpass", "uber eats", "uber one", "grubhub")):
+        return ("DashPass and Uber One cost about $10 a month and drop the delivery fee on orders over about $12 to "
+                "$15, so they pay off if you order takeout three or more times a month. Service fees and tips still "
+                "apply, and both often come free for a while with certain credit cards.")
+    return ("It pays off if you order groceries about twice a month or more: Instacart+ costs about $99 a year and "
+            "drops the delivery fee on orders over $35, and Walmart+ costs about the same, adding free shipping and "
+            "fuel discounts. If you order only now and then, paying per delivery or using free curbside pickup is "
+            "cheaper.")
+
+
 ENTRIES = [
+    {"id": "shopping.order.grocery_substitutions",
+     "any": ["substitute", "substitutes", "substitution", "substitutions", "substituted", "swapped", "swap",
+             "swaps", "replacement", "replacements", "replaced", "wrong brand", "different brand"],
+     "also": [GROCERY_APP],
+     "not": ["recipe", "recipes", "baking", "bake", "cooking", "teacher", "player", "players", "coach"],
+     "answers": ["Before you check out, set a preferred backup for each item, or choose 'don't replace', and keep the "
+                 "app open while your shopper works, since Instacart, Shipt and most others let you approve or reject "
+                 "swaps in the chat. If an unwanted substitute still arrives, report it in the order's help section "
+                 "within a day or two and that item is usually refunded."],
+     "ask": ""},
+    {"id": "shopping.order.grocery_missing",
+     "any": ["missing", "left out", "never got", "did not get", "did not come", "was not in", "were not in",
+             "not in the bag", "not in my order", "damaged", "crushed", "broken", "spoiled", "rotten", "melted",
+             "leaking", "leaked", "expired", "wrong items", "wrong item", "someone else's"],
+     "also": [GROCERY_APP],
+     "not": ["recipe", "recipes", "tip", "tipping", "substitute", "substitution", "substitutions", "substituted"],
+     "answers": ["Report it in the app within a day or two: on Instacart, Shipt, Walmart and Amazon Fresh, open the "
+                 "order, pick the missing or damaged items and choose a refund or credit, which usually comes back "
+                 "automatically. A quick photo helps for damaged or spoiled items, and you don't need to contact the "
+                 "store, since the app handles it."],
+     "ask": ""},
+    {"id": "shopping.order.delivery_membership",
+     "any": ["membership", "memberships", "subscription", "subscriptions", "instacart+", "instacart plus",
+             "walmart+", "walmart plus", "dashpass", "uber one", "shipt membership", "monthly fee", "annual fee",
+             "yearly fee"],
+     "also": [GROCERY_APP + ["delivery", "deliveries", "dashpass", "uber one", "instacart+", "instacart plus"],
+              ["worth", "worth it", "pay for itself", "pays for itself", "pay off", "save money", "saves money",
+               "cheaper", "should i get", "should i sign up", "should i pay", "good deal", "a deal", "benefits",
+               "what do i get"]],
+     "not": ["costco", "sam's club", "bj's", "gym", "netflix", "spotify", "streaming"],
+     "answers": [_membership],
+     "ask": "How often do you order?"},
+
     {"id": "shopping.order.tracking_stuck",
      "any": STATUS,
      "also": [PARCEL],

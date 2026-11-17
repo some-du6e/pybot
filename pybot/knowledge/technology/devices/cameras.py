@@ -364,7 +364,10 @@ FACETS = [
              "improve my photography", "take photos of", "take pictures of", "photograph my", "photos of my",
              "pictures of my"],
      "not": ["passport photo", "print", "printing", "frame", "album", "edit", "editing", "delete", "storage",
-             "back up", "backup", "send", "share", "transfer", "organize", "organise", "flash", "natural light"],
+             "back up", "backup", "send", "share", "transfer", "organize", "organise", "flash", "natural light",
+             # product photos for a listing are shopping.sell.photos
+             "to sell", "selling", "sell online", "etsy", "ebay", "listing", "listings", "depop", "poshmark",
+             "vinted", "mercari", "product photo", "product photos"],
      "answers": ["Clean the lens, then use soft natural light, like near a window or in the hour after sunrise or "
                  "before sunset, with the sun behind you or to the side. Turn on the grid to put your subject on a "
                  "third rather than dead centre, get closer instead of zooming, and for kids or pets, crouch to their "

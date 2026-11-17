@@ -103,6 +103,26 @@ _WRAP = ("Cut paper that reaches about two-thirds up each side of the box, fold 
          "bag with tissue.")
 
 
+def _wrap(turn, ctx):
+    if turn.has_any(("without tape", "no tape", "out of tape", "without using tape", "without any tape")):
+        return ("Try the furoshiki method: set the gift in the middle of a square scarf or piece of fabric, knot two "
+                "opposite corners on top, then knot the other two over them. With paper, fold it snugly and hold it "
+                "with ribbon or twine tied both ways, or close the ends with a sticker.")
+    if turn.has_any(("without wrapping paper", "no wrapping paper", "out of wrapping paper", "without paper",
+                     "instead of wrapping paper", "eco friendly", "eco", "sustainable", "zero waste", "reusable",
+                     "newspaper", "brown paper", "kraft paper", "alternative", "alternatives")):
+        return ("Wrap it in brown kraft paper, newspaper, an old map or sheet music, or knot it in a tea towel or "
+                "scarf, furoshiki style; a jar, basket or tote bag works too. Twine, a sprig of rosemary or pine and a "
+                "handwritten tag make it look lovely, and nothing goes to waste.")
+    if turn.has_any(("odd shape", "odd shaped", "oddly shaped", "weird shape", "weird shaped", "strange shape",
+                     "awkward", "awkwardly", "irregular", "round", "bottle", "lumpy", "bulky", "golf", "bike",
+                     "bicycle", "without a box", "no box")):
+        return ("Put it in a box first if you can, since any box wraps neatly. If not, wrap it, or each piece, in tissue, "
+                "then slip it into a large gift bag with tissue poking out, or gather paper or cellophane around it and "
+                "tie it at the top with a big bow so the shape looks intentional.")
+    return _WRAP
+
+
 def _interest(id_, phrases, answer, extra_not=(), ask="What's your budget?"):
     return {"id": "shopping.gift." + id_, "any": phrases, "also": [GIFT], "not": NOT_GIFT + list(extra_not),
             "weight": 0.1, "answers": [answer], "ask": ask}
@@ -486,7 +506,7 @@ ENTRIES = [
              "wrapping a gift", "wrapping a present", "wrapping gifts", "wrapping presents", "gift wrap",
              "gift wrapping", "wrap it nicely", "wrap something"],
      "not": ["wrapping paper on sale", "cheapest", "where can i buy"],
-     "answers": [_WRAP],
+     "answers": [_wrap],
      "ask": ""},
     {"id": "shopping.gift.regift",
      "any": ["regift", "regifting", "regifted", "re gift", "re gifting", "pass on a gift", "give away a gift",

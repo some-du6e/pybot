@@ -62,6 +62,18 @@ def _farmers(turn, ctx):
             "apples and squash in fall.")
 
 
+def _mall_parking(turn, ctx):
+    if turn.has_any(("safe", "safety", "safely", "night", "dark", "late", "alone", "break in", "broken into",
+                     "break into", "stolen", "steal", "theft", "thief", "thieves", "secure")):
+        return ("Park under a light close to an entrance, put bags and gifts in the trunk before you arrive rather "
+                "than in the lot, and lock up even for a quick stop. Walk back with your keys in hand and your phone "
+                "away, and if you're alone late, ask mall security to walk you out; most malls are happy to.")
+    return ("Arrive within the first hour of opening or on a weekday, skip the main entrance and park by a "
+            "department store or on the upper levels of the garage, where spaces turn over fastest. Many malls "
+            "show open spaces on their app or with green lights over each bay, and a photo of your row helps you "
+            "find the car later.")
+
+
 ENTRIES = [
     {"id": "shopping.trip.clothes_prep",
      "any": PREP,
@@ -177,10 +189,7 @@ ENTRIES = [
      "not": ["cost", "costs", "how much", "price", "fee", "fees", "ticket", "free parking", "validate",
              "validation", "theme park", "national park", "water park", "amusement park", "skate park",
              "near me", "right now"],
-     "answers": ["Arrive within the first hour of opening or on a weekday, skip the main entrance and park by a "
-                 "department store or on the upper levels of the garage, where spaces turn over fastest. Many malls "
-                 "show open spaces on their app or with green lights over each bay, and a photo of your row helps you "
-                 "find the car later."],
+     "answers": [_mall_parking],
      "ask": ""},
 
     {"id": "shopping.trip.lost_item",

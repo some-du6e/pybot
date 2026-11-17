@@ -106,7 +106,40 @@ def _seller(turn, ctx):
             "the charge if nothing arrives. A price far below every other store is the biggest warning sign.")
 
 
+# The price fell after you bought it: a price adjustment.
+_DROP = ("price dropped", "price drops", "price went down", "price has dropped", "dropped in price", "went on sale",
+         "gone on sale", "marked down", "get the difference", "refund the difference", "the difference back",
+         "price adjustment", "price adjustments", "price protection")
+
+
+def _price_match(turn, ctx):
+    if turn.has_any(_DROP + ("after i bought", "after buying", "after i buy", "dropped", "drops", "went down",
+                             "goes down", "lower price after", "cheaper after", "already bought")):
+        return ("Often, yes: Target and Best Buy refund the difference if their own price drops within about 14 days "
+                "of purchase (Best Buy during the return window), so bring your receipt or ask online chat. Where a "
+                "store won't adjust, returning the item and buying it again at the new price does the same.")
+    return ("Many big stores do: Best Buy and Target match the current price at Amazon and other major retailers on "
+            "the identical, in-stock item, and Walmart matches its own website in store. Show the lower price on "
+            "your phone at checkout or customer service; marketplace sellers, lightning deals and membership prices "
+            "usually don't count.")
+
+
 ENTRIES = [
+    {"id": "shopping.deal.price_match",
+     "any": ["price match", "price matching", "price matches", "price matched", "match the price", "match a price",
+             "match prices", "match the lower price", "match a lower price", "match amazon", "match walmart",
+             "match online prices", "price adjustment", "price adjustments", "price protection"],
+     "not": ["credit card", "credit cards", "hotel", "hotels", "flight", "flights", "airline", "booking"],
+     "answers": [_price_match],
+     "ask": "What are you buying?"},
+    {"id": "shopping.deal.price_adjust",
+     "any": list(_DROP),
+     "also": [["bought", "buy", "purchased", "purchase", "ordered", "receipt", "week later", "days later",
+               "day after", "store", "target", "best buy", "walmart", "amazon", "kohl's", "macy's"]],
+     "not": ["credit card", "credit cards", "hotel", "hotels", "flight", "flights", "airline", "booking", "stock",
+             "stocks", "shares", "gas", "house", "home", "rent", "when do", "when does", "when will", "best time"],
+     "answers": [_price_match],
+     "ask": ""},
     {"id": "shopping.deal.real_sale",
      "any": ["lightning deal", "lightning deals", "flash sale", "flash sales", "flash deal", "flash deals",
              "countdown", "count down", "timer", "timers", "ticking clock", "limited time", "deal of the day",

@@ -34,6 +34,18 @@ ROUTES = [
     ("Is it safe to connect my bank to a budgeting app?", "shopping.money.budget_apps"),
     ("Is it rude to try on a bunch of clothes and leave without buying anything?",
      "shopping.etiquette.browse_try_on"),
+    # grocery delivery problems, price matching, clearance timing, selling handmade things
+    ("My shopper replaced my oat milk with a different brand. Can I get a refund?",
+     "shopping.order.grocery_substitutions"),
+    ("Part of my grocery delivery order was missing. How do I get a refund?", "shopping.order.grocery_missing"),
+    ("Is an Instacart membership worth paying for?", "shopping.order.delivery_membership"),
+    ("Is DashPass worth it if I order food twice a week?", "shopping.order.delivery_membership"),
+    ("Does Best Buy price match Amazon?", "shopping.deal.price_match"),
+    ("I bought a TV at Target and the price dropped a week later. Can I get the difference back?",
+     "shopping.deal.price_adjust"),
+    ("When do winter coats get marked down?", "shopping.buy.best_time"),
+    ("How much should I charge for my handmade earrings on Etsy?", "shopping.sell.pricing"),
+    ("How do I take good photos of jewelry to sell online?", "shopping.sell.photos"),
 ]
 
 NEAR_MISSES = [
@@ -48,6 +60,10 @@ NEAR_MISSES = [
     ("What should be on a grocery list for my family of four?", "shopping.list.shared"),
     ("How do I window shop without spending money?", "shopping.etiquette.browse_try_on"),
     ("Is it rude to leave a restaurant without ordering?", "shopping.etiquette.browse_try_on"),
+    ("What can I substitute for butter in cookies?", "shopping.order.grocery_substitutions"),
+    ("Is a Costco membership worth it for a single person?", "shopping.order.delivery_membership"),
+    ("How do I take good photos of my kids at the beach?", "shopping.sell.photos"),
+    ("What should I charge for babysitting?", "shopping.sell.pricing"),
 ]
 
 
@@ -69,6 +85,10 @@ class ShoppingDealChecksTest(unittest.TestCase):
         self.assertIn("savings account", self.ask("Where should I keep my emergency fund?").text)
         self.assertTrue(self.ask("Is it okay to browse a boutique if I'm not going to buy?").text.startswith("Of course"))
         self.assertTrue(self.ask("Is it rude to browse a boutique and leave?").text.startswith("Not at all"))
+
+    def test_wrapping_follows_the_ask(self):
+        self.assertIn("furoshiki", self.ask("How can I wrap a present without using tape?").text)
+        self.assertIn("gift bag", self.ask("How do I wrap a gift that's a bottle of wine?").text)
 
     def test_bogo_maths_follows_the_numbers(self):
         reply = self.ask("Buy one get one 30% off, or just 15% off one item: which is better?").text
