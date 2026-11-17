@@ -10,6 +10,7 @@ Exercise, dance, water and winter activities are rows in the sports tables, answ
 | `pybot/knowledge/sports/water_winter.py` | kayaking, canoeing, paddleboarding, sailing, scuba, snorkeling, water skiing, curling, snowshoeing |
 | `pybot/knowledge/sports/more_activities.py` | handball, netball, ultimate, dodgeball, kickball, polo, Gaelic football, hurling, Australian rules, horse riding, mountain biking, BMX, roller skating, parkour, trampolining, pool, disc golf |
 | `pybot/knowledge/sports/cells_everyday.py` | extension entries (no `names`): wear and muscles cells for rows defined in other files (tennis, golf, soccer...) |
+| `pybot/knowledge/sports/cells_profiles.py` | extension entries: popular, benefits, safety and age cells for popular sports that lacked them (skateboarding, surfing, hockey, skiing, softball...) |
 | `pybot/compare/activities.py` | canoe vs kayak, kayak vs paddleboard, snorkel vs scuba, trail vs road and treadmill vs outdoor running, mat vs reformer, tai chi vs yoga |
 
 ## Adding a row
@@ -46,7 +47,7 @@ Exercise, dance, water and winter activities are rows in the sports tables, answ
   gets the beginner cell instead of falling through (it used to need "start playing").
 - `learn_time` also takes "Is it hard?", "How hard is X?" and "How long until I can...".
 - `format` no longer takes "how long does it take to get a black belt" (a skill or learn time).
-- `age` takes "how old do you have to be"; `safety` takes "stay safe"; `benefits` takes "would it
+- `age` takes "how old do you have to be" and "how young can"; `safety` takes "stay safe"; `benefits` takes "would it
   be good for her"; `equipment` takes "do I need special boots" and "what does she need".
 
 ## What the evals showed (Nov 2026)
@@ -54,3 +55,6 @@ Exercise, dance, water and winter activities are rows in the sports tables, answ
 - Batch 1 (exercise, dance) and batch 2 (water, winter, wear and muscles cells) changed no
   val reply and one dev reply (running form, 0.30 -> 0.78): these asks are rare in dev and val,
   so the rows are for gold and for users. Keep them specific and veto near misses.
+- Batch 3 (team and outdoor rows, plan-to-start context) and the precision fixes also changed no
+  dev or val reply. To find gaps, print which popular sports lack a cell (loop over
+  `sports._BY_ID` after `sports._load()`) and fill them with extension entries.

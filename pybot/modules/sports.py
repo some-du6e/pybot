@@ -261,7 +261,8 @@ ASPECTS = [
                     r"(?= (and|but|so|can|could|is|will|would))"]),
     ("age", [r"what age", r"how old (should|do|does|must|can|would) (my|a|kids|children|you|one|he|she) (\w+ )?(be|start|play|begin)",
              r"too young (to|for)", r"(right|best|good|safe|minimum) age", r"(for|start) (kids|children|toddlers) (to|at)",
-             r"how old (do|does|must|should) (you|i|one|kids|children|my \w+|he|she|they) (have to|need to|got to) be", r"youngest age"]),
+             r"how old (do|does|must|should) (you|i|one|kids|children|my \w+|he|she|they) (have to|need to|got to) be", r"youngest age",
+             r"how young (can|should|do|does|is|are|could)"]),
     ("speed", [r"how fast (do|does|can|is|are|did|will|would) (a |an |the )?(\w+ ){0,2}(cars?|horses?|runners?|sprinters?|swimmers?"
                r"|cyclists?|riders?|bikes?|boats?|skiers?|pitchers?|pitches|balls?|serves?|pucks?|shuttlecocks?|shuttles?|drivers?"
                r"|players?|athletes?|bolt|jockeys?|rowers?|skaters?|karts?|racehorses?|thoroughbreds?|shots?|slapshots?|smash\w*"

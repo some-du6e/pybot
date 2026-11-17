@@ -77,6 +77,16 @@ class ActivitiesTest(unittest.TestCase):
         # A class is not a game to watch.
         self.says("What should I wear to my first boxing class?", "hand wraps")
 
+    def test_profile_gaps(self):
+        # cells_profiles.py fills popular, benefits, safety and age gaps of rows defined elsewhere.
+        self.says("My nephew loves skateboarding. Is it a popular sport?", "Olympic")
+        self.says("I'm thinking of trying water polo. Is it a good workout?", "eggbeater")
+        self.says("Is it safe for my kids to play basketball?", "ankle")
+        self.says("How young can kids start snowboarding?", "6 to 8")
+        self.says("Is softball popular outside the US?", "Japan")
+        self.says("What are the benefits of playing badminton?", "agility")
+        self.says("Is cricket a dangerous sport?", "helmets")
+
     def test_water_and_winter(self):
         self.says("We're renting kayaks at the lake tomorrow. It's our first time, any advice?", "life jacket")
         self.says("Should I buy a sit-on-top kayak as a beginner?", "stable")
