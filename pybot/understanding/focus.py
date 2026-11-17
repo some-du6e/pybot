@@ -14,9 +14,6 @@ in "My dog has fleas. Can my dog eat bananas?" does not tie a flea answer to the
 
 from .common_words import COMMON
 
-# Words that point back at the context ("get rid of them", "feed him"): the ask is about it.
-_REFER = frozenset("it its they them their this that these those he him his she her one ones there".split())
-
 # Words that name no subject of their own: kinds of answer, qualities and stock verbs. A subject
 # made only of these ("affordable options", "fun activities", "good brands") is the context's.
 _VAGUE = frozenset("""
@@ -69,8 +66,6 @@ def own_subject(turn):
     if not focus or not subject or focus == turn.text or subject == turn.topic:
         return None
     words = subject.split()
-    if any(w in _REFER for w in words):
-        return None
     padded = " " + focus + " "
     rest = set(_stem(w) for w in turn.text.replace(focus, " ").split())
     fresh = set(_stem(w) for w in focus.split() if not vague((w,))) - rest

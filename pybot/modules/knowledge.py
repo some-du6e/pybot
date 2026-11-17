@@ -33,11 +33,6 @@ from . import follow_up
 # Kinds of ask (Turn.qtype) that want a fact, so the answer gets no follow-up question.
 FACT_ASKS = frozenset(("definition", "used_for", "explain", "fact", "why", "comparison", "quantity", "when"))
 
-# Highest score of an entry that matched only the context when the ask names its own subject
-# ("I'm starting a job in a lab. Any tips for my communication skills?"): below every entry
-# that matched the ask, and below an examples row matched in the ask (0.52).
-CONTEXT_ONLY = 0.46
-
 
 class _Phrase(object):
     __slots__ = ("text", "star", "nwords", "word", "vague", "_rx")
@@ -197,11 +192,11 @@ class Knowledge(object):
             longest = max(p.nwords for p in hits)
             score = 0.45 + min(0.2, 0.1 * (len(hits) - 1)) + min(0.2, 0.1 * groups) + min(0.1, 0.02 * longest) + e.weight
             score = max(0.3, min(0.92, score))
+            # When the ask names its own subject ("I'm starting a job in a lab. Any tips for my
+            # communication skills?"), an entry that matched only the context ranks below one that
+            # matched the ask. Then ties go to the more specific entry (more matched words and
+            # groups, fewer triggers), then id.
             in_ask = ask is None or _touches(e, hits, ask)
-            if not in_ask:
-                score = min(score, CONTEXT_ONLY)
-            # Entries that matched the ask first; ties go to the more specific entry (more matched
-            # words and groups, fewer triggers), then id.
             key = (in_ask, round(score, 6), sum(p.nwords for p in hits) + groups, -len(e.any), e.id)
             if best is None or key > best[0]:
                 best = (key, e)
