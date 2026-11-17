@@ -1,11 +1,11 @@
-"""Instrument families x aspect: "I'm interested in learning about percussion instruments. What's a common
-one?", "What's the largest string instrument?", "Which brass instrument is easiest to play?", "What's the
-oldest wind instrument?", plus orchestra superlatives ("Which instrument has the lowest sound in an
-orchestra?"). These reached the beginner-instruments list or a fallback row.
+"""Instrument families x aspect: for percussion, strings, woodwinds, brass, wind and keyboard instruments,
+which members are common, which is largest, smallest, oldest or easiest to start, and how the family makes
+sound; plus orchestra superlatives (lowest, highest, loudest, most numerous). Before this, family asks got
+the beginner-instruments list or a fallback row.
 
 One entry per family; the first table row whose phrase is in the message answers, and the first row (what the
 family is and its common members) answers when no aspect matches. Comparisons between families belong to the
-compare module, and "What is percussion?" to the glossary."""
+compare module, and a bare definition of a family to the glossary."""
 
 _INSTRUMENT_WORDS = ["instrument*", "family", "families", "section", "orchestra*", "band", "bands", "play*",
                      "music*", "symphony"]

@@ -1,6 +1,6 @@
 """Instruments music_arts.py and music_terms.py lack: instruments from around the world and the orchestra's
-less famous members ("I'm interested in learning about African music. What's a djembe?", "What is a
-sitar?"). These reached the 0.01 fallback or the instrument-families overview. Normalizing turns accented
+less famous members (djembe, sitar, steel drum, timpani...). Definitions of these reached the 0.01 fallback
+or the instrument-families overview. Normalizing turns accented
 letters into spaces, so "cajón" arrives as "caj n"."""
 
 _MUSIC = ["music", "musical", "instrument", "instruments", "play", "playing", "played", "sound", "song", "songs",
