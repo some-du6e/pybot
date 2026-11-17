@@ -30,6 +30,25 @@ EXPECT = [
     ("I always sleep through my alarm, help!", "sleep.morning:keyed"),
     ("Are wake up lights any good for dark mornings?", "sleep.morning:keyed"),
     ("Is a gentle alarm better for waking up?", "sleep.morning:keyed"),
+    # sleep stages
+    ("Roughly how long does one sleep cycle last?", "sleep.stages:keyed"),
+    ("How much REM sleep does an adult need?", "sleep.stages:keyed"),
+    ("How many hours of deep sleep is normal?", "sleep.stages:amount"),
+    ("Any tips for getting deeper sleep?", "sleep.stages:tip"),
+    # a short night, an all-nighter
+    ("I barely slept last night. How do I make it through the workday?", "sleep.short_night:tip"),
+    ("I stayed up all night finishing a project. How do I recover from that?", "sleep.short_night:keyed"),
+    ("I got about three hours of sleep. How can I stay focused in class?", "sleep.short_night:tip"),
+    # what sleep does, and doing without it
+    ("What happens to the brain while we sleep?", "sleep.importance:why"),
+    ("How long can humans survive without sleep?", "sleep.importance:keyed"),
+    ("How can you tell if you're sleep deprived?", "sleep.importance:keyed"),
+    # named methods, chronotypes, the bedroom, "what does it mean if"
+    ("Have you heard of the military method for falling asleep?", "sleep.relaxation:keyed"),
+    ("I'm a total night owl. Can I train myself to be a morning person?", "sleep.morning:"),
+    ("How cold should a bedroom be at night?", "sleep.temperature:amount"),
+    ("What does it mean when you feel sleepy all day?", "sleep.waking_tired:why"),
+    ("I'm having trouble sleeping. What's a good bedtime routine to follow?", "sleep.routine:"),
 ]
 
 DREAMS = [
@@ -49,6 +68,10 @@ NEAR_MISSES = [
     ("Our burglar alarm went off while we were asleep. Is that normal?", "sleep_aspects"),
     ("My dream is to study ancient history at university. Any advice?", "sleep_dreams"),
     ("I keep a journal about my workouts. How do I stay motivated?", "sleep_dreams"),
+    ("My puppy was up all night crying. How do I settle him?", "sleep_aspects"),
+    ("I ran a half marathon yesterday. How do I recover?", "sleep_aspects"),
+    ("What color should I paint my bedroom?", "sleep_aspects"),
+    ("Good morning! What should I cook for breakfast?", "sleep_aspects"),
 ]
 
 

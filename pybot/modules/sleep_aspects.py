@@ -52,7 +52,11 @@ SLEEP = _rx(r"sleep|sleeps|sleeping|slept|asleep|sleepy|sleepless\w*|sleepiness|
             r"|up to (?:pee|use the bathroom|go to the bathroom)|(?:get|getting|got) up (?:in|during) the night"
             # what wakes you: "What's the least annoying alarm tone?", "Do sunrise alarm clocks work?"
             r"|alarm (?:clocks?|sounds?|tones?|ringtones?|noises?|songs?|music)|(?:sunrise|vibrating|gentle|loud) alarms?"
-            r"|(?:through|past|hear) (?:my |the )?alarms?|wake ?up (?:lights?|lamps?|alarms?)")
+            r"|(?:through|past|hear) (?:my |the )?alarms?|wake ?up (?:lights?|lamps?|alarms?)"
+            r"|morning (?:person|people)|night owls?|chronotypes?|early risers?|all ?nighters?|pulled an all"
+            r"|(?:up|stayed up) all night"
+            r"|(?:temperature|thermostat) (?:\w+ ){0,2}(?:for|in) (?:a |the |my |your )?bedrooms?|bedroom temperature"
+            r"|(?:how (?:cold|cool|warm|hot)|what temperature) (?:\w+ ){0,3}bedrooms?")
 # Tiredness alone ("I'm so tired after work. Any easy dinners?") is not about sleep: only rows
 # marked "tired" (waking up tired, sleeping too much) answer on it.
 TIRED = _rx(r"tired|tiredness|exhausted|exhaustion|drowsy|fatigued?|worn out|sleepy")
@@ -79,7 +83,7 @@ _EXTRA_VAGUE = frozenset("""advice tips tip ideas idea suggestions suggestion he
     do doing done about think know knows tell way ways deal fix solve stop better improve thing things true right
     correct really real accurate case connection link linked related relationship correlation
     bad unhealthy harmful dangerous problem problems serious
-    sleep sleeping asleep through supposed still well""".split())  # "Is that bad?", "How can I sleep through it?"
+    sleep sleeping asleep through supposed still well recover recovery cope manage survive function""".split())  # "Is that bad?", "How can I sleep through it?"
 
 # ---- kinds of ask, read from the ask clause
 _YESNO = re.compile(r"^(?:is|are|was|were|am|do|does|did|can|could|will|would|should|shall|may|might|must|has|have"
@@ -106,13 +110,17 @@ _PERMIT = re.compile(r"^(?:can|could|may|should) (?:i|we|you|people) ")
 _AMOUNT = _rx(r"how (?:long|much|many|often|early|late|soon)|what time|at what (?:time|age|temperature)"
               r"|when (?:should|do|is|can|to|would|does|will|are)|what (?:is|are) (?:a |an |the )?(?:best|ideal|optimal"
               r"|right|recommended|good|normal|healthy|perfect|proper|average) (?:\w+ )?(?:time|times|bedtime|amount"
-              r"|temperature|length|dose|number|age|hour|hours|duration)|how many hours")
+              r"|temperature|length|dose|number|age|hour|hours|duration)(?! (?:routines?|rituals?|habits?|snacks?"
+              r"|stor(?:y|ies)|drinks?|teas?|music|songs?|playlists?|books?|tips?|ideas?|activit\w*))|how many hours")
 _WHY = re.compile(r"^why\b|^how (?:does|do|can|could|would|might|is|are) .*\b(?:affect\w*|impact\w*|influenc\w*"
-                  r"|chang\w*|disrupt\w*|interfer\w*|caus\w*|ruin\w*|work|works|help|helps)\b"
+                  r"|chang\w*|disrupt\w*|interfer\w*|caus\w*|ruin\w*|help|helps"
+                  # "How does melatonin work?", not "How do I stay awake at work?"
+                  r"|(?<!at )(?<!to )(?<!for )(?<!after )(?<!before )(?<!from )(?<!during )(?<!of )(?<!my )works?)\b"
                   r"|\b(?:effects?|impact) (?:of|on)\b"
                   # "What factors affect sleep quality?", "What affects how well you sleep?"
                   r"|\b(?:factors|things) (?:that |which )?(?:can |could |might |may |often |usually |commonly |most )?"
                   r"(?:affect\w*|impact\w*|influenc\w*|disrupt\w*|interfer\w*|hurt\w*|ruin\w*|worsen\w*|determin\w*)\b"
+                  r"|^what does it mean (?:if|when|that)\b"
                   r"|^what (?:can |could |might |may |will |would |else )?(?:affects?|impacts?|influences?|disrupts?"
                   r"|determines?|ruins?|worsens?|interferes?)\b"
                   r"|^what (?:causes|makes|happens)\b|^what (?:could|might|may|would|can|is|are) (?:be )?(?:the )?"
@@ -237,7 +245,8 @@ class SleepAspects(object):
             insomnia insomniac bedtime bedtimes bed nap naps napping snore snores snoring snored melatonin jet jetlag
             lag wake wakes waking woke awake tired tiredness exhausted drowsy groggy grogginess nightmare nightmares
             night shift shifts stay staying stayed snooze snoozing bruxism grind grinding racing evening evenings
-            pee clock circadian toss tossing sleeper sleepers alarm alarms""".split())
+            pee clock circadian toss tossing sleeper sleepers alarm alarms bedroom bedrooms morning owl owls
+            chronotype chronotypes riser risers nighter nighters""".split())
 
     def warm(self):
         if self._rows is None:

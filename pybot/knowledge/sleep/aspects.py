@@ -645,8 +645,12 @@ ASPECTS = [
     {"id": "sleep.routine", "kind": "help",
      "ask": r"(?:bedtime|night|nightly|nighttime|night time|evening|sleep|pre sleep|before bed|wind down) "
             r"(?:routines?|rituals?|habits?)|routines? (?:before|for) (?:bed|sleep)|wind(?:ing)? down"
-            r"|relax\w* before bed|sleep hygiene|before bed",
-     "keyed": [(r"avoid\w*|not (?:do|eat|drink)|stay away from|skip|cut out|steer clear",
+            r"|relax\w* before bed|sleep hygiene|before bed|10 3 2 1 0",
+     "keyed": [(r"10 3 2 1 0",
+                "It's a countdown to bedtime: no caffeine in the last 10 hours, no food or alcohol in the last 3, no "
+                "work in the last 2, no screens in the last hour, and zero hits of the snooze button in the morning. "
+                "It's an easy way to remember the habits that matter most.", ALARM),
+               (r"avoid\w*|not (?:do|eat|drink)|stay away from|skip|cut out|steer clear",
                 "Skip caffeine after early afternoon, alcohol and heavy or spicy meals in the 3 hours before bed, hard "
                 "workouts in the last hour or two, and screens for the last 30 to 60 minutes. Long or late naps and "
                 "checking the clock in bed make sleep harder too.", ("tip", "best", "what"))],
@@ -659,9 +663,14 @@ ASPECTS = [
 
     {"id": "sleep.relaxation", "kind": "help",
      "ask": r"meditat\w*|mindful\w*|breath\w*|relaxation|relax|relaxing|calm (?:down|my mind|myself)|body scan"
-            r"|yoga nidra|counting sheep|count sheep|visuali[sz]\w*|progressive muscle|techniques?|apps?|trackers?",
+            r"|yoga nidra|counting sheep|count sheep|visuali[sz]\w*|progressive muscle|techniques?|apps?|trackers?"
+            r"|military (?:sleep )?(?:method|technique|trick)",
      "not": SHOPPING,
-     "keyed": [(r"track\w*",
+     "keyed": [(r"military",
+                "The military method: relax every muscle in your face, drop your shoulders and let your arms go heavy, "
+                "breathe out slowly as you relax your chest and legs, then picture a calm scene or repeat \"don't "
+                "think\" for 10 seconds. It's said to work in about 2 minutes after a few weeks of practice.", ALARM),
+               (r"track\w*",
                 "Sleep Cycle and Pillow estimate your sleep stages from your phone or watch and wake you at a light "
                 "point, and Fitbit, Apple Watch and Oura rings track sleep on their own. Treat the stage numbers as "
                 "rough estimates and watch the trends over weeks."),
@@ -861,10 +870,55 @@ ASPECTS = [
             "daylight right away by opening the curtains or stepping outside. Put the alarm across the room, and "
             "move your bedtime earlier too so you still get 7 to 9 hours."},
 
+    # Sleep stages: how long a cycle lasts, how much deep or REM sleep you need, how to get more. What they
+    # are is the glossary's (no "what" cell).
+    {"id": "sleep.stages", "kind": "help",
+     "ask": r"deep sleep|deeper sleep|rem(?: sleep)?|light sleep|slow wave sleep|sleep (?:stages?|cycles?)"
+            r"|stages? of sleep|(?:a|one|each|every|full) (?:sleep )?cycles?",
+     "amount_for": r"how (?:long|much|many|often)|what (?:percent|percentage|portion|proportion|part)|enough",
+     "keyed": [(r"rem", "About 20 to 25% of the night, so roughly 1.5 to 2 hours if you sleep 8 hours. REM comes in "
+                "longer stretches toward morning, which is why cutting sleep short or drinking alcohol in the evening "
+                "costs you the most of it.", ("amount",)),
+               (r"rem", "REM sleep is when most vivid dreaming happens, and it helps you process emotions, learn new "
+                "skills and store memories. It makes up about a quarter of the night, mostly in the last few hours "
+                "before you wake.", ("why",)),
+               (r"cycles?|stages?", "A sleep cycle lasts about 90 minutes, anywhere from 70 to 120: you go from light "
+                "sleep into deep sleep and then REM, and repeat that 4 to 6 times a night, with more deep sleep early "
+                "on and more REM toward morning.", ("amount", "best", "what"))],
+     "amount": "Most adults get about 1 to 2 hours of deep sleep a night, around 15 to 25% of their sleep, mostly in "
+               "the first half of the night. It naturally drops with age, so less than that isn't a worry if you "
+               "wake up feeling rested.",
+     "why": "Deep sleep is when your body repairs muscles and tissue, releases growth hormone and strengthens your "
+            "immune system, and your brain clears waste and locks in memories. It's the stage that leaves you "
+            "feeling physically restored.",
+     "tip": "Give yourself enough hours on a regular schedule, since deep sleep comes early in the night and REM "
+            "mostly near morning. Exercise during the day, keep the room cool, and skip alcohol and late caffeine, "
+            "which cut into both."},
+
+    # A short night or an all-nighter: getting through the day, then recovering.
+    {"id": "sleep.short_night", "kind": "help", "tired": True,
+     "ask": r"(?:only |barely |hardly |just )?(?:slept|got|had) (?:only |about |like |maybe |just |barely |around )?"
+            r"(?:\d+|one|two|three|four|five|a few|a couple of|a couple) hours?(?: of sleep)?(?: last night)?"
+            r"|(?:did not|could not|barely|hardly) (?:get any |get much )?sleep (?:at all |much )?last night"
+            r"|no sleep (?:last night|at all)|all ?nighters?|pulled an all|up all night|stayed up all night"
+            r"|(?:bad|rough|terrible|awful|sleepless) night(?:'s)?(?: of)? sleep|(?:get|getting|make it|power|push)"
+            r" through (?:the |my |a )?(?:day|shift|workday|work day|exams?|work|school|class|today|tomorrow|meetings?)"
+            r"|stay(?:ing)? (?:awake|alert|focused) (?:at|during|in|through) (?:work|class|the day|school|meetings?"
+            r"|lectures?|the afternoon)",
+     "keyed": [(r"recover\w*|catch up|make up|bounce back|get back on track|reset|back to normal",
+                "Go to bed at your usual time tonight, or up to an hour early, rather than sleeping in late tomorrow, "
+                "so your body clock stays on track. A 20-minute nap before 3 p.m. helps bridge the day, and one or "
+                "two normal nights make up for a single all-nighter.", ("tip", "best", "what"))],
+     "tip": "Get bright daylight and move a little first thing, have caffeine in the morning only, and drink plenty "
+            "of water. A 10 to 20 minute nap after lunch helps if you can, light meals stop the afternoon crash, and "
+            "it's a day to skip long drives. Then go to bed a little early tonight."},
+
     {"id": "sleep.waking_tired", "kind": "harm", "tired": True,
      "ask": r"wak(?:e|es|ing) up (?:tired|exhausted|groggy|feeling tired|still tired)|still tired|tired (?:all the time"
             r"|even after|after sleeping|in the morning|every morning|during the day|all day)|always tired|groggy"
-            r"|grogginess|not (?:feel(?:ing)? )?rested|unrefreshed|feel(?:ing)? rested|refreshed|daytime sleepiness",
+            r"|grogginess|not (?:feel(?:ing)? )?rested|unrefreshed|feel(?:ing)? rested|refreshed|daytime sleepiness"
+            r"|always sleepy|sleepy (?:all the time|all day|during the day|in the day|at work)"
+            r"|(?:daytime|day time) (?:tiredness|drowsiness|fatigue)",
      "why": "Usually it's sleep quality rather than quantity: alcohol, a warm or noisy room, a late heavy meal or an "
             "irregular schedule keep sleep shallow, and waking mid-cycle makes you groggy. If you snore loudly or "
             "feel worn out every day, ask a doctor about sleep apnea, anemia or thyroid problems.",
@@ -963,8 +1017,23 @@ ASPECTS = [
             r"sleep|(?:importance|benefits?|purpose|point) of (?:good |enough |quality )?sleep|how important is sleep"
             r"|is sleep (?:so |really |that )?important|what does sleep do|sleep deprivation|lack of sleep"
             r"|not (?:getting|get) enough sleep|sleep deprived|(?:if|when) (?:you|we|i|people|someone)"
-            r" (?:do not|does not|did not|can not|never|stop) (?:get (?:enough )?)?sleep|all nighters?",
-     "keyed": [(r"deprivation|deprived|lack of sleep|not (?:getting|get) enough|(?:do not|does not|did not|can not"
+            r" (?:do not|does not|did not|can not|never|stop) (?:get (?:enough )?)?sleep|all nighters?"
+            r"|what happens (?:to (?:your|my|our|the) (?:body|brain|mind) )?(?:when|while|during|as) (?:you |we |i "
+            r"|people |someone )?(?:sleep|are asleep|are sleeping|sleeping)|what happens during sleep"
+            r"|how long can (?:a person|people|someone|you|humans?|anyone|i|we) (?:go|survive|last|stay awake|live)",
+     "keyed": [(r"how long can (?:a person|people|someone|you|humans?|anyone|i|we) (?:go|survive|last|stay awake|live)"
+                r"|longest (?:anyone|someone|a person) (?:has )?(?:gone|stayed awake)|record for (?:staying awake"
+                r"|no sleep)",
+                "The record is about 11 days, set by a teenager named Randy Gardner in 1964, but it isn't safe: after "
+                "24 hours awake your reactions are as slow as being over the drink-drive limit, and after two or "
+                "three days people start to hallucinate.", ("amount", "what", "best", "plain", "pos", "why", "tip")),
+               (r"signs?|symptoms?|how (?:do|can|would|will) (?:i|you) (?:know|tell)|am i (?:getting enough|sleep "
+                r"deprived)",
+                "Signs you're short on sleep are needing an alarm to drag yourself up, feeling drowsy by mid-morning "
+                "or after lunch, nodding off when you sit still, poor focus and memory, irritability and leaning on "
+                "caffeine to get through the day. Falling asleep within five minutes of lying down is another clue.",
+                ("tip", "what", "best", "plain", "why", "normal", "pos")),
+               (r"deprivation|deprived|lack of sleep|not (?:getting|get) enough|(?:do not|does not|did not|can not"
                 r"|never|stop) (?:get (?:enough )?)?sleep|all nighters?",
                 "Even one short night dulls focus, memory, reaction time and mood. Over weeks, too little sleep "
                 "weakens your immune system and raises the risk of weight gain, diabetes, high blood pressure and "
@@ -983,7 +1052,6 @@ ASPECTS = [
             "the hormones that control appetite in balance, which helps with weight. Adults get those benefits "
             "from 7 to 9 hours a night on a regular schedule."},
 
-    # ---- general asks: last, so a named aspect wins
     # Sleep disorders as a group ("What are some common sleep disorders?", "Could I have a sleep disorder?"):
     # after every other specific row, so an ask that names apnea, a doctor, weight or memory goes to that row.
     {"id": "sleep.disorders", "kind": "help",
@@ -1034,6 +1102,7 @@ ASPECTS = [
             "pausing, often with loud snoring; and restless legs syndrome. Others include narcolepsy, body clock "
             "disorders such as delayed sleep phase, where you can't get to sleep until very late, and sleepwalking."},
 
+    # ---- general asks: last, so a named aspect wins
     {"id": "sleep.sleep_better", "kind": "help", "general": True,
      "ask": r"sleep better|better sleep|improve (?:my |your |the )?(?:sleep|quality of (?:my )?sleep|sleep quality)"
             r"|fall asleep (?:faster|quicker|quickly|easier|more easily|sooner)|get to sleep (?:faster|quicker|quickly)"
