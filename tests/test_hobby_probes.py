@@ -45,6 +45,16 @@ EXPECT = [
     ("What are some good books for a book club to discuss?", "hobbies.book_club.picks"),
     ("What should I bring on my first kayaking trip?", "hobbies.paddling.what_to_bring"),
     ("I make candles as a hobby. How can I start selling them?", "hobbies.life.sell_crafts"),
+    ("I'm interested in beekeeping. What do I need to get started?", "hobby.beekeeping.supplies"),
+    ("Is beekeeping expensive to start?", "hobby.beekeeping.cost"),
+    ("I'd like to try bonsai. How do I get started?", "hobby.bonsai.start"),
+    ("Is bonsai hard for a beginner?", "hobby.bonsai.hard"),
+    ("How much does it cost to get into 3D printing?", "hobby.3d_printing.cost"),
+    ("How do I get started with metal detecting?", "hobby.metal_detecting.start"),
+    ("I'm interested in fly fishing. Is it hard to learn?", "hobby.fishing.hard"),
+    ("I want to start fishing as a hobby. Where do I begin?", "hobby.fishing.start"),
+    ("I want to get into flower arranging. What supplies do I need?", "hobby.flower_arranging.supplies"),
+    ("I'm interested in candle making but is it safe to do at home?", "hobbies.crafts.candle_safety"),
 ]
 
 # Unseen phrasings of the same asks, and near misses that belong to other areas.
@@ -61,11 +71,14 @@ MORE = [
     ("Is it smart to invest in baseball cards?", "hobbies.collect.investment"),
     ("My friends and I started a reading group. What should we read first?", "hobbies.book_club.picks"),
     ("I knit hats as a hobby. Could I sell them at a craft fair?", "hobbies.life.sell_crafts"),
+    ("How long until a new beehive makes honey?", "hobby.beekeeping.time"),
+    ("What kind of printer should I buy to try 3D printing as a beginner? Is it hard?", "hobby.3d_printing.hard"),
 ]
 NOT = [
     ("How do I install homebrew on my Mac?", "hobby.homebrewing."),
     ("How do I juggle work and school without burning out?", "hobby.juggling."),
     ("We're moving house next month. How should I pack the chess set and the bed?", "hobbies.chess."),
+    ("Will the airport metal detector go off because of my knee implant?", "hobby.metal_detecting."),
 ]
 
 

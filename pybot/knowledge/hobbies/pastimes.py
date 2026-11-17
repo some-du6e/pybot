@@ -229,6 +229,18 @@ HOBBIES = [
      "take": "Fishing is a relaxing hobby: it gets you outdoors and teaches patience, and it's easy to start. A simple "
              "spinning rod and reel combo, a few hooks, bobbers and live bait are enough, and you'll need a fishing "
              "license in most places.",
+     "start": "Get a medium spinning rod and reel combo, a few hooks, bobbers and sinkers, and worms, then fish a pond "
+              "or lake from shore for bluegill, perch or bass. Buy a fishing license first, usually online, and ask at "
+              "a local tackle shop what's biting and where.",
+     "supplies": "Beginner fishing gear is a medium spinning rod and reel combo, 6 to 10 lb line, a few hooks, sinkers and "
+                 "bobbers, soft plastic lures or live bait like worms, needle-nose pliers and a small tackle box. Most "
+                 "places also require a fishing license for adults.",
+     "hard": "Not hard to start: with a simple spinning rod, a bobber and worms, most people catch panfish like "
+             "bluegill on their first trip. Bigger fish take knowing where and when they feed, and fly fishing is the "
+             "hardest to learn, mostly the casting, which a lesson speeds up a lot.",
+     "cost": "It's cheap to start: a decent spinning rod and reel combo costs about $30 to $60, basic tackle $15 to "
+             "$20, and a yearly fishing license roughly $10 to $60 depending on where you live. Boats and fly gear are "
+             "where it gets expensive.",
      "ask": ""},
     {"id": "camping",
      "names": ["camping as a hobby"],
@@ -294,6 +306,20 @@ HOBBIES = [
      "take": "3D printing is a fun hobby for makers: you design or download models and print toys, organizers, "
              "replacement parts and gifts. Beginner printers like the Bambu Lab A1 Mini or Creality Ender 3 cost a "
              "few hundred dollars, and Printables and Thingiverse have free models.",
+     "start": "Start with a reliable, self-calibrating printer like the Bambu Lab A1 Mini or Prusa Mini and easy PLA "
+              "filament. Download ready-made models from Printables or Thingiverse, slice them in your printer's free "
+              "slicer, and print small things first, like a test cube, a phone stand or a hook.",
+     "supplies": "You need a printer, PLA filament (the easiest material), a scraper or flexible build plate, flush "
+                 "cutters for trimming supports, and a free slicer like Bambu Studio, PrusaSlicer or Cura. Isopropyl "
+                 "alcohol for cleaning the bed helps prints stick.",
+     "first": "Good first prints are a calibration cube or the Benchy boat to test your settings, then small useful "
+              "things like a phone stand, cable clips, hooks, a planter or a toy. Printables and Thingiverse have "
+              "millions of free models.",
+     "hard": "It's much easier than it used to be: modern printers level themselves and come with tuned settings, so a "
+             "first print can work within an hour of unboxing. Designing your own models in Tinkercad or Fusion takes "
+             "longer, and failed prints are part of learning.",
+     "cost": "A good beginner 3D printer, like the Bambu Lab A1 Mini, Prusa Mini or Creality Ender 3 V3, costs about "
+             "$200 to $500, and a 1 kg spool of PLA filament about $15 to $25, enough for dozens of small prints.",
      "ask": ""},
     {"id": "flower_arranging",
      "names": ["flower arranging", "floral arranging", "flower arrangements", "floristry", "ikebana",
@@ -301,18 +327,57 @@ HOBBIES = [
      "take": "Flower arranging is a lovely creative hobby: you play with color, shape and texture, and brighten your "
              "home every week. Start with supermarket flowers, a simple vase and floral snips, and try the classic "
              "mix of a focal flower, filler and greenery.",
+     "start": "Start with grocery-store or garden flowers and one vase: cut the stems at an angle, strip the leaves "
+              "below the waterline, and build with a focal flower, a filler and some greenery, in odd numbers. Keep the "
+              "arrangement about one and a half times the height of the vase, and turn it as you work.",
+     "supplies": "For flower arranging you need sharp floral shears or a knife, a few vases in different shapes, and "
+                 "something to hold stems in place, like a flower frog (kenzan), a grid of clear tape across the vase "
+                 "mouth, or chicken wire. Flower food and floral tape round it out.",
+     "hard": "Not at all: a simple arrangement takes about 15 minutes, and a few rules get you most of the way: odd "
+             "numbers, one focal flower, greenery for shape and a height about one and a half times the vase. Ikebana "
+             "and wedding work take real study.",
      "ask": ""},
     {"id": "bonsai",
      "names": ["bonsai", "bonsai trees", "bonsai tree"],
      "take": "Bonsai is a calm, patient hobby: you shape a small tree over years, and it teaches a lot about plants. "
              "Start with a hardy species like a juniper outdoors or a ficus indoors, and learn watering, pruning and "
              "wiring before you buy expensive trees.",
+     "start": "Start with a hardy, forgiving tree, like a juniper or Chinese elm outdoors or a ficus indoors, bought as "
+              "a nursery or pre-bonsai plant. Learn to water when the soil surface starts to dry, give it plenty of "
+              "light, and prune new growth back, and a local bonsai club or Bonsai Empire's free guides will teach you "
+              "shaping.",
+     "supplies": "To start you need a young tree, a shallow bonsai pot with drainage holes, a free-draining bonsai soil "
+                 "(akadama, pumice and lava rock), sharp pruning shears or concave cutters, and aluminum wire for shaping. "
+                 "A watering can with a fine rose is a nice extra.",
+     "hard": "Not hard to start, but it rewards patience: the main skill is watering at the right time, and a "
+             "forgiving tree like a ficus or Chinese elm survives beginner mistakes. Shaping a tree takes years, which "
+             "is part of the appeal.",
+     "cost": "Bonsai can be cheap: a starter tree from a nursery costs about $20 to $50, and a pot, soil and basic "
+             "tools another $30 to $60. Older trained trees and Japanese tools are where it gets expensive.",
+     "time": "A minute or two a day to check the watering, and an hour or so every few weeks for pruning and wiring in "
+             "the growing season. A tree takes years to look like a mature bonsai, and the shaping never really ends.",
      "ask": ""},
     {"id": "beekeeping",
-     "names": ["beekeeping", "keeping bees", "bee keeping", "backyard bees"],
+     "names": ["beekeeping", "keeping bees", "bee keeping", "backyard bees", "beehive", "beehives", "bee hive",
+               "bee hives", "keep bees", "raise bees", "raising bees"],
      "take": "Beekeeping is a fascinating hobby: you help pollinators and harvest your own honey. Join a local "
              "beekeeping club or take a beginner course first, check local rules, and start with two hives so you can "
              "compare them.",
+     "start": "Join a local beekeeping club and take a beginner course, often run in winter, and check local rules on "
+              "keeping hives. Order a package of bees or a nucleus colony (nuc) in winter for spring pickup, set up one "
+              "or two hives in a sunny, sheltered spot, and ask a mentor to join your first inspections.",
+     "supplies": "To start you need a hive (a 10-frame or 8-frame Langstroth is the standard), a bee suit or jacket with a "
+                 "veil, gloves, a smoker, a hive tool, and the bees, a package or a nucleus colony. A feeder and a bee "
+                 "brush are handy extras, and many suppliers sell beginner kits.",
+     "hard": "It takes some learning but isn't hard: most of the work is an inspection every week or two in spring and "
+             "summer. The tricky parts are spotting disease, controlling varroa mites and getting the colony through "
+             "winter, which a local club and a mentor help with most.",
+     "cost": "Expect about $500 to $800 for a first year with one hive: $200 to $400 for the hive and tools, $100 to "
+             "$200 for a suit and gloves, and $150 to $250 for the bees. Later years cost much less, and the honey "
+             "pays some of it back.",
+     "time": "In spring and summer a hive needs about 30 minutes to an hour every week or two for inspections, plus a "
+             "few long days to harvest honey, and almost nothing in winter. Most colonies give little or no honey in "
+             "their first year.",
      "ask": ""},
     {"id": "upcycling",
      "names": ["upcycling", "upcycle", "furniture flipping", "flipping furniture", "refurbishing furniture",
@@ -348,5 +413,24 @@ HOBBIES = [
              "thousands of caches, and Premium, about $40 a year, unlocks more caches and offline maps.",
      "hard": "Not at all: caches are rated for difficulty and terrain from 1 to 5, so start with 1s and 1.5s, which "
              "are usually quick finds. Tiny micro caches and puzzle caches are the tricky ones.",
+     "ask": ""},
+    {"id": "metal_detecting",
+     "names": ["metal detecting", "metal detector", "metal detectors", "metal detectorist", "detectorist",
+               "detectorists", "go detecting"],
+     "not": ["airport", "airports", "security", "tsa", "pacemaker", "implant", "implants", "walk through"],
+     "take": "Metal detecting is a fun outdoor treasure hunt: you'll mostly find coins, jewelry and old relics, it keeps "
+             "you walking for hours, and every signal is a little mystery. Start with an entry-level detector like "
+             "the Garrett Ace 300 or Minelab Vanquish 340.",
+     "start": "Get an entry-level detector, like the Garrett Ace 300 or Minelab Vanquish 340, plus a pinpointer and a "
+              "small digging tool, and practice in your yard or a park or beach where detecting is allowed. Always ask "
+              "permission on private land, check local rules, fill every hole, and join a local club.",
+     "supplies": "You need a beginner detector (the Garrett Ace 300 and Minelab Vanquish 340 are popular, about $200 to "
+                 "$300), a handheld pinpointer, a digging trowel or small shovel, a finds pouch, and headphones, which "
+                 "help you hear faint signals.",
+     "cost": "An entry-level detector costs about $150 to $300 and a pinpointer $50 to $130, so you can start for under "
+             "$400. Mid-range detectors run about $500 to $1,000.",
+     "hard": "Not hard to start: you can learn the basic signals in a weekend, but reading the tones well and telling "
+             "good targets from junk takes a few months of digging everything. Expect lots of bottle caps and pull "
+             "tabs at first.",
      "ask": ""},
 ]

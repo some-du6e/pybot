@@ -117,4 +117,15 @@ PROBES = [
     "I want a hobby that helps me relax after work. Is coloring good for stress?",
     "What's the best way to learn a new craft online?",
     "I'm looking for a hobby I can do with my kids on weekends. Any ideas?",
+    # ---- first questions on pastimes ----
+    "I'm interested in beekeeping. What do I need to get started?",
+    "Is beekeeping expensive to start?",
+    "I'd like to try bonsai. How do I get started?",
+    "Is bonsai hard for a beginner?",
+    "How much does it cost to get into 3D printing?",
+    "How do I get started with metal detecting?",
+    "I'm interested in fly fishing. Is it hard to learn?",
+    "I want to start fishing as a hobby. Where do I begin?",
+    "I want to get into flower arranging. What supplies do I need?",
+    "I'm interested in candle making but is it safe to do at home?",
 ]

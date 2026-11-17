@@ -4,6 +4,15 @@ identifying birds, and pottery without a kiln (ENTRIES, read by the knowledge mo
 _CHESS_PIECES = ["chess", "chess pieces", "knight", "knights", "bishop", "bishops", "rook", "rooks", "pawn", "pawns"]
 
 ENTRIES = [
+    {"id": "hobbies.crafts.candle_safety",
+     "any": ["safe", "safety", "dangerous", "danger", "fire hazard", "hazardous", "risky", "toxic"],
+     "also": [["candle making", "making candles", "make candles", "make my own candles", "candlemaking",
+               "candle wax", "melting wax", "melt wax"]],
+     "answers": ["Yes, with a few precautions: melt wax in a double boiler or pouring pitcher, never straight on the "
+                 "burner, and keep it under about 85 C (185 F) with a thermometer. Never leave melting wax alone, keep "
+                 "a lid and a fire extinguisher nearby (never put water on a wax fire), and work with a window open "
+                 "when you add fragrance."],
+     "ask": ""},
     {"id": "hobbies.collect.investment",
      "any": ["investment", "investments", "invest in", "investing in", "worth investing", "go up in value",
              "gain value", "increase in value", "appreciate in value", "goes up in value"],
