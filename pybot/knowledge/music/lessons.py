@@ -51,4 +51,15 @@ ENTRIES = [
                  "music lessons before about age 6, it runs in families, and it's far more common in speakers of "
                  "tonal languages like Mandarin and Vietnamese. Only about 1 in 10,000 people have it, though it's "
                  "much more common among professional musicians."]},
+    {"id": "music.learn.play_by_ear",
+     "any": ["by ear", "ear training", "train my ear", "train your ear", "my ear for music", "figure out songs",
+             "work out songs", "figure songs out", "pick out melodies", "pick out a melody", "relative pitch"],
+     "also": [["how", "better", "improve", "learn", "practice", "practise", "get good", "tips", "start", "train",
+               "develop"]],
+     "not": ["perfect pitch", "absolute pitch", "need to learn", "do i need", "have to learn"],
+     "ask": "",
+     "answers": ["Start with tunes you know well: hum the melody, find its first note, then move note by note, "
+                 "checking each by ear, and work out the bass note of each chord, since most pop songs use the "
+                 "same three or four chords. Ten minutes a day with an ear-training app like EarMaster or "
+                 "Functional Ear Trainer builds the habit fast."]},
 ]

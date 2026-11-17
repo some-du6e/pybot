@@ -213,8 +213,9 @@ TERMS = [
     {"term": "symphony",
      "def": "A symphony is a long piece of classical music for a full orchestra, usually in four movements. "
             "Beethoven's Fifth, with its famous da-da-da-DUM opening, is one of the best known."},
-    {"term": "conductor", "sense": ["orchestra", "music", "choir", "band", "baton", "symphony", "concert",
-                                    "musicians"],
+    {"term": "conductor", "sense": ["orchestra", "orchestras", "orchestral", "music", "musical", "choir", "choirs",
+                                    "band", "bands", "baton", "symphony", "symphonies", "concert", "concerts",
+                                    "musician", "musicians", "opera", "classical", "philharmonic", "ensemble"],
      "def": "A conductor leads an orchestra or choir, using a baton and gestures to set the tempo, cue players and "
             "shape the music's mood and volume."},
     {"term": "opera",

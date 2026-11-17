@@ -26,8 +26,10 @@ _PEOPLE = ["singer*", "musician*", "artist*", "band", "bands", "rapper*", "group
 # in: trends answers those at a higher score, and the words often sit in the context instead.
 _ELSEWHERE = ["selling", "sold", "sales", "streamed", "streams", "most played", "richest", "highest paid",
               "grammy*", "award*", "number one", "no 1", "billboard", "chart*", "alive", "newest", "latest",
-              "upcoming", "underrated", "local"]
+              "upcoming", "underrated", "local", "near me", "hire", "hiring", "to book", "booking"]
 _SKIP = frozenset(["music.opera"])
+# People nouns that name the genre on their own: "Who are the best DJs in the world?"
+_PEOPLE_GENRE = {"music.electronic": ["dj", "djs"]}
 
 
 def _entries():
@@ -36,7 +38,7 @@ def _entries():
         rid = row["id"]
         if rid in _SKIP:
             continue
-        group = _GROUPS.get(rid) or row["also"][0]
+        group = list(_GROUPS.get(rid) or row["also"][0]) + _PEOPLE_GENRE.get(rid, [])
         nots = list(row.get("not", [])) + _CHANGE + _NOT.get(rid, []) + _ELSEWHERE
         out.append({"id": "music.genre_who." + rid.split(".", 1)[1], "any": _WHO, "also": [group, _PEOPLE],
                     "not": nots, "ask": "", "answers": list(row["answers"])})

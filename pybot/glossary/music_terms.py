@@ -347,4 +347,13 @@ TERMS = [
     {"term": "capo", "aka": ["capos"],
      "def": "A capo is a clamp across a guitar's fretboard that raises the pitch of every string, so you can play a "
             "song in a higher key with the same easy chord shapes."},
+    {"term": "music video", "aka": ["music videos"],
+     "def": "A music video is a short film made to go with a song, usually to promote it, mixing performance with "
+            "a story or striking visuals. MTV made them central to pop from 1981, with Michael Jackson's Thriller "
+            "and a-ha's Take On Me among the most famous, and today they live mostly on YouTube."},
+    {"term": "sound engineer", "aka": ["sound engineers", "audio engineer", "audio engineers", "sound tech",
+                                       "sound technician", "live sound engineer", "front of house engineer"],
+     "def": "A sound engineer runs the audio: at a concert they mix every microphone and instrument at the desk in "
+            "the crowd so the room hears a balanced sound, while a monitor engineer sets what the band hears on "
+            "stage. In a studio, they record, mix and master the tracks."},
 ]

@@ -211,6 +211,19 @@ ENTRIES = [
      "answers": ["Vinyl has made a big comeback: US record sales have grown every year since the mid-2000s and now "
                  "outsell CDs. People love the warm sound, the big artwork and the ritual of playing a whole album, "
                  "and record collecting is a hobby in itself."]},
+    {"id": "music.listen.vinyl_sound",
+     "any": ["vinyl", "vinyls", "records", "record player*", "turntable*", "lp", "lps"],
+     "also": [["sound better", "sounds better", "better sound", "sound quality", "audio quality", "better quality",
+               "higher quality", "better than digital", "better than streaming", "better than cd*", "warmer",
+               "sound different", "sound warmer", "fidelity", "vs digital", "versus digital", "or digital",
+               "or streaming"]],
+     "not": ["record a", "recording", "world record*", "medical", "dental", "tax*", "paper", "files", "documents",
+             "school", "bank*", "receipt*", "keep records", "store", "storing", "scan*", "backup*", "back up"],
+     "ask": "",
+     "answers": ["Not in pure fidelity: CDs and lossless streaming capture more detail with no surface noise, and "
+                 "vinyl has some crackle and less range in the deep bass. What people love is the warm sound that "
+                 "comes from how records are mastered and played, plus the big artwork and the ritual of listening "
+                 "to a whole side."]},
     {"id": "music.listen.record_player_worth",
      "any": ["record player*", "turntable*", "vinyl player*", "get into vinyl", "collecting vinyl", "buying vinyl",
              "vinyl collection", "vinyl worth"],

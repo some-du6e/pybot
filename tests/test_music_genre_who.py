@@ -30,6 +30,12 @@ EXPECT = [
     ("Is it possible to develop perfect pitch as an adult?", "music.pitch.perfect_pitch_learn"),
     ("Is perfect pitch something you're born with?", "music.pitch.perfect_pitch_why"),
     ("How many players are in a symphony orchestra?", "music.concert.orchestra_size"),
+    ("Who are the best DJs in the world?", "music.genre_who.electronic"),
+    ("My dad swears his turntable has better sound quality. Is he right?", "music.listen.vinyl_sound"),
+    ("How can I train my ear to figure out songs on guitar?", "music.learn.play_by_ear"),
+    ("We're going to the philharmonic. What does the conductor do?", "glossary.does:conductor"),
+    ("What is a music video?", "glossary.def:music video"),
+    ("What does an audio engineer do?", "glossary.does:sound engineer"),
 ]
 
 # Shares words with the rows above but asks something else.
@@ -45,6 +51,10 @@ NEAR_MISSES = [
     ("How many people go to the symphony each year?", "music.concert.orchestra_size"),
     ("What age should my kid get a phone?", "music.learn.kids_age"),
     ("Am I too old to learn the violin at 50?", "music.learn.kids_age"),
+    ("Who are some good DJs to hire near me for a wedding?", "music.genre_who"),
+    ("Should I keep my tax records on paper or digital?", "music.listen.vinyl_sound"),
+    ("Is copper a good conductor of heat?", "glossary.does:conductor"),
+    ("Do I need to learn music theory to play by ear?", "music.learn.play_by_ear"),
 ]
 
 
