@@ -1,0 +1,160 @@
+"""Money amounts people ask about while budgeting: how big an emergency fund should be, how much of
+your income should go on rent or a mortgage, how much to save each month for a goal (worked out from
+the user's own amount and deadline when they give them), a house down payment, budgeting apps and
+the categories a budget needs.
+
+The general budgeting, debt, credit and investing advice is in the fallback topics
+(pybot/topics/money.py) and definitions ("what is the 50/30/20 rule?") are in the glossary.
+"""
+
+import re
+
+_NUMBER_WORDS = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+                 "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "eighteen": 18, "twenty four": 24}
+
+# "$3,000", "3000 dollars", "$2.5k"
+_AMOUNT = re.compile(r"\$\s?(\d[\d,]*(?:\.\d+)?)\s?(k\b)?|\b(\d[\d,]*(?:\.\d+)?)\s?(k\b)?\s?(?:dollars|bucks|usd)\b",
+                     re.I)
+# "in 6 months", "in a year", "within two years", "for 10 months", "over 18 months"
+_SPAN = re.compile(r"\b(?:in|within|over|for|next|the next)\s+(\d+|a|an|one|two|three|four|five|six|seven|eight|"
+                   r"nine|ten|eleven|twelve|eighteen|twenty four)\s+(months?|years?|weeks?)\b")
+
+
+def _amount(raw):
+    m = _AMOUNT.search(raw)
+    if not m:
+        return None
+    digits, k = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
+    try:
+        value = float(digits.replace(",", ""))
+    except ValueError:
+        return None
+    if k:
+        value *= 1000
+    return value if 50 <= value <= 10000000 else None
+
+
+def _months(text):
+    m = _SPAN.search(text)
+    if not m:
+        return None
+    n = m.group(1)
+    count = int(n) if n.isdigit() else _NUMBER_WORDS.get(n)
+    if not count:
+        return None
+    unit = m.group(2)
+    if unit.startswith("year"):
+        return count * 12.0
+    if unit.startswith("week"):
+        return count / 4.33
+    return float(count)
+
+
+def _money(x):
+    return "${:,.0f}".format(round(x))
+
+
+def _save_goal(turn, ctx):
+    down = turn.has_any(("down payment", "deposit", "put down", "how much down"))
+    if down and turn.has_any(("car", "cars", "vehicle", "truck", "suv")):
+        return ("A good rule for a car is 20/4/10: put about 20% down, keep the loan to four years or less, and keep "
+                "all car costs under 10% of your gross income. Putting down less is fine for a used car, but 20% "
+                "keeps you from owing more than the car is worth.")
+    if (down and turn.has_any(("house", "home", "condo", "apartment", "property"))) or turn.has_any((
+            "down payment", "deposit on a house", "house deposit", "buy a house", "buying a house", "buy a home",
+            "buying a home", "first home")):
+        return ("Aim for 20% of the price if you can, which skips private mortgage insurance: $60,000 on a $300,000 "
+                "home. Many first-time buyers put down 3 to 10% with FHA or conventional loans, though. Save another 2 "
+                "to 5% for closing costs, and keep your emergency fund separate.")
+    total, months = _amount(turn.raw), _months(turn.text)
+    if total and months and months >= 1:
+        per_month = total / months
+        return ("That works out to about %s a month (%s a week) to reach %s in %s. Put it in a separate high-yield "
+                "savings account and automate the transfer on payday, so it happens before you can spend it."
+                % (_money(per_month), _money(per_month / 4.33), _money(total),
+                   "%d months" % round(months) if months != 12 else "a year"))
+    return ("Work backward from the goal: divide what it costs by the months you have, so a $2,400 trip a year away "
+            "means $200 a month. Open a separate savings account for it, automate the transfer on payday, and trim "
+            "one or two regular costs, like takeout or unused subscriptions, to fund it.")
+
+
+def _housing(turn, ctx):
+    if turn.has_any(("mortgage", "mortgages", "house payment", "home loan")):
+        return ("Lenders like total housing costs (mortgage, property tax and insurance) under about 28% of your gross "
+                "monthly income and all debt payments under 36%, so about $1,400 a month for housing on a $60,000 "
+                "salary. Leave room for repairs too, which run about 1% of the home's value a year.")
+    return ("A common guideline is to keep rent at or below about 30% of your gross monthly income, so around $1,500 "
+            "a month on a $60,000 salary. Many landlords look for income of about three times the rent; in pricey "
+            "cities 35 to 40% is common, but then trim other costs so you can still save.")
+
+
+ENTRIES = [
+    {"id": "shopping.money.emergency_fund",
+     "any": ["emergency fund", "emergency funds", "emergency savings", "rainy day fund", "rainy day savings",
+             "for emergencies", "for an emergency", "emergency money", "emergency cash", "safety net",
+             "financial cushion", "financial safety net"],
+     "also": [["save", "saving", "savings", "set aside", "put aside", "put away", "how much", "budget", "budgeting",
+               "money", "fund", "funds", "build", "how many months"]],
+     "not": ["kit", "kits", "supplies", "water", "food", "car", "first aid", "vet", "pet", "pets", "evacuate",
+             "evacuation", "hurricane", "earthquake", "flood", "contact", "contacts", "go bag", "phone number",
+             "what is an emergency fund", "what is a rainy day fund"],
+     "answers": ["Aim for three to six months of essential expenses (rent, bills, groceries, insurance, minimum debt "
+                 "payments), or closer to six if your income is irregular or you're the only earner. Start with a "
+                 "first goal of $1,000 or one month's costs, keep it in a high-yield savings account, and automate a "
+                 "transfer every payday."],
+     "ask": "How steady is your income?"},
+
+    {"id": "shopping.money.housing_share",
+     "any": ["rent", "on rent", "for rent", "my rent", "housing", "on housing", "mortgage", "house payment"],
+     "also": [["how much", "what percent", "what percentage", "percent", "percentage", "afford", "too much",
+               "rule of thumb", "income", "salary", "paycheck", "of what i make", "of what i earn"]],
+     "not": ["rent a", "renting a", "rent out", "renting out", "rent my", "car rental", "rental car", "landlord",
+             "tenant", "tenants", "evict", "eviction", "lease", "deposit", "late", "raise my rent", "rent increase",
+             "split the rent", "split rent", "roommate", "roommates", "market", "crisis", "prices", "interest rate",
+             "interest rates", "refinance", "insurance", "tax", "taxes", "save for", "saving for", "down payment",
+             "how much is rent", "how much is the rent", "how much does rent", "average rent", "rent in", "rents in",
+             "rent is in", "cost of living", "expensive city"],
+     "answers": [_housing]},
+
+    {"id": "shopping.money.save_goal",
+     "any": ["how much should i save", "how much do i need to save", "how much to save", "how much should i put aside",
+             "how much should i set aside", "how much should i put away", "how much a month", "how much each month",
+             "how much per month", "how much every month", "how much a week", "how much should i put down",
+             "how much to put down", "how much down", "save up for", "saving up for",
+             "save for a", "saving for a", "save for my", "saving for my", "save money for", "saving money for",
+             "down payment"],
+     "also": [["vacation", "trip", "holiday", "car", "house", "home", "down payment", "wedding", "honeymoon", "laptop",
+               "phone", "christmas", "gifts", "goal", "goals", "college", "tuition", "move", "moving", "apartment",
+               "baby", "big purchase", "concert", "ring", "engagement ring", "dollars", "bucks"]],
+     "not": ["retirement", "retire", "401k", "ira", "pension", "emergency", "emergencies", "rainy day", "invest",
+             "investing", "calories", "time", "energy", "battery", "water", "gas mileage", "fuel"],
+     "answers": [_save_goal],
+     "ask": "What are you saving for?"},
+
+    {"id": "shopping.money.budget_apps",
+     "any": ["budgeting app", "budgeting apps", "budget app", "budget apps", "money app", "money apps", "finance app",
+             "finance apps", "expense tracker", "expense trackers", "spending tracker", "spending app",
+             "app to track my spending", "apps to track my spending", "app for budgeting", "apps for budgeting",
+             "budgeting tool", "budgeting tools", "budgeting software", "track my spending", "track spending",
+             "track my expenses", "tracking my spending", "keep track of my spending", "keep track of my expenses"],
+     "not": ["calorie", "calories", "food diary", "fitness", "workout", "steps", "sleep", "screen time", "kids",
+             "allowance", "business", "company", "taxes"],
+     "answers": ["Popular budgeting apps are YNAB (You Need a Budget), Monarch Money, EveryDollar and Goodbudget for "
+                 "digital envelopes, and many banks' own apps now sort your spending for free. A simple spreadsheet "
+                 "with one row per expense works too if you'd rather not link your accounts."],
+     "ask": "Would you rather it be automatic or hands-on?"},
+
+    {"id": "shopping.money.budget_categories",
+     "any": ["categories", "category", "what to include", "what should i include", "what should be in",
+             "what goes in", "what goes into", "what should go in", "what should go into", "line items",
+             "expenses to include", "what to put in", "what should i put in", "include in a budget",
+             "include in my budget"],
+     "also": [["budget", "budgets", "budgeting", "monthly expenses", "spending plan"]],
+     "not": ["travel", "trip", "vacation", "wedding", "party", "event", "business", "project", "grocery",
+             "groceries", "meal", "food budget", "school", "company", "department"],
+     "answers": ["Start with fixed needs (rent or mortgage, utilities, insurance, phone, transport, minimum debt "
+                 "payments), then variable needs like groceries and gas, then wants (eating out, entertainment, "
+                 "subscriptions, clothes) and savings (emergency fund, retirement, goals). Give irregular costs like "
+                 "car repairs, gifts and annual fees their own monthly line."],
+     "ask": "Is this your first budget?"},
+]

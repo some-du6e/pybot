@@ -1,0 +1,115 @@
+import unittest
+
+from pybot import Bot
+
+# Invented messages (none taken from eval data) and the shopping entry each should reach.
+ROUTES = [
+    # trips
+    ("Heading out to buy a few new outfits on Saturday. How should I prepare?", "shopping.trip.clothes_prep"),
+    ("I need to refresh my wardrobe this spring. Where do I start before hitting the stores?",
+     "shopping.trip.clothes_prep"),
+    ("Any tips for clothes shopping at a department store?", "shopping.trip.clothes_tips"),
+    ("Taking my sister to the mall on Sunday. Any advice?", "shopping.trip.mall_tips"),
+    ("We're doing a big shopping trip next week. How should we plan the day?", "shopping.trip.mall_tips"),
+    ("We're spending Saturday at a big shopping center. What else is there besides shopping?",
+     "shopping.trip.things_to_do"),
+    ("My cousin is taking me to the high street in London. What can we do there?", "shopping.trip.things_to_do"),
+    ("Are factory outlets actually worth it?", "shopping.trip.outlet"),
+    ("Driving to the premium outlets tomorrow. What should I watch out for?", "shopping.trip.outlet"),
+    ("How do I get ready for Cyber Monday?", "shopping.trip.black_friday"),
+    ("First time doing Black Friday in person. Any tips?", "shopping.trip.black_friday"),
+    ("How can I keep my Christmas shopping from getting so stressful?", "shopping.trip.holiday"),
+    ("Never been to a farmers market before. What should I bring?", "shopping.trip.farmers_market"),
+    ("What's worth buying at a farmers' market in the fall?", "shopping.trip.farmers_market"),
+    ("How do you haggle at a swap meet without being rude?", "shopping.trip.flea_market"),
+    ("Going to some estate sales this weekend. How do I get a good deal?", "shopping.trip.flea_market"),
+    # timing
+    ("When do TVs usually get cheaper?", "shopping.buy.best_time"),
+    ("What month is best to buy a new couch?", "shopping.buy.best_time"),
+    ("Should I wait to buy a washing machine? When do they go on sale?", "shopping.buy.best_time"),
+    ("When's the cheapest time of year to buy a bike?", "shopping.buy.best_time"),
+    ("Is there a best time of the year to buy an iPhone?", "shopping.buy.best_time"),
+    # orders
+    ("My new lamp came cracked in the box. What do I do?", "shopping.order.damaged"),
+    ("The order I got is the wrong item. How do I sort it out?", "shopping.order.damaged"),
+    ("Tracking says my parcel was delivered but it's not on my porch.", "shopping.order.missing"),
+    ("My online order still hasn't arrived after two weeks.", "shopping.order.missing"),
+    ("Can I exchange a jacket if I lost the receipt?", "shopping.order.no_receipt"),
+    ("The cashier offered me a protection plan for my new TV. Do I need it?", "shopping.buy.extended_warranty"),
+    ("Is Walmart Plus worth the money?", "shopping.buy.membership"),
+    ("Would a Sam's Club membership save me money?", "shopping.buy.membership"),
+    # money
+    ("How many months of expenses should my emergency fund cover?", "shopping.money.emergency_fund"),
+    ("How much of my paycheck should go toward rent?", "shopping.money.housing_share"),
+    ("I want to put aside $1,800 for a new laptop within nine months. How much a month is that?",
+     "shopping.money.save_goal"),
+    ("We're saving up for our wedding. How much should we save each month?", "shopping.money.save_goal"),
+    ("What's a good app to keep track of my spending?", "shopping.money.budget_apps"),
+    ("What should go in a monthly budget? I've never made one.", "shopping.money.budget_categories"),
+    # registries
+    ("Where can I find my brother's wedding registry?", "shopping.gift.find_registry"),
+    ("We're expecting our first child. What are the must haves for a baby registry?", "shopping.gift.baby_registry"),
+    ("We just got engaged. What should we put on our registry?", "shopping.gift.wedding_registry"),
+    ("Do I have to buy from the registry, or can I get something else?", "shopping.gift.off_registry"),
+]
+
+# Near misses: the shopping entries must stay out of these.
+NEAR_MISSES = [
+    "I love window shopping as a hobby. Is that weird?",
+    "My coworkers always talk shop at lunch. How do I change the subject?",
+    "The outlet by my desk keeps sparking. Is that dangerous?",
+    "Painting has become my creative outlet. Any tips to improve?",
+    "I'm hosting a yard sale next weekend. How should I price everything?",
+    "I'd like to sell homemade bread at the farmers market. Any tips?",
+    "Why is it called Black Friday?",
+    "When is the best time to visit Iceland?",
+    "When should I plant garlic?",
+    "What's the best time of day to work out?",
+    "My heart is broken after a breakup. What should I do?",
+    "My car is damaged after a fender bender. What should I do?",
+    "I lost the receipt for a work lunch. How do I get reimbursed?",
+    "What should I pack in my car for emergencies?",
+    "How much does it cost to rent a car for a week?",
+    "My landlord wants to raise the rent. What can I do?",
+    "I need to register for a 10k race. Any tips?",
+    "How do I clean up the Windows registry?",
+    "I'm looking for a Christmas present for my grandpa. Any ideas?",
+]
+
+
+class ShoppingKnowledgeTest(unittest.TestCase):
+    def ask(self, msg):
+        return Bot(seed=3).respond(msg)
+
+    def test_routes(self):
+        for msg, entry in ROUTES:
+            with self.subTest(msg=msg):
+                self.assertEqual(self.ask(msg).note, entry)
+
+    def test_near_misses(self):
+        for msg in NEAR_MISSES:
+            with self.subTest(msg=msg):
+                self.assertFalse((self.ask(msg).note or "").startswith("shopping."), self.ask(msg).note)
+
+    def test_answers_follow_the_item(self):
+        self.assertIn("Super Bowl", self.ask("When is the best time to buy a television?").text)
+        self.assertIn("January", self.ask("When are winter coats cheapest? I want to wait for a sale.").text)
+        self.assertIn("model year", self.ask("What's the best time to buy a used car?").text)
+
+    def test_saving_goal_uses_the_users_numbers(self):
+        text = self.ask("I need $2,400 for a trip in 12 months. How much should I save each month?").text
+        self.assertIn("$200 a month", text)
+        text = self.ask("How much should I save each month to have 3000 dollars in 6 months for a car?").text
+        self.assertIn("$500 a month", text)
+
+    def test_registry_answer_names_the_right_person(self):
+        self.assertIn("Ask him", self.ask("How do I find my dad's birthday wish list on Amazon?").text)
+        self.assertIn("Ask the couple", self.ask("How can I look up a couple's wedding registry?").text)
+
+    def test_verdict_leads_yes_no_asks(self):
+        self.assertTrue(self.ask("Are outlet malls really cheaper?").text.startswith("Often, but not always"))
+        self.assertTrue(self.ask("Is an extended warranty on a laptop worth it?").text.startswith("Usually not"))
+
+
+if __name__ == "__main__":
+    unittest.main()
