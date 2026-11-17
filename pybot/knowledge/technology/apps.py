@@ -111,7 +111,8 @@ ENTRIES = [
               LIST_ASK + ["which", "better", "options", "should i"]],
      "not": ["movie*", "tv", "shows", "netflix", "hulu", "disney", "films", "series", "anime", "sports",
              "while studying", "while working", "while running", "while i sleep", "to sleep", "concentrate",
-             "focus", "headphones", "speaker*", "kid", "kids", "make music", "making music", "learn"] + OTHER_SOFTWARE,
+             "focus", "headphones", "speaker*", "kid", "kids", "make music", "making music", "learn", "relax*",
+             "stress*", "calm*", "unwind*", "anxious", "anxiety"] + OTHER_SOFTWARE,
      "answers": ["Spotify is the most popular, with the best playlists and recommendations and a free tier with ads. "
                  "Apple Music suits iPhone users and includes lossless and spatial audio at no extra cost, YouTube "
                  "Music is great for live versions and remixes, Amazon Music comes partly free with Prime, and Tidal "
