@@ -200,6 +200,46 @@ FACETS = [
      "answers": ["Yes: in the Alexa app it's Settings > Alexa Privacy > Review Voice History, and for Google "
                  "Assistant it's myactivity.google.com, where you can delete single requests or everything. Both "
                  "can also delete new recordings automatically after 3 or 18 months."]},
+    {"id": "smart_home.works_offline",
+     "any": ["without wifi", "without wi fi", "without internet", "without the internet", "no wifi", "no wi fi",
+             "no internet", "work offline", "works offline", "internet goes down", "internet is down", "wifi goes down",
+             "wi fi goes down", "internet goes out", "wifi is down", "internet cuts out", "power cut", "power outage"],
+     "also": [["@smart_speaker", "@smart_display", "@smart_home", "@smart_lighting", "@smart_lock",
+               "@smart_thermostat", "@video_doorbell", "@security_camera", "@smart_plug"]],
+     "answers": ["Mostly not: Alexa, Google Assistant and Siri send your voice to the cloud, so without internet they "
+                 "can't answer questions, stream music or run most routines, though many Echo speakers still work as "
+                 "a Bluetooth speaker. Smart locks keep their keypad and thermostats their schedule, and Zigbee or "
+                 "Thread hubs can run local automations, but app and voice control come back only with the Wi-Fi."]},
+    {"id": "smart_home.bulb_standby_power",
+     "any": ["when they are off", "when it is off", "when turned off", "when they are turned off", "while off",
+             "standby", "phantom", "vampire", "use electricity", "use power", "draw power", "uses electricity",
+             "uses power", "draws power", "power when off", "electricity when off", "energy when off"],
+     "also": [["@smart_lighting", "@smart_plug"]],
+     "answers": ["A little: switched off in the app, a smart bulb stays connected and draws about 0.2 to 0.5 watts, "
+                 "which comes to well under $1 a year per bulb, and smart plugs are similar. Wi-Fi bulbs use a bit "
+                 "more on standby than Zigbee or Bluetooth ones, and when lit they use the same 8 to 10 W as a "
+                 "regular LED."]},
+    {"id": "smart_home.bulb_dimmer",
+     "any": ["dimmer", "dimmers", "dimmer switch", "dimmer switches", "dimmable", "wall dimmer"],
+     "also": [["@smart_lighting"]],
+     "not": ["smart dimmer", "smart dimmer switch", "lutron", "caseta"],
+     "answers": ["Not on a regular wall dimmer: smart bulbs need full, steady power, and a dimmer can make them "
+                 "flicker, buzz or drop offline. Set the dimmer to full, or swap it for a normal switch, and dim from "
+                 "the app or by voice. If you'd rather dim from the wall, use a smart dimmer switch like Lutron "
+                 "Caseta with ordinary dimmable LEDs, or stick a Hue dimmer remote on the wall."]},
+    {"id": "smart_home.listening_for_ads",
+     "any": ["listening", "listens", "listen to me", "listening to me", "hear me", "hears me", "hearing me",
+             "eavesdrop", "eavesdropping", "spying", "spy on me", "recording me", "records me", "microphone"],
+     "also": [["ads", "ad", "advert", "adverts", "advertising", "advertisers", "targeted", "marketing", "show me",
+               "shows me", "showing me", "recommend", "recommends", "recommending", "suggests"],
+              ["phone", "phones", "iphone", "android", "smartphone", "@smart_speaker", "@smart_display", "siri",
+               "google", "instagram", "facebook", "tiktok", "app", "apps", "microphone", "mic", "laptop", "smart tv"]],
+     "not": ["podcast", "podcasts", "radio", "music", "song", "songs", "spotify", "pandora"],
+     "answers": ["Almost certainly not: researchers who tested thousands of apps found none secretly recording "
+                 "conversations to target ads, and doing it constantly would drain battery and data. The eerie ads "
+                 "come from tracking instead: your searches, location, the apps and sites you use and what people "
+                 "near you look up. Turning off ad personalization (Google's My Ad Center, Apple's Personalized Ads) "
+                 "and asking apps not to track cuts it down a lot."]},
     {"id": "smart_home.devices_disconnect",
      "any": ["disconnect", "disconnects", "disconnecting", "disconnected", "drop", "drops", "dropping",
              "dropped", "offline", "lose connection", "loses connection", "losing connection", "lost connection",

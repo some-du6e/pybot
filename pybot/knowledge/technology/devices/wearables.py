@@ -146,7 +146,8 @@ FACETS = [
                  "or battery-saver mode. If it's a few years old and still dies quickly, the battery itself may be "
                  "worn out."]},
     {"id": "wearables.sleep_accuracy",
-     "any": ["accurate", "accuracy", "inaccurate", "reliable", "trust", "precise", "how good is", "how good are",
+     "any": ["accurate", "accurately", "accuracy", "inaccurate", "reliable", "trust", "precise", "how good is",
+             "how good are",
              "really slept", "actually slept"],
      "also": [["@smartwatch", "@fitness_tracker", "@smart_ring", "@wearables", "tracker", "trackers", "sleep app",
                "sleep apps", "my watch", "my band", "my ring", "the watch", "the ring"],
@@ -191,6 +192,36 @@ FACETS = [
                  "and wash it inside out in a mesh bag on a gentle cold cycle. Skip fabric softener and bleach, "
                  "which can damage the sensors and conductive threads, and let it air-dry rather than going in the "
                  "dryer. Check the care label too, since some brands ask for hand-washing only."]},
+    {"id": "wearables.without_phone",
+     "any": ["without my phone", "without a phone", "without the phone", "without an iphone", "without my iphone",
+             "phone nearby", "phone is not nearby", "leave my phone", "leave the phone", "phone at home", "standalone",
+             "need a phone", "need my phone", "need an iphone", "need the phone", "own data plan", "cellular", "lte",
+             "esim"],
+     "also": [["@smartwatch", "@fitness_tracker"]],
+     "not": ["kid", "kids", "child", "children", "son", "daughter"],
+     "answers": ["Partly. Without your phone, a watch still tracks workouts, steps, heart rate and sleep, plays "
+                 "downloaded music and can pay by tap, then syncs later; texts, calls and app alerts need the phone "
+                 "in Bluetooth range or on the same Wi-Fi. A cellular (LTE) model with its own plan, usually about "
+                 "$10 a month, calls, texts and streams on its own. An Apple Watch still needs an iPhone to set up."]},
+    {"id": "wearables.water",
+     "any": ["swim", "swimming", "swims", "pool", "shower", "showering", "waterproof", "water resistant",
+             "water resistance", "water proof", "get wet", "in the water", "ocean", "hot tub", "sauna", "5 atm",
+             "snorkel", "snorkeling", "surfing", "dive", "diving"],
+     "also": [["@smartwatch", "@fitness_tracker", "@smart_ring"]],
+     "not": ["swim workout", "swimming workout", "laps burn", "calories"],
+     "answers": ["Most are rated water resistant to 50 m (5 ATM), which covers swimming laps, showers and rain, and "
+                 "many have a swim mode that counts lengths. They aren't made for diving, water-skiing, hot tubs or "
+                 "saunas, where heat and pressure wear down the seals, so rinse yours with fresh water after the "
+                 "pool or sea. Check your model, since some budget bands are only splash-proof."]},
+    {"id": "wearables.display_glasses_movies",
+     "any": ["movie", "movies", "netflix", "films", "tv shows", "watch videos", "watching videos", "watch a movie",
+             "big screen", "virtual screen", "gaming", "play games", "steam deck", "nintendo switch"],
+     "also": [["@smart_glasses", "display glasses", "video glasses"]],
+     "not": ["recording", "record", "film people", "filming", "livestream", "live stream", "post"],
+     "answers": ["Yes, display glasses like Xreal and Viture are great for flights and commutes: plug them into your "
+                 "phone, tablet, laptop or Switch with a USB-C cable (some phones need an adapter) and they show a big "
+                 "virtual screen only you can see. Download your movies first, since plane Wi-Fi rarely streams "
+                 "well. Camera glasses like the Ray-Ban Meta have no display, so they can't play video."]},
     {"id": "wearables.apple_watch_android",
      "any": ["android", "samsung", "pixel", "galaxy phone", "galaxy s"],
      "also": [["apple watch", "apple watches"], ["work", "works", "use", "compatible", "connect", "pair", "with"]],
@@ -242,7 +273,7 @@ FACETS = [
                  "The numbers are estimates rather than lab-accurate, so watch the trends over weeks. Smart rings "
                  "like the Oura and Garmin or Fitbit devices are known for good sleep tracking."]},
     {"id": "wearables.watch_accuracy",
-     "any": ["accurate", "accuracy", "reliable", "trust"],
+     "any": ["accurate", "accurately", "accuracy", "inaccurate", "reliable", "trust"],
      "also": [["@smartwatch", "@fitness_tracker", "@smart_ring"],
               ["heart rate", "calorie", "calories", "steps", "sleep", "blood pressure", "oxygen", "data",
                "readings", "health"]],

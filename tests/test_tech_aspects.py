@@ -38,6 +38,16 @@ HITS = [
     ("If I clear my cookies, will I lose my saved logins?", "technology.web_basics.cache_cookies"),
     ("What were punched cards used for in old computers?", "technology.web_basics.punch_cards"),
     ("Can my MacBook get a virus?", "technology.web_basics.mac_antivirus"),
+    ("I tapped a link in a sketchy email and typed my password. What now?",
+     "technology.security_aspects.clicked_link"),
+    ("Should I let Safari remember my passwords?", "technology.security_aspects.browser_passwords"),
+    ("Do I need to change my passwords every few months?", "technology.security_aspects.change_passwords"),
+    ("Is it risky to let apps use my precise location?", "technology.security_aspects.location_permissions"),
+    ("How do I download my playlists on Apple Music for a long flight?", "technology.apps_aspects.offline_music"),
+    ("Can I download Disney Plus movies to watch on the plane?", "technology.apps_aspects.offline_video"),
+    ("Do I have to pay for Google Sheets?", "technology.apps_aspects.google_docs_free"),
+    ("Can my manager see my screen during a Zoom meeting if I'm not sharing?",
+     "technology.video_calls.boss_can_see"),
 ]
 
 MISSES = [
@@ -56,9 +66,13 @@ MISSES = [
     "How do I deal with a jealous friend?",
     "Can I return shoes I bought online for a refund?",
     "What's the best way to bake chocolate chip cookies?",
+    "How do I change my password on Netflix?",
+    "Should I share my location with my teenager?",
+    "My Google Drive storage is full. How do I free up space?",
 ]
 
-PREFIXES = ("technology.app_store.", "technology.social_aspects.", "technology.web_basics.")
+PREFIXES = ("technology.app_store.", "technology.social_aspects.", "technology.web_basics.",
+            "technology.security_aspects.", "technology.apps_aspects.")
 
 
 def note(msg):

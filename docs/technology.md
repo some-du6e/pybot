@@ -23,6 +23,8 @@ Knowledge files in `pybot/knowledge/technology/`, one per sub-topic:
 | `app_store.py` | app refunds, cancelling subscriptions and trials, kids' in-app purchases, publishing fees, which language apps use, no-code app and website builders |
 | `social_aspects.py` | how often to post, video length, getting views, paid ads, which metrics matter (engagement rates: `entertainment/social_music_aspects.py`); comparing yourself, opening apps on autopilot, taking a break |
 | `web_basics.py` | 404 and 5xx errors, what a server does, 2.4/5/6 GHz, censorship by country, what's blocked in China, what clearing cache or cookies does, punch cards, ENIAC, antivirus on a Mac |
+| `security_aspects.py` | after clicking a suspicious link, browser-saved passwords, how often to change passwords, location permissions |
+| `apps_aspects.py` | downloading music or shows to play offline, whether Google Docs is free |
 
 Devices (buying phones, laptops, cameras, wearables, smart home) are covered by the devices module: see "Devices" below.
 Plain "what is X?" definitions usually go to the glossary module (`pybot/glossary/`, score
@@ -135,6 +137,7 @@ The `syn-` twins ask a practical aspect of a dev topic ("my smartwatch dies by n
 definition the real prompt asked for. Owners' asks sit at the top of each device file's `FACETS`, ahead
 of the broad facets: freeze motion, stabilization, RAW editors, film cost and developing, lens adapters;
 watch battery, sleep accuracy, glasses wearers, camera-glasses recording, washing smart clothing; smart
-plug ideas, deleting voice recordings, devices dropping off Wi-Fi. Name only the product asked about:
+plug ideas, deleting voice recordings, devices dropping off Wi-Fi, bulb standby power and dimmers, devices
+without internet, "is my phone listening for ads"; watches without a phone, swimming, display glasses for movies. Name only the product asked about:
 the Alexa recordings reply scored 0.30 with the reference's own steps plus Google and Siri steps, and
 0.75 once it covered Alexa alone.

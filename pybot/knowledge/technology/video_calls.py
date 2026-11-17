@@ -189,4 +189,16 @@ ENTRIES = [
                  "to ask at the start: \"Mind if I record this so I can take notes?\""],
      "ask": "",
      "weight": 0.1},
+    {"id": "technology.video_calls.boss_can_see",
+     "any": ["boss see", "boss know", "employer see", "employer know", "manager see", "manager know", "company see",
+             "company know", "work see", "it see", "monitor me", "monitoring me", "track what i do", "spy on me",
+             "see my screen", "see what i am doing", "see what i do", "see my activity", "see my other tabs",
+             "see my tabs", "see my desktop", "track my activity"],
+     "also": [VIDEO_CALL + ["call", "calls", "meeting", "meetings", "slack", "work computer", "work laptop",
+                            "company laptop", "company computer"]],
+     "answers": ["On a call, people only see what you choose to share: your camera and the window or screen you "
+                 "share, not the rest of your computer, though Teams and Slack show your status (Available, Away) "
+                 "from your activity. On a company-owned laptop, IT can install monitoring software that logs apps, "
+                 "websites and even screenshots, so keep personal browsing to your own devices."],
+     "ask": ""},
 ]

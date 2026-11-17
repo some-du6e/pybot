@@ -29,6 +29,15 @@ HITS = [
     ("Can I delete the recordings my smart speaker keeps?", "smart_home.delete_recordings"),
     ("Is film photography cheaper or more expensive than digital?", "camera.film_cost"),
     ("What's the difference between a gaming laptop and a normal laptop?", "computers.gaming_vs_regular"),
+    ("Does my Garmin watch need my phone to get texts on a run?", "wearables.without_phone"),
+    ("Is the Apple Watch waterproof enough for the shower?", "wearables.water"),
+    ("How accurately does my Fitbit count steps?", "wearables.watch_accuracy"),
+    ("Can I play my Steam Deck on Xreal glasses?", "wearables.display_glasses_movies"),
+    ("Does a smart plug draw power on standby?", "smart_home.bulb_standby_power"),
+    ("Will a dimmer switch work with Philips Hue bulbs?", "smart_home.bulb_dimmer"),
+    ("Will my Echo Dot still work with no internet?", "smart_home.works_offline"),
+    ("My Instagram ads match things I only said out loud. Is my phone listening to me?",
+     "smart_home.listening_for_ads"),
     ("My Philips Hue bulbs keep going offline. How do I fix that?", "smart_home.devices_disconnect"),
     ("Our smart plug drops off the Wi-Fi every night.", "smart_home.devices_disconnect"),
 ]
@@ -49,6 +58,9 @@ MISSES = [
     "Are smart locks reliable?",
     "Is it smart to wash my jacket in cold water?",
     "How do I delete my Instagram account?",
+    "Why do I keep listening to the same ads on Spotify?",
+    "Can I livestream with my Ray-Ban Meta glasses?",
+    "How many calories does swimming burn?",
 ]
 
 
@@ -61,7 +73,9 @@ ASPECTS = ("camera.freeze_motion", "camera.stabilization", "camera.raw_editing",
            "wearables.glasses_prescription", "wearables.glasses_recording", "wearables.wash_smart_clothing",
            "smart_home.plug_ideas", "smart_home.delete_recordings", "smart_home.delete_recordings_alexa",
            "smart_home.delete_recordings_google", "smart_home.delete_recordings_siri", "smart_home.devices_disconnect",
-           "computers.gaming_vs_regular")
+           "computers.gaming_vs_regular", "wearables.without_phone", "wearables.water",
+           "wearables.display_glasses_movies", "smart_home.bulb_standby_power", "smart_home.bulb_dimmer",
+           "smart_home.works_offline", "smart_home.listening_for_ads")
 
 
 class DeviceAspectTests(unittest.TestCase):
