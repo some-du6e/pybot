@@ -77,3 +77,13 @@ What the gate showed on the 1198 dev and val prompts:
   sentences before you merge a row.
 - Not on main: a `shopping` aspect for streets, malls and markets, separate from souvenirs. Today
   "Where's the best shopping in Paris?" gets the Paris souvenir list.
+
+## Asks travel_destinations leaves to others (L2-w20)
+
+- Definition and meaning asks (`_DEFINE_FOCUS`): "What is a ryokan?", "What do cherry blossoms
+  symbolize?", "Why are cows sacred in India?", "What's the story behind X?". The glossary answers
+  them; holidays, festivals and customs live in `pybot/glossary/travel_culture.py`.
+- Cause asks that only hit the best-time cell (`_CAUSE_FOCUS`): "Why is London so rainy?", "How
+  does climate change affect Venice?". A "why" that names the trip ("Why is spring a good time to
+  visit Japan?") keeps the cell. Climate by place is #194.
+- None of these shapes is in dev or val (0 changed replies), so they only pay off on gold.

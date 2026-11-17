@@ -58,3 +58,10 @@ Add an entry to the table for its subject (keep files under about 50 KB, split b
   sense-tagged entries answer nothing without context ("What is a virus?").
 - `tests/test_glossary.py` checks that no name has two default entries.
 - Do not copy dev prompts or references; write the definition in your own words.
+- Symbol asks ("What do cherry blossoms symbolize in Japan?", "Why is Diwali so important to
+  Hindus?", "asked what sakura represent") use mode `symbol`: whole names only (no qualifier
+  split, so "the stars on the flag" is not "stars"), and only a definition that says what the
+  thing means (`_SAYS_MEANING`: symbol, sacred, tradition, celebrate...) answers.
+- Holiday definitions in textbook wording ("X is the Hindu festival of lights celebrated...") hit
+  the copy check by accident: lead with your own sentence shape (the date, who keeps it, what
+  people do).
