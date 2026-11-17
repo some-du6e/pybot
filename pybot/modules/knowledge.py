@@ -20,6 +20,7 @@ import re
 from ..compose.text import pick
 from ..core import registry
 from ..core.types import Candidate
+from ..understanding import senses
 from ..understanding.normalize import normalize
 
 
@@ -31,19 +32,27 @@ class _Phrase(object):
         self.star = raw.endswith("*")
         self.text = normalize(raw.rstrip("*"))
         self.nwords = len(self.text.split())
-        self._rx = re.compile(r"(?:^| )" + re.escape(self.text) + r"[a-z0-9']*(?= |$)") if self.star and self.text else None
+        self._rx = None
+        if self.star and self.text:
+            head, _, last = self.text.rpartition(" ")
+            skip = senses.prefix_exceptions(last)  # "tent*" must not match "tenth"
+            guard = r"(?!(?:" + "|".join(map(re.escape, skip)) + r")(?= |$))" if skip else ""
+            self._rx = re.compile(r"(?:^| )" + (re.escape(head) + " " if head else "") + guard
+                                  + re.escape(last) + r"[a-z0-9']*(?= |$)")
 
     def fixed_words(self):
         """Words that must appear exactly (a starred last word is only a prefix)."""
         words = self.text.split()
         return words[:-1] if self.star else words
 
-    def match(self, turn):
+    def match(self, turn, seen=None):
+        """`seen` is (text, padded) as the entry sees the message (senses.View), else the turn's."""
         if not self.text:
             return False
+        text, padded = seen or (turn.text, turn.padded)
         if not self.star:
-            return (" " + self.text + " ") in turn.padded
-        return self._rx.search(turn.text) is not None
+            return (" " + self.text + " ") in padded
+        return self._rx.search(text) is not None
 
 
 class _Entry(object):
@@ -110,9 +119,11 @@ class Knowledge(object):
         if self._entries is None:
             self._load()
         best = None
+        view = senses.View(turn.text)  # words used in another sense can not pick or gate an entry
         for idx in sorted(self._candidates(turn)):
             e = self._entries[idx]
-            hits = [p for p in e.any if p.match(turn)]
+            seen = view.pair_for(e.id)
+            hits = [p for p in e.any if p.match(turn, seen)]
             if not hits:
                 continue
             if any(p.match(turn) for p in e.not_):
@@ -120,7 +131,7 @@ class Knowledge(object):
             groups = 0
             ok = True
             for group in e.also:
-                if any(p.match(turn) for p in group):
+                if any(p.match(turn, seen) for p in group):
                     groups += 1
                 else:
                     ok = False

@@ -70,13 +70,68 @@ SENSES = [
     )),
 
     # Grammar, not stress: "the past tense of swim", "which tense".
-    ("tense", ("health.",), (
+    ("tense", ("health.", "fitness.yoga"), (
         r"(?:past|present|future|perfect|continuous|progressive|simple|conditional|imperfect|preterite"
         r"|pluperfect|verb|verbs|grammatical|grammar|english|spanish|french|german|italian|japanese|latin"
         r"|which|what|wrong|right|correct|same|different) @",
         r"@ (?:of|forms?|ending|endings|conjugation|conjugations|rules?|markers?|agreement|shifts?|consistency)",
     )),
-    ("tenses", ("health.",), (r"@(?! up)",)),
+    ("tenses", ("health.", "fitness.yoga"), (r"@(?! up)",)),
+
+    # A kitchen or bathroom sink: not things that sink or float.
+    ("sink sinks", ("school.",), (
+        r"(?:kitchen|bathroom|stainless steel|stainless|steel|porcelain|ceramic|granite|composite|farmhouse"
+        r"|double|utility|laundry|bar|vanity|undermount|pedestal|clogged|leaky|leaking|smelly|dirty|my|the"
+        r"|your|our|this|that|new|old) @",
+        r"@ (?:drain|drains|faucet|faucets|tap|taps|is clogged|is draining|drains slowly|is leaking|smells"
+        r"|stinks|trap|stopper|disposal|garbage disposal|cabinet|cabinets|basin|sprayer|strainer|plug|pipe"
+        r"|pipes)",
+    )),
+
+    # Putting in a swimming pool: not swimming for exercise.
+    ("swimming", ("fitness.", "sports.swimming"), (
+        r"@ pools? (?:installation|install|installed|cost|costs|price|prices|maintenance|cleaning|filter"
+        r"|filters|pump|pumps|chemicals|chemical|cover|covers|heater|heaters|liner|liners|ladder|deck|fence"
+        r"|alarm|worth|in my backyard|in the backyard|in our backyard|safety)",
+        r"(?:put|putting|install|installing|build|building|get|getting|add|adding|clean|cleaning|maintain"
+        r"|maintaining|heat|heating|open|opening|close|closing|winterize|winterizing|drain|draining|fill"
+        r"|filling|own|owning|buy|buying) (?:in )?(?:a |the |our |my |an )?(?:new |above ground |inground"
+        r" |in ground |backyard |small |big )?@ pools?",
+    )),
+
+    # A stainless steel sink, fridge or bottle: not stainless steel pans.
+    ("stainless steel", ("cooking.cookware",), (
+        r"@ @ (?:sink|sinks|fridge|fridges|refrigerator|refrigerators|appliance|appliances|dishwasher|oven"
+        r"|range|microwave|watch|watches|water bottle|water bottles|bottle|bottles|tumbler|tumblers|jewelry"
+        r"|ring|rings|necklace|earrings|countertop|countertops|counter|backsplash|grill|shower|tub|straws)",
+    )),
+
+    # The size of a tent, a TV or a portion: not clothing sizes.
+    ("size sizes sizing", ("fashion.",), (
+        r"@ (?:tent|tents|bed|beds|mattress|mattresses|tv|tvs|television|room|rooms|rug|rugs|house|houses"
+        r"|apartment|crate|dog crate|cage|tank|fish tank|aquarium|bike|bikes|frame|suitcase|suitcases|luggage"
+        r"|carry on|backpack|backpacks|pot|pots|pan|pans|turkey|portion|portions|font|file|files|photo|photos"
+        r"|image|images|screen|monitor|generator|air conditioner|ac|furnace|water heater|grill|cooler|kayak"
+        r"|surfboard|snowboard|skis|helmet|car seat|stroller|battery|engine|drill bit|tire|tires|wheel|wheels"
+        r"|cake pan|baking dish|crib|desk|table|couch|sofa|bookshelf|kitchen|garage|yard|lot|pool|hot tub"
+        r"|class|classes|team|dog|puppy|cat|litter box|kennel|fridge|refrigerator|freezer|dishwasher|oven"
+        r"|microwave|laptop|tablet|phone|ring light|planter|pots for)",
+        r"(?:portion|serving|font|file|screen|room|house|family|class|group|team|batch|sample|bed|mattress"
+        r"|lot|tank|engine|pool|tire|wheel|frame|crate|bike|breed|litter|pot|serving) @",
+    )),
+
+    # Hair or teeth falling out: not a family falling-out.
+    ("fall falls falling fell fallen", ("family.",), (
+        r"(?:hair|hairs|tooth|teeth|filling|fillings|eyelashes|eyebrows|stuffing|screw|screws|lens|feathers"
+        r"|fur|clumps)(?: is| are| keeps| kept| started| starts| has been| have been| has| have| that is"
+        r"| that keeps| just| still)? @ out",
+        r"@ out (?:in|of) (?:clumps|the shower|my head|his head|her head)",
+    )),
+
+    # Cooling a hot drink, too hot to drink: not hot drinks to try.
+    ("hot", ("food.drinks",), (
+        r"(?:cool|cooling|cooled) (?:down |off )?(?:a |my |the |your |this |that )?@", r"too @ to (?:drink|eat|hold|touch)",
+    )),
 
     # A TV or sports season, a holiday or flu season, seasoning food, Vivaldi or the hotel:
     # not Earth's seasons.
@@ -154,7 +209,7 @@ SENSES = [
     )),
 
     # An illness: not computer security.
-    ("virus viruses", ("tech.",), (
+    ("virus viruses", ("tech.", "technology."), (
         r"(?:caught|catch|catching|picked up|fighting|fighting off|fight off|recovering from|recover from"
         r"|getting over|got over|get over|coming down with|came down with|sick with|ill with)"
         r" (?:a |the |this |that |some |some kind of |some sort of )?(?:nasty |bad |stomach |tummy |viral"
@@ -399,7 +454,7 @@ SENSES = [
     )),
 
     # A crash diet or course, a sugar crash, crashing on a couch: not a computer or car crash.
-    ("crash crashes crashing crashed", ("tech.", "transport."), (
+    ("crash crashes crashing crashed", ("tech.", "technology.", "transport."), (
         r"(?:sugar|energy|caffeine|afternoon|blood sugar|post lunch|carb|carbs|stock|stock market|market"
         r"|housing|housing market|crypto|emotional|mental|adrenaline|dopamine) @",
         r"@ (?:diet|diets|dieting|course|courses|pad|pads|landing|landings|helmet|cymbal|cymbals|out"
@@ -559,6 +614,11 @@ class View(object):
         self.text = text
         self.found = find(text)
         self._cache = {}
+
+    def pair_for(self, topic_id):
+        """(text, " " + text + " ") as `topic_id` sees it, or None when nothing is blanked for it."""
+        seen = self.text_for(topic_id)
+        return None if seen is self.text else (seen, " " + seen + " ")
 
     def text_for(self, topic_id):
         if not self.found:
