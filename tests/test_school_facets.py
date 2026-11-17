@@ -3,7 +3,8 @@
 - stages (pybot/modules/stages.py over pybot/knowledge/stages/): one position in a life cycle or
   process, the stage after or before a named one, the count, and what a young stage turns into;
 - feeling-to-color asks (pybot/knowledge/school/colors_feelings.py);
-- big-number names (pybot/glossary/number_names.py, pybot/knowledge/school/number_names.py).
+- big-number names (pybot/glossary/number_names.py, pybot/knowledge/school/number_names.py);
+- planet facts (pybot/modules/planet_facts.py): day and year length, travel time, gravity, moons, distance.
 
 Messages are invented; near misses from other areas must keep their own answers."""
 
@@ -149,6 +150,39 @@ class NumberNamesTest(unittest.TestCase):
         for m in ["What is a score in basketball?", "What's a good credit score?", "How many zeros are in a billion?"]:
             c = ask(m)
             self.assertFalse(c.text.startswith(("As a number, a score", "Each name is 1,000")), "%r -> %s" % (m, c.note))
+
+
+class PlanetFactsTest(unittest.TestCase):
+    """pybot/modules/planet_facts.py: one number about a named planet, the Moon or Pluto."""
+
+    def note(self, msg):
+        from pybot.modules.planet_facts import answer
+        from pybot.understanding.normalize import make_turn
+        found = answer(make_turn(msg).text)
+        return found[0] if found else None
+
+    def test_cells(self):
+        cases = {
+            "how many hours are in a day on saturn": "saturn.day",
+            "How long does it take Neptune to orbit the sun?": "neptune.year",
+            "what's the length of a year on pluto": "pluto.year",
+            "how long would a trip to Jupiter take?": "jupiter.travel",
+            "How long would it take a rocket to reach Saturn?": "saturn.travel",
+            "If I weigh 100 pounds, how much would I weigh on Mars?": "mars.gravity",
+            "what are Jupiter's moons called": "jupiter.moons",
+            "Why does Venus have no moons?": "venus.moons",
+            "how far is pluto from the sun": "pluto.distance",
+            "How long does the moon take to spin once?": "moon.day",
+        }
+        for msg, want in cases.items():
+            self.assertEqual(self.note(msg), want, msg)
+
+    def test_other_senses_and_known_facts_stay_out(self):
+        for msg in ("How long does it take Earth to go around the sun?", "how far away is the moon",
+                    "Is it safe to eat fish with mercury?", "What's my horoscope if Venus is in Leo?",
+                    "How long would it take to walk to the moon?", "how long does sunlight take to get to mars",
+                    "What is the Mars bar made of?", "Does the moon's gravity affect the ocean tides?"):
+            self.assertIsNone(self.note(msg), msg)
 
 
 if __name__ == "__main__":
