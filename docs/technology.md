@@ -111,3 +111,16 @@ also match a plural ending, so a `not` entry "window" also blocks "windows".
   with real product lines, numbers and one practical tip. Most dev/val device prompts are now
   covered; facets added for unseen asks (AirPods, eSIM, old phones) did not move dev or val, so
   bundle such additions with a fix that does.
+
+## Usage hours, repairs, kinds and uses
+
+- `modules/screen_hours.py`: "is N hours a day of social media / phone / screens / TV normal?" compares the
+  number with averages (2 h 20 min social, about 4 h phone, close to 7 h all screens, 3 h TV). Kids, teens and
+  gaming are left to Family and `hobbies.gaming.how_much`.
+- `knowledge/technology/repair.py`: can I fix it myself (screen, battery), screen repair cost, repair or
+  replace, broken keys. Answers follow the device named (phone, tablet, laptop).
+- `knowledge/lists/tech_types.py`: kinds of computers, parts, app stores, software, networks, connections,
+  storage, memory, cables, I/O devices, cyber attacks, AI, websites, robots, mice. Device `types` texts live
+  in the devices tables; on their own they moved no dev or val reply (bundle such additions).
+- `modules/tech_uses.py` + `knowledge/technology/tech_uses_data.py`: how a technology is used overall or in
+  a field (a tech x field table). A field without a cell gets the overview at 0.6.
