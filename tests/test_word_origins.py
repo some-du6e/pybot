@@ -3,7 +3,6 @@ where the thing itself comes from, which stay with other modules."""
 
 import unittest
 
-from pybot import Bot
 from pybot.core.types import Context
 from pybot.knowledge.school import word_origins as data
 from pybot.modules.word_origins import MODULE
@@ -61,9 +60,12 @@ class WordOrigins(unittest.TestCase):
                 self.assertEqual(note(msg), "")
 
     def test_the_word_outranks_the_food_origin(self):
-        c = Bot(seed=0).respond("Where does the word chocolate come from?")
-        self.assertEqual(c.note, "origin:chocolate")
-        self.assertNotEqual(Bot(seed=0).respond("Where does chocolate come from?").module, "word_origins")
+        # Knowledge entries cap at 0.92, so "the word chocolate" beats the food-origin entry, while a plain
+        # "where does chocolate come from" gets nothing here and stays with food.
+        found = MODULE.propose(make_turn("Where does the word chocolate come from?"), Context(1, {}, []))
+        self.assertEqual(found[0].note, "origin:chocolate")
+        self.assertGreater(found[0].score, 0.92)
+        self.assertEqual(note("Where does chocolate come from?"), "")
 
     def test_table_is_well_formed(self):
         for k, v in data.ALIASES.items():
