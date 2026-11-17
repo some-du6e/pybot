@@ -10,7 +10,7 @@ Exercise, dance, water and winter activities are rows in the sports tables, answ
 | `pybot/knowledge/sports/water_winter.py` | kayaking, canoeing, paddleboarding, sailing, scuba, snorkeling, water skiing, curling, snowshoeing |
 | `pybot/knowledge/sports/more_activities.py` | handball, netball, ultimate, dodgeball, kickball, polo, Gaelic football, hurling, Australian rules, horse riding, mountain biking, BMX, roller skating, parkour, trampolining, pool, disc golf |
 | `pybot/knowledge/sports/cells_everyday.py` | extension entries (no `names`): wear and muscles cells for rows defined in other files (tennis, golf, soccer...) |
-| `pybot/knowledge/sports/cells_profiles.py` | extension entries: popular, benefits, safety and age cells for popular sports that lacked them (skateboarding, surfing, hockey, skiing, softball...) |
+| `pybot/knowledge/sports/cells_profiles.py` | extension entries: popular, benefits, safety, age, injuries, learn-time and cost cells for popular sports that lacked them (skateboarding, surfing, hockey, skiing, softball...) |
 | `pybot/compare/activities.py` | canoe vs kayak, kayak vs paddleboard, snorkel vs scuba, trail vs road and treadmill vs outdoor running, mat vs reformer, tai chi vs yoga |
 
 ## Adding a row
@@ -56,5 +56,6 @@ Exercise, dance, water and winter activities are rows in the sports tables, answ
   val reply and one dev reply (running form, 0.30 -> 0.78): these asks are rare in dev and val,
   so the rows are for gold and for users. Keep them specific and veto near misses.
 - Batch 3 (team and outdoor rows, plan-to-start context) and the precision fixes also changed no
-  dev or val reply. To find gaps, print which popular sports lack a cell (loop over
+  dev or val reply. Filling popular-sport gaps (popular, benefits, safety, age) was the first change
+  to move a val reply (+0.010 val): the common asks about common sports carry over, rare activities don't. To find gaps, print which popular sports lack a cell (loop over
   `sports._BY_ID` after `sports._load()`) and fill them with extension entries.

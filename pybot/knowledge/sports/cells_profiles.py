@@ -1,6 +1,6 @@
 """Extension entries (no "names", see pybot/modules/sports.py) that fill the commonest profile
 gaps of sports defined in other files (task #77): is it popular and where, its benefits, is it
-safe, and what age kids can start. They fill gaps only, so a row's own cell always wins.
+safe, what age kids can start, common injuries, how long it takes to learn and what it costs. They fill gaps only, so a row's own cell always wins.
 Swimming, running and hiking benefits stay with the examples lists (fitness.benefits_*)."""
 
 SPORTS = [
@@ -226,4 +226,125 @@ SPORTS = [
     {"id": "cycling",
      "age": "Most kids learn to ride a bike between about 3 and 7, often starting on a balance bike at 2 or 3, which "
             "makes pedaling easier later. Adults can learn too, with a few sessions on a flat, quiet path."},
+    # ---- common injuries ----
+    {"id": "snowboarding",
+     "injuries": "The most common snowboarding injuries are wrist sprains and fractures from falling onto outstretched "
+                 "hands, then shoulder, collarbone and tailbone injuries; knee injuries are rarer than in skiing. Wrist "
+                 "guards, a helmet and learning to fall onto your forearms prevent the worst of them."},
+    {"id": "surfing",
+     "injuries": "Most surfing injuries are cuts and bruises from your own board or fins, plus sprains, shoulder strain "
+                 "from paddling and scrapes on reef or rocks. Wear a leash, cover your head when you fall, and pick "
+                 "spots that suit your level, checking for rocks and rip currents."},
+    {"id": "skateboarding",
+     "injuries": "Common skateboarding injuries are wrist sprains and fractures, ankle sprains, scrapes and, more "
+                 "seriously, head injuries. A helmet, wrist guards and knee and elbow pads prevent most of them, and "
+                 "learning to fall and roll helps a lot.",
+     "learn_time": "Most beginners can push, balance and turn within a few sessions, and the ollie, the first real "
+                   "trick, usually takes a few weeks to a few months of practice. Skating a few times a week is the "
+                   "fastest way to progress.",
+     "cost": "Skateboarding is cheap: a good complete board costs about $80 to $150, a helmet and pads $50 to $100, and "
+             "skate parks are usually free. Shoes wear out fast, so budget for a new pair every few months if you "
+             "skate a lot."},
+    {"id": "climbing",
+     "aka": ["rock climber", "rock climbers", "boulderer", "boulderers"],
+     "injuries": "Climbing injuries are mostly overuse: finger pulley strains, shoulder and elbow tendon problems, plus "
+                 "ankle sprains from falling or jumping off boulders. Warm up your fingers, build up slowly, rest "
+                 "between hard sessions and land on the pads with bent knees.",
+     "learn_time": "You can climb easy routes in your first session, and most people move up several grades in their "
+                   "first few months with two or three sessions a week. Technique and finger strength take years to "
+                   "build, which is part of the fun."},
+    {"id": "martial_arts",
+     "injuries": "Most martial arts injuries are bruises, sprained fingers, wrists and ankles, and knee strain from "
+                 "kicks and pivots, with grappling arts adding shoulder and elbow strains. Good schools teach falling "
+                 "first, spar with control and use mouthguards and pads.",
+     "learn_time": "Most beginners learn the basics in a few months and earn a first belt after about 3 to 6 months of "
+                   "two or three classes a week. A black belt takes about 3 to 5 years in karate or taekwondo and "
+                   "around 10 in Brazilian jiu-jitsu."},
+    {"id": "figure_skating",
+     "injuries": "Common figure skating injuries are ankle sprains, knee pain such as jumper's knee, hip and back "
+                 "strain from jumps and spins, and wrist injuries from falls. Well-fitted skates, strength and "
+                 "flexibility work and gradual jump progressions prevent most of them.",
+     "cost": "Figure skating gets expensive as you progress: a session of group learn-to-skate classes costs about "
+             "$100 to $200, but competitive skaters pay for private coaching, ice time, skates ($300 to $1,000 or "
+             "more), costumes and competitions, often over $10,000 a year."},
+    {"id": "softball",
+     "injuries": "Softball injuries are mostly shoulder and elbow strain from throwing and windmill pitching, ankle and "
+                 "knee sprains from base running and sliding, and bruises or fractures from batted balls. Helmets with "
+                 "face guards, warming up and good sliding technique prevent most of them.",
+     "rules": "Softball is like baseball on a smaller field: the ball is bigger, it's pitched underhand from 43 feet in "
+              "fastpitch, and a game lasts seven innings. Fastpitch is the competitive version, while slow-pitch, "
+              "with a high, arcing pitch, is the popular recreational game."},
+    {"id": "lacrosse",
+     "injuries": "Common lacrosse injuries are ankle sprains and knee ligament tears from cutting, bruises and finger "
+                 "injuries from stick checks, and concussions, mainly in the boys' contact game. Helmets, gloves, pads "
+                 "and good checking technique keep the risk down.",
+     "cost": "Lacrosse costs more to start than many sports: a boys' stick, helmet, gloves and shoulder and arm pads "
+             "run about $300 to $500 new, while girls need only a stick, goggles and a mouthguard. Rec seasons cost "
+             "about $150 to $400, and club teams more."},
+    {"id": "cricket",
+     "injuries": "Cricket's common injuries are lower-back stress injuries in fast bowlers, hamstring strains from "
+                 "sprinting between the wickets, and broken fingers or bruises from the hard ball. Helmets, pads, "
+                 "gloves and workload limits for young bowlers prevent most of them."},
+    {"id": "track",
+     "injuries": "Track and field injuries depend on the event: hamstring strains in sprinters, shin splints and stress "
+                 "fractures in distance runners, ankle and knee injuries in jumpers, and shoulder and elbow strain in "
+                 "throwers. Gradual training, good spikes and a proper warm-up prevent most of them."},
+    {"id": "rowing",
+     "injuries": "Rowing's common injuries are lower-back pain, rib stress fractures from heavy training and wrist and "
+                 "forearm tendon strain, plus blisters on your hands. Good technique, driving with your legs first, "
+                 "core strength and building up gradually prevent most of them."},
+    {"id": "wrestling",
+     "injuries": "Common wrestling injuries are shoulder and knee sprains, neck strains, cauliflower ear and skin "
+                 "infections like ringworm. Headgear, clean mats, showering right after practice and learning to fall "
+                 "safely prevent most of them."},
+    {"id": "mma",
+     "injuries": "MMA injuries are mostly cuts and bruises, hand and foot fractures from striking, and knee and "
+                 "shoulder injuries from grappling, plus concussion risk in hard sparring and fights. Gloves, shin "
+                 "guards, controlled sparring and tapping early keep most training safe."},
+
+    # ---- how long to learn, what it costs ----
+    {"id": "soccer",
+     "learn_time": "Soccer is easy to start, since you only need a ball, but hard to master: most beginners pass and "
+                   "dribble comfortably after a few months of regular play. Adults catch up fastest by playing "
+                   "small-sided games every week and practicing touches against a wall."},
+    {"id": "basketball",
+     "learn_time": "The basics, dribbling, passing and a layup, take a few weeks, and most beginners feel comfortable "
+                   "in pickup games after a few months. A consistent jump shot and court sense take years, so shoot a "
+                   "few hundred shots a week.",
+     "cost": "Basketball is one of the cheapest sports: a ball costs $20 to $40, outdoor courts are free, and you "
+             "mainly need good basketball shoes ($60 to $150). Rec and school leagues usually cost $50 to $200 a "
+             "season, while travel or AAU teams can run into the thousands."},
+    {"id": "baseball",
+     "learn_time": "Baseball is one of the harder sports to learn, since hitting a pitched ball is famously difficult, "
+                   "and fielding and the rules take time too. Most beginners get comfortable throwing, catching and "
+                   "hitting in a season of regular practice, and batting cages speed that up.",
+     "cost": "Baseball is moderately expensive: a youth glove, bat, helmet and cleats cost about $150 to $400, and rec "
+             "leagues around $100 to $250 a season. Travel baseball costs far more, often $2,000 to $5,000 a year "
+             "with tournaments and travel."},
+    {"id": "hockey",
+     "learn_time": "Hockey is hard to learn mainly because of skating: most adults need a few months of lessons to "
+                   "skate comfortably, then another season to stickhandle and pass on the move. Once you can skate, "
+                   "you can join a beginner league."},
+    {"id": "volleyball",
+     "learn_time": "The basics, passing, setting and serving, take a few weeks, and most beginners enjoy rec games "
+                   "within a couple of months. Reading the game and hitting well take a few seasons, and beach "
+                   "volleyball is harder still.",
+     "cost": "Volleyball is cheap to play casually: a ball costs $20 to $50, and you only need court shoes and knee "
+             "pads. Rec leagues are affordable, but competitive youth club volleyball often costs $1,500 to $5,000 "
+             "or more a season with travel."},
+    {"id": "badminton",
+     "learn_time": "Badminton is easy to start, and most people can rally in their first session. Proper grips, "
+                   "footwork and shots like the clear and the drop take a few months of regular play, and a club or "
+                   "coach helps a lot."},
+    {"id": "pickleball",
+     "learn_time": "Pickleball is one of the easiest sports to learn: most people pick up the rules and play a real "
+                   "game in their first session and feel comfortable within a few weeks. The kitchen rule and the "
+                   "soft dinking game take a little longer."},
+    {"id": "table_tennis",
+     "learn_time": "Table tennis is easy to start, and most people rally in their first session. Spin, a good forehand "
+                   "loop and footwork take months of regular practice, and a club with a coach speeds things up."},
+    {"id": "gymnastics",
+     "learn_time": "Basic skills like forward rolls, cartwheels and handstands take a few months of classes, while "
+                   "advanced skills such as back handsprings usually take a year or more of regular training with a "
+                   "coach."},
 ]

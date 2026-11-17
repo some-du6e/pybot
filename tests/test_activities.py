@@ -86,6 +86,11 @@ class ActivitiesTest(unittest.TestCase):
         self.says("Is softball popular outside the US?", "Japan")
         self.says("What are the benefits of playing badminton?", "agility")
         self.says("Is cricket a dangerous sport?", "helmets")
+        self.says("My son just started snowboarding. What injuries are most common?", "wrist")
+        self.says("Is volleyball hard to learn as an adult?", "weeks")
+        self.says("Is basketball an expensive sport for kids?", "$")
+        self.says("What injuries do rock climbers usually get?", "finger")
+        self.says("What are the rules of softball?", "underhand")
 
     def test_water_and_winter(self):
         self.says("We're renting kayaks at the lake tomorrow. It's our first time, any advice?", "life jacket")
