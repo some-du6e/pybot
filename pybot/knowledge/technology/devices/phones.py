@@ -65,7 +65,7 @@ FACETS = [
              "how often should i buy a new", "how often should i replace", "time for a new phone",
              "time to get a new phone", "need a new phone", "get a new phone or"],
      "also": [["@smartphone", "@foldable_phone"]],
-     "not": ["upgrade my plan", "data plan", "storage upgrade"],
+     "not": ["upgrade my plan", "data plan", "storage upgrade", "battery", "batteries", "screen", "charging port"],
      "skip_intent": ["popular"],
      "answers": ["Upgrade when your phone stops getting software and security updates, it's too slow for the apps "
                  "you use, or the camera no longer does what you want. If the only problem is battery life, a "

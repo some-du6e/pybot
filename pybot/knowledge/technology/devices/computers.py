@@ -200,6 +200,18 @@ PAIRS = [
 ]
 
 FACETS = [
+    {"id": "computers.ram_upgrade",
+     "any": ["upgrade", "upgrading", "add more", "add ram", "adding ram", "install", "installing", "put in", "swap",
+             "replace", "replacing", "expand", "increase"],
+     "also": [["ram", "memory"], ["myself", "yourself", "on my own", "diy", "can i", "can you", "is it possible",
+                                  "how do i", "how to", "how can i", "is it hard", "is it easy", "is it worth"],
+              _COMPUTERS],
+     "not": ["ram truck", "dodge ram", "sheep", "goat", "phone", "iphone", "storage", "ssd", "hard drive", "brain",
+             "memory card*", "sd card*"],
+     "answers": ["Usually yes on desktops and many Windows laptops: look up your model's RAM type (DDR4 or DDR5) and "
+                 "maximum with Crucial's System Scanner or the manual, buy a matching stick, and it's a few screws "
+                 "and a firm click into the slot. Many thin laptops and all recent MacBooks have memory soldered to "
+                 "the board, though, so check that yours has a free or removable slot first."]},
     {"id": "computers.ram",
      "any": ["ram", "gb of memory", "memory do i need", "how much memory", "16gb", "16 gb", "8gb", "8 gb", "32gb",
              "32 gb"],
