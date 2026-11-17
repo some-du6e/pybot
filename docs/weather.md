@@ -59,3 +59,19 @@ answers at 0.85.
   `generic.spectator` (0.76) answers "what should I wear for a hike in the snow?".
 - `fashion.occasion.concert` (+0.2 weight) answers rain-at-the-concert asks with a dry-weather
   outfit.
+
+## Dressing for the weather (`pybot/modules/weather_wear.py`, task #368)
+
+- What-to-wear asks that name the weather ("It's going to snow, what should I wear?", "50 degrees,
+  do I need a jacket?") get an outfit for the condition at 0.76, and a yes/no ask about one piece
+  (jacket, shorts, boots, umbrella, gloves, hat, jeans, layers) gets its verdict first at 0.80. The
+  temperature comes from the raw message (minus signs survive there); a bare number is Fahrenheit
+  unless it is 45 or under with hot or warm words. Bands: hot 85+, warm 75, mild 65, cool 55,
+  chilly 45, cold 33, freezing 10, bitter below.
+- It stays silent with no condition (the live reply and `fashion.weather.should_i_wear` answer
+  those), for wind or humidity alone (`weather.wear.wind`, `weather.wear.humid`), and for sports,
+  occasions, babies, pets, sleep and packing, which have their own entries.
+- Plain hot and cold asks used to get the fallback's weather rows, whose second sentence leaves
+  clothes (curtains, an ice scraper in the car): dev 0.78 -> 0.85 on both with clothes only.
+- Still wrong on main: "Storms forecast. Should I take an umbrella?" gets the live can't-see-the-
+  forecast reply, since the live rain ask reads "forecast" plus "umbrella" as "will it rain?".
