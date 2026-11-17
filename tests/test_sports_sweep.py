@@ -87,7 +87,7 @@ CASES = [
     ("I want to start rock climbing. Is it expensive?", "climbing.cost"),
     ("I want to start boxing for fitness. Do I need to spar?", "boxing.skill"),
     ("I want to start playing volleyball. What are the basic skills I should learn first?", "volleyball.beginner"),
-    ("I'm going ice skating for the first time. What should I wear?", "figure_skating.equipment"),
+    ("I'm going ice skating for the first time. What should I wear?", "figure_skating.wear"),
     ("Which position should my son play in soccer?", "soccer.position_choice"),
     ("I want to start playing baseball. What position should I try?", "baseball.position_choice"),
     # statements: "I'm looking for information about X.", "I'm a big fan of X."

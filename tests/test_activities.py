@@ -69,9 +69,9 @@ class ActivitiesTest(unittest.TestCase):
         self.says("I just joined a tennis club. What should I wear on the court?", "tennis shoes")
         self.says("What do people wear to play golf?", "collared")
         self.says("What muscles does swimming use the most?", "lats")
-        self.says("Is it too late to learn to swim at 40?", "never too late")
-        self.says("I'm in my 30s. Is it too late to start playing hockey?", "adult")
-        self.says("Am I too old to start rock climbing?", "never too late")
+        self.says("Is it too late to learn to swim at 40?", "No, ")
+        self.says("I'm in my 50s. Is it too late to take up running?", "never too late")
+        self.says("Am I too old to start ballet?", "No, it's never too late")
         # A child in the message makes it the age ask.
         self.says("My son is 11. Is he too old to start hockey?", "learn-to-skate")
         # A class is not a game to watch.

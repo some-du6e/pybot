@@ -363,7 +363,10 @@ _WATCHING = re.compile(r"(?:^| )(?:(?:going|go|headed|heading|taking \w+|take \w
                        r"|the stanley cup final|the nba finals|march madness|the final four))(?= |$|\?)")
 _PLAYING = re.compile(r"(?:^| )(?:play|playing|plays|compete|competing|my team|our team|i coach|coaching|race in|racing in"
                       r"|running in|i am running|swim in|tryouts?|trying out)(?= |$|\?)")
-SPECTATE_ASPECTS = frozenset([None, "beginner", "learn_time", "improve", "equipment", "etiquette"])
+SPECTATE_ASPECTS = frozenset([None, "beginner", "learn_time", "improve", "equipment", "etiquette", "first_time", "wear"])
+# A bare ask with one of these aspects keeps it over a situation named in the context.
+OWN_ASKS = frozenset(["wear", "muscles"])
+SITUATIONS = frozenset(["first_time", "beginner", "late_start"])
 # "My daughter has volleyball tryouts next week. How can she prepare?"
 _TRYOUT = re.compile(r"(?:^| )(?:try ?outs?|trying out|try out)(?= |$|\?)")
 TRYOUT_ASPECTS = frozenset([None, "training", "improve", "beginner"])
@@ -789,7 +792,8 @@ class Sports(object):
                 concern = _first_concern(text)
                 if concern:
                     whole = (concern, None)
-            if whole[0] is not None:
+            # "I'm going ice skating for the first time. What should I wear?" still asks what to wear.
+            if whole[0] is not None and not (aspect in OWN_ASKS and whole[0] in SITUATIONS):
                 aspect, skill = whole
         elif aspect is None or aspect in SKILL_BEATS:
             # "I'm working on my serve. Any tips to improve?", "I'm worried there won't be enough snow.
