@@ -92,6 +92,16 @@ ENTRIES = [
                  "basics. For a new puppy, Ian Dunbar's 'Before and After Getting Your Puppy' is a quick, practical "
                  "read."],
      "ask": ""},
+    {"id": "pets.dogs.hike_packing",
+     "any": ["what should i bring", "what should we bring", "what to bring", "what do i need", "what do we need",
+             "what should i pack", "what should we pack", "what to pack", "packing list", "bring", "pack"],
+     "also": [DOG, ["hike", "hikes", "hiking", "trail", "trails", "camping", "camp", "backpacking", "mountain*"]],
+     "not": NOT_DOG + _NEAR + ["find", "finding", "where can", "where should", "best trails", "good trails"],
+     "answers": ["For a hike with your dog, bring plenty of water and a collapsible bowl, snacks or a meal, poop bags, "
+                 "a 6-foot leash and ID tags, and a small first aid kit with gauze, a wrap and a tick remover. Rest in "
+                 "the shade on hot days, check paws and coat for ticks, burrs and cuts afterward, and build up to long "
+                 "or steep trails slowly."],
+     "ask": "How long is the hike, and how fit is your dog?"},
     {"id": "pets.dogs.trails",
      "any": ["hike", "hikes", "hiking", "trail", "trails", "walking route*", "camping", "camp"],
      "also": [DOG, ["dog friendly", "with my dog", "with our dog", "with a dog", "with dogs", "take my dog",

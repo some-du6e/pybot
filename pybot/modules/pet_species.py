@@ -492,6 +492,11 @@ _STRONG_KEEP = frozenset((
     "pet", "pets", "vet", "vets", "filter", "gallon", "gallons", "perch", "pellets", "flakes", "fishbowl", "owner",
     "owners", "breeder"))
 
+# "I have a fish and I'm worried about its health": having one is keeping one (the anti words
+# still veto "I have a fish recipe").
+_OWNS = re.compile(r"(?:^| )(?:i|we) (?:have|own) (?:a |an |two |three |four |some |a few |a couple of )?"
+                   r"(?:little |small |new |young |old |pet )?$")
+
 _CACHE = {}
 _FIELDS = frozenset(("id", "names", "parent", "cue", "not", "anti", "keep"))
 
@@ -624,7 +629,7 @@ def _ok(row, padded, idx, words):
     before = set(words[max(0, idx - 3):idx])
     if cue == "strong":
         return bool(before & {"pet", "pets", "fancy"}) or bool(strong - {"owner", "owners"})
-    return bool(before & _KEEP_WORDS) or bool(strong)
+    return bool(before & _KEEP_WORDS) or bool(strong) or bool(_OWNS.search(" ".join(words[max(0, idx - 6):idx]) + " "))
 
 
 def _refine(sid, focus, flat):

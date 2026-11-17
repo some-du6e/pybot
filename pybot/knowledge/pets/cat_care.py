@@ -54,4 +54,22 @@ ENTRIES = [
                  "baby gate, and let them share space once they eat calmly near each other; a little hissing is "
                  "normal."],
      "ask": "Is the new cat a kitten or an adult?"},
+    {"id": "pets.cats.collar",
+     "any": ["collar", "collars", "breakaway", "safety collar*", "id tag*", "name tag*"],
+     "also": [CATS],
+     "not": NOT_EATERS + DOG + ["flea collar*", "flea", "fleas", "cone", "e collar", "gps", "tracker*", "airtag*"],
+     "answers": ["Pick a breakaway (safety) collar for a cat: the buckle pops open if it snags on a branch or fence, so "
+                 "she can't get caught or choked. Fit it so two fingers slide underneath, add an ID tag with your phone "
+                 "number, and skip bells if they make her jumpy. A microchip is the backup if the collar comes off."],
+     "ask": "Does she go outdoors, or is she an indoor cat?"},
+    {"id": "pets.cats.flea_prevention",
+     "any": ["flea", "fleas", "flea prevent*", "flea treatment*", "flea medicine*", "flea meds", "flea product*"],
+     "also": [CATS],
+     "not": NOT_EATERS + DOG + ["house", "home", "carpet*", "couch", "sofa", "furniture", "yard", "everywhere",
+                                "flea market*", "natural"],
+     "answers": ["Use a vet-recommended monthly flea treatment made for cats all year round, even for indoor cats, "
+                 "since fleas ride in on shoes and other pets: Revolution Plus, Bravecto or Frontline Plus for Cats "
+                 "work well. Never use a dog flea product on a cat, since many contain permethrin, which is toxic to "
+                 "cats. Treat every pet in the home, and check her with a flea comb now and then."],
+     "ask": "Does she go outdoors, or live with a dog?"},
 ]

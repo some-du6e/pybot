@@ -45,7 +45,26 @@ class PetWellbeingTest(unittest.TestCase):
         ("What animals make good therapy pets?", "pets.people.therapy_animals"),
         ("How do I get an emotional support animal?", "pets.people.emotional_support"),
         ("My dog eats too fast. How can I slow him down?", "pets.dogs.eating_fast"),
+        ("What ingredients should a healthy dog food have?", "pets.food.good_ingredients"),
+        ("Are breakaway collars safe for my kitten?", "pets.cats.collar"),
+        ("I have a cat and I'm worried about fleas. How can I prevent them?", "pets.cats.flea_prevention"),
+        ("We're adopting a cat next week. How should we prepare?", "pets.adopt.prepare_home"),
+        ("Should I adopt from a rescue or a shelter? What's the difference?", "pets.adopt.rescue_vs_shelter"),
+        ("I'm worried about my dog being alone all day while I work.", "pets.dogs.alone_hours"),
+        ("We're taking our dog camping. What should we pack for him?", "pets.dogs.hike_packing"),
     ]
+
+    # Owning a fish or a bird makes it a kept animal (pet_species cells), but a fish allergy does not.
+    OWNED = [
+        ("I have a fish and I'm worried about its health. What are signs of illness?", "fish."),
+        ("We have a bird and I'm worried about her diet. What should she eat?", "bird."),
+    ]
+
+    def test_owned(self):
+        for msg, prefix in self.OWNED:
+            with self.subTest(msg=msg):
+                self.assertTrue(reply(msg).note.startswith(prefix), reply(msg).note)
+        self.assertFalse(reply("I have a fish allergy. What can I order at a restaurant?").note.startswith("fish."))
 
     # Human asks and dog asks that keep their own answers.
     NOT_PET_CARE = [

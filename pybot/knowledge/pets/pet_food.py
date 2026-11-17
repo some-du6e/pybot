@@ -163,6 +163,29 @@ ENTRIES = [
               "and \"Chicken Flavor\" just enough to taste."))],
      "ask": "",
      "weight": 0.05},
+    # "What are the best ingredients?": what a good food contains (the label entry says how to read one,
+    # the next entry what to avoid).
+    {"id": "pets.food.good_ingredients",
+     "any": ["best ingredients", "good ingredients", "healthy ingredients", "ingredients to look for",
+             "important ingredients", "key ingredients", "what ingredients", "which ingredients", "main ingredients",
+             "ingredients should", "nutrients", "nutritional needs"],
+     "also": [EATERS, FOOD + ["ingredients", "nutrients"]],
+     "not": NOT_EATERS + _DIETS + ["avoid", "bad", "harmful", "worst", "toxic", "toy*", "litter*", "treat*",
+                                   "shampoo*"],
+     "answers": [by_species(
+         cat=("A good cat food lists a named animal protein first, like chicken, turkey or salmon, since cats are "
+              "strict carnivores, with added taurine, a named fat such as chicken fat or fish oil, and few carbs. Look "
+              "for the AAFCO \"complete and balanced\" statement, and add wet food for the water cats need."),
+         dog=("A good dog food lists a named animal protein first, like chicken, beef, salmon or lamb, plus a named "
+              "fat such as chicken fat or fish oil for omega-3s, and digestible carbs like rice, oats or sweet potato. "
+              "Look for the AAFCO \"complete and balanced\" statement, and skip vague \"meat\" sources, artificial "
+              "colors and added sugar."),
+         pet=("The best pet foods list a named animal protein first, like chicken, turkey, salmon or lamb, plus a named "
+              "fat such as chicken fat or fish oil for omega-3s, with added vitamins and minerals (and taurine for "
+              "cats). Look for the AAFCO \"complete and balanced\" statement for your pet's life stage, and skip vague "
+              "\"meat\" sources, artificial colors and added sugar."))],
+     "ask": "Is it for a dog or a cat, and how old are they?",
+     "weight": 0.05},
     {"id": "pets.food.avoid_ingredients",
      "any": ["ingredient*", "additive*", "preservative*", "filler*", "by product*", "byproduct*"],
      "also": [EATERS, ["avoid", "bad", "harmful", "worst", "unhealthy", "steer clear", "stay away", "look out for",
