@@ -45,7 +45,7 @@ ENTRIES = [
              "things to check", "red flags", "history report", "carfax"],
      "also": [["used car", "used cars", "second hand car", "secondhand car", "pre owned", "first car", "car from a",
                "buying a car", "buy a car", "private seller", "dealer"]],
-     "not": ["rental", "rent", "ev", "electric"],
+     "not": ["rental", "rent", "ev", "electric", "car seat", "car seats", "booster seat"],
      "answers": ["Get a vehicle history report (Carfax or AutoCheck, plus the free NICB check for theft and flood "
                  "damage), then pay an independent mechanic about $100 to $200 to inspect it before you pay. On the "
                  "test drive, watch for warning lights, pulling, odd noises and rough shifting, and look for uneven "

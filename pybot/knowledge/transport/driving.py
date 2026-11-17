@@ -248,7 +248,8 @@ ENTRIES = [
                  "weight limit, then use a forward-facing seat with a harness to about age 5. A booster comes next "
                  "until the seat belt fits properly, around 4 ft 9 in (145 cm) and age 8 to 12, and kids belong in the "
                  "back seat until 13. Many fire stations check the fit for free."],
-     "ask": "How old is your child?"},
+     "ask": "How old is your child?",
+     "weight": 0.2},
     {"id": "transport.driving.road_rage",
      "any": ["road rage", "aggressive driver", "aggressive drivers", "aggressive driving", "tailgat*", "tailgating me",
              "tailgates me", "tailgater", "tailgaters", "riding my bumper", "on my bumper", "honking at me",

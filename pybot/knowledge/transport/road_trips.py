@@ -71,5 +71,6 @@ ENTRIES = [
                  "between about 2 and 6 am, when the body is sleepiest. Coffee helps for a while, and a 20-minute nap at "
                  "a rest stop helps more; if you're yawning, drifting or missing exits, pull over, since loud music and "
                  "an open window don't really work."],
-     "ask": ""},
+     "ask": "",
+     "weight": 0.1},
 ]
