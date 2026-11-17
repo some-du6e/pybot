@@ -55,6 +55,12 @@ LANDS = [
     ("Which dress pants are in style right now?", "fashion.pants"),
     ("Are maxi skirts trending right now?", "fashion.skirts"),
     ("I wear a medium in one store and a large in another. Why do sizes vary so much?", "fashion.goal.sizes_vary"),
+    # bags, boots and sport-named clothes with list rows of their own
+    ("Can you recommend a good camera bag?", "fashion.camera_bags"),
+    ("My baby is due soon. Which diaper bags are good?", "fashion.diaper_bags"),
+    ("Any suggestions for a good gym bag?", "fashion.gym_bags"),
+    ("What are some good snow boots?", "fashion.snow_boots"),
+    ("Which rain boots are worth buying?", "fashion.rain_boots"),
     # categories with trend rows of their own
     ("What's trending in streetwear these days?", "fashion.streetwear"),
     ("What's in style for formal wear this year?", "fashion.formal_wear"),
@@ -91,6 +97,8 @@ NEAR_MISSES = [
     ("What e-bikes are popular right now?", "fashion."),
     ("What are some fun date night ideas right now?", "fashion."),
     ("Why do pizza sizes vary so much between restaurants?", "fashion.goal.sizes_vary"),
+    ("What are some popular places to visit in New Jersey?", "fashion.jerseys"),
+    ("How much is a signed Michael Jordan jersey worth?", "fashion.jerseys"),
     ("What are the trending graduation party ideas this year?", "fashion."),
 ]
 

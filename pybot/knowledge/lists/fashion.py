@@ -366,7 +366,8 @@ LISTS = [
          "leather or canvas bag. A good watch and a matching belt lift any outfit.")]},
     {"id": "fashion.dresses",
      "any": ["dress", "dresses", "dress style*", "sundress*", "sun dress*", "cocktail dress*", "maxi dress*", "midi dress*", "slip dress*"],
-     "not": ["dress shoe*", "dress code*", "how to dress", "wedding dress*", "dress up"],
+     "not": ["dress shoe*", "dress code*", "how to dress", "wedding dress*", "dress up", "dress pants",
+             "dress trousers", "dress slacks", "dress shirt*", "dress socks", "dress watch*", "dress boot*"],
      "answers": ["Popular dress styles include the wrap dress, A-line, shift, slip dress, maxi, midi, sheath, "
                  "fit-and-flare and the little black dress. A wrap or A-line dress flatters most body shapes "
                  "and works for both day and evening."]},
