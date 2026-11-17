@@ -119,6 +119,14 @@ class SportsTest(unittest.TestCase):
         self.says("Is chess actually a sport?", "Olympic")
         self.says("Do Olympic athletes get paid for winning medals?", "37,500")
 
+    def test_context_skills(self):
+        self.says("We booked a ski week in Utah but I'm worried there won't be enough snow. Will the runs be open?", "snow guns")
+        self.says("Do ski resorts use fake snow?", "make their own snow")
+        self.says("Who was Joe DiMaggio?", "56-game")
+        self.says("Tell me about Chris Evert.", "French Opens")
+        self.not_ours("Should I use snow chains on the way to the ski resort?")
+        self.not_ours("I hurt my shoulder serving at tennis. Should I see a doctor?")
+
     def test_round_three_near_misses(self):
         self.not_ours("Can I play golf year round in Arizona?")
         self.not_ours("What is the best sports car for a new driver?")
