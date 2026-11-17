@@ -2,7 +2,11 @@
 
 # Items with rows of their own: the general and seasonal trend rows step aside when one is named
 # ("I'm looking for a new backpack. What are some stylish options?").
-ITEM_ROWS = ["backpack*", "bag", "bags", "handbag*", "purse*", "wallet*", "watches", "sunglasses", "glasses", "hat", "hats", "beanie*", "cap", "caps", "scarf", "scarves", "gloves", "jewelry", "earrings", "necklace*", "coat", "coats", "parka*", "puffer*", "boots", "sandals", "sneakers", "swimsuit*", "swimwear", "bikini*", "perfume*", "fragrance*"]
+ITEM_ROWS = ["backpack*", "bag", "bags", "handbag*", "purse*", "wallet*", "watches", "sunglasses", "glasses", "hat", "hats", "beanie*", "cap", "caps", "scarf", "scarves", "gloves", "jewelry", "earrings", "necklace*", "coat", "coats", "parka*", "puffer*", "boots", "sandals", "sneakers", "swimsuit*", "swimwear", "bikini*", "perfume*", "fragrance*", "belt", "belts", "tie", "ties", "necktie*", "shorts",
+             "sock", "socks", "glove", "mittens", "vest", "vests", "waistcoat*", "jumpsuit*", "romper*", "slipper",
+             "slippers", "heels", "pumps", "flats", "ring", "rings", "polo shirt*", "polos", "sweater", "sweaters",
+             "cardigan*", "knitwear", "blazer", "blazers", "denim jacket*", "jean jacket*", "leggings", "raincoat*",
+             "rain jacket*", "eyeglasses"]
 
 # Brands for one kind of item: (item words, answer). The brand row below picks the first item the
 # message names, so "What are some popular handbag brands?" gets brands, not handbag styles.
@@ -176,12 +180,13 @@ LISTS = [
     {"id": "fashion.loungewear",
      "any": ["loungewear", "lounge wear", "comfortable clothes", "comfy clothes", "clothes to wear at home",
              "clothes for home", "pajama*", "sweatpants", "joggers", "lounge set*", "comfortable outfit*"],
-     "not": ["exercis*", "workout*", "work out", "working out", "gym", "running", "yoga", "hik*", "sport*"],
+     "not": ["exercis*", "workout*", "work out", "working out", "gym", "running", "yoga", "hik*", "sport*",
+             "to work", "for work", "at work", "office", "job", "workplace"],
      "answers": ["Popular loungewear includes joggers or sweatpants, hoodies and sweatshirts, soft cotton "
                  "T-shirts, leggings, matching knit lounge sets, pajama sets and cozy cardigans. Look for soft, "
                  "breathable fabrics like cotton, modal or fleece."]},
     {"id": "fashion.sweatshirts",
-     "any": ["sweatshirt*", "hoodie*", "crewneck*", "jumper*", "sweater*", "pullover*", "cardigan*"],
+     "any": ["sweatshirt*", "hoodie*", "crewneck*", "pullover*"],
      "answers": ["Popular styles are classic crewneck sweatshirts, pullover and zip-up hoodies, oversized or "
                  "boxy fits, quarter-zips, chunky cable-knit sweaters and cardigans. Champion, Carhartt, Nike "
                  "and Uniqlo make great everyday basics in gray, navy, black and cream."]},
@@ -211,7 +216,7 @@ LISTS = [
                  "mermaid, trumpet, sheath, tea-length and boho styles with lace. Strapless, V-neck and "
                  "off-the-shoulder necklines are the most requested."]},
     {"id": "fashion.jackets",
-     "any": ["jacket*", "coat", "coats", "outerwear", "blazer*", "parka*"],
+     "any": ["jacket*", "coat", "coats", "outerwear", "parka*"],
      "not": ["life jacket*", "paint", "coat of paint", "sugar coat*"],
      "answers": ["Popular jackets and coats include the denim jacket, leather jacket, trench coat, puffer, "
                  "wool overcoat, bomber, blazer and parka. A trench or wool coat dresses up an outfit, while "
@@ -411,4 +416,190 @@ LISTS = [
      "answers": ["Popular women's shoe styles are white sneakers, ballet flats, block heels, ankle boots, loafers, "
                  "mules, strappy sandals, knee-high boots and classic pumps. Block heels and loafers are the "
                  "comfiest dressy options."]},
+
+    # One row per item that had no list of its own (each word is also in ITEM_ROWS).
+    {"id": "fashion.belts",
+     "any": ["belt", "belts", "leather belt*", "dress belt*", "waist belt*"],
+     "not": ["seat belt*", "seatbelt*", "belt bag*", "black belt in", "get my black belt", "earn a black belt", "earning a black belt",
+             "karate", "judo", "taekwondo", "jiu jitsu", "martial art*", "conveyor*", "timing belt*", "serpentine",
+             "fan belt*", "drive belt*", "asteroid belt*", "kuiper", "bible belt", "rust belt", "sun belt",
+             "tool belt*", "weight belt*", "lifting belt*", "weightlifting", "belt sander*", "treadmill*",
+             "championship", "title belt*", "wrestling", "boxing", "under my belt", "under your belt", "belt it out"],
+     "answers": ["Popular belt styles are the classic leather dress belt in black or brown with a simple buckle, "
+                 "casual belts in suede or full-grain leather, braided and woven stretch belts for summer, reversible "
+                 "belts, western belts with a statement buckle, and wide or skinny waist belts for cinching dresses "
+                 "and coats. A black and a brown leather belt cover most outfits."]},
+    {"id": "fashion.ties",
+     "any": ["tie", "ties", "necktie*", "silk tie*", "knit tie*"],
+     "not": ["bow tie*", "bowtie*", "black tie", "white tie", "tie dye*", "zip tie*", "cable tie*", "hair tie*",
+             "twist tie*", "tie down*", "tie rod*", "tie the knot", "tie a tie", "tie my tie", "how to tie",
+             "how do i tie", "tie breaker*", "tiebreaker*", "tie game*", "in a tie", "ended in a tie", "tie score*",
+             "family ties", "ties with", "ties to", "tie in", "tie up", "tie it", "railroad", "railway",
+             "shoelace*", "laces", "knot*", "tie my shoes", "tie shoes", "tomato*", "plants"],
+     "answers": ["Popular ties are classic silk ties in solid navy, burgundy or gray, repp stripes, small dots, paisley "
+                 "and subtle checks, plus knit ties with a square end and textured wool or grenadine ties for a "
+                 "relaxed look. Widths of about 7 to 8 cm (2.75 to 3.25 inches) look current, and a navy and a "
+                 "burgundy tie go with almost every suit."]},
+    {"id": "fashion.shorts",
+     "any": ["shorts", "chino shorts", "denim shorts", "jean shorts", "cargo shorts", "bermuda shorts", "cutoffs"],
+     "not": ["youtube*", "tiktok", "video*", "film*", "reels", "short film*", "short story", "short stories",
+             "swim shorts", "board shorts", "boardshorts", "swim trunk*"],
+     "answers": ["Popular shorts are chino shorts with a 5 to 7 inch inseam, denim cutoffs and jean shorts, relaxed "
+                 "linen and drawstring shorts, athletic and running shorts, cargo shorts, longer Bermuda shorts, and "
+                 "tailored high-waisted shorts for women. Khaki or navy chino shorts go with almost any summer top."]},
+    {"id": "fashion.socks",
+     "any": ["sock", "socks", "dress socks", "ankle socks", "no show socks", "wool socks", "crew socks"],
+     "not": ["sock puppet*", "windsock*", "knock your socks", "knocks your socks"],
+     "answers": ["Popular socks are cotton crew socks in plain colors or fun patterns, no-show and ankle socks for "
+                 "sneakers and loafers, merino wool socks like Darn Tough and Smartwool for hiking and winter, thin "
+                 "dress socks that match your trousers, and compression socks for flights and long shifts. Bombas "
+                 "and Stance are well-loved everyday brands."]},
+    {"id": "fashion.gloves",
+     "any": ["gloves", "glove", "mittens", "mitts", "winter gloves", "leather gloves"],
+     "not": ["boxing", "garden*", "rubber", "latex", "nitrile", "disposable", "baseball", "softball", "batting",
+             "goalkeeper*", "goalie", "golf", "dish*", "oven", "work gloves", "welding", "cycling", "bike",
+             "lifting", "gym", "weightlifting", "medical", "surgical", "cleaning", "hockey", "lacrosse",
+             "football", "mma", "oven mitt*", "catcher*"],
+     "answers": ["Popular winter gloves are leather gloves lined with cashmere, wool or fleece for a smart look, knit "
+                 "wool gloves and mittens for casual wear, touchscreen gloves that work with your phone, and "
+                 "insulated waterproof ski gloves for real cold. Mittens are the warmest, since your fingers share "
+                 "heat."]},
+    {"id": "fashion.vests",
+     "any": ["vest", "vests", "waistcoat*", "gilet*", "puffer vest*", "sweater vest*", "fleece vest*"],
+     "not": ["life vest*", "safety vest*", "high vis*", "hi vis*", "reflective", "weighted vest*", "bulletproof",
+             "tactical", "running vest*", "hydration vest*", "fishing vest*", "dog", "dogs", "cooling vest*"],
+     "answers": ["Popular vests are puffer vests to layer over a sweater or flannel, fleece vests like Patagonia's, "
+                 "sweater vests over a collared shirt, quilted and utility vests, and tailored waistcoats to wear "
+                 "with a suit or on their own. A navy or black puffer vest is the most versatile pick for fall."]},
+    {"id": "fashion.jumpsuits",
+     "any": ["jumpsuit*", "romper*", "playsuit*", "boilersuit*", "boiler suit*", "overalls", "dungarees",
+             "coveralls"],
+     "not": ["baby", "babies", "newborn*", "toddler*", "infant*", "work overalls", "painter*", "mechanic*"],
+     "answers": ["Popular jumpsuit styles are wide-leg jumpsuits that work for weddings and dinners, wrap-front styles "
+                 "that define the waist, utility and boiler suits in cotton twill, denim jumpsuits and overalls, and "
+                 "short rompers for summer. A black wide-leg jumpsuit with heels or flats is an easy dressy outfit."]},
+    {"id": "fashion.slippers",
+     "any": ["slipper", "slippers", "house shoe*", "house slipper*"],
+     "not": ["glass slipper*", "slipper orchid*", "lobster*", "cinderella"],
+     "answers": ["Popular slippers are sheepskin styles like UGG's Tasman, Scuffette and Coquette, classic moccasin "
+                 "slippers from Minnetonka or L.L.Bean, Birkenstock's cozy Boston clog, memory-foam slides and clogs, "
+                 "and knit or fleece bootie slippers. Pick a pair with a rubber sole if you step outside often."]},
+    {"id": "fashion.heels",
+     "any": ["heels", "high heels", "heeled shoe*", "pumps", "stiletto*", "kitten heel*", "block heel*",
+             "slingback*", "wedges", "platform shoes"],
+     "not": ["heel pain", "heel spur*", "cracked heel*", "achilles", "plantar", "breast pump*", "water pump*",
+             "pool pump*", "sump pump*", "fuel pump*", "heat pump*", "bike pump*", "air pump*", "insulin",
+             "golf", "potato*", "lemon*", "lime*", "cheese", "fries", "recipe*", "dog"],
+     "answers": ["Popular heel styles are classic pointed pumps, block heels (the comfiest for long events), kitten "
+                 "heels, strappy heeled sandals, slingbacks, mules and wedges for outdoor events. A black or nude "
+                 "block-heel pump about 5 to 7 cm (2 to 3 inches) high works for the office and evenings alike."]},
+    {"id": "fashion.flats",
+     "any": ["flats", "ballet flat*", "flat shoe*", "mary jane*", "pointed flat*"],
+     "not": ["apartment*", "rent*", "landlord*", "flatmate*", "studio*", "bedroom*", "flat tire*", "flat tyre*",
+             "flat feet", "mud flats", "salt flats", "tidal flats", "mudflats", "flat screen*", "flat iron*",
+             "flat lay*", "london", "uk", "buy a flat", "flat in", "flats in", "mortgage*"],
+     "answers": ["Popular flats are classic ballet flats (including Mary Janes and mesh styles), pointed-toe flats for "
+                 "the office, loafers, slingback flats, flat mules and sporty ballet sneakers. Black or nude leather "
+                 "ballet flats go with jeans, dresses and work trousers, and a cushioned insole makes all-day wear "
+                 "easier."]},
+    {"id": "fashion.rings",
+     "any": ["ring", "rings", "signet ring*", "stacking ring*", "statement ring*", "cocktail ring*"],
+     "not": ["engagement*", "wedding*", "proposal*", "propos*", "boxing ring", "onion ring*", "ring light*",
+             "doorbell*", "ring camera*", "ringtone*", "ring road*", "key ring*", "keyring*", "phone*", "saturn",
+             "planet*", "tree ring*", "lord of the rings", "rings of", "ring of fire", "olympic ring*", "ringworm",
+             "teething", "napkin ring*", "piston ring*", "o ring*", "smart ring*", "oura", "rings a bell",
+             "ring a bell", "circus", "binder*", "bell*", "ring finger"],
+     "answers": ["Popular ring styles are thin stackable bands, signet rings, chunky gold dome rings, birthstone and "
+                 "solitaire rings, pearl rings, and open or adjustable rings. Two or three thin bands on one finger "
+                 "make an easy stack, and solid gold, sterling silver or gold vermeil won't turn your skin green."]},
+    {"id": "fashion.polos",
+     "any": ["polo shirt*", "polos", "polo"],
+     "not": ["water polo", "polo match*", "polo club*", "polo game*", "polo horse*", "polo pony", "polo ponies",
+             "horse*", "marco polo", "vw polo", "volkswagen", "car", "cars", "polo player*", "play polo",
+             "polo field*"],
+     "answers": ["Popular polo styles are the classic cotton pique polo that Lacoste and Ralph Lauren made famous, "
+                 "knit polos with an open collar, long-sleeve polos, slim performance polos for golf, and retro "
+                 "striped ones. Navy, white and black are the most versatile, and it should end around mid-fly so "
+                 "it looks right untucked."]},
+    {"id": "fashion.knitwear",
+     "any": ["sweater", "sweaters", "cardigan*", "jumper", "jumpers", "knitwear", "knit sweater*", "turtleneck*",
+             "cashmere sweater*", "wool sweater*", "knits"],
+     "not": ["ugly christmas sweater*", "christmas sweater*", "holiday sweater*", "ugly sweater*", "dog*", "cat*",
+             "pet*", "knitting pattern*", "knit a sweater", "knitting a sweater", "how to knit", "sweater weather",
+             "jumper cable*", "jump*", "horse*"],
+     "answers": ["Popular sweater styles are crewnecks and V-necks in merino or cashmere, chunky cable knits and "
+                 "fisherman sweaters, turtlenecks and mock necks, quarter-zips, button-up cardigans, and Fair Isle "
+                 "patterns for winter. A fine merino crewneck in navy, gray or cream layers over a collared shirt "
+                 "and dresses up or down."]},
+    {"id": "fashion.denim_jackets",
+     "any": ["denim jacket*", "jean jacket*", "trucker jacket*"],
+     "answers": ["Popular denim jackets are the classic trucker jacket (Levi's Type III is the icon), oversized "
+                 "boyfriend styles, cropped jackets that hit at the waist, sherpa-lined jackets for colder days, and "
+                 "black, white or light-wash versions. A mid-blue trucker roomy enough for a hoodie underneath works "
+                 "with almost everything."]},
+    {"id": "fashion.blazers",
+     "any": ["blazer", "blazers", "sport coat*", "sports coat*", "sports jacket*"],
+     "answers": ["Popular blazer styles are the classic navy single-breasted blazer, oversized boyfriend blazers, "
+                 "double-breasted blazers, unstructured linen or cotton blazers for summer, and tweed or corduroy for "
+                 "fall. A navy or black single-breasted blazer goes over jeans, chinos or a dress, so it's the one to "
+                 "buy first."]},
+    {"id": "fashion.eyeglasses",
+     "any": ["glasses", "eyeglasses", "eyeglass*", "spectacles", "prescription glasses", "reading glasses",
+             "glasses frame*", "eyeglass frame*", "glasses style*", "frames for my glasses"],
+     "not": ["sunglass*", "wine glass*", "wine glasses", "drinking glass*", "glasses of", "magnifying",
+             "3d glasses", "vr", "smart glasses", "safety glasses", "shot glasses", "beer glasses", "glassware",
+             "water", "cocktail*", "champagne", "pint*", "contact*", "lasik", "eye exam*", "prescription change",
+             "eye doctor*", "optometrist*", "blue light"],
+     "answers": ["Popular eyeglass frames are thin metal and wire frames, oversized round and square acetate frames, "
+                 "clear and tortoiseshell frames, cat-eye frames and classic rectangles. Warby Parker, Ray-Ban and "
+                 "Zenni are popular for good value; pick frames about as wide as your face, with the top line near "
+                 "your brows."]},
+    {"id": "fashion.leggings",
+     "any": ["leggings", "legging", "yoga pants"],
+     "not": ["dog", "horse*", "riding"],
+     "answers": ["Popular leggings are high-waisted styles with a wide waistband, buttery-soft yoga leggings like "
+                 "Lululemon's Align, squat-proof compression leggings for workouts, flared leggings, fleece-lined "
+                 "leggings for winter, and pairs with side pockets for your phone. Black is the most versatile, and "
+                 "thicker, matte fabric looks best worn out."]},
+    {"id": "fashion.raincoats",
+     "any": ["raincoat*", "rain coat*", "rain jacket*", "rainwear", "waterproof jacket*", "waterproof coat*"],
+     "not": ["dog", "dogs", "kids", "baby", "toddler"],
+     "answers": ["Popular raincoat styles are the classic trench coat for the city, packable shells from Patagonia, "
+                 "Columbia and The North Face for travel and hiking, Scandinavian rubberized coats from Rains and "
+                 "Stutterheim, Barbour's waxed jackets, and hooded parkas that cover your hips. For real downpours, "
+                 "pick a fully waterproof fabric with taped seams."]},
+
+    # Kinds of things and people in fashion.
+    {"id": "fashion.necklines",
+     "any": ["neckline*", "neck line*", "neck style*", "neck types", "types of necks", "styles of necks"],
+     "weight": 0.02,
+     "answers": ["Common necklines are the crew neck (round and close to the neck), V-neck, scoop, boat or bateau (a "
+                 "wide line across the collarbones), square, sweetheart (shaped like the top of a heart), halter, "
+                 "off-the-shoulder, cowl, turtleneck and mock neck. A V-neck lengthens the neck and torso, while boat "
+                 "and square necks balance narrow shoulders."]},
+    {"id": "fashion.icons",
+     "any": ["fashion icon*", "style icon*", "best dressed", "fashion legend*", "most stylish", "stylish celebrit*",
+             "fashionable celebrit*", "celebrity style*", "best dressed celebrit*"],
+     "answers": ["Famous style icons include Audrey Hepburn, Grace Kelly, Jackie Kennedy, Marilyn Monroe and Princess "
+                 "Diana, James Dean and Steve McQueen for classic menswear, David Bowie and Prince for daring looks, "
+                 "and today Rihanna, Zendaya, Harry Styles and Timothee Chalamet. Audrey Hepburn's little black dress "
+                 "in Breakfast at Tiffany's is one of the most copied looks ever."]},
+    {"id": "fashion.schools",
+     "any": ["fashion school*", "fashion college*", "fashion design school*", "fashion design program*",
+             "fashion program*", "fashion universit*", "fashion degree*", "schools for fashion", "study fashion",
+             "fashion course*", "fashion design course*", "colleges for fashion"],
+     "answers": ["Top fashion schools include Parsons and the Fashion Institute of Technology (FIT) in New York and "
+                 "SCAD in Savannah; in Europe, Central Saint Martins and the London College of Fashion, the Institut "
+                 "Francais de la Mode in Paris, the Royal Academy of Fine Arts in Antwerp, and Istituto Marangoni and "
+                 "Polimoda in Italy; and Bunka Fashion College in Tokyo. Most ask for a portfolio of sketches and "
+                 "sewing projects."]},
+    {"id": "fashion.influencers",
+     "any": ["fashion influencer*", "style influencer*", "fashion blogger*", "style blogger*", "fashion youtuber*",
+             "fashion creator*", "fashion account*", "style account*", "fashion instagram*", "fashion tiktok*",
+             "fashion youtube*", "menswear youtube*", "style youtuber*"],
+     "weight": 0.02,
+     "answers": ["Well-known fashion influencers include Chiara Ferragni, Aimee Song (Song of Style), Leonie Hanne, "
+                 "Camila Coelho and Julie Sarinana (Sincerely Jules), with Matilda Djerf and Emma Chamberlain popular "
+                 "with younger fans and Alexa Chung for classic British style. For menswear, He Spoke Style and "
+                 "Gentleman's Gazette on YouTube are great guides."]},
 ]

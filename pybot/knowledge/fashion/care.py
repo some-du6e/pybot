@@ -120,7 +120,7 @@ ENTRIES = [
                  "dark, not a damp basement or hot attic. Skip vacuum bags for wool and down, which need to breathe."]},
 
     {"id": "fashion.care.wrinkles",
-     "any": ["wrinkle*", "creased", "creases", "crinkl*", "without an iron", "without ironing", "no iron",
+     "any": ["wrinkl*", "creased", "creases", "crinkl*", "without an iron", "without ironing", "no iron",
              "do not have an iron", "dewrinkl*", "wrinkly"],
      "also": [["clothes", "clothing", "shirt*", "dress", "dresses", "pants", "trousers", "blouse*", "skirt*",
                "fabric", "linen", "outfit", "suit", "suits", "jacket", "iron"]],
@@ -213,6 +213,9 @@ ENTRIES = [
              "white shirt white", "make whites", "get whites"],
      "not": ["teeth", "tooth", "sneakers", "shoes", "trainers", "soles", "grout", "tile*", "bathtub", "sink",
              "car", "paint*", "eyes"],
+     "also": [["white", "whites", "shirt", "shirts", "clothes", "clothing", "laundry", "socks", "tees", "t shirts",
+               "t shirt", "blouse", "blouses", "towels", "sheets", "uniform", "uniforms", "sneakers"]],
+     "weight": 0.15,  # "make ... white" also fits school.colors.mixing (0.67)
      "answers": ["Wash whites on their own in warm water (hot for sturdy cotton), with half a cup of baking soda or an "
                  "oxygen bleach like OxiClean added to the drum, and don't overload the machine. Soak dingy pieces "
                  "for a few hours in oxygen bleach first, use less fabric softener, and dry them in the sun, which "

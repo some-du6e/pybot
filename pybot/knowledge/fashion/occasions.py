@@ -114,9 +114,9 @@ def _black_tie(turn, ctx):
 
 
 # Care, repair and shopping asks about an outfit for an occasion belong to other entries.
-NOT_CARE = ["stain*", "spill*", "spilled", "wash*", "clean*", "iron*", "wrinkle*", "shrink*", "shrunk", "smell*",
+NOT_CARE = ["stain*", "spill*", "spilled", "wash*", "clean*", "iron*", "wrinkl*", "shrink*", "shrunk", "smell*",
             "repair*", "sew*", "mend*", "alter*", "tailor*", "where to buy", "where can i buy", "where can i find",
-            "where do i buy", "cost*", "price*", "how much", "afford*", "pack my", "packing"]
+            "where do i buy", "cost*", "price*", "how much", "afford*", "pack my", "packing", "accessoriz*", "accessoris*"]
 
 _BUSINESS = {
     ("formal", "men"): "For men, business attire means a matching suit in navy, charcoal or gray, a white or light "
@@ -154,9 +154,11 @@ def _business(turn, ctx):
 
 NOT_WEDDING = ["wedding dress*", "wedding gown*", "bride", "brides", "bridal", "bridesmaid*", "groom", "grooms",
                "groomsmen", "my wedding", "our wedding", "my own wedding", "plan* a wedding", "plan* my wedding",
-               "keep my suit", "looking good", "look good", "wrinkle*", "clean*", "iron*", "steam*", "stain*",
+               "keep my suit", "looking good", "look good", "wrinkl*", "clean*", "iron*", "steam*", "stain*",
                "spill*", "care for", "take care", "maintain*", "store", "pack", "packing", "tie", "ties", "necktie*",
-               "bow tie*", "gift*", "present", "speech", "toast", "budget", "rent", "renting", "afford"]
+               "bow tie*", "gift*", "present", "speech", "toast", "budget", "rent", "renting", "afford", "watch",
+               "watches", "wristwatch*", "shoe", "shoes", "footwear", "heels", "flats", "loafers", "oxfords",
+               "pumps", "wedges"]
 
 ENTRIES = [
     {"id": "fashion.occasion.funeral",
@@ -262,7 +264,8 @@ ENTRIES = [
              "blind date", "our anniversary", "anniversary dinner", "valentine*"],
      "also": [GATE],
      "not": ["save the date", "due date", "release date", "expiration date", "up to date", "date of birth",
-             "gift*", "where to go", "ideas", "restaurant", "plan*"] + NOT_CARE,
+             "gift*", "where to go", "date ideas", "date night ideas", "things to do", "what to do", "restaurant",
+             "plan*"] + NOT_CARE,
      "weight": 0.2,
      "answers": [_occasion(
          "Wear something you feel confident and comfortable in, one notch smarter than everyday: dark jeans or "

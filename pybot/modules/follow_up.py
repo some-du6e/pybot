@@ -31,8 +31,10 @@ def options(ask):
 
 
 def close(turn, ctx, text):
-    """`text` plus the topic's follow-up question, or `text` unchanged."""
-    if _ASKS_ALREADY.search(text):
+    """`text` plus the topic's follow-up question, or `text` unchanged. An empty answer stays
+    empty: answer functions return "" to step aside, and the arbiter skips empty candidates, so
+    a question alone must never become the reply."""
+    if not text.strip() or _ASKS_ALREADY.search(text):
         return text
     topic = _FALLBACK.topic(turn)
     if topic is None or not topic.ask:

@@ -30,13 +30,39 @@ Where fashion answers come from, most specific first:
   - Dress codes answer for the gender asked: `fashion.occasion.business_gendered` (business,
     professional, business casual, smart casual "for men/women", beating the two-gender glossary
     definition) and men's and women's variants in the black tie, formal and cocktail answers.
+  - `events.py` (same GATE and `_occasion` helper as occasions.py): gallery openings and museums,
+    networking events and client meetings, conferences and giving a talk, flights, rodeos and
+    country concerts, quinceaneras and sweet 16s, South Asian weddings, wine tastings, casinos,
+    cookouts and beach or pool days, rehearsal dinners and bachelorettes, school and college,
+    black tie optional (what to wear, what it means), tips for a first formal event.
+  - `outfits.py`: the shirt for a suit color, a tie at a wedding (yes/no), wedding shoes (wedding
+    entries step aside when shoes are named: shoe words are in `NOT_WEDDING`), mixing and
+    matching, casual outfit ideas, dressing at any age, what suits me, seasonal wardrobe updates,
+    comfortable work clothes, jeans for a body type.
+  - `interview.py`: interview shoes, casual pieces (yes/no first), what to avoid, colors, ties;
+    each beats `work.interview.what_to_wear` (0.69) only when the detail is named.
+  - `accessories.py`: starting with jewelry, layering necklaces, rings and bracelets, statement
+    pieces, men's accessories, accessorizing, a watch for a suit, pocket squares, tie length, hats
+    for a face shape. `wardrobe.py`: capsule size, buying less, renting, making clothes last,
+    wearing color, style tips, dressing professionally, casual Friday, working from home, video
+    calls, white after Labor Day, denim on denim, upcycling, no-sew hems, folding, moth holes,
+    vintage shopping, timeless pieces. `fabrics.py`: fabric for heat, cold, sweat, sleep and a
+    summer suit. `stains.py`: grease, wine, coffee, blood, ink, makeup, grass, tomato, curry,
+    dairy, gum and a general answer, all gated on a clothes word.
+  - `culture.py` also answers "who are some famous designers / style icons" (the examples module
+    does not treat "who are some X" as a list ask), the priciest brands and a designer's job.
 - `fashion.item_brands` (lists): "what are some popular X brands" for 19 kinds of items gets
   brands, not the item's style list; it wins on its `also` group of brand words.
 - `pybot/knowledge/lists/fashion.py` (examples module, 0.62 to 0.72): "popular X" lists of
   styles, brands and colors. The general and seasonal trend rows step aside when a message names
   an item that has its own row (`ITEM_ROWS`), so "a new backpack, any stylish options?" never gets
   a list of trending trousers.
-- Glossary and compare tables: dress-code definitions, blazer vs suit.
+- Rows for belts, ties, shorts, socks, gloves, vests, jumpsuits, slippers, heels, flats, rings,
+  polos, knitwear (sweaters and cardigans, split from the sweatshirt row), denim jackets, blazers,
+  eyeglasses, leggings, raincoats, necklines, fashion schools and influencers.
+- Glossary (`pybot/glossary/fashion.py`, about 90 terms: dress codes, shoes, trousers, dresses and
+  necklines, outerwear, fabrics, aesthetics) and compare pairs (`pybot/compare/fashion.py`: knits,
+  coats, boots, dress lengths, formal vs semi-formal, heels, leathers, suit fits).
 - `pybot/topics/leisure.py` fashion topics (fallback, 0.05): last-resort tips.
 
 Left to other areas: job interview and first-day outfits, business casual (work files), packing
@@ -51,3 +77,12 @@ Lessons:
   `fashion.style.color_pair` fires only when two colors are named. Keep such entries at a negative
   weight so they never shadow a real answer.
 - Rebase before reading eval deltas: a stale branch counts everyone else's merges as your losses.
+- A star works only on a phrase's last word: "rent* a dress" never matches "renting a dress", so
+  spell out the verb forms. And a starred `not` word eats longer words: "sweat*" blocks "sweater",
+  "kinds of neck*" matches "neckties", "wrinkle*" misses "wrinkling" (use "wrinkl*").
+- An answer function returning "" now really removes the candidate: `follow_up.close` used to
+  append the topic question to it, so "white after Labor Day?" got a bare question.
+- Fifty new entries for unseen asks moved only 2 or 3 val replies: val misses are mostly prompts
+  that already route to a decent entry. A broad new entry can take a val prompt from a better
+  one: `fashion.style.what_suits_me` cost a val reply until it stepped aside for personal style.
+  Bisect with an `_OFF` set of entry ids and an eval per half; unchanged replies are cached.

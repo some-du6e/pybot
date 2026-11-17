@@ -218,4 +218,46 @@ ENTRIES = [
              "scandinavian fashion", "swedish style", "danish style", "copenhagen style", "nordic style"],
      "not": NOT_FOOD,
      "answers": [_national]},
+
+    # "Who are some famous X?" is not a list ask for the examples module, so these answer it here.
+    {"id": "fashion.culture.designers",
+     "any": ["fashion designer*", "designers", "couturier*"],
+     "also": [["influential", "famous", "best known", "greatest", "iconic", "legendary", "important", "top",
+               "notable", "well known", "who are", "who is", "who was", "who were"]],
+     "not": ["interior*", "graphic*", "web*", "game*", "landscape*", "kitchen*", "ux", "ui", "bag*", "handbag*",
+             "become", "career", "salary", "school*", "degree*", "college*", "do all day"],
+     "answers": ["The most influential fashion designers include Coco Chanel (the little black dress and the tweed "
+                 "suit), Christian Dior (the 1947 New Look), Yves Saint Laurent (the women's tuxedo), Giorgio Armani "
+                 "(soft tailoring), Ralph Lauren, Karl Lagerfeld, Alexander McQueen, Vivienne Westwood and Miuccia "
+                 "Prada, with Virgil Abloh shaping today's mix of streetwear and luxury."]},
+
+    {"id": "fashion.culture.icons",
+     "any": ["fashion icon*", "style icon*", "best dressed", "fashion legend*", "most stylish people",
+             "stylish celebrit*", "fashionable celebrit*", "celebrity style icon*", "most fashionable people",
+             "best dressed celebrit*", "most stylish celebrit*"],
+     "answers": ["Famous style icons include Audrey Hepburn, Grace Kelly, Jackie Kennedy, Marilyn Monroe and Princess "
+                 "Diana, James Dean and Steve McQueen for classic menswear, David Bowie and Prince for daring looks, "
+                 "and today Rihanna, Zendaya, Harry Styles and Timothee Chalamet. Audrey Hepburn's little black dress "
+                 "in Breakfast at Tiffany's is one of the most copied looks ever."]},
+
+    {"id": "fashion.culture.most_expensive",
+     "any": ["most expensive", "priciest", "most exclusive", "most luxurious"],
+     "also": [["brand", "brands", "designer", "designers", "fashion", "label", "labels", "clothing", "handbag*",
+               "bag", "bags", "fashion house*", "purse*"]],
+     "not": ["car*", "watch*", "phone*", "house*", "city", "cities", "food", "wine", "coffee", "hotel*", "school*",
+             "college*", "university", "perfume*", "shoes for running", "sneakers", "diamond*"],
+     "answers": ["Hermes is usually called the most expensive fashion brand: its handmade Birkin and Kelly bags start "
+                 "around $10,000, have waiting lists and often resell for far more. Chanel, Brioni and Loro Piana are "
+                 "close behind on prices, and Louis Vuitton and Hermes are the most valuable luxury brands overall."]},
+
+    {"id": "fashion.culture.designer_job",
+     "any": ["fashion designer*", "fashion designing", "clothing designer*"],
+     "also": [["what does", "what do", "what is the job", "job of", "role of", "responsibilit*", "day to day",
+               "do all day", "what exactly", "duties", "what is a fashion designer"]],
+     "not": ["become", "becoming", "school*", "degree*", "college*", "study", "salary", "earn*", "make money",
+             "famous", "influential", "best", "top"],
+     "answers": ["A fashion designer creates clothing, shoes or accessories: researching trends, sketching ideas by "
+                 "hand or in software, choosing fabrics and colors, making patterns and sample garments, and fitting "
+                 "them on models before production. Most work on seasonal collections for a brand, while others run "
+                 "their own label or design costumes for film and theater."]},
 ]
