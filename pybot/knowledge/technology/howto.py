@@ -31,7 +31,10 @@ ENTRIES = [
                  "picture lands in your Photos or Pictures folder, or on the Mac desktop."]},
     {"id": "technology.howto.screen_recording",
      "any": ["screen record*", "record my screen", "record the screen", "recording my screen", "screen recorder*",
-             "record what is on my screen", "capture video of my screen"],
+             "record what is on my screen", "capture video of my screen", "record your screen", "recording the screen",
+             "recording your screen", "record my computer screen", "recording my computer screen", "record my phone screen",
+             "record my laptop screen", "screencast*", "record gameplay",
+             "recording gameplay", "record my gameplay"],
      "answers": ["On an iPhone, add Screen Recording to Control Center (Settings > Control Center), then tap its "
                  "button; most Android phones have Screen Record in the quick settings panel. On Windows the "
                  "Snipping Tool has a Record option (or press Windows+Alt+R in Xbox Game Bar), and on a Mac press "

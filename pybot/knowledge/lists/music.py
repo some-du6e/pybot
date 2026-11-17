@@ -198,8 +198,10 @@ LISTS = [
                  "habits."]},
     {"id": "music.production_software",
      "any": ["software", "app*", "program*", "daw*", "tools"],
-     "also": [["music production", "produce music", "make music", "making music", "beat*", "recording", "record music",
-               "mixing"]],
+     # Music words only: a bare "recording" app is a screen or voice recorder (technology/recording.py).
+     "also": [["music production", "produce music", "make music", "making music", "beat*", "record music",
+               "recording music", "record songs", "recording songs", "record my songs", "home studio",
+               "recording studio", "record vocals", "recording vocals", "record my band", "mixing"]],
      "answers": ["Popular music production software includes GarageBand (free on Apple devices), FL Studio "
                  "(loved for beats), Ableton Live, Logic Pro (Mac), Pro Tools, Reaper (cheap and powerful) and free "
                  "BandLab in your browser. GarageBand or BandLab are the easiest starts."]},
