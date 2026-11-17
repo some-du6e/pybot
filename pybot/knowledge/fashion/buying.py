@@ -482,6 +482,13 @@ PRICE_Q = ["how much should i spend", "how much to spend", "how much should i pa
            "how much is a good", "how much does a good", "how much do good", "how much for a good",
            "worth spending", "price range", "how expensive", "how much money", "budget for", "spend on",
            "how much do i need to spend", "how much do you need to spend", "reasonable price", "good price"]
+# Gear for a sport or the outdoors: "a cheap backpack for hiking", "an affordable watch for running" want gear
+# picks (Osprey, Garmin), not everyday fashion brands.
+SPORT_GEAR = ["hiking", "hike", "hikes", "backpacking", "camping", "trail", "trails", "ski", "skiing", "snowboard*",
+              "running", "run", "runs", "jogging", "marathon*", "cycling", "bike", "biking", "golf*", "tennis",
+              "basketball", "soccer", "football", "baseball", "climbing", "gym", "workout*", "fishing", "hunting",
+              "motorcycle*", "fitness", "sport", "sports", "swim*", "practice", "training", "smartwatch*",
+              "smart watch*", "gps", "work boots", "safety", "steel toe*", "waterproof", "rain", "snow", "winter sports"]
 CHEAP_Q = ["affordable", "cheap", "cheaper", "cheapest", "inexpensive", "budget", "budget friendly", "low cost",
            "low priced", "reasonably priced", "good value", "great value", "best value", "value for money",
            "bargain", "bargains", "not too expensive", "not expensive", "less expensive", "too expensive",
@@ -582,7 +589,7 @@ ENTRIES = [
                                                "selling", "insurance", "look cheap", "looks cheap", "looking cheap",
                                                "cheap looking", "cheaply made", "fell apart", "falling apart",
                                                "worth it", "worth the", "is it worth", "difference between", "vs",
-                                               "versus", "kids", "kid", "toddler*", "baby", "babies"],
+                                               "versus", "kids", "kid", "toddler*", "baby", "babies"] + SPORT_GEAR,
      "weight": 0.15,
      "answers": [_aspect(CHEAP)]},
 ] + [_guide(key) for key in sorted(GUIDE)]

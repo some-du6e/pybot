@@ -494,10 +494,13 @@ LISTS = [
                  "grunge. Most people mix two, like minimalist basics with a few streetwear pieces."]},
     {"id": "fashion.swimwear",
      "any": ["swimsuit*", "swimwear", "bathing suit*", "bikini*", "swim trunk*"],
-     "answers": ["Popular swimwear styles include one-pieces (often with cut-outs or a scoop back), bikinis "
-                 "like the triangle, bandeau and high-waisted styles, tankinis, rash guards for sun "
-                 "protection, and board shorts or swim trunks. High-waisted bottoms and one-pieces are "
-                 "flattering and comfortable."]},
+     "answers": [_by_gender(
+         "Popular swimwear styles include one-pieces (often with cut-outs or a scoop back), bikinis like the triangle, "
+         "bandeau and high-waisted styles, tankinis, rash guards for sun protection, and board shorts or swim trunks. "
+         "High-waisted bottoms and one-pieces are flattering and comfortable.",
+         "Popular men's swimwear styles are swim trunks with a 5- to 7-inch inseam, longer board shorts for surfing, "
+         "tailored swim shorts that pass for regular shorts, and jammers or briefs for lap swimming. Quick-dry trunks "
+         "with a mesh liner in navy or a small print suit most guys.")]},
     {"id": "fashion.wardrobe_basics",
      "any": ["wardrobe essential*", "wardrobe staple*", "wardrobe basic*", "capsule wardrobe*",
              "closet staple*", "closet essential*", "basic pieces", "essential pieces", "basics"],
