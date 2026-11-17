@@ -129,7 +129,7 @@ ENTRIES = [
     {"id": "home.moving.first_days",
      "any": ["first day", "first night", "first week", "first thing*", "first few days", "after moving in",
              "after we move in", "after i move in", "once we move in", "once i move in", "when we move in",
-             "when i move in", "just moved in", "after the move", "just moved into", "do first", "first things"],
+             "when i move in", "just moved in", "after the move", "do first", "first things"],
      "also": [["new house", "new home", "new apartment", "new place", "new flat", "new condo", "moved in", "move in", "moved into",
                "moving in", "after moving", "after we move", "after i move", "after the move"]],
      "not": ["school", "job", "work", "college", "class", "baby", "puppy", "dog", "cat", "kitten", "pet", "neighbor*",

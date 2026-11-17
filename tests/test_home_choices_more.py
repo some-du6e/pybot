@@ -53,6 +53,13 @@ class HomeChoicesMoreTest(unittest.TestCase):
         self.lands("fashion.stain.grease", ["How do I get a grease stain out of my favorite shirt?"])
         self.lands("fashion.stain.grass", ["How can I get grass stains out of white pants?"])
 
+    def test_safety_and_tough_choices(self):
+        self.lands("home.hazard.warm_outlet", ["The light switch in our hallway feels hot and crackles. Is that dangerous?"])
+        self.lands("home.hazard.gfci_tripping", ["Why does the GFCI in my kitchen keep tripping when I run the toaster?"])
+        self.lands("home.safety.cleaners_kids", ["Where should I keep bleach so my toddler can't reach it?"])
+        self.lands("home.choose.blackout", ["Street lights shine into my bedroom all night. Which blinds block the most light?"])
+        self.lands("home.choose.flooring_tough", ["Which floors are best for a house with three cats?"])
+
     def test_near_misses_stay_off(self):
         self.avoids([
             "How do I clean my quartz countertops?",
@@ -67,7 +74,11 @@ class HomeChoicesMoreTest(unittest.TestCase):
             "Who is in the president's cabinet?",
             "How do I organize my kitchen cabinets?",
             "How do I get oil stains off my driveway?",
-            "What's a good cake topper for a wedding?"])
+            "What's a good cake topper for a wedding?",
+            "My phone charger gets warm when it's plugged into the outlet. Is that normal?",
+            "My toddler wants to help me clean. What chores can she do?",
+            "What are some good exercises I can do on the floor at home?",
+            "I just moved into my first apartment and found a weird plunger-looking thing. What is it?"])
 
 
 if __name__ == "__main__":

@@ -13,14 +13,16 @@ ENTRIES = [
     {"id": "home.choose.countertops",
      "any": ["countertop", "countertops", "counter top", "counter tops", "worktop", "worktops", "kitchen counters",
              "kitchen counter"],
-     "also": [_KINDS + ["quartz", "granite", "marble", "butcher block", "laminate", "durable", "pros and cons"]],
-     "not": _FIX + ["appliance*", "decor*", "height", "seal*", "etch*", "scratch*", "chip*", "crumbs", "ants"],
+     "also": [_KINDS + ["durable", "pros and cons"]],
+     "not": _FIX + ["appliance*", "decor*", "height", "seal*", "etch*", "scratch*", "chip*", "crumbs", "ants",
+                    "come from", "comes from", "formed", "mined", "where does", "where do"],
      "answers": ["Quartz is the most popular countertop: engineered stone that resists stains and never needs "
                  "sealing. Granite is natural stone that handles hot pans and needs sealing about once a year, "
                  "marble looks stunning but etches and stains, butcher block brings warm wood but needs regular "
                  "oiling, and laminate is the budget pick. Solid surface like Corian hides seams well."]},
     {"id": "home.choose.kitchen_sink",
-     "any": ["kitchen sink", "kitchen sinks", "sink", "sinks", "farmhouse sink*", "undermount sink*"],
+     "any": ["kitchen sink", "kitchen sinks", "farmhouse sink*", "undermount sink*", "apron sink*", "apron front sink*",
+             "drop in sink*", "composite sink*", "stainless steel sink*", "stainless sink*", "new sink"],
      "also": [["material", "materials", "type", "types", "kind", "kinds", "style", "styles", "options", "best",
                "popular", "undermount", "farmhouse", "stainless", "composite", "fireclay", "which", "choose",
                "made of", "durable"]],
@@ -57,7 +59,7 @@ ENTRIES = [
                         "absorbent", "fluffy", "quick dry*", "quality", "buy*", "new towels"]],
      "not": _FIX + ["musty", "stiff", "scratchy", "fold*", "paper towel*", "tea towel*", "dish towel*",
                     "kitchen towel*", "towel rack*", "towel bar*", "towel rail*", "hook*", "throw in the towel",
-                    "beach", "baby", "dog", "cat", "hair", "fabric softener"],
+                    "beach", "baby", "dog", "cat", "hair", "fabric softener", "dry", "drying", "dryer"],
      "answers": ["Cotton is the standard: Egyptian and Pima cotton have long fibers that feel soft and soak up a "
                  "lot, while Turkish cotton dries faster and gets softer with washing. Bamboo blends feel silky and "
                  "resist odors, microfiber is light and quick-drying for the gym or travel, and linen or waffle "
@@ -140,7 +142,7 @@ ENTRIES = [
                "options", "which", "choose", "pull down", "pull out", "touchless", "new faucet", "buy*",
                "shopping for"]],
      "not": _FIX[:-3] + ["drip*", "aerator", "pressure", "bathroom", "shower", "tub", "outdoor", "spigot*", "hose",
-                         "frozen", "freez*", "dripping"],
+                         "frozen", "freez*", "dripping", "turn", "shut off", "turn off", "hot water", "cold water"],
      "answers": ["A single-handle pull-down faucet is the most popular kitchen choice: one lever for temperature and "
                  "a spray head that reaches every corner of the sink. Look for a high-arc spout if you wash big "
                  "pots, ceramic disc valves, which rarely drip, a spot-resistant finish like brushed nickel or "
@@ -162,7 +164,7 @@ ENTRIES = [
      "also": [_KINDS + ["led", "leds", "warm white", "daylight", "soft white", "kelvin", "bright*", "lumens",
                         "color temperature", "colour temperature", "which bulb*", "what bulb*", "bedroom",
                         "living room", "kitchen", "bathroom", "office", "buy*", "energy saving", "efficient"]],
-     "not": _FIX + ["change a", "changing", "burn out", "burning out", "burned out", "burnt out", "flicker*",
+     "not": _FIX + ["change", "changing", "unscrew*", "stuck", "burn out", "burning out", "burned out", "burnt out", "flicker*",
                     "flower bulb*", "tulip*", "daffodil*", "plant*", "garden*", "invent*", "edison", "how does",
                     "how do", "work", "car", "headlight*", "brake light*", "christmas", "lizard", "reptile*",
                     "aquarium", "grow light*", "uv"],
@@ -181,4 +183,33 @@ ENTRIES = [
                  "240-volt circuit put in by an electrician, and it has to sit on a level concrete pad or a "
                  "reinforced deck. Running it adds roughly $20 to $50 a month in power, plus weekly water testing, a "
                  "filter rinse every few weeks and a drain every 3 to 4 months. An inflatable tub is a cheap trial."]},
+    {"id": "home.choose.blackout",
+     "any": ["window covering*", "window treatment*", "curtains", "curtain", "blinds", "shades", "drapes", "drapery"],
+     "also": [["block", "blocks", "blocking", "block out", "blackout", "darken*", "darkest", "keep light out",
+               "keep the light out", "light out", "morning sun", "too much sun", "too much light", "too bright",
+               "street light*", "streetlight*", "sleep in", "day sleep*", "night shift*", "light leak*",
+               "light coming in", "pitch black", "completely dark"]],
+     "not": ["clean*", "wash*", "hang*", "install*", "sun damage", "uv", "heat", "privacy only", "car", "baby", "nursery"],
+     "answers": ["Blackout curtains or blackout cellular shades block the most light: look for 'blackout' rather than "
+                 "'room darkening' on the label. Mount curtains on a rod 10 to 15 cm (4 to 6 inches) wider than the "
+                 "frame on each side and close to the ceiling, or fit shades outside the frame, so less light leaks "
+                 "around the edges; a shade layered under curtains gets a room almost fully dark."],
+     "weight": 0.1},
+    {"id": "home.choose.flooring_tough",
+     "any": ["flooring", "floors", "floor", "floor type*", "type of floor*", "kind of floor*"],
+     "also": [["dog", "dogs", "pet", "pets", "cat", "cats", "kids", "toddler", "toddlers", "children", "baby",
+               "spills", "spill", "scratch*", "waterproof", "water resistant", "durable", "holds up", "hold up",
+               "toughest", "tough", "busy", "high traffic", "heavy traffic", "mudroom"],
+              ["best", "which", "type", "types", "kind", "kinds", "recommend*", "choose", "holds up", "hold up",
+               "good", "options", "should i get", "should we get", "should i choose", "material*"]],
+     "not": ["clean*", "mop*", "wash*", "dog scratch*", "scratching the floor", "scratches the floor", "pee*", "poop*",
+             "urine", "sleep*", "exercise*", "workout*", "gymnast*", "pelvic floor", "ocean floor", "sea floor",
+             "forest floor", "floor plan*", "first floor", "second floor", "ground floor", "top floor",
+             "dance floor", "trading floor", "squeak*", "refinish*", "install*", "fix*", "repair*", "play on the floor",
+             "sit on the floor", "food", "eat*", "slip*", "slide*", "paws", "nails", "crate"],
+     "answers": ["Luxury vinyl plank is the best all-rounder for pets and kids: waterproof, scratch-resistant, easy to "
+                 "clean, and softer and quieter underfoot than tile. Porcelain tile is the toughest of all but hard "
+                 "and cold, laminate resists scratches but not standing water, and if you want real wood, engineered "
+                 "hardwood with a matte finish hides scratches best."],
+     "weight": 0.1},
 ]

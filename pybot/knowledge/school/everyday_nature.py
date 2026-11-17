@@ -77,7 +77,7 @@ ENTRIES = [
      "any": ["spider", "spiders"],
      "also": [["house", "home", "room", "bedroom", "basement", "bathroom", "inside", "kitchen", "garage", "bed",
                "apartment"],
-              ["dangerous", "poisonous", "venomous", "bite", "bites", "harmful", "safe",
+              ["dangerous", "poisonous", "venomous", "bite", "bites", "harmful", "safe", "kill",
                "worried", "scared", "afraid", "should i", "what do i do", "what should i do"]],
      "not": _PETS + ["pet spider", "tarantula", "spider plant", "spider mite*", "spider vein*", "spider man",
                      "spiderman", "spider-man", "web design", "costume", "halloween"],
