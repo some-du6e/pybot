@@ -66,6 +66,13 @@ Where fashion answers come from, most specific first:
     message steps aside for the buying, care and styling entries).
   - `culture.py` also answers "who are some famous designers / style icons" (the examples module
     does not treat "who are some X" as a list ask), the priciest brands and a designer's job.
+- `pybot/knowledge/lists/fashion_items.py`: list rows for shirts and blouses, chinos, tank and crop tops,
+  mules and clogs, cufflinks, belt bags, tracksuits, sports bras, robes, underwear, work bags and hair
+  accessories (their words are in `ITEM_ROWS`). Sports bras still lose "I'm looking for a new sports
+  bra" to `sports.new_to_try`.
+- The fallback `fashion.fabrics` topic asks "Do you tend to run hot or cold?": its old "Is it for
+  lounging, sleeping or going out?" asked what "comfortable clothes to wear at home" already said
+  (dev unchanged at equal scores; val Fashion rose with this round).
 - `fashion.item_brands` (lists): "what are some popular X brands" for 19 kinds of items gets
   brands, not the item's style list; it wins on its `also` group of brand words.
 - `pybot/knowledge/lists/fashion.py` (examples module, 0.62 to 0.72): "popular X" lists of
