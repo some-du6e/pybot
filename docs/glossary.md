@@ -80,3 +80,27 @@ Add an entry to the table for its subject (keep files under about 50 KB, split b
 - "What's the etiquette?" after a context sentence asks for that place's manners: with "the", the
   etiquette definition scores 0.5 (`_SITUATIONAL`), below the bus, subway, carpool, gym or fine-dining
   answers and above the ask-for-details reply ("I'm going to a funeral. What's the etiquette?").
+
+## Cause and process asks (task #93)
+
+`what causes X`, `what is the (main) cause of X`, `what are X caused by`, `what makes X happen`,
+`why do/does X happen/form/start`, `why is there X`, `why do we/people/kids (have|get|catch) X`,
+`why do we X` ("why do we yawn"), `what makes us X`, `how do X form`, `how is X formed/made`,
+`how do bees/they/you make X`, and embedded forms ("I want to know why landslides happen") take
+the entry's `cause` text: 0.76 on an exact name, 0.74 after a qualifier was dropped. After a
+sentence naming X, `what causes it`, `why does that happen`, `how do they form`, `how is it made`
+(mode `cause_it`, 0.72) take it too: the name at the end of that sentence, else the only
+cause-text name anywhere in it ("I saw a mirage on the highway. How does that happen?").
+
+- Texts live in `CAUSES = [...]` tables (`pybot/glossary/causes_earth.py`, `causes_body.py`,
+  `causes_made.py`): `{"term", "aka", "cause", "sense", "no_plural"}`. A row attaches to the entry
+  with that headword, else the plain entry under that name (so "shooting star" fills `meteor`),
+  else it makes a cause-only entry that answers cause asks and nothing else ("goosebumps").
+  An inline `"cause"` key on a TERMS row works too.
+- A cause ask picks only among entries that have a cause text, so one such entry needs no sense
+  words ("what causes mold?"). A name without a cause text stays quiet and lets later patterns try.
+- Before adding a row, ask the bot first: tides, thunder, lightning, hurricanes, tornadoes, rain,
+  snow, clouds, fog, volcanoes, seasons, eclipses, sneezing, fever, headaches and others already
+  have knowledge entries written for the cause ask (0.57 to 0.75), and a 0.76 row would replace them.
+- "feel" is left out of the who-verbs on purpose: "why do I always feel cold" is not about colds,
+  which is also why the cold row lists "a cold" and "colds" but not bare "cold".

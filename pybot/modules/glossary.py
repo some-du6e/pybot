@@ -40,6 +40,25 @@ _SIMPLY = (r"(?:(?:like|as if) i (?:am|was|were) (?:a |an )?(?:five|5|six|6|ten|
            r"|10) year old|for dummies|eli5|in (?:simple|simpler|plain|easy|lay|layman|laymans|layman's|everyday|basic"
            r"|kid friendly) (?:terms|words|language|english)|in (?:a|an) (?:simple|easy|basic) way|in a few words"
            r"|in one sentence|simply)")
+# Cause and process asks ("what causes X", "why do we get X", "how do X form", "how is X made") are answered
+# only from an entry's `cause` text. Who the "why do ... get X" asks are about:
+_WHO = (r"(?:we|people|humans|you|i|kids|children|babies|toddlers|teenagers|teens|some people|most people|everyone"
+        r"|everybody|our bodies|our body|your body|the body|my body|animals)")
+# ... and whom "what makes ... yawn" asks are about.
+_WHOM = (r"(?:us|people|humans|you|me|kids|children|babies|toddlers|someone|a person|our bodies|your body|the body"
+         r"|my body|animals)")
+_OFTEN = (r"(?:(?:exactly|actually|really|usually|typically|normally|mainly|mostly|generally|commonly|often|sometimes"
+          r"|even|ever|still|all|always|suddenly) )?")
+_CAUSE_VERB = (r"(?:(?:can|could|might|would|will|does|did|do|is|are|was|were) )?(?:be )?(?:causes?|caused|causing"
+               r"|creates?|created|produces?|produced|triggers?|triggered|leads? to|led to|brings? on|brought on"
+               r"|starts|started|is behind|are behind|was behind)")
+_REASON = (r"(?:the |some (?:of the )?)?(?:(?:main|primary|biggest|leading|real|usual|common|most common|actual|root"
+           r"|underlying|major|key|basic|scientific|exact|true|natural) )*(?:causes? of|causes? behind|reasons? for"
+           r"|reasons? behind|science behind)")
+_HAPPEN_WORDS = "happen|happens|occur|occurs|form|forms|develop|develops|exist|exists|appear|appears|start|starts|begin|begins"
+_HAPPEN = r"(?:" + _HAPPEN_WORDS + r")"
+_FORMED = r"(?:formed|made|created|produced|developed|caused|born|carved|started)"
+_IT = r"(?:it|they|them|this|that|these|those)"
 
 # Patterns run on one normalized sentence with any trailing "?" removed. The leading ".*"
 # makes each one take the last ask in the sentence ("i was wondering what is a lever").
@@ -83,6 +102,37 @@ _ASKS = (
                       r"(?: to me| more| a bit| a little| further| in more detail| simply| please|" + _SIMPLY + r")*$")),
     ("it", re.compile(r"(?:^| )(?:(?:can|could|would) you (?:please )?)?tell me (?:a bit |a little |more |something )?"
                       r"about (?:it|that|this|them)$")),
+    # "I'm worried about soil erosion. What causes it?", "... Why does that happen?", "How do they form?"
+    ("cause_it", re.compile(r"(?:^| )what " + _OFTEN + _CAUSE_VERB + r" " + _IT + r"(?: to)?(?: " + _HAPPEN + r")?$")),
+    ("cause_it", re.compile(r"(?:^| )what (?:makes|made) " + _IT + r" " + _HAPPEN + r"$")),
+    ("cause_it", re.compile(r"(?:^| )what (?:is|are|was|were) " + _REASON + r" " + _IT + r"$")),
+    ("cause_it", re.compile(r"(?:^| )what (?:is|are|was|were) " + _IT + r" " + _OFTEN + r"caused by$")),
+    ("cause_it", re.compile(r"(?:^| )(?:why|how) (?:does|do|did) " + _IT + r" " + _OFTEN + _HAPPEN + r"(?: .+)?$")),
+    ("cause_it", re.compile(r"(?:^| )how (?:is|are|was|were) " + _IT + r" " + _OFTEN + _FORMED + r"(?: .+)?$")),
+    # Direct cause asks. The name must match exactly; a name without a cause text lets later patterns try.
+    ("cause", re.compile(r".*(?:^| )what " + _OFTEN + r"(?:causes?|caused|makes?|made|triggers?) " + _WHOM
+                         + r" (?:to )?(?:get |have |catch )?(?P<s>.+)$")),
+    ("cause", re.compile(r".*(?:^| )what " + _OFTEN + _CAUSE_VERB + r" (?P<s>.+?)(?:(?: to)? " + _HAPPEN + r")?$")),
+    ("cause", re.compile(r".*(?:^| )what (?:makes|made) (?P<s>.+?) " + _HAPPEN + r"$")),
+    ("cause", re.compile(r".*(?:^| )what (?:is|are|was|were) " + _REASON + r" (?P<s>.+)$")),
+    ("cause", re.compile(r".*(?:^| )what the (?:main |real |actual )?(?:causes?|reasons? for) (?P<s>.+?) (?:is|are|was|were)$")),
+    ("cause", re.compile(r".*(?:^| )what (?:is|are|was|were) (?P<s>.+?) " + _OFTEN + r"caused by$")),
+    ("cause", re.compile(r".*(?:^| )why (?:do|does|did|would|can|could) " + _WHO + r" " + _OFTEN
+                         + r"(?:(?:have|get|experience|develop|catch|need) )?(?:so many |so much |a lot of |lots of )?"
+                         r"(?P<s>.+)$")),
+    ("cause", re.compile(r".*(?:^| )(?:why|how) (?:do|does|did) (?P<s>.+?) " + _OFTEN + _HAPPEN + r"(?: .+)?$")),
+    ("cause", re.compile(r".*(?:^| )why (?:is|are|was|were) there (?:so much |so many |any |a |an )?(?P<s>.+)$")),
+    ("cause", re.compile(r".*(?:^| )how (?:do|does|did) (?P<s>.+?) (?:get (?:formed|made|created)|come to be|come about)"
+                         r"(?: .+)?$")),
+    ("cause", re.compile(r".*(?:^| )how (?:is|are|was|were) (?P<s>.+?) " + _OFTEN + _FORMED + r"(?: .+)?$")),
+    ("cause", re.compile(r".*(?:^| )how (?:do|does|did) (?:they|you|we|people|factories|farmers|companies|bees"
+                         r"|silkworms|oysters) (?:make|produce|get) (?P<s>.+)$")),
+    # Embedded: "I want to know why earthquakes happen", "not sure how hail forms", "explain how glass is made".
+    ("cause", re.compile(r".*(?:^| )(?:know|wonder|wondering|wondered|sure|curious|explain|tell me|understand|idea|learn"
+                         r"|learning|figure out|remember) (?:why|how) (?P<s>.+?) " + _OFTEN
+                         + r"(?:" + _HAPPEN_WORDS + r"|(?:is|are|was|were|get|gets) " + _FORMED + r")(?: .+)?$")),
+    ("cause", re.compile(r".*(?:^| )(?:know|wonder|wondering|wondered|sure|curious|explain|tell me|understand|idea|learn"
+                         r"|learning|figure out) why " + _WHO + r" " + _OFTEN + r"(?:(?:have|get|need) )?(?P<s>.+)$")),
     ("use", re.compile(r".*(?:^| )what (?:exactly |actually |really |usually |mainly )?(?:is|are) (?P<s>.+?) (?:used for"
                        r"|used in|good for|for)$")),
     ("use", re.compile(r".*(?:^| )what (?:do|does|can|would) (?:you|people|we|i|someone|one) use (?P<s>.+?) for$")),
@@ -152,8 +202,8 @@ _ASKS = (
 # at all (sentences hold no newline), so match() finds the same span as search() would. It
 # skips search()'s retry from every position, which made each miss quadratic in its length.
 _FINDERS = tuple((mode, rx.match if rx.pattern.startswith(".*") else rx.search) for mode, rx in _ASKS)
-_IT_MODES = frozenset(("it", "it_does", "it_for"))
-_SCORE_CAP = {"explain": 0.70, "about": 0.70, "symbol": 0.74}
+_IT_MODES = frozenset(("it", "it_does", "it_for", "cause_it"))
+_SCORE_CAP = {"explain": 0.70, "about": 0.70, "symbol": 0.74, "cause": 0.76}
 
 _LEAD = re.compile(r"^(?:(?:a|an|the|exactly|actually|really|so called|concept of|idea of|notion of|process of|"
                    r"topic of|basics of)\s+)+")
@@ -254,17 +304,55 @@ def _plurals(phrase):
     return [" ".join(words[:-1] + [f]) for f in forms]
 
 
+def _names(raw):
+    """Every normalized name of a table row: the term, its aka list and their plurals."""
+    names = [normalize(n) for n in [raw["term"]] + list(raw.get("aka", ()))]
+    for n in list(names):
+        if n and not raw.get("no_plural"):
+            names.extend(_plurals(n))
+    return [n for n in names if n]
+
+
 class _Term(object):
-    __slots__ = ("term", "definition", "use", "sense", "exact")
+    __slots__ = ("term", "definition", "use", "cause", "sense", "exact")
 
     def __init__(self, raw):
         self.term = raw["term"]
-        self.definition = raw["def"]
+        self.definition = raw.get("def", "")
         self.use = raw.get("use", "")
+        self.cause = raw.get("cause", "")
         self.sense = frozenset(normalize(w) for w in raw.get("sense", ()))
         # Answers only the name as asked, never after a qualifier or generic last word was dropped:
         # "a day on Mars" and "spring training" are not "day" and "spring".
         self.exact = bool(raw.get("exact"))
+
+
+def _add_cause(raw, index, heads):
+    """Attach a CAUSES row to the entry it explains: the entry with that headword (the one sharing a
+    sense word, else the plain one, else the first), else the plain entry under that name, else a new
+    entry with no definition. Its names are added wherever they would not give a name two plain entries."""
+    head = normalize(raw["term"])
+    sense = frozenset(normalize(w) for w in raw.get("sense", ()))
+    found = heads.get(head) or [t for t in index.get(head, ()) if not t.sense]
+    target = None
+    for t in found:
+        if (t.sense & sense) if sense else not t.sense:
+            target = t
+            break
+    if target is None:
+        target = found[0] if found else _Term({"term": raw["term"], "sense": raw.get("sense", ())})
+    if not target.cause:
+        target.cause = raw["cause"]
+    listed = set(normalize(n) for n in [raw["term"]] + list(raw.get("aka", ())))
+    for n in _names(raw):
+        entries = index.setdefault(n, [])
+        plain = [t for t in entries if not t.sense]
+        if target in entries:
+            continue
+        if target.sense or not plain:
+            entries.append(target)
+        elif n in listed and not plain[0].cause:
+            plain[0].cause = raw["cause"]  # a listed alias with its own entry ("stalagmite") shares the text
 
 
 class Glossary(object):
@@ -284,28 +372,38 @@ class Glossary(object):
             self._load()
 
     def _load(self):
-        index = {}
-        for mod in registry.data_modules("pybot.glossary"):
+        index, heads = {}, {}
+        mods = list(registry.data_modules("pybot.glossary"))
+        for mod in mods:
             for raw in getattr(mod, "TERMS", ()):
                 t = _Term(raw)
-                names = [normalize(n) for n in [raw["term"]] + list(raw.get("aka", ()))]
-                for n in list(names):
-                    if n and not raw.get("no_plural"):
-                        names.extend(_plurals(n))
-                for n in names:
-                    if n:
-                        entries = index.setdefault(n, [])
-                        if t not in entries:
-                            entries.append(t)
+                heads.setdefault(normalize(raw["term"]), []).append(t)
+                for n in _names(raw):
+                    entries = index.setdefault(n, [])
+                    if t not in entries:
+                        entries.append(t)
+        for mod in mods:
+            for raw in getattr(mod, "CAUSES", ()):
+                _add_cause(raw, index, heads)
         self._longest = max([len(k.split()) for k in index] or [1])
         self._index = index
 
     # -- lookup -------------------------------------------------------------------------
 
-    def _pick(self, name, wordset):
+    def _pick(self, name, wordset, cause=False):
         """The entry for `name`: the one whose sense words appear most, else the plain one.
-        A name of several words that only one entry uses ("electric current") needs no sense words."""
+        A name of several words that only one entry uses ("electric current") needs no sense words.
+        With `cause`, only entries with a cause text count, and one such entry needs no sense words:
+        "what causes mold?" is about the fungus even though "mold" has other meanings."""
         entries = self._index.get(name)
+        if not entries:
+            return None
+        if cause:
+            entries = [t for t in entries if t.cause]
+            if len(entries) == 1:
+                return entries[0]
+        else:
+            entries = [t for t in entries if t.definition]
         if not entries:
             return None
         if len(entries) == 1 and " " in name:
@@ -320,26 +418,30 @@ class Glossary(object):
                 best, best_hits = t, hits
         return best or plain
 
-    def _resolve(self, subject, wordset, qualifiers=True):
+    def _resolve(self, subject, wordset, qualifiers=True, cause=False):
         """Entry for an asked-about phrase, trying the whole phrase, then the part before a qualifier
         (when `qualifiers`), the phrase without a generic last word, and two names joined by "and"."""
         s = _TRAIL.sub("", subject.strip())
+        if cause and s.startswith(("a ", "an ")):
+            t = self._pick(s, wordset, cause)  # "what causes a cold?" is not "why do i get cold?"
+            if t:
+                return t, 0.78
         had_the = s.startswith("the ")
         if had_the:
-            t = self._pick(s, wordset)  # names that keep their article: "the cloud", "the renaissance"
+            t = self._pick(s, wordset, cause)  # names that keep their article: "the cloud", "the renaissance"
             if t:
                 return t, 0.78
         s = self._drop_lead(s)
         if not s or (had_the and (s in _NOT_AFTER_THE or s in _LIVE)):
             return None, 0.0
-        t = self._pick(s, wordset)
+        t = self._pick(s, wordset, cause)
         if t:
             return t, (_SITUATIONAL_SCORE if had_the and s in _SITUATIONAL else 0.78)
         sport, _, rest = s.partition(" ")
         if sport in _SPORT_WORD and rest:
             # "What does a hockey goalie do?": the sport word qualifies a term of that sport, so only an
             # entry about that sport answers ("a hockey period" must not get the punctuation mark).
-            t = self._pick(rest, wordset)
+            t = self._pick(rest, wordset, cause)
             if t and (sport in t.sense or sport in normalize(t.definition).split()):
                 return t, 0.74
         m = _QUALIFIER.search(" " + s + " ") if qualifiers else None
@@ -348,17 +450,17 @@ class Glossary(object):
             if had_the and (head in _NOT_AFTER_THE or head in _LIVE):
                 return None, 0.0
             if head:
-                t = self._pick(head, wordset)
+                t = self._pick(head, wordset, cause)
                 if t and not t.exact:
                     return t, (_SITUATIONAL_SCORE if had_the and head in _SITUATIONAL else 0.74)
         m = _HEAD_NOUN.search(s)
         if m and m.start() > 0:
-            t = self._pick(s[:m.start()], wordset)
+            t = self._pick(s[:m.start()], wordset, cause)
             if t and not t.exact:
                 return t, 0.74
         if " and " in s:
             left, right = s.split(" and ", 1)
-            a, b = self._pick(self._drop_lead(left), wordset), self._pick(self._drop_lead(right), wordset)
+            a, b = self._pick(self._drop_lead(left), wordset, cause), self._pick(self._drop_lead(right), wordset, cause)
             if a and b and a is not b:
                 return (a, b), 0.72
         return None, 0.0
@@ -379,7 +481,7 @@ class Glossary(object):
         words = s.split()
         return any(" ".join(words[:n]) in self._index for n in range(2, min(self._longest, len(words)) + 1))
 
-    def _mentioned(self, sentence, wordset):
+    def _mentioned(self, sentence, wordset, cause=False):
         """A name the user mentioned at the end of a context sentence ("i am interested in smart clothing")."""
         if _COMPARE.search(" " + sentence + " "):
             return None
@@ -387,22 +489,40 @@ class Glossary(object):
         t = None
         m = _SUBJECT_TRAIL.search(sentence)
         if m:
-            t = self._name_at_end(sentence[:m.start()].split(), wordset)
+            t = self._name_at_end(sentence[:m.start()].split(), wordset, cause)
         if t is None:
-            t = self._name_at_end(sentence.split(), wordset)
+            t = self._name_at_end(sentence.split(), wordset, cause)
         if t is None and " for " in sentence:
             # "i read about the jigsaw method for group work": the name comes before its purpose.
-            t = self._name_at_end(sentence.rsplit(" for ", 1)[0].split(), wordset)
+            t = self._name_at_end(sentence.rsplit(" for ", 1)[0].split(), wordset, cause)
         if t is None:
             # "my son asked me about inflation and i did not know what to say": the name ends a clause.
             parts = _CLAUSE_SPLIT.split(sentence)
             for part in parts[:-1] if len(parts) > 1 else ():
-                t = self._name_at_end(_CONTEXT_TRAIL.sub("", part).split(), wordset)
+                t = self._name_at_end(_CONTEXT_TRAIL.sub("", part).split(), wordset, cause)
                 if t is not None:
                     break
+        if t is None and cause:
+            t = self._only_cause_name(sentence.split(), wordset)
         return t
 
-    def _name_at_end(self, words, wordset):
+    def _only_cause_name(self, words, wordset):
+        """The one entry with a cause text named anywhere in the words ("i saw a mirage on the highway"
+        before "how does that happen?"), or None when there are none or several."""
+        found, i = None, 0
+        while i < len(words):
+            for n in range(min(self._longest, len(words) - i), 0, -1):
+                name = " ".join(words[i:i + n])
+                t = self._pick(name, wordset, True) if name in self._index else None
+                if t:
+                    if found is not None and t is not found:
+                        return None
+                    found, i = t, i + n - 1
+                    break
+            i += 1
+        return found
+
+    def _name_at_end(self, words, wordset, cause=False):
         for n in range(min(self._longest, len(words)), 0, -1):
             name = " ".join(words[-n:])
             if name not in self._index:
@@ -413,7 +533,7 @@ class Glossary(object):
                     break
                 i -= 1
             if i < 0 or words[i] in _INTRO:
-                t = self._pick(name, wordset)
+                t = self._pick(name, wordset, cause)
                 if t:
                     return t
         return None
@@ -434,6 +554,8 @@ class Glossary(object):
 
     def _answer(self, t, mode, score):
         score = min(score, _SCORE_CAP.get(mode, score))
+        if mode == "cause":
+            return Candidate(t.cause, score, self.name, "glossary.cause:" + t.term)
         if mode in ("use", "does"):
             # "What is X used for?" needs a definition that says what X is for; "what does X do?" and
             # "the function of X" are answered by any definition, since it says what X is and does.
@@ -452,6 +574,8 @@ class Glossary(object):
         it?" take the use text when the entry has one, else the definition, which says what it is and
         does; "what is it used for?" takes a definition that says what the thing is for at full score,
         and any other definition at _PLAIN_USE_SCORE."""
+        if mode == "cause_it":
+            return Candidate(t.cause, 0.72, self.name, "glossary.cause_it:" + t.term)
         if mode != "it" and t.use:
             return Candidate(t.use, 0.72, self.name, "glossary.it_use:" + t.term)
         if mode == "it_for":
@@ -470,7 +594,7 @@ class Glossary(object):
                 if mode in _IT_MODES:
                     before = [s[:m.start()].strip()] + sentences[:i][::-1]
                     for c in before:
-                        t = self._mentioned(c, wordset) if c else None
+                        t = self._mentioned(c, wordset, mode == "cause_it") if c else None
                         if t:
                             answer = self._answer_it(t, mode)
                             if answer:
@@ -481,7 +605,8 @@ class Glossary(object):
                     continue  # a statement followed by a real question: answer the question
                 # "Tell me about X in Y": Y is part of what they want, so a bare definition of X won't do.
                 found, score = self._resolve(m.group("s"), wordset,
-                                             qualifiers=(mode not in ("explain", "about", "symbol")))
+                                             qualifiers=(mode not in ("explain", "about", "symbol")),
+                                             cause=(mode == "cause"))
                 if not found or (mode == "symbol" and isinstance(found, tuple)):
                     continue
                 # "What does a point guard do in basketball?": a trailing "in Y" may only name X's own field.
@@ -489,7 +614,7 @@ class Glossary(object):
                 if q and (isinstance(found, tuple) or not _names_field(found, q)):
                     continue
                 if isinstance(found, tuple):
-                    text = " ".join(_first_sentence(t.definition) for t in found)
+                    text = " ".join(_first_sentence(t.cause if mode == "cause" else t.definition) for t in found)
                     return Candidate(text, min(score, _SCORE_CAP.get(mode, score)), self.name, "glossary.pair")
                 c = self._answer(found, mode, score)
                 if c is None:
