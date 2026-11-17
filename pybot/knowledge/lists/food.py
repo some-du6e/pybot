@@ -229,7 +229,7 @@ LISTS = [
                  "pizzas, or portobello mushroom caps as the base. Load it with vegetables, use less cheese or "
                  "part-skim mozzarella, and choose lean toppings like grilled chicken instead of pepperoni."]},
     {"id": "food.pasta",
-     "any": ["pasta*", "noodle*"],
+     "any": ["pasta*"],
      "not": ["ramen", "instant"],
      "answers": ["Popular pasta shapes are spaghetti, penne, fusilli, rigatoni, farfalle (bow ties), "
                  "linguine, fettuccine and orzo. Long thin pasta suits oily or light tomato sauces, while "
@@ -360,6 +360,7 @@ LISTS = [
                  "windowsill."]},
     {"id": "food.cereals",
      "any": ["cereal*", "granola*", "muesli"],
+     "not": ["granola bar", "granola bars", "cereal bar", "cereal bars"],
      "answers": ["Popular breakfast cereals include Cheerios, Honey Nut Cheerios, Frosted Flakes, Cinnamon Toast "
                  "Crunch, Lucky Charms, Froot Loops, Special K, Raisin Bran and granola or muesli. For a healthier "
                  "bowl, pick one with at least 3 grams of fiber and under 10 grams of sugar, or try plain oats "
