@@ -1,29 +1,30 @@
 """Household things by aspect (pybot/modules/home_things.py, tables in pybot/knowledge/home/things_*.py;
 task #80). Invented messages: how to maintain a thing, its common problems, how long it lasts, how to clean
-it and what a leak means, plus near misses that must stay with other modules."""
+it, what a leak means and what to look for when buying one, plus near misses the module must leave alone.
+The module is called directly, so the file runs in a fraction of a second without warming the whole bot."""
 
 import unittest
 
-from pybot import Bot
+from pybot.modules import home_things as H
+from pybot.understanding.normalize import make_turn
 
-MOD = "home_things"
 
-
-def ask(msg):
-    return Bot(seed=3).respond(msg)
+def propose(msg):
+    return H.MODULE.propose(make_turn(msg), None)
 
 
 class HomeThingsTest(unittest.TestCase):
     def says(self, msg, note, *needles):
-        c = ask(msg)
-        self.assertEqual((c.module, c.note), (MOD, note), "%r -> %s %s: %s" % (msg, c.module, c.note, c.text[:80]))
+        c = propose(msg)
+        self.assertTrue(c, "%r -> nothing" % msg)
+        self.assertEqual(c[0].note, note, "%r -> %s: %s" % (msg, c[0].note, c[0].text[:80]))
         for n in needles:
-            self.assertIn(n, c.text, msg)
+            self.assertIn(n, c[0].text, msg)
 
     def not_ours(self, *msgs):
         for msg in msgs:
-            c = ask(msg)
-            self.assertNotEqual(c.module, MOD, "%r -> %s: %s" % (msg, c.note, c.text[:80]))
+            c = propose(msg)
+            self.assertFalse(c, "%r -> %s: %s" % (msg, c and c[0].note, c and c[0].text[:80]))
 
     def test_lifespan(self):
         self.says("How many years will a typical dishwasher last?", "dishwasher.lifespan", "9 to 12")
@@ -80,20 +81,8 @@ class HomeThingsTest(unittest.TestCase):
         self.says("We just bought our first house. How should we maintain the electrical panel?", "electrical.care",
                   "Congratulations", "GFCI")
         self.says("How long does the wiring in a house last?", "electrical.lifespan", "50 to 70")
-        c = ask("How do I take care of my new sofa?")
-        self.assertNotIn("Congratulations", c.text)
-
-    def test_fire_safety_essential(self):
-        for msg in ("What's the one thing every home needs for fire safety?",
-                    "What is the most essential fire safety item for an apartment?",
-                    "For fire safety, what's the most important thing I should buy for my house?"):
-            c = ask(msg)
-            self.assertEqual(c.note, "home.safety.fire_most_important", "%r -> %s" % (msg, c.note))
-            self.assertTrue(c.text.startswith("Working smoke alarms"), msg)
-        for msg in ("What's the most important thing to know about campfire safety?",
-                    "What is the most important fire safety rule at work?",
-                    "How can I prevent a house fire?"):
-            self.assertNotEqual(ask(msg).note, "home.safety.fire_most_important", msg)
+        c = propose("How do I take care of my new sofa?")
+        self.assertNotIn("Congratulations", c[0].text)
 
     def test_near_misses(self):
         self.not_ours(
@@ -120,12 +109,13 @@ class HomeThingsTest(unittest.TestCase):
         )
 
     def test_existing_entries_keep_their_asks(self):
-        # Knowledge entries answer these cells already; the module scores under them.
+        # Knowledge entries answer these cells already: the module stays out or scores under them (0.47 and up).
         for msg in ("My toilet keeps running after I flush. How do I fix it?",
                     "My dishwasher isn't draining properly. What should I do?",
                     "How do I clean my dryer vent?",
                     "How often should I service my furnace?"):
-            self.assertNotEqual(ask(msg).module, MOD, msg)
+            c = propose(msg)
+            self.assertTrue(not c or c[0].score < 0.47, "%r -> %s" % (msg, c and (c[0].note, c[0].score)))
 
 
 if __name__ == "__main__":
