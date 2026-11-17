@@ -75,7 +75,7 @@ ROUTES = [
     ("How should I warm up before squats?", "fitness.recovery.warmup_lifting"),
     ("I'm too tired to exercise after a long day at work. Help?", "fitness.recovery.tired_after_work"),
     ("How much water should I drink during a workout?", "fitness.recovery.hydration"),
-    ("Will exercising at night mess up my sleep?", "fitness.recovery.evening_sleep"),
+    ("Will exercising at night mess up my sleep?", "sleep.exercise:keyed"),
     ("I've been going to the gym for two weeks. When will I notice a difference?", "fitness.muscle.results"),
     ("I need a weekly exercise plan to lose weight. What do you suggest?", "fitness.weight.routine"),
     ("Do I have to cut out bread to lose weight?", "fitness.weight.carbs"),
