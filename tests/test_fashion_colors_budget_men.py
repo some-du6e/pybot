@@ -29,6 +29,19 @@ ROUTES = [
     # lists/fashion.py rows answer men with men's pieces
     ("I'm looking for a new pair of jeans for men. What styles are popular?", "fashion.jeans"),
     ("What are some popular men's accessories?", "fashion.accessory.mens"),
+    # loungewear: brands and what's in, not the runway looks
+    ("I want comfy clothes for lounging around the house. Which brands are good?", "fashion.loungewear"),
+    ("I need comfortable clothes to wear at home. What's trending lately?", "fashion.loungewear"),
+    ("What lounge sets are in style right now?", "fashion.loungewear"),
+    ("My old shorts are worn out. Which styles are in this summer?", "fashion.shorts"),
+    # brands for a style or for men; trends for teens, men and a season
+    ("Can you recommend some fashion brands for guys?", "fashion.brands"),
+    ("What are the most popular streetwear brands?", "fashion.item_brands"),
+    ("Tell me about fashion trends for teens. What's popular?", "fashion.trends"),
+    ("I'd like to know about the fall fashion trends. What's popular?", "fashion.fall_trends"),
+    # wardrobe updates on a budget or for pieces that last
+    ("I need to refresh my wardrobe, but I don't have much money.", "fashion.shop.budget"),
+    ("I'm trying to update my closet, but I want clothes that will last.", "fashion.shop.quality"),
     # verb "dress" and "suit" no longer pick the noun's entries
     ("I'm looking for a new dress for work. What styles are appropriate?", "fashion.style.work_dresses"),
     ("How do I know which colors suit me?", "fashion.style.skin_tone"),
@@ -86,6 +99,13 @@ class FashionColorsBudgetMenTest(unittest.TestCase):
         self.assertNotIn("kitten heels", text)
         text = self.ask("I'm looking for new jeans for my husband. What styles are popular?").text
         self.assertNotIn("mom jeans", text)
+
+    def test_brand_answers_follow_the_ask(self):
+        self.assertIn("Skims", self.ask("I'm looking for cozy clothes to wear at home. Any good brands?").text)
+        self.assertIn("COS", self.ask("Which clothing brands should I try? I like minimalist outfits.").text)
+        self.assertIn("Bonobos", self.ask("Can you suggest some clothing brands for my husband?").text)
+        self.assertIn("Free People", self.ask("I want to try new clothing brands. I love a boho look. Any ideas?").text)
+        self.assertNotIn("slip skirts", self.ask("Tell me about the latest fashion trends for men. What's popular?").text)
 
     def test_answers_stay_short(self):
         for msg, _ in ROUTES:

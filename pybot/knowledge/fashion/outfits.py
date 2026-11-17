@@ -235,6 +235,9 @@ ENTRIES = [
              "reinvent my style", "wardrobe makeover", "style makeover", "spring wardrobe", "summer wardrobe",
              "fall wardrobe", "winter wardrobe", "autumn wardrobe"],
      "not": ["budget", "cheap", "afford*", "trend*", "sustainab*", "eco", "ethical", "personal style", "body",
+             # money and lasting quality have entries of their own (shopping.py)
+             "money", "spend", "spending", "expensive", "fortune", "frugal", "broke", "will last", "that last",
+             "built to last", "last for years", "long lasting", "durable", "quality",
              "home", "room", "decor*", "kitchen", "color*", "colour*", "popular", "inspiration", "capsule",
              "essential*", "pack*", "kids", "baby"],
      "weight": 0.15,

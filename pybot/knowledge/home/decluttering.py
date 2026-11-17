@@ -127,6 +127,8 @@ ENTRIES = [
      "also": [["start*", "begin*", "get into", "how do i", "how can i", "tips", "become", "try*", "first step*",
                "practice", "advice", "where do i"]],
      "not": ["design", "decor*", "style", "aesthetic", "art", "music", "makeup", "shoes", "running", "barefoot",
+             # "Which clothing brands should I try? I like minimalist outfits." is a fashion ask
+             "outfit*", "fashion*", "brand*", "dress", "dresses", "dressing",
              "app", "apps", "phone", "website", "logo", "wardrobe", "capsule", "painting", "architecture",
              "tattoo*", "workout*", "pack", "packing", "travel*", "trip", "trips", "luggage", "suitcase*", "carry on",
              "backpack*", "vacation", "parent*", "kid*", "baby", "budget*", "money", "financ*", "diet", "eating",

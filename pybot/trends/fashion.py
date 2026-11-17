@@ -18,7 +18,9 @@ _SCARVES = ("Lately the big scarf colors are camel, cream, gray and classic plai
 TRENDS = [
     {"id": "fashion.overall", "rank": 0, "any": _FASHION, "ok": _SEASON_OK,
      "not": ["hair*", "nail*", "makeup", "decor*", "interior*", "kitchen*", "music", "song*",
-             "game*", "tech*", "food*", "diet*", "workout*", "fitness"],
+             "game*", "tech*", "food*", "diet*", "workout*", "fitness",
+             # audiences with rows of their own: "the latest fashion trends for teenagers. What's in style?"
+             "teen", "teens", "teenager*", "tween*", "gen z", "high school*", "middle school*"],
      "answer": "Lately the big looks are relaxed, 90s-inspired shapes like wide-leg trousers and baggy "
                "jeans, oversized blazers, quiet-luxury basics in cream, camel and chocolate brown, and "
                "ballet flats or slim retro sneakers, with burgundy and butter yellow as standout colors. "

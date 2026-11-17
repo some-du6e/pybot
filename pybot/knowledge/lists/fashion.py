@@ -101,8 +101,92 @@ _ITEM_BRANDS = [
      "Popular scarf brands are Acne Studios and Johnstons of Elgin for wool, Burberry for the classic check, Hermes "
      "for silk squares, and Uniqlo, J.Crew and Madewell for affordable everyday scarves."),
 ]
+# Brands for a style: "What are some popular streetwear brands?", "...fashion brands? I like minimalist styles."
+_STYLE_BRANDS = [
+    (["streetwear", "street wear", "street style", "hypebeast", "skater"],
+     "Popular streetwear brands are Supreme, Stussy, Palace, Kith and BAPE, Fear of God Essentials and Aime Leon Dore "
+     "for elevated basics, Carhartt WIP for workwear, and Nike, Jordan and Adidas for sneakers and track pieces."),
+    (["minimalist", "minimalism", "clean lines", "scandinavian"],
+     "For minimalist style, try COS, Arket, Uniqlo U and Everlane for affordable basics, Aritzia, Vince and Theory in "
+     "the middle, and Toteme, The Row and Jil Sander at the luxury end, all built on clean cuts and neutral colors."),
+    (["boho", "bohemian", "hippie", "flowy"],
+     "For boho style, try Free People, Anthropologie, Faithfull the Brand, Spell, Doen and Ulla Johnson for flowy "
+     "dresses, prints and embroidery, with Mango and H&M for cheaper versions of the look."),
+    (["preppy", "ivy league", "old money", "country club"],
+     "For preppy style, try Ralph Lauren, J.Crew, Brooks Brothers, Vineyard Vines, Tommy Hilfiger and Lacoste, with "
+     "Abercrombie and Gap for cheaper oxford shirts, chinos, polos and cable knits."),
+    (["plus size", "plus sized", "curvy", "extended sizes", "extended sizing", "bigger sizes", "larger sizes"],
+     "Popular plus-size brands are Torrid, Eloquii, Universal Standard, Lane Bryant, ASOS Curve and Good American, "
+     "with Old Navy, Madewell and J.Crew offering extended sizes in their regular styles."),
+]
+_ITEM_BRANDS += _STYLE_BRANDS
+# "I'm looking for some new fashion brands for men. Any suggestions?"
+_BRAND_MEN = ("Brands worth checking out for men are Uniqlo and J.Crew for basics, Buck Mason and Todd Snyder for "
+              "elevated classics, Taylor Stitch and Faherty for casual shirts, Bonobos for chinos and suits, COS and "
+              "Arket for minimal pieces, and Carhartt WIP and Stussy for streetwear.")
 _BRAND_DEFAULT = ("Popular clothing brands range from Uniqlo, H&M and Old Navy for budget basics to Levi's, J.Crew, "
                   "Madewell and Everlane in the mid-range and Ralph Lauren, Burberry and Gucci at the high end.")
+
+
+_BRANDS_GENERAL = ("Brands worth checking out are Uniqlo and Everlane for quality basics, Zara and H&M for affordable "
+                   "trends, Reformation and Ganni for fresh, playful pieces, COS, Aritzia and & Other Stories for "
+                   "modern minimalist style, Levi's and Madewell for denim, and Patagonia for outdoor-inspired wear.")
+
+
+def _style_brands(turn):
+    """The brands for a style the message names (streetwear, minimalist, boho, preppy, plus size), or ""."""
+    for words, text in _STYLE_BRANDS:
+        if any((" " + w + " ") in turn.padded for w in words):
+            return text
+    return ""
+
+
+def _fashion_brands(turn, ctx):
+    words = turn.wordset
+    style = _style_brands(turn)
+    if style:
+        return style
+    if words & _MEN and not words & _WOMEN:
+        return _BRAND_MEN
+    return _BRANDS_GENERAL
+
+
+_LOUNGE = ("Popular loungewear includes joggers or sweatpants, hoodies and sweatshirts, soft cotton T-shirts, leggings, "
+           "matching knit lounge sets, pajama sets and cozy cardigans. Look for soft, breathable fabrics like cotton, "
+           "modal or fleece.")
+# "I'm looking for comfortable clothes to wear at home. What are some good brands?"
+_LOUNGE_BRANDS = ("For comfy clothes at home, popular brands are Skims and Barefoot Dreams for ultra-soft sets, "
+                  "Lululemon, Vuori and Alo for joggers and hoodies, Eberjey for pajamas, and Uniqlo, Aerie, Gap and "
+                  "Old Navy for affordable basics in cotton, modal or fleece.")
+_BRAND_WORDS = frozenset(["brand", "brands", "label", "labels", "companies", "company", "makers"])
+
+
+def _loungewear(turn, ctx):
+    if set((turn.focus or "").split()) & _BRAND_WORDS:
+        return _LOUNGE_BRANDS
+    return _LOUNGE
+
+
+_TRENDS = ("Styles that keep coming back are wide-leg trousers, oversized blazers, straight-leg jeans, white sneakers, "
+           "trench coats, slip skirts and quiet-luxury basics in neutral tones, with pops of color like burgundy or "
+           "cobalt. Adding one trendy piece to classic basics is the easiest way to look current.")
+# "I'm looking for information about the latest fashion trends for men. What's popular?"
+_TRENDS_MEN = ("Men's styles that keep coming back are straight and relaxed jeans, pleated trousers, overshirts and "
+               "chore jackets, knit polos and quarter-zips, white leather or retro sneakers, and loafers, in earthy "
+               "browns, olive, navy and cream. A good overshirt over a plain tee is an easy upgrade.")
+_TRENDS_TEENS = ("Teens love baggy jeans and cargo pants, oversized hoodies and graphic tees, retro sneakers like "
+                 "Adidas Sambas and Nike Dunks, mini Uggs, sporty pieces from Lululemon and Nike, and thrifted "
+                 "vintage finds. Comfort and a relaxed fit matter more than any one brand.")
+_TEENS = frozenset(["teen", "teens", "teenager", "teenagers", "tween", "tweens", "teenage"])
+
+
+def _trends(turn, ctx):
+    words = turn.wordset
+    if words & _TEENS:
+        return _TRENDS_TEENS
+    if words & _MEN and not words & _WOMEN:
+        return _TRENDS_MEN
+    return _TRENDS
 
 
 def _item_brands(turn, ctx):
@@ -200,13 +284,10 @@ LISTS = [
              "app", "apps", "gaming", "game*", "movie*", "film*", "tv", "book*", "dance*", "garden*", "pet*",
              "dog*", "cat*", "sport*", "health*", "parenting", "finance", "investing", "real estate",
              "housing"] + ITEM_ROWS,
-     "answers": ["Styles that keep coming back are wide-leg trousers, oversized blazers, straight-leg jeans, "
-                 "white sneakers, trench coats, slip skirts and quiet-luxury basics in neutral tones, with pops "
-                 "of color like burgundy or cobalt. Adding one trendy piece to classic basics is the easiest "
-                 "way to look current."],
+     "answers": [_trends],
      "now": "For each season's runway looks, Vogue Runway and the 'new in' pages of big stores show what's current."},
     {"id": "fashion.summer_trends",
-     "any": ["trend*", "in style", "in fashion", "fashionable", "popular look*", "styles", "looks", "outfit*",
+     "any": ["fashion trend*", "trend*", "in style", "in fashion", "fashionable", "popular look*", "styles", "looks", "outfit*",
              "what to wear", "what people are wearing"],
      "also": [["summer", "spring", "warm weather", "hot weather", "beach"]],
      "not": ["hair*", "nail*", "makeup", "decor*", "home", "food", "drink*", "color*", "colour*"] + ITEM_ROWS,
@@ -215,7 +296,7 @@ LISTS = [
                  "or espadrilles, and straw bags and hats. A linen set or a simple slip dress is an easy way to "
                  "look current."]},
     {"id": "fashion.fall_trends",
-     "any": ["trend*", "in style", "in fashion", "fashionable", "popular look*", "styles", "looks", "outfit*",
+     "any": ["fashion trend*", "trend*", "in style", "in fashion", "fashionable", "popular look*", "styles", "looks", "outfit*",
              "what to wear", "what people are wearing"],
      "also": [["fall", "autumn", "winter", "cold weather"]],
      "not": ["hair*", "nail*", "makeup", "decor*", "home", "food", "drink*", "color*", "colour*"] + ITEM_ROWS,
@@ -235,9 +316,7 @@ LISTS = [
              "snow*", "fall", "autumn", "spring", "walking", "on my feet", "on your feet", "theme park",
              "amusement park", "drive", "driving", "train ride", "school", "class", "classes", "college", "campus",
              "university", "garden*", "yard work", "sleep*", "bed", "bedtime", "nurs*", "shift", "shifts", "scrubs"],
-     "answers": ["Popular loungewear includes joggers or sweatpants, hoodies and sweatshirts, soft cotton "
-                 "T-shirts, leggings, matching knit lounge sets, pajama sets and cozy cardigans. Look for soft, "
-                 "breathable fabrics like cotton, modal or fleece."]},
+     "answers": [_loungewear]},
     {"id": "fashion.sweatshirts",
      "any": ["sweatshirt*", "hoodie*", "crewneck*", "pullover*"],
      "answers": ["Popular styles are classic crewneck sweatshirts, pullover and zip-up hoodies, oversized or "
@@ -375,7 +454,9 @@ LISTS = [
              "leather jacket*", "denim jacket*",
              "lingerie", "bra", "bras", "underwear", "sweater*", "knitwear", "cardigan*", "jumper*", "hoodie*",
              "sweatshirt*", "sandal*", "flip flops", "loafer*", "moccasin*", "pajama*", "pyjama*", "loungewear",
-             "sleepwear", "hat", "hats", "beanie*", "scarf", "scarves"],
+             "sleepwear", "hat", "hats", "beanie*", "scarf", "scarves",
+             "streetwear", "street wear", "street style", "hypebeast", "minimalist", "minimalism", "boho", "bohemian",
+             "preppy", "old money", "plus size", "plus sized", "curvy"],
      "also": [["brand", "brands", "label", "labels", "designer", "designers", "companies", "makers", "who makes"]],
      "not": ["swimsuit model*", "lawsuit*", "jumpsuit*", "tracksuit*", "wetsuit*", "suit me", "suits me",
              "car"],
@@ -404,9 +485,7 @@ LISTS = [
      "any": ["fashion brand*", "clothing brand*", "clothes brand*", "designer brand*", "brands of clothes",
              "brands of clothing", "fashion label*", "clothing store*", "clothes store*", "fashion house*",
              "luxury brand*", "places to buy clothes", "stores to buy clothes"],
-     "answers": ["Brands worth checking out are Uniqlo and Everlane for quality basics, Zara and H&M for affordable "
-                 "trends, Reformation and Ganni for fresh, playful pieces, COS, Aritzia and & Other Stories for "
-                 "modern minimalist style, Levi's and Madewell for denim, and Patagonia for outdoor-inspired wear."]},
+     "answers": [_fashion_brands]},
     {"id": "fashion.styles",
      "any": ["fashion style*", "clothing style*", "styles of fashion", "style of fashion", "aesthetic*",
              "personal style*", "types of style*", "fashion aesthetic*", "styles of clothing"],
@@ -463,7 +542,7 @@ LISTS = [
     {"id": "fashion.mens_staples",
      "any": ["wardrobe essential*", "essentials", "staples", "basics", "pieces", "clothes", "clothing"],
      "also": [["men", "man", "mens", "guy*", "male", "boyfriend", "husband"]],
-     "not": ["gift*", "present*", "shoe*"],
+     "not": ["gift*", "present*", "shoe*", "brand*", "label*"],
      "answers": ["Men's wardrobe staples are well-fitting dark jeans, chinos, white and navy T-shirts, an oxford "
                  "button-down shirt, a merino or cotton sweater, a navy blazer, a casual jacket like a bomber or "
                  "denim jacket, white leather sneakers, brown boots or loafers, and a simple watch."]},
