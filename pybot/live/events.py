@@ -34,7 +34,9 @@ NEEDS = [
      ]},
     {"id": "events.movies",
      "any": [r"movies?", r"films?", r"showtimes?", r"cinema", r"(?:in|at the) theat(?:er|re)s?", r"what is (?:playing|showing)"],
-     "not": _FAMOUS + [r"netflix", r"hulu", r"disney", r"prime video", r"streaming", r"stream", r"on tv", r"festivals?"],
+     # "What popular movies are in theaters?" wants a few names: the trends module has them.
+     "not": _FAMOUS + [r"popular", r"trending", r"best", r"top", r"hits?", r"good", r"recommend\w*",
+                       r"netflix", r"hulu", r"disney", r"prime video", r"streaming", r"stream", r"on tv", r"festivals?"],
      "answers": [
          "I can't see today's listings, but your cinema's website or app, Fandango, or a 'movies near me' search shows "
          "what's playing and the showtimes. Matinees and discount days are usually the cheapest way to see a new "
@@ -91,9 +93,9 @@ NEEDS = [
      "any": [r"school (?:play|musical|concert|show|event|events|fair|trip|calendar|performance)", r"parent teacher",
              r"open house", r"school's (?:play|musical|concert|show|event)"],
      "answers": [
-         "The school office, newsletter, website or parent app will have the date, time and any ticket details, and "
-         "the teacher running it or the PTA can tell you more. Arrive early for a good seat, since school shows fill "
-         "up fast with families.",
+         "I don't have your school's calendar, so I can't tell you the date or time, but the school office, newsletter, "
+         "website or parent app will list them with any ticket details. Arrive early for a good seat, since school "
+         "shows fill up fast with families.",
      ]},
     {"id": "events.adoption",
      "any": [r"adoption (?:events?|days?|fairs?)", r"adopt\w*"],

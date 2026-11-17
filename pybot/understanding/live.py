@@ -15,7 +15,8 @@ at a time (a cue never spans two sentences). Not live:
   bare ask);
 - trend asks: "What's a popular show right now?" names a few popular things (trends);
   a schedule or place cue ("tonight", "in theaters", "near me") makes them live again;
-- the user telling us the weather: "It's a beautiful sunny day today.";
+- the user telling us the weather while asking something else: "It's snowing today. Any
+  ideas?" (a message with no ask at all keeps the ask-for-details reply);
 - "Do you have any tips for ...?": the ask has its own subject, so the context is ignored.
 """
 
@@ -178,8 +179,10 @@ def _live_clause(s, text, own):
 def is_live(turn):
     focus = turn.focus or turn.text
     own = bool(_OWN_ASK.search(focus)) or (turn.qtype in _GENERAL_ASKS and not _EXISTS.match(focus))
+    asks = "?" in turn.text
     for s in _clauses(turn):
-        if "?" not in s and _STATED.match(s):
+        # "It's snowing today. Any ideas?" asks about the user's day, not for the weather.
+        if asks and "?" not in s and _STATED.match(s):
             continue
         if _live_clause(s, turn.text, own):
             return True

@@ -46,7 +46,9 @@ NEEDS = [
     {"id": "shop.shipping",
      "any": [r"shipping", r"ship", r"delivery (?:options|times?|fees?|costs?|charges?)", r"deliver", r"free shipping",
              r"how long (?:does|will) (?:it|delivery|shipping) take"],
-     "not": [r"grocery", r"groceries", r"food delivery", r"meal", r"meals", r"restaurants?", r"pizza", r"ships", r"cruise"],
+     # "What shipping options are there?" is a list ask: the examples module names them.
+     "not": [r"options", r"grocery", r"groceries", r"food delivery", r"meal", r"meals", r"restaurants?", r"pizza",
+             r"ships", r"cruise"],
      "answers": [
          "Most online stores offer standard shipping (about 3 to 7 business days, often free over a minimum spend), "
          "express shipping (1 to 2 days) and sometimes in-store pickup. The store's shipping page or the checkout "

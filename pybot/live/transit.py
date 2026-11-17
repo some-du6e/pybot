@@ -48,20 +48,12 @@ NEEDS = [
          "give an arrival time that accounts for them. Check right before you leave and add a 15-minute buffer at "
          "rush hour.",
      ]},
-    {"id": "transit.route_airport",
-     "any": [r"(?:get|getting|go|going|way|ride) to the airport", r"to the airport from", r"airport from here",
-             r"from the airport to"],
-     "not": [r"how early", r"how long before"],
-     "answers": [
-         "Your airport's website lists every way in, from trains and buses to shuttles, taxis and parking, and Google "
-         "Maps compares the times from where you are. Aim to arrive about 2 hours before a domestic flight and 3 "
-         "before an international one.",
-     ]},
     {"id": "transit.route",
-     "any": [r"(?:fastest|quickest|best|easiest|cheapest) way to (?:get|go)", r"how (?:do|can|should) i get (?:to|there|downtown)",
-             r"directions to", r"how (?:far|long) (?:is it|does it take) to (?:get|drive|walk) to",
+     # Point to point only: "the best way to get around Paris" or "to get to Europe" is another ask.
+     "any": [r"(?:fastest|quickest|best|easiest|cheapest) way to (?:get|go) (?:there|downtown|into town|to (?:the )?(?:city|town) cent(?:er|re)|to downtown)",
+             r"how (?:do|can|should) i get (?:there|downtown|to (?:the )?(?:city|town) cent(?:er|re))", r"directions to",
              r"(?:get|getting) to (?:the )?(?:city cent(?:er|re)|town cent(?:er|re)|downtown)"],
-     "not": [r"options", r"airport"],
+     "not": [r"options", r"airport", r"around", r"abroad", r"flights?", r"fly", r"plane"],
      "answers": [
          "It depends on where you're starting, so put your start and destination into Google Maps or your transit "
          "app, which compares driving, transit, cycling and walking times for right now. At rush hour, the train or "
@@ -111,9 +103,9 @@ NEEDS = [
      "any": [r"carpool\w*", r"car pool\w*", r"vanpool\w*", r"commuter (?:benefits?|programs?|incentives?)",
              r"ride matching", r"hov lanes?"],
      "answers": [
-         "Many cities and employers reward carpooling with HOV or express-lane access, lower tolls, preferred parking "
-         "and ride-matching apps, and your city or regional transportation website lists the local programs. Ask "
-         "your HR team too, since many employers offer commuter benefits.",
+         "Most cities and many employers have them: HOV or express-lane access, lower tolls, preferred or discounted "
+         "parking, and free ride-matching through your regional rideshare or 511 program. Your city's transportation "
+         "website lists the local ones, and HR can tell you about commuter benefits at work.",
      ]},
     {"id": "transit.projects",
      "any": [r"new (?:subway |metro |train |rail |bus )?lines?", r"being built", r"expansion (?:projects?|plans?)",
