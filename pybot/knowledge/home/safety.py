@@ -25,8 +25,7 @@ ENTRIES = [
     {"id": "home.safety.co_alarm",
      "any": ["carbon monoxide", "co detector*", "co alarm*", "co2 detector*", "co2 alarm*", "co sensor*"],
      "also": [["detector*", "alarm*", "sensor*", "monitor*", "where", "how many", "install*", "put", "place",
-               "placement", "need", "worried", "worry", "concerned", "safe", "safety", "protect*", "prevent*",
-               "what should i do", "what can i do"]],
+               "placement", "need"]],
      "not": ["car", "garage door", "symptoms", "poisoning symptoms"],
      "answers": ["Put a carbon monoxide alarm on every level of the home, including the basement, and one outside each "
                  "sleeping area so you'll hear it from the bedrooms. Keep them about 4.5 meters (15 feet) from the "

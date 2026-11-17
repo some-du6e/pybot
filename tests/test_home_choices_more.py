@@ -48,7 +48,7 @@ class HomeChoicesMoreTest(unittest.TestCase):
         self.lands("home.choose.hot_tub", ["Is a hot tub worth it, and what does it cost to run?"])
 
     def test_trigger_fixes(self):
-        self.lands("home.safety.co_alarm", ["I'm concerned about carbon monoxide in our house. How do we stay safe?"])
+        self.lands("home.safety.co_prevent", ["I'm concerned about carbon monoxide in our house. How do we stay safe?"])
         self.lands("home.moving.first_days", ["We just moved into a new apartment. What should we do first?"])
         self.lands("fashion.stain.grease", ["How do I get a grease stain out of my favorite shirt?"])
         self.lands("fashion.stain.grass", ["How can I get grass stains out of white pants?"])
