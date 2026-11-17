@@ -61,6 +61,12 @@ CASES = [
     ("Can you leave a theme park and come back in later?", "theme_park.reentry", "re-entry"),
     ("I get motion sick easily. Can I still enjoy an amusement park?", "theme_park.motion_sick", "spinning"),
     ("What's the food like at Universal Studios?", "theme_park.food", "Butterbeer"),
+    ("Should we buy our Cedar Point tickets online or at the gate?", "theme_park.tickets", "online"),
+    ("Is Saturday or Sunday better for an amusement park?", "theme_park.best_time", "Sunday"),
+    ("What happens if I drop my phone on a roller coaster?", "theme_park.lost_items", "lost and found"),
+    ("My mom doesn't like rides. What else is there to do at a theme park?", "theme_park.besides_rides", "shows"),
+    ("How do roller coasters work without an engine?", "theme_park.how_it_works", "gravity"),
+    ("Why do roller coasters give you butterflies in your stomach?", "theme_park.stomach", "weightless"),
     # the kind as a whole, named in the ask or pointed back to
     ("We're thinking about Coachella next year. Is it worth it?", "music_festival.worth", "lineup"),
     ("Why do so many people love going to concerts?", "concert.why_popular", "live"),

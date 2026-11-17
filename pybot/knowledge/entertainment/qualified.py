@@ -15,7 +15,7 @@ _LISTY = ["good", "best", "popular", "great", "top", "fun", "favorite*", "favour
 # Asks about the kind, not for examples of it.
 _NOT_ABOUT = ["good for you", "good for your", "good for the brain", "good for health", "good for mental", "bad for", "benefit*", "help with", "improve", "addict*", "too much", "how do i", "how to",
               "how can i", "learn", "teach", "history of", "why do", "why are", "difference between", "invented",
-              "rules of", "near me", "tonight", "right now", "this weekend", "tickets", "on netflix", "on hulu",
+              "rules of", "near me", "right now", "tickets", "on netflix", "on hulu",
               "on disney", "on prime", "on max", "on hbo"]
 
 _BOARD = [
@@ -439,6 +439,36 @@ _REALITY = [
      "RuPaul's Drag Race, Top Chef and The Great British Bake Off."),
 ]
 
+# What to watch on one service: its own originals, which stay on it.
+_SERVICES = [
+    (("disney plus", "disney+"),
+     "On Disney+, start with Pixar and Disney favorites like Toy Story, Coco, Inside Out and Encanto, the Marvel films "
+     "from Iron Man to Avengers: Endgame, Star Wars with The Mandalorian and Andor, Bluey for the kids, and Hamilton, "
+     "the filmed musical."),
+    (("hbo max", "hbo", "max"),
+     "On HBO Max, start with HBO's hits: The Sopranos, Game of Thrones and House of the Dragon, Succession, The Last of "
+     "Us, The White Lotus, The Pitt and Hacks, plus Friends for something light."),
+    (("prime video", "amazon prime", "prime"),
+     "Prime Video's standouts are The Boys, Reacher, Fallout, Invincible, The Marvelous Mrs. Maisel, Fleabag, Jack Ryan "
+     "and The Rings of Power."),
+    (("hulu",),
+     "Hulu's best include The Bear, Only Murders in the Building, Shogun, The Handmaid's Tale, Reservation Dogs and "
+     "Normal People, plus next-day episodes of network shows like Abbott Elementary."),
+    (("apple tv",),
+     "Apple TV's hits are Ted Lasso, Severance, Slow Horses, The Studio, Shrinking, The Morning Show, Silo and "
+     "Pachinko, plus CODA, which won Best Picture."),
+    (("peacock",),
+     "Peacock has The Office and Parks and Recreation, Poker Face, Love Island USA, Bel-Air and Saturday Night Live, "
+     "plus Universal films and live Premier League soccer."),
+    (("paramount plus", "paramount+", "paramount"),
+     "Paramount+ has Taylor Sheridan's 1883, 1923, Tulsa King and Landman, Star Trek: Strange New Worlds, South Park "
+     "and SpongeBob, plus films like Top Gun: Maverick."),
+    (("netflix",),
+     "Netflix's best originals include Stranger Things, Wednesday, The Crown, Squid Game, Bridgerton, Black Mirror, "
+     "Adolescence and The Queen's Gambit, and its own films include Glass Onion, KPop Demon Hunters and All Quiet on "
+     "the Western Front."),
+]
+
 _MUSICALS = [
     (("classic*", "old school", "golden age", "traditional", "timeless"),
      "Classic musicals include The Sound of Music, West Side Story, Les Misérables, The Phantom of the Opera, Chicago, "
@@ -614,6 +644,26 @@ ENTRIES = [
                  "Williams (A Streetcar Named Desire), Anton Chekhov, Henrik Ibsen, Samuel Beckett (Waiting for "
                  "Godot), August Wilson (Fences), Oscar Wilde, and Lin-Manuel Miranda for musicals."],
      "ask": ""},
+    {"id": "ent.qualified.service_picks",
+     "any": _rows(_SERVICES),
+     "also": [["watch", "watching", "binge", "show", "shows", "series", "movie", "movies", "film", "films", "originals"],
+              _LISTY + ["what should i", "first", "start", "anything good", "worth watching", "binge"]],
+     "not": ["cost", "price*", "how much", "cancel*", "subscribe", "subscription", "worth it", "worth the", "worth paying",
+             "worth keeping", "vs", "versus", "or hulu", "or netflix", "or disney", "or max", "or prime", "difference",
+             "compare", "account", "password", "log in", "login", "download*", "offline", "profile*", "parental",
+             "not working", "error", "which service", "streaming service*", "kids", "children", "horror", "scary",
+             "comedy", "comedies", "documentar*", "anime", "romance", "romantic", "is it on", "is there on"],
+     "weight": 0.1,
+     "answers": [_answer(_SERVICES)],
+     "ask": "Do you like comedy, drama or something lighter?"},
+    {"id": "ent.qualified.disney_songs",
+     "any": ["disney song*", "songs from disney", "disney music", "disney soundtrack*", "disney tunes"],
+     "also": [_LISTY + ["sing", "sing along", "karaoke", "playlist"]],
+     "not": ["how to", "how do i", "learn to play", "piano", "guitar", "lyrics to"],
+     "answers": ["Classic Disney songs include Circle of Life, Hakuna Matata, Under the Sea, A Whole New World, Beauty and "
+                 "the Beast, You've Got a Friend in Me, Let It Go, How Far I'll Go, Remember Me and We Don't Talk About "
+                 "Bruno, the biggest Disney hit in decades."],
+     "ask": "Is this for a sing-along or a party playlist?"},
     {"id": "ent.qualified.musicals",
      "any": _rows(_MUSICALS),
      "also": [["musical", "musicals", "broadway show*", "west end show*", "broadway"], _LISTY],

@@ -304,10 +304,11 @@ TOPICS = [
      "ask": "What are you going to see?"},
     {"id": "ent.theme_parks",
      "any": ["amusement park*", "theme park*", "roller coaster*", "disney*", "universal studios", "six flags", "water park*"],
-     # Feelings and Disney's films, shows and characters are not park visits.
+     # Feelings and Disney's films, shows, songs, characters, Disney+ and party themes are not park visits.
      "not": ["emotional roller coaster*", "emotional rollercoaster*", "roller coaster of emotions", "rollercoaster of emotions",
              "disney plus", "disney movie*", "disney film*", "disney channel", "disney junior", "disney princess*",
-             "disney song*", "disney show*", "disney character*", "disney costume*", "disney cartoon*"],
+             "disney song*", "disney show*", "disney character*", "disney costume*", "disney cartoon*", "disney themed",
+             "disney party", "disney music"],
      "tip": "Arrive at opening and head for the most popular rides first, use the park's app for wait times and skip-the-line options, and visit midweek outside school holidays. Bring water, sunscreen and snacks if allowed, and take a break in the midday heat.",
      "ask": "Which park are you visiting?"},
     {"id": "ent.concerts",

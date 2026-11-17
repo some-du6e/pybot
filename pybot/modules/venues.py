@@ -31,6 +31,12 @@ from ..core.types import Candidate
 # Aspect detectors, in priority order: when the ask names several, the first listed wins ("can I
 # bring my kids" is a kids ask, "can I bring food" a food ask). Whole words on normalized text.
 ASPECTS = [
+    ("lost_items", r"(lose|lost|drop|dropped|dropping) (my|our|a|the) (phone|glasses|sunglasses|keys|wallet|hat|bag|camera)"
+                   r"|lost and found|(phone|glasses|keys|hat|wallet) (falls?|fell|flies|flew) (out|off)"),
+    ("besides_rides", r"(besides|other than|apart from|except) (the )?(rides|roller coasters|coasters)|not (really )?into (rides"
+                      r"|roller coasters)|(do not|don't|doesn't|does not) (like|ride) (rides|roller coasters|coasters)"
+                      r"|non ride|no rides"),
+    ("stomach", r"stomach (drop|drops|flip|flips|lurch\w*)|butterflies in|feel(s|ing)? weightless|weightless\w*|airtime"),
     ("motion_sick", r"motion sick\w*|get sick on|gets? (dizzy|nauseous|queasy)|nause\w*|queasy|throw(ing)? up|dizz(y|iness)"),
     ("height", r"(?<!of )height(?! of)|how tall|tall enough|too short|inches tall|cm tall"),
     ("access", r"wheelchairs?|disabilit(y|ies)|disabled|accessib(le|ility)|mobility (scooters?|issues|aids?|problems)"
@@ -102,7 +108,8 @@ ASPECTS = [
                   r"|least (crowded|busy)|less (crowded|busy)|busiest|(what|which) (day|days|month|time of year|season"
                   r"|time of day) (is|are|should|to|would)|time of (year|day) (to|is|should)|crowd calendar|off ?peak"
                   r"|peak (season|times?|days?)|when (is|are) (it|they|the \w+) (least|less|most) (crowded|busy)"
-                  r"|weekday or weekend|weekend or weekday|when should (i|we) (go|visit|plan)"),
+                  r"|weekday or weekend|weekend or weekday|when should (i|we) (go|visit|plan)"
+                  r"|(saturday|sunday|friday|monday) or (saturday|sunday|friday|monday)|which day"),
     ("crowds", r"lines?|queues?|queu(e|ing)|wait(ing)? times?|long waits?|waiting in line|crowds?|crowded|busy|packed"
                r"|skip the (lines?|queues?)|rope drop|avoid (the )?(long )?(lines|queues|crowds|waits)"),
     ("cost", r"costs?|costing|how much (is|are|does|do|will|would|should|did) (it|they|a|an|the|tickets?|admission|entry"
@@ -135,7 +142,7 @@ ASPECTS = [
     ("benefits", r"benefits?|advantages?|good for (you|your|my|the brain|the mind|mental health|health|stress)"
                  r"|positive (effects?|impact)|upsides?|the pros|pros of|is it healthy|healthy hobby"),
     ("worth", r"worth (it|going|attending|the money|the price|the cost|the hype|watching|playing|trying|a try|a visit"
-              r"|visiting|seeing)|is it worth|are they worth"),
+              r"|visiting|seeing)|is it worth|are they worth|(is|would) (it|that|this) (be )?a good idea|(it|that|this) (is|would be|sounds like) a good idea"),
     ("choose", r"how (do|can|should|would) (i|we|you) (choose|pick|find|select|decide on)|(choosing|picking|selecting)"
                r" (a|an|the|good|my)|what to look for|how to (choose|pick|find a good|select)|what should i look for"),
     ("records", r"biggest|largest|most (famous|attended|visited)|world record|records?|best known|world's (biggest"
@@ -272,15 +279,16 @@ def _elsewhere(venue, aspect, text):
 
 
 def _cell(venue, aspect, text):
-    """(reply, aspect used) for this aspect at this venue, or (None, None); borrowed aspects follow
-    FALLBACK, never into an aspect answered elsewhere."""
+    """(reply, aspect used) for this aspect at this venue, or (None, None); the asked aspect may borrow
+    one along FALLBACK, never an aspect answered elsewhere."""
     queue, i = [aspect], 0
     while i < len(queue):
         a = queue[i]
         i += 1
         if _elsewhere(venue, a, text):
             continue
-        queue.extend(b for b in FALLBACK.get(a, ()) if b not in queue)
+        if a == aspect:  # only the asked aspect borrows; borrowed ones do not chain further
+            queue.extend(b for b in FALLBACK.get(a, ()) if b not in queue)
         cell = venue["cells"].get(a)
         if cell:
             return cell, a

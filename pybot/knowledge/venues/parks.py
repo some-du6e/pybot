@@ -28,9 +28,24 @@ VENUES = [
                    "are shortest in the first and last hours of the day. Check live wait times in the park's app, use "
                    "single-rider lines on big coasters, and ride headliners during parades, fireworks or lunch, when "
                    "lines dip.",
-         "best_time": "Weekdays from Tuesday to Thursday outside school holidays are the quietest: mid-January to early "
-                      "March, late April to May and September to early November usually beat summer. Saturdays, "
-                      "summer weeks and the holidays around Christmas, Easter and Thanksgiving are the busiest.",
+         "best_time": "Weekdays from Tuesday to Thursday outside school holidays are the quietest, and on a weekend "
+                      "Sunday is usually less crowded than Saturday. Mid-January to early March, late April to May and "
+                      "September to early November beat summer, while the weeks around Christmas, Easter and "
+                      "Thanksgiving are the busiest.",
+         "tickets": "Buy online ahead: it's usually cheaper than the gate, busy dates can sell out, and you skip the ticket "
+                    "line. Load the tickets into the park's app, and check whether your date needs a park reservation.",
+         "lost_items": "Go to the ride's exit or Guest Services: staff gather items after each ride and most parks run a "
+                       "central lost and found, often with an online claim form for things turned in later. Zip phones "
+                       "and keys in a pocket or use the ride lockers to avoid it.",
+         "besides_rides": "Beyond the rides, there are shows, parades and fireworks, character meet-and-greets, signature "
+                          "snacks, midway games for prizes, themed areas to explore and shop in, and often animal exhibits "
+                          "or a water play area.",
+         "how_it_works": "Most roller coasters have no engine on the train: a lift hill or a launch gives it energy, and "
+                         "gravity turns that height into speed on the drops, while wheels above, below and beside the rail "
+                         "lock it to the track. Brakes and computers keep trains a safe distance apart.",
+         "stomach": "That stomach-drop feeling is brief weightlessness: on a drop, you and your seat fall together, so "
+                    "your organs float up a little inside you, and your body reads the missing support as a lurch. Riders "
+                    "call it airtime, and many coasters are designed around it.",
          "arrive": "Get there 30 to 60 minutes before opening, so you're through parking, bag check and the gates in "
                    "time for rope drop. The first hour after opening has the shortest lines of the day, so head "
                    "straight for the biggest rides.",

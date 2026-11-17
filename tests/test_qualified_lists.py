@@ -52,6 +52,11 @@ CASES = [
     ("Who are the most famous playwrights?", "ent.qualified.playwrights", "Shakespeare"),
     ("What are some good late night talk shows?", "ent.qualified.talk_shows", "Fallon"),
     ("What are some good free-to-play video games?", "ent.qualified.video_game_kinds", "Fortnite"),
+    ("We just signed up for Disney Plus. What should we watch first?", "ent.qualified.service_picks", "Pixar"),
+    ("What are the best shows on Hulu?", "ent.qualified.service_picks", "The Bear"),
+    ("Any good series to binge on Apple TV?", "ent.qualified.service_picks", "Severance"),
+    ("What are some good Netflix originals?", "ent.qualified.service_picks", "Stranger Things"),
+    ("What are some classic Disney songs for a sing-along?", "ent.qualified.disney_songs", "Under the Sea"),
     ("In what order should I watch the Star Wars films?", "ent.watch_order.series", "A New Hope"),
     ("Never seen the Lord of the Rings. Which one do I start with?", "ent.watch_order.series", "Fellowship"),
     ("What's the correct order for the Fast and Furious movies?", "ent.watch_order.series", "Tokyo Drift"),
@@ -83,6 +88,9 @@ NOT_QUALIFIED = [
     "Is reality TV fake?",
     "What are some fun party games for kids?",
     "I'm looking for a new music streaming service. What are my options?",
+    "Is Stranger Things on Netflix?",
+    "How much is Netflix a month?",
+    "Should I get Hulu or Netflix?",
 ]
 
 
