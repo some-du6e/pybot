@@ -110,6 +110,26 @@ ENTRIES = [
               "cats. Start on an easy level so your pet doesn't give up, and rotate toys so they stay interesting."))],
      "ask": "",
      "weight": 0.1},
+    {"id": "pets.toys.eco",
+     "any": ["eco friendly", "eco", "sustainable", "sustainably", "environment*", "recycled", "recyclable",
+             "biodegradable", "organic", "natural", "plastic free", "green"],
+     "also": [EATERS, ["toy", "toys", "chew toy*", "products", "supplies", "accessories", "gear"]],
+     "not": NOT_EATERS + ["groom*", "shampoo*", "brush*", "food*", "treat*", "litter*", "flea*", "tick*",
+                          "green bean*"],
+     "answers": [by_species(
+         cat=("Eco-friendly cat toys include felted wool balls and mice, Yeowww! toys filled with organic catnip, "
+              "cardboard scratchers, and wands made of bamboo with natural feathers. Look for untreated wood, hemp, "
+              "organic cotton and natural rubber, and skip glitter, plastic glued-on parts and anything with string "
+              "she could swallow."),
+         dog=("Eco-friendly dog toys include West Paw's Zogoflex toys, which you can send back for recycling, Beco's "
+              "natural rubber and recycled-plastic toys, P.L.A.Y. plush stuffed with recycled bottles, and hemp or "
+              "organic cotton rope toys. Durable toys are greener too, since they last for years instead of weeks."),
+         pet=("Popular eco-friendly pet products are West Paw's recyclable Zogoflex toys, Beco's natural rubber and "
+              "recycled-plastic toys, P.L.A.Y. plush stuffed with recycled bottles, felted wool cat toys, compostable "
+              "poop bags and beds with recycled fill. Look for hemp, organic cotton, natural rubber and untreated "
+              "wood, and pick durable toys that last."))],
+     "ask": "",
+     "weight": 0.1},
     {"id": "pets.cats.catnip",
      "any": ["catnip", "cat nip", "silvervine", "silver vine"],
      # A cat word or the herb itself: outranks pet_species' treats cell ("Is it ok to give my cat catnip?").

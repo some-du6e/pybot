@@ -8,16 +8,35 @@ from .words import DOG, NOT_DOG
 _NEAR = ["near me", "nearby", "around here", "in my area", "in town", "this weekend in", "open now", "tonight"]
 
 ENTRIES = [
+    {"id": "pets.dogs.bored",
+     "any": ["bored", "boredom", "entertain*", "keep him busy", "keep her busy", "keep them busy", "keep my dog busy",
+             "mental stimulation", "mentally stimulat*", "occupied", "stimulat*", "things to do at home",
+             "activities at home", "indoor activities", "indoor games", "rainy day*", "rainy days"],
+     "also": [DOG],
+     # Alone at home is pets.dogs.alone_enrichment; the owner being bored is not this ask.
+     "not": NOT_DOG + _NEAR + ["alone", "at work", "while i work", "while i am", "when i leave", "when i am gone",
+                               "leave him", "leave her", "gone", "crate", "car", "road trip", "flight", "i am bored",
+                               "i get bored", "i am getting bored", "bored with walking", "bored of walking", "kids",
+                               "children"],
+     "answers": ["Bored dogs need work for their nose and brain, not just longer walks: let them sniff on walks, feed "
+                 "meals from a puzzle feeder or a frozen stuffed KONG, hide treats around the house for a search "
+                 "game, and spend 5 to 10 minutes a day teaching a new trick. Rotate a few toys each week, and add "
+                 "fetch, tug or a playdate with a friendly dog."],
+     "ask": "How old is your dog, and how much exercise does he get now?",
+     "weight": 0.1},
     {"id": "pets.dogs.trip_ideas",
      "any": ["dog friendly vacation*", "dog friendly trip*", "dog friendly holiday*", "dog friendly getaway*",
              "pet friendly vacation*", "pet friendly trip*", "pet friendly holiday*", "pet friendly getaway*",
              "vacation", "vacations", "holiday", "holidays", "getaway", "getaways", "trip", "trips", "travel"],
-     "also": [DOG, ["dog friendly", "pet friendly", "with my dog", "with our dog", "with my puppy", "bring my dog",
+     # "pet friendly" counts as the dog: "a pet-friendly vacation spot" is nearly always a dog trip.
+     "also": [DOG + ["pet friendly"], ["dog friendly", "pet friendly", "with my dog", "with our dog", "with my puppy", "bring my dog",
                     "bring the dog", "take my dog", "take the dog", "bringing my dog", "taking my dog",
                     "with dogs", "with a dog"]],
      "not": NOT_DOG + _NEAR + ["flight", "fly", "flying", "plane", "airline*", "car sick*", "carsick", "crate", "pack",
                                "packing", "what to bring",
-                               "sitter*", "boarding", "board", "kennel*", "leave my dog", "leaving my dog"],
+                               "sitter*", "boarding", "board", "kennel*", "leave my dog", "leaving my dog",
+                               # a place to stay is pets.friendly_hotels
+                               "hotel*", "motel*", "lodging", "accommodation*", "place to stay", "places to stay"],
      "answers": ["Dog-friendly trips that work well are a cabin or cottage rental (filter Vrbo or Airbnb for pets), a "
                  "beach town with an off-leash dog beach, or a road trip using BringFido to find pet-friendly hotels; "
                  "Kimpton hotels welcome pets at no extra fee. National forests and most state parks allow leashed "

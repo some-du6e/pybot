@@ -101,7 +101,9 @@ ASPECTS = [
                        r"( process)? work", r"(what|how) (is|does) (the )?adoption (like|work|involve)",
                        r"what (does|do|is) adopt\w* (\w+ ){0,3}(involve|like)", r"(apply|application) (to|for) adopt\w*",
                        r"home (visits?|checks?|inspections?)"]),
+    # "I'm not sure if I'm ready" as well as "Am I ready?".
     ("ready", [r"(am|are) (i|we) ready", r"(know|tell) (if|whether|when) (i am|we are|i will be|we will be) ready",
+               r"(if|whether) (i am|we are|i will be|we will be|i would be|we would be) (really |truly |actually )?ready",
                r"ready (for|to (get|adopt|have|own|take care of|care for)) (a |an |my first |our first )?(\w+ )?(pets?|dogs?|cats?"
                r"|puppy|kitten|animal)", r"(right|good) time to (get|adopt)",
                r"responsib\w+ (enough )?(for|to (have|own|get|take care of)) (a |an )?(pet|dog|cat|puppy|kitten)"]),
@@ -179,7 +181,9 @@ ASPECTS = [
              r"spay\w*", r"neuter\w*", r"castrat\w*", r"\bfixed\b"]),
     ("weight", [r"over ?weight", r"\bobes\w*", r"\bfat\b", r"chubby", r"(gain\w*|put on|putting on|lose|losing|lost) (\w+ )?weight",
                 r"weight (loss|gain|problems?|issues?)", r"too (heavy|thin|skinny)", r"\bskinny\b", r"underweight",
-                r"(ideal|healthy|right|normal) weight", r"how much should (he|she|it|my \w+) weigh"]),
+                r"(ideal|healthy|right|normal) weight", r"how much should (he|she|it|my \w+) weigh",
+                # "I'm worried about my cat's weight. She's been gaining a lot lately."
+                r"(worried|concerned|worry|asking) about (\w+ ){1,2}weight", r"gain\w* (a lot|so much|pounds|a few pounds)(?! of\b)"]),
     ("feeding", [r"how (much|often|many times|frequently|many meals) (\w+ ){0,4}(feed|give|eat|food)",
                  r"how (much|often) (food|should (he|she|it|they) eat)", r"how much (\w+ ){1,8}(a|each|per|every) (day|week|meal)", r"how many (pellets|flakes|crickets|insects|mice|worms)",
                  r"feeding (schedule|routine|times?|guide\w*|amounts?|plan|chart|frequency)", r"portions?\b",

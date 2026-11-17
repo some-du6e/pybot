@@ -37,6 +37,24 @@ def _anniversary(turn, ctx):
             "silver for the 25th, pearl for the 30th, ruby for the 40th and gold for the 50th." % _ANNIVERSARY_IDEAS)
 
 
+_ADOPTION_DOGS = ("Shelters are full of mixed breeds, which are often healthy, wonderful pets, plus many "
+                  "Labrador mixes, pit bull-type dogs, Chihuahuas, beagles and German Shepherd mixes. For cats, "
+                  "domestic shorthairs are the most common. If you want a particular breed, look for a "
+                  "breed-specific rescue.")
+_ADOPTION_CATS = ("Most shelter cats are domestic shorthairs, with some domestic medium and longhairs, in every "
+                  "color from tabby and tuxedo to black, orange and calico. Purebreds are rare, though Siamese and "
+                  "Maine Coon mixes turn up, and breed rescues exist for Siamese, Persians and Maine Coons. "
+                  "Kittens go fast, while adult cats come with a known personality.")
+
+
+def _adoption_breeds(turn, ctx):
+    """Cats get the cat answer when the message names cats and no dogs."""
+    words = turn.wordset
+    if words & {"cat", "cats", "kitten", "kittens", "kitty", "kitties"} and not words & set(_DOG):
+        return _ADOPTION_CATS
+    return _ADOPTION_DOGS
+
+
 LISTS = [
     # ---- family
     {"id": "family.pets",
@@ -178,10 +196,7 @@ LISTS = [
     {"id": "pets.adoption_breeds",
      "any": ["breed*", "pets", "animals", "dogs", "cats"],
      "also": [["adopt*", "shelter*", "rescue*"]],
-     "answers": ["Shelters are full of mixed breeds, which are often healthy, wonderful pets, plus many "
-                 "Labrador mixes, pit bull-type dogs, Chihuahuas, beagles and German Shepherd mixes. For cats, "
-                 "domestic shorthairs are the most common. If you want a particular breed, look for a "
-                 "breed-specific rescue."]},
+     "answers": [_adoption_breeds]},
     {"id": "pets.cat_breeds",
      "any": ["cat breed*", "breed*", "type* of cat*", "kind* of cat*", "cats"],
      "also": [_CAT],
