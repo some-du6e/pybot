@@ -71,7 +71,8 @@ ENTRIES = [
              "best sport to watch", "best sports to watch", "good sport to watch", "good sports to watch",
              "sport to watch", "sports to watch", "best to watch live", "fun to watch live", "most entertaining sport*",
              "best sport to see live", "most exciting game*"],
-     "not": ["with my kids", "for kids", "play", "playing", "workout", "exercise"],
+     "not": ["with my kids", "for kids", "play", "playing", "workout", "exercise", "your favorite", "do you like",
+             "you enjoy"],
      "answers": ["On TV, it's hard to beat a World Cup match, NBA playoff basketball or the last minutes of a close NFL "
                  "game, and live, hockey is often called the best sport to see in person for its speed and noise. "
                  "Tennis Grand Slams, Formula 1 and the Olympics are great to follow too."],
