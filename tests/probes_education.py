@@ -363,6 +363,6 @@ PROBES = [
     "I'm studying for my SATs and I'm feeling really stressed. Do you have any tips?",
     "I'm having trouble with my online class. The professor isn't responding to my emails. What should I do?",
     "I'm studying for my final exams. How many hours should I sleep the night before?",
-    "I'm a parent and I'm looking for information about the school's lunch menu. Do you know what's being served this week?",
+    "I'm a parent. Where can I see the school's lunch menu? Do you know what's being served this week?",
     "What's the school's policy on cell phones?",
 ]
