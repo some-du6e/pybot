@@ -137,6 +137,9 @@ VENUES = [
          "cost": "Single tickets at most festivals cost about $15 to $35, like a pricier cinema ticket, while passes run "
                  "from about $100 to well over $1,000 at Sundance and Toronto. Many festivals add free outdoor screenings "
                  "and rush lines for unsold seats.",
+         "when": "The big film festivals run at the same time each year: Sundance in late January, Berlin in February, "
+                 "Cannes in May, Venice from late August into September and Toronto in September, with Tribeca in June. "
+                 "Exact dates are on each festival's website.",
          "worth": "Yes, if you love movies: you see films months before release, often with the director or cast doing a "
                   "Q&A, and discover gems that never reach cinemas. Toronto and Sundance are the easiest big festivals "
                   "for the public, and small local festivals are cheap and relaxed.",

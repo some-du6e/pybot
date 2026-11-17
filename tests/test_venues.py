@@ -73,6 +73,12 @@ CASES = [
     ("My mom doesn't like rides. What else is there to do at a theme park?", "theme_park.besides_rides", "shows"),
     ("How do roller coasters work without an engine?", "theme_park.how_it_works", "gravity"),
     ("Why do roller coasters give you butterflies in your stomach?", "theme_park.stomach", "weightless"),
+    # a time word alone does not make it a live ask
+    ("How early should I get to the amusement park this weekend?", "theme_park.arrive", "opening"),
+    ("What should I bring to a water park this weekend?", "water_park.bring", "swimsuit"),
+    ("Is it a good idea to go to an amusement park this weekend?", "theme_park.worth", "weekday"),
+    ("When does Coachella usually happen?", "music_festival.when", "April"),
+    ("What time of year is the Cannes film festival?", "film_festival.when", "May"),
     # the kind as a whole, named in the ask or pointed back to
     ("We're thinking about Coachella next year. Is it worth it?", "music_festival.worth", "lineup"),
     ("Why do so many people love going to concerts?", "concert.why_popular", "live"),
@@ -125,6 +131,9 @@ NOT_VENUES = [
     "I'm going on a Disney cruise. What should I pack?",
     "I want to listen to Disney songs. Any recommendations?",
     "I'm moving to Universal City next month. Any tips?",
+    "Is Disneyland busy right now?",
+    "Who won the Palme d'Or this year?",
+    "What are the dates for Glastonbury this year?",
 ]
 
 

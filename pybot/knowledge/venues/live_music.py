@@ -100,6 +100,9 @@ VENUES = [
          "cost": "A weekend ticket for a big festival usually costs about $300 to $600 (Coachella general admission is "
                  "around $500 to $600 with fees, Glastonbury about 375 pounds), while day tickets at smaller festivals "
                  "run $50 to $150. Travel, camping, food and drinks can easily double that.",
+         "when": "Most big festivals return at about the same time each year: Coachella over two weekends in April, "
+                 "Bonnaroo in June, Glastonbury in late June, Tomorrowland over two weekends in July and Lollapalooza "
+                 "in early August. Each festival announces exact dates months ahead on its website.",
          "worth": "Usually yes if you love several acts on the lineup: a weekend ticket costs about the same as three or "
                   "four concerts and gets you dozens of artists, food, art and a big shared atmosphere. It's less worth "
                   "it if you only care about one act, dislike crowds or hate camping.",

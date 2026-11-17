@@ -160,6 +160,8 @@ ASPECTS = [
                 r"|performed|held)|famous (virtual|online) (concerts?|shows?)"),
     ("things_to_do", r"what (should|to|can|could) (i|we) (see|do)( there| first)?|what is there to (see|do)"
                      r"|things to (see|do)|must sees?"),
+    ("when", r"when (is|are|does|do) (\w+ ){0,4}(happen|take place|held|start|begin|usually)|when (is|are) (it|they"
+             r"|\w+( \w+)?)$|what (month|time of (the )?year) (is|are|does|do)|what month"),
     ("bring", r"bring|pack|packing|take with|what to take|(what|anything) (should|do|must) (i|we) take|essentials"
               r"|checklist|what do (i|we) need|what (will|would) (i|we) need|need to (bring|have|take)"),
     ("first_time", r"first (time|ever|visit|trip|concert|festival|show|musical|play|gig|opera|ballet)|never been"
@@ -196,16 +198,18 @@ PICK_ASPECTS = frozenset(("rides", "thrill", "shows"))
 NO_FALLTHROUGH = frozenset(("defer", "dress"))
 
 # Facts only a live feed knows, read in the ask clause: today's hours, what's on, line-ups, tickets
-# left, dates, places near the user. The live module answers these.
+# left, dates, places near the user. The live module answers these. A time word alone is not live:
+# "How early should I get to the amusement park this weekend?" is ordinary advice.
+_NOW = r"(today|tonight|tomorrow|right now|now|this (year|summer|month|week|weekend|season)|next (week|month|weekend))"
 _LIVE = re.compile(
-    r"(?<![a-z0-9])(?:open (today|tonight|tomorrow|now|right now|on \w+days?)|opening (hours|times)|what (time|hours)"
-    r" (does|do|is|are) (it|they|the \w+( \w+)?) (open|close)|closing time|(is|are) (it|they|the \w+( \w+)?) open"
+    r"(?<![a-z0-9])(?:open " + _NOW + r"|open on \w+days?|(is|are) (it|they|the \w+( \w+)?) open|what (time|hours) "
+    r"(does|do|is|are) (it|they|the \w+( \w+)?) (open|close) " + _NOW +
     r"|showtimes?|show times|what is (playing|on|showing)|(what|which) (\w+ )?(movies|films|shows|musicals|bands"
     r"|artists) (are )?(playing|on|showing)|playing (now|right now|tonight|today|this)|line ?ups?|who is (playing"
     r"|performing|headlining)|headlin\w*|tickets? (left|available|still)|(still|any) (tickets|seats) (left|available)"
-    r"|sold out \?|near me|nearby|nearest|closest|in my (area|city|town|neighbou?rhood)|around here|right now"
-    r"|at the moment|currently|today|tonight|this (year|summer|month|week|weekend|season|spring|fall|autumn|winter)"
-    r"|next (week|month|weekend|year)|upcoming|coming up|happening|schedule|dates)(?![a-z0-9])")
+    r"|sold out \?|near me|nearby|nearest|closest|in my (area|city|town|neighbou?rhood)|around here"
+    r"|(won|wins|winners?|winning|busy|crowded|lines? (look|are)) (\w+ ){0,3}" + _NOW +
+    r"|upcoming|coming up|happening|schedule|dates)(?![a-z0-9])")
 
 # A venue named right after a list lead ("what are some good theme parks for kids?", "which festival",
 # "recommend a water park") is the thing asked for: lists of parks and festivals are the examples module's.
