@@ -222,6 +222,10 @@ _CLAUSE_SPLIT = re.compile(r" (?:and|but|so|because) (?=i |we |he |she |they |it
 _SAYS_USE = re.compile(r"\b(?:used|use|uses|tool|device|instrument|machine|appliance|app|helps|lets|for|track|"
                        r"tracks|measures|stores|protects|keeps|makes|carries|controls|shows)\b")
 # A definition that says what a thing means to people can answer "what does X symbolize?".
+# "What is a dictionary used for?" when the definition does not spell out a use ("lists words in
+# alphabetical order with their meanings"): it still says what the thing does, so it beats the
+# ask-for-details reply, but any module with a real answer about the thing wins.
+_PLAIN_USE_SCORE = 0.45
 _SAYS_MEANING = re.compile(r"\b(?:symbol\w*|represent\w*|stands? for|sacred|holy|honou?r\w*|celebrat\w*|tradition\w*|"
                            r"spiritual|luck|lucky|fortune|blessings?|remember\w*|heritage|national|signif\w*|pride|"
                            r"worship\w*|ritual\w*|mark|marks|marking)\b", re.I)
@@ -427,7 +431,7 @@ class Glossary(object):
             if t.use:
                 return Candidate(t.use, score, self.name, "glossary.use:" + t.term)
             if mode == "use" and not _SAYS_USE.search(t.definition):
-                return None
+                return Candidate(t.definition, _PLAIN_USE_SCORE, self.name, "glossary.use_def:" + t.term)
             return Candidate(t.definition, score - 0.04, self.name, "glossary." + mode + ":" + t.term)
         if mode == "symbol" and not _SAYS_MEANING.search(t.definition):
             return None
@@ -437,12 +441,13 @@ class Glossary(object):
     def _answer_it(self, t, mode):
         """An ask about a name from an earlier sentence. "What do they do?" and "what is the purpose of
         it?" take the use text when the entry has one, else the definition, which says what it is and
-        does; "what is it used for?" takes the definition only when it says what the thing is for."""
+        does; "what is it used for?" takes a definition that says what the thing is for at full score,
+        and any other definition at _PLAIN_USE_SCORE."""
         if mode != "it" and t.use:
             return Candidate(t.use, 0.72, self.name, "glossary.it_use:" + t.term)
         if mode == "it_for":
             if not _SAYS_USE.search(t.definition):
-                return None
+                return Candidate(t.definition, _PLAIN_USE_SCORE, self.name, "glossary.it_use_def:" + t.term)
             return Candidate(t.definition, 0.68, self.name, "glossary.it_for:" + t.term)
         return Candidate(t.definition, 0.72, self.name, "glossary.it:" + t.term)
 
