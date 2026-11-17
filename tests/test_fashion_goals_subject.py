@@ -104,7 +104,8 @@ class FashionGoalsSubjectTest(unittest.TestCase):
     def test_near_misses(self):
         for msg, prefix in NEAR_MISSES:
             with self.subTest(msg=msg):
-                self.assertFalse((ask(msg).note or "").startswith(prefix), ask(msg).note)
+                note = ask(msg).note or ""
+                self.assertFalse(note.startswith(prefix), note)
 
 
 if __name__ == "__main__":
