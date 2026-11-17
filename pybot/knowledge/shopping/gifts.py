@@ -392,6 +392,14 @@ ENTRIES = [
               "For a college student: a mattress topper, noise-cancelling headphones, a shower caddy and robe, a mini "
               "fridge or electric kettle, a laptop bag, and gift cards for food delivery, coffee or textbooks. A care "
               "package of snacks and a handwritten note means a lot during exams.", (), _WHO_ASK),
+    _interest("subscription_box",
+              ["subscription box", "subscription boxes", "subscription", "subscriptions", "monthly box",
+               "box of the month", "of the month club", "monthly club", "gift subscription", "gift subscriptions"],
+              "Popular subscription boxes: Book of the Month for readers, Ipsy or FabFitFun for beauty lovers, Bokksu "
+              "or Universal Yums for snack fans, Atlas Coffee Club or Sips by for coffee and tea, KiwiCo for curious "
+              "kids, BarkBox for dog owners and HelloFresh for home cooks. Most let you prepay three to six months "
+              "as a gift.",
+              ["cancel", "cancelling", "canceling", "streaming", "netflix", "spotify", "my subscription"], _WHO_ASK),
     {"id": "shopping.gift.teacher",
      "any": ["something to buy", "something to get", "what to buy", "what should i buy", "what to get",
              "what should i get", "what can i get", "thank you gift", "end of year gift", "end of the year gift",

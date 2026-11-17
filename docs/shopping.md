@@ -10,7 +10,8 @@ Knowledge files in `pybot/knowledge/shopping/`, one per sub-topic (task #48):
 | `prices.py` | comparing prices (weight 0.2 over the device modules, which answer the device instead) |
 | `orders.py` | damaged or missing deliveries, no receipt, extended warranties, store memberships |
 | `returns.py` | return asks answered by what is asked (window, receipt, refund, shipping, sizes, worn items, labels) |
-| `money.py`, `debt.py` | emergency fund, rent share, saving for a goal from the user's own numbers, budget apps and categories; debt and budget asks by what is asked |
+| `money.py`, `debt.py` | emergency fund, rent share, saving for a goal from the user's own numbers, budget apps and categories, retirement saving, cash or card, savings accounts and apps; debt and budget asks by what is asked (including feeling overwhelmed and student loans). Envelope method and fixed/variable expenses are glossary terms (pybot/glossary/study_work.py) |
+| `deals.py` | refurbished, used and open-box electronics; when sale events fall (not 'this year', a live ask); whether Prime Day is worth it |
 | `gifts.py`, `registry.py` | gift ideas by interest and recipient, how much to spend, wrapping, regifting, returns, gift cards; last-minute and budget gifts (recipient-aware: kids, office), homemade gifts, gift baskets, making it special, sending a gift to someone, the card message; registries |
 | `online.py` | online orders by ask: delivery time, shipping cost, express/overnight/same-day, cancelling or changing an order, paying (PayPal, buy now pay later), whether clothes will fit, promo codes, trusting reviews, benefits of online shopping; grocery delivery apps (how they work, fees) |
 | `mall.py` | mall food court, safety, sales this weekend; shopping-district tips, what to bring, the world's famous districts (a named city is travel_destinations' shopping aspect); window displays, store layouts, visual merchandisers |

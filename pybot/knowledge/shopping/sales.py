@@ -114,7 +114,8 @@ ENTRIES = [
                "markdowns", "on sale", "good prices", "cheaper"]],
      "not": ["tips", "tip", "advice", "prepare", "how do i", "how can i", "how should i", "strategy", "survive",
              "history", "origin", "why is it called", "what is black friday", "what is cyber monday", "worth it",
-             "worth waiting", "should i wait", "when is", "when are", "what date", "what day", "right now", "today",
+             "worth waiting", "should i wait", "when is", "when are", "when does", "when do", "what date", "what day",
+             "right now", "today",
              "currently", "this week", "happening now", "work", "working", "shift", "employee", "employees",
              "near me"],
      # The event's deals are the ask; an entry for the thing itself (a winter coat) answers how to choose it.

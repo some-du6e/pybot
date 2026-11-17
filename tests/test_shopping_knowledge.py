@@ -158,7 +158,6 @@ NEAR_MISSES = [
     "I love to cook. What should I buy for my kitchen?",
     "My husband loves golf but I don't. How do we spend more time together?",
     "My mom is recovering from surgery. How can I help her?",
-    "I'm planning my retirement. How much should I save?",
     "My friend is moving away and I'm sad. How do I cope?",
     "My teacher gave me a bad grade. What should I do?",
     "My kids want to bake cookies. What recipe should we try?",

@@ -1,6 +1,6 @@
 """Debt and budget asks, answered by what is asked. Debt: consolidation, balance transfers, paying a card
 off fast, the credit score, calling the lender, debt management plans, stopping card use, which debt
-first, minimum payments. Budget: where to start, how much to save a month, sticking to it, paying off
+first, minimum payments, feeling overwhelmed, student loans. Budget: where to start, how much to save a month, sticking to it, paying off
 debt or saving first.
 
 The general debt and budget tips are the fallback topics money.debt and money.budget
@@ -52,6 +52,20 @@ _DEBT_CELLS = [
      "Pay the minimum on everything, then put every extra dollar on the debt with the highest interest rate (the "
      "avalanche method), which saves the most money. If you need quick wins to stay motivated, clear the smallest "
      "balance first instead (the snowball method)."),
+    (["overwhelmed", "overwhelming", "stressed about", "stressing about", "anxious about", "anxiety about",
+      "drowning in", "so much debt", "too much debt", "buried in debt", "can not keep up", "cannot keep up",
+      "behind on payments", "falling behind", "fall behind", "do not know what to do", "hopeless", "panicking"],
+     "You're not alone, and a plan makes it feel smaller: list every debt with its balance, rate and minimum, keep "
+     "paying every minimum on time, and pick one to attack first. Call your lenders about hardship plans or lower "
+     "rates, and a nonprofit credit counselor through NFCC.org can set up a debt management plan with lower interest "
+     "for free or a small fee."),
+    (["pay off my student loans", "pay off student loans", "paying off my student loans", "paying off student loans",
+      "student loan payments", "student loan payment", "student loan repayment", "repay my student loans",
+      "repaying my student loans", "pay my student loans", "manage my student loans"],
+     "Pay at least the minimum on time, then put extra toward the highest-rate loan and ask your servicer to apply it "
+     "to principal. For US federal loans, an income-driven repayment plan can lower the monthly payment, and Public "
+     "Service Loan Forgiveness clears the rest after 10 years of payments while working for a government or "
+     "nonprofit employer; refinancing privately can cut a high rate but gives up those protections."),
     (["pay off", "paying off", "get rid of", "get out of debt", "fast", "faster", "quickly", "sooner"],
      "Pay more than the minimum, put any extra money on the card or loan with the highest interest rate, and stop "
      "adding new charges. A 0% balance transfer or a lower-rate consolidation loan can speed things up, and calling "

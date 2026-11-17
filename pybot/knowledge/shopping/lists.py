@@ -14,7 +14,9 @@ _METHOD = ["organize", "organise", "organized", "organised", "organizing", "best
            "how should i write", "how do i keep", "keep track", "use an app", "an app", "app", "apps",
            "on my phone", "digital", "stick to", "sticking to", "follow it", "stay on", "avoid forgetting",
            "not forget", "forget things", "forgetting things", "forget anything", "forgetting anything", "remember",
-           "efficient", "efficiently", "faster", "quicker", "save time"]
+           "efficient", "efficiently", "faster", "quicker", "save time", "list app", "list apps",
+           "shopping list app", "shopping list apps", "grocery list app", "grocery list apps", "app for my list",
+           "app for shopping lists", "apps for shopping lists", "app for grocery lists", "apps for grocery lists"]
 
 
 def _method(turn, ctx):

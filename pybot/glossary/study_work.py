@@ -385,6 +385,24 @@ TERMS = [
      "def": "Buy now, pay later (BNPL) lets you split a purchase into installments, often four payments over six weeks, "
             "through services like Klarna, Afterpay or Affirm. It's interest-free if you pay on time, but late fees "
             "and overspending are the risks."},
+    {"term": "envelope method", "aka": ["envelope system", "envelope budgeting", "envelope budget",
+                                        "cash envelope method", "cash envelope system", "cash envelopes",
+                                        "envelope method of budgeting"],
+     "def": "The envelope method is a budgeting system where you put each month's cash for a spending category, like "
+            "groceries, gas or eating out, into its own labeled envelope, and when an envelope is empty you stop "
+            "spending on that category until next month. Apps like Goodbudget do the same thing digitally."},
+    {"term": "fixed and variable expenses", "aka": ["fixed vs variable expenses", "fixed versus variable expenses",
+                                                    "fixed expenses and variable expenses",
+                                                    "variable and fixed expenses"],
+     "def": "Fixed expenses cost the same every month, like rent, insurance, a car payment or a phone plan, while "
+            "variable expenses change from month to month, like groceries, gas, utilities, eating out and "
+            "entertainment. A budget covers the fixed bills first, then sets limits for the variable ones."},
+    {"term": "fixed expenses", "aka": ["fixed expense", "fixed bills"],
+     "def": "Fixed expenses are costs that stay the same every month, like rent or a mortgage, insurance, loan "
+            "payments and subscriptions. They're the first lines in a budget because you can't easily skip them."},
+    {"term": "variable expenses", "aka": ["variable expense"],
+     "def": "Variable expenses are costs that change from month to month, like groceries, gas, utilities, eating out "
+            "and entertainment. They're where most budgets find savings, by setting a monthly limit for each."},
     {"term": "cashback", "aka": ["cash back"],
      "def": "Cashback is a reward that returns a percentage of what you spend, usually 1 to 5%, through credit cards, "
             "shopping apps or store programs."},

@@ -88,6 +88,17 @@ def _housing(turn, ctx):
             "cities 35 to 40% is common, but then trim other costs so you can still save.")
 
 
+
+def _savings_account(turn, ctx):
+    if turn.qtype == "definition":
+        return ("A high-yield savings account is a savings account, usually at an online bank, that pays several "
+                "times the interest of a regular bank account while staying FDIC-insured up to $250,000 and easy to "
+                "withdraw from. It's the usual home for an emergency fund or money for a goal.")
+    return ("Look for a high-yield savings account, usually at an online bank like Ally, Marcus, SoFi or Capital One "
+            "360, which pays several times what big branch banks do, with no monthly fees or minimum balance, FDIC "
+            "insurance up to $250,000 and free, quick transfers to your checking account. Compare the APY, the "
+            "yearly rate, before you open one.")
+
 ENTRIES = [
     {"id": "shopping.money.emergency_fund",
      "any": ["emergency fund", "emergency funds", "emergency savings", "rainy day fund", "rainy day savings",
@@ -158,4 +169,45 @@ ENTRIES = [
                  "subscriptions, clothes) and savings (emergency fund, retirement, goals). Give irregular costs like "
                  "car repairs, gifts and annual fees their own monthly line."],
      "ask": "Is this your first budget?"},
+
+    # Saving for retirement, paying with cash or a card, and where savings live.
+    {"id": "shopping.money.retirement",
+     "any": ["retirement", "retire", "401k", "401 k", "roth ira", "ira", "iras"],
+     "also": [["how much", "what percentage", "what percent", "enough", "start saving", "save for", "saving for",
+               "should i save", "should i be saving", "how do i save", "how to save", "when should i start",
+               "too late", "late to start", "start investing", "how do i start"]],
+     "not": ["party", "parties", "gift", "gifts", "present", "card", "speech", "toast", "celebrat*", "home",
+             "community", "parents' retirement", "emergency fund"],
+     "answers": ["A common target is 15% of your pre-tax income, counting any employer match, and at the very least put "
+                 "in enough to get the full match, since that's free money. Start as early as you can, because "
+                 "compound growth does most of the work over decades; if your job has no plan, an IRA (a Roth IRA if "
+                 "your tax rate is low now) gives you the same tax breaks."],
+     "ask": ""},
+    {"id": "shopping.money.cash_or_card",
+     "any": ["cash or credit", "cash or a credit card", "cash or card", "cash or a card", "credit card or cash",
+             "card or cash", "cash vs credit", "cash versus credit", "cash instead of a credit card",
+             "cash instead of credit", "credit card instead of cash", "cash or debit", "debit or cash"],
+     "not": ["tip", "tipping", "abroad", "overseas", "travel", "trip", "vacation", "currency", "exchange"],
+     "answers": ["A credit card is better if you pay the full balance every month: you get fraud protection, 1 to 2% or "
+                 "more back in rewards and a stronger credit score. Cash or a debit card is safer if you tend to "
+                 "overspend, since handing over real money hurts more, so many people use cash for groceries, eating "
+                 "out and fun money and put fixed bills on a card they pay off in full."],
+     "ask": ""},
+    {"id": "shopping.money.savings_account",
+     "any": ["savings account", "savings accounts", "high yield savings", "high yield savings account",
+             "high yield savings accounts", "hysa", "where should i keep my savings", "where to keep my savings"],
+     "not": ["kids", "child", "children's", "529", "college fund", "health savings", "hsa", "business"],
+     "answers": [_savings_account],
+     "ask": ""},
+    {"id": "shopping.money.savings_apps",
+     "any": ["savings app", "savings apps", "saving app", "saving apps", "app to save", "apps to save",
+             "app for saving", "apps for saving", "app to help me save", "apps to help me save",
+             "app that helps me save", "apps that help me save", "apps that help you save", "round up app",
+             "round up apps"],
+     "not": ["calorie", "calories", "battery", "data", "storage", "photos", "time"],
+     "answers": ["Acorns rounds up your card purchases and invests the spare change, Qapital moves money to savings "
+                 "with rules you set, and online banks like Ally and SoFi let you split savings into goal 'buckets' "
+                 "with automatic transfers. Your own bank's app can usually schedule a transfer every payday for "
+                 "free, which is the simplest habit of all."],
+     "ask": ""},
 ]
