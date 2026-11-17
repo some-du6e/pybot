@@ -48,10 +48,10 @@ ENTRIES = [
              "bunnies", "hamster*", "guinea pig*", "bird*", "parrot*", "chicken*", "hens", "goat*", "horse*", "fish",
              "tank", "aquarium*", "reptile*", "lizard*", "snake*", "plant*", "baby", "babies", "newborn*", "car",
              "tent", "camping", "menopause", "hot flash*", "night sweats", "fever"],
-     "answers": ["Keep curtains and windows shut through the day to hold the heat out, then open them once it's "
-                 "cooler outside and set a box fan in the window facing in to pull in the night air. A bowl of ice or "
-                 "a frozen water bottle in front of a fan, a cool shower before bed and thin cotton or linen sheets "
-                 "all help, and sleeping on the lowest floor helps too, since heat rises."],
+     "answers": ["Shut the blinds and windows during the day so the heat stays out, and once the evening air is "
+                 "cooler than inside, open up and put a box fan in a window blowing inward. Set a frozen water bottle "
+                 "or a tray of ice where a fan blows over it, rinse off with lukewarm water just before you lie down, "
+                 "use light linen or percale bedding, and sleep downstairs if you can, since heat rises."],
      "weight": 0.05,
      "ask": ""},
 
