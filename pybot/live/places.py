@@ -4,28 +4,39 @@ groups and clubs, volunteering, doctors and vets, shops, local services and scho
 # An ask about opening hours goes to shop.hours, not to finding the place.
 _HOURS = [r"open", r"opening", r"hours", r"closed", r"closing"]
 
+_BAR = [
+    "I can't see where you are, but searching 'sports bar' in Google Maps or Yelp shows the ones near you with "
+    "ratings and photos. For a big game, call ahead to check they'll have it on with sound, and book a table, "
+    "since they fill up early.",
+]
+
 NEEDS = [
     {"id": "places.food",
      "any": [r"restaurants?", r"places to eat", r"(?:pizza|burger|sushi|taco|ramen|brunch|breakfast|lunch|dinner) (?:places?|spots?|joints?)",
              r"pizzerias?", r"diners?", r"cafes?", r"coffee shops?", r"bakery", r"bakeries", r"food trucks?",
-             r"takeout", r"take away", r"takeaway", r"somewhere to eat", r"where to eat", r"good food"],
+             r"takeout", r"take away", r"takeaway", r"somewhere to eat", r"where to eat", r"good food",
+             r"(?:get|grab|have|eat|find) (?:some |a good |good )?(?:brunch|breakfast|lunch|dinner|food|a bite|something to eat)",
+             r"brunch"],
      "not": _HOURS,
      "answers": [
          "I can't see where you are, but Google Maps or Yelp will show places near you sorted by rating, with menus, "
          "photos and recent reviews. Recent reviews with photos of the food tell you more than the star rating alone, "
          "and booking ahead helps on weekend evenings.",
      ]},
+    # Other bars, pubs and nightlife are in venues.py (places.nightlife); a bar for the game is this one.
     {"id": "places.bar",
-     "any": [r"sports bars?", r"bars?", r"pubs?", r"places? to watch the (?:game|match|fight)", r"breweries", r"brewery"],
+     "any": [r"sports bars?", r"places? to watch the (?:game|match|fight)"],
      "not": _HOURS,
-     "answers": [
-         "I can't see where you are, but searching 'sports bar' in Google Maps or Yelp shows the ones near you with "
-         "ratings and photos. For a big game, call ahead to check they'll have it on with sound, and book a table, "
-         "since they fill up early.",
-     ]},
+     "answers": _BAR},
+    {"id": "places.bar_game",
+     "any": [r"bars?", r"pubs?", r"breweries", r"brewery"],
+     "also": [[r"games?", r"match(?:es)?", r"fights?", r"super bowl", r"world cup", r"playoffs?", r"finals?", r"sports?",
+               r"watch the", r"football", r"soccer", r"basketball", r"hockey", r"baseball", r"rugby", r"ufc", r"boxing"]],
+     "not": _HOURS + [r"sports bars?", r"trivia", r"quiz", r"karaoke", r"live music", r"jazz", r"board games?"],
+     "answers": _BAR},
     {"id": "places.outdoors",
      "any": [r"parks?", r"hik\w*", r"trails?", r"walking routes?", r"nature reserves?", r"campgrounds?", r"camping spots?",
-             r"beaches", r"beach", r"lakes?", r"playgrounds?", r"dog parks?"],
+             r"beaches", r"beach", r"lakes?", r"playgrounds?"],
      "not": _HOURS + [r"amusement", r"theme parks?", r"water parks?", r"parking", r"park (?:my|the) car", r"car park"],
      "answers": [
          "AllTrails and your local or state park websites list parks and trails near you, with distance, difficulty "
@@ -34,7 +45,7 @@ NEEDS = [
      ]},
     {"id": "places.fitness",
      "any": [r"gyms?", r"fitness (?:classes|class|centers?|studios?)", r"yoga (?:classes|class|studios?)", r"classes",
-             r"pilates", r"spin classes", r"swimming pools?", r"pools?", r"martial arts", r"dance classes"],
+             r"pilates", r"spin classes", r"martial arts", r"dance classes"],
      "not": _HOURS + [r"cooking", r"art classes", r"painting", r"language", r"online classes", r"college", r"school",
                       r"pottery", r"dance", r"ballet", r"music", r"piano", r"guitar", r"singing", r"swim lessons"],
      "answers": [
@@ -45,7 +56,8 @@ NEEDS = [
     {"id": "places.classes",
      "any": [r"(?:pottery|art|painting|drawing|dance|ballet|music|piano|guitar|violin|singing|voice|cooking|baking|language"
              r"|spanish|french|swim|swimming|sewing|knitting|photography|acting|drama|coding|ceramics) (?:class(?:es)?|lessons?"
-             r"|teachers?|tutors?|instructors?|studios?|schools?|courses?|workshops?)", r"tutors?", r"music teachers?", r"studios?"],
+             r"|teachers?|tutors?|instructors?|studios?|schools?|courses?|workshops?)", r"tutors?", r"music teachers?", r"studios?",
+             r"workshops?"],
      "not": _HOURS + [r"online"],
      "answers": [
          "Google Maps and Yelp show studios and teachers near you with reviews, and community centers, libraries and "
@@ -82,7 +94,7 @@ NEEDS = [
      ]},
     {"id": "places.doctor",
      "any": [r"doctors?", r"dentists?", r"gps?", r"physicians?", r"pediatricians?", r"therapists?", r"clinics?",
-             r"urgent care", r"dermatologists?", r"optometrists?", r"eye doctors?", r"chiropractors?"],
+             r"dermatologists?", r"optometrists?", r"eye doctors?", r"chiropractors?"],
      "not": _HOURS + [r"vets?", r"veterinar\w*"],
      "answers": [
          "Your insurer's online directory lists in-network providers near you, so you avoid surprise bills, and Zocdoc "
@@ -90,8 +102,7 @@ NEEDS = [
          "practices have a waitlist.",
      ]},
     {"id": "places.vet",
-     "any": [r"vets?", r"veterinar\w*", r"animal hospitals?", r"groomers?", r"dog groomers?", r"pet sitters?",
-             r"dog walkers?", r"kennels?", r"boarding"],
+     "any": [r"vets?", r"veterinar\w*", r"animal hospitals?"],
      "answers": [
          "Ask neighbors or a local pet group for recommendations, then check Google reviews and whether the clinic "
          "offers after-hours or emergency care. A quick visit before you need them lets you see how the staff "
@@ -117,7 +128,11 @@ NEEDS = [
          "shortest right at opening, during parades and in the last hour before closing.",
      ]},
     {"id": "places.busy",
-     "any": [r"how busy", r"how long is the (?:wait|line|queue)", r"wait times?", r"how long (?:are|is) the (?:lines?|waits?|queues?)",
+     # The whole busy clause, so it outweighs the place named inside it ("how busy is the post office");
+     # alternatives match first come, first served, so the long ones go first.
+     "any": [r"how (?:busy|crowded|packed) (?:is|are|will|does|do|gets?)(?: \w+){0,5}",
+             r"(?:is|are) (?:the |it )?(?:\w+ ){0,3}(?:busy|crowded|packed) (?:right now|now|today|tonight|at the moment|this \w+)",
+             r"how busy", r"how long is the (?:wait|line|queue)", r"wait times?", r"how long (?:are|is) the (?:lines?|waits?|queues?)",
              r"crowded", r"busy right now"],
      "not": [r"passport", r"visa", r"processing", r"shipping", r"delivery"],
      "answers": [

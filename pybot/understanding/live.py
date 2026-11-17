@@ -37,7 +37,8 @@ _HERE_BODY = (r"near me|nearby|nearest|closest|close to me|around me|around here
               r"|city cent(?:er|re)s?|town cent(?:er|re)|where i live|near where i live"
               r"|near (?:my|our) (?:home|house|place|apartment|office|work|school|hotel)"
               r"|in (?:my|our|the) (?:area|city|town|neighbou?rhood|region|state|county|zip code)"
-              r"|(?:my|our) (?:city|town|area|neighbou?rhood)")
+              r"|(?:my|our) (?:city|town|area|neighbou?rhood)"
+              r"|close by|near here|within walking distance")
 _HERE = _rx(_HERE_BODY + r"|local")
 _LOCAL = _rx(_HERE_BODY +
              r"|public transport(?:ation)? options|being built|available on (?:regular )?(?:tv|netflix|streaming)"
@@ -46,6 +47,13 @@ _LOCAL = _rx(_HERE_BODY +
 # "local" is the user's locality unless the message is about a trip ("local crafts in Japan").
 _LOCAL_WORD = _rx(r"local")
 _TRAVEL = _rx(r"trip|travel\w*|visit\w*|vacation|holiday|abroad|souvenirs?|tourists?|japan|italy|france|spain|mexico|china|india")
+
+# Apps and providers people ask "is X down?" about.
+_SERVICES = (r"youtube|netflix|instagram|facebook|whatsapp|discord|gmail|google|tiktok|snapchat|spotify|twitter|reddit|amazon"
+             r"|prime video|hulu|disney plus|xbox live|playstation network|psn|steam|fortnite|roblox|chatgpt|outlook|zoom|slack"
+             r"|icloud|verizon|at t|t mobile|comcast|xfinity|spectrum|starlink|paypal|venmo|uber|lyft|doordash"
+             r"|the (?:site|website|app|server|servers|game servers?)")
+_GROCERY = r"(?:eggs|milk|bread|butter|coffee|beef|chicken|groceries|food|bananas|avocados|meat|cheese)"
 
 # Facts that change by the hour, or are only known to a business or to the user's own accounts.
 _ALWAYS = _rx(
@@ -128,21 +136,80 @@ _ALWAYS = _rx(
     r"|where can i (?:watch|stream)"
     r"|(?:can|could|would|will) you (?:please )?(?:help me )?(?:book|reserve|make (?:a |me a )?(?:reservation|booking|appointment)"
     r"|schedule (?:a|an|me a|my)|order (?:me |us )?(?:a|an|some)|buy (?:me |us )?(?:a|an|some|tickets?))"
-    r"|(?:is|are) (?:the |it |this |that |they )?(?:\w+ ){0,3}(?:on|showing on|broadcast on) (?:regular |free |live |cable |network )?(?:tv|television)")
-_NOW = _rx(r"upcoming|coming up|happening"
+    r"|(?:is|are) (?:the |it |this |that |they )?(?:\w+ ){0,3}(?:on|showing on|broadcast on) (?:regular |free |live |cable |network )?(?:tv|television)"
+    # more weather: the day's high, humidity, heat waves and frost, snow totals, dark, sky, aurora
+    r"|(?:the|today's|tonight's|tomorrow's) (?:high|low)s?(?: temperature| temp)?(?: (?:for )?(?:today|tonight|tomorrow))?(?= \?|$)"
+    r"|(?:today's|tonight's|tomorrow's) (?:high|low)s?"
+    r"|(?:heat ?waves?|cold snaps?|cold fronts?|cold spells?|warm spells?|blizzards?|snow ?storms?|rain ?storms?|tropical storms?"
+    r"|frosts?|freezes?|hard freeze) (?:coming|on the way|on its way|expected|forecast\w*|predicted|tonight|tomorrow|this week"
+    r"|this weekend|next week)"
+    r"|(?:is|will) there (?:be |going to be )?(?:a |any )?(?:frost|heat ?wave|cold snap|cold spell)"
+    r"|how much (?:snow|rain) (?:are we|will we|we are|we will|is (?:it|there) (?:going|supposed|expected)"
+    r"|are they (?:saying|predicting|forecasting|calling for)|is (?:forecast|expected|predicted|coming))"
+    r"|(?:are we|will we|we are|we will) (?:supposed to |expected to |going to )?(?:get|getting|have|see) (?:any |some |much |more |a lot of )?"
+    r"(?:snow|rain|storms?|sun|sunshine|frost|hail)(?= |$|\?)"
+    r"|is it (?:supposed|expected|meant|likely) to (?:rain|snow|storm|hail|warm up|cool down|freeze"
+    r"|(?:be|get) (?:hot|hotter|cold|colder|warm|warmer|cool|cooler|nice|sunny|cloudy|windy|rainy|snowy|stormy|chilly"
+    r"|humid|freezing|mild|clear|dry|wet))"
+    r"|(?:what time|when) (?:does|will|is) it (?:get|getting|going to get) (?:dark|light)"
+    r"|(?:need|bring|take|carry|pack) (?:an |a |my )?umbrella(?: (?:to|for) (?:work|school|class|the office|my walk|my run"
+    r"|my commute|the game))?(?= \?|$)"
+    r"|(?:will|is) the (?:sky|skies) (?:be |going to be )?(?:clear|cloudy|overcast)|clear skies? (?:tonight|today|tomorrow)"
+    r"|cloud cover (?:tonight|today|tomorrow)"
+    r"|(?:see|catch|spot) the (?:northern|southern) lights (?:tonight|from here|this week)|(?:northern|southern) lights (?:tonight|forecast)"
+    r"|aurora (?:forecast|tonight|alerts?)"
+    r"|(?:how|what) is the humidity(?: like)?(?: (?:today|right now|now|outside|tonight|tomorrow|here))?(?= \?|$)"
+    r"|humidity (?:today|right now|now|tonight|tomorrow)"
+    # strikes, trip time right now, bridges and tunnels, rooms for tonight
+    r"|(?:train|rail|railway|bus|transit|subway|tube|metro|tram|airport|airline|transport|transportation) strikes?"
+    r"|(?:is|are) there (?:a |any )?strikes? (?:today|tomorrow|this week|on)"
+    r"|(?:bus|train|tube|subway|metro|tram|rail|railway|transit|airline|airport) (?:\w+ ){0,2}(?:on|going on) strike"
+    r"|how long (?:will|would|does|is) it (?:take|going to take)(?: me| us)?(?: to)? (?:get|drive|walk|bike|cycle|ride|commute|go)"
+    r"(?: \w+){0,5} (?:right now|now|today|tonight|this morning|this evening|this afternoon|in (?:this|current|today's) traffic"
+    r"|at rush hour)"
+    r"|(?:is|are) (?:the )?(?:\w+ ){0,2}(?:bridge|tunnel|bridges|tunnels) (?:open|closed)"
+    r"|(?:hotels?|rooms?|motels?|campsites?|hostels?) (?:are |is )?(?:still )?(?:available|free|vacant|left)(?: \w+){0,4}"
+    r" (?:tonight|today|tomorrow|this weekend|right now|now)|(?:hotel )?vacanc(?:y|ies) (?:tonight|this weekend)"
+    # outages: power, internet, apps
+    r"|(?:is|are) there (?:a |an |any )?(?:power |internet |cable |phone |cell |network |service |electricity )?outages?"
+    r"|(?:is|are) (?:the )?(?:power|electricity|internet|wifi|wi fi|cable|cell service|phone service|network) (?:out|down)"
+    r"|(?:is|are) (?:" + _SERVICES + r") down"
+    # school closings and snow days
+    r"|(?:is|are) there (?:any )?(?:school|classes) (?:today|tomorrow)|snow day (?:today|tomorrow)"
+    r"|(?:will|is) (?:there be |it be |tomorrow be |it going to be )a snow day"
+    r"|school (?:closings?|closures?|delays?) (?:today|tomorrow|this morning|tonight)"
+    r"|(?:are there|is there|any) (?:any )?school (?:closings?|closures?|delays?)"
+    # grocery prices that move week to week
+    r"|price of (?:a |an )?(?:dozen )?" + _GROCERY + r"(?: \w+){0,2} (?:right now|today|now|currently|at the moment|these days)"
+    r"|(?:egg|milk|bread|grocery|food|coffee|beef|meat|butter) prices? (?:right now|today|now|currently|at the moment|these days)")
+_WEEKDAY = r"(?:this|next|coming) (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)"
+_NOW = _rx(r"upcoming|coming up|happening|" + _WEEKDAY +
            r"|this (?:weekend|week|evening|afternoon|morning|month|summer|winter|spring|fall|autumn|year|season|term|semester)"
            r"|tonight|today|tomorrow|later today|right now|currently|at the moment|now|soon|last night|yesterday")
 # Times that point at a schedule rather than at what is in fashion.
-_SCHEDULE = _rx(r"upcoming|coming up|happening|tonight|today|tomorrow|this (?:weekend|week|evening|afternoon|morning|month)")
+_SCHEDULE = _rx(_WEEKDAY + r"|upcoming|coming up|happening|tonight|today|tomorrow|this (?:weekend|week|evening|afternoon|morning|month)")
 # Data that is always live; and nouns that are live next to a schedule word but can be trends.
 _HARD_NOUN = _rx(r"weather|forecast\w*|rain|raining|rainy|rainfall|snow|snowing|snowfall|snowy|storms?|temperature|wind|windy"
                  r"|sunny|traffic|(?:any|big|good|best|clearance|holiday) sales?|sales? (?:on|at|going on)|on sale|deals?"
                  r"|discounts?|tickets?|delays?|delayed|cancel\w*|open|thunderstorms?|bitcoin|crypto\w*|stock market|stocks|dow|nasdaq"
-                 r"|score|scores|results?|won|lineup|crowded|surf|waves|tides?")
+                 r"|score|scores|results?|won|lineup|crowded|surf|waves|tides?"
+                 r"|humidity|humid|heat ?waves?|frost|cold snap|cloudy|cloud cover|clear skies?|aurora\w*"
+                 r"|northern lights|southern lights|outages?|power cuts?|blackouts?|closings?|closures?")
 _SOFT_NOUN = _rx(r"events?|festivals?|concerts?|gigs?|shows?|playing|showing|games?|match(?:es)?|musicals?|performances?"
                  r"|productions?|exhibitions?|exhibits?|fairs?|parades?|fireworks|screenings?|premieres?"
                  r"|(?:school|the|a|class) play|(?:farmers?|flea|night|christmas) markets?|adoption (?:events?|days?|drives?|fairs?)"
                  r"|tryouts?|auditions?|sign ups?|signups?|registration")
+# More things to go to, live next to a schedule word like the soft nouns above, but not when the
+# event is the user's own ("my 5k tomorrow", "hosting a trivia night"), and museums and zoos not
+# on a trip ("Which museum should I visit today in Rome?"), where travel modules answer.
+_OUTING_BODY = (r"workshops?|camps?|story ?times?|fun runs?|5ks?|10ks?|half marathons?|marathons?|triathlons?"
+                r"|running races?|road races?|comedy (?:shows?|nights?)|stand up(?: comedy| shows?)?|comedians?|improv shows?"
+                r"|open mics?|open mic nights?|trivia(?: nights?)?|quiz nights?|pub quiz(?:zes)?|karaoke(?: nights?)?"
+                r"|networking events?|mixers?")
+_OUTING = _rx(_OUTING_BODY)
+_SIGHT = _rx(r"museums?|art galler(?:y|ies)|exhibits?|exhibitions?|zoos?|aquariums?|planetariums?")
+_OWN_EVENT = _rx(r"(?:my|our|his|her|their|hosting|organi[sz]ing|running|planning|throwing|having|doing) (?:\w+ ){0,2}(?:"
+                 + _OUTING_BODY + r")")
 # "What's a popular show right now?" is a trend ask unless a schedule or place cue says otherwise.
 _TREND = _rx(r"popular|trending|hot|in style|in fashion|best|top|biggest|famous|cool|latest|new|good")
 # A weather ask with nothing after it ("What's the weather like?") is about here and now;
@@ -240,6 +307,8 @@ def _live_clause(s, text, own, strict):
     if _HARD_NOUN.search(s):
         return True
     if _SOFT_NOUN.search(s):
+        return not _TREND.search(s) or bool(_SCHEDULE.search(s))
+    if (_OUTING.search(s) and not _OWN_EVENT.search(s)) or (_SIGHT.search(s) and not _TRAVEL.search(text)):
         return not _TREND.search(s) or bool(_SCHEDULE.search(s))
     return False
 

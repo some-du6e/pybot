@@ -76,13 +76,13 @@ class NeedsTest(unittest.TestCase):
         ("Is bitcoin up today?", "money.crypto"),
         ("What's the latest news?", "news.general"),
         ("Any good sushi places near me?", "places.food"),
-        ("Is there a pub nearby that shows soccer?", "places.bar"),
-        ("Are there any dog parks in my neighborhood?", "places.outdoors"),
-        ("Is there a swimming pool near my house?", "places.fitness"),
+        ("Is there a pub nearby that shows soccer?", "places.bar_game"),
+        ("Are there any dog parks in my neighborhood?", "places.dog_park"),
+        ("Is there a swimming pool near my house?", "places.pool"),
         ("Any running clubs in my area?", "places.groups"),
         ("Where can I volunteer near me on weekends?", "places.volunteer"),
         ("Can you recommend a pediatrician in my area?", "places.doctor"),
-        ("Is there a good dog groomer nearby?", "places.vet"),
+        ("Is there a good dog groomer nearby?", "places.pet_care"),
         ("Where's the closest hardware store?", "places.general"),
         ("When is trash pickup in my neighborhood?", "places.recycling"),
         ("Can you recommend an electrician in my area?", "places.trades"),
@@ -192,7 +192,7 @@ class NearMissTest(unittest.TestCase):
 
     def test_live_without_a_need_stays_silent(self):
         # Live, but no table says where to check: the fallback's ask-for-details reply answers.
-        msg = "Are there any escape rooms in my city that take walk-ins?"
+        msg = "Are there any tattoo parlors in my city that take walk-ins?"
         self.assertTrue(is_live(make_turn(msg)))
         self.assertNotEqual(Bot(0).respond(msg).module, "live")
 

@@ -49,8 +49,10 @@ NEEDS = [
          "outside if a windy day is forecast.",
      ]},
     {"id": "weather.temperature",
-     "any": [r"temperature", r"how (?:hot|cold|warm|chilly|humid)", r"degrees", r"current temperature",
-             r"temperature outside"],
+     "any": [r"temperature", r"how (?:hot|cold|warm|chilly)", r"degrees", r"current temperature",
+             r"temperature outside", r"(?:the|today's|tonight's|tomorrow's) (?:high|low)s?(?: temperature| temp)?",
+             r"highs? and lows?", r"(?:warm|hot|cold|chilly|cool|nice|sunny|dry) enough",
+             r"will it be (?:warm|hot|cold|chilly|cool|nice|mild)", r"(?:warm|cool) up", r"(?:hotter|colder|warmer|cooler)"],
      "answers": [
          "I can't read the temperature where you are, but your phone's weather app shows it right now and hour "
          "by hour. Check the 'feels like' figure too, since wind and humidity can make it feel several degrees "
@@ -117,8 +119,48 @@ NEEDS = [
          "for your area hour by hour. Above 100 is unhealthy for sensitive groups, so on those days move hard "
          "workouts indoors and keep windows closed.",
      ]},
+    {"id": "weather.humidity",
+     "any": [r"humidity", r"humid", r"dew points?", r"muggy"],
+     "answers": [
+         "I can't see the humidity where you are, but your weather app shows it along with the dew point, which "
+         "tells you better how sticky it feels: under about 55°F (13°C) is comfortable, and above 65°F (18°C) "
+         "feels muggy.",
+     ]},
+    {"id": "weather.heat",
+     "any": [r"heat ?waves?", r"heat (?:advisor(?:y|ies)|warnings?|alerts?|watch(?:es)?|index|dome)", r"excessive heat",
+             r"extreme heat"],
+     "answers": [
+         "Your national weather service issues heat advisories a day or two ahead, and a weather app's alerts flag "
+         "them for your area. On the hottest days, plan errands for early morning or evening, drink water before "
+         "you feel thirsty, and check on older neighbors.",
+     ]},
+    {"id": "weather.frost",
+     "any": [r"frosts?", r"frosty", r"freeze", r"freezes", r"hard freeze", r"below freezing",
+             r"(?:frost|freeze) (?:warnings?|advisor(?:y|ies)|watch(?:es)?)"],
+     "answers": [
+         "Frost is likely when the overnight low is about 36°F (2°C) or below on a clear, calm night, so check "
+         "tonight's low in a weather app. If it's close, cover tender plants in the evening and bring pots inside, "
+         "and below about 20°F (-7°C) let a faucet drip so pipes don't freeze.",
+     ]},
+    {"id": "weather.sky",
+     "any": [r"clear skies?", r"cloud cover", r"cloudy", r"overcast", r"(?:sky|skies) (?:be )?(?:clear|cloudy)",
+             r"stargazing", r"star ?gaze", r"see the stars", r"meteor showers?",
+             r"see the (?:moon|eclipse|comet|planets?|milky way)"],
+     "answers": [
+         "I can't see your sky, but a weather app's hourly cloud cover, or an astronomy forecast like Clear Outside "
+         "or Astrospheric, shows how clear tonight will be. A moonless night away from city lights is best, and "
+         "give your eyes about 20 minutes to adjust to the dark.",
+     ]},
+    {"id": "weather.aurora",
+     "any": [r"(?:northern|southern) lights", r"aurora(?: borealis| australis)?", r"auroras"],
+     "answers": [
+         "NOAA's Space Weather Prediction Center has a short-term aurora forecast, and apps like My Aurora Forecast "
+         "send alerts when activity is high. You need a clear, dark sky away from city lights; look north (south "
+         "in the Southern Hemisphere), usually between about 10 pm and 2 am.",
+     ]},
     {"id": "weather.sun",
-     "any": [r"sunset", r"sunrise", r"sun (?:set|rise|go down|come up)", r"golden hour", r"daylight"],
+     "any": [r"sunset", r"sunrise", r"sun (?:set|rise|go down|come up)", r"golden hour", r"daylight",
+             r"get (?:dark|light)", r"dusk", r"sundown", r"nightfall"],
      "answers": [
          "Sunrise and sunset depend on your location and the date, so your phone's weather app or timeanddate.com "
          "shows today's exact times. For photos, the golden hour is roughly the first hour after sunrise and the "

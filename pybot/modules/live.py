@@ -53,6 +53,33 @@ KEYWORDS = frozenset("""
     station stations stop stops shuttle shuttles rent rental rentals hire bikes scooter scooters driving
     highway highways freeway interstate construction
     today tonight tomorrow weekend week now currently soon yesterday night
+""".split()) | frozenset("""
+    high low highs lows humidity humid muggy dew heat heatwave frost frosty freeze cloudy cloud clouds overcast
+    sky skies clear stargazing stars meteor aurora northern southern lights dark dusk sundown nightfall supposed
+    strike strikes walkout bridge bridges tunnel tunnels long
+    court courts tennis basketball pickleball volleyball badminton squash field fields pitch skate skatepark
+    pickup pick drop pool pools swim swimming lap aquatic golf driving range ranges tee topgolf league leagues
+    race races 5k 10k marathon marathons triathlon runs trot escape room rooms bowling bowl arcade arcades
+    minigolf putt laser kart karts karting trampoline rink rinks skating axe paintball batting climbing bouldering
+    karaoke jazz blues piano nightlife nightclub nightclubs club pub pubs brewery breweries taproom taprooms wine
+    cocktail rooftop dive speakeasy dancing happy
+    dog dogs puppy puppies pet pets cat cats kitten groomer groomers grooming sitter sitters sitting walker walkers
+    kennel kennels boarding daycare shelter shelters rescue rescues humane spca friendly leash training trainer
+    childcare babysitter babysitters babysitting nanny nannies preschool preschools nursery camp camps prek
+    library libraries storytime story garden gardens allotment allotments plots
+    repair repairs fix fixed cracked broken screen cobbler tailor tailors alterations hemmed cleaners
+    passport photo photos dmv license post office ups fedex usps atm atms cash bank banks charger chargers charging
+    supercharger thrift thrifting consignment vintage goodwill garage yard estate antique motel motels hostel
+    hostels inn stay accommodation accommodations lodging vacancy vacancies
+    job jobs hiring openings internship internships coworking co working desk desks urgent walk clinic clinics
+    comedy standup stand comedian comedians improv mic mics mike poetry slam trivia quiz bingo networking mixer
+    mixers museum museums gallery galleries exhibit exhibits exhibition exhibitions planetarium zoo zoos aquarium
+    aquariums wildlife safari workshop workshops
+    outage outages power blackout blackouts electricity internet wifi wi fi down schools closings closures delay
+    price eggs milk groceries grocery expensive here distance
+    youtube instagram facebook whatsapp discord gmail google tiktok snapchat spotify twitter reddit amazon steam
+    roblox chatgpt outlook zoom slack icloud verizon comcast xfinity spectrum starlink paypal venmo lyft doordash
+    site website app server servers
 """.split())
 
 
