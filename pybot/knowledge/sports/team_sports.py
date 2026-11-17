@@ -10,6 +10,15 @@ SPORTS = [
      "overview": "Soccer, called football outside North America, is the world's most popular sport: two teams of 11 try "
                  "to get the ball into the other team's goal using any part of the body except the hands and arms, "
                  "which only the goalkeepers may use in their own penalty area. A match is two 45-minute halves.",
+     "size": "Soccer balls come in size 3 for kids under about 8, size 4 for roughly 8 to 12 and size 5 for 13 and up, "
+                 "including adults, so an 8-year-old usually plays with a size 3 or 4 depending on their league's age group. "
+                 "Shin guards are sized by height.",
+     "equipment": "For soccer you need cleats with the right studs for your surface, shin guards (required in games), long "
+                 "socks to cover them, a ball sized for your age (size 5 from about 13) and comfortable athletic clothes. "
+                 "Goalkeepers add gloves.",
+     "safety": "Soccer is fairly safe: most injuries are sprains, strains and bruises, while concussions from head clashes "
+                 "and heading are the main worry. Shin guards, a good warm-up and limits on heading for kids, which US "
+                 "Soccer bans under age 11, keep risks low.",
      "controversy": "Soccer's biggest controversies include Maradona's Hand of God goal in 1986, Italy's 2006 Calciopoli "
                  "match-fixing scandal, the 2015 FIFA corruption case that brought down Sepp Blatter, and the award of the "
                  "2022 World Cup to Qatar.",
@@ -75,6 +84,15 @@ SPORTS = [
      "season": "Most European leagues, including the Premier League, run from August to May, while Major League Soccer "
                "runs from late February to October, with the playoffs ending in December.",
      "skills": [
+         ([r"(fake|faking|feign\w*|exaggerat\w*) (\w+ )?(injur\w*|fouls?|contact)", r"flop\w*", r"simulation",
+           r"why do (\w+ )?(players|they|footballers) (dive|go down|fall over)", r"div(e|es|ing) so much"],
+          "Players dive or exaggerate contact to win free kicks and penalties, get opponents booked, or waste time "
+          "when they're ahead. It's called simulation, referees can show a yellow card for it, and VAR has made it "
+          "riskier to get away with."),
+         ([r"weak(er)? foot", r"other foot", r"non ?dominant foot", r"left foot", r"both feet"],
+          "To improve your weaker foot, use it for everything for a few weeks: wall passes, juggling, dribbling and "
+          "shooting, 10 to 15 minutes a day. Start slowly with clean technique before adding power, and play "
+          "small-sided games where you're only allowed to use that foot."),
          ([r"dribbl\w*", r"ball control", r"close control", r"beat (a|the) defender", r"skill moves?", r"step ?overs?"],
           "Keep the ball close with small touches using the inside and outside of both feet, stay on your toes and "
           "look up between touches. Practice slaloms through cones, then simple moves like the step-over, body feint "
@@ -124,6 +142,9 @@ SPORTS = [
      "overview": "Basketball is played five against five on a court with a hoop 10 feet high at each end: a basket is "
                  "worth 2 points inside the arc, 3 from beyond it and 1 per free throw. Invented in 1891, it's one of "
                  "the world's most popular sports, with the NBA as its top league.",
+     "draft": "The NBA Draft is held each June: two rounds, about 60 picks, and the 14 teams that missed the playoffs "
+                 "enter a lottery for the top picks, with the worst records getting the best odds. Players must be at least "
+                 "19 and a year out of high school, so most come from college or overseas.",
      "controversy": "Big NBA controversies include the 2004 Malice at the Palace brawl between Pacers players and Pistons fans, "
                  "referee Tim Donaghy's 2007 betting scandal, and the 1972 Olympic final, when the US lost to the Soviet Union "
                  "after the last three seconds were replayed.",
@@ -195,6 +216,14 @@ SPORTS = [
               "games are on regional sports networks; NBA League Pass streams out-of-market games. The NBA app lists "
               "each night's channels.",
      "skills": [
+         ([r"flop\w*", r"(fake|faking|sell|selling) (a |the )?(foul|fouls|contact)"],
+          "Flopping is exaggerating contact to draw a foul, like falling backward when barely touched. Players do it "
+          "to win calls and draw charges, but since 2023 NBA referees can call a technical foul for flopping during "
+          "games."),
+         ([r"outdoor (ball|basketball|courts?)", r"indoor or outdoor (ball|basketball)"],
+          "For outdoor courts, get a rubber or composite ball labeled indoor/outdoor or outdoor, which handles rough "
+          "asphalt; genuine leather balls are for indoor wood floors and wear out fast outside. Wilson, Spalding and "
+          "Molten all make good ones."),
          ([r"free throws?", r"foul shots?"],
           "Use the same routine for every free throw: feet shoulder-width apart and square to the hoop, a couple of "
           "dribbles, elbow under the ball, bend your knees, then push up through your legs into a smooth follow-through, "
@@ -238,6 +267,9 @@ SPORTS = [
      "overview": "American football is played 11 against 11: the offense gets four downs, or plays, to move the ball 10 "
                  "yards by running or passing, and teams score with touchdowns and field goals. The NFL is the top "
                  "league, and its Super Bowl is the biggest TV event in the US every year.",
+     "draft": "The NFL Draft is held each April over three days: seven rounds and about 257 picks, with teams picking in "
+                 "reverse order of their records, so the worst team picks first and the Super Bowl champion last. Players "
+                 "must be at least three years out of high school, so nearly all come from college.",
      "controversy": "Famous NFL controversies include the Patriots' Spygate (2007) and Deflategate (2015) scandals, the long "
                  "fight over concussions and CTE that led to a settlement of about $1 billion with former players, and debates "
                  "over players kneeling during the national anthem.",
@@ -336,6 +368,12 @@ SPORTS = [
      "overview": "Baseball is played nine against nine: the pitcher throws to batters, who try to hit the ball and run "
                  "around four bases to score runs. A game has nine innings, each team bats until it makes three outs per "
                  "inning, and Major League Baseball's season ends with the World Series.",
+     "size": "Bat length goes by height and age: about 24 to 26 inches for ages 5 to 7, 26 to 29 for 8 to 10, 28 to 31 "
+                 "for 11 and 12, and 30 to 34 for teens and adults; if your child can't hold it straight out for 20 seconds, "
+                 "it's too heavy. Youth gloves run about 9 to 11 inches and adult gloves 11.5 to 12.75.",
+     "draft": "The MLB Draft is held each July during All-Star week: 20 rounds of high school, college and junior college "
+                 "players, with a lottery deciding the first six picks among non-playoff teams. Most picks spend years in "
+                 "the minor leagues before reaching the majors.",
      "controversy": "Baseball's biggest scandals are the 1919 Black Sox, when eight Chicago White Sox players were banned for "
                  "throwing the World Series, Pete Rose's lifetime ban for betting, the steroid era of the late 1990s and "
                  "2000s, and the Houston Astros' 2017 sign-stealing scheme.",
@@ -425,6 +463,15 @@ SPORTS = [
      "overview": "Ice hockey is played six a side, five skaters and a goalie, on an ice rink: players use sticks to shoot "
                  "a hard rubber puck into the other team's net. Games are three 20-minute periods, and the NHL's Stanley "
                  "Cup is the sport's top prize.",
+     "size": "A hockey stick should reach about your chin while you stand in shoes, or your nose on skates, and kids' "
+                 "sticks come in youth, junior and intermediate sizes. Skates should fit snugly, usually a size or so "
+                 "smaller than your shoes.",
+     "draft": "The NHL Draft is held each June: seven rounds of players aged 18 to 20, with a lottery among the "
+                 "non-playoff teams for the top picks. Many picks play junior, college or European hockey for a few more "
+                 "years before joining the NHL.",
+     "safety": "Hockey is a contact sport with risks of concussions, cuts and broken bones, but full gear, a cage or "
+                 "visor, a mouthguard and good coaching keep most injuries minor. Body checking isn't allowed in most youth "
+                 "leagues until age 13 or 14, which cuts injuries a lot.",
      "players": "Each hockey team has six players on the ice: a center, two wingers, two defensemen and a goaltender. "
                 "Teams dress about 20 players and change lines every 40 to 60 seconds, often on the fly.",
      "format": "An NHL game is three 20-minute periods with two intermissions and takes about two and a half hours. Tied "
@@ -454,9 +501,9 @@ SPORTS = [
      "equipment": "Players need skates, a helmet with a cage or visor, shoulder pads, elbow pads, gloves, padded hockey "
                   "pants, shin guards, a protective cup, a neck guard and a mouthguard, plus a stick that reaches about "
                   "your chin on skates. Goalies wear bigger pads and a blocker and glove.",
-     "made_of": "A hockey puck is vulcanized rubber, 1 inch thick, 3 inches across and about 6 ounces, and pucks are "
-                "frozen before games so they bounce less. Most sticks today are carbon fiber composite, though wooden "
-                "sticks are still made.",
+     "made_of": "Most hockey sticks today are carbon fiber composite, light and springy, though wooden and fiberglass "
+                "sticks are still made, and blades are often wrapped in tape for grip. The puck is vulcanized rubber, 1 "
+                "inch thick, 3 inches across and about 6 ounces, frozen before games so it bounces less.",
      "dimensions": "An NHL rink is 200 feet long and 85 feet wide with rounded corners, and international rinks are "
                    "wider, about 60 by 30 m. The goal is 6 feet wide and 4 feet high.",
      "beginner": "Learn to skate first, with public skating sessions or a learn-to-skate class, since everything in "
@@ -566,6 +613,9 @@ SPORTS = [
      "overview": "Rugby is played with an oval ball that players carry, kick or pass backward, never forward, and teams "
                  "score by grounding the ball over the other team's try line. Rugby union has 15 players a side and "
                  "rugby league 13, and the Rugby World Cup is one of the biggest events in sport.",
+     "safety": "Rugby has a real injury rate as a full-contact sport, mostly sprains, shoulder injuries and concussions, "
+                 "but good coaching in safe tackling, neck and shoulder strength, a mouthguard and strict concussion rules "
+                 "lower the risk a lot. Touch and tag rugby give you the game without tackling.",
      "olympic": "Rugby sevens has been an Olympic sport since Rio 2016, with Fiji winning the first two men's golds. "
                  "Fifteen-a-side rugby was played at four early Olympics, last in 1924.",
      "players": "Rugby union has 15 players a side, eight forwards and seven backs, rugby league has 13, and rugby "

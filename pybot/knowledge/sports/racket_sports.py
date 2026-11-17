@@ -9,6 +9,9 @@ SPORTS = [
      "overview": "Tennis is played on a rectangular court split by a net, as singles or doubles: players hit the ball over "
                  "the net into the other side, and win a point when the opponent can't return it into the court. "
                  "Matches are won in sets, and the four Grand Slams are the sport's biggest events.",
+     "size": "Kids' tennis rackets go by height and age: about 19 inches for ages 2 to 4, 21 for 4 to 5, 23 for 6 to 8, "
+                 "25 for 9 to 10 and 26 for 10 and up, moving to a 27-inch adult racket around 11 or 12. Adults usually pick "
+                 "a grip size between 4 1/8 and 4 5/8 inches.",
      "controversy": "Tennis controversies include Maria Sharapova's 2016 doping ban for meldonium, Novak Djokovic's deportation "
                  "from Australia in 2022 over his COVID-19 vaccine status, and Serena Williams's clash with the umpire in the "
                  "2018 US Open final.",
@@ -36,9 +39,9 @@ SPORTS = [
      "goat": "Novak Djokovic has the strongest case on the numbers, with a men's record 24 Grand Slam singles titles and "
              "the most weeks at world No. 1, ahead of Rafael Nadal (22) and Roger Federer (20). Serena Williams, with "
              "23 Grand Slam singles titles in the Open era, is usually named the greatest woman.",
-     "records": "Novak Djokovic holds the men's record with 24 Grand Slam singles titles, Margaret Court has 24 overall "
-                "and Serena Williams won 23 in the Open era. Rafael Nadal won the French Open a record 14 times, and "
-                "Martina Navratilova won Wimbledon a record nine times.",
+     "records": "Novak Djokovic holds the men's record of 24 Grand Slam singles titles and Margaret Court the overall "
+                "record of 24, with Serena Williams on 23 in the Open era. Rafael Nadal won a record 14 French Opens, and "
+                "Martina Navratilova (nine) and Roger Federer (eight) hold the Wimbledon singles records.",
      "events": "The four Grand Slams are the Australian Open (January, hard court), the French Open at Roland Garros "
                "(May to June, clay), Wimbledon (July, grass) and the US Open (late August to September, hard court). "
                "Below them come the ATP and WTA Finals and the Masters 1000 events.",

@@ -105,6 +105,26 @@ class SportsTest(unittest.TestCase):
             self.assertEqual(c.module, "glossary", msg)
             self.assertIn(needle, c.text, msg)
 
+    def test_round_three(self):
+        self.says("Can you explain how the NFL draft works?", "seven rounds")
+        self.says("My son wants to be a basketball referee. How does he get started?", "certification")
+        self.says("I'm a junior on the volleyball team. How do I get recruited for a college scholarship?", "NCAA")
+        self.says("I found my grandpa's old baseball cards. How do I find out what they're worth?", "graded")
+        self.says("What size soccer ball does a 10 year old use?", "size 4")
+        self.says("I'm getting my nephew a baseball bat for his 9th birthday. What size bat should I buy?", "inches")
+        self.says("Why do soccer players dive so much?", "simulation")
+        self.says("My daughter wants to quit her swim team mid-season. What should I do?", "finish the season")
+        self.says("I've been playing travel hockey all year and I'm burned out. Any advice?", "break")
+        self.says("How long is an Ironman triathlon?", "112")
+        self.says("Is chess actually a sport?", "Olympic")
+        self.says("Do Olympic athletes get paid for winning medals?", "37,500")
+
+    def test_round_three_near_misses(self):
+        self.not_ours("Can I play golf year round in Arizona?")
+        self.not_ours("What is the best sports car for a new driver?")
+        self.not_ours("I need to draft an email to my landlord. Any tips?")
+        self.not_ours("Should I let my toddler watch TV before bed?")
+
     def test_near_misses(self):
         self.not_ours("What's the best sports car under $50,000?")
         self.not_ours("Are sports drinks better than water after a workout?")

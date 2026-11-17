@@ -336,6 +336,61 @@ TERMS = [
      "def": "Sumo is Japan's national sport, a form of wrestling where two large wrestlers try to push each other out of "
             "a circular ring or make them touch the ground with anything but their feet. Bouts often last only seconds, "
             "and six major tournaments are held each year."},
+    # ---- Leagues and events ----
+    {"term": "champions league", "aka": ["uefa champions league"],
+     "def": "The UEFA Champions League is Europe's top club soccer competition, played each season from September to a "
+            "final in late May or early June between the best teams from Europe's leagues. Real Madrid has won it a "
+            "record 15 times."},
+    {"term": "premier league", "aka": ["english premier league", "epl"],
+     "def": "The Premier League is England's top soccer division, 20 clubs playing 38 matches from August to May, with the "
+            "bottom three relegated. Founded in 1992, it's the most-watched league in the world, and Manchester United "
+            "has won it the most times."},
+    {"term": "la liga",
+     "def": "La Liga is Spain's top soccer league, with 20 clubs, long dominated by Real Madrid and FC Barcelona, which "
+            "between them have won most of its titles."},
+    {"term": "ryder cup",
+     "def": "The Ryder Cup is golf's biggest team event, a three-day match every two years between 12 of the best players "
+            "from Europe and the United States, played as foursomes, four-balls and singles matches. It began in 1927."},
+    {"term": "the masters", "aka": ["masters tournament"], "sense": ["golf", "golfer", "golfers", "augusta", "green jacket"],
+     "def": "The Masters is the first of golf's four men's majors each year, played every April at Augusta National in "
+            "Georgia, where the winner gets a green jacket. Jack Nicklaus won it a record six times."},
+    {"term": "nba finals",
+     "def": "The NBA Finals is the best-of-seven championship series played each June between the winners of the Eastern "
+            "and Western Conferences, and the winning team gets the Larry O'Brien Trophy."},
+    {"term": "kentucky derby",
+     "def": "The Kentucky Derby is America's most famous horse race, run for three-year-old thoroughbreds over 1 1/4 miles "
+            "at Churchill Downs in Louisville on the first Saturday in May, every year since 1875. Called the most "
+            "exciting two minutes in sports, it's the first leg of the Triple Crown."},
+    {"term": "triple crown", "sense": ["horse", "horses", "racing", "derby", "preakness", "belmont", "thoroughbred"],
+     "def": "The Triple Crown of horse racing is winning the Kentucky Derby, the Preakness Stakes and the Belmont Stakes in "
+            "one year, all within about five weeks. Only 13 horses have done it, including Secretariat in 1973 and Justify "
+            "in 2018."},
+    {"term": "boston marathon",
+     "def": "The Boston Marathon, first run in 1897, is the world's oldest annual marathon, held on Patriots' Day in April. "
+            "Most runners need a qualifying time to enter, which makes it a goal for many amateur runners."},
+    {"term": "ironman", "aka": ["ironman triathlon"], "sense": ["triathlon", "race", "swim", "bike", "run", "marathon",
+                                                               "training", "train", "miles"],
+     "def": "An Ironman is a long-distance triathlon: a 2.4-mile (3.8 km) swim, a 112-mile (180 km) bike ride and a full "
+            "26.2-mile marathon, raced back to back within 17 hours. The world championship began in Hawaii in 1978."},
+    {"term": "daytona 500",
+     "def": "The Daytona 500 is NASCAR's biggest race, 500 miles (200 laps) at Daytona International Speedway in Florida, "
+            "held each February to open the season since 1959. Richard Petty won it a record seven times."},
+    {"term": "indy 500", "aka": ["indianapolis 500"],
+     "def": "The Indianapolis 500 is a 500-mile IndyCar race at the Indianapolis Motor Speedway, held on Memorial Day "
+            "weekend since 1911, with open-wheel cars reaching about 240 mph. The winner traditionally drinks a bottle "
+            "of milk."},
+    {"term": "six nations",
+     "def": "The Six Nations is rugby union's annual championship between England, France, Ireland, Italy, Scotland and "
+            "Wales, played each February and March. It dates back to 1883 as the Home Nations."},
+    {"term": "copa america",
+     "def": "The Copa America is South America's national-team soccer championship, first played in 1916, making it the "
+            "oldest international soccer tournament. Argentina and Uruguay have won it the most."},
+    {"term": "world baseball classic",
+     "def": "The World Baseball Classic is baseball's international tournament, first held in 2006, where MLB stars play "
+            "for their countries. Japan has won it the most times."},
+    {"term": "the ashes", "aka": ["ashes series"], "sense": ["cricket", "england", "australia", "test", "tests"],
+     "def": "The Ashes is the Test cricket series between England and Australia, played roughly every two years since 1882, "
+            "named after a mock obituary that said English cricket had died and its ashes would be taken to Australia."},
     {"term": "x games",
      "def": "The X Games are an annual extreme sports competition that began in 1995, with summer events like "
             "skateboarding and BMX and winter events like snowboarding and freestyle skiing."},

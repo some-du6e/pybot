@@ -51,7 +51,7 @@ ASPECTS = [
                      r"corrupt\w*", r"match fixing"]),
     ("real", [r"(is|are) (\w+ ){0,3}(real|fake|scripted|staged|rigged|choreographed)",
               r"(is|are) (\w+ ){0,3}(a |an |real |actual |considered (a |an )?)sports?",
-              r"count(s)? as (a |an )?sports?", r"considered (a |an )?sports?"]),
+              r"count(s)? as (a |an )?sports?", r"considered (a |an )?sports?", r"qualif(y|ies) as (a |an )?sports?"]),
     ("records", [r"records?", r"most (\w+ ){0,2}(gold medals|medals|golds|titles|championships|rings|trophies|wins|victories"
                  r"|goals|points|home runs|touchdowns|grand slams|slams|majors|world cups|super bowls|stanley cups"
                  r"|runs|wickets|centuries|assists|yards|strikeouts|hits|world titles|races|stage wins)",
@@ -72,6 +72,27 @@ ASPECTS = [
                r"|dominant|strongest) (\w+ ){0,2}(teams?|clubs?|franchises?|nations?|countries|country)",
                r"(which|what) (team|club|country|nation|franchise) (has|have|won|is the most|holds)",
                r"which (teams|clubs|countries) (have|won)"]),
+    ("draft", [r"drafts?", r"drafted", r"draft picks?"]),
+    ("officiating", [r"(become|becoming|be|being|work as|start as|train as) (a |an )?(\w+ )?(referee|ref|umpire|official|linesman|line judge)",
+                     r"officiat\w*", r"referee(ing)? (course|certification|license|licence|training)", r"(get|getting) certified (as|to) (ref|referee|umpire)"]),
+    ("qualify", [r"qualif\w*", r"how (do|does|can) (athletes|players|teams|someone|you|i) (get|make it) (in|into|to) the"]),
+    ("paid", [r"(get|gets|getting) paid", r"how much (do|does|are) (\w+ ){0,3}(paid|earn|make)", r"prize money", r"salar(y|ies)",
+              r"(earn|make) money"]),
+    ("scholarship", [r"scholarships?", r"(play|playing|recruited|recruiting|recruit) (\w+ )?(in|at|for) (a )?college", r"college recruit\w*",
+                     r"get recruited", r"ncaa eligibility"]),
+    ("go_pro", [r"(become|becoming|turn|turning|go|going) (a )?pro\b", r"(become|becoming|be) (a )?professional", r"play (\w+ )?professionally",
+                r"make it (to the pros|pro|professionally)", r"get scouted"]),
+    ("playing_time", [r"playing time", r"(sit|sits|sitting|stuck) on the bench", r"benched", r"(does not|doesn't|won't|will not|never) (let|play|start|put) (him|her|them|my (son|daughter|kid|child))"]),
+    ("quit", [r"(wants?|wanted|thinking about|thinking of|decided) to quit", r"quit(ting)? (the|his|her|my|their) (team|sport|club|league)",
+              r"(stop|stopping) playing", r"(lost|losing) interest"]),
+    ("parents", [r"(difficult|pushy|angry|upset|overbearing|demanding|crazy|helicopter|sideline) parents?", r"deal(ing)? with (the )?parents",
+                 r"parents (yelling|complaining|who yell|who complain)"]),
+    ("burnout", [r"burn(ed|t)? out", r"burnout", r"(tired|sick) of (playing|training|practicing)"]),
+    ("size", [r"what size (\w+ )?(ball|balls|bat|bats|racket|rackets|racquet|glove|gloves|stick|sticks|club|clubs|bike|board|skis|skates|cleats|shoes|helmet)",
+              r"what size (should|do|does|will|would) (i|we|he|she|my \w+|they|kids|a \w+ year old) (get|buy|need|use|have)",
+              r"which size", r"what length (bat|stick|skis|board|club|racket)", r"(right|correct|best) size (for|of)?"]),
+    ("frequency_train", [r"how (often|many times a week|many days a week|many hours a week) (should|do|can|must) (i|we|you|my \w+|kids|athletes) "
+                         r"(train|practice|play|swim|run|ride|lift|work out|go)"]),
     ("olympic", [r"(is|are|was|were) (\w+ ){0,3}(an |in the |part of the )?olympic (sport|sports|event|events)",
                  r"(is|are|was|were) (\w+ ){0,3}(in|at|part of) the (summer |winter )?olympics",
                  r"(ever )?been (in|at|part of) the (summer |winter )?olympics"]),
@@ -105,10 +126,11 @@ ASPECTS = [
     ("dimensions", [r"how (big|large|long|wide|tall|high|heavy|deep|far|thick) (is|are) (a|an|the|each)? ?(\w+ ){0,2}(court|courts|field|fields"
                     r"|pitch|pitches|rink|rinks|hoop|hoops|basket|baskets|rim|net|nets|ball|balls|goal|goals|pool|pools|track|tracks"
                     r"|course|courses|green|wicket|wickets|diamond|ring|table|lane|lap|marathon|half marathon|5k|10k|race|mile|bases|puck"
-                    r"|bat|racket|board|mound|base|hole|holes|shuttlecock|end zone|stumps)",
+                    r"|bat|racket|board|mound|base|hole|holes|shuttlecock|end zone|stumps|triathlon|ironman|tour)",
                     r"(size|dimensions|length|width|height|weight|distance|diameter) of (a|an|the)? ?(\w+ ){0,2}(court|field|pitch|rink"
                     r"|hoop|basket|rim|net|ball|goal|pool|track|course|ring|table|marathon|race|puck|bat|racket|board|mound|bases|hole)",
                     r"how (many )?(yards|meters|metres|feet|miles|kilometers|kilometres|km) (is|are|long|in|between)",
+                    r"what size (is|are) (a|an|the) (\w+ ){0,2}(court|field|pitch|rink|pool|track|course|ring|table|goal|hoop|basket)",
                     r"how far (is it )?(between|from)"]),
     ("format", [r"how long (is|are|does|do|will|would|can|did) (a|an|the|each|one|typical|average|most|pro|professional|an average)? ?"
                 r"(\w+ ){0,2}(game|games|match|matches|round|rounds|race|races|bout|bouts|fight|fights|inning|innings|period|periods"
@@ -155,7 +177,7 @@ ASPECTS = [
                    r"what (kind|type|sort|size|brand|weight|length) of (\w+ )?(ball|balls|bat|bats|racket|rackets|racquet|racquets|stick|sticks"
                    r"|club|clubs|shoes|cleats|glove|gloves|skates|helmet|helmets|pads|board|boards|paddle|paddles|goggles|wetsuit|skis|boots"
                    r"|strings|mouthguard)",
-                   r"(choos\w*|pick\w*|buy\w*|get|getting|shop\w*) (for )?(a|an|the|my|new|first|good)? ?(\w+ )?(ball|bat|racket|racquet|stick|club"
+                   r"(choos\w*|pick\w*|buy\w*|get|getting|shop\w*|looking for) (for )?(a|an|the|my|new|first|good|some)? ?(\w+ ){0,2}(ball|bat|racket|racquet|stick|club"
                    r"|clubs|cleats|glove|skates|helmet|board|paddle|skis|boots|wetsuit|goggles|bike|bicycle)s?\b", r"(what|which) (size|weight) (ball|bat|racket|glove|stick)"]),
     ("age", [r"what age", r"how old (should|do|does|must|can|would) (my|a|kids|children|you|one|he|she) (\w+ )?(be|start|play|begin)",
              r"(too young|too old) (to|for)", r"(right|best|good|safe|minimum) age", r"(for|start) (kids|children|toddlers) (to|at)"]),
@@ -172,6 +194,7 @@ ASPECTS = [
                 r"psych\w* (up|out|myself)", r"choke|choking", r"butterflies", r"calm (down|my nerves|myself|the nerves)",
                 r"(relax|relaxed) (before|during)", r"get in the zone", r"(focus|concentrate) (better|during|in|on the)"]),
     ("bounce_back", [r"(after|from) (a|the|our|my|this|that) (\w+ )?(loss|losses|defeat|losing streak|bad game|tough loss|bad match)",
+                     r"(deal|cope|dealing|coping) with (a |the |our |my )?(\w+ )?(loss|losses|defeat|losing)",
                      r"(lost|losing) (a lot|every|all|again|streak|the game|the match|games|matches|so many)", r"bounce back",
                      r"(get|got|getting) over (a|the|my|our|this) (\w+ )?(loss|defeat)"]),
     ("motivation", [r"motivat\w*", r"(team|player) morale"]),
@@ -219,7 +242,8 @@ _NOW = re.compile(r"(?:^| )(?:right now|currently|current|this (?:season|year|we
 
 # Missing aspects fall back along this map: "famous players" can take the greatest-of-all-time cell.
 FALLBACK = {"famous": "goat", "goat": "famous", "learn_time": "beginner", "improve": "beginner",
-            "training": "improve", "teams": "records", "frequency": "format"}
+            "training": "improve", "teams": "records", "frequency": "format", "size": "equipment",
+            "frequency_train": "training"}
 
 # A sport's own technique ask beats these broad advice aspects ("how can I improve my serve?").
 SKILL_BEATS = frozenset(["improve", "beginner", "training", "learn_time", "equipment"])
@@ -237,11 +261,12 @@ _LIST_POPULAR = re.compile(r"^(?:what|which) (?:\w+ ){0,3}(?:is|are|were|was) (?
 
 # Words that say the message is about sport even without a sport's name ("the big game tomorrow").
 _GAME_CUES = frozenset("""game games match matches tournament tournaments race races meet tryout tryouts season playoffs
-    playoff championship finals team teammates coach league competition""".split())
+    playoff championship finals team teammates coach league competition sport sports athlete athletes""".split())
 # Games and matches that are not sport.
 _NOT_SPORT = re.compile(r"(?:^| )(?:video games?|board games?|card games?|game night|gaming|chess|poker|dating|tinder|bumble"
                         r"|a match on|interview|presentation|exam|test|recital|concert|audition|speech|debate|spelling bee"
-                        r"|trivia|quiz|game show|hackathon|science fair|play date|playdate)(?= |$|\?)")
+                        r"|trivia|quiz|game show|hackathon|science fair|play date|playdate|sports cars?|sports drinks?"
+                        r"|sports bras?|sports coats?|sports jackets?|sports betting|sports illustrated|sports utility)(?= |$|\?)")
 # Pets and animals: "my dog loves tennis balls" is not a tennis question.
 _PET = re.compile(r"(?:^| )(?:dog|dogs|puppy|puppies|cat|cats|kitten|kittens|pet|pets|hamster|parrot|bird|birds|horse|horses)(?= |$|\?)")
 _PET_OK = frozenset(["horse_racing"])
@@ -251,6 +276,7 @@ _BARE = frozenset("""? a about all an and any anything are as at be bit can coul
     have hear help how i idea ideas in info information interested into is it know learn learning let like little
     lot me more much my of on one ones please quick share should so some something sport sports tell than that the
     choose pick buy get start bring wear expect pack am really very just always been keen eager excited find out read
+    look kind type sort brand consider work works let them him her he she started starting begin
     thing things this to topic understand want was we were what whats which who why will with would you your tips
     advice suggestions pointers recommendations recommend suggest basics basic overview introduction intro
     curious wondering fan big huge love interesting""".split())
@@ -287,6 +313,31 @@ GENERIC = {
     "motivation_team": ("After a loss, give everyone a little time, then talk first about what went well and pick just one "
                         "or two things to fix in the next practice. Set goals the players control, like effort, "
                         "communication and hustle, and celebrate progress, not only wins."),
+    "officiating": ("Most sports train new referees through a short certification course run by the governing body or "
+                    "your local association, often online plus a field session, followed by a background check. You "
+                    "start with youth games, which pay per match, and a mentor or assessor helps you move up."),
+    "scholarship": ("Start early: keep your grades up, since NCAA eligibility needs core courses and a minimum GPA, register "
+                    "with the NCAA Eligibility Center, and make a short highlight video. Email college coaches with your "
+                    "stats, schedule and video, go to camps and showcases, and look at Division II, NAIA and junior "
+                    "colleges too."),
+    "go_pro": ("Play at the highest level you can, like a club academy or elite travel team, train every day on skills and "
+               "fitness, and get seen at showcases, by scouts or through college sports. Very few players make it, about "
+               "2% of college athletes, so keep up your schoolwork as a backup."),
+    "playing_time": ("Encourage your child to ask the coach what they can work on to earn more minutes, since coaches "
+                     "respond best to players. If you talk to the coach yourself, wait 24 hours after a game, ask for a "
+                     "private chat, and keep it about your child's development, not other players."),
+    "quit": ("Ask why first: a tough coach, burnout, friends or simply losing interest call for different answers. Many "
+             "families ask kids to finish the season they committed to, then let them choose, and a different sport or a "
+             "less intense team often brings back the fun."),
+    "parents": ("Hold a short preseason meeting to explain playing time, how you'll communicate and a 24-hour rule after "
+                "games, then send regular positive updates. Listen calmly when parents raise concerns, keep talks private "
+                "and about their own child, and bring in the league if anyone crosses a line."),
+    "burnout": ("Take a real break of a few weeks and tell your coach how you feel. Playing one sport all year raises the "
+                "risk of burnout and overuse injuries, so experts suggest at least two or three months off from your main "
+                "sport each year and trying other activities to keep it fun."),
+    "frequency_train": ("Most recreational players improve well with two to four sessions a week, mixing skill practice, "
+                        "games and one fitness session, with at least one full rest day. Competitive athletes train five or "
+                        "six days a week, with easy days between the hard ones."),
     "comeback": ("Ease back in: start with shorter, lighter sessions two or three times a week, warm up longer than you "
                  "used to, and rebuild your fitness before going all out. Expect a few weeks of rust, focus on the basics "
                  "again, and stop if something hurts sharply instead of playing through it."),
@@ -335,7 +386,8 @@ _ASPECTS = [(name, _compile(rxs)) for name, rxs in ASPECTS if rxs]
 def find_aspect(text, skills=()):
     """(aspect, skill answer) for `text`. Among aspects the one whose match starts first wins
     (ties: longer match, then earlier entry). A sport's technique ask ("how can I improve my
-    serve?") beats the general advice aspects, but not a question of fact ("who has the
+    serve?") beats the general advice aspects, and any aspect that starts later in the ask
+    ("why do players fake injuries?"), but not an earlier question of fact ("who has the
     fastest serve ever?"). Among skills, the first row in the sport's table that matches wins,
     so tables list narrow asks ("free throws") before broad ones ("shooting")."""
     best = None
@@ -346,14 +398,13 @@ def find_aspect(text, skills=()):
             if best is None or key < best[0]:
                 best = (key, name)
     aspect = best[1] if best else None
-    if aspect is None or aspect in SKILL_BEATS:
-        first = None
-        for order, (rx, answer) in enumerate(skills):
-            m = rx.search(text)
-            if m and (first is None or (order, m.start()) < first[0]):
-                first = ((order, m.start()), answer)
-        if first:
-            return "skill", first[1]
+    first = None
+    for order, (rx, answer) in enumerate(skills):
+        m = rx.search(text)
+        if m and (first is None or (order, m.start()) < first[0]):
+            first = ((order, m.start()), answer)
+    if first and (aspect is None or aspect in SKILL_BEATS or first[0][1] <= best[0][0]):
+        return "skill", first[1]
     return aspect, None
 
 
@@ -501,8 +552,11 @@ class Sports(object):
             skills.extend(_BY_ID[sid]["_skills"])
         aspect, skill = find_aspect(focus, skills)
         bare = _bare(focus, name_words)
-        if aspect is None and bare:
-            aspect, skill = find_aspect(text, skills)
+        if bare:
+            # "I'm curious about the NBA draft. How does it work?": the context says what it is.
+            whole = find_aspect(text, skills)
+            if whole[0] is not None:
+                aspect, skill = whole
         elif aspect in SKILL_BEATS:
             # "I'm working on my serve. Any tips to improve?": the skill is in the context.
             context = find_aspect(text, skills)
@@ -539,7 +593,11 @@ class Sports(object):
             return []
         if not ranked or not bare:
             return []
-        # "Tell me about cricket.", "I'm interested in learning more about lacrosse."
+        # "Tell me about cricket.", "I'm interested in learning more about lacrosse." An event or
+        # league named in the ask ("What is the Ryder Cup?") is not the sport: leave it to the glossary.
+        core = set(_BY_ID[ranked[0]].get("core") or _BY_ID[ranked[0]].get("names", ())[:1])
+        if any(n and n not in core and (" " + n + " ") in (" " + focus + " ") for _, s, n in sports if s == ranked[0]):
+            return []
         cell = _BY_ID[ranked[0]].get("overview")
         if not cell or turn.qtype not in ("explain", "definition", "statement"):
             return []
@@ -549,14 +607,17 @@ class Sports(object):
         return [Candidate(cell, score, self.name, "%s.overview" % ranked[0])]
 
     def _rank(self, sports, focus):
-        """Sport ids to answer about, best first: named in the ask, then in message order."""
+        """Sport ids to answer about, best first: a sport's own name before a weak one ("softball"
+        before baseball's "pitching"), then named in the ask, then sports before multi-sport
+        events, then message order."""
         pad = " " + focus + " "
         order = []
         for pos, (i, sid, name) in enumerate(sports):
             in_focus = bool(name) and (" " + name + " ") in pad
-            order.append((0 if in_focus else 1, _BY_ID[sid].get("event", False), pos, sid))
+            weak = bool(name) and _NAMES.get(name, (None, None, False))[2]
+            order.append((weak, 0 if in_focus else 1, _BY_ID[sid].get("event", False), pos, sid))
         out = []
-        for _, _, _, sid in sorted(order):
+        for _, _, _, _, sid in sorted(order):
             if sid not in out:
                 out.append(sid)
         return out

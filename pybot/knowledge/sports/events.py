@@ -10,6 +10,12 @@ SPORTS = [
      "overview": "The Olympic Games are the world's biggest multi-sport event: the Summer Games, with over 10,000 "
                  "athletes in more than 30 sports, and the Winter Games are each held every four years, two years apart. "
                  "The modern Olympics began in Athens in 1896, reviving the ancient Greek games.",
+     "qualify": "Each sport has its own Olympic qualifying system: world rankings, qualifying times or marks, or "
+                 "continental qualifying tournaments for team sports. National Olympic committees then pick their team, and "
+                 "most countries can enter only a few athletes per event, often up to three.",
+     "paid": "The IOC doesn't pay athletes for competing, but many countries give medal bonuses (Team USA pays $37,500 "
+                 "for gold), World Athletics paid $50,000 to each track and field champion at Paris 2024, and most Olympians "
+                 "earn from sponsors, national funding or pro careers.",
      "origin": "The ancient Olympics were held at Olympia in Greece from 776 BC until about AD 393, in honor of Zeus. "
                "Frenchman Pierre de Coubertin revived them, the first modern Games were held in Athens in 1896, and the "
                "first Winter Olympics followed in Chamonix, France, in 1924.",
@@ -149,8 +155,9 @@ SPORTS = [
      "goat": "Lewis Hamilton and Michael Schumacher share the record of seven world championships, and Hamilton holds "
              "the records for most wins (105) and pole positions (104). Ayrton Senna, Juan Manuel Fangio and four-time "
              "champion Max Verstappen are also among the greatest.",
-     "records": "Lewis Hamilton has the most F1 race wins (105) and pole positions (104), and he shares the record of "
-                "seven world titles with Michael Schumacher. Max Verstappen won a record 19 races in 2023.",
+     "records": "Lewis Hamilton and Michael Schumacher share the record of seven Formula 1 world championships, and "
+                "Hamilton also has the most race wins (105) and pole positions (104). Max Verstappen won a record 19 "
+                "races in a single season, 2023.",
      "teams": "Ferrari is the most successful F1 team, with the most race wins and 16 constructors' titles, followed by "
               "McLaren, Williams and Mercedes, which won eight titles in a row from 2014 to 2021.",
      "origin": "Grand Prix racing began in France in 1906, and the Formula 1 World Championship started in 1950 with the "
@@ -212,6 +219,44 @@ SPORTS = [
                  "fun and balance it with sleep and exercise.",
     },
 
+    {"id": "collectibles",
+     "names": ["baseball card", "baseball cards", "sports card", "sports cards", "trading card", "trading cards",
+               "rookie card", "rookie cards", "sports memorabilia", "memorabilia", "autograph", "autographs",
+               "autographed", "signed jersey", "signed ball", "signed baseball", "game worn", "game used"],
+     "overview": "The most valuable sports collectibles are rare trading cards, like the T206 Honus Wagner and the 1952 "
+                 "Topps Mickey Mantle, which have sold for millions, plus game-worn jerseys, signed balls and "
+                 "championship rings. Condition, rarity and authentication drive the price.",
+     "skills": [
+         ([r"autograph\w*", r"(real|fake|authentic|genuine|forged)", r"signed"],
+          "Trust only autographs authenticated by PSA/DNA, JSA or Beckett, with a sticker or certificate you can look "
+          "up online; a signing you saw yourself, with a photo, is safest. Be wary of cheap 'certificates of "
+          "authenticity' from the seller, and look for natural, varying pen pressure rather than perfect copies."),
+         ([r"(worth|value|valuable|price|sell|selling)", r"grad(e|ed|ing)"],
+          "A card's value depends on the player, rarity, age and above all condition. Check recent sold prices on eBay "
+          "or price guides like PSA's, and have valuable cards graded by PSA, Beckett or SGC, since a top grade can be "
+          "worth many times an ungraded card. Rookie cards of stars and rare short prints are the most wanted."),
+     ]},
+
+    {"id": "chess",
+     "names": ["chess"],
+     "overview": "Chess is a strategy board game for two players on a 64-square board, where the goal is to checkmate the "
+                 "opponent's king. It's played by hundreds of millions of people, and the world championship dates "
+                 "back to 1886.",
+     "real": "Chess is recognized as a sport by the International Olympic Committee and more than 100 countries, with "
+             "FIDE as its world governing body, though it has never been in the Olympics. Whether it's truly a sport is "
+             "debated, since it tests the mind rather than the body.",
+    },
+
+    {"id": "cheerleading",
+     "names": ["cheerleading", "cheerleader", "cheerleaders", "competitive cheer", "cheer team", "cheer squad"],
+     "overview": "Cheerleading began as crowd-leading at American college football games in the 1880s and is now also a "
+                 "competitive sport, with teams judged on stunts, tumbling, jumps and dance in a two-and-a-half-minute "
+                 "routine.",
+     "real": "Competitive cheerleading is widely considered a sport: teams train year-round on difficult stunts, tumbling "
+             "and pyramids, compete for titles, and the IOC gave the international federation full recognition in 2021. "
+             "It also has one of the highest rates of catastrophic injuries among women's sports.",
+    },
+
     {"id": "fantasy_sports",
      "names": ["fantasy football", "fantasy league", "fantasy leagues", "fantasy sports", "fantasy basketball",
                "fantasy baseball", "fantasy hockey", "fantasy team"],
@@ -221,6 +266,9 @@ SPORTS = [
      "rules": "Before the season your league holds a draft where each manager picks real players for their roster. "
               "Each week you set a lineup, usually a quarterback, two running backs, two or three wide receivers, a "
               "tight end, a flex, a kicker and a defense, and earn points from their real stats.",
+     "draft": "In a fantasy draft, managers take turns picking real players, usually in a snake order that reverses each "
+              "round. Take reliable running backs and wide receivers early, a top quarterback by the middle rounds, and "
+              "leave kickers and defenses for the last two rounds; rankings from ESPN or FantasyPros help.",
      "beginner": "For your first fantasy football season, join a free league on ESPN, Yahoo or Sleeper, use the draft "
                  "rankings, and take running backs and wide receivers early, leaving kickers and defense for the last "
                  "rounds. Check injuries and set your lineup every week.",

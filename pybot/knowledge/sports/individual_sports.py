@@ -10,6 +10,8 @@ SPORTS = [
      "overview": "In golf, players hit a small ball into a series of holes, usually 18, in as few strokes as possible. "
                  "Each hole has a par, the number of strokes a good player should need, and the lowest total wins. The "
                  "four men's majors are the Masters, the PGA Championship, the US Open and The Open.",
+     "safety": "Golf is very safe: the main risks are back and elbow strain from swinging, sunburn and heat, and being hit "
+                 "by a ball, which is why golfers shout 'fore'. Warm up, wear sunscreen and stay alert to other groups.",
      "olympic": "Yes, golf returned to the Olympics in Rio 2016 after a 112-year gap, with men's and women's 72-hole stroke "
                  "play events. Scottie Scheffler and Lydia Ko won gold at Paris 2024.",
      "controversy": "Golf's biggest recent controversy is the Saudi-backed LIV Golf league, which lured stars like Phil Mickelson "
@@ -69,6 +71,10 @@ SPORTS = [
      "learn_time": "Most beginners can hit the ball reasonably after a few lessons and play a full round within a few "
                    "months, but breaking 100 usually takes a year or two of regular play, and breaking 90 longer.",
      "skills": [
+         ([r"good score", r"average score", r"typical score", r"break (100|90|80)", r"what (should|do) (i|beginners) (shoot|score)"],
+          "A beginner usually shoots 100 to 120 for 18 holes, and breaking 100 is the first big goal; the average "
+          "recreational golfer scores around 90 to 100. Count every stroke honestly, and play from the forward tees "
+          "while you learn."),
          ([r"swing\w*", r"driv(e|es|er|ing)", r"tee shots?", r"hit (it|the ball) (farther|further|straighter|longer)",
            r"distance"],
           "For a solid swing, set up with your knees flexed and back straight, turn your shoulders away while keeping "
@@ -107,6 +113,9 @@ SPORTS = [
      "overview": "Competitive swimming has four strokes, freestyle, backstroke, breaststroke and butterfly, raced over "
                  "50 to 1,500 m in a pool, plus individual medleys that use all four and open-water races. It's one of "
                  "the biggest Olympic sports.",
+     "frequency_train": "Swimming three or four times a week for 30 to 60 minutes builds fitness and technique steadily, mixing "
+                 "drills, steady swims and a few faster intervals. Competitive age-group swimmers train five to nine "
+                 "sessions a week, and rest days help your shoulders recover.",
      "controversy": "Swimming's controversies include East Germany's state doping program in the 1970s and 80s, the high-tech "
                  "polyurethane supersuits banned in 2010 after a flood of world records, and debates over Chinese swimmers' "
                  "positive tests before Tokyo 2020.",
@@ -220,6 +229,9 @@ SPORTS = [
      "overview": "A marathon is a 42.195 km (26.2 mile) road race, and the half marathon is 21.1 km (13.1 miles). Big-city "
                  "marathons like Boston, London, Berlin, Chicago, New York and Tokyo draw tens of thousands of runners, "
                  "most aiming simply to finish.",
+     "qualify": "The Boston Marathon is the one big race that needs a qualifying time from a certified marathon, by age and "
+                 "gender: for 2026 it's 2:55 for men and 3:25 for women aged 18 to 34, with more time for older groups. "
+                 "Since more runners qualify than there are places, you usually need to beat your standard by a few minutes.",
      "dimensions": "A marathon is 42.195 km (26.2 miles), a half marathon 21.1 km (13.1 miles), a 10K 6.2 miles and a 5K "
                    "3.1 miles. The odd marathon distance was fixed at the 1908 London Olympics, from Windsor Castle to "
                    "the royal box, and made official in 1921.",
@@ -269,6 +281,9 @@ SPORTS = [
      "overview": "Competitive cycling covers road racing, like the three-week Tour de France, plus time trials, track "
                  "racing in velodromes, mountain biking, cyclocross and BMX. Road riders race in teams and shelter in "
                  "the pack, the peloton, to save energy.",
+     "nutrition": "On rides over about 90 minutes, eat 30 to 60 g of carbs an hour, like bananas, energy bars, gels or rice "
+                 "cakes, starting in the first hour, and drink about a bottle an hour, more in the heat. Have a carb-rich "
+                 "meal 2 to 3 hours before and carbs plus protein afterward.",
      "format": "The Tour de France runs for three weeks in July over 21 stages and about 3,300 to 3,500 km, with two "
                "rest days. The rider with the lowest overall time wears the yellow jersey and wins, while the green "
                "(points), polka-dot (climbing) and white (best young rider) jerseys go to others.",
@@ -318,6 +333,28 @@ SPORTS = [
           "minutes hard with 4 minutes easy) and easy rides in between. Get a proper bike fit, keep your tires pumped "
           "up, and ride in a lower, tucked position into the wind."),
      ]},
+
+    {"id": "triathlon",
+     "names": ["triathlon", "triathlons", "triathlete", "triathletes", "ironman", "ironman triathlon", "sprint triathlon",
+               "olympic triathlon"],
+     "not": ["iron man movie", "marvel"],
+     "overview": "A triathlon is a race that combines swimming, cycling and running, back to back. The sprint distance is a "
+                 "750 m swim, 20 km ride and 5 km run, the Olympic distance doubles that, and a full Ironman is a 3.8 km "
+                 "(2.4 mile) swim, 180 km (112 mile) bike and a full 42.2 km marathon.",
+     "dimensions": "A full Ironman is a 2.4-mile (3.8 km) swim, a 112-mile (180 km) bike ride and a 26.2-mile marathon, "
+                   "140.6 miles in all, with a 17-hour cutoff. A half Ironman (70.3) is half of each, and a sprint "
+                   "triathlon is about a 750 m swim, 20 km ride and 5 km run.",
+     "format": "Most age-group athletes finish a full Ironman in 11 to 17 hours, the cutoff, while the pros take about 8; "
+               "a sprint triathlon takes most people 1 to 2 hours.",
+     "beginner": "Start with a sprint triathlon: train two or three times a week in each sport for 8 to 12 weeks, with "
+                 "most attention on the swim if it's your weakest, and practice a few brick sessions, a ride straight "
+                 "into a run. Any bike works for your first race.",
+     "origin": "The modern triathlon began in San Diego in 1974, and the first Ironman was held in Hawaii in 1978 to settle "
+               "a debate over who was fitter, swimmers, cyclists or runners. Triathlon joined the Olympics in 2000.",
+     "equipment": "For your first triathlon you need goggles and a swim cap, any road-worthy bike and a helmet, running "
+                  "shoes, and a tri suit or swimsuit you can wear throughout. A wetsuit helps in cold open water, and "
+                  "elastic laces speed up transitions.",
+    },
 
     {"id": "gymnastics",
      "names": ["gymnastics", "gymnast", "gymnasts"],

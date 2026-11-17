@@ -175,6 +175,9 @@ SPORTS = [
      "overview": "Skiing means gliding over snow on two skis: alpine or downhill skiing at resorts with lifts, "
                  "cross-country skiing on flatter trails, and freestyle and ski jumping as competitive disciplines. It's "
                  "a centerpiece of the Winter Olympics.",
+     "size": "Beginner skis should reach somewhere between your chin and nose when stood on end, shorter for lighter or "
+                 "more cautious skiers, and poles should let your elbow bend at a right angle. Ski boots are sized in "
+                 "mondopoint, your foot length in centimeters.",
      "places": "Famous ski resorts include Whistler Blackcomb in Canada, Vail, Aspen and Park City in the US, Zermatt and "
                  "St. Moritz in Switzerland, Chamonix and Val d'Isere in France, St. Anton in Austria and Niseko in Japan for "
                  "powder.",
