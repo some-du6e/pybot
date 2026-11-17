@@ -160,7 +160,10 @@ ASPECTS = [
                     # "I'm curious about curling. Is it hard?", "How hard is paddleboarding?"
                     r"(is|are) (?!(a|an|the) )(it|\w+) (\w+ )?(hard|difficult|easy|tough|tricky)( for (a )?(beginners?|adults?|kids|children|me))?(?= \?|$)",
                     r"how (hard|difficult|easy|tough) (is|are) (?!(a|an|the) )(it|\w+)( \w+)?(?= \?|$)",
-                    r"how long (until|before|till) (i|you|we|one|someone|a beginner|beginners|my \w+) (can|could|will|would|am|are|is)"]),
+                    r"how long (until|before|till) (i|you|we|one|someone|a beginner|beginners|my \w+) (can|could|will|would|am|are|is)",
+                    # "I want to start rowing. What's the hardest part?"
+                    r"(hardest|toughest|trickiest|most difficult|most challenging) (part|parts|thing|things|bit|skill|skills|aspect)",
+                    r"biggest (challenge|challenges)"]),
     ("dimensions", [r"how (high|far|tall|big|long|wide) (should|does|do|must|would) (a|an|the|my|your|you)? ?(\w+ ){0,2}"
                     r"(dartboard|dart board|hoop|basket|rim|net|oche|throw line|mound) (be|hang|go|stand|sit|from)",
                     r"how (big|large|long|wide|tall|high|heavy|deep|far|thick) (is|are) (a|an|the|each)? ?(\w+ ){0,2}(court|courts|field|fields"
@@ -195,7 +198,7 @@ ASPECTS = [
     ("rules", [r"(basic|main|key|simple|important|official|general|major) rules", r"rules", r"how (do|does|can|would) (you|one|people|they|it) play\b",
                r"how is (it|\w+) played", r"how to play", r"how (does|do) (it|the game|a game|the sport|this sport|that sport) work",
                r"(explain|understand) (the )?(game|sport|basics)", r"what (is|are) the (basics|objective|goal|aim|point|object) (of|in)",
-               r"object of the game", r"what are you (supposed|trying) to do", r"\bfouls?\b"]),
+               r"object of the game", r"what are you (supposed|trying) to do", r"\bfouls?\b", r"(most )?important rule"]),
     ("origin", [r"who (invented|created|came up with|founded|started|made up|developed)",
                 r"how long (has|have) (it|they|\w+)( \w+)? (been (played|around)|existed)",
                 r"(where|when|how|why) (did|was|were) (\w+ ){0,4}(invented|originate|originated|start|started|begin|began"
@@ -372,6 +375,9 @@ ASPECTS = [
                  r"worth (it )?(getting|taking|paying for|hiring|booking|having) (a |an |some )?(\w+ )?(lessons?|instructor|coach"
                  r"|class|classes)"]),
     ("beginner", [r"(basic|main|key|first|fundamental|essential|core) (skills|techniques|moves)",
+                  # "I want to start curling. What's the most important thing to focus on?", "What's the first step?"
+                  r"(most important|number one|biggest|main|first) (thing|things|tip|tips|lesson|lessons|step|steps|fundamental"
+                  r"|fundamentals|technique|skill|shot|punch|move|stroke|lift)(?! (about|in|of) (the )?(game|history|rules|world))",
                   r"what (skills|techniques) (should|do|does|must) (i|you|beginners|a beginner|my \w+) (learn|need|practice|know)",
                   r"(how|where) (do|does|can|should|would|could) (i|we|you|one|my \w+|someone|beginners|adults|he|she|they) (start|get started|begin|get into|learn"
                   r"|pick up|take up|try)",
