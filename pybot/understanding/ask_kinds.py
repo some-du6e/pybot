@@ -5,7 +5,8 @@ these); modules/knowledge.py checks them. A kind is a Turn.qtype (asks.QTYPES) o
 derived kinds in DERIVED, which cut across the qtypes:
 
     ideas   the ask wants options to pick from, not a method: ideas or suggestions, kinds or
-            types of a thing, popular ones, side dishes and what to serve with a dish. The
+            types of a thing, popular ones, toppings, fillings, flavors and add-ins, side
+            dishes and what to serve with a dish. The
             parser labels these advice, list, fact and even yesno, so no qtype can stand in.
             Asking for ideas on how to do something wants a method, so it is not an ideas ask.
 
@@ -27,6 +28,7 @@ KINDS = frozenset(QTYPES + DERIVED)
 # "ideas", not "idea": a good idea to do something asks whether it is wise.
 _IDEA_WORDS = re.compile(
     r"(?:^| )(?:ideas|suggestions?|suggest|inspiration|kinds|types|sorts|varieties"
+    r"|toppings|fillings|flavors|flavours|add ins|mix ins"
     r"|(?:what|which) (?:kinds?|types?|sorts?)|popular"
     r"|side dish(?:es)?|sides"
     r"|(?:a|good|nice|easy|quick|simple|healthy|tasty|best|great|what|which|any|some) side"
