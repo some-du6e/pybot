@@ -23,8 +23,8 @@ PLACES = [
                   "Manhattan is very walkable, and yellow cabs, Ubers and Citi Bikes fill the gaps. Skip renting "
                   "a car.",
      "transit": "New York's subway is the New York City Subway, run by the MTA: it runs 24/7 with 472 "
-                "stations, more than any other metro, and Times Square-42nd Street is its biggest and busiest "
-                "station. Pay by tapping a contactless card or phone at the turnstile (OMNY); rides are free after "
+                "stations, more than any other metro, and Times Square-42nd Street is New York's biggest and "
+                "busiest subway station. Pay by tapping a contactless card or phone at the turnstile (OMNY); rides are free after "
                 "12 paid trips in seven days.",
      "stay": "For a first visit to New York, stay in Midtown near Times Square or Bryant Park to be close to "
              "Broadway and most subway lines: popular picks include the New York Marriott Marquis, citizenM Times "

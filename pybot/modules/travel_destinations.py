@@ -31,6 +31,7 @@ to other modules, and so are comparisons between two places.
 
 import re
 
+from ..compose.answer import answer_first
 from ..core.types import Candidate
 from ..knowledge.travel import (places_africa_oceania, places_americas, places_asia, places_europe,
                                 practical_africa_oceania, practical_americas, practical_asia, practical_europe,
@@ -608,6 +609,10 @@ class TravelDestinations(object):
                 return [Candidate(text, 0.8, self.name, "%s.timezone_pair" % roots[0][1])] if text else []
             for rank, pid in enumerate(ranked):
                 text, depth, direct = _cell(pid, aspect)
+                if text and aspect == "transit":
+                    # One transit cell answers "what is the subway called" and "the biggest station":
+                    # lead with the clause the ask names (compose/answer.py).
+                    text = answer_first(text, turn, 400)
                 if text:
                     score = 0.8 - 0.06 * depth - (0.0 if direct else 0.04) - 0.04 * min(rank, 1)
                     return [Candidate(text, score, self.name, "%s.%s" % (pid, aspect))]
