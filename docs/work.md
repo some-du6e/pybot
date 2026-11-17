@@ -98,3 +98,19 @@ most remaining Work losses are the task #38 topics above.
 - Knowledge scoring rewards several matched `any` phrases (+0.1 each) and `also` groups (+0.1 each), and an entry
   touching the ask beats a context-only one. A situation entry with one trigger word loses to the broad first-day
   or workload entries, so give it overlapping phrases ("excel", "learn excel", "excel fast").
+
+## Work aspects (task #565)
+
+| file | covers |
+|---|---|
+| knowledge/work/aspects.py | second angles of the dev Work topics: non-profit pay, finding non-profit jobs, which roles fit your skills; a real or productive lunch break; an unpaid client invoice; factory and retail pay, retail shifts, interviews and student hours; asking a busy coworker for help; weekday time with the kids; switching off on weekends and vacations; park and ride safety; asking for a schedule change or part-time hours; two-year healthcare programs; adaptability in interviews; critical-thinking books; team chat norms; QC inspector, assembler, forklift and maintenance roles; PMP cost; commuter benefits; more responsibility; scooter licensing; walking to work in bad weather |
+
+- Each entry is aspect words in `any` plus the topic in `also` ("pay" needs a non-profit word and a job word),
+  so an aspect alone never fires. Near misses are in tests/test_work_aspects.py.
+- An aspect entry often ties or loses to the topic's general entry (vacation days vs full-time, ask for a
+  compressed week vs four-day week, two-year degree vs healthcare categories). Give the aspect entry a second
+  trigger or a small weight (0.05 to 0.12) rather than editing the general one.
+- When the ask clause names something of its own ("follow up without being rude"), the entry that touches
+  the ask wins even with a lower score, so put the ask's verbs (follow up, remind) in `any` and gate them
+  with a topic group (a payment word).
+- First batch: val 3 better / 0 worse (+0.19); the second batch of guessed aspects changed no val reply.
