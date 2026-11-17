@@ -59,6 +59,8 @@ EXPECT = [
     ("I want a healthier morning routine. What should I do first when I wake up?", "sleep.morning_routine:keyed"),
     ("How much time should I set aside for a morning routine?", "sleep.morning_routine:amount"),
     ("Is having a morning routine actually worth it?", "sleep.morning_routine:yes"),
+    ("I'm not a morning person and struggle to get up. What morning routine would help?",
+     "sleep.morning_routine:keyed"),
     # masks, windows, a mind that won't switch off, beginners
     ("Would an eye mask help me sleep through the early sunrise?", "sleep.light:keyed"),
     ("Should I sleep with a window cracked open for fresh air?", "sleep.temperature:keyed"),

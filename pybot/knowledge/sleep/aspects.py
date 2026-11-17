@@ -908,7 +908,13 @@ ASPECTS = [
             r"(?:wake|waking|get up|getting up))|start (?:my|the|your) (?:day|mornings?)|(?:good|better|productive|healthy|healthier"
             r"|calm|calmer) mornings?",
      "amount_for": r"how long|how much time|how many minutes",
-     "keyed": [(r"first",
+     "keyed": [(r"wak(?:e|ing) up (?:early|earlier|on time)|(?:trouble|hard|difficult|struggl\w*) (?:time )?(?:with )?"
+                r"(?:waking|getting up)|get(?:ting)? up (?:early|earlier)|not a morning person|night owl",
+                "Start by fixing your wake-up time, weekends included, and put the alarm across the room so you have "
+                "to get up. Then open the curtains or step outside for daylight, drink a glass of water, stretch for a "
+                "few minutes and have a breakfast with protein; within a week or two, early mornings get easier.",
+                ("tip", "best", "what", "plain", "pos")),
+               (r"first",
                 "Get up at the same time each day and drink a glass of water, then get daylight within the first half "
                 "hour by opening the curtains or stepping outside. A few minutes of stretching or a short walk and a "
                 "breakfast with some protein set you up well; leave your phone until you're ready.",
