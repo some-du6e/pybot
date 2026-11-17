@@ -211,7 +211,9 @@ ENTRIES = [
      "ask": ""},
     {"id": "school.env.light_pollution",
      "any": ["light pollution"],
-     "not": ["what is light pollution"],
+     # effects only: the cause and the fixes have their own entry
+     "also": [["affect", "affects", "effect", "effects", "stars", "harm", "harmful", "bad for", "why is"]],
+     "not": ["what is light pollution", "cause", "causes", "caused", "reduce", "stop", "prevent", "fix"],
      "answers": ["Light pollution is the glow from streetlights, buildings and signs scattering in the air, and it "
                  "drowns out fainter stars: from a big city you may see a few dozen, while a truly dark sky shows "
                  "thousands and the Milky Way. It also confuses migrating birds, baby sea turtles and insects. "
