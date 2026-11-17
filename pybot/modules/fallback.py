@@ -55,7 +55,7 @@ def _kind(turn):
 
 
 # Asks for one fact: the fact slot leads with the sentence that answers it (compose/answer.py).
-# School primers hold facts, not steps, so their list and how-to asks get it too.
+# School primers hold facts, not steps, and use one text for every ask, so every ask gets it.
 _FACT_KINDS = frozenset(("fact", "quantity", "when", "definition", "used_for", "why",
                          "comparison", "explain"))
 
@@ -64,7 +64,7 @@ def _answers_first(turn, topic, slot):
     kind = _kind(turn)
     if slot == "fact" and kind in _FACT_KINDS:
         return True
-    return topic.id.startswith("school.") and kind in ("list", "howto")
+    return topic.id.startswith("school.")
 
 
 def _forms(word):

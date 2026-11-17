@@ -192,6 +192,16 @@ class StandAloneTest(unittest.TestCase):
         s = "Bees visit roses, tulips, and other bright flowers"
         self.assertEqual(len(clauses(s)), 1)
 
+    def test_series_keeps_its_and(self):
+        text = ("Ancient Greece gave the world the Olympics and democracy. Greeks built temples, "
+                "theaters and stadiums, wrote plays, and Athens became the first democracy.")
+        self.assertTrue(lead(text, "What did the Greeks build?").startswith(
+            "Greeks built temples, theaters and stadiums, and wrote plays."))
+        text = ("The Moon landing was a huge moment. In 1969, Neil Armstrong walked on the Moon, "
+                "and Buzz Aldrin followed him a few minutes later.")
+        self.assertTrue(lead(text, "When did Neil Armstrong walk on the moon?").startswith(
+            "In 1969, Neil Armstrong walked on the Moon."))
+
 
 class FallbackUsesItTest(unittest.TestCase):
     class Topic(object):
@@ -205,11 +215,12 @@ class FallbackUsesItTest(unittest.TestCase):
                ("What are the six simple machines?", school, "tip"),
                ("How do I add fractions?", school, "tip"),
                ("How long should I fry an egg?", cook, "fact")]
+        yes += [("Is Pluto a planet?", school, "tip"),
+                ("I'm doing a project on Saturn.", school, "tip")]
         no = [("Any tips for frying eggs?", cook, "tip"),
               ("How do I fry an egg?", cook, "howto"),
               ("What are some easy fried snacks?", cook, "list"),
-              ("Is it safe to fry with olive oil?", cook, "tip"),
-              ("Can you help me with my science homework?", school, "tip")]
+              ("Is it safe to fry with olive oil?", cook, "tip")]
         for msg, topic, slot in yes:
             with self.subTest(msg=msg):
                 self.assertTrue(fallback._answers_first(make_turn(msg), topic, slot))

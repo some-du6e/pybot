@@ -243,6 +243,20 @@ class _Unit(object):
         self.kind, self.words, self.raw = 0, 0.0, 0
 
 
+def _close_list(text):
+    """A lead cut at ", and <clause>" may end a series that lost its "and": "Romans built roads,
+    aqueducts and the Colosseum, spread Latin." -> "..., and spread Latin." Only a series of
+    two commas or more whose short last item starts with a verb ("In 1969, Neil Armstrong
+    walked on the Moon" is not one)."""
+    body = text[:-1]
+    i = body.rfind(", ")
+    last = body[i + 2:].split()
+    if (body.count(", ") < 2 or not last or len(last) > 6 or " and " in body[i:]
+            or " or " in body[i:] or not _finite(last[:1])):
+        return text
+    return body[:i] + ", and " + body[i + 2:] + text[-1]
+
+
 def _units(sents, subject):
     """Every clause of every sentence as a unit. Only a sentence's first clause may have its
     "it" / "they" replaced by the opening subject (later ones point at the clause before
@@ -257,6 +271,8 @@ def _units(sents, subject):
                 end += 1
             lead = alone[j] if end == j + 1 else stand_alone(s[a:spans[end - 1][1]],
                                                              subject if j == 0 else None)
+            if lead and s[spans[end - 1][1]:spans[end - 1][1] + 2] == ", ":
+                lead = _close_list(lead)
             units.append(_Unit(s[a:b], i, j, lead))
     return units
 
