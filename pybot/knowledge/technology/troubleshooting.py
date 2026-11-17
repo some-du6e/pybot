@@ -319,7 +319,9 @@ ENTRIES = [
      "not": VIDEO_CALL + ["neighbor*", "neighbour*", "kids", "keyboard sounds", "typing", "music", "speaker*",
                           "headphones", "office", "coworker*", "car", "fridge", "washing machine", "window",
                           "street", "traffic", "outside", "soundproof*", "insulat*", "house", "apartment",
-                          "blinds", "curtain*"],
+                          "blinds", "curtain*", "ceiling fan*", "bathroom fan*", "exhaust fan*", "box fan*",
+                          "pedestal fan*", "range hood*", "furnace", "hvac", "ac", "air conditioner*", "heater",
+                          "blower", "dryer", "dishwasher", "microwave", "freezer"],
      "answers": ["A whirring or roaring sound is usually the fan working hard because of dust or a demanding app: "
                  "check Task Manager or Activity Monitor for anything hogging the processor, and blow the vents "
                  "clean with compressed air. Clicking, grinding or buzzing from inside can mean a failing hard "

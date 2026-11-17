@@ -17,7 +17,8 @@ NOT_ORIGIN = NOT_FOOD_FOR + ["how to make", "how do i make", "recipe", "near me"
                              "where to find", "where do i find", "where is the best", "where do you buy", "store",
                              "storing", "shop", "delivery", "order", "where do you get", "where do i get",
                              "where to go", "go bad", "goes bad", "stale", "moldy", "expired", "last", "career",
-                             "nba", "basketball", "player", "steph", "stephen", "company", "brand", "iphone"]
+                             "nba", "basketball", "player", "steph", "stephen", "company", "brand", "iphone",
+                             "coffee table*"]
 
 # (key, names, answer)
 ORIGINS = [
