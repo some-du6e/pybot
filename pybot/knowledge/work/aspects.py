@@ -43,7 +43,8 @@ ENTRIES = [
              "job board*", "where to look", "where do i look", "where should i look", "where can i find",
              "where to find", "get a job", "get hired", "get into", "getting into", "break into", "breaking into",
              "land a job", "transition into", "transition to", "move into", "switch into", "make the switch",
-             "make the move", "foot in the door"],
+             "make the move", "foot in the door", "volunteering first", "volunteer first", "worth volunteering",
+             "volunteering help", "volunteering before", "volunteer before", "start by volunteering"],
      "also": [NONPROFIT],
      "not": NOT_GIVING,
      "ask": "What cause would you most like to work for?",
@@ -223,13 +224,14 @@ ENTRIES = [
                "four day work week", "4 day work week", "four day week", "4 day week", "four day workweek",
                "4 day workweek", "4 10", "four 10 hour", "four ten hour", "9 80", "flexible schedule",
                "flexible hours", "flexible working", "flextime", "flex time", "flexitime", "change my schedule",
-               "change my hours", "start earlier", "earlier start", "later start"]],
+               "change my hours", "start earlier", "earlier start", "later start", "start later", "come in later",
+               "come in earlier", "later hours", "shift my hours", "start time", "finish earlier", "leave earlier"]],
      "not": ["remote", "remotely", "from home", "wfh", "school", "class", "classes"],
      "weight": 0.12,
      "ask": "What schedule are you hoping for?",
-     "answers": ["Put it in writing as a trial: propose the exact schedule (say Monday to Thursday, 7 to 5:30), how "
-                 "meetings, deadlines and urgent requests will be covered on your day off, and a three-month trial "
-                 "with a check-in. Frame it around the work, like quiet early hours for focused tasks, rather than "
+     "answers": ["Put it in writing as a trial: propose the exact hours you want (say 10 to 6, or four 10-hour days), "
+                 "how meetings, deadlines and urgent requests will be covered, and a three-month trial with a "
+                 "check-in. Frame it around the work, like doing focused tasks in your sharpest hours, rather than "
                  "personal reasons, and mention any coworkers or company policy that already allow it."]},
     {"id": "work.schedule.ask_part_time",
      "any": ASK + ["go part time", "going part time", "switch to part time", "switching to part time",
@@ -273,4 +275,163 @@ ENTRIES = [
                  "or a reorganization, what you did to adjust (learned it fast, asked questions, changed your plan) "
                  "and the result, ideally with a number. Close with what you learned, so the interviewer hears that "
                  "you'd handle the next change the same way."]},
+]
+
+ROLE_ASK = ["what does", "what do", "what is", "what s", "day to day", "involve", "involves", "job like", "work like",
+            "duties", "do all day", "responsibilities", "typical day", "what would i do", "what will i do"]
+PLANT = ["factory", "factories", "plant", "manufacturing", "industrial", "production", "machines", "machinery"]
+CRITICAL = ["critical thinking", "think critically", "thinking critically", "think more critically", "think more clearly",
+            "think clearly", "clear thinking", "better thinker", "logical thinking", "think logically", "reasoning skills",
+            "cognitive bias*", "decision making", "make better decisions"]
+
+ENTRIES += [
+    {"id": "work.retail.interview",
+     "any": ["interview", "interviews", "interviewing"],
+     "also": [RETAIL + ["store job*", "retail job*", "shop job*"]],
+     "ask": "Which store is the interview with?",
+     "answers": ["Retail interviews are usually short and friendly, and the manager mostly wants to see that you're "
+                 "reliable, polite and available. Be ready to give your exact availability, say why you like the store, "
+                 "and answer 'How would you handle an upset customer?' with a calm example from school, sports or "
+                 "volunteering. Dress a step nicer than the staff, arrive 10 minutes early and smile."]},
+    {"id": "work.retail.student_hours",
+     "any": ["flexible hours", "flexible schedule", "flexible schedules", "around classes", "around my classes",
+             "around school", "around my school", "school schedule", "class schedule", "after school",
+             "weekends only", "only weekends", "part time hours", "how many hours", "work around"],
+     "also": [RETAIL + ["store job*", "retail job*", "shop job*", "stores"],
+              ["student", "students", "school", "college", "class", "classes", "teen", "teens", "teenager*",
+               "high school", "university", "16", "17", "15"]],
+     "not": ["teacher", "homework"],
+     "ask": "How many hours a week are you hoping for?",
+     "answers": ["Usually, yes: stores need evening and weekend cover, so retail is one of the easiest jobs to fit "
+                 "around classes, often 10 to 20 hours a week. Give your exact availability when you apply, ask how far "
+                 "ahead schedules come out, and expect more hours around the holidays. In the US, 14- and 15-year-olds "
+                 "can work 3 hours on a school day and 18 hours in a school week, while 16- and 17-year-olds have no "
+                 "federal hour limit."]},
+    {"id": "work.critical_thinking.books",
+     "any": ["book", "books", "read", "reading", "reading list"],
+     "also": [CRITICAL],
+     "not": ["kid", "kids", "child", "children", "students", "classroom", "teach", "teaching"],
+     "ask": "What kind of decisions do you deal with most?",
+     "answers": ["Good picks are Thinking, Fast and Slow by Daniel Kahneman on the mental shortcuts behind bad "
+                 "judgments, The Scout Mindset by Julia Galef, Factfulness by Hans Rosling and How to Lie with "
+                 "Statistics by Darrell Huff for reading numbers, and The Art of Thinking Clearly by Rolf Dobelli, "
+                 "one bias per short chapter. Try one idea from each at your next meeting or decision."]},
+    {"id": "work.team.chat_norms",
+     "any": ["slack", "teams chat", "microsoft teams", "team chat", "group chat", "chat", "chats", "messaging",
+             "instant messag*", "dms", "direct messages"],
+     "also": [["misunderstand*", "miscommunicat*", "rules", "etiquette", "norms", "guidelines", "best practices",
+               "too many messages", "confusing", "tone", "noisy", "overwhelm*", "better", "improve"],
+              TEAM + COWORKER + ["remote team", "our remote", "at work", "work chat", "the office"]],
+     "not": FAMILY + FRIENDS + SCHOOL + SPORT,
+     "ask": "What tool does your team use?",
+     "answers": ["Agree on a few team rules: put the ask and the deadline in the first line, keep each topic in its "
+                 "own thread or channel, @mention only the people who need to act, and use status or do-not-disturb "
+                 "for focus time. Move anything tense or complicated to a quick call, since tone gets lost in text, "
+                 "and post a one-line summary of what was decided."]},
+    {"id": "work.break.productive_lunch",
+     "any": ["productive", "make the most of", "use my lunch", "use my break", "use my lunch break", "do with my lunch",
+             "one hour lunch", "hour long lunch", "an hour for lunch", "hour lunch break", "1 hour lunch",
+             "hour lunch"],
+     "also": [["lunch break", "lunch hour", "lunch breaks", "lunchtime", "lunch time", "break at work", "my break"]],
+     "not": ["school", "student", "students", "kids", "recess", "nap", "napping"],
+     "ask": "How long is your lunch break?",
+     "answers": ["With an hour you can eat away from your desk in 20 minutes and still have time for something that "
+                 "recharges you: a brisk walk or a quick gym session, a chapter of a book, a 15-minute language lesson, "
+                 "an errand you'd otherwise do after work, or a call with a friend. Keep at least part of it "
+                 "screen-free; you'll come back sharper than if you had worked through it."]},
+    {"id": "work.manufacturing.qc_inspector",
+     "any": ["quality control inspector*", "quality inspector*", "qc inspector*", "quality control job*",
+             "quality control technician*", "qa inspector*", "quality control in a factory"],
+     "also": [ROLE_ASK + ["job", "jobs", "role", "career", "become"]],
+     "ask": "",
+     "answers": ["A quality control inspector checks that products meet their specifications: measuring parts with "
+                 "calipers and gauges, comparing them to drawings, testing samples and logging or rejecting anything "
+                 "out of tolerance. They also track defect patterns and flag problems to production so the cause gets "
+                 "fixed. Most learn on the job with a high school diploma, and a certificate like ASQ's Certified "
+                 "Quality Inspector helps you move up."]},
+    {"id": "work.manufacturing.assembler",
+     "any": ["assembly line worker*", "assembly line job*", "assembly line work", "assembler", "assemblers",
+             "assembly worker*", "production worker*", "production line worker*", "production line job*"],
+     "also": [ROLE_ASK + ["job", "jobs", "role", "hard", "boring"]],
+     "not": ["pay", "paid", "salary", "wage", "wages", "how much", "earn", "assembler language", "assembly language"],
+     "ask": "",
+     "answers": ["Assemblers put products together at a workstation or along a line, following drawings or step-by-step "
+                 "instructions, using hand and power tools and checking their work for defects. The work is "
+                 "repetitive and you're usually on your feet for 8- to 12-hour shifts, sometimes nights or weekends, "
+                 "but most jobs need only a high school diploma and train you on the job."]},
+    {"id": "work.manufacturing.forklift",
+     "any": ["forklift operator*", "forklift driver*", "forklift job*", "forklift certif*", "forklift license",
+             "forklift licence", "forklift training", "drive a forklift", "driving a forklift", "forklift"],
+     "also": [ROLE_ASK + ["certif*", "license", "licence", "trained", "training", "become", "how do i get",
+                          "job", "jobs", "pay", "how much"]],
+     "not": ["cost", "costs", "price", "prices", "buy", "buying", "rent", "rental", "for sale", "lease", "toy"],
+     "ask": "",
+     "answers": ["Forklift operators move materials around a warehouse or plant: loading and unloading trucks, stacking "
+                 "pallets on racks, taking parts to the production line and checking the truck before each shift. In "
+                 "the US, OSHA requires training and certification through your employer, usually a day or two of "
+                 "classroom work and driving practice, with a re-evaluation every three years, and the job typically "
+                 "pays about $18 to $23 an hour."]},
+    {"id": "work.manufacturing.maintenance_tech",
+     "any": ["maintenance technician*", "maintenance tech", "maintenance techs", "industrial maintenance",
+             "maintenance mechanic*"],
+     "also": [ROLE_ASK + ["job", "jobs", "role", "career", "become", "pay", "how much"], PLANT],
+     "ask": "",
+     "answers": ["In a plant, a maintenance technician keeps the machines running: scheduled maintenance like "
+                 "lubrication and part changes, troubleshooting breakdowns, and repairing mechanical, electrical, "
+                 "hydraulic and pneumatic systems. Many start through a one- or two-year industrial maintenance "
+                 "program or an apprenticeship, and with electrical skills the pay often reaches $25 to $35 an hour."]},
+    {"id": "work.cert.pmp_cost",
+     "any": ["cost", "costs", "price", "fee", "fees", "how much", "expensive", "pay for"],
+     "also": [["pmp", "project management professional", "capm"]],
+     "ask": "Is your employer covering it?",
+     "answers": ["The PMP exam fee is $405 for PMI members and $575 for non-members, and since membership costs about "
+                 "$139 a year, joining first usually saves money. You also need 35 hours of project management "
+                 "training, which runs from under $100 for an online course to $1,000 or more for a bootcamp, and many "
+                 "employers reimburse both."]},
+    {"id": "work.commute.transit_benefits",
+     "any": ["employer pay", "employer cover", "company pay", "company cover", "work pay for", "job pay for",
+             "reimburse*", "commuter benefit*", "transit benefit*", "pre tax", "pretax", "tax free", "subsid*",
+             "commuter check*", "season ticket loan*"],
+     "also": [["transit pass", "bus pass", "train pass", "metro pass", "subway pass", "monthly pass", "transit",
+               "commute", "commuting", "parking", "train ticket*", "season ticket*", "metrocard", "fare", "fares",
+               "vanpool", "the train", "the bus", "the subway", "the metro", "by train", "by bus", "the tube"],
+              ["employer*", "company", "work", "job", "hr", "boss", "benefit*", "salary", "payroll"]],
+     "weight": 0.1,
+     "ask": "",
+     "answers": ["Often, yes: many US employers offer pre-tax commuter benefits that let you pay for transit passes, "
+                 "vanpools or work parking out of untaxed pay, up to a monthly IRS limit of over $300, and some "
+                 "companies pay for passes outright, so ask HR or check your benefits portal. In the UK, look for a "
+                 "season ticket loan, an interest-free advance on an annual pass that you repay from your salary."]},
+    {"id": "work.growth.more_responsibility",
+     "any": ["more responsibility", "more responsibilities", "bigger projects", "bigger role", "more challenging work",
+             "more challenging projects", "stretch assignment*", "stretch project*", "take on more", "step up",
+             "more ownership", "lead a project", "lead projects"],
+     "also": [BOSS + ["at work", "my job", "my role", "company", "team"]],
+     "not": FAMILY + SCHOOL + SPORT + ["chores"],
+     "ask": "What kind of work would you like to take on?",
+     "answers": ["Ask in your next one-on-one with a specific offer rather than a general wish: name a project, a "
+                 "process you'd improve or a task your manager would happily hand off, and say why you're ready for "
+                 "it. Make sure your current work is solid first, since that's your evidence, then agree what success "
+                 "would look like and check back in a month."]},
+    {"id": "work.scooter.license_insurance",
+     "any": ["license", "licence", "licensed", "insurance", "insure", "insured", "register", "registration",
+             "registered", "plates", "permit"],
+     "also": [["scooter", "scooters", "moped", "mopeds", "vespa"]],
+     "not": ["rental", "rent", "renting", "rented", "lime", "bird", "car insurance", "cover", "covers", "covered",
+             "theft", "stolen", "kid", "kids", "child", "toddler"],
+     "ask": "",
+     "answers": ["It depends on the scooter. A moped or motor scooter usually needs registration, liability insurance "
+                 "and, in many US states, a motorcycle license or endorsement, especially above 50cc, and the UK "
+                 "requires at least a CBT certificate and insurance. In the US, electric kick scooters usually need "
+                 "no license or insurance, though cities set age limits and where you can ride."]},
+    {"id": "work.walk.bad_weather",
+     "any": ["rain", "rains", "raining", "rainy", "wet weather", "bad weather", "storm*", "snow", "snowy", "winter",
+             "cold weather", "hot weather", "heat"],
+     "also": [["walk to work", "walking to work", "walk to the office", "walking to the office", "walk into work",
+               "my walk to work", "my walking commute", "walking commute", "commute on foot"]],
+     "ask": "How far is your walk?",
+     "answers": ["Keep a compact umbrella and a light waterproof jacket in your bag, wear water-resistant shoes or carry "
+                 "your work shoes, and leave a spare pair of socks at your desk. In winter add layers and shoes with "
+                 "good grip, in summer walk early and at an easy pace, and on stormy days have a backup like the bus "
+                 "or a ride."]},
 ]
