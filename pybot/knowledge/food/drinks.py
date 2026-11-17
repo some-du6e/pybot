@@ -273,7 +273,9 @@ ENTRIES = [
              "replace soda", "instead of pop", "alternatives to pop", "instead of coke", "quit soda", "quitting soda",
              "stop drinking soda", "cut out soda", "cut back on soda", "healthy drink", "healthy drinks",
              "healthier drink", "healthier drinks", "healthy beverage", "healthy beverages", "healthiest drink",
-             "healthiest drinks", "instead of sugary drinks", "sugary drinks", "soft drinks"],
+             "healthiest drinks", "instead of sugary drinks", "sugary drinks", "instead of soft drinks",
+             "alternative to soft drinks", "alternatives to soft drinks", "cut out soft drinks", "quit soft drinks",
+             "stop drinking soft drinks", "cut back on soft drinks"],
      "not": NOT_FOOD_FOR + ["baby", "toddler", "kids", "teeth"],
      "weight": 0.05,
      "answers": ["Sparkling water with a squeeze of lime or a splash of juice gives you the fizz without the sugar. "

@@ -83,6 +83,19 @@ ROUTES = [
     ("How much fiber is in a cup of lentils?", "amount.lentils"),
     ("Does peanut butter have a lot of protein?", "amount.peanut butter"),
     ("Calories in a glazed donut?", "amount.donut"),
+    # food lists (examples module)
+    ("What are the most popular soft drinks?", "food.soft_drinks"),
+    ("I want to try some tropical fruits I've never had. Any suggestions?", "food.exotic_fruits"),
+    ("What are the best toppings for a burger?", "food.burger_toppings"),
+    ("What are good toppings for waffles?", "food.pancake_toppings"),
+    ("Which fast food chains are the most popular?", "food.fast_food_chains"),
+    ("What are some popular hot sauces?", "food.hot_sauces"),
+    ("What sushi rolls are good for a first-timer?", "food.sushi_rolls"),
+    ("I'm trying to eat more seafood. What kinds of fish are good to eat?", "food.fish_to_eat"),
+    ("What kinds of rice are there?", "food.rice_varieties"),
+    ("What are some popular apple varieties?", "food.apple_varieties"),
+    ("What are some popular candy bars?", "food.candy"),
+    ("What are the most popular chip flavors?", "food.chip_flavors"),
 ]
 
 # Openers follow the polarity of the ask.
@@ -162,6 +175,12 @@ class FoodHealthTest(unittest.TestCase):
             "A drained 5 oz (142 g) can of tuna in water has about 26 g of protein"))
         self.assertIn("no sugar", self.ask("How much sugar is in a diet soda?").text)
         self.assertNotEqual(self.ask("Which has more protein, tofu or eggs?").note or "", "amount.tofu")
+
+    def test_lists_stay_in_their_lane(self):
+        self.assertNotEqual(self.ask("What fish are easy to keep in an aquarium?").note, "food.fish_to_eat")
+        self.assertNotEqual(self.ask("Which pop songs are popular right now?").note, "food.soft_drinks")
+        self.assertNotEqual(self.ask("How do I make sushi rice at home?").note, "food.sushi_rolls")
+        self.assertNotEqual(self.ask("What dips should I bring to a party?").note, "food.sauces")
 
     def test_pronoun_needs_one_food(self):
         self.assertEqual(self.ask("I love pasta, but is it bad for you?").note, "verdict.pasta")
