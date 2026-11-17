@@ -447,6 +447,20 @@ HOWTO_ASPECTS = frozenset(["warmup", "recovery"])
 _ROLE_ASK = re.compile(r"^(?:what|who) (?:does|do) (?:a|an|the) (?:\w+ ){1,3}do(?= |$|\?)"
                        r"|^what (?:is|are) (?:a|an) (?!(?:good|best|great|right|proper|correct|ideal|easy|fun|basic|common|simple)"
                        r"(?= ))(?:\w+ )?\w+(?: \?)?$")
+# Opinion asks about a sport (knowledge/sports/opinions.py): a pick with one reason, then the question back.
+_FAV_TEAM = re.compile(r"(?:^| )(?:what|which) (?:is|are) your (?:\w+ ){0,2}favou?rites? (?:\w+ ){0,2}(?:team|teams|club|"
+                       r"clubs|franchise|side|country|nation)(?= |$|\?)|(?:^| )(?:do|would) you have (?:a |any )?favou?rites? "
+                       r"(?:\w+ ){0,2}(?:team|teams|club|clubs|franchise|side)(?= |$|\?)|(?:^| )(?:which|what) (?:team|teams|"
+                       r"club|side) do you (?:like|support|root for|cheer for|follow|pick)(?= |$|\?)")
+_FAV_EVENT = re.compile(r"(?:^| )your (?:\w+ ){0,2}favou?rites? (?:\w+ ){0,2}(?:sport|sports|event|events)(?= |$|\?)")
+_FAV_PLAYER = re.compile(r"(?:^| )who (?:is|are) your (?:\w+ ){0,3}favou?rites?(?= |$|\?)|(?:^| )(?:do|would) you have (?:a |any )?"
+                         r"favou?rites? (?:\w+ ){0,2}(?:player|players|athlete|athletes|driver|drivers|golfer|boxer|fighter|"
+                         r"swimmer|runner|cyclist|skater|gymnast|wrestler|star|stars)(?= |$|\?)|(?:^| )(?:what|which) is your "
+                         r"(?:\w+ ){0,2}favou?rite (?:\w+ ){0,2}(?:player|athlete|driver|golfer|boxer|fighter)(?= |$|\?)")
+_TAKE = re.compile(r"(?:^| )(?:what do you (?:think|feel) (?:of|about)|what is your (?:opinion|take|view|thoughts|verdict) "
+                   r"(?:on|of|about)|how do you feel about|what is your favou?rite (?:thing|part) (?:about|of)|what do you "
+                   r"(?:like|love|enjoy) (?:most |the most |best )?about) (?P<o>.+?)(?: \?)?$")
+_TAKE_FILLER = frozenset("the a an it this that sport game games league these days nowadays lately so far as".split())
 # "What is a slap shot in hockey?": a term with the sport after it, answered by its glossary entry if it has one.
 _DEFINE_IN = re.compile(r"^what (?:is|are) (?:a |an |the )?(?P<s>(?:\w+ ){0,2}\w+) (?:in|for) (?:\w+ ){0,2}\w+(?: \?)?$"
                         r"|^what (?:is|was) the (?:main )?(?:role|job|purpose|point) of (?:a |an |the )?"
@@ -1011,6 +1025,9 @@ class Sports(object):
             parent = _BY_ID[sid].get("parent")
             if parent in _BY_ID and parent not in ranked:
                 ranked.append(parent)
+        opinion = None if athletes else self._opinion(focus, ranked, set(n for _, _, n in sports))
+        if opinion is not None:
+            return [opinion]
         if not athletes and not _NOW.search(focus):
             # "Who is the tallest NBA player ever?", "Who has the most rebounds in NBA history?": one narrow
             # fact the broad cells (records, origin, teams) would miss or bury.
@@ -1158,6 +1175,41 @@ class Sports(object):
             # "I'm looking for information about cricket.": the overview, then what they'd like to know.
             cell += " What would you like to know about it?" if events else _LEARN_ASK
         return [Candidate(cell, score, self.name, note)]
+
+    def _opinion(self, focus, ranked, names):
+        """A favorite player, team or Olympic event, or a take on the sport itself, or None."""
+        if not ranked:
+            return None
+        if _FAV_TEAM.search(focus):
+            kind = "fav_team"
+        elif _FAV_EVENT.search(focus) and "fav_event" in _BY_ID[ranked[0]]:
+            kind = "fav_event"
+        elif _FAV_PLAYER.search(focus):
+            kind = "fav_player"
+        else:
+            m = _TAKE.search(focus)
+            words = set(" ".join(names).split()) | _TAKE_FILLER
+            if not m or not set(m.group("o").split()) <= words:
+                return None   # "What do you think about the new rule?" is not about the sport itself
+            kind = "take"
+        for sid in ranked:
+            if _BY_ID[sid].get(kind):
+                return Candidate(_BY_ID[sid][kind], SCORE_CELL, self.name, "%s.%s" % (sid, kind))
+        sport = _BY_ID[ranked[0]]
+        base, ask = None, None
+        if kind == "fav_player":
+            base, ask = _cell(sport, "goat")[0], "Who's your favorite?"
+        elif kind == "fav_team" and sport.get("teams"):
+            base, ask = sport["teams"], "Which team do you follow?"
+        elif kind == "take" and sport.get("overview"):
+            return Candidate("I think it's a great one to play and watch. %s Do you play, or mostly watch?"
+                             % sport["overview"], SCORE_GENERIC, self.name, "%s.take" % sport["id"])
+        if not base:
+            return None
+        if base.startswith("The "):
+            base = "the " + base[4:]
+        return Candidate("Hard to pick just one, but %s %s" % (base, ask), SCORE_GENERIC, self.name,
+                         "%s.%s" % (sport["id"], kind))
 
     def _rank(self, sports, focus):
         """Sport ids to answer about, best first: a sport's own name before a weak one ("softball"
