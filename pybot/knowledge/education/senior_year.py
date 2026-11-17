@@ -136,7 +136,9 @@ ENTRIES = [
                  "square to fit the top, and decorate that with paint pens, flowers, photos, glitter or a quote about "
                  "your plans or your college, then attach it with double-sided tape or hot glue so the cap survives. "
                  "Leave the center button clear for the tassel."],
-     "ask": ""},
+     "ask": "",
+     # +0.15 (0.74) beats the party-decor answer of the occasions module (0.72) on "decorate my graduation cap".
+     "weight": 0.15},
     {"id": "education.graduation.announcements",
      "any": ["graduation announcement*", "grad announcement*", "graduation invitation*", "graduation invite*",
              "grad invitation*", "grad invite*", "announcements for graduation", "invitations for graduation"],
