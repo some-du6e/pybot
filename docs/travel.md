@@ -141,3 +141,19 @@ jewelry). They answer with or without a place; a place cell (0.80) still wins wh
   order on one ctx. So a new knowledge entry that matches, even one that loses, can change the variant a
   later module (live, smalltalk, verdicts...) picks. If an eval moves replies your entries never produce,
   check whether they are another module's variants before blaming a hijack.
+
+### More trip kinds (task #201, batch 2)
+
+`knowledge/travel/trip_kinds.py` adds rows in the travel_trips.py format for luxury, volunteering,
+sailing, wildlife, hot springs, teens, staycations, last-minute trips, deserts, lakes, writing retreats,
+nightlife, art, birthdays, stargazing, seniors, wheelchair users, fishing, language immersion and whole
+regions (Asia, Southeast Asia, South America, Central America, Scandinavia). Before, 25 of 40 invented
+kind asks got the catch-all `travel.vacation_types` list, a generic reply, or another area's answer (a
+desert getaway got the world's largest deserts, a fishing trip got beginner tackle).
+
+- `transport.trains` now takes "train vacation" and "rail trip", and `travel.solo_destinations` takes trip
+  nouns ("a solo vacation. Any recommendations?"). `ideas.summer_activities` skips trip words, so "a lake
+  vacation this summer. Any ideas?" reaches the lake row.
+- The hot springs row is `leisure.hot_springs`: senses blanks "springs" after "hot" for `travel.` ids,
+  which mean the season.
+- Golf trips are the sports module's `golf.places`. It misses "a golf vacation, any suggestions?".

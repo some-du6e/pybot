@@ -29,7 +29,8 @@ LISTS = [
      "any": ["activit*", "things to do", "thing to do", "ideas", "fun things", "bucket list"],
      "also": [["summer", "summertime", "hot day*", "school holidays", "summer break", "summer vacation"]],
      "not": ["fashion", "wear", "outfit*", "clothes", "color*", "recipe*", "food*", "job*", "camp*",
-             "destination*", "getaway*", "travel*", "abroad"] + WARDROBE,
+             "destination*", "getaway*", "travel*", "abroad", "trip", "trips", "road trip*", "lake vacation*",
+             "lake trip*", "lake getaway*", "beach vacation*", "beach trip*"] + WARDROBE,
      "answers": ["Fun summer activities are beach or lake days, picnics in the park, barbecues, swimming, bike "
                  "rides, camping, outdoor movies and concerts, berry picking, water balloon fights, stargazing and "
                  "homemade ice cream or popsicles. Early mornings and evenings are best for active plans."]},

@@ -5,7 +5,8 @@ _EV = ["electric car*", "electric vehicle*", "ev", "evs", "tesla*", "electric su
 LISTS = [
     # ---- travel
     {"id": "travel.solo_destinations",
-     "any": ["destination*", "place*", "countr*", "cities", "city", "spot*", "where to go"],
+     "any": ["destination*", "place*", "countr*", "cities", "city", "spot*", "where to go", "vacation*", "trip*",
+             "getaway*", "holiday*"],
      "also": [["solo", "alone", "by myself", "on my own", "single travel*"]],
      "answers": ["Great destinations for solo travelers are Japan (very safe, with excellent trains), "
                  "Portugal, Iceland, New Zealand, Thailand, Ireland and Costa Rica. They combine safety, easy "
@@ -331,7 +332,8 @@ LISTS = [
      "pick": "For a first motorcycle, a light standard bike in the 300 to 500cc range is the safest, most forgiving choice."},
     {"id": "transport.trains",
      "any": ["high speed train*", "bullet train*", "train journey*", "rail journey*", "train route*",
-             "train ride*", "train trip*", "scenic train*", "railway*", "train travel", "railroad*"],
+             "train ride*", "train trip*", "scenic train*", "railway*", "train travel", "railroad*",
+             "train vacation*", "rail vacation*", "rail trip*", "train holiday*", "rail holiday*", "train getaway*"],
      "answers": ["Famous train journeys include the Glacier Express and Bernina Express in Switzerland, the "
                  "Rocky Mountaineer in Canada, the California Zephyr across the US, Scotland's West Highland "
                  "Line, Norway's Flam Railway, Japan's Shinkansen bullet trains and the Trans-Siberian "

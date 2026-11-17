@@ -11,6 +11,8 @@ import unittest
 
 from pybot import Bot
 
+from pybot.knowledge.travel import trip_kinds
+
 try:
     from .probes_travel import PROBES
 except ImportError:  # run as a top-level module
@@ -26,8 +28,11 @@ def ask(msg):
     return Bot(seed=1).respond(msg)
 
 
+KIND_IDS = frozenset([r["id"] for r in trip_kinds.LISTS] + [e["id"] for e in trip_kinds.ENTRIES])
+
+
 def mine(note):
-    return (note or "").startswith(PREFIX)
+    return (note or "").startswith(PREFIX) or note in KIND_IDS
 
 
 # From tests/probes_travel.py: the sweep's entries plus cells and rows that already answered.
@@ -93,6 +98,36 @@ PROBE_LANDS = [
     ("I'm going on a business trip. How do I pack a suit without wrinkling it?", 'travel.packing.wrinkles'),
     ("I'm going on a trip soon. Is it better to roll or fold clothes?", 'travel.packing.roll_or_fold'),
     ("I'm traveling with prescription medication. Can I bring it on the plane?", 'travel.flying.medication'),
+]
+
+# Kinds of trip (knowledge/travel/trip_kinds.py and two widened rows), from the probes' last section.
+KIND_LANDS = [
+    ("I'm looking for a luxury vacation. Do you have any suggestions?", 'travel.luxury_trips'),
+    ("I'm looking for a volunteer vacation. Any ideas?", 'travel.volunteer_trips'),
+    ("I'm looking for a sailing vacation. Any suggestions?", 'travel.sailing_trips'),
+    ("I'm looking for a vacation where I can see wildlife. Any suggestions?", 'travel.wildlife_trips'),
+    ("I'm looking for a hot springs getaway. Any recommendations?", 'leisure.hot_springs'),
+    ("I'm looking for a fun vacation for my teenagers. Any ideas?", 'travel.teen_trips'),
+    ("I'm looking for a staycation idea. What can I do?", 'travel.staycations.ideas'),
+    ("I'm looking for a last-minute vacation. Where should I go?", 'travel.last_minute_trips.where'),
+    ("I'm looking for a train vacation. Any suggestions?", 'transport.trains'),
+    ("I'm looking for a desert getaway. Any recommendations?", 'travel.desert_trips'),
+    ("I'm looking for a lake vacation this summer. Any ideas?", 'travel.lake_trips'),
+    ("I'm looking for a retreat to focus on my writing. Any suggestions?", 'travel.creative_retreats'),
+    ("I'm looking for a vacation with great nightlife. Any ideas?", 'travel.nightlife_trips'),
+    ("I'm looking for a fishing trip destination. Any recommendations?", 'travel.fishing_trips'),
+    ("I'm looking for an art-focused vacation. Any ideas?", 'travel.art_trips'),
+    ("I'm looking for a vacation in South America. Where should I go?", 'travel.south_america_trips.where'),
+    ("I'm looking for a vacation in Asia. Any recommendations?", 'travel.asia_trips'),
+    ("I'm looking for a birthday trip idea. Any suggestions?", 'travel.birthday_trips'),
+    ("I'm looking for a solo vacation. Any recommendations?", 'travel.solo_destinations'),
+    ("I'm looking for a stargazing vacation. Any ideas?", 'travel.stargazing_trips'),
+    ("I'm looking for a vacation that's good for seniors. Any suggestions?", 'travel.senior_trips'),
+    ("I'm looking for a wheelchair accessible vacation. Any ideas?", 'travel.accessible_trips'),
+    ("I'm planning a trip to Central America. Which countries should I visit?", 'travel.central_america_trips'),
+    ("Where can I see the Milky Way?", 'travel.stargazing_trips.where'),
+    ("Where are the best hot springs in Colorado?", 'leisure.hot_springs.where'),
+    ("I'm looking for a fun summer road trip. Any ideas?", 'travel.road_trips'),
 ]
 
 # Written after the entries: other ways people ask the same things.
@@ -226,6 +261,27 @@ NEAR_MISSES = [
     # after a delay or cancellation the ask is what to do next, not the flight's status
     "My flight was cancelled. How do I find out my options?",
     "My flight is delayed and I'm going to miss my connection. How can I rebook?",
+    # kinds of trip: facts about regions and landscapes, parties, gifts, gear
+    "What's the largest desert in the world?",
+    "What are the biggest countries in Asia?",
+    "What languages are spoken in South America?",
+    "How many countries are in Central America?",
+    "What is Scandinavian design?",
+    "What are some good Asian dishes I can cook?",
+    "I'm planning a birthday party for my son. Any ideas?",
+    "What are some fun party games for adults?",
+    "How do I get my teen to do chores?",
+    "Is volunteering good for my resume?",
+    "I want to learn to sail. Where can I take lessons?",
+    "What's the best fishing rod for beginners?",
+    "What's the best telescope for stargazing?",
+    "Where can seniors live affordably?",
+    "I'm looking for a luxury watch. Any suggestions?",
+    "I'm looking for a last-minute gift. Any ideas?",
+    "How do I make my lake house feel cozy?",
+    "What animals live in the desert?",
+    "What are hot springs?",
+    "What are some fun summer activities for kids?",
 ]
 
 
@@ -245,6 +301,11 @@ class TravelSweepTest(unittest.TestCase):
 
     def test_unseen_phrasings_land(self):
         self._check(LANDS)
+
+    def test_trip_kinds_land(self):
+        missing = [m for m, _ in KIND_LANDS[:22] if m not in PROBES]
+        self.assertFalse(missing, missing)
+        self._check(KIND_LANDS)
 
     def test_near_misses_stay_away(self):
         bad = []
