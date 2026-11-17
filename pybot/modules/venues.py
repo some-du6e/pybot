@@ -38,6 +38,11 @@ ASPECTS = [
     ("events", r"special events?|seasonal events?|halloween( nights| events?)?|christmas events?|holiday events?|fright"
                r" (fest|nights?)|horror nights|food (and wine )?festivals? at"),
     ("hopper", r"park hopper\w*|hop(ping)? between (the )?parks|(two|2|both|multiple) parks in (a|one|the same) day"),
+    ("find_shows", r"(find|find out|hear|know|learn) (about )?(upcoming |new |local |future )?(shows|concerts|gigs|tour dates"
+                   r"|tours)|keep (track|up) (of|with) (shows|concerts|tours|tour dates)|get notified|alerts? (for|about)"),
+    ("best_performer", r"best (live )?(performers?|acts|bands|artists|singers) (live|in concert|on tour|to see live)"
+                       r"|best live (performers?|acts?|bands?|artists?|shows?)|(puts on|has|gives) the best (live )?show"),
+    ("merch", r"merch\w*|tour (shirts?|t shirts?)|band (shirts?|t shirts?)|souvenirs?"),
     ("lost_items", r"(lose|lost|drop|dropped|dropping) (my|our|a|the) (phone|glasses|sunglasses|keys|wallet|hat|bag|camera)"
                    r"|lost and found|(phone|glasses|keys|hat|wallet) (falls?|fell|flies|flew) (out|off)"),
     ("besides_rides", r"(besides|other than|apart from|except) (the )?(rides|roller coasters|coasters)|not (really )?into (rides"
@@ -73,14 +78,15 @@ ASPECTS = [
              r"|water bottles?|coolers?|alcohol) (allowed|permitted|inside|in there)|(allowed|allow|permitted) to (eat"
              r"|drink)|can (i|we|you) (eat|drink)|where (to|can i|can we|should i|should we) eat|what (to|should i"
              r"|should we) eat|food (options|prices|rules|policy)|is the food|eat (there|inside|in the)|picnics?"
-             r"|(must try|best|good|signature|famous|popular) (\w+ )?(foods?|snacks?|treats?|eats|dishes)"),
+             r"|(must try|best|good|signature|famous|popular) (\w+ )?(foods?|snacks?|treats?|eats|dishes)"
+             r"|(should|do|can) (i|we) eat|eat (before|beforehand|first)"),
     ("camping", r"camp|camping|campsites?|campgrounds?|tents?|glamping|sleeping bags?|sleep (there|on site|onsite)"),
     ("photos", r"photos?|pictures?|pics|take (pics|pictures|photos|videos?|a video)|filming|film (it|the show|the concert)"
                r"|record (it|the show|the concert|videos?|a video)|recording|selfies?|cameras?|(use|using|check|on) (my"
                r"|your|a|the) phones?|phones? (allowed|out|on|off|during)"),
     ("hearing", r"ear ?plugs?|ear defenders?|ear protection|protect (my|your|their) (ears|hearing)|hearing|too loud"
                 r"|how loud|loud|decibels?|tinnitus|ears (ring|ringing|hurt)"),
-    ("leave_early", r"leave (\w+ ){0,2}(at|during|before) (the )?(intermission|interval|end|encore|curtain call)|leav(e|ing) early"
+    ("leave_early", r"leave (\w+ ){0,2}(at|during|before) (the )?(intermission|interval|end|encore|curtain call)|leav(e|ing) (\w+ ){0,2}early"
                     r"|walk(ing)? out|leave (in|during) the middle|step out"),
     ("sing_along", r"sing(ing)? along|sing with (the )?(cast|band|crowd|singers?)|join in (the )?singing"),
     ("language", r"(understand|speak|know) (italian|german|french|russian|the language)|surtitles|supertitles|subtitles"
@@ -98,7 +104,7 @@ ASPECTS = [
                 r"|been around"),
     ("volunteer", r"volunteer\w*|work (at|for) (a|the) (festival|park|theater|theatre)|staff (jobs?|positions?)"),
     ("kids", r"kids?|kiddos?|child(ren)?|toddlers?|bab(y|ies)|infants?|little ones?|my (son|daughter|boy|girl|grandkids"
-             r"|grandchildren|grandson|granddaughter)s?|\d+ year olds?|(two|three|four|five|six|seven|eight|nine|ten"
+             r"|grandchildren|grandson|granddaughter)s?|teenage (son|daughter|kids?)|\d+ year olds?|(two|three|four|five|six|seven|eight|nine|ten"
              r"|eleven|twelve|thirteen|fourteen|fifteen) year olds?|teens?|teenagers?|strollers?|prams?|family"
              r"|families|minimum age|age (limits?|requirements?|restrictions?|rules?|minimums?)|how old (do|does|should"
              r"|must) (you|i|kids|children|my \w+|he|she|they) (be|have to be)|too young|all ages"),
@@ -115,7 +121,8 @@ ASPECTS = [
                r" late|doors open|when do (the )?doors open|before (the )?(show|concert|curtain|doors|opening|it starts)"),
     ("seats", r"seats?|seating|where (should|do|can|to) (i |we )?sit|(place|places|spot|spots) to sit|sit (close|near|at the front|in the front|in the back"
               r"|in the middle|up front)|front rows?|best views?|good views?|(good|best|great) spot|spot in the crowd"
-              r"|close to the stage|near the stage|front of the stage|barrier|general admission|ga|standing (room|area"
+              r"|close to the stage|near the stage|front of the stage|(get|getting|be|stand) (to|at|near|close to) the front"
+              r"|front of the crowd|barrier|general admission|ga|standing (room|area"
               r"|tickets?|floor)|the floor|the pit|balcony|mezzanine|orchestra (seats|section)|stalls|dress circle"
               r"|box seats?|nosebleeds?"),
     ("best_time", r"best (time|day|days|month|months|season|week|weeks|times) (to|of|for)|best time|quietest"
@@ -226,6 +233,9 @@ _LIST_LEAD = re.compile(r"(?:^| )(?:(?:what|which) (?:are|is|were|was)(?: (?:som
                         + r"|(?:know of|know|heard of) (?:any|some|a few|a)" + _PICKY
                         + r"|(?:best|top|good|great|popular|famous|favou?rite|biggest|nicest)) $")
 
+# "How do I find out about upcoming shows?" asks how to keep track, not what's on: not a live ask.
+_FIND_SHOWS = re.compile(r"(?<![a-z0-9])(?:%s)(?![a-z0-9])" % dict(ASPECTS)["find_shows"])
+
 SCORE = 0.62
 SCORE_GENERIC = 0.58
 SCORE_COMPARE = 0.5
@@ -329,7 +339,7 @@ class Venues(object):
     def propose(self, turn, ctx):
         text = turn.text
         focus = turn.focus or text
-        if _LIVE.search(focus):
+        if _LIVE.search(focus) and not _FIND_SHOWS.search(focus):
             return []
         found = find_venues(text)
         if not found:

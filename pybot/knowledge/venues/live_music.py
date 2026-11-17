@@ -46,6 +46,18 @@ VENUES = [
          "records": "The biggest concert crowd on record is Rod Stewart's free New Year's Eve show on Copacabana Beach in "
                     "Rio in 1994, with about 3.5 million people, and Madonna drew about 1.6 million to the same beach in "
                     "2024. Taylor Swift's Eras Tour is the highest-grossing tour ever, at over $2 billion.",
+         "find_shows": "Follow your favorite artists on Bandsintown or Songkick, which alert you when they announce a show "
+                       "near you, sign up for your local venues' and Ticketmaster's newsletters, and follow artists on "
+                       "social media, where presale codes usually appear first.",
+         "best_performer": "Artists famous for their live shows include Beyoncé, Bruce Springsteen, Taylor Swift, Coldplay, "
+                           "Bruno Mars and P!nk today, and Queen's 1985 Live Aid set is often called the greatest live "
+                           "performance ever; Springsteen still plays three-hour sets.",
+         "merch": "Yes, there's almost always a merch stand selling tour T-shirts, hoodies and posters, usually about $40 to "
+                  "$60 for a shirt. Lines are shortest right when doors open or during the opening act, and many tours "
+                  "sell the same items online.",
+         "weather": "For an outdoor show in the rain, bring a poncho, since most venues ban umbrellas, wear waterproof shoes "
+                    "and keep your phone in a zip bag. Shows usually go on in the rain and pause only for lightning, so "
+                    "check the venue's social media for delays.",
          "leave_early": "Leaving during the encore or the last song is the classic way to beat the crowds and traffic, and "
                         "nobody minds if you slip out quietly. Big shows usually end on the biggest hit, so a look at the "
                         "tour's setlist on setlist.fm tells you when you're near the end.",
