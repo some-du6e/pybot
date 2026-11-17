@@ -15,7 +15,7 @@ TOY = ["toy", "toys", "chew toy*", "plush*", "squeak*", "stuffed animal*", "ball
 _HOUSE = ["furniture", "couch", "sofa", "shoes", "door*", "carpet*", "rug", "rugs", "walls", "baseboard*", "cushion*",
           "pillow*", "blanket*", "bed", "beds", "crate", "kennel"]
 # What a shopper asks: buying, choosing or recommending one.
-_SHOP = ["looking for", "shopping for", "recommend*", "suggest*", "best", "which", "what kind", "what type", "buy",
+SHOP = ["looking for", "shopping for", "recommend*", "suggest*", "best", "which", "what kind", "what type", "buy",
          "buying", "good", "should i get", "look for", "choose", "choosing", "pick", "size", "how tall", "worth it",
          "options", "ideas", "need"]
 
@@ -139,7 +139,7 @@ ENTRIES = [
      "weight": 0.15},
     {"id": "pets.cats.scratching_post",
      "any": ["scratching post*", "scratch post*", "scratcher*", "scratching pad*", "sisal post*"],
-     "also": [CAT + CAT_MORE + ["scratching post*", "scratcher*"], _SHOP],
+     "also": [CAT + CAT_MORE + ["scratching post*", "scratcher*"], SHOP],
      "not": NOT_EATERS + DOG + ["furniture", "sofa", "couch", "carpet*", "rug", "rugs", "curtain*", "chair*", "stop*",
                                 "will not use", "does not use", "won't use", "ignores", "keeps scratching",
                                 "best way"],
@@ -152,7 +152,7 @@ ENTRIES = [
     {"id": "pets.cats.cat_tree",
      "any": ["cat tree*", "cat tower*", "cat condo*", "cat furniture", "climbing tower*", "cat shelves",
              "cat shelf", "cat perch*", "window perch*"],
-     "also": [_SHOP + ["worth", "need", "tall", "height"]],
+     "also": [SHOP + ["worth", "need", "tall", "height"]],
      "not": NOT_EATERS + DOG + ["stop*", "scratching the", "scratches the", "best way", "fell", "fall*"],
      "answers": ["Pick a cat tree that doesn't wobble when your cat leaps onto it: a wide, heavy base, sisal-wrapped "
                  "posts and a perch or bed at the top, ideally by a window so it can watch birds. Trees taller than "
