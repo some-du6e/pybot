@@ -239,7 +239,9 @@ class Knowledge(object):
             hits = [e.any[i] for i in positions if e.any[i].match(turn, seen)]
             if not hits:
                 continue
-            if _matches_any(e.not_, e.not_split, turn, None, words):
+            # A word used in another sense can not rule an entry out either: the `not` "trick*"
+            # that keeps dog tricks out of basic commands passes "what's the trick to training my dog?".
+            if _matches_any(e.not_, e.not_split, turn, seen, words):
                 continue
             if not all(_matches_any(g, split, turn, seen, words) or (kind and (howto or (kind == 1 and method)))
                        for g, split, kind in zip(e.also, e.also_split, e.also_kind)):
