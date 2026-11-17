@@ -66,7 +66,7 @@ ENTRIES = [
              "camping", "trip", "travel", "baby", "college", "dorm", "wedding", "party"],
      "answers": [_help],
      "ask": "What meals are you planning this week?"},
-    # "I need to make a list. Can you help me?": the list is in the context and the ask is bare.
+    # A bare help ask after a sentence about writing a shopping list: the list is in the context, not the ask.
     {"id": "shopping.list.help_bare",
      "any": ["can you help me", "could you help me", "can you help", "could you help", "help me out",
              "any help", "where do i start", "where should i start", "any ideas", "any suggestions"],
