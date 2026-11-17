@@ -149,10 +149,10 @@ ROOMS = [
      "names": [r"walk in closets?", r"reach in closets?", r"closets?", r"wardrobe closets?"],
      "not": [r"out of the closet", r"come out", r"coming out", r"skeletons?"],
      "words": "closet clothes hangers shoes",
-     "storage": "Double your hanging space with a second rod below the first, swap bulky hangers for slim velvet ones, "
+     "bigger": "Double your hanging space with a second rod below the first, swap bulky hangers for slim velvet ones, "
                 "and add a shelf above the rod for bins of out-of-season clothes. Shelf dividers keep folded stacks "
                 "neat, an over-the-door organizer holds shoes or accessories, and hooks on the side walls take bags "
-                "and belts. Clear out anything you haven't worn in a year first."},
+                "and belts, and the floor stays free for a shoe rack or a small dresser."},
 
     {"id": "entryway",
      "names": [r"entry ?ways?", r"front entrance", r"entrance hall", r"foyers?", r"hallways?", r"front hall",

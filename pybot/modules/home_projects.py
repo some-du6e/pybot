@@ -130,9 +130,12 @@ _GOALS = [
                   r"no windows?", r"windowless", r"brighten\w*", r"like a cave", r"cave like"]),
     ("shared", [r"shar(e|es|ed|ing) (a |one |the |their |this )?(bed)?room", r"(two|both|three) (kids|boys"
                 r"|girls|children|siblings|sisters|brothers) (in|sharing|share|to share)", r"bunk beds?"]),
-    ("storage", [r"storage", r"store", r"storing", r"organi[sz]\w*", r"clutter\w*", r"declutter\w*", r"messy", r"mess",
-                 r"tidy", r"tidier", r"neat", r"neater", r"(fit|put|keep) (all )?(my |our )?(stuff|things|clothes|shoes|toys"
-                 r"|towels|toiletries|tools|books)"]),
+    ("storage", [r"storage", r"store", r"storing", r"(fit|put|keep) (all )?(my |our )?(stuff|things|clothes|shoes|toys"
+                 r"|towels|toiletries|tools|books)", r"(more|extra|enough) (space|room) for"]),
+    # Organizing asks stay with the knowledge entries, which start with clearing out (keep, donate, toss),
+    # as most answers to them do; a room needs its own "organize" cell to take one.
+    ("organize", [r"organi[sz]\w*", r"clutter\w*", r"declutter\w*", r"messy", r"mess", r"tidy", r"tidier", r"neat",
+                  r"neater"]),
     ("quiet", [r"quiet\w*", r"soundproof\w*", r"sound proof\w*", r"noise\w*", r"noisy", r"loud", r"echo\w*", r"muffle\w*",
                r"(absorb|dampen|block|reduce) (the )?(sound|noise)", r"acoustic\w*"]),
     ("kids", [r"kid (friendly|proof)", r"kid friendly", r"kidproof", r"child (proof|friendly|safe)", r"childproof\w*",
@@ -156,7 +159,8 @@ _GOALS = [
                 r"frugal\w*", r"thrift\w*", r"dollar store"]),
     ("small", [r"small", r"smaller", r"tiny", r"little", r"cramped", r"narrow", r"compact", r"minuscule"]),
 ]
-GOAL_FALLBACK = {"small": ("bigger", "storage"), "bigger": ("storage",), "calm": ("cozy",), "decorate": ("cozy",)}
+GOAL_FALLBACK = {"small": ("bigger", "storage"), "bigger": ("storage",), "storage": ("bigger",), "calm": ("cozy",),
+                 "decorate": ("cozy",)}
 MODIFIERS = ("renter", "budget", "small")  # constraints on another goal; they answer alone or, renter, in a rental
 
 # Words an ask can carry without naming a subject of its own ("make it feel cozier", "for a weekend").
