@@ -19,6 +19,21 @@ ITEM_ROWS = ["backpack*", "bag", "bags", "handbag*", "purse*", "wallet*", "watch
              "shacket*", "beret*", "anklet*", "pendant*", "corduroy*", "graphic tee*", "kids clothes",
              "toddler clothes", "baby clothes", "flower girl*"]
 
+# "I'm looking for new shoes for my husband. What are some popular styles?": rows below answer men with
+# men's pieces (no mom jeans, ballet flats or statement earrings). Messages about both keep the general list.
+_MEN = frozenset(["men", "man", "mens", "men's", "guy", "guys", "male", "gentleman", "gentlemen", "husband",
+                  "boyfriend", "dad", "father", "brother", "menswear"])
+_WOMEN = frozenset(["women", "woman", "womens", "women's", "lady", "ladies", "girl", "girls", "female", "wife",
+                    "girlfriend"])
+
+
+def _by_gender(general, men):
+    def answer(turn, ctx):
+        words = turn.wordset
+        return men if words & _MEN and not words & _WOMEN else general
+    return answer
+
+
 # Brands for one kind of item: (item words, answer). The brand row below picks the first item the
 # message names, so "What are some popular handbag brands?" gets brands, not handbag styles.
 _ITEM_BRANDS = [
@@ -106,9 +121,13 @@ LISTS = [
                  "A neutral crossbody or tote in black, tan or cream goes with almost everything."]},
     {"id": "fashion.jeans",
      "any": ["jean", "jeans", "denim"],
-     "answers": ["Popular jean styles are straight-leg, skinny, slim, bootcut, wide-leg, flared, mom jeans, "
-                 "boyfriend jeans and relaxed or baggy fits. Straight-leg and wide-leg are the most versatile, "
-                 "and a dark wash looks smartest for going out or the office."]},
+     "answers": [_by_gender(
+         "Popular jean styles are straight-leg, skinny, slim, bootcut, wide-leg, flared, mom jeans, boyfriend jeans "
+         "and relaxed or baggy fits. Straight-leg and wide-leg are the most versatile, and a dark wash looks "
+         "smartest for going out or the office.",
+         "Popular men's jean fits are straight-leg (Levi's 501 is the classic), slim, slim-tapered, athletic "
+         "(roomier in the thigh), relaxed and loose or baggy fits, plus bootcut to wear over boots. A dark "
+         "straight or slim-tapered pair is the most versatile, from the office to the weekend.")]},
     {"id": "fashion.loafers",
      "any": ["loafer*", "moccasin*"],
      "answers": ["Popular loafer styles are penny loafers (the classic strap with a slot), tassel loafers, "
@@ -118,9 +137,12 @@ LISTS = [
      "any": ["shoe", "shoes", "footwear", "shoe style*", "types of shoe*"],
      "not": ["athletic", "running", "gym", "sport*", "dress shoe*", "formal", "hiking", "basketball",
              "tennis shoe*", "work shoe*", "horse*", "brand*"],
-     "answers": ["Popular shoe styles include white sneakers, loafers, ankle boots, Chelsea boots, ballet "
-                 "flats, sandals, mules and classic pumps. A pair of white leather sneakers and some ankle "
-                 "boots cover most casual outfits."]},
+     "answers": [_by_gender(
+         "Popular shoe styles include white sneakers, loafers, ankle boots, Chelsea boots, ballet flats, sandals, "
+         "mules and classic pumps. A pair of white leather sneakers and some ankle boots cover most casual outfits.",
+         "Popular men's shoe styles include white leather sneakers, penny loafers, Chelsea and desert boots, "
+         "oxfords and derbies for dressing up, and boat shoes or slides for summer. White sneakers plus brown "
+         "leather boots or loafers cover most outfits.")]},
     {"id": "fashion.athletic_shoes",
      "any": ["athletic shoe*", "running shoe*", "sneaker*", "trainers", "tennis shoe*", "sports shoe*",
              "gym shoe*", "workout shoe*", "athletic footwear", "shoe brand*", "running sneaker*"],
@@ -136,9 +158,13 @@ LISTS = [
     {"id": "fashion.boots",
      "any": ["boot", "boots", "bootie*"],
      "not": ["car boot*", "boot camp*", "computer", "hiking"],
-     "answers": ["Popular boot styles are Chelsea boots, ankle boots, combat boots, knee-high boots, "
-                 "lace-up work boots like Timberlands, cowboy boots and shearling boots like Uggs. Chelsea and "
-                 "ankle boots are the easiest to wear with jeans or dresses."]},
+     "answers": [_by_gender(
+         "Popular boot styles are Chelsea boots, ankle boots, combat boots, knee-high boots, lace-up work boots like "
+         "Timberlands, cowboy boots and shearling boots like Uggs. Chelsea and ankle boots are the easiest to wear "
+         "with jeans or dresses.",
+         "Popular men's boot styles are Chelsea boots, chukka and desert boots, lace-up work boots like Red Wing and "
+         "Timberland, combat boots like Dr. Martens, and cowboy boots. A brown leather or suede Chelsea or chukka is "
+         "the easiest to wear with jeans and chinos.")]},
     {"id": "fashion.seasonal_colors_fall",
      "any": ["color*", "colour*", "shade*", "palette*"],
      "also": [["fall", "autumn"]],
@@ -229,10 +255,13 @@ LISTS = [
      "not": ["phone*", "computer*", "laptop*", "car", "camera*", "kitchen*", "gaming", "guitar*", "violin*", "piano*",
              "drum*", "instrument*", "ukulele*", "tablet*", "console*", "bike*", "bicycle*", "bathroom*", "home",
              "house", "dog*", "cat*", "pet*", "aquarium*", "tank", "vacuum*", "drill*", "tool*", "printer*"],
-     "answers": ["Popular accessories include a classic watch, layered necklaces, statement earrings, a leather "
-                 "belt, sunglasses, a silk scarf, hats like baseball caps or wide-brim fedoras, and a "
-                 "structured handbag. One statement piece, like bold earrings or a bright bag, can lift a "
-                 "simple outfit."]},
+     "answers": [_by_gender(
+         "Popular accessories include a classic watch, layered necklaces, statement earrings, a leather belt, "
+         "sunglasses, a silk scarf, hats like baseball caps or wide-brim fedoras, and a structured handbag. One "
+         "statement piece, like bold earrings or a bright bag, can lift a simple outfit.",
+         "Popular men's accessories are a good watch, a leather belt that matches your shoes, sunglasses like "
+         "Ray-Ban Wayfarers, a slim wallet or card holder, a simple chain or signet ring, a cap or beanie, and a "
+         "leather or canvas bag. A good watch and a matching belt lift any outfit.")]},
     {"id": "fashion.dresses",
      "any": ["dress", "dresses", "dress style*", "sundress*", "sun dress*", "cocktail dress*", "maxi dress*", "midi dress*", "slip dress*"],
      "not": ["dress shoe*", "dress code*", "how to dress", "wedding dress*", "dress up"],

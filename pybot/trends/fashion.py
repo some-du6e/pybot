@@ -102,7 +102,12 @@ TRENDS = [
      "also": [["fashion", "style", "styles", "clothes", "clothing", "wear", "wearing", "outfit*",
                "look", "looks", "trend*", "dress", "wardrobe"]],
      "not": ["hair*", "haircut*", "beard*", "gift*", "present*", "shoe*", "sneaker*", "boot*",
-             "jean*", "watch*", "cologne*", "fragrance*", "coat*", "jacket*"],
+             "jean*", "watch*", "cologne*", "fragrance*", "coat*", "jacket*",
+             # items with a men's row of their own (fashion_mens.py)
+             "shirt", "shirts", "tee", "tees", "t shirt*", "polo shirt*", "polos", "pants", "trousers", "chinos",
+             "khakis", "jewelry", "jewellery", "necklace*", "bracelet*", "ring", "rings", "bag", "bags",
+             "backpack*", "swimwear", "swim trunks", "swimsuit*", "blazer*", "activewear", "gym clothes",
+             "workout clothes"],
      "answer": "Lately men's style is relaxed and a bit retro: straight or baggy jeans, pleated or relaxed "
                "trousers, overshirts and chore jackets, knit polos and quarter-zips, and slim retro "
                "sneakers like Adidas Sambas or New Balance, plus loafers, in earthy browns, olive and "

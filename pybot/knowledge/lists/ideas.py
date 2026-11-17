@@ -3,6 +3,10 @@
 # "Inspiration for my winter wardrobe. Any ideas?" asks about clothes (knowledge/fashion/inspiration.py).
 WARDROBE = ["wardrobe", "style", "styles", "stylish", "clothing", "dress", "dresses", "look", "looks"]
 
+_BUDGET_MEALS = ("Cheap, filling meals are bean chili, lentil soup, pasta with tomato sauce and veggies, fried rice "
+                 "with eggs, baked potatoes with toppings, homemade pizza, chicken thigh traybakes and oatmeal for "
+                 "breakfast. Beans, rice, eggs, oats and frozen vegetables stretch any budget.")
+
 LISTS = [
     # ---- seasonal activities
     {"id": "ideas.fall_activities",
@@ -121,12 +125,19 @@ LISTS = [
                  "baked salmon with potatoes, chili, sheet-pan fajitas and mac and cheese with peas. Letting kids "
                  "build their own tacos or pizzas gets picky eaters to try new things."]},
     {"id": "meals.budget",
-     "any": ["meal*", "dinner*", "recipe*", "dish*", "food*", "option*"],
+     "any": ["meal*", "dinner*", "recipe*", "dish*", "food*"],
      "also": [["cheap", "budget", "affordable", "inexpensive", "low cost", "on a budget", "save money"]],
      "not": ["restaurant*", "eat out", "takeout", "dog*", "cat*", "pet*"],
-     "answers": ["Cheap, filling meals are bean chili, lentil soup, pasta with tomato sauce and veggies, fried "
-                 "rice with eggs, baked potatoes with toppings, homemade pizza, chicken thigh traybakes and oatmeal "
-                 "for breakfast. Beans, rice, eggs, oats and frozen vegetables stretch any budget."]},
+     "answers": [_BUDGET_MEALS]},
+    # "I cook for four on a tight budget. Any cheap options?": "options" names the meals only when the
+    # message is about food, not "I need a new watch. Any cheap options?"
+    {"id": "meals.budget_options",
+     "any": ["option*"],
+     "also": [["cheap", "budget", "affordable", "inexpensive", "low cost", "on a budget", "save money"],
+              ["meal*", "dinner*", "lunch*", "breakfast*", "recipe*", "dish*", "food*", "cook*", "eat", "eating",
+               "grocer*"]],
+     "not": ["restaurant*", "eat out", "takeout", "dog*", "cat*", "pet*"],
+     "answers": [_BUDGET_MEALS]},
     {"id": "meals.healthy_dinners",
      "any": ["meal*", "dinner*", "supper*", "recipe*", "dish*"],
      "also": [["healthy", "healthier", "nutritious", "light", "low calorie", "clean"]],

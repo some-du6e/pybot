@@ -296,6 +296,71 @@ PRICE = {
                       "under $200 usually means thin or bonded leather. Good faux leather costs $50 to $150.",
 }
 
+# "I'm looking for a new watch. What are some affordable options?": good-value picks by name.
+CHEAP = {
+    "jeans": "Good-value jeans come from Levi's (often $40 to $60 on sale), Uniqlo, Gap, Lee and Wrangler, with Old "
+             "Navy and H&M for the cheapest trendy fits. Mostly cotton denim with just a little stretch keeps its "
+             "shape longest.",
+    "sneakers": "Affordable classics include Converse Chuck Taylors, Vans Old Skools, Adidas Grand Court and Gazelles "
+                "on sale, Puma Suedes, Reebok Club Cs and New Balance 574s, mostly $50 to $90. Outlets and last "
+                "season's colors are the cheapest way into the big names.",
+    "boots": "Good-value boots are Clarks Desert Boots and Thursday Boot Co. (about $150 and built to last), Dr. "
+             "Martens and Timberland on sale, and fashion pairs from Steve Madden or DSW for $50 to $100. Leather "
+             "uppers and a stitched sole are worth paying a little more for.",
+    "watch": "Great affordable watches are the Casio G-Shock and the classic F-91W, the Timex Weekender and Marlin, "
+             "Seiko 5 automatics, Citizen Eco-Drive and the Orient Bambino, from about $20 to $300. A Seiko 5 or an "
+             "Orient Bambino looks far pricier than it is.",
+    "handbag": "For affordable bags, try Longchamp's Le Pliage, Coach Outlet and Kate Spade Outlet, Michael Kors on "
+               "sale, and Mango, Zara or Target's A New Day for the cheapest picks, roughly $30 to $200. A simple "
+               "black or tan tote or crossbody goes with everything.",
+    "sunglasses": "Affordable sunglasses with full UV protection come from Knockaround, Goodr, Quay and Sunski, all "
+                  "under about $70, with Warby Parker and Ray-Ban on sale a step up. Even a $20 pair is fine if it's "
+                  "labeled UV400 or 100% UV protection.",
+    "eyeglasses": "For affordable glasses, try Zenni (from about $10 with lenses), EyeBuyDirect, Warby Parker (from "
+                  "$95 with prescription lenses) and Costco Optical. Copy the width numbers printed inside your "
+                  "current frames so the new pair fits.",
+    "dress": "For affordable dresses, try H&M, Zara, Mango, ASOS, Old Navy and Target's A New Day, mostly $30 to $80, "
+             "and J.Crew or Abercrombie on sale. For a one-off event, renting from Rent the Runway or buying "
+             "secondhand on ThredUp or Poshmark stretches the budget further.",
+    "suit": "Spier & Mackay and Suitsupply on sale cost about $300 to $500 for wool suits, while H&M, Express, Banana "
+            "Republic Factory and Target's Goodfellow run about $150 to $300. Spending $50 to $80 on tailoring makes "
+            "a budget suit look twice the price.",
+    "winter_coat": "Warm coats that don't cost a fortune include Uniqlo's down parkas and Ultra Light Down, Columbia, "
+                   "L.L.Bean and Lands' End, and Amazon Essentials or Old Navy puffers, roughly $60 to $250. Look for "
+                   "a hood, a windproof shell and a length that covers your hips.",
+    "jacket": "Good affordable jackets come from Uniqlo, Old Navy, Levi's (denim and trucker jackets), Columbia and "
+              "Amazon Essentials, plus H&M and Zara for trendier styles, mostly $40 to $120.",
+    "leather_jacket": "On a budget, buy real leather secondhand on eBay, Poshmark or at vintage shops for $50 to $150, "
+                      "or choose good faux leather from Zara, Mango, BlankNYC or Levi's for $60 to $150. Wilsons Leather "
+                      "sales are the cheapest way into new real leather.",
+    "sweater": "Good-value knits come from Uniqlo (merino and cashmere), Quince (cashmere from about $50), J.Crew "
+               "Factory, Old Navy and H&M, mostly $30 to $100. Wool, cashmere and cotton pill far less than cheap "
+               "acrylic.",
+    "dress_shoes": "Good-value dress shoes are Meermin and Beckett Simonon (about $200 and Goodyear-welted), Allen "
+                   "Edmonds factory seconds, and Cole Haan, Clarks or Florsheim on sale, from about $80 to $250.",
+    "heels": "For affordable heels, try Steve Madden, Sam Edelman, Nine West, DSW and Target's A New Day, mostly $40 "
+             "to $100. A block heel under 3 inches in black or nude is the most versatile pair.",
+    "sandals": "Affordable sandals that last include Teva Originals, Birkenstock's EVA and Arizona styles, Havaianas "
+               "flip-flops and Crocs, with Old Navy, Target and Steve Madden for fashion pairs, roughly $20 to $100.",
+    "backpack": "Good affordable backpacks are JanSport, Herschel, The North Face Borealis and Jester and the "
+                "Fjallraven Kanken, from about $40 to $100. Padded straps and a laptop sleeve matter more than the "
+                "brand.",
+    "wallet": "Affordable wallets that last include Fossil, Timberland and Buffway, Herschel card holders and "
+              "Bellroy's slim wallets on sale, from about $20 to $60. Full-grain leather ages far better than PU.",
+    "tshirt": "The best-value tees are Uniqlo's Supima and U crew necks, Hanes Beefy-T, Comfort Colors, Gildan "
+              "heavyweights and Costco's Kirkland packs, mostly $5 to $25 each.",
+    "leggings": "Affordable leggings that rival Lululemon's are CRZ Yoga and Baleaf on Amazon, Old Navy PowerSoft, "
+                "Target's All in Motion and 32 Degrees, mostly $10 to $35.",
+    "hoodie": "Good cheap hoodies are Champion, Hanes, Gildan, Russell Athletic, Uniqlo and Old Navy, from about $15 "
+              "to $50, and Carhartt's heavyweight hoodies last for years for a bit more.",
+    "shirt": "Affordable shirts that look sharp come from Uniqlo, J.Crew Factory, Banana Republic Factory, Old Navy, "
+             "H&M and Amazon Essentials, mostly $20 to $50. A tailor can slim a cheap shirt's body for about $20.",
+    "trousers": "For affordable trousers and chinos, try Uniqlo, Old Navy, Gap, Dockers, J.Crew Factory and H&M, "
+                "mostly $25 to $60. Having them hemmed to the right length makes cheap pants look expensive.",
+    "blazer": "For an affordable blazer, try H&M, Zara, Mango, Uniqlo, J.Crew Factory and Banana Republic Factory, "
+              "from about $40 to $150. Choose by the shoulders, the one thing a tailor can't fix.",
+}
+
 GUIDE = {
     "sneakers": "Fit first: a thumb's width of room at the toe, a heel that doesn't slip and enough width that nothing "
                 "pinches. Then check the materials (full-grain leather or a sturdy knit), a cushioned, removable insole "
@@ -417,6 +482,10 @@ PRICE_Q = ["how much should i spend", "how much to spend", "how much should i pa
            "how much is a good", "how much does a good", "how much do good", "how much for a good",
            "worth spending", "price range", "how expensive", "how much money", "budget for", "spend on",
            "how much do i need to spend", "how much do you need to spend", "reasonable price", "good price"]
+CHEAP_Q = ["affordable", "cheap", "cheaper", "cheapest", "inexpensive", "budget", "budget friendly", "low cost",
+           "low priced", "reasonably priced", "good value", "great value", "best value", "value for money",
+           "bargain", "bargains", "not too expensive", "not expensive", "less expensive", "too expensive",
+           "without spending a lot", "without breaking the bank", "break the bank", "on a budget", "tight budget"]
 ASKS = LOOK + ["what should i consider", "should i consider", "what do i need to know", "what should i know",
                "any tips", "any advice", "tips", "advice", "help me choose", "help me pick", "what matters",
                "how do i choose"]
@@ -433,7 +502,11 @@ NOT_ITEM = ["laptop", "gym bag", "trash bag*", "garbage bag*", "sleeping bag*", 
             "dress better", "dress well", "dress nicely", "dress nice", "dress nicer", "dress more", "dress up",
             "dress down", "dress code*", "dress appropriately", "dress like", "dress my age", "dress for my",
             "dress for your", "dress for success", "how to dress", "how do i dress", "how should i dress",
-            "how can i dress", "what to dress", "dressing", "dressed"] + DECOR
+            "how can i dress", "what to dress", "dressing", "dressed", "to dress", "i dress", "you dress",
+            "we dress", "should dress",
+            # "suit" the verb: "How do I know which colors suit me?" is a skin-tone ask (styling.py)
+            "suit me", "suits me", "suit you", "suits you", "suit my", "suits my", "suit your", "suits your",
+            "suit him", "suit her", "suit them"] + DECOR
 
 
 # Other things the same words name: "a life jacket", "a tie game", "water polo", "a crypto wallet",
@@ -500,4 +573,16 @@ ENTRIES = [
                                 "insurance"],
      "weight": 0.15,
      "answers": [_aspect(PRICE)]},
+
+    # "I'm looking for a new watch. What are some affordable options?": good-value picks for the item.
+    {"id": "fashion.buy.affordable",
+     "any": _words(CHEAP),
+     "also": [CHEAP_Q],
+     "not": NOT_ITEM + PRICE_Q + NOT_BUYING + ["rent*", "tailor*", "alter*", "repair*", "resell*", "sell*",
+                                               "selling", "insurance", "look cheap", "looks cheap", "looking cheap",
+                                               "cheap looking", "cheaply made", "fell apart", "falling apart",
+                                               "worth it", "worth the", "is it worth", "difference between", "vs",
+                                               "versus", "kids", "kid", "toddler*", "baby", "babies"],
+     "weight": 0.15,
+     "answers": [_aspect(CHEAP)]},
 ] + [_guide(key) for key in sorted(GUIDE)]

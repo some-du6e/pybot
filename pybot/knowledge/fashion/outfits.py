@@ -287,10 +287,15 @@ ENTRIES = [
      "any": ["dress", "dresses"],
      "also": [["work", "office", "job", "workplace", "professional", "business casual", "meetings", "the office",
                "corporate"]],
-     "not": ["dress code", "dress up", "dress down", "how to dress", "dressed", "dressing", "dress for", "dress shirt*",
+     "not": ["dress code", "dress up", "dress down", "how to dress", "dressed", "dressing", "dress for success",
+             "dress shirt*",
              "dress shoes", "dress pants", "dress trousers", "dress socks", "interview*", "holiday party",
              "christmas party", "wedding", "funeral", "first day", "remote", "home", "dress well", "dress better",
-             "dress professionally", "nurse*", "uniform*", "wash*", "clean*", "iron*", "stain*", "rent*"],
+             "dress professionally", "nurse*", "uniform*", "wash*", "clean*", "iron*", "stain*", "rent*",
+             # "dress" the verb: "I'm trying to dress more professionally for work"
+             "to dress", "i dress", "you dress", "we dress", "should dress", "dress more", "dress less",
+             "dress smart*", "dress casual*", "dress formal*", "dress appropriate*", "dress conservative*",
+             "dress modest*", "dress the part", "dress nice*", "dress sharp*"],
      "weight": 0.1,
      "answers": ["Sheath, wrap, shift and A-line dresses in solid colors or small prints suit most offices: knee-length "
                  "or a little below, with sleeves or a cardigan or blazer over sleeveless styles. Pair them with pumps, "

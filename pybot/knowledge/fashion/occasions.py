@@ -104,6 +104,52 @@ def _wedding_guest(turn, ctx):
             "dress trousers and a tie for men. Avoid white and ivory, and when unsure, dress up rather than down.")
 
 
+# "What colors should I wear to a fall wedding?": the shades for the season or time of day, checked in
+# order, so a beach wedding in summer gets the beach answer and a winter evening one the jewel tones.
+_WEDDING_COLORS = [
+    (["beach", "tropical", "destination", "seaside", "island", "coastal", "resort"],
+     "For a beach wedding, go bright and breezy: coral, turquoise, aqua, lemon yellow and fuchsia, soft pastels "
+     "like blush, lavender and mint, or a tropical floral, in light fabrics like chiffon or linen. Men look great "
+     "in light gray, tan or soft blue linen. Skip white and ivory, which are for the bride."),
+    (["winter", "wintertime", "december", "january", "february", "christmas", "evening", "night", "nighttime",
+      "black tie"],
+     "For a winter or evening wedding, go for deep jewel tones: emerald, sapphire, ruby, burgundy, plum and navy, "
+     "in velvet, satin or with a touch of metallic, and black is fine at night. Men look sharp in navy, charcoal "
+     "or black. Skip white and ivory, which are for the bride."),
+    (["fall", "autumn", "september", "october", "november", "rustic", "barn", "vineyard", "harvest"],
+     "Fall weddings suit rich, warm shades: burgundy, emerald, forest green, rust, mustard, plum, navy and "
+     "chocolate brown, in fabrics like satin, crepe or velvet. For men, a navy, charcoal or brown suit with a "
+     "burgundy or rust tie looks right. Skip white and ivory, which are for the bride."),
+    (["spring", "springtime", "march", "april", "easter"],
+     "Spring weddings suit soft pastels and florals: blush pink, lilac, mint, sage, powder blue and butter "
+     "yellow, in light fabrics like chiffon or crepe. For men, a light gray, tan or mid-blue suit with a pastel "
+     "tie fits the season. Skip white, ivory and cream, which are for the bride."),
+    (["summer", "summertime", "june", "july", "august", "garden", "outdoor", "outdoors", "daytime", "morning",
+      "afternoon", "brunch"],
+     "Summer and daytime weddings call for light, bright colors: coral, fuchsia, cobalt, turquoise and lemon "
+     "yellow, pastels like blush and lavender, and cheerful florals. Men can go for light gray, tan or light "
+     "blue, in linen or cotton outdoors. Skip white, ivory and cream, which are for the bride."),
+]
+_WEDDING_COLORS_MEN = (
+    "Navy, charcoal and mid-gray suits work for almost any wedding: go lighter, like tan, light gray or light blue, "
+    "for a daytime or summer one, and darker for the evening. Add color with your tie or pocket square, like "
+    "burgundy, green or a soft pastel, and skip an all-white look.")
+_WEDDING_COLORS_ANY = (
+    "Almost any color except white, ivory and cream, which are for the bride. Pastels, bright shades and florals "
+    "suit daytime, spring and summer weddings, while jewel tones like emerald, navy, burgundy and plum suit "
+    "evening, fall and winter ones, and black is fine at night. If the couple has a color theme, follow it. "
+    "Is it a day or evening wedding?")
+
+
+def _wedding_colors(turn, ctx):
+    for words, answer in _WEDDING_COLORS:
+        if has(turn, [w for w in words if " " not in w]) or has_phrase(turn, [w for w in words if " " in w]):
+            return answer
+    if _gender(turn) == "men" or has(turn, ["suit", "suits", "tux", "tuxedo"]):
+        return _WEDDING_COLORS_MEN
+    return _WEDDING_COLORS_ANY
+
+
 def _black_tie(turn, ctx):
     if turn.qtype == "yesno" and has(turn, ["suit", "suits"]):
         return ("Only if the invitation says 'black tie optional' or 'formal'. True black tie means a tuxedo with a "
@@ -397,6 +443,27 @@ ENTRIES = [
      "answers": ["Usually yes: red is fine at most Western weddings, especially in a classic cut. At Chinese, Indian "
                  "and some other weddings red is the bride's color, so skip it there unless the couple says "
                  "otherwise; a deeper shade like burgundy or red accessories are a safe middle ground."]},
+
+    # "I'm going to a fall wedding. What colors should I wear?": shades for the season or time of day.
+    # The color of a tie, shirt, shoes or socks for a given suit stays with styling.py and outfits.py.
+    {"id": "fashion.occasion.wedding_colors",
+     "ask": "",
+     "any": COLOR_ASK + ["which colour", "which colours", "colour to wear", "colours to wear", "best color",
+                         "best colors", "best colour", "best colours", "what shade", "what shades", "which shade",
+                         "which shades", "popular colors", "popular colours", "colors are popular",
+                         "colours are popular", "colors are in", "colors are appropriate", "color is appropriate",
+                         "colors are acceptable", "colored dress", "coloured dress", "color dress", "colour dress",
+                         "colors for a", "colours for a", "guest colors", "guest colours"],
+     "also": [["wedding", "weddings", "wedding guest*", "wedding reception", "wedding ceremony"]],
+     "not": NOT_CARE + ["bride", "brides", "bridal", "bridesmaid*", "groom", "grooms", "groomsmen", "my wedding",
+                        "our wedding", "my own wedding", "plan* a wedding", "plan* my wedding", "theme", "themes",
+                        "decor*", "decorat*", "centerpiece*", "flower*", "bouquet*", "cake", "invitations",
+                        "table*", "napkin*", "balloon*", "color scheme", "colour scheme", "tie", "ties",
+                        "necktie*", "bow tie*", "shirt", "shirts", "shoe", "shoes", "heels", "sock", "socks",
+                        "belt", "belts", "pocket square*", "cufflink*", "watch", "nail*", "makeup", "lipstick",
+                        "hair", "eyeshadow", "go with", "goes with", "match", "matches", "pair with"],
+     "weight": 0.2,
+     "answers": [_wedding_colors]},
 
     {"id": "fashion.occasion.religious",
      "ask": "",
