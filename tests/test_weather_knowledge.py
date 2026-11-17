@@ -152,5 +152,17 @@ class WeatherKnowledgeTest(unittest.TestCase):
         self.lands("weather.sun.energy_amount", ["How much energy do we get from the sun?"])
 
 
+    # ---- dressing for the weather ----
+    def test_clothing(self):
+        self.lands("weather.wear.wind", ["What do I wear on a really windy, cold day?"])
+        self.lands("weather.wear.humid", ["It's so muggy this week. What clothes should I wear?"])
+        self.avoids("weather.wear.humid", ["What's the best fabric for humid weather?"])
+        self.lands("weather.wear.kids_snow", ["How should I dress my kids for sledding?"])
+        self.lands("weather.wear.snow_hike", ["What should I wear for a walk in the snow?"])
+        self.lands("weather.wear.cotton_cold", ["Should I wear cotton when it's freezing out?"])
+        self.lands("weather.wear.sun_colors", ["Do white clothes keep you cooler in the sun than black ones?"])
+        self.avoids("weather.wear.sun_colors", ["What colors are popular to wear this summer?"])
+
+
 if __name__ == "__main__":
     unittest.main()

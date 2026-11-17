@@ -17,7 +17,9 @@ answers at 0.85.
   wind, fog driving, windiest place, swimming in strong wind), `forecasts.py`, `seasons.py`
   (winter mood, favorite season), `climate.py` (is it real, effects, what I can do, too late, sea
   level), `temperature.py` (C/F formula, why the US uses Fahrenheit, feels-like, heat-wave safety,
-  why cities are hotter).
+  why cities are hotter), `clothing.py` (wind, humidity, kids in snow, snow walks, cotton in the cold,
+  colors in the sun; yes/no asks about one piece are `fashion.weather.should_i_wear`, and sports'
+  `hiking.wear` answers hiking outfits).
 - `pybot/modules/weather_talk.py`: weather shared without a question ("It snowed last night! I love
   snow.", "What a gloomy day."). Reacts in kind, one tip, one question, at 0.86 so it beats the live
   module's "I can't see live conditions" reply. It stays out of anything that asks, needs, worries,
