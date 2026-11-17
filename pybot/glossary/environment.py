@@ -171,6 +171,21 @@ TERMS = [
      "def": "An urban heat island is a city that's noticeably hotter than the countryside around it, because asphalt, "
             "concrete and buildings soak up heat and there are fewer trees. Parks, green roofs and light-colored "
             "surfaces help cool it."},
+    {"term": "great pacific garbage patch", "aka": ["pacific garbage patch", "garbage patch", "great pacific trash patch",
+                                                   "pacific trash patch", "great garbage patch"],
+     "def": "The Great Pacific Garbage Patch is a huge area of the North Pacific, between Hawaii and California, where "
+            "swirling currents collect floating plastic. It isn't a solid island but a thin soup of mostly tiny pieces "
+            "plus nets and other debris, spread over about 1.6 million square kilometers, roughly three times the size "
+            "of France."},
+    {"term": "carbon cycle",
+     "def": "The carbon cycle is how carbon moves between the air, living things, the oceans and the ground. Plants "
+            "take in carbon dioxide for photosynthesis, animals eat them and breathe it back out, and dead things rot "
+            "or are buried as fossil fuels; burning those fuels returns ancient carbon to the air faster than plants "
+            "and oceans can absorb it."},
+    {"term": "nitrogen cycle",
+     "def": "The nitrogen cycle is how nitrogen moves between the air, soil and living things. Bacteria in the soil and "
+            "in the roots of plants like peas and clover turn nitrogen gas into forms plants can use, animals get it "
+            "by eating plants, and decomposers return it to the soil when things die."},
     # kinds of ecosystem
     {"term": "marine ecosystem", "aka": ["ocean ecosystem", "saltwater ecosystem", "sea ecosystem"],
      "def": "A marine ecosystem is a saltwater one: the open ocean, coral reefs, kelp forests, mangroves, salt "
