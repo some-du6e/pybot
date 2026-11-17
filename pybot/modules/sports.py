@@ -71,7 +71,7 @@ ASPECTS = [
               r"best (\w+ ){0,2}(of all time|ever)", r"who is (the )?best", r"number one (\w+ )?(player|of all time)"]),
     ("famous", [r"famous (\w+ ){0,2}(players?|athletes?|names|stars?|people|legends?|olympians?|\w+ers)",
                 r"(well known|notable|best known|biggest|top|iconic|legendary|popular) (\w+ ){0,2}(players|stars|athletes|names|legends|olympians)",
-                r"legends", r"who (are|were) (some|the) (\w+ )?(best|greatest|top|famous|biggest)(?! (teams?|clubs?|franchises?|nations?|countries|country|places|spots|courses|stadiums|leagues|events|races))",
+                r"(?<!of )legends", r"who (are|were) (some|the) (\w+ )?(best|greatest|top|famous|biggest)(?! (teams?|clubs?|franchises?|nations?|countries|country|places|spots|courses|stadiums|leagues|events|races))",
                 r"who (are|were) (some|a few|any) (of )?(the )?(\w+ )?(best|greatest|top|most famous|famous|biggest|well known"
                 r"|notable|legendary|most successful|great)(?! (teams?|clubs?|franchises?|nations?|countries|country|places|spots|courses|stadiums|leagues|events|races))"]),
     # "Which country is best at table tennis?", "Which nation dominates Olympic archery?"

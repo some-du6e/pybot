@@ -116,7 +116,7 @@ ASPECTS = [
                      r"|during|inside)|what (is|are) (it|they) like|what is involved|what to expect|what (should|can|do"
                      r"|will) (i|we) expect|expect"),
     # Asks about the kind itself ("I'm planning to attend a music festival. Is it worth it?"): the kind must be
-    # named in the ask or pointed back to ("it", "they"), see KIND_ASPECTS.
+    # named in the ask or pointed back to ("it", "they"), see KIND_ASPECTS. "Tell me about X" is the glossary's.
     ("why_popular", r"why (is|are|do|does) (\w+ ){0,4}(so )?(popular|big|famous|loved|addictive|successful|a big deal"
                     r"|trendy|in demand)|what makes (\w+ ){0,4}(so )?(popular|fun|addictive|special|appealing|great)"
                     r"|why do (so many )?(people|fans|kids|adults|teens|everyone) (love|like|enjoy|watch|play|go to"
@@ -127,8 +127,6 @@ ASPECTS = [
               r"|visiting|seeing)|is it worth|are they worth"),
     ("choose", r"how (do|can|should|would) (i|we|you) (choose|pick|find|select|decide on)|(choosing|picking|selecting)"
                r" (a|an|the|good|my)|what to look for|how to (choose|pick|find a good|select)|what should i look for"),
-    ("overview", r"tell me (more )?about|what do you know about|i want to know more|can you explain|give me an overview"
-                 r"|know more about|learn more about"),
     ("records", r"biggest|largest|most (famous|attended|visited)|world record|records?|best known|world's (biggest"
                 r"|largest|most)|of all time"),
     ("artists", r"(which|what) (artists?|bands?|singers?|musicians?|celebrities|stars)|who (has|have|had) (done|played"
@@ -145,7 +143,7 @@ ASPECTS = [
 
 # An aspect a venue has no cell for may borrow these, in order.
 FALLBACK = {"tips": ("first_time",), "first_time": ("tips",), "how_it_works": ("first_time",),
-            "crowds": ("best_time",), "best_time": ("crowds",), "overview": ("first_time", "why_popular")}
+            "crowds": ("best_time",), "best_time": ("crowds",)}
 
 # Generic asks ("any tips?", "what should I know?") take a situational aspect from the context when there
 # is one: "I'm going to a concert alone. Any advice?" is an alone ask.
@@ -156,7 +154,7 @@ SITUATIONAL = ("access", "kids", "alone", "safety", "weather", "camping", "first
 # pronoun: "Is it worth it?" after "I'm planning to attend a music festival", not "Is Netflix worth it?"
 # after "I'm looking for a new TV show". Rows with "kind": True (films, TV, games, podcasts) read every
 # aspect this way, since their names turn up in so many messages.
-KIND_ASPECTS = frozenset(("why_popular", "benefits", "worth", "choose", "overview"))
+KIND_ASPECTS = frozenset(("why_popular", "benefits", "worth", "choose"))
 _PRONOUN = re.compile(r"(?<![a-z])(?:it|they|them|this|that|these|those|one|ones)(?![a-z'])")
 
 # Facts about the kind of venue: "which film festival is the oldest?" is not asking to pick one.
