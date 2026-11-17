@@ -5,8 +5,8 @@ each), so val per category is noise; read it as a check, never a target.
 
 ## Where answers come from
 
-- `pybot/glossary/` answers "what is X", "what is X used for" (`use` text), "what does X do" and
-  "<context>. What do they do?" (the `use` text again). `everyday_objects.py` and
+- `pybot/glossary/` answers "what is X", "what is X used for" (`use` text) and "what does X do"
+  (the `use` text again). `everyday_objects.py` and
   `everyday_objects_more.py` hold ~200 household, kitchen, school, clothing and outdoor objects;
   `community_helpers.py` holds jobs; `school_extra.py` holds UV and infrared light, meteor
   showers, kinds of community, city council and a plain `mineral`.
