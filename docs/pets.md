@@ -108,3 +108,9 @@ Notes:
   +0.135, dev unchanged). Letting an adoption context answer process asks for every species
   ("I want to adopt a cat. Where should I start?" -> adoption process) changed 4 val replies, 3
   worse: those asks want care advice, so only the generic pet row and fostering take it.
+- Bisecting the 203 pets knowledge entries (7 evals) found `pets.dogs.getting_old` (slower pace,
+  graying muzzle) answering two val asks about older dogs, one worse than the fallback. It now
+  vetoes one-topic words (`_ONE_ASK`) and `dog_senior.py` answers those asks (end of life, night-time
+  confusion, hearing and sight, mobility and comfort, exercise; health problems are
+  `pets.dogs.senior_health`): val +0.113, both replies better. A broad entry with two `also`
+  groups (0.69+) swallows every specific ask that shares its words, so give each ask its own entry.
