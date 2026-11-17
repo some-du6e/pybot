@@ -56,10 +56,6 @@ ASPECTS = [
     ("kids", r"kids?|child(ren)?|toddlers?|bab(y|ies)|infants?|newborns?|strollers?|prams?|pushchairs?|car seats?"
              r"|booster seats?|boosters?|my (son|daughter|little one|boy|girl)|teens?|teenagers?|minors?"
              r"|\d+ year olds?|(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve) year olds?"),
-    # Travel classes: no cells, answered by pybot/knowledge/lists/transport_kinds.py (NO_FALLTHROUGH).
-    ("classes", r"(classes|class) (on|of|in) (a |an |the )?(\w+ )?(plane|planes|flight|flights|airline|airlines|train|trains"
-                r"|ship|ships)|(travel|seat|cabin|fare|ticket) class(es)?|(different|which|what|main) (travel |seat |cabin )?"
-                r"(classes|class)"),
     # Bag fees: no cells, answered by pybot/knowledge/transport/flight_day.py (NO_FALLTHROUGH).
     ("fees", r"(baggage|bag|bags|luggage|checked bag|carry on|suitcase) fees?|fees? (for|to check) (a |my |checked )?"
              r"(bags?|baggage|luggage|suitcases?)|(pay|charge|charged) (for|to check) (a |my |checked )?(bags?|baggage|luggage)"),
@@ -178,7 +174,7 @@ ASK_ONLY = frozenset(("decide", "opinion"))
 # end the search instead of falling through to a later aspect. "What size bike does my son need?"
 # is not a kids-on-a-bike ask, and "Is it worth keeping full coverage on my car?" is not asking
 # whether a car is worth owning (pybot/knowledge/vehicles/ answers both).
-NO_FALLTHROUGH = frozenset(("size", "choose", "insurance", "fees", "classes"))
+NO_FALLTHROUGH = frozenset(("size", "choose", "insurance", "fees"))
 
 # Superlative -> key of a mode's "records" cell. History asks ("the first car") read "oldest".
 RECORD_KEYS = [("fastest", r"fastest|quickest"), ("busiest", r"busiest|most crowded"),
