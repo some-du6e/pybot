@@ -30,6 +30,9 @@ TIPS_SCORE = 0.7      # "I just got a new X! Any tips?"
 
 # Intent cues, searched in the padded ask clause.
 _TYPES = re.compile(r" (?:types?|kinds?|sorts?|categor\w*|varieties|variety|different (?!from|than)\w+)(?= )")
+# "What kind of camera should I get?" asks for a pick, not the list of types.
+_KIND_PICK = re.compile(r" (?:what|which) (?:kinds?|types?|sorts?) of (?:\w+ ){1,3}(?:should|would|could|do|can) (?:i|we) "
+                        r"(?:get|buy|choose|pick|go for|start with|use|invest in)\b")
 _POPULAR = re.compile(
     r" (?:popular|top|favou?rites?|recommend\w*|suggest\w*|brands?|models?|options?|alternatives?"
     r"|best(?! (?:way|time|place|practice|practices|thing|settings?|to|for me to|age)\b)"
@@ -342,6 +345,8 @@ class Devices(object):
         focus = " " + turn.focus + " "
         if _BARE_POPULAR.match(turn.focus):
             return "popular", True
+        if _KIND_PICK.search(focus):
+            return "choose", True
         for rx, intent in ((_GIFT, "about"), (_TYPES, "types"), (_CHOOSE, "choose"), (_POPULAR, "popular"),
                            (_ABOUT, "about")):
             if rx.search(focus):

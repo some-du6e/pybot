@@ -268,5 +268,20 @@ class FollowUpFacetTest(HobbyTopicCase):
         self.avoids("hobby.", ["My doctor wants me on statins. What are the benefits?"])
 
 
+class FavoritesTest(HobbyTopicCase):
+    def test_the_bots_own_picks(self):
+        self.lands("hobbies.favorites.book", ["I need something new to read. Do you have a favorite book?"])
+        self.lands("hobbies.favorites.painter", ["I've started painting. Who is your favourite artist?"])
+        self.lands("hobbies.favorites.hobby", ["I'm bored lately. What do you like to do for fun?"])
+        self.lands("hobbies.favorites.video_game", ["I'm interested in gaming. What's your favorite video game?"])
+        self.avoids("hobbies.favorites", ["My daughter's favorite book is Matilda. What else would she like?",
+                                          "My favorite artist is Taylor Swift. Any similar singers?",
+                                          "What's your favorite football team?"])
+
+    def test_a_camera_pick_leads_with_the_recommendation(self):
+        self.lands("camera.choose", ["I'm getting into photography. What kind of camera should I buy?"])
+        self.lands("camera.types", ["What kinds of cameras are there?"])
+
+
 if __name__ == "__main__":
     unittest.main()

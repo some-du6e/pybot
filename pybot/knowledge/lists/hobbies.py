@@ -76,9 +76,10 @@ LISTS = [
              "handicraft*", "arts and crafts"],
      "not": ["supplies", "material*", "tools", "souvenir*", "beer*", "local craft*", "traditional craft*",
              "kids", "children"],
-     "answers": ["Popular crafts include knitting and crochet, sewing and embroidery, scrapbooking, pottery, "
-                 "jewelry making, candle making, woodworking, paper crafts like origami and card making, and "
-                 "painting. Embroidery, crochet and paint-by-numbers kits are cheap and easy ways to start."]},
+     "answers": ["Popular crafts include knitting and crochet, sewing and embroidery, painting, woodworking, "
+                 "pottery, jewelry and candle making, paper crafts like origami and scrapbooking, and upcycling, "
+                 "turning old jars, clothes and furniture into something new. Embroidery, crochet and "
+                 "paint-by-numbers kits are cheap and easy ways to start."]},
     {"id": "hobby.kids_crafts",
      "any": ["craft*", "arts and crafts", "art project*", "diy project*"],
      "also": [["kid", "kids", "child", "children", "toddler*", "preschool*"]],
