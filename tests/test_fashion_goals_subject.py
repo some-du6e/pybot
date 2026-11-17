@@ -55,6 +55,7 @@ LANDS = [
     ("Which dress pants are in style right now?", "fashion.pants"),
     ("Are maxi skirts trending right now?", "fashion.skirts"),
     ("I wear a medium in one store and a large in another. Why do sizes vary so much?", "fashion.goal.sizes_vary"),
+    ("Why are clothing sizes so inconsistent between brands?", "fashion.goal.sizes_vary"),
     # bags, boots and sport-named clothes with list rows of their own
     ("Can you recommend a good camera bag?", "fashion.camera_bags"),
     ("My baby is due soon. Which diaper bags are good?", "fashion.diaper_bags"),
