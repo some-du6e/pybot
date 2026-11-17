@@ -10,6 +10,22 @@ def _has(turn, phrases):
     return any(" %s " % p in padded for p in phrases)
 
 
+def _pron(turn):
+    if _has(turn, ("daughter", "sister", "niece", "she", "her", "girl")):
+        return "she", "her", "her"
+    if _has(turn, ("son", "brother", "nephew", "he", "him", "his", "boy")):
+        return "he", "him", "his"
+    return "they", "them", "their"
+
+
+def _no_part(turn, ctx):
+    he, him, his = _pron(turn)
+    return ("Let %s be disappointed first: 'I know you really wanted that part, and it's okay to feel crushed.' "
+            "Once the sting fades, talk about what this role still offers, like friends in the cast, learning how "
+            "a show comes together and getting known by the director, and mention that plenty of leads started in "
+            "the chorus. Giving this part full effort is how %s gets noticed at the next audition." % (him, he))
+
+
 _PLAY = ["school play", "play", "plays", "musical", "nativity", "pageant", "skit", "school show", "show", "drama",
          "theater", "theatre", "performance", "recital", "concert", "assembly", "book week", "book day",
          "christmas play", "spring play", "class play"]
@@ -116,6 +132,11 @@ def _senior(turn, ctx):
                 "several locations, outfit changes or hair and makeup, and prints or the full set of digital files "
                 "are sometimes extra. Compare what each package includes, and check the yearbook's own photo rules "
                 "before you book.")
+    if _has(turn, ("hair", "makeup", "make up", "nails", "skin", "acne", "breakout", "breakouts")):
+        return ("You don't need a professional, but if you book one, do a trial run a week or two before. Keep it "
+                "close to how you normally look, just polished: get a haircut about a week ahead rather than the "
+                "day before, use matte foundation and powder so you don't shine, and bring blotting papers, a comb "
+                "and a lip product for touch-ups between outfits.")
     if _has(turn, ("prop", "props", "bring", "pack", "what should i take")):
         return ("Bring your outfits on hangers, a lint roller, a comb or brush, touch-up makeup and water. A prop or "
                 "two that says something about you makes the best shots: a sports ball or jersey, an instrument, "
@@ -168,6 +189,48 @@ ENTRIES = [
                  "notices."],
      "ask": "",
      "weight": 0.05},
+    {"id": "education.event.no_part",
+     "any": ["did not get the part", "did not get the role", "did not get cast", "did not get a part",
+             "did not get the lead", "was not cast", "got cast in the chorus", "only got", "small part", "small role",
+             "tiny part", "tiny role", "in the chorus", "in the ensemble", "understudy", "background role",
+             "wanted the lead", "lost the part", "not the part", "not the role", "a tree", "minor role", "minor part"],
+     "also": [_PLAY + ["audition", "auditions", "cast list", "casting", "cast"],
+              ["upset", "crushed", "disappointed", "sad", "cried", "crying", "devastated", "heartbroken", "wants to quit",
+               "what do i say", "what should i say", "what can i say", "comfort", "cheer him up", "cheer her up",
+               "jealous", "embarrassed", "angry", "hurt", "unfair"]],
+     "not": ["work", "job", "promotion", "costume", "game", "games", "match", "coach", "team", "bench", "minutes",
+             "soccer", "basketball", "football", "baseball", "hockey", "video game*"],
+     "answers": [_no_part],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "education.event.record_show",
+     "any": ["record", "recording", "film", "filming", "video", "videos", "videotape", "take pictures",
+             "take photos", "taking pictures", "taking photos", "photograph", "photographs", "livestream"],
+     "also": [["school play", "the play", "musical", "nativity", "school concert", "concert", "recital",
+               "performance", "school show", "assembly", "talent show", "christmas show", "spring show"],
+              ["allowed", "can i", "okay", "ok", "rules", "permitted", "legal", "should i", "is it", "may i", "policy",
+               "banned", "forbidden", "not allowed", "post", "posting", "share", "sharing"]],
+     "not": ["camera settings", "best camera", "which camera", "lens", "editing", "edit"],
+     "answers": ["It depends on the school, so check the program or ask the office. Many allow photos and video for "
+                 "family use but ask you not to post them, and licensed musicals often ban recording outright under "
+                 "the rights agreement; some schools sell an official video instead. If you do film, stay seated, "
+                 "skip the flash, dim your screen, and don't post other children without their parents' okay."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "education.event.grad_cap_secure",
+     "any": ["cap", "caps", "graduation cap", "grad cap", "mortarboard", "mortar board"],
+     "also": [["fall off", "falling off", "falls off", "fell off", "stay on", "stays on", "keep it on", "keep on",
+               "slipping", "slips", "slide off", "secure", "bobby pin", "bobby pins", "pin it", "pins", "fit",
+               "too big", "hold it", "attach", "wear it", "wear my", "how to wear", "hairstyle", "hair"],
+              ["graduation", "grad", "commencement", "ceremony", "mortarboard", "tassel", "gown", "graduating"]],
+     "not": ["decorate", "decorating", "decoration", "decorations", "design", "ideas", "baseball cap", "swim cap",
+             "knee cap", "tooth", "teeth", "cap and trade", "salary cap"],
+     "answers": ["Wear it flat and level, about an inch above your eyebrows, not tipped back, then cross four to six "
+                 "bobby pins in an X through the inside band into your hair at the sides and back. A low ponytail or "
+                 "bun sitting under the band gives the pins something to grip; for short or slippery hair, a thin "
+                 "headband underneath or a strip of double-sided wig tape works. Try it on at home first."],
+     "ask": "",
+     "weight": 0.1},
     {"id": "education.event.race_practice",
      "any": ["sack race", "sack races", "potato sack", "egg and spoon", "three legged", "3 legged", "relay race",
              "relay races", "relay", "baton", "tug of war", "wheelbarrow race", "obstacle course", "running race",
@@ -222,7 +285,7 @@ ENTRIES = [
      "any": _SENIOR,
      "also": [["when", "what time", "time of year", "how early", "how soon", "schedule", "book", "booking", "cost",
                "costs", "how much", "price", "prices", "pay", "expensive", "afford", "budget", "prop", "props",
-               "bring", "pack"],
+               "bring", "pack", "hair", "makeup", "make up", "nails", "skin", "acne"],
               ["senior", "seniors", "senior year", "graduating", "graduation", "grad", "yearbook", "12th grade",
                "class of"]],
      "not": ["wear", "wearing", "outfit", "outfits", "attire", "dress", "clothes", "where", "location",

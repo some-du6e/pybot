@@ -56,6 +56,12 @@ def _sq3r(turn, ctx):
 
 
 def _cornell(turn, ctx):
+    if _has(turn, ("math", "maths", "algebra", "calculus", "physics", "chemistry", "science", "statistics",
+                   "problems", "formulas", "equations")):
+        return ("Yes, with a small change: put worked examples step by step in the right column, the rule, formula "
+                "or problem type beside them in the cue column ('when to use the chain rule'), and a short list "
+                "of the steps and common mistakes in the bottom summary. Cover the right side and redo the "
+                "examples from the cues to study.")
     if _has(turn, ("cue", "cues", "left", "keywords", "key words", "questions")):
         return ("Fill the cue column after class, not during it. Next to each block of notes, jot the prompt "
                 "that block answers: a question like 'Why did Rome split in two?', a key term or a formula name. "
@@ -111,7 +117,9 @@ ENTRIES = [
      "also": [["cue", "cues", "cue column", "left column", "left side", "column", "columns", "summary", "bottom",
                "section", "sections", "set up", "setup", "lay out", "layout", "format", "page", "template",
                "study with", "studying with", "review", "how do i use", "how to use", "what goes",
-               "what do i write", "what to write", "what should i write", "what do i put", "what to put"]],
+               "what do i write", "what to write", "what should i write", "what do i put", "what to put",
+               "use", "using", "work for", "works for", "math", "maths", "science", "physics", "chemistry",
+               "algebra", "calculus"]],
      "not": ["cornell university", "ivy league", "admission*", "apply", "applying", "campus", "tuition",
              "acceptance", "dorm", "chris cornell", "soundgarden"],
      "answers": [_cornell],
@@ -130,6 +138,73 @@ ENTRIES = [
                  "several routes back to it, so it lasts."],
      "ask": "",
      "weight": 0.1},
+    {"id": "education.aspect.memory_palace",
+     "any": ["memory palace", "memory palaces", "mind palace", "method of loci", "loci method", "memory journey"],
+     "also": [["work", "works", "really", "how", "use", "using", "exam", "exams", "test", "tests", "study",
+               "studying", "remember", "memorize", "memorise", "learn", "example", "set up", "build", "make",
+               "worth", "effective"]],
+     "not": ["sherlock", "tv show", "episode"],
+     "answers": ["It really works for things in an order or a list, like dates, steps, bones or a speech: memory "
+                 "champions rely on it. Pick a route you know cold, like the rooms of your home, and leave a vivid, "
+                 "silly image of each item at a spot along the way, then walk the route in your head to pull them "
+                 "back out. It does less for understanding ideas, so pair it with practice questions."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "education.aspect.read_before_lecture",
+     "any": ["before or after the lecture", "before or after lecture", "before or after class",
+             "before or after the class", "before the lecture", "after the lecture", "before lectures",
+             "after lectures", "ahead of the lecture", "ahead of class", "pre read", "pre reading",
+             "before class or after", "before the lecture or after"],
+     "also": [["read", "reading", "readings", "textbook", "textbooks", "chapter", "chapters", "assigned reading",
+               "the book"]],
+     "answers": ["Both, in two passes. Before the lecture, spend ten minutes skimming the headings, figures and bold "
+                 "terms so you know what to listen for and the lecture makes sense. Afterward, read closely, "
+                 "focusing on the parts the professor stressed, and finish by answering the chapter questions or "
+                 "explaining the main ideas in your notes."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "education.aspect.annotate",
+     "any": ["annotat*"],
+     "also": [_READING + ["poem", "poems", "story", "stories", "english", "class", "margins", "margin",
+                          "literature", "play", "shakespeare"]],
+     "not": ["image", "images", "photo", "photos", "pdf editor", "data", "dataset", "machine learning", "code",
+             "screenshot*", "video", "videos", "map", "maps"],
+     "answers": ["Keep a short code so it stays quick: underline key lines, box new words, star anything that hints "
+                 "at a theme and put a question mark where you're confused. Next to each mark, write a few words on "
+                 "why it matters, like 'foreshadowing' or 'he's lying', and add a one-line summary at the end of "
+                 "each chapter. Sticky notes work if you can't write in the book."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "education.aspect.planner_or_app",
+     "any": ["planner", "planners", "paper planner", "agenda book", "bullet journal", "homework app",
+             "homework apps", "school planner", "student planner"],
+     "also": [["app", "apps", "phone", "digital", "paper", "notebook", "google calendar", "calendar", "online",
+               "which", "better", "or"],
+              ["homework", "assignments", "school", "schoolwork", "classes", "deadlines", "due dates", "student",
+               "college", "tests", "exams"]],
+     "not": ["wedding planner", "party planner", "event planner", "meal planner", "financial planner", "trip planner",
+             "work", "job", "meetings"],
+     "answers": ["Use whichever you'll actually open every day. Paper is quick and writing tasks down helps you "
+                 "remember them, while apps like myHomework, Google Calendar or Todoist send reminders and live on "
+                 "your phone. Many students do best with both: due dates in an app with alerts, and a paper list of "
+                 "tonight's tasks to tick off."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "education.aspect.homework_timing",
+     "any": ["right after school", "straight after school", "after school or", "do homework after school",
+             "do my homework after school", "do his homework after school", "do her homework after school",
+             "when to do homework", "when to do my homework", "when should i do my homework",
+             "best time to do homework", "best time to do my homework", "best time of day", "homework first",
+             "do homework first", "after dinner or", "before dinner or", "in the morning or", "at night or",
+             "or after a break"],
+     "also": [["homework", "schoolwork", "assignments"]],
+     "not": ["snack", "snacks", "activities", "club", "clubs", "sports", "job", "pick up", "pickup", "care",
+             "daycare", "nanny", "babysit*"],
+     "answers": ["Take a short break first, 20 to 30 minutes for a snack and some movement, then start before your "
+                 "energy dips and before screens pull you in. Doing it at the same time each day turns it into a "
+                 "habit, and starting with the hardest subject while you're freshest makes the rest go faster."],
+     "ask": "",
+     "weight": 0.15},
     {"id": "education.aspect.highlighting",
      "any": ["highlight*", "highlighter*", "underlin*"],
      "also": [_READING + ["study", "studying", "class", "lecture", "lectures", "worth marking", "marking"]],

@@ -10,7 +10,9 @@ from pybot.understanding.normalize import make_turn
 
 _IDS = ("education.event.", "education.teach.flipped_aspects", "education.teach.peer_teaching_aspects",
         "education.teach.group_grading", "education.teach.tiered_reading", "education.learn.",
-        "education.verdict.futurelearn", "education.verdict.khan_academy")
+        "education.verdict.futurelearn", "education.verdict.khan_academy", "education.teach.group_forming",
+        "education.platform.", "education.aspect.memory_palace", "education.aspect.read_before_lecture",
+        "education.aspect.annotate", "education.aspect.planner_or_app", "education.aspect.homework_timing")
 
 
 def _only_these():
@@ -71,6 +73,25 @@ HITS = [
      None),
     ("Do FutureLearn certificates cost money?", "education.verdict.futurelearn", None),
     ("Is Khan Academy good for my son? He's in 3rd grade.", "education.verdict.khan_academy", "grade 3"),
+    ("My daughter only got a small part in the spring musical and she's so disappointed. What can I say?",
+     "education.event.no_part", "she gets noticed"),
+    ("Is it okay to film the school concert and post it on Facebook?", "education.event.record_show", None),
+    ("My grad cap keeps slipping off my curly hair. How do I make it stay on during commencement?",
+     "education.event.grad_cap_secure", "bobby pins"),
+    ("Should I do my hair and makeup myself for my senior pictures?", "education.event.senior_photo_when",
+     "trial"),
+    ("How do I stop the same friends from always choosing their own groups? I teach 6th grade.",
+     "education.teach.group_forming", None),
+    ("Can I earn college credit with an edX course?", "education.platform.certificate_value", "MicroMasters"),
+    ("Do employers care about Udemy certificates?", "education.platform.certificate_value", "project"),
+    ("Is the memory palace a good way to study for a biology test?", "education.aspect.memory_palace", None),
+    ("Is it smarter to do the assigned reading before or after the lecture?",
+     "education.aspect.read_before_lecture", None),
+    ("How should I annotate poems for my literature class?", "education.aspect.annotate", "underline"),
+    ("Is a paper planner or an app better for keeping track of college assignments?",
+     "education.aspect.planner_or_app", None),
+    ("Should my kids do their homework right after school or after they play outside?",
+     "education.aspect.homework_timing", None),
 ]
 
 MISSES = [
@@ -83,6 +104,10 @@ MISSES = [
     "How do I network at a conference?",
     "My group members are not doing their part on our project. What should I do?",
     "How do I start a bake sale business from home?",
+    "I only got to play for five minutes in the basketball game and I'm upset",
+    "Can I get a credit card with no credit history?",
+    "Where can I buy a cute baseball cap for summer?",
+    "My wedding planner app keeps crashing",
 ]
 
 

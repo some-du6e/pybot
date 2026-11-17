@@ -105,6 +105,26 @@ ENTRIES = [
      "answers": [_group_grade],
      "ask": "",
      "weight": 0.1},
+    {"id": "education.teach.group_forming",
+     "any": ["form groups", "forming groups", "make groups", "making groups", "put students in groups",
+             "put my students in groups", "group students", "grouping students", "group my students",
+             "assign groups", "assigning groups", "choose groups", "choosing groups", "pick groups", "picking groups",
+             "pick their own groups", "choose their own groups", "pick their own partners", "choose their own partners",
+             "pick partners", "choose partners", "assign partners", "assigning partners", "seating chart",
+             "seating charts", "split the class", "split my class", "choosing their own groups",
+             "picking their own groups", "choosing their own partners", "picking their own partners",
+             "choose their groups", "pick their groups", "always pair up", "work with their friends",
+             "working with their friends", "end up together", "always together"],
+     "also": [["students", "kids", "class", "classroom", "teacher", "i teach", "friends", "cliques", "project",
+               "projects", "group work"]],
+     "not": ["my friends and i", "friend group", "our group", "at work", "coworker*"],
+     "answers": ["Choose most groups yourself, balancing skill and personality, with one reliable student in each "
+                 "and the friends who distract each other apart. For quick tasks, random methods such as numbered "
+                 "cards, a name-picker app or matching puzzle pieces feel fair to everyone. Now and then let "
+                 "students write down two classmates they'd like to work with and grant one, which gives them a say "
+                 "without cliques."],
+     "ask": "",
+     "weight": 0.1},
     {"id": "education.teach.tiered_reading",
      "any": ["differentiate", "differentiating", "differentiated", "differentiation", "reading levels",
              "different reading levels", "above level", "below level", "above grade level", "below grade level",
