@@ -45,7 +45,9 @@ ENTRIES = [
     {"id": "transport.bike.sweat_at_work",
      "any": _SWEAT + _BIKE,
      "also": [_SWEAT, _BIKE],
-     "not": ["walk", "walking", "run", "running", "gym", "night sweats", "hot flash*", "toddler", "baby"],
+     "not": ["walk", "walking", "run", "running", "gym", "night sweats", "hot flash*", "toddler", "baby",
+             "electric bike", "electric bikes", "e bike", "e bikes", "ebike", "ebikes", "good choice", "should i get",
+             "should i buy", "worth buying"],
      "answers": ["Take the last ten minutes easy so you cool down before you arrive, wear a moisture-wicking top "
                  "and change at work, and carry your work clothes in a pannier so your back doesn't soak through. "
                  "Keep a kit at your desk with wipes or a damp washcloth, deodorant, a small towel and a spare "
