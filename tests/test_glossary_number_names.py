@@ -12,7 +12,7 @@ def note(msg):
 class NumberNamesTest(unittest.TestCase):
     def test_definitions(self):
         for msg, want in [
-            ("What is a billion?", "glossary.def:billion"),
+            ("My kid asked me what a billion is.", "glossary.def:billion"),
             ("What's a googol?", "glossary.def:googol"),
             ("My son asked me what a baker's dozen is.", "glossary.def:baker's dozen"),
             ("What is a gross in math?", "glossary.def:gross"),

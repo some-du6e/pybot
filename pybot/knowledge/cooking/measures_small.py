@@ -1,6 +1,6 @@
-"""Tiny recipe measures: a pinch, a dash and a smidgen ("What's the difference between a pinch and a
-dash?" got the metric-system topic). Needs a how-much or meaning word, so "add a pinch of salt to my
-coffee?" stays with its own entries."""
+"""Tiny recipe measures: a pinch, a dash and a smidgen. Asks comparing them got the metric-system
+topic. A how-much or meaning word is required, so a pinch of salt in a drink stays with its own
+entries."""
 
 ENTRIES = [
     {"id": "cooking.measure.pinch_dash",

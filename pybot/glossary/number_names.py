@@ -1,7 +1,8 @@
 """Names of numbers and counting words: thousand to quintillion, googol and googolplex, dozen, baker's
 dozen, gross, four score, myriad, plus number words school asks about (numeral, number line, ordinal and
 cardinal numbers, real and imaginary numbers, scientific notation, the Fibonacci sequence, perfect
-numbers). "What is a billion?" reached the ask-for-details reply. Other number terms are in maths.py."""
+numbers). Asking what a big number name means reached the ask-for-details reply. Other number terms
+are in maths.py."""
 
 # "Gross" is also disgusting or before-tax pay, so only a counting word in the message picks this sense.
 _COUNT = ["dozen", "dozens", "144", "number", "numbers", "count", "counting", "pencils", "buttons", "items",

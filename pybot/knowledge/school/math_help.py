@@ -1,6 +1,6 @@
-"""Help with one of the four basic operations ("I'm having trouble with basic addition. Can you help
-me?"), which reached the ask-for-details reply: what the operation means, one strategy that makes it
-easier, a way to check, and a question about the problem. Sums to work out go to the arithmetic module."""
+"""Help with one of the four basic operations, which reached the ask-for-details reply: what the
+operation means, one strategy that makes it easier, a way to check, and a question about the problem.
+Sums to work out go to the arithmetic module."""
 
 _HELP = ["help", "trouble", "struggl*", "hard", "difficult", "confus*", "explain", "understand*", "learn*", "tips",
          "practice", "practise", "teach*", "stuck", "get better", "good at", "bad at"]
