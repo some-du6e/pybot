@@ -46,7 +46,10 @@ LISTS = [
                  "instrument. Group activities add friendship too, which is great for health."]},
     {"id": "hobby.cheap",
      "any": ["hobby", "hobbies", "activit*", "pastime*", "things to do"],
-     "also": [["cheap", "free", "budget", "inexpensive", "affordable", "low cost"]],
+     # "free" only as a price: "something to do in my free time" is not a budget ask
+     "also": [["cheap", "cheaply", "budget", "inexpensive", "affordable", "low cost", "for free", "free hobbies",
+               "free hobby", "free activit*", "free things", "free or cheap", "are free", "is free", "free to do",
+               "cost nothing", "costs nothing", "no money", "without spending", "do not cost"]],
      "not": ["kids", "children", "family"],
      "answers": ["Cheap or free hobbies include walking and hiking, running, reading with a library card, "
                  "drawing, journaling, bodyweight workouts, learning a language on Duolingo, birdwatching, "
