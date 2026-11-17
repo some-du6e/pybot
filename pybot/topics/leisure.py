@@ -277,6 +277,9 @@ TOPICS = [
      "any": ["movie*", "film", "films", "cinema", "something to watch", "watch tonight"],
      "not": ["horror*", "scary", "comed*", "funny", "rom com*", "romcom*", "romantic", "romance", "family movie*", "kids movie*", "movies for kids", "animated", "disney", "pixar", "documentar*", "sci fi*", "science fiction", "superhero*", "marvel", "action movie*", "action film*", "thriller*", "spy", "anime*"],
      "tip": "Crowd-pleasers worth watching include The Shawshank Redemption, Inception, Spirited Away, Parasite, The Dark Knight, Toy Story, Knives Out and Everything Everywhere All at Once.",
+     "list": "Films people love across every mood include The Shawshank Redemption, Inception, Spirited Away, "
+             "Parasite, Toy Story, Knives Out and Everything Everywhere All at Once; Letterboxd and Rotten Tomatoes "
+             "lists by theme turn up more.",  # PROBE
      "ask": "What genre are you in the mood for?"},
     {"id": "ent.tv",
      "any": ["tv show*", "series", "binge*", "netflix", "hbo", "streaming", "show to watch", "new show", "tv series"],
