@@ -19,15 +19,18 @@ TERMS = [
             "Theremin invented it in 1920, and it gave 1950s sci-fi films like The Day the Earth Stood Still their "
             "spooky soundtracks."},
     {"term": "drum machine", "aka": ["beat machine", "rhythm machine"],
+     "use": "A drum machine is used to program and play drum beats without a drummer: producers build hip-hop, pop and dance tracks on it, and songwriters use it as a practice partner.",
      "def": "A drum machine is an electronic instrument that plays programmed drum beats from synthesized or recorded "
             "sounds, so you can build a rhythm without a drummer. The Roland TR-808 and TR-909 shaped hip-hop and "
             "dance music."},
     {"term": "sampler", "aka": ["music sampler"],
      "sense": _SOUND + ["samples", "sample", "pads", "mpc"],
+     "use": "A sampler is used to chop up and replay recorded sounds, like a drum hit, a vocal line or a loop from an old record, as the building blocks of a new track.",
      "def": "A sampler is an instrument or app that records short sounds, called samples, and lets you play them back "
             "from keys or pads, like a drum hit, a vocal snippet or a loop from an old record. The Akai MPC made "
             "sampling the heart of hip-hop production."},
     {"term": "loop pedal", "aka": ["looper", "looper pedal", "loop station", "looping pedal"],
+     "use": "A loop pedal is used to record a phrase and repeat it while you play or sing over it, so one person can sound like a whole band, or practice solos over their own chords.",
      "def": "A loop pedal, or looper, records a short phrase you play and repeats it, so you can layer part after "
             "part on top of it live. Ed Sheeran builds whole songs on stage this way."},
     {"term": "vocoder",
