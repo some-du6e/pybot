@@ -119,6 +119,13 @@ _GAME_AMBIGUOUS = [
     (("online", "multiplayer", "with friends online", "play online"),
      "Popular online games are Fortnite, Minecraft, Roblox, Call of Duty, Apex Legends, Valorant, League of Legends, "
      "Rocket League and Among Us, and Fortnite, Apex, Valorant, League of Legends and Rocket League are free to play."),
+    (("free games", "free to play", "f2p", "for free", "free video games", "free pc games", "free online games",
+      "free mobile games", "games that are free", "free ones"),
+     "Popular free-to-play games are Fortnite, Apex Legends, Valorant, League of Legends, Rocket League, Marvel "
+     "Rivals, Genshin Impact, Call of Duty: Warzone, Dota 2 and Roblox."),
+    (("sports games", "sports game", "sports video game*", "football games", "soccer games", "basketball games"),
+     "Popular sports games are EA Sports FC (the old FIFA series), Madden NFL, NBA 2K, MLB The Show, NHL, Rocket "
+     "League, and Mario Tennis and Mario Golf for something lighter."),
     (("teen*", "13 year old*", "14 year old*", "15 year old*", "16 year old*"),
      "Teens love Fortnite, Minecraft, Roblox, Rocket League, Apex Legends, Marvel's Spider-Man 2, Mario Kart and EA "
      "Sports FC, and Rocket League and Mario Kart are rated E for Everyone."),
@@ -260,6 +267,178 @@ _ESPORTS = [
      "G2 Esports, Fnatic, Team Liquid, FaZe Clan, Cloud9 and Team Spirit."),
 ]
 
+_PODCASTS = [
+    (("business", "entrepreneur*", "startup*", "finance", "money", "investing"),
+     "Great business podcasts are How I Built This, The Diary of a CEO, Acquired, Masters of Scale, and Planet Money "
+     "and Freakonomics Radio for the economics behind everyday life."),
+    (("self improvement", "self help", "motivation*", "productivity", "personal growth", "personal development",
+      "inspiring", "inspirational"),
+     "Popular self-improvement podcasts are The Mel Robbins Podcast, Huberman Lab, The Diary of a CEO, Ten Percent "
+     "Happier, The Tim Ferriss Show, Hidden Brain and On Purpose with Jay Shetty."),
+    (("news", "current events", "politics", "political", "daily news"),
+     "Top news podcasts are The Daily from The New York Times, Up First from NPR, Today, Explained from Vox, The "
+     "Journal from The Wall Street Journal, the BBC's Global News Podcast and The Rest Is Politics."),
+    (("sports", "football", "basketball", "soccer", "nfl", "nba"),
+     "Popular sports podcasts are The Bill Simmons Podcast, Pardon My Take, New Heights with Jason and Travis Kelce, "
+     "The Lowe Post for the NBA, and Men in Blazers and The Rest Is Football for soccer."),
+    (("for kids", "kids", "children", "family", "year old*"),
+     "Great podcasts for kids are Wow in the World and Brains On! for science, Story Pirates, Circle Round for folk "
+     "tales, Smash Boom Best, and But Why: A Podcast for Curious Kids."),
+    (("storytelling", "stories", "story", "fiction", "audio drama*"),
+     "Great storytelling podcasts are The Moth, This American Life, Radiolab, Serial and Snap Judgment, plus audio "
+     "dramas like Welcome to Night Vale, The Magnus Archives and Homecoming."),
+    (("tech", "technology", "gadget*", "ai"),
+     "Top tech podcasts are Hard Fork from The New York Times, Decoder with Nilay Patel, Darknet Diaries, Acquired, "
+     "the Lex Fridman Podcast and Waveform from Marques Brownlee."),
+    (("health", "wellness", "fitness", "nutrition", "mental health"),
+     "Popular health podcasts are Huberman Lab, The Peter Attia Drive, Feel Better, Live More, ZOE Science & "
+     "Nutrition, and Ten Percent Happier for meditation and mental health."),
+    (("educational", "interesting", "curious", "smarter", "fun facts"),
+     "Great podcasts for learning something new are Stuff You Should Know, Radiolab, Hidden Brain, Freakonomics "
+     "Radio, 99% Invisible, You're Dead to Me and Science Vs."),
+    (("scary", "horror", "spooky", "creepy", "paranormal", "ghost*"),
+     "Spooky podcasts worth a listen are Lore, The Magnus Archives, Old Gods of Appalachia, Unexplained, Spooked and "
+     "Welcome to Night Vale."),
+]
+
+_ANIME = [
+    (("movie*", "film*"),
+     "The best anime movies are Spirited Away, Your Name, Princess Mononoke, My Neighbor Totoro, Akira, A Silent "
+     "Voice, Suzume, Howl's Moving Castle and The Boy and the Heron, which won the Oscar."),
+    (("beginner*", "first anime", "new to anime", "start with", "starter", "get into", "getting into"),
+     "Great first anime are Death Note, Fullmetal Alchemist: Brotherhood, Attack on Titan, Demon Slayer, Spy x "
+     "Family and Cowboy Bebop, or a Studio Ghibli film like Spirited Away."),
+    (("romance", "romantic", "love stor*", "rom com*"),
+     "Great romance anime are Your Lie in April, Kaguya-sama: Love Is War, Horimiya, Toradora!, Fruits Basket, "
+     "Clannad: After Story, and the films Your Name and A Silent Voice."),
+    (("sports", "volleyball", "basketball", "soccer"),
+     "Great sports anime are Haikyu!! (volleyball), Blue Lock (soccer), Slam Dunk and Kuroko's Basketball, Hajime no "
+     "Ippo (boxing), Yuri on Ice (figure skating) and Run with the Wind (running)."),
+    (("comedy", "funny", "comedies", "laugh"),
+     "Funny anime include Gintama, One Punch Man, Spy x Family, Kaguya-sama: Love Is War, The Disastrous Life of "
+     "Saiki K., Grand Blue and Nichijou."),
+    (("horror", "dark", "psychological", "scary", "thriller*"),
+     "Dark and psychological anime include Death Note, Monster, Parasyte, The Promised Neverland, Psycho-Pass, "
+     "Chainsaw Man and Made in Abyss."),
+    (("fantasy", "isekai", "magic"),
+     "Top fantasy anime are Frieren: Beyond Journey's End, Fullmetal Alchemist: Brotherhood, Made in Abyss, Mushoku "
+     "Tensei, Re:Zero, That Time I Got Reincarnated as a Slime and Sword Art Online."),
+    (("slice of life", "relaxing", "cozy", "cosy", "wholesome", "chill"),
+     "Cozy slice-of-life anime include Barakamon, Laid-Back Camp, Natsume's Book of Friends, K-On!, Mushishi, Silver "
+     "Spoon and the Ghibli film My Neighbor Totoro."),
+    (("action", "fighting", "shonen", "shounen", "battle"),
+     "Top action anime are Attack on Titan, Jujutsu Kaisen, Demon Slayer, My Hero Academia, Hunter x Hunter, "
+     "Fullmetal Alchemist: Brotherhood, One Punch Man and Chainsaw Man."),
+    (("for kids", "kids", "children", "family"),
+     "Family-friendly anime include Pokémon, Doraemon, Sailor Moon, Yo-kai Watch and Studio Ghibli films like My "
+     "Neighbor Totoro and Kiki's Delivery Service."),
+]
+
+_STREAMING = [
+    (("free",),
+     "Free, legal streaming services are Tubi, Pluto TV, The Roku Channel, Plex, Crackle and YouTube's free movies, "
+     "all with ads, and Kanopy and Hoopla are free with a library card."),
+    (("cheapest", "cheap", "cheaper", "affordable", "budget", "least expensive", "lowest price"),
+     "The cheapest are the ad-supported plans, about $8 to $12 a month on Netflix, Paramount+, Peacock, Hulu and "
+     "Disney+, while Tubi, Pluto TV, The Roku Channel and Plex are free with ads. A bundle like Disney+, Hulu and Max "
+     "saves the most if you want several."),
+    (("sports", "football", "nfl", "nba", "soccer", "premier league", "live games"),
+     "For sports, the ESPN app (ESPN+), Peacock (Premier League, NFL games), Paramount+ (Champions League, CBS NFL "
+     "games), Prime Video (Thursday Night Football and the NBA) and DAZN cover a lot, and YouTube TV or Fubo add your "
+     "local channels."),
+    (("anime",),
+     "For anime, Crunchyroll has by far the biggest library, with new episodes about an hour after they air in "
+     "Japan, and Netflix and Hulu have strong collections too."),
+    (("documentar*",),
+     "For documentaries, Netflix and Max have the most popular ones, CuriosityStream and MagellanTV specialize in "
+     "them, and PBS and Kanopy, free with a library card, are great too."),
+    (("live tv", "replace cable", "instead of cable", "cable", "local channels", "news channels"),
+     "To replace cable, YouTube TV, Hulu + Live TV, Sling TV and Fubo stream live channels, including local networks, "
+     "for about $45 to $90 a month, and a $30 antenna gets local channels free."),
+    (("classic movies", "old movies", "classic films", "old films"),
+     "For classic films, the Criterion Channel, the TCM hub on Max, Kanopy and Tubi have the best collections."),
+    (("for kids", "kids", "children", "family", "families", "toddler*"),
+     "For kids, Disney+ is the clear pick, with Disney, Pixar, Marvel, Star Wars and Bluey, while Netflix has good "
+     "kids' profiles, PBS Kids is free, and Paramount+ has Nickelodeon shows like SpongeBob and Paw Patrol."),
+]
+
+_PARTY = [
+    (("outdoor*", "outside", "backyard", "garden party", "lawn"),
+     "Fun outdoor party games are cornhole, giant Jenga, a water balloon toss, tug of war, sack races, capture the "
+     "flag, kickball, ladder toss and a scavenger hunt."),
+    (("icebreaker*", "ice breaker*", "get to know", "getting to know", "strangers"),
+     "Good icebreaker games are Two Truths and a Lie, Would You Rather, human bingo, the name game, This or That, and "
+     "Never Have I Ever for a looser crowd."),
+    (("online", "virtual", "zoom", "video call*"),
+     "For online parties, try the Jackbox Party Packs, where everyone plays on their phones, Gartic Phone, Skribbl.io, "
+     "Codenames Online, Kahoot! trivia and Among Us."),
+    (("teen*",),
+     "Teens love Heads Up!, Mafia or Werewolf, Spoons, Exploding Kittens, Never Have I Ever, Codenames, Just Dance and "
+     "sardines, the reverse hide-and-seek."),
+    (("for adults", "adults", "grown ups", "adult"),
+     "Great party games for adults are Codenames, Wavelength, Cards Against Humanity, What Do You Meme?, Telestrations, "
+     "Monikers and Two Truths and a Lie, and Werewolf for a big group."),
+]
+
+_YOUTUBE = [
+    (("gaming", "gamer*", "video game*", "minecraft", "lets play*", "let's play*"),
+     "Popular gaming YouTubers are PewDiePie, Markiplier, Jacksepticeye, DanTDM, Dream, SSundee and Ninja, and The "
+     "Game Theorists for deep dives into game lore."),
+    (("cooking", "recipe*", "food", "baking", "chef*"),
+     "Great cooking channels are Joshua Weissman, Babish Culinary Universe, Sorted Food, Ethan Chlebowski, J. Kenji "
+     "López-Alt, Maangchi for Korean food and Gordon Ramsay."),
+    (("for kids", "kids", "children", "toddler*", "family"),
+     "Popular kids' channels are Ms Rachel, Blippi, Cocomelon, Super Simple Songs, SciShow Kids, National Geographic "
+     "Kids, and Mark Rober for science fun."),
+    (("fitness", "workout*", "exercise", "yoga"),
+     "Great fitness channels are Yoga With Adriene, Chloe Ting, Pamela Reif, Heather Robertson, Jeff Nippard for "
+     "science-based lifting, and Athlean-X."),
+    (("travel*",),
+     "Great travel channels are Kara and Nate, Mark Wiens for food, Lost LeBlanc, Drew Binsky, Eva zu Beck and Rick "
+     "Steves' Europe."),
+    (("tech", "technology", "gadget*", "phones"),
+     "Top tech channels are Marques Brownlee (MKBHD), Linus Tech Tips, Mrwhosetheboss, Unbox Therapy and iJustine."),
+    (("diy", "woodworking", "home improvement", "making things", "crafts"),
+     "Great DIY channels are This Old House, Home RenoVision DIY, Steve Ramsey for woodworking, I Like To Make Stuff, "
+     "and Mark Rober for engineering projects."),
+]
+
+_MUSEUMS = [
+    (("science", "space", "technology", "hands on"),
+     "Great science museums are the Smithsonian's National Air and Space Museum in Washington, Chicago's Museum of "
+     "Science and Industry, the Exploratorium in San Francisco, the Science Museum in London and the Deutsches Museum "
+     "in Munich."),
+    (("natural history", "dinosaur*", "fossils"),
+     "Top natural history museums are the American Museum of Natural History in New York, the Natural History Museum "
+     "in London, the Smithsonian's National Museum of Natural History and the Field Museum in Chicago, home of Sue the "
+     "T. rex."),
+    (("art", "paintings", "galleries", "gallery"),
+     "The most famous art museums are the Louvre in Paris, the Metropolitan Museum of Art and MoMA in New York, the "
+     "Prado in Madrid, the Uffizi in Florence, the Rijksmuseum in Amsterdam and the National Gallery in London."),
+    (("history", "historical", "ancient"),
+     "Famous history museums are the British Museum in London, the Smithsonian's National Museum of American History, "
+     "the Grand Egyptian Museum near the pyramids of Giza, the Acropolis Museum in Athens, the Vatican Museums and the "
+     "National WWII Museum in New Orleans."),
+    (("for kids", "kids", "children", "family", "toddler*"),
+     "Great museums for kids are children's museums like The Children's Museum of Indianapolis, the world's largest, "
+     "hands-on science centers like the Exploratorium, and natural history museums with dinosaur halls."),
+]
+
+_REALITY = [
+    (("dating", "love island", "romance", "romantic", "bachelor"),
+     "Popular dating shows are Love Island, The Bachelor and The Bachelorette, Love Is Blind, Too Hot to Handle, 90 "
+     "Day Fiancé, Married at First Sight and Perfect Match."),
+    (("singing", "talent", "music competition*", "dancing"),
+     "Popular talent shows are American Idol, The Voice, America's Got Talent, Britain's Got Talent, The Masked Singer "
+     "and Dancing with the Stars."),
+    (("home", "renovation*", "makeover*", "house", "real estate", "design"),
+     "Popular home and makeover shows are Fixer Upper, Property Brothers, Love It or List It, Queer Eye, Selling "
+     "Sunset and Grand Designs."),
+    (("competition*", "survival", "game", "strategy", "challenge*"),
+     "Popular competition shows are Survivor, The Amazing Race, The Traitors, Big Brother, Squid Game: The Challenge, "
+     "RuPaul's Drag Race, Top Chef and The Great British Bake Off."),
+]
+
 _MUSICALS = [
     (("classic*", "old school", "golden age", "traditional", "timeless"),
      "Classic musicals include The Sound of Music, West Side Story, Les Misérables, The Phantom of the Opera, Chicago, "
@@ -361,6 +540,80 @@ ENTRIES = [
      "answers": ["Popular drinking games are Kings (Ring of Fire), beer pong, flip cup, Never Have I Ever, Most Likely To, "
                  "quarters and Ride the Bus. Keep water and snacks around, and make sure nobody's driving home."],
      "ask": "How big is the group?"},
+    {"id": "ent.qualified.podcasts",
+     "any": _rows(_PODCASTS),
+     "also": [["podcast*"], _LISTY],
+     "not": _NOT_ABOUT + ["start a podcast", "starting a podcast", "my own podcast", "my podcast", "make a podcast",
+                          "record*", "microphone*", "equipment", "true crime", "comedy", "history podcast*",
+                          "science podcast*", "commute", "drive", "road trip", "audiobook*"],
+     "weight": 0.05,
+     "answers": [_answer(_PODCASTS)],
+     "ask": "How do you usually listen, on a commute or at home?"},
+    {"id": "ent.qualified.anime",
+     "any": _rows(_ANIME),
+     "also": [["anime", "animes"], _LISTY],
+     "not": _NOT_ABOUT + ["manga", "draw*", "convention*", "cosplay*", "streaming service*", "where to watch",
+                          "crunchyroll"],
+     "weight": 0.05,
+     "answers": [_answer(_ANIME)],
+     "ask": "What did you enjoy watching last?"},
+    {"id": "ent.qualified.streaming",
+     "any": _rows(_STREAMING),
+     "also": [["streaming service*", "streaming platform*", "streaming app*", "streaming site*", "streaming",
+               "stream", "subscription*", "netflix or", "which service"], _LISTY + ["which one", "best for"]],
+     "not": ["how to", "how do i", "learn", "music streaming", "spotify", "apple music", "live stream*", "twitch",
+             "start streaming", "streamer*", "my stream", "game stream*"],
+     "weight": 0.1,
+     "answers": [_answer(_STREAMING)],
+     "ask": "What do you watch most?"},
+    {"id": "ent.qualified.party_games",
+     "any": _rows(_PARTY),
+     "also": [["party game*", "party", "parties", "get together", "gathering", "game night", "icebreaker*",
+               "ice breaker*", "games for a group", "group games"], _LISTY],
+     "not": _NOT_ABOUT + ["board game*", "card game*", "video game*", "kids", "children", "toddler*", "birthday party for my",
+                          "drinking"],
+     "weight": 0.05,
+     "answers": [_answer(_PARTY)],
+     "ask": "How many people are coming?"},
+    {"id": "ent.qualified.youtube",
+     "any": _rows(_YOUTUBE),
+     "also": [["youtube", "youtuber*", "youtube channel*", "channels"], _LISTY],
+     "not": _NOT_ABOUT + ["start a youtube", "my channel", "my own channel", "grow", "monetiz*", "make money",
+                          "subscribers", "upload*", "youtube tv", "youtube music", "premium"],
+     "weight": 0.05,
+     "answers": [_answer(_YOUTUBE)],
+     "ask": "What do you like watching most?"},
+    {"id": "ent.qualified.museums",
+     "any": _rows(_MUSEUMS),
+     "also": [["museum*"], _LISTY],
+     "not": _NOT_ABOUT + ["work at", "job", "career", "curator", "bring", "wear", "etiquette", "free days"],
+     "weight": 0.05,
+     "answers": [_answer(_MUSEUMS)],
+     "ask": "Which city are you visiting?"},
+    {"id": "ent.qualified.reality_tv",
+     "any": _rows(_REALITY),
+     "also": [["reality", "show", "shows", "series", "tv"], _LISTY],
+     "not": _NOT_ABOUT + ["board game*", "video game*", "game show*", "cooking show*", "talk show*", "is reality tv",
+                          "fake", "scripted", "real estate agent", "dating app*", "dating advice"],
+     "weight": 0.15,
+     "answers": [_answer(_REALITY)],
+     "ask": "Do you like drama or feel-good shows more?"},
+    {"id": "ent.qualified.talk_shows",
+     "any": ["talk show*", "late night show*", "late night tv", "late night host*", "chat show*"],
+     "also": [_LISTY],
+     "not": ["how to", "how do i", "get tickets", "tickets", "audience", "tonight", "be a guest"],
+     "answers": ["Popular talk shows are The Tonight Show Starring Jimmy Fallon, Jimmy Kimmel Live!, Late Night with "
+                 "Seth Meyers, The Kelly Clarkson Show, The Drew Barrymore Show, The View, The Graham Norton Show and "
+                 "Hot Ones, with interviews over ever-hotter chicken wings."],
+     "ask": "Do you like comedy or interviews more?"},
+    {"id": "ent.qualified.playwrights",
+     "any": ["playwright*", "dramatist*", "famous plays by", "who wrote plays"],
+     "also": [_LISTY + ["who are", "who is"]],
+     "not": ["how to", "how do i", "become", "career"],
+     "answers": ["Famous playwrights include William Shakespeare, Arthur Miller (Death of a Salesman), Tennessee "
+                 "Williams (A Streetcar Named Desire), Anton Chekhov, Henrik Ibsen, Samuel Beckett (Waiting for "
+                 "Godot), August Wilson (Fences), Oscar Wilde, and Lin-Manuel Miranda for musicals."],
+     "ask": ""},
     {"id": "ent.qualified.musicals",
      "any": _rows(_MUSICALS),
      "also": [["musical", "musicals", "broadway show*", "west end show*", "broadway"], _LISTY],
