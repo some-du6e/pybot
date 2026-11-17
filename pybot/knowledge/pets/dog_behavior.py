@@ -22,6 +22,15 @@ ENTRIES = [
                  "teeth touch skin, say 'ouch' calmly and stop playing for 10 to 20 seconds, then hand over a chew toy "
                  "instead. Frozen chews soothe sore gums, and plenty of naps help, since overtired puppies bite more."],
      "ask": "How old is your puppy?"},
+    {"id": "pets.dogs.barking",
+     "any": ["bark", "barks", "barking", "barked", "yap", "yaps", "yapping", "howl", "howls", "howling"],
+     "also": [DOG],
+     "not": NOT_DOG + ["bark collar*", "anti bark*", "tree bark", "bark mulch", "mulch"],
+     "answers": ["Nonstop barking almost always has a trigger you can work on. Bored dogs need more exercise and "
+                 "puzzle toys, dogs barking at the window or passers-by do better with the view blocked and some "
+                 "white noise, and attention barking fades fastest if you ignore it and reward the quiet moments. "
+                 "Stay calm, since shouting just sounds like joining in."],
+     "ask": "When does the barking happen most?"},
     {"id": "pets.dogs.crate_crying",
      "any": ["cry", "cries", "crying", "whine", "whines", "whining", "whimper*", "howl*", "bark", "barks", "barking"],
      "also": [PUPPY, ["crate", "crates", "kennel", "night", "nights", "bedtime", "at bed"]],
@@ -113,7 +122,8 @@ ENTRIES = [
      "ask": "What would you like to work on?"},
     {"id": "pets.dogs.separation_anxiety",
      "any": ["separation anxiety", "anxiety", "anxious", "panic*", "stressed", "distress*", "freaks out", "freak out",
-             "upset", "lonely", "sad", "misses me", "cries", "crying", "howls", "howling", "destroys", "whines"],
+             "upset", "lonely", "sad", "misses me", "cries", "crying", "howls", "howling", "destroys", "whines",
+             "bark", "barks", "barking"],
      "also": [DOG, ["leave", "leaves", "leaving", "left", "alone", "gone", "go out", "go to work", "at work",
                     "out of the house", "away"]],
      "not": NOT_DOG + ["crate", "night", "nights"],

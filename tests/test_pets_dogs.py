@@ -78,6 +78,9 @@ class DogEntriesTest(unittest.TestCase):
         ("Should we adopt a second dog so ours isn't lonely?", "pets.dogs.second_dog"),
         ("Our dog got into the trash and has been vomiting all morning.", "pets.dogs.ate_something"),
         ("Is giving a puppy as a Christmas present a good idea?", "pets.dogs.puppy_gift"),
+        ("Our terrier yaps at every noise outside the window.", "pets.dogs.barking"),
+        ("My dog barks nonstop whenever I leave for work.", "pets.dogs.separation_anxiety"),
+        ("What does the vet check at a dog's yearly wellness exam?", "pets.dogs.checkup"),
     ]
 
     def test_each_case_reaches_its_entry(self):

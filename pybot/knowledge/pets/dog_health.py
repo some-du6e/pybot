@@ -224,6 +224,18 @@ ENTRIES = [
                  "rabies at around 12 to 16 weeks, then boosters at one year and every 1 to 3 years after that. Your "
                  "vet may add leptospirosis, kennel cough or Lyme depending on where you live."],
      "ask": "How old is your dog?"},
+    {"id": "pets.dogs.checkup",
+     "any": ["what to expect", "what can i expect", "what should i expect", "what happens", "what will happen",
+             "what do they do", "what does the vet do", "what will the vet do", "what is involved",
+             "what do vets check", "what does the vet check", "what will they check"],
+     "also": [DOG, ["vet", "vets", "vet's", "veterinarian", "check up", "checkup", "vet visit", "appointment",
+                    "exam", "wellness"]],
+     "not": NOT_DOG + ["surgery", "spay*", "neuter*", "dental cleaning", "put down", "euthan*"],
+     "answers": ["At a check-up the vet weighs your dog and checks their temperature, heart and lungs, then looks at "
+                 "the eyes, ears, teeth, skin and coat, feels the belly and joints, and gives any vaccines due. Many "
+                 "vets also suggest a stool test for parasites and a yearly heartworm blood test. It's a good moment "
+                 "to ask about diet, weight or behavior, so bring any questions."],
+     "ask": "How old is your dog?"},
     {"id": "pets.dogs.vet_prep",
      "any": ["prepare", "preparing", "get ready", "nervous", "scared", "afraid", "hates", "anxious", "stress*",
              "calm", "tips", "first time", "first visit", "first vet"],
