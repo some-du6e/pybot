@@ -167,7 +167,13 @@ LISTS = [
      "any": ["fashion trend*", "trend*", "in style", "in fashion", "fashionable", "runway*", "fashion look*",
              "what people are wearing", "stylish"],
      "not": ["music", "tech*", "food", "diet*", "fitness", "workout*", "hair*", "nail*", "makeup", "decor*",
-             "interior*", "home", "stock*", "market*", "social media", "video*", "song*"] + ITEM_ROWS,
+             "interior*", "home", "stock*", "market*", "social media", "video*", "song*",
+             # "art trends", "travel trends", "baby name trends" are other areas
+             "art", "arts", "artist*", "painting*", "drawing*", "photograph*", "architecture", "graphic design",
+             "web design", "car", "cars", "travel*", "tourism", "baby name*", "education*", "teaching", "business*",
+             "app", "apps", "gaming", "game*", "movie*", "film*", "tv", "book*", "dance*", "garden*", "pet*",
+             "dog*", "cat*", "sport*", "health*", "parenting", "finance", "investing", "real estate",
+             "housing"] + ITEM_ROWS,
      "answers": ["Styles that keep coming back are wide-leg trousers, oversized blazers, straight-leg jeans, "
                  "white sneakers, trench coats, slip skirts and quiet-luxury basics in neutral tones, with pops "
                  "of color like burgundy or cobalt. Adding one trendy piece to classic basics is the easiest "

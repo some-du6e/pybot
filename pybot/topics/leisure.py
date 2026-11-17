@@ -261,7 +261,9 @@ TOPICS = [
      "ask": ""},
     {"id": "weather.what_to_wear",
      "any": ["what should i wear", "what to wear", "dress for", "kind of clothes", "what clothes"],
-     "also": [["weather", "outside", "rain", "cold", "hot", "warm", "snow", "windy", "sunny", "chilly"]],
+     "also": [["weather", "outside", "rain", "cold", "hot", "warm", "snow", "windy", "sunny", "chilly", "humid",
+               "humidity", "muggy", "mild", "foggy", "breezy", "cloudy", "overcast", "drizzle", "drizzly", "damp",
+               "cool", "nice out", "nice day"]],
      "not": ["hot", "heat", "cold", "freezing", "rain", "rainy", "snow", "snowy"],
      "tip": "Dress in layers you can adjust: a breathable base, a warm middle layer and a wind- or waterproof jacket on cool or wet days, and light, loose cotton or linen with a hat and sunscreen when it's hot.",
      "ask": "What's the temperature where you are?"},
@@ -551,6 +553,19 @@ TOPICS = [
      "any": ["fashion*", "clothes", "clothing", "outfit*", "wardrobe*", "wear", "dress", "shoes", "jeans", "shirt*", "jacket*", "style"],
      "tip": "Build around well-fitting basics in neutral colors, like dark jeans, plain tees, a white shirt, a knit sweater, a good jacket and clean sneakers or boots, then add personality with one bold color, pattern or accessory. Fit matters more than brand, so a tailor is worth it.",
      "ask": "What's the occasion or style you're going for?"},
+    # "What should I wear on a long train ride?": dress for the situation, not wardrobe basics. An area
+    # default like fashion.general (".general"), so every specific topic ranks above it ("biking to work"
+    # gets the cycling tip); weather words go to the weather topics, which know the conditions.
+    {"id": "fashion.wear.general",
+     "any": ["what should i wear", "what to wear", "what do i wear", "what can i wear", "what clothes should i",
+             "what kind of clothes", "what should i put on"],
+     "not": ["weather", "outside", "rain*", "cold", "hot", "warm", "snow*", "wind*", "sunny", "chilly", "heat",
+             "freezing", "humid*", "muggy", "degrees", "temperature", "forecast", "storm*", "winter", "summer",
+             "spring", "fall", "autumn", "today", "tomorrow", "tonight", "sleep", "bed"],
+     "tip": "Dress for comfort and the conditions: breathable layers you can add or take off, like a cotton or "
+            "merino tee, a light sweater or overshirt and a jacket, with easy trousers or jeans and shoes you can "
+            "walk in all day. Keep one warm layer handy, since trains, buses, planes and offices often run cold.",
+     "ask": "Where are you headed, and for how long?"},
     {"id": "fashion.trends",
      "any": ["trend*", "in style", "in fashion", "fashionable", "popular right now", "current styles", "runway*", "this season", "latest styles", "popular styles", "what is popular", "what is in"],
      "also": [WEAR + ["runway", "runways", "sweatshirt", "sweater", "styles", "scarf", "scarves", "handbag*", "purse"]],
@@ -570,6 +585,10 @@ TOPICS = [
     {"id": "fashion.personal_style",
      "any": ["personal style", "my style", "find my style", "own style", "style inspiration", "fashion inspiration", "inspiration", "my look"],
      "also": [WEAR + ["style", "fashion"]],  # "inspiration for my essay" is not about clothes
+     "not": ["artist", "artists", "art", "artwork", "painting", "paint", "drawing", "draw", "writing", "writer",
+             "music", "musician", "band", "singing", "singer", "dance", "dancing", "photography", "teaching",
+             "teacher", "parenting", "leadership", "management", "learning style", "communication", "cooking",
+             "decor", "decorating", "interior", "garden", "handwriting"],
      "tip": "Save outfits you love on Pinterest or Instagram and look for patterns in colors, shapes and mood, then notice which pieces you reach for most. Pick three words for your style, like 'relaxed, classic, earthy', and buy only pieces that fit them.",
      "ask": "Who or what do you find stylish?"},
     {"id": "fashion.capsule",
