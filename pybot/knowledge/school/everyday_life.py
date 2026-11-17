@@ -48,7 +48,8 @@ ENTRIES = [
     {"id": "school.climate.diet",
      "any": ["eating less meat", "eat less meat", "eating meat", "eat meat", "going vegan", "go vegan",
              "going vegetarian", "go vegetarian", "vegan diet", "vegetarian diet", "plant based diet",
-             "plant-based diet", "beef", "cutting out meat", "cut out meat", "less meat", "red meat"],
+             "plant-based diet", "beef", "cutting out meat", "cut out meat", "less meat", "red meat",
+             "stop eating meat", "quit eating meat", "give up meat", "giving up meat", "stop eating beef"],
      "also": [["climate", "planet", "environment", "environmental", "emissions", "carbon footprint",
                "global warming", "greenhouse"]],
      "answers": ["Yes, it's one of the biggest food changes you can make: beef and lamb cause several times more "
