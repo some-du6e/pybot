@@ -61,6 +61,10 @@ VEGETABLE_METHODS = [
      "Saute leafy greens in olive oil with sliced garlic over medium heat: spinach wilts in 2 to 3 minutes, kale and "
      "chard (stems removed) take 5 to 7, with a splash of water to help them soften. Season with salt and a squeeze of "
      "lemon at the end."),
+    (("butternut squash", "butternut", "acorn squash", "winter squash", "pumpkin"),
+     "Peel, seed and cube butternut squash, toss it with olive oil and salt, and roast at 425 F (220 C) for 25 to 35 "
+     "minutes, turning once, until tender and caramelized. Or halve it, scoop out the seeds and roast it cut side down "
+     "at 400 F (200 C) for 40 to 50 minutes, then scoop out the flesh for soup or mash."),
     (("zucchini", "courgette", "courgettes", "squash"),
      "Slice zucchini into half-moons and saute in a hot pan with oil for 4 to 5 minutes until golden, or roast at "
      "425 F (220 C) for 15 to 20 minutes. Salt it at the end, since salting early draws out water and makes it soggy."),

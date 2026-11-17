@@ -30,6 +30,24 @@ ROUTES = [
     ("Guests arrive at 7. How do I keep the food warm until then?", "cooking.tips.keep_warm"),
     ("How do I keep frozen broccoli from going soggy when I cook it?", "cooking.tips.frozen_veg"),
     ("What vegetables go well with pork chops?", "meals.sides.for_main"),
+    ("Can you teach me how to make cinnamon buns from scratch?", "cooking.recipe.cinnamon_rolls"),
+    ("I want to bake a carrot cake for Easter. How do I make one?", "cooking.recipe.carrot_cake"),
+    ("Is there an easy way to make naan at home?", "cooking.recipe.naan"),
+    ("How do you make a really good chicken salad for sandwiches?", "cooking.recipe.chicken_salad"),
+    ("What's the trick to a smooth hollandaise?", "cooking.recipe.hollandaise"),
+    ("How do I cook red lentils for dal?", "cooking.recipe.lentils"),
+    ("I've got a bag of frozen prawns. How should I cook them?", "cooking.recipe.frozen_shrimp"),
+    ("How do I make quick pickled red onions?", "cooking.recipe.quick_pickles"),
+    ("My gravy curdled. Can I save it?", "cooking.fix.split_sauce"),
+    ("My stew tastes bland. How do I give it more flavor?", "cooking.fix.bland"),
+    ("Why won't my meringue reach stiff peaks?", "cooking.fix.egg_whites"),
+    ("Can you get sick from eating raw brownie batter?", "cooking.safety.raw_dough"),
+    ("My pork chop is a bit pink in the middle. Is that safe?", "cooking.safety.pink_meat"),
+    ("Is it okay to use eggs past the date on the carton?", "cooking.safety.eggs_fresh"),
+    ("How long can pizza sit out before it goes bad?", "cooking.safety.sit_out"),
+    ("How do I carve a roast chicken?", "cooking.tech.carve"),
+    ("Should I dry brine my turkey?", "cooking.tech.brine"),
+    ("What size baking dish should I use for lasagna?", "cooking.equip.lasagna_pan"),
     ("We're having burgers tonight. Any side dish ideas?", "meals.sides.for_main"),
 ]
 
@@ -49,6 +67,15 @@ NEAR_MISSES = [
     "Where can I get good sushi?",
     "How many calories are in a slice of lasagna?",
     "How do birds use their wings to fly?",
+    "My parents split up last year. How do I cope?",
+    "How do I carve a pumpkin for Halloween?",
+    "What do brine shrimp eat in my aquarium?",
+    "I always feel left out at work. What should I do?",
+    "I'm stuck in a traffic jam. Any tips?",
+    "How do I make a yogurt face mask?",
+    "How do I find my zest for life again?",
+    "How big is a typical lasagna serving?",
+    "What is couscous made of?",
 ]
 
 
@@ -62,7 +89,9 @@ class CookingRecipesTest(unittest.TestCase):
                 self.assertEqual(self.ask(msg).note, entry)
 
     def test_near_misses(self):
-        prefixes = ("cooking.recipe.", "cooking.tips.", "meals.sides.")
+        prefixes = ("cooking.recipe.", "cooking.tips.", "meals.sides.", "cooking.fix.", "cooking.safety.raw",
+                    "cooking.safety.pink", "cooking.safety.eggs", "cooking.safety.fish", "cooking.safety.sit",
+                    "cooking.tech.zest", "cooking.tech.carve", "cooking.tech.brine", "cooking.equip.lasagna")
         for msg in NEAR_MISSES:
             with self.subTest(msg=msg):
                 note = self.ask(msg).note

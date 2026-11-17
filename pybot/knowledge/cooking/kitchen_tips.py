@@ -204,7 +204,7 @@ ENTRIES = [
      # The first group is the storage context, so "how long should stew simmer?" stays a cooking-time ask.
      "also": [["fridge", "refrigerator", "refrigerated", "leftovers", "leftover", "last", "keep", "go bad",
                "goes bad", "still good", "still safe", "safe to eat", "good for"],
-              ["leftovers", "leftover", "cooked", "raw", "eggs", "soup", "stew", "chili", "chicken", "meat", "rice",
+              ["leftovers", "leftover", "cooked", "raw", "boiled eggs", "soup", "stew", "chili", "chicken", "meat", "rice",
                "pasta", "fish", "food", "casserole", "turkey", "ham", "steak", "pork", "beef", "shrimp", "salmon"]],
      "not": PETS + ["breast milk", "formula", "baby", "medicine", "insulin", "battery", "fridge last",
                     "refrigerator last", "fridge work", "cake", "cookies", "bread", "butter", "milk", "cheese",

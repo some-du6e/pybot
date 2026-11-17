@@ -12,7 +12,7 @@ from ._shared import NOT_FOOD_FOR, is_yesno
 
 MAKE = ["make", "making", "made", "recipe", "recipes", "how do i", "how to", "how can i", "how do you",
         "homemade", "from scratch", "cook", "cooking", "prepare", "preparing", "bake", "baking", "whip up",
-        "best way", "secret", "tips", "easy", "simple", "steps", "teach me", "show me", "at home"]
+        "best way", "secret", "trick", "tricks", "tips", "easy", "simple", "steps", "teach me", "show me", "at home"]
 NOT_RECIPE = NOT_FOOD_FOR + [
     "healthy", "healthier", "healthiest", "lighter", "low fat", "low calorie", "calories", "calorie", "carbs",
     "protein", "nutrition", "restaurant", "restaurants", "near me", "buy", "brand", "brands", "store bought",
@@ -21,13 +21,16 @@ NOT_RECIPE = NOT_FOOD_FOR + [
     "reheat", "reheating", "leftover", "leftovers", "too salty", "too spicy", "too thin", "too thick", "substitute",
     "instead", "without", "replace", "replacement", "vegan", "gluten free", "dairy free", "keto", "side dish",
     "side dishes", "sides", "serve with", "goes with", "go with", "pair", "pairs", "wine", "difference", "vs",
-    "versus", "best place", "where to eat", "where can i get", "favorite", "kinds of", "types of"]
+    "versus", "best place", "where to eat", "where can i get", "favorite", "kinds of", "types of", "made of",
+    "made from"]
 
 
-def _dish(id_, names, answer, extra_not=(), keep=()):
-    """An entry for one dish; `keep` drops words from the shared not-list ("without" for no-churn ice cream)."""
+def _dish(id_, names, answer, extra_not=(), keep=(), weight=0.0):
+    """An entry for one dish; `keep` drops words from the shared not-list ("without" for no-churn ice cream).
+    Other cooking files build their dish rows with this too (recipes_baking.py, recipes_more.py)."""
     nots = [w for w in NOT_RECIPE if w not in keep] + list(extra_not)
-    return {"id": "cooking.recipe." + id_, "any": list(names), "also": [MAKE], "not": nots, "answers": [answer]}
+    return {"id": "cooking.recipe." + id_, "any": list(names), "also": [MAKE], "not": nots, "weight": weight,
+            "answers": [answer]}
 
 
 def _sushi(turn, ctx):
