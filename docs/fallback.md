@@ -87,3 +87,16 @@ before music.py), so take the subtopic's words out of the parent's `any` or give
 `also` group. Put facts in separate sentences so answer_first can lead with the one asked for,
 and keep a name after the first word of a sentence that answers a who-ask (its name test skips
 the opening word). `tests/test_fallback_primers.py` lists asks that must not get the old text.
+
+- Lists of picks (films, shows, games, books) don't answer fact or yes/no asks: mark such
+  topics `"picks": True` (leisure.py sets PICKS) and rank() skips them for a fact ask without
+  a fact slot, unless the ask wants a pick ("the best / most popular / funniest X"), and for a
+  yes/no ask its cells don't cover. Removing all ent.* topics had made 11 val replies better.
+- A fact slot on a tip topic also takes its when / how many / why asks: a theme-park fact slot
+  turned "best time to visit" into visitor records (1 val reply worse), and a concert-length
+  slot cost 2. Add one only when its facts answer those asks too.
+- Keep the parent's follow-up on a subtopic unless the new one is clearly better: knowledge and
+  examples answers close with the topic's `ask`, and terse new asks made 3 val replies worse.
+- Find where val traffic is before rewriting: filter an area out of TOPICS at the end of its
+  file, eval, and read the changed-reply counts. Measured on main in November: entertainment
+  21 val replies (11 better without them), hobbies 8 (5 better), weather 5 (4 worse).

@@ -47,13 +47,6 @@ BACKSTAGE = ("Backstage is mostly corridors, dressing rooms, a catering area and
 CONCERT = ["concert", "concerts", "gig", "gigs", "show", "shows", "tour", "live music"]
 
 TOPICS += [
-    {"id": "ent.festivals",
-     "any": ["music festival*", "festival*"],
-     "also": [["music", "band*", "lineup*", "line up", "coachella", "glastonbury", "lollapalooza", "bonnaroo",
-               "tomorrowland", "headliner*", "wristband*", "stage*", "edm", "rock", "camping"]],
-     "not": ["film festival*", "food festival*", "festival of lights", "diwali", "lantern*"],
-     "tip": "Famous music festivals include Glastonbury in England, Coachella in California, Lollapalooza in Chicago, Tomorrowland in Belgium and Primavera Sound in Barcelona. Most run three days; buy early-bird tickets, plan which stages you'll catch, and pace yourself with water and breaks.",
-     "ask": "Who are you hoping to see?"},
     {"id": "ent.backstage",
      "any": ["backstage", "meet and greet*", "vip pass*", "green room"],
      "also": [["concert", "concerts", "gig", "gigs", "band", "bands", "singer*", "artist*", "musician*"]],

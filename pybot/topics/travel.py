@@ -105,7 +105,8 @@ TOPICS = [
      "ask": "Where are you staying?"},
     # Backpacking as budget travel; backpacking in the wilderness stays with hobbies.hiking.
     {"id": "travel.backpacking",
-     "any": ["backpacking", "backpacker*", "backpack trip*", "gap year"],
+     "any": ["backpacking", "backpacker*", "backpack trip*", "backpack across", "backpack through",
+             "backpack around", "gap year"],
      "also": [TRIP + ["through", "across", "around the world", "southeast asia", "south america", "hostel*",
                       "interrail", "eurail"]],
      "not": ["trail*", "wilderness", "national park*", "campsite*", "tent*", "hiking", "hike*", "mountain*"],

@@ -29,6 +29,14 @@ OLD_SPECIFICS = [
         "We're going camping next weekend. What should we bring?",
         "What gear do I need for my first camping trip?",
         "My luggage got lost on the way to Rome. What do I do?"]),
+    ("Display a collection where it's protected", [
+        "I want to start collecting coins with my son. Where do we begin?",
+        "I collect old postcards. How do I find out what they're worth?",
+        "Is collecting stamps still a popular hobby?"]),
+    ("Arrive 20 to 30 minutes early, switch your phone", [
+        "What's the longest-running show on Broadway?",
+        "How can we get cheaper tickets to a Broadway musical?",
+        "We love musicals. What should we see in London's West End?"]),
     ("Keep your system and apps updated", [
         "Can I take snacks through airport security?",
         "How long are the security lines at airports usually?",
@@ -70,6 +78,19 @@ ROUTES = [
     ("How long does it take to get a passport for the first time?", "travel.passport_apply"),
     ("Where can I find cheap hotels in London?", "travel.cheap_stays"),
     ("How do I become a pilot?", "transport.pilot"),
+    ("I want to backpack across South America for three months. Any advice?", "travel.backpacking"),
+    ("How should I display my grandmother's teacup collection?", "hobbies.collection_display"),
+    ("How do I sell my old comic book collection?", "hobbies.collection_value"),
+    ("I used to love reading but can't focus anymore. How do I get back into reading?", "hobbies.read_more"),
+    ("We're starting a book club at work. Any tips?", "hobbies.book_club"),
+    ("The hem on my skirt came loose. How do I fix it?", "hobbies.sewing_repair"),
+    ("My niece wants to write a poem for her mom. Where should she start?", "hobbies.poetry"),
+    ("Which film has made the most money at the box office?", "ent.movie_records"),
+    ("What's the best-selling video game ever?", "ent.game_records"),
+    ("What's the longest-running TV series?", "ent.tv_records"),
+    ("It's my first time at the opera. What's the etiquette?", "ent.theater_etiquette"),
+    ("How do fans get a meet and greet with a singer after a concert?", "ent.backstage"),
+    ("How can I buy concert tickets before they sell out?", "ent.concert_tickets"),
 ]
 
 # near misses: a trigger used in another sense or another kind of ask
@@ -82,6 +103,12 @@ NOT_ROUTES = [
     ("How can I save money on groceries?", "travel.budget"),
     ("What's the best seat in a movie theater?", "travel.plane_seat"),
     ("How do I keep my phone plan cheap?", "travel.phone_abroad"),
+    ("How do I collect rainwater for my vegetable garden?", "hobbies.collecting"),
+    ("At what age should I start to collect my pension?", "hobbies.collecting"),
+    ("Why do airlines hike their prices before the holidays?", "hobbies.hiking"),
+    ("What goes into a healthy trail mix?", "hobbies.hiking"),
+    ("What is the Festival of Lights?", "ent.concerts"),
+    ("I love behind-the-scenes videos of my favorite TV show.", "ent.backstage"),
 ]
 
 
@@ -98,6 +125,16 @@ class PrimerTest(unittest.TestCase):
     def test_near_misses_stay_out(self):
         for msg, wrong in NOT_ROUTES:
             self.assertNotEqual(topic_id(msg), wrong, msg)
+
+    def test_lists_of_picks_do_not_answer_other_asks(self):
+        # a fact ask a list can't answer gets the honest reply, not a list of films or shows
+        for msg in ("When did the first Star Wars movie come out?", "Why are superhero movies so popular?",
+                    "How many seasons of Friends are there?"):
+            self.assertNotIn("include", propose(msg).text, msg)
+        # but asks for a pick still get the list
+        self.assertEqual(topic_id("What is the most popular board game?"), "ent.board_games")
+        self.assertEqual(topic_id("What's the scariest movie ever made?"), "ent.horror")
+        self.assertEqual(topic_id("Can you recommend a good book?"), "hobbies.reading")
 
     def test_fact_asks_lead_with_the_fact(self):
         self.assertTrue(propose("How many keys are on a piano?").text.startswith("A standard piano has 88 keys"))
