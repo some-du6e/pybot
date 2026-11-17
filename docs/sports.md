@@ -1,0 +1,29 @@
+# Sports
+
+`pybot/modules/sports.py` answers sport asks from tables in `pybot/knowledge/sports/`:
+
+- `SPORTS` (team_sports, racket_sports, individual_sports, combat_action, events): one dict per
+  sport or event with a cell per aspect (`popular`, `goat`, `records`, `scoring`, `format`,
+  `players`, `origin`, `equipment`, `made_of`, `size`, `dimensions`, `beginner`, `improve`,
+  `injuries`, `safety`, `controversy`, `olympic`, `draft`, `places`...) plus `skills`, a list of
+  (regexes, answer) for technique asks (serve, free throws, putting). Narrow skills go first.
+- `ATHLETES` (athletes_team, athletes_solo) and `TEAMS` (teams): one `bio` each. Full names, or
+  surnames nobody else has; nicknames that are ordinary words go in `weak` (need "fan", "team"...).
+- `GENERIC` in the module: sport-independent advice (nerves, tryouts, coaching, team building,
+  spectators, scholarships, officiating, playing time, quitting, burnout, comeback).
+
+How a reply is chosen: the aspect must be in the ask clause (`turn.focus`); a bare ask ("Any
+tips?", "How does it work?") takes the earliest aspect in the whole message, and a skill named in
+the context sentence answers an ask with no aspect. A named athlete or team in the ask gets its
+bio; he/she (they/their for teams) after one also does. Comparisons go to `compare`, "what is X"
+terms to `pybot/glossary/sports_terms.py`, "what are some X" lists to the examples module.
+
+Scores: skill 0.82, cell 0.80, bio 0.84, generic 0.76 (0.70 with no sport named), overview 0.60.
+
+What the evals showed (Nov 2026):
+- Specific cells beat the old crammed topic blurbs: Sports dev 63.8 -> 84.5, val 25.2 -> 39.8.
+- "What's popular in X?" and "What are some popular types?" are list asks: `popular` cells
+  ("Yes, X is popular...") lose badly there, so they are vetoed on wh-list phrasing.
+- Teams, drafts, officiating, Olympic status and similar asks changed no dev or val reply; they are
+  for gold. Live asks (next game, tonight's channel, standings) belong to the live module.
+- Keep facts stable: phrase records as "a men's record 24" and avoid "current champion" claims.
