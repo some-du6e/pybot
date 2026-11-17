@@ -46,6 +46,7 @@ _EXPLICIT = re.compile(
     r"|confus\w*|different (?:from|than|to)|(?:decide|deciding|choose|choosing|pick|picking"
     r"|torn|stuck|debating|undecided) between)\b"
     r"|\b(?:is|are|was|were|how) (?:\w+ ){1,8}different\b"
+    r"|\bhow different\b"
     r"|\btell (?:\w+ ){1,5}(?:from|apart)\b"
     r"|\bseparat(?:e|es|ed|ing) (?:\w+ ){1,5}from\b|\bin common\b"
     r"|\b(?:another|other|different|same) (?:name|word|term) for\b")
@@ -54,10 +55,10 @@ _EXPLICIT = re.compile(
 _CHOICE_WORD = re.compile(r"\b(?:which|whether|should (?:i|we)|better|prefer|recommend|go with|choose|pick)\b")
 # "can i use baking powder instead of baking soda", "what can i substitute for butter"
 _SWAP = re.compile(r"\b(?:instead of|in place of|substitut\w*|swap\w*|replac\w*|stand in for)\b")
-# "is a mile longer than a kilometer", "are dogs smarter than cats"
+# "is a mile longer than a kilometer", "are dogs smarter than cats", "is Korean harder to learn than Japanese"
 _COMPARATIVE = re.compile(
     r"\b(?:(?!(?:rather|other|whether|never|ever|either|neither|under|over|after|later)\b)\w{3,}er"
-    r"|more \w+|less \w+|better|worse) than\b")
+    r"|more \w+|less \w+|better|worse)(?: to \w+)? than\b")
 _JOIN_OR = frozenset(("or",))
 _JOIN_VS = frozenset(("vs", "versus", "v"))
 _JOIN_TIGHT = frozenset(("and", "or", "vs", "versus", "v", "nor", "with"))
