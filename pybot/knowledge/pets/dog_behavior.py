@@ -217,7 +217,7 @@ ENTRIES = [
      "ask": "Does your dog throw up afterwards?"},
     {"id": "pets.dogs.eating_fast",
      "any": ["eats too fast", "eating too fast", "eats fast", "eats so fast", "eating so fast", "eats really fast",
-             "wolfs", "gulps", "inhales his food", "inhales her food", "slow feeder*", "scarfs"],
+             "eat so fast", "eat too fast", "eat fast", "eat really fast", "wolfs", "gulps", "inhales his food", "inhales her food", "slow feeder*", "scarfs"],
      "also": [DOG],
      "answers": ["Eating too fast can cause choking and vomiting, and in deep-chested breeds a dangerous bloat. A "
                  "slow-feeder bowl or puzzle feeder helps, or scatter kibble on a snuffle mat, and splitting the daily "

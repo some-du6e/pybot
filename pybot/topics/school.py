@@ -123,8 +123,13 @@ TOPICS = [
             "Astronauts live on the International Space Station for about six months, running experiments, fixing equipment and doing spacewalks, and exercise two hours a day to protect their bones. Humans first walked on the Moon in 1969, and NASA's Perseverance rover explores Mars today."),
     _primer("school.moon_stars", ["the moon", "moon phase*", "phases of the moon", "stars", "constellation*", "galax*", "milky way", "black hole*"],
             "The Moon orbits Earth about every 27 days and shines by reflecting sunlight, so we see phases from new moon to full moon as it moves. Stars are huge balls of hot gas like our Sun, grouped into galaxies; ours, the Milky Way, holds hundreds of billions of them."),
-    _primer("school.seasons", ["four seasons", "the seasons", "why do we have seasons", "seasons change", "cause of seasons", "causes the seasons", "tilt*", "axis", "equinox*", "solstice*"],
+    _primer("school.seasons", ["four seasons", "the seasons", "why do we have seasons", "seasons change", "cause of seasons", "causes the seasons", "equinox*", "solstice*"],
             "The four seasons are spring, summer, autumn (fall) and winter. They happen because Earth's axis is tilted about 23.5 degrees, so as Earth orbits the Sun each hemisphere takes turns leaning toward it (summer, with longer, warmer days) and away from it (winter)."),
+    # A tilt or an axis is Earth's only beside a word for Earth, the Sun or the seasons: not a dog's head
+    # tilt, the Leaning Tower of Pisa, a tilted uterus or an axis of symmetry.
+    _primer("school.earth_tilt", ["tilt*", "axis", "axial"],
+            "Earth's axis is tilted about 23.5 degrees, and that tilt is what gives us seasons: as Earth orbits the Sun, each hemisphere takes turns leaning toward it (summer, with longer, warmer days) and away from it (winter).",
+            also=[["earth", "planet*", "season*", "sun", "orbit*", "globe", "hemisphere*", "summer", "winter", "equator", "pole*", "solstice*", "equinox*", "spin*", "rotat*"]]),
     _primer("school.climate_change", ["climate change", "global warming", "greenhouse effect", "greenhouse gas*", "sea level*", "carbon emission*", "carbon footprint"],
             "Climate change is the long-term warming of Earth, mainly from burning coal, oil and gas, which adds carbon dioxide and other greenhouse gases that trap heat. It is melting glaciers and ice sheets, raising sea levels as warming water expands, and bringing more extreme heat, droughts and storms."),
     _primer("school.climate_zones", ["climate zone*", "types of climate", "climate types", "kinds of climate"],
