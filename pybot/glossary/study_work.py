@@ -130,7 +130,8 @@ TERMS = [
             "Academy (free, school subjects), Coursera and edX (university courses), Udemy and Skillshare (practical "
             "skills) and Duolingo (languages) are popular ones."},
     # school and exams
-    {"term": "stem", "aka": ["steam"],
+    {"term": "stem", "aka": ["steam", "stem education", "steam education", "stem learning", "steam learning",
+                         "stem subjects", "stem field"],
      "sense": ["science", "technology", "engineering", "math", "maths", "school", "education", "subjects",
                "careers", "girls", "students", "kids", "class"],
      "def": "STEM stands for science, technology, engineering and mathematics. STEM education focuses on hands-on "
@@ -419,9 +420,13 @@ TERMS = [
     {"term": "ged", "aka": ["ged test", "general educational development"],
      "def": "The GED is a set of four tests (math, reading and writing, science and social studies) that adults who "
             "didn't finish high school can take to earn a high school equivalency credential."},
-    {"term": "valedictorian", "aka": ["salutatorian"],
+    {"term": "valedictorian",
      "def": "The valedictorian is the student with the top academic record in a graduating class, who usually gives a "
             "speech at graduation; the salutatorian is second."},
+    {"term": "salutatorian",
+     "def": "The salutatorian is the student with the second-highest academic record in a graduating class, just "
+            "behind the valedictorian. They traditionally give the opening speech, the 'salutation', while the "
+            "valedictorian gives the farewell."},
     {"term": "dean's list", "aka": ["deans list"],
      "def": "The dean's list is an academic honor at colleges for students who earn a high GPA in a term, often 3.5 or "
             "above, while taking a full course load."},

@@ -247,6 +247,7 @@ TOPICS = [
      "ask": "Which subjects do you enjoy most right now?"},
     {"id": "edu.fundraiser",
      "any": ["fundrais*", "raise money", "raising money"],
+     "not": ["startup*", "start up", "my business", "small business", "investor*", "venture capital"],
      "tip": "Popular school fundraisers include bake sales, fun runs, car washes, raffles, read-a-thons, school fairs, restaurant nights where part of the bill goes to the school, and online crowdfunding pages.",
      "ask": "How much are you hoping to raise, and for what?"},
     {"id": "edu.graduation",

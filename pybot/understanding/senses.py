@@ -771,6 +771,15 @@ SENSES = [
         r"@ (?:the |their |its |our |my |up )?(?:price|prices|rent|rates?|taxes|tax|fees?|fares?|wages?"
         r"|tariffs?|tuition|premiums?|costs?|interest)",
     )),
+    # A dream school or dream job is a goal, not sleep: "I got waitlisted at my dream school".
+    ("dream dreams", ("sleep.",), (
+        r"@ (?:school|schools|college|colleges|university|universities|job|jobs|career|careers|home|house"
+        r"|car|wedding|vacation|trip|destination|team|role|program|programs|internship|company|life)",
+    )),
+    # A substitute teacher is a job, not a food or recipe swap.
+    ("substitute substitutes", ("food.", "cooking."), (
+        r"@ (?:teacher|teachers|teaching|teach|para|paraprofessional|nurse|nurses|position|job|jobs|plan|plans)",
+    )),
 ]
 
 PREFIX_EXCEPTIONS = {

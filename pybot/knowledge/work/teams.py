@@ -51,7 +51,8 @@ ENTRIES = [
              "team building exercise*", "office party ideas", "office games", "fun at work", "fun at the office"],
      "also": [["activit*", "ideas", "idea", "games", "events", "exercises", "suggest*", "ways", "tips", "fun",
                "how", "plan", "organize", "organise", "outing*", "what", "examples"]],
-     "not": SPORT + ["kids", "children", "class", "classroom", "students", "campers", "scouts", "family reunion"],
+     "not": SPORT + ["kids", "children", "class", "classroom", "students", "campers", "scouts", "family reunion",
+                    "teacher", "teachers", "pupils", "first day of school", "first week of school"],
      "weight": 0.18,
      "answers": ["Good team-building ideas are an escape room, a trivia or quiz afternoon, a cooking class or potluck "
                  "lunch, volunteering together, bowling or mini golf, and quick icebreakers at the start of "

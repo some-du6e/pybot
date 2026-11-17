@@ -40,7 +40,9 @@ ENTRIES = [
              "different ability levels", "mixed ability", "mixed abilities", "struggling students",
              "advanced students", "gifted students", "students who struggle", "students with special needs",
              "special needs students", "learning disabilit*", "different learning styles", "all learners",
-             "every student", "each student", "all my students", "students who finish early"],
+             "every student", "each student", "all my students", "students who finish early",
+             "differentiate instruction", "differentiating instruction", "differentiate my instruction",
+             "differentiate my lessons", "differentiate lessons", "differentiate my teaching"],
      "also": [_CLASS + ["support", "help", "reach", "teach"]],
      "not": MY_KID,
      "answers": ["Give everyone the same goal but different routes: tiered tasks at two or three levels, flexible "

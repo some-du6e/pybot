@@ -158,7 +158,8 @@ ENTRIES = [
                "provide", "new job"]],
      "not": ["cite", "citation", "citations", "bibliography", "essay", "apa", "mla", "book", "books",
              "reference point", "for reference", "reference guide", "college application", "school",
-             "scholarship", "resume", "cv"],
+             "scholarship", "resume", "cv", "college", "colleges", "university", "universities", "grad school",
+             "graduate school", "professor", "professors", "school counselor"],
      "answers": ["Pick two or three people who've seen your work up close, ideally a former manager plus a "
                  "colleague, teacher or client, and ask their permission first. Send them the job description and "
                  "a reminder of what you did together so they can speak to the right skills, and thank them "

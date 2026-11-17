@@ -36,6 +36,10 @@ class OtherSenseTest(unittest.TestCase):
         ('My son has a runny nose and is running a fever. What should I do?', 'fitness.running'),
         ('How do I keep my small business running smoothly?', 'fitness.running'),
         ("Is it safe to leave the dishwasher running when I'm out?", 'fitness.running'),
+        ('I got waitlisted at my dream school. What should I do?', 'sleep.dreams'),
+        ('I just landed my dream job! How do I get ready for the first week?', 'sleep.dreams'),
+        ('How do I become a substitute teacher?', 'food.swaps'),
+        ('Our substitute teacher left no plans. What can the class do?', 'food.swaps'),
         ('Who composed The Four Seasons?', 'school.seasons'),
         ('Have you ever stayed at a Four Seasons hotel? Are they worth it?', 'school.seasons'),
         ("What's the past tense of swim?", 'health.stress'),
@@ -328,6 +332,8 @@ class UsualSenseTest(unittest.TestCase):
         ("My wifi signal is weak upstairs. What can I do?", "tech.wifi"),
         ("There's black mold in my shower. How do I clean it?", "home.bathroom"),
         ("I work the night shift. How do I sleep during the day?", "work.schedule"),
+        ("I keep having weird dreams every night. What do they mean?", "sleep.dreams"),
+        ("Can I substitute applesauce for oil when baking?", "food.swaps"),
     ]
 
     def test_usual_senses_still_match(self):

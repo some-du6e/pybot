@@ -119,7 +119,8 @@ ENTRIES = [
              "team project", "school project with", "project partner*"],
      "also": [["school", "class", "classmates", "classmate", "students", "student", "teacher", "college",
                "professor", "lazy", "doing all", "do all", "not doing", "not helping", "does not help",
-               "tips", "how", "handle", "deal with"]],
+               "tips", "how", "handle", "deal with", "what should i do", "what do i do", "their part",
+               "their share", "fair share", "does nothing", "slacking", "slacker"]],
      "not": ["at work", "my job", "coworker*", "colleague*", "my boss", "manager", "employee*", "teacher here",
              "i am a teacher", "my students"],
      "answers": ["Meet early to split the work into clear pieces, give each person a task and a deadline a few days "
