@@ -8,6 +8,27 @@ _TOOLS = ["tool", "tools", "website", "websites", "site", "sites", "resources"]
 _LANGUAGES = ["language", "languages", "spanish", "french", "german", "italian", "japanese", "korean", "chinese",
               "mandarin", "portuguese", "arabic", "vocabulary", "coding", "programming", "code", "python"]
 
+# Homework help by subject: a math homework ask wants math sites, not the all-subjects list.
+_HOMEWORK = (
+    (("math", "maths", "algebra", "geometry", "calculus", "fractions", "multiplication", "times tables", "arithmetic",
+      "trigonometry", "trig", "pre algebra", "precalculus", "statistics"),
+     "Khan Academy is the best free pick, with videos and practice for every grade from counting to calculus. IXL "
+     "and Prodigy turn practice into quick drills and games for younger kids, Photomath and Mathway show "
+     "step-by-step solutions from a photo of the problem, and Desmos is a free graphing calculator for algebra and up."),
+    (("science", "biology", "chemistry", "physics", "earth science"),
+     "Khan Academy and Crash Course on YouTube explain biology, chemistry and physics clearly and for free, PhET from "
+     "the University of Colorado has interactive simulations, and Wolfram Alpha checks calculations and units. For "
+     "younger kids, National Geographic Kids and Mystery Science make topics fun."),
+    (("essay", "essays", "writing", "english", "grammar", "language arts", "ela"),
+     "Purdue OWL is the go-to free guide for essay structure, grammar and citations, Grammarly catches spelling and "
+     "grammar slips, and Hemingway Editor flags long, hard-to-read sentences. Khan Academy has free grammar and "
+     "reading lessons, and Scribbr explains MLA and APA citations."),
+    (("history", "social studies", "geography", "civics", "government"),
+     "Khan Academy and Crash Course on YouTube cover world and US history in short, clear videos, and the Library "
+     "of Congress and National Archives sites have free primary sources for projects. Britannica and National "
+     "Geographic are reliable for quick facts, dates and maps."),
+)
+
 ENTRIES = [
     {"id": "technology.apps.study",
      "any": APP + _TOOLS,
@@ -31,12 +52,13 @@ ENTRIES = [
               LIST_ASK + ["help", "help with", "help me"]],
      "not": APP_TROUBLE + OTHER_SOFTWARE + PETS + _LANGUAGES + ["planner", "cheat*", "do my homework",
                                                                "write my essay", "too much homework"],
-     "ask": "Which subject is giving you trouble?",
+     # The subject question closes only the all-subjects answer: a math ask already said which subject.
+     "ask": "",
      "answers": [answer("Khan Academy has free videos and practice for nearly every school subject, Photomath walks "
                         "through math problems step by step from a photo of the question, and Quizlet turns notes "
                         "into flashcards and quick tests. Wolfram Alpha checks math and science working, Grammarly "
                         "tidies up essays, and many public libraries offer free online tutoring with a library "
-                        "card.")]},
+                        "card. Which subject is giving you trouble?", _HOMEWORK)]},
     {"id": "technology.apps.typing",
      "any": APP + _TOOLS + ["game", "games", "program", "programs"],
      "also": [["typing", "type faster", "touch type", "touch typing", "keyboarding", "typing speed"],

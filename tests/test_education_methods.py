@@ -64,5 +64,14 @@ class StudyAsksTest(unittest.TestCase):
                             "education.homework.pile_tonight")
 
 
+class HomeworkSitesTest(unittest.TestCase):
+    def test_by_subject(self):
+        # technology.apps.homework answers by subject (pybot/knowledge/technology/apps_study.py _HOMEWORK).
+        bot = lambda m: Bot(seed=5).respond(m).text
+        self.assertIn("Desmos", bot("Can you suggest some websites for my teenager's algebra homework?"))
+        self.assertIn("PhET", bot("What are the best sites for chemistry homework help?"))
+        self.assertIn("Purdue OWL", bot("Any good tools to help with essay homework?"))
+        self.assertNotIn("Which subject", bot("Do you know any good websites for geometry homework?"))
+
 if __name__ == "__main__":
     unittest.main()
