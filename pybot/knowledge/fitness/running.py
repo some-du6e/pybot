@@ -246,7 +246,9 @@ ENTRIES = [
                  "also eases as your legs adapt."]},
 
     {"id": "fitness.running.speed",
-     "any": ["run faster", "running faster", "get faster", "faster runner", "improve my speed", "increase my speed",
+     "any": ["run faster", "running faster", "get faster", "getting faster", "get any faster", "getting any faster",
+             "plateau*", "hit a plateau", "stopped improving", "not improving", "faster runner", "improve my speed",
+             "increase my speed",
              "improve my pace", "improve my time", "faster time", "faster times", "faster pace", "beat my time",
              "personal best", "speed work", "speedwork", "speed workout*", "interval run*", "tempo run*",
              "speed up my running", "quicker runner", "run quicker", "shave time", "knock time off"],

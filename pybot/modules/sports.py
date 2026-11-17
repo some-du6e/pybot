@@ -34,6 +34,7 @@ import re
 
 from ..core import registry
 from ..core.types import Candidate
+from ..understanding import senses
 from ..understanding.live import is_live
 from ..understanding.normalize import normalize
 from . import glossary
@@ -513,8 +514,9 @@ LIST_ASPECTS = frozenset(["types", "events", "famous", "teams", "positions"])
 INFER_SKIP = frozenset(["definition", "explain", "statement", "fact", "comparison", "quantity", "when", "why", "used_for",
                         "opinion"])
 
-# A sport's own technique ask beats these broad advice aspects ("how can I improve my serve?").
-SKILL_BEATS = frozenset(["improve", "beginner", "training", "learn_time", "equipment", "first_time"])
+# A sport's own technique ask beats these broad advice aspects ("how can I improve my serve?"), and a
+# worry its rows hold beats the general safety cell ("I'm overweight. Is running safe for me?").
+SKILL_BEATS = frozenset(["improve", "beginner", "training", "learn_time", "equipment", "first_time", "safety"])
 
 # "I coach a U10 soccer team. Any drill ideas?": advice for a coach is about running the team.
 _COACH = re.compile(r"(?:^| )(?:i coach|we coach|coaching|(?:a|the|new|youth|volunteer|assistant|head|first time|team|soccer"
@@ -952,12 +954,14 @@ def _words(turn):
 def find_names(turn):
     """[(word index, kind, id, name)] for every sport and athlete named, longest names first.
     Weak names count only when a sport word, or one of the entry's own `cues` ("running" needs
-    "miles", "pace", "treadmill"...), is in the message; `not` phrases veto an entry."""
+    "miles", "pace", "treadmill"...), is in the message, and not where the senses table reads the
+    word in another sense ("running a bake sale for the team"); `not` phrases veto an entry."""
     _load()
     words = _words(turn)
     padded = " " + " ".join(words) + " "
     wordset = set(words)
     sporty = bool(_SPORT_WORDS & wordset)
+    view = None
     found, i = [], 0
     while i < len(words):
         hit = None
@@ -972,6 +976,10 @@ def find_names(turn):
         kind, eid, weak = _NAMES[hit[1]]
         e = _BY_ID[eid]
         cued = sporty or bool(wordset & e.get("_cues", frozenset()))
+        if weak and cued:
+            if view is None:
+                view = senses.View(" ".join(words))
+            cued = not view.text_for("sports." + eid).split()[i].startswith("~")
         if not (weak and not cued) and not any(p in padded for p in e["_not"]):
             found.append((i, kind, eid, hit[1]))
         i += hit[0]

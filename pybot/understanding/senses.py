@@ -49,7 +49,12 @@ SENSES = [
         r"|meetings|show|program|programme|scan|virus scan|test|tests|background check|check|bath"
         r"|dishwasher|washing machine|washer|dryer|tap|faucet|water|errand|errands|website|blog|server"
         r"|campaign|charity|nonprofit|non profit|daycare|airbnb|farm|hotel|bar|kitchen|class|workshop"
-        r"|organization|office|book club|numbers|risk|ac|air conditioning|heater|fan|app|software|update)",
+        r"|organization|office|book club|numbers|risk|ac|air conditioning|heater|fan|app|software|update"
+        r"|fundraiser|bake sale|garage sale|yard sale|sale|raffle|auction|festival|fair|party|event|conference"
+        r"|training program|training programme|training session|course|camp|clinic|seminar|webinar|podcast"
+        r"|booth|stall|market|survey|study|giveaway|promotion|contest|club|group|support group|tour)",
+        r"@ (?:\w+ ){1,2}on (?:my|your|a|an|the|our|his|her|their) (?:old |new |own |work )?(?:laptop|computer|pc"
+        r"|mac|macbook|phone|iphone|android|tablet|ipad|chromebook|tv|server)",
         r"(?:toilet|toilets|tap|taps|faucet|faucets|water|shower|nose|noses|engine|motor|car|truck|fridge"
         r"|refrigerator|freezer|dishwasher|washer|washing machine|dryer|heater|furnace|boiler|fan|ac"
         r"|air conditioner|air conditioning|pump|sump pump|program|programs|app|apps|computer|laptop|pc"

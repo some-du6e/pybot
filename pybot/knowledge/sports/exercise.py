@@ -68,7 +68,7 @@ SPORTS = [
             "and add strength work twice a week to protect your joints. Kids can join fun runs from about age 5.",
      "late_start": "It's never too late to start running: people take it up in their 50s, 60s and beyond, and many race "
             "into their 80s. Start with walk-run intervals, build up more gradually than a younger runner would, "
-            "and add strength work twice a week to protect your joints. Kids can join fun runs from about age 5.",
+            "and add strength work twice a week to protect your joints.",
      "safety": "Running is safe for most people if you build up gradually: add no more than about 10% a week, "
                "replace worn-out shoes and take rest days. Run facing traffic where there's no sidewalk, wear "
                "something bright or reflective, and check with a doctor first if you have heart or joint problems.",
@@ -82,7 +82,7 @@ SPORTS = [
           "rhythm such as in for three steps and out for two. If you can't say a short sentence, slow down: most of "
           "your runs should be at an easy, conversational pace."),
          ([r"knees? (pain|hurt|hurts|ache|aches|sore)", r"(pain|hurt|hurts|sore|aching|bad) (in )?(my )?knees?",
-           r"bad for (your|my|the) (knees|joints)"],
+           r"bad for (your|my|the) (knees|joints)", r"knees? (from )?(hurting|aching)", r"knees? (are|is|get|gets) (\w+ )?(sore|painful|achy)"],
           "Running isn't bad for healthy knees: studies find recreational runners actually get less knee arthritis "
           "than people who don't run. Pain usually comes from doing too much too soon, worn-out shoes or weak hips, "
           "so cut back for a while, run on softer surfaces and add squats, lunges and glute bridges twice a week."),
@@ -114,8 +114,8 @@ SPORTS = [
           "Running burns roughly 100 calories per mile (about 60 per km), more if you're heavier, so it's one of "
           "the quickest ways to burn calories. For weight loss, pair three or four runs a week with a modest "
           "calorie cut, since it's easy to eat back what you burn."),
-         ([r"(run|running|jog|jogging) (faster|quicker)", r"(get|getting|become) faster", r"speed( work)?",
-           r"improve my (time|times|pace)"],
+         ([r"(run|running|jog|jogging) (faster|quicker)", r"(get|getting|become|got) (any |much |a lot |a bit |a little )?faster",
+           r"speed( work)?", r"improve my (time|times|pace)", r"plateau\w*", r"(not|stopped) improving"],
           "To get faster, keep most runs easy and add one speed session a week, such as 6 to 8 repeats of 400 "
           "meters at a hard effort with slow jogs between, or a 20-minute tempo run at a comfortably hard pace. "
           "Hill repeats and strength work like squats and lunges help too."),
@@ -129,12 +129,16 @@ SPORTS = [
           "closer to running outside. Running outdoors builds more balance and stability and is usually more "
           "interesting, so many runners do both."),
          ([r"(in|during) (the )?(heat|summer|humidity|hot weather)", r"hot (weather|days|day|summer)", r"when it is (hot|humid)",
-           r"heat"],
+           r"heat", r"it is (\w+ )?(hot|humid|boiling|sweltering)( outside| out)?",
+           r"what (should|do|to|can|would) (i |you |we )?(wear|dress in|put on) (\w+ ){0,5}(heat|hot|summer|humid\w*)"],
           "In hot weather run early in the morning or in the evening, slow your pace by 30 seconds a mile or more, "
           "wear light, loose clothes and a cap, and drink before you feel thirsty. Stop and cool down if you feel "
           "dizzy, sick or stop sweating."),
          ([r"(in|during) (the )?(cold|winter|snow)", r"cold (weather|days|day|mornings|temperatures)",
-           r"when it is (cold|freezing|snowing)", r"winter running", r"below freezing"],
+           r"when it is (cold|freezing|snowing)", r"winter running", r"below freezing",
+           r"it is (\w+ )?(cold|freezing|chilly|snowing|icy)( outside| out)?", r"(cold|chilly|freezing) (outside|out there)",
+           r"chilly", r"frosty", r"icy", r"snowy",
+           r"what (should|do|to|can|would) (i |you |we )?(wear|dress in|put on) (\w+ ){0,5}(cold|winter|snow|freezing|chilly)"],
           "In the cold, dress as if it's about 15 °F (8 °C) warmer than it is, in thin moisture-wicking layers, "
           "with gloves, a hat and a windproof top. Warm up indoors for a few minutes, watch for ice, and change "
           "out of damp clothes as soon as you finish."),
