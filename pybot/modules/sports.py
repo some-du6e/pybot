@@ -118,7 +118,8 @@ ASPECTS = [
                  r"(is|are|was|were) (\w+ ){0,3}(in|at|part of) the (summer |winter )?olympics",
                  r"(ever )?been (in|at|part of) the (summer |winter )?olympics"]),
     ("places", [r"(best|good|top|great|famous|popular|nice) (\w+ )?(places|spots|beaches|destinations|resorts|courses|locations|countries|waves)"
-                r"( in the world)? (to|for|in)", r"where (should|can|could|do) (i|we|people|you) (go|surf|ski|snowboard|climb|play golf)",
+                r"( in the world)? (to|for|in)", r"(famous|popular|well known|best|top) (\w+ )?(spots|beaches|resorts|courses|breaks|waves)"
+                r"(?= \?|$)", r"where (should|can|could|do) (i|we|people|you) (go|surf|ski|snowboard|climb|play golf)",
                 r"where (is|are) the best"]),
     ("comeback", [r"(getting|get|coming|come|going|go) back (in|into|to)", r"return(ing)? to (\w+ )?(after|following)",
                   r"after (a|years|a long|some|many|several|a few) (\w+ )?(break|time off|years off|years away|layoff|hiatus)",
@@ -511,7 +512,7 @@ _SIT_START = re.compile(r"(?:^| )(?:learn\w* (?:to|how to)|new to|beginners?|nov
                         r"|decided|thinking about|thinking of|about) (?:to )?(?:try|trying|start|starting|learn|learning|take up"
                         r"|taking up|begin)|first (?:lesson|class|session|practice)|never (?:played|tried|done))(?= |$|\?)")
 # What a "What are some popular X?" ask can list from a sport's own cells.
-LIST_ASPECTS = frozenset(["types", "events", "famous", "teams", "positions"])
+LIST_ASPECTS = frozenset(["types", "events", "famous", "teams", "positions", "places"])
 # "What is it?" and "How does it work?" after the same context still want the overview or the rules.
 INFER_SKIP = frozenset(["definition", "explain", "statement", "fact", "comparison", "quantity", "when", "why", "used_for",
                         "opinion"])
@@ -541,7 +542,7 @@ _KID = re.compile(r"(?:^| )(?:(?:my|our|his|her|their) (?:son|sons|daughter|daug
                   r"|kids|children)(?= |$|\?)")
 
 # "What's popular in esports?", "What are some popular types?" want a list (the examples module).
-_LIST_POPULAR = re.compile(r"^(?:what|which) (?:\w+ ){0,3}(?:is|are|were|was) (?:some |the |most )?(?:\w+ )?popular"
+_LIST_POPULAR = re.compile(r"^(?:what|which) (?:\w+ ){0,3}(?:is|are|were|was) (?:some |the |most )?(?:\w+ )?(?:popular|famous|well known)"
                            r"|popular (?:types|kinds|ones|options|choices|games|events|teams|players|sports|brands|races"
                            r"|styles|moves|tricks|clubs|leagues|positions|drills)")
 
@@ -1201,9 +1202,9 @@ class Sports(object):
         elif aspect in TRYOUT_ASPECTS and _TRYOUT.search(text):
             aspect = "tryouts"
         if aspect == "popular" and _LIST_POPULAR.search(focus):
-            # A list ask names what it lists after "popular": tournaments are events, players the famous
-            # ones, then teams, types and positions. Other lists ("popular brands") go to examples.
-            at = focus.find("popular")
+            # A list ask names what it lists after "popular" or "famous": tournaments are events, players the
+            # famous ones, then teams, types, positions and places. Other lists ("popular brands") go to examples.
+            at = min([i for i in (focus.find(w) for w in ("popular", "famous", "well known")) if i >= 0] or [-1])
             listed = find_aspect(focus[at:], skills)[0] if at >= 0 else None
             if listed not in LIST_ASPECTS:
                 return []
