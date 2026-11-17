@@ -61,6 +61,22 @@ ROUTES = [
     ("We're saving up for our wedding. How much should we save each month?", "shopping.money.save_goal"),
     ("What's a good app to keep track of my spending?", "shopping.money.budget_apps"),
     ("What should go in a monthly budget? I've never made one.", "shopping.money.budget_categories"),
+    ("Paying off three credit cards. Is it worth moving them to a balance transfer card?",
+     "shopping.money.debt_ask"),
+    ("Does clearing my student loans hurt my credit score or help it? Will it help my credit?",
+     "shopping.money.debt_ask"),
+    ("I have a bunch of credit card debt. Which card should I pay off first?", "shopping.money.debt_ask"),
+    ("What happens if I only pay the minimum on my credit card each month?", "shopping.money.debt_ask"),
+    ("Making my first budget ever. Where should I start?", "shopping.money.budget_ask"),
+    ("I keep failing at my budget. How do I stick to it this time?", "shopping.money.budget_ask"),
+    ("With my budget, should I put extra money toward debt or savings first? Debt or savings?",
+     "shopping.money.budget_ask"),
+    # returns
+    ("Bought boots online last week. How long do I have to send them back?", "shopping.returns.ask"),
+    ("I returned a jacket ten days ago. How long until the refund shows up?", "shopping.returns.ask"),
+    ("Who pays the shipping when I return a dress I ordered?", "shopping.returns.ask"),
+    ("Can I return jeans I already washed?", "shopping.returns.ask"),
+    ("Can I take an online order back to the store in person for a refund?", "shopping.returns.ask"),
     # registries
     ("Where can I find my brother's wedding registry?", "shopping.gift.find_registry"),
     ("We're expecting our first child. What are the must haves for a baby registry?", "shopping.gift.baby_registry"),
@@ -147,6 +163,10 @@ NEAR_MISSES = [
     "My kid got lost at the park. What should I do?",
     "How much does it cost to park at the mall?",
     "I need to make a packing list for camping. Where do I start?",
+    "I owe my friend an apology. How do I make it up fast?",
+    "How do I file my tax return?",
+    "When I return from my trip, how do I get over jet lag?",
+    "I need to return my library books. How long can I keep them?",
 ]
 
 
