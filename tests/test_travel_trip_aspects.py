@@ -80,7 +80,7 @@ class TripAspectsTest(unittest.TestCase):
 
     def test_layover_reads_the_time(self):
         self.assertIn("40 minutes", ask("I have a 40 minute layover in Atlanta. Is that enough?").text)
-        self.assertIn("comfortable", ask("Is a three hour layover enough to make my connection?").text)
+        self.assertIn("Three hours leaves plenty", ask("Is a three hour layover enough to make my connection?").text)
 
 
 if __name__ == "__main__":

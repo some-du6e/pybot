@@ -61,7 +61,7 @@ ASPECTS = [
                   r"is (a week|one week|two weeks|\w+ days) enough", r"(days|nights) (is|are) enough",
                   r"how many (islands|cities|towns|places|countries|stops|parks) (can|should|could|do) (i|we) "
                   r"(see|visit|do|fit|cover)",
-                  # "How should we split our time between Tokyo, Kyoto and Osaka?"
+                  # "How do we divide our days between Rome and Florence?"
                   r"(split|divide|spread|balance|allocate|share|break up) (up )?(our|my|the) (time|days|nights|week|weeks)",
                   r"how (many days|many nights|long) (in|at|for) each", r"(days|nights|time) (in|at) each"]),
     ("budget", [r"on a budget", r"budget", r"cheap\w*", r"inexpensive", r"affordable", r"expensive", r"pricey",
