@@ -248,11 +248,14 @@ class SleepAspects(object):
         # A specific aspect in the ask; then one from the context when the ask names nothing or only
         # asks generally ("I keep waking up exhausted. What could be the reason?"); then a general row.
         passes = [(specific, focus, True)]
-        if rest and (vague or any(r.rx.search(focus) for r in general)):
-            passes.append((specific, rest, False))
-        passes.append((general, focus, True))
-        if vague:
-            passes.append((general, rest, False))
+        if any(r.rx.search(focus) for r in specific):
+            passes = passes[:1]  # the ask names an aspect with no cell for it: another module's ask
+        else:
+            if rest and (vague or any(r.rx.search(focus) for r in general)):
+                passes.append((specific, rest, False))
+            passes.append((general, focus, True))
+            if vague:
+                passes.append((general, rest, False))
         for group, where, in_ask in passes:
             for row in group:
                 if row.rx.search(where):
