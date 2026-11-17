@@ -42,6 +42,8 @@ main moves every few minutes and its drift lands in the printed delta.
 | examples focus score 0.72 -> 0.60 / 0.56 / 0.52 | -0.05 / -0.02 / -0.01 | +0.16 / +0.17 / +0.19 | merged at 0.52 |
 | examples lists end with the topic's follow-up question | +0.22 | +0.10 | 63/28 better/worse |
 | ... skipping questions that offer a choice the user already made ("something creative") | +0.26 | +0.14 | merged |
+| knowledge answers end with the topic's follow-up question | +0.05 | +0.10 | 29/20 better/worse |
+| ... only for non-factual asks, as fallback tips (`modules/follow_up.py`) | +0.06 | +0.12 | merged |
 | examples context score 0.62 -> 0.44 | +0.03 | -0.19 | dropped |
 | examples context score 0.62 -> 0.56 | +0.02 | 0.00 | dropped, no val change |
 | examples treats singular "What's a good X?" as a list ask | -0.54 | -0.02 | dropped |
@@ -61,8 +63,10 @@ main moves every few minutes and its drift lands in the printed delta.
   but nothing in Entertainment, Sleep and Music: the topic rows there fit dev only.
 - A list loses to a specific answer that matched on more signals, and singular asks ("What's a
   good pose to start with?") want one pick with a reason, not a list.
-- A short follow-up question pays wherever the answer is generic enough to invite one: +0.66 val
-  for fallback tips (docs/fallback.md), +0.14 for lists. Don't ask what the user already said.
+- A short follow-up question pays wherever the answer invites one: +0.66 val for fallback tips
+  (docs/fallback.md), +0.14 for lists, +0.12 for knowledge answers to advice asks. After a
+  fact it costs. Don't ask what the user already said. `modules/follow_up.py` holds the rules;
+  try it on another module's advice answers before writing a new question table.
 - Probe with this pool's shapes. About 26% of prompts open "I'm looking for...", 15% "I'm
   learning about / interested in...", 6% "I'm having trouble...". Plausible chat shapes that
   this pool lacks ("My X keeps doing Y. Any ideas?") move neither dev nor val.

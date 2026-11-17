@@ -28,7 +28,7 @@ words on each, plus one useful tip, in 160 to 400 characters.
    shoes smell bad", "my bread always comes out dense"); a replacement cue ("finally died",
    "worn out", "anymore") keeps the list.
 5. The reply ends with the follow-up question of the message's fallback topic (`ask` in
-   `pybot/topics/`), within 450 characters, unless the row already asks or invites ("Tell me a
+   `pybot/topics/`, added by `modules/follow_up.py`), within 450 characters, unless the row already asks or invites ("Tell me a
    genre you enjoy...") or the question offers a choice the user already made ("I want a
    creative hobby" skips "creative, active or relaxing?"). Write rows without a closing question.
 6. Each `also` group adds 0.02. Among matching rows the most specific wins: content words in
