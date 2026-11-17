@@ -32,6 +32,12 @@ babies, pregnancy; "a baby shower" still matches) and `first(turn, rows, default
 
 ## Living next to the examples module
 
+`pybot/knowledge/lists/food_more.py` adds narrower list rows: soft drinks, exotic fruits, burger and
+pancake toppings, fast food chains, sauces and hot sauces (weight 0.05 over `meals.dips`, whose `sauce*`
+answers with dips), sushi rolls, fish to eat, rice and apple varieties, candy, chip flavors, crunchy snacks.
+Keep weak qualifiers out of their triggers: "different fruits to try" took the exotic-fruit list and "eat
+less fast food" the chains list until their `not` lists covered cutting back (2 val replies got worse).
+
 `pybot/knowledge/lists/food.py` and `lists/ideas.py` (examples module, 0.72 on list asks, priority 2)
 already answer plain list asks: popular desserts, types of tea, breakfast foods, quick dinners. So:
 
