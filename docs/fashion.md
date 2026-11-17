@@ -141,3 +141,32 @@ Lessons:
   budget, looking expensive, work, colors and comfort, deferring to personal-style asks.
 - Naming current pieces ("wide-leg trousers, a suede jacket or a burgundy knit") lifted the
   trends-into-style advice from 0.75 to 0.80 on dev: abstract advice loses to examples.
+
+Round 3 (task #42, L1-w19, 2026-11-17):
+
+- `vintage.py`: telling real vintage, styling it, cleaning it, vintage vs retro, labels, eras, "is it worth
+  it". Each needs its ask plus "vintage"/"retro" and a clothes word; a plain "most popular vintage" keeps the
+  `fashion.vintage` topic tip (dev 0.90). This moved one val prompt from the topic tip: val +0.11.
+- `inspiration.py`: where to find inspiration, a signature style, style quizzes, outfit formulas for "inspiration
+  for my wardrobe", seasonal wardrobe ideas (trend asks stay with trends, which score higher), and
+  `fashion.inspiration.personal`, which answers by the detail after "I'm trying to find my personal style" (looks
+  good on me, comfortable, as a man, basics, work, describing it) and returns "" otherwise, so the topic tip still
+  answers "not sure where to start".
+- `care_items.py`: care for about 30 items ("take care of", "look after", "maintain", "clean", "wash"), at weight
+  -0.15 so care.py's job-specific entries win. Buying guides step aside for care and styling asks (`NOT_BUYING`).
+- `weather_wear.py`: "Should I wear boots tomorrow?", "warm enough to wear a dress?": a rule of thumb per piece.
+- Every occasion entry asks its own follow-up (or none for funerals, black tie, court, religious services): the
+  topic questions asked "What's the occasion?" after the occasion was named, or a party planner's guest count.
+  `accessory.for_outfit`: accessories and jewelry for a named outfit (colors_with only matched colors).
+- Topics: `fashion.wear.general` (an area default, so specific topics rank above it) answers "what should I wear on
+  a train / for errands"; the `fashion.general` tip starts from dressing for the situation, since its traffic is
+  clothes-word asks with no better answer (val +0.095: a Transportation and a Weather prompt, 0 dev).
+- Near-miss guards: the loungewear row keeps to home and bare asks (comfort.py answers hot, cold, walking, school,
+  fall/spring, gardening); seasonal and weekend activity rows step aside for wardrobe words; art, music,
+  instruments, history and safety gear ("wear a seatbelt") stay out of the fashion topics and the accessories row.
+- Where val Fashion goes now (path ablations): occasion entries 5 (weddings, business attire), trend rows 6, list
+  rows 8 (loungewear 3), other knowledge 3 or so, topic tips 1 (`fashion.personal_style`, about 0.5: a "personal
+  style" ask with a detail none of the new branches match). Care, accessories, occasion follow-ups, weather wear,
+  outfit inspiration and the comfort settings moved no val reply: they are for unseen prompts.
+- Switching a path off and reading the better/worse split of changed val replies finds mis-served paths cheaply
+  (topics, list rows, entry prefixes); stop at the path, since narrowing to a prompt's words overfits val.
