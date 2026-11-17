@@ -72,7 +72,9 @@ NEEDS = [
      "not": [r"bus", r"train", r"subway", r"metro", r"tram", r"ferry", r"plane", r"flights?", r"airline\w*",
              # college admission is not a ticket: "rolling admission", "applying for admission"
              r"rolling", r"colleges?", r"universit\w*", r"apply\w*", r"applicat\w*", r"admitted",
-             r"(?:law|med|medical|grad|graduate|business|nursing) school"],
+             r"(?:law|med|medical|grad|graduate|business|nursing) school",
+             # a standing floor, not a price: "general admission or reserved seats?" (modules/venues.py)
+             r"general admission"],
      "answers": [
          "Prices change by date and age group, so the official website has the current price, and booking online ahead "
          "is often cheaper than paying at the gate. Ask about student, senior, family or membership deals, and look "
