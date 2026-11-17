@@ -1,5 +1,5 @@
-"""Creative hobbies narrowed by what the user wants from one: "I'm looking for a new hobby,
-something creative. Can you recommend something relaxing?" (format in __init__.py: rows have
+"""Creative hobbies narrowed by what the user wants from one: "I want a creative pastime. Can
+you suggest something relaxing?" (format in __init__.py: rows have
 `names`, the qualifier phrases, and `text`). Used only when the message asks for something
 creative, so each list holds creative picks for that need."""
 

@@ -5,20 +5,20 @@
 
 | intent | example | table | score |
 |---|---|---|---|
-| collect | "I'm a stamp collector. How do I keep them organized / what are they worth / where do I find more?" | COLLECTIONS (store, value, find, start) | 0.66 |
+| collect | "My coin collection is a mess / what is it worth / where do I find more?" | COLLECTIONS (store, value, find, start) | 0.66 |
 | skill | "How do I take portraits?", "How do I mix colors?", "How do I cast on?" | SKILLS | 0.82 |
 | gear | "What's the best paint for beginners?", "Do I need an easel?" | GEAR | 0.70 |
 | facet | "What do I need to start candle making?", "Is pottery hard?", "Should I take a class?" | HOBBIES cells | 0.68 |
-| likes | "I'm looking for a new hobby. I've always liked music." | INTERESTS | 0.66 |
+| likes | "I want a creative pastime, and I adore fashion." | INTERESTS | 0.66 |
 | take | "What do you think about pottery?", "Is woodworking a good hobby?" | HOBBIES `take` | 0.72 |
 | kinds | "I want a creative hobby. Something relaxing / cheap / at home?" | KINDS | 0.66 |
 
 Notes for the next agent:
 
-- The pool asks "I'm <context>. <ask>?": "I'm looking for a new hobby, something creative.",
-  "I'm interested in painting as a hobby.", "I'm a stamp collector." The subtopics seen on dev
-  are creative hobbies, collecting, photography, painting, playing music, game development,
-  gardening and books. Probe the asks people make inside each subtopic, not more subtopics.
+- Prompts open with a context sentence (wanting a creative hobby, having taken up painting or
+  photography, collecting stamps) and then ask one thing. The subtopics seen on dev are creative
+  hobbies, collecting, photography, painting, playing music, game development, gardening and
+  books. Probe the asks people make inside each subtopic, not more subtopics.
 - `loose` names (cooking, writing, painting, music, running) need a hobby word in the message,
   so house painting, cover letters and fitness asks stay with their areas. Skill and gear rows
   list the hobbies they belong to; `alone` rows ("sewing machine", "read sheet music") match

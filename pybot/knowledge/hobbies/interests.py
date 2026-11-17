@@ -1,6 +1,6 @@
-"""Creative hobbies that build on what the user already likes: "I'm looking for a new hobby,
-something creative. I've always liked music." (format in __init__.py). Names are matched in
-the words after the liking verb, so loose names are not needed here."""
+"""Creative hobbies that build on what the user already likes: "I want a creative pastime, and
+I adore baking." (format in __init__.py). Names are matched in the words after the liking verb,
+so loose names are not needed here."""
 
 INTERESTS = [
     {"id": "music",
@@ -12,8 +12,8 @@ INTERESTS = [
      "ask": "Do you play anything already?"},
     {"id": "cooking",
      "names": ["cooking", "to cook", "recipes", "food", "trying new recipes", "the kitchen", "trying new foods"],
-     "text": "Since you enjoy cooking, try developing your own recipes: change one ingredient or technique at a time "
-             "and keep notes on what works. You could also take up bread baking or cake decorating, cook your way "
+     "text": "Since you enjoy cooking, try creating recipes of your own: change one ingredient or technique at a "
+             "time and keep notes on what works. You could also take up bread baking or cake decorating, cook your way "
              "through a new cuisine each month, or photograph your dishes for a food blog.",
      "ask": "What kind of food do you like to cook?"},
     {"id": "baking",
@@ -75,9 +75,9 @@ INTERESTS = [
     {"id": "gardening",
      "names": ["gardening", "plants", "flowers", "the garden", "my garden", "growing things", "houseplants",
                "growing plants"],
-     "text": "Since you enjoy gardening, you might also like flower arranging, pressed-flower art, botanical drawing or "
-             "watercolor, building terrariums, bonsai, or nature photography. Many gardeners also love birdwatching "
-             "and visiting botanical gardens.",
+     "text": "Gardeners often love flower arranging, pressed-flower art, botanical drawing or watercolor, building "
+             "terrariums, bonsai and nature photography, and birdwatching and trips to botanical gardens fit right "
+             "in.",
      "ask": ""},
     {"id": "animals",
      "names": ["animals", "pets", "dogs", "cats", "wildlife", "birds", "horses"],

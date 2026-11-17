@@ -1,8 +1,12 @@
 """Keeping a collection in order: storing, sorting, protecting and cataloging (format in
-__init__.py). Display ideas stay with the hobbies.collecting topic in pybot/topics/leisure.py."""
+__init__.py). Display ideas stay with the hobbies.collecting topic in pybot/topics/leisure.py.
+`alone` names imply a collection by themselves ("my vinyl records", "old coins"); the other names
+need a word like "collection" or "collector" in the message, since "records" or "stamps" alone
+are often tax records or postage."""
 
 COLLECTIONS = [
     {"id": "stamps",
+     "alone": ["stamp album", "stamp albums", "stockbook", "philately", "rare stamps", "old stamps", "vintage stamps"],
      "names": ["stamp", "stamps", "philately", "philatelist", "philatelic"],
      "value": "Look each stamp up in a catalog like Scott or Stanley Gibbons, which lists values by condition, then "
               "compare recent sold prices on eBay or at stamp auctions; most common stamps are worth only cents. "
@@ -19,6 +23,7 @@ COLLECTIONS = [
               "upright somewhere cool and dry, and use a catalog like Scott or Stanley Gibbons to identify them.",
      "ask": "Do you collect a particular country or theme?"},
     {"id": "coins",
+     "alone": ["old coins", "rare coins", "vintage coins", "antique coins", "foreign coins", "silver coins", "coin album", "state quarters"],
      "names": ["coin", "coins", "numismatics", "numismatist", "numismatic"],
      "value": "A coin's value depends on rarity, condition and demand: check the date and mint mark (a small letter "
               "like D or S), look it up in the Red Book or on PCGS CoinFacts, and compare recent sold prices on "
@@ -34,6 +39,7 @@ COLLECTIONS = [
               "somewhere cool and dry, and keep a simple list or spreadsheet of what you have.",
      "ask": "Do you focus on a particular country or era?"},
     {"id": "cards",
+     "alone": ["trading cards", "pokemon cards", "baseball cards", "sports cards", "football cards", "basketball cards", "hockey cards", "magic cards", "yugioh cards"],
      "names": ["trading card", "trading cards", "pokemon cards", "pokemon card", "baseball cards", "sports cards",
                "football cards", "basketball cards", "hockey cards", "magic cards", "yugioh cards", "card collection",
                "tcg"],
@@ -45,6 +51,7 @@ COLLECTIONS = [
               "away from sunlight and damp, and track what you own in a spreadsheet or collection app.",
      "ask": ""},
     {"id": "vinyl",
+     "alone": ["vinyl records", "vinyl", "vinyls", "lps", "vinyl lps"],
      "names": ["vinyl", "vinyls", "records", "record collection", "vinyl records", "lps"],
      "value": "Find the exact pressing on Discogs by matching the catalog number and the code etched in the run-out "
               "groove, then check its recent sales. First pressings, rare releases and near-mint records with "
@@ -56,6 +63,7 @@ COLLECTIONS = [
               "Sort them by artist or genre, and catalog them for free on Discogs.",
      "ask": ""},
     {"id": "comics",
+     "alone": ["comic books", "comic book", "comics", "manga"],
      "names": ["comics", "comic books", "comic book", "comic", "manga"],
      "value": "Look up the issue's recent sold prices on eBay or GoCollect: first appearances of major characters, key "
               "issues and older comics in great condition are worth the most. Professional grading by CGC can "
@@ -65,6 +73,7 @@ COLLECTIONS = [
               "and track your collection in a spreadsheet or an app like League of Comic Geeks.",
      "ask": ""},
     {"id": "toys",
+     "alone": ["action figures", "funko pops", "vintage toys", "hot wheels", "diecast cars"],
      "names": ["toys", "vintage toys", "action figures", "action figure", "funko pops", "funko", "figurines",
                "dolls", "diecast", "die cast", "model cars", "hot wheels", "lego sets"],
      "store": "Sort toys by line, series or era into clear, labeled bins with dividers, keep boxed pieces upright and "
@@ -72,6 +81,7 @@ COLLECTIONS = [
               "IKEA Detolf keep displayed pieces dust-free, and a photo inventory helps for insurance.",
      "ask": ""},
     {"id": "rocks",
+     "alone": ["minerals", "fossils", "crystals", "gemstones"],
      "names": ["rocks", "minerals", "crystals", "fossils", "gems", "gemstones", "rock collection", "shells",
                "seashells"],
      "store": "Keep specimens in egg cartons or compartment boxes (tackle or bead boxes work well), each with a small "
@@ -79,6 +89,7 @@ COLLECTIONS = [
               "colorful minerals out of sunlight so they don't fade, and number each piece to match a notebook.",
      "ask": ""},
     {"id": "postcards",
+     "alone": ["vintage postcards", "old postcards"],
      "names": ["postcards", "postcard"],
      "find": "Flea markets, antique shops, estate sales and postcard shows are full of vintage cards, and eBay and "
              "Etsy have huge selections. Postcrossing lets you swap new postcards with people all over the world.",
@@ -93,6 +104,7 @@ COLLECTIONS = [
               "pairs you wear so the soles don't crumble from sitting unworn for years.",
      "ask": ""},
     {"id": "books",
+     "alone": ["rare books", "first editions"],
      "names": ["books", "book collection", "first editions", "rare books"],
      "store": "Shelve books upright, not packed too tight, out of direct sunlight and away from damp walls, and sort "
               "them by genre, author or series. Protect dust jackets with clear covers, and catalog them in a free "

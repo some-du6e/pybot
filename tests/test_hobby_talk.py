@@ -24,7 +24,7 @@ class TakeTest(unittest.TestCase):
             ("Is origami a good hobby for a beginner?", "hobby.origami.take"),
             ("My friends say I should find a hobby. Should I try scrapbooking?", "hobby.scrapbooking.take"),
             ("I'm after a creative outlet. What's your opinion on watercolor?", "hobby.watercolor.take"),
-            ("I want a new hobby, something creative. What do you think of writing?", "hobby.creative_writing.take"),
+            ("I want a fresh pastime, ideally creative. What do you reckon about writing?", "hobby.creative_writing.take"),
             ("I'm looking for a hobby I can do in my spare time. What do you think about baking?", "hobby.baking.take"),
             ("Do you think embroidery is a relaxing hobby?", "hobby.embroidery.take"),
             ("I've been wanting to try birdwatching. Is it worth it?", "hobby.birdwatching.take"),
@@ -62,7 +62,7 @@ class LikesTest(unittest.TestCase):
     def test_hobbies_that_build_on_a_liking(self):
         for msg, want in [
             ("I want a creative hobby. I really love music.", "hobby.likes.music"),
-            ("I'm searching for a new hobby, something creative. I'm really into fashion.", "hobby.likes.fashion"),
+            ("I'm hunting for a creative pastime. I'm really into fashion.", "hobby.likes.fashion"),
             ("What creative hobbies would suit someone who loves reading?", "hobby.likes.reading"),
             ("I'm looking for a hobby. I've always enjoyed being outdoors. Any ideas?", "hobby.likes.nature"),
             ("I need a new creative hobby. I love making things with my hands.", "hobby.likes.hands"),
@@ -77,7 +77,7 @@ class LikesTest(unittest.TestCase):
             ("I'm looking for a creative hobby. Can you suggest something calming?", "hobby.kinds.relaxing"),
             ("I want a creative hobby but I'm on a tight budget. Any ideas?", "hobby.kinds.cheap"),
             ("I want a creative hobby, but I'm not very artistic.", "hobby.kinds.untalented"),
-            ("I'm looking for a new creative hobby I can do from home. Any suggestions?", "hobby.kinds.home"),
+            ("I'd like a creative hobby I can do from home. Any suggestions?", "hobby.kinds.home"),
         ]:
             with self.subTest(msg=msg):
                 self.assertEqual(note(msg), want)
@@ -103,6 +103,9 @@ class CollectionTest(unittest.TestCase):
             ("I want to start a stamp collection. How do I begin?", "hobby.collect.stamps.start"),
             ("I've got a big collection of vinyl. Are any of my records valuable?", "hobby.collect.vinyl.value"),
             ("I collect antique teapots. Where's the best place to find new ones?", "hobby.collect.any.find"),
+            ("My vinyl records are piling up. How should I store them?", "hobby.collect.vinyl.store"),
+            ("Are my old comic books worth anything?", "hobby.collect.comics.value"),
+            ("My kids have a ton of Pokemon cards. How can we keep them organized?", "hobby.collect.cards.store"),
         ]:
             with self.subTest(msg=msg):
                 self.assertEqual(note(msg), want)
@@ -139,7 +142,7 @@ class GearSkillTest(unittest.TestCase):
 
     def test_more_facets(self):
         for msg, want in [
-            ("I'm interested in painting as a hobby. Who are some famous painters I should know?", "hobby.painting.famous"),
+            ("I've just started painting for fun. Who are some famous painters I should know?", "hobby.painting.famous"),
             ("I paint as a hobby. How can I get better at it?", "hobby.painting.improve"),
             ("I'm into photography as a hobby. Can I just use my phone?", "hobby.photography.phone"),
             ("I want to learn an instrument. Should I take lessons or teach myself?", "hobby.instrument.class"),
@@ -156,7 +159,7 @@ class NearMissTest(unittest.TestCase):
             "I'm painting my kitchen cabinets. What supplies do I need?",
             "I'm painting the living room walls. Any tips for a beginner?",
             "I'm buying a camera for my job. What do you think about the Sony a6400?",
-            "What do you think about cooking for a crowd of twenty?",
+            "Any thoughts on cooking for a crowd of twenty?",
             "I'm writing my resume. How do I get started?",
             "We collect rainwater in barrels. How should we store it?",
             "I'm collecting survey data. How should I organize it?",
@@ -177,6 +180,9 @@ class NearMissTest(unittest.TestCase):
             "What's a good microphone for my podcast?",
             "How do I take care of my dog's teeth?",
             "I'm a coin collector. What are the rarest coins in the world?",
+            "How should I store my tax records?",
+            "Where can I buy stamps?",
+            "What do you think about flu shots?",
         ]:
             with self.subTest(msg=msg):
                 self.assertNotEqual(reply(msg).module, "hobby_talk", msg)

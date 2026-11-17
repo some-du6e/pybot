@@ -1,21 +1,21 @@
 """Creative hobbies: the bot's take on a hobby, starter answers for each craft and art (gear,
 techniques, facets), hobbies that build on what the user likes, and collections.
 
-    "I'm looking for a new hobby, something creative. What do you think about pottery?"   take
-    "I'm thinking of taking up knitting. Would it be a good hobby?"                      take
-    "I'm interested in candle making. What do I need to get started?"                   facet
-    "I'm into calligraphy. Is it hard to learn?"                                         facet
-    "I'm interested in painting as a hobby. What kind of brushes should I buy?"          gear
-    "I'm interested in photography as a hobby. How do I take photos at night?"           skill
-    "I'm looking for a new hobby. I've always liked music, so maybe something related."  likes
-    "I want a creative hobby. Can you suggest something relaxing?"                       kinds
-    "I'm a stamp collector. How should I keep my stamps organized?"                      collect
+    "I want a creative pastime. What's your view on pottery?"          take
+    "I'm thinking of taking up knitting. Would it be a good hobby?"    take
+    "I'd love to try candle making. What do I need?"                   facet
+    "I'm into calligraphy. Is it hard to learn?"                       facet
+    "I paint for fun. Which brushes should I buy?"                     gear
+    "Photography is my new thing. How do I shoot the night sky?"       skill
+    "I need a new pastime, and I adore fashion."                       likes
+    "I want a creative hobby. Can you suggest something relaxing?"     kinds
+    "My vinyl records are piling up. How should I store them?"         collect
 
 Rows are data in pybot/knowledge/hobbies/ (HOBBIES, GEAR, SKILLS, INTERESTS, KINDS and
 COLLECTIONS; formats in that folder's __init__.py). Names are whole-word phrases of the
 normalized text. A row's `loose` names ("cooking", "writing", "painting") only count when the
-message is about hobbies ("hobby", "creative", "free time"...), so "What do you think about
-cooking for a crowd?" or "I'm writing a cover letter" stay with their own areas.
+message is about hobbies ("hobby", "creative", "free time"...), so "Any thoughts on cooking
+for a crowd?" or "I'm writing a cover letter" stay with their own areas.
 
 Each intent answers only the ask it recognizes and returns nothing otherwise: definitions
 ("what is macrame") go to the glossary, "X or Y" to compare, "popular X" to examples and the
@@ -81,8 +81,8 @@ _YES_GROUPS = frozenset(("f", "j", "k", "l"))   # yes/no asks: the take opens wi
 
 _MAKE = r"(?:make|knit|crochet|sew|paint|draw|build|carve|stitch|fold|bake|write|sketch|photograph|shoot)"
 
-# Facets of a hobby, tried in order: the first that matches the ask decides, so "What do I need to
-# get started?" is a supplies ask, never a start ask. A row without a class cell answers "Where can
+# Facets of a hobby, tried in order: the first that matches the ask decides, so "What should I buy
+# to begin?" is a supplies ask, never a start ask. A row without a class cell answers "Where can
 # I learn pottery?" with its start cell (_FALL).
 _FACETS = (
     ("supplies", re.compile(
@@ -232,8 +232,8 @@ _CHOICE = re.compile(r"\b(?:or|than|versus|vs|instead of|compared to|compared wi
 
 def _open_ask(focus, skip):
     """True when the ask clause only asks for ideas, or states the need for a hobby, so a reply built
-    from the rest of the message answers it: "Any ideas?", "I'm searching for a new hobby, something
-    creative." `skip` holds words the reply already covers (the interest or need itself)."""
+    from the rest of the message answers it: "Any ideas?", "I need a hobby that lets me make
+    things." `skip` holds words the reply already covers (the interest or need itself)."""
     if "?" not in focus and _HOBBY.search(focus):
         return True
     return not [w for w in focus.split() if w not in _GENERIC and w not in skip]
@@ -315,12 +315,14 @@ class HobbyTalk(object):
         self.interests = _Rows(_gather("INTERESTS"))
         self.kinds = _Rows(_gather("KINDS"))
         self.collections = _Rows(_gather("COLLECTIONS"))
+        self.collect_alone = _Rows([{"id": r["id"], "names": r["alone"], "row": r}
+                                    for r in self.collections.rows if r.get("alone")])
         generic = [r for r in self.collections.rows if r.get("generic")]
         self.any_collection = generic[0] if generic else None
         # Likes and needs ("I love music", "something relaxing") count only in a hobby context, so
         # the context words route them; hobby, item and collection names route the other intents.
         self.keywords = frozenset(_words(self.hobbies.rows) | _words(self.gear.rows) | _words(self.skills.rows)
-                                  | _words(self.collections.rows) | set("""
+                                  | _words(self.collections.rows) | _words(self.collect_alone.rows) | set("""
             hobby hobbies pastime pastimes creative creatively crafts craft crafty crafting artistic artsy free
             spare downtime skill activity beginner beginners fun collect collects collected collecting collection
             collections collector collectors collectible collectibles collectable collectables philately
@@ -441,15 +443,21 @@ class HobbyTalk(object):
                          "hobby.kinds.%s" % row["id"])
 
     def _collect(self, turn, ctx, focus, others, hobby):
-        if not _COLLECTION.search(turn.text) or _NOT_COLLECTION.search(turn.text):
+        if _NOT_COLLECTION.search(turn.text):
             return None
+        named = None
+        if not _COLLECTION.search(turn.text):
+            named = self.collect_alone.first(turn.text, True, turn.text)
+            if named is None:
+                return None
+            named = named["row"]
         for facet, rx in _COLLECT_FACETS:
             # The value, find and start facets must be asked; keeping things in order may be the context.
             if not rx.search(focus if facet != "store" else turn.text):
                 continue
             if facet == "store" and _DISPLAY.search(focus) and not rx.search(focus):
                 return None
-            row = self.collections.first(turn.text, True, turn.text)
+            row = named or self.collections.first(turn.text, True, turn.text)
             text = (row or {}).get(facet) or (self.any_collection or {}).get(facet)
             if not text:
                 return None
