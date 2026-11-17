@@ -23,9 +23,25 @@ from ..understanding.normalize import normalize
 
 _SENTENCES = re.compile(r"(?<=[.!?;:])\s+|\n+")
 
+# Frames that embed "what X is": "I don't really understand what X is", "I'm not quite sure what it means".
+_NOT_KNOW = (r"(?:i (?:do not|did not|never) (?:really |quite |fully |exactly |even )?(?:know|knew|understand|understood"
+             r"|get|got)|i have (?:never )?(?:really )?(?:no idea|no clue|understood|known)|no idea|not (?:really |quite "
+             r"|exactly |entirely |totally |too |so )?sure|i (?:still )?wonder|wondering|i can not remember|i do not remember"
+             r"|i forgot|i forget|(?:i am )?trying to (?:understand|figure out|work out))")
+# "Explain X like I'm five", "in plain language": the user wants it simple, which a definition is.
+_SIMPLY = (r"(?:(?:like|as if) i (?:am|was|were) (?:a |an )?(?:five|5|six|6|ten|10|kid|little kid|child|toddler|beginner"
+           r"|complete beginner|total beginner|(?:five|5|six|6|ten|10) year old)|(?:to|for) (?:a |an )?(?:five|5|six|6|ten"
+           r"|10) year old|for dummies|eli5|in (?:simple|simpler|plain|easy|lay|layman|laymans|layman's|everyday|basic"
+           r"|kid friendly) (?:terms|words|language|english)|in (?:a|an) (?:simple|easy|basic) way|in a few words"
+           r"|in one sentence|simply)")
+
 # Patterns run on one normalized sentence with any trailing "?" removed. The leading ".*"
 # makes each one take the last ask in the sentence ("i was wondering what is a lever").
 _ASKS = (
+    # Before the "it" asks, which would take the "what it is" at its end.
+    ("def", re.compile(r".*(?:^| )(?:heard|read|seen|hearing|reading) (?:of|about) (?P<s>.+?)(?: lately| recently)?"
+                       r"(?: but| and) (?:i )?(?:am |i am )?(?:do not know|not sure|have no idea|wonder|was wondering)"
+                       r" (?:exactly )?(?:what (?:it is|they are|that is|it means|those are)|how (?:it works|they work|that works))$")),
     ("it", re.compile(r"(?:^| )what (?:exactly |actually |really )?(?:is|are|was|were) (?:it|that|this|they|those|these)"
                       r"(?: exactly| actually| really| again)?$")),
     ("it", re.compile(r"(?:^| )what (?:does|do) (?:it|that|this|they|those) (?:mean|stand for)$")),
@@ -34,8 +50,18 @@ _ASKS = (
                            r"job|role) of (?:it|that|this|them|those|these)$")),
     ("it_does", re.compile(r"(?:^| )what is (?:its|their) (?:main |real |actual |primary |basic )?(?:purpose|point|use|"
                            r"function|job|role)$")),
-    ("it", re.compile(r"(?:^| )(?:can|could|would) you (?:please )?(?:tell me|explain) what (?:it|that|this|they) "
-                      r"(?:is|are|means|mean)$")),
+    ("it", re.compile(r"(?:^| )(?:(?:can|could|would) you (?:please )?(?:tell me|explain)|(?:do|does) (?:you|anyone) know"
+                      r"|" + _NOT_KNOW + r") what (?:it|that|this|they) (?:is|are|means|mean|was|were)"
+                      r"(?: exactly| actually)?$")),
+    # "I'm confused about X. Can you help me understand it?", "... Can you give me a simple definition?"
+    ("it", re.compile(r"(?:^| )(?:(?:can|could|would) you (?:please )?)?help me (?:to )?(?:understand|make sense of)"
+                      r" (?:it|that|this|them)(?: better| more| a bit| a little)?$")),
+    ("it", re.compile(r"(?:^| )(?:(?:can|could|would) you (?:please )?)?(?:give|tell|offer) me (?:a |an |the )?"
+                      r"(?:(?:simple|quick|short|basic|brief|clear|easy|good|plain|rough) )*(?:definition|explanation"
+                      r"|meaning)(?: of (?:it|that|this|them))?$")),
+    ("it", re.compile(r"(?:^| )what (?:is|are) (?:the|its|a) (?:(?:simple|quick|short|basic|brief|clear|easy|plain"
+                      r"|actual|exact|real) )*(?:definition|meaning)(?: of (?:it|that|this|them))?$")),
+    ("it", re.compile(r"(?:^| )what (?:does|do) (?:it|that|this|they|those) (?:refer to|refers to)$")),
     ("it_does", re.compile(r"(?:^| )what (?:exactly )?(?:does|do) (?:it|that|this|they|those|these) (?:actually )?do"
                            r"(?: exactly)?$")),
     ("it_for", re.compile(r"(?:^| )what (?:is|are) (?:it|that|this|they|those|these) (?:mainly |mostly |usually |"
@@ -46,7 +72,7 @@ _ASKS = (
     ("it", re.compile(r"^(?:so |and |but |ok |okay )?how (?:does|do) (?:it|that|this|they) (?:work|works)"
                       r"(?: exactly)?$")),
     ("it", re.compile(r"(?:^| )(?:(?:can|could|would) you (?:please )?)?(?:explain|describe) (?:it|that|this|them)"
-                      r"(?: to me| more| a bit| a little| further| in more detail| simply)*$")),
+                      r"(?: to me| more| a bit| a little| further| in more detail| simply| please|" + _SIMPLY + r")*$")),
     ("it", re.compile(r"(?:^| )(?:(?:can|could|would) you (?:please )?)?tell me (?:a bit |a little |more |something )?"
                       r"about (?:it|that|this|them)$")),
     ("use", re.compile(r".*(?:^| )what (?:is|are) (?P<s>.+?) (?:used for|used in|good for|for)$")),
@@ -58,19 +84,21 @@ _ASKS = (
     ("does", re.compile(r".*(?:^| )(?:i was wondering|i wonder|wondering|do you know|can you tell me|i want to know|"
                         r"not sure|curious about) what (?P<s>.+?) (?:does|do)$")),
     ("does", re.compile(r".*(?:^| )what (?:does|do) (?P<s>.+?) do(?: (?P<q>(?:in|on|at|during|within|inside) .+))?$")),
-    ("def", re.compile(r".*(?:^| )what (?:does|do) (?P<s>.+?) (?:mean|stand for)(?: (?:in|at|for|when|to|exactly) .+)?$")),
+    ("def", re.compile(r".*(?:^| )what (?:does|do) (?P<s>.+?) (?:mean|stand for|refer to|refers to)"
+                       r"(?: (?:in|at|for|when|to|exactly) .+)?$")),
     ("def", re.compile(r".*(?:^| )what is (?:meant by|the meaning of|the definition of|the term|the word) (?P<s>.+)$")),
-    ("def", re.compile(r"^(?:please )?(?:define|definition of|meaning of) (?P<s>.+)$")),
-    ("def", re.compile(r".*(?:^| )(?:heard|read|seen|hearing|reading) (?:of|about) (?P<s>.+?)(?: lately| recently)?"
-                       r"(?: but| and) (?:i )?(?:am |i am )?(?:do not know|not sure|have no idea|wonder|was wondering)"
-                       r" (?:exactly )?(?:what (?:it is|they are|that is|it means|those are)|how (?:it works|they work|that works))$")),
+    # "What do people mean by X?", "what does my teacher mean by X?"
+    ("def", re.compile(r".*(?:^| )what (?:do|does|did) (?!(?:it|that|this) )(?:\w+ ){1,2}?mean by (?P<s>.+)$")),
+    ("def", re.compile(r"^(?:please )?(?:(?:can|could|would|will) you (?:please )?)?(?:define|(?:(?:give|tell) me )?"
+                       r"(?:the |a )?(?:(?:simple|quick|short|basic|brief) )?(?:definition|meaning) of) (?P<s>.+)$")),
     ("heard", re.compile(r".*(?:^| )(?:(?:have|has|did) you (?:ever )?|^ever )(?:heard|hear) (?:of|about) (?P<s>.+)$")),
     ("heard", re.compile(r".*(?:^| )(?:do|did) you know (?:about|of) (?P<s>.+)$")),
     ("heard", re.compile(r".*(?:^| )are you familiar with (?P<s>.+)$")),
     ("def", re.compile(r".*(?:^| )(?:can|could|would|will) you (?:please )?(?:tell me|explain|explain to me|describe)"
                        r" what (?P<s>.+?) (?:is|are|means|mean)$")),
     ("def", re.compile(r".*(?:^| )(?:do you know|i do not know|i am not sure|not sure|i wonder|wondering|"
-                       r"i would like to know|i want to know|i need to know|curious|asked me|asked us|asked)"
+                       r"i would like to know|i want to know|i need to know|curious|asked me|asked us|asked|"
+                       r"explain(?: to me)?|" + _NOT_KNOW + r")"
                        r" what (?P<s>.+?) (?:is|are|means|mean|was|were)(?: and .+)?$")),
     ("def", re.compile(r".*(?:^| )what is the (?:significance|symbolism|importance|origin) of (?P<s>.+)$")),
     # "What do cherry blossoms symbolize in Japan?", "Why are cows sacred in India?": answered only by a
@@ -90,6 +118,12 @@ _ASKS = (
     ("explain", re.compile(r".*(?:^| )how (?:does|do) (?P<s>.+?) (?:work|works|function)(?: exactly)?"
                            r"(?: (?P<q>(?:in|on|at|during|within|inside) .+))?$")),
     ("explain", re.compile(r".*(?:^| )(?:can|could|would) you (?:please )?explain (?P<s>.+?)(?: to me)?$")),
+    # "Can you explain how compound interest works?", "I'm not sure how a vaccine works."
+    ("explain", re.compile(r".*(?:^| )(?:explain|describe|tell me|show me|understand|know|wondering|wondered|wonder|sure|curious"
+                           r"|idea|learn|figure out)(?: to me)? how (?P<s>.+?) (?:works|work|functions|function)"
+                           r"(?: exactly)?$")),
+    # The bare imperative: "Explain photosynthesis to me like I'm five."
+    ("explain", re.compile(r"^(?:please |so |ok |okay )?(?:explain|describe) (?:to me )?(?P<s>.+?)(?: to me)?$")),
     ("def", re.compile(r".*(?:^| )what (?:exactly |actually |really )?(?:is|are|was|were) (?P<s>.+)$")),
     # A closing statement: "I'm a teacher and I'm interested in learning more about blended learning."
     ("about", re.compile(r".*(?:^| )(?:interested in|want to learn|wanted to learn|would like to learn|"
@@ -111,7 +145,7 @@ _TRAIL = re.compile(r"(?:\s+(?:exactly|actually|really|again|anyway|though|then|
                     r"in simple terms|in simple words|in plain english|in a nutshell|in layman's terms|in general|"
                     r"for kids|for a kid|for children|for a child|for beginners|for a beginner|to me|to a kid|"
                     r"to a child|to a beginner|all about|anyways|in the classroom|in my classroom|in classrooms|"
-                    r"in education|in schools|in teaching|for my students|for my classroom|in my class))+$")
+                    r"in education|in schools|in teaching|for my students|for my classroom|in my class|" + _SIMPLY + r"))+$")
 # Where a qualifier starts after the name: "producers in a food chain", "magnetism and how does it work".
 _QUALIFIER = re.compile(r" (?:in|on|at|during|within|when|while|inside|among|for|according to|"
                         r"and (?:how|why|what|where|when|who|which|is|are|can|could|does|do|should|would|will)) ")
@@ -136,14 +170,24 @@ _INTRO = frozenset("about of on in into with called named try trying tried doing
                    "watching playing buying buy getting get taking take joining join is are was were like love enjoy "
                    "discovered mentioned recommended suggested for exploring explore curious understand understanding "
                    "research researching into tried joined bought got found watched noticed be become becoming as "
-                   "write writing wrote uses celebrate celebrates celebrated celebrating".split())
-_SKIP_BEFORE = frozenset(("a", "an", "the", "this", "these", "that", "those", "some", "something", "so", "thing"))
+                   "write writing wrote uses celebrate celebrates celebrated celebrating understood across explained "
+                   "taught covered covering discussed discussing learned learnt encountered introduced".split())
+# "I keep hearing the term inflation": a word naming the name ("term", "word") is skipped like an article.
+_SKIP_BEFORE = frozenset(("a", "an", "the", "this", "these", "that", "those", "some", "something", "so", "thing", "term",
+                          "word", "phrase", "expression", "concept", "acronym", "abbreviation"))
 _CONTEXT_TRAIL = re.compile(r"(?:\s+(?:in school|at school|in class|in my class|in science class|in my science class|"
                             r"lately|recently|a lot|these days|right now|for a while|online|on the news|on tv|"
                             r"on social media|from a friend|from my friend|from friends|everywhere|so much|a bit|"
                             r"a little|more|today|this year|this week|at the moment|better|further|properly|"
                             r"for (?:taking notes|note taking|studying|my studies|school|exams|my exams|tests|"
-                            r"my tests|class|my class|my classes|my students|teaching|revision|memorizing)))+$")
+                            r"my tests|class|my class|my classes|my students|teaching|revision|memorizing)|"
+                            # where or when they met the name: "I came across X in a book", "someone mentioned X at work"
+                            r"in (?:a|an|the|my|our|his|her|their) (?:book|article|magazine|novel|newspaper|paper|podcast|"
+                            r"video|movie|film|show|documentary|lecture|meeting|textbook|game|song|story|news story|blog|"
+                            r"post|email|report|conversation|discussion|lesson|museum)|at work|at the office|at dinner|"
+                            r"at lunch|on (?:a|an|the) (?:podcast|show|website|blog|forum|video|documentary|radio)|"
+                            r"on youtube|on tiktok|on reddit|on instagram|the other day|yesterday|last week|last night|"
+                            r"this morning|earlier|earlier today|all the time|more and more))+$")
 # A school subject after the name is a qualifier: "the concept of slope in algebra".
 _SUBJECT_TRAIL = re.compile(r" (?:in|for) (?:my |our )?(?:science|biology|chemistry|physics|math|maths|algebra|geometry|"
                             r"calculus|statistics|graphing|history|geography|english|grammar|literature|art|music|"
@@ -157,6 +201,7 @@ _HEAD_NOUN = re.compile(r" (?:options?|services?|programs?|programmes?|apps?|met
                         r"idea|term|word|approach|strategy|style|trend|movement|lifestyle|cooking|training|practice|dance|"
                         r"music|genre|sport|game)$")
 _COMPARE = re.compile(r" (?:difference|differences|between|versus|vs|compared|compare|or) ")
+_CLAUSE_SPLIT = re.compile(r" (?:and|but|so|because) (?=i |we |he |she |they |it |my |our |now )")
 # A definition that already says what the thing is for can answer "what is X used for?".
 _SAYS_USE = re.compile(r"\b(?:used|use|uses|tool|device|instrument|machine|appliance|app|helps|lets|for|track|"
                        r"tracks|measures|stores|protects|keeps|makes|carries|controls|shows)\b")
@@ -195,7 +240,7 @@ class Glossary(object):
     # Every ask pattern contains one of these words.
     keywords = frozenset(("what", "heard", "hear", "hearing", "read", "reading", "seen", "define", "definition",
                           "meaning", "know", "familiar", "explain", "describe", "tell", "teach", "how", "does",
-                          "purpose", "function", "interested", "learn", "curious", "why"))
+                          "purpose", "function", "interested", "learn", "curious", "why", "understand"))
     priority = 3
 
     def __init__(self):
@@ -300,6 +345,13 @@ class Glossary(object):
         if t is None and " for " in sentence:
             # "i read about the jigsaw method for group work": the name comes before its purpose.
             t = self._name_at_end(sentence.rsplit(" for ", 1)[0].split(), wordset)
+        if t is None:
+            # "my son asked me about inflation and i did not know what to say": the name ends a clause.
+            parts = _CLAUSE_SPLIT.split(sentence)
+            for part in parts[:-1] if len(parts) > 1 else ():
+                t = self._name_at_end(_CONTEXT_TRAIL.sub("", part).split(), wordset)
+                if t is not None:
+                    break
         return t
 
     def _name_at_end(self, words, wordset):
