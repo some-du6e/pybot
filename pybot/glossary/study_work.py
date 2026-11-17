@@ -266,7 +266,7 @@ TERMS = [
     {"term": "part time job", "aka": ["part time", "part-time", "part time work"],
      "def": "A part-time job has fewer hours than full-time, usually under 30 to 35 hours a week, with more flexible "
             "schedules but often fewer benefits."},
-    {"term": "onboarding",
+    {"term": "onboarding", "aka": ["onboarding process", "employee onboarding", "new hire onboarding"],
      "def": "Onboarding is the process of welcoming and training a new employee: paperwork, meeting the team, learning "
             "the tools and getting up to speed, often over the first few weeks or months."},
     {"term": "probation period", "aka": ["probationary period"],
