@@ -40,6 +40,8 @@ class OtherSenseTest(unittest.TestCase):
         ('Have you ever stayed at a Four Seasons hotel? Are they worth it?', 'school.seasons'),
         ("What's the past tense of swim?", 'health.stress'),
         ('What is the future tense in Spanish?', 'health.stress'),
+        ("Which syllable gets stressed in the word computer?", 'health.stress'),
+        ("How do engineers measure the stress on a steel beam?", 'health.stress'),
         ('How do I organize my garden shed?', 'home.garden_start'),
         ('How do I iron a dress shirt without a crease?', 'health.vitamins'),
         ('My hard drive is almost full. What can I delete?', 'transport.general'),

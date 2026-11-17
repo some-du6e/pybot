@@ -71,6 +71,18 @@ SENSES = [
         r"@ (?:beans?|rugs?)",
     )),
 
+    # Word stress, a stress test, stress on a beam, "stress the importance": not feeling stressed.
+    ("stress stressed stresses stressing", ("health.", "work.", "family.", "fitness.", "sleep."), (
+        r"@ (?:syllable|syllables|vowel|vowels|test|tests|testing)",
+        r"(?:syllable|syllables|vowel|vowels|word|words) (?:is |are |gets |get )?@",
+        r"(?:which|what) (?:syllable|syllables|part|vowel) (?:is |are |gets |do you |does it )?@",
+        r"(?:tensile|shear|compressive|mechanical|thermal|residual|structural|yield) @",
+        r"@ (?:and|or|vs|versus) strain", r"strain (?:and|or|vs|versus) @",
+        r"@ on (?:a |the )?(?:bridge|bridges|beam|beams|material|materials|metal|steel|structure|structures|column"
+        r"|columns|cable|cables)",
+        r"@ the (?:importance|need|point|fact)",
+    )),
+
     # Grammar, not stress: "the past tense of swim", "which tense".
     ("tense", ("health.", "fitness.yoga"), (
         r"(?:past|present|future|perfect|continuous|progressive|simple|conditional|imperfect|preterite"

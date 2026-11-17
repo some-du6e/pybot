@@ -169,7 +169,7 @@ ENTRIES = [
               ["help", "helps", "good for", "best", "reduce", "relieve", "ease", "calm", "beat", "fight", "deal with",
                "cope", "manage", "kind of", "type of", "sort of", "what exercise", "which exercise", "does exercise",
                "can exercise", "improve"]],
-     "not": ["yoga", "pilates", "tai chi", "meditat*", "gym anxiety", "nervous about the gym", "intimidat*",
+     "not": ["yoga", "pilates", "tai chi", "meditat*", "breathing", "gym anxiety", "nervous about the gym", "intimidat*",
              "self conscious", "before a game", "before the game", "before a race", "kid", "kids", "child", "children",
              "dog", "dogs", "work stress", "at work", "my job", "exam*", "test"] + PAIN,
      "answers": ["Almost any movement helps, but the best stress-busters are rhythmic cardio you enjoy, like a brisk 20 "
