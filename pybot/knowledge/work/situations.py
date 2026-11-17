@@ -179,6 +179,7 @@ ENTRIES = [
      "any": ["blood", "needles", "needle", "squeamish", "gore", "bodily fluids", "faint", "sight of blood",
              "see blood", "seeing blood", "afraid of blood", "hate blood", "scared of blood", "fear of blood",
              "no blood", "around blood"],
+     "not": ["bad blood"],
      "also": [["healthcare", "health care", "medical", "medicine", "hospital", "nursing", "clinic"], JOB_NOUN],
      "answers": ["Plenty of healthcare jobs involve no blood at all: medical billing and coding, health information "
                  "technician, medical receptionist or office manager, pharmacy technician, physical or occupational "
@@ -205,4 +206,43 @@ ENTRIES = [
                  "this happened, let's sort it out.' Keep your voice slow and low, talk about what you can do rather "
                  "than what you can't, and end with a clear next step. The anger is about the problem, not you, so "
                  "take a slow breath or a short pause between tough calls."]},
+    {"id": "work.boundaries.boss_after_hours",
+     "any": ["after hours", "late at night", "at night", "on weekends", "weekends", "evenings", "off hours",
+             "outside work hours", "outside of work hours", "outside working hours", "my day off", "days off",
+             "on vacation", "texting me", "texts me", "messaging me", "calling me", "calls me", "emails me"],
+     "also": [["boss*", "manager*", "supervisor*", "team lead*"],
+              ["tell", "say", "politely", "ask", "let him know", "let her know", "let them know", "boundary",
+               "boundaries", "stop", "not reply", "not respond", "reply", "respond", "answer"]],
+     "not": FAMILY + ["ex", "my ex"],
+     "answers": ["Raise it once, calmly, in a quick chat rather than in a late-night reply: 'I want to be fully "
+                 "focused during the day, so I switch my phone off after 7; if something's truly urgent, please "
+                 "call.' Then follow through by replying first thing the next morning, and agree together on what "
+                 "counts as urgent. Most bosses simply haven't thought about it and respect a clear, friendly "
+                 "boundary."]},
+    {"id": "work.careers.too_old_to_switch",
+     "any": ["too old", "at 30", "at 35", "at 40", "at 45", "at 50", "at 55", "in my 30s", "in my 40s", "in my 50s",
+             "in my thirties", "in my forties", "in my fifties", "is it realistic", "realistic to", "too late",
+             "late to switch", "late to change", "my age", "at my age"],
+     "also": [["change careers", "career change", "switch careers", "switching careers", "change my career",
+               "changing careers", "new career", "switch into", "switching into", "break into", "start over",
+               "start a new career", "switch fields", "change fields"]],
+     "not": ["college", "university", "school", "degree", "kids", "baby", "marathon", "learn piano",
+             "learn guitar", "instrument"],
+     "answers": ["Yes, it's very realistic: plenty of people change careers in their 30s, 40s and beyond, and "
+                 "employers value the work habits and people skills you already have. Pick a target role that uses "
+                 "your experience, like a manager moving into project management, operations or customer success, "
+                 "fill the gaps with a certificate or short course, and try a small project or freelance gig before "
+                 "you leap."]},
+    {"id": "work.jobs.cnc_operator",
+     "any": ["cnc", "cnc machine", "cnc operator", "cnc machinist", "cnc machine operator", "machine operator",
+             "machinist"],
+     "also": [["involve", "involves", "day to day", "do all day", "what does", "what do", "duties",
+               "responsibilities", "expect", "typical day", "what is it like", "role", "job", "doing all day",
+               "be doing", "will i do", "what will i"]],
+     "not": ["machine learning", "slot machine", "washing machine", "coffee machine", "sewing machine"],
+     "answers": ["A CNC machine operator runs computer-controlled machines that cut, drill and shape metal or plastic "
+                 "parts. A typical day means loading material, starting and watching programmed runs, measuring "
+                 "finished parts with calipers and gauges to check they're within tolerance, swapping worn tools and "
+                 "keeping the machine clean. Most learn on the job, and many move up to setup or CNC programmer "
+                 "roles."]},
 ]

@@ -43,6 +43,11 @@ class WorkSituationsTest(unittest.TestCase):
         ("I work in a warehouse. How can I stay safe at work?", "work.rights.safety"),
         ("I got hurt at work. What should I do?", "work.rights.injured"),
         ("I'm starting a new job. What benefits should I ask about?", "work.rights.benefits_to_ask"),
+        ("I'm having some issues with my coworker. We just don't seem to get along.", "work.conflict.coworker"),
+        ("My boss calls me late at night about small stuff. How can I set a boundary?",
+         "work.boundaries.boss_after_hours"),
+        ("Is it realistic to break into tech in my 40s?", "work.careers.too_old_to_switch"),
+        ("I just got hired as a CNC operator. What will I be doing all day?", "work.jobs.cnc_operator"),
     ]
     NEAR_MISSES = [
         "How do I keep up with my kids' schedules?",
@@ -55,6 +60,9 @@ class WorkSituationsTest(unittest.TestCase):
         "What are the health benefits of green tea?",
         "Any safety tips for biking to work?",
         "Which health insurance company is best?",
+        "My sister and I never got along. How do I fix it?",
+        "Is it too late to learn piano at 40?",
+        "My ex keeps texting me late at night. How do I make him stop?",
     ]
 
     def test_situations(self):

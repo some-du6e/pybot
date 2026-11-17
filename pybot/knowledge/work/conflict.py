@@ -13,7 +13,11 @@ ANYONE = PEER + BOSS
 CONFLICT = ["conflict*", "argument*", "argue*", "arguing", "disagree*", "tension with", "tension between", "tensions",
             "tense", "fight*", "fought", "fell out", "falling out", "do not get along", "not getting along",
             "can not get along", "clash with", "clashing with", "clashed with", "clashes with", "friction",
-            "dispute*", "feud*", "bad blood", "beef with", "heated argument*", "heated discussion*"]
+            "dispute*", "feud*", "bad blood", "beef with", "heated argument*", "heated discussion*", "do not seem to get along", "not seem to get along", "never get along", "never got along",
+            "do not really get along", "issues with my coworker*", "issue with my coworker*",
+            "problems with my coworker*", "problem with my coworker*", "trouble with my coworker*",
+            "issues with a coworker", "problems with a coworker", "issues with my colleague*",
+            "problems with my colleague*", "trouble with my colleague*"]
 # Said of a person ("my coworker is so rude"), not of a task ("a difficult conversation").
 DIFFICULT = ["rude", "mean to me", "is mean", "so mean", "being mean", "annoying", "always negative", "so negative",
              "negativity", "disrespectful", "hostile", "passive aggressive", "condescending", "hard to work with",
