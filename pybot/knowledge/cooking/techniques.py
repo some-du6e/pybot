@@ -147,7 +147,8 @@ ENTRIES = [
              "mincing"],
      "also": [["onion", "onions"]],
      "not": ["cry", "crying", "tears", "eyes", "cut out", "cut back", "cut down", "allergy", "allergic",
-             "green onions", "rings"] + NOT_FOOD_FOR,
+             "green onions", "rings", "cut my finger", "cut my thumb", "cut my hand", "cut myself", "bleed*",
+             "bandage*"] + NOT_FOOD_FOR,
      "answers": ["Cut the onion in half through the root, peel it, and lay each half flat side down. Make vertical cuts "
                  "from front to back, stopping just short of the root so the layers hold together, then slice across "
                  "those cuts to get even dice; the closer the cuts, the finer the dice. Curl the fingertips of your "

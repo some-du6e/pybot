@@ -1,0 +1,189 @@
+"""Health: the practical side of seeing a doctor. What to bring, bringing someone along, how early to
+arrive, nerves before an appointment, questions to ask, what happens at a check-up, how often to get
+one, fasting before a blood test and when results come back, whether insurance covers a
+prescription, and video visits.
+
+General "how do I prepare for my appointment?" asks and "does my insurance cover this visit?" stay
+with the topic fallback (topics/food_health.py: health.doctor_visit, health.insurance), finding a
+new doctor with school.community.find_doctor, and seeing a doctor about stress with
+health.help.see_doctor. "Near me" asks are left to the live module.
+"""
+
+from ._shared import PETS, is_yesno
+
+# A doctor or a medical visit is named. "doctor*" also matches "doctor's", which is one word here.
+DOCTOR = ["doctor*", "physician*", "gp", "clinic", "checkup*", "check up", "check ups", "physical exam*",
+          "annual physical", "a physical", "my physical", "medical appointment*", "medical", "specialist*",
+          "pediatrician*", "dermatologist*", "cardiologist*", "gynecologist*", "primary care", "wellness visit*",
+          "telehealth", "urgent care"]
+
+NOT_DOCTOR = PETS + ["vet", "vets", "veterinarian*", "become a doctor", "becoming a doctor", "be a doctor",
+                     "medical school", "med school", "doctorate", "phd", "doctor who", "car", "mechanic*",
+                     "hair", "salon", "barber*", "nail*", "interview*", "job", "court"]
+
+CHECKUP = ["physical", "physicals", "checkup*", "check up", "check ups", "annual exam*", "wellness visit*",
+           "wellness exam*", "physical exam*", "routine exam*", "health check*", "well visit*"]
+
+NOT_CHECKUP = NOT_DOCTOR + ["dentist*", "dental", "teeth", "tooth", "eye exam*", "eye doctor*", "optometrist*",
+                            "physical therap*", "physical activit*", "physical education", "physical science*",
+                            "physical fitness", "physical health", "physical book*", "physical copy", "physical store*",
+                            "physical media", "physical game*", "furnace", "boiler", "hvac", "oil change",
+                            "bike", "bicycle", "roof", "chimney"]
+
+
+def _how_often(turn, ctx):
+    lead = "It's a good habit. " if is_yesno(turn) else ""
+    return (lead + "Most healthy adults under 50 do well with a check-up every one to three years, and once a year "
+            "after 50 or if you have a condition like high blood pressure or diabetes. Children need more frequent "
+            "well-child visits. A dental check-up every six months and an eye exam every one to two years are worth "
+            "keeping up too.")
+
+
+def _fasting(turn, ctx):
+    lead = "Only if it's a fasting test" if is_yesno(turn) else "It depends on the test"
+    return (lead + ": fasting is usually needed for cholesterol or blood sugar, and your doctor or the lab will "
+            "say so. Then have nothing but water for 8 to 12 hours, easiest overnight with a morning appointment. "
+            "Keep drinking water, which makes your veins easier to find, take your usual medicines unless told "
+            "otherwise, and skip coffee, gum and exercise beforehand.")
+
+
+def _bring_someone(turn, ctx):
+    tail = ("they can take notes, remember what the doctor said and ask the questions you forget. Let the front desk "
+            "know when you check in, and you can ask them to step out for any part of the exam you'd rather do "
+            "alone.")
+    if is_yesno(turn):
+        return ("Yes, you can almost always bring a friend or family member, and it's a good idea if you're nervous "
+                "or expect a lot of information: " + tail)
+    return "Bringing a friend or family member is a good idea if you're nervous or expect a lot of information: " + tail
+
+
+ENTRIES = [
+    {"id": "health.doctor.what_to_bring",
+     "any": ["bring", "take with me", "take along", "have with me", "pack"],
+     "also": [DOCTOR],
+     "not": NOT_DOCTOR + ["someone", "somebody", "a friend", "my friend", "partner", "husband", "wife", "boyfriend",
+                          "girlfriend", "mom", "mother", "dad", "father", "family member", "relative", "support person",
+                          "kid", "kids", "child", "children", "baby", "son", "daughter", "bring up", "bring it up",
+                          "bring this up", "brought up", "gift", "present", "flowers", "hospital bag", "labor",
+                          "birth", "overnight", "stay", "bring down", "bring my fever", "bring a fever", "kit",
+                          "kits", "first aid"],
+     "answers": ["Bring your photo ID and insurance card, a list of every medicine and supplement you take with the "
+                 "doses (or the bottles themselves), any allergies, and a few notes on your symptoms: when they "
+                 "started and what makes them better or worse. Add your questions, recent test results or records "
+                 "from other doctors, and a way to pay the copay."],
+     "ask": "Is it a routine check-up or about something specific?"},
+    {"id": "health.doctor.bring_someone",
+     "any": ["bring someone", "bring somebody", "bring a friend", "bring a family member", "bring a relative",
+             "bring my partner", "bring my husband", "bring my wife", "bring my boyfriend", "bring my girlfriend",
+             "bring my mom", "bring my mother", "bring my dad", "bring my father", "someone with me",
+             "somebody with me", "someone come with me", "come with me", "go with me", "support person",
+             "take someone", "take a friend", "accompany me", "chaperone"],
+     "also": [DOCTOR + ["appointment*"]],
+     "not": NOT_DOCTOR,
+     "answers": [_bring_someone],
+     "weight": 0.05,
+     "ask": ""},
+    {"id": "health.doctor.arrive_early",
+     "any": ["how early", "arrive early", "get there early", "show up early", "be early", "what time should i arrive",
+             "what time should i get there", "when should i arrive", "when should i get there", "early should i",
+             "minutes early", "minutes before", "running late", "be late", "am late", "i am late"],
+     "also": [DOCTOR],
+     "not": NOT_DOCTOR + ["flight", "airport", "train", "concert", "class", "school"],
+     "answers": ["Aim for 10 to 15 minutes early for a routine visit, and 15 to 20 minutes for your first visit "
+                 "with a new doctor, since there are forms about your history and insurance. Many clinics let you "
+                 "fill those in online or in their app beforehand, which saves time. If you're running late, call "
+                 "ahead, because some offices reschedule patients who are more than 10 to 15 minutes late."],
+     "ask": ""},
+    {"id": "health.doctor.nervous",
+     "any": ["nervous", "anxious", "scared", "afraid", "frightened", "terrified", "dread*", "white coat",
+             "fear of doctors", "doctor anxiety", "calm down", "calm myself", "calm my nerves", "less nervous",
+             "less anxious", "settle my nerves"],
+     "also": [["appointment*", "checkup*", "check up", "physical exam*", "a physical", "my physical",
+               "going to the doctor", "go to the doctor", "seeing the doctor", "see the doctor", "seeing a doctor",
+               "seeing my doctor", "doctor visit*", "doctor appointment*", "doctor's appointment*", "doctors",
+               "the doctor", "my doctor", "white coat", "doctor anxiety"]],
+     "not": NOT_DOCTOR + ["should i see", "should i go", "do i need to see", "need to see a doctor", "worth seeing",
+                          "see a doctor about", "when to see", "talk to my doctor", "tell my doctor",
+                          "results", "diagnosis", "surgery", "operation", "needle*", "shot", "shots", "injection*",
+                          "vaccin*", "blood test*", "blood drawn", "blood draw", "dentist*", "dental", "therapist*",
+                          "therapy", "stress", "stressed", "overwhelm*", "panic attack*", "my health",
+                          "my son", "my daughter", "my child", "my kid", "my baby", "toddler"],
+     "answers": ["That's really common, and a little prep helps: write your symptoms and questions down so you "
+                 "don't have to remember them on the spot, and bring someone along if that's comforting. Tell the "
+                 "nurse or doctor you're nervous, since they deal with it every day and will slow down and explain "
+                 "things. In the waiting room, slow breathing, in for 4 counts and out for 6, takes the edge off."],
+     "ask": "Is it a routine check-up or about something specific?"},
+    {"id": "health.doctor.questions",
+     "any": ["questions", "what should i ask", "what to ask", "what can i ask", "ask my doctor", "ask the doctor",
+             "ask a doctor", "should i ask", "things to ask"],
+     "also": [DOCTOR],
+     "not": NOT_DOCTOR + ["therapist*", "dentist*", "insurance", "covered", "coverage", "bill*", "cost*", "nurse*",
+                          "personal questions", "awkward questions", "embarrass*", "medical history"],
+     "answers": ["Good ones to ask: What could be causing this? Do I need any tests, and when will I get the "
+                 "results? What are my treatment options, and their side effects? Is there anything I should "
+                 "change day to day? Which warning signs mean I should call you or come back? Write them down "
+                 "beforehand, most important first, and jot notes on the answers."],
+     "ask": ""},
+    {"id": "health.doctor.checkup_expect",
+     "any": ["what happens", "what to expect", "what should i expect", "what can i expect", "what do they do",
+             "what will they do", "what will happen", "what is involved", "what is included", "what do they check",
+             "what do they look for", "what does a", "what goes on", "expect"],
+     "also": [CHECKUP],
+     "not": NOT_CHECKUP,
+     "answers": ["A routine check-up usually takes 20 to 30 minutes: a nurse checks your weight, blood pressure and "
+                 "pulse, then the doctor asks about your health, habits, medicines and family history, listens to "
+                 "your heart and lungs, and looks at your ears, throat, skin and belly. They may order blood work "
+                 "such as cholesterol and blood sugar, and update vaccines and screenings for your age."],
+     "ask": ""},
+    {"id": "health.doctor.how_often",
+     "any": ["how often", "how frequently", "every year", "once a year", "how many times a year", "annual*", "yearly",
+             "every two years", "regular checkup*", "regular check ups", "regular check up"],
+     "also": [CHECKUP + ["see a doctor", "see my doctor", "see the doctor", "go to the doctor", "visit the doctor",
+                         "visit my doctor", "visit a doctor", "doctor visit*"]],
+     "not": NOT_CHECKUP + ["flu shot*", "flu vaccine*", "tetanus", "booster*", "mammogram*", "colonoscop*",
+                           "blood pressure", "cholesterol", "workout*", "exercise"],
+     "answers": [_how_often],
+     "ask": ""},
+    {"id": "health.doctor.fasting",
+     "any": ["fast", "fasting", "eat before", "eat anything before", "drink before", "drink water before",
+             "eat or drink", "eat breakfast", "skip breakfast", "drink coffee before", "have coffee before",
+             "food before", "eat the night before", "eat the morning of"],
+     "also": [["blood test*", "blood work", "bloodwork", "blood drawn", "blood draw", "lab work", "lab test*", "labs",
+               "cholesterol test*", "glucose test*", "blood sugar test*", "lipid panel"]],
+     "not": PETS + ["results", "how fast", "how long", "come back", "intermittent fasting", "fasting diet",
+                    "weight loss", "lose weight", "ramadan"],
+     "answers": [_fasting],
+     "ask": ""},
+    {"id": "health.doctor.test_results",
+     "any": ["results", "result"],
+     "also": [["blood test*", "blood work", "bloodwork", "lab work", "lab test*", "labs", "lipid panel", "biopsy",
+               "x ray", "mri", "ct scan", "scan"]],
+     "not": PETS + ["understand", "read my", "mean", "means", "normal range*", "high", "low", "abnormal", "covid",
+                    "pregnan*", "dna", "ancestry", "seo", "search"],
+     "answers": ["Routine blood tests such as a blood count, cholesterol or blood sugar usually come back within 1 to "
+                 "3 days, while specialized tests and biopsies can take a week or more. Many clinics post results "
+                 "in their patient portal or app as soon as they're ready, and the doctor's office will usually call "
+                 "if something needs attention. If you haven't heard in a week, call and ask."],
+     "ask": ""},
+    {"id": "health.doctor.prescription_coverage",
+     "any": ["prescription*", "medication*", "medicine*", "meds", "drug*", "pills", "inhaler*", "insulin"],
+     "also": [["insurance", "insurer", "covered", "cover", "covers", "coverage", "formulary", "copay", "co pay"]],
+     "not": PETS + ["car insurance", "auto insurance", "travel insurance", "home insurance", "renters insurance",
+                    "pet insurance", "life insurance", "cover letter", "covering", "cover my", "cover the cost"],
+     "answers": ["Look the drug up in your plan's formulary, the list of covered medicines on your insurer's "
+                 "website or app, or call the member services number on your card. Your pharmacy can also run the "
+                 "prescription through your insurance and tell you the price before you pay. If it isn't covered, "
+                 "ask your doctor about a generic or a covered alternative, or check discount programs like GoodRx."],
+     "ask": ""},
+    {"id": "health.doctor.telehealth",
+     "any": ["telehealth", "telemedicine", "virtual visit*", "virtual appointment*", "video visit*",
+             "video appointment*", "video call with my doctor", "online doctor*", "virtual doctor*", "doctor online",
+             "teladoc", "see a doctor online", "online appointment*"],
+     "not": PETS + ["therap*", "counsel*", "vet"],
+     "answers": ["Video visits work well for many everyday problems, like cold and flu symptoms, rashes, urinary "
+                 "infections, prescription refills, follow-ups and mental health, and they save you the trip. They "
+                 "aren't right for anything that needs a hands-on exam or a test, such as chest pain, a possible "
+                 "broken bone or bad stomach pain. Check your insurer's app first, since many plans cover them with "
+                 "a low or no copay."],
+     "ask": ""},
+]
