@@ -26,7 +26,7 @@ ENTRIES = [
      "any": ["passport*"],
      "also": [["how long", "how many weeks", "how soon", "how fast", "how quickly", "processing time*",
                "take to get", "takes to get", "take to arrive", "take to come", "wait time*", "turnaround",
-               "expedit*", "rush", "in time", "urgent*", "last minute", "quickly", "fast", "faster"]],
+               "expedit*", "rush", "in time", "urgent*", "last minute"]],
      "not": ["valid", "validity", "expire*", "expiring", "lost", "stolen", "lose", "photo*", "picture*",
              "how long can i stay", "how long can you stay", "stay for", "stamp*"],
      "answers": ["In the US, routine passport processing takes about 4 to 6 weeks and expedited service 2 to 3 "
@@ -86,13 +86,14 @@ ENTRIES = [
      "also": [["canada", "canadian border", "mexico", "mexican border", "tijuana", "vancouver", "toronto",
                "montreal", "niagara falls", "quebec", "ensenada"],
               ["drive", "driving", "drove", "cross", "crossing", "by car", "road trip", "by land", "walk across",
-               "border", "land border", "bus", "train"]],
+               "border", "land border", "bus", "train", "fly", "flying", "flight*", "trip", "trips", "travel*",
+               "visit*", "vacation*", "holiday*", "going to", "cruise*", "need"]],
      "not": ["canadian citizen*", "mexican citizen*", "green card", "visa*", "work", "move to", "moving to",
              "rental car*", "car rental*", "rent a car", "insurance", "international driving permit"],
-     "answers": ["For a land crossing, US citizens need a passport, a passport card or an enhanced driver's "
-                 "license (a NEXUS card also works for Canada), not just a regular driver's license, and the same "
-                 "documents get you back into the US. Children under 16 can use a birth certificate at land "
-                 "crossings. Flying to Canada or Mexico always takes a passport book."],
+     "answers": ["US citizens flying to Canada or Mexico need a passport book. For a land or sea crossing, a "
+                 "passport card, an enhanced driver's license or a NEXUS card also works, but a regular driver's "
+                 "license doesn't, and you need the same documents to get back into the US. Children under 16 can "
+                 "use a birth certificate at land crossings."],
      "ask": ""},
     {"id": "travel.docs.entry_documents",
      "any": ["documents", "paperwork", "travel documents", "entry requirements", "entry rules", "need to enter",

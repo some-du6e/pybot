@@ -42,9 +42,13 @@ ENTRIES = [
     # ---- phones and money ----
     {"id": "travel.phone.esim_or_sim",
      "any": ["esim*", "e sim*", "local sim*", "sim card*", "prepaid sim*", "travel sim*", "international data plan*",
-             "international plan*", "travel pass*", "day pass*", "data roaming", "roaming"],
+             "international plan*", "data roaming", "roaming charges", "roaming fees", "roaming", "use my phone",
+             "using my phone", "use our phones", "phone plan", "cell service", "cell phone service", "mobile data",
+             "data plan", "internet on my phone", "stay connected", "staying connected", "phone work", "make calls",
+             "phone calls", "call home", "calling home", "international calls", "call back home"],
      "also": [TRIP + ["europe", "japan", "mexico", "canada", "countr*"]],
-     "not": ["activate", "transfer my number", "switch carrier*", "new carrier", "metro pass*", "rail pass*",
+     "not": ["gps", "navigat*", "map", "maps", "camera", "photo*", "pictures", "boarding pass*", "as a",
+             "on the plane", "on a plane", "airplane mode", "activate", "transfer my number", "switch carrier*", "new carrier", "metro pass*", "rail pass*",
              "train pass*", "park pass*", "ski pass*", "museum pass*", "city pass*", "bus pass*", "transit pass*"],
      "answers": ["If your phone supports eSIM, a travel eSIM from Airalo, Holafly or Saily is the easiest option: "
                  "install it before you leave, keep your own SIM on for texts and calls, and pay about $10 to $30 "
@@ -54,7 +58,7 @@ ENTRIES = [
     {"id": "travel.money.tell_bank",
      "any": ["tell my bank", "notify my bank", "tell the bank", "notify the bank", "let my bank know",
              "let the bank know", "inform my bank", "call my bank", "tell my credit card company",
-             "notify my credit card company", "travel notice*", "travel notification*", "travel alert*"],
+             "notify my credit card company", "travel notice*", "travel notification*"],
      "also": [TRIP + ["traveling", "travelling", "leaving the country"]],
      "answers": ["Many big US banks, including Chase, Capital One and Citi, no longer need a travel notice because "
                  "their fraud systems recognize travel, but some banks and credit unions still ask for one, so "
@@ -62,8 +66,17 @@ ENTRIES = [
                  "cards from different banks in case one gets blocked."],
      "ask": ""},
     {"id": "travel.money.pay_in_dollars",
-     "any": ["us dollars", "american dollars", "you s dollars", "dollars", "usd", "in dollars", "with dollars"],
-     "also": [["pay", "paying", "use", "using", "accept*", "take", "taken", "spend", "bring"],
+     "any": ["pay in dollars", "pay in us dollars", "pay in american dollars", "pay with dollars",
+             "pay with us dollars", "pay in usd", "paying in dollars", "paying in us dollars", "use dollars",
+             "use us dollars", "use american dollars", "using dollars", "using us dollars", "take dollars",
+             "take us dollars", "taking dollars", "accept dollars", "accept us dollars", "accepts dollars",
+             "accepts us dollars", "dollars accepted", "us dollars accepted", "dollars widely accepted",
+             "bring dollars", "bring us dollars", "spend dollars", "spend us dollars", "pay in you s dollars",
+             "use you s dollars", "take you s dollars", "accept you s dollars"],
+     # The verb group repeats what the phrase says; with the weight it outranks a place's food or
+     # overview cell ("Do restaurants in Cancun take US dollars?"), which never covers dollars.
+     "weight": 0.1,
+     "also": [["pay", "paying", "use", "using", "accept*", "take", "taken", "taking", "spend", "bring"],
               ["mexico", "cancun", "tulum", "cabo", "puerto vallarta", "caribbean", "jamaica", "bahamas",
                "costa rica", "dominican republic", "punta cana", "aruba", "belize", "peru", "europe", "canada",
                "japan", "london", "paris", "italy", "abroad", "overseas", "trip", "vacation", "cruise*",
@@ -125,24 +138,67 @@ ENTRIES = [
                "while traveling", "while travelling", "another country", "foreign country", "in a foreign",
                "on a cruise", "during my trip", "during our trip", "during the trip"]],
      "not": ["motion sick*", "car sick*", "carsick*", "seasick*", "airsick*", "altitude", "avoid", "prevent*",
-             "keep from", "stay healthy", "not get sick", "from getting sick", "jet lag"],
+             "keep from", "stay healthy", "not get sick", "from getting sick", "jet lag", "worried about getting",
+             "afraid of getting", "scared of getting", "on the plane", "on a plane", "on the flight", "on planes",
+             "vaccin*"],
      "answers": ["For minor problems, start at a pharmacy: pharmacists abroad can often recommend treatment "
                  "without a prescription. For anything more serious, call your travel insurer's 24-hour assistance "
                  "line, which can point you to a reliable clinic and sort out payment, or ask your hotel; in an "
                  "emergency, go to the nearest hospital or call the local emergency number, 112 across Europe."],
      "ask": ""},
     {"id": "travel.health.stay_healthy",
-     "any": ["avoid getting sick", "not get sick", "keep from getting sick", "prevent getting sick", "stay healthy",
+     "any": ["avoid getting sick", "not get sick", "keep from getting sick", "prevent getting sick",
+             "worried about getting sick", "afraid of getting sick", "scared of getting sick", "stay healthy",
              "staying healthy", "avoid food poisoning", "avoid stomach problems", "travelers diarrhea",
              "traveler s diarrhea", "travellers diarrhoea", "delhi belly", "montezuma s revenge", "montezuma revenge"],
      "also": [TRIP + ["on vacation", "while traveling", "while travelling"]],
-     "not": ["motion sick*", "car sick*", "seasick*", "airsick*", "cold and flu season", "work", "office",
-             "school", "winter"],
+     "not": ["on the plane", "on a plane", "on the flight", "on planes", "motion sick*", "car sick*", "seasick*",
+             "airsick*", "cold and flu season", "work", "office",
+             "school", "winter", "exercis*", "workout*", "work out", "fit", "fitness", "gym*", "diet", "weight",
+             "eat healthy", "healthy eating", "healthy food"],
      "answers": ["Wash your hands or use sanitizer before eating, drink bottled or filtered water where the tap "
                  "water isn't safe, and choose food that's freshly cooked and served hot. Check recommended "
                  "vaccines on the CDC's travel pages four to six weeks before a far-flung trip, and pack a small "
                  "kit with pain relievers, rehydration salts, an anti-diarrhea medicine and your usual "
                  "prescriptions."],
+     "ask": ""},
+    {"id": "travel.health.plane_germs",
+     "any": ["germs", "catch a cold", "catching a cold", "catch a virus", "catching a virus", "catch something",
+             "catching something", "get sick on the plane", "getting sick on the plane", "get sick on a plane",
+             "getting sick on a plane", "sick on the flight", "sick on planes", "sick after flying",
+             "sick after a flight", "sick after every flight"],
+     "also": [FLY],
+     "not": ["motion", "nause*", "airsick*", "vomit*", "throw up", "throwing up", "dizzy", "queasy", "ear*"],
+     "answers": ["Cabin air runs through hospital-grade HEPA filters, so most germs on a plane spread by touch and "
+                 "close contact: wipe the tray table, armrests and screen, use hand sanitizer before you eat, and "
+                 "keep the air vent on. Drinking plenty of water and sleeping well before the trip help too, and a "
+                 "mask is worth it in cold and flu season."],
+     "ask": ""},
+    {"id": "travel.health.vaccines",
+     "any": ["vaccin*", "shots", "immuni*", "jabs", "yellow fever", "malaria", "typhoid", "hepatitis a",
+             "travel clinic*"],
+     "also": [TRIP + ["mexico", "peru", "brazil", "costa rica", "colombia", "india", "thailand", "vietnam",
+                      "cambodia", "indonesia", "bali", "philippines", "africa", "kenya", "tanzania", "south africa",
+                      "egypt", "morocco", "safari", "amazon", "asia", "south america", "central america"]],
+     "not": ["dog*", "cat*", "puppy", "kitten*", "pet*", "flu shot", "covid booster", "baby s", "my baby",
+             "school", "college", "work", "job"],
+     "answers": ["Check the CDC's travel health page for your destination four to six weeks before you go, and make "
+                 "sure routine shots like measles and tetanus are up to date. Most travelers to Latin America, Asia "
+                 "and Africa also get hepatitis A and typhoid vaccines, and some areas need yellow fever vaccine or "
+                 "malaria pills, so a visit to a travel clinic is worth it."],
+     "ask": ""},
+    {"id": "travel.safety.advisories",
+     "any": ["travel advisor*", "travel alert*", "travel warning*", "state department", "safe to travel to",
+             "safe to visit", "safe to go to", "is it safe to travel", "safe for tourists", "dangerous to visit",
+             "dangerous to travel", "do not travel", "level 4", "level 3"],
+     "also": [TRIP + ["mexico", "colombia", "egypt", "jamaica", "brazil", "peru", "turkey", "india", "country",
+                      "countries"]],
+     "not": ["airplane", "plane", "flying", "flight*", "car", "drive", "driving", "pregnan*", "covid", "storm*",
+             "hurricane*", "weather", "solo", "alone", "night", "water", "food", "eat", "swim*"],
+     "answers": ["Check your government's travel advisory first: the US State Department's, at travel.state.gov, "
+                 "rates each country from Level 1 (exercise normal precautions) to Level 4 (do not travel) and "
+                 "often singles out regions, so a country can be Level 2 overall with a few areas to avoid. "
+                 "Enrolling in its free STEP program gets you alerts while you're there."],
      "ask": ""},
     {"id": "travel.health.blood_clots",
      "any": ["blood clot*", "dvt", "deep vein thrombosis", "swollen feet", "swollen ankles", "swollen legs",
@@ -180,12 +236,17 @@ ENTRIES = [
     # ---- pets and jet lag ----
     {"id": "travel.pets.documents",
      "any": ["paperwork", "documents", "health certificate*", "pet passport*", "dog passport*", "cat passport*",
-             "microchip*", "rabies", "quarantine", "requirements", "rules"],
+             "microchip*", "quarantine", "entry requirements", "import requirements", "entry rules", "import rules",
+             "travel requirements", "requirements to travel", "requirements to fly", "requirements for traveling",
+             "rules for traveling", "rules for flying", "rules for bringing", "what do i need to bring my",
+             "what does my dog need", "what does my cat need", "what are the requirements", "what are the rules",
+             "what is required"],
      "also": [["dog", "dogs", "puppy", "cat", "cats", "kitten", "pet", "pets"],
               ["abroad", "overseas", "international*", "another country", "europe", "eu", "uk", "england",
                "france", "italy", "spain", "germany", "ireland", "canada", "mexico", "japan", "australia",
                "hawaii", "move*", "moving", "relocat*", "fly", "flying", "flight*", "travel*", "trip"]],
-     "not": ["adopt*", "rescue", "shelter*", "breeder*", "apartment*", "landlord*", "lease", "buy a puppy",
+     "not": ["beach*", "park", "parks", "hotel*", "restaurant*", "trail*", "leash*", "cafe*", "patio*",
+             "adopt*", "rescue", "shelter*", "breeder*", "apartment*", "landlord*", "lease", "buy a puppy",
              "service dog*", "emotional support", "carrier size", "in cabin", "in the cabin", "car ride*"],
      "answers": [_pet_documents],
      "ask": ""},
@@ -200,11 +261,36 @@ ENTRIES = [
                  "after an eastward flight get bright morning light at your destination, and after a westward one "
                  "get light in the late afternoon and evening."],
      "ask": ""},
+    {"id": "travel.flying.devices_on_board",
+     "any": ["use my phone", "use my laptop", "use my tablet", "use my ipad", "use phones", "use a phone",
+             "phone on the plane", "phones on planes", "phone on a plane", "airplane mode", "flight mode",
+             "wifi on the plane", "wi fi on the plane", "in flight wifi", "in flight wi fi", "wifi on planes",
+             "wi fi on planes", "make calls", "make a call", "call on the plane", "text on the plane", "texting",
+             "bluetooth headphones", "airpods", "wireless headphones"],
+     "also": [["plane", "planes", "airplane", "in flight", "on board", "during the flight", "during a flight",
+               "during takeoff", "takeoff", "landing"]],
+     "not": ["fear", "afraid", "nervous", "anxious", "pilot*", "charge my phone", "charging", "power bank*",
+             "battery", "batteries", "lost my phone", "left my phone"],
+     "answers": ["Yes: phones, tablets and laptops can stay on for the whole flight as long as they're in airplane "
+                 "mode, and you can turn on Wi-Fi and Bluetooth headphones whenever the plane offers them. Cell "
+                 "calls are still banned in the air, but messaging apps work over the plane's Wi-Fi."],
+     "ask": ""},
+    {"id": "travel.health.pregnancy",
+     "any": ["pregnan*", "expecting a baby", "babymoon*", "weeks along", "trimester"],
+     "also": [["travel*", "fly", "flying", "flight*", "trip*", "vacation*", "babymoon*", "cruise*", "abroad",
+               "road trip*", "plane"]],
+     "not": ["trying to get pregnant", "pregnancy test", "get pregnant", "not pregnant", "my dog", "my cat",
+             "what to pack", "hospital bag", "destination*", "where should", "where to go"],
+     "answers": ["Usually yes for a healthy pregnancy: the second trimester, about weeks 14 to 28, is the most "
+                 "comfortable time, and most airlines let you fly until about 36 weeks, often with a doctor's note "
+                 "near the end. Check with your doctor first, walk the aisle every hour or so, drink plenty of "
+                 "water, and skip places with Zika."],
+     "ask": ""},
     # ---- group trips ----
     {"id": "travel.group.split_costs",
      "any": ["split the cost*", "split costs", "split the bill*", "split expenses", "split the expenses",
              "share the cost*", "share costs", "divide the cost*", "who pays for what", "splitting costs",
-             "splitting the cost*", "splitting expenses", "pay for everything", "keep track of who paid",
+             "splitting the cost*", "splitting expenses", "keep track of who paid",
              "keep track of expenses", "track expenses", "splitwise"],
      "also": [TRIP + ["group", "friends", "airbnb", "rental", "road trip"]],
      "not": ["rent with my roommate*", "roommate*", "utilities", "wedding", "divorce*", "child support",
@@ -218,7 +304,8 @@ ENTRIES = [
      "any": ["itinerary everyone", "everyone likes", "everyone will like", "everyone wants", "everyone happy",
              "everyone enjoys", "everyone will enjoy", "make everyone happy", "keep everyone happy",
              "plan a trip with friends", "plan a group trip", "planning a group trip", "organize a group trip",
-             "organizing a group trip", "plan a trip together", "agree on"],
+             "organizing a group trip", "plan a trip together", "agree on an itinerary", "agree on plans",
+             "agree on what to do", "agree on activities"],
      "also": [TRIP + ["itinerar*", "group", "friends", "plans", "activities"]],
      "not": ["party", "wedding", "dinner", "game night", "movie*", "restaurant*"],
      "answers": ["Ask everyone for their one or two must-dos and a budget range before you book, then build each "
@@ -233,7 +320,8 @@ ENTRIES = [
      "also": [["trip", "trips", "travel*", "vacation*", "holiday*", "cruise*", "fly", "flying", "flight*",
                "abroad", "sightseeing"]],
      "not": ["for my kids", "with my kids", "grandkids", "grandchildren", "gift*", "present*", "discount*",
-             "where should", "destination*", "places to", "best places"],
+             "where should", "where can", "where to", "destination*", "places to", "best places", "suggest*",
+             "recommend*", "ideas", "spot", "spots", "options"],
      "answers": ["Plan a slower pace with one main outing a day and rest time in the afternoon, and book direct "
                  "flights with free wheelchair or cart help at the airport, which you can request when you book. "
                  "Choose hotels with elevators and accessible or ground-floor rooms, keep their medicines in a "

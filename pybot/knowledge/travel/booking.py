@@ -168,9 +168,10 @@ ENTRIES = [
      "ask": ""},
     {"id": "travel.booking.hostels",
      "any": ["hostel*"],
-     "also": [["expect", "like", "first time", "never stayed", "never been", "safe", "safety", "tips", "advice",
-               "know", "how do", "work", "worth it", "bring", "pack", "packing", "good idea", "scared",
-               "nervous", "weird", "creepy", "dorm*", "share", "sharing"]],
+     "also": [["expect", "what is it like", "what are they like", "first time", "never stayed", "never been",
+               "safe", "safety", "tips", "advice", "what should i know", "how do they work", "worth it", "bring",
+               "pack", "packing", "good idea", "scared", "nervous", "weird", "creepy", "dorm*", "share",
+               "sharing"]],
      "not": ["hostile", "hospital*", "find a cheap", "cheap places to stay", "where to stay", "where should i stay"],
      "answers": ["A hostel rents you a bed in a shared dorm, usually 4 to 12 bunks with lockers, plus shared "
                  "bathrooms, a common room and often a kitchen; most also have private rooms. Bring a padlock, "

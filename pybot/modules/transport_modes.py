@@ -196,7 +196,11 @@ _LIVE = re.compile(r"\b(fares?|timetables?|schedules?|(next|last) (bus|train|tra
                    r"|what time (does|is|do)|when (does|is|do) the (next|last|first)|running (late|on time|today|now)|on time"
                    r"|delay(s|ed)?|cancel(l)?ed|strikes? (today|tomorrow|this week)|traffic (like|today|right now|now|report)"
                    r"|current traffic|road closures?|which (bus|train|tram|line|subway|metro|route|ferry) (should|do|does|goes|go|to|can|will)"
-                   r"|what (bus|train|line|route|ferry) (goes|should|do|to)|how (do|can|should) i get (to|from)|directions)\b")
+                   r"|what (bus|train|line|route|ferry) (goes|should|do|to)|how (do|can|should) i get (to|from)|directions"
+                   # fare hunting: "I want to find cheap flights. Any tips?" (knowledge/travel/booking.py)
+                   r"|cheap(est|er)? (flights?|airfares?|plane tickets?|air tickets?)|airfares?|flight deals?"
+                   r"|deals? on (a )?flights?|(find|finding|search(ing)? for|look(ing)? for) (a |the )?"
+                   r"(cheap(est)? |good |best )?flights?)\b")
 # Place words that make the shared live test fire ("in my city") but leave general advice useful.
 _PLACE = re.compile(r"\b(near me|nearby|nearest|closest|around here|in town|downtown|city cent(er|re)s?|town cent(er|re)"
                     r"|in (my|our|the) (area|city|town|neighbou?rhood|region|state)|(my|our) (city|town|area|neighbou?rhood)|local)\b")

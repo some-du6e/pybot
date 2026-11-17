@@ -144,6 +144,20 @@ LANDS = [
     ("I'm going on a trip with my baby. What should I pack?", 'travel.packing.baby'),
     ("I'm going camping this weekend. What clothes should I pack?", 'travel.packing.camping_clothes'),
     ("I'm going on a trip soon. How do I pack jewelry so it doesn't tangle?", 'travel.packing.jewelry'),
+    ("I'm going on a trip soon and need a new suitcase. Any recommendations?", 'travel.packing.luggage_picks'),
+    ("I'm planning a trip to Canada. What documents do I need?", 'travel.docs.land_border'),
+    ("I'm going on a trip soon and I'm worried about getting sick on the plane.", 'travel.health.plane_germs'),
+    ("I'm planning a vacation and want to find cheap flights. Any tips?", 'travel.booking.find_flight'),
+    ("I'm planning a trip to Peru. Do I need any vaccines?", 'travel.health.vaccines'),
+    ("I'm planning a trip to Mexico. Are there any travel alerts?", 'travel.safety.advisories'),
+    ("I'm planning a trip to Buenos Aires. Is it safe for tourists?", 'travel.safety.advisories'),
+    ("I'm planning a trip to Japan and want to use my phone there. What's the best option?",
+     'travel.phone.esim_or_sim'),
+    ("Can I make calls with my phone in Europe?", 'travel.phone.esim_or_sim'),
+    ("Can I use my phone on the plane?", 'travel.flying.devices_on_board'),
+    ("Is there wifi on planes these days?", 'travel.flying.devices_on_board'),
+    ("I'm pregnant. Is it safe to travel?", 'travel.health.pregnancy'),
+    ("I'm 30 weeks pregnant. Can I still fly?", 'travel.health.pregnancy'),
 ]
 
 # Other areas and other senses of the same words: none may land on this sweep's entries.
@@ -192,6 +206,19 @@ NEAR_MISSES = [
     "What are the rules for adopting a dog from a shelter?",
     "My dog needs a rabies shot. How often?",
     "I want to visit temples in Kyoto. Which ones are best?",
+    "I'm planning a trip to Europe and I want to spend less than 2000 dollars. Where should I go?",
+    "I'm planning a trip to Disneyland. Should I get a day pass?",
+    "I'm planning a trip with my dog. What are the rules for dogs on the beach?",
+    "I'm planning a trip to Japan. Can I pay for everything with a credit card?",
+    "I'm flying to Paris next week. Any tips?",
+    "I'm pregnant and trying to plan a babymoon. Where should we go?",
+    "I'm trying to get pregnant. Should I travel less?",
+    "What's the best way to store my luggage in a small apartment?",
+    "My dog needs his shots before our trip. Which ones?",
+    "Do I need a flu shot this year?",
+    "I always get motion sick on planes. What helps?",
+    "I'm afraid of flying. Can I use my phone during takeoff to distract myself?",
+    "I'm going on a trip and want to stay fit. How can I work out while traveling?",
 ]
 
 

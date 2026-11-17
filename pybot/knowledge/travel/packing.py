@@ -116,6 +116,20 @@ ENTRIES = [
                  "ski boots, full-size toiletries or gifts to bring home, and note that basic economy fares may "
                  "charge for a full-size carry-on."],
      "ask": ""},
+    {"id": "travel.packing.luggage_picks",
+     "any": ["suitcase", "suitcases", "luggage", "carry on bag*", "carry on suitcase*", "carry on luggage",
+             "roller bag*", "rolling bag*", "travel backpack*", "checked bag*", "duffel*"],
+     "also": [["new", "buy", "buying", "recommend*", "best", "good", "brand*", "which", "what kind", "type",
+               "types", "need a", "looking for", "shopping for", "suggest*", "worth"]],
+     "not": ["pack", "packing", "packed", "lost", "delayed", "damaged", "broken", "fee", "fees", "size", "sizes",
+             "dimensions", "allowed", "liquid*", "weight limit", "overweight", "how much does", "airline",
+             "airlines", "carousel", "claim", "tag*", "lock*", "check a bag", "check my bag", "or check",
+             "or a checked", "or checked", "store", "storage", "closet"],
+     "answers": ["Popular picks are Away, Monos and Samsonite for hard-shell spinners, Travelpro and Briggs & Riley "
+                 "for tough softside bags with great warranties, and Osprey for travel backpacks. For a carry-on, "
+                 "look for about 22 x 14 x 9 inches, four spinner wheels, a sturdy telescoping handle and a "
+                 "lifetime or long warranty."],
+     "ask": ""},
     {"id": "travel.packing.baby",
      "any": ["baby", "babies", "infant*", "toddler*", "newborn*", "one year old", "two year old"],
      "also": [["pack", "packing", "bring", "packing list", "diaper bag"],
