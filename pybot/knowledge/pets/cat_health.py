@@ -42,4 +42,52 @@ ENTRIES = [
                  "Revolution Plus or Bravecto Plus is cheap protection against both."],
      "ask": "",
      "weight": 0.1},
+
+    {"id": "pets.cats.excess_thirst",
+     "any": ["drinking a lot", "drinks a lot", "drinking more", "drinks more", "drinking so much", "drinks so much",
+             "drinking way more", "drinks way more", "way more water", "more water than usual", "drinking too much",
+             "drinks too much", "always thirsty", "very thirsty", "so thirsty", "excessive thirst", "extra thirsty",
+             "thirsty", "clumps are huge", "clumps are bigger", "clumps are getting bigger", "larger clumps",
+             "always at the water bowl", "constantly drinking", "always drinking", "peeing more", "pees more",
+             "bigger clumps", "huge clumps"],
+     "also": [CATS, ["water", "drink*", "thirst*", "bowl", "pee*", "clumps", "urinat*"]],
+     # Getting a cat to drink enough is pets.drinking_more (cat_gear.py).
+     "not": NOT_DOG + OTHER_PETS + ["dog", "dogs", "puppy", "get her to drink", "get him to drink", "get my cat to drink",
+                                    "encourage*", "fountain*", "not drinking", "does not drink", "will not drink",
+                                    "barely", "hardly", "dehydrat*"],
+     "answers": ["Yes, it is worth a vet visit within a few days: a cat suddenly drinking and peeing more is a classic "
+                 "early sign of kidney disease, diabetes or an overactive thyroid, all common in middle-aged and older "
+                 "cats. Bring a fresh urine sample if you can, or note how big the litter clumps are, since a blood "
+                 "and urine test usually finds the cause, and all three are manageable when caught early."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "pets.cats.weight_loss",
+     "any": ["losing weight", "lost weight", "lost a lot of weight", "weight loss", "getting thin", "getting thinner",
+             "getting skinny", "getting skinnier", "so thin", "too thin", "so skinny", "too skinny", "skin and bones",
+             "bony", "can feel her spine", "can feel his spine", "feel her bones", "feel his bones", "dropping weight"],
+     "also": [CATS],
+     # Helping a cat slim down is the weight cells; this is weight lost without trying.
+     "not": NOT_DOG + OTHER_PETS + ["dog", "dogs", "puppy", "lose weight", "help her lose", "help him lose", "diet",
+                                    "overweight", "obese", "fat", "chubby", "too much weight", "after having",
+                                    "after giving birth"],
+     "answers": ["A cat that loses weight while eating normally, or even more than usual, most often has "
+                 "hyperthyroidism, diabetes or kidney disease, and sometimes intestinal disease, dental pain or "
+                 "cancer, so book a vet visit with bloodwork soon rather than waiting it out. Weigh your cat on a "
+                 "kitchen or baby scale to track the trend, and tell the vet about any extra thirst, vomiting or "
+                 "change in appetite."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "pets.cats.night_yowling",
+     "any": ["yowl*", "howl*", "crying at night", "cries at night", "cry at night", "meowing at night", "meows at night",
+             "meow at night", "loud at night", "screaming at night", "screams at night", "wailing", "wails",
+             "middle of the night", "all night", "at 3 am", "at 4 am", "at 5 am", "at night"],
+     "also": [CATS, ["yowl*", "howl*", "cry", "cries", "crying", "meow*", "scream*", "wail*", "loud", "vocal*",
+                     "noise*", "noisy"]],
+     "not": NOT_DOG + OTHER_PETS + ["dog", "dogs", "puppy", "puppies", "kitten", "kittens", "new cat", "litter"],
+     "answers": ["In an older cat, loud yowling at night is often medical: an overactive thyroid, high blood "
+                 "pressure, hearing loss or feline cognitive dysfunction, so a vet check with bloodwork is worth "
+                 "it. In a young unspayed female it is usually heat. Otherwise it is often boredom or hunger: play "
+                 "hard before bed, give a late meal or use a timed feeder, and do not get up to answer it."],
+     "ask": "",
+     "weight": 0.05},
 ]

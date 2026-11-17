@@ -4,7 +4,7 @@ owner. Older-dog care with no such angle (stairs, confusion, exercise) is dog_se
 these, the broad vet and joints rows answered every one with off-facet text."""
 
 from .pet_food import by_species
-from .words import CAT, CAT_MORE, NOT_DOG, OTHER_PETS, PET, PUPPY
+from .words import CAT, CAT_MORE, DOG, NOT_DOG, OTHER_PETS, PET, PUPPY
 
 PETS = PET + CAT_MORE
 
@@ -110,6 +110,37 @@ ENTRIES = [
                  "trips in the night and a lot of energy to manage. Look for a small or medium dog with a relaxed "
                  "temperament that walks nicely on a leash, or a mellow adult cat, and ask local shelters about "
                  "senior-for-senior programs that reduce the fee."],
+     "ask": "",
+     "weight": 0.1},
+
+    {"id": "pets.senior.swimming",
+     "any": ["swim", "swims", "swimming", "hydrotherapy", "underwater treadmill*", "water therapy", "water treadmill*",
+             "pool therapy"],
+     "also": [DOG, ["joint", "joints", "hip", "hips", "bad hips", "arthritis", "arthritic", "stiff*", "sore",
+                    "dysplasia", "elbow*", "knee*", "acl", "cruciate", "mobility", "injury", "surgery",
+                    "recover*"] + SENIOR],
+     "not": NOT_DOG + OTHER_PETS + PUPPY + ["toy", "toys", "float*", "ear infection*", "swimmer's ear"],
+     "answers": ["Yes, swimming is one of the best exercises for a dog with sore hips or arthritis: the water carries "
+                 "the body's weight, so muscles get stronger and joints move without pounding. Start with 5 to 10 "
+                 "minutes, use a dog life jacket and an easy ramp or steps in and out, and dry off well after; a "
+                 "canine hydrotherapy pool or underwater treadmill with a rehab vet is a good option in cold weather "
+                 "or after surgery."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "pets.senior.adopt_worry",
+     "any": ["will not live as long", "not live as long", "will not live long", "not live long", "less time",
+             "short time", "shorter time", "not much time", "few years left", "only have a few years", "heartbreak*",
+             "sad", "get attached", "lose them", "lose him", "lose her", "die soon", "pass away soon",
+             "too old to adopt", "worth adopting", "worth it"],
+     "also": [["senior dog*", "senior cat*", "senior pet*", "older dog*", "older cat*", "older pet*", "old dog*",
+               "old cat*", "elderly dog*", "elderly cat*"] + AGES,
+              ["adopt", "adopting", "adoption", "rescue", "rescuing", "take in", "taking in", "get", "getting"]],
+     "not": NOT_DOG + OTHER_PETS + ["my dog died", "my cat died", "passed away", "put down", "euthan*",
+                                    "vet bill*", "cost*", "expens*"],
+     "answers": ["The time together can be shorter, but often not as short as people expect: a healthy small or "
+                 "medium dog of 7 or 8, or a cat of 10, can have five to eight good years ahead. Most people who "
+                 "adopt seniors say the calm, grateful companionship is worth the earlier goodbye, and you give a pet "
+                 "that would likely wait longest at the shelter a comfortable home for its last chapter."],
      "ask": "",
      "weight": 0.1},
 ]

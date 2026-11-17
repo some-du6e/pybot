@@ -3,9 +3,10 @@ certified as a therapy dog, and finding a breed-specific rescue that is legit. T
 busy owner is pets.dogs.working_full_time (dog_life.py); what therapy animals are is
 pets.people.therapy_animals (pet_people.py)."""
 
-from .words import CAT, CAT_MORE, DOG, NOT_DOG, OTHER_PETS
+from .words import CAT, CAT_MORE, DOG, NOT_DOG, OTHER_PETS, PET
 
 CATS = CAT + CAT_MORE
+PETS = PET + CAT_MORE
 
 ENTRIES = [
     {"id": "pets.cats.busy_owner",
@@ -57,6 +58,63 @@ ENTRIES = [
                  "by breed and distance. A legit rescue is a registered nonprofit that keeps dogs in foster homes, "
                  "shares vet records, asks for an application and home visit, charges a fixed fee and will always "
                  "take the dog back. Walk away from any group that ships dogs unseen or wants cash only."],
+     "ask": "",
+     "weight": 0.1},
+
+    {"id": "pets.adopt.questions_to_ask",
+     "any": ["questions to ask", "questions should i ask", "what to ask", "what should i ask", "should i ask",
+             "what do i ask", "what questions", "ask the shelter", "ask the rescue", "ask the foster", "ask about"],
+     "also": [["shelter", "shelters", "rescue", "rescues", "adopt*", "adoption", "foster*", "pound"],
+              PETS],
+     "not": NOT_DOG + OTHER_PETS + ["breeder*", "vet", "vets", "veterinarian", "groomer", "sitter", "walker",
+                                    "trainer", "volunteer*", "landlord", "interview", "job"],
+     "answers": ["Ask why the pet was given up and how long it has been there, what staff and fosters have seen of "
+                 "its energy, house training and behavior with kids, cats and other dogs, and whether it has any "
+                 "health problems, medicines or bite history. Also ask which vaccines, spay or neuter and microchip "
+                 "are included, whether you can foster to adopt or do a trial, and what the return policy is if it "
+                 "does not work out."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "pets.benefits.stress",
+     "any": ["lower stress", "lowers stress", "reduce stress", "reduces stress", "less stress", "stress relief",
+             "relieve stress", "relieves stress", "help with stress", "help with anxiety", "help my anxiety",
+             "help with depression", "help my depression", "mental health", "loneliness", "blood pressure",
+             "cortisol", "health benefits", "good for your health", "good for my health"],
+     "also": [["having a dog", "having a cat", "having a pet", "owning a dog", "owning a cat", "owning a pet",
+               "getting a dog", "getting a cat", "getting a pet", "dog owners", "cat owners", "pet owners",
+               "petting a dog", "petting a cat", "petting", "a dog", "a cat", "a pet", "pets", "dogs", "cats"],
+              ["really", "actually", "does", "do", "can", "is it true", "science", "studies", "research", "proven",
+               "help", "benefit*"]],
+     # The pet's own stress, anxiety or loneliness is another ask.
+     "not": NOT_DOG + ["my dog is", "my cat is", "my dog has", "my cat has", "my dog gets", "my cat gets",
+                       "dog seems", "cat seems", "for my dog", "for my cat", "my dog's", "my cat's", "his anxiety",
+                       "her anxiety", "separation", "service dog*", "emotional support", "therapy dog*", "allerg*",
+                       "get lonely", "gets lonely", "for dogs", "for cats", "for pets", "for a dog", "for a cat",
+                       "for puppies", "in dogs", "in cats", "cbd", "medication*", "calming"],
+     "answers": ["For most people, yes: studies find that petting a dog or cat for a few minutes lowers cortisol and "
+                 "blood pressure, dog owners walk more and report less loneliness, and the daily care routine gives "
+                 "structure on hard days. The lift is biggest when the pet fits your time, home and budget, since a "
+                 "mismatch adds stress instead."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "pets.kids.gentle",
+     "any": ["gentle", "gently", "be nice", "be kind", "rough", "grabs", "grabbing", "squeez*", "pet the cat",
+             "pet the dog", "touch the cat", "touch the dog", "respect"],
+     "also": [["toddler*", "my son", "my daughter", "my kids", "my kid", "my child", "the kids", "the baby",
+               "my baby", "my grandson", "my granddaughter", "preschooler*", "little one", "year old"],
+              ["teach", "teaching", "show", "how do i get", "how can i get", "help"],
+              ["dog", "dogs", "cat", "cats", "kitten*", "puppy", "puppies", "pet", "pets", "bunny", "rabbit*",
+               "hamster*", "guinea pig*"]],
+     # Teaching the pet to be gentle with the child is a training ask.
+     "not": NOT_DOG + ["my dog is rough", "dog is rough with", "cat is rough with", "bites my", "nips", "teach my dog",
+                       "teach my puppy", "teach my cat", "teach my kitten", "teach the dog", "teach the puppy",
+                       "train my dog", "train my puppy", "year old dog", "year old cat", "year old puppy",
+                       "year old kitten"],
+     "answers": ["Show your child how to pet with a flat, open hand in the direction of the fur, on the back or "
+                 "shoulders, and practice on a stuffed animal first. Set simple rules: let the pet come to them, no "
+                 "hugging, grabbing tails or chasing, and leave it alone when it is eating, sleeping or walks away. "
+                 "Supervise every time at this age, praise gentle touches, and give the pet a high spot or gated "
+                 "room it can escape to."],
      "ask": "",
      "weight": 0.1},
 ]

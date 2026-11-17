@@ -1,6 +1,6 @@
 """Pet asks with one specific angle: first aid, senior care, grooming, play, choosing a pet and cat
 health (pybot/knowledge/pets/pet_first_aid.py, pet_senior.py, pet_grooming.py, pet_play.py,
-pet_fit.py, cat_health.py). All messages are invented."""
+pet_fit.py, cat_health.py, pet_vet_more.py, pet_behavior.py, pet_weight.py). All messages are invented."""
 
 import unittest
 
@@ -38,6 +38,26 @@ class PetSpecificsTest(unittest.TestCase):
         ("How do vets treat hyperthyroidism in cats?", "pets.cats.hyperthyroid"),
         ("Is radioactive iodine safe for my cat's thyroid?", "pets.cats.radioiodine"),
         ("Can indoor cats get heartworm?", "pets.cats.indoor_heartworm"),
+        ("My older cat seems thirsty all the time and the litter clumps are huge.", "pets.cats.excess_thirst"),
+        ("Our 13 year old cat keeps getting skinnier but eats like crazy. Why?", "pets.cats.weight_loss"),
+        ("Why does my old cat howl in the middle of the night?", "pets.cats.night_yowling"),
+        ("Our vet wants to put my dog on a food trial for his itching. How does that work?",
+         "pets.food.elimination_diet"),
+        ("Is it a bad idea to leave a rope toy with my puppy while I'm out?", "pets.toys.rope_safety"),
+        ("Why does the vet want a stool sample from my puppy?", "pets.vet.fecal_test"),
+        ("Would hydrotherapy help my dog recover from hip surgery?", "pets.senior.swimming"),
+        ("Should I get a Dremel or clippers for my dog's dark nails?", "pets.grooming.nail_tools"),
+        ("What questions should I ask the rescue before adopting a cat?", "pets.adopt.questions_to_ask"),
+        ("Is the dog park a good idea for my nervous little terrier?", "pets.dogs.dog_park_safety"),
+        ("My dog goes crazy barking when the doorbell rings.", "pets.dogs.window_barking"),
+        ("My cat panics and hisses at the vet every time. How can I help her?", "pets.vet.fear"),
+        ("Can getting a cat help with loneliness after retirement?", "pets.benefits.stress"),
+        ("Is it worth adopting a 10 year old cat if she may not live long?", "pets.senior.adopt_worry"),
+        ("My kids play too rough with our new puppy. How do I teach them to be gentle?", "pets.kids.gentle"),
+        ("We just adopted a dog from the pound. Will she be hard to train?", "pets.dogs.shelter_training"),
+        ("My dog won't let me brush him at all. How do I get him used to the brush?", "pets.grooming.brushing_hate"),
+        ("How do I know if my cat is a healthy weight?", "pets.weight.check"),
+        ("My cat got chubby after she was spayed, what should I do?", "pets.weight.after_neuter"),
     ]
 
     def test_each_case_reaches_its_answer(self):
@@ -60,6 +80,19 @@ class PetSpecificsTest(unittest.TestCase):
         ("How do I register my cat as an emotional support animal?", "pets.dogs.therapy_certification"),
         ("My 2 year old cat sleeps all day. Is that normal?", "pets.senior.cat_play"),
         ("Should I get a puppy or an older dog for my family with young kids?", "pets.senior.older_pet_for_elderly"),
+        ("How do I get my cat to drink more water?", "pets.cats.excess_thirst"),
+        ("How do I help my cat lose weight?", "pets.cats.weight_loss"),
+        ("My new kitten cries at night, what do I do?", "pets.cats.night_yowling"),
+        ("Is it safe for my puppy to swim in the lake?", "pets.senior.swimming"),
+        ("What questions should I ask the vet at my puppy's first visit?", "pets.adopt.questions_to_ask"),
+        ("Is there a dog park near me?", "pets.dogs.dog_park_safety"),
+        ("My dog barks when I leave him alone. What should I do?", "pets.dogs.window_barking"),
+        ("I'm nervous about taking my dog to the vet tomorrow. How do I prepare?", "pets.vet.fear"),
+        ("Do cats get lonely when I'm at work?", "pets.benefits.stress"),
+        ("What are the health benefits of pumpkin for dogs?", "pets.benefits.stress"),
+        ("How do I teach my puppy to be gentle with my toddler?", "pets.kids.gentle"),
+        ("My dog won't let me brush his teeth. Any tips?", "pets.grooming.brushing_hate"),
+        ("When should I spay my kitten?", "pets.weight.after_neuter"),
     ]
 
     def test_near_misses(self):

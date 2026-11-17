@@ -56,4 +56,40 @@ ENTRIES = [
                  "compostable wipes to cut the rest of the grooming plastic."],
      "ask": "",
      "weight": 0.1},
+
+    {"id": "pets.grooming.nail_tools",
+     "any": ["grinder", "grinders", "nail grinder*", "dremel*", "clipper", "clippers", "nail clipper*", "nail trimmer*",
+             "trimmers", "black nails", "dark nails", "black claws", "dark claws", "guillotine*", "scissor clipper*",
+             "scissor style", "can not see the quick", "cannot see the quick", "find the quick", "see the quick"],
+     "also": [PETS, ["nail", "nails", "claw", "claws", "toenail*", "quick"]],
+     "not": NOT_DOG + OTHER_PETS + ["bleed*", "blood", "hair clipper*", "fur clipper*", "coat", "haircut*", "shave*"],
+     "answers": ["For dark nails, where you can not see the quick, a grinder such as a Dremel pet grinder is the safest "
+                 "choice, since it takes off a thin layer at a time; with clippers, take tiny slices and stop when "
+                 "the cut end shows a gray or pink oval in the middle. Scissor-style clippers handle big, thick nails "
+                 "best and guillotine ones suit small dogs and cats; whichever you use, keep it sharp, go slowly and "
+                 "pay in treats."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "pets.grooming.brushing_hate",
+     "any": ["hates being brushed", "hate being brushed", "hates brushing", "hates the brush", "hates getting brushed",
+             "will not let me brush", "does not let me brush", "does not like being brushed", "does not like the brush",
+             "not like being brushed", "used to being brushed", "used to brushing", "used to the brush",
+             "tolerate brushing", "tolerate being brushed", "when i brush", "when i try to brush", "fights the brush",
+             "runs from the brush", "runs away when i brush"],
+     "also": [PETS],
+     "not": NOT_DOG + OTHER_PETS + ["teeth", "tooth", "toothbrush*"],
+     "answers": [by_species(
+         "Start tiny: let your cat sniff the brush, then give two or three strokes on the cheeks and chin, where "
+         "most cats like it, and stop with a treat before the tail starts flicking. Do it daily at a calm time, "
+         "like after a meal, and add a few strokes along the back each week; a soft rubber brush or grooming glove "
+         "feels more like petting, and leave the belly and tail until trust builds.",
+         "Start tiny: let your dog sniff the brush, give a few strokes on the back or chest, then a treat, and stop "
+         "before he wriggles away. Do short sessions daily when he is tired, like after a walk, and slowly add "
+         "time and trickier spots; a lick mat with peanut butter keeps him busy, and a soft rubber brush or "
+         "grooming glove feels more like petting.",
+         "Start tiny: let your pet sniff the brush, give a few strokes where it likes being petted, then a treat, "
+         "and stop before it gets annoyed. Do short daily sessions at a calm time and slowly add strokes, using a "
+         "soft rubber brush or grooming glove, which feels more like petting.")],
+     "ask": "",
+     "weight": 0.1},
 ]

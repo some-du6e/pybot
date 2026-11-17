@@ -70,4 +70,29 @@ ENTRIES = [
          "off food or seems sore, and bin toys as soon as they start to crack.")],
      "ask": "",
      "weight": 0.1},
+
+    {"id": "pets.toys.rope_safety",
+     "any": ["rope toy*", "rope", "ropes", "rope chew*", "tug toy*", "tug rope*"],
+     "also": [PETS, ["safe", "safety", "dangerous", "danger", "bad", "okay", "ok", "harmful", "risk*", "swallow*",
+                     "strings", "threads", "fibers", "fibres", "worried", "good idea"]],
+     "not": NOT_DOG + OTHER_PETS + ["leash", "lead", "climbing"],
+     "answers": ["Rope toys are fine for tug and fetch with you, but not as chews left with your dog: strands that get "
+                 "pulled off and swallowed can bunch up in the gut and cause a blockage that needs surgery. Put the "
+                 "rope away after play, throw it out once it frays, and leave a solid rubber toy for unsupervised "
+                 "chewing."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "pets.dogs.dog_park_safety",
+     "any": ["dog park*", "dog run*", "off leash park*", "off leash area*", "off leash dog park*"],
+     "also": [DOG + ["dog park*"], ["safe", "safety", "dangerous", "danger", "small", "little", "tiny", "risk*",
+                                    "okay", "ok", "good idea", "bad idea", "worried", "scared", "nervous", "fights",
+                                    "attack*", "bullied", "rough", "etiquette", "rules", "first time"]],
+     "not": NOT_DOG + OTHER_PETS + ["near me", "nearby", "closest", "where is", "find a"],
+     "answers": ["They can be, with care. Use the separate small-dog area if there is one, go at quiet times first, "
+                 "and make sure your dog is vaccinated and comes back when called. Watch play closely: a big dog "
+                 "chasing or pinning a small one can turn rough fast, so leave if your dog keeps hiding or tucks its "
+                 "tail, and skip the park entirely for puppies before their last shots or dogs who do not enjoy "
+                 "crowds."],
+     "ask": "",
+     "weight": 0.1},
 ]
