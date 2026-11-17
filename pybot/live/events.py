@@ -1,0 +1,122 @@
+"""Live event asks: what's on locally, concerts, films showing, theater, game schedules,
+where a game or title is on TV or streaming, school events, adoption days, markets and
+amusement parks."""
+
+# Asks for the famous ones ("Do you know any popular ones?") want names: the examples module.
+_FAMOUS = [r"popular ones", r"famous ones", r"best ones", r"big ones", r"biggest", r"most popular", r"well known",
+           r"famous", r"best known"]
+
+NEEDS = [
+    {"id": "events.general",
+     "any": [r"events?", r"festivals?", r"things to do", r"what is (?:going on|happening|on)", r"anything (?:fun|going on|happening)",
+             r"(?:fun|something) to do", r"what can i do", r"happening", r"activities"],
+     "not": _FAMOUS,
+     "answers": [
+         "I can't see local listings, but Eventbrite, Facebook Events and your city's tourism or community calendar "
+         "show what's on near you and when. The library and local news sites list free events too, and popular "
+         "festivals are much less crowded early in the day.",
+     ]},
+    {"id": "events.concerts",
+     "any": [r"concerts?", r"gigs?", r"live music", r"tour dates?", r"(?:who is|what bands are|which bands are) playing"],
+     "not": _FAMOUS + [r"virtual", r"online", r"livestream\w*", r"streamed", r"tickets?"],
+     "answers": [
+         "I can't see current tour dates, but Songkick, Bandsintown or Ticketmaster list concerts near you, and they'll "
+         "alert you when artists you like announce a show. Venue websites often post smaller local gigs that the big "
+         "sites miss.",
+     ]},
+    {"id": "events.virtual",
+     "any": [r"virtual (?:concerts?|shows?|events?|festivals?)", r"online (?:concerts?|shows?|events?)",
+             r"livestream\w* (?:concerts?|shows?)", r"(?:concerts?|shows?) (?:online|streamed|livestreamed)"],
+     "answers": [
+         "Virtual concerts are mostly streamed on YouTube, Twitch, Instagram Live or ticketed sites like Veeps, and "
+         "artists announce them on their social media. Following your favorite artists on Bandsintown or Songkick is "
+         "the easiest way to hear about the next one.",
+     ]},
+    {"id": "events.movies",
+     "any": [r"movies?", r"films?", r"showtimes?", r"cinema", r"(?:in|at the) theat(?:er|re)s?", r"what is (?:playing|showing)"],
+     "not": _FAMOUS + [r"netflix", r"hulu", r"disney", r"prime video", r"streaming", r"stream", r"on tv", r"festivals?"],
+     "answers": [
+         "I can't see today's listings, but your cinema's website or app, Fandango, or a 'movies near me' search shows "
+         "what's playing and the showtimes. Matinees and discount days are usually the cheapest way to see a new "
+         "release.",
+     ]},
+    {"id": "events.theater",
+     "any": [r"musicals?", r"plays", r"theat(?:er|re) (?:shows?|productions?)", r"productions?", r"broadway",
+             r"west end", r"ballet", r"opera"],
+     "not": [r"school"],
+     "answers": [
+         "I can't see current listings, but your local theater's website and your city's arts calendar show what's "
+         "playing, and TodayTix covers big cities like New York and London. Matinees, rush tickets and day-of "
+         "lotteries are the cheapest way in.",
+     ]},
+    {"id": "events.sports",
+     "any": [r"next (?:game|match|fixture|race|fight)", r"when (?:do|does|is|are) (?:the |they |their )?\w+(?: \w+)? (?:play|playing|game|match)",
+             r"(?:game|match|fixture)s? (?:schedule|times?|tonight|today|this weekend)", r"who is playing tonight",
+             r"(?:what time|when) is (?:the |their )?(?:game|match|kickoff|kick off)", r"their next game",
+             r"(?:team|season|league)'?s? schedule"],
+     "not": [r"tv", r"channel", r"stream\w*", r"watch", r"school", r"bus", r"train", r"sleep", r"work schedule"],
+     "answers": [
+         "I can't see live schedules, but the team's website or app, or the league's site, has the next game time, "
+         "the TV channel and tickets. Searching the team's name on Google shows the next game at the top, and team "
+         "apps can remind you before kickoff.",
+     ]},
+    {"id": "events.tv_fight",
+     "any": [r"tv", r"channel", r"television", r"stream\w*", r"pay per view", r"ppv", r"watch"],
+     "also": [[r"boxing", r"fight", r"bout", r"ufc", r"mma", r"wrestling"]],
+     "answers": [
+         "Big boxing and fight nights are usually on pay-per-view or a streaming service rather than regular TV, and "
+         "the event's official website or the promoter's social media lists the official broadcaster in your country. "
+         "Order or sign up a day early so you're not stuck at the start.",
+     ]},
+    {"id": "events.tv_game",
+     "any": [r"what channel", r"on (?:tv|television)", r"(?:watch|stream) the (?:game|match|race)", r"televised",
+             r"broadcast", r"where can i watch"],
+     "also": [[r"game", r"match", r"race", r"super bowl", r"world cup", r"olympics", r"final", r"finals",
+               r"playoffs?", r"grand prix", r"series"]],
+     "not": [r"netflix", r"hulu", r"disney", r"prime video"],
+     "answers": [
+         "TV rights vary by country and season, so the league's or event's official website lists the channel and "
+         "streaming service, and searching the game on Google usually shows where it's on. Without cable, the "
+         "broadcaster's app or a sports bar is often the easiest way to watch.",
+     ]},
+    {"id": "events.streaming",
+     "any": [r"(?:on|streaming on) (?:netflix|hulu|disney plus|disney|prime video|amazon prime|max|hbo max|hbo|peacock|paramount plus|apple tv)",
+             r"where can i (?:watch|stream)", r"streaming (?:anywhere|now|yet)", r"available to stream"],
+     "answers": [
+         "Streaming catalogs change by country and month, so JustWatch or Reelgood will tell you where a title is "
+         "streaming right now, or whether it's only to rent or buy. New movies usually reach streaming a few weeks "
+         "to a few months after they leave theaters.",
+     ]},
+    {"id": "events.school",
+     "any": [r"school (?:play|musical|concert|show|event|events|fair|trip|calendar|performance)", r"parent teacher",
+             r"open house", r"school's (?:play|musical|concert|show|event)"],
+     "answers": [
+         "The school office, newsletter, website or parent app will have the date, time and any ticket details, and "
+         "the teacher running it or the PTA can tell you more. Arrive early for a good seat, since school shows fill "
+         "up fast with families.",
+     ]},
+    {"id": "events.adoption",
+     "any": [r"adoption (?:events?|days?|fairs?)", r"adopt\w*"],
+     "also": [[r"pets?", r"dogs?", r"cats?", r"puppy", r"puppies", r"kittens?", r"animals?", r"shelters?", r"rescue"]],
+     "answers": [
+         "Local shelters and rescue groups post adoption events on their websites and social media, and Petfinder or "
+         "Adopt-a-Pet lets you search adoptable pets near you anytime. You can also visit a shelter on a regular day, "
+         "where staff can tell you each pet's energy level and history.",
+     ]},
+    {"id": "events.markets",
+     "any": [r"farmers? markets?", r"farmer's markets?", r"flea markets?", r"night markets?", r"christmas markets?",
+             r"craft fairs?"],
+     "answers": [
+         "Your city's website or a 'farmers market near me' search lists local markets with their days and hours, and "
+         "many post vendor lists on social media. Go early for the best selection or near closing for deals, and bring "
+         "cash and a few bags.",
+     ]},
+    {"id": "events.amusement",
+     "any": [r"amusement parks?", r"theme parks?", r"water parks?", r"fun parks?"],
+     "not": [r"admission", r"tickets?", r"price", r"prices", r"cost", r"how much"],
+     "answers": [
+         "Searching 'amusement park' or 'theme park' in Google Maps shows the ones within driving distance, with "
+         "ratings, hours and ticket links. Buy tickets online ahead and arrive at opening to ride the big attractions "
+         "before the lines build.",
+     ]},
+]

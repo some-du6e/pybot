@@ -1,14 +1,22 @@
 """Is the user asking for live or local facts we can not know?
 
 "When is the next bus?", "What's the weather like today?", "Any festivals near me?",
-"What airlines fly from my city?", "What classes do you offer?". References for these
-make facts up; an honest "tell me where you are / what you need" reply beats them, so
-modules should not invent an answer when is_live(turn) is true.
+"What airlines fly from my city?", "Is the library open on Sundays?", "What's your return
+policy?". References for these make facts up; an honest reply that says where to check
+beats them, so modules should not invent an answer when is_live(turn) is true. The
+answers themselves come from modules/live.py.
 
 The test looks at the ask clause (turn.focus). When the ask is bare ("Do you have any
-recommendations?") its subject comes from the context, so the whole message is checked.
-Time words alone ("tonight", "this weekend") are not enough: "I'm cooking for friends
-tonight, any tips?" is an ordinary request. They count only next to a live noun.
+recommendations?") its subject comes from the context, so every sentence is checked, one
+at a time (a cue never spans two sentences). Not live:
+- time words alone: "I'm cooking for friends tonight, any tips?" is an ordinary request.
+  They count only next to a live noun (weather, traffic, sales, concerts, shows...);
+- climate asks: "What's the weather like in Paris in May?" (weather needs a now-cue or a
+  bare ask);
+- trend asks: "What's a popular show right now?" names a few popular things (trends);
+  a schedule or place cue ("tonight", "in theaters", "near me") makes them live again;
+- the user telling us the weather: "It's a beautiful sunny day today.";
+- "Do you have any tips for ...?": the ask has its own subject, so the context is ignored.
 """
 
 import re
@@ -19,65 +27,160 @@ def _rx(body):
 
 
 # Places that only make sense relative to where the user is.
-_LOCAL = _rx(r"near me|nearby|nearest|closest|around here|in town|downtown|city cent(?:er|re)s?|town cent(?:er|re)"
-             r"|in (?:my|our|the) (?:area|city|town|neighbou?rhood|region|state)|(?:my|our) (?:city|town|area|neighbou?rhood)"
+_LOCAL = _rx(r"near me|nearby|nearest|closest|close to me|around me|around here|in town|downtown"
+             r"|city cent(?:er|re)s?|town cent(?:er|re)|where i live|near where i live"
+             r"|near (?:my|our) (?:home|house|place|apartment|office|work|school|hotel)"
+             r"|in (?:my|our|the) (?:area|city|town|neighbou?rhood|region|state|county|zip code)"
+             r"|(?:my|our) (?:city|town|area|neighbou?rhood)"
              r"|public transport(?:ation)? options|being built|available on (?:regular )?(?:tv|netflix|streaming)"
-             r"|what channel|on (?:tv|television) tonight")
+             r"|what channel|on (?:tv|television) (?:tonight|today|this weekend)"
+             r"|in theat(?:er|re)s|at the (?:cinema|movies)|on broadway")
 # "local" is the user's locality unless the message is about a trip ("local crafts in Japan").
 _LOCAL_WORD = _rx(r"local")
 _TRAVEL = _rx(r"trip|travel\w*|visit\w*|vacation|holiday|abroad|souvenirs?|tourists?|japan|italy|france|spain|mexico|china|india")
-# Facts that change by the hour or are only known to a business or to the user's own accounts.
-_ALWAYS = _rx(r"forecast\w*|weather like|current weather|weather (?:today|tomorrow|tonight|this weekend|this week)"
-              r"|temperature (?:outside|today|tomorrow|tonight|right now)|outside today|out today"
-              r"|how (?:hot|cold|warm) (?:is it|will it)|is it (?:going to be )?(?:hot|cold|warm|chilly|humid|windy|sunny|cloudy|nice|raining|snowing) (?:today|tonight|tomorrow|outside|out|this weekend)"
-              r"|(?:storm|weather|flood|heat|tornado|hurricane|wind|winter storm|frost) (?:warning|watch|alert|advisory)s?|uv index|pollen count|air quality (?:today|index|right now)"
-              r"|when will (?:the )?(?:rain|snow|storm|heat|wind)\w*|umbrella (?:today|tonight|tomorrow)|jacket (?:today|tonight|tomorrow)"
-              r"|traffic (?:like|today|right now|now)|current traffic|traffic report|road closures?|is the (?:road|highway|bridge|airport|station) (?:closed|open)"
-              r"|bus fare|train fare|fares?|admission|ticket prices?|tickets? cost|price of (?:the )?tickets?|how much (?:are|is|do|does)(?: the)? tickets?"
-              r"|showtimes?|opening hours|opening times?|open today|still open|open late|in stock|still available|sold out"
-              r"|what time does (?:the )?\w+(?: \w+)? (?:open|close|leave|arrive|depart|start)|(?:open|close)s? on (?:sundays?|saturdays?|holidays|weekends)"
-              r"|next (?:bus|train|game|match|show|flight|tram|ferry|episode|home game)|when is the next|when does the next|last (?:bus|train|ferry|tram|subway)"
-              r"|(?:subway|trains?|bus|buses|metro|ferry|line|service|flights?) (?:running|operating|on time|delayed|cancelled|canceled)|any delays|delays? on"
-              r"|which (?:bus|train|tram|subway|line) (?:goes|should i take|do i take)|what (?:bus|train) (?:goes|should i take|do i take)"
-              r"|gas prices?|fuel prices?|price of gas"
-              r"|is it going to (?:rain|snow|storm|be sunny|be hot|be cold)|will it (?:rain|snow|be)|is (?:a|the) storm coming|storm coming"
-              r"|upcoming|coming soon|out yet|release date|on tv tonight|what is on tv|lineup|who is performing|who is playing at"
-              r"|who won|final score|what (?:is|was) the score|score of the|standings|(?:play|playing) next"
-              r"|what time is the (?:game|show|concert|parade|fireworks|match|event)"
-              r"|how busy is|how long is the (?:wait|line|queue)|wait times?"
-              r"|where is my (?:order|package|parcel|delivery|refund)|track my|status of my|when will my|check my (?:order|account|balance|booking|reservation)"
-              r"|my (?:order|package|parcel|delivery|flight|booking|reservation|refund|payment) (?:status|arrive|arriving|be delivered|ship|shipped|go through|confirmed|delayed|on time)"
-              r"|do you (?:offer|sell|carry|ship|deliver|provide|accept|stock)|what \w+(?: \w+)? do you (?:have|offer|sell|carry|provide)")
-_NOW = _rx(r"upcoming|coming up|happening|this (?:weekend|week|evening|afternoon|morning|month|summer|winter|spring|fall|autumn|year|season)"
-           r"|tonight|today|tomorrow|later today|right now|currently|at the moment|now|soon|last night|yesterday")
-_LIVE_NOUN = _rx(r"weather|forecast\w*|rain\w*|snow\w*|storms?|temperature|wind|windy|sunny|traffic|events?|festivals?"
-                 r"|concerts?|shows?|playing|showing|open|sales?|deals?|games?|match(?:es)?|tickets?|delay\w*|cancel\w*"
-                 r"|score|results?|won|lineup")
-# Asks for advice or explanations are answerable anywhere, even about tonight's storm or tomorrow's game.
-_GENERAL_ASKS = frozenset(("advice", "howto", "opinion", "request", "explain", "why", "definition", "used_for"))
 
+# Facts that change by the hour or are only known to a business.
+_ALWAYS = _rx(
+    # weather data
+    r"forecast\w*|current weather|current temperature|temperature (?:outside|today|tonight|tomorrow|right now)"
+    r"|outside today|is it going to (?:rain|snow|storm|hail|be sunny|be hot|be cold|be windy)|will it (?:rain|snow|be)"
+    r"|is (?:a|the) storm coming|storm coming|any (?:storm|weather|severe weather|tornado|flood) (?:warnings?|alerts?|watch\w*)"
+    r"|(?:storm|thunderstorm|tornado|flood|hurricane|weather|heat|winter storm|wind|frost) (?:warnings?|watch(?:es)?|alerts?|advisor(?:y|ies))"
+    r"|how (?:hot|cold|warm|windy|humid|chilly) (?:is it|will it be|is it going to (?:be|get)) (?:outside|out|today|tonight|tomorrow|now|right now|this \w+)"
+    r"|how (?:hot|cold|warm|windy|humid|chilly) (?:is it|will it be|is it going to (?:be|get))(?= \?|$)"
+    r"|(?:need|bring|take|wear) (?:an |a |my )?(?:umbrella|raincoat|rain jacket|jacket|coat) (?:today|tonight|tomorrow|this \w+)"
+    r"|what (?:should|do) i wear (?:outside |out )?(?:today|tomorrow|this (?:morning|afternoon|weekend))(?= \?|$)"
+    r"|uv index|pollen count|air quality (?:today|now|right now|like|index)|out today"
+    r"|is it (?:going to be )?(?:hot|cold|warm|chilly|humid|windy|sunny|cloudy|nice|raining|snowing) (?:today|tonight|tomorrow|outside|out|this weekend)"
+    r"|when will (?:the )?(?:rain|snow|storm|heat|wind)\w*|umbrella (?:today|tonight|tomorrow)|jacket (?:today|tonight|tomorrow)"
+    r"|(?:weather|forecast|rain|snow)(?: \w+){0,2} (?:for |over |on )?(?:the weekend|next week|saturday|sunday|monday|tuesday|wednesday|thursday|friday)"
+    r"|what time (?:is|does) (?:the )?(?:sunset|sunrise|sun set|sun rise|sun go down|sun come up)"
+    # traffic and transit
+    r"|traffic (?:like|today|right now|now|this morning|report)|current traffic|traffic situation|any traffic"
+    r"|road closures?|is the (?:road|highway|bridge|airport|station) (?:closed|open)"
+    r"|which (?:bus|train|tram|subway|line) (?:goes|should i take|do i take)|what (?:bus|train) (?:goes|should i take|do i take)"
+    r"|bus fare|train fare|fares?|admission|ticket prices?|tickets? cost|price of (?:the )?tickets?"
+    r"|how much (?:are|is|do|does)(?: the)? (?:tickets?|admission|entry|entrance)"
+    r"|showtimes?|opening hours|opening times?|closing time|business hours|store hours|hours of operation|open today|still open"
+    r"|open late|still available|(?:open|close)s? on (?:sundays?|saturdays?|holidays|weekends)"
+    r"|what time does (?:the )?(?!sun )\w+(?: \w+){0,3} (?:leave|arrive|depart|start)"
+    r"|open (?:on )?(?:sundays?|saturdays?|holidays?|christmas|thanksgiving|new year's day|labor day|memorial day|right now|late tonight)"
+    r"|what time does (?:the )?(?!sun )\w+(?: \w+){0,3} (?:open|close)|when does (?:the )?(?!sun )\w+(?: \w+){0,3} (?:open|close)"
+    r"|next (?:bus|train|game|match|show|flight|tram|ferry|episode|subway|metro|home game)|when is the next|when does the next"
+    r"|last (?:bus|train|tram|ferry|subway|metro)|(?:bus|train|tram|ferry|subway|metro) (?:schedule|timetable|times)"
+    r"|(?:bus|train|tram|ferry|subway|metro|flight|plane)s? (?:running (?:late|on time)|delayed|late|on time|cancel\w*)"
+    r"|(?:is|are) (?:the |my |our )?(?:bus|buses|train|trains|tram|ferry|subway|metro|flight|line)s? (?:running|delayed)"
+    r"|(?:subway|trains?|bus|buses|metro|ferry|line|service|flights?) (?:running|operating|on time|delayed|cancelled|canceled)"
+    r"|any (?:delays|cancellations)|delays on"
+    r"|(?:is|are) (?:my|our|the) (?:flight|train|bus|ferry)s?(?: \w+){0,3} (?:delayed|late|on time|cancel\w*)"
+    # prices that move daily
+    r"|how much (?:is|are|does|do|would|will) (?:a |an |the )?(?:flights?|plane tickets?|airfare|train tickets?|uber|lyft|taxi|cab|ride)(?= |$|\?)"
+    r"|flight prices?|gas prices?|price of gas|petrol prices?|exchange rate|stock price|share price|price of bitcoin|bitcoin price"
+    r"|stock market (?:today|doing)|news today|today's news|latest news|in the news"
+    r"|out yet|release date|on tv tonight|what is on tv|lineup|who is performing|who is playing at"
+    r"|who won|final score|what (?:is|was) the score|score of the|standings|(?:play|playing) next"
+    r"|what time is the (?:game|show|concert|parade|fireworks|match|event)"
+    r"|how busy is|how long is the (?:wait|line|queue)|wait times?"
+    r"|where is my (?:order|package|parcel|delivery|refund)|track my|status of my|when will my"
+    r"|check my (?:order|account|balance|booking|reservation)"
+    r"|my (?:order|package|parcel|delivery|flight|booking|reservation|refund|payment) (?:status|arrive|arriving|be delivered|ship|shipped|go through|confirmed|delayed|on time)"
+    # one business's stock, policy or booking
+    r"|in stock|out of stock|back in stock|(?:have|got|carry|stock) (?:this|these|that|it|them|one|any)(?: \w+){0,2} in (?:a |an |my )?(?:size|small|medium|large|xl|xs|extra|petite)"
+    r"|(?:your|their|the store's|the shop's) (?:return|returns|refund|exchange|shipping|delivery|price match\w*) polic\w*"
+    r"|return policy|returns policy|refund policy|exchange policy"
+    r"|(?:still )?(?:get|buy|find) tickets? (?:for|to)|tickets? (?:still )?(?:available|left|on sale|sold out)|any tickets?"
+    r"|do you have any (?:available|tickets?|left|in stock)|sold out"
+    r"|do you (?:offer|sell|carry|ship|deliver|provide|accept|stock|price match)"
+    r"|what (?!i |we |you )\w+(?: \w+)? do you (?:have|offer|sell|carry|provide)"
+    r"|when is (?:the |my |our |his |her |their )?(?:\w+'s )?(?:\w+ )?(?:play|concert|recital|parade|fair|performance|graduation|open house)"
+    r"|(?:is|are) (?!there )\w+(?: \w+){0,5} (?:on|streaming on) (?:netflix|hulu|disney plus|disney|prime video|amazon prime|max|hbo max|hbo|peacock|paramount plus)"
+    r"|where can i (?:watch|stream) "
+    r"|(?:is|are) (?:the |it |this |that |they )?(?:\w+ ){0,3}(?:on|showing on|broadcast on) (?:regular |free |live |cable |network )?(?:tv|television)")
+_NOW = _rx(r"upcoming|coming up|happening"
+           r"|this (?:weekend|week|evening|afternoon|morning|month|summer|winter|spring|fall|autumn|year|season|term|semester)"
+           r"|tonight|today|tomorrow|later today|right now|currently|at the moment|now|soon|last night|yesterday")
+# Times that point at a schedule rather than at what is in fashion.
+_SCHEDULE = _rx(r"upcoming|coming up|happening|tonight|today|tomorrow|this (?:weekend|week|evening|afternoon|morning|month)")
+# Data that is always live; and nouns that are live next to a schedule word but can be trends.
+_HARD_NOUN = _rx(r"weather|forecast\w*|rain|raining|rainy|rainfall|snow|snowing|snowfall|snowy|storms?|temperature|wind|windy"
+                 r"|sunny|traffic|(?:any|big|good|best|clearance|holiday) sales?|sales? (?:on|at|going on)|on sale|deals?"
+                 r"|discounts?|tickets?|delays?|delayed|cancel\w*|open|thunderstorms?|bitcoin|crypto\w*|stock market|stocks|dow|nasdaq"
+                 r"|score|scores|results?|won|lineup")
+_SOFT_NOUN = _rx(r"events?|festivals?|concerts?|gigs?|shows?|playing|showing|games?|match(?:es)?|musicals?|performances?"
+                 r"|productions?|exhibitions?|exhibits?|fairs?|parades?|fireworks|screenings?|premieres?"
+                 r"|(?:school|the|a|class) play|(?:farmers?|flea|night|christmas) markets?|adoption (?:events?|days?|drives?|fairs?)")
+# "What's a popular show right now?" is a trend ask unless a schedule or place cue says otherwise.
+_TREND = _rx(r"popular|trending|hot|in style|in fashion|best|top|biggest|famous|cool|latest|new|good")
+# A weather ask with nothing after it ("What's the weather like?") is about here and now;
+# "What's the weather like in Paris in May?" is about climate.
+_BARE_WEATHER = re.compile(r"^(?:so |and |hey |hi )?(?:what is|how is|what will|how will|what does|how does) the weather"
+                           r"(?: going to be| gonna be| be| look| looking| doing)?(?: like)?"
+                           r"(?: (?:here|outside|out there|out|where i am|where you are|right now|now|today|tonight|tomorrow"
+                           r"|this \w+|for (?:today|tonight|tomorrow|this \w+)))? ?\??$")
+# The user telling us the weather is not asking for it: "It's a beautiful sunny day today."
+_STATED = re.compile(r"^(?:it is|it was|it has been|it will be|it looks like|it feels like|it is going to be|we are having|we have)\b")
+
+# Asks about how a thing works or what it is: "How do weather forecasts work?", "What is an
+# exchange rate?", "Why does it rain?".
+_CONCEPT = re.compile(r"^(?:how (?:do|does|is|are|can|could) (?:\w+ ){0,5}(?:work|made|measured|calculated|predicted|determined|formed|form)\b"
+                      r"|why (?:do|does|is|are|did|do we|does it) |what (?:causes|determines|affects|makes) "
+                      r"|what (?:does|do) (?:\w+ ){1,4}mean\b|what (?:is|are) (?:a|an) \w+(?: \w+)? \??$)")
 
 # "Are there any big ones?", "Do you know any?": an availability ask about something named earlier.
-_EXISTS = re.compile(r"^(?:are there|is there|do you know|do you have any|know of|where can i|any (?:good|big|popular) ones)")
+_EXISTS = re.compile(r"^(?:are there|is there|do you know|do you have any|know of|where can i|any (?:good|big|popular) ones"
+                     r"|any (?:details|info|information|updates|recommendations|suggestions)\b)")
+# ...but "Do you have any tips for ...?" carries its own subject.
+_OWN_ASK = _rx(r"tips?|advice|strateg\w*|techniques?|tricks?|hacks?|how to|ideas? (?:for|on) \w+ing")
+
+
+# Asks for advice or explanations are answerable anywhere, even about tonight's storm or
+# tomorrow's game, so a time word next to a live noun does not make them live.
+_GENERAL_ASKS = frozenset(("advice", "howto", "opinion", "request", "explain", "why", "definition", "used_for"))
 
 
 def scope(turn):
     """The text the ask is about: the ask clause, or the whole message for a bare ask or an
     availability ask that points back at the context."""
-    if turn.subject and turn.subject == turn.topic:
-        return turn.text
     focus = turn.focus or turn.text
-    if _EXISTS.match(focus):
+    if _OWN_ASK.search(focus):
+        return focus
+    if (turn.subject and turn.subject == turn.topic) or _EXISTS.match(focus):
         return turn.text
     return focus
 
 
-def is_live(turn):
+def _clauses(turn):
+    """The ask clause alone, or every sentence when the scope is the whole message."""
     s = scope(turn)
-    if _ALWAYS.search(s) or _LOCAL.search(s):
-        return True
-    if _LOCAL_WORD.search(s) and not _TRAVEL.search(turn.text):
-        return True
-    if turn.qtype in _GENERAL_ASKS and not _EXISTS.match(turn.focus or ""):
+    if s == turn.focus or len(turn.sentences) < 2:
+        return (s,)
+    return turn.sentences
+
+
+def _live_clause(s, text, own):
+    if _CONCEPT.match(s):
         return False
-    return bool(_NOW.search(s) and _LIVE_NOUN.search(s))
+    if _ALWAYS.search(s) or _LOCAL.search(s) or _BARE_WEATHER.match(s):
+        return True
+    if _LOCAL_WORD.search(s) and not _TRAVEL.search(text):
+        return True
+    # A now word next to a live noun ("weather today", "concerts this weekend"), but not in a
+    # tips ask, which is general advice even with a date in it ("tips for my game tomorrow").
+    if own or not _NOW.search(s):
+        return False
+    if _HARD_NOUN.search(s):
+        return True
+    if _SOFT_NOUN.search(s):
+        return not _TREND.search(s) or bool(_SCHEDULE.search(s))
+    return False
+
+
+def is_live(turn):
+    focus = turn.focus or turn.text
+    own = bool(_OWN_ASK.search(focus)) or (turn.qtype in _GENERAL_ASKS and not _EXISTS.match(focus))
+    for s in _clauses(turn):
+        if "?" not in s and _STATED.match(s):
+            continue
+        if _live_clause(s, turn.text, own):
+            return True
+    return False

@@ -1,0 +1,102 @@
+"""Local place asks: restaurants and bars near me, parks and trails, gyms and classes,
+groups and clubs, volunteering, doctors and vets, shops, local services and school teams."""
+
+NEEDS = [
+    {"id": "places.food",
+     "any": [r"restaurants?", r"places to eat", r"(?:pizza|burger|sushi|taco|ramen|brunch|breakfast|lunch|dinner) (?:places?|spots?|joints?)",
+             r"pizzerias?", r"diners?", r"cafes?", r"coffee shops?", r"bakery", r"bakeries", r"food trucks?",
+             r"takeout", r"take away", r"takeaway", r"somewhere to eat", r"where to eat", r"good food"],
+     "answers": [
+         "I can't see where you are, but Google Maps or Yelp will show places near you sorted by rating, with menus, "
+         "photos and recent reviews. Recent reviews with photos of the food tell you more than the star rating alone, "
+         "and booking ahead helps on weekend evenings.",
+     ]},
+    {"id": "places.bar",
+     "any": [r"sports bars?", r"bars?", r"pubs?", r"places? to watch the (?:game|match|fight)", r"breweries", r"brewery"],
+     "answers": [
+         "I can't see where you are, but searching 'sports bar' in Google Maps or Yelp shows the ones near you with "
+         "ratings and photos. For a big game, call ahead to check they'll have it on with sound, and book a table, "
+         "since they fill up early.",
+     ]},
+    {"id": "places.outdoors",
+     "any": [r"parks?", r"hik\w*", r"trails?", r"walking routes?", r"nature reserves?", r"campgrounds?", r"camping spots?",
+             r"beaches", r"beach", r"lakes?", r"playgrounds?", r"dog parks?"],
+     "not": [r"amusement", r"theme parks?", r"water parks?", r"parking", r"park (?:my|the) car", r"car park"],
+     "answers": [
+         "AllTrails and your local or state park websites list parks and trails near you, with distance, difficulty "
+         "and recent reviews from hikers. For a first outing, pick a well-rated loop under about 5 miles, and check "
+         "recent reviews for mud or closures.",
+     ]},
+    {"id": "places.fitness",
+     "any": [r"gyms?", r"fitness (?:classes|class|centers?|studios?)", r"yoga (?:classes|class|studios?)", r"classes",
+             r"pilates", r"spin classes", r"swimming pools?", r"pools?", r"martial arts", r"dance classes"],
+     "not": [r"cooking", r"art classes", r"painting", r"language", r"online classes", r"college", r"school"],
+     "answers": [
+         "Most gyms and studios run yoga, Pilates, spin, HIIT, strength and dance classes like Zumba, and Google Maps or "
+         "ClassPass shows the ones near you with timetables and reviews. Community centers and the Y are often the "
+         "cheapest, and most places give you a free or cheap first class.",
+     ]},
+    {"id": "places.groups",
+     "any": [r"groups?", r"clubs?", r"meetups?", r"(?:running|walking|hiking|book|chess|knitting|cycling) (?:groups?|clubs?)",
+             r"people to (?:play|run|walk|hike) with", r"leagues?"],
+     "not": [r"support group", r"group chat", r"blood group", r"age group", r"food group"],
+     "answers": [
+         "Meetup, local Facebook groups, your library and the community center are the best places to find groups "
+         "near you, and most are free and welcome newcomers. If nothing fits, a post on Nextdoor often turns up "
+         "neighbors who'd like to start one.",
+     ]},
+    {"id": "places.volunteer",
+     "any": [r"volunteer\w*", r"charit(?:y|ies) (?:near|in)", r"food banks?"],
+     "answers": [
+         "VolunteerMatch, Idealist and your city's volunteer center list opportunities near you, from food banks to "
+         "animal shelters. Many places offer one-off shifts, so you can try a few before you commit to a regular slot.",
+     ]},
+    {"id": "places.doctor",
+     "any": [r"doctors?", r"dentists?", r"gps?", r"physicians?", r"pediatricians?", r"therapists?", r"clinics?",
+             r"urgent care", r"dermatologists?", r"optometrists?", r"eye doctors?", r"chiropractors?"],
+     "not": [r"vets?", r"veterinar\w*"],
+     "answers": [
+         "Your insurer's online directory lists in-network providers near you, so you avoid surprise bills, and Zocdoc "
+         "or Google reviews help you choose. Ask whether they're taking new patients when you call, since many good "
+         "practices have a waitlist.",
+     ]},
+    {"id": "places.vet",
+     "any": [r"vets?", r"veterinar\w*", r"animal hospitals?", r"groomers?", r"dog groomers?", r"pet sitters?",
+             r"dog walkers?", r"kennels?", r"boarding"],
+     "answers": [
+         "Ask neighbors or a local pet group for recommendations, then check Google reviews and whether the clinic "
+         "offers after-hours or emergency care. A quick visit before you need them lets you see how the staff "
+         "handle animals.",
+     ]},
+    {"id": "places.shops",
+     "any": [r"(?:grocery|hardware|pet|book|thrift|furniture|clothing|shoe|toy|craft|bike|music|electronics|liquor) (?:stores?|shops?)",
+             r"supermarkets?", r"pharmac(?:y|ies)", r"drugstores?", r"malls?", r"shopping (?:centers?|districts?|malls?)",
+             r"where (?:can|could) i (?:buy|find|get)", r"stores?", r"shops?"],
+     "not": [r"online", r"app stores?", r"open", r"hours", r"close", r"closing"],
+     "answers": [
+         "Google Maps or Apple Maps shows the nearest ones with today's hours, ratings and directions, and many store "
+         "apps tell you whether an item is in stock at your local branch before you make the trip.",
+     ]},
+    {"id": "places.recycling",
+     "any": [r"recycl\w*", r"trash (?:pickup|collection|day)", r"garbage (?:pickup|collection|day)", r"bin (?:day|collection)",
+             r"compost\w*", r"hazardous waste", r"dispose of", r"get rid of old"],
+     "answers": [
+         "Your city or county's recycling page lists what goes in which bin and the pickup days, and many have a 'what "
+         "goes where' search. Rinse containers and keep plastic bags out of curbside bins, since they jam the sorting "
+         "machines.",
+     ]},
+    {"id": "places.trades",
+     "any": [r"plumbers?", r"electricians?", r"handym(?:a|e)n", r"contractors?", r"roofers?", r"mechanics?",
+             r"cleaners", r"cleaning services?", r"movers", r"moving compan(?:y|ies)", r"locksmiths?", r"landscapers?"],
+     "answers": [
+         "Ask neighbors or Nextdoor for recommendations, then get two or three quotes, check reviews on Google or Angi, "
+         "and make sure whoever you pick is licensed and insured.",
+     ]},
+    {"id": "places.school_teams",
+     "any": [r"high school (?:teams?|sports|football|basketball|games?)", r"school teams?", r"school sports",
+             r"youth (?:\w+ )?(?:teams?|leagues?|sports)", r"little league"],
+     "answers": [
+         "Your school district's website lists each school and its teams, and MaxPreps has schedules, scores and "
+         "rosters for US high school sports. Local news sites often cover the biggest games each week.",
+     ]},
+]
