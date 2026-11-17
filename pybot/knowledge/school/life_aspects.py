@@ -13,9 +13,11 @@ _PLANT = ["plant", "plants", "tree", "trees", "flower", "flowers", "leaf", "leav
 _PLANT_NOT = ["power plant*", "plant based", "manufacturing plant*", "chemical plant*", "nuclear plant*",
               "treatment plant*", "processing plant*", "plant manager*", "factory", "factories", "houseplant*",
               "indoor plant*", "my plant", "my plants", "plant food", "fertiliz*", "repot*"]
-_CHAIN = ["food chain", "food chains", "food web", "food webs", "food pyramid", "energy pyramid", "trophic"]
+_CHAIN = ["food chain", "food chains", "food web", "food webs", "energy pyramid", "trophic"]
 _CHAIN_NOT = ["restaurant*", "fast food", "chain store*", "supply chain*", "franchise*", "grocery", "menu",
-              "diet", "nutrition", "healthy eating", "meal*"]
+              "diet", "nutrition", "healthy eating", "meal*", "food pyramid", "power plant*"]
+# Plants that make food and swap gases (not crops or vegetables, which are also things people eat).
+_GREEN = ["plant", "plants", "tree", "trees", "leaf", "leaves", "seedling", "seedlings", "algae", "photosynthesis"]
 _IMPORTANT = ["important", "importance", "matter", "matters", "why do we need", "why we need", "need them",
               "benefit", "benefits", "good for the environment", "good for the planet", "good for the earth",
               "good for us", "good for people", "good for the air", "help the environment", "helps the environment", "help us",
@@ -23,8 +25,11 @@ _IMPORTANT = ["important", "importance", "matter", "matters", "why do we need", 
               "what would happen without", "what if there were no", "world without", "earth without",
               "do for us", "do for the planet", "do for the environment", "help the planet", "helps the planet",
               "help the earth", "helps the earth", "help animals", "help wildlife", "help people"]
-_LIVES = ["live", "lives", "living", "animal", "animals", "plants", "creature", "creatures", "wildlife",
-          "found in", "found there", "organisms", "species", "inhabit*", "home to", "call home"]
+# What lives there, asked as a question: a bare "live" is "I live near the river".
+_LIVES = ["what lives", "what live", "who lives", "anything live", "animal", "animals", "plants", "creature",
+          "creatures", "wildlife", "found in", "found there", "organisms", "species", "living things",
+          "inhabit*", "home to", "call home", "what grows", "grow there", "grows there", "plant life",
+          "animal life", "sea life", "marine life", "life in"]
 _SURVIVE = ["survive", "survives", "surviving", "survival", "adapt", "adapts", "adapted", "adaptation*",
             "cope", "stay alive", "withstand", "how do animals live", "how do plants live", "how can animals live",
             "how can plants live", "how do they live", "how can anything live", "how does anything live"]
@@ -32,7 +37,9 @@ _SURVIVE = ["survive", "survives", "surviving", "survival", "adapt", "adapts", "
 _HABITAT_NOT = ["movie", "film", "book", "game", "song", "pollution", "polluted", "pollute*", "plastic*",
                 "oil spill*", "trash", "garbage", "litter*", "climate", "global warming", "warming", "acid*",
                 "threat*", "endangered", "protect*", "save", "saving", "dying", "extinct*", "destroy*",
-                "deforestation", "cut down"]
+                "deforestation", "cut down", "camping", "camp", "hike", "hiking", "trip", "vacation", "holiday",
+                "visit*", "travel*", "tour*", "move to", "moving to", "moved to", "relocat*", "dangerous",
+                "safe", "safety"]
 _GONE = ["removed", "remove", "removing", "disappear", "disappears", "disappeared", "taken away", "take away",
          "taken out", "die out", "dies out", "died out", "extinct", "were gone", "is gone", "went missing",
          "vanish*", "wiped out", "killed off"]
@@ -146,7 +153,7 @@ _FOOD_CHAINS = [
              "top of a food web", "top of the food pyramid", "top of the energy pyramid", "highest in the food chain",
              "end of a food chain", "end of the food chain", "last in a food chain", "last link",
              "at the top", "top predator", "top predators", "top consumer", "top consumers"],
-     "also": [_CHAIN + ["chain", "predator", "predators", "consumer", "consumers"]],
+     "also": [_CHAIN + ["predator", "predators", "apex"]],
      "not": _CHAIN_NOT + ["human", "humans", "people", "we", "apex predator"],
      "answers": ["At the top of a food chain is an apex predator, an animal that nothing else hunts: lions on "
                  "the savanna, wolves and bears in northern forests, orcas and great white sharks in the ocean, "
@@ -158,7 +165,7 @@ _FOOD_CHAINS = [
              "beginning of a food chain", "beginning of the food chain", "start of a food chain",
              "start of the food chain", "first in a food chain", "first link", "base of the food chain",
              "base of a food chain", "at the bottom", "first level"],
-     "also": [_CHAIN + ["chain"]],
+     "also": [_CHAIN],
      "not": _CHAIN_NOT + ["why"],
      "answers": ["Producers are at the bottom of every food chain: green plants on land, and algae and tiny "
                  "phytoplankton in water. They make their own food from sunlight, and every animal above them "
@@ -166,7 +173,7 @@ _FOOD_CHAINS = [
      "ask": ""},
     {"id": "school.food_chain.why_start_plants",
      "any": ["why"],
-     "also": [["start", "starts", "begin", "begins", "start with", "begin with", "first"], _CHAIN + ["chain"]],
+     "also": [["start", "starts", "begin", "begins", "start with", "begin with", "first"], _CHAIN],
      "not": _CHAIN_NOT,
      "answers": ["Because plants and algae are producers, the only living things that make their own food: "
                  "they capture sunlight by photosynthesis and store its energy in sugar. Animals can't do that, "
@@ -176,7 +183,7 @@ _FOOD_CHAINS = [
     {"id": "school.food_chain.example",
      "any": ["example", "examples", "give me a food chain", "show me a food chain", "simple food chain",
              "make a food chain", "draw a food chain", "write a food chain", "food chain for"],
-     "also": [_CHAIN + ["chain"]],
+     "also": [_CHAIN],
      "not": _CHAIN_NOT + ["producer*", "consumer*", "decomposer*", "herbivore*", "carnivore*", "omnivore*",
                           "predator*", "prey", "scavenger*"],
      "answers": ["Here's a simple one: grass → grasshopper → frog → snake → hawk. The grass is the producer, "
@@ -186,7 +193,7 @@ _FOOD_CHAINS = [
      "ask": "", "weight": -0.04},
     {"id": "school.food_chain.energy_source",
      "any": ["energy"],
-     "also": [_CHAIN + ["chain", "producer", "producers", "plants"],
+     "also": [_CHAIN + ["producer", "producers"],
               ["come from", "comes from", "start", "starts", "source", "begin", "begins", "where does",
                "originally", "originate*", "first"]],
      "not": _CHAIN_NOT + ["energy drink*", "solar panel*", "electricity"],
@@ -201,8 +208,7 @@ _FOOD_CHAINS = [
              "energy transfer*", "energy flow*", "energy move*", "energy goes", "energy go",
              "percent of the energy", "percent of energy", "why are there fewer", "so few predators",
              "fewer predators", "why are food chains short", "why are food chains so short"],
-     "also": [_CHAIN + ["chain", "level", "levels", "consumer", "consumers", "producer", "producers",
-                        "predator", "predators", "prey", "herbivore*", "carnivore*"]],
+     "also": [_CHAIN + ["predator", "predators", "prey", "herbivore*", "carnivore*"]],
      "not": _CHAIN_NOT + ["electricity", "solar panel*", "my energy", "low energy", "energy drink*"],
      "answers": ["Only about 10% of the energy at one level passes to the next. The other 90% is used for "
                  "moving, growing and keeping warm, or lost as heat and waste. That's why food chains rarely "
@@ -211,10 +217,10 @@ _FOOD_CHAINS = [
      "ask": "", "weight": 0.06},
     {"id": "school.food_chain.removed",
      "any": _GONE,
-     "also": [_CHAIN + ["chain", "ecosystem", "ecosystems", "producer", "producers", "consumer",
-                        "consumers", "predator", "predators", "prey", "link", "one animal", "one species",
+     "also": [_CHAIN + ["ecosystem", "ecosystems", "producer", "producers", "primary consumer*",
+                        "secondary consumer*", "predator", "predators", "prey", "one animal", "one species",
                         "a species", "an animal", "keystone"]],
-     "not": _CHAIN_NOT + ["dinosaur*", "my pet", "my dog", "my cat"],
+     "not": _CHAIN_NOT + ["dinosaur*", "my pet", "my dog", "my cat", "music", "film", "movie", "record*", "show"],
      "answers": ["Everything in a food web is linked, so a lost link ripples out. Remove the producers and the "
                  "chain collapses: plant-eaters starve, then the animals that eat them. Remove a predator and "
                  "its prey booms, overeats its own food, then crashes; when wolves vanished from Yellowstone, elk "
@@ -222,7 +228,7 @@ _FOOD_CHAINS = [
      "ask": ""},
     {"id": "school.food_chain.arrows",
      "any": ["arrow", "arrows"],
-     "also": [_CHAIN + ["chain", "web", "diagram"]],
+     "also": [_CHAIN],
      "not": _CHAIN_NOT,
      "answers": ["The arrows show which way the energy flows, from the thing being eaten to the thing that "
                  "eats it. So grass → rabbit → fox means the rabbit eats the grass and the fox eats the rabbit: "
@@ -248,8 +254,11 @@ _FOOD_CHAINS = [
      "ask": "", "weight": 0.06},
     {"id": "school.food_chain.producer_examples",
      "any": ["producer", "producers"],
-     "also": [["example", "examples", "some", "list", "name", "types", "kinds", "which"]],
-     "not": _CHAIN_NOT + ["music", "movie*", "film*", "record*", "tv", "show", "consumer*", "decomposer*"],
+     "also": [["example", "examples", "some", "list", "name", "types", "kinds", "which"],
+              _CHAIN + ["ecosystem", "ecosystems", "plants", "algae", "photosynthesis", "biology", "science",
+                        "nature"]],
+     "not": _CHAIN_NOT + ["music", "movie*", "film*", "record*", "tv", "show", "consumer*", "decomposer*",
+                          "country", "countries", "largest", "biggest", "top", "world", "coffee", "oil", "wine"],
      "answers": ["Producers are living things that make their own food from sunlight: on land, grasses, trees, "
                  "flowers, crops like wheat and corn, and mosses; in water, algae, seaweed and tiny "
                  "phytoplankton, which make about half the oxygen on Earth. A few bacteria at deep-sea vents "
@@ -261,7 +270,9 @@ _FOOD_CHAINS = [
              "consumers producers and decomposers", "producers decomposers and consumers",
              "producers and consumers", "consumers and producers", "producer and consumer",
              "consumer and producer"],
-     "not": _CHAIN_NOT + ["difference", "differences", "differ", "compare", "versus", "vs"],
+     "not": _CHAIN_NOT + ["difference", "differences", "differ", "compare", "versus", "vs", "economics",
+                          "economy", "market*", "business*", "price*", "goods", "services", "trade", "supply",
+                          "demand"],
      "answers": ["Producers make their own food from sunlight, like plants and algae. Consumers get energy by "
                  "eating other living things: herbivores such as rabbits eat plants, and carnivores such as "
                  "foxes eat animals. Decomposers, like fungi, bacteria and worms, break down dead things and "
@@ -292,7 +303,8 @@ _ECOSYSTEMS = [
     {"id": "school.eco.balance",
      "any": ["balance", "balanced", "in balance", "stay stable", "stable", "regulate", "keep in check",
              "self regulat*"],
-     "also": [["ecosystem", "ecosystems", "nature", "food web", "food webs", "populations", "population"]],
+     "also": [["ecosystem", "ecosystems", "food web", "food webs", "balance of nature", "nature s balance",
+               "predators and prey", "predator and prey"]],
      "not": ["work life", "life balance", "diet", "hormone*", "ph balance", "bank", "account", "aquarium*",
              "fish tank*", "tank", "terrarium*"],
      "answers": ["Ecosystems balance themselves through feedback. When prey is plentiful, predators eat well "
@@ -326,7 +338,7 @@ _ECOSYSTEMS = [
              "parts of ecosystems", "parts of the ecosystem", "components of an ecosystem",
              "components of ecosystems", "biotic factors", "abiotic factors", "biotic factor", "abiotic factor",
              "made up of", "what makes up"],
-     "also": [["ecosystem", "ecosystems", "biotic", "abiotic", "living", "nonliving"]],
+     "also": [["ecosystem", "ecosystems", "biotic", "abiotic"]],
      "not": ["difference", "differences", "versus", "vs", "compare"],
      "answers": ["An ecosystem has living parts, called biotic factors, which are its plants, animals, fungi "
                  "and bacteria, and non-living parts, called abiotic factors, like sunlight, water, air, soil, "
@@ -352,7 +364,8 @@ _ECOSYSTEMS = [
                  "are a source of new medicines."],
      "ask": "", "weight": 0.06},
     {"id": "school.eco.rainforest_matter",
-     "any": ["rainforest", "rainforests", "rain forest", "rain forests", "amazon"],
+     "any": ["rainforest", "rainforests", "rain forest", "rain forests", "the amazon", "amazon rainforest",
+             "amazon jungle", "amazon river"],
      "also": [_IMPORTANT],
      "not": ["amazon prime", "amazon order*", "amazon account", "amazon package*", "shopping", "deliver*"],
      "answers": ["Rainforests hold about half of all land plant and animal species, store huge amounts of "
@@ -394,32 +407,37 @@ _ECOSYSTEMS = [
 _PLANTS = [
     {"id": "school.plants.how_make_food",
      "any": ["make their food", "make their own food", "make its food", "make its own food", "make food",
-             "makes food", "get their food", "get food", "get its food", "get their energy", "get energy",
+             "makes food", "get their food", "get its food", "get their energy", "get its energy",
              "plants eat", "plant eat", "plants feed", "feed themselves", "produce food", "produce their food",
              "photosynthesis work", "photosynthesis works", "does photosynthesis work", "process of photosynthesis",
              "steps of photosynthesis", "how photosynthesis"],
-     "also": [_PLANT + ["photosynthesis"]],
+     "also": [_GREEN],
      "not": _PLANT_NOT + ["part", "parts", "which", "where", "animal*", "eat plants", "fungi", "fungus",
-                          "mushroom*", "diet", "vegan", "vegetarian", "cook*", "recipe*", "meal*"],
+                          "mushroom*", "diet", "vegan", "vegetarian", "cook*", "recipe*", "meal*", "eating",
+                          "foods", "i eat", "my energy"],
      "answers": ["Plants make their own food by photosynthesis. Their leaves take in sunlight, carbon dioxide "
                  "from the air and water from the roots, and the green chlorophyll inside them uses the light's "
                  "energy to turn the water and carbon dioxide into sugar. Oxygen is given off as a by-product."],
      "ask": "", "weight": 0.06},
     {"id": "school.plants.oxygen",
      "any": ["oxygen", "give off", "gives off", "gas do plants", "gases do plants", "gas does a plant",
-             "gas plants", "release", "releases", "breathe out", "let out", "produce oxygen", "make oxygen"],
-     "also": [_PLANT],
+             "gas plants", "breathe out", "produce oxygen", "make oxygen", "release oxygen", "releases oxygen",
+             "what gas", "which gas", "what gases", "which gases"],
+     "also": [_GREEN],
      "not": _PLANT_NOT + ["breathe", "breathing", "respiration", "pollen", "allerg*", "seeds", "smell*",
-                          "scent*", "carbon dioxide at night", "at night"],
+                          "scent*", "carbon dioxide", "at night", "bedroom", "air purif*"],
      "answers": ["Plants give off oxygen. In photosynthesis their leaves take in carbon dioxide and water and use "
                  "sunlight to make sugar, releasing oxygen through tiny pores called stomata. That's where most of "
                  "the oxygen in the air comes from, along with tiny algae in the ocean."],
      "ask": ""},
     {"id": "school.plants.breathe",
-     "any": ["breathe", "breathes", "breathing", "respire", "respiration", "carbon dioxide at night"],
+     "any": ["breathe", "breathes", "breathing", "respire", "respiration", "carbon dioxide at night",
+             "give off carbon dioxide", "release carbon dioxide", "produce carbon dioxide",
+             "breathe out carbon dioxide", "gives off carbon dioxide", "releases carbon dioxide"],
      "also": [["plant", "plants", "tree", "trees", "leaf", "leaves"]],
      "not": _PLANT_NOT + ["photosynthesis and respiration", "difference", "versus", "vs", "sleep", "sleeping",
-                          "bedroom"],
+                          "bedroom", "help me", "help you", "breathe better", "breathe easier", "air purif*",
+                          "allerg*", "asthma", "cleaner air", "clean the air"],
      "answers": ["In a way. Plants have no lungs, but they swap gases through tiny pores called stomata, mostly "
                  "under their leaves. In daylight they take in carbon dioxide and give off oxygen for "
                  "photosynthesis, and day and night they also use a little oxygen to burn sugar for energy, "
@@ -427,9 +445,11 @@ _PLANTS = [
      "ask": "", "weight": 0.04},
     {"id": "school.plants.get_water",
      "any": ["get water", "get their water", "get its water", "take in water", "takes in water", "absorb water",
-             "absorbs water", "drink water", "drink", "drinks", "water travel*", "water move*", "water get to",
+             "absorbs water", "plants drink", "plant drink", "trees drink", "do plants drink", "roots drink",
+             "drink water", "water travel*", "water move*", "water get to",
              "move water", "carry water", "water go", "water goes", "suck up water", "soak up water",
-             "water up", "pull water"],
+             "water up", "pull water", "water get from", "from the roots to the leaves", "roots to the leaves",
+             "water reach the leaves", "water reaches the leaves", "water get up"],
      "also": [["plant", "plants", "tree", "trees", "flower", "flowers", "roots", "stem", "stems"]],
      "not": _PLANT_NOT + ["how often", "how much water", "overwater*", "should i water", "watering", "milk",
                           "tea", "coffee", "juice", "smoothie*", "alcohol"],
@@ -471,8 +491,9 @@ _PLANTS = [
      "any": ["seed grow into", "seeds grow into", "seed grows into", "seed become", "seeds become",
              "seed becomes", "seed turn into", "seeds turn into", "seed turns into", "seed develop*",
              "seeds develop*", "grow from a seed", "grows from a seed", "grow from seeds", "seed to a plant",
-             "seed to plant", "seed to seedling", "seeds sprout", "seed sprout*", "a seed grow", "seeds grow",
-             "seed germinate*", "seeds germinate"],
+             "seed to plant", "seed to seedling", "how do seeds grow", "how does a seed grow", "how seeds grow",
+             "how a seed grows", "how do seeds sprout", "how does a seed sprout", "how do seeds germinate",
+             "how does a seed germinate"],
      "not": _PLANT_NOT + ["tree", "trees", "how long", "how many days", "how fast", "need", "needs",
                           "grass seed*", "lawn"],
      "answers": ["First the seed soaks up water and swells until its coat splits. A root pushes down to anchor "
@@ -482,8 +503,8 @@ _PLANTS = [
      "ask": ""},
     {"id": "school.plants.inside_seed",
      "any": ["inside a seed", "inside of a seed", "inside seeds", "inside the seed", "parts of a seed",
-             "parts of the seed", "parts of seeds", "seed made of", "seeds made of", "in a seed", "seed contain*",
-             "seeds contain"],
+             "parts of the seed", "parts of seeds", "seed made of", "seeds made of", "what is in a seed",
+             "seed contain*", "seeds contain"],
      "not": _PLANT_NOT + ["eat", "eating", "nutrition", "healthy", "protein", "chia", "flax*"],
      "answers": ["A seed holds a tiny baby plant, the embryo, with the beginnings of a root and a shoot. Around "
                  "it is a food store (the cotyledons, or seed leaves) to feed it until it can make its own, and "
@@ -506,7 +527,7 @@ _PLANTS = [
     {"id": "school.plants.toward_light",
      "any": ["toward the light", "towards the light", "toward light", "towards light", "toward the sun",
              "towards the sun", "phototropism", "lean toward*", "bend toward*", "face the sun", "follow the sun",
-             "turn toward*", "grow toward*", "grow towards", "lean towards", "bend towards", "turn to face"],
+             "grow toward*", "grow towards", "lean towards", "bend towards"],
      "also": [["plant", "plants", "sunflower", "sunflowers", "stem", "stems", "seedling", "seedlings", "flower",
                "flowers", "phototropism"]],
      "not": _PLANT_NOT,
@@ -518,8 +539,9 @@ _PLANTS = [
     {"id": "school.plants.without_soil",
      "any": ["without soil", "no soil", "without any soil", "in just water", "in water only", "only water",
              "in water alone", "hydroponic", "hydroponics", "hydroponically"],
-     "also": [["plant", "plants", "grow", "vegetables", "flowers", "lettuce"]],
-     "not": _PLANT_NOT + ["cutting*", "propagat*"],
+     "also": [["plant", "plants", "grow plants", "grow vegetables", "grow food", "grow herbs", "vegetables",
+               "flowers", "lettuce", "herbs", "seeds", "tomatoes"]],
+     "not": _PLANT_NOT + ["cutting*", "propagat*", "drink", "drinking", "diet", "fast", "fasting"],
      "answers": ["Yes. Plants need water, nutrients, light and air, not soil itself, so they can grow in water "
                  "with nutrients mixed in (hydroponics), in gravel or clay pebbles, or with roots misted in the "
                  "air. Soil just holds the roots up and supplies water and minerals, which is why lettuce and "
@@ -570,11 +592,13 @@ _PLANTS = [
                  "shallow roots soak up rain fast, and many open their pores only at night when it's cooler."],
      "ask": "", "weight": 0.12},
     {"id": "school.plants.flowers_colors",
-     "any": ["bright colors", "bright colours", "colorful", "colourful", "so colorful", "so colourful",
-             "flowers have colors", "flowers have colours", "flowers smell", "flowers have a smell",
-             "flowers have scent*", "flowers so", "flower colors", "flower colours", "brightly colored",
-             "smell nice", "smell good", "nectar"],
-     "also": [["flower", "flowers", "petal", "petals", "blossom*", "plants"]],
+     "any": ["why are flowers", "why do flowers", "why flowers", "why are petals", "what makes flowers",
+             "how do flowers attract", "flowers attract", "attract bees", "attract pollinators", "attract insects",
+             "flowers have bright colors", "flowers have bright colours", "flowers so colorful",
+             "flowers so colourful", "flowers smell", "flowers make nectar", "flowers have nectar"],
+     "also": [["flower", "flowers", "petal", "petals", "blossom*"],
+              ["color", "colors", "colour", "colours", "colorful", "colourful", "bright", "smell", "smells",
+               "scent", "scents", "nectar", "attract", "attracts", "pretty", "beautiful"]],
      "not": _PLANT_NOT + ["bouquet*", "wedding", "send", "deliver*", "buy", "arrangement*", "dye*", "meaning",
                           "symbol*", "mean", "garden*", "best", "which", "recommend*"],
      "answers": ["Bright colors, along with scent and sweet nectar, advertise the flower to pollinators. Bees "
@@ -586,7 +610,8 @@ _PLANTS = [
      "any": ["petals do", "petal do", "petals for", "job of the petals", "job of petals", "job of a petal",
              "function of petals", "function of the petals", "purpose of petals", "purpose of the petals",
              "role of petals", "role of the petals", "why do flowers have petals", "what are petals",
-             "petals used for", "why are petals", "why do petals"],
+             "petals used for", "why are petals", "why do petals", "petals of a flower", "petals of the flower",
+             "petals on a flower", "petals of flowers"],
      "not": _PLANT_NOT + ["rose petals for", "wedding", "bath", "confetti", "with rose petals", "do with",
                           "dry*", "edible", "pressed"],
      "answers": ["Petals are there to attract pollinators. Their bright colors, patterns and scent draw in bees, "
@@ -623,7 +648,8 @@ _PLANTS = [
      "any": ["plant", "plants"],
      "also": [_IMPORTANT],
      "not": _PLANT_NOT + ["photosynthesis", "pollinat*", "water", "sunlight", "soil", "garden*", "eat more",
-                          "diet", "protein", "home", "house", "bedroom", "office", "room", "desk"],
+                          "diet", "protein", "home", "house", "bedroom", "office", "room", "desk", "eat",
+                          "eating", "foods", "vegan", "vegetarian"],
      "answers": ["Almost all life depends on plants. They make the oxygen we breathe, they're the base of nearly "
                  "every food chain, and they give us food, wood, cotton and many medicines. Their roots hold soil "
                  "in place and help clean water, and they soak up carbon dioxide, which slows climate change."],
@@ -684,7 +710,8 @@ _PHOTOSYNTHESIS = [
 
 _SOIL_ANY = ["soil", "soils", "dirt", "topsoil"]
 _SOIL_NOT = ["potting soil", "potting mix", "my garden", "my lawn", "my yard", "for my plant*", "ph", "test",
-             "buy", "best soil", "soiled", "soil pollution", "polluted", "pollution", "laundry", "stain*"]
+             "buy", "best soil", "soiled", "soil pollution", "polluted", "pollution", "laundry", "stain*",
+             "dirt bike*", "dirt cheap", "pay dirt", "dirt road*", "dirty"]
 _SOIL = [
     {"id": "school.soil.made_of",
      "any": _SOIL_ANY,
