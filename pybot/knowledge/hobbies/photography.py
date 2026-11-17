@@ -41,7 +41,8 @@ ENTRIES = [
                  "to 200. A 12-megapixel phone or camera prints a sharp 8x10 or a little larger, so export at full "
                  "size in sRGB."]},
     {"id": "hobbies.photo.print_home",
-     "any": ["photo printer*", "print at home", "printing at home", "print photos at home", "home printer*",
+     "any": ["photo printer*", "print at home", "printing at home", "print photos at home", "print my photos at home",
+             "print pictures at home", "print my pictures at home", "photos at home", "pictures at home", "home printer*",
              "printer for photos", "printer for printing photos", "printer for pictures", "printer to print photos"],
      "not": ["3d print*", "office", "documents", "school", "ink cartridge*", "jammed", "jam", "not working",
              "offline", "wifi", "connect"],

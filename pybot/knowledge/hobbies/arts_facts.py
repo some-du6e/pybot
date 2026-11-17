@@ -55,4 +55,31 @@ ENTRIES = [
      "answers": ["It's never too late: adults often progress fast at first thanks to focus and good practice habits, and "
                  "plenty of people start in their 40s, 60s or later and play happily for decades. For children, piano "
                  "and violin lessons usually start around 5 to 7, and guitar around 8, once their hands are big enough."]},
+    {"id": "hobbies.music.home_recording",
+     "any": ["record myself", "recording myself", "record my playing", "record my songs", "record music at home",
+             "recording music at home", "record at home", "recording at home", "home recording", "home studio",
+             "record my guitar", "record guitar", "record my voice", "record vocals", "record a song", "record songs",
+             "equipment to record", "equipment do i need to record", "gear to record", "set up a home studio",
+             "recording setup", "record music"],
+     "also": [_INSTRUMENT + ["music", "musical", "song", "songs", "singing", "sing", "vocals", "voice", "band", "beats",
+                             "playing", "record*", "studio"]],
+     "not": ["video call*", "zoom", "screen", "tv show*", "lecture*", "meeting*", "class", "podcast*", "phone call*"],
+     "answers": ["To start, just record on your phone with a free app like BandLab or GarageBand, held close to the "
+                 "instrument in a quiet room with soft furnishings. For better sound, add a USB audio interface like the "
+                 "Focusrite Scarlett Solo, a microphone such as a Shure SM57 for instruments or an Audio-Technica AT2020 "
+                 "for vocals, closed-back headphones, and free software like Audacity or GarageBand."]},
+    {"id": "hobbies.music.find_musicians",
+     "any": ["people to play with", "musicians to play with", "play with other people", "play with others",
+             "find other musicians", "meet other musicians", "other musicians", "find a band", "join a band",
+             "jam with", "jam session*", "community band*", "community orchestra*", "community choir*",
+             "collaborate with", "play music with", "make music with", "band mates", "bandmates"],
+     "also": [_INSTRUMENT + ["music", "musician*", "musical", "band", "song*", "singing", "sing", "jam", "playing music"]],
+     # How-to asks ("How can I find other musicians?") are the music.jam skill row's (skills.py).
+     "not": ["game", "games", "gaming", "video games", "board games", "chess", "sports", "tennis", "golf", "soccer",
+             "kids", "child", "children", "dog", "how can i", "how do i", "how should i", "how could i", "how to",
+             "tips", "advice"],
+     "answers": ["Check music shops' bulletin boards and local open mic and jam nights, join a community band, orchestra "
+                 "or choir, and look for musicians on Meetup, Facebook groups and local classifieds. Online, BandLab "
+                 "lets you record songs together with people anywhere, and Discord servers for your instrument are full "
+                 "of people looking to jam."]},
 ]

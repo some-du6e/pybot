@@ -117,4 +117,16 @@ ENTRIES = [
                  "pressure so it feels familiar, stick to the same pre-performance routine, slow your breathing (in for "
                  "four, out for six), and focus on one simple cue, like your target, instead of the outcome or the "
                  "score."]},
+    {"id": "hobbies.sports_psych.famous",
+     "any": ["famous sports psychologist*", "well known sports psychologist*", "best sports psychologist*",
+             "famous sport psychologist*", "who are some sports psychologists", "sports psychologists to follow",
+             "books on sports psychology", "sports psychology books", "books about sports psychology",
+             "book on sports psychology", "famous people in sports psychology", "experts in sports psychology",
+             "who are some famous", "who are the most famous", "good books", "any books", "recommend a book",
+             "recommend some books", "podcasts"],
+     "also": [_PSYCH],
+     "answers": ["Well-known names include Dr. Bob Rotella, who coached top golfers and wrote Golf Is Not a Game of "
+                 "Perfect, Dr. Michael Gervais, who worked with the Seattle Seahawks and hosts the Finding Mastery "
+                 "podcast, Dr. Jim Afremow, author of The Champion's Mind, and Dr. Ken Ravizza, who worked with "
+                 "baseball teams like the Chicago Cubs. Timothy Gallwey's The Inner Game of Tennis is a classic read."]},
 ]

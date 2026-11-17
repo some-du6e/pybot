@@ -81,8 +81,8 @@ _TAKE = re.compile(
     # A stated plan is an ask for the take too: "I'm thinking about trying pottery."
     r"|^(?:so |and |but )?(?:i am |i have been |i was )?(?:thinking|considering) (?:about |of )?(?:trying|taking up|"
     r"starting|learning|getting into|picking up|doing) (?P<m>[a-z0-9 ]+?) ?$"
-    r"|^(?:so |and |but )?i (?:want|would like|would love|might|plan|am planning) to (?:try|take up|start|learn|get into|"
-    r"pick up) (?P<n>[a-z0-9 ]+?) ?$")
+    r"|^(?:so |and |but )?i (?:have )?(?:always |really |long |been )?(?:want|wanted|wanting|would like|would love|might|"
+    r"plan|am planning) to (?:try|take up|start|learn|get into|pick up)(?: how to)? (?P<n>[a-z0-9 ]+?) ?$")
 _TAKE_GROUPS = ("a", "a2", "b", "c", "c2", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n")
 _YES_GROUPS = frozenset(("f", "j", "k", "l"))   # yes/no asks: the take opens with "Yes,"
 

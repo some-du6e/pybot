@@ -233,5 +233,28 @@ class ArtsAndLifeTest(HobbyTopicCase):
             "Where can I sell my old car?"])
 
 
+class FirstQuestionTest(HobbyTopicCase):
+    def test_gaming(self):
+        self.lands("hobbies.gaming.find_players", ["I just got into online gaming. How can I find friends to play with?"])
+        self.lands("hobbies.gaming.streaming", ["I play a lot of video games. How do I become a Twitch streamer?"])
+        self.lands("hobbies.gaming.how_much", ["I love gaming. How many hours a day is a healthy amount?"])
+        self.lands("hobbies.gaming.addiction", ["I think I'm spending too much time gaming. How do I cut back?"])
+        self.lands("hobbies.gaming.headset", ["What's the best headset for PC gaming?"])
+        self.lands("hobbies.gaming.pick_open_world", ["Can you recommend a good open world game?"])
+        self.avoids("hobbies.gaming", ["My daughter plays video games all day. How much is too much?",
+                                       "What's a good headset for work calls on my PC?"])
+
+    def test_music_reading_photo_garden_psych(self):
+        self.lands("hobbies.music.find_musicians", ["I play the drums. Where can I meet other musicians to jam with?"])
+        self.lands("hobbies.music.home_recording", ["What equipment do I need to record music at home?"])
+        self.lands("hobbies.reading.library_borrowing", ["I've never used a library. How does borrowing books work there?"])
+        self.lands("hobbies.reading.bestsellers_now", ["I need a new book. What's on the bestseller list right now?"])
+        self.lands("hobbies.photo.print_home", ["Can I print my photos at home with a regular printer?"])
+        self.lands("hobbies.garden.companions", ["Which vegetables should I plant together in my garden?"])
+        self.lands("hobbies.sports_psych.famous", ["Can you recommend some books on sports psychology?"])
+        self.lands("hobby.painting.take", ["I want a creative hobby. I have always wanted to learn how to paint."])
+        self.avoids("hobbies.music", ["I'm interested in tennis. How do I find people to play with?"])
+
+
 if __name__ == "__main__":
     unittest.main()

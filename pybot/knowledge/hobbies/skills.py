@@ -123,6 +123,8 @@ SKILLS = [
      "names": ["people to play with", "play with others", "playing with others", "play with other people",
                "find a band", "join a band", "start a band", "other musicians", "jam with", "jam session",
                "jam sessions", "musicians to play with"],
+     "not": ["game", "games", "gaming", "gamer", "gamers", "video games", "online games", "board games", "chess",
+             "sports", "tennis", "pickleball", "golf", "soccer", "basketball", "discord", "xbox", "playstation"],
      "text": "Look for open mic nights and jam sessions at local bars and music shops, community bands, orchestras and "
              "choirs, and music groups on Meetup. Music teachers and stores often know of ensembles looking for "
              "players, and sites like BandMix help you find musicians to play with."},

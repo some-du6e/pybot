@@ -177,4 +177,26 @@ ENTRIES = [
      "answers": ["To Kill a Mockingbird by Harper Lee is a great classic to start with: a girl in 1930s Alabama watches "
                  "her father defend a Black man wrongly accused, and it's warm, funny and moving. For something short, "
                  "The Great Gatsby or Of Mice and Men can be read in a weekend."]},
+    {"id": "hobbies.reading.library_borrowing",
+     "any": ["how does the library work", "how do libraries work", "borrowing books", "borrow books", "borrow a book",
+             "check out books", "check out a book", "checking out books", "library work", "join the library",
+             "use a library", "sign up for the library", "get books from the library", "books from the library"],
+     "also": [["library", "libraries", "librarian"]],
+     "not": ["e book*", "ebook*", "audiobook*", "kindle", "libby", "late", "overdue", "renew*", "lost", "fine", "fines",
+             "school library", "my students", "code library", "python library", "software"],
+     "answers": ["Get a free library card with a photo ID and proof of address, then borrow books for two or three weeks, "
+                 "renewing online if you need longer, and drop them in the return box when you're done. If a book is "
+                 "out, place a hold and you'll be told when it's ready, and most libraries also lend e-books and "
+                 "audiobooks free through the Libby app."]},
+    {"id": "hobbies.reading.bestsellers_now",
+     "any": ["bestseller list", "best seller list", "bestsellers list", "best sellers right now", "bestsellers right now",
+             "popular books right now", "books are popular right now", "popular right now", "trending books",
+             "books everyone is reading", "new releases", "latest books", "hottest books", "top books right now",
+             "best books right now", "most popular books now"],
+     "also": [["book", "books", "read", "reading", "novel*", "bestseller*", "best seller*", "list"]],
+     "not": ["movie*", "film*", "show*", "tv", "game*", "song*", "music", "album*", "podcast*", "app*", "phone*"],
+     "answers": ["The New York Times Best Seller list, updated every week, is the standard place to check, and Amazon's "
+                 "Best Sellers chart and Goodreads show what readers are picking up right now. Big recent hits with "
+                 "staying power include Fourth Wing, Lessons in Chemistry, Tomorrow, and Tomorrow, and Tomorrow, The "
+                 "Women by Kristin Hannah and James by Percival Everett."]},
 ]

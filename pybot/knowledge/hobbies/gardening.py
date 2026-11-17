@@ -192,4 +192,17 @@ ENTRIES = [
                  "sprinkle, and mulch to keep roots cool and moist. Pick vegetables often so plants keep producing, give "
                  "tomatoes some afternoon shade in a heat wave, and sow a second round of beans, carrots and lettuce for "
                  "a fall harvest."]},
+    {"id": "hobbies.garden.companions",
+     "any": ["grow well together", "grow together", "plant together", "planted together", "planting together",
+             "good companions", "companion plant*", "go well together", "next to each other", "plant next to",
+             "plant near", "plant beside", "not be planted together", "not plant together", "keep apart", "near each other",
+             "good neighbors", "bad neighbors"],
+     "also": [_GARDEN + ["tomato*", "basil", "beans", "carrots", "onions", "cucumber*", "peppers", "squash", "corn",
+                         "lettuce", "herbs", "marigold*", "plant", "grow"]],
+     "not": _NOT_GARDEN + _SCIENCE + ["kids", "dogs", "cats", "fish", "aquarium", "tank", "chickens", "wine",
+                                      "food pairing", "recipe*", "cook*", "eat"],
+     "answers": ["Classic companions are tomatoes with basil and marigolds, carrots with onions or leeks, corn with beans "
+                 "and squash (the 'Three Sisters'), lettuce with radishes, and cucumbers with dill or nasturtiums. Keep "
+                 "beans and peas away from onions and garlic, and give fennel a spot of its own, since it stunts most "
+                 "neighbors."]},
 ]
