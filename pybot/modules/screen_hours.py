@@ -1,8 +1,8 @@
 """Is my screen time normal? Adult asks about hours on social media, the phone, screens, TV or online:
 
-    "Is it normal to spend 3 hours a day on social media?"    "My screen time says 7h a day, bad?"
-    "I watch about 5 hours of TV every day, is that too much?" "How much time on Instagram is too much?"
-    "How much time does the average person spend on social media?"
+    "I'm on Instagram about 4 hours daily, normal?"           "My screen time says 7h a day, bad?"
+    "We watch roughly 5 hours of TV each day. Too much?"      "How much TikTok is too much?"
+    "What's the average daily time people spend online?"
 
 With a number, the reply compares it with the average for that activity (social media about 2 h
 20 min a day, phones about 4 h, all screens close to 7 h, TV about 3 h, online about 6.5 h) and
