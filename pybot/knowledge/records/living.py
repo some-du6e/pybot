@@ -141,7 +141,8 @@ RECORDS = [
              "than 1,000 legs."},
 
     # ---- land and sea ----
-    {"id": "animals.biggest_land", "dims": ("big", "heavy"), "noun": "land animal", "holder": ("elephant",),
+    {"id": "animals.biggest_land", "dims": ("big", "heavy"), "noun": ("land animal", "animal"),
+     "where": ("", "earth", "land", "africa"), "holder": ("elephant",),
      "text": "The African bush elephant is the largest land animal: big males stand up to about 4 meters "
              "(13 feet) tall at the shoulder and weigh around 6 tonnes (13,000 pounds). The tallest land "
              "animal is the giraffe."},

@@ -189,6 +189,10 @@ _MOST_RX = (r"(?:has|have|had|holds|won|got|earned)(?: won| got| earned| receive
 _MOST = re.compile(r"(?:^| )(?:what|which) (?P<np>[a-z0-9' ]+?) " + _MOST_RX)
 # "Who has won the most Olympic medals?": the noun is a person.
 _WHO_MOST = re.compile(r"(?:^| )who " + _MOST_RX)
+# "Which language is spoken by the most people?"
+_SPOKEN = re.compile(r"(?:^| )(?:what|which) (?P<np>[a-z0-9' ]+?) (?:is|are) (?:spoken|used|understood) by the "
+                     r"(?:most|largest number of|greatest number of|highest number of) (?:people|speakers|humans)"
+                     r"(?P<rest>(?: [a-z0-9' ]+)?)$")
 _MOST_POP = re.compile(r"(?:^| )(?:what|which) (?P<np>[a-z0-9' ]+?) (?:has|have|had) the "
                        r"(?:largest|biggest|highest|greatest) population(?P<rest>(?: [a-z0-9' ]+)?)$")
 
@@ -334,6 +338,13 @@ class Records(object):
         return []
 
     def _match(self, turn, sentence, s):
+        m = _SPOKEN.search(s)
+        if m:
+            got = _np_and_tail(m.group("np"))
+            quals = _tail_quals(m.group("rest") or "")
+            if got and got[0] and quals is not None:
+                qual, now = _qual(got[1] + quals)
+                return _find("spoken", got[0], qual, now), False
         m = _MOST_POP.search(s)
         if m:
             got = _np_and_tail(m.group("np"))

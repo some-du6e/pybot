@@ -95,8 +95,8 @@ class RecordAnswers(unittest.TestCase):
         self.says("What's the fastest breed of dog?", "greyhound")
 
     def test_calendar(self):
-        self.says("What's the shortest day of the year?", "December solstice")
-        self.says("When is the longest day of the year?", "June solstice")
+        self.says("What's the longest night of the year?", "December solstice")
+        self.says("When is the shortest night of the year?", "June solstice")
         self.says("What's the coldest month of the year?", "January")
         self.says("What is the shortest month?", "February")
 

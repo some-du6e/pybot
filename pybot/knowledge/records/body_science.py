@@ -3,7 +3,7 @@
 Format: pybot/knowledge/records/__init__.py. Left to other files: the largest organ, the biggest,
 smallest, hottest, coldest, farthest and closest planets, the closest star and the most moons
 (school knowledge), the smallest prime and the biggest number (maths), the hottest temperature
-and the hottest day ever (weather)."""
+and the hottest day ever (weather), the longest and shortest days (modules/daylight.py)."""
 
 NOUNS = {
     "bone": ("bones",),
@@ -34,7 +34,6 @@ NOUNS = {
     "galaxy": ("galaxies",),
     "asteroid": ("asteroids",),
     "prime number": ("prime numbers", "prime", "primes"),
-    "day": ("days", "day of the year", "day in the year", "days of the year"),
     "night": ("nights", "night of the year", "night in the year"),
     "month": ("months", "month of the year", "month in the year", "months of the year"),
     "shape": ("shapes", "geometric shape"),
@@ -54,12 +53,6 @@ _NITROGEN = ("Nitrogen is the most common gas in the air, about 78%, followed by
 _OSMIUM = ("Osmium is the densest element, and so the heaviest metal for its size: about 22.6 grams per "
            "cubic centimeter, twice as dense as lead. A brick-sized block would weigh about 50 kg (110 "
            "pounds).")
-_LONG_DAY = ("The longest day of the year is the June solstice, around June 20 or 21 in the Northern "
-             "Hemisphere, when London gets about 16.5 hours of daylight. In the Southern Hemisphere, the "
-             "longest day comes around December 21.")
-_SHORT_DAY = ("The shortest day of the year is the December solstice, around December 21 or 22 in the "
-              "Northern Hemisphere, when London gets less than 8 hours of daylight. In the Southern "
-              "Hemisphere, the shortest day comes around June 21.")
 
 RECORDS = [
     # ---- the human body ----
@@ -226,7 +219,7 @@ RECORDS = [
      "text": "Ceres, about 940 km (580 miles) across, is the largest object in the asteroid belt between "
              "Mars and Jupiter, and it's now counted as a dwarf planet. Vesta, about 525 km wide, is the "
              "largest true asteroid."},
-    {"id": "space.thing_biggest", "dims": ("big", "heavy"), "noun": "thing", "where": ("space",),
+    {"id": "space.thing_biggest", "dims": ("big",), "noun": "thing", "where": ("space",),
      "holder": ("sun",),
      "text": "In our solar system, the Sun is by far the biggest thing, holding about 99.8% of all its mass. "
              "Across the universe, the largest known structures are vast walls of galaxies billions of "
@@ -237,8 +230,6 @@ RECORDS = [
              "light-years away, at about -272 °C (-458 °F), just 1 degree above absolute zero."},
 
     # ---- the calendar ----
-    {"id": "time.longest_day", "dims": ("long",), "noun": "day", "text": _LONG_DAY},
-    {"id": "time.shortest_day", "dims": ("short",), "noun": "day", "text": _SHORT_DAY},
     {"id": "time.longest_night", "dims": ("long",), "noun": "night",
      "text": "The longest night of the year comes at the December solstice, around December 21 or 22 in the "
              "Northern Hemisphere, when London has about 16 hours of darkness. In the Southern Hemisphere, "

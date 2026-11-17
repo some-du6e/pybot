@@ -108,3 +108,17 @@ Live weather ("windy tomorrow", "high tide today"), kitchen sinks for floating, 
 for clouds, party balloons for static, thunder-scared pets, tax filing for why-taxes, Titanic
 the movie, "how many hours a week should I study" for the units module, "what is a match in
 tennis" and "the key to happiness" for object terms.
+
+## Records (task #92)
+
+- `pybot/modules/records.py` answers superlative asks ("the tallest mountain", "which ocean is the
+  deepest", "Africa's longest river", "which planet has the most moons", "the biggest country by
+  population") from `pybot/knowledge/records/*.py` (format in that package's `__init__.py`). It
+  answers only when the rank, a known noun and the words after it are all understood; anything
+  else after the noun ("in Colorado", "for a small flat", "second largest") returns nothing.
+- Before records, about 40 of 50 invented record asks got the bare fallback or a primer that buried
+  the fact ("What's the largest ocean?" got the five-oceans list). The one dev record ask (oldest
+  artifact) went from 0.05 to 0.75.
+- Records that other files already answer are left out (planets, the largest organ, hottest and
+  coldest places, foods, films, sports, transport, the longest and shortest days in
+  `modules/daylight.py`); add a row only after checking what main says for the ask.
