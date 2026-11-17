@@ -440,6 +440,8 @@ LISTS = [
     {"id": "env.eco_habits",
      "any": ["eco friendly habit*", "green habit*", "ways to help the environment", "ways to go green",
              "help the planet", "save the planet", "eco friendly", "sustainable habit*", "environmentally friendly"],
+     # "eco-friendly fashion brands" wants brands (fashion.sustainable_brands), not habits
+     "not": ["brand*", "fashion", "clothing", "clothes", "wardrobe"],
      "answers": ["Eco-friendly habits that make a difference are walking, cycling or taking transit, eating more "
                  "plant-based meals, cutting food waste, using reusable bags and bottles, switching to LED "
                  "bulbs, washing clothes cold, buying second-hand and recycling properly."]},

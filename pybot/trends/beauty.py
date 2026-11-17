@@ -8,7 +8,10 @@ TRENDS = [
      "any": ["hair", "hairstyle*", "hair style*", "haircut*", "hair cut*", "hairdo*", "bangs", "fringe",
              "bob", "bobs", "lob", "updo*", "braids", "hair trend*"],
      "not": _NOT_PET + ["hair color*", "hair colour*", "hair dye*", "highlights", "balayage", "blonde",
-                        "brunette", "dyed", "hair product*", "hair tool*", "hair dryer*", "straightener*"],
+                        "brunette", "dyed", "hair product*", "hair tool*", "hair dryer*", "straightener*",
+                        # things worn in the hair are lists/fashion_items.py's fashion.hair_accessories
+                        "hair accessor*", "hair clip*", "claw clip*", "headband*", "scrunchie*", "hair bow*",
+                        "barrette*", "hair pin*"],
      "answer": "Lately the big haircuts are long face-framing layers, curtain bangs, the bob and the longer "
                "lob, and textured shags and wolf cuts, while men are going for textured crops, modern "
                "mullets and taper fades. Bring your stylist a photo, since the same name can mean very "

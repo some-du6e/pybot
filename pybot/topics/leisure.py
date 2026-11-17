@@ -605,7 +605,7 @@ TOPICS = [
      "any": ["fabric*", "material*", "cotton", "linen", "wool", "polyester", "comfortable clothes", "comfy", "breathable", "loungewear", "pajama*", "cozy clothes", "wear at home"],
      "also": [WEAR + ["loungewear", "pajamas", "lounge"]],
      "tip": "For comfort, choose soft, breathable fibers like cotton jersey, modal, bamboo, brushed fleece and merino wool; linen is best in heat. Joggers, leggings, oversized hoodies, soft tees and cardigans are the go-to pieces for lounging at home.",
-     "ask": "Is it for lounging, sleeping or going out?"},
+     "ask": "Do you tend to run hot or cold?"},
     {"id": "fashion.sustainable",
      "any": ["sustainab*", "eco friendly", "ethical fashion", "fast fashion", "environmentally friendly"],
      "also": [WEAR + ["brands", "fashion"]],

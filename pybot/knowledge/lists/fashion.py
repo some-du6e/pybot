@@ -6,7 +6,13 @@ ITEM_ROWS = ["backpack*", "bag", "bags", "handbag*", "purse*", "wallet*", "watch
              "sock", "socks", "glove", "mittens", "vest", "vests", "waistcoat*", "jumpsuit*", "romper*", "slipper",
              "slippers", "heels", "pumps", "flats", "ring", "rings", "polo shirt*", "polos", "sweater", "sweaters",
              "cardigan*", "knitwear", "blazer", "blazers", "denim jacket*", "jean jacket*", "leggings", "raincoat*",
-             "rain jacket*", "eyeglasses", "accessor*"]
+             "rain jacket*", "eyeglasses", "accessor*",
+             # rows in fashion_items.py
+             "shirt", "shirts", "blouse*", "button down*", "dress shirt*", "chinos", "khakis", "tank top*",
+             "camisole*", "crop top*", "mules", "clogs", "cufflink*", "belt bag*", "fanny pack*", "bum bag*",
+             "tracksuit*", "sweatsuit*", "sports bra*", "robe", "robes", "bathrobe*", "underwear", "boxers",
+             "boxer brief*", "briefcase*", "work bag*", "laptop bag*", "messenger bag*", "headband*",
+             "claw clip*", "scrunchie*", "hair accessor*"]
 
 # Brands for one kind of item: (item words, answer). The brand row below picks the first item the
 # message names, so "What are some popular handbag brands?" gets brands, not handbag styles.
@@ -395,7 +401,7 @@ LISTS = [
     {"id": "fashion.sustainable_brands",
      "any": ["brand*", "company", "companies", "label*", "stores", "fashion", "clothing", "clothes"],
      "also": [["sustainable", "ethical", "eco friendly", "eco", "slow fashion", "organic", "fair trade",
-               "environmentally friendly"]],
+               "environmentally friendly", "sustainably", "sustainability", "ethically", "eco conscious"]],
      "answers": ["Popular sustainable fashion brands are Patagonia (repairs and resells its gear), Everlane, "
                  "Reformation, Eileen Fisher, Pact (organic cotton basics), Veja sneakers, People Tree and "
                  "Thought. Buying secondhand on Vinted, ThredUp or Depop is the most sustainable option of all."]},

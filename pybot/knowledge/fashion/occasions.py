@@ -517,7 +517,9 @@ ENTRIES = [
      "also": [GATE],
      "not": NOT_CARE + ["costume*", "princess", "character*", "fair price", "fair share", "not fair", "unfair",
                         "is it fair", "fair to", "science fair", "job fair", "career fair", "craft fair", "book fair",
-                        "college fair", "trade fair"],
+                        "college fair", "trade fair",
+                        # "fair" the coloring: "I have fair skin. What colors look good on me?"
+                        "fair skin*", "fair skinned", "fair complexion*", "fair hair*", "fair haired", "fairly"],
      "weight": 0.2,
      "answers": ["Go for comfort: broken-in sneakers with cushioned socks (you may walk 10 miles), breathable shorts or "
                  "leggings, a moisture-wicking tee, a light rain jacket or poncho, sunglasses and a hat. Skip "
