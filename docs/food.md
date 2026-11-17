@@ -91,3 +91,5 @@ phrasings, and the gate needs a dev or val gain to take them, so bundle such tab
 
 The eating-out tips moved val +0.11 with a single reply: before them, every "I'm looking for a place to eat."
 ask except a comparison or a list got the same restaurant-types fallback.
+
+`pybot/knowledge/lists/food_kinds.py` holds "popular kinds of X" rows that had none: hot chocolate, granola and snack bars (the cereals row skips bars), protein bars, chocolate, doughnuts, dumplings, potato chips, milk and noodles (the pasta row no longer takes "noodles"). Each skips making and baking words, so recipe asks stay with the cooking entries.
