@@ -47,6 +47,8 @@ answers at 0.85.
   other leaves; the entries are general but nobody in val asked those.
 - Batch 2 (statements, conversion, climate, glossary terms): dev +0.10, val +0.09 (2 better,
   1 worse of 3 changed).
+- Batch 3 (clothing.py): dev 0.00, val +0.13 (1 better). Off-facet replies to what-to-wear asks
+  (wind science for "cold and windy", shoveling tips for kids in the snow) were a val gap.
 
 ## Known misses (other modules)
 
