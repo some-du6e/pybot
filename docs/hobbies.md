@@ -39,3 +39,28 @@ Notes for the next agent:
   is mostly listening, concerts and streaming, so learning asks there are rare.
 - A loose sport name is a take only in a hobby context, so the sports module keeps rules, players
   and injuries. The sports module reads "spare time" as a bowling spare (bowling.skill, 0.82).
+
+## Sub-asks and first questions (task #56)
+
+Knowledge files in `pybot/knowledge/hobbies/` (ENTRIES, read by the knowledge module): gardening.py
+(when to plant, pests, easy plants, zones, getting started, benefits, time, cost, seasons), compost.py
+(keep out, how long, turning, smell, pests, worms, indoors, bins, greens and browns, using it, common
+items), cooking_hobby.py (presentation, recipe development, core techniques), upcycling.py,
+photography.py (printing, golden hour, harsh light, flash, RAW, selling), sporty.py (common injuries,
+after an injury, sports psychology), reading.py (library e-books, holds, loans, what libraries offer,
+finding books, authors, best-sellers, one pick per genre), gamedev.py, arts_facts.py and hobby_life.py
+(finding time, motivation, selling crafts, earning money, introverts, choosing a hobby). Hobby terms
+for "I'm interested in X. What is it?" are in `pybot/glossary/hobbies.py`.
+
+- "interested in" and "curious about" count as a hobby context, so loose rows (gaming, cooking,
+  sewing) answer "I'm interested in X. <ask>". A take in a hobby context scores 0.81, over the
+  sports module's fan takes (0.76 to 0.80), which talk about watching the sport.
+- A plan stated last ("I'm looking for a new hobby. I'm thinking about trying pottery.") gets the
+  take; a bare "Any tips?" after "I want to start collecting X" gets the collection's start cell.
+- Singular genre asks ("What's a good mystery?") get one pick and why; a list lost there
+  (docs/generalization.md). Plural asks stay with the examples rows in lists/hobbies.py.
+- What moved val: sub-asks ("muddy watercolors", "turn my compost") changed almost nothing; val
+  prompts ask the first question of a conversation ("What do you think about X?", "How do I get
+  started?", "What do I need?"), so cells for those facets on more rows paid off.
+- Pre-existing test failures to know about: tests/test_home_garden.py squirrels and bulbs
+  (school.animals.squirrels_garden wins).
