@@ -20,9 +20,14 @@ _ESPORTS = ["esports", "e sports", "esport", "competitive gaming", "pro gamer", 
 
 ENTRIES = [
     {"id": "ent.game_aspects.board_game_balance",
-     "any": _OWN_GAME + ["balance my game", "balanced game", "game balance", "game balanced"],
+     "any": _OWN_GAME + ["balance my game", "balanced game", "game balance", "game balanced", "made up a game",
+                         "made up a card game", "made up a board game", "homemade game", "homemade card game",
+                         "homemade board game", "invented a game", "invented a card game", "made a card game",
+                         "make a card game", "making a card game", "design a card game", "designing a card game",
+                         "created a game", "created a card game", "our own game", "my own game"],
      "also": [["balance*", "fair", "unfair", "always win*", "always wins", "overpowered", "first player",
-               "advantage", "one player", "runaway leader", "same person"]],
+               "advantage", "one player", "runaway leader", "same person", "every time", "keeps winning",
+               "keep winning", "always winning", "one person", "same player"]],
      "answers": ["Run lots of playtests with different groups and note who wins and how: if one strategy, resource or "
                  "the first seat keeps coming out on top, raise its cost or cut its reward until several paths can "
                  "win. Common fixes are a small bonus for later players, a catch-up mechanic for whoever's behind, and"
@@ -138,7 +143,7 @@ ENTRIES = [
     {"id": "ent.game_aspects.roguelike",
      "any": ["roguelike", "roguelikes", "rogue like", "rogue likes", "roguelite", "roguelites", "rogue lite",
              "rogue lites"],
-     "also": [_GENRE_ASK],
+     "also": [_GENRE_ASK + ["called", "call it", "calls it", "why is", "why are"]],
      "answers": ["A roguelike is a game where each run uses randomly generated levels and death is permanent, so "
                  "you start over every time and no two runs play the same. Roguelites, like Hades, The Binding of "
                  "Isaac and Dead Cells, let you keep some upgrades between runs so you slowly get stronger. The "

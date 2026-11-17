@@ -8,7 +8,9 @@ _SOCIAL = ["instagram", "insta", "tiktok", "facebook", "youtube", "linkedin", "t
 ENTRIES = [
     {"id": "ent.social_aspects.engagement_metric",
      "any": ["engagement", "engagement rate", "metric", "metrics", "which number*", "vanity metric*", "likes but",
-             "barely any comments", "no comments", "saves and shares"],
+             "barely any comments", "no comments", "saves and shares", "how many likes", "number of likes",
+             "likes is good", "likes are good", "average likes", "likes per post", "how many views",
+             "how many comments", "like count"],
      "also": [_SOCIAL],
      "not": ["main purpose", "purpose of", "what is social media analytics", "employee engagement",
              "engagement ring*", "engaged", "fiance*", "wedding*"],
@@ -43,10 +45,14 @@ ENTRIES = [
      "weight": 0.15},
     {"id": "ent.social_aspects.quiz_security",
      "any": ["quiz", "quizzes", "questionnaire*", "chain post*", "get to know me post*", "first pet",
+             "first pet's", "first pets",
              "childhood street", "street you grew up", "mother's maiden name", "mothers maiden name", "maiden name"],
-     "also": [["facebook", "instagram", "social media", "online", "post", "posts", "share", "sharing"],
+     "also": [["facebook", "instagram", "social media", "online", "post", "posts", "share", "sharing",
+               "scammer*", "hacker*", "website*", "app", "apps", "survey*", "security question*", "bank",
+               "account", "accounts"],
               ["safe", "dangerous", "risk", "risky", "scam", "scams", "answer", "answering", "password", "passwords",
-               "security", "harmless", "hack*", "careful", "worry"]],
+               "security", "harmless", "hack*", "careful", "worry", "scammer*", "why", "steal*",
+               "identity", "trick*"]],
      "answers": ["It's safest to skip them. Questions like your first pet's name, the street you grew up on or "
                  "your mother's maiden name are the same ones banks and email providers use as security "
                  "questions, and scammers collect the answers to reset or guess your passwords. If you've already "

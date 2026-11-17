@@ -69,11 +69,12 @@ _ASKS = (
                        r" (?:exactly )?(?:what (?:it is|they are|that is|it means|those are)|how (?:it works|they work|that works))$")),
     ("it", re.compile(r"(?:^| )what (?:exactly |actually |really )?(?:is|are|was|were) (?:it|that|this|they|those|these)"
                       r"(?: exactly| actually| really| again)?$")),
-    # "What does that even mean?", "what does that genre actually mean?", "what do they mean by that?"
+    # "What does that even mean?", "what does that genre mean?", "what do they mean by that?". Not "what does it
+    # actually mean?", which asks for more than the definition (music.genre.world_music_label).
     ("it", re.compile(r"(?:^| )what (?:does|do) (?:it|that|this|they|those)(?: (?:term|word|phrase|genre|label|name"
-                      r"|one))? (?:actually |really |even |exactly |usually )?(?:mean|stand for)(?: exactly| though)?$")),
+                      r"|one))? (?:even )?(?:mean|stand for)(?: exactly| though)?$")),
     ("it", re.compile(r"(?:^| )what (?:does|do|did) (?:he|she|they|people|(?:my|your|his|her|our|their) \w+) "
-                      r"(?:actually |really |even |exactly )?mean by (?:it|that|this)$")),
+                      r"(?:even )?mean by (?:it|that|this)$")),
     # "it_does" and "it_for" answer with the entry's use text: "My son wants to be a pilot. What do they do?"
     ("it_does", re.compile(r"(?:^| )what (?:exactly |actually |really )?is the (?:main |real |actual |primary |basic )?"
                            r"(?:purpose|point|use|function|job|role) of (?:it|that|this|them|those|these)$")),

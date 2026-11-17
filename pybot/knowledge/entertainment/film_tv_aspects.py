@@ -133,6 +133,11 @@ ENTRIES = [
     {"id": "ent.film_tv.rotten_tomatoes",
      "any": ["rotten tomatoes", "tomatometer", "popcornmeter", "audience score", "critic score", "critics score",
              "certified fresh"],
+     # Any word of an ask about the scores, so the entry outranks a bare definition of "percentage".
+     "also": [["mean", "means", "meaning", "percentage", "percent", "score", "scores", "number", "numbers",
+               "rating", "ratings", "rate", "rated", "how", "what", "why", "work", "works", "difference",
+               "different", "differ*", "critic*", "audience*", "fresh", "rotten", "splat", "trust", "reliable",
+               "accurate", "believe", "imdb", "letterboxd", "metacritic", "vs", "versus", "gap"]],
      "not": ["garden*", "grow*", "plant*", "compost*", "recipe*", "sauce"],
      "answers": ["The Tomatometer shows what share of approved critics gave a film a positive review, so 90% means "
                  "nine in ten critics liked it, not that it earned 9 out of 10. The audience score, now called the "
@@ -165,11 +170,13 @@ ENTRIES = [
      "weight": 0.1},
     {"id": "ent.film_tv.cinema_save_money",
      "any": ["movie ticket*", "cinema ticket*", "film ticket*", "the movies", "movie theater", "movie theaters",
-             "movie theatre", "cinema", "cinemas", "multiplex", "amc", "regal", "cinemark", "movies"],
+             "movie theatre", "cinema", "cinemas", "multiplex", "amc", "regal", "cinemark", "movies", "movie night", "movie nights",
+             "movie outing*", "night at the movies", "trip to the movies"],
      "also": [["save", "saving", "cheap", "cheaper", "pricey", "expensive", "discount*", "deal", "deals",
                "afford*", "budget", "money"]],
      "not": ["movies about", "movie about", "film about", "films about", "broadway", "musical*", "play", "plays", "west end", "opera", "ballet", "stock*", "shares",
-             "streaming service*", "subscription*"],
+             "streaming service*", "subscription*", "at home", "home theater*", "projector*",
+             "backyard"],
      "answers": ["Go to a weekday matinee or your cinema's discount day, often Tuesday, when tickets can be close "
                  "to half price, and sign up for its free rewards program for member deals. In summer, chains "
                  "like Regal and Cinemark run cheap kids' movie series. Eat before you go or share one large "
@@ -202,7 +209,11 @@ ENTRIES = [
      "weight": 0.15},
     {"id": "ent.film_tv.fan_gift",
      "any": ["merch", "merchandise", "fan gift*", "superfan", "super fan", "huge fan of the show",
-             "obsessed with the show"],
+             "obsessed with the show", "star wars", "harry potter", "marvel", "lord of the rings", "stranger things",
+             "game of thrones", "doctor who", "star trek", "the simpsons", "seinfeld", "gilmore girls",
+             "grey's anatomy", "pokemon", "studio ghibli", "the mandalorian", "breaking bad", "ted lasso",
+             "schitt's creek", "bluey", "loves the office", "love the office", "obsessed with the office",
+             "fan of the office", "the office fan*", "dunder mifflin"],
      "also": [["gift", "gifts", "present", "presents", "birthday", "christmas"],
               ["show", "series", "movie", "film", "franchise", "sitcom", "anime", "obsessed", "fan", "fans", "loves",
                "love", "into", "favorite", "favourite"]],

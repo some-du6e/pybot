@@ -20,7 +20,7 @@ class LabelAskTest(unittest.TestCase):
             ("Everyone calls Clue a whodunit. What does that mean?", "glossary:glossary.it:whodunit"),
             ("My roommate called the new Godzilla a popcorn flick. What does she mean by that?",
              "glossary:glossary.it:popcorn movie"),
-            ("My uncle keeps describing old Simpsons episodes as prestige TV. What does that term actually mean?",
+            ("My uncle keeps describing old Simpsons episodes as prestige TV. What does that term mean?",
              "glossary:glossary.it:prestige tv"),
         ]:
             self.assertEqual(note(msg), want, msg)
