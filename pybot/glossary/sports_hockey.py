@@ -524,4 +524,79 @@ TERMS = [
     {"term": "free hit", "aka": ["free hits"], "sense": ["field hockey", "hockey", "stick", "umpire"],
      "def": "A free hit restarts field hockey after a foul: the ball is hit or pushed from where the foul happened, "
             "and opponents must stand 5 meters away."},
+    # ---- More trophies, events and league words ----
+    {"term": "lady byng trophy", "aka": ["lady byng"],
+     "def": "The Lady Byng Trophy goes to the NHL player who best combines sportsmanship and gentlemanly play with a "
+            "high standard of skill, usually a scorer with very few penalty minutes."},
+    {"term": "selke trophy", "aka": ["frank j selke trophy", "selke"],
+     "def": "The Selke Trophy goes to the NHL's best defensive forward each season, and Patrice Bergeron won it a "
+            "record six times."},
+    {"term": "rocket richard trophy", "aka": ["maurice rocket richard trophy", "rocket richard"],
+     "def": "The Rocket Richard Trophy goes to the NHL's top goal scorer in the regular season, and Alex Ovechkin has "
+            "won it a record nine times."},
+    {"term": "jack adams award", "aka": ["jack adams"],
+     "def": "The Jack Adams Award goes to the NHL's coach of the year, voted by broadcasters."},
+    {"term": "ted lindsay award", "aka": ["ted lindsay"],
+     "def": "The Ted Lindsay Award goes to the NHL's most outstanding player as voted by the players themselves, a "
+            "players' version of the Hart Trophy."},
+    {"term": "king clancy trophy", "aka": ["king clancy memorial trophy", "king clancy"],
+     "def": "The King Clancy Trophy goes to the NHL player who best shows leadership on and off the ice and gives "
+            "back to the community."},
+    {"term": "masterton trophy", "aka": ["bill masterton trophy", "bill masterton memorial trophy"],
+     "def": "The Bill Masterton Trophy goes to the NHL player who best shows perseverance, sportsmanship and "
+            "dedication to hockey, often after coming back from illness or injury."},
+    {"term": "prince of wales trophy", "aka": ["wales trophy"],
+     "def": "The Prince of Wales Trophy goes to the NHL's Eastern Conference champion, the team that reaches the "
+            "Stanley Cup Final from the East, and many captains won't touch it for luck."},
+    {"term": "clarence campbell bowl", "aka": ["campbell bowl"],
+     "def": "The Clarence Campbell Bowl goes to the NHL's Western Conference champion, the team that reaches the "
+            "Stanley Cup Final from the West."},
+    {"term": "calder cup",
+     "def": "The Calder Cup is the championship trophy of the AHL, the top development league below the NHL, won in "
+            "a spring playoff."},
+    {"term": "spengler cup",
+     "def": "The Spengler Cup is an invitational hockey tournament held in Davos, Switzerland, every year between "
+            "Christmas and New Year's since 1923, one of the oldest in the world."},
+    {"term": "hobey baker award", "aka": ["hobey baker"],
+     "def": "The Hobey Baker Award goes to the top player in US men's college hockey each season, announced during "
+            "the Frozen Four."},
+    {"term": "summit series",
+     "def": "The Summit Series was the 1972 eight-game showdown between Canada's NHL stars and the Soviet Union, won "
+            "by Canada when Paul Henderson scored with 34 seconds left in the final game in Moscow."},
+    {"term": "canada cup",
+     "def": "The Canada Cup was a best-on-best international hockey tournament held five times between 1976 and 1991, "
+            "with NHL players, famous for Wayne Gretzky and Mario Lemieux's teamwork in 1987."},
+    {"term": "battle of alberta",
+     "def": "The Battle of Alberta is the fierce rivalry between the Edmonton Oilers and the Calgary Flames, Alberta's "
+            "two NHL teams, at its peak in the 1980s with Wayne Gretzky's Oilers."},
+    {"term": "battle of ontario",
+     "def": "The Battle of Ontario is the rivalry between the Toronto Maple Leafs and the Ottawa Senators, Ontario's "
+            "NHL teams, which met four times in the playoffs from 2000 to 2004."},
+    {"term": "heritage classic", "aka": ["nhl heritage classic"],
+     "def": "The Heritage Classic is the NHL's outdoor game played in Canada, first held in Edmonton in 2003, where "
+            "the cold made it famous."},
+    {"term": "stadium series", "aka": ["nhl stadium series"],
+     "def": "The Stadium Series is a set of NHL outdoor games played in big football or baseball stadiums, often in "
+            "warmer cities, alongside the Winter Classic."},
+    {"term": "nhl combine", "aka": ["scouting combine", "nhl scouting combine"],
+     "def": "The NHL Scouting Combine is held each spring before the draft, where top prospects do fitness tests and "
+            "interviews with teams."},
+    {"term": "entry level contract", "aka": ["entry-level contract", "elc"],
+     "def": "An entry-level contract is a young player's first NHL deal, capped in salary and usually lasting three "
+            "years for players signed at 18 to 21."},
+    {"term": "waivers", "aka": ["waiver", "on waivers", "waiver wire"], "sense": _HOCKEY + _SPORT,
+     "def": "When an NHL team wants to send certain players to the minors or release them, it must first put them on "
+            "waivers, giving every other team 24 hours to claim them, starting with the worst team."},
+    {"term": "offer sheet", "aka": ["offer sheets"],
+     "def": "An offer sheet is a contract another NHL team offers a restricted free agent; the player's own team can "
+            "match it to keep him, or let him go and take draft picks as compensation."},
+    {"term": "ltir", "aka": ["long term injured reserve", "long-term injured reserve"],
+     "def": "LTIR, long-term injured reserve, lets an NHL team go over the salary cap to replace a player expected to "
+            "miss at least 10 games and 24 days."},
+    {"term": "hockey night in canada",
+     "def": "Hockey Night in Canada is the CBC's Saturday night hockey broadcast, on radio since the 1930s and on TV "
+            "since 1952, one of the longest-running sports shows anywhere."},
+    {"term": "hockey pool", "aka": ["hockey pools", "fantasy hockey"],
+     "def": "A hockey pool is a fantasy game where friends draft NHL players and score points from their real goals "
+            "and assists over a season or the playoffs, a big tradition in Canada."},
 ]

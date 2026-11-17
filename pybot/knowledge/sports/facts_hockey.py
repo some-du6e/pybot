@@ -18,6 +18,30 @@ SPORTS = [
                "sessions, and USA Hockey or Hockey Canada list clubs and leagues near you. Ball hockey and roller "
                "hockey only need a gym, a tennis court or a dry rink.",
      "facts": [
+         # "What is X called?": the name for a description.
+         ([r"(championship|champions?|winners?|title|playoff) (\w+ ){0,3}(trophy|cup)", r"(trophy|cup) (\w+ ){0,6}called",
+           r"(nhl|hockey) (championship|title) (\w+ )?called", r"name of the (\w+ ){0,3}(trophy|cup)"],
+          "The NHL's championship trophy is the Stanley Cup, first awarded in 1893 and the oldest trophy in North "
+          "American pro sports. Every player on the winning team gets a day with it, and their names are engraved on "
+          "it."),
+         ([r"(area|zone|space|paint|blue area) (\w+ ){0,2}(in front of|around) the (net|goal|goalie)"],
+          "The blue painted area in front of a hockey net is the crease, the goalie's space; just beyond it, between "
+          "the faceoff circles, is the slot, where most goals come from."),
+         ([r"(box|bench|area|seat) (\w+ ){0,5}(penalt\w+|sit out)"],
+          "It's the penalty box, nicknamed the sin bin, where a player sits for two minutes for a minor penalty or five "
+          "for a major while the team plays short-handed."),
+         ([r"(disc|disk) (\w+ ){0,3}called", r"name of the (hockey )?(ball|disc|disk)", r"hockey ball"],
+          "It's called a puck: a hard disc of vulcanized rubber, 3 inches across and 1 inch thick, which hockey "
+          "players pass and shoot instead of a ball."),
+         ([r"mvp (award|trophy)", r"most valuable player (award|trophy)", r"(award|trophy) for (the )?(mvp|most valuable)"],
+          "The NHL's MVP award is the Hart Trophy, voted by hockey writers, and the Ted Lindsay Award goes to the MVP "
+          "as voted by the players. Wayne Gretzky won the Hart a record nine times."),
+         ([r"(best )?(goalie|goaltender|goalkeeper) (award|trophy)", r"(award|trophy) for (the )?best (goalie|goaltender)"],
+          "The Vezina Trophy goes to the NHL's best goaltender each season, voted by the general managers, and the "
+          "Jennings Trophy goes to the goalies of the team that allows the fewest goals."),
+         ([r"outdoor (game|games)"],
+          "The NHL's outdoor games are the Winter Classic, played around New Year's Day since 2008, plus the Stadium "
+          "Series and the Heritage Classic in Canada."),
          ([r"(lose|lost|losing|missing|knock\w* out|knocked) (\w+ ){0,3}teeth", r"teeth"],
           "Pucks fly at up to 100 mph and sticks swing near face height, so a stray puck, stick or elbow can knock "
           "teeth out, and for decades most NHL players skipped face protection. Mouthguards and visors have made it "
