@@ -78,6 +78,13 @@ MISSES = [
     "Any tips for planning a group trip with friends?",
     "What are some summer activities for kids?",
     "What are the best scuba diving masks?",
+    "What are some good careers for someone with a bachelor's degree?",
+    "Which jobs pay well with a bachelor's in biology?",
+    "What are some romantic spots for a picnic?",
+    "I need a relaxing place to read. Any suggestions?",
+    "What are the best diving boards for a backyard pool?",
+    "What are some good weekend trips for a school field trip?",
+    "What trees have the best fall foliage?",
 ]
 
 
