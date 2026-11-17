@@ -112,7 +112,7 @@ _CHAINS = {
     "blame": {"harm": ("yes", "why"), "help": ("bad", "no", "yes")},
     "pos": {"harm": ("no", "why"), "help": ("yes", "tip")},
     "plain": ("yes", "why"),
-    "amount": ("amount", "tip"),
+    "amount": ("amount",),
     "why": ("why", "yes"),
     "what": ("what",),
     "best": ("what", "amount", "tip"),
@@ -124,7 +124,7 @@ _CHOICE = re.compile(r" or (?!not(?: |$)|no(?: |$)|so(?: |$))| than ")
 
 
 class _Row(object):
-    __slots__ = ("id", "kind", "rx", "not_", "cells", "keyed", "follow", "general", "tired")
+    __slots__ = ("id", "kind", "rx", "not_", "cells", "keyed", "follow", "general", "tired", "amount_for")
 
     def __init__(self, row):
         self.id = row["id"]
@@ -138,8 +138,11 @@ class _Row(object):
         self.follow = row.get("follow", "")
         self.general = bool(row.get("general"))  # names no aspect: a specific one in the context wins
         self.tired = bool(row.get("tired"))      # answers when tiredness is the only sleep word
+        # The how-much / how-long / when asks the amount cell answers: "How long does melatonin take to work?"
+        # is not a dose ask.
+        self.amount_for = _rx(row["amount_for"]) if row.get("amount_for") else None
 
-    def cell(self, intent, text):
+    def cell(self, intent, text, focus=""):
         """(cell name, wordings) for this kind of ask, or None when the row has no cell for it."""
         if self.not_ is not None and self.not_.search(text):
             return None
@@ -150,6 +153,8 @@ class _Row(object):
             if intent in kinds and rx.search(text):
                 return "keyed", texts
         for name in chain:
+            if name == "amount" and self.amount_for is not None and not self.amount_for.search(focus):
+                continue
             if name in self.cells:
                 return name, self.cells[name]
         return None
@@ -242,7 +247,7 @@ class SleepAspects(object):
         for group, where, in_ask in passes:
             for row in group:
                 if row.rx.search(where):
-                    found = row.cell(kind, text)
+                    found = row.cell(kind, text, focus)
                     if found:
                         return row, found[0], found[1], in_ask
         return None

@@ -28,6 +28,7 @@ SHOPPING = r"looking for|shopping for|buy\w*|purchas\w*|brands?|where (?:can|do|
 ASPECTS = [
     # ---- things people take or drink
     {"id": "sleep.melatonin", "kind": "help",
+     "amount_for": r"how much|how many|doses?|dosage|mg|milligrams?|strength|when|what time|how (?:late|early|soon)|how long before|how many (?:hours|minutes) before|cut ?off|stop",
      "ask": r"melatonin",
      "keyed": [(r"safe|side effects?|addict\w*|habit forming|dependen\w*|every night|each night|nightly|long term"
                 r"|too much|overdose|bad|harm\w*|dangerous|risks?|ok|okay|fine|alright|all right",
@@ -55,6 +56,7 @@ ASPECTS = [
            "a doctor about CBT-I, which treats insomnia without pills."},
 
     {"id": "sleep.caffeine", "kind": "harm",
+     "amount_for": r"when|what time|how (?:late|early|soon)|how long before|how many (?:hours|minutes) before|cut ?off|stop|last (?:cup|coffee)",
      "ask": r"caffein\w*|coffee|coffees|espresso|lattes?|cappuccinos?|energy drinks?|colas?|sodas?|soft drinks?|decaf"
             r"|green tea|black tea|iced tea|matcha|pre workout",
      "yes": "Quite possibly: caffeine blocks the chemical that makes you feel sleepy, and about half of it is still "
@@ -80,8 +82,10 @@ ASPECTS = [
      "follow": "When do you usually have your last coffee?"},
 
     {"id": "sleep.alcohol", "kind": "harm",
+     "amount_for": r"when|what time|how (?:late|early|soon)|how long before|how many (?:hours|minutes) before|cut ?off|stop|how much|how many (?:drinks|glasses)",
      "ask": r"alcohol\w*|wine|beers?|nightcaps?|whiske?y|vodka|cocktails?|booze|hangovers?|(?:a|my|few|couple of)"
             r" drinks|drink(?:ing)? (?:at night|in the evening|before bed)",
+     "not": r"water|fluids|teas?|milk|juice|coffee|caffeine",
      "yes": "It could be: alcohol helps you nod off, but as your body breaks it down a few hours later it breaks up "
             "your sleep, cuts REM sleep and makes you wake more, often around 3 a.m. Try finishing drinks at least "
             "3 hours before bed, or skip them for a week and compare.",
@@ -100,6 +104,23 @@ ASPECTS = [
                "water helps, and a week without alcohol is a quick test of how much it's costing your sleep.",
      "tip": "Finish your last drink at least 3 to 4 hours before bed, keep it to one or two, and alternate with "
             "water. A week without alcohol is a quick test of how much it's costing your sleep."},
+
+    {"id": "sleep.bathroom", "kind": "harm",
+     "ask": r"pee|peeing|bathroom|toilet|urinat\w*|bladder|drink(?:ing)? (?:a lot of )?(?:water|fluids)"
+            r"|water (?:before|at) (?:bed|night)|how much water|(?:stop|stopping) drinking",
+     "amount_for": r"how much|when|what time|how long before|how many hours before|stop",
+     "yes": "Very likely, if you're up to pee: drinking a lot in the evening, alcohol and caffeine all fill your "
+            "bladder at night, and it gets more common with age. Drink most of your fluids earlier in the day, "
+            "cut back in the 2 hours before bed and go just before lights out.",
+     "no": "A few sips are fine: just drink most of your water earlier in the day and cut back in the last 2 hours "
+           "before bed so you're not up to pee. Staying hydrated during the day matters more than a big glass at "
+           "bedtime.",
+     "amount": "Drink most of your water earlier in the day and cut back in the last 2 hours before bed; a few sips "
+               "if you're thirsty is fine. If you're up more than once a night to pee, stop fluids about 3 hours "
+               "before bed.",
+     "tip": "Drink most of your fluids earlier in the day, cut back in the 2 hours before bed, go just before "
+            "lights out, and go easy on evening alcohol and caffeine, which make you produce more urine. If it's "
+            "two or more times a night, mention it to a doctor."},
 
     {"id": "sleep.natural_remedies", "kind": "help",
      "ask": r"chamomile|valerian|herbal teas?|(?:warm |hot |glass of )?milk|tart cherr\w*|cherry juice|magnesium"
@@ -133,6 +154,7 @@ ASPECTS = [
             "steady bedtime and skip caffeine late in the day."},
 
     {"id": "sleep.food", "kind": "harm",
+     "amount_for": r"when|what time|how (?:late|early|soon)|how long before|how many (?:hours|minutes) before|cut ?off|stop|how long (?:should i |do i |to )?wait",
      "ask": r"eat|eating|ate|foods?|meals?|dinner|supper|snacks?|snacking|sugar|sugary|sweets|spicy|diet|hungry"
             r"|hunger|chocolate|heartburn|acid reflux|reflux|indigestion|carbs?|protein|bananas?|kiwis?",
      "keyed": [(r"sugar|sugary|sweets|desserts?|candy|chocolate",
@@ -162,18 +184,9 @@ ASPECTS = [
             "a small snack like a banana, yogurt or a few almonds if you're hungry later. Foods like tart cherries, "
             "kiwis and oats may help a little too."},
 
-    {"id": "sleep.bathroom", "kind": "harm",
-     "ask": r"pee|peeing|bathroom|toilet|urinat\w*|bladder|drink(?:ing)? (?:a lot of )?(?:water|fluids)"
-            r"|water before bed",
-     "yes": "Very likely, if you're up to pee: drinking a lot in the evening, alcohol and caffeine all fill your "
-            "bladder at night, and it gets more common with age. Drink most of your fluids earlier in the day, "
-            "cut back in the 2 hours before bed and go just before lights out.",
-     "tip": "Drink most of your fluids earlier in the day, cut back in the 2 hours before bed, go just before "
-            "lights out, and go easy on evening alcohol and caffeine, which make you produce more urine. If it's "
-            "two or more times a night, mention it to a doctor."},
-
     # ---- screens, reading and sound
     {"id": "sleep.screens", "kind": "harm",
+     "amount_for": r"when|what time|how (?:late|early|soon)|how long before|how many (?:hours|minutes) before|cut ?off|stop|how much screen time",
      "ask": r"phones?|phone's|smartphones?|screens?|screen time|tv|tvs|television|tablets?|ipads?|laptops?"
             r"|computers?|social media|scrolling|scroll|blue light|netflix|youtube|tiktok|instagram|video games?"
             r"|gaming|devices?|electronics",
@@ -279,6 +292,7 @@ ASPECTS = [
             "your body clock so you feel sleepy earlier at night."},
 
     {"id": "sleep.temperature", "kind": "harm",
+     "amount_for": r"temperature|degrees|how (?:cold|warm|hot|cool)|thermostat",
      "ask": r"hot|heat|heatwaves?|warm|warmer|temperatures?|too cold|cold (?:room|bedroom|feet|hands|house|nights?"
             r"|weather)|freezing|chilly|sweat\w*|summer|humid\w*|air ?con\w*|ac|thermostat|degrees|stuffy room",
      "keyed": [(r"too cold|cold (?:room|bedroom|feet|hands|house|nights?|weather)|freezing|chilly|winter",
@@ -301,6 +315,7 @@ ASPECTS = [
             "aim for a room around 16 to 19 C (60 to 67 F)."},
 
     {"id": "sleep.bath", "kind": "help",
+     "amount_for": r"when|what time|how (?:late|early|soon)|how long before|how many (?:hours|minutes) before|cut ?off|stop|how long|how hot|how warm",
      "ask": r"baths?|showers?|hot tub|sauna|bathing",
      "yes": "Yes, a warm bath or shower 1 to 2 hours before bed helps: it warms you up, and the drop in body "
             "temperature afterwards tells your body it's time to sleep. Studies find it helps people fall asleep "
@@ -331,9 +346,10 @@ ASPECTS = [
             "and clutter out so your brain links the room with rest."},
 
     {"id": "sleep.mattress", "kind": "harm",
+     "amount_for": r"how often|replace|how long (?:do|does|should|will|can|until)|how old|lifespan|last",
      "ask": r"mattress\w*|pillows?|duvets?|comforters?|blankets?|sheets|bedding|bed frame|new bed|uncomfortable bed"
             r"|my bed",
-     "not": SHOPPING,
+     "not": SHOPPING + r"|head hits the pillow",
      "yes": "It could be: a mattress that sags or is more than 7 to 10 years old, or a pillow that's too flat or too "
             "high for how you sleep, causes aches and tossing and turning. If you sleep better in hotels or wake up "
             "stiff and sore, it's probably time for a new one.",
@@ -473,6 +489,7 @@ ASPECTS = [
             "through treatments, including hormone therapy."},
 
     {"id": "sleep.age", "kind": "harm",
+     "amount_for": r"how (?:much|many hours of) sleep|how many hours|hours",
      "ask": r"my age|age|ages|older|getting old|old age|ageing|aging|elderly|seniors?|retire\w*|over (?:40|50|60|65|70)"
             r"|in (?:my|your|their) (?:40s|50s|60s|70s|80s|forties|fifties|sixties|seventies|eighties)"
             r"|(?:4|5|6|7|8)\d years? old|i am (?:4|5|6|7|8)\d",
@@ -537,6 +554,7 @@ ASPECTS = [
 
     # ---- habits and schedules
     {"id": "sleep.naps", "kind": "help",
+     "amount_for": r"how long|how many minutes|length|when|what time|best time|how late",
      "ask": r"naps?|napping|power nap\w*|siestas?|doz(?:e|ing) off",
      "keyed": [(r"at work|work|office|lunch break|my break|job|shift",
                 "Yes, a 10 to 20 minute nap on your break can sharpen your focus for the afternoon, as long as your "
@@ -620,7 +638,10 @@ ASPECTS = [
             "daylight outdoors helps set your body clock.",
      "tip": "Aim for 30 minutes of moderate activity most days, like brisk walking, cycling or swimming, ideally in "
             "the morning or afternoon and outdoors for the daylight. In the evening, stick to gentle yoga or "
-            "stretching, and finish hard workouts an hour or two before bed."},
+            "stretching, and finish hard workouts an hour or two before bed.",
+     "amount": "About 30 minutes of moderate activity most days, like a brisk walk, is enough to help you fall asleep "
+               "faster and sleep more deeply. Morning or afternoon is best, and hard workouts should end an hour or two "
+               "before bed."},
 
     {"id": "sleep.get_up", "kind": "help",
      "ask": r"get(?:ting)? (?:out of|up from) bed|get up (?:and|if|when)|stay(?:ing)? in bed|lie (?:in bed|there|awake)"
@@ -667,6 +688,7 @@ ASPECTS = [
      "follow": "What time do you usually go to bed and get up?"},
 
     {"id": "sleep.bedtime", "kind": "help",
+     "amount_for": r"what time|when|bedtime|how (?:early|late)|go to (?:bed|sleep)|best time|ideal time",
      "ask": r"bedtimes?|bed time|go(?:ing)? to bed|go to sleep|going to sleep|time to (?:go to )?(?:bed|sleep)"
             r"|turn in|(?:when|what time) (?:should|do|must) (?:i|we|you|adults|people) (?:go to )?sleep",
      "keyed": [(r"midnight|after (?:11|12|1|2)|(?:1|2|3|12) ?(?:am|a m)|so late|too late|late bedtimes?"
@@ -686,6 +708,21 @@ ASPECTS = [
             "night, weekends too. Start winding down 30 to 60 minutes before, with dim lights and no screens."},
 
     # ---- waking up
+    {"id": "sleep.fall_asleep_time", "kind": "help",
+     "ask": r"how long (?:should|does|do|will) (?:it )?(?:take|it take|people take|most people take|you take|i take)"
+            r"(?: (?:me|people|you|someone|most people|the average person))? (?:to )?(?:fall asleep|get to sleep"
+            r"|drift off)|time (?:it takes )?to fall asleep|sleep latency|fall asleep (?:right away|instantly|straight away"
+            r"|immediately|as soon as)|head hits the pillow",
+     "amount": "Most people fall asleep within 10 to 20 minutes. Dropping off in under 5 minutes every night can mean "
+               "you're short on sleep, and regularly taking more than 30 minutes is a sign of insomnia worth working "
+               "on.",
+     "normal": "Taking 10 to 20 minutes to fall asleep is normal. Dropping off the moment your head hits the pillow "
+               "can mean you're short on sleep, and regularly taking more than 30 minutes is a sign of insomnia worth "
+               "working on.",
+     "yes": "Taking 10 to 20 minutes to fall asleep is normal. Dropping off the moment your head hits the pillow can "
+            "mean you're short on sleep, and regularly taking more than 30 minutes is a sign of insomnia worth "
+            "working on."},
+
     {"id": "sleep.early_waking", "kind": "harm",
      "ask": r"wak(?:e|es|ing) up (?:too|really|very|so) early|wak(?:e|es|ing) (?:too|really|very|so) early"
             r"|wak(?:e|es|ing) up before (?:my|the) alarm|earlier than (?:i want|i need|my alarm|i would like)"
@@ -712,6 +749,10 @@ ASPECTS = [
      "normal": "Yes, brief waking is normal: everyone surfaces a few times a night between sleep cycles, about every "
                "90 minutes, and usually forgets. It's only worth looking into if you're awake for long stretches or "
                "tired during the day.",
+     "amount": "A few brief wakings a night are normal: you surface between sleep cycles about every 90 minutes and "
+               "usually forget it. Being awake for more than 20 to 30 minutes, or most nights, is the kind worth "
+               "working on.",
+     "amount_for": r"how many times|how often|how long|how much",
      "yes": "It could be: waking in the early hours is often stress, since cortisol starts rising toward morning, "
             "and alcohol wearing off, a warm room, needing the bathroom and reflux are other common causes. Cutting "
             "evening alcohol and keeping the room cool and dark often helps.",
@@ -724,6 +765,7 @@ ASPECTS = [
      "follow": "Do you usually wake at the same time each night?"},
 
     {"id": "sleep.morning", "kind": "help",
+     "amount_for": r"what time|when|wake|get up",
      "ask": r"wak(?:e|ing) up (?:early|earlier|on time|in the morning)"
             r"|get(?:ting)? up (?:early|earlier|in the morning|on time)|morning person|snooze|alarms?"
             r"|(?:good|best|right|ideal|healthy) time to wake|time to wake up|time should i wake"
