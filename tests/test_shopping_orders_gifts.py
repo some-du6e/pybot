@@ -94,6 +94,12 @@ class ShoppingOrdersGiftsTest(unittest.TestCase):
         self.assertIn("address", self.ask("Can I change the shipping address on my online order?").text)
         self.assertIn("return", self.ask("The shoes I ordered online don't fit. What now?").text)
 
+    def test_grocery_delivery_closes_with_its_own_question(self):
+        text = self.ask("My mom wants groceries delivered. What grocery delivery services are there?").text
+        self.assertIn("zip code", text)
+        self.assertTrue(text.endswith("Which stores do you usually shop at?"), text)
+        self.assertNotIn("planning to order", self.ask("Where can I order a laptop online?").text)
+
     def test_gift_rows_fit_the_recipient(self):
         self.assertIn("LEGO", self.ask("Last-minute gift for a 5 year old's party tomorrow?").text)
         self.assertIn("$40", self.ask("What's a good gift for my sister under $40?").text)

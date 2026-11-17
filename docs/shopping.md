@@ -37,5 +37,16 @@ Knowledge files in `pybot/knowledge/shopping/`, one per sub-topic (task #48):
   names the person in the ask ("What can I get my brother?") outranks an interest row matched in
   the context ("He's obsessed with video games"). The relation, kids and coworker gift rows carry
   the interest rows' phrases in `not` for that reason.
-- Store-policy asks ("Do you offer gift wrapping / price match / student discounts?") get the live
-  pointer from `shop.offer`; typical-practice answers may score better (task board).
+- Store-policy asks ("Do you offer gift wrapping / price match / student discounts?") get what big stores
+  typically do from `pybot/live/store_policy.py` (docs/live.md); `shop.offer`'s pointer is left for asks
+  naming no policy.
+- Measured 2026-11-17 (task #55): rows for asks dev and val never make (refurbished and sale dates, retirement,
+  cash or card, savings, store policies, window shopping, grocery staples and reminders, eBay) changed 0 of
+  1198 replies. What did move: the last-minute gift row (dev 0.85 -> 0.88) and one or two val replies from the
+  online-order, gift, mall and kids rows.
+- Switching the shopping topics off changes 9 val replies (7 worse), and blanking only their questions changes
+  the same 9 (5 worse): the follow-up questions carry real weight. `shop.online`'s "What are you planning to
+  order?" asked what the user had already said (a laptop, grocery services) and was dropped; grocery delivery
+  asks get their own topic (`shop.grocery_delivery`, "Which stores do you usually shop at?"), and the delivery
+  list ends with "enter your zip code" for "in my area" asks (dev 0.75 -> 0.90).
+

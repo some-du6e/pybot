@@ -52,3 +52,10 @@ that `KEYWORDS` in the module covers it). Never put a time, price, date or local
 Order tracking needs a parcel word: "track my order / package / parcel" and "tracking number" are live
 (`shop.order`), but "track my steps / runs / progress / calories" is a fitness or apps ask and stays with
 those modules (understanding/live.py and live/shopping.py, task #40: one val reply better).
+
+Store-policy asks put to us as the store ("Do you offer gift wrapping / price matching / student discounts /
+financing / installation / alterations / a loyalty program / free returns / a warranty?", "What payment
+methods do you accept?") get what big stores typically do from `live/store_policy.py` (task #274). The
+policy is the entry's `any`, matched on the ask clause first, and the store-directed ask is an `also`
+group, so these outrank `shop.offer`, whose pointer now answers only asks naming no policy. No dev or val
+prompt asks one (0 of 1198 replies changed, 2026-11-17), so they are for unseen prompts.

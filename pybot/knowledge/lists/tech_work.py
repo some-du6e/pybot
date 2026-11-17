@@ -417,8 +417,8 @@ LISTS = [
      "any": ["grocery delivery*", "delivery service*", "delivery app*", "food delivery*", "meal kit*"],
      "answers": ["Popular grocery delivery services are Instacart (shops many local stores), Amazon Fresh and "
                  "Whole Foods through Amazon, Walmart+, Target's Shipt and most supermarkets' own apps, plus "
-                 "DoorDash and Uber Eats for quick top-ups. Meal kits like HelloFresh deliver recipes with "
-                 "ingredients."]},
+                 "DoorDash and Uber Eats for quick top-ups. Enter your zip code in each app to see which ones "
+                 "deliver to you."]},
     {"id": "shop.discount_stores",
      "any": ["discount store*", "discount retailer*", "budget store*", "cheap store*", "thrift store*",
              "outlet*", "stores to save money", "affordable store*"],
