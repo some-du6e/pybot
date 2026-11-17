@@ -174,6 +174,36 @@ class FamilyKnowledgeTest(unittest.TestCase):
             ("What's the age gap between my boyfriend and me, is 8 years too much?", "family.planning.sibling_gap"),
         ])
 
+    def test_round_three_lists(self):
+        self.check([
+            ("What are some fun summer traditions for a family?", "family.summer_traditions"),
+            ("What are some birthday customs in different countries?", "family.world_birthday_traditions"),
+            ("What are the typical roles in the family?", "family.roles"),
+            ("What are some good house rules for kids?", "family.rules"),
+            ("Any ideas for a family fun night? What are some things to do at home?", "family.family_night"),
+            ("What are some good day trip ideas for families?", "family.day_out"),
+            ("What are some fun Easter games for the kids?", "family.easter_activities"),
+            ("What are some fun things to do with my brother?", "family.sibling_activities"),
+            ("What are some cute names for grandparents?", "family.grandparent_names"),
+            ("What are some fun things to do with my cousins this summer?", "family.cousin_activities"),
+            ("What are some ideas for my son's 1st birthday?", "family.first_birthday"),
+            ("What are some good chapter books to read aloud as a family?", "family.read_aloud_books"),
+            ("What are some ways to celebrate my daughter's good report card?", "family.achievement"),
+            ("What are some good questions to ask my grandma about her childhood?", "family.grandparent_questions"),
+            ("What are the hardest parts of being a single dad?", "family.parenting.single_parent"),
+            ("What are the most common parenting mistakes?", "family.parenting_mistakes"),
+        ])
+        self.check([
+            ("How do I help my kids cope with moving to a new city?", "family.parenting.move"),
+            ("I'm about to be a grandma for the first time. How can I be a good grandparent?",
+             "family.grandparents.involved"),
+        ])
+        self.check_not([
+            ("What are some traditional foods for a family gathering?", "family.reunion_activities"),
+            ("What are some good books about parenting?", "family.read_aloud_books"),
+            ("We're moving our dog to a new house. How do we help him adjust?", "family.parenting.move"),
+        ])
+
 
 if __name__ == "__main__":
     unittest.main()
