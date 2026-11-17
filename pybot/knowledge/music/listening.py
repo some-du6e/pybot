@@ -1,5 +1,6 @@
-"""Listening asks by purpose and format: albums, party and dance music, sleep, dinner, first
-dances, sad songs, Spotify and Apple Music, playlists and vinyl. Genre picks are the examples
+"""Listening asks by purpose and format: one pick, the greatest album, party and dance music,
+sleep, dinner, first dances, sad songs, Spotify and Apple Music, playlists and vinyl. Album picks
+with no genre are knowledge/lists/music_albums.py. Genre picks are the examples
 module's rows (knowledge/lists/music.py, music_genres.py) and they keep genre asks: entries here
 skip messages that name a genre."""
 
@@ -9,16 +10,6 @@ _RECOMMEND = ["recommend*", "suggest*", "good", "great", "best", "new", "listen*
               "classic", "essential", "top", "worth", "any ideas", "ideas"]
 
 ENTRIES = [
-    {"id": "music.listen.albums",
-     "any": ["album", "albums"],
-     "also": [_RECOMMEND],
-     "not": GENRE_WORDS + ["photo album*", "picture album*", "wedding album*", "scrapbook*", "release*", "record an",
-                           "make an album", "album cover*", "art", "their", "his", "her", "of all time", "ever",
-                           "best selling"],
-     "ask": "What kind of music do you usually listen to?",
-     "answers": ["A few albums worth hearing start to finish: Fleetwood Mac's Rumours, Michael Jackson's Thriller, "
-                 "Pink Floyd's The Dark Side of the Moon, Amy Winehouse's Back to Black, Kendrick Lamar's To Pimp a "
-                 "Butterfly and Taylor Swift's 1989. Rumours is the easiest to love on a first listen."]},
     {"id": "music.listen.one_song",
      "any": ["what is a good song", "a good song to listen to", "what song should i listen to",
              "which song should i listen to", "song should i listen to", "what is a song i should", "a song to listen to",

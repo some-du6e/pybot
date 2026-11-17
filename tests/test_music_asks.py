@@ -8,7 +8,7 @@ from pybot import Bot
 
 CASES = [
     # listening
-    ("Got any album recommendations? I want something new to listen to.", "music.listen.albums"),
+    ("Got any album recommendations? I want something new to listen to.", ("music.albums",)),
     ("What do people think is the greatest album ever made?", "music.listen.greatest_album"),
     ("We're throwing a party on Friday. Any good party songs?", "music.listen.party"),
     ("I need some music for running, any ideas?", ("music.listen.workout", "music.workout_songs")),
