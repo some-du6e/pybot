@@ -121,7 +121,8 @@ ENTRIES = [
     _skill("decision_making",
            ["decision making", "make better decisions", "making better decisions", "decisive", "indecisive",
             "decision skills", "decisions at work", "make decisions", "making decisions", "make decisions faster",
-            "second guessing myself", "second guess myself"],
+            "second guessing myself", "second guess myself", "better decisions", "decisions under pressure",
+            "jump to conclusions", "jumping to conclusions", "snap decisions", "rash decisions", "hasty decisions"],
            "Clarify the goal and the deadline first, then list two or three options with their pros, cons and "
            "risks, and ask the people affected for input. Decide quickly on choices that are easy to undo and save "
            "your time for the few that aren't; a two-minute review afterward sharpens your judgment. What kind of "

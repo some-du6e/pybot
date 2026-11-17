@@ -47,7 +47,9 @@ ENTRIES = [
                  "contribution by 1% a year adds up."]},
     {"id": "work.pay.vacation_days",
      "any": ["vacation days", "paid vacation", "paid time off", "pto", "vacation time", "annual leave",
-             "holiday allowance", "days off a year", "vacation a year"],
+             "holiday allowance", "days off a year", "vacation a year", "how many vacation", "how much vacation",
+             "how much pto", "weeks of vacation", "days of vacation", "paid holidays"],
+     "weight": 0.05,
      "also": [["how many", "how much", "typical", "average", "normal", "standard", "usually get", "entitled",
                "most people get", "do people get", "should i get"]],
      "answers": ["In the US, most full-time employees get about 10 to 15 paid vacation days a year at first, rising "
