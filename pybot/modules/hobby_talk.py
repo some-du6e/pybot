@@ -124,7 +124,9 @@ _FACETS = (
         r"teacher|course))\b")),
     ("first", re.compile(
         r"\b(?:first|beginner|beginners|easy|easiest|simple|starter|good|fun|quick) (?:\w+ )?(?:projects?|patterns?|"
-        r"models?|pieces?|designs?|games?)\b"
+        r"models?|pieces?|designs?)\b"
+        # "good tabletop games for game night" is a list ask (examples); only a beginner word makes it this one
+        r"|\b(?:first|beginner|beginners|easy|easiest|simple|starter) (?:\w+ )?games?\b"
         r"|\b(?:projects?|patterns?|things) (?:for|to try as) (?:a |an )?(?:beginners?|novices?|newbies?)\b"
         r"|\bwhat (?:should|can|could) (?:i|a beginner) (?:" + _MAKE[3:-1] + r"|try making)"
         r"(?: first| as a beginner| to start| to begin)?\b"

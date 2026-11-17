@@ -219,7 +219,7 @@ LISTS = [
     {"id": "ent.two_player_games",
      "any": ["board game*", "game*", "card game*", "tabletop game*"],
      "also": [["two player*", "2 player*", "for two", "for 2", "two people", "couple*", "my partner", "my wife",
-               "my husband", "my boyfriend", "my girlfriend"]],
+               "my husband", "my boyfriend", "my girlfriend", "date night*", "a date", "first date*"]],
      "not": ["video", "online", "xbox", "playstation", "switch", "pc"],
      "answers": ["Great two-player board games are 7 Wonders Duel, Jaipur, Patchwork, Lost Cities, Codenames: "
                  "Duet, Azul and Splendor (both play well with two), plus classics like chess, backgammon and "

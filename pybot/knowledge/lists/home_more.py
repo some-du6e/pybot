@@ -9,21 +9,20 @@ LISTS = [
      "not": ["microwave popcorn", "reheat*", "clean*", "smell*", "safe to", "is it safe", "radiation", "how do microwaves",
              "how does a microwave", "microwaves work", "spark*", "not heating", "broken", "recipe*", "mug cake",
              "electromagnetic", "spectrum", "wavelength*", "radio", "infrared", "waves"],
-     "answers": ["The main types of microwave are countertop models (the cheapest, no installation), over-the-range "
-                 "models that double as a vent hood above the stove, built-in and drawer microwaves for a seamless "
-                 "kitchen, and convection or combination microwaves that can also bake and roast. For most homes, a "
-                 "1,000 to 1,200-watt countertop model with a 1.2 to 1.6 cubic foot capacity is plenty."],
-     "pick": "For most kitchens, a 1,000-watt or stronger countertop microwave is the simplest buy; get an over-the-range one only if you also need a vent hood."},
+     "answers": ["The main types of microwave are countertop models (the cheapest, no installation), "
+                 "over-the-range models that double as a vent hood, built-in and drawer microwaves for a seamless "
+                 "kitchen, and convection microwaves that can also bake and roast. For most homes, a 1,000 to "
+                 "1,200-watt countertop model of 1.2 to 1.6 cubic feet is plenty."],
+     "pick": "For most kitchens, a 1,000-watt countertop microwave is the simplest buy; get an over-the-range one only if you also need a vent hood."},
     {"id": "home.air_conditioners",
      "any": ["air conditioner*", "air conditioning unit*", "ac unit*", "aircon*", "air con unit*", "cooling system*"],
      "not": ["car", "not cooling", "not working", "broken", "leak*", "freez*", "smell*", "noise*", "noisy", "filter*",
              "service", "clean*", "temperature", "thermostat", "set it", "bill*"],
      "answers": ["The main types of air conditioner are central air (ducted, cools the whole house), ductless "
-                 "mini-splits (an outdoor unit feeding quiet wall units, very efficient and good for homes without "
-                 "ducts), window units (cheap and right for one room), portable units (easy to move but less "
-                 "efficient) and heat pumps, which cool in summer and heat in winter. Size it to the room: roughly "
-                 "20 BTU per square foot."],
-     "pick": "For one or two rooms, a window unit or a mini-split is the best value; for a whole house with ducts, a heat pump does cooling and heating in one."},
+                 "mini-splits (quiet, efficient wall units for homes without ducts), window units (cheap, right "
+                 "for one room), portable units (easy to move but less efficient) and heat pumps, which cool in "
+                 "summer and heat in winter. Size it at roughly 20 BTU per square foot."],
+     "pick": "For one or two rooms, a window unit or a mini-split is the best value; for a whole house with ducts, a heat pump cools and heats in one."},
     {"id": "home.water_heaters",
      "any": ["water heater*", "hot water heater*", "hot water system*", "hot water tank*"],
      "not": ["not working", "no hot water", "not hot", "leak*", "noise*", "noisy", "popping", "temperature", "flush*",
@@ -61,10 +60,9 @@ LISTS = [
              "takes forever", "taking forever", "too long", "not heating", "noise*", "noisy", "squeak*", "smell*",
              "shrink*", "shrank", "broken", "fire", "clean*", "salad", "dish", "dishes", "hand dryer*"],
      "answers": ["The main types of clothes dryer are vented electric dryers (the most common and affordable), gas "
-                 "dryers (cheaper to run if you have a gas line), heat pump dryers (ventless and the most efficient, "
-                 "using up to half the energy, but slower), condenser dryers (ventless, good for apartments) and washer-"
-                 "dryer combos that do both in one machine. Sensor drying, which stops when clothes are dry, saves "
-                 "the most energy."],
+                 "dryers (cheaper to run if you have a gas line), heat pump dryers (ventless and the most "
+                 "efficient, using up to half the energy, but slower), condenser dryers (ventless, good for "
+                 "apartments) and all-in-one washer-dryer combos. A sensor-dry setting saves the most energy."],
      "pick": "With a vent and a gas line, a gas dryer is cheapest to run; without a vent, a heat pump dryer is the best choice."},
     {"id": "home.freezers",
      "any": ["freezer*", "deep freeze*", "deep freezer*", "chest freezer*", "upright freezer*"],
@@ -89,11 +87,11 @@ LISTS = [
     {"id": "home.coffee_makers",
      "any": ["coffee maker*", "coffee machine*", "espresso machine*", "coffeemaker*", "coffee brewer*"],
      "not": ["clean*", "descal*", "not working", "broken", "leak*", "vinegar", "how much coffee", "ratio", "beans"],
-     "answers": ["The main types of coffee maker are drip machines (easy pots for several people), single-serve "
-                 "pod machines like Keurig and Nespresso, French presses (rich, full-bodied coffee), pour-over "
-                 "drippers like the Hario V60 and Chemex, espresso machines, from manual to super-automatic, and "
-                 "cold brew makers. A burr grinder improves any of them more than a pricier machine does."],
-     "pick": "For most homes, a good drip machine such as a Technivorm Moccamaster or an OXO Brew 8-cup is the easiest great cup; choose espresso only if you love lattes."},
+     "answers": ["The main types of coffee maker are drip machines (easy pots for a crowd), single-serve pod "
+                 "machines like Keurig and Nespresso, French presses (rich, full-bodied coffee), pour-over "
+                 "drippers like the Hario V60 and Chemex, espresso machines and cold brew makers. A burr grinder "
+                 "improves any of them more than a pricier machine does."],
+     "pick": "For most homes, a drip machine such as the Technivorm Moccamaster or OXO Brew 8-cup makes the easiest great cup; choose espresso only if you love lattes."},
     {"id": "home.toasters",
      "any": ["toaster", "toasters"],
      "not": ["toaster oven*", "pastry", "pastries", "clean*", "crumb*", "not working", "fire", "strudel"],
@@ -192,10 +190,9 @@ LISTS = [
      "any": ["office chair*", "desk chair*", "computer chair*", "ergonomic chair*", "task chair*", "gaming chair*"],
      "not": ["back pain", "posture", "how high", "height", "adjust*", "squeak*", "broken", "clean*"],
      "answers": ["The main types of office chair are ergonomic task chairs with adjustable lumbar support, seat "
-                 "depth and armrests (the best for long days), mesh chairs that stay cool, executive chairs with "
-                 "padded leather, kneeling and saddle chairs that tilt your hips, and gaming chairs, which look "
-                 "supportive but are often less adjustable. Herman Miller Aeron, Steelcase Leap and the cheaper "
-                 "Branch Ergonomic are standouts."],
+                 "depth and armrests (best for long days), mesh chairs that stay cool, padded leather executive "
+                 "chairs, kneeling and saddle chairs, and gaming chairs, which look supportive but adjust less. "
+                 "Standouts are the Herman Miller Aeron, Steelcase Leap and cheaper Branch Ergonomic."],
      "pick": "For daily work, an adjustable ergonomic task chair such as the Steelcase Leap or Branch Ergonomic is the best investment."},
     {"id": "home.bookshelves",
      "any": ["bookshelf", "bookshelves", "bookcase*", "book shelf", "book shelves", "shelving unit*", "shelving",
@@ -248,12 +245,11 @@ LISTS = [
     {"id": "home.bar_stools",
      "any": ["bar stool*", "barstool*", "counter stool*", "kitchen stool*", "island stool*"],
      "not": ["bar for", "pub", "drink*", "cocktail*"],
-     "answers": ["Stools come in counter height (seat about 61 to 66 cm, 24 to 26 inches, for a 91 cm or 36-inch "
-                 "kitchen counter) and bar height (seat about 71 to 76 cm, 28 to 30 inches, for a 107 cm or 42-inch "
-                 "bar). Styles include backless stools that tuck away, low-back and full-back stools for comfort, "
-                 "swivel stools, adjustable gas-lift stools, and saddle seats. Allow about 60 cm (24 inches) per "
-                 "stool."],
-     "pick": "Measure your counter first: a 36-inch counter needs 24 to 26-inch counter stools, and stools with low backs are the comfiest everyday choice."},
+     "answers": ["Stools come in counter height (seat about 24 to 26 inches, or 61 to 66 cm, for a 36-inch "
+                 "counter) and bar height (seat about 28 to 30 inches, or 71 to 76 cm, for a 42-inch bar). Styles "
+                 "include backless stools that tuck away, low-back and full-back stools, swivel stools, adjustable "
+                 "gas-lift stools and saddle seats. Allow about 24 inches (60 cm) per stool."],
+     "pick": "Measure your counter first: a 36-inch counter needs 24 to 26-inch stools, and low-back stools are the comfiest everyday choice."},
     {"id": "home.dining_chairs",
      "any": ["dining chair*", "kitchen chair*", "dining room chair*", "dining bench*"],
      "not": ["fix", "wobbl*", "broken", "clean*", "reupholster*", "paint*", "refinish*"],
@@ -328,11 +324,10 @@ LISTS = [
      "not": ["install*", "wire", "wiring", "replace*", "flicker*", "not working", "broken", "buzz*", "clean*", "dust*",
              "sia", "song", "lyrics", "how high", "height", "how many", "spacing", "bulb*"],
      "answers": ["The main types of light fixture are flush-mount and semi-flush ceiling lights (good for low "
-                 "ceilings), pendants over islands and tables, chandeliers for dining rooms and entryways, recessed "
-                 "or can lights for even background light, track lighting you can aim, wall sconces beside beds and "
-                 "mirrors, and under-cabinet strips for kitchens. Hang a pendant or chandelier about 76 to 91 cm "
-                 "(30 to 36 inches) above a table."],
-     "pick": "For most rooms, layer a flush-mount or recessed ceiling light with lamps or sconces; over a dining table, a chandelier or pendant hung 30 to 36 inches above the top."},
+                 "ceilings), pendants over islands and tables, chandeliers for dining rooms, recessed lights for "
+                 "even background light, track lighting you can aim, wall sconces and under-cabinet strips. Hang a "
+                 "pendant or chandelier 30 to 36 inches (76 to 91 cm) above a table."],
+     "pick": "For most rooms, layer a flush-mount or recessed ceiling light with lamps or sconces."},
     # ---- doors, windows and the outside of the house ----
     {"id": "home.garage_doors",
      "any": ["garage door*", "garage door opener*"],
@@ -373,23 +368,21 @@ LISTS = [
      "not": ["shed weight", "shed pounds", "shed fat", "shed hair", "shedding", "sheds a lot", "sheds hair", "dog*",
              "cat*", "skin", "snake*", "lizard*", "tears", "light on", "organiz*", "declutter*", "permit*", "build*",
              "foundation", "base", "lock*", "secur*", "smell*", "mice", "rats", "mold"],
-     "answers": ["Garden sheds come in wood (sturdy, easy to customize and insulate, but needs staining every few "
-                 "years), metal (cheap and fire-resistant, but it can dent, rust and get hot), resin or plastic "
-                 "like Lifetime, Keter and Suncast (low-maintenance and easy to assemble), and pre-built or custom "
-                 "sheds delivered on a truck. Whatever you pick, set it on a level gravel or paver base and check "
-                 "local permit rules for size."],
+     "answers": ["Garden sheds come in wood (sturdy and easy to customize or insulate, but it needs staining every "
+                 "few years), metal (cheap and fire-resistant, but it can dent, rust and get hot), resin or "
+                 "plastic from Lifetime, Keter or Suncast (low upkeep, easy to assemble), and pre-built sheds "
+                 "delivered on a truck. Set it on a level gravel or paver base and check local permit rules."],
      "pick": "For low upkeep, a resin shed from Lifetime or Keter is easiest; for a workshop or bigger storage, a wood shed lasts longest."},
     {"id": "home.insulation",
      "any": ["insulation", "insulating material*", "types of insulation"],
      "not": ["electrical", "wire", "wires", "wiring", "pipe insulation", "cup*", "bottle*", "mug*", "jacket*", "coat*",
              "clothes", "clothing", "sleeping bag*", "tent*", "conductor*", "science", "experiment", "worth it",
              "how much", "cost*", "do i need", "should i add", "should i insulate", "is it worth"],
-     "answers": ["The main types of home insulation are fiberglass batts and rolls (the cheapest and easiest DIY "
-                 "option), blown-in loose fill in fiberglass or cellulose (great for topping up attics), spray foam "
-                 "(the best air seal, but pricey and best left to pros), rigid foam boards for basements and "
-                 "exterior walls, and mineral wool (fire- and sound-resistant). Compare them by R-value: higher "
-                 "insulates better."],
-     "pick": "For an attic, blown-in cellulose or fiberglass gives the most R-value for the money; spray foam is worth it for rim joists and hard-to-seal spots."},
+     "answers": ["The main types of home insulation are fiberglass batts and rolls (the cheapest, easiest DIY "
+                 "option), blown-in fiberglass or cellulose (great for topping up attics), spray foam (the best "
+                 "air seal, but pricey and a pro job), rigid foam boards for basements and outer walls, and "
+                 "mineral wool (fire- and sound-resistant). Compare them by R-value: higher insulates better."],
+     "pick": "For an attic, blown-in cellulose or fiberglass gives the most R-value per dollar; spray foam suits rim joists and hard-to-seal spots."},
     # ---- kitchen and bathroom fixtures ----
     {"id": "home.toilets",
      "any": ["toilet", "toilets", "new toilet*"],
@@ -406,11 +399,10 @@ LISTS = [
      "any": ["shower head*", "showerhead*", "rain shower*", "handheld shower*", "hand held shower*"],
      "not": ["clean*", "clog*", "vinegar", "limescale", "low pressure", "pressure is low", "leak*", "drip*", "install*",
              "remove", "fix", "mold", "pink"],
-     "answers": ["The main types of shower head are fixed wall-mount heads, rain shower heads (wide and gentle, "
-                 "best mounted overhead), handheld shower heads on a hose (great for rinsing kids, pets and the tub), "
-                 "dual or combo heads that pair a fixed and a handheld, high-pressure and low-flow WaterSense heads "
-                 "(2.0 gallons a minute or less), and filtered heads that reduce chlorine. A combo head gives you "
-                 "the most flexibility."],
+     "answers": ["The main types of shower head are fixed wall-mount heads, rain heads (wide and gentle, best "
+                 "mounted overhead), handheld heads on a hose (great for rinsing kids, pets and the tub), combo "
+                 "heads that pair a fixed and a handheld, high-pressure and low-flow WaterSense heads (2.0 gallons "
+                 "a minute or less), and filtered heads that cut chlorine."],
      "pick": "A WaterSense combo of a fixed and a handheld head, such as the Moen Engage or Delta In2ition, suits most bathrooms."},
     {"id": "home.bathtubs",
      "any": ["bathtub*", "bath tub*", "tub", "tubs", "soaking tub*", "clawfoot*", "claw foot*", "freestanding tub*",
@@ -418,11 +410,10 @@ LISTS = [
      "not": ["clean*", "stain*", "drain*", "clog*", "caulk*", "mold", "ring", "refinish*", "reglaz*", "hot tub*",
              "ice cream", "tub of", "butter", "yogurt", "storage tub*", "bath time", "baby", "toddler", "kids", "child*",
              "dog", "cat", "bath bomb*", "bubble bath", "relax*", "temperature", "how long", "fill"],
-     "answers": ["The main types of bathtub are alcove tubs set between three walls (the standard, space-saving "
-                 "choice), freestanding and clawfoot tubs, drop-in tubs set into a deck, corner tubs, deep Japanese "
-                 "soaking tubs, whirlpool and air tubs with jets, and walk-in tubs with a door for people with "
-                 "limited mobility. Acrylic is light, warm and affordable; enameled cast iron is heavy but lasts a "
-                 "lifetime."],
+     "answers": ["The main types of bathtub are alcove tubs set between three walls (the standard space saver), "
+                 "freestanding and clawfoot tubs, drop-in tubs set into a deck, corner tubs, deep Japanese soaking "
+                 "tubs, whirlpool and air tubs with jets, and walk-in tubs for limited mobility. Acrylic is light, "
+                 "warm and affordable; enameled cast iron is heavy but lasts a lifetime."],
      "pick": "For most bathrooms, a 60-inch acrylic alcove tub is the practical choice; a freestanding soaking tub if you have the space and love baths."},
     {"id": "home.vanities",
      "any": ["bathroom vanity", "bathroom vanities", "vanity", "vanities", "vanity unit*", "vanity cabinet*"],
@@ -490,21 +481,19 @@ LISTS = [
      "any": ["doorbell*", "door bell*", "video doorbell*", "doorbell camera*", "smart doorbell*"],
      "not": ["not working", "broken", "fix", "install*", "wire", "wiring", "chime not", "battery", "batteries",
              "privacy", "worth it", "hack*", "ring the doorbell", "rang the doorbell", "answer*", "dog bark*", "barks"],
-     "answers": ["The main types are traditional wired doorbells with a chime, wireless plug-in doorbells, and video "
-                 "doorbells, which come wired (powered by the old doorbell wires, so never need charging) or "
-                 "battery-powered (easy for renters). Popular video doorbells are Ring, Google Nest Doorbell, Arlo, "
-                 "and Eufy, which stores video locally without a monthly fee. A head-to-toe view helps you see "
-                 "packages on the step."],
-     "pick": "If you have doorbell wiring, a wired video doorbell like the Ring Wired or Nest Doorbell (wired); if not, a battery Eufy or Ring."},
+     "answers": ["The main types are traditional wired doorbells with a chime, wireless plug-in doorbells, and "
+                 "video doorbells, either wired to the old doorbell wires (no charging) or battery-powered (easy "
+                 "for renters). Popular video doorbells are Ring, Google Nest, Arlo and Eufy, which stores video "
+                 "locally with no monthly fee. A head-to-toe view shows packages on the step."],
+     "pick": "With doorbell wiring, get a wired video doorbell like the Ring Wired or Nest Doorbell (wired); without it, a battery Eufy or Ring."},
     {"id": "home.smart_locks",
      "any": ["smart lock*", "keyless lock*", "keypad lock*", "keyless entry", "electronic lock*", "digital lock*"],
      "not": ["car", "phone", "hack*", "safe", "safety", "secure", "battery", "batteries", "not working", "fix",
              "install*", "locked out"],
-     "answers": ["The main types of smart lock are keypad deadbolts that open with a code, Wi-Fi locks you can control "
-                 "from anywhere, Bluetooth locks that unlock as you approach, fingerprint locks, and retrofit locks "
-                 "like August or Wyze that fit over your existing deadbolt, which suits renters. Popular models "
-                 "are the Schlage Encode, Yale Assure Lock 2, Level Lock and Ultraloq. Choose one with a physical "
-                 "key or a backup power option."],
+     "answers": ["The main types of smart lock are keypad deadbolts that open with a code, Wi-Fi locks you control "
+                 "from anywhere, Bluetooth locks that unlock as you approach, fingerprint locks, and retrofit "
+                 "locks like August or Wyze that fit over your deadbolt, good for renters. Popular models are the "
+                 "Schlage Encode and Yale Assure Lock 2. Pick one with a backup key or power option."],
      "pick": "The Schlage Encode Plus or Yale Assure Lock 2 with a keypad is a reliable, secure choice; a retrofit August lock if you rent."},
     {"id": "home.generators",
      "any": ["generator*", "backup power", "power station*", "portable power"],
@@ -624,21 +613,19 @@ LISTS = [
      "any": ["hot tub*", "jacuzzi*", "spa pool*", "swim spa*", "inflatable hot tub*", "home spa"],
      "not": ["clean*", "chemical*", "chlorine", "bromine", "ph", "cloudy", "foam*", "drain*", "temperature", "pregnan*",
              "safe", "safety", "how long", "rash", "hotel", "resort", "vacation", "cruise"],
-     "answers": ["The main types of hot tub are acrylic hard-shell tubs (the most durable and comfortable, with the "
-                 "best jets and insulation), plug-and-play models that run on a standard 120-volt outlet, inflatable "
-                 "tubs like Intex and Lay-Z-Spa (cheap and portable, but they lose heat), rotomolded plastic tubs, "
-                 "in-ground spas, and swim spas long enough to swim against a current. Budget for about $20 to $50 "
-                 "a month in electricity."],
-     "pick": "For most backyards, a well-insulated acrylic 4 to 6-person hard-shell tub is worth the extra cost; try an inflatable first if you're not sure you'll use it."},
+     "answers": ["The main types of hot tub are acrylic hard-shell tubs (the most durable, with the best jets and "
+                 "insulation), plug-and-play models that run on a standard 120-volt outlet, inflatable tubs like "
+                 "Intex and Lay-Z-Spa (cheap and portable, but they lose heat), rotomolded plastic tubs, in-ground "
+                 "spas, and swim spas. Budget about $20 to $50 a month for electricity."],
+     "pick": "For most backyards, a well-insulated acrylic hard-shell tub for 4 to 6 people is worth it; try an inflatable first if you're unsure."},
     {"id": "home.planters",
      "any": ["planter*", "plant pot*", "flower pot*", "flowerpot*", "garden pot*", "grow bag*", "self watering pot*",
              "self watering planter*"],
      "not": ["planters peanuts", "peanut*", "nuts", "planter fasciitis", "plantar", "repot*", "drainage hole*",
              "how to drill", "mold", "fungus", "gnats"],
-     "answers": ["The main types of planter are plastic and resin pots (light and cheap, they hold moisture well), "
-                 "terracotta (breathable, good for herbs and succulents, but dries fast), glazed ceramic (heavy and "
-                 "decorative), fabric grow bags (great root health for vegetables), self-watering planters with a "
-                 "reservoir, hanging baskets, window boxes, and wood or metal raised planter boxes. Always pick one "
-                 "with drainage holes."],
+     "answers": ["The main types of planter are plastic and resin pots (light, cheap and slow to dry out), "
+                 "terracotta (breathable, good for herbs and succulents, but dries fast), glazed ceramic (heavy "
+                 "and decorative), fabric grow bags (great for vegetable roots), self-watering planters, hanging "
+                 "baskets, window boxes and raised wood or metal boxes. Always pick one with drainage holes."],
      "pick": "For vegetables, fabric grow bags or a self-watering planter; for houseplants, a plastic nursery pot inside a decorative ceramic one."},
 ]
