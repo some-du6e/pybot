@@ -109,6 +109,7 @@ PROJECTS = [
      "not": [r"(phone|computer|desktop|laptop|screen|iphone|android)", r"(remov|strip|scrap)\w*", r"take (it |the )?"
              r"(wallpaper )?(off|down)", r"get(ting)? rid"],
      "words": "wallpaper paper wall walls accent strips",
+     "worth": "",  # home.improve.wallpaper_idea
      "how": "Start with a clean, smooth wall coated in wallpaper primer. Draw a plumb line with a level about one "
             "roll-width from a corner and hang the first strip against it, with 5 cm (2 inches) spare at the top and "
             "bottom. Paste the paper or the wall as the label says, or peel the backing on peel-and-stick, smooth "

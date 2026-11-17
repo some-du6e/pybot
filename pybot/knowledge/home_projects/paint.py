@@ -12,7 +12,7 @@ WORDS = "paint painting primer coat coats "
 FOR = r"paint (should|would|do|can|to) (i|we|you) (use|buy|get|choose|pick) (on|for|in) ~"  # "What paint should I use on..."
 FURNITURE = (r"(furniture|dresser|dressers|nightstand|nightstands|night stand|side table|coffee table|end table|dining table"
              r"|kitchen table|table|tables|chair|chairs|desk|bookcase|bookshelf|sideboard|buffet|chest of drawers|bed frame"
-             r"|headboard|armoire|wardrobe|hutch|crib)")
+             r"|headboard|armoire|wardrobe|hutch)")
 
 PROJECTS = [
     {"id": "paint_cabinets",
@@ -169,7 +169,7 @@ PROJECTS = [
                r"(room|bedroom|wall|walls|interior) paint(ing)? (job|project)", r"(a |the )?paint job",
                r"(fresh|new) coat of paint", r"paint(ing)? the inside"],
      "not": ART + [r"exterior", r"outside of (my|the|our) house", r"siding", r"fence", r"deck"],
-     "words": WORDS + "walls wall room",
+     "words": WORDS + "walls wall room sleep sleeping baby babies nursery pregnant newborn",
      "how": "Clear and cover the room, wash the walls, fill holes with spackle and sand them smooth, then tape the "
             "trim. Cut in along the ceiling, corners and trim with a 2 to 2.5 inch angled brush, then roll the walls "
             "in sections from top to bottom, keeping a wet edge so you don't get lap marks. Let the first coat dry, "
@@ -182,7 +182,19 @@ PROJECTS = [
               "brush for cutting in, a 9 inch roller frame with 3/8 inch nap covers, a tray, an extension pole, "
               "painter's tape, drop cloths, spackle and a putty knife, fine sandpaper, a step ladder, and primer if "
               "you're covering patches or a dark color.",
-     "which": "",  # home.improve.paint_wet_rooms and paint_dry_rooms answer by room
+     "which": [(r"kitchens?|bathrooms?|baths?|laundry|mud ?rooms?|powder rooms?",
+                "For a kitchen or bathroom, use a satin or semi-gloss acrylic latex labeled for kitchens and baths, "
+                "with mildew resistance: it wipes clean of grease and splashes and stands up to steam. Use semi-gloss "
+                "on the trim and a flat, mildew-resistant paint on a bathroom ceiling, and run the fan while it "
+                "cures."),
+               ("", "Use a good acrylic latex interior paint: matte or eggshell for living rooms and bedrooms, since it "
+                    "hides flaws and touches up well, and satin for hallways, kids' rooms and walls that get scuffed. "
+                    "Ceilings take flat paint, and trim and doors semi-gloss. A paint-and-primer in one is fine over "
+                    "clean, light-colored walls.")],
+     "safety": "Modern water-based paint is low risk once it's dry: keep the windows open and a fan running, and most "
+               "people can sleep in the room after a day or two, longer for oil-based paint. For a nursery, pick a "
+               "zero-VOC paint such as Benjamin Moore Natura or Sherwin-Williams Harmony and paint a few weeks ahead. "
+               "If you're pregnant, let someone else paint, and never sand old paint in a pre-1978 house.",
      "time": "Most people paint an average bedroom in a day: an hour or two of prep, about an hour per coat to cut in "
              "and roll, and two to four hours of drying between coats. Allow a weekend if you're also doing the "
              "ceiling and trim, patching a lot, or covering a dark color. A pro crew often finishes a room in four to "

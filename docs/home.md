@@ -106,7 +106,7 @@ grandparents) are `family.visit.*`. `tests/probes_home.py` holds 127 invented pr
   remodels; flat-pack, bookshelves, raised beds, decks and deck stain, DIY project ideas). One cell per aspect:
   how, start, prep, plan, tools, which, time, cost, budget, mistakes, diy, nodrill, worth, often, ideas, yesno.
 - `rooms.py`, `rooms_more.py`: ROOMS rows with one cell per goal: renter, calm, cozy, bigger, brighter, shared,
-  storage, organize, quiet, kids, pets, shade, update, functional, private, decorate, budget, small.
+  comfort, storage, organize, quiet, kids, pets, shade, update, functional, private, decorate, budget, small.
 
 Scores: 0.80 for a named aspect (above compare's general DIY-or-pro reply at 0.78), 0.70 for steps, 0.74 for
 a room goal. A missing cell, or an empty one (`"cost": ""`), keeps the module out, so the knowledge entries
@@ -121,6 +121,8 @@ wet or dry rooms, raised-bed steps, renting in general. Probes and near misses: 
   covers ("How long should I wait between coats?" after "I'm painting my bedroom"). Most probe misses were
   that check catching a harmless word (inside, around, something, a color, "for video calls"): add the word
   to `_FILLER` or the row's `words` rather than a new trigger.
+- "Comfortable" is a goal of its own: cozy in a bedroom or guest room, ergonomic in a home office, where the
+  warm-lamp cozy cell lost a val reply until `comfort` deferred to home.room.home_office.
 
 ## What we learned
 

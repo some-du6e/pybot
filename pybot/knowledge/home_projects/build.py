@@ -113,7 +113,9 @@ PROJECTS = [
 
     {"id": "diy_projects",
      "names": [r"diy (projects|jobs|ideas|upgrades)", r"do it yourself (projects|jobs)",
-               r"(home|house) (improvement )?projects", r"projects (around|for) the (house|home)"],
+               r"(home|house) (improvement )?projects", r"projects (around|for) the (house|home)",
+               r"(easy|simple|quick|small|weekend|beginner|fun|cheap|first) (diy |home |house )?(improvement )?project",
+               r"projects? to (improve|update|upgrade|spruce up|fix up) (my|our|the) (home|house|place)"],
      "words": "diy project projects home house beginners beginner easy simple",
      "ideas": "Good first DIY projects are painting a room or an accent wall, swapping cabinet hardware and light "
               "fixtures, hanging shelves and art, recaulking the tub, a peel-and-stick backsplash, replacing a faucet, "

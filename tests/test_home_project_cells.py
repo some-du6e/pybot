@@ -43,6 +43,10 @@ class HomeProjectCellsTest(unittest.TestCase):
         self.says("What's the best way to paint a ceiling?", "paint_ceiling.how", "extension pole")
         self.says("Any tips for painting a red brick fireplace white?", "paint_brick.how", "firebox")
         self.says("Which paint should I use for my front door?", "paint_door.which", "exterior")
+        self.says("What's the best paint finish for a bathroom?", "paint_room.which", "semi-gloss")
+        self.says("We're painting the guest bedroom. What finish should we use?", "paint_room.which", "eggshell")
+        self.says("We're painting the nursery. Is the paint safe for a baby?", "paint_room.safety", "zero-VOC")
+        self.says("I'm repainting our baby's room. What kind of paint is safe to use?", "paint_room.safety", "zero-VOC")
         self.says("I'm refinishing a wooden nightstand. What tools will I need?", "refinish_furniture.tools", "stripper")
 
     def test_walls_and_hanging(self):
@@ -105,18 +109,28 @@ class HomeProjectCellsTest(unittest.TestCase):
         self.says("My walk-in closet is small. How do I make the most of the space?", "closet.bigger", "second rod")
         self.says("How can I make my entryway more inviting?", "entryway.cozy", "mirror")
         self.says("How can I make my small kitchen more functional?", "kitchen.functional", "zones")
+        self.says("How can we get more privacy in our backyard?", "yard.private", "arborvitae")
+        self.says("My teenager's bedroom still looks like a kid's room. How can we make it more grown-up?",
+                  "kids_room.update", "accent wall")
+        self.says("I'm looking for an easy weekend project to spruce up my home. Any ideas?", "diy_projects.ideas",
+                  "cabinet hardware")
 
     def test_defers_to_knowledge_entries(self):
         # These asks already have an entry written for them; the module stays out.
         self.not_ours("How do I hang floating shelves?",
                       "How should I paint my kitchen cabinets?",
                       "How do I recaulk a bathtub?",
-                      "What's the best paint finish for a bathroom?",
                       "How much does a kitchen remodel usually cost?",
                       "How do I organize my closet? It's a disaster.",
+                      "Is wallpaper a good idea in a small bathroom?",
+                      "How can I make my small kitchen feel bigger?",
+                      "We're painting the nursery. What kind of paint should we use for the crib?",
                       "I'm renting and want to decorate without losing my deposit. Any tips?",
                       "How do I build a raised garden bed?",
-                      "How many gallons of paint do I need for a bedroom?")
+                      "How many gallons of paint do I need for a bedroom?",
+                      "I'm setting up a home office. How can I make it more comfortable to work in?",
+                      "How can I make my small living room look bigger?",
+                      "I'm painting my bedroom. Which colors are the most calming?")
 
     def test_near_misses(self):
         self.not_ours("I'd like to learn to paint landscapes in watercolor. What do I need?",
@@ -146,7 +160,8 @@ class HomeProjectCellsTest(unittest.TestCase):
             for key, cell in r.items():
                 if key.startswith("_") or key in ("id", "names", "not", "words") or not cell:
                     continue
-                self.assertTrue(120 <= len(cell) <= 450, "%s.%s is %d chars" % (r["id"], key, len(cell)))
+                for text in [t for _, t in cell] if isinstance(cell, list) else [cell]:
+                    self.assertTrue(120 <= len(text) <= 450, "%s.%s is %d chars" % (r["id"], key, len(text)))
 
 
 if __name__ == "__main__":

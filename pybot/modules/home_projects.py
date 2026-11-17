@@ -6,8 +6,8 @@ Tables live in pybot/knowledge/home_projects/ (layout in docs/home.md):
 - PROJECTS rows name a job (`names`: regexes on the normalized text, `~` is a gap of up to four
   words; `not`: other senses; `words`: words an ask about the job may use freely) and hold one
   reply per aspect: how, start, prep, plan, tools, which, time, cost, budget, mistakes, diy,
-  nodrill, worth, often, ideas, yesno. No row answers "lifespan" ("How long does vinyl plank last?").
-- ROOMS rows name a room or space and hold one reply per goal: renter, calm, cozy, bigger,
+  safety, nodrill, worth, often, ideas, yesno. No row answers "lifespan" ("How long does vinyl plank last?").
+- ROOMS rows name a room or space and hold one reply per goal: renter, calm, cozy, comfort, bigger,
   brighter, shared, storage, organize, quiet, kids, pets, shade, update, functional, private,
   decorate, budget, small.
 
@@ -48,7 +48,8 @@ KEYWORDS = frozenset("""
     workspace nursery playroom kids kid's children's son's daughter's guest spare entryway entry
     entrance foyer hallway hall mudroom closet closets garage apartment studio flat condo dining laundry attic
     share shares shared sharing dorm cellar lanai rooftop wallpapers home house diy projects project refinish
-    refinishing restore restoring strip stripping restain stain staining sand sanding
+    refinishing restore restoring strip stripping restain stain staining sand sanding yard yards backyard
+    backyards garden gardens teen teenager teenager's teen's
 """.split())
 
 _ASPECTS = [
@@ -74,7 +75,8 @@ _ASPECTS = [
                r"(best|right|good|ideal|recommended) (\w+ )?(paint|caulk|wood|primer|anchors?|screws?|tiles?|grout|adhesive"
                r"|glue|stain|finish|brush|roller|lumber|plywood|material|product|sealant|filler|underlayment|bulbs?)(?! (job|way))",
                r"(paint|caulk|wood|primer|anchors?|stain|finish|sealant|grout|tile|material) (should|would|do|can|to) (i|we|you) "
-               r"(use|buy|get|choose|pick)"]),
+               r"(use|buy|get|choose|pick)", r"what (paint|caulk|wood|primer|lumber|stain|finish|tile|grout|materials?|flooring) "
+               r"(is|are|should|would|works?|to)"]),
     ("mistakes", [r"mistakes?", r"pitfalls?", r"(what|things|anything) (\w+ ){0,2}(to |should i |i should |we should )?avoid",
                   r"(go|goes|went|going) wrong", r"what not to do", r"avoid\w*", r"errors?", r"(watch|look) out for"]),
     ("diy", [r"(myself|ourselves|on (my|our) own|by (myself|ourselves)|diy|do it yourself) or (hire|get|call|pay|use|have|go)",
@@ -89,6 +91,8 @@ _ASPECTS = [
              r"|handle|manage|pull off|attempt) (it|this|that)", r"diy friendly", r"(good|easy|simple|suitable) (diy|beginner"
              r"|first) (job|project|task)", r"diy (job|project|task) for (a |an )?(beginner|novice|first timer)",
              r"(need|require\w*) (a |an )?(pro|professional|electrician|plumber|contractor)"]),
+    ("safety", [r"(is|are) (it |this |that |the paint |paint |they )?(safe|toxic|harmful|dangerous|bad)", r"safe (for|to|around)",
+                r"non ?toxic", r"(zero|low|no) vocs?", r"vocs?", r"fumes", r"off ?gass\w*", r"pregnan\w*"]),
     ("nodrill", [r"without (drilling|nails|holes|making holes|damag\w*|a drill|screws|putting holes|marking)",
                  r"no (drill|drilling|nails|holes|damage)", r"(renter|rental|landlord) (friendly|safe|approved)",
                  r"in (a|my|our) (rental|rented \w+)", r"(i|we) (rent|am renting|are renting)", r"damag\w* (the )?walls?",
@@ -131,8 +135,10 @@ _GOALS = [
     ("calm", [r"calm\w*", r"relax\w*", r"peaceful", r"serene", r"tranquil", r"zen", r"spa like", r"spa", r"restful",
               r"soothing"]),
     ("cozy", [r"cozier", r"cosier", r"cozy", r"cosy", r"inviting", r"welcoming", r"homey", r"homier", r"homely", r"hygge",
-              r"snug", r"comfier", r"comfy", r"warm(er)? and (inviting|cozy|cosy|welcoming|homey)", r"comfortable",
-              r"lived in", r"retreat", r"oasis", r"sanctuary", r"haven", r"escape", r"getaway"]),
+              r"snug", r"warm(er)? and (inviting|cozy|cosy|welcoming|homey)", r"lived in", r"retreat", r"oasis",
+              r"sanctuary", r"haven", r"escape", r"getaway"]),
+    # Comfortable is cozy in a bedroom or guest room, but ergonomic in an office (home.room.home_office).
+    ("comfort", [r"comfortable", r"comfier", r"comfy", r"more comfort"]),
     ("bigger", [r"bigger", r"larger", r"more spacious", r"spacious", r"roomier", r"open (it |the space |things )?up",
                 r"less (cramped|small|tiny|claustrophobic)", r"make the most of", r"maximi[sz]e (the |my )?(space|room)",
                 r"more space", r"(feel|feels|look|looks) (so )?(cramped|small|tiny|claustrophobic)"]),
@@ -159,7 +165,7 @@ _GOALS = [
                r"block (the |out the )?sun", r"sun protection", r"(cover|shelter) from the sun"]),
     ("update", [r"moderni[sz]\w*", r"modern", r"updat\w*", r"dated", r"outdated", r"old fashioned", r"refresh\w*",
                 r"makeover", r"facelift", r"spruce (it |this |things )?up", r"look (new|newer|nicer|better|fresh)",
-                r"nicer", r"revamp\w*", r"transform\w*"]),
+                r"nicer", r"revamp\w*", r"transform\w*", r"grown ?up", r"more mature", r"teen friendly"]),
     ("functional", [r"functional", r"function better", r"more efficient", r"practical", r"work better", r"workflow",
                     r"usable", r"more useful", r"ergonomic\w*", r"productive"]),
     ("private", [r"privacy", r"private( from (the |my |our |nosy )?neighbou?rs)?", r"neighbou?rs (can )?see",
@@ -171,7 +177,7 @@ _GOALS = [
                 r"frugal\w*", r"thrift\w*", r"dollar store"]),
     ("small", [r"small", r"smaller", r"tiny", r"little", r"cramped", r"narrow", r"compact", r"minuscule"]),
 ]
-GOAL_FALLBACK = {"small": ("bigger", "storage"), "bigger": ("storage",), "storage": ("bigger",), "calm": ("cozy",),
+GOAL_FALLBACK = {"small": ("bigger", "storage"), "storage": ("bigger",), "calm": ("cozy",), "comfort": ("cozy",),
                  "decorate": ("cozy",)}
 MODIFIERS = ("renter", "budget", "small")  # constraints on another goal; they answer alone or, renter, in a rental
 
@@ -189,7 +195,8 @@ _FILLER = frozenset("""
     build building lay laying fix fixing replace replacing remove removing apply applying do doing finish finishing
     redo redoing use using set setting up ideas figure night nights morning evening weekends add adding get getting
     give giving create creating keep keeping bring bringing something anything everything white black gray grey
-    navy blue green red yellow beige cream brown pink colored coloured around inside outside
+    freshly fresh newly recently
+    navy blue green red yellow beige cream brown pink around inside outside
 """.split())
 
 
@@ -216,6 +223,16 @@ _GOAL_RX = [(name, _rx(rxs)) for name, rxs in _GOALS]
 _tables = None
 
 
+def _compiled(r):
+    r["_names"] = _rx(r["names"])
+    r["_not"] = _rx(r.get("not", ()))
+    r["_words"] = frozenset(_stem(w) for w in r.get("words", "").split())
+    for key, cell in list(r.items()):
+        if isinstance(cell, list) and not key.startswith("_") and key not in ("names", "not"):
+            r[key] = [(_rx([rx]) if rx else None, t) for rx, t in cell]
+    return r
+
+
 def _load():
     global _tables
     if _tables is not None:
@@ -224,16 +241,9 @@ def _load():
     for mod in registry.data_modules("pybot.knowledge.home_projects"):
         for raw in getattr(mod, "PROJECTS", ()):
             r = dict(raw)
-            r["_names"] = _rx(r["names"])
-            r["_not"] = _rx(r.get("not", ()))
-            r["_words"] = frozenset(_stem(w) for w in r.get("words", "").split())
-            projects.append(r)
+            projects.append(_compiled(r))
         for raw in getattr(mod, "ROOMS", ()):
-            r = dict(raw)
-            r["_names"] = _rx(r["names"])
-            r["_not"] = _rx(r.get("not", ()))
-            r["_words"] = frozenset(_stem(w) for w in r.get("words", "").split())
-            rooms.append(r)
+            rooms.append(_compiled(dict(raw)))
     _tables = (projects, rooms)
     return _tables
 
@@ -291,12 +301,21 @@ def _context_words(turn):
     return frozenset()
 
 
-def _cell(row, name, fallback):
-    """(reply, the aspect it answers) from the row's own cell or a borrowed one, else (None, None). An
-    empty cell ("which": "") borrows nothing: a knowledge entry answers that aspect better."""
+DEFER = "defer"  # a row's empty cell: the knowledge entry for that ask answers, and no room goal steps in
+
+
+def _cell(row, name, fallback, text):
+    """(reply, the aspect it answers) from the row's own cell or a borrowed one, else (None, None); an
+    empty cell ("which": "") borrows nothing and gives (DEFER, name). A cell can be a list of (regex,
+    reply) pairs: the first regex that matches the message picks the reply, "" matches any."""
     for alt in (name,) + fallback.get(name, ()):
         if alt in row:
-            return (row[alt], alt) if row[alt] else (None, None)
+            cell = row[alt]
+            if not cell:
+                return DEFER, alt
+            if isinstance(cell, list):
+                cell = next((t for rx, t in cell if rx is None or rx.search(text)), None)
+            return cell, alt
     return None, None
 
 
@@ -312,8 +331,10 @@ class HomeProjects(object):
         projects, rooms = _load()
         ask = turn.focus or turn.text
         context = _context_words(turn)
-        found = self._project(projects, turn, ask, context) or self._room(rooms, turn, ask, context)
+        found = self._project(projects, turn, ask, context)
         if found is None:
+            found = self._room(rooms, turn, ask, context)
+        if found is None or found == DEFER:
             return []
         reply, score, note = found
         return [Candidate(reply, score, self.name, note)]
@@ -337,12 +358,13 @@ class HomeProjects(object):
                 named = [a for a in aspects if a[0] == "ideas"]
         if named:
             # The aspect named first (on a tie, the longer phrase) decides, and beats "how": "What's the
-            # best way to prep the walls?" asks about prep. When the row has no cell for it, stay out
-            # rather than answer something else.
-            named.sort(key=lambda a: (a[1].start(), a[1].start() - a[1].end()))
-            cell, used = _cell(row, named[0][0], ASPECT_FALLBACK)
-            if not cell:
-                return None
+            # best way to prep the walls?" asks about prep. A safety worry comes before anything else ("What
+            # kind of paint is safe for a baby?"). When the row has no cell for it, stay out rather than
+            # answer something else.
+            named.sort(key=lambda a: (a[0] != "safety", a[1].start(), a[1].start() - a[1].end()))
+            cell, used = _cell(row, named[0][0], ASPECT_FALLBACK, turn.text)
+            if not cell or cell == DEFER:
+                return cell
             return cell, SCORE_HOW if used == "how" else SCORE_ASPECT, "%s.%s" % (row["id"], used)
         if aspects:
             return (row["how"], SCORE_HOW, "%s.how" % row["id"]) if row.get("how") else None
@@ -375,7 +397,9 @@ class HomeProjects(object):
         # The first main goal the room has a cell for; with none, the modifiers answer alone. A main
         # goal the room lacks keeps the module out ("organize my small apartment" is not a small-space ask).
         for name in main or names:
-            cell, used = _cell(row, name, GOAL_FALLBACK)
+            cell, used = _cell(row, name, GOAL_FALLBACK, turn.text)
+            if cell == DEFER:
+                return None
             if cell:
                 return cell, SCORE_ROOM, "%s.%s" % (row["id"], used)
         return None

@@ -11,6 +11,7 @@ ROOMS = [
                r"desk (area|nook|corner)", r"cloffice"],
      "not": [r"coworkers?", r"boss", r"colleagues?", r"office politics", r"meetings?", r"commute"],
      "words": "office desk workspace work video calls call meetings zoom focus",
+     "comfort": "",  # an ergonomic setup: home.room.home_office
      "quiet": "Soft surfaces do the most: a thick rug with a felt pad, heavy curtains, a fabric pinboard or a few "
               "acoustic panels on the wall behind your screen, and a full bookcase against a shared wall. Seal the "
               "door with a sweep and weatherstripping, run a white-noise machine for outside sound, and use a headset "
@@ -94,15 +95,16 @@ ROOMS = [
      "names": [r"(kids|kid's|kiddo's|children's|child's|son's|daughter's|boys|boy's|girls|girl's|toddler's|teen's"
                r"|teenager's|tween's|grandkids) (bed)?rooms?", r"play ?rooms?", r"room for (my|our) (kids|children|son"
                r"|daughter|boys|girls)"],
-     "words": "kids kid children toys bed beds",
+     "words": "kids kid children toys bed beds teen teenager",
+     "decorate": "",  # home.furnish.kids_room
+     "update": "For a more grown-up room, keep the walls neutral or let them choose one bold accent wall, swap themed "
+               "bedding for solid colors or a simple pattern, and trade toy bins for a desk, a bookcase and a bigger "
+               "bed if space allows. Let them pick the art, a rug and a lamp or string lights, so it feels like "
+               "theirs.",
      "storage": "Use low, open storage they can reach: cube shelves with bins labeled with pictures for little ones, a "
                 "toy box with a slow-close lid, and hooks for bags and dress-up clothes. Under-bed drawers hold "
                 "out-of-season clothes and big toys, and rotating toys every few weeks keeps only a few out at a "
                 "time, so tidying up takes minutes.",
-     "decorate": "Start with a neutral base and bring in the theme with things that are easy to change: bedding, wall "
-                 "decals, a rug, prints and curtains. Let your child pick a color or theme, add a reading corner with "
-                 "floor cushions and a lamp, and choose furniture that grows with them, like a twin bed and simple "
-                 "shelves rather than a themed toddler set.",
      "bigger": "Go vertical: a loft or bunk bed opens up floor space underneath for a desk, play area or reading nook, "
                "and wall shelves and over-door organizers take storage off the floor. A bed with drawers, a slim desk "
                "and cube shelves keep it tidy, and light walls with a mirror make it feel bigger.",

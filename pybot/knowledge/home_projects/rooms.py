@@ -28,6 +28,7 @@ ROOMS = [
     {"id": "bedroom",
      "names": [r"bed ?rooms?", r"master suite", r"primary suite"],
      "words": "bed bedding",
+     "calm": "",  # home.decor.calm_bedroom and home.furnish.bedroom_colors
      "cozy": "Make the bed the centerpiece: layer a duvet, a knit throw and a few pillows in soft textures like linen, "
              "wool or velvet, and add a padded or wooden headboard. Swap the overhead light for bedside lamps with "
              "warm 2700 K bulbs, put a big soft rug under the bed so your feet land on it, and add heavy curtains and "
@@ -62,6 +63,7 @@ ROOMS = [
      "names": [r"kitchens?", r"kitchenette"],
      "not": [r"(soup|community|ghost|test|cloud|hell's|hells) kitchens?", r"kitchen (staff|job|jobs|shift)"],
      "words": "kitchen cabinets counters counter",
+     "bigger": "",  # home.room.small_kitchen
      "storage": "Use every vertical inch: shelf risers and stacking organizers inside the cabinets, a rail or magnetic "
                 "knife strip on the backsplash, hooks under a shelf for mugs, and open shelves up to the ceiling. "
                 "Pull-out baskets or a lazy Susan reach the back of corner cabinets, a slim rolling cart fits beside "
@@ -74,10 +76,6 @@ ROOMS = [
                "shelves, new cabinet knobs and pulls (keep the originals), plug-in under-cabinet LED lights and a "
                "washable runner. A rolling island or cart adds counter space, and plants, a fruit bowl and matching "
                "jars make it feel finished.",
-     "bigger": "Clear the counters and go vertical: wall rails, a magnetic knife strip, open shelves up to the ceiling "
-               "and hooks for mugs and pans. A rolling cart or fold-down table adds work space, an over-the-sink "
-               "cutting board gives more prep area, and light paint with under-cabinet lights keeps it feeling "
-               "open.",
      "brighter": "Add task lighting first: LED strips or puck lights under the upper cabinets light the counters where "
                  "you work, and a brighter ceiling fixture or a few recessed lights fix a gloomy room. Light paint on "
                  "the walls or cabinets, a glossy or white backsplash that bounces light, and a clear window sill "
@@ -143,10 +141,10 @@ ROOMS = [
      "budget": "Spend on what you use every day: a good mattress, a sofa or comfortable chairs, a table and basic "
                "kitchen things. Get the rest secondhand from Facebook Marketplace, thrift stores and friends, and add "
                "lamps, a rug, curtains, plants and art prints to make it feel like home for very little.",
-     "pets": "Choose washable or performance-fabric furniture and a low-pile rug, put a mat under the food and water "
-             "bowls, and keep cords, plants and small objects out of reach. Give your pet its own bed and toys, and "
-             "for a cat a scratching post and a window perch, and check what your lease says about pets and "
-             "deposits."},
+     "pets": "Check that window screens are secure and block balcony gaps, since falls are a real risk for cats, and "
+             "keep cords, toxic plants, cleaners and small objects out of reach. Choose washable or performance-fabric "
+             "furniture and a low-pile rug, and give your pet its own bed and toys, plus a scratching post and a "
+             "window perch for a cat."},
 
     {"id": "closet",
      "names": [r"walk in closets?", r"reach in closets?", r"closets?", r"wardrobe closets?"],
@@ -194,7 +192,7 @@ ROOMS = [
 
     {"id": "outdoor",
      "names": [r"balcon(y|ies)", r"patios?", r"porch(es)?", r"terraces?", r"verandas?", r"lanai", r"rooftop", r"decks?",
-               r"backyard seating area", r"outdoor (space|area|living space)"],
+               r"outdoor (space|area|living space)"],
      "not": [r"cruise", r"ship", r"theat(er|re)", r"stadium", r"hotel", r"cards?", r"tarot", r"pokemon", r"skateboards?",
              r"presentation", r"powerpoint"],
      "words": "outdoor outside neighbors neighbours neighbor street view",
@@ -238,4 +236,22 @@ ROOMS = [
               "weatherstripping, door sweeps and sealed window gaps keep outside noise out. For a noisy street, "
               "window inserts or laminated-glass windows make the biggest difference, and a white-noise machine masks "
               "what's left in a bedroom."},
+
+    {"id": "yard",
+     "names": [r"back ?yards?", r"front yards?", r"(my|our|the|a|small|tiny) yard", r"(back|front) gardens?",
+               r"garden (space|area)"],
+     "not": [r"yard (sale|sales|work|waste)", r"(school|church|train|navy|ship|rail|junk|scrap) ?yards?",
+             r"(square|cubic) yards?", r"\d+ yards?", r"yards? (of|long|away)"],
+     "words": "yard backyard garden outdoor outside neighbors neighbours neighbor street view",
+     "private": "Plant a living screen: fast-growing evergreens like arborvitae, privet or laurel along the boundary, or "
+                "clumping bamboo in planters. For quicker results, add a run of fence or lattice with climbing plants "
+                "such as clematis or jasmine, a pergola with outdoor curtains over the seating area, or tall planters "
+                "with grasses. Check fence height rules with your town or HOA first.",
+     "shade": "Plant a shade tree on the south or west side for the long term, and for now add a pergola with slats or "
+              "climbing vines, a shade sail tied to posts or the house, or a big cantilever umbrella over the seating "
+              "area. A retractable awning shades a patio beside the house, and tall shrubs cut the low afternoon sun.",
+     "cozy": "Make it an outdoor room: a seating area on gravel, pavers or an outdoor rug, comfortable chairs or a sofa "
+             "with cushions, string lights overhead and a fire pit or chiminea as the focal point. Planters or a low "
+             "border around it give a sense of enclosure, and a side table, lanterns and throws make evenings out "
+             "there inviting."},
 ]
