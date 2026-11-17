@@ -4,6 +4,82 @@
 # ("I'm looking for a new backpack. What are some stylish options?").
 ITEM_ROWS = ["backpack*", "bag", "bags", "handbag*", "purse*", "wallet*", "watches", "sunglasses", "glasses", "hat", "hats", "beanie*", "cap", "caps", "scarf", "scarves", "gloves", "jewelry", "earrings", "necklace*", "coat", "coats", "parka*", "puffer*", "boots", "sandals", "sneakers", "swimsuit*", "swimwear", "bikini*", "perfume*", "fragrance*"]
 
+# Brands for one kind of item: (item words, answer). The brand row below picks the first item the
+# message names, so "What are some popular handbag brands?" gets brands, not handbag styles.
+_ITEM_BRANDS = [
+    (["handbag", "handbags", "purse", "purses", "tote", "totes", "crossbody"],
+     "Popular handbag brands range from Coach, Michael Kors, Kate Spade and Tory Burch (accessible) and Longchamp, "
+     "Polene and Mulberry (mid-range) to Louis Vuitton, Gucci, Prada, Chanel and Hermes for luxury. Coach and "
+     "Longchamp totes are classic everyday picks."),
+    (["jeans", "denim"],
+     "Popular jeans brands are Levi's (the 501 and 511 are classics), Wrangler and Lee, Madewell, AGOLDE, Abercrombie "
+     "and Good American for women's fits, Uniqlo and Gap for budget basics, and A.P.C. and Nudie for raw denim."),
+    (["boots", "boot", "booties"],
+     "Popular boot brands are Dr. Martens, Timberland, Blundstone, Red Wing, Clarks, UGG and Sorel, with Frye and "
+     "Thursday Boot Co. for leather boots and Sam Edelman and Steve Madden for women's fashion boots."),
+    (["jewelry", "jewellery", "necklace", "necklaces", "earrings", "bracelet", "bracelets", "rings"],
+     "Popular jewelry brands range from Mejuri, Pandora, Kendra Scott and Monica Vinader for everyday gold and silver "
+     "to Swarovski for sparkle and Tiffany & Co., Cartier and Van Cleef & Arpels for luxury pieces."),
+    (["swimsuit", "swimsuits", "swimwear", "bikini", "bikinis", "bathing suit", "bathing suits", "swim trunks"],
+     "Popular swimwear brands are Speedo and TYR for swimming, Seafolly, Billabong, Roxy and Solid & Striped for beach "
+     "styles, Andie and Summersalt for supportive one-pieces, and Aerie and Cupshe for budget picks."),
+    (["sunglasses", "shades", "eyewear"],
+     "Popular sunglasses brands are Ray-Ban (the Wayfarer and Aviator), Oakley for sport, Persol, Maui Jim and Costa "
+     "for polarized lenses, Warby Parker and Quay for affordable styles, and Gucci, Prada and Tom Ford for designer "
+     "frames."),
+    (["suit", "suits", "tuxedo", "tuxedos"],
+     "Popular suit brands are Suitsupply and Spier & Mackay (great value), J.Crew, Banana Republic and Indochino (made "
+     "to measure), Hugo Boss and Brooks Brothers (classic), and Tom Ford and Zegna at the luxury end."),
+    (["dress shoes", "oxfords", "heels", "pumps"],
+     "Popular dress shoe brands are Allen Edmonds, Cole Haan, Johnston & Murphy, Loake and Meermin for men, and Sam "
+     "Edelman, Stuart Weitzman, Naturalizer and Steve Madden for women's heels and flats."),
+    (["dress", "dresses", "gown", "gowns"],
+     "Popular dress brands are Reformation, Free People, Anthropologie, ASOS and & Other Stories for everyday and "
+     "occasion dresses, Zara and H&M for affordable trends, and Self-Portrait and Diane von Furstenberg (the wrap "
+     "dress) for special events."),
+    (["coat", "coats", "parka", "parkas", "puffer", "puffers", "winter jacket", "winter jackets"],
+     "Popular winter coat brands are The North Face, Patagonia, Columbia and Uniqlo for everyday warmth, Canada Goose, "
+     "Moncler and Arc'teryx at the high end, and Aritzia's Super Puff for style; Max Mara is famous for wool coats."),
+    (["jacket", "jackets"],
+     "Popular jacket brands are The North Face, Patagonia and Columbia for outdoor jackets, Levi's for denim, AllSaints "
+     "and Schott for leather, Barbour for waxed cotton, and Zara and Uniqlo for affordable everyday styles."),
+    (["lingerie", "bra", "bras", "underwear"],
+     "Popular lingerie brands are Victoria's Secret, Aerie, Savage X Fenty and Skims, ThirdLove and Natori for "
+     "well-fitting bras, Calvin Klein for basics, and Agent Provocateur and La Perla for luxury."),
+    (["sweater", "sweaters", "knitwear", "cardigan", "cardigans", "jumper", "jumpers"],
+     "Popular sweater brands are Uniqlo (merino and cashmere at low prices), J.Crew, Everlane and Quince (affordable "
+     "cashmere), L.L.Bean and Patagonia for cozy knits, and Naadam and Ralph Lauren for classic, long-lasting pieces."),
+    (["hoodie", "hoodies", "sweatshirt", "sweatshirts"],
+     "Popular hoodie and sweatshirt brands are Champion, Carhartt, Nike, Adidas and Russell Athletic for classics, "
+     "Essentials by Fear of God and Stussy for streetwear, and Uniqlo, Gap and Hanes for affordable basics."),
+    (["sandal", "sandals", "flip flops", "slides"],
+     "Popular sandal brands are Birkenstock (the Arizona slide), Teva and Chaco for sporty sandals, Havaianas for "
+     "flip-flops, Ancient Greek Sandals and Sam Edelman for dressier pairs, and Clarks and Vionic for comfort."),
+    (["loafers", "loafer", "moccasins"],
+     "Popular loafer brands are G.H. Bass (the Weejun penny loafer), Gucci (the horsebit), Sebago, Cole Haan and Allen "
+     "Edmonds, with Sam Edelman and Dr. Martens for women's and chunky styles."),
+    (["pajamas", "pyjamas", "pajama", "loungewear", "sleepwear"],
+     "Popular pajama and loungewear brands are Eberjey, Lake Pajamas and Skims for soft sets, Barefoot Dreams for cozy "
+     "knits, Brooklinen and Parachute for cotton and linen, and Old Navy and Gap for budget picks."),
+    (["hat", "hats", "cap", "caps", "beanie", "beanies"],
+     "Popular hat brands are New Era and '47 for baseball caps, Carhartt for beanies, Kangol for berets and bucket "
+     "hats, Stetson for cowboy hats and fedoras, and Brixton and Lack of Color for fedoras and wide brims."),
+    (["scarf", "scarves"],
+     "Popular scarf brands are Acne Studios and Johnstons of Elgin for wool, Burberry for the classic check, Hermes "
+     "for silk squares, and Uniqlo, J.Crew and Madewell for affordable everyday scarves."),
+]
+_BRAND_DEFAULT = ("Popular clothing brands range from Uniqlo, H&M and Old Navy for budget basics to Levi's, J.Crew, "
+                  "Madewell and Everlane in the mid-range and Ralph Lauren, Burberry and Gucci at the high end.")
+
+
+def _item_brands(turn, ctx):
+    for words, text in _ITEM_BRANDS:
+        for w in words:
+            if (" " + w + " ") in turn.padded:
+                return text
+    return _BRAND_DEFAULT
+
+
 LISTS = [
     {"id": "fashion.handbags",
      "any": ["handbag*", "purse*", "tote*", "clutch*", "crossbody*", "shoulder bag*", "designer bag*"],
@@ -227,6 +303,20 @@ LISTS = [
      "answers": ["The best-known luxury fashion houses are Louis Vuitton, Chanel, Hermes, Gucci, Dior, Prada, Saint "
                  "Laurent and Balenciaga, with Burberry, Versace, Fendi, Valentino and Bottega Veneta close behind. "
                  "Hermes and Chanel bags hold their value best."]},
+    {"id": "fashion.item_brands",
+     "any": ["handbag*", "purse*", "tote", "totes", "crossbody", "jeans", "denim", "boots", "booties", "jewelry",
+             "jewellery", "necklace*", "earrings", "bracelet*", "swimsuit*", "swimwear", "bikini*", "bathing suit*",
+             "sunglasses", "eyewear", "suit", "suits", "tuxedo*", "dress shoes", "oxfords", "heels", "pumps", "dress",
+             "dresses", "gown*", "coat", "coats", "parka*", "puffer*", "winter jacket*", "jacket", "jackets",
+             "winter coat*", "wool coat*", "trench coat*", "down jacket*", "puffer jacket*", "rain jacket*",
+             "leather jacket*", "denim jacket*",
+             "lingerie", "bra", "bras", "underwear", "sweater*", "knitwear", "cardigan*", "jumper*", "hoodie*",
+             "sweatshirt*", "sandal*", "flip flops", "loafer*", "moccasin*", "pajama*", "pyjama*", "loungewear",
+             "sleepwear", "hat", "hats", "beanie*", "scarf", "scarves"],
+     "also": [["brand", "brands", "label", "labels", "designer", "designers", "companies", "makers", "who makes"]],
+     "not": ["swimsuit model*", "lawsuit*", "jumpsuit*", "tracksuit*", "wetsuit*", "suit me", "suits me",
+             "car"],
+     "answers": [_item_brands]},
     {"id": "fashion.sunglasses",
      "any": ["sunglass*", "shades", "eyewear"],
      "answers": ["Popular sunglasses styles are aviators, wayfarers, round frames, cat-eye, oversized and "

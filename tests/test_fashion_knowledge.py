@@ -146,6 +146,11 @@ ROUTES = [
     ("How do I dress like a French woman?", "fashion.culture.national_style"),
     ("What are some popular fashion magazines?", "fashion.magazines"),
     ("Which luxury fashion houses are the most famous?", "fashion.luxury_brands"),
+    # brand asks get brands, not styles
+    ("My old purse broke. Which handbag brands are worth looking at?", "fashion.item_brands"),
+    ("I need new boots for fall. Any good brands?", "fashion.item_brands"),
+    ("Can you recommend some swimsuit brands for swimming laps?", "fashion.item_brands"),
+    ("What are some good brands for cozy pajamas?", "fashion.item_brands"),
 ]
 
 MINE = ("fashion.occasion.", "fashion.style.", "fashion.care.", "fashion.fit.", "fashion.shop.")
@@ -219,12 +224,24 @@ NEAR_MISSES = [
 ]
 
 
+# Style asks about the same items keep their style rows.
+STYLE_ROWS = [
+    ("I need new boots for fall. What styles are popular?", "fashion.boots"),
+    ("What are some popular types of swimsuits?", "fashion.swimwear"),
+]
+
+
 class FashionKnowledgeTest(unittest.TestCase):
     def ask(self, msg):
         return Bot(seed=3).respond(msg)
 
     def test_routes(self):
         for msg, entry in ROUTES:
+            with self.subTest(msg=msg):
+                self.assertEqual(self.ask(msg).note, entry)
+
+    def test_style_asks_keep_style_rows(self):
+        for msg, entry in STYLE_ROWS:
             with self.subTest(msg=msg):
                 self.assertEqual(self.ask(msg).note, entry)
 
