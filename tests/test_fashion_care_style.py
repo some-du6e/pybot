@@ -82,7 +82,7 @@ ROUTES = [
      "jeans"),
     # What to wear for a situation with no weather words: the situational default, not wardrobe basics.
     ("What should I wear on a long bus ride?", "fashion.wear.general", "layer"),
-    ("It's really muggy out today, what should I wear?", "weather.what_to_wear", "linen"),
+    ("It's really muggy out today, what should I wear?", "weather.wear.humid", "linen"),
 ]
 
 # (message, the follow-up the occasion answer ends with, or "" for none)
