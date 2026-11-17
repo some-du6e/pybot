@@ -41,3 +41,18 @@ normal schedule, the optimal bedtime, bedroom tips, naps, dreams, wake-up time.
 - Tiredness alone is not a sleep topic ("I'm so tired after work. Easy dinner ideas?").
   Babies, kids and pets, sleeping bags, sleep mode, bedtime stories and product hunts are left
   to their own modules.
+
+## Task #489 (moved-from-val failures)
+
+- The four losers were misread asks, not missing tips: "What are some common sleep disorders?",
+  "do different cultures believe the same things about dreams?", "What's a good alarm sound?" and
+  "I'm thinking about starting a dream journal". Each got the generic tip for its context sentence.
+- New aspect rows: `sleep.disorders` (list, most common, how many, signs, treatment, serious; after every
+  other specific row), `sleep.diary`, `sleep.stages` (cycle length, deep/REM amounts; no "what" cell, the
+  glossary owns definitions), `sleep.short_night` (all-nighters), `sleep.body_clock` (no tip cell, so
+  "reset my body clock" stays with `sleep.schedule`), `sleep.morning_routine`; alarm cells on `sleep.morning`.
+- Dream ASKS rows take optional `also` (a second regex) and `score` (0.74 for the journal, which beats
+  the sleep complaint in the same message and answers before the how-to-stop advice).
+- Tiredness put down to diet or water is `pybot/knowledge/health/fatigue_causes.py`, not this table.
+- Dev Sleep is near ceiling (every item 0.70+). Batches of unseen-phrasing coverage move neither dev nor
+  val and fail the gate on their own; pair them with a dev item they fix.
