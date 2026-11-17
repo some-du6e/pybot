@@ -63,6 +63,32 @@ each), so val per category is noise; read it as a check, never a target.
 - The glossary's "how does X work" and "<context>. How does it work?" answers (0.70 to 0.72)
   outrank a knowledge entry (about 0.6), so a how-it-works entry only fires when X has no term.
 
+## Sweep 3 (task #267): everyday asks in every school subject
+
+- `tests/probes_school3.py` holds 430 invented everyday asks, 10 per school subject, in the
+  pool's shapes ("I'm worried about X. What can I do?", "I'm having trouble with X. Can you
+  help?"). Before the sweep 116 got the bare ask-for-details reply and about 90 more a wrong-topic
+  one; after it 10 are generic, all owned by records (#92) and living-thing whys (#137).
+  `tests/test_school_sweep3.py` pins about 280 asks to entries and keeps 90 near misses away.
+- New files in `pybot/knowledge/school/`: `everyday_people.py` (community, communication, time,
+  language, hygiene), `everyday_sky.py`, `everyday_life.py` (seasons, climate, sound, life
+  cycles), `everyday_numbers.py` (money math, measuring, shapes with a sides table, machines,
+  objects), `everyday_earth.py` (hazards, rocks, environment, home energy), `everyday_body.py`
+  (genetics, body), `everyday_matter.py` (magnets, matter, chemistry, forces, water, light,
+  colors), `everyday_nature.py` (plants, animals, food chains, ecosystems) and `everyday_world.py`.
+- Evals: batch 1 +0.08 total, batch 2 +0.06, batch 3 +0.30 (val +0.49, 4 better, 0 worse). The
+  one dev row that moved most went 0.20 to 0.70 just by opening a help request with "Sure, tell
+  me the words": say yes and ask for the material.
+- Most misses were frames, not missing knowledge: entries whose `also` group lacked "what can I
+  do" or "worried" (bad breath), possessives that slip past `not` lists ("my dog's skin" is not
+  "dog"), and exact phrases ("donate used clothing", "mornings are always chaotic"). A topic word
+  in `any` plus a verb group in `also` generalizes better than a list of whole phrases.
+- Misfires fixed in other modules: `places.general` took "where can I find local events" (its
+  "where can I find" outscored "events"); `events.general` took any "What can I do?" worry once
+  the message was live; `transport_modes` read a bare "why do I" as a benefits ask ("why do I
+  feel pushed back when the car speeds up?" got car benefits); `fridge_life` took "is eating less
+  meat good for the climate?"; `space.news` took "can regular people go to space now?".
+
 ## Near misses worth keeping in tests
 
 Live weather ("windy tomorrow", "high tide today"), kitchen sinks for floating, cloud storage
