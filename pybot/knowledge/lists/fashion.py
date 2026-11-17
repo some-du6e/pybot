@@ -220,7 +220,9 @@ LISTS = [
     {"id": "fashion.shoes",
      "any": ["shoe", "shoes", "footwear", "shoe style*", "types of shoe*"],
      "not": ["athletic", "running", "gym", "sport*", "dress shoe*", "formal", "hiking", "basketball",
-             "tennis shoe*", "work shoe*", "horse*", "brand*"],
+             "tennis shoe*", "work shoe*", "horse*", "brand*",
+             # "What shoes are best for driving?" is about pedals and grip, not styles
+             "driving", "drive", "pedal*", "flight attendant*", "cycling", "biking", "flat feet", "plantar*"],
      "answers": [_by_gender(
          "Popular shoe styles include white sneakers, loafers, ankle boots, Chelsea boots, ballet flats, sandals, "
          "mules and classic pumps. A pair of white leather sneakers and some ankle boots cover most casual outfits.",
@@ -583,13 +585,19 @@ LISTS = [
     {"id": "fashion.shorts",
      "any": ["shorts", "chino shorts", "denim shorts", "jean shorts", "cargo shorts", "bermuda shorts", "cutoffs"],
      "not": ["youtube*", "tiktok", "video*", "film*", "reels", "short film*", "short story", "short stories",
-             "swim shorts", "board shorts", "boardshorts", "swim trunk*"],
+             "swim shorts", "board shorts", "boardshorts", "swim trunk*",
+             # shorts for a sport: "What shorts are best for cycling?" wants padded bike shorts
+             "cycling", "cyclist*", "bike", "biking", "bicycle*", "running", "jogging", "hiking", "basketball",
+             "soccer", "gym", "workout*", "training", "yoga", "tennis", "spin class*"],
      "answers": ["Popular shorts are chino shorts with a 5 to 7 inch inseam, denim cutoffs and jean shorts, relaxed "
                  "linen and drawstring shorts, athletic and running shorts, cargo shorts, longer Bermuda shorts, and "
                  "tailored high-waisted shorts for women. Khaki or navy chino shorts go with almost any summer top."]},
     {"id": "fashion.socks",
      "any": ["sock", "socks", "dress socks", "ankle socks", "no show socks", "wool socks", "crew socks"],
-     "not": ["sock puppet*", "windsock*", "knock your socks", "knocks your socks"],
+     "not": ["sock puppet*", "windsock*", "knock your socks", "knocks your socks",
+             # "What socks are good for long flights?" wants compression socks, not sock styles
+             "flight", "flights", "flying", "fly", "plane", "airplane", "compression", "swelling", "swollen",
+             "circulation", "diabetic", "running", "cycling", "ski", "skiing"],
      "answers": ["Popular socks are cotton crew socks in plain colors or fun patterns, no-show and ankle socks for "
                  "sneakers and loafers, merino wool socks like Darn Tough and Smartwool for hiking and winter, thin "
                  "dress socks that match your trousers, and compression socks for flights and long shifts. Bombas "

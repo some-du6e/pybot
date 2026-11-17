@@ -46,6 +46,13 @@ ROUTES = [
     # wardrobe updates on a budget or for pieces that last
     ("I need to refresh my wardrobe, but I don't have much money.", "fashion.shop.budget"),
     ("I'm trying to update my closet, but I want clothes that will last.", "fashion.shop.quality"),
+    # gear_wear.py: shoes for driving, socks for flying, shorts for cycling
+    ("Which shoes are safest to drive in?", "fashion.gear.driving_shoes"),
+    ("Is driving in flip-flops dangerous?", "fashion.gear.driving_shoes"),
+    ("Is it okay to drive in stilettos?", "fashion.gear.driving_shoes"),
+    ("I have a 10-hour flight tomorrow. Do I need special socks?", "fashion.gear.flight_socks"),
+    ("Are compression stockings worth it for flying?", "fashion.gear.flight_socks"),
+    ("What kind of shorts do cyclists wear on long rides?", "fashion.gear.cycling_shorts"),
     # verb "dress" and "suit" no longer pick the noun's entries
     ("I'm looking for a new dress for work. What styles are appropriate?", "fashion.style.work_dresses"),
     ("How do I know which colors suit me?", "fashion.style.skin_tone"),
@@ -65,6 +72,14 @@ NEAR_MISSES = [
     ("Where can I find cheap jeans that still look good?", "fashion.buy.affordable"),
     ("I'm looking for a new laptop. What are some affordable options?", "meals.budget"),
     ("I'm looking for a new watch. What are some affordable options?", "meals.budget"),
+    # style lists step aside for sports and travel asks; gear entries stay out of other drives and shopping
+    ("What shorts are best for cycling?", "fashion.shorts"),
+    ("What socks are good for long flights?", "fashion.socks"),
+    ("What shoes are best for driving?", "fashion.shoes"),
+    ("I'm organizing a shoe drive for donations. Any tips?", "fashion.gear.driving_shoes"),
+    ("My hard drive is full of photos of shoes. How do I free space?", "fashion.gear.driving_shoes"),
+    ("What should I wear on a long flight?", "fashion.gear.flight_socks"),
+    ("Where can I buy motorcycle riding shorts?", "fashion.gear.cycling_shorts"),
     # men's rows: both genders, still-in verdicts, and the dress verb
     ("What shoes are popular for men and women right now?", "fashion.mens_shoes"),
     ("Are skinny jeans still in for guys?", "fashion.mens_jeans"),

@@ -138,7 +138,9 @@ ENTRIES = [
      "also": [GATE],
      "not": NOT_CARE + ["pilot*", "flight attendant*", "cabin crew", "uniform*", "fly fishing", "kite*", "drone*",
                         "destination", "when i land", "when i arrive", "trip to", "visiting", "in paris",
-                        "in london", "in italy", "in japan", "weather"],
+                        "in london", "in italy", "in japan", "weather",
+                        # socks for a flight have their own answer (gear_wear.py)
+                        "sock", "socks", "compression*"],
      "weight": 0.2,
      "answers": ["Wear soft, breathable layers: joggers or stretchy trousers, a cotton or merino tee, and a sweater, "
                  "hoodie or big scarf for the chilly cabin, plus slip-on shoes for security and compression socks on "
