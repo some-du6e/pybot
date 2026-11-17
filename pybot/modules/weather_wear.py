@@ -97,7 +97,7 @@ _WARM = re.compile(r"\b(?:warm|warmer)\b")
 _HOT = re.compile(r"\b(?:hot|hotter|heat|heatwave|heat wave|scorching|sweltering|boiling|baking|roasting|blazing|"
                   r"stay cool|keep cool)\b")
 _SUN = re.compile(r"\b(?:sunny|sunshine|sun|uv)\b")
-_FOG = re.compile(r"\b(?:fog|foggy|misty|mist|damp|dreary|overcast)\b")
+_FOG = re.compile(r"\b(?:fog|foggy|misty|mist|damp)\b")
 _WORK = re.compile(r"\b(?:work|office|job|commute)\b")
 
 # A temperature in the raw message: "90 degrees", "-5°C", "50F", "minus 10 Celsius".
@@ -428,6 +428,8 @@ class WeatherWear(object):
         outfit = OUTFIT[kind]
         work = bool(_WORK.search(t))
         verdict = _verdict(piece[0], piece[1], kind, band, work) if piece else ""
+        if piece and not verdict and not open_ask:
+            return []   # a piece this weather says nothing about: fashion.weather.should_i_wear answers it
         if verdict:
             outfit = _first(outfit)
         lead = ""

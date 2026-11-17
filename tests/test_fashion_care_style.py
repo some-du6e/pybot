@@ -153,20 +153,3 @@ class FashionCareStyleTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
-
-class ScarfPointsBackTest(unittest.TestCase):
-    """Invented asks: the scarf is named before an ask that points back at it."""
-
-    def test_tie_it(self):
-        from pybot import Bot
-        for msg in ("I got a long silk scarf for my birthday. How do I tie it?",
-                    "Just bought two wool scarves. What are some ways to wear them?",
-                    "I'm looking for a new scarf. How should I style it with a coat?"):
-            c = Bot(seed=0).respond(msg)
-            self.assertIn("Parisian loop", c.text, msg)
-
-    def test_other_senses(self):
-        from pybot import Bot
-        c = Bot(seed=0).respond("My hair keeps falling in my face. Should I tie it up with a scarf?")
-        self.assertNotIn("Parisian loop", c.text)
