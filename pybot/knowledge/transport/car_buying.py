@@ -84,6 +84,19 @@ ENTRIES = [
                  "60 months or less, and put down as much as you can: a bigger down payment means less interest and "
                  "less risk of owing more than the car is worth."],
      "ask": ""},
+    # "What are the main types of car financing?" is not a car-types list (task #57).
+    {"id": "transport.car_buying.financing_options",
+     "any": ["financing options", "finance options", "types of financing", "types of car financing", "kinds of financing",
+             "ways to finance", "ways to pay for", "how should i pay for", "how to pay for", "pay cash or",
+             "cash or finance", "cash or a loan", "options for financing", "options to finance"],
+     "also": [["car", "cars", "vehicle", "vehicles", "truck", "suv", "auto", "financing", "finance"]],
+     "not": ["student loan", "mortgage", "house", "home", "college", "tuition", "business", "wedding", "boat",
+             "insurance"],
+     "answers": ["The main ways to pay for a car are a loan from a bank or credit union, dealer financing (sometimes 0% "
+                 "deals for strong credit), a lease, or cash. A credit union loan usually has the lowest rate, so get "
+                 "pre-approved before you shop, and lease only if you want a new car every few years and drive under "
+                 "about 12,000 miles a year."],
+     "ask": ""},
     {"id": "transport.car_buying.rent_under_25",
      "any": ["under 25", "under 21", "under twenty five", "young driver fee", "young renter fee", "underage fee",
              "too young to rent", "age to rent", "old do you have to be to rent", "old do i have to be to rent",

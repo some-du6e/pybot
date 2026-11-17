@@ -9,7 +9,7 @@ import unittest
 from pybot import Bot
 
 MINE = ("carpool.cost", "carpool.downsides", "carpool.pros_cons", "carpool.worth", "carpool.rules", "transit.worth",
-        "transit.downsides")
+        "transit.downsides", "transport.car_buying.financing_options")
 PREFIX = ("transport.rules.", "transport.road_trip.", "transport.commute.")
 
 LANDS = [
@@ -65,6 +65,9 @@ LANDS = [
     ("I'm planning a Route 66 road trip. How long is it?", "transport.road_trip.route_66"),
     ("I'm going on a long road trip. How can I stay awake while driving?", "transport.road_trip.stay_awake"),
     ("I always get sleepy on long drives. What helps?", "transport.road_trip.stay_awake"),
+    # paying for a car
+    ("I'm looking for a new car. What are the main types of car financing?", "transport.car_buying.financing_options"),
+    ("I'm buying a car. What are my financing options?", "transport.car_buying.financing_options"),
 ]
 
 NEAR_MISSES = [
@@ -86,6 +89,7 @@ NEAR_MISSES = [
     "I'm looking for a ride-sharing app like Uber. Which ones are good?",
     "I'm feeling tired all the time. What could be causing it?",
     "I'm thinking of starting a cross country running team. Any tips?",
+    "I'm buying a house. What are my financing options?",
 ]
 
 

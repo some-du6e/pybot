@@ -73,15 +73,17 @@ def _load():
     if _data is not None:
         return _data
     mods = [m for m in registry.data_modules("pybot.knowledge.transport") if hasattr(m, "CORRIDORS")]
-    cities, aliases, corridors, states, rail = {}, {}, [], {}, {}
+    cities, aliases, corridors, states, rail, flight_only = {}, {}, [], {}, {}, {}
     for m in mods:
         cities.update(m.CITIES)
         aliases.update(m.ALIASES)
+        flight_only.update(getattr(m, "FLIGHT_ALIASES", {}))
         corridors.extend(m.CORRIDORS)
         states.update(getattr(m, "STATES", {}))
         for a, b, text in getattr(m, "RAIL", ()):
             rail[frozenset((a, b))] = text
     names = dict((k, k) for k in cities)
+    names.update(flight_only)
     names.update(aliases)
     longest = max(len(n.split()) for n in names)
     graph = {}
@@ -92,7 +94,7 @@ def _load():
             graph.setdefault(a, []).append((b, rid, d, d * slow))
             graph.setdefault(b, []).append((a, rid, d, d * slow))
     _data = {"cities": cities, "names": names, "longest": longest, "graph": graph, "corridors": corridors,
-             "states": states, "rail": rail}
+             "states": states, "rail": rail, "flight_only": frozenset(n for n in flight_only if n not in aliases and n not in cities)}
     return _data
 
 
@@ -382,6 +384,10 @@ class Routes(object):
             return []
         words = turn.wordset
         if words & _CARGO:
+            return []
+        # A country stands in for its main airport city only on a flight ("Australia from the UK").
+        flight_only = _load()["flight_only"]
+        if not words & _FLY and any(" ".join(turn.words[a:b]) in flight_only for a, b, _ in find_cities(turn.words)):
             return []
         if words & _RAIL and not words & _FLY:
             if not time_ask:
