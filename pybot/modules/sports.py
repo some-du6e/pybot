@@ -345,7 +345,8 @@ _WHY_ASK = re.compile(r"^(?:why|how come)(?= )|(?:^| )(?:important|importance|po
 HOWTO_ASPECTS = frozenset(["warmup", "recovery"])
 # "What does the setter do?", "What does a center back do?" ask about a role (the glossary), not technique.
 _ROLE_ASK = re.compile(r"^(?:what|who) (?:does|do) (?:a|an|the) (?:\w+ ){1,3}do(?= |$|\?)"
-                       r"|^what (?:is|are) (?:a |an |the )?(?:\w+ ){0,2}\w+(?: \?)?$")
+                       r"|^what (?:is|are) (?:a|an) (?!(?:good|best|great|right|proper|correct|ideal|easy|fun|basic|common|simple)"
+                       r"(?= ))(?:\w+ )?\w+(?: \?)?$")
 # "Is 30 too old to start soccer?" wants "No, ..."; "Can adults learn to skate?" wants "Yes, ...".
 _TOO_LATE = re.compile(r"(?:^| )too (?:old|late)(?= |$|\?)")
 
