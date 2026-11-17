@@ -183,7 +183,9 @@ ENTRIES = [
      "any": ["encore", "encores", "leave and come back", "leave the stage and come back", "come back out",
              "come back on stage"],
      "also": [_LIVE_MUSIC + ["play", "playing", "perform*"]],
-     "not": ["buick", "car", "cars", "suv", "channel", "encore presentation"],
+     # "Can I leave and come back?" at a festival or park asks about re-entry (venues "reentry").
+     "not": ["buick", "car", "cars", "suv", "channel", "encore presentation", "can i leave", "can we leave",
+             "allowed to leave", "re entry", "reentry", "re enter", "hand stamp*", "wristband*"],
      "weight": 0.1,
      "answers": ["An encore is the extra song or two after the show seems to end: the band walks off, the crowd "
                  "cheers for more, and they come back. Today it's almost always planned and on the setlist, so the "

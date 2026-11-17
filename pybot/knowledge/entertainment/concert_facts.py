@@ -156,15 +156,15 @@ ENTRIES = [
      "any": ["sound engineer*", "sound guy*", "sound tech*", "audio engineer*", "mixing desk*", "mixing board*",
              "mixing console*", "soundboard*", "sound board*", "front of house", "control the sound",
              "controls the sound", "controlling the sound", "mix the sound", "mixes the sound", "sound system*",
-             "sound so good"],
-     "also": [_SHOW + ["venue*"], _WORKS + ["control*", "where", "run*"]],
+             "speaker system*", "speakers they use", "sound so good", "pa system*", "line array*"],
+     "also": [_SHOW + ["venue*"]],
      "not": ["home", "car", "my speakers", "buy", "bluetooth", "headphone*", "earbud*", "church", "school",
              "wedding*", "dj", "party", "karaoke", "sound check", "soundcheck", "my band", "our band", "tv",
              "laptop", "phone"],
-     "answers": ["A front-of-house engineer runs the sound from the mixing desk out in the crowd, balancing every "
-                 "voice and instrument and sending it to big line-array speakers hung beside the stage, while a "
-                 "monitor engineer at the side of the stage mixes what the band hears. Venues often cap the "
-                 "volume around 100 to 105 decibels, and the sound is usually best near that mixing desk."],
+     "answers": ["Big concerts use line-array sound systems: tall, curved columns of speakers hung on each side of "
+                 "the stage that throw clear, even sound to the back of the room, with stacks of subwoofers for the "
+                 "bass. A front-of-house engineer mixes it all from a desk out in the crowd, a monitor engineer "
+                 "mixes what the band hears, and venues often cap the volume around 100 to 105 decibels."],
      "ask": ""},
     {"id": "ent.concert_facts.arena_stadium",
      "any": ["arena", "arenas", "stadium", "stadiums", "amphitheater*", "amphitheatre*"],
@@ -235,6 +235,17 @@ ENTRIES = [
                  "give or take a song or two, so it shows what to expect and even the order (skip it if you love "
                  "surprises). Making a playlist of that setlist and learning the big choruses is the best way to "
                  "get ready, since singing along with the crowd is half the fun."],
+     "ask": ""},
+    {"id": "ent.concert_facts.festival_schedule",
+     "any": ["which acts", "what acts", "acts to see", "sets to see", "bands to see", "who to see", "which sets",
+             "which stages", "plan my day", "plan our day", "plan my schedule", "make a schedule", "schedule",
+             "clash*", "see everyone", "see everything", "see all the"],
+     "also": [["festival*", "lineup*", "line up"]],
+     "not": ["film festival*", "food festival*", "work", "school", "flight*", "train*"],
+     "answers": ["Download the festival app as soon as set times come out and star the acts you can't miss, then "
+                 "fill the gaps with a few new names. Clashes are inevitable, so pick one act per slot and catch "
+                 "the other's last songs if the stages are close, leave 15 to 20 minutes to walk between stages, "
+                 "and plan food and toilet breaks during sets you care less about."],
      "ask": ""},
     {"id": "ent.concert_facts.getting_home",
      "any": ["get home", "getting home", "get back home", "go home after", "get back after", "get there",

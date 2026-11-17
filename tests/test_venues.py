@@ -33,7 +33,8 @@ CASES = [
     ("Can I take photos with my phone at a concert?", "concert.photos", "phone"),
     ("Can a 6 year old go to a concert?", "concert.kids", "ear defenders"),
     ("How long does a typical concert last?", "concert.length", "headliner"),
-    ("General admission or reserved seats for a concert, what's the difference?", "concert.seats", "standing"),
+    # "General admission or reserved seats, what's the difference?" is ent.stage_facts.general_admission's.
+    ("Should I get seats or a standing ticket for a concert?", "concert.seats", "standing"),
     ("I've never been to a gig. What's it like?", "concert.first_time", "opening acts"),
     ("What is the largest concert crowd ever?", "concert.records", "Copacabana"),
     ("When are you supposed to clap during a musical?", "theater.applause", "curtain call"),

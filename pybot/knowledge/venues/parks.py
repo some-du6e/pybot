@@ -25,6 +25,17 @@ VENUES = [
                "rides": r"kids?|children|child|toddlers?|little ones|my (son|daughter)|\d+ year old|scared|afraid|nervous",
                "food": r"bring|own (food|snacks|drinks)|outside (food|drinks)|pack\w*|coolers?|picnic"},
      "cells": {
+        "merch": "Favorite theme park souvenirs are Mickey ears, Harry Potter wands, plush characters, ride photos, "
+                 "trading pins and a park T-shirt or hoodie. Shop near the end of the day, since many parks hold "
+                 "purchases for pickup at the exit or send them to your hotel, and set a budget, because gift-shop "
+                 "prices are high.",
+        "photos": "Yes, you can take photos almost everywhere in the park, but phones and cameras must be zipped away "
+                  "on most rides, since they can fly loose, and some coasters ban loose items completely. Ride cameras "
+                  "snap you on the big drops, and photo packages like Disney's Memory Maker give you every shot for one "
+                  "price.",
+        "leave_early": "Leaving 30 to 60 minutes before closing, or as the fireworks start, beats the rush to the parking "
+                       "lot and trams; otherwise wait about 30 minutes after closing for the traffic to clear. The last hour "
+                       "before closing is also great for short ride lines, so it's worth staying if you can.",
          "bring": "Pack light: sunscreen, a refillable water bottle (counter-service spots give free ice water), a "
                   "portable charger, since the park app drains your battery, a poncho, and snacks if the park allows "
                   "them. Wear broken-in sneakers, and keep your phone and keys in a zip pocket or a small bag you can "
@@ -150,6 +161,45 @@ VENUES = [
      "keywords": ["water", "waterpark", "waterparks", "aqua", "aquapark", "typhoon", "blizzard", "volcano",
                   "schlitterbahn", "hurricane", "wolf", "kalahari", "wave", "waterslide", "waterslides"],
      "cells": {
+        "lockers": "Yes, nearly every water park rents lockers by the entrance and the main pools, usually $10 to $30 a "
+                   "day depending on size, and many open with a wristband or code. Carry only a waterproof phone pouch "
+                   "and leave valuables at home or locked in the car.",
+        "height": "Most big water slides need riders to be at least 42 to 48 inches (107 to 122 cm) tall, and some "
+                  "speed slides also set a maximum height or weight, while the lazy river, wave pool and kids' area "
+                  "have no minimum. Staff measure at each slide, and the park map or app lists every limit.",
+        "weather": "Water parks stay open in light rain, since you're wet anyway, but slides and pools close when "
+                   "lightning or thunder is within about 10 miles and usually reopen 30 minutes after the last strike. "
+                   "On a stormy day, check the park's app before you go and ask about its rain-check policy.",
+        "length": "Plan most of a day, about 5 to 7 hours, for a big water park: enough to ride the main slides twice, "
+                  "float the lazy river and spend time in the wave pool. A small local park takes 3 to 4 hours, and "
+                  "arriving at opening gets you the shortest lines.",
+        "tips": "Arrive at opening and ride the biggest slides first, then save the lazy river and wave pool for the "
+                "crowded afternoon. Wear water shoes and waterproof sunscreen (reapply every two hours), rent a "
+                "locker for valuables, drink plenty of water, and pick a meeting spot in case your group splits up.",
+        "alone": "Going to a water park alone is easy and fun: staff pair single riders onto raft rides, you can "
+                 "re-ride your favorite slides as often as you like, and the lazy river is relaxing on your own. Rent "
+                 "a locker for your phone and keys, and bring a waterproof pouch for photos.",
+        "tickets": "Buy online ahead: it's usually cheaper than at the gate and guarantees entry on busy summer "
+                   "weekends, when some parks sell out. Twilight tickets for the late afternoon cost less, and a season "
+                   "pass pays off after two or three visits.",
+        "thrill": "The scariest slides are the near-vertical speed slides, some with a trapdoor start where the floor "
+                  "drops out beneath you, like Ko'okiri Body Plunge at Volcano Bay or Summit Plummet at Blizzard Beach, "
+                  "along with water coasters and tall funnel slides. Park maps rate each slide's intensity, so you can "
+                  "build up to the biggest one.",
+        "worth": "A water park is worth it on a hot day if you love slides and pools: a full day of rides, lazy rivers "
+                 "and wave pools usually costs less than a theme park, about $30 to $90. Go on a weekday or with an "
+                 "online deal for the best value, and skip cool or rainy days.",
+        "lost_items": "Anything that comes off on a slide, like glasses, a hat or a phone, usually ends up in the splash "
+                      "pool or the slide's filter, so tell a lifeguard right away and check lost and found at guest "
+                      "services before you leave. A sports strap keeps glasses on, and phones are safest in a locker.",
+        "arrive": "Get there 20 to 30 minutes before opening so you can park, change and grab a locker, then head "
+                  "straight to the biggest slides while the lines are short. On hot summer weekends popular parks can "
+                  "reach capacity, so arriving early also makes sure you get in.",
+        "reentry": "Most water parks let you leave and come back the same day with a hand stamp or by rescanning your "
+                   "ticket, handy for lunch at the car, but a few don't, so ask at the gate before you head out.",
+        "photos": "You can take photos in the pools and lazy river with a phone in a waterproof pouch, but most slides "
+                  "ban phones and cameras, since they can fly loose and hit someone, so leave them in a locker before "
+                  "you climb. Some slides allow a GoPro on a chest or wrist strap; check the rules first.",
          "bring": "Bring a swimsuit without metal zippers or rivets (many slides ban them), water shoes for hot "
                   "pavement, waterproof sunscreen, a towel, goggles, a waterproof phone pouch and a change of "
                   "clothes. Most parks rent lockers and lend life jackets free, so leave valuables at home.",

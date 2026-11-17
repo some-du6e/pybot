@@ -245,6 +245,8 @@ _LIST_LEAD = re.compile(r"(?:^| )(?:(?:what|which) (?:are|is|were|was)(?: (?:som
 
 # "How do I find out about upcoming shows?" asks how to keep track, not what's on: not a live ask.
 _FIND_SHOWS = re.compile(r"(?<![a-z0-9])(?:%s)(?![a-z0-9])" % dict(ASPECTS)["find_shows"])
+# "What's the largest concert crowd ever?" is a record ask; "How do I avoid the biggest crowds?" is not.
+_AVOID = re.compile(r"\b(?:avoid|beat|skip|dodge|fewer|less|least|smaller|quiet\w*|busy|wait\w*)\b")
 
 SCORE = 0.62
 SCORE_GENERIC = 0.58
@@ -356,6 +358,8 @@ class Venues(object):
             return []
         named = find_venues(focus)
         focus_aspects = find_aspects(focus)
+        if "records" in focus_aspects and "crowds" in focus_aspects and not _AVOID.search(focus):
+            focus_aspects.remove("crowds")
         if (any(_LIST_LEAD.search(focus[:start]) for start, _, _ in named)
                 and not (FACT_ASPECTS | KIND_ASPECTS | PICK_ASPECTS).intersection(focus_aspects)):
             return []

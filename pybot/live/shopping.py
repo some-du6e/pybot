@@ -89,7 +89,10 @@ NEEDS = [
              r"rolling", r"colleges?", r"universit\w*", r"apply\w*", r"applicat\w*", r"admitted",
              r"(?:law|med|medical|grad|graduate|business|nursing) school",
              # a standing floor, not a price: "general admission or reserved seats?" (modules/venues.py)
-             r"general admission"],
+             r"general admission",
+             # parks, concerts and festivals have typical prices in the venues cost cells (modules/venues.py)
+             r"(?:amusement|theme|water) ?parks?", r"waterparks?", r"disney\w*", r"universal studios", r"six flags",
+             r"concerts?", r"music festivals?"],
      "answers": [
          "Prices change by date and age group, so the official website has the current price, and booking online ahead "
          "is often cheaper than paying at the gate. Ask about student, senior, family or membership deals, and look "

@@ -362,7 +362,9 @@ ENTRIES = [
      "also": [["pick", "choose", "which one", "decide", "first festival", "first music festival", "right one",
                "how do i find", "which festival"],
               ["music", "lineup", "concert*", "bands", "artists", "camping", "edm", "rock"]],
-     "not": ["film festival*", "food festival*"],
+     # Finding friends in the crowd is safety (venues); which sets to see is concert_facts.festival_schedule.
+     "not": ["film festival*", "food festival*", "separated", "lose each other", "my friends", "which acts",
+             "what acts", "acts to see", "sets to see", "bands to see", "who to see", "schedule", "clash*"],
      "answers": ["Start with the lineup: pick the one where you'd happily see at least five acts, then weigh size, "
                  "camping or day tickets, and travel costs. A smaller festival is easier for a first time, with "
                  "shorter lines and less walking, and early-bird tickets are always the cheapest."],

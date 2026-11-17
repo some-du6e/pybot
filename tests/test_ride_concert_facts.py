@@ -40,6 +40,18 @@ HITS = [
     ("I'm going to a concert downtown. What's the best way to get home after?", "rideshare"),
     ("I'm going to a concert. How long does it take to set up a concert stage?", "hours"),
     ("How much does it cost to build a roller coaster?", "million"),
+    # Venue cells (pybot/knowledge/venues/parks.py, live_music.py) for asks that reached the park tip.
+    ("We're spending Saturday at Volcano Bay. Are there lockers for our stuff?", "$10 to $30"),
+    ("Is there a height requirement for the big slides at the water park?", "42 to 48 inches"),
+    ("We're going to a water park tomorrow but it might rain. What happens then?", "lightning"),
+    ("How long should we plan to spend at a water park?", "5 to 7 hours"),
+    ("What are the scariest slides at a water park?", "trapdoor"),
+    ("I'm heading to a music festival. Can I leave and come back in?", "re-entry"),
+    ("At a music festival, how do I choose which acts to see when sets clash?", "set times"),
+    ("Can I take photos at a music festival?", "detachable lenses"),
+    ("I'm going to a music festival with friends. How do we find each other if we get separated?", "meeting point"),
+    ("What are good souvenirs to buy at a theme park?", "trading pins"),
+    ("Do concert venues have lockers for bags?", "clear-bag policy"),
 ]
 
 # (message, a word the reply must not contain)
@@ -65,6 +77,9 @@ MISSES = [
     ("What is an artist residency for painters?", "Las Vegas"),
     ("How do stage crews move the scenery between scenes in a musical?", "riggers"),
     ("When was the first roller coaster built?", "Intamin"),
+    ("I keep losing my glasses at home. Any advice?", "splash pool"),
+    ("Should I leave work early to beat the traffic?", "fireworks"),
+    ("Why do bands leave the stage and come back for an encore?", "re-entry"),
 ]
 
 

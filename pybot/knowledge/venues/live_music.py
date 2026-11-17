@@ -13,6 +13,12 @@ VENUES = [
      # Ticket prices by artist size: pybot/knowledge/entertainment/outings.py
      "defer": {"cost": r"tickets?"},
      "cells": {
+        "lockers": "Most arenas and stadiums don't have lockers, and many enforce a clear-bag policy (about 12 by 6 by "
+                   "12 inches) or allow only a small clutch, so pack light and leave the rest in your car or hotel. Some "
+                   "venues offer a paid bag check, and nearby lockers can be booked online through apps like Bounce.",
+        "crowds": "To beat the crowds, arrive when doors open or near the end of the opener, use the bathrooms and buy "
+                  "merch while the opener plays, and pick a spot near an exit or the side of the floor. After the show, "
+                  "leave during the last song or wait 15 to 20 minutes for the exits and trains to clear.",
          "cost": "A concert usually costs about $50 to $150 a ticket for a well-known artist, $20 to $40 for a club "
                  "show, and $150 to $500 or more for good seats at the biggest stadium tours, plus fees. Parking, drinks "
                  "and merch add up, so set a budget for the night.",
@@ -98,6 +104,23 @@ VENUES = [
                   "summerfest", "outside", "governors", "stagecoach", "ultra", "rolling", "burning"],
      "elsewhere": ["bring", "dress", "records"],
      "cells": {
+        "lockers": "Most big festivals rent lockers near the entrance, often with phone charging inside, for about $20 "
+                   "to $50 a weekend, and they sell out, so book one in the festival app ahead. Otherwise carry a small "
+                   "crossbody bag or fanny pack and keep cash and cards in a front pocket.",
+        "reentry": "It depends on the festival: many one-day and city festivals have no re-entry, so once you leave you "
+                   "can't come back, while camping festivals let you go in and out of the arena all day with your "
+                   "wristband. The festival's FAQ page says which, so check before you go.",
+        "photos": "Yes, phones and small cameras are fine at nearly every festival, but professional cameras with "
+                  "detachable lenses, selfie sticks, GoPro poles and drones are usually banned. Keep your phone zipped "
+                  "in a front pocket in crowds, bring a power bank, and film in short bursts so you and the people "
+                  "behind you can enjoy the set.",
+        "crowds": "To dodge the worst crowds, arrive when the gates open, watch headliners from the side of the field "
+                  "rather than front and center, and use toilets and food stalls during a big set, when lines are "
+                  "short. Plan your exit too: leave a song early or wait 30 minutes after the last set for the crowd to "
+                  "clear.",
+        "getting_there": "Check the festival's travel page: most run shuttle buses from nearby train stations or city centers, "
+                         "and parking often needs a pass bought in advance. Rideshare pickup zones jam after the last set, so "
+                         "book a shuttle or walk a little way out before you call a car.",
          "food": "Most festivals don't allow outside food or drinks in the main arena, apart from an empty refillable "
                  "water bottle and snacks for medical needs, but camping festivals usually let you bring your own food "
                  "and drinks to the campsite, often with no glass. The festival's FAQ page lists the exact rules.",

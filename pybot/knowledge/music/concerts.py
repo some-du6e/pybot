@@ -51,8 +51,9 @@ ENTRIES = [
      "any": ["music festival*", "festival", "festivals"],
      "also": [["bring", "pack", "packing", "take with", "essentials", "packing list", "what do i need",
                "what should i take", "need to take"]],
+     # "Can I bring my own food?" is the venues food-rules cell, not a packing list.
      "not": ["film festival*", "food festival*", "wine festival*", "book festival*", "beer festival*", "wear",
-             "outfit"],
+             "outfit", "own food", "outside food", "bring food", "food into", "own snacks", "outside drinks"],
      "ask": "",
      "answers": ["Pack a clear bag if the festival requires one, your ticket or wristband, ID, a refillable water "
                  "bottle, sunscreen, earplugs, a portable phone charger, a light rain poncho and shoes you can stand "

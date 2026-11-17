@@ -27,14 +27,16 @@ ENTRIES = [
      "ask": ""},
     {"id": "ent.origins.director_role",
      "any": ["what does a director", "what does the director", "what do directors", "what does a film director",
-             "what does a movie director", "what does a theater director", "what does a theatre director",
-             "director do", "directors do", "director does", "role of a director", "role of the director",
+             "what does a movie director", "director do", "directors do", "director does", "role of a director", "role of the director",
              "job of a director", "job of the director", "director responsible for", "directors responsible for",
              "what is a director", "director actually do"],
      "also": [_SCREEN_OR_STAGE],
      "not": ["company", "companies", "board of directors", "business", "corporate", "managing director",
              "funeral", "school", "hr", "finance", "sales", "marketing", "art director", "creative director",
-             "music director", "musical director", "casting director", "become", "becoming", "career"],
+             "music director", "musical director", "casting director", "become", "becoming", "career",
+             # a stage-only director: entertainment/scene_facts.py
+             "theater director*", "theatre director*", "stage director*", "director of a play", "director of the play",
+             "drama club", "community theater", "community theatre", "school play"],
      "answers": ["A director turns the script into the finished show: they decide how every scene looks and "
                  "plays, guide the actors' performances, and pick the camera shots with the cinematographer, "
                  "then shape the final cut with the editor. Producers handle the money, hiring and schedule; "
