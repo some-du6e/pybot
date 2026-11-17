@@ -17,6 +17,8 @@ Rows live in pybot/trends/ (any .py file, subfolders too) as TRENDS = [...]:
                                                 # or a broad area (music, food), 0 fashion overall
      "answer": "Lately straight-leg ... (what is in, then how to wear it)",
      "howto": "...",                            # optional: "how do I keep up with X trends?"
+     "timely": True,                            # optional: a time cue alone is enough ("any music
+                                                # festivals this summer?", "anything good on TV lately?")
      "still": [{"any": ["skinny jeans", "skinny"],   # optional: "are skinny jeans still in?"
                 "answer": "Skinny jeans aren't the go-to anymore ..."}]}
 
