@@ -60,3 +60,7 @@ that also fits), then longer names. Priority is -1, so a topic module with the s
   moved 4 more. Unseen pairs are reached faster through the glossary than by guessing pairs.
 - Round 3: new ask shapes, partner senses, three-way glossary answers and 24 tech pairs changed
   no dev or val reply. They are general, but the gate can't confirm them.
+
+- `cuisines.py`: cuisine pairs (Chinese/Japanese, Japanese/Korean, Thai/Vietnamese, Chinese/Thai, Indian/Thai,
+  Italian/French, Mexican/Spanish), each gated on a food word so the language pairs keep "Japanese or Chinese?",
+  plus pinch vs dash. First eval: the Chinese/Japanese and pinch/dash dev replies went from 0.62 and 0.04 to 0.85 and 0.99.
