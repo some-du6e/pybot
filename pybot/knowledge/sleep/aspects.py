@@ -482,8 +482,9 @@ ASPECTS = [
             r" (?:mind|brain)|can not (?:switch|shut|turn) off"
             r"|my mind (?:will not|does not|can not) (?:\w+ )?(?:shut off|switch off|stop|quiet|calm|relax)"
             r"|panic\w*|nervous|(?:work|under|so much) pressure|deadlines?|work problems|burn ?out|overwhelm\w*"
-            r"|switch off"
-            r"|(?:turn|shut) (?:off )?(?:my )?(?:brain|mind)(?: off)?|quiet (?:my )?(?:mind|brain|thoughts)|unwind",
+            r"|switch(?:ing)? off"
+            r"|(?:turn|turning|shut|shutting) (?:off )?(?:my )?(?:brain|mind)(?: off)?"
+            r"|(?:quiet|quieting|calm|calming) (?:down )?(?:my )?(?:mind|brain|thoughts)|unwind",
      "yes": "Very likely: stress keeps your body on alert, raising cortisol and leaving your mind racing at bedtime, "
             "so it's harder to fall asleep and you wake more often. Try writing down your worries and tomorrow's "
             "to-dos an hour before bed, then slow breathing (in for 4, out for 6) once you're in bed.",
@@ -495,7 +496,7 @@ ASPECTS = [
             "often in the early hours.",
      "tip": "Give yourself a wind-down hour: write your worries and tomorrow's to-do list on paper, dim the lights "
             "and stay off work email. In bed, try slow breathing or relaxing each muscle group in turn, and if "
-            "you're still awake after 20 minutes, get up and read something calm.",
+            "sleep hasn't come after about 20 minutes, leave the bed and read something calm.",
      "follow": "Is it mostly work, or something else on your mind?"},
 
     {"id": "sleep.mood", "kind": "harm",
@@ -725,8 +726,8 @@ ASPECTS = [
     {"id": "sleep.get_up", "kind": "help",
      "ask": r"get(?:ting)? (?:out of|up from) bed|get up (?:and|if|when)|stay(?:ing)? in bed|lie (?:in bed|there|awake)"
             r"|lying (?:in bed|there|awake)|toss\w* and turn\w*|watch\w* the clock|clock watching|check\w* the time",
-     "yes": "Yes: if you've been awake for about 20 minutes, get up and do something calm in dim light, like reading "
-            "or folding laundry, then go back when you feel sleepy. Lying there frustrated teaches your brain that "
+     "yes": "Yes: after about 20 minutes awake, leave the bed and do something quiet under low light, like reading "
+            "or folding laundry, then return once you feel sleepy. Lying there frustrated teaches your brain that "
             "bed is for worrying.",
      "tip": "If you're awake for about 20 minutes, get up, go to another room and do something calm in dim light, "
             "like reading a dull book, then go back when you're sleepy. Turn the clock away from you, since "
@@ -1182,8 +1183,8 @@ ASPECTS = [
                 "the evening, since both make sleep lighter, and keep the same bedtime every night.",
                 ("tip", "best"))],
      "tip": "Keep the same bedtime and wake-up time every day, stop caffeine by early afternoon and give yourself a "
-            "screen-free hour to wind down. Keep the bedroom cool, dark and quiet, and if you're still awake after "
-            "20 minutes, get up and do something calm in dim light until you're sleepy.",
+            "screen-free hour to wind down. Keep the bedroom cool, dark and quiet, and if you're lying awake for more "
+            "than about 20 minutes, get out of bed and do something relaxing in low light until drowsiness returns.",
      "follow": "Is it falling asleep or staying asleep that's harder for you?"},
 
     {"id": "sleep.causes", "kind": "harm", "general": True,

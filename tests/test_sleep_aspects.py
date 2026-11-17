@@ -46,6 +46,10 @@ EXPECT = [
     ("I'm having trouble sleeping. Do you think a glass of milk before bed would help?", "sleep.natural_remedies:yes"),
     ("I just started night shifts. How do I get good sleep during the day?", "sleep.shift_work:tip"),
     ("Can lack of sleep affect my memory?", "sleep.learning:yes"),
+    # -ing forms of "turn off my brain" are the stress row's, not the routine row's
+    ("How do I get better at turning my brain off when I go to bed?", "sleep.stress:tip"),
+    ("Is there a trick to switching off at bedtime? My head just keeps going.", "sleep.stress:tip"),
+    ("What helps with calming my mind before sleep?", "sleep.stress:tip"),
 ]
 
 
