@@ -33,6 +33,9 @@ TRENDS = [
     {"id": "food.cocktails", "rank": 2,
      "any": ["cocktail*", "mixed drink*", "espresso martini*", "spritz*", "aperol", "margarita*", "martini*",
              "bar drink*", "drinks at the bar", "drinks to order", "liquor", "spirits"],
+     # "a new cocktail dress / cocktail attire" is clothes (trends/fashion_occasions.py)
+     "not": ["dress", "dresses", "attire", "outfit*", "wear", "wearing", "gown*", "cocktail ring*", "jumpsuit*",
+             "heels", "shoes", "clothes", "clothing"],
      "answer": "Lately the big cocktails are espresso martinis, Aperol and Hugo spritzes, spicy margaritas, "
                "the Negroni Sbagliato and dirty martinis, with low-alcohol and zero-proof mocktails on "
                "almost every menu. A spritz is the easiest to make at home: prosecco, Aperol and a splash "

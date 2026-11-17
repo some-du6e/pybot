@@ -226,7 +226,9 @@ NOT_CARE = ["stain*", "spill*", "spilled", "wash*", "clean*", "iron*", "wrinkl*"
             "repair*", "sew*", "mend*", "alter*", "tailor*", "where to buy", "where can i buy", "where can i find",
             "where do i buy", "cost*", "price*", "how much", "afford*", "pack my", "packing", "accessoriz*", "accessoris*",
             "keep my dress", "keep the dress", "keep my outfit", "keep my suit", "dress looking", "outfit looking",
-            "suit looking"]
+            "suit looking",
+            # "What are the current trends for resort wear?" asks what is in (pybot/trends), not the dress code
+            "trend", "trends", "trending"]
 
 _BUSINESS = {
     ("formal", "men"): "For men, business attire means a matching suit in navy, charcoal or gray, a white or light "

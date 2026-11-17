@@ -41,6 +41,11 @@ LANDS = [
     ("What is a pashmina?", "glossary.def:pashmina"),
     ("What's the difference between boots and booties?", "clothes.boots_booties"),
     ("I have so much work piling up and I don't know where to start.", "work.productivity.prioritize_start"),
+    ("I need a new cocktail dress for a gala. Which styles are trending right now?", "fashion.cocktail_dresses"),
+    ("We're heading to Mexico soon and I need resort wear. What's trending?", "fashion.resort_wear"),
+    ("What are some popular winter accessories?", "fashion.accessories_winter"),
+    ("What accessories are trending this summer?", "fashion.accessories_summer"),
+    ("Which accessories are in style for fall?", "fashion.accessories_fall"),
 ]
 
 # (message, note prefix that must not answer it)
@@ -60,6 +65,9 @@ NEAR_MISSES = [
     ("I'm trying to start my own business, but I don't know where to start.", "work.productivity.prioritize"),
     ("I'm trying to change careers, but I don't know where to start.", "work.productivity.prioritize"),
     ("I'm going to a concert and want to maximize the experience. Any tips?", "fashion.occasion"),
+    ("What cocktails are popular right now?", "fashion."),
+    ("I'm going to a beach party this weekend. What should I wear?", "fashion.resort_wear"),
+    ("What phone accessories are popular right now?", "fashion.accessories"),
 ]
 
 

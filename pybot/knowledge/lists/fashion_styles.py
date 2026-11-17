@@ -1,7 +1,9 @@
 """Fashion: styles of items whose rows in fashion.py name brands ("I'm looking for a new watch. What
 are some classic styles?" wants dress, diver and field watches, not Rolex and Casio), and single
-jewelry pieces that the general jewelry row lumps together. Each row needs a style word, so brand
-and "where to buy" asks keep the brand rows."""
+jewelry pieces that the general jewelry row lumps together. Each style row needs a style word, so
+brand and "where to buy" asks keep the brand rows. Also accessories per season ("What are some
+popular summer accessories?"), cocktail dresses and resort wear; their "right now" asks are rows in
+pybot/trends/fashion_occasions.py."""
 
 STYLE = ["style", "styles", "types", "type of", "kinds", "kind of", "designs", "classic", "look", "looks",
          "cuts", "fits", "shapes", "silhouettes", "trend*", "trendy", "in fashion", "in style"]
@@ -11,7 +13,41 @@ NOT_WATCHING = ["movie*", "show*", "tv", "film*", "watch party", "watch list", "
                 "i watch", "we watch", "you watch", "watch a", "watch the", "watching", "smartwatch*",
                 "smart watch*", "apple watch*", "fitness tracker*"]
 
+ACCESSORIES = ["accessories", "accessory"]
+NOT_ACC = ["phone", "phones", "laptop*", "car", "cars", "camera*", "kitchen", "bathroom", "gaming", "console*",
+           "dog*", "cat*", "pet*", "bike*", "home", "decor*", "hair accessor*"]
+
 LISTS = [
+    {"id": "fashion.accessories_summer", "any": ACCESSORIES, "not": NOT_ACC,
+     "also": [["summer", "summertime", "hot weather", "warm weather", "beach", "vacation"]],
+     "answers": ["Popular summer accessories are straw and bucket hats, sunglasses, woven or raffia bags and totes, "
+                 "slides and strappy sandals, lightweight silk scarves, and layered gold jewelry with shells or "
+                 "pearls. A straw bag and a good pair of sunglasses do the most work."]},
+    {"id": "fashion.accessories_winter", "any": ACCESSORIES, "not": NOT_ACC,
+     "also": [["winter", "cold weather", "snow"]],
+     "answers": ["Popular winter accessories are chunky knit and wool scarves, beanies and earmuffs, leather or "
+                 "knit gloves, warm wool socks and lined boots, plus gold jewelry to brighten dark coats. A big scarf "
+                 "in camel, cream or plaid does the most for a winter outfit."]},
+    {"id": "fashion.accessories_fall", "any": ACCESSORIES, "not": NOT_ACC, "also": [["fall", "autumn"]],
+     "answers": ["Popular fall accessories are suede and leather bags in brown or burgundy, wool berets and fedoras, "
+                 "plaid and blanket scarves, ankle, Chelsea and knee-high boots, and chunky gold jewelry. A brown "
+                 "suede bag or a plaid scarf makes an outfit feel autumnal at once."]},
+    {"id": "fashion.accessories_spring", "any": ACCESSORIES, "not": NOT_ACC, "also": [["spring", "springtime"]],
+     "answers": ["Popular spring accessories are silk scarves, ballet flats and loafers, bags in pastels and soft "
+                 "neutrals, hair clips and bows, pearl and charm jewelry, and light sunglasses. A silk scarf tied on "
+                 "a bag or in your hair is the easiest update."]},
+    {"id": "fashion.cocktail_dress_styles",
+     "any": ["cocktail dress*", "party dress*", "evening dress*", "semi formal dress*"],
+     "not": ["wedding dress*", "bridal"],
+     "answers": ["Popular cocktail dress styles are the sheath, A-line and fit-and-flare cuts, slip dresses, wrap "
+                 "dresses, one-shoulder and halter styles and fitted bodycon minis, in satin, crepe, velvet or "
+                 "sequins. A knee-length or midi sheath in black or a jewel tone suits almost any cocktail event."]},
+    {"id": "fashion.resort_wear",
+     "any": ["resort wear", "resortwear", "resort clothes", "resort outfit*", "vacation outfit*", "vacation clothes",
+             "beachwear", "beach wear", "beach outfit*", "beach clothes", "cruise wear", "cruise outfit*"],
+     "answers": ["Resort wear staples are linen shirts and trousers, flowy maxi dresses and sundresses, kaftans and "
+                 "crochet cover-ups, a swimsuit with a matching sarong, light shorts, espadrilles or sandals, a "
+                 "wide-brim straw hat and a woven tote. Keep it to one color palette so everything mixes."]},
     {"id": "fashion.watch_styles",
      "any": ["watch", "watches", "wristwatch*", "timepiece*", "new watch", "a watch", "good watch", "nice watch",
              "first watch", "watch for men", "watch for women"],
