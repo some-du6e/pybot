@@ -9,7 +9,9 @@ _FAMOUS = [r"popular ones", r"famous ones", r"best ones", r"big ones", r"biggest
 NEEDS = [
     {"id": "events.general",
      "any": [r"events?", r"festivals?", r"things to do", r"what is (?:going on|happening|on)", r"anything (?:fun|going on|happening)",
-             r"(?:fun|something) to do", r"what can i do", r"happening", r"activities"],
+             # bare "what can i do" also ends worries ("noise near my house. What can I do?"), so it needs a when or where
+             r"(?:fun|something) to do", r"what can i do (?:this|today|tonight|tomorrow|in|around|near|nearby|for fun)",
+             r"happening", r"activities"],
      "not": _FAMOUS,
      "answers": [
          "I can't see local listings, but Eventbrite, Facebook Events and your city's tourism or community calendar "

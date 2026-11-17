@@ -102,7 +102,10 @@ ENTRIES = [
      "also": [["moon"], ["why", "how", "what makes", "what causes", "cause", "causes", "how come", "what are",
                          "explain"]],
      "not": ["honeymoon", "festival", "mooncake*", "moon cake*", "sleep", "harvest moon", "blue moon", "blood moon",
-             "next full moon", "tonight", "this month"],
+             "next full moon", "tonight", "this month",
+             # the Moon illusion and supermoons (school.space.moon_illusion), not phases
+             "look so big", "looks so big", "look bigger", "looks bigger", "look huge", "looks huge", "look larger",
+             "looks larger", "so big", "horizon", "supermoon", "super moon"],
      "answers": ["The Moon doesn't really change shape: it's always a ball, half lit by the Sun. As it orbits Earth "
                  "every 29.5 days we see different amounts of that sunlit half, from a dark new moon to a crescent, a "
                  "half moon and a full moon, and then back again."]},

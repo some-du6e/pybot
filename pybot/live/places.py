@@ -101,7 +101,9 @@ NEEDS = [
      "any": [r"(?:grocery|hardware|pet|book|thrift|furniture|clothing|shoe|toy|craft|bike|music|electronics|liquor) (?:stores?|shops?)",
              r"supermarkets?", r"pharmac(?:y|ies)", r"drugstores?", r"malls?", r"shopping (?:centers?|districts?|malls?)",
              r"where (?:can|could) i (?:buy|find|get)", r"stores?", r"shops?"],
-     "not": [r"online", r"app stores?", r"open", r"hours", r"close", r"closing"],
+     # "Where can I find local events?" wants events.general, not the nearest shops.
+     "not": [r"online", r"app stores?", r"open", r"hours", r"close", r"closing", r"events?", r"festivals?",
+             r"things to do", r"activities"],
      "answers": [
          "Google Maps or Apple Maps shows the nearest ones with today's hours, ratings and directions, and many store "
          "apps tell you whether an item is in stock at your local branch before you make the trip.",

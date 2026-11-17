@@ -112,7 +112,8 @@ ENTRIES = [
      "any": ["bad breath", "breath smell", "breath smells", "breath stink", "breath stinks", "smelly breath",
              "halitosis", "freshen my breath", "stinky breath", "morning breath", "breath fresh", "fresh breath"],
      "also": [["how", "get rid", "stop", "fix", "cure", "prevent", "why", "what causes", "cause", "help", "keep",
-               "tips", "remedy", "remedies"]],
+               "tips", "remedy", "remedies", "what can i do", "what should i do", "what do i do", "worried",
+               "embarrass*"]],
      "not": _PETS + _YOUNG,
      "answers": ["Most bad breath comes from bacteria on the teeth and tongue, so brush twice a day, floss daily, and "
                  "gently brush or scrape your tongue. Drink plenty of water, since a dry mouth makes it worse, and chew "

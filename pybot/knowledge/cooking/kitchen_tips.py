@@ -226,7 +226,9 @@ ENTRIES = [
                     "soak", "soaking", "oven", "simmer", "simmering", "boil", "boiling", "bake", "baking", "roast",
                     "roasting", "grill", "grilling", "fry", "frying", "cook it", "cook the", "to cook",
                     "cooking time", "on the stove", "slow cooker", "crock pot", "instant pot", "air fryer",
-                    "microwave"],
+                    "microwave",
+                    # "is eating less meat good for the climate?" is about the planet, not storage
+                    "climate", "planet", "environment", "emissions", "carbon", "global warming"],
      "weight": 0.1,
      "answers": [_fridge_life]},
     {"id": "cooking.tips.cake_sticking",

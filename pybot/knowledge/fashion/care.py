@@ -194,7 +194,9 @@ ENTRIES = [
      "any": ["shoes", "shoe", "sneakers", "trainers", "boots", "insoles", "slippers"],
      "also": [["smell*", "odor*", "odour*", "stink*", "stinky", "funky", "musty", "deodori*"]],
      "not": ["fungus", "athlete* foot", "infection", "doctor", "medical", "dog", "puppy", "cat", "chew*", "closet",
-             "room", "car", "house"],
+             "room", "car", "house",
+             # smelly feet need foot care too (school.health.foot_odor covers feet and shoes)
+             "feet smell", "smelly feet", "foot odor", "foot odour", "feet stink", "stinky feet", "sweaty feet"],
      "answers": ["Sprinkle baking soda inside and leave it overnight, then shake it out; dryer sheets or cedar shoe "
                  "trees also absorb odor. Let each pair dry for a full day between wears, wash or replace the "
                  "insoles, wear moisture-wicking socks, and put washable sneakers through a cold, gentle wash. A "

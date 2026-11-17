@@ -15,7 +15,10 @@ TRENDS = [
              "artemis", "moon mission*", "james webb", "webb telescope", "space telescope*", "astronaut*",
              "space station", "iss", "rocket launch*", "rockets"],
      "not": ["space heater*", "storage space", "outer space movie*", "personal space", "parking space*",
-             "space saving", "small space*", "living space*", "work space*", "workspace*", "office space"],
+             "space saving", "small space*", "living space*", "work space*", "workspace*", "office space",
+             # "can regular people go to space now?" is a yes/no about space tourism, not the news
+             "regular people", "normal people", "ordinary people", "civilians", "space tourism", "space tourist*",
+             "ticket to space", "pay to go"],
      "answer": "Lately the big space stories are NASA's Artemis program to send astronauts back to the "
                "Moon, SpaceX's giant Starship test flights, the James Webb Space Telescope's images of the "
                "earliest galaxies, and the Perseverance rover gathering rock samples on Mars. NASA's "
