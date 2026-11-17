@@ -816,6 +816,10 @@ SENSES = [
         r"(?:body|love|sign|programming|coding|computer|bad|foul|strong|offensive|crude|vulgar|legal|query"
         r"|markup|scripting) @",
     )),
+    # No resistance, not a sibling fight: "get them to try new dinners without a fight".
+    ("fight fights fighting argument arguing", ("family.siblings.",), (
+        r"without (?:a |an |any |the )?@",
+    )),
 ]
 
 PREFIX_EXCEPTIONS = {

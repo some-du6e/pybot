@@ -264,7 +264,8 @@ ENTRIES = [
              # matched "fight" in the ask clause and outranked this one
              "try new dinners", "try new meals", "try new dishes", "try new things at dinner", "chicken nuggets",
              "nuggets", "dinner battles", "mealtime battles", "mealtime battle", "dinnertime battles",
-             "eat what i cook", "eat what we eat", "eat what i make", "eat what i serve"],
+             "eat what i cook", "eat what we eat", "eat what i make", "eat what i serve", "only eat",
+             "will only eat", "try vegetables"],
      "also": [KIDS + ["family", "my kids", "the kids"]],
      "not": ["dog", "puppy", "cat", "kitten", "pet", "recipe", "recipes", "lunch box", "lunchbox", "packed lunch"],
      "answers": ["Picky eating is very common in young kids and usually fades by school age. Serve a small portion "
