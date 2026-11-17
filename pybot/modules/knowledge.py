@@ -54,12 +54,16 @@ from . import follow_up
 
 # An `also` group that holds a how-to phrase ("how do i", "best way") or a method noun ("tips") gates on
 # the kind of ask, and any message using that phrase passes it, whatever it asks about. Other wordings
-# of the same ask pass it too: a how-to ask the parser read in any form ("Is there a way to clean my
-# oven?", "What's the trick to it?"), or another method noun ("any advice on cleaning the oven?").
+# of the same ask pass it too: a how-to group passes a how-to ask the parser read in any form ("Is there
+# a way to clean my oven?", "What's the trick to it?"), and either kind passes another method noun
+# ("any advice on cleaning the oven?").
 _HOW_PHRASES = frozenset(("how", "how do i", "how can i", "how to", "how do you", "how should i", "how would i",
                           "how could i", "how do we", "how can we", "best way", "best way to", "easiest way",
                           "quickest way", "fastest way", "right way", "proper way", "way to", "ways to"))
 _METHOD_NOUNS = frozenset(("tips", "tip", "advice", "pointers", "hints", "hint", "tricks", "trick", "hacks", "hack"))
+# Only these mark an entry's group as a method ask: its "hack*" means hacking and its "trick*" a dog's
+# tricks, so a security entry gated on "hack*" does not pass "Any tips for my video meeting?".
+_METHOD_GROUP = _METHOD_NOUNS - frozenset(("tricks", "trick", "hacks", "hack"))
 
 # Kinds of ask (Turn.qtype) that want a fact, so the answer gets no follow-up question.
 FACT_ASKS = frozenset(("definition", "used_for", "explain", "fact", "why", "comparison", "quantity", "when"))
@@ -148,7 +152,7 @@ class _Entry(object):
         self.also_split = [_split(group) for group in self.also]
         # Per group: 2 when it holds a how-to phrase, 1 for a method noun only, 0 otherwise (see _HOW_PHRASES).
         self.also_kind = [2 if any(p.text in _HOW_PHRASES for p in g) else
-                          1 if any(p.text in _METHOD_NOUNS for p in g) else 0 for g in self.also]
+                          1 if any(p.text in _METHOD_GROUP for p in g) else 0 for g in self.also]
         self.not_split = _split(self.not_)
         self.qtypes = frozenset(e["qtypes"]) if e.get("qtypes") else None  # None: every kind
         self.not_qtypes = frozenset(e.get("not_qtypes", ()))
@@ -243,7 +247,10 @@ class Knowledge(object):
             # that keeps dog tricks out of basic commands passes "what's the trick to training my dog?".
             if _matches_any(e.not_, e.not_split, turn, seen, words):
                 continue
-            if not all(_matches_any(g, split, turn, seen, words) or (kind and (howto or (kind == 1 and method)))
+            # A how-to group passes any how-to or tips ask, but a tips group passes only another method
+            # noun: a how-to ask passing it would let a general tips entry outrank the specific how-to
+            # ("How do I share my screen in a Zoom meeting?" is not video call tips).
+            if not all(_matches_any(g, split, turn, seen, words) or (kind and method) or (kind == 2 and howto)
                        for g, split, kind in zip(e.also, e.also_split, e.also_kind)):
                 continue
             if e.focus and not _asked(e, turn, seen, words, ask):
