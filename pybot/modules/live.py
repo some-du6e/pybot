@@ -14,9 +14,13 @@ import re
 from ..compose.text import pick
 from ..core import registry
 from ..core.types import Candidate
-from ..understanding.live import is_live
+from ..understanding.live import is_live, live_shape
 
 SCORE = 0.85
+# A general ask with a live shape ("Are banks usually open on Saturdays?", "What channel is the
+# Super Bowl usually on?") wants the usual answer, so the pointer only backs it up: above the
+# fallbacks, below any topical answer.
+GENERAL_SCORE = 0.28
 
 # Words that can start a live ask; the router runs this module only when one is present.
 KEYWORDS = frozenset("""
@@ -105,10 +109,11 @@ class Live(object):
 
     def need(self, turn):
         """The best matching need for a live ask, or None."""
+        return self._need(turn) if is_live(turn) else None
+
+    def _need(self, turn):
         if self._needs is None:
             self._load()
-        if not is_live(turn):
-            return None
         # The ask clause decides first ("...this weekend. Do you know any sports bars near me?"
         # wants bars, not where the game is on); the rest of the message only fills in an ask
         # that names no need ("I want to see a play. What's showing at the local theater?").
@@ -131,10 +136,12 @@ class Live(object):
         return best
 
     def propose(self, turn, ctx):
-        n = self.need(turn)
+        live = is_live(turn)
+        n = self._need(turn) if live or live_shape(turn) else None
         if n is None:
             return []
-        return [Candidate(pick(ctx.rng, n.answers), n.score, self.name, n.id)]
+        score = n.score if live else min(n.score, GENERAL_SCORE)
+        return [Candidate(pick(ctx.rng, n.answers), score, self.name, n.id)]
 
 
 MODULE = Live()

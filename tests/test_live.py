@@ -62,7 +62,7 @@ class NeedsTest(unittest.TestCase):
         ("Is there a flea market in town this weekend?", "events.markets"),
         ("Are there any water parks near me?", "events.amusement"),
         ("Any deals on TVs this week?", "shop.sales"),
-        ("Is the post office open on Saturdays?", "shop.hours"),
+        ("Is the post office open today?", "shop.hours"),
         ("What time does Target close tonight?", "shop.hours"),
         ("Do you have these boots in a size 9?", "shop.stock"),
         ("I bought a lamp online. What's the store's return policy?", "shop.returns"),
@@ -101,7 +101,7 @@ class NeedsTest(unittest.TestCase):
         ("Can you book me a flight to Austin?", "book.flight"),
         ("Can you schedule a haircut appointment for me?", "book.appointment"),
         ("Can you order me some flowers?", "book.general"),
-        ("Is the bank open on Mondays?", "shop.hours"),
+        ("Is the bank still open?", "shop.hours"),
         ("What are the visiting hours at the nursing home?", "shop.hours"),
         ("Where can I watch the Champions League final?", "events.tv_game"),
         ("Are there any pottery studios in my city that take walk-ins?", "places.classes"),
@@ -175,6 +175,14 @@ class NearMissTest(unittest.TestCase):
         "Will the weather be nice in Lisbon in October?",
         "What is the weather usually like in Seattle?",
         "Is it safe to surf in the winter?",
+        # General asks: a habitual, seasonal or record cue and no here-and-now cue.
+        "Is the post office open on Saturdays?",
+        "Are banks usually open on Mondays?",
+        "What time does the sun set in the winter?",
+        "What's the longest running show on Broadway?",
+        "What channel is the Super Bowl usually on?",
+        "Is the stock market open on weekends?",
+        "Are flights usually cheaper on Tuesdays?",
     ]
 
     def test_not_live(self):

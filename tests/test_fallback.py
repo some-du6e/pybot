@@ -41,7 +41,7 @@ class LiveAndLocalTest(unittest.TestCase):
         "Is there a storm warning for tonight?",
         "When does the last train to Brooklyn leave?",
         "Are there any delays on the Red Line?",
-        "What time does Target close on Sundays?",
+        "What time does Target close tonight?",
         "Is the new Zelda game out yet?",
         "Who won the game last night?",
         "Where is my package? It was supposed to come yesterday.",

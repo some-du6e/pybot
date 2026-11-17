@@ -15,12 +15,12 @@ NEEDS = [
      ]},
     {"id": "shop.hours",
      "any": [r"open", r"opening hours", r"closing time", r"business hours", r"store hours", r"hours of operation",
-             r"what time does (?:the )?\w+(?: \w+){0,3} (?:open|close)", r"when does (?:the )?\w+(?: \w+){0,3} (?:open|close)",
+             r"what time does (?:the )?\w+(?: \w+){0,5} (?:open|close)", r"when does (?:the )?\w+(?: \w+){0,5} (?:open|close)",
              r"still open", r"open late", r"open yet", r"closed", r"visiting hours",
              r"open (?:on )?(?:mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?|holidays?|weekends)"],
      "not": [r"open (?:a|an|my|the) (?:account|business|jar|bottle|file|door|window|app|bank account)",
              r"open to", r"open minded", r"open up", r"open floor", r"open relationship", r"opening a",
-             r"open source"],
+             r"open source", r"(?:job|jobs|position|positions|vacancy|vacancies|job posting|job opening|job openings)"],
      "answers": [
          "Hours vary by location and change on holidays, so the place's own website or its Google Maps listing shows "
          "today's opening hours. If it matters, a quick call confirms it, since online hours aren't always updated "

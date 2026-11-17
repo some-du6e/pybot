@@ -17,7 +17,12 @@ at a time (a cue never spans two sentences). Not live:
   a schedule or place cue ("tonight", "in theaters", "near me") makes them live again;
 - the user telling us the weather while asking something else: "It's snowing today. Any
   ideas?" (a message with no ask at all keeps the ask-for-details reply);
-- "Do you have any tips for ...?": the ask has its own subject, so the context is ignored.
+- "Do you have any tips for ...?": the ask has its own subject, so the context is ignored;
+- general asks: usually, typically, in general, most stores, of all time, ever, longest-running,
+  in the winter, in December, on Sundays, on weekends, on holidays ("Are banks usually open on
+  Saturdays?") have a stable answer, unless a here-and-now cue is also there (today, this
+  weekend, right now, near me, local, still, yet). live_shape(turn) reports them, so the live
+  module can still answer, at a backstop score, an ask nothing else covers.
 """
 
 import re
@@ -28,11 +33,13 @@ def _rx(body):
 
 
 # Places that only make sense relative to where the user is.
-_LOCAL = _rx(r"near me|nearby|nearest|closest|close to me|around me|around here|in town|downtown"
-             r"|city cent(?:er|re)s?|town cent(?:er|re)|where i live|near where i live"
-             r"|near (?:my|our) (?:home|house|place|apartment|office|work|school|hotel)"
-             r"|in (?:my|our|the) (?:area|city|town|neighbou?rhood|region|state|county|zip code)"
-             r"|(?:my|our) (?:city|town|area|neighbou?rhood)"
+_HERE_BODY = (r"near me|nearby|nearest|closest|close to me|around me|around here|in town|downtown"
+              r"|city cent(?:er|re)s?|town cent(?:er|re)|where i live|near where i live"
+              r"|near (?:my|our) (?:home|house|place|apartment|office|work|school|hotel)"
+              r"|in (?:my|our|the) (?:area|city|town|neighbou?rhood|region|state|county|zip code)"
+              r"|(?:my|our) (?:city|town|area|neighbou?rhood)")
+_HERE = _rx(_HERE_BODY + r"|local")
+_LOCAL = _rx(_HERE_BODY +
              r"|public transport(?:ation)? options|being built|available on (?:regular )?(?:tv|netflix|streaming)"
              r"|what channel|on (?:tv|television) (?:tonight|today|this weekend)"
              r"|in theat(?:er|re)s|at the (?:cinema|movies)|on broadway")
@@ -68,11 +75,11 @@ _ALWAYS = _rx(
     r"|how much (?:are|is|do|does)(?: the)? (?:tickets?|admission|entry|entrance)"
     r"|showtimes?|opening hours|opening times?|closing time|business hours|store hours|hours of operation|open today|still open"
     r"|open late|open yet|still available|closes? on (?:sundays?|saturdays?|holidays?|weekends)|visiting hours"
-    r"|(?:is|are) (?:the |my |our )?\w+(?: \w+)? (?:closed|open) (?:today|tonight|tomorrow|right now|now|this \w+|on \w+)"
+    r"|(?:is|are) (?:the |my |our )?\w+(?: \w+)? (?:closed|open) (?:today|tonight|tomorrow|right now|now|this \w+|next \w+|on \w+)"
     r"|open (?:on )?(?:mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|sundays?|saturdays?|holidays?|weekends|christmas"
     r"|easter|thanksgiving|new year's day|new year's eve|labor day|memorial day|independence day|july 4th"
     r"|right now|late tonight)"
-    r"|what time does (?:the )?(?!sun )\w+(?: \w+){0,3} (?:open|close|leave|arrive|depart|start)"
+    r"|what time does (?:the )?(?!sun )\w+(?: \w+){0,5} (?:open|close|leave|arrive|depart|start)"
     r"|when does (?:the )?(?!sun )\w+(?: \w+){0,3} (?:open|close)"
     r"|next (?:bus|train|game|match|show|flight|tram|ferry|episode|subway|metro|home game)|when is the next|when does the next"
     r"|last (?:bus|train|tram|ferry|subway|metro)|(?:bus|train|tram|ferry|subway|metro) (?:schedule|timetable|times)"
@@ -144,6 +151,38 @@ _WEATHER_BE = re.compile(r"^(?:will|is) the weather (?:be|going to be|supposed t
 # The user telling us the weather is not asking for it: "It's a beautiful sunny day today."
 _STATED = re.compile(r"^(?:it is|it was|it has been|it will be|it looks like|it feels like|it is going to be|we are having|we have)\b")
 
+# Habitual, seasonal and record asks have a stable answer even when they name a live thing:
+# "Are banks usually open on Saturdays?", "What time does the sun set in the winter?", "What
+# channel is the Super Bowl usually on?", "What's the longest-running show on Broadway?". They
+# are general unless a here-and-now cue is also there ("...open on Sundays near me?",
+# "...still open?", "this winter"): modules/usual_hours.py and the knowledge files answer them.
+_DAYS = r"mondays|tuesdays|wednesdays|thursdays|fridays|saturdays|sundays"
+_MONTHS = r"january|february|march|april|may|june|july|august|september|october|november|december"
+_GENERAL = _rx(r"usually|typically|normally|generally|in general|on average|as a rule|tends? to"
+               r"|most (?:\w+ )?(?:stores|shops|restaurants|museums|banks|post offices|libraries|places|businesses"
+               r"|malls|supermarkets|grocery stores|pharmacies|bars|pubs|cafes|gyms|offices|theaters|theatres|cinemas)"
+               r"|of all time|ever|longest running|longest runs?"
+               r"|(?:in|during|over) (?:the )?(?:winter|summer|spring|fall|autumn)(?:time| months)?"
+               r"|(?:in|during) (?:" + _MONTHS + r")"
+               r"|(?:on|over|during) (?:the )?(?:" + _DAYS + r"|weekends|weekdays"
+               r"|(?:public |bank |federal |national |the )?holidays)|at (?:the )?weekends|during the week"
+               r"|on (?:a|any) (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekend|weekday|holiday)")
+# ...and what makes them about here and now after all.
+_STILL = _rx(r"still|yet|anymore|(?:next|this|on this) (?:week|weekend|month|monday|tuesday|wednesday|thursday"
+             r"|friday|saturday|sunday)")
+
+
+def general(s):
+    """A habitual, seasonal or record ask with no here-and-now cue: not a live ask."""
+    return bool(_GENERAL.search(s)) and not (_NOW.search(s) or _HERE.search(s) or _STILL.search(s))
+
+
+def here_and_now(s):
+    """A time cue that ties the ask to one moment: today, tonight, right now, this weekend,
+    still, yet, next Monday. Place cues (near me, local) do not count."""
+    return bool(_NOW.search(s) or _STILL.search(s))
+
+
 # Asks about how a thing works or what it is: "How do weather forecasts work?", "What is an
 # exchange rate?", "Why does it rain?".
 _CONCEPT = re.compile(r"^(?:how (?:do|does|is|are|can|could) (?:\w+ ){0,5}(?:work|made|measured|calculated|predicted|determined|formed|form"
@@ -182,8 +221,8 @@ def _clauses(turn):
     return turn.sentences
 
 
-def _live_clause(s, text, own):
-    if _CONCEPT.match(s):
+def _live_clause(s, text, own, strict):
+    if _CONCEPT.match(s) or (strict and general(s)):
         return False
     if _ALWAYS.search(s) or _LOCAL.search(s) or _BARE_WEATHER.match(s) or _WEATHER_BE.match(s):
         return True
@@ -200,7 +239,7 @@ def _live_clause(s, text, own):
     return False
 
 
-def is_live(turn):
+def _live(turn, strict):
     focus = turn.focus or turn.text
     own = bool(_OWN_ASK.search(focus)) or (turn.qtype in _GENERAL_ASKS and not _EXISTS.match(focus))
     asks = "?" in turn.text
@@ -208,6 +247,16 @@ def is_live(turn):
         # "It's snowing today. Any ideas?" asks about the user's day, not for the weather.
         if asks and "?" not in s and _STATED.match(s):
             continue
-        if _live_clause(s, turn.text, own):
+        if _live_clause(s, turn.text, own, strict):
             return True
     return False
+
+
+def is_live(turn):
+    return _live(turn, True)
+
+
+def live_shape(turn):
+    """Live, or live but for a habitual, seasonal or record cue ("Are banks usually open on
+    Saturdays?"); for the latter the live pointer is only a backstop nothing else beats."""
+    return _live(turn, False)
