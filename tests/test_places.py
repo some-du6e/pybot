@@ -75,6 +75,20 @@ class PlaceAnswers(unittest.TestCase):
         self.says("What is Sweden's currency?", "krona")
         self.says("what do they use for money in kenya", "shilling")
 
+    def test_ancient_places(self):
+        self.says("For history class: what continent was ancient Greece on?", "Europe")
+        self.says("Where was Sumer located?", "Iraq")
+        self.says("Where did the Aztecs live?", "Mexico")
+        self.says("Which continent did the Olmecs live on?", "North America")
+        self.says("Where was the Mali Empire?", "West Africa", "Timbuktu")
+        self.says("What modern country was Carthage in?", "Tunisia")
+        self.says("Where was the Byzantine Empire?", "Constantinople")
+        self.says("Where did the Hittites come from?", "Anatolia")
+        self.says("Where is Great Zimbabwe?", "Zimbabwe")
+        self.says("Where was the Indus Valley civilization?", "Pakistan")
+        self.silent("Where did you go on vacation?")
+        self.silent("Where were you last night?")
+
     def test_pronoun_takes_the_country_from_the_message(self):
         self.says("My pen pal lives in Bhutan. Where is it?", "Himalayas")
 

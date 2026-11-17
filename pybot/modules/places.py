@@ -6,6 +6,7 @@
     "What language do they speak in Brazil?"  -> the main languages
     "What currency does Japan use?"           -> the currency
     "Where is Nairobi?" / "What country is Lima in?" -> the country it is the capital of
+    "Where was Mesopotamia?" / "What continent was ancient Egypt on?" -> knowledge/places/ancient.py
 
 Rows live in pybot/knowledge/places/countries_*.py and share their names and aliases ("holland", "usa",
 "ivory coast") with pybot/knowledge/geography/capitals.py. Each ask fires only when the place is the whole
@@ -18,14 +19,17 @@ import re
 
 from ..core.types import Candidate
 from ..knowledge.geography import capitals as capitals_data
-from ..knowledge.places import countries_africa, countries_americas, countries_asia, countries_europe
+from ..knowledge.places import ancient, countries_africa, countries_americas, countries_asia, countries_europe
 from ..understanding.normalize import normalize
 
 _TABLES = (countries_africa, countries_asia, countries_europe, countries_americas)
 
 _LOC = r"(?: (?:located|situated|found|positioned))?(?: exactly)?(?: on (?:a|the) (?:world )?(?:map|globe)| in the world| geographically| on earth)?"
 _WHERE = [re.compile(p) for p in (
-    r"(?:^| )where (?:exactly |abouts |on earth |in the world )?(?:is|are|was) (?P<x>.+?)" + _LOC + r"$",
+    r"(?:^| )where (?:exactly |abouts |on earth |in the world )?(?:is|are|was|were) (?P<x>.+?)(?: (?:based|centered"
+    r"|centred|from|originally from))?" + _LOC + r"$",
+    r"(?:^| )where (?:did|do) (?P<x>.+?) (?:live|come from|originate|start|begin|develop|rise|settle|exist|flourish"
+    r"|thrive|grow up|build their (?:empire|cities|city|civilization|pyramids|temples))$",
     r"(?:^| )(?:know|tell me|tell us|show me|wondering|wonder|curious|idea|clue|explain|remind me|sure|forgot|find out"
     r"|figure out|understand|learn) where (?P<x>.+?) (?:is|are)" + _LOC + r"$",
     r"(?:^| )(?:what|which) (?:part|region|area) of the (?:world|globe|map) (?:is|are) (?P<x>.+?)(?: located| situated)?(?: in| on)?$",
@@ -33,7 +37,11 @@ _WHERE = [re.compile(p) for p in (
 )]
 _CONT = r"(?:what|which) continent"
 _CONTINENT = [re.compile(p) for p in (
-    r"(?:^| )" + _CONT + r" (?:is|are|was) (?P<x>.+?)(?: (?:located|situated|found))?(?: in| on| part of| a part of| at| considered part of)?$",
+    r"(?:^| )" + _CONT + r" (?:is|are|was|were) (?P<x>.+?)(?: (?:located|situated|found|based|centered))?(?: in| on| part of"
+    r"| a part of| at| considered part of| from)?$",
+    r"(?:^| )" + _CONT + r" (?:did|do|does) (?P<x>.+?) (?:come from|live on|live in|start on|start in|begin on|begin in"
+    r"|develop on|develop in|originate on|originate in|originate from|rise on|exist on|exist in|grow up on|flourish on"
+    r"|flourish in)$",
     r"(?:^| )" + _CONT + r" (?:does|do) (?P<x>.+?) (?:belong to|belong in|lie in|lie on|sit in|sit on|fall in|fall under"
     r"|come under|count as part of|be in|be on|go in|go under)$",
     r"(?:^| )(?P<x>.+?) (?:is|are) (?:in|on|part of|located in|located on|found in|found on) (?:what|which) continent$",
@@ -77,13 +85,17 @@ _CURRENCY = [re.compile(p) for p in (
     r"^(?:the )?(?:currency|money) (?:of|in|used in) (?P<x>.+)$",
 )]
 # "What country is Nairobi in?": capital cities only (landmarks and other cities are not in these tables).
-_WHICH_COUNTRY = re.compile(r"(?:^| )(?:what|which) country (?:is|are) (?P<x>.+?) (?:in|located in|found in|part of)$")
+_WHICH_COUNTRY = re.compile(r"(?:^| )(?:what|which) (?:modern |modern day |present day )?(?:country|countries) "
+                            r"(?:is|are|was|were) (?P<x>.+?) (?:in|located in|found in|part of|in today)$")
 # Words that may trail the place: "Where is Peru located exactly, please?"
 _FILLER = frozenset("please again exactly now currently today nowadays anyway actually really then though right "
                     "located situated found on map globe world in geographically officially mainly mostly usually "
                     "for my our a an homework quiz test class school project assignment trivia real quick".split())
 _PREFIXES = ("the country of ", "the nation of ", "the island nation of ", "the island of ", "the country ",
              "country of ", "the ")
+# Words that may trail an ancient name: "Where did the Maya people live?", "the Inca civilization".
+_ANCIENT_FILLER = _FILLER | frozenset("civilization civilisation civilizations empire empires people peoples kingdom "
+                                      "culture society originally ancient times long ago back".split())
 _PRONOUNS = frozenset(("it", "there", "that country", "this country", "that place", "the country"))
 # Capitals whose names usually mean somewhere else, or need more than one line.
 _CITY_SKIP = frozenset(("victoria", "kingston", "georgetown", "san jose", "washington d c", "washington dc", "hamilton",
@@ -95,11 +107,12 @@ _TRIP = frozenset(("trip", "travel", "traveling", "travelling", "visit", "visiti
 
 _BY_NAME = None
 _BY_CITY = None
+_BY_ANCIENT = None
 _MAXN = 1
 
 
 def _load():
-    global _BY_NAME, _BY_CITY, _MAXN
+    global _BY_NAME, _BY_CITY, _BY_ANCIENT, _MAXN
     if _BY_NAME is not None:
         return
     rows = {}
@@ -126,20 +139,32 @@ def _load():
                 maxn = max(maxn, len(k.split()))
     # A capital that shares its country's name ("Luxembourg", "Djibouti") is answered as the country.
     by_city = {k: v for k, v in by_city.items() if k not in by_name}
-    _BY_NAME, _BY_CITY, _MAXN = by_name, by_city, maxn
+    by_ancient = {}
+    for names, continent, where, when in ancient.ANCIENT:
+        row = {"continent": continent, "where": where, "when": when}
+        for n in names:
+            key = normalize(n)
+            by_ancient.setdefault(key, row)
+            maxn = max(maxn, len(key.split()))
+    _BY_NAME, _BY_CITY, _BY_ANCIENT, _MAXN = by_name, by_city, by_ancient, maxn
 
 
-def _lookup(text, index):
+def _lookup(text, index, prefixes=_PREFIXES, filler=_FILLER):
     """The row when the phrase is one known name plus filler words only, else None."""
-    for prefix in ("",) + _PREFIXES:
+    for prefix in ("",) + prefixes:
         if prefix and not text.startswith(prefix):
             continue
         words = text[len(prefix):].split()
         for n in range(min(_MAXN, len(words)), 0, -1):
             row = index.get(" ".join(words[:n]))
-            if row is not None and all(w in _FILLER for w in words[n:]):
+            if row is not None and all(w in filler for w in words[n:]):
                 return row
     return None
+
+
+def _ancient(text):
+    row = _lookup(text.strip(), _BY_ANCIENT, ("the ", "ancient ", "the ancient "), _ANCIENT_FILLER)
+    return row
 
 
 def _mentioned(text):
@@ -270,12 +295,20 @@ class Places(object):
                 row = self._row(m.group("x"), turn)
                 if row:
                     return Candidate(say(row), score, self.name, "places." + note)
+                old = _ancient(m.group("x")) if note in ("where", "continent") else None
+                if old:
+                    text = old[note] + (" " + old["when"] if old["when"] else "")
+                    return Candidate(text, 0.9, self.name, "places.ancient_" + note)
                 if note == "where":
                     c = self._city(m.group("x"))
                     if c:
                         return c
         m = _WHICH_COUNTRY.search(s)
         if m:
+            old = _ancient(m.group("x"))
+            if old:
+                text = old["where"] + (" " + old["when"] if old["when"] else "")
+                return Candidate(text, 0.9, self.name, "places.ancient_where")
             return self._city(m.group("x"))
         return None
 
