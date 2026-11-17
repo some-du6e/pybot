@@ -51,7 +51,7 @@ class FamilyKnowledgeTest(unittest.TestCase):
             ("How do we tell our kids we're separating?", "family.divorce.tell_kids"),
             ("My cousin keeps asking me for money. What should I do?", "family.money_lending"),
             ("Thanksgiving dinner always turns into a fight about politics. Any advice?", "family.holiday_conflict"),
-            ("My grandpa passed away yesterday.", "family.grief"),
+            ("My grandpa passed away yesterday. How do I cope with this?", "family.grief"),
         ])
 
     def test_grandparents(self):

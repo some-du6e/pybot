@@ -467,6 +467,13 @@ ENTRIES = [
                  "Christmas morning at home."]},
 
     # ---- loss    # ---- loss
+    {"id": "family.eulogy",
+     "any": ["eulogy", "eulogies", "speech at the funeral", "speech at a funeral", "funeral speech",
+             "speak at the funeral", "speak at a funeral", "memorial speech", "speak at the memorial"],
+     "answers": ["Keep it to about 3 to 5 minutes: open with who they were to you, share two or three short stories "
+                 "that show their character, mention what and whom they loved, and close with something you'll carry "
+                 "forward from them. Write it out, read it aloud a few times, and it's okay to pause or get "
+                 "emotional; everyone there is on your side."]},
     {"id": "family.grief",
      "any": ["passed away", "passed on", "died", "death", "funeral", "grieving", "grief", "mourning", "my late",
              "lost my mom", "lost my mum", "lost my dad", "lost my mother", "lost my father", "lost my grandma",
@@ -475,7 +482,7 @@ ENTRIES = [
      "also": [FAMILY + GRANDKIDS],
      "not": KIDS + ["dog", "dogs", "cat", "cats", "pet", "pets", "puppy", "kitten", "hamster", "fish", "bird",
                     "nearly died", "almost died", "phone", "battery", "plant", "plants", "will", "inheritance",
-                    "estate", "history", "cause of death"],
+                    "estate", "history", "cause of death", "eulogy", "eulogies", "speech", "obituary"],
      "answers": ["I'm so sorry for your loss. Grief comes in waves, especially in the first weeks, so be gentle "
                  "with yourself, rest, and lean on the people around you. Sharing stories and photos with family, "
                  "or writing down a favorite memory, can help keep them close, and a grief counselor or support "

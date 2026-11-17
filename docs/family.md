@@ -37,5 +37,8 @@ Answers live in `pybot/knowledge/family/`, one file per sub-topic:
   `LISTS = [r for r in LISTS if r["id"] not in _OFF]` and re-run `swarm eval` (judgments are
   cached, so each run takes about a minute).
 - Outfit asks for family photos belong to `fashion.occasion.photos`; pets in a family belong to Pets.
-- Shared news with no question ("My sister just had a baby!", "I have a lot of cousins") still
-  gets the general family fallback; it needs a reply that reacts first and asks a follow-up.
+- Shared news with no question ("My sister just had a baby!", "I have a lot of cousins") goes to
+  `pybot/modules/family_news.py` (0.85, 0.78 for "big family" statements): a reaction, one useful
+  point and a follow-up question, with the relative echoed from the user's words ("your sister ...
+  her"). It stays quiet on asks, stated needs ("...and I need a dress"), worries ("dreading it")
+  and pets, so knowledge entries answer those.
