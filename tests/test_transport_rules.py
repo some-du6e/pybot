@@ -9,7 +9,7 @@ import unittest
 from pybot import Bot
 
 MINE = ("carpool.cost", "carpool.downsides", "carpool.pros_cons", "carpool.worth", "carpool.rules", "transit.worth",
-        "transit.benefits", "transit.downsides")
+        "transit.downsides")
 PREFIX = ("transport.rules.", "transport.road_trip.", "transport.commute.")
 
 LANDS = [
@@ -36,7 +36,8 @@ LANDS = [
     ("Are there apps that can match me with people to carpool with?", "transport.commute.carpool_apps"),
     # commuting
     ("I'm thinking about switching from driving to public transit for my commute. Is it worth it?", "transit.worth"),
-    ("What are the benefits of using public transportation every day?", "transit.benefits"),
+    # No transit benefits cell: the examples list answers it (a cell lost a val reply to it).
+    ("What are the benefits of using public transportation every day?", "transport.public_transit_benefits"),
     ("What are the disadvantages of public transport?", "transit.downsides"),
     ("I'm wondering how long the average commute is in the US.", "transport.commute.average_time"),
     ("My commute is 70 minutes each way. How long is too long?", "transport.commute.average_time"),

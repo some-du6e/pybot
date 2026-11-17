@@ -69,8 +69,8 @@ _ASKS = (
     ("heard", re.compile(r".*(?:^| )are you familiar with (?P<s>.+)$")),
     ("def", re.compile(r".*(?:^| )(?:can|could|would|will) you (?:please )?(?:tell me|explain|explain to me|describe)"
                        r" what (?P<s>.+?) (?:is|are|means|mean)$")),
-    ("def", re.compile(r".*(?:^| )(?:do you know|i do not know|i am not sure|not sure|i wonder|i was wondering|"
-                       r"i would like to know|i want to know|i need to know|i am curious|asked me|asked us|asked)"
+    ("def", re.compile(r".*(?:^| )(?:do you know|i do not know|i am not sure|not sure|i wonder|wondering|"
+                       r"i would like to know|i want to know|i need to know|curious|asked me|asked us|asked)"
                        r" what (?P<s>.+?) (?:is|are|means|mean|was|were)(?: and .+)?$")),
     ("def", re.compile(r".*(?:^| )what is the (?:significance|symbolism|importance|origin) of (?P<s>.+)$")),
     # "What do cherry blossoms symbolize in Japan?", "Why are cows sacred in India?": answered only by a
@@ -119,6 +119,11 @@ _QUALIFIER = re.compile(r" (?:in|on|at|during|within|when|while|inside|among|for
 _NOT_AFTER_THE = frozenset(("time", "weather", "matter", "date", "day", "temperature", "forecast", "score", "news",
                             "point", "answer", "problem", "deal", "plan", "catch", "rush", "difference", "price",
                             "cost", "population", "capital", "result", "word", "story"))
+# "I'm riding the bus every day now. What's the etiquette?" asks for that place's manners, not what
+# etiquette means: with "the", the definition only backs up answers that know the place (0.5, below
+# transport_modes cells and knowledge entries about it, above the ask-for-details fallback).
+_SITUATIONAL = frozenset(("etiquette", "manners"))
+_SITUATIONAL_SCORE = 0.5
 # Names people ask about for a current value ("what's the weather forecast for tomorrow", "the
 # exchange rate for euros", "the time zone in tokyo"): with "the" and a qualifier, that is not a definition ask.
 _LIVE = frozenset(("weather forecast", "forecast", "air quality", "air quality index", "aqi", "uv index", "pollen count",
@@ -252,7 +257,7 @@ class Glossary(object):
             return None, 0.0
         t = self._pick(s, wordset)
         if t:
-            return t, 0.78
+            return t, (_SITUATIONAL_SCORE if had_the and s in _SITUATIONAL else 0.78)
         sport, _, rest = s.partition(" ")
         if sport in _SPORT_WORD and rest:
             # "What does a hockey goalie do?": the sport word qualifies a term of that sport, so only an
@@ -268,7 +273,7 @@ class Glossary(object):
             if head:
                 t = self._pick(head, wordset)
                 if t:
-                    return t, 0.74
+                    return t, (_SITUATIONAL_SCORE if had_the and head in _SITUATIONAL else 0.74)
         m = _HEAD_NOUN.search(s)
         if m and m.start() > 0:
             t = self._pick(s[:m.start()], wordset)
