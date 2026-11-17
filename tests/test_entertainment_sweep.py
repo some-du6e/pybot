@@ -173,6 +173,25 @@ CASES = [
     ("How much is a Hulu subscription?", "ent.screen.streaming_prices"),
     ("How can I make movie nights at home feel like a real cinema?", "ent.screen.movies_at_home"),
     ("How do I spot misinformation online?", "ent.screen.fake_news"),
+    # making films
+    ("I'd love to start making short films with my phone. Any tips?", "ent.insider.make_films"),
+    ("What does it take to become a movie director?", "ent.insider.become_director"),
+    # films by qualifier and "something like X"
+    ("Can you suggest some films set in New York?", "ent.movie_lists.set_in_new_york"),
+    ("What are some good 90s movies?", "ent.movie_lists.decade_90s"),
+    ("What are the most famous movie quotes?", "ent.movie_lists.quotes"),
+    ("Who are the greatest film directors?", "ent.movie_lists.directors"),
+    ("Can you recommend some Korean films?", "ent.movie_lists.korean"),
+    ("What are some inspiring movies?", "ent.movie_lists.inspiring"),
+    ("Any movies with a great plot twist?", "ent.movie_lists.plot_twist"),
+    ("What are some good heist movies?", "ent.movie_lists.heist"),
+    ("Any good films about space?", "ent.movie_lists.space"),
+    ("Are there legal ways to stream films for free?", "ent.movie_lists.free_to_watch"),
+    ("What are the best sites for movie reviews?", "ent.movie_lists.reviews"),
+    ("Any ideas for a themed movie night?", "ent.movie_lists.movie_night"),
+    ("Which movies are coming out soon?", "ent.movie_lists.upcoming"),
+    ("Any films like Knives Out?", "ent.movie_lists.like_title"),
+    ("I just finished Squid Game. What should I watch next?", "ent.movie_lists.like_title"),
 ]
 
 # Near misses: the word that triggers a new row is used in another sense or another area.
@@ -215,6 +234,19 @@ NEAR_MISSES = [
     "I'm visiting Cannes next month. Tell me about the city.",
     "lol what is this?",
     "Is ballet good exercise for adults?",
+    "Are there long lines at the cinema on Fridays?",
+    "What shorts should I wear to the movies?",
+    "Who is the director of the movie Titanic?",
+    "What should I watch with friends? Something like a comedy?",
+    "How do I turn on subtitles for movies on Netflix?",
+    "I would like to watch something on Wednesday.",
+]
+
+# Camera film and plastic film are not the movies (senses.SENSES "film films").
+FILM_SENSES = [
+    "Where can I get my film developed?",
+    "Is it worth shooting on 35mm film?",
+    "Should I buy cling film or foil?",
 ]
 
 # A trigger stem must not match a longer word that only shares its letters (senses.PREFIX_EXCEPTIONS).
@@ -262,8 +294,13 @@ class EntertainmentSweep(unittest.TestCase):
             got = bot.respond(msg)
             note = got.note or ""
             self.assertFalse(note.startswith(("ent.outings.", "ent.stage.", "ent.screen.", "ent.reading.",
-                                              "ent.games.", "ent.insider.", "ent.picks.", "ent.facts.")),
+                                              "ent.games.", "ent.insider.", "ent.picks.", "ent.facts.",
+                                              "ent.movie_lists.")),
                              msg + " -> " + note)
+        for msg in FILM_SENSES:
+            bot.reset()
+            note = bot.respond(msg).note or ""
+            self.assertFalse(note.startswith(("ent.", "media.")), msg + " -> " + note)
 
     def test_prefix_senses(self):
         bot = Bot(seed=3)

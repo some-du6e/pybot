@@ -7,8 +7,11 @@ Where the answers live:
   outings and shows (`outings.py`, `stage.py`), ratings, awards, streaming and what to watch for a
   mood or a person (`screen.py`), books and podcasts (`reading.py`), games (`games.py`), how things
   work from the inside (`insider.py`), picks by genre or platform (`picks.py`) and record holders,
-  award shows, festivals and game titles by name (`facts.py`).
-- `pybot/trends/media.py`, `pybot/trends/entertainment.py`: "popular right now" (0.72 to 0.76).
+  award shows, festivals and game titles by name (`facts.py`), films by qualifier (set in a city, a
+  decade, a country, quotes, directors, soundtracks...) and "something like X" (`movie_lists.py`).
+- `pybot/trends/media.py`, `pybot/trends/entertainment.py`: "popular right now" (0.72 to 0.76); the
+  genre rows (horror films, sitcoms, crime shows, kids' games...) are rank 3, so they beat the general
+  film, TV and games rows.
 - `pybot/topics/leisure.py`: fallback topic rows (0.05), the last resort.
 
 What #142 found (160 invented probes in `tests/probes_entertainment.py`, 60 dev-shaped siblings):
@@ -27,3 +30,22 @@ What #142 found (160 invented probes in `tests/probes_entertainment.py`, 60 dev-
   now blocks it. Check stems against longer words before adding a starred trigger.
 - The live module (0.85) takes "this year", "these days", "touring", "tickets" and "on Netflix";
   those asks are #128's.
+
+Where val Entertainment prompts go (ablations against a fresh main, 2026-11-17; read the
+Entertainment row of `report --by-category`, val 30.46 on main):
+
+| path off | Entertainment val |
+|---|---|
+| examples `ent.*` list rows | 20.12 (spread over all four quarters of the rows) |
+| live events | 28.67 |
+| glossary, compare, devices, verdicts | 29.29 |
+| trends media rows | 29.33 |
+| fallback `ent.*` topic rows | 30.33 |
+| every knowledge entry | 30.42 |
+| the 18 small modules | 30.46 |
+
+So val's Entertainment asks reach the list rows, not knowledge entries: new knowledge rows can only
+win them by matching what the lists match. The fallback `ent.*` rows fire on 20 val replies in other
+areas; with all of them off val gains 0.06 and dev loses 0.5. `ent.movies` alone lost one val list ask
+(+0.05 with it off; a `list` slot recovers a little), and `ent.tv` one (+0.01). Bisect further under
+task #185.
