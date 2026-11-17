@@ -26,6 +26,11 @@ from ..core import registry
 from ..core.types import Candidate
 from ..understanding.live import is_live
 
+try:  # Place names for "I'm flying to Paris, any tips?" (a trip ask, not a flying ask).
+    from .travel_destinations import find_places as _find_places
+except ImportError:  # pragma: no cover - the travel module is optional here
+    _find_places = None
+
 # Aspect detectors, in priority order: when the ask names several, the first listed wins
 # ("safety tips for kids on the bus" is a kids ask). Matched as whole words on normalized text.
 ASPECTS = [
@@ -141,6 +146,12 @@ _INTENT = re.compile(r"\b(take|taking|took|ride|riding|rode|use|using|try|trying
                      r"|buy|buying|bought|get|getting|rent|renting|hire|hiring|considering|consider|thinking of|thinking about"
                      r"|planning to|switch to|switching to|start|starting|commute by|commuting by|travel by|traveling by"
                      r"|travelling by|go by|going by|fly|flying|order|ordering|call|calling|on|by)( (a|an|the|my|our|some|\w+))?\s*$")
+# "Flying to Denver next week, any tips?" asks about the trip; "taking the bus to work" does not.
+_DESTINATION = re.compile(r"^( (out|off|back|over|down|up))? (to|for) (?!(work|school|class|classes|the office|my office|the airport|the station|campus|college"
+                          r"|uni|university|home|the first time|my first|first|a first|commut\w*)\b)[a-z]")
+# Records answer world-level asks; "the oldest subway in the US" is about somewhere else.
+_WORLD = re.compile(r"\b(world|ever|earth|of all time|in history|globally|planet)\b")
+_SCOPED = re.compile(r"\b(in|of|across|around) (the )?[a-z]+")
 _CARRIED = re.compile(r"\b(take|bring|carry|taking|bringing|carrying|put|load|with) (my|a|our|the|an|his|her)( \w+)?\s*$")
 
 SCORE = 0.70
@@ -165,7 +176,8 @@ def _load():
     for mod in registry.data_modules("pybot.knowledge.transport"):
         for raw in getattr(mod, "MODES", ()):
             m = dict(raw)
-            m["_names"] = _rx("|".join(m["names"]))
+            # Longest fragment first: alternation takes the first that matches ("flying out" over "flying").
+            m["_names"] = _rx("|".join(sorted(m["names"], key=len, reverse=True)))
             m["_not"] = _rx("|".join(m["not"])) if m.get("not") else None
             m["_need"] = _rx("|".join(m["need"])) if m.get("need") else None
             m["_unless"] = _rx("|".join(m["unless"])) if m.get("unless") else None
@@ -227,7 +239,7 @@ def _cell(mode, aspect, text):
         if a == "records":
             records = mode.get("records") or {}
             key = "oldest" if aspect == "history" else _record_key(text)
-            if key and records.get(key):
+            if key and records.get(key) and (_WORLD.search(text) or not _SCOPED.search(text)):
                 return records[key], a
         elif a == "pros_cons" and not mode.get("pros_cons"):
             pros, cons = mode.get("benefits"), mode.get("downsides")
@@ -276,6 +288,14 @@ class TransportModes(object):
     def warm(self):
         _load()
 
+    @staticmethod
+    def _trip(turn, found, mid):
+        """True when a generic ask is really about a destination: a known place in the message, or
+        the mode followed by "to <somewhere>" that is not a commute ("flying to Denver")."""
+        if _find_places is not None and any(not adj for _, _, adj, _ in _find_places(turn)):
+            return True
+        return any(m == mid and _DESTINATION.search(turn.text[end:end + 40]) for _, end, m in found)
+
     def propose(self, turn, ctx):
         text = turn.text
         if _LIVE.search(text) or (is_live(turn) and not _PLACE.search(text)):
@@ -302,6 +322,8 @@ class TransportModes(object):
             if aspect == "safety" and _HEALTH.search(text):
                 return []
             mid = _primary(turn, found, focus_ids, aspect)
+            if aspect in GENERIC and mid not in focus_ids and self._trip(turn, found, mid):
+                return []
             reply, used = _cell(_BY_ID[mid], aspect, focus if from_focus else text)
             if reply is None:
                 continue

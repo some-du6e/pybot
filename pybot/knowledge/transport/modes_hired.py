@@ -49,6 +49,9 @@ MODES = [
      "cost": "Uber and Lyft prices combine a base fare, per-mile and per-minute rates and a booking fee, so a typical "
              "15- to 20-minute city ride often costs about $15 to $30 in the US, more at rush hour, late at night or in "
              "bad weather when surge pricing kicks in. Compare both apps, and schedule airport rides ahead.",
+     "tickets": "You don't usually need to, since a car typically arrives within a few minutes in cities, but for an "
+                "early-morning airport run or a busy holiday you can schedule a ride ahead in the Uber or Lyft app, up to "
+                "30 days in advance. Scheduling locks in a price estimate and a pickup time.",
      "tipping": "Tipping on Uber and Lyft isn't required, but in the US it's customary to tip 15 to 20% or a few dollars "
                 "in the app after the ride, and drivers keep all of it. Tip a bit more for help with heavy bags, a long "
                 "wait or bad weather.",

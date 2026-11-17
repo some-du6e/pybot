@@ -113,6 +113,21 @@ class TransportModesTest(unittest.TestCase):
         self.not_ours("What are some good apps for learning to code?")
         self.not_ours("My shopping trolley wheel is broken. Any tips?")
 
+    def test_trip_asks_belong_to_the_destination(self):
+        # "Any tips?" with a destination is about the trip, not about flying or trains.
+        self.not_ours("I'm flying to Rome next month. Any tips?")
+        self.not_ours("We're taking the train to Chicago for a wedding. Anything we should know?")
+        self.not_ours("I'm flying out to see my sister in Denver. Any advice?")
+        # A first-time or situational ask still is ours.
+        self.says("I'm flying for the first time next week. Any tips?", "plane.first_time", "first flight")
+        self.says("I'm flying to Lisbon with my baby. Any advice?", "plane.kids", "lap")
+        self.says("Starting to take the bus to work next week. Any tips?", "bus.tips", "pass")
+
+    def test_records_need_a_world_scope(self):
+        self.says("What's the fastest plane ever built?", "plane.records", "Concorde")
+        self.not_ours("What's the oldest subway in the US?")
+        self.not_ours("Which is the busiest airport in Europe?")
+
     def test_specific_ask_without_a_cell_stays_silent(self):
         # Carpool safety is answered by the topic fallback; no generic carpool tips instead.
         self.not_ours("Any safety tips for carpooling with strangers?")

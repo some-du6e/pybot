@@ -55,6 +55,9 @@ MODES = [
                 "personal item like a backpack, though basic economy and budget fares may include only the personal "
                 "item. Liquids go in containers of 100 ml (3.4 oz) or less in one clear bag, and checked bags are usually "
                 "capped at 23 kg (50 lb).",
+     "tips": "Check in online 24 hours ahead, travel carry-on only if you can, and get to the airport 2 hours early for a "
+             "domestic flight or 3 for an international one. On board, drink plenty of water, walk the aisle every couple "
+             "of hours on long flights, and bring a neck pillow, headphones and a charged power bank.",
      "first_time": "For your first flight, check in online 24 hours before, and get to the airport about 2 hours early for "
                    "a domestic flight or 3 for an international one. Pack liquids in 100 ml bottles in a clear bag, keep "
                    "your ID and boarding pass handy at security, and be at the gate when boarding starts, usually 30 to 45 "

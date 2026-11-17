@@ -11,7 +11,8 @@ MODES = [
      "rules": "Traffic laws are set by each state or country, so take a quick look at the local DMV or transport website "
               "for where you're driving. The basics are much the same: obey posted speed limits, everyone buckles up, "
               "many places ban handheld phones while driving, and beach and tourist towns often add their own parking "
-              "and permit rules.",
+              "and permit rules. Driving abroad, many countries also want an International Driving Permit with your "
+              "license.",
      "alternatives": "The main alternatives to driving are public transit, a bike or e-bike for trips under about 5 to 10 "
                      "miles, walking for short ones, carpooling or a vanpool with coworkers, and car sharing or a rental "
                      "for the occasional big trip. Mixing them, like biking to the train, covers most needs.",
