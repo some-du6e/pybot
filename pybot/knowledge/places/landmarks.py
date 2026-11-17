@@ -14,8 +14,8 @@ Capital cities are answered from pybot/knowledge/geography/capitals.py, so they 
 LANDMARKS = [
     # Buildings and monuments
     ("the Eiffel Tower", ["eiffel tower"], "Europe",
-     "The Eiffel Tower is in Paris, France, on the Champ de Mars beside the Seine River. It was built for the 1889 "
-     "World's Fair and stands about 330 m (1,083 ft) tall."),
+     "The Eiffel Tower is in Paris, France, on the Champ de Mars beside the Seine River. Gustave Eiffel's company "
+     "finished it in 1889, and at about 330 m (1,083 ft) it is still the tallest structure in Paris."),
     ("the Statue of Liberty", ["statue of liberty", "lady liberty"], "North America",
      "The Statue of Liberty stands on Liberty Island in New York Harbor, in New York City. France gave it to the "
      "United States in 1886."),
