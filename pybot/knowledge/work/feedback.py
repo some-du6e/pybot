@@ -32,7 +32,8 @@ ENTRIES = [
      "answers": ["Use the SBI model: describe the Situation, the specific Behavior and its Impact ('In Tuesday's "
                  "client call, you interrupted twice and she seemed frustrated'). Do it privately and soon, ask for "
                  "their view, agree on one next step, and give praise just as specifically, and more often than "
-                 "criticism."]},
+                 "criticism. "
+                 "What's the feedback about?"]},
     {"id": "work.feedback.receive",
      "any": ["negative feedback", "critical feedback", "harsh feedback", "tough feedback", "bad feedback",
              "constructive criticism", "criticism", "criticized", "criticised", "criticizes me", "criticises me",
@@ -46,7 +47,8 @@ ENTRIES = [
      "not": NOT_PRODUCT + FAMILY + SCHOOL + MANAGER_SIDE + ["give", "giving", "how do i deliver", "deliver"],
      "answers": ["Listen without defending yourself, thank them, and ask for a concrete example and what good "
                  "would look like. Give yourself a day to cool off, separate the useful part from the delivery, "
-                 "then come back with a short plan; checking in a few weeks later shows you took it seriously."]},
+                 "then come back with a short plan; checking in a few weeks later shows you took it seriously. "
+                 "What was the feedback about?"]},
     {"id": "work.feedback.ask",
      "any": ["ask for feedback", "asking for feedback", "ask my boss for feedback", "ask my manager for feedback",
              "get feedback", "getting feedback", "get more feedback", "request feedback", "requesting feedback",
@@ -58,7 +60,8 @@ ENTRIES = [
      "not": NOT_PRODUCT + FAMILY + SCHOOL,
      "answers": ["Ask specific questions instead of 'Any feedback?': try 'What's one thing I could do better in "
                  "client meetings?' or 'What should I keep doing?'. Asking regularly, at the end of projects or in "
-                 "one-on-ones, makes honest answers easier, and thanking people for criticism keeps it coming."]},
+                 "one-on-ones, makes honest answers easier, and thanking people for criticism keeps it coming. "
+                 "Do you have regular one-on-ones with your manager?"]},
     {"id": "work.feedback.underperformer",
      "any": ["underperform*", "not performing", "poor performance", "performance issue*", "performance problem*",
              "not meeting expectations", "falling behind", "keeps missing deadlines", "misses deadlines",
@@ -72,5 +75,6 @@ ENTRIES = [
      "weight": 0.05,
      "answers": ["Prepare specific examples and the standard you expect, then talk privately and early, not as a "
                  "surprise at review time. Describe the gap, ask what's getting in the way, agree on two or three "
-                 "concrete goals with dates and the support you'll give, and follow up regularly in writing."]},
+                 "concrete goals with dates and the support you'll give, and follow up regularly in writing. "
+                 "Have you already talked with them about it?"]},
 ]

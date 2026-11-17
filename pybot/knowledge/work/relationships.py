@@ -36,7 +36,8 @@ ENTRIES = [
      "answers": ["Talk to them directly first: ask what's causing the delays and agree on a realistic revised "
                  "schedule with written milestones and a short weekly check-in. Keep a record of each missed "
                  "date, use the penalty or exit terms in your contract if it continues, and line up a backup "
-                 "supplier so one vendor can't hold your whole project up."]},
+                 "supplier so one vendor can't hold your whole project up. "
+                 "Is this a one-off slip or a pattern?"]},
     {"id": "work.vendor.relationship",
      "any": VENDOR,
      "also": [["relationship*", "work with", "working with", "manage", "managing", "management", "deal with",
@@ -47,7 +48,8 @@ ENTRIES = [
      "answers": ["Treat key vendors like partners: put expectations in writing (prices, delivery dates, quality "
                  "standards), name one contact on each side, and hold short regular check-ins. Pay on time and "
                  "share your forecasts early so they can plan; reliable, easy customers usually get priority when "
-                 "supplies or schedules get tight, and comparing two or three quotes keeps prices honest."]},
+                 "supplies or schedules get tight, and comparing two or three quotes keeps prices honest. "
+                 "What do they supply for you?"]},
 
     # ---- clients and customers
     {"id": "work.client.difficult",
@@ -60,7 +62,8 @@ ENTRIES = [
      "answers": ["Stay calm and let them finish, then acknowledge the problem in their terms ('So the delivery "
                  "was late twice, and that set you back'). Focus on what you can do, offer a clear next step or "
                  "two options, confirm it in writing and follow through. If they turn abusive, it's fine to set a "
-                 "limit or bring in your manager."]},
+                 "limit or bring in your manager. "
+                 "What is the client unhappy about?"]},
     {"id": "work.client.scope_changes",
      "any": ["keeps changing", "keep changing", "changes their mind", "changing their mind", "change their mind",
              "changed their mind", "scope creep", "keeps adding", "keep adding", "extra requests", "more revisions",
@@ -70,7 +73,8 @@ ENTRIES = [
      "answers": ["Agree the scope, price and deadline in writing before you start, then treat every change as a "
                  "new request: 'Happy to add that; it adds two days and $300, shall I go ahead?' Capping the "
                  "number of revisions in the contract and keeping a short change log keeps things friendly while "
-                 "protecting your time."]},
+                 "protecting your time. "
+                 "Do you have the original scope in writing?"]},
     {"id": "work.client.relationship",
      "any": ["relationship*", "rapport", "trust", "loyal*", "retain*", "keep my clients", "keep clients",
              "keeping clients", "happy", "satisf*", "impress*", "win over", "communicat*", "check in", "follow up"],
@@ -79,7 +83,8 @@ ENTRIES = [
      "answers": ["Be reliable and easy to reach: reply within a business day, set clear expectations at the start, "
                  "and send short updates before they have to ask. Listen for what they really need, flag problems "
                  "early with a fix ready, and check in after the work is done; clients stay for trust and "
-                 "responsiveness more than for price."]},
+                 "responsiveness more than for price. "
+                 "What kind of clients do you work with?"]},
     {"id": "work.customer_service.skills",
      "any": ["customer service", "customer care", "customer experience", "serving customers", "service skills",
              "helping customers", "dealing with customers", "deal with customers", "customer facing",
@@ -94,7 +99,8 @@ ENTRIES = [
      "answers": ["Great customer service comes down to listening fully, staying calm and friendly, and owning the "
                  "problem until it's solved. Greet people quickly, use their name, explain what you can do rather "
                  "than what you can't, and follow up when you promise to; a complaint handled well often builds "
-                 "more loyalty than a smooth sale."]},
+                 "more loyalty than a smooth sale. "
+                 "What kind of customers do you deal with most?"]},
 
     # ---- team, coworkers and manager
     {"id": "work.team.communication",
@@ -105,7 +111,8 @@ ENTRIES = [
      "answers": ["Start with clarity: agree as a team on goals, who owns each task and the deadlines, and keep them "
                  "where everyone can see, like a shared board in Trello or Asana. Add a short weekly check-in for "
                  "progress and blockers, confirm decisions in writing, and if one person seems frustrated, talk "
-                 "with them one-on-one early."]},
+                 "with them one-on-one early. "
+                 "Is your team in one office or remote?"]},
     {"id": "work.coworkers.communication",
      "any": COMMUNICATE + ["communication skill*", "listening skill*", "active listening", "listen better",
                            "better listener", "get my point across", "express myself"],
@@ -116,7 +123,8 @@ ENTRIES = [
      "answers": ["The habit that helps most is active listening: give people your full attention, let them "
                  "finish, and repeat back the key point ('So you need the figures by Thursday?'). Keep your own "
                  "messages short with the ask up front, use chat for quick things and a call or face-to-face for "
-                 "anything sensitive, and confirm decisions in writing."]},
+                 "anything sensitive, and confirm decisions in writing. "
+                 "Is it one coworker or the team in general?"]},
     {"id": "work.manager.communication",
      "any": COMMUNICATE + ["relationship with my", "get along with my", "work with my", "working with my",
                            "work better with", "manage up", "managing up", "keep my boss", "keep my manager",
@@ -130,7 +138,8 @@ ENTRIES = [
      "answers": ["Ask your manager how they like updates, whether quick messages, email or a weekly one-on-one, "
                  "and send a short weekly summary: what's done, what's next and where you need help. When "
                  "instructions are vague, repeat them back with the deadline and priority, and bring problems "
-                 "with a suggested fix; it builds trust fast."]},
+                 "with a suggested fix; it builds trust fast. "
+                 "How does your manager usually prefer to communicate?"]},
     {"id": "work.coworkers.relationships",
      "any": ["relationship*", "rapport", "get to know", "bond with", "bonding with", "connect with", "connecting with",
              "friends with", "make friends", "making friends", "closer to", "get along better", "fit in",
@@ -142,7 +151,8 @@ ENTRIES = [
      "answers": ["Small, regular contact builds work relationships: say hello, remember what people tell you "
                  "about their weekend or family, join coffee breaks and team lunches, and ask colleagues for "
                  "their advice. Be reliable, offer help when you can and give credit in public; people warm "
-                 "quickly to coworkers who make their day easier."]},
+                 "quickly to coworkers who make their day easier. "
+                 "Are you fairly new on the team?"]},
 
     # ---- everyday communication at work
     {"id": "work.communication.email",
@@ -159,7 +169,8 @@ ENTRIES = [
      "answers": ["Use a clear subject line ('Budget review: approval needed by Friday'), put your main point or "
                  "request in the first two lines, and keep the rest to a few short sentences or bullets. Open with "
                  "'Hi Sarah,' sign off with 'Thanks,' and your name, and reread it once for tone and typos before you "
-                 "hit send."]},
+                 "hit send. "
+                 "What's the email about?"]},
     {"id": "work.communication.speak_up",
      "any": ["speak up", "speaking up", "voice my opinion*", "voice my ideas", "share my ideas", "sharing my ideas",
              "contribute in meetings", "contributing in meetings", "participate in meetings", "participating in meetings",
@@ -172,5 +183,6 @@ ENTRIES = [
      "weight": 0.05,
      "answers": ["Prepare one point or question before each meeting and say it in the first 10 minutes; the longer "
                  "you wait, the harder it gets. Building on someone else's idea ('To add to Sam's point...') is an "
-                 "easy way in, and if you get talked over, a calm 'I'd like to finish my thought' works."]},
+                 "easy way in, and if you get talked over, a calm 'I'd like to finish my thought' works. "
+                 "Are these big meetings or small team ones?"]},
 ]
