@@ -133,7 +133,9 @@ ENTRIES = [
      "not": ["work life", "work-life", "life balance", "balance sheet", "bank balance", "account balance",
              "balanced diet", "balance my", "hormone*", "budget", "credit", "ph balance", "tire", "tires",
              "wheel", "wheels", "bike", "skateboard", "surfboard", "chemical", "equation*", "school and",
-             "work and", "job and", "study", "studying", "career"],
+             "work and", "job and", "study", "studying", "career",
+             # a pose ask is yoga's ("Which yoga pose helps with balance?", fitness.yoga.poses)
+             "pose", "poses", "asana", "asanas"],
      "answers": ["Stand on one leg while you brush your teeth, working up to 30 seconds a side, then try it with "
                  "your eyes closed or on a cushion. Heel-to-toe walking, single-leg deadlifts, step-ups, lunges and "
                  "yoga or tai chi all build balance, and strong legs and a strong core help most. A few minutes "
