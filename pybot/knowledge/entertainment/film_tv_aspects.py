@@ -199,4 +199,96 @@ ENTRIES = [
                  "a studio tour or fan experience. Etsy is great for unique fan-made pieces you won't find in "
                  "stores."],
      "ask": "Which show are they into?"},
+    # Screen asks beyond what to watch
+    {"id": "ent.film_tv.post_credits",
+     "any": ["post credit*", "post credits", "after credits", "after the credits", "end credit*", "mid credit*",
+             "credits scene*", "credit scene*", "stinger", "stingers", "during the credits", "through the credits"],
+     "not": ["credit card*", "credit score*", "tax credit*"],
+     "answers": ["Post-credit scenes reward fans who stay and tease what's coming next. Marvel made them a habit "
+                 "after Nick Fury's surprise appearance at the end of Iron Man in 2008 set up The Avengers: a "
+                 "mid-credits scene usually pays off a joke or loose end, while the very last one hints at the "
+                 "next film. MediaStinger tells you whether a movie has one before you go."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "ent.film_tv.limited_series",
+     "any": ["limited series", "miniseries", "mini series", "anthology series", "anthology show*",
+             "anthology season*", "limited run series"],
+     "answers": ["A limited series, or miniseries, tells one complete story in a set run of episodes, usually four "
+                 "to ten, with no further seasons planned; Chernobyl, The Queen's Gambit and Baby Reindeer are "
+                 "examples. An anthology series, like True Detective, Fargo or Black Mirror, tells a new story with "
+                 "new characters each season or episode, so you can start anywhere."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "ent.film_tv.show_cancelled",
+     "any": ["cancel*", "canceled", "cancelled", "axed", "get the axe", "renew*", "picked up for"],
+     "also": [["show", "shows", "series", "season", "seasons", "sitcom*", "netflix", "hbo", "hulu", "network*",
+               "streamer*", "tv", "television"]],
+     "not": ["subscription*", "membership*", "account", "free trial", "refund*", "billing", "charge*", "plan",
+             "plans", "cancel netflix", "cancel my netflix", "cancel hulu", "cancel my hulu", "cancel disney",
+             "cancel max", "cancel hbo", "order", "flight*", "wedding", "meeting*", "appointment*", "concert*",
+             "gig*", "tour", "game", "match", "license", "passport"],
+     "answers": ["Shows usually get cancelled because the audience isn't big enough for what they cost. Streamers "
+                 "like Netflix look closely at how many people start a season and finish it within the first few "
+                 "weeks, and every new season costs more as cast and crew pay rises, so a well-reviewed show with "
+                 "modest viewing often loses out. Networks weigh ratings and ad money too, and fan campaigns have "
+                 "rescued a few, like Brooklyn Nine-Nine and Lucifer."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "ent.film_tv.avoid_spoilers",
+     "any": ["spoiler*", "spoiled", "spoil it", "spoil the", "spoiling it", "spoiling the"],
+     "also": [["avoid", "avoiding", "dodge", "stay away", "steer clear", "escape", "keep away", "block", "mute",
+               "how do i", "how can i", "tips", "without", "behind", "catch up", "catching up", "ruin*"]],
+     "not": ["food", "milk", "fruit", "meat", "leftover*", "fridge", "child", "kid", "kids", "grandkid*", "car",
+             "cars", "dog", "dogs", "baby", "brat*"],
+     "answers": ["Mute the show's title, the characters' names and its hashtags on X, Instagram, TikTok and Reddit, "
+                 "and turn off entertainment news alerts until you catch up. Steer clear of YouTube's home page and "
+                 "comment sections, the worst places for spoilers, ask friends to keep group chats clean, and try "
+                 "to watch within a few days of each release, when staying in the dark is easiest."],
+     "ask": "Which show are you catching up on?"},
+    {"id": "ent.film_tv.long_movies",
+     "any": ["so long", "too long", "longer", "long these days", "long nowadays", "three hours", "3 hours",
+             "runtime*", "run time*", "running time*"],
+     "also": [["movie", "movies", "film", "films", "blockbuster*", "marvel"], ["why", "how come", "reason",
+                                                                              "reasons"]],
+     "not": ["how long is", "how long does", "how long do", "how long will", "how long until", "how long before",
+             "come out", "streaming", "line", "lines", "queue*", "wait*", "trailer*", "ads"],
+     "answers": ["Big films have grown longer because studios want an event worth the ticket price, star "
+                 "directors like Christopher Nolan and Martin Scorsese have the clout to keep long cuts, and "
+                 "franchise films pack in more characters and setups for sequels; Oppenheimer runs three hours and "
+                 "Killers of the Flower Moon nearly three and a half. The typical film is still around two hours, "
+                 "though."],
+     "ask": ""},
+    {"id": "ent.film_tv.directors_cut",
+     "any": ["director s cut", "directors cut", "director cut", "extended edition*", "extended cut*",
+             "extended version*", "theatrical cut*", "theatrical version*", "snyder cut", "unrated cut",
+             "unrated version*"],
+     "answers": ["The theatrical cut is the version shown in cinemas, often trimmed for running time or at the "
+                 "studio's request, while a director's cut or extended edition restores scenes the director "
+                 "wanted, like Blade Runner's Final Cut or Kingdom of Heaven's much-praised director's cut. The "
+                 "Lord of the Rings extended editions add about two hours across the trilogy and are worth it for "
+                 "fans, but the theatrical versions are tighter for a first watch."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "ent.film_tv.laugh_track",
+     "any": ["laugh track*", "canned laugh*", "laughing track*", "fake laugh*", "laughter track*",
+             "studio audience*"],
+     "also": [["sitcom*", "show", "shows", "tv", "series", "comedy", "comedies", "friends", "big bang theory",
+               "seinfeld", "office", "why", "real", "fake"]],
+     "not": ["ticket*", "be in", "join", "attend", "audition*"],
+     "answers": ["Laugh tracks began in the 1950s, when producers wanted TV comedies to feel like a night at the "
+                 "theater and cue viewers at home to laugh, using sound engineer Charley Douglass's 'laff box'. "
+                 "Many sitcoms, like Friends and The Big Bang Theory, were taped in front of a real studio audience, "
+                 "with the laughter cleaned up afterwards, while single-camera comedies like The Office and Abbott "
+                 "Elementary skip it."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "ent.film_tv.criterion",
+     "any": ["criterion collection", "criterion channel", "criterion edition*", "criterion release*",
+             "criterion blu ray*", "criterion disc*", "criterion closet", "criterion sale"],
+     "answers": ["The Criterion Collection releases important classic and art-house films, from Kurosawa and "
+                 "Bergman to Wes Anderson, in carefully restored Blu-ray and 4K editions packed with commentaries, "
+                 "essays and interviews. Its streaming service, the Criterion Channel, costs about $11 a month, "
+                 "and Barnes & Noble's twice-yearly half-price sale is the classic time to buy the discs."],
+     "ask": "",
+     "weight": 0.1},
 ]

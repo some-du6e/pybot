@@ -81,4 +81,46 @@ ENTRIES = [
                  "quickly."],
      "ask": "Do you play an instrument already?",
      "weight": 0.1},
+    # More social and music asks
+    {"id": "ent.social_aspects.best_time_to_post",
+     "any": ["best time to post", "best times to post", "when to post", "when should i post", "what time to post",
+             "what time should i post", "time of day to post", "best day to post", "best days to post",
+             "posting time*", "times to post", "best time to upload", "when to upload", "what time to upload"],
+     "not": ["letter*", "mail", "mailing", "parcel*", "package*", "post office", "postcard*", "stamp*", "royal mail",
+             "usps", "christmas card*", "cards", "job*", "vacanc*", "listing*", "classified*"],
+     "answers": ["For most accounts, weekday mornings to early afternoon, roughly 9 a.m. to 1 p.m. local time from "
+                 "Tuesday to Thursday, do best on Instagram and LinkedIn, while TikTok and YouTube often peak in the "
+                 "evening. Your own audience beats any chart, though: check your app's insights for when your "
+                 "followers are most active, test a few time slots for two weeks, and keep a steady schedule."],
+     "ask": "",
+     "weight": 0.15},
+    {"id": "ent.social_aspects.kids_photos_online",
+     "any": ["sharenting", "post photos", "post pictures", "post pics", "posting photos", "posting pictures",
+             "posting pics", "share photos", "sharing photos", "share pictures", "sharing pictures", "post a photo",
+             "post a picture", "upload photos", "uploading photos", "photos of my kids", "pictures of my kids",
+             "photos of my children", "pictures of my children", "photos of my son", "photos of my daughter",
+             "photos of my baby", "pictures of my baby", "pics of my kids", "pictures of my son",
+             "pictures of my daughter"],
+     "also": [["kid", "kids", "child", "children", "son", "daughter", "baby", "babies", "toddler*", "newborn",
+               "grandkid*", "grandchild*", "grandson", "granddaughter"],
+              ["online", "social media", "instagram", "facebook", "tiktok", "post", "posting", "share", "sharing",
+               "safe", "should i", "okay", "ok", "public", "internet"]],
+     "not": ["print*", "frame*", "album", "camera", "lighting", "take better", "edit*", "photo book", "school photo*",
+             "passport"],
+     "answers": ["It's fine to share some, but keep them to people you know: set your account to private or use a "
+                 "shared family album, and leave out their full name, school, uniform, birthday and location tags. "
+                 "Skip bath, potty and embarrassing photos, and once kids are old enough, ask before you post, since "
+                 "those pictures can follow them for years."],
+     "ask": "",
+     "weight": 0.15},
+    {"id": "ent.music_aspects.indie_vs_alternative",
+     "any": ["indie"],
+     "also": [["alternative", "alt rock", "alt"]],
+     "not": ["game*", "film*", "movie*", "developer*", "publisher*", "bookstore*", "author*"],
+     "answers": ["Indie first meant music released on independent labels rather than the majors, and it grew into a "
+                 "sound of its own, with jangly guitars, lo-fi production and personal lyrics, from The Smiths to "
+                 "Arctic Monkeys and Phoebe Bridgers. Alternative is the broader label for rock outside the "
+                 "mainstream, which went mainstream itself in the '90s with Nirvana, R.E.M. and Radiohead, so plenty "
+                 "of bands count as both."],
+     "ask": ""},
 ]

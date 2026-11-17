@@ -38,6 +38,25 @@ class AspectRoutingTest(unittest.TestCase):
             ("Is it rude to ask a friend to delete a photo of me?", "ent.social_aspects.untag_photo"),
             ("What is the best metric to judge my TikTok posts?", "ent.social_aspects.engagement_metric"),
             ("Is it too late to learn to read music at 50?", "ent.music_aspects.adult_learn_read_music"),
+            ("Is there an end credits scene in the new Deadpool?", "ent.film_tv.post_credits"),
+            ("What does limited series mean on TV?", "ent.film_tv.limited_series"),
+            ("Why do so many good shows get cancelled after one season?", "ent.film_tv.show_cancelled"),
+            ("How do I avoid spoilers for a show I'm behind on?", "ent.film_tv.avoid_spoilers"),
+            ("Why are movies so long these days?", "ent.film_tv.long_movies"),
+            ("Is it worth watching the extended editions of Lord of the Rings?", "ent.film_tv.directors_cut"),
+            ("Why do sitcoms use laugh tracks?", "ent.film_tv.laugh_track"),
+            ("What is the Criterion Collection?", "ent.film_tv.criterion"),
+            ("Why do some games have multiple endings?", "ent.game_aspects.multiple_endings"),
+            ("What are card sleeves for in board games?", "ent.game_aspects.card_sleeves"),
+            ("How do I teach my kids to play chess?", "ent.game_aspects.teach_chess_kids"),
+            ("How do I avoid getting sick on theme park rides?", "ent.outing_aspects.ride_sickness"),
+            ("What is a single rider line?", "ent.outing_aspects.single_rider"),
+            ("How early should I get to a general admission concert?", "ent.outing_aspects.ga_arrival"),
+            ("What's the best time of day to post on Instagram?", "ent.social_aspects.best_time_to_post"),
+            ("Should I post photos of my kids online?", "ent.social_aspects.kids_photos_online"),
+            ("What's the difference between indie and alternative music?",
+             "ent.music_aspects.indie_vs_alternative"),
+            ("How much do pro gamers make?", "ent.game_aspects.esports_pay"),
         ]:
             with self.subTest(msg=msg):
                 self.assertEqual(note(msg), "knowledge:" + want)
@@ -50,9 +69,38 @@ class AspectRoutingTest(unittest.TestCase):
             ("How can I save money on groceries each week?", "ent.film_tv.cinema_save_money"),
             ("Is it rude to leave a party early?", "ent.social_aspects.untag_photo"),
             ("What are the best Halloween costumes for kids?", "ent.outing_aspects.halloween_park_kids"),
+            ("I need to cancel my Netflix subscription. How?", "ent.film_tv.show_cancelled"),
+            ("My flight got cancelled, what are my rights?", "ent.film_tv.show_cancelled"),
+            ("My kid is so spoiled. How do I fix it?", "ent.film_tv.avoid_spoilers"),
+            ("I want a short sleeve shirt for summer", "ent.game_aspects.card_sleeves"),
+            ("I get carsick on long car rides. Any tips?", "ent.outing_aspects.ride_sickness"),
+            ("What's the best time to post a letter?", "ent.social_aspects.best_time_to_post"),
         ]:
             with self.subTest(msg=msg):
                 self.assertNotEqual(note(msg), "knowledge:" + avoid)
+
+
+class EntertainmentTermsTest(unittest.TestCase):
+    def test_terms(self):
+        for msg, want in [
+            ("What does breaking the fourth wall mean?", "glossary.def:fourth wall"),
+            ("What is a MacGuffin in movies?", "glossary.def:macguffin"),
+            ("What does NPC mean?", "glossary.def:npc"),
+            ("What's a meeple?", "glossary.def:meeple"),
+            ("Can you explain what a worker placement game is?", "glossary.def:worker placement"),
+            ("What does nerf mean in Overwatch?", "glossary.def:nerf"),
+            ("What is a jukebox musical?", "glossary.def:jukebox musical"),
+        ]:
+            with self.subTest(msg=msg):
+                self.assertEqual(note(msg), "glossary:" + want)
+
+    def test_other_senses_stay_out(self):
+        for msg, term in [("What is triple A?", "aaa game"), ("What does buff mean?", "buff"),
+                          ("What is Meta?", "meta"), ("What's a revival?", "revival"),
+                          ("What is a canon in music?", "canon"), ("What is grinding?", "grinding"),
+                          ("What is a black box?", "black box theater")]:
+            with self.subTest(msg=msg):
+                self.assertNotEqual(note(msg), "glossary:glossary.def:" + term)
 
 
 if __name__ == "__main__":

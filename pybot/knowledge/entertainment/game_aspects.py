@@ -106,7 +106,8 @@ ENTRIES = [
                  "in leagues like the LCK, LCS or Valorant Champions Tour can make several hundred thousand "
                  "dollars a year or more. Most players in lower tiers earn far less, often a modest salary or "
                  "just prize winnings, which is why streaming matters so much."],
-     "ask": ""},
+     "ask": "",
+     "weight": 0.2},
     {"id": "ent.game_aspects.esports_biggest_events",
      "any": ["esports", "e sports", "esport"],
      "also": [["biggest", "largest", "major", "majors", "best", "top", "famous", "important", "world championship*",
@@ -189,4 +190,41 @@ ENTRIES = [
                  "neighbors, with no harsh fail states or timers pushing you. Stardew Valley, Animal Crossing, "
                  "Unpacking and A Short Hike are favorites."],
      "ask": ""},
+    # More game asks
+    {"id": "ent.game_aspects.multiple_endings",
+     "any": ["multiple endings", "different endings", "alternate endings", "alternative endings", "branching",
+             "true ending", "good ending", "bad ending", "secret ending", "best ending", "endings"],
+     "also": [["game", "games", "gaming", "rpg", "rpgs", "playthrough*", "replay*", "mass effect", "witcher",
+               "undertale", "detroit", "nier", "fallout", "baldur s gate", "choices", "choose your own"]],
+     "not": ["movie*", "film*", "book*", "novel*", "show", "series", "nerve*", "pipe*", "plumb*"],
+     "answers": ["Multiple endings make your choices matter: when the story branches on what you did, who you saved "
+                 "or which side you took, the ending feels earned and gives you a reason to replay. Mass Effect, The "
+                 "Witcher 3, Undertale, Detroit: Become Human and Baldur's Gate 3 are famous for it, and some games, "
+                 "like NieR: Automata, hide a true ending you only reach after several playthroughs."],
+     "ask": ""},
+    {"id": "ent.game_aspects.card_sleeves",
+     "any": ["sleeve", "sleeves", "sleeving", "sleeved", "card protector*", "toploader*", "top loader*"],
+     "also": [["card", "cards", "deck", "decks", "board game*", "game", "games", "pokemon", "magic", "mtg",
+               "yugioh", "yu gi oh", "trading card*", "tcg", "ccg", "collectible*"]],
+     "not": ["shirt*", "dress*", "sweater*", "jacket*", "arm", "arms", "tattoo*", "record*", "vinyl", "album*",
+             "laptop*", "phone*", "short sleeve*", "long sleeve*", "sleeveless", "coat*", "blouse*", "hoodie*"],
+     "answers": ["Card sleeves are thin plastic covers that protect cards from shuffling wear, scuffs, spills and "
+                 "bent corners, which matters most for games you shuffle a lot, like deck-builders, and for valuable "
+                 "Pokemon or Magic cards. Check your game's card size first, since standard cards are about 63 x 88 "
+                 "mm but many board games use smaller ones, and pick matte sleeves for easier shuffling; rigid "
+                 "toploaders are for storing your best cards."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "ent.game_aspects.teach_chess_kids",
+     "any": ["chess"],
+     "also": [["teach", "teaching", "learn", "learning", "start", "introduce", "get into", "how to play",
+               "get started"],
+              ["kid", "kids", "child", "children", "son", "daughter", "my boy", "my girl", "year old", "year olds",
+               "grandkid*", "grandson", "granddaughter", "students", "nephew", "niece", "toddler*", "little one*"]],
+     "answers": ["Teach one piece at a time with mini-games: start with pawn wars, just pawns, where the first to "
+                 "reach the far side wins, then add a new piece each session until you can play a full game. Keep "
+                 "games short, talk through your own moves out loud, and let them win sometimes. Most kids can learn "
+                 "the moves around age 5 or 6, and free apps like ChessKid or Lichess add puzzles to keep it fun."],
+     "ask": "How old are they?",
+     "weight": 0.1},
 ]

@@ -174,4 +174,43 @@ ENTRIES = [
                  "are free, and a few cost a few dollars."],
      "ask": "",
      "weight": 0.15},
+    # More park and concert asks
+    {"id": "ent.outing_aspects.ride_sickness",
+     "any": ["motion sick*", "nausea*", "nauseous", "queasy", "dizzy", "throw up", "throwing up", "vomit*",
+             "puke", "puking", "get sick on", "getting sick on", "feel sick on", "feeling sick on", "get sick from",
+             "sick on rides", "sick on roller coasters", "sick after rides", "sick on the rides"],
+     "also": [["ride", "rides", "roller coaster*", "coaster*", "theme park*", "amusement park*", "teacups",
+               "spinning ride*", "fair ride*", "carnival ride*", "simulator ride*", "drop tower*"]],
+     "not": ["car ride*", "car rides", "boat*", "cruise*", "plane*", "flight*", "bus", "train", "bike ride*",
+             "horse*", "video game*", "vr", "headset", "pregnan*"],
+     "answers": ["Eat a light, plain meal an hour or two before, not a big greasy one, and take ginger or a motion "
+                 "sickness tablet like Dramamine or Bonine half an hour to an hour before you ride. Skip spinning "
+                 "rides like the teacups and motion simulators, the worst triggers, sit near the front or middle "
+                 "of coasters, keep your head back and eyes on a fixed point ahead, and rest with water between "
+                 "big rides."],
+     "ask": "",
+     "weight": 0.15},
+    {"id": "ent.outing_aspects.single_rider",
+     "any": ["single rider*", "single riders", "solo rider*"],
+     "answers": ["A single rider line fills the odd empty seats left when groups don't divide evenly into a ride "
+                 "vehicle, so the wait is often a half or a third of the regular line. The catch is that your group "
+                 "is split up and rides separately, and only some rides offer it, like Test Track at EPCOT, "
+                 "Radiator Springs Racers at Disneyland and Harry Potter and the Forbidden Journey at Universal."],
+     "ask": "",
+     "weight": 0.15},
+    {"id": "ent.outing_aspects.ga_arrival",
+     "any": ["general admission", "ga", "ga floor", "ga ticket*", "the pit", "standing area", "standing ticket*",
+             "floor ticket*", "floor section"],
+     "also": [["concert*", "show", "shows", "gig*", "festival*", "tour", "band", "set", "stage", "venue", "arena"],
+              ["early", "arrive", "get there", "line up", "lining up", "queue*", "camp out", "camping out",
+               "how long before", "when should", "what time", "good spot", "close to the stage", "near the stage",
+               "barricade", "front row"]],
+     "not": ["seated", "seat number*", "parking", "how much", "price*", "cost*", "worth it", "georgia"],
+     "answers": ["For a spot near the stage at a big general admission show, fans often line up hours before doors "
+                 "open, sometimes from the morning, while arriving around doors time, usually 60 to 90 minutes "
+                 "before the opener, still gets you a decent view further back. Check the venue's rules on early "
+                 "queuing, eat beforehand, and bring water, a portable charger and earplugs, then use the restroom "
+                 "before you claim your spot."],
+     "ask": "",
+     "weight": 0.2},
 ]
