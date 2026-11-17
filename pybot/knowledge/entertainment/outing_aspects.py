@@ -1,0 +1,175 @@
+"""Aspects of going-out topics beyond "what's on" and "what should I pack": arriving late to a show,
+directing a community play, the Globe Theatre, kids at theme parks (getting separated, free toddler entry,
+Halloween events), festivals on a budget, a food festival with kids, resale tickets and concerts in VR.
+venues.py and venues/*.py hold the general park, festival and theater guides; these answer narrower asks
+that those guides answered with the wrong aspect."""
+
+_THEATER = ["theater", "theaters", "theatre", "theatres", "broadway", "west end", "play", "musical", "show",
+            "opera", "ballet", "curtain", "performance", "matinee"]
+_PARK = ["park", "parks", "theme park*", "amusement park*", "water park*", "disney*", "universal", "six flags",
+         "legoland", "seaworld", "busch gardens", "cedar point", "knott*", "dollywood", "hersheypark", "zoo",
+         "zoos", "fair", "fairs", "festival*", "carnival*"]
+_KIDS = ["kid", "kids", "child", "children", "son", "daughter", "toddler*", "little ones", "year old",
+         "year olds", "family", "grandkids", "boys", "girls"]
+_FESTIVAL = ["festival", "festivals", "fest", "coachella", "glastonbury", "bonnaroo", "lollapalooza",
+             "burning man", "governors ball", "electric daisy carnival", "edc", "outside lands", "download festival",
+             "reading festival", "leeds festival"]
+
+ENTRIES = [
+    {"id": "ent.outing_aspects.theater_late",
+     "any": ["late", "after the curtain", "curtain goes up", "curtain has gone up", "curtain went up", "latecomer*",
+             "after it starts", "after the show starts", "after it has started", "miss the start", "missed the start",
+             "late seating", "stuck in traffic"],
+     "also": [_THEATER, ["what happens", "will they", "let us in", "let me in", "still get in", "allowed in",
+                         "can we", "can i", "arrive after", "arrive late", "running late", "be late", "miss",
+                         "seated", "if we", "if i"]],
+     "not": ["late night", "stay up late", "too late to", "late fee*", "late shows", "late show", "concert*",
+             "gig*", "movie*", "cinema*", "film*"],
+     "answers": ["If you arrive after curtain, an usher will usually hold you in the lobby until a suitable pause, "
+                 "often a scene change or the end of the opening number, then seat you quietly, sometimes in the "
+                 "nearest empty seats until intermission. Some shows don't seat latecomers until the interval at "
+                 "all, so call the box office if you'll be very late; you can't get a refund for missing the "
+                 "start."],
+     "ask": "",
+     "weight": 0.15},
+    {"id": "ent.outing_aspects.directing_community_theater",
+     "any": ["direct", "directing", "director", "directed"],
+     "also": [["theater", "theatre", "play", "musical", "show", "production", "drama club", "school play",
+               "community theater", "community theatre"],
+              ["first rehearsal", "rehearsal", "rehearsals", "prepare", "preparing", "first time", "tips",
+               "start", "how do i", "how should i", "never directed", "asked to direct", "advice", "nervous"]],
+     "not": ["film*", "movie*", "video*", "music director*", "musical director*", "funeral director*",
+             "director of", "board of directors", "directions"],
+     "answers": ["Read the script several times until you know what the play is about for you, then break it "
+                 "into scenes and sketch rough blocking, who moves where, on a floor plan. Meet your stage "
+                 "manager and designers to agree on the schedule and the look of the show, and at the first "
+                 "rehearsal share your vision, do a full read-through and set clear expectations for attendance "
+                 "and lines-off dates."],
+     "ask": "What's the show?",
+     "weight": 0.15},
+    {"id": "ent.outing_aspects.blocking",
+     "any": ["blocking"],
+     "also": [_THEATER + ["actor*", "actors", "stage", "scene", "rehearsal*", "director"],
+              ["what is", "what does", "mean", "means", "meaning", "how do", "how to", "explain"]],
+     "answers": ["Blocking is the plan for where actors stand and move on stage in each moment: entrances, exits, "
+                 "crosses and who faces where, so everyone is seen and the picture tells the story. The director "
+                 "sets it in early rehearsals, and actors and the stage manager pencil it into their scripts using "
+                 "stage directions like downstage left."],
+     "ask": ""},
+    {"id": "ent.outing_aspects.audition_community_theater",
+     "any": ["audition", "auditions", "auditioning", "try out", "tryout", "tryouts"],
+     "also": [["community theater", "community theatre", "local theater", "local theatre", "play", "musical",
+               "theater", "theatre", "drama"]],
+     "not": ["film*", "movie*", "band", "orchestra", "choir", "tv", "talent show"],
+     "answers": ["Pick a short monologue, about a minute, or 16 to 32 bars of a song for a musical, that suits the "
+                 "show's style, and know it cold. Read the script or a synopsis beforehand, arrive early, and be "
+                 "friendly and flexible if the director asks you to try it differently; community theaters love "
+                 "reliable, eager newcomers, and joining the crew is a great way in too."],
+     "ask": ""},
+    {"id": "ent.outing_aspects.globe_theatre",
+     "any": ["globe theatre", "globe theater", "the globe", "shakespeare's globe", "shakespeares globe"],
+     "also": [["shakespeare*", "theatre", "theater", "elizabethan", "playhouse", "london", "burn*", "fire",
+               "original", "still standing", "happened", "built"]],
+     "not": ["snow globe*", "around the globe", "across the globe", "golden globe*", "globe trotter*"],
+     "answers": ["Shakespeare's company built the original Globe on London's South Bank in 1599, and it burned "
+                 "down in 1613 when a stage cannon fired during Henry VIII set the thatched roof alight. It was "
+                 "rebuilt the next year, then closed by the Puritans in 1642 and pulled down soon after. Today's "
+                 "Shakespeare's Globe is a reconstruction near the original site that opened in 1997."],
+     "ask": "",
+     "weight": 0.2},
+
+    # Kids at parks and events
+    {"id": "ent.outing_aspects.lost_kids_meeting_spot",
+     "any": ["get lost", "gets lost", "got lost", "getting lost", "lost child", "lost kid*", "get separated",
+             "separated", "meeting spot", "meeting point", "meeting place", "meet up spot", "wander off",
+             "wanders off", "lose each other", "lose sight", "lose track"],
+     "also": [_PARK + ["crowd", "crowds", "crowded", "mall", "busy", "map"]],
+     "not": ["phone", "luggage", "bag", "wallet", "dog", "cat", "puppy"],
+     "answers": ["Pick one big landmark on the park map, like the castle, carousel or main gate, as your meeting "
+                 "spot, walk the kids past it and snap a photo so they remember it. Teach them to stay put and "
+                 "find a staff member in uniform if they get lost, and write your phone number on a wristband "
+                 "or on their arm in marker. Dressing everyone in the same bright color makes them easy to "
+                 "spot."],
+     "ask": "",
+     "weight": 0.15},
+    {"id": "ent.outing_aspects.toddler_ticket",
+     "any": ["toddler*", "baby", "babies", "infant*", "under 3", "under three", "under 2", "under two",
+             "2 year old", "3 year old", "two year old", "three year old", "turned 3", "turned three", "turns 3",
+             "turns three", "age 3", "age three", "little one", "little ones"],
+     "also": [["ticket", "tickets", "admission", "pay", "free", "cost", "costs", "price", "charge", "charged",
+               "entry", "get in"],
+              ["park", "parks", "theme park*", "amusement park*", "water park*", "disney*", "universal", "six flags",
+               "legoland", "seaworld", "busch gardens", "cedar point", "dollywood", "hersheypark"]],
+     "not": ["parking", "free time", "stroller rental"],
+     "answers": ["At most big parks, including Disney, Universal, SeaWorld and Legoland, children under 3 get in "
+                 "free, and from their third birthday they need a child ticket, which is usually a little cheaper "
+                 "than an adult's. Six Flags and many smaller parks let kids 2 and under in free too, but cutoffs "
+                 "vary, so check the park's ticket page for its exact age rule."],
+     "ask": "",
+     "weight": 0.15},
+    {"id": "ent.outing_aspects.halloween_park_kids",
+     "any": ["halloween", "fright fest", "horror nights", "scary farm", "haunt", "haunts", "haunted", "scream",
+             "spooky"],
+     "also": [["park", "parks", "theme park*", "amusement park*", "disney*", "universal", "six flags",
+               "busch gardens", "knott*", "seaworld", "cedar point"],
+              _KIDS + ["too scary", "scary", "age", "ages", "young"]],
+     "answers": ["Daytime Halloween events are made for kids: Mickey's Not-So-Scary Halloween Party at Disney "
+                 "World, Disneyland's Oogie Boogie Bash and daytime trick-or-treating at many parks suit "
+                 "school-age children well. The after-dark haunts, like Universal's Halloween Horror Nights, Six "
+                 "Flags Fright Fest at night and Knott's Scary Farm, use live scare actors in mazes and aren't "
+                 "recommended for kids under 13."],
+     "ask": "",
+     "weight": 0.15},
+
+    # Festivals
+    {"id": "ent.outing_aspects.festival_budget",
+     "any": _FESTIVAL,
+     "also": [["cheap", "cheaper", "budget", "save", "saving", "money", "afford*", "costs down", "keep costs",
+               "tight", "spend", "spending", "overspend*", "broke", "expensive"]],
+     "not": ["film festival*", "food festival*", "how much", "ticket price*", "cost of"],
+     "answers": ["Buy early-bird tickets the moment they go on sale, many festivals offer payment plans, and split "
+                 "gas, camping gear and food shopping with your friends. Bring your own snacks and a refillable "
+                 "bottle, since most festivals have free water stations and site food runs $15 or more a meal, "
+                 "and set a daily spending limit. Volunteering for a few shifts can get you in free."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "ent.outing_aspects.food_festival_tips",
+     "any": ["food festival", "food festivals", "food fest", "food fair", "food truck festival", "taste of",
+             "wine festival", "beer festival", "food and wine festival"],
+     "also": [["tips", "first", "kids", "children", "overspend*", "budget", "money", "prepare", "bring",
+               "overwhelmed", "advice", "plan", "how do", "how should", "make the most", "spend"]],
+     "answers": ["Set a budget before you go and bring some cash, then walk a full lap before you buy anything. "
+                 "Share small plates so everyone can try more stalls, arrive early to beat the lines, and pack "
+                 "water, wipes and a few snacks for the kids. Agree on a meeting spot and take breaks in the "
+                 "shade so nobody gets overwhelmed."],
+     "ask": "",
+     "weight": 0.15},
+
+    # Tickets
+    {"id": "ent.outing_aspects.resale_legit",
+     "any": ["resale", "resell*", "reseller*", "scalp*", "secondhand", "second hand", "stubhub", "viagogo", "seatgeek",
+             "vivid seats", "craigslist", "facebook marketplace", "fake ticket*", "ticket scam*", "triple the price",
+             "double the price", "sold out", "legit"],
+     "also": [["ticket", "tickets"],
+              ["legit", "legitimate", "real", "fake", "scam", "scams", "scammed", "safe", "trust", "genuine",
+               "tell if", "verify", "counterfeit", "worth it", "avoid"]],
+     "answers": ["Buy only through a resale site with a buyer guarantee, such as Ticketmaster's verified resale, "
+                 "StubHub, SeatGeek or the venue's own exchange, so you're refunded if the tickets don't work. "
+                 "Walk away from sellers who want bank transfer, Zelle or gift cards, or who send screenshots for "
+                 "a show with mobile-only tickets, and pay by credit card so you can dispute the charge."],
+     "ask": "",
+     "weight": 0.15},
+
+    # Concerts in VR
+    {"id": "ent.outing_aspects.vr_concert",
+     "any": ["vr", "virtual reality", "headset", "quest", "meta quest", "oculus"],
+     "also": [["concert", "concerts", "gig", "gigs", "live music", "show", "shows", "performance", "performances",
+               "festival", "festivals"]],
+     "not": ["buy*", "which headset", "best headset", "recommend*"],
+     "answers": ["On a Meta Quest, download AmazeVR, which has full VR concerts filmed with artists like Megan "
+                 "Thee Stallion, or open Meta Horizon Worlds and check its events and music section for live "
+                 "shows. Pick a scheduled live performance or a recorded one, put on headphones, and join; many "
+                 "are free, and a few cost a few dollars."],
+     "ask": "",
+     "weight": 0.15},
+]
