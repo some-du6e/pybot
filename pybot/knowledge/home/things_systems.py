@@ -22,7 +22,11 @@ THINGS = [
               "flows, and only then turn the heat back on.",
      "leak": "A drip from the pressure relief valve or a pipe fitting on top is usually fixable, but water pooling "
              "under the tank usually means the tank has rusted through and needs replacing. Turn off the power or gas "
-             "and the cold water valve on top, and put a bucket or towels down until a plumber can look at it."},
+             "and the cold water valve on top, and put a bucket or towels down until a plumber can look at it.",
+     "buy": "Choose by fuel and household: a gas tank heater is cheapest to run where you have gas, a heat pump "
+            "water heater is the most efficient electric option, and tankless never runs out but costs more to "
+            "install. Size a tank by people (about 40 gallons for 2 to 3, 50 for 3 to 4, 60 to 80 for 5 or "
+            "more), and compare the first-hour rating, the warranty length and the Energy Star label."},
     {"id": "furnace", "names": ["furnace", "gas furnace", "oil furnace", "boiler"],
      "not": ["boiler room", "boiler plate", "boilerplate", "boiler suit"],
      "problems": "If the furnace won't come on, check that the thermostat is set to heat and has fresh batteries, the "
@@ -31,7 +35,12 @@ THINGS = [
                  "won't stay lit, or odd smells and noises are jobs for a technician.",
      "clean": "You don't clean the inside of a furnace yourself: change or wash the air filter every one to three "
               "months, vacuum dust around the unit and the return vents, and keep the area around it clear. Leave the "
-              "burners, flame sensor and blower to a yearly professional tune-up, ideally in early fall."},
+              "burners, flame sensor and blower to a yearly professional tune-up, ideally in early fall.",
+     "buy": "Have a contractor size it with a load calculation (Manual J), since an oversized furnace "
+            "short-cycles and wears out sooner. Look at the AFUE efficiency rating, 95 percent or more for a "
+            "high-efficiency gas furnace, and a two-stage or variable-speed blower for quieter, more even heat. "
+            "Get at least three quotes and compare warranties, because installation quality matters as much as "
+            "the brand."},
     {"id": "ac", "names": ["air conditioner", "air conditioning", "ac unit", "air conditioning unit", "central air",
                            "window ac", "window air conditioner", "portable ac", "portable air conditioner",
                            "mini split", "ac system", "air con", "aircon"],
@@ -42,7 +51,11 @@ THINGS = [
                  "technician.",
      "clean": "Turn off the power, change or clean the filter, then clear leaves around the outdoor unit and rinse its "
               "fins from the inside out with a garden hose (no pressure washer). Pour a cup of vinegar into the "
-              "condensate drain line every few months to stop clogs, and leave the indoor coil to a yearly service."},
+              "condensate drain line every few months to stop clogs, and leave the indoor coil to a yearly service.",
+     "buy": "Size it to the space first, roughly 20 BTU per square foot: about 5,000 to 6,000 BTU for a small "
+            "bedroom and 10,000 to 12,000 for a big living room, since an oversized unit cools unevenly and "
+            "leaves the air clammy. Then pick the type (window, portable, ductless mini-split or central) and "
+            "compare the efficiency rating, the noise level and the Energy Star label."},
     {"id": "heat_pump", "names": ["heat pump", "air source heat pump", "ductless heat pump"],
      "problems": "If a heat pump isn't heating or cooling, check the thermostat mode, the air filter and the breaker "
                  "first, and clear snow, ice or leaves from around the outdoor unit. In winter it's normal for it to "
@@ -51,7 +64,12 @@ THINGS = [
      "clean": "Clean or replace the indoor filter every one to three months, keep about two feet (60 cm) around the "
               "outdoor unit clear of plants, leaves and snow, and gently hose its coil from the inside out once or "
               "twice a year with the power off. A ductless mini-split's indoor filters slide out and can be rinsed in "
-              "the sink every few weeks."},
+              "the sink every few weeks.",
+     "buy": "Get a contractor to size it with a load calculation, and in a cold climate choose a cold-climate "
+            "model rated to heat well below freezing. Compare the efficiency ratings (SEER2 for cooling, HSPF2 "
+            "for heating), favor variable-speed or inverter models for steadier comfort, and look into ductless "
+            "mini-splits if your home has no ducts. Check for tax credits and utility rebates, which can be "
+            "large."},
     {"id": "ceiling_fan", "names": ["ceiling fan"],
      "care": "Dust the blades every few weeks (a pillowcase slipped over each blade catches the dust), tighten the "
              "blade and bracket screws once or twice a year, and switch the direction each season: counterclockwise "
@@ -63,7 +81,11 @@ THINGS = [
                  "batteries and the breaker; slow on every speed usually means a failing capacitor.",
      "lifespan": "A ceiling fan usually lasts about 10 to 15 years, and a well-made one that's dusted and tightened "
                  "regularly often goes past 20. Replace it if the motor hums or overheats, it runs slowly on every "
-                 "speed even after a new capacitor, or it wobbles however you balance it."},
+                 "speed even after a new capacitor, or it wobbles however you balance it.",
+     "buy": "Size it to the room: about 36 to 44 inches for a small room up to 144 square feet, 50 to 54 inches "
+            "for most bedrooms and living rooms, and 56 inches or more for large spaces. The blades should hang "
+            "8 to 9 feet above the floor (use a flush mount for low ceilings), a DC motor runs quieter and more "
+            "efficiently, and porches need a damp- or wet-rated fan."},
     {"id": "dehumidifier", "names": ["dehumidifier", "basement dehumidifier"],
      "care": "Empty the bucket daily or set it to drain through a hose, and wash the bucket with mild soap every week "
              "or two so mold doesn't grow. Rinse the air filter every couple of weeks, keep the unit at least a foot "
@@ -77,7 +99,11 @@ THINGS = [
                  "don't run it in a cold basement without auto-defrost.",
      "clean": "Unplug it, empty the bucket and wash it with warm soapy water, with a little vinegar for any slime or "
               "musty smell. Rinse the filter and let it dry, then vacuum dust off the coils and grilles with a soft "
-              "brush; doing this every couple of weeks keeps it efficient and odor-free."},
+              "brush; doing this every couple of weeks keeps it efficient and odor-free.",
+     "buy": "Size it to the space and the damp: a 20 to 35 pint unit suits a damp room, and a wet basement "
+            "usually needs about 50 pints. Look for a built-in humidistat, a hose outlet or pump so you don't "
+            "have to empty the bucket, auto-restart after power cuts and, for a cool basement, low-temperature "
+            "operation with auto-defrost."},
     {"id": "air_purifier", "names": ["air purifier", "air cleaner", "hepa purifier", "hepa air purifier"],
      "care": "Rinse or vacuum the pre-filter every month, replace the true HEPA filter every 6 to 12 months and any "
              "carbon filter every 3 to 6 months, or when the indicator light says so. Keep it a foot or two from "
@@ -92,7 +118,11 @@ THINGS = [
               "surface gently or replace it, and wipe the air quality sensor's lens with a cotton swab.",
      "lifespan": "An air purifier itself usually lasts about 5 to 10 years with regular filter changes, since "
                  "the fan motor is the only part that really wears. The filters are what you replace: true HEPA "
-                 "every 6 to 12 months and carbon every 3 to 6."},
+                 "every 6 to 12 months and carbon every 3 to 6.",
+     "buy": "Choose one with a true HEPA filter, which traps 99.97 percent of fine particles, plus a carbon "
+            "filter if you want to cut smells or smoke. Size it by CADR: the clean air delivery rate should be "
+            "at least two-thirds of the room's square footage. Check the noise on low and the yearly cost of "
+            "replacement filters, and skip ozone generators and ionizer-only models."},
     {"id": "water_softener", "names": ["water softener", "water softening system"],
      "care": "Keep the brine tank about half full of salt, checking it monthly, and use clean pellet or crystal salt "
              "rather than rock salt to avoid mushy build-up. Break up any hard salt crust with a broom handle, clean "
@@ -103,7 +133,11 @@ THINGS = [
                  "clogged injector or a faulty control valve.",
      "lifespan": "A water softener usually lasts about 10 to 15 years, and a well-kept one often reaches 20. The resin "
                  "wears out first, especially with chlorine or iron in the water, and replacing the resin adds years "
-                 "for much less than a new unit."},
+                 "for much less than a new unit.",
+     "buy": "Test your water hardness first with a cheap kit or your water report: above about 7 grains per "
+            "gallon a softener is worth it. Size it by hardness times the gallons you use a day, and pick a "
+            "metered (demand-initiated) model that regenerates only when needed, saving salt and water. "
+            "Salt-free conditioners stop scale but don't actually soften the water."},
     {"id": "smoke_alarm", "names": ["smoke detector", "smoke alarm", "smoke detectors", "smoke alarms"],
      "care": "Press the test button on every smoke alarm once a month, change the batteries once a year or when it "
              "chirps (unless it has a sealed 10-year battery), and vacuum the vents with a soft brush every six "
@@ -115,7 +149,11 @@ THINGS = [
                  "bathroom.",
      "clean": "Vacuum the vents with a soft brush attachment every six months, or blow the dust out with a can of "
               "compressed air, then press the test button. Wipe the cover with a barely damp cloth, never spray "
-              "cleaner or paint on it, and replace it if it's more than 10 years old."},
+              "cleaner or paint on it, and replace it if it's more than 10 years old.",
+     "buy": "Get UL-listed alarms that are interconnected, so when one sounds they all do; wireless "
+            "interconnected ones need no new wiring. Dual-sensor alarms (ionization and photoelectric) catch "
+            "both fast-flaming and smoldering fires, a sealed 10-year battery saves yearly battery changes, and "
+            "combination smoke and carbon monoxide alarms are a good choice if you have gas appliances."},
     {"id": "toilet", "names": ["toilet", "toilets"],
      "not": ["toilet train", "toilet training", "toilet trained", "potty", "toilet paper", "public toilet",
              "public toilets", "toilet humor"],
@@ -133,7 +171,11 @@ THINGS = [
      "leak": "Water around the base usually means the wax ring under the toilet has failed, especially if the toilet "
              "rocks: it has to be lifted and reset on a new wax ring, a cheap part and a manageable DIY job. First "
              "rule out condensation or a drip from the supply line or tank bolts, which you can fix by tightening "
-             "the connection or replacing the washers."},
+             "the connection or replacing the washers.",
+     "buy": "Measure the rough-in first, the distance from the wall to the center of the floor bolts (usually "
+            "12 inches), so the new toilet fits. Then choose comfort height (about 17 to 19 inches) if anyone "
+            "has bad knees, an elongated bowl for comfort or a round one for a small bathroom, and a WaterSense "
+            "model using 1.28 gallons or less per flush; a high MaP score means it clears well."},
     {"id": "faucet", "names": ["faucet", "kitchen faucet", "bathroom faucet", "mixer tap", "shower faucet"],
      "problems": "A dripping faucet usually needs a new washer, O-ring or cartridge, a weak or sputtering stream "
                  "usually means a clogged aerator (unscrew it and soak it in vinegar), and a leak around the handle "
@@ -167,7 +209,12 @@ THINGS = [
                  "by stale fuel.",
      "lifespan": "A portable generator usually lasts about 1,000 to 2,000 running hours, which is often 10 to "
                  "15 years of occasional use, and a standby generator 20 to 30 years or about 10,000 to 30,000 "
-                 "hours with yearly servicing. Fresh fuel and regular oil changes are what make the difference."},
+                 "hours with yearly servicing. Fresh fuel and regular oil changes are what make the difference.",
+     "buy": "Add up the watts of what you need in an outage (fridge, furnace fan, sump pump, lights) plus about "
+            "20 percent: 3,000 to 5,000 watts covers the essentials and 7,500 or more can run a well pump or "
+            "central air. An inverter generator is quieter and safe for electronics, dual-fuel runs on gas or "
+            "propane, and a standby generator starts by itself; budget for a transfer switch installed by an "
+            "electrician."},
     {"id": "septic", "names": ["septic tank", "septic system", "septic"],
      "care": "Have the tank pumped and inspected every three to five years, spread out laundry and other heavy water "
              "use, and flush only toilet paper: no wipes, grease, paint or harsh chemicals. Keep cars off the drain "
@@ -210,7 +257,12 @@ THINGS = [
               "wipe the waterline, rinse the filter every couple of weeks and clean the cover with mild soap.",
      "lifespan": "A well-made hot tub usually lasts about 10 to 20 years, and cheaper inflatable or "
                  "plug-and-play models closer to 5. Keeping the water balanced, the cover on and the filter "
-                 "clean protects the heater, pumps and shell, which are the parts that fail."},
+                 "clean protects the heater, pumps and shell, which are the parts that fail.",
+     "buy": "Decide first between a plug-and-play or inflatable tub, which runs on a normal outlet and costs "
+            "less, and a hardwired acrylic tub, which heats faster and lasts 15 to 20 years. Then look for good "
+            "insulation and a thick locking cover, which keep running costs down, enough seats for your "
+            "household and an easy filter system, and make sure the deck or patio can take its weight when "
+            "full."},
     {"id": "sprinklers", "names": ["sprinkler system", "irrigation system", "lawn sprinklers", "sprinkler heads"],
      "care": "Each spring, turn the water on slowly, run every zone and look for broken or tilted heads, clogged "
              "nozzles and leaks, and aim the heads at the lawn rather than the driveway. Adjust the controller's "
@@ -219,4 +271,21 @@ THINGS = [
      "problems": "Low pressure in one zone often means a broken head or a leak in that line, so look for soggy spots or "
                  "geysers. A zone that won't turn on usually has a bad valve solenoid or a wiring fault, one that "
                  "won't shut off has debris in its valve, and dry patches mean a clogged or misaligned head."},
+    {"id": "electrical", "names": ["electrical system", "electrical panel", "electric panel", "breaker panel",
+                                   "breaker box", "fuse box", "circuit breaker panel", "electrical wiring",
+                                   "house wiring", "home wiring", "wiring", "electrics", "electricals"],
+     "not": ["car", "cars", "truck", "boat", "rv", "guitar", "amp", "brain", "nervous system"],
+     "care": "Find your breaker panel and label every breaker, then look it over every six months or so for scorch "
+             "marks, rust, a buzzing sound or a breaker that feels warm or trips often. Press the test and reset "
+             "buttons on the GFCI outlets in the kitchen, bathrooms, garage and outdoors once a month, don't run "
+             "extension cords as permanent wiring or overload outlets, and have a licensed electrician inspect an "
+             "older home's wiring every 5 to 10 years.",
+     "problems": "Warning signs worth calling an electrician about are breakers that trip often, flickering or "
+                 "dimming lights, outlets or switch plates that feel warm, spark or buzz, a burning smell, and "
+                 "two-prong outlets or aluminum wiring in an older home. A single dead outlet is often just a tripped "
+                 "GFCI elsewhere on the circuit, so press reset on the GFCI outlets nearby first.",
+     "lifespan": "Copper wiring usually lasts 50 to 70 years and a breaker panel about 25 to 40, while old fuse boxes "
+                 "and panels from brands like Federal Pacific or Zinsco should be replaced sooner. If your home is "
+                 "over 40 years old, an inspection by a licensed electrician will tell you whether it needs "
+                 "updating."},
 ]

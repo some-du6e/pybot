@@ -23,7 +23,12 @@ THINGS = [
      "leak": "Water under a fridge usually comes from a clogged defrost drain (flush it with warm water and a turkey "
              "baster), a loose or cracked water line to the ice maker or dispenser, or a cracked drain pan underneath. "
              "Also check that the fridge tilts slightly back so the doors swing shut and seal, since a door that "
-             "stays open lets frost build up and melt."},
+             "stays open lets frost build up and melt.",
+     "buy": "Measure the space first, including height, depth and the doorways it has to pass through, and "
+            "allow about 4 to 6 cubic feet per person in your household. Then pick a style: top-freezer is "
+            "cheapest and most efficient, bottom-freezer and French door put fresh food at eye level, and "
+            "side-by-side suits narrow kitchens. Decide whether you need an ice maker or water dispenser, which "
+            "need a water line and are the parts that break most, and look for the Energy Star label."},
     {"id": "freezer", "names": ["freezer", "chest freezer", "deep freezer", "upright freezer"],
      "not": ["freezer burn", "freezer meal", "freezer meals", "freezer bag", "freezer bags", "freezer friendly",
              "freezer cooking"],
@@ -36,7 +41,11 @@ THINGS = [
                  "stays warm needs a technician.",
      "lifespan": "A freezer typically lasts about 10 to 20 years: chest freezers often reach 20, while upright "
                  "frost-free models average closer to 10 to 15. Running loudly all the time, frost that keeps coming "
-                 "back or a rising power bill are signs it's near the end."},
+                 "back or a rising power bill are signs it's near the end.",
+     "buy": "Decide between a chest freezer, which is cheaper, more efficient and stays cold longer in an "
+            "outage, and an upright, which takes less floor space and is easier to organize. Allow about 1.5 "
+            "cubic feet per person, check it's rated for a garage if it's going there, and choose manual "
+            "defrost for efficiency or frost-free for convenience."},
     {"id": "oven", "names": ["oven", "wall oven", "electric oven", "gas oven", "convection oven"],
      "not": ["dutch oven", "toaster oven", "pizza oven", "oven mitt", "oven mitts", "microwave oven"],
      "care": "Wipe up spills once the oven has cooled so they don't bake on, clean it every few months with a baking "
@@ -49,7 +58,11 @@ THINGS = [
                  "check the breaker first, and call a technician for anything involving gas.",
      "lifespan": "An oven or range usually lasts about 13 to 15 years, gas models often a little longer than electric. "
                  "Elements, igniters and sensors are cheap fixes, so it's usually worth repairing until the control "
-                 "board or the oven cavity itself starts to fail."},
+                 "board or the oven cavity itself starts to fail.",
+     "buy": "Start with fuel and fit: a gas range needs a gas line, electric is easiest to install, and "
+            "induction heats fastest and is easiest to clean but needs magnetic pans. Most ranges are 30 inches "
+            "wide; then weigh features like convection for even baking, a self-cleaning cycle, a double oven "
+            "and a high-power burner for how you cook."},
     {"id": "stove", "names": ["stove", "stovetop", "stove top", "cooktop", "hob", "gas stove", "electric stove",
                               "glass top stove", "induction cooktop", "gas range", "electric range"],
      "not": ["camp stove", "camping stove", "wood stove", "wood burning stove", "pellet stove", "stove top stuffing",
@@ -64,7 +77,11 @@ THINGS = [
                  "you ever smell gas, turn it off, open the windows and call your gas company.",
      "lifespan": "A stove usually lasts about 13 to 15 years, gas ranges often a bit longer than electric ones. "
                  "Burners, igniters and switches are cheap to replace, so repair it unless the control board fails or "
-                 "the glass top cracks on an older model."},
+                 "the glass top cracks on an older model.",
+     "buy": "Start with fuel: gas gives instant flame control, a smooth electric top is cheap and easy to wipe, "
+            "and induction is the fastest, safest and most efficient but needs magnetic pans. Most ranges are "
+            "30 inches wide; then look at the burner layout (a high-power burner for searing, a low simmer "
+            "burner), a convection oven and self-cleaning."},
     {"id": "microwave", "names": ["microwave", "microwave oven", "over the range microwave"],
      "not": ["microwave popcorn", "microwave meal", "microwave meals", "microwave safe", "microwave dinner"],
      "care": "Wipe it out once a week, cover food with a lid or paper towel so it doesn't splatter, and never run it "
@@ -80,7 +97,11 @@ THINGS = [
                  "heating.",
      "clean": "Microwave a bowl of water with a few lemon slices or two tablespoons of vinegar on high for about 5 "
               "minutes, leave the door shut a few minutes more so the steam loosens the grime, then wipe the inside "
-              "with a damp cloth. Wash the turntable in hot soapy water and wipe the door and keypad last."},
+              "with a damp cloth. Wash the turntable in hot soapy water and wipe the door and keypad last.",
+     "buy": "First pick the type: countertop is cheapest and easiest, over-the-range saves counter space and "
+            "doubles as a vent hood, and built-in or drawer models suit a remodel. For most homes 1.0 to 1.6 "
+            "cubic feet and 900 to 1,200 watts is plenty; check the turntable fits your biggest dish, and "
+            "sensor cooking or an inverter reheats more evenly."},
     {"id": "range_hood", "names": ["range hood", "cooker hood", "stove hood", "vent hood", "extractor hood",
                                    "kitchen exhaust fan", "kitchen extractor fan"],
      "care": "Soak the metal grease filters in hot water with baking soda and degreasing dish soap every month or two, "
@@ -92,7 +113,11 @@ THINGS = [
                  "stuck in the duct, and a motor that hums but won't spin needs replacing.",
      "lifespan": "A range hood usually lasts about 10 to 15 years, and often longer, since the fan motor is the "
                  "main part that wears out. Cleaning the grease filters regularly keeps the motor from "
-                 "straining."},
+                 "straining.",
+     "buy": "Choose a hood at least as wide as your cooktop, ideally a few inches wider, and ducted outside if "
+            "you can, since ductless hoods only filter and recirculate the air. Aim for about 100 CFM of "
+            "airflow per 10 inches of cooktop width (more for a powerful gas range), check the noise rating in "
+            "sones (under 3 is quiet), and pick washable metal baffle filters."},
     {"id": "disposal", "names": ["garbage disposal", "garbage disposer", "waste disposal", "food disposal",
                                  "garbage disposal unit", "insinkerator", "garburator"],
      "care": "Run cold water before, during and for about 15 seconds after using it, and feed food in a little at a "
@@ -104,7 +129,12 @@ THINGS = [
      "clean": "With cold water running, grind a cup of ice cubes and a handful of coarse salt to scour the chamber. "
               "Then cut the power and scrub the rubber splash guard with an old toothbrush and dish soap, since that's "
               "where most of the smell lives, and finish with half a cup of baking soda and a cup of vinegar, flushed "
-              "with hot water after 10 minutes."},
+              "with hot water after 10 minutes.",
+     "buy": "Look at the motor first: 1/3 horsepower is fine for light use, 1/2 HP suits most households, and "
+            "3/4 to 1 HP handles heavy use with less jamming. Continuous-feed models are cheapest and easiest "
+            "to use, batch-feed ones only run with the lid in, and stainless steel grinding parts and good "
+            "sound insulation are worth paying a little more for. Check that it's septic-safe if you're on a "
+            "septic system."},
     {"id": "dishwasher", "names": ["dishwasher", "dish washer"],
      "not": ["dishwasher job", "as a dishwasher", "dishwasher safe", "work as a dishwasher", "working as a dishwasher"],
      "problems": "Most dishwasher problems come down to a few causes: a clogged filter (dirty dishes, standing water or "
@@ -131,7 +161,12 @@ THINGS = [
      "leak": "Check the fill hoses on the back first, since loose or cracked hoses cause most washer leaks; replace "
              "them with braided steel ones every five years. On a front-loader look for a torn door seal or a clogged "
              "drain pump filter, too much detergent can make suds overflow, and water that only appears while it "
-             "drains points to the drain hose."},
+             "drains points to the drain hose.",
+     "buy": "Start with space and capacity: about 4 to 4.5 cubic feet suits most families. Front-loaders clean "
+            "best and use the least water and energy but cost more and need their door seal wiped, while "
+            "top-loaders are cheaper and easier to load, and impeller models are gentler on clothes than "
+            "agitator ones. Look for the Energy Star label and the cycles you'll really use, like steam or "
+            "allergen."},
     {"id": "dryer", "names": ["dryer", "clothes dryer", "tumble dryer", "tumble drier", "gas dryer", "electric dryer"],
      "not": ["hair dryer", "hairdryer", "blow dryer", "blowdryer", "hand dryer", "hair drier", "dryer sheet",
              "dryer sheets", "nail dryer", "shoe dryer", "salad"],
@@ -147,7 +182,11 @@ THINGS = [
                  "an older machine.",
      "clean": "Pull out the lint screen and wash it in warm soapy water with a soft brush, then vacuum the slot it "
               "sits in with a crevice tool or a long lint brush. Wipe the drum with a damp cloth and a little vinegar, "
-              "and once a year disconnect the vent hose and clear it with a dryer vent brush kit."},
+              "and once a year disconnect the vent hose and clear it with a dryer vent brush kit.",
+     "buy": "First match your hookup: an electric dryer needs a 240-volt outlet and a gas one a gas line, and "
+            "gas costs a little more up front but less to run. Pick a capacity about twice your washer's, "
+            "around 7 cubic feet for most families, look for a moisture sensor that stops when clothes are dry, "
+            "and consider a heat pump or ventless model if you can't vent outside."},
     {"id": "vacuum", "names": ["vacuum", "vacuum cleaner", "hoover", "upright vacuum", "stick vacuum",
                                "cordless vacuum", "canister vacuum", "shop vac"],
      "not": ["vacuum sealer", "vacuum seal", "vacuum sealed", "vacuum packed", "in a vacuum", "vacuum of space",
@@ -165,7 +204,11 @@ THINGS = [
                  "years.",
      "clean": "Empty the bin and wash it in warm soapy water, rinse or tap out the filters (let washable ones dry for "
               "24 hours) and cut the hair off the brush roll with scissors. Wipe down the hose and attachments, and "
-              "check the hose for clogs by dropping a coin through it."},
+              "check the hose for clogs by dropping a coin through it.",
+     "buy": "Match it to your floors and home: an upright or canister handles lots of carpet, a cordless stick "
+            "is easiest for quick daily cleans and hard floors, and a robot keeps up between proper cleans. "
+            "Look for strong suction, a sealed HEPA filter if anyone has allergies, a tangle-free brush roll if "
+            "you have pets or long hair, and at least 30 to 40 minutes of real battery life on a cordless one."},
     {"id": "robot_vacuum", "names": ["robot vacuum", "robotic vacuum", "robovac", "roomba", "robot hoover",
                                      "robot mop", "robot vacuum cleaner"],
      "care": "Empty the bin after every run or two, cut hair off the main and side brushes weekly, and wipe the "
@@ -182,5 +225,9 @@ THINGS = [
      "lifespan": "A robot vacuum usually lasts about 4 to 6 years, and often longer if you replace the battery, "
                  "which typically fades after 2 to 3 years, and keep the brushes and filter fresh. Batteries, "
                  "brushes and wheels are cheap to swap, so it's usually worth keeping until the main board or "
-                 "motor fails."},
+                 "motor fails.",
+     "buy": "Look for lidar or camera mapping so it cleans in neat rows and lets you set no-go zones, a "
+            "self-emptying base if you don't want to empty it daily, and rubber or tangle-free brushes if you "
+            "have pets. Check that it's low enough to fit under your sofa and bed, that the battery covers your "
+            "floor area, and whether you want a mop combo for hard floors."},
 ]

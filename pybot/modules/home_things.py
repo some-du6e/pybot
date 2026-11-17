@@ -9,7 +9,9 @@ from that thing's cell. Tables are THINGS lists in pybot/knowledge/home/things_*
     names   whole words in the normalized text; a plural "s" or "es" is allowed
     not     phrases that mean another sense ("hair dryer", "roof of my mouth"): the row stays out
     cells   care (maintain, upkeep, make it last), problems (common issues, not working, will not
-            start, broken), lifespan (how long it lasts, when to replace it), clean
+            start, broken), lifespan (how long it lasts, when to replace it), clean, leak, and buy
+            (what to consider or look for when choosing one, before the purchase; never types, best or
+            recommend asks, which the examples module's list rows answer better)
 
 The thing has to be what the ask is about: the subject of "how long does X last" or "X is not
 working" (nothing after it, so "a dishwasher cycle" and "food in the fridge" stay out) or the object
@@ -27,9 +29,10 @@ from ..core.types import Candidate
 from ..knowledge.home import things_house, things_kitchen, things_systems
 
 TABLES = (things_kitchen, things_systems, things_house)
-CELLS = ("care", "problems", "lifespan", "clean", "leak")
+CELLS = ("care", "problems", "lifespan", "clean", "leak", "buy")
 
 SCORE = 0.46           # under the knowledge entries: an entry that answers the ask keeps it
+SCORE_NAMED = 0.52     # care and buy asks that name the thing: "take care of my electrical system"
 SCORE_LIFESPAN = 0.58  # "how long does a dryer last" is exact: above entries about other facets of the thing
 
 _W = r"[\w'-]+"
@@ -42,6 +45,29 @@ _FAIL = (r"(?:start|starting|turn on|turning on|switch on|power on|work|working|
          r"cool|cooling|cool down|spin|spinning|ignite|igniting|light|lighting|flush|flushing|dry|drying|drain|"
          r"draining|close|closing|open|opening|lock|locking|unlock|blow|blowing|suck|sucking|charge|charging|dock|"
          r"docking|fill|filling|pump|pumping|shut off|collect|collecting|make ice|making ice|dispense|dispensing)")
+
+# Guidance about choosing one. "types", "best" and "recommend" asks stay with the examples module's list rows.
+_GUIDE = (r"\b(?:what (?:should|do|would|must|can) (?:i|we) (?:consider|look for|look out for|keep in mind|think about|"
+          r"pay attention to|watch out for)|what (?:are|is) (?:the |some )?(?:things|factors|features|"
+          r"considerations|key things|main things|most important things?|important things?|important features)"
+          r"(?: (?:to|i should|we should|i need to|that matter))?(?: (?:consider|look for|keep in mind|"
+          r"think about))?|what features (?:should|do|matter|are important|to look for)|what to look for|things to "
+          r"(?:consider|look for|keep in mind)|factors to consider|how (?:do|should|can|would) (?:i|we|you) "
+          r"(?:choose|pick|select|decide on)|how to (?:choose|pick|select)|(?:tips|advice) (?:for|on|about) "
+          r"(?:buying|choosing|picking|selecting|shopping for)|buying (?:tips|advice|guide)|what matters (?:most )?"
+          r"when (?:buying|choosing)|what should i know before (?:buying|getting|i buy|we buy))\b")
+_GUIDE_RX = re.compile(_GUIDE)
+# Already bought: "I just got a new fridge. What should I consider?" is not a buying ask.
+_BOUGHT_RX = re.compile(r"\b(?:(?:just|recently|finally) (?:bought|got|purchased|installed|had)|(?:i|we) (?:bought|got|"
+                        r"purchased|installed) (?:a|an|my|our|the)|(?:have|got) (?:a|an) new|(?:my|our) new)\b")
+# A buying cue somewhere in the message: "What should I look for?" after "My dryer is making a noise" is not one.
+_CUE_RX = re.compile(r"\b(?:buy|buying|purchase|purchasing|shopping|shop for|choose|choosing|pick|picking|select|"
+                     r"selecting|new|replace|replacing|replacement|upgrade|upgrading|get a|getting a|looking for an?|"
+                     r"in the market|thinking (?:of|about) (?:getting|buying))\b")
+_NEW_HOME_RX = re.compile(r"\b(?:new home ?owners?|first time home ?owners?|first time (?:home )?buyers?|(?:my|our|a) "
+                          r"(?:first|new) (?:home|house)\b(?! (?:theater|theatre|office|gym|bar|studio|network|"
+                          r"security|printer|computer|decor))|just (?:bought|moved into|purchased|closed on) (?:a|an|our|"
+                          r"my|the) (?:new )?(?:house|home|place|condo|townhouse))")
 
 # (cell, mode, pattern). "head": the thing ends the s group; "object": the thing is the first noun of the
 # s group; None: no s group, the thing may be anywhere in the message. The match that starts first wins.
@@ -94,6 +120,9 @@ ASPECTS = [
                      r"\b" % _HEAD),
     ("leak", "object", r"\b(?:leak|leaks|leaking|water|puddle|puddles|pooling) (?:from|under|around|behind|beneath|"
                        r"underneath|coming from|at the base of|at the bottom of|in front of) " + _OBJ),
+    ("buy", None, _GUIDE),
+    ("buy", "object", r"\b(?:buying|choosing|picking|selecting|purchasing|shopping for|buy|choose|pick|select|"
+                      r"purchase) " + _OBJ),
     ("clean", "object", r"\b(?:clean|cleaning|deep clean|deep cleaning|wash|disinfect|disinfecting|sanitize|"
                         r"sanitizing|degrease|degreasing|descale|descaling|scrub|scrubbing|freshen up|clean out|"
                         r"cleaning out) " + _OBJ),
@@ -188,6 +217,10 @@ def _subject(text, padded, mode, m, end):
     words = text[s0:s1].split()
     if words and words[0] in PRONOUNS:
         return "pronoun"
+    if mode == "head":
+        place = _PLACE_RX.search(text, s0, s1)  # "how long does the wiring in a house last"
+        if place:
+            s1 = place.start()
     for row, t in _things(text, padded, s0, s1):
         if mode == "head":
             if t.end() == s1:
@@ -200,6 +233,10 @@ def _subject(text, padded, mode, m, end):
             continue
         return row
     return None
+
+
+_PLACE_RX = re.compile(r" (?:in|of) (?:a|an|my|the|our|your|this) (?:house|home|kitchen|basement|garage|bathroom|"
+                       r"apartment|laundry room|attic|flat|condo|bedroom|rental)$")
 
 
 def _spans(turn):
@@ -245,12 +282,17 @@ class HomeThings(object):
         found = self._find(turn)
         if found is None:
             return []
-        row, cell = found
-        text = row.get(cell)
-        if not text:
+        row, cell, named = found
+        reply = row.get(cell)
+        if not reply:
             return []
-        score = SCORE_LIFESPAN if cell == "lifespan" else SCORE
-        return [Candidate(text, score, self.name, "%s.%s" % (row["id"], cell))]
+        if cell == "lifespan":
+            score = SCORE_LIFESPAN
+        else:
+            score = SCORE_NAMED if named and cell in ("care", "buy") else SCORE
+        if cell == "care" and _NEW_HOME_RX.search(turn.text):
+            reply = "Congratulations on your new home! " + reply
+        return [Candidate(reply, score, self.name, "%s.%s" % (row["id"], cell))]
 
     def _find(self, turn):
         text, padded = turn.text, turn.padded
@@ -278,6 +320,9 @@ class HomeThings(object):
                 elsewhere = elsewhere or mode == "object"
                 continue
             found.append((cell, row))
+        if any(c == "buy" for c, _ in found) and (not _GUIDE_RX.search(focus) or _BOUGHT_RX.search(text)
+                                                   or not _CUE_RX.search(text)):
+            found = [f for f in found if f[0] != "buy"]  # "buy" needs a guidance ask, before the purchase
         named = [f for f in found if f[1] not in ("pronoun", "any")]
         if named:
             cell, row = named[0]  # "clean an oil stain off my driveway": the pattern that names the thing decides
@@ -288,13 +333,13 @@ class HomeThings(object):
         if cell == "lifespan" and _OUTAGE_RX.search(text):
             return None  # "how long will my fridge last in a power outage" is food safety
         if row not in ("pronoun", "any"):
-            return row, cell
+            return row, cell, True
         own = _things(text, padded, fstart, fend)
         if own:
-            return own[0][0], cell
+            return own[0][0], cell, True
         context = _things(text, padded, 0, fstart)
         if context:
-            return context[-1][0], cell
+            return context[-1][0], cell, False
         return None
 
     def _aspects(self, text, spans):

@@ -63,6 +63,28 @@ class HomeThingsTest(unittest.TestCase):
         self.says("Our washing machine is leaking. Where do I start?", "washer.leak", "fill hoses")
         self.says("I think my dishwasher has a leak. Help!", "dishwasher.leak", "gasket")
 
+    def test_buying(self):
+        self.says("We're replacing our old fridge soon. What should we look for?", "fridge.buy", "cubic feet")
+        self.says("What features matter most when choosing a clothes dryer?", "dryer.buy", "moisture sensor")
+        self.says("How do I pick the right size dehumidifier?", "dehumidifier.buy", "50 pints")
+        self.says("I need a new water heater. What should I consider?", "water_heater.buy", "first-hour")
+        self.says("Any advice on buying a ceiling fan for the bedroom?", "ceiling_fan.buy", "inches")
+        self.not_ours("What should I look for when buying a house?",
+                      "I just got a new fridge. What should I consider?",
+                      "What are the best refrigerators?",
+                      "I'm looking for a new microwave. What types are available?",
+                      "What should I consider when choosing a contractor for my roof?",
+                      "My dryer is making a rattling noise. What should I look for?")
+
+    def test_electrical_and_new_home(self):
+        self.says("We just bought our first house. How should we maintain the electrical panel?", "electrical.care",
+                  "Congratulations", "GFCI")
+        self.says("How long does the wiring in a house last?", "electrical.lifespan", "50 to 70")
+        self.says("We keep having issues with the electrical system. What are the common problems?",
+                  "electrical.problems", "flickering")
+        c = ask("How do I take care of my new sofa?")
+        self.assertNotIn("Congratulations", c.text)
+
     def test_near_misses(self):
         self.not_ours(
             "I'm a huge fan of the band. Any tips for meeting them?",

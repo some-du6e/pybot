@@ -62,7 +62,11 @@ THINGS = [
                  "old means it's time for a new one.",
      "clean": "Strip the bed and vacuum the mattress with an upholstery attachment, then dab stains with a cloth "
               "dampened in mild soapy water or an enzyme cleaner, without soaking it. Sprinkle baking soda over the "
-              "whole surface, leave it a few hours, vacuum it off, and put a washable protector on it."},
+              "whole surface, leave it a few hours, vacuum it off, and put a washable protector on it.",
+     "buy": "Choose by how you sleep: side sleepers usually need soft to medium to cushion the shoulders and "
+            "hips, back sleepers medium-firm, and stomach sleepers firmer. Memory foam isolates motion, "
+            "innerspring and hybrids sleep cooler and bouncier, and latex lasts longest. Pick one with at least "
+            "a 100-night trial and a 10-year warranty, since the real test is sleeping on it for a few weeks."},
     {"id": "sofa", "names": ["sofa", "couch", "sectional", "loveseat", "settee", "sectional sofa", "leather sofa",
                              "leather couch"],
      "not": ["couch potato", "couch to 5k", "couch surfing", "couchsurfing"],
@@ -84,7 +88,11 @@ THINGS = [
              "have a wool or handmade rug professionally cleaned every one to two years.",
      "problems": "Curling corners flatten with a rug pad, rug tape or a few days under heavy books after rolling the "
                  "corner the other way. A new wool rug sheds for a few months, which regular vacuuming takes care of; "
-                 "a sliding rug needs a non-slip pad, and fading means it needs rotating or moving out of direct sun."},
+                 "a sliding rug needs a non-slip pad, and fading means it needs rotating or moving out of direct sun.",
+     "buy": "Size comes first: in a living room, get one big enough for at least the front legs of every seat "
+            "(often 8 by 10 feet), and under a dining table one that reaches about 24 inches past the chairs. "
+            "Then choose the material: wool is durable and hides dirt, synthetics are cheap and easy to clean, "
+            "and cotton or jute suit quieter rooms. Add a rug pad so it doesn't slip."},
     {"id": "carpet", "names": ["carpet", "carpeting", "wall to wall carpet"],
      "not": ["red carpet", "magic carpet", "carpet bombing", "carpet python", "carpet beetle", "carpet beetles"],
      "care": "Vacuum busy areas twice a week and the rest weekly, blot spills right away instead of rubbing, and use "
@@ -95,7 +103,11 @@ THINGS = [
                  "scissors rather than pulled, and a musty smell after cleaning usually means it stayed wet too long.",
      "lifespan": "Carpet usually lasts about 5 to 15 years: nylon tends to last longest, polyester and cheaper carpet "
                  "shows wear in 5 to 8 years, and stairs and hallways go first. Matting that won't vacuum up, stains "
-                 "and smells that keep coming back, or worn-out padding mean it's time to replace it."},
+                 "and smells that keep coming back, or worn-out padding mean it's time to replace it.",
+     "buy": "Pick the fiber first: nylon is the most durable and best for busy areas, polyester is soft, "
+            "stain-resistant and cheaper but crushes sooner, and wool is natural and long-lasting but costs "
+            "more. Look for dense pile (bend a sample back: the less backing you see, the better), stain "
+            "protection if you have kids or pets, and a good pad, which makes any carpet feel and wear better."},
     {"id": "hardwood", "names": ["hardwood floor", "hardwood floors", "hardwood flooring", "hardwood", "wood floor",
                                  "wood floors", "wooden floor", "wooden floors", "engineered hardwood"],
      "problems": "Scratches in the finish can be hidden with a wood stain marker or a light buff and recoat, and gaps "
