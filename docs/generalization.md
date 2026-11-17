@@ -44,6 +44,9 @@ main moves every few minutes and its drift lands in the printed delta.
 | ... skipping questions that offer a choice the user already made ("something creative") | +0.26 | +0.14 | merged |
 | knowledge answers end with the topic's follow-up question | +0.05 | +0.10 | 29/20 better/worse |
 | ... only for non-factual asks, as fallback tips (`modules/follow_up.py`) | +0.06 | +0.12 | merged |
+| same for devices, travel_destinations, transport_modes, sports, trends answers | +0.05 | -0.06 | dropped: 11/18 |
+| examples skips the follow-up after factual list asks | 0.00 | -0.02 | dropped |
+| glossary "tell me about" and "heard of" answers get a follow-up | +0.02 | +0.005 | too small to merge |
 | examples context score 0.62 -> 0.44 | +0.03 | -0.19 | dropped |
 | examples context score 0.62 -> 0.56 | +0.02 | 0.00 | dropped, no val change |
 | examples treats singular "What's a good X?" as a list ask | -0.54 | -0.02 | dropped |
@@ -67,6 +70,10 @@ main moves every few minutes and its drift lands in the printed delta.
   (docs/fallback.md), +0.14 for lists, +0.12 for knowledge answers to advice asks. After a
   fact it costs. Don't ask what the user already said. `modules/follow_up.py` holds the rules;
   try it on another module's advice answers before writing a new question table.
+- Scores are set per module, so check who wins when two modules answer. On dev the pairs are
+  knowledge vs examples (38), trends over examples (15), glossary over knowledge (12) and
+  glossary over examples (7). Only knowledge vs examples was off; trends rightly wins "popular
+  right now", and glossary rightly wins "what is a kettlebell?" and "what are the four seasons?".
 - Probe with this pool's shapes. About 26% of prompts open "I'm looking for...", 15% "I'm
   learning about / interested in...", 6% "I'm having trouble...". Plausible chat shapes that
   this pool lacks ("My X keeps doing Y. Any ideas?") move neither dev nor val.
