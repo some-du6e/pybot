@@ -55,3 +55,19 @@ win them by matching what the lists match. The fallback `ent.*` rows fire on 20 
 areas; with all of them off val gains 0.06 and dev loses 0.5. `ent.movies` alone lost one val list ask
 (+0.05 with it off; a `list` slot recovers a little), and `ent.tv` one (+0.01). Bisect further under
 task #185.
+
+Topic rows measured one group at a time (task #185, 2026-11-17, main at val 58.83). The fallback skipped
+the rows only for its own reply, so knowledge and list answers kept the rows' follow-up questions:
+
+| ent.* / music.* rows skipped by the fallback | dev | val | val changed (better/worse without) |
+|---|---|---|---|
+| all ent.* and music.* rows | -0.85 (7 worse) | +0.02 | 8 (4/4): Entertainment -0.83, Sports +1.16, Technology +0.11 |
+| ent.general, movies, tv, games, board_games, theater, theme_parks, concerts, festival_packing, podcasts, museums, something_fun, virtual_concerts | -0.27 | +0.02 | 7 (3/4) |
+| ent.general, movies, tv, games, board_games, theater | -0.01 | +0.05 | 4 (2/2) |
+| ent.general, movies, tv | 0 | +0.05 | 1 (1/0), the Sports reply |
+| ent.tv alone; ent.general alone | 0 | 0 | 0 |
+
+The Sports reply was a sports fan's film ask that `ent.movies` answered with its crowd-pleaser list; it now gets
+sports films from `knowledge/sports/screen.py` (+0.04 val). Rows that name a medium ("movie", "series", "fun")
+also catch sports, health and hobby asks: "Is there a good tennis series?" got `ent.tv`'s drama list, "darts,
+is it fun?" `ent.general`'s what-to-watch tip, "Is ballet a sport?" `ent.theater`'s Broadway picks.

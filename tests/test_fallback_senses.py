@@ -42,6 +42,10 @@ class OtherSenseTest(unittest.TestCase):
         ('Does it matter which college I go to?', 'school.matter'),
         ('No matter what I do, my tomatoes keep dying. Any ideas?', 'school.matter'),
         ('Our substitute teacher left no plans. What can the class do?', 'food.swaps'),
+        ("I've just started watching Formula 1. How does a race weekend work?", 'edu.math'),
+        ('Is Formula E slower than Formula One?', 'edu.math'),
+        ("We're switching our baby to a new formula. Any tips?", 'edu.math'),
+        ('How many scoops of formula go in a bottle for a newborn?', 'edu.math'),
         ('Who composed The Four Seasons?', 'school.seasons'),
         ('Have you ever stayed at a Four Seasons hotel? Are they worth it?', 'school.seasons'),
         ("What's the past tense of swim?", 'health.stress'),
@@ -336,6 +340,7 @@ class UsualSenseTest(unittest.TestCase):
         ("I work the night shift. How do I sleep during the day?", "work.schedule"),
         ("I keep having weird dreams every night. What do they mean?", "sleep.dreams"),
         ("Can I substitute applesauce for oil when baking?", "food.swaps"),
+        ("I keep forgetting the formula for the area of a circle. Any tricks?", "edu.math"),
         ("What happens to matter when it is heated?", "school.matter"),
         ("How is matter in a solid arranged?", "school.matter"),
     ]

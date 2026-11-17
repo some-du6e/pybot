@@ -188,3 +188,11 @@ Bare asks, popular lists, thin sports, comparisons (task #45, L0b-w4):
   tests/test_travel_trips.py accepts either (#242).
 - The coaching aspect stands down for games for kids at a holiday, party, picnic or outing (`_FAMILY_GAMES`)
   unless someone is coaching (#276).
+- Films, documentaries and series about one sport live in `knowledge/sports/screen.py` (task #185): a sport
+  name plus a screen word ("a good hockey movie", "a tennis series on Netflix", "an F1 documentary") gets that
+  sport's titles, documentaries first when the ask names one, and "Yes!" first for "is there / are there".
+  Before it, 14 of 15 invented sport-film asks got the rules of the sport, the crowd-pleaser film list or the
+  ask-for-details reply. The last row takes "I'm a big sports fan. Any good movies?" (one val Sports reply
+  better; the fallback `ent.movies` list had it). The sports module steps aside when the ask clause names a
+  movie, film or documentary (`_SCREEN_ASK`): "the best baseball movies ever made" had the greatest-player cell.
+  Guards: World Series, a series of drills, running time, game film, filming a match, cast questions.
