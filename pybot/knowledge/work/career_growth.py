@@ -16,7 +16,8 @@ ENTRIES = [
              "online presence", "professional reputation", "known in my field", "known in my industry",
              "thought leader*", "build my reputation"],
      "not": FAMILY + ["business logo", "my bakery", "my shop", "my store", "my product*", "my company's brand",
-                      "clothing brand", "fashion brand", "influencer", "followers"],
+                      "clothing brand", "fashion brand", "influencer", "followers", "business", "restaurant", "website",
+                      "my brand's", "etsy", "small business", "business's", "company's", "shop's", "store's"],
      "weight": 0.05,
      "answers": ["Decide what you want to be known for in one sentence, then show it consistently: a clear LinkedIn "
                  "headline and photo, a short summary of your results, and a post or comment on your field every "
@@ -27,10 +28,10 @@ ENTRIES = [
              "job coach*", "career coaching", "career counseling", "career counselling"],
      "not": FAMILY + ["become a career coach", "becoming a career coach", "school counselor", "guidance counselor"],
      "weight": 0.2,  # "counselor" also picks the mental-health topic
-     "answers": ["A career coach can be worth it when you're stuck on a big move, like a career change, a promotion "
-                 "push or a job search that isn't working; most charge about $100 to $300 a session, and three to six "
-                 "sessions is typical. Check free help first: your college's career office (often open to alumni), "
-                 "public job centers or a mentor in your field. What would you want a coach to help with?"]},
+     "answers": ["A career coach helps you plan your next move: clarifying goals, sharpening your resume and interview "
+                 "answers, and keeping you on track through a job search or career change. It's most worth it when "
+                 "you're stuck on a big decision; most charge about $100 to $300 a session, and your college's career "
+                 "office or a mentor can be free alternatives. What would you want help with?"]},
     {"id": "work.career.networking_events",
      "any": ["networking event*", "network at", "networking at", "conference*", "trade show*", "industry event*",
              "meetup*", "mixer*", "professional event*", "work event*", "business event*"],
@@ -38,7 +39,9 @@ ENTRIES = [
                "talking to people", "introduce myself", "make contacts", "small talk", "what do i say", "what should i say",
                "approach people", "work the room", "tips", "advice"]],
      "not": FAMILY + SCHOOL + ["parent teacher", "conference call*", "video conference*", "press conference",
-                               "job fair", "career fair", "wifi", "router", "home network", "social network*"],
+                               "job fair", "career fair", "wifi", "router", "home network", "social network*",
+                               "present at", "presenting at", "presentation*", "speak at", "speaking at", "give a talk",
+                               "giving a talk", "poster", "pack", "packing", "wear", "outfit"],
      "weight": 0.1,
      "answers": ["Set a small goal, like three real conversations, and arrive early when groups are smaller and easier "
                  "to join. Open with an easy question ('What brings you here?' or 'What did you think of the last "
@@ -67,7 +70,8 @@ ENTRIES = [
                "turn it into", "how should i act", "what should i do"]],
      "not": FAMILY + ["find an internship", "finding an internship", "get an internship", "getting an internship",
                       "apply for", "applying for", "land an internship", "unpaid", "paid internship*",
-                      "hire an intern", "hiring an intern", "my intern", "our intern*", "interns at my"],
+                      "hire an intern", "hiring an intern", "my intern", "our intern*", "interns at my", "interview*",
+                      "resume*", "cover letter*", "wear", "dress"],
      "weight": 0.1,
      "answers": ["Treat it like a real job: show up a little early, take notes, meet your deadlines and ask questions "
                  "once you've tried to work things out yourself. Ask for feedback halfway through, meet people beyond "
@@ -95,12 +99,24 @@ ENTRIES = [
      "any": ["part time", "working part time", "go part time", "going part time", "part time job", "part time work"],
      "also": [WORTH],
      "not": SCHOOL + ["student*", "teen*", "how many hours", "what counts as", "what is considered", "full time vs",
-                      "versus full time", "or full time", "and full time"],
+                      "versus full time", "or full time", "and full time", "get benefits", "offer benefits",
+                      "have benefits", "health insurance", "benefits like", "eligible", "qualify", "pto", "401k"],
      "weight": 0.1,
      "answers": ["Part-time work gives you more free time and flexibility for family, study or a side project, and "
                  "less risk of burnout. The trade-offs are lower pay, often fewer benefits like health insurance or "
                  "paid time off, and sometimes slower promotion. Is it to make room for something else, like study "
                  "or family?"]},
+    {"id": "work.schedule.part_time_benefits",
+     "any": ["part time", "part timer*", "part time job*", "part time work", "part time employee*"],
+     "also": [["benefits", "health insurance", "insurance", "paid time off", "pto", "401k", "retirement plan*",
+               "sick leave", "sick days", "vacation days", "paid vacation", "perks"]],
+     "not": SCHOOL + ["student*", "teen*", "pros and cons", "advantages", "disadvantages", "benefits of working part",
+                      "benefits of part", "downsides", "worth it"],
+     "weight": 0.15,
+     "answers": ["Some do, but usually fewer than full-time jobs: in the US, larger employers only have to offer health "
+                 "insurance to people averaging 30 or more hours a week, so part-timers often get paid sick leave or a "
+                 "401(k) at most. Companies like Starbucks, Costco and UPS are known for benefits that include "
+                 "part-time staff. What kind of part-time work are you looking at?"]},
     {"id": "work.schedule.four_day_week",
      "any": ["four day work week", "four day week", "4 day work week", "4 day week", "four day workweek",
              "4 day workweek", "compressed work week", "compressed workweek", "compressed schedule", "four 10 hour days",

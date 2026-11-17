@@ -59,6 +59,7 @@ class WorkPlacesTest(unittest.TestCase):
             ("My boss wants me to do extra shifts every week. Should I?", "work.schedule.overtime_worth"),
             ("Where can I find a holiday job this winter?", "work.jobs.seasonal"),
             ("I'm considering going part-time. What are the downsides?", "work.schedule.part_time_pros_cons"),
+            ("Do part-time workers get health insurance or paid time off?", "work.schedule.part_time_benefits"),
             ("How does a compressed work week work?", "work.schedule.four_day_week"),
             ("I just became self-employed. How do I structure my day?", "work.schedule.freelance_hours"),
             ("What kinds of jobs are there at a charity?", "work.jobs.nonprofit"),
@@ -88,6 +89,9 @@ class WorkPlacesTest(unittest.TestCase):
             "I'm going to a tech conference next week. What should I pack?",
             "I'm looking for a part-time job as a student. Any ideas?",
             "How do I decorate my home office for Christmas?",
+            "I'm looking for ways to improve my business's online presence.",
+            "I'm presenting at a conference next month. Any tips?",
+            "How do I deal with a toxic workplace?",
         ])
 
 

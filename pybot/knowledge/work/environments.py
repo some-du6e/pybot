@@ -104,9 +104,10 @@ ENTRIES += [
              "good company to work for", "good employer", "toxic workplace", "toxic work environment",
              "bad work environment", "good working environment", "best workplace*"],
      "also": [["look for", "signs", "sign of", "tell if", "know if", "find", "what makes", "qualities", "red flags",
-               "spot", "recognize", "what does", "how do i", "how can i", "should i"]],
+               "spot", "recognize", "what does"]],
      "not": FAMILY + SCHOOL + ["create", "creating", "build a", "building a", "as a manager", "my team", "my employees",
-                               "my staff", "remote"],
+                               "my staff", "remote", "deal with", "dealing with", "cope", "coping", "survive",
+                               "handle", "handling", "stuck in", "i work in a toxic", "my workplace is"],
      "weight": 0.1,
      "answers": ["Look for clear expectations, a manager who gives regular feedback, reasonable hours, and people who "
                  "seem to like each other and stay for years. Red flags are high turnover, vague job descriptions, "
