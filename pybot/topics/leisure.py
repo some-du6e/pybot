@@ -387,8 +387,16 @@ TOPICS = [
      "ask": "Do you prefer something social or more of a workout?"},
 
     # ---- Music ----
-    {"id": "music.general",
-     "any": ["music", "song", "songs", "band", "bands", "singer*", "album*", "musician*", "playlist*", "spotify", "artist*"],
+    # No music.general: its tip only answered "how do I find new music", and every other vague
+    # music ask got it (val did better without it), so it lives in music.discover.
+    {"id": "music.discover",
+     "any": ["new music", "discover*", "find music", "finding music", "new songs", "new artists", "new bands",
+             "something new to listen", "something to listen to", "what to listen to", "what should i listen to",
+             "listen to next", "music recommendation*", "song recommendation*", "recommend some music", "recommend a song",
+             "recommend songs", "suggest some music", "music suggestion*", "music taste", "broaden my", "expand my",
+             "similar to", "favorite song", "favourite song", "favorite band", "favorite artist"],
+     "also": [["music", "song", "songs", "band", "bands", "artist", "artists", "album", "albums", "listen", "listening",
+               "playlist", "playlists", "singer", "singers", "genre", "genres"]],
      "tip": "To find new music, start from an artist you love and use Spotify's radio or 'fans also like', try curated playlists, or explore a decade or genre you haven't heard much. Whole albums and live sessions like NPR's Tiny Desk give a better feel for an artist.",
      "ask": "What kind of music do you usually listen to?"},
     # The violin text only answers violin asks; other instruments get music.instrument's tip.

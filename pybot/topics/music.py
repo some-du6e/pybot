@@ -1,7 +1,7 @@
 """Fallback topics: music subtopics, one instrument, genre or aspect each.
 
-The area default (music.general) and the broad music topics (practice, theory, singing,
-streaming) live in leisure.py. A slot there that named one thing ("ukulele and piano are the
+The broad music topics (practice, theory, singing, streaming, finding new music) live in
+leisure.py; there is no area default, since its find-new-music tip answered no other ask. A slot there that named one thing ("ukulele and piano are the
 easiest to start") was the reply to every instrument ask, from tuning a guitar to the keys on
 a piano; that text now sits in music.instrument_choice, and each instrument here answers its
 own asks. Facts sit in separate sentences so answer_first can lead with the one asked for.
