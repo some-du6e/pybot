@@ -279,6 +279,13 @@ _BARE_WEATHER = re.compile(r"^(?:so |and |hey |hi )?(?:what is|how is|what will|
                            r"(?: going to be| gonna be| be| look| looking| doing)?(?: like)?"
                            r"(?: (?:here|outside|out there|out|where i am|where you are|right now|now|today|tonight|tomorrow"
                            r"|this \w+|for (?:today|tonight|tomorrow|this \w+)))? ?\??$")
+# The same ask about one part of the weather: "What is the wind like today?", "How's the rain looking
+# tonight?". It needs a time or here word, since "What is the wind like?" can be a general ask.
+_BARE_WX_PART = re.compile(r"^(?:so |and |hey |hi )?(?:what is|how is|what will|how will|what does|how does) the "
+                           r"(?:wind|winds|rain|snow|temperature|temp|humidity|sky|skies|surf|sea|waves|visibility)"
+                           r"(?: going to be| gonna be| be| look| looking| doing)?(?: like)?"
+                           r" (?:here|outside|out there|out|where i am|right now|now|today|tonight|tomorrow"
+                           r"|this \w+|for (?:today|tonight|tomorrow|this \w+)) ?\??$")
 # "Will the weather be nice?" (picnic on Saturday) but not "...nice in Lisbon in October?"
 _WEATHER_BE = re.compile(r"^(?:will|is) the weather (?:be|going to be|supposed to be)(?: \w+){0,2} ?\??$")
 # The user telling us the weather is not asking for it: "It's a beautiful sunny day today."
@@ -394,7 +401,8 @@ def _clauses(turn):
 def _live_clause(s, text, own, strict, raw):
     if _CONCEPT.match(s) or _WX_CONCEPT.search(s) or (strict and general(s)):
         return False
-    if (_ALWAYS.search(s) or _LOCAL.search(s) or _BARE_WEATHER.match(s) or _WEATHER_BE.match(s)
+    if (_ALWAYS.search(s) or _LOCAL.search(s) or _BARE_WEATHER.match(s) or _BARE_WX_PART.match(s)
+            or _WEATHER_BE.match(s)
             or results_ask(s, text, raw) or matchup_ask(s) or (_OWN_NEXT.search(s) and not own)):
         return True
     if _LOCAL_WORD.search(s) and not _TRAVEL.search(text):

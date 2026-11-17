@@ -1,5 +1,5 @@
 """Heat and sunshine: heat illness signs, the hottest places, sunburn under clouds, vitamin D
-from sunlight, sunshine and mood, sunshine and plants, and solar panels in dull weather.
+from sunlight, sunshine and health, sunshine and mood, sunshine and plants, and solar panels in dull weather.
 Keeping a house or a pet cool and what to wear in the heat have their own entries."""
 
 _SUN = ["sun", "sunshine", "sunlight", "sunny", "the sun", "daylight", "sun exposure"]
@@ -50,6 +50,21 @@ ENTRIES = [
                  "summer is usually enough, and darker skin needs longer. In winter, far from the equator, the sun "
                  "is too low for your skin to make much, so oily fish, eggs, fortified milk or a supplement fill "
                  "the gap."],
+     "ask": ""},
+
+    {"id": "weather.sun.health",
+     "any": _SUN + ["sunny days", "sunny weather", "being in the sun", "time in the sun", "getting sun"],
+     "also": [["good for", "good for you", "good for me", "good for my health", "good for your health", "healthy",
+               "health benefits", "benefits", "benefit", "healthy for", "help my health", "helps my health",
+               "boost my health"]],
+     "not": ["bad for", "harmful", "dangerous", "skin cancer", "wrinkle*", "plant*", "houseplant*", "flower*",
+             "garden*", "lawn*", "grass", "tree*", "crop*", "vegetable*", "seedling*", "succulent*", "dog", "dogs",
+             "cat", "cats", "pet", "pets", "baby", "babies", "newborn*", "solar", "panel*", "sunscreen brand",
+             "sun salutation*", "sun sign*", "vitamin d"],
+     "answers": ["Yes, in moderation: sunlight helps your skin make vitamin D for strong bones and a healthy immune "
+                 "system, lifts your mood, and morning light sets your body clock so you sleep better at night. "
+                 "About 10 to 30 minutes a few times a week is plenty for most people; after that, sunscreen keeps "
+                 "your skin safe."],
      "ask": ""},
 
     {"id": "weather.sun.mood",

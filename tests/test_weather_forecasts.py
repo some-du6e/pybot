@@ -137,5 +137,33 @@ class ForecastConceptsTest(unittest.TestCase):
         self.avoids("weather.forecast.radar_colors", ["How do police radar guns measure speed?"])
 
 
+class WeatherGapsTest(ForecastConceptsTest):
+    """Avalanche safety, which season it is, a weather part today, and sunshine's health effects."""
+
+    def test_avalanche_safety(self):
+        self.lands("weather.snow.avalanche_safety", [
+            "We're going snowboarding in the backcountry next week. How do we avoid avalanches?",
+            "I'm nervous about avalanches on my first ski holiday. Any safety tips?",
+            "How do I stay safe from avalanches when hiking in winter?"])
+        self.avoids("weather.snow.avalanche_safety", ["Did the Colorado Avalanche win last night?",
+                                                      "What causes an avalanche?"])
+
+    def test_which_season_now(self):
+        self.lands("weather.seasons.which_now", ["Which season are we in now?", "Is it officially autumn yet?"])
+        self.avoids("weather.seasons.which_now", ["When is hurricane season?", "What season is best to visit Peru?",
+                                                  "Is it allergy season yet?"])
+
+    def test_weather_part_today_is_live(self):
+        for m in ["How is the wind looking today?", "What's the snow like tonight?"]:
+            self.assertEqual(ask(m).module, "live", m)
+        self.assertNotEqual(ask("What is the wind like in Patagonia?").module, "live")
+
+    def test_sunshine_health(self):
+        self.lands("weather.sun.health", ["Is getting some sunshine every day good for you?",
+                                          "What are the health benefits of sunlight?"])
+        self.avoids("weather.sun.health", ["Is direct sunlight good for succulents?", "Is the sun bad for my skin?",
+                                           "Do I get vitamin D from the sun through a window?"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,4 +1,4 @@
-"""Seasons: winter low mood and a favorite season. Why we have seasons and when each starts are
+"""Seasons: winter low mood, a favorite season and which season it is now. Why we have seasons and when each starts are
 school entries (school.seasons.*); seasonal foods and allergies have their own entries."""
 
 ENTRIES = [
@@ -25,5 +25,24 @@ ENTRIES = [
      "answers": ["Autumn gets my vote: crisp air, trees turning red and gold, apple picking and cozy sweaters, "
                  "without summer's heat or winter's ice. Summer comes a close second for its long, light evenings "
                  "and beach days. Which season do you love most?"],
+     "ask": ""},
+
+    # The date is not ours to know (replies never read the clock), so give the months for both hemispheres.
+    {"id": "weather.seasons.which_now",
+     "any": ["what season", "which season", "season is it", "season are we in", "season is this", "current season",
+             "is it spring", "is it summer", "is it fall", "is it autumn", "is it winter", "officially spring",
+             "officially summer", "officially fall", "officially autumn", "officially winter", "spring yet",
+             "summer yet", "fall yet", "autumn yet", "winter yet"],
+     "also": [["now", "right now", "currently", "at the moment", "today", "this month", "is it", "are we in",
+               "we are in", "yet", "officially", "already"]],
+     "not": ["rainy season", "dry season", "wet season", "hurricane season", "flu season", "allergy season",
+             "tornado season", "monsoon", "football", "nfl", "nba", "baseball", "hockey", "soccer", "season pass",
+             "tv", "show", "episode*", "anime", "series", "game", "games", "skin", "color*", "colour*", "best season",
+             "favorite", "favourite", "worst", "visit", "travel", "trip", "plant*", "fishing", "hunting", "warm enough",
+             "cold enough", "hot enough", "allerg*", "pollen", "cleaning", "sale", "sales"],
+     "answers": ["I can't see the date where you are, but in the Northern Hemisphere spring runs March to May, summer "
+                 "June to August, fall September to November and winter December to February. South of the equator, "
+                 "in places like Australia, Argentina and South Africa, it's the other way around, so December is "
+                 "summer there."],
      "ask": ""},
 ]
