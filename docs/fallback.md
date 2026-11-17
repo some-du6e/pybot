@@ -74,3 +74,16 @@ hidden val flip, move topic files out of `pybot/topics/` into `.swarm/` and re-r
 Put a new subtopic next to its area. Write triggers for the dozens of ways people ask, add an
 `also` group when a trigger word has other meanings, and add a near-miss case to
 `tests/test_fallback.py`. Run the table test: every text must be at most 300 characters.
+
+## Parent slots stay general
+
+A parent topic's slot is the reply to every ask on its topic that no subtopic takes, so it must
+fit them all: what the thing is, how it works or is played, and the one point that matters.
+Text that names one entity, technique or aspect (one instrument, one stroke, one record) belongs
+in a subtopic with its own triggers; music.instrument used to tell tuning, piano-key and string
+asks that "the ukulele and piano are the easiest to start". Subtopics live in a file per area
+(`topics/music.py`, `topics/travel.py`). On equal points the earlier file wins (leisure.py loads
+before music.py), so take the subtopic's words out of the parent's `any` or give the subtopic an
+`also` group. Put facts in separate sentences so answer_first can lead with the one asked for,
+and keep a name after the first word of a sentence that answers a who-ask (its name test skips
+the opening word). `tests/test_fallback_primers.py` lists asks that must not get the old text.

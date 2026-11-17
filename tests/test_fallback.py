@@ -101,7 +101,7 @@ class EveryAreaTest(unittest.TestCase):
         ("Why is the sky blue?", "weather.sky_blue"),
         ("Can you recommend a good board game for four players?", "ent.board_games"),
         ("I want to start knitting, where do I begin?", "hobbies.needlework"),
-        ("Is ukulele easier than guitar for a beginner?", "music.instrument"),
+        ("Is ukulele easier than guitar for a beginner?", "music.instrument_choice"),
         ("Who is the greatest basketball player of all time?", "sports.basketball"),
         ("What should I wear to a job interview at a bank?", "fashion.interview"),
         ("How do I keep my wool suit from wrinkling on a trip?", "fashion.suit_care"),

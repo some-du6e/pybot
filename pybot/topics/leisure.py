@@ -76,7 +76,7 @@ TOPICS = [
      "tip": "Shoot in the golden hour just after sunrise and before sunset, reach famous spots early to beat crowds, and include people or foreground objects for scale. Bring a spare battery and memory card, and back up photos to the cloud each night.",
      "ask": "Are you shooting on a phone or a camera?"},
     {"id": "travel.airport",
-     "any": ["airport*", "security line", "tsa", "check in", "layover*", "long haul", "boarding"],
+     "any": ["airport*", "check in", "long haul", "boarding"],
      "tip": "Arrive 2 hours early for domestic flights and 3 for international ones, check in online, and keep liquids under 100 ml in one clear bag. On long flights, drink plenty of water, walk the aisle every couple of hours and bring a neck pillow, earplugs and an eye mask.",
      "ask": "Is it a domestic or international flight?"},
     {"id": "travel.train",
@@ -90,8 +90,9 @@ TOPICS = [
      "ask": "What would you most like to get out of it: rest, fitness or mindfulness?"},
     {"id": "travel.car_rental",
      "any": ["rent a car", "renting a car", "car rental*", "rental car*", "hire a car", "car hire"],
-     "tip": "Rental companies usually offer economy, compact, midsize and full-size cars, SUVs, minivans and luxury or convertible models. Book online ahead for the best rates, check what insurance your credit card already covers, and photograph the car before you drive off.",
-     "ask": "How many people and how much luggage will you have?"},
+     "tip": "Book online ahead and compare prices on a site like Kayak, bring your driver's license and a credit card in the driver's name, and check whether your card already covers rental insurance. Photograph the car before you drive off and return it with a full tank.",
+     "fact": "Most rental companies want drivers aged 21 or older, with a young-driver fee of about $20 to $30 a day under 25, a license held for at least a year and a credit card in the driver's name. Abroad, many countries also ask for an International Driving Permit.",
+     "ask": "Where will you be driving?"},
     {"id": "travel.hidden_gems",
      "any": ["off the beaten path", "hidden gem*", "unique destination*", "unusual destination*", "less touristy", "underrated", "unique vacation*", "unique place*", "lesser known", "not too touristy"],
      "tip": "For something different, try the Azores in Portugal, Slovenia's Lake Bled and Julian Alps, the Faroe Islands, the Caucasus mountains of Georgia, Oaxaca in Mexico, or Laos for slow river travel. Each is beautiful, less crowded and good value.",
@@ -116,7 +117,7 @@ TOPICS = [
      "ask": "Is it car camping or hiking in?"},
     {"id": "travel.cruise",
      "any": ["cruise*"],
-     "tip": "Pick a line that fits your style: Royal Caribbean and Carnival for families and fun, Celebrity or Princess for a calmer feel, and Viking for culture-focused trips. If you worry about seasickness, choose a cabin mid-ship on a lower deck.",
+     "tip": "Pick a line that fits your style (Royal Caribbean or Carnival for families and fun, Celebrity or Princess for a calmer feel), choose a mid-ship cabin on a lower deck if you worry about seasickness, and be back on board 30 minutes before departure at every port.",
      "ask": "Where would you like to sail?"},
 
     # ---- Transportation ----
@@ -195,9 +196,9 @@ TOPICS = [
      "tip": "Ride-hailing apps like Uber and Lyft show the price upfront, while regular taxis are easiest at airports and stations. For early flights or busy holidays, book the night before, and always check that the plate and driver match before you get in.",
      "ask": "Where are you heading?"},
     {"id": "transport.flying",
-     "any": ["airplane*", "aircraft", "plane", "planes", "jet", "pilot*"],
-     "tip": "Commercial jets cruise at about 10 to 12 km (35,000 to 40,000 feet) at around 900 km/h (560 mph), and flying is the safest way to travel per mile. Turbulence is uncomfortable but rarely dangerous, so keep your seatbelt loosely fastened when seated.",
-     "fact": "Planes fly because their wings are shaped and angled so air moving over them creates lift, while jet engines provide thrust; commercial jets cruise at about 10 to 12 km (35,000 to 40,000 feet) at around 900 km/h (560 mph).",
+     "any": ["airplane*", "aircraft", "plane", "planes", "jet", "pilot*", "turbulence"],
+     "tip": "Flying is the safest way to travel per mile, and turbulence is uncomfortable but rarely dangerous, so keep your seatbelt loosely fastened when seated. For comfort, drink plenty of water, walk the aisle every couple of hours and bring a neck pillow and headphones.",
+     "fact": "Planes fly because their wings are shaped and angled so air moving over them creates lift, while jet engines provide thrust. Commercial jets cruise at about 10 to 12 km (35,000 to 40,000 feet) at around 900 km/h (560 mph), and their white trails are contrails, engine vapor frozen into ice.",
      "ask": "Are you flying soon?"},
 
     # ---- Weather ----
@@ -383,9 +384,12 @@ TOPICS = [
      "tip": "Rent or buy a complete student outfit (violin, bow, rosin and case) sized to the player, and start lessons early, since posture and bow hold are hard to fix later. Practice 15 to 20 minutes a day, starting with open strings and simple scales.",
      "fact": "A violin is a four-stringed instrument played with a bow, the smallest and highest-pitched member of the string family (with the viola, cello and double bass). Its strings are tuned G, D, A and E, and it leads the orchestra.",
      "ask": "Is this for you or a child?"},
+    # Any instrument ask: guitar, piano, drums, ukulele, winds and "which instrument" have
+    # their own topics in topics/music.py, so this text must fit every other one.
     {"id": "music.instrument",
-     "any": ["instrument*", "guitar*", "piano*", "ukulele*", "violin*", "drum*", "keyboard", "learn to play", "saxophone", "flute", "cello"],
-     "tip": "The ukulele and keyboard or piano are the easiest instruments to start: you can play recognizable songs within weeks, and piano teaches music theory clearly. Guitar is very versatile for pop and rock, though fingertips need a few weeks to toughen up; practice 15 to 20 minutes a day.",
+     "any": ["instrument*", "keyboard", "cello*", "harp", "harps", "accordion*", "harmonica*", "banjo*", "mandolin*", "xylophone*"],
+     "tip": "Whatever you play, a few lessons at the start set up good posture and technique, then 15 to 20 minutes of practice a day beats one long session a week. Pick songs you love, use a metronome, and expect the first couple of months to feel slow before it clicks.",
+     "fact": "Instruments fall into families: strings like the violin, cello and guitar, woodwinds like the flute, clarinet and saxophone, brass like the trumpet and trombone, and percussion like drums and the xylophone. The piano is a keyboard instrument whose hammers strike strings.",
      "ask": "What kind of music do you want to play?"},
     {"id": "music.streaming",
      "any": ["music streaming", "streaming service*", "music app*", "music subscription*"],
@@ -649,7 +653,9 @@ TOPICS = [
 
     # ---- more Travel, Transportation, Weather, Entertainment, Sports, Music ----
     {"id": "travel.lost_luggage",
-     "any": ["lost luggage", "lost my luggage", "luggage was lost", "lost bag*", "lost my bag*", "delayed luggage", "missing luggage", "baggage claim", "luggage did not arrive"],
+     "any": ["lost luggage", "lost my luggage", "luggage was lost", "lost bag*", "lost my bag*", "delayed luggage", "missing luggage", "baggage claim", "luggage did not arrive",
+             "luggage gets lost", "luggage got lost", "luggage is lost", "bag gets lost", "bag got lost", "bag is lost", "lose my luggage", "lose my bag",
+             "lost suitcase*", "lost my suitcase", "airline lost", "airline loses", "luggage is missing", "bag is missing", "delayed bag*", "suitcase did not arrive"],
      "tip": "Report it at the airline's baggage desk before you leave the airport and get a file reference number, keep receipts for essentials you have to buy, and track the claim online. Most delayed bags turn up within a few days, and airlines owe compensation if a bag is truly lost.",
      "ask": "Which airline was it?"},
     {"id": "travel.motion_sickness",
@@ -688,8 +694,8 @@ TOPICS = [
     {"id": "music.records",
      "any": ["best selling", "best seller*", "most popular", "greatest", "of all time", "most famous"],
      "also": [["artist", "artists", "band", "bands", "singer*", "musician*", "album", "albums", "song", "songs"]],
-     "tip": "The Beatles are the best-selling music act of all time, with an estimated 600 million or more records sold, followed by Elvis Presley and Michael Jackson, whose Thriller is the best-selling album ever. Taylor Swift and Drake lead the streaming era.",
-     "fact": "The Beatles are the best-selling music act of all time, with an estimated 600 million or more records sold, followed by Elvis Presley and Michael Jackson, whose Thriller is the best-selling album ever. Taylor Swift and Drake lead the streaming era.",
+     "tip": "The Beatles are the best-selling music act ever, with an estimated 600 million or more records sold, followed by Elvis Presley and Michael Jackson, whose Thriller is the best-selling album. Madonna, the Queen of Pop, is the best-selling female singer and recording artist.",
+     "fact": "The Beatles are the best-selling music act ever, with an estimated 600 million or more records sold, followed by Elvis Presley and Michael Jackson, whose Thriller is the best-selling album. Madonna, the Queen of Pop, is the best-selling female singer and recording artist.",
      "ask": "What kind of music do you like?"},
 
     # ---- Transportation, Sports, Entertainment, round 3 ----
