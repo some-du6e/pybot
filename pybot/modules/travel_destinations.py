@@ -31,13 +31,15 @@ import re
 
 from ..core.types import Candidate
 from ..knowledge.travel import (places_africa_oceania, places_americas, places_asia, places_europe,
-                                practical_africa_oceania, practical_americas, practical_asia, practical_europe)
+                                practical_africa_oceania, practical_americas, practical_asia, practical_europe,
+                                trip_styles)
 from ..understanding.normalize import normalize
 
 TABLES = (places_europe, places_asia, places_americas, places_africa_oceania)
-# Practical cells (tipping, plugs, tap water, driving, dress codes, meal times, seasonal sights...)
-# as CELLS = {place id: {aspect: text}}, merged into the places above at load time.
-PRACTICAL = (practical_europe, practical_asia, practical_americas, practical_africa_oceania)
+# More cells as CELLS = {place id: {aspect: text}}, merged into the places above at load time:
+# practical ones (tipping, plugs, tap water, driving, dress codes, meal times, seasonal sights...)
+# and trip styles (family trips, off the beaten path).
+CELL_FILES = (practical_europe, practical_asia, practical_americas, practical_africa_oceania, trip_styles)
 
 # Religious sites, for dress-code asks ("what should I wear to the temples?").
 _SACRED = (r"(temples?|church(es)?|mosques?|shrines?|cathedrals?|basilicas?|monaster(y|ies)|religious (sites?|places"
@@ -127,7 +129,19 @@ ASPECTS = [
               r"airbnbs?", r"resorts?", r"guest ?houses?", r"homestays?", r"neighbou?rhoods?",
               r"(area|areas|part|parts|district|districts) (to|should i|should we|of the city to) stay",
               r"(which|what) (area|part|district|neighbou?rhood)", r"base (myself|ourselves)",
-              r"stay (in|at) (a|an|the) (\w+ )?(hotel|hostel|inn|ryokan|resort|villa)"]),
+              r"stay (in|at) (a|an|the) (\w+ )?(hotel|hostel|inn|ryokan|resort|villa)",
+              r"(rent|renting|book|booking|find|get) (an? |the )?(\w+ )?(apartment|flat|villa|condo|vacation rental"
+              r"|holiday rental)", r"apartments?", r"vacation rentals?", r"holiday rentals?", r"villas?",
+              r"bed and breakfasts?", r"b ?& ?bs?", r"b and bs?"]),
+    # Trip styles: they take over from a plainer aspect named in the same ask (see STYLES).
+    ("kids", [r"(with|for|bring\w*|tak\w*) (my |our |the |young |small |little |two |three )?(kids|children|toddlers?"
+              r"|teens|teenagers|little ones|babies|baby|grandkids|grandchildren)",
+              r"(family|kid|child|children) ?friendly", r"for (the )?famil(y|ies)", r"famil(y|ies) with (kids|children)",
+              r"kids (would|will|might) (like|love|enjoy)", r"family (activities|fun|attractions|things|day out|outings?)"]),
+    ("hidden", [r"hidden gems?", r"off the beaten (path|track)", r"(lesser|less) known", r"underrated",
+                r"(less|non|not so|not too) touristy", r"away from the (tourist )?crowds", r"without the crowds",
+                r"secret (spots|places|gems)", r"where (do |would )?(the )?locals (go|hang out)", r"local (secrets|favou?rites|haunts)",
+                r"undiscovered", r"overlooked", r"(quiet|quieter) (spots|places|areas|corners|towns|villages|islands|beaches)"]),
     ("food", [r"\bfoods?\b", r"\bdish(es)?\b", r"\beat\b", r"eating", r"cuisine", r"restaurants?", r"snacks?",
               r"street food", r"delicac(y|ies)", r"specialt(y|ies)", r"specialit(y|ies)", r"must try",
               r"what (should|can|to) (i|we )?try", r"desserts?", r"\bdrinks? should", r"local drinks?"]),
@@ -232,12 +246,21 @@ FALLBACK = {
     "blossoms": [("best_time", r"\bblossoms?\b")],
     "foliage": [("best_time", r"\b(foliage|(autumn|fall|maple|red) leaves|(autumn|fall) colou?rs)\b")],
     "monsoon": [("best_time", r"\b(monsoons?|rain\w*|wet season|green season|hurricanes?|typhoons?|cyclones?)\b")],
+    "kids": [("attractions", None)],
 }
 _FALLBACK_RX = {a: [(b, re.compile(rx, re.I) if rx else None) for b, rx in pairs] for a, pairs in FALLBACK.items()}
 
 # Seasonal sights: one named in a when or best-time ask is what the ask is about ("When can I see the
 # northern lights in Iceland?"), so its cell answers rather than the general best-time cell.
 SEASONAL = ("aurora", "blossoms", "foliage", "monsoon")
+# Trip styles named anywhere in the ask win over the plainer aspect they come with: "What are some
+# family-friendly attractions?" wants the kids cell, "any hidden gems worth seeing?" the off-the-
+# beaten-path one. Without a kids cell the attractions cell still answers (FALLBACK).
+STYLES = (("hidden", ("attractions", "beaches", "daytrips", "culture")), ("kids", ("attractions", "culture")))
+# Kids count anywhere in the message ("We're taking the kids to Hawaii. What should we do?"), and a
+# bare ask ("Any tips?") with kids in it gets the kids cell. A bare ask otherwise takes its aspect from
+# the rest of the message without the styles, so "...the kids love the beach. Which ones?" is beaches.
+_STYLE_ANYWHERE = frozenset(("kids",))
 
 # Asks that only ever mean a trip, so the place may sit anywhere in the message.
 TRIP_ASPECTS = frozenset(("best_time", "stay", "souvenirs", "crafts", "daytrips", "islands", "flight_time", "plugs",
@@ -365,7 +388,7 @@ def _load():
             maxn = max(maxn, len(key.split()))
         for n in p.get("adj", ()):
             names.setdefault(normalize(n), (p["id"], True))
-    for mod in PRACTICAL:
+    for mod in CELL_FILES:
         for pid, cells in mod.CELLS.items():
             if pid in by_id:
                 for aspect, text in cells.items():
@@ -384,6 +407,7 @@ def _keywords():
 
 
 _COMPILED = [(name, [re.compile(r"\b(?:%s)(?![a-z0-9])" % rx) for rx in rxs]) for name, rxs in ASPECTS]
+_PLAIN = tuple(name for name, _ in ASPECTS if name not in ("kids", "hidden"))
 
 
 def find_aspect(text, only=None):
@@ -522,9 +546,15 @@ class TravelDestinations(object):
         if aspect is None:
             list_bare = bool(_LIST_CUE.search(focus)) and _bare(focus, place_words | _LIST_WORDS)
             if bare or list_bare:
-                aspect = find_aspect(turn.text)
+                aspect = find_aspect(turn.text, _PLAIN)
             if aspect is None and list_bare:
                 aspect = next((name for name, rx in _CONTEXT_NOUNS if rx.search(turn.text)), None)
+        for style, plain in STYLES:
+            anywhere = style in _STYLE_ANYWHERE
+            if (aspect in plain or (aspect is None and bare and anywhere)) \
+                    and find_aspect(turn.text if anywhere else focus, (style,)):
+                aspect = style
+                break
         if aspect is not None:
             if not (trip or in_focus or aspect in TRIP_ASPECTS or aspect in PRACTICAL_ASPECTS):
                 return []

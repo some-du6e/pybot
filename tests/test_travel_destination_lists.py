@@ -32,7 +32,6 @@ NEAR_MISSES = [
     "Are there any areas I should avoid in Mexico City?",
     "What are the best ski destinations in Switzerland?",
     "Can I use my phone as a wifi hotspot in Japan?",
-    "What are some off-the-beaten-path destinations in Italy?",
     "I'm moving to Portugal next year. What are the best areas to live?",
 ]
 

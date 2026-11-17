@@ -103,6 +103,19 @@ PRACTICAL = [
     ("We're going to Croatia. Which islands should we visit?", "croatia.islands", "Hvar"),
     ("Any etiquette tips for visiting Germany?", "germany.etiquette", "punctual"),
     ("I'm traveling to India. What customs should I know about?", "india.etiquette", "namaste"),
+    # trip styles: off the beaten path and family trips (pybot/knowledge/travel/trip_styles.py)
+    ("What are some off-the-beaten-path destinations in Italy?", "italy.hidden", "Puglia"),
+    ("I'm visiting Barcelona. Where do locals hang out?", "barcelona.hidden", "Gràcia"),
+    ("I'm planning a trip to Greece. Any quiet islands you'd recommend?", "greece.hidden", "Milos"),
+    ("Going to Tokyo in the fall. What are some less touristy neighborhoods?", "tokyo.hidden", "Yanaka"),
+    ("I'm planning a trip to Paris with my kids. What are some family-friendly activities?", "paris.kids",
+     "Luxembourg"),
+    ("What are some fun things to do with kids in London?", "london.kids", "Natural History"),
+    ("We're taking the kids to Hawaii. What should we do there?", "hawaii.kids", "Hanauma Bay"),
+    ("I'm planning a trip to Japan with my kids. Any tips?", "japan.kids", "DisneySea"),
+    # vacation rentals and B&Bs are where-to-stay asks
+    ("I'm going to Paris next month and want to rent an apartment. Any tips?", "paris.stay", "Marais"),
+    ("I'm planning a trip to Bali and want to stay in a villa. Any suggestions?", "bali.stay", "Ubud"),
     ("I'm visiting Australia next month. Is there any etiquette I should know about?", "australia.etiquette",
      "first names"),
     ("First time in New York City next week. Any etiquette I should know?", "nyc.etiquette", "let people off"),
@@ -144,6 +157,8 @@ NOT_PRACTICAL = [
     ("What should I pack for France?", "france.dress"),
     ("What should I pack for Spain in summer?", "spain.dress"),
     ("I'm traveling to Thailand. What dishes should I try?", "thailand.meals"),
+    ("I'm planning a trip to Japan with my family. What are some popular tourist attractions?", "japan.kids"),
+    ("We're taking the kids to Hawaii and they love the beach. Which ones are best?", "hawaii.kids"),
 ]
 
 # A neighbor cell answers only when it really covers the ask.
