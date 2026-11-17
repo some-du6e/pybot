@@ -3,7 +3,7 @@
 `pybot/modules/glossary.py` answers definition asks from the tables in `pybot/glossary/`
 (one file per subject: physical_science, earth_space, life_science, maths, language,
 society_arts, body_health, technology, fitness_sports, music_arts, study_work, home_life,
-food_cooking, travel_transport, environment, pets). It scores 0.78 on an exact name, 0.74 when
+food_cooking, travel_transport, environment, pets, weather_climate and more). It scores 0.78 on an exact name, 0.74 when
 a qualifier or a generic last word was dropped, 0.72 when "it" pointed back to a name and 0.70
 for "tell me about / how does X work". On a miss it returns nothing.
 
@@ -23,6 +23,10 @@ for "tell me about / how does X work". On a miss it returns nothing.
 
 - `what does X do`, `the function/role/purpose of X`, `what is the significance of X` answer
   with the `use` text or the definition.
+- After a sentence naming X: `what do they do`, `what is its job/role`, `the purpose of it` (mode
+  `it_does`) take the `use` text, else the definition; `what is it used for`, `what do you use it
+  for` (mode `it_for`) take the `use` text, or a definition that says what X is for, else nothing.
+  Jobs (community_helpers.py, jobs.py) lead their `use` with the work itself for this reason.
 - `tell me about X`, `do you know anything about X`, `can you explain X`, `how does X work`
   score 0.70 and take the name only as written: "tell me about communication in different
   cultures" is not a definition of communication, and a generic definition scored below the
