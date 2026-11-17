@@ -185,3 +185,6 @@ none. Popular cities get their own duration cell, since a missing one falls back
   computed answer. US and Canadian pairs name their zones ("New York (Eastern Time) is 3 hours ahead of
   California (Pacific Time)"), the side the message names first leads, and a gap that is the same all year
   drops "in January".
+- `places_more.py` had transit cells for nine cities whose table rows already had one. CELLS merge with
+  `setdefault`, so the table text always won and these never answered. They are gone, so
+  test_travel_practical's collision check passes again.

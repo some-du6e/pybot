@@ -105,9 +105,6 @@ CELLS = {
                    "passes.",
         "flight_time": "Nonstop flights from New York to Dubai take about 12.5 to 13 hours, and from the West "
                        "Coast about 15.5 to 16 hours; Emirates also flies nonstop from many other US cities.",
-        "transit": "The Dubai Metro has two driverless lines, Red and Green; the Red Line links the airport, "
-                   "Downtown and the Burj Khalifa with Dubai Marina. Pay with a Nol card, and Gold Class cars cost "
-                   "extra.",
     },
     "south_africa": {
         "beaches": "South Africa's best beaches include Cape Town's Clifton and Camps Bay (beautiful but chilly "
@@ -226,9 +223,6 @@ CELLS = {
     "istanbul": {
         "flight_time": "Nonstop flights from New York to Istanbul take about 10 hours, and from the West Coast "
                        "about 13 hours; the flight home is an hour or two longer.",
-        "transit": "Istanbul's rail network mixes metro lines, trams and the Marmaray line, which runs in a tunnel "
-                   "under the Bosphorus between Europe and Asia; one Istanbulkart pays for metro, trams, buses and "
-                   "ferries.",
     },
     "china": {
         "flight_time": "Nonstop flights from the US West Coast to Shanghai or Beijing take about 12 to 13.5 hours, "
@@ -250,9 +244,6 @@ CELLS = {
         "flight_time": "Singapore Airlines flies nonstop from Newark to Singapore in about 18.5 hours, one of the "
                        "world's longest flights, and from Los Angeles or San Francisco in about 16.5 to 17.5 "
                        "hours.",
-        "transit": "Singapore's subway is the MRT, with six lines run by SMRT and SBS Transit, plus LRT feeder "
-                   "lines; it's clean, air-conditioned and signed in English, you just tap a contactless card, and "
-                   "Changi Airport has its own station.",
     },
     "egypt": {
         "flight_time": "EgyptAir flies nonstop from New York to Cairo in about 10.5 to 11 hours; from elsewhere in "
@@ -276,33 +267,10 @@ CELLS = {
         "transit": "Barcelona's Metro has 12 lines run by TMB and FGC, with about 180 stations; Plaça de Catalunya "
                    "and Passeig de Gràcia are the main hubs, and the L9 Sud line reaches the airport.",
     },
-    "madrid": {
-        "transit": "Madrid's Metro is one of Europe's biggest, with 12 lines plus a short branch and about 300 "
-                   "stations; Sol is the central hub, and Line 8 runs to the airport.",
-    },
-    "mexico_city": {
-        "transit": "Mexico City's Metro has 12 lines and about 195 stations, and a ride costs just a few pesos "
-                   "with a rechargeable Mobility Integrated Card; it's packed at rush hour, when some cars are "
-                   "reserved for women and children.",
-    },
-    "washington_dc": {
-        "transit": "Washington, DC's subway is Metrorail, called the Metro and run by WMATA: 6 color-coded lines "
-                   "and 98 stations, reaching Reagan and Dulles airports. Tap a SmarTrip card or your phone at the "
-                   "faregates.",
-    },
-    "chicago": {
-        "transit": "Chicago's train system is the 'L', run by the CTA: 8 color-coded lines and about 145 stations, "
-                   "many on the elevated tracks around the Loop. The Blue Line runs 24 hours to O'Hare, and you "
-                   "pay with a Ventra or contactless card.",
-    },
     "san_francisco": {
         "transit": "San Francisco has two rail systems: BART, the regional subway linking SFO, Oakland and the "
                    "East Bay, and Muni Metro light rail within the city, plus the historic cable cars. A Clipper "
                    "card or your phone works on all of them.",
-    },
-    "prague": {
-        "transit": "Prague's Metro has three lines, A (green), B (yellow) and C (red), which meet at Můstek, "
-                   "Muzeum and Florenc; tickets also cover trams and buses, so validate yours before you ride.",
     },
     "greece": {
         "transit": "Athens has three metro lines, with Line 3 (blue) running to the airport and Syntagma and "
@@ -312,10 +280,6 @@ CELLS = {
         "transit": "India's biggest metro is the Delhi Metro, with about a dozen lines and over 250 stations, "
                    "reaching the airport and Gurgaon; Mumbai, Bangalore and Kolkata have metros too, and "
                    "Kolkata's, opened in 1984, is the oldest.",
-    },
-    "osaka": {
-        "transit": "Osaka's subway is Osaka Metro, with 8 lines; the Midosuji Line links Shin-Osaka, Umeda and "
-                   "Namba, and one ICOCA or Suica card works on it and on JR lines.",
     },
     "kyoto": {
         "transit": "Kyoto has just two subway lines, Karasuma (north to south) and Tozai (east to west), so most "

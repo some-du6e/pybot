@@ -131,7 +131,8 @@ PRACTICAL = [
     ("I'm visiting Ireland in the spring. What clothes should I pack?", "ireland.packing", "waterproof"),
     # flight times from the US and city transit systems (places_more.py)
     ("I'm planning a trip to Peru from the US. What's the typical flight duration?", "peru.flight_time", "Lima"),
-    ("I'm planning a trip to Ireland. How long is the flight from New York?", "ireland.flight_time", "Dublin"),
+    # "from New York" is a route: modules/routes.py answers it with the city pair
+    ("I'm planning a trip to Ireland. How long is the flight from the US?", "ireland.flight_time", "Dublin"),
     ("Thinking about South Korea from the US. How long does it take to fly there?", "korea.flight_time", "Seoul"),
     ("I'm going to visit Chicago soon. What is the main train system in Chicago?", "chicago.transit", "'L'"),
     ("I'm planning a trip to Rome. What's the main metro system called?", "rome.transit", "Termini"),
