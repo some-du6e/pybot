@@ -123,6 +123,8 @@ PAIRS = [
                "streaming needs about 25 Mbps of internet."},
     {"id": "software.app_website",
      "sides": [["app", "apps", "mobile app", "mobile apps"], ["website", "websites", "web app", "web version", "browser"]],
+     # "Which websites or apps are blocked in China?" lists them (knowledge/technology/web_basics.py).
+     "not": ["blocked", "banned", "censored", "censorship", "great firewall", "china", "chinese"],
      "answer": "A website runs in your browser, so it works on any device with nothing to install "
                "and is always up to date. An app is installed on your phone or computer, so it can "
                "be faster, work offline, send notifications and use the camera or GPS more "

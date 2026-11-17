@@ -19,6 +19,10 @@ Knowledge files in `pybot/knowledge/technology/`, one per sub-topic:
 | `apps_out.py` | birds, stars, trails and campsites, parking, public transit, rides, car sharing, severe weather alerts, fishing, golf, sports teams, translation, food delivery, secondhand, outfits |
 | `apps_study.py` | flashcards and studying, homework help, typing, focus and blockers, time tracking |
 | `troubleshooting.py` | video calls (connection, audio), slow computer/phone/internet, Wi-Fi drops, phone signal, battery, overheating, printers, freezes, won't turn on, storage, Bluetooth, passwords and passcodes, charging, water, cracked screens, restarts |
+| `video_calls.py` | video-call etiquette (camera on, mute, eating, leaving early), crosstalk, fatigue, lighting, backgrounds, robotic audio, gatecrashers, recording consent, camera not working |
+| `app_store.py` | app refunds, cancelling subscriptions and trials, kids' in-app purchases, publishing fees, which language apps use, no-code app and website builders |
+| `social_aspects.py` | how often to post, video length, getting views, paid ads, engagement rate, which metrics matter; comparing yourself, opening apps on autopilot, taking a break |
+| `web_basics.py` | 404 and 5xx errors, what a server does, 2.4/5/6 GHz, censorship by country, what's blocked in China, what clearing cache or cookies does, punch cards, ENIAC, antivirus on a Mac |
 
 Devices (buying phones, laptops, cameras, wearables, smart home) are covered by the devices module: see "Devices" below.
 Plain "what is X?" definitions usually go to the glossary module (`pybot/glossary/`, score
@@ -124,3 +128,13 @@ also match a plural ending, so a `not` entry "window" also blocks "windows".
   in the devices tables; on their own they moved no dev or val reply (bundle such additions).
 - `modules/tech_uses.py` + `knowledge/technology/tech_uses_data.py`: how a technology is used overall or in
   a field (a tech x field table). A field without a cell gets the overview at 0.6.
+
+### Twins (aspect asks)
+
+The `syn-` twins ask a practical aspect of a dev topic ("my smartwatch dies by noon, tips?"), not the
+definition the real prompt asked for. Owners' asks sit at the top of each device file's `FACETS`, ahead
+of the broad facets: freeze motion, stabilization, RAW editors, film cost and developing, lens adapters;
+watch battery, sleep accuracy, glasses wearers, camera-glasses recording, washing smart clothing; smart
+plug ideas, deleting voice recordings, devices dropping off Wi-Fi. Name only the product asked about:
+the Alexa recordings reply scored 0.30 with the reference's own steps plus Google and Siri steps, and
+0.75 once it covered Alexa alone.

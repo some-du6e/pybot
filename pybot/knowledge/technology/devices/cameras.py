@@ -117,6 +117,9 @@ DEVICES = [
 PAIRS = [
     {"id": "camera.dslr_vs_mirrorless",
      "a": ["@dslr"], "b": ["@mirrorless"],
+     # Reusing DSLR lenses on a new mirrorless body is camera.lens_adapter's ask.
+     "not": ["adapter", "adapters", "adaptor", "adaptors", "old lens", "old lenses", "older lenses", "existing lens",
+             "existing lenses", "keep my lenses", "keep using", "use my lens", "use my lenses"],
      "answers": ["A DSLR bounces light off a mirror into an optical viewfinder, while a mirrorless camera has no "
                  "mirror and shows the scene on an electronic viewfinder or screen. That makes mirrorless cameras "
                  "smaller and lighter, better for video and quicker to focus on faces and eyes; DSLRs have longer "
@@ -126,7 +129,9 @@ PAIRS = [
      "a": ["@film_camera", "film", "analog", "analogue", "35mm"], "b": ["@camera", "digital"],
      "also": [["@camera", "@film_camera", "@dslr", "@mirrorless", "photo", "photos", "photography", "pictures",
                "shoot", "shooting"]],
-     "not": ["movie", "movies", "netflix", "director", "tv", "television", "watch", "watches", "clock", "audio"],
+     # Cost asks go to camera.film_cost.
+     "not": ["movie", "movies", "netflix", "director", "tv", "television", "watch", "watches", "clock", "audio",
+             "expensive", "cost", "costs", "costly", "cheaper", "price", "prices", "how much", "afford", "pricey"],
      "answers": ["A digital camera records photos on a sensor and memory card, so you see each shot instantly, "
                  "can take thousands for free and edit or share them right away. A film camera exposes a roll of "
                  "film, usually 24 or 36 shots, that has to be developed before you see anything. Film costs more "
@@ -178,6 +183,80 @@ PAIRS = [
 ]
 
 FACETS = [
+    # Practical asks first: they name a setting or a camera type ("what shutter speed freezes my kids
+    # running around?"), so the broad facets below would answer them with a definition.
+    {"id": "camera.freeze_motion",
+     "any": ["blurry", "blurred", "blur", "freeze the motion", "freeze motion", "freeze the action", "freeze action",
+             "freeze movement", "freeze their motion", "freeze them", "motion blur", "not sharp", "out of focus",
+             "sharper"],
+     "also": [["kid", "kids", "child", "children", "toddler", "toddlers", "son", "daughter", "baby", "dog", "dogs",
+               "puppy", "cat", "pet", "pets", "sport", "sports", "running", "running around", "moving", "move",
+               "moves", "action", "bird", "birds", "wildlife", "game", "games", "match", "dancing", "dancers", "cars",
+               "racing", "horse", "horses", "playing"],
+              ["photo", "photos", "picture", "pictures", "pic", "pics", "shot", "shots", "shutter", "photograph",
+               "photographs", "photographing", "snap", "snaps", "@camera", "@phone_camera", "@mirrorless", "@dslr",
+               "@compact_camera", "@action_camera"]],
+     "not": ["video", "videos", "vision", "eyes", "eyesight", "screen", "app", "background", "bokeh"],
+     "answers": ["Use a shutter speed of at least 1/500 s for running kids or pets, and 1/1000 s for sports or "
+                 "birds: shutter priority mode (S or Tv) sets the rest, and continuous autofocus (AF-C or AI Servo) "
+                 "with burst mode keeps them sharp. Indoors, raise the ISO or open the aperture so the shots aren't "
+                 "dark. On a phone, use burst or action mode and shoot near a window or outdoors."]},
+    {"id": "camera.stabilization",
+     "any": ["image stabilization", "image stabilisation", "stabilization", "stabilisation", "stabilized",
+             "stabilised", "ibis", "ois", "optical stabilization", "steadyshot", "vibration reduction"],
+     "also": [["@camera", "@phone_camera", "@mirrorless", "@dslr", "@compact_camera", "@action_camera", "lens",
+               "lenses", "photo", "photos", "picture", "pictures", "shoot", "shooting", "handheld", "hand held",
+               "video", "videos", "footage", "telephoto", "zoom", "low light"]],
+     "not": ["mood", "medication", "blood sugar", "economy", "soil", "ladder"],
+     "answers": ["Image stabilization cancels out the small shakes of your hands, so you can shoot handheld at "
+                 "shutter speeds two to five stops slower without blur. That matters most indoors and at dusk, "
+                 "where it means a lower ISO and cleaner, sharper photos, and it makes handheld video far "
+                 "smoother. It can't freeze a moving subject, though, so kids and pets still need a fast shutter."]},
+    {"id": "camera.raw_editing",
+     "any": ["raw", "raw files", "raw photos", "raw images", "raw format", "nef", "cr3", "arw", "dng"],
+     "also": [["edit", "edits", "editing", "editor", "editors", "software", "program", "programs", "app", "apps",
+               "process", "processing", "open", "convert", "lightroom"]],
+     "not": ["food", "meat", "chicken", "fish", "egg", "eggs", "milk", "vegan", "diet", "honey", "dough", "eat",
+             "eating", "cook", "cooking", "sushi", "vegetables", "denim", "wood", "skin", "throat", "nerve",
+             "nerves", "emotion*", "feeling", "deal", "jpeg or", "or jpeg", "vs jpeg", "versus jpeg"],
+     "answers": ["Adobe Lightroom is the most popular RAW editor, Capture One is the main paid alternative, and "
+                 "darktable and RawTherapee are good free options. Your camera maker's free software (Canon DPP, "
+                 "Nikon NX Studio, Sony Imaging Edge) opens the files too, and Lightroom Mobile or Snapseed edit "
+                 "RAW on a phone. Start with exposure, white balance and highlights, which RAW lets you push much "
+                 "further than a JPEG."]},
+    {"id": "camera.film_cost",
+     "any": ["expensive", "cost", "costs", "costly", "price", "prices", "how much", "cheap", "cheaper", "afford",
+             "pricey", "budget"],
+     "also": [["@film_camera", "film photography", "shooting film", "shoot film", "shot on film", "roll of film",
+               "rolls of film", "film roll", "film rolls", "35mm film", "35 mm film", "film stock", "developing film",
+               "film developing", "film processing", "disposable camera", "disposable cameras"]],
+     "not": ["movie", "movies", "cinema", "tickets", "window film", "plastic film", "screen protector"],
+     "answers": ["Yes, it adds up: a 36-exposure roll of 35mm film costs about $10 to $20, and developing and "
+                 "scanning it another $15 to $25, so each roll runs roughly $25 to $40, while digital photos cost "
+                 "nothing once you own the camera. Cheaper stocks like Kodak Gold, or developing black-and-white "
+                 "film at home, keep the cost down, and the slower pace makes each frame count."]},
+    {"id": "camera.film_developing",
+     "any": ["develop", "developed", "developing", "processed", "processing", "scan", "scanned", "scanning",
+             "get prints", "printed"],
+     "also": [["film", "films", "roll", "rolls", "@film_camera", "negative", "negatives", "disposable camera",
+               "disposable cameras", "35mm", "120 film"]],
+     "not": ["movie", "movies", "cinema", "film school", "filmmaking", "filmmaker", "screenplay", "script",
+             "documentary", "story", "character", "characters", "career", "industry", "x ray", "skin"],
+     "answers": ["Local camera shops and photo labs still develop film, usually in a few days, and mail-in labs "
+                 "such as The Darkroom, Indie Film Lab or Richard Photo Lab email you high-resolution scans within "
+                 "a week or two. Expect about $15 to $25 a roll with scans, and ask for your negatives back so you "
+                 "can reprint later. Disposable cameras go through the same process."]},
+    {"id": "camera.lens_adapter",
+     "any": ["lens", "lenses"],
+     "also": [["@mirrorless", "mirrorless body"],
+              ["@dslr", "adapter", "adapters", "adaptor", "adaptors", "old lens", "old lenses", "older lenses",
+               "existing lens", "existing lenses", "keep my lenses", "keep using", "still use", "use my lens",
+               "use my lenses", "switching", "switch over"]],
+     "not": ["contact lens", "contact lenses", "glasses"],
+     "answers": ["Usually, yes, with the maker's adapter: Canon's EF-EOS R adapter and Nikon's FTZ let their DSLR "
+                 "lenses work on the mirrorless bodies with full autofocus, and Sony's E-mount takes many other "
+                 "lenses through adapters like the Sigma MC-11 or Metabones. Third-party adapters can focus more "
+                 "slowly, so check the adapter's compatibility list before you buy."]},
     {"id": "camera.how_it_works",
      "any": ["how does a camera work", "how do cameras work", "how does a digital camera work",
              "how do digital cameras work", "how does a camera take", "how do cameras take", "how does the camera work",

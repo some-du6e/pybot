@@ -151,6 +151,68 @@ PAIRS = [
 ]
 
 FACETS = [
+    # Owners' asks (what to use a plug for, deleting voice recordings, devices dropping off Wi-Fi) ahead of
+    # the buying and privacy facets below.
+    {"id": "smart_home.plug_ideas",
+     "any": ["ideas", "idea", "use them for", "use it for", "use one for", "what to use", "good uses", "uses",
+             "use for", "do with", "useful", "what to plug", "what do i plug", "what can i plug", "what should i plug",
+             "what can you plug", "plug into"],
+     "also": [["@smart_plug"]],
+     "not": ["not working", "will not", "would not", "offline", "disconnect*", "set up", "setup", "connect",
+             "safe", "safety", "fire", "fires"],
+     "answers": ["Put lamps on a schedule or have them switch on at sunset, run holiday lights and fans on timers, "
+                 "and switch the TV, console and chargers fully off overnight to cut standby power. A coffee maker "
+                 "with a manual on switch can be brewing when you wake up, and random lamp times make the house "
+                 "look lived in while you're away. Keep space heaters off them, since they draw too much."]},
+    # Deleting voice recordings: name only the assistant asked about (an answer that also walks through
+    # the other two scored 0.30 against a reference with the same Alexa steps).
+    {"id": "smart_home.delete_recordings_alexa",
+     "any": ["delete", "deleting", "deleted", "erase", "erasing", "clear", "clearing", "wipe", "remove", "get rid of"],
+     "also": [["recording", "recordings", "recorded", "voice history", "voice command", "voice commands", "voice data",
+               "voice clips", "what i said", "what i say", "audio", "history", "requests"],
+              ["alexa", "echo", "echo dot", "echo show", "amazon echo", "amazon"]],
+     "answers": ["You can: open the Alexa app and tap More, then Settings, Alexa Privacy and Review Voice History, "
+                 "where you can delete single recordings or all of them at once. Manage Your Alexa Data lets you "
+                 "have new ones removed automatically after 3 or 18 months, or not saved at all."]},
+    {"id": "smart_home.delete_recordings_google",
+     "any": ["delete", "deleting", "deleted", "erase", "erasing", "clear", "clearing", "wipe", "remove", "get rid of"],
+     "also": [["recording", "recordings", "recorded", "voice history", "voice command", "voice commands", "voice data",
+               "voice clips", "what i said", "what i say", "audio", "history", "requests"],
+              ["google", "hey google", "ok google", "google home", "google nest", "nest", "google assistant"]],
+     "answers": ["Yes. Go to myactivity.google.com, or in the Google Home app tap your profile > My Assistant "
+                 "Activity, to delete single requests or everything, and set auto-delete to clear them after 3, 18 "
+                 "or 36 months. You can also say \"Hey Google, delete what I said this week.\""]},
+    {"id": "smart_home.delete_recordings_siri",
+     "any": ["delete", "deleting", "deleted", "erase", "erasing", "clear", "clearing", "wipe", "remove", "get rid of"],
+     "also": [["recording", "recordings", "recorded", "voice history", "voice command", "voice commands", "voice data",
+               "voice clips", "what i said", "what i say", "audio", "history", "requests"],
+              ["siri", "homepod", "homepod mini"]],
+     "answers": ["Yes. On your iPhone, go to Settings > Siri > Siri & Dictation History and tap Delete Siri & "
+                 "Dictation History, which removes those requests from Apple's servers. To stop recordings being "
+                 "shared for review, turn off Improve Siri & Dictation under Privacy & Security > Analytics & "
+                 "Improvements."]},
+    {"id": "smart_home.delete_recordings",
+     "any": ["delete", "deleting", "deleted", "erase", "erasing", "clear", "clearing", "wipe", "remove", "get rid of"],
+     "also": [["recording", "recordings", "recorded", "voice history", "voice command", "voice commands", "voice data",
+               "voice clips", "what i said", "what i say", "audio", "history", "requests"],
+              ["@smart_speaker", "@smart_display", "voice assistant", "voice assistants", "assistant",
+               "smart speaker", "smart speakers"]],
+     "answers": ["Yes: in the Alexa app it's Settings > Alexa Privacy > Review Voice History, and for Google "
+                 "Assistant it's myactivity.google.com, where you can delete single requests or everything. Both "
+                 "can also delete new recordings automatically after 3 or 18 months."]},
+    {"id": "smart_home.devices_disconnect",
+     "any": ["disconnect", "disconnects", "disconnecting", "disconnected", "drop", "drops", "dropping",
+             "dropped", "offline", "lose connection", "loses connection", "losing connection", "lost connection",
+             "unresponsive", "not responding", "unreachable", "keep losing", "keeps losing", "stop responding",
+             "stops responding"],
+     "also": [["@smart_lighting", "@smart_plug", "@smart_home", "@smart_thermostat", "@security_camera",
+               "@video_doorbell", "@smart_lock"]],
+     "not": ["price drop", "drop in price", "battery", "batteries", "dropped it", "dropped my", "water"],
+     "answers": ["Most smart bulbs, plugs and cameras only use 2.4 GHz Wi-Fi, so make sure that band is on and the "
+                 "devices aren't far from the router (a mesh node or extender helps), and reserve an IP address "
+                 "for each one in the router settings. Leave wall switches on, since cutting power knocks bulbs "
+                 "offline, and update the app and firmware. With lots of devices, a Zigbee or Thread hub such as "
+                 "the Hue Bridge is far more reliable than plain Wi-Fi."]},
     {"id": "smart_home.always_listening",
      "any": ["always listening", "listening all the time", "listen all the time", "always recording",
              "recording everything", "record everything", "record my conversations", "recording my conversations",

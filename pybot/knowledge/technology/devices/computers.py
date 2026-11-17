@@ -148,6 +148,13 @@ DEVICES = [
 ]
 
 PAIRS = [
+    {"id": "computers.gaming_vs_regular",
+     "a": ["@gaming_pc"],
+     "b": ["regular", "normal", "ordinary", "standard", "everyday", "office", "@desktop", "@laptop", "non gaming"],
+     "answers": ["A gaming PC has a powerful dedicated graphics card (an Nvidia GeForce RTX or AMD Radeon), a faster "
+                 "processor, 16 to 32 GB of RAM, a fast SSD and stronger cooling, so it runs demanding games smoothly "
+                 "at high settings. A regular PC relies on the graphics built into its processor, which is plenty "
+                 "for browsing, office work and streaming but struggles with modern 3D games."]},
     {"id": "computers.mac_vs_pc",
      "a": ["mac", "macs", "macbook", "macbooks", "macos", "apple laptop", "apple computer", "imac"],
      "b": ["pc", "pcs", "windows", "windows laptop", "windows pc", "windows computer"],

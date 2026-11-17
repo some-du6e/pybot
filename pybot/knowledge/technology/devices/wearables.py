@@ -129,6 +129,68 @@ PAIRS = [
 ]
 
 FACETS = [
+    # Owners' practical asks (battery, sleep numbers, glasses wearers, washing) ahead of the buying facets.
+    {"id": "wearables.battery_saving",
+     "any": ["battery", "batteries", "between charges", "between charging"],
+     "also": [["@smartwatch", "@fitness_tracker", "@smart_ring"],
+              ["last longer", "lasts longer", "make it last", "stretch", "save battery", "saving battery",
+               "battery saving", "save the battery", "save power", "saving power", "power saving", "low power",
+               "extend", "improve", "drain", "drains", "draining", "drained", "dies", "dying", "die", "dead",
+               "barely lasts", "barely last", "only lasts", "only last", "does not last", "do not last",
+               "will not last", "runs out", "running out", "run out", "go flat", "goes flat", "tips"]],
+     "not": ["charger", "cable", "how long does", "how long do", "how long will", "how often", "replace",
+             "replacement", "phone"],
+     "answers": ["The screen is the biggest drain, so turn off the always-on display, lower the brightness and "
+                 "shorten the screen timeout. Then cut notifications to the apps you need, switch off background "
+                 "blood-oxygen and continuous heart-rate readings, use GPS only for workouts, and turn on low-power "
+                 "or battery-saver mode. If it's a few years old and still dies quickly, the battery itself may be "
+                 "worn out."]},
+    {"id": "wearables.sleep_accuracy",
+     "any": ["accurate", "accuracy", "inaccurate", "reliable", "trust", "precise", "how good is", "how good are",
+             "really slept", "actually slept"],
+     "also": [["@smartwatch", "@fitness_tracker", "@smart_ring", "@wearables", "tracker", "trackers", "sleep app",
+               "sleep apps", "my watch", "my band", "my ring", "the watch", "the ring"],
+              ["sleep", "slept", "sleeping", "deep sleep", "rem", "sleep stages", "sleep score"]],
+     "answers": ["They're fairly good at total sleep time, but the light, deep and REM stages are estimates from "
+                 "your movement and heart rate, so treat them as rough trends rather than exact numbers. Feeling "
+                 "exhausted after seven hours usually points to sleep quality or timing: an irregular schedule, "
+                 "late caffeine or alcohol, or a condition such as sleep apnea, which is worth raising with a "
+                 "doctor if it goes on for weeks."]},
+    {"id": "wearables.glasses_prescription",
+     "any": ["prescription", "prescriptions", "wear glasses", "wear prescription", "my glasses", "regular glasses",
+             "normal glasses", "nearsighted", "near sighted", "short sighted", "shortsighted", "farsighted",
+             "far sighted", "long sighted", "astigmatism", "wear contacts", "contact lenses", "corrective lenses",
+             "reading glasses", "bifocals", "varifocals", "progressive lenses", "over my glasses",
+             "with glasses", "with my glasses"],
+     "also": [["@smart_glasses", "@vr_headset", "@wearables"]],
+     "answers": ["Yes. Ray-Ban Meta and most other camera or audio smart glasses can be ordered with your "
+                 "prescription through the brand or an optician, and display glasses like Xreal and Viture take "
+                 "clip-in prescription inserts. VR headsets such as the Meta Quest fit over most glasses or take "
+                 "snap-in prescription lenses, while the Apple Vision Pro needs Zeiss optical inserts. Check the "
+                 "supported prescription range before you buy."]},
+    {"id": "wearables.glasses_recording",
+     "any": ["record", "records", "recording", "filming", "film people", "privacy", "creepy", "secretly",
+             "without them knowing", "without knowing", "tell if someone", "tell if they", "tell when someone",
+             "tell when they", "know if someone", "know when someone", "can people tell", "will people know"],
+     "also": [["@smart_glasses"]],
+     "answers": ["Camera glasses like the Ray-Ban Meta light a small LED on the front whenever they take a photo "
+                 "or video, and they won't record if that light is covered, so people nearby can see it. It's "
+                 "still polite, and in some places the law, to ask before filming people up close, and many "
+                 "gyms, schools, hospitals and changing rooms ban camera glasses outright."]},
+    {"id": "wearables.wash_smart_clothing",
+     "any": ["wash", "washes", "washing", "washed", "washable", "washing machine", "machine wash", "laundry",
+             "launder", "dryer", "tumble dry", "hand wash", "clean it", "clean them"],
+     "also": [["@smart_clothing", "shirt", "shirts", "t shirt", "top", "bra", "sports bra", "leggings", "socks",
+               "jacket", "vest", "gloves", "clothing", "clothes", "garment", "garments", "apparel", "shorts",
+               "compression", "chest strap"],
+              ["@smart_clothing", "sensor", "sensors", "electronic", "electronics", "heated", "heating", "battery",
+               "batteries", "heart rate", "tracker", "pod", "module", "conductive"]],
+     "not": ["washing machine sensor", "dishwasher", "car", "laptop", "keyboard", "phone", "screen", "earbuds",
+             "airpods", "watch band", "error", "smart casual"],
+     "answers": ["Usually yes, once the electronics are out: unclip the sensor pod or battery pack, close any zips, "
+                 "and wash it inside out in a mesh bag on a gentle cold cycle. Skip fabric softener and bleach, "
+                 "which can damage the sensors and conductive threads, and let it air-dry rather than going in the "
+                 "dryer. Check the care label too, since some brands ask for hand-washing only."]},
     {"id": "wearables.apple_watch_android",
      "any": ["android", "samsung", "pixel", "galaxy phone", "galaxy s"],
      "also": [["apple watch", "apple watches"], ["work", "works", "use", "compatible", "connect", "pair", "with"]],
