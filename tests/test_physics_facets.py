@@ -8,14 +8,15 @@ pybot/knowledge/school/color_feelings.py or sound_facets.py."""
 import unittest
 
 from pybot import Bot
-from pybot.knowledge.school import color_feelings, sound_facets
+from pybot.knowledge.school import color_feelings, light_facets, sound_facets
 
 
 def ask(msg):
     return Bot(seed=1).respond(msg)
 
 
-MINE = {e["id"] for e in color_feelings.ENTRIES + sound_facets.ENTRIES}
+ENTRIES = color_feelings.ENTRIES + sound_facets.ENTRIES + light_facets.ENTRIES
+MINE = {e["id"] for e in ENTRIES}
 
 LANDS = [
     # which color goes with a feeling or idea
@@ -58,6 +59,42 @@ LANDS = [
     ("Can you hear underwater?", "school.sound.through_materials"),
     ("Does sound travel faster in solids or liquids?", "school.sound.speed_by_medium"),
     ("Does sound travel faster in air or in water?", "school.sound.speed_by_medium"),
+    # light
+    ("I'm learning about light. How does light travel?", "school.light.how_travels"),
+    ("How does light get from the sun to the earth?", "school.light.how_travels"),
+    ("Can you give me some examples of translucent materials?", "school.light.translucent_examples"),
+    ("What are some opaque objects in a classroom?", "school.light.opaque_examples"),
+    ("Name a few transparent materials.", "school.light.transparent_examples"),
+    ("How do we see things?", "school.light.how_we_see"),
+    ("Is the moon a source of light?", "school.light.moon_reflects"),
+    ("Does the moon make its own light?", "school.light.moon_reflects"),
+    ("What is white light made of?", "school.light.white_light"),
+    ("When can you see a rainbow?", "school.light.rainbow_when"),
+    ("Where should I stand to see a rainbow?", "school.light.rainbow_when"),
+    ("How many colors are in a rainbow?", "school.light.rainbow_colors"),
+    ("What is the order of colors in a rainbow?", "school.light.rainbow_colors"),
+    ("Why can't we see in the dark?", "school.light.dark_vision"),
+    ("Name some natural sources of light.", "school.light.natural_artificial"),
+    ("What happens when light hits a mirror?", "school.light.mirror_reflection"),
+    ("What happens when light hits a black object?", "school.light.hits_object"),
+    ("What happens when light passes through glass?", "school.light.into_water_glass"),
+    ("What is the opposite of red on the color wheel?", "school.colors.opposite_on_wheel"),
+    ("What's the complementary color of blue?", "school.colors.opposite_on_wheel"),
+    ("Which colors are opposite each other on the color wheel?", "school.colors.opposite_on_wheel"),
+    ("Why does a red apple look red?", "school.light.looks_red"),
+    ("Why do bananas look yellow?", "school.light.looks_yellow"),
+    ("What color do you get when you mix all the colors of light?", "school.colors.mix_all"),
+    ("What happens if you mix all the colors of paint together?", "school.colors.mix_all"),
+    ("What are the primary colors of light?", "school.colors.primaries_light"),
+    # glossary terms (pybot/glossary/physics_more.py)
+    ("What is chemical energy?", "glossary.def:chemical energy"),
+    ("I'm learning about energy. What is mechanical energy?", "glossary.def:mechanical energy"),
+    ("What is biomass energy?", "glossary.def:biomass"),
+    ("What is a joule?", "glossary.def:joule"),
+    ("What is the sound barrier?", "glossary.def:sound barrier"),
+    ("I'm learning about circuits. What is an open circuit?", "glossary.def:open circuit"),
+    ("What does ROYGBIV stand for?", "glossary.def:roygbiv"),
+    ("What is a light source?", "glossary.def:light source"),
 ]
 
 NEAR_MISSES = [
@@ -75,6 +112,14 @@ NEAR_MISSES = [
     "There's construction around the corner and the noise is driving me crazy. What can I do?",
     "My dog makes a high-pitched whine at night, why?",
     "How do I set up my Amazon Echo in the living room?",
+    "Why does my throat look red?",
+    "Why do my eyes look red in photos?",
+    "What color shirt goes with green pants?",
+    "Is my government transparent about spending?",
+    "What does the moon look like tonight?",
+    "Can my cat see in the dark?",
+    "What's the best light bulb for a reading lamp?",
+    "Why do leaves look green?",
 ]
 
 
@@ -96,9 +141,10 @@ class PhysicsFacetsTest(unittest.TestCase):
         self.assertFalse(bad, "\n".join(bad))
 
     def test_answers_are_short(self):
-        for e in color_feelings.ENTRIES + sound_facets.ENTRIES:
+        for e in ENTRIES:
             for a in e["answers"]:
-                self.assertLess(len(a), 400, e["id"])
+                if not callable(a):
+                    self.assertLess(len(a), 400, e["id"])
 
 
 if __name__ == "__main__":
