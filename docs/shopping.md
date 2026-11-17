@@ -19,6 +19,8 @@ Knowledge files in `pybot/knowledge/shopping/`, one per sub-topic (task #48):
 | `clothes_trip.py` | clothes-shopping trip: alone or with a friend, a clothes budget, what to wear to go shopping |
 | `where.py` | where to buy, by item |
 | `lists.py` | how to make and use a shopping list; "can you help me make a list?" |
+| `deal_checks.py` | is a timed or "was $X" sale real, price and cash-back extensions (safe? worth it?), BOGO maths, store points expiring, is an unknown seller legit |
+| `order_help.py` | tracking that stopped updating, tipping a grocery or food delivery shopper or package driver |
 
 ## What the evals showed
 
