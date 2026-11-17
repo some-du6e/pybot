@@ -287,7 +287,7 @@ TERMS = [
      "def": "Thunder is the sound lightning makes. The lightning heats the air so fast that it expands explosively, "
             "making a boom; count the seconds between the flash and the thunder and divide by three to get the "
             "distance in kilometers (or by five for miles)."},
-    {"term": "monsoon",
+    {"term": "monsoon", "aka": ["monsoon season", "monsoons", "the monsoon"],
      "def": "A monsoon is a seasonal shift in wind that brings a long rainy season. India's summer monsoon, from about "
             "June to September, delivers most of the country's yearly rain."},
     {"term": "blizzard",

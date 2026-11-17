@@ -69,4 +69,57 @@ ENTRIES = [
                  "service, which could take days or months. Over distance they also used smoke signals, drums, beacon "
                  "fires, flags and carrier pigeons, and from the 1840s the telegraph sent messages in Morse code "
                  "along wires almost instantly, until the telephone arrived in 1876."]},
+
+    {"id": "school.communication.why_important",
+     "any": ["communication important", "communication is important", "importance of communication",
+             "communication matter", "communication matters", "why is it important to communicate",
+             "why do we communicate", "why do people communicate", "communication so important",
+             "purpose of communication", "benefits of communication", "benefits of good communication",
+             "importance of good communication", "good communication important"],
+     "not": _PERSONAL + ["workplace", "work", "job", "team", "business", "nursing", "healthcare"],
+     "answers": ["Communication is how we share ideas, needs and feelings, so it underpins almost everything: making "
+                 "friends, learning, working in a team and solving problems together. Good communication prevents "
+                 "misunderstandings and arguments, builds trust, and helps people get the help or information they "
+                 "need, and listening well is a big part of it."]},
+    {"id": "school.communication.start_conversation",
+     "any": ["start a conversation", "starting a conversation", "start conversations", "conversation starter*",
+             "begin a conversation", "strike up a conversation", "talk to someone new", "talk to new people",
+             "talk to strangers", "talking to strangers", "break the ice", "icebreaker*", "make conversation",
+             "keep a conversation going", "things to talk about", "conversation with someone new"],
+     "not": _PERSONAL + ["date", "dating", "crush", "tinder", "match", "app", "kid", "child", "toddler", "interview",
+                         "sales", "email", "text", "texting", "game", "team building", "meeting", "work", "office",
+                         "stranger danger"],
+     "answers": ["Start with something you share in the moment: a comment or question about the place, the event or what "
+                 "they're doing (\"Have you been to one of these before?\"). Ask open questions that need more than a "
+                 "yes or no, listen for something to follow up on, and share a little about yourself in return. A "
+                 "friendly smile and your name go a long way."]},
+    {"id": "school.communication.small_talk",
+     "any": ["small talk", "smalltalk", "making conversation", "chit chat", "chitchat"],
+     "also": [["better", "improve", "good at", "how", "tips", "hate", "awkward", "bad at", "learn", "make"]],
+     "not": _PERSONAL + ["date", "dating", "kid", "child", "toddler", "interview", "work", "office", "networking"],
+     "answers": ["Good small talk is mostly easy, open questions and follow-ups: \"How do you know the host?\" then "
+                 "\"Oh, what's that like?\" Keep a few safe topics ready, like local events, food, travel, weekend "
+                 "plans or shows, pick up on details they mention, and share a bit about yourself so it feels like a "
+                 "swap, not an interview. It gets easier with practice."]},
+    {"id": "school.communication.formal_letter",
+     "any": ["formal letter", "formal letters", "business letter", "letter of complaint", "complaint letter",
+             "official letter", "how to write a letter", "how do i write a letter", "letter format", "format a letter",
+             "write a formal", "how do you write a letter"],
+     "not": ["cover letter", "resignation", "recommendation", "love letter", "santa", "thank you", "condolence",
+             "sympathy", "reference", "motivation letter"],
+     "answers": ["Put your address and the date at the top, then the recipient's name and address. Open with \"Dear "
+                 "Mr./Ms. [last name]\" (or \"Dear Sir or Madam\"), state your purpose in the first sentence, keep each "
+                 "paragraph to one point, and end with what you'd like to happen next. Close with \"Sincerely\" (or "
+                 "\"Yours faithfully\" in the UK for an unnamed reader), sign, and print your name below."]},
+    {"id": "school.communication.language_barrier",
+     "any": ["communicate with someone who speaks another language", "communicate with someone who speaks a different language",
+             "talk to someone who speaks another language", "talk to someone who does not speak",
+             "communicate with someone who does not speak", "communicate without speaking the language",
+             "do not speak the language", "language barrier", "language barriers", "speaks a different language",
+             "speak a different language", "speaks another language", "communicate across languages"],
+     "not": ["toddler", "baby", "dog", "cat", "sign language", "learn", "learning", "fluent", "bilingual"],
+     "answers": ["Speak slowly and clearly in simple words and short sentences, without raising your voice. Use gestures, "
+                 "pointing, pictures and smiles, write down key words or numbers, and learn a few basics like hello, "
+                 "please and thank you. A translation app like Google Translate, with its conversation and camera "
+                 "modes, bridges most gaps, and patience on both sides does the rest."]},
 ]

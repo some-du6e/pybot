@@ -89,4 +89,54 @@ ENTRIES = [
                  "Tandem or HelloTalk, or book short sessions with a tutor on italki. Between chats, repeat short "
                  "audio clips out loud right after the speaker (shadowing), talk yourself through everyday tasks "
                  "in the language, and record yourself to hear what to fix."]},
+
+    {"id": "school.language.vocabulary",
+     "any": ["improve my vocabulary", "improve vocabulary", "build my vocabulary", "expand my vocabulary",
+             "better vocabulary", "bigger vocabulary", "learn new words", "increase my vocabulary",
+             "grow my vocabulary", "broaden my vocabulary", "improve your vocabulary", "build vocabulary",
+             "build a vocabulary", "learn more words", "vocabulary skills"],
+     "not": ["toddler", "baby", "speech delay"],
+     "answers": ["Read a lot, and widely: novels, news and nonfiction all bring words you rarely hear in conversation. "
+                 "When a word is new, guess its meaning from context, check it in a dictionary, and use it in a "
+                 "sentence of your own within a day or two. A small notebook or flashcard app reviewed for a few "
+                 "minutes daily makes new words stick."]},
+    {"id": "school.language.how_long_to_learn",
+     "any": ["how long does it take to learn", "how long to learn", "how long will it take to learn",
+             "how many years to learn", "how long does it take to become fluent", "how long to become fluent",
+             "how long would it take to learn", "how long does it take to get fluent", "how long until i am fluent"],
+     "also": [["language", "languages", "spanish", "french", "german", "italian", "japanese", "chinese", "mandarin", "korean", "portuguese", "arabic", "russian", "english", "hindi", "dutch", "greek", "turkish", "fluent"]],
+     "not": ["guitar", "piano", "code", "coding", "programming", "python", "drive", "swim", "sign language"],
+     "answers": ["For an English speaker, a close language like Spanish, French or Italian takes about 600 to 750 hours "
+                 "of study to reach good working fluency, a year or two at an hour a day, by the US Foreign Service "
+                 "Institute's estimates. German takes about 900 hours, and Arabic, Mandarin, Japanese and Korean about "
+                 "2,200. Simple conversations come after a few months of daily practice."]},
+    {"id": "school.language.easiest_to_learn",
+     "any": ["easiest language", "easiest languages", "language is the easiest", "languages are the easiest",
+             "language is easiest", "easiest foreign language", "easy language to learn", "easier languages",
+             "language easiest", "simplest language", "languages are easiest"],
+     "also": [["english speakers", "english speaker", "learn", "learning", "for me", "speak", "foreign"]],
+     "not": ["programming", "coding", "code", "computer", "python", "java", "javascript", "software"],
+     "answers": ["For English speakers the easiest languages are usually Spanish, Italian, Portuguese, French, Dutch, "
+                 "Norwegian and Swedish: they share lots of words with English and use the same alphabet. The US "
+                 "Foreign Service Institute puts them at about 600 to 750 class hours, against 2,200 for Mandarin, "
+                 "Japanese, Korean and Arabic. Spanish is a popular first pick because it's so widely spoken."]},
+    {"id": "school.language.english_spelling",
+     "any": ["english spelling", "spelling in english", "english so hard to spell", "spelling so hard",
+             "spelling is so hard", "spelling so difficult", "spelling is hard", "spelled the way they sound",
+             "spelled like they sound", "spelt the way they sound", "english words spelled", "silent letters"],
+     "also": [["why", "how come", "reason"]],
+     "answers": ["English spelling is hard because it mixes words from Old English, Norse, French, Latin and Greek, each "
+                 "with its own spelling habits, and because pronunciation kept changing after early printers fixed the "
+                 "spellings in the 1400s and 1500s. That's why \"though,\" \"through\" and \"tough\" all end in "
+                 "-ough but sound different. Learning common patterns and word roots helps."]},
+    {"id": "school.language.reading_better",
+     "any": ["better at reading", "improve my reading", "read better", "reading skills", "become a better reader",
+             "be a better reader", "improve reading", "reading comprehension", "understand what i read",
+             "remember what i read", "better reader", "read more books", "reading more"],
+     "not": ["kid", "child", "toddler", "my son", "my daughter", "glasses", "eyes", "dyslexi*", "music", "palm",
+             "tarot", "body language", "map", "maps", "people", "minds", "sheet music", "room", "the room"],
+     "answers": ["Read a little every day, starting with books you actually enjoy at a comfortable level, and slowly "
+                 "try harder ones. To understand more, preview the headings first, pause after each section to sum it "
+                 "up in your own words, and look up words that block the meaning. Reading along with an audiobook can "
+                 "build fluency too."]},
 ]

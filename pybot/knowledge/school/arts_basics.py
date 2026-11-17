@@ -17,4 +17,16 @@ ENTRIES = [
                  "shoes, your hand, a houseplant. Start by breaking objects into simple shapes like circles, boxes "
                  "and cylinders, then learn basic shading with one light source. Free courses like Drawabox, or "
                  "Proko's YouTube videos, give you a step-by-step path."]},
+
+    {"id": "hobbies.music.learn_piano",
+     "any": ["learning the piano", "learn piano", "learn the piano", "learn to play the piano", "learn to play piano",
+             "start playing piano", "start playing the piano", "start learning piano", "start learning the piano",
+             "teach myself piano", "teach myself the piano", "piano for beginners", "beginner piano",
+             "learn how to play the piano", "learn how to play piano"],
+     "not": ["kid", "child", "son", "daughter", "toddler", "buy", "which piano", "best piano", "recommend*", "how long",
+             "too old", "adult"],
+     "answers": ["Start with a keyboard that has weighted keys, ideally 88 but at least 61, learn where middle C is, and "
+                 "practice simple pieces with each hand before putting them together. Fifteen to thirty minutes a day "
+                 "beats one long weekly session, and even a few lessons with a teacher set up good hand position early; "
+                 "apps like Simply Piano or free YouTube courses help between lessons."]},
 ]

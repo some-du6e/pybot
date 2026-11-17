@@ -109,4 +109,53 @@ ENTRIES = [
                  "gases from burning fossil fuels trap more heat. The Arctic is warming about four times faster than "
                  "the world as a whole, partly because dark open water absorbs the sunlight that bright ice used to "
                  "reflect. Melting ice on land, in Greenland, Antarctica and mountain glaciers, raises sea levels."]},
+
+    {"id": "school.climate.ozone_layer",
+     "any": ["ozone layer", "ozone"],
+     "also": [["why", "important", "what does", "protect", "protects", "hole", "damage", "role", "purpose", "do for",
+               "matter", "happening", "healing"]],
+     "not": ["air purifier", "ozone generator", "machine", "smog", "air quality", "alert", "ozone level*"],
+     "answers": ["The ozone layer is a thin band of ozone gas about 15 to 35 km up, and it matters because it absorbs most "
+                 "of the Sun's harmful ultraviolet rays, which cause sunburn, skin cancer and eye damage and harm plants "
+                 "and sea life. Chemicals called CFCs once thinned it into a hole over Antarctica, but since the 1987 "
+                 "Montreal Protocol banned them it has been slowly healing."]},
+    {"id": "school.climate.acid_rain",
+     "any": ["acid rain"],
+     "also": [["cause", "causes", "caused", "what makes", "why", "how", "form", "forms", "effect", "effects", "harm",
+               "damage", "bad", "happen"]],
+     "answers": ["Acid rain is caused mainly by sulfur dioxide and nitrogen oxides from burning coal, oil and gas in power "
+                 "plants, factories and cars. These gases rise and mix with water vapor in clouds to form sulfuric and "
+                 "nitric acids, which fall as rain or snow that damages forests, lakes, fish and old stone buildings."]},
+    {"id": "school.climate.colder_up_high",
+     "any": ["colder at the top of a mountain", "colder on mountains", "colder on top of mountains",
+             "colder in the mountains", "cold at the top of mountains", "cold on mountain tops", "colder at higher altitude",
+             "colder at high altitude", "colder higher up", "mountains colder", "mountain tops cold",
+             "snow on mountain tops", "snow on top of mountains", "mountains have snow", "colder at the top",
+             "colder up high", "cold at high altitude", "mountain tops have snow", "colder the higher"],
+     "not": ["hike", "hiking", "pack", "wear", "trip", "ski", "skiing", "travel*"],
+     "answers": ["It's colder high up because the air pressure drops with height, and air that expands under lower "
+                 "pressure cools down; the thin air up there also holds less heat. On average the temperature falls "
+                 "about 6.5°C for every 1,000 m you climb (about 3.5°F per 1,000 feet), which is why tall mountains like "
+                 "Kilimanjaro keep snow on top even near the equator."]},
+    {"id": "school.climate.oceans",
+     "any": ["oceans affect the climate", "ocean affect the climate", "oceans affect climate", "ocean affects climate",
+             "ocean affect climate", "oceans affect weather", "ocean affect weather", "ocean currents affect",
+             "oceans regulate", "ocean regulate", "role of the ocean", "role of oceans", "oceans and climate",
+             "ocean and climate", "gulf stream", "ocean currents"],
+     "not": ["fish", "boat", "cruise", "trip", "surf*", "swim*", "beach"],
+     "answers": ["Oceans steady Earth's climate by soaking up huge amounts of the Sun's heat and releasing it slowly, so "
+                 "coastal places have milder summers and winters than inland ones. Currents like the Gulf Stream carry "
+                 "warm water from the tropics toward the poles, which is why Britain is milder than Canada at the same "
+                 "latitude, and the oceans also absorb about a quarter of the carbon dioxide we release."]},
+    {"id": "school.climate.reduce_emissions",
+     "any": ["reduce greenhouse gases", "reduce greenhouse gas", "reduce emissions", "cut emissions", "lower emissions",
+             "reduce carbon emissions", "reduce our carbon footprint", "reduce my carbon footprint", "reduce carbon",
+             "stop climate change", "fight climate change", "slow climate change", "stop global warming",
+             "reduce global warming", "slow global warming", "prevent climate change", "prevent global warming",
+             "combat climate change", "tackle climate change", "slow down climate change", "slow down global warming"],
+     "not": ["business", "company", "office", "my car", "car's", "engine", "truck"],
+     "answers": ["Most greenhouse gases come from burning fossil fuels, so the biggest fixes are switching to clean "
+                 "electricity like solar and wind, driving less or going electric, and making buildings efficient with "
+                 "insulation and heat pumps. Eating less beef, wasting less food, flying less and protecting forests help "
+                 "too, and small steps like LED bulbs and walking or cycling short trips add up."]},
 ]

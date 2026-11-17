@@ -56,7 +56,7 @@ TERMS = [
     {"term": "factor", "sense": _MATH + ["multiply", "divide", "divided", "evenly", "prime", "multiplication"],
      "def": "In math, a factor is a number that divides into another number exactly, with no remainder. The factors "
             "of 12 are 1, 2, 3, 4, 6 and 12."},
-    {"term": "multiple", "sense": _MATH + ["multiply", "times", "table", "tables", "multiplication", "common"],
+    {"term": "multiple",
      "def": "A multiple is what you get when you multiply a number by a whole number. The multiples of 4 are 4, 8, 12, "
             "16 and so on, which is just the 4 times table."},
     {"term": "least common multiple", "aka": ["lowest common multiple", "lcm"],
@@ -85,7 +85,6 @@ TERMS = [
      "def": "Multiplication is a quick way of adding the same number over and over, shown with × or *. 4 × 3 means "
             "three groups of four, 4 + 4 + 4, which is 12."},
     {"term": "division",
-     "sense": _MATH + ["divide", "dividing", "share", "split", "groups", "equal", "equally", "multiplication"],
      "def": "Division is splitting a number into equal groups, shown with ÷ or /. 12 ÷ 3 = 4 means 12 shared into 3 "
             "equal groups gives 4 in each; it's the opposite of multiplication."},
     {"term": "equation",

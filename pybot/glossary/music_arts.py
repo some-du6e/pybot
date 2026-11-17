@@ -220,7 +220,7 @@ TERMS = [
     {"term": "opera",
      "def": "Opera is a dramatic art form where a story is told entirely or mostly through singing, with an orchestra, "
             "costumes and sets. Famous operas include Mozart's The Magic Flute and Puccini's La Bohème."},
-    {"term": "musical", "sense": ["broadway", "theater", "theatre", "show", "shows", "stage", "watch", "west"],
+    {"term": "musical",
      "def": "A musical is a stage show or film that tells a story through songs, spoken dialogue and dance, like "
             "Hamilton, The Lion King or Wicked."},
     {"term": "choir", "aka": ["chorus group"],

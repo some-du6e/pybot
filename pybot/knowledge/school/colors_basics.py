@@ -111,4 +111,41 @@ ENTRIES = _entries() + [
                  "exciting, while cool colors like blue and green feel calm and relaxing, which is why bedrooms and "
                  "spas often use them. The effects are mild and vary with culture and personal memories, so a color "
                  "that soothes one person can bother another."]},
+
+    {"id": "school.colors.how_many",
+     "any": ["how many colors", "how many colours", "how many different colors", "how many different colours",
+             "number of colors", "number of colours"],
+     "also": [["there", "exist", "see", "eye", "eyes", "humans", "world", "can we"]],
+     "not": ["rainbow", "paint", "flag", "crayon*", "box", "printer", "pokemon", "cube", "rubik*", "wear", "outfit",
+             "room", "logo", "website"],
+     "answers": ["The human eye can tell apart roughly a million different colors, all built from mixes of the red, "
+                 "green and blue light our three kinds of cone cells pick up. Color names are much fewer: most "
+                 "languages have about 11 basic ones, like red, blue, green and brown."]},
+    {"id": "school.colors.sun_color",
+     "any": ["color is the sun", "colour is the sun", "color of the sun", "colour of the sun", "sun really white",
+             "sun white", "sun yellow", "sun really yellow", "sun look yellow", "sun appear yellow",
+             "true color of the sun", "sun actually white", "sun actually yellow"],
+     "not": ["drawing", "draw", "paint", "crayon*", "emoji", "flag"],
+     "answers": ["The Sun is really white: it gives off all the colors of light mixed together, which is how astronauts "
+                 "see it from space. It looks yellow from the ground because our air scatters away some of its blue "
+                 "and violet light, and orange or red at sunrise and sunset, when its light passes through even more "
+                 "air."]},
+    {"id": "school.colors.ocean_blue",
+     "any": ["ocean blue", "ocean is blue", "sea blue", "sea is blue", "oceans blue", "ocean look blue", "sea look blue",
+             "color of the ocean", "colour of the ocean", "color of the sea", "colour of the sea", "water blue",
+             "water look blue", "ocean so blue", "sea so blue", "oceans are blue", "lakes blue"],
+     "also": [["why", "how come", "what makes", "reason", "what color", "what colour"]],
+     "not": ["pool", "swimming pool", "toilet", "dye", "paint", "aquarium", "fish tank"],
+     "answers": ["The ocean looks blue mostly because water absorbs red, orange and yellow light and lets blue light "
+                 "travel deeper and scatter back to our eyes. Reflections of the sky add to it, which is why the sea looks "
+                 "gray on cloudy days, while tiny plants and mud can tint coastal water green or brown."]},
+    {"id": "school.colors.appetite",
+     "any": ["colors make you hungry", "colors make people hungry", "colours make you hungry", "color makes you hungry",
+             "colors increase appetite", "colors suppress appetite", "colors and appetite", "color and appetite",
+             "colors affect appetite", "color affects appetite", "colors stimulate appetite", "make you hungry color",
+             "colour makes you hungry", "color make you hungry", "colors make us hungry"],
+     "answers": ["Red, orange and yellow are often said to boost appetite, because they feel warm and energetic and match "
+                 "ripe, ready-to-eat foods, which is one reason so many fast-food brands use them. Blue is thought to do "
+                 "the opposite, since few natural foods are blue. The effect is small, though, and varies from person "
+                 "to person."]},
 ]

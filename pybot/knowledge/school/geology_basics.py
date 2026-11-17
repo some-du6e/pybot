@@ -41,4 +41,34 @@ ENTRIES = [
                  "dioxide and becomes a weak acid, which seeps into cracks and slowly dissolves the rock, widening "
                  "them into tunnels and chambers. Dripping water then leaves behind minerals that build stalactites "
                  "hanging from the ceiling and stalagmites rising from the floor."]},
+
+    {"id": "school.earth.diamonds",
+     "any": ["diamonds formed", "diamonds form", "diamond formed", "diamond form", "diamonds made", "diamond made",
+             "diamonds are made", "diamonds come from", "diamond come from", "where do diamonds", "how are diamonds",
+             "how is a diamond", "diamonds created", "natural diamonds"],
+     "not": ["lab grown", "lab", "buy", "ring", "engagement", "price", "cost", "worth", "real", "fake", "jewelry",
+             "carat", "clarity", "cut", "minecraft", "game", "blood diamond*", "baseball", "softball"],
+     "answers": ["Natural diamonds form about 150 to 200 km deep inside Earth, where intense heat and pressure squeeze "
+                 "carbon atoms into a tight crystal pattern. Most are 1 to 3 billion years old, and they reached the "
+                 "surface in deep volcanic eruptions that left pipes of rock called kimberlite, where they're mined "
+                 "today."]},
+    {"id": "school.earth.sand",
+     "any": ["sand made of", "sand made from", "sand is made", "sand come from", "sand comes from", "where does sand",
+             "how is sand made", "how is sand formed", "sand formed", "sand form", "what is sand", "sand consist"],
+     "not": ["sandpaper", "sanding", "sandbox", "play sand", "kinetic", "litter", "cat", "buy", "bag", "concrete",
+             "sandwich", "sandal*", "sander"],
+     "answers": ["Most sand is tiny grains of rock and minerals, especially quartz, broken off mountains and cliffs by "
+                 "wind, rain and ice and ground smaller as rivers carry them to the sea. Some beaches are different: "
+                 "white tropical sand is often bits of coral and shells, and black sand in Hawaii and Iceland comes "
+                 "from volcanic rock."]},
+    {"id": "school.earth.canyons",
+     "any": ["grand canyon formed", "grand canyon form", "grand canyon made", "grand canyon created",
+             "how was the grand canyon", "how did the grand canyon", "canyons formed", "canyons form", "canyon formed",
+             "canyon form", "how are canyons", "how do canyons", "canyons made", "canyon made", "canyons are formed"],
+     "not": ["visit*", "trip", "tour*", "hike", "hiking", "travel*", "skywalk", "helicopter", "camp*", "lodging", "hotel",
+             "drive", "best time"],
+     "answers": ["The Grand Canyon was carved mainly by the Colorado River over the last 5 to 6 million years, as the river "
+                 "cut down through layer after layer of rock while the land around it slowly rose. Rain, frost and "
+                 "flash floods widened it, and today it's about 1.8 km (over a mile) deep, exposing rocks nearly 2 "
+                 "billion years old at the bottom."]},
 ]

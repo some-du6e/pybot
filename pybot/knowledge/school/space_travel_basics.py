@@ -5,6 +5,10 @@ The glossary defines astronauts, the ISS, satellites and NASA; space_basics.py h
 astronaut training, floating and the Moon landing; the first person in space is a record
 (task #92)."""
 
+# Rooms and storage: "my crawl space is cold" is a home ask, not outer space.
+_HOME_SPACE = ["crawl space", "heater", "room", "garage", "basement", "attic", "office space", "living space",
+               "storage space", "work space", "workspace", "parking space", "my space"]
+
 _NOT_MUSIC = ["bruno mars", "mars bar*", "chocolate", "concert", "ticket*", "song", "album", "band", "movie", "film",
               "game", "video game", "costume", "halloween", "party", "toy", "lego"]
 
@@ -75,4 +79,48 @@ ENTRIES = [
      "answers": ["Astronauts usually stay on the International Space Station for about six months at a time. The "
                  "longest single trip was 437 days, by Russian cosmonaut Valeri Polyakov on the Mir station in 1994 "
                  "and 1995, and NASA's Frank Rubio holds the American record of 371 days."]},
+
+    {"id": "school.space.moonwalkers",
+     "any": ["how many people have walked on the moon", "people have been on the moon", "people have walked on the moon",
+             "how many astronauts have walked on the moon", "how many people have been to the moon",
+             "how many men walked on the moon", "how many people walked on the moon", "astronauts walked on the moon",
+             "people have gone to the moon", "how many moon landings", "last person on the moon",
+             "last person to walk on the moon"],
+     "answers": ["Twelve people have walked on the Moon, all American astronauts on six NASA Apollo missions between 1969 "
+                 "and 1972, starting with Neil Armstrong and Buzz Aldrin on Apollo 11 and ending with Gene Cernan on "
+                 "Apollo 17. Nobody has been back since, though NASA's Artemis program plans to return."]},
+    {"id": "school.space.live_on_mars",
+     "any": ["live on mars", "living on mars", "survive on mars", "move to mars", "colonize mars", "colonise mars",
+             "humans on mars", "people on mars", "colony on mars", "mars colony", "breathe on mars", "settle on mars",
+             "humans live on mars", "people live on mars"],
+     "not": _NOT_MUSIC,
+     "answers": ["Not yet, and it would be very hard. Mars has thin air made mostly of carbon dioxide, average "
+                 "temperatures around -60°C (-80°F), no magnetic field to block radiation, and fine toxic dust. People "
+                 "would need sealed, shielded homes, their own oxygen, water mined from underground ice and food grown "
+                 "indoors, which space agencies and companies like SpaceX are still working out."]},
+    {"id": "school.space.space_dark",
+     "any": ["space dark", "space so dark", "space is dark", "space black", "space so black", "space is black",
+             "dark in space", "black in space", "sky black in space", "sky dark in space"],
+     "not": _HOME_SPACE,
+     "answers": ["Space looks dark because it has almost no air to scatter sunlight. On Earth, air molecules bounce "
+                 "sunlight around and light up the whole sky blue, but in space light only travels in straight lines "
+                 "from a star to your eye, so everywhere else looks black."]},
+    {"id": "school.space.space_cold",
+     "any": ["cold is space", "cold in space", "temperature of space", "temperature in space", "space so cold",
+             "space cold", "space is cold", "freezing in space", "how cold does space get", "cold is it in space",
+             "hot or cold in space", "space hot or cold"],
+     "not": _HOME_SPACE,
+     "answers": ["Deep space, far from any star, is about -270°C (-455°F), less than 3 degrees above absolute zero, the "
+                 "coldest anything can be. Near Earth it depends on sunlight: something in direct sun can heat to about "
+                 "120°C, while in shadow it drops to about -150°C, because there's no air to spread the heat around."]},
+    {"id": "school.space.return_to_earth",
+     "any": ["get back to earth", "come back to earth", "return to earth", "returning to earth", "coming back to earth",
+             "come home from space", "get home from space", "back from space", "land back on earth", "reentry",
+             "re entry", "come back down to earth", "get back down to earth"],
+     "also": [["how", "what", "astronaut", "astronauts", "spacecraft", "capsule", "rocket", "space"]],
+     "not": _NOT_MUSIC,
+     "answers": ["Astronauts come home in a capsule, like a SpaceX Dragon or a Russian Soyuz, that undocks from the space "
+                 "station and fires its engines to slow down and drop out of orbit. A heat shield protects it as the air "
+                 "heats the outside to about 1,600°C, then parachutes open and it splashes down in the sea or, for "
+                 "Soyuz, lands on the steppe of Kazakhstan."]},
 ]

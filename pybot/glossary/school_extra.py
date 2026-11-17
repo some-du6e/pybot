@@ -37,6 +37,9 @@ TERMS = [
             "people close together; suburban communities are neighborhoods of houses just outside a city; and rural "
             "communities are in the countryside, with farms, open land and fewer people."},
     {"term": "mineral",
+     "use": "Minerals are used all around us: quartz becomes glass and computer chips, iron ore becomes steel, "
+            "copper carries electricity in wires, gypsum makes plaster and drywall, halite is table salt, and gems "
+            "like diamonds are cut for jewelry and cutting tools.",
      "def": "A mineral is a natural, non-living solid with a regular crystal structure, like quartz, salt, diamond or "
             "gold, and rocks are made of mixtures of minerals. Your body also needs some minerals from food, such as "
             "calcium for bones and iron for blood."},

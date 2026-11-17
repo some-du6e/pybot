@@ -80,4 +80,38 @@ ENTRIES = [
                  "who divided daytime and night into 12 parts each. The 60 minutes in an hour and 60 seconds in a "
                  "minute come from the Babylonians, who counted in sixties, a handy number because it divides "
                  "evenly by 2, 3, 4, 5, 6, 10, 12, 15, 20 and 30."]},
+
+    {"id": "school.time.fortnight",
+     "any": ["fortnight", "fortnights", "fortnightly"],
+     "also": [["how long", "how many days", "what is", "what does", "mean", "how many weeks", "means", "meaning"]],
+     "answers": ["A fortnight is two weeks, or 14 days. The word comes from the Old English for \"fourteen nights,\" and "
+                 "it's used mostly in British and Australian English, as in \"see you in a fortnight,\" while "
+                 "Americans usually just say \"two weeks.\""]},
+    {"id": "school.time.faster_with_age",
+     "any": ["time go faster", "time goes faster", "time seem to go faster", "time seems to go faster", "time fly",
+             "time flies", "time pass faster", "time passes faster", "time speed up", "time speeds up",
+             "years go by faster", "years go faster", "years pass faster", "time feel faster", "time feels faster",
+             "time moves faster", "time move faster", "time go by faster", "time goes by faster", "time going faster",
+             "time seem to speed up", "time seems to speed up"],
+     "also": [["older", "age", "aging", "grow up", "get older", "adults", "as we", "as you", "every year"]],
+     "answers": ["Time seems to speed up as we age partly because each year is a smaller slice of our life: a year is a "
+                 "fifth of a 5-year-old's life but a fiftieth of a 50-year-old's. Adults also have fewer brand-new "
+                 "experiences, so the brain stores fewer distinct memories of routine weeks and they blur together "
+                 "looking back. Trying new things makes time feel fuller."]},
+    {"id": "school.time.clockwise",
+     "any": ["clockwise", "clocks go clockwise", "clock hands go", "clocks turn", "clock hands move", "clocks go round"],
+     "also": [["why", "how come", "reason", "direction"]],
+     "not": ["tighten", "screw", "bolt", "fan", "ceiling fan", "jar", "lid", "drain", "toilet", "hurricane", "stir",
+             "lug", "valve", "knob", "faucet", "tap", "dance", "massage", "spin", "walk", "run", "brush", "circle"],
+     "answers": ["Clocks go clockwise because they copied sundials. In the Northern Hemisphere, where mechanical clocks "
+                 "were invented, a sundial's shadow moves left to right across the top of the dial as the Sun crosses "
+                 "the sky, so early clockmakers made the hands turn the same way."]},
+    {"id": "school.time.atomic_clocks",
+     "any": ["atomic clock", "atomic clocks"],
+     "also": [["how", "work", "works", "what is", "what are", "accurate", "why"]],
+     "not": ["buy", "best", "wall clock", "set", "setting", "battery", "reset"],
+     "answers": ["An atomic clock keeps time by counting the vibrations of atoms, usually cesium, which flip between two "
+                 "energy states exactly 9,192,631,770 times a second; that count is the official definition of one "
+                 "second. They're so steady they'd drift less than a second in millions of years, and they keep GPS "
+                 "satellites, the internet and phone networks in sync."]},
 ]

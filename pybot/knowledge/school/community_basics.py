@@ -60,4 +60,39 @@ ENTRIES = [
                  "expect, like stopping at red lights or not taking what isn't yours, protect people and property, "
                  "and give a peaceful way to settle disagreements. Without them, the strongest or loudest people "
                  "would get their way, and everyday things like driving would be dangerous."]},
+
+    {"id": "school.community.know_neighbors",
+     "any": ["get to know my neighbors", "get to know my neighbours", "meet my neighbors", "meet my neighbours",
+             "know my neighbors", "know my neighbours", "meet the neighbors", "meet the neighbours",
+             "make friends with my neighbors", "make friends with neighbors", "befriend my neighbors",
+             "introduce myself to my neighbors", "introduce myself to the neighbors", "get to know the neighbors",
+             "connect with my neighbors", "get to know your neighbors", "meet new neighbors", "meet my new neighbors"],
+     "not": ["noise", "noisy", "loud", "complain*", "dispute", "fence", "tree", "barking", "parking", "party"],
+     "answers": ["Start small: say hello and introduce yourself when you see them outside, or knock with a simple treat or "
+                 "note if you've just moved in. Chat about easy things like the street, pets or gardens, offer small "
+                 "favors, and join local events or a neighborhood group or app like Nextdoor. A casual get-together, "
+                 "even coffee on the porch, turns hellos into friendships."]},
+    {"id": "school.community.good_community",
+     "any": ["makes a good community", "make a good community", "good community", "strong community",
+             "makes a community strong", "make a community strong", "healthy community", "great community",
+             "makes a community great", "makes a community good"],
+     "also": [["what", "how", "makes", "qualities", "characteristics"]],
+     "not": ["college", "university", "school district", "where to live", "move to", "moving to", "apartment",
+             "real estate", "reddit", "online", "discord", "forum", "game", "app"],
+     "answers": ["A good community is one where people feel safe, welcome and connected. It usually has neighbors who "
+                 "know and help each other, places to meet like parks, libraries and community centers, good schools "
+                 "and services, and people who take part by volunteering, voting and caring for shared spaces. Respect "
+                 "for differences keeps it strong."]},
+    {"id": "school.community.libraries",
+     "any": ["libraries important", "library important", "libraries are important", "importance of libraries",
+             "importance of the library", "why do we need libraries", "why have libraries", "libraries matter",
+             "libraries still important", "libraries still matter", "benefits of libraries", "benefits of a library",
+             "purpose of a library", "purpose of libraries", "public library for", "library is important",
+             "libraries do", "library do"],
+     "not": ["code", "python", "javascript", "software", "programming", "npm", "java", "photo*", "music library",
+             "steam", "game"],
+     "answers": ["Libraries give everyone free access to books, e-books, the internet, computers and printers, whatever "
+                 "their income. They run story times, homework help, job and language classes and local events, offer a "
+                 "quiet place to study, and help people find reliable information, which makes them one of a "
+                 "community's most important shared spaces."]},
 ]

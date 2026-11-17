@@ -96,4 +96,63 @@ ENTRIES = [
                  "more oxygen-rich blood to them. A resting heart beats about 60 to 100 times a minute and can "
                  "roughly double during hard exercise. With regular activity the heart muscle gets stronger, so it "
                  "pumps more blood with each beat and your resting heart rate drops."]},
+
+    {"id": "school.health.wash_hair",
+     "any": ["wash my hair", "wash your hair", "washing my hair", "wash hair", "shampoo my hair", "shampoo your hair",
+             "washing your hair", "shampooing"],
+     "also": [["how often", "how many times", "every day", "everyday", "daily", "each day", "every other day",
+               "how frequently", "is it bad", "is it okay", "is it ok", "too often"]],
+     "not": _PETS + _YOUNG + ["dye", "dyed", "color treated", "colored", "bleach*", "after coloring", "lice", "wig",
+                              "extensions", "keratin", "perm"],
+     "answers": ["Most people do well washing their hair every two or three days; oily or fine hair may need it daily, "
+                 "while dry, curly or coily hair can go a week or more. Washing too often strips the natural oils and "
+                 "can leave hair dry and frizzy, so shampoo the scalp, condition the ends, and just rinse with water "
+                 "after a sweaty workout."]},
+    {"id": "school.health.bad_breath",
+     "any": ["bad breath", "breath smell", "breath smells", "breath stink", "breath stinks", "smelly breath",
+             "halitosis", "freshen my breath", "stinky breath", "morning breath", "breath fresh", "fresh breath"],
+     "also": [["how", "get rid", "stop", "fix", "cure", "prevent", "why", "what causes", "cause", "help", "keep",
+               "tips", "remedy", "remedies"]],
+     "not": _PETS + _YOUNG,
+     "answers": ["Most bad breath comes from bacteria on the teeth and tongue, so brush twice a day, floss daily, and "
+                 "gently brush or scrape your tongue. Drink plenty of water, since a dry mouth makes it worse, and chew "
+                 "sugar-free gum after meals. If it lasts despite good habits, see a dentist, as gum disease or a "
+                 "cavity can be the cause."]},
+    {"id": "school.health.prevent_cavities",
+     "any": ["prevent cavities", "avoid cavities", "stop cavities", "prevent tooth decay", "avoid tooth decay",
+             "stop tooth decay", "prevent a cavity", "fewer cavities", "keep my teeth healthy", "keep teeth healthy",
+             "keep your teeth healthy", "cause cavities", "causes cavities", "causes tooth decay", "get cavities",
+             "get a cavity", "how do cavities form", "cavities form"],
+     "not": _PETS + _YOUNG + ["filling", "fillings", "hurts", "pain", "toothache", "insurance", "cost"],
+     "answers": ["To prevent cavities, brush twice a day for two minutes with fluoride toothpaste, floss once a day, and "
+                 "cut back on sugary snacks and drinks, especially sipping or snacking all day. Cavities form when mouth "
+                 "bacteria turn sugar into acid that eats into the enamel, so rinsing with water after meals and seeing "
+                 "a dentist every six months help too."]},
+    {"id": "school.health.wash_fruit",
+     "any": ["wash fruit", "wash fruits", "wash vegetables", "wash produce", "washing fruit", "washing vegetables",
+             "wash my fruit", "wash apples", "wash berries", "wash veggies", "washing produce"],
+     "also": [["why", "should", "need to", "important", "do i have to", "do you have to", "is it necessary",
+               "how"]],
+     "not": ["dog", "cat", "dishwasher"],
+     "answers": ["Washing fruit and vegetables rinses off dirt and germs like E. coli and salmonella picked up on the "
+                 "farm, in shipping and from other shoppers' hands, plus some pesticide residue. Rub them under cool "
+                 "running water for 20 to 30 seconds, even ones you peel, like melons and oranges, since a knife can "
+                 "drag germs inside; soap isn't needed."]},
+    {"id": "school.health.why_floss",
+     "any": ["floss", "flossing", "dental floss"],
+     "also": [["why", "important", "need to", "do i need", "do we need", "should i", "point of", "is it necessary",
+               "benefits", "really", "should we", "do you need"]],
+     "not": _PETS + _YOUNG + ["dance", "dancing", "fortnite", "braces"],
+     "answers": ["Flossing cleans between your teeth and just under the gumline, where a toothbrush can't reach. Food and "
+                 "plaque left there feed the bacteria that cause cavities between teeth, gum disease and bad breath, so "
+                 "dentists suggest flossing, or using interdental brushes or a water flosser, once a day."]},
+    {"id": "school.health.clean_nails",
+     "any": ["nails clean", "clean my nails", "clean nails", "dirt under my nails", "dirt under nails",
+             "clean under my nails", "under my fingernails", "fingernails clean", "nail hygiene",
+             "take care of my nails", "healthy nails", "clean fingernails", "clean my fingernails"],
+     "not": _PETS + ["polish", "gel", "acrylic*", "manicure", "fungus", "fungal", "paint", "salon", "brittle", "ridges"],
+     "answers": ["Keep your nails short and trimmed straight across, and scrub under them with a nail brush and soap when "
+                 "you wash your hands, since dirt and germs collect there. Dry your hands well, push back softened "
+                 "cuticles gently instead of cutting them, and avoid biting or picking, which spreads germs and damages "
+                 "the nail."]},
 ]

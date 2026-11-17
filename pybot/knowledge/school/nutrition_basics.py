@@ -70,4 +70,54 @@ ENTRIES = [
                  "lots of calories without vitamins, minerals or fiber, which can lead to weight gain. Over time, a "
                  "high-sugar diet raises the risk of type 2 diabetes and heart disease. Health experts suggest "
                  "keeping added sugar under about 25 to 50 grams, 6 to 12 teaspoons, a day."]},
+
+    {"id": "school.nutrition.calcium_foods",
+     "any": ["foods have a lot of calcium", "foods with calcium", "foods high in calcium", "foods rich in calcium",
+             "calcium rich foods", "sources of calcium", "source of calcium", "get calcium", "get more calcium",
+             "get enough calcium", "foods that have calcium", "foods contain calcium", "calcium foods",
+             "foods with lots of calcium", "foods have calcium", "food has calcium", "foods are high in calcium"],
+     "not": _PETS + ["supplement*", "pill*", "kidney"],
+     "answers": ["Foods with a lot of calcium include milk, yogurt and cheese, canned sardines and salmon with the bones, "
+                 "tofu made with calcium, fortified plant milks and orange juice, almonds, and leafy greens like kale, "
+                 "bok choy and broccoli. A glass of milk has about 300 mg, nearly a third of the 1,000 mg most adults "
+                 "need a day."]},
+    {"id": "school.nutrition.iron_foods",
+     "any": ["foods high in iron", "foods with iron", "foods rich in iron", "iron rich foods", "sources of iron",
+             "source of iron", "get more iron", "get enough iron", "foods that have iron", "foods contain iron",
+             "iron foods", "foods with lots of iron", "foods have iron", "foods are high in iron", "food has iron",
+             "foods have a lot of iron", "foods that are high in iron"],
+     "not": _PETS + ["skillet", "cast iron", "pan", "golf", "clothes", "supplement*", "pill*"],
+     "answers": ["Foods high in iron include red meat, liver, chicken and fish, and from plants, beans, lentils, tofu, "
+                 "spinach, pumpkin seeds and iron-fortified cereals. The body absorbs plant iron better with vitamin C, "
+                 "so pair beans or spinach with tomatoes, peppers or citrus, and skip tea or coffee with iron-rich "
+                 "meals."]},
+    {"id": "school.nutrition.fruit_veg_why",
+     "any": ["fruits and vegetables good", "fruit and vegetables good", "fruits and veggies good", "vegetables good for you",
+             "fruits good for you", "fruit good for you", "eat fruits and vegetables", "eat fruit and vegetables",
+             "eat more fruits and vegetables", "eat vegetables", "eat our vegetables", "eat your vegetables", "eat fruit",
+             "veggies good for you", "vegetables healthy", "fruits healthy", "benefits of fruits", "benefits of vegetables",
+             "importance of fruits", "importance of vegetables", "fruits and vegetables important",
+             "fruit and vegetables important", "eat our veggies", "eat your veggies"],
+     "also": [["why", "important", "importance", "benefit", "benefits", "good for", "healthy"]],
+     "not": _PETS + ["toddler", "picky", "kid", "child", "son", "daughter", "will not", "refuses", "recipe*",
+                     "smoothie*", "how to cook", "how do i cook", "roast", "store", "storing", "fresh longer",
+                     "organic", "bloat*", "gas", "stomach", "upset", "allerg*", "sick", "hurt*", "pain", "frozen",
+                     "canned", "juice", "before bed", "at night", "bedtime", "empty stomach", "diabet*",
+                     "lose weight", "weight loss", "too much", "tired", "feel", "sugar"],
+     "answers": ["Fruits and vegetables are packed with vitamins like C and A, minerals like potassium, and fiber, which "
+                 "keeps digestion regular and helps you feel full. They're low in calories, and eating plenty of them, "
+                 "about five portions a day, lowers the risk of heart disease, stroke and some cancers. Different "
+                 "colors carry different nutrients, so mix them up."]},
+    {"id": "school.nutrition.calories_per_day",
+     "any": ["how many calories should i eat", "how many calories do i need", "how many calories should i have",
+             "calories should i eat", "calories do i need", "calories per day", "calories a day", "calories each day",
+             "daily calories", "calorie intake", "how many calories do we need", "how many calories should a person eat",
+             "calories should you eat", "calories does a person need", "calories should adults eat",
+             "how many calories does the body need", "calories do adults need"],
+     "not": _PETS + ["burn", "burned", "burns", "lose weight", "weight loss", "to lose", "deficit", "bulk", "gain muscle",
+                     "gain weight", "marathon", "pregnan*", "breastfeed*", "baby", "toddler", "cut", "cutting"],
+     "answers": ["Most adults need about 2,000 to 2,500 calories a day: roughly 1,600 to 2,400 for women and 2,000 to "
+                 "3,000 for men, depending on age, size and how active they are. Teens and very active people need "
+                 "more. The exact count matters less than eating mostly whole foods, so let hunger and a steady weight "
+                 "guide you."]},
 ]

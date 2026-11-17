@@ -73,4 +73,75 @@ ENTRIES = [
      "answers": ["There is no biggest number: whatever number you think of, you can always add 1 to get a bigger one, "
                  "so numbers go on forever. That endlessness is what infinity means. Some huge numbers do have names, "
                  "like a googol, which is 1 followed by 100 zeros."]},
+
+    {"id": "school.math.rounding",
+     "any": ["round numbers", "round a number", "round off", "rounding numbers", "rounding off", "round to the nearest",
+             "rounding to the nearest", "how do you round", "how to round", "how do i round", "round up or down",
+             "round decimals", "rounding decimals", "what is rounding", "rounding in math"],
+     "not": ["golf", "boxing", "round trip", "round of", "rounds of", "cocktail", "drinks", "bread", "dough",
+             "meatball*", "face", "table", "corners", "edges", "shoulders", "hair"],
+     "answers": ["To round a number, look at the digit just to the right of the place you're rounding to: if it's 5 or "
+                 "more, round up; if it's 4 or less, round down. So 47 rounded to the nearest ten is 50, 43 becomes 40, "
+                 "and 3.27 rounded to one decimal place is 3.3."]},
+    {"id": "school.math.big_number_zeros",
+     "any": ["zeros in a billion", "zeros in a million", "zeros in a trillion", "zeroes in a billion",
+             "zeroes in a million", "zeroes in a trillion", "zeros does a billion", "zeros does a million",
+             "zeros does a trillion", "zeros are in a", "zeros in a thousand", "how many zeros", "how many zeroes",
+             "what comes after a trillion", "what comes after trillion", "what comes after a billion",
+             "zeros are there in a"],
+     "answers": ["A million has 6 zeros (1,000,000), a billion has 9 (1,000,000,000) and a trillion has 12. Each step up "
+                 "is 1,000 times bigger, and after a trillion come a quadrillion (15 zeros) and a quintillion (18). A "
+                 "googol has 100 zeros."]},
+    {"id": "school.math.zero_even",
+     "any": ["zero an even number", "zero even", "0 an even number", "0 even", "is zero odd", "is 0 odd",
+             "zero odd or even", "zero even or odd", "0 odd or even", "0 even or odd"],
+     "answers": ["Yes, zero is an even number. An even number is any whole number that divides by 2 with nothing left "
+                 "over, and 0 ÷ 2 = 0 exactly. It also fits the pattern on the number line, where odd and even take "
+                 "turns: -1 is odd, 0 is even and 1 is odd."]},
+    {"id": "school.math.one_prime",
+     "any": ["1 a prime number", "one a prime number", "1 a prime", "one a prime", "is 1 prime", "is one prime",
+             "1 considered prime", "one considered prime", "1 not a prime", "one not a prime", "1 not prime",
+             "one not prime", "smallest prime number", "smallest prime", "2 a prime number", "is 2 prime",
+             "two a prime number", "only even prime"],
+     "answers": ["1 is not a prime number, but 2 is. A prime has exactly two different factors, 1 and itself: 2 has 1 "
+                 "and 2, while 1 has only one factor. So the smallest prime is 2, which is also the only even prime, and "
+                 "after it come 3, 5, 7, 11 and 13."]},
+    {"id": "school.math.add_fractions",
+     "any": ["add fractions", "adding fractions", "add two fractions", "subtract fractions", "subtracting fractions",
+             "adding and subtracting fractions", "add and subtract fractions", "fractions with different denominators",
+             "common denominator"],
+     "answers": ["To add fractions, first give them the same bottom number (a common denominator), then add the top "
+                 "numbers and keep the bottom. For 1/2 + 1/3, change them to 3/6 + 2/6, which makes 5/6. If the bottoms "
+                 "already match, just add the tops: 2/7 + 3/7 = 5/7. Subtracting works the same way."]},
+    {"id": "school.math.multiply_fractions",
+     "any": ["multiply fractions", "multiplying fractions", "multiply two fractions", "divide fractions",
+             "dividing fractions", "times fractions", "multiply a fraction", "divide a fraction"],
+     "answers": ["To multiply fractions, multiply the tops together and the bottoms together: 2/3 × 3/4 = 6/12, which "
+                 "simplifies to 1/2. To divide, flip the second fraction upside down and multiply: 1/2 ÷ 1/4 = "
+                 "1/2 × 4/1 = 2."]},
+    {"id": "school.math.fraction_decimal_convert",
+     "any": ["fraction to a decimal", "fraction into a decimal", "fractions to decimals", "fractions into decimals",
+             "convert a fraction", "convert fractions", "change a fraction to a decimal", "turn a fraction into a decimal",
+             "decimal to a fraction", "decimals to fractions", "decimal into a fraction", "convert a decimal"],
+     "answers": ["To turn a fraction into a decimal, divide the top number by the bottom one: 3/4 is 3 ÷ 4 = 0.75, and "
+                 "1/8 is 0.125. Going the other way, write the decimal over 10, 100 or 1,000 and simplify: 0.6 = 6/10 = "
+                 "3/5."]},
+    {"id": "school.math.angle_sums",
+     "any": ["degrees in a triangle", "degrees are in a triangle", "angles in a triangle", "angles of a triangle add",
+             "triangle add up to", "triangle's angles", "degrees in a circle", "degrees are in a circle",
+             "degrees in a square", "degrees in a rectangle", "angles in a square", "angles add up to",
+             "angles of a triangle", "angles in a quadrilateral"],
+     "not": ["weather", "temperature", "oven", "bake", "college degree*", "university"],
+     "answers": ["The three angles of any triangle always add up to 180 degrees, so if two are 90° and 60°, the third "
+                 "must be 30°. Any four-sided shape, like a square or rectangle, adds up to 360°, and a full circle is "
+                 "also 360°."]},
+    {"id": "school.math.times_tables",
+     "any": ["times tables", "times table", "multiplication tables", "multiplication table", "multiplication facts",
+             "learn my tables", "memorize multiplication", "memorise multiplication"],
+     "also": [["learn", "learning", "memorize", "memorise", "remember", "practice", "help", "tips", "best way", "how",
+               "quickly", "fast", "easier"]],
+     "answers": ["Learn them one table at a time, starting with the easy 2s, 5s and 10s, and use patterns: in the 9s the "
+                 "digits always add up to 9 (9 × 3 = 27), and the 4s are just the 2s doubled. Practice a few minutes a "
+                 "day with flashcards, songs or a game, say them out loud, and remember that 3 × 7 is the same as "
+                 "7 × 3, which halves what you need to learn."]},
 ]

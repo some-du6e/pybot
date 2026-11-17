@@ -115,6 +115,7 @@ ENTRIES = _entries() + [
              "days shorter in winter", "days are shorter in winter", "shorter days in winter", "days get shorter",
              "days getting shorter", "shorter days", "stays light longer", "stay light longer", "dark earlier",
              "gets dark early", "gets dark earlier", "sun sets later", "sun sets earlier", "longer in the summer",
+             "get dark so early", "gets dark so early", "dark so early", "get dark early", "dark earlier in winter",
              "shorter in the winter"],
      "also": [["why", "how come", "what makes", "cause", "causes", "reason"]],
      "not": ["depress*", "sad", "mood", "tired", "sleep", "baby", "toddler", "kid", "child", "dog", "cat", "chicken*",
@@ -148,4 +149,15 @@ ENTRIES = _entries() + [
                  "Hemisphere leans toward the Sun and has summer while the Southern Hemisphere leans away and has "
                  "winter, and in December it's the other way round. That's why Australians often spend Christmas "
                  "at the beach."]},
+
+    {"id": "school.seasons.hottest_coldest",
+     "any": ["hottest season", "warmest season", "coldest season", "season is the hottest", "season is the coldest",
+             "season is hottest", "season is coldest", "longest days", "season has the longest", "season has the shortest",
+             "shortest days", "season is the warmest", "season is warmest"],
+     "also": [["season", "seasons", "which", "what"]],
+     "not": ["city", "country", "place", "state", "month", "where", "travel*", "visit*", "in the world"],
+     "answers": ["Summer is the hottest season, with the longest days, and winter is the coldest, with the shortest, "
+                 "because of Earth's tilt: in summer your half of the planet leans toward the Sun and gets more direct "
+                 "sunlight for more hours. In the Northern Hemisphere that makes June to August warmest and December to "
+                 "February coldest."]},
 ]
