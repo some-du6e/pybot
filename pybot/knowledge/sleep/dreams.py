@@ -90,6 +90,22 @@ THEMES = [
      "text": "Snakes and spiders are common dream figures, and they're usually linked to a hidden fear or worry, or "
              "to someone or something in your life you don't trust. The feeling in the dream, fear or calm, says "
              "more than the animal itself."},
+    {"id": "dreams.car",
+     "theme": r"car crash\w*|crash(?:ed|ing)? (?:my |the |a |our )?car|(?:brakes|steering) (?:failed|failing|stopped"
+              r"|would not|did not|were not)|lost control of (?:the|my) car|(?:car|bus|train) (?:went|was going) out of"
+              r" control",
+     "text": "Car dreams usually mirror how in control of your life you feel: failing brakes or a crash tend to show "
+             "up when things seem to be moving too fast or slipping out of your hands, at work or at home."},
+    {"id": "dreams.wedding",
+     "theme": r"weddings?|getting married|got married|marry(?:ing)?|married",
+     "text": "Wedding dreams are common and usually about commitment or a big decision rather than marriage itself; "
+             "they often show up when you're taking on something new, like a job, a move or the next step in a "
+             "relationship."},
+    {"id": "dreams.attacked",
+     "theme": r"attack(?:ed|ing)?|shot|stabbed|beat(?:en)? up|fight(?:ing)?|fought|war",
+     "text": "Being attacked or caught in a fight is a common stress dream, and it usually reflects feeling "
+             "threatened, criticized or under pressure in waking life. It often fades once that conflict or worry is "
+             "dealt with."},
     {"id": "dreams.monsters",
      "theme": r"monsters?|zombies?|demons?|ghosts?|intruders?|someone in my (?:house|room)|break(?:ing)? in",
      "text": "Monsters, intruders and ghosts are classic nightmare figures, and they usually stand for stress, fear or "
@@ -130,13 +146,15 @@ ASKS = [
              "feelings from the day in odd ways. They get more intense with stress, sleep loss, alcohol wearing off, "
              "pregnancy and some medicines, including melatonin."},
     {"id": "dreams.why",
-     "ask": r"why do (?:we|people|humans|you|i) (?:even )?dream|why we dream|purpose of (?:dreams?|dreaming)|what are dreams"
+     "ask": r"why do (?:we|people|humans|you|i) (?:even )?dream|why we dream|purpose of (?:dreams?|dreaming)"
+            r"|what are dreams"
             r"|how do dreams work|where do dreams come from|what causes dreams|why do dreams happen",
      "text": "Nobody knows for sure, but dreams seem to help the brain sort and store memories and process emotions "
              "from the day. Most vivid dreams happen in REM sleep, and everyone dreams several times a night, even "
              "people who say they never do."},
     {"id": "dreams.meaning",
-     "ask": r"mean|means|meaning|meanings|symboli[sz]\w*|signif\w*|interpret\w*|tell me something|a sign|trying to tell",
+     "ask": r"mean|means|meaning|meanings|symboli[sz]\w*|signif\w*|interpret\w*|tell me something|a sign"
+            r"|trying to tell",
      "text": "Dreams usually reflect what's on your mind: stress, worries, hopes and leftovers from the day, mixed up "
              "in odd ways. The feeling in a dream is often a better clue than the details, and recurring dreams "
              "tend to point to something unresolved."},
