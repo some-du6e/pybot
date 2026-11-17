@@ -84,4 +84,11 @@ ENTRIES = [
                  "quart-size (1-liter) bag, one bag per person; bigger bottles go in checked luggage, and an empty "
                  "water bottle can come through to fill afterward. Gels, creams and sprays count as liquids too. Medicine, baby formula and breast milk are allowed in "
                  "larger amounts if you tell the officer at screening."]},
+    {"id": "transport.flight_day.biggest_us_airports",
+     "any": ["airport", "airports"],
+     "also": [["biggest", "largest", "busiest", "major", "main"],
+              ["in the us", "the us", "u s", "usa", "united states", "america", "american"]],
+     "answers": ["The busiest US airports are Atlanta's Hartsfield-Jackson, also the world's busiest with over 100 million "
+                 "passengers a year, then Dallas/Fort Worth, Denver, Los Angeles (LAX) and Chicago O'Hare. By land "
+                 "area, Denver International is the largest in the US."]},
 ]

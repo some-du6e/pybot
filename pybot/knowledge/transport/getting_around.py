@@ -22,27 +22,6 @@ ENTRIES = [
                  "airports have a flat taxi fare to downtown. The airport's ground transportation page lists every "
                  "option, its price and where to catch it."],
      "ask": "Which airport is it?"},
-    {"id": "transport.around.new_city",
-     "any": ["get around", "getting around", "travel around", "way around", "around the city", "around town"],
-     # "get around" is also an idiom ("get around awkward questions", "get around the rules"): needs a
-     # place or a way of traveling too (val -0.083 on one reply without it). The weight keeps it under
-     # travel_destinations (0.80) when a known place is named: "a trip to Paris, how do I get around the
-     # city?" matched two phrases and both groups (0.81) and took dev test-0108 from 0.92 to 0.15.
-     "weight": -0.15,
-     "also": [["new city", "a city", "the city", "big city", "visiting", "visit", "trip", "new to", "unfamiliar",
-               "tourist", "tourists", "first time", "moved", "moving", "vacation", "holiday"],
-              ["city", "cities", "town", "downtown", "transport", "transportation", "transit", "without a car", "car",
-               "bus", "buses", "train", "trains", "subway", "metro", "taxi", "taxis", "uber", "on foot", "walk",
-               "walking", "bike"]],
-     "not": ["wheelchair", "wheelchairs", "disabled", "disability", "stroller", "toddler", "baby", "dog", "pet",
-             "crutches", "cane", "senior", "elderly", "my mom", "my dad", "grandma", "grandpa", "conversation",
-             "conversations", "awkward", "language barrier", "rules", "problem", "problems", "issue", "issues",
-             "to it", "restrictions", "limit", "limits", "argument", "relatives", "in laws", "drama", "questions"],
-     "answers": ["In most big cities, public transit plus walking is the cheapest and often the fastest way to get "
-                 "around: buy a day or week pass, or just tap a contactless card, instead of paying per ride. Google "
-                 "Maps or Citymapper plans each trip, and rideshare, bike share or e-scooters fill the gaps late at "
-                 "night or for short hops. Staying near a metro line saves the most time."],
-     "ask": "Which city are you visiting?"},
     {"id": "transport.around.park_and_ride",
      "any": ["park and ride", "park and rides", "park n ride", "park ride"],
      "answers": ["Park and ride lots let you drive to a transit station on the edge of town, leave the car there, "

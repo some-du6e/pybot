@@ -206,6 +206,9 @@ _INTENT = re.compile(r"\b(take|taking|took|ride|riding|rode|use|using|try|trying
 _DESTINATION = re.compile(r"^( (out|off|back|over|down|up))? to (?!(work|school|class|classes|the office|my office|the airport|the station|campus|college"
                           r"|uni|university|home|the first time|my first|first|a first|commut\w*)\b)[a-z]")
 # Records answer world-level asks; "the oldest subway in the US" is about somewhere else.
+# Brands, makers and airlines are not a record holder: "the most popular car brands" is not the best-selling car
+# and "the biggest airlines" is not the biggest plane (pybot/knowledge/lists/transport_kinds.py lists them).
+_NOT_RECORD = re.compile(r"\b(airlines?|brands?|makers?|manufacturers?|companies|company|carmakers?|automakers?)\b")
 _WORLD = re.compile(r"\b(world|ever|earth|of all time|in history|globally|planet)\b")
 _SCOPED = re.compile(r"\b(in|of|across|around) (the )?[a-z]+")
 _CARRIED = re.compile(r"\b(take|bring|carry|taking|bringing|carrying|put|load|with) (my|a|our|the|an|his|her)( \w+)?\s*$")
@@ -298,7 +301,7 @@ def _cell(mode, aspect, text):
         if a == "records":
             records = mode.get("records") or {}
             key = "oldest" if aspect == "history" else _record_key(text)
-            if key and records.get(key) and (_WORLD.search(text) or not _SCOPED.search(text)):
+            if key and records.get(key) and not _NOT_RECORD.search(text) and (_WORLD.search(text) or not _SCOPED.search(text)):
                 return records[key], a
         elif a == "pros_cons" and not mode.get("pros_cons"):
             pros, cons = mode.get("benefits"), mode.get("downsides")
