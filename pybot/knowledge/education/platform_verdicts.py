@@ -3,6 +3,8 @@ costs and its main catch. Each entry needs the platform's name and a verdict wor
 good", "good for", "should I use", "cost"), so a passing mention stays with other entries. "What is X"
 and "have you heard of X" stay with the glossary (0.78), and "X or Y" with the compare tables."""
 
+import re
+
 VERDICT = ["worth it", "worth the money", "worth the price", "worth paying", "worth paying for", "worth the cost",
            "worth", "any good", "is it good", "good for", "legit", "legitimate", "really work", "does it work",
            "effective", "recommend it", "would you recommend", "do you recommend", "should i use", "should i try",
@@ -28,6 +30,26 @@ _LEARNING = ["app", "apps", "math", "maths", "logic", "learning", "learn", "cour
              "grade", "student", "students", "study", "studying"]
 
 
+_KID = ("son", "daughter", "child", "kid", "kids", "children", "grader", "graders", "grade", "elementary",
+        "primary school", "middle school", "year old", "years old", "my boy", "my girl", "student", "students")
+_GRADE = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th) grade\b|\bgrade (\d{1,2})\b|\b(\d{1,2})(?:st|nd|rd|th) grader")
+
+
+def _khan(turn, ctx):
+    padded = " %s " % turn.text
+    if not any(" %s " % w in padded for w in _KID):
+        return ("Yes, and it's completely free: it's one of the best places to learn or review math from arithmetic "
+                "to calculus, plus science, economics, grammar and official SAT prep, with videos and practice that "
+                "adapt to you. Adults use it a lot to fill gaps before college classes or a career change.")
+    m = _GRADE.search(turn.text)
+    num = next((g for g in m.groups() if g), None) if m else None
+    course = "the grade %s math course" % num if num else "the math course for their grade"
+    return ("Yes, it's free and organized by school grade, so a child can open %s and work through one unit at a "
+            "time, with short videos, practice questions that give hints, and mastery points for progress. Link a "
+            "parent account to see what they've done, and for ages 2 to 8, Khan Academy Kids is a separate free "
+            "app with games and stories." % course)
+
+
 ENTRIES = [
     _verdict("coursera", ["coursera", "coursera plus"],
              "Yes, if you want structured courses from real universities and companies: most can be audited free, "
@@ -40,10 +62,17 @@ ENTRIES = [
              "so check the rating, recent reviews and preview videos first, and don't expect employers to value the "
              "certificates much.", "What skill are you after?"),
     _verdict("edx", ["edx"],
-             "Yes, for university-level learning: you can audit courses from Harvard, MIT and others free, "
-             "including CS50, and pay roughly $50 to $300 for a verified certificate. It's strongest for academic "
-             "subjects and programs like MicroMasters, less so for quick practical skills, where Udemy or YouTube "
-             "may be faster.", "What subject are you interested in?"),
+             "Yes, for university-level learning: you can audit most courses from Harvard, MIT and others free, "
+             "including CS50, watching the lectures and doing the practice. The catch is that graded assignments "
+             "and the verified certificate cost extra, roughly $50 to $300, and audit access can end after the "
+             "course's set length. It's strongest for academic subjects and programs like MicroMasters.",
+             "What subject are you interested in?"),
+    _verdict("futurelearn", ["futurelearn", "future learn"],
+             "Partly: most FutureLearn courses can be joined free for a limited time, usually the length of the "
+             "course plus a couple of weeks, with the videos, articles and discussions included. Keeping access, "
+             "doing the tests and getting a certificate mean paying, either a one-off upgrade per course or an "
+             "Unlimited subscription of roughly $250 to $300 a year. Courses come from universities such as Leeds, "
+             "Glasgow and King's College London and take a few hours a week.", "What would you like to learn?"),
     _verdict("skillshare", ["skillshare"],
              "It's worth it if you'll take several classes: for about $14 a month billed yearly, after a free trial, "
              "you get thousands of short project-based classes in illustration, photography, video editing, design "
@@ -87,11 +116,7 @@ ENTRIES = [
              "learners find it slow on grammar and conversation, so a cheaper app like Babbel or Duolingo plus a "
              "tutor can do more.", "Which language are you learning?",
              ["museum", "egypt", "hieroglyph*"]),
-    _verdict("khan_academy", ["khan academy"],
-             "Yes, and it's completely free: it's one of the best places to learn or review math from arithmetic to "
-             "calculus, plus science, economics, grammar and official SAT prep, with videos and practice that adapt "
-             "to you. Adults use it a lot to fill gaps before college classes or a career change.",
-             "What subject are you working on?", ["khan academy kids"]),
+    _verdict("khan_academy", ["khan academy"], _khan, "What subject are you working on?", ["khan academy kids"]),
     _verdict("khan_academy_kids", ["khan academy kids"],
              "Yes, and it's completely free with no ads or subscriptions: kids 2 to 8 get games, books and videos "
              "for early reading, writing, math and social skills, following a learning path that adapts to them. "
