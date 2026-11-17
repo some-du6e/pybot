@@ -33,6 +33,9 @@ _ASKS = (
     ("it", re.compile(r"(?:^| )(?:can|could|would) you (?:please )?(?:tell me|explain) what (?:it|that|this|they) "
                       r"(?:is|are|means|mean)$")),
     ("it", re.compile(r"(?:^| )what (?:does|do) (?:it|that|this|they|those|these) do$")),
+    # Only as a sentence of its own: "what is a vpn and how does it work" is a definition ask for "vpn".
+    ("it", re.compile(r"^(?:so |and |but |ok |okay )?how (?:does|do) (?:it|that|this|they) (?:work|works)"
+                      r"(?: exactly)?$")),
     ("it", re.compile(r"(?:^| )(?:(?:can|could|would) you (?:please )?)?(?:explain|describe) (?:it|that|this|them)"
                       r"(?: to me| more| a bit| a little| further| in more detail| simply)*$")),
     ("it", re.compile(r"(?:^| )(?:(?:can|could|would) you (?:please )?)?tell me (?:a bit |a little |more |something )?"
@@ -100,12 +103,15 @@ _INTRO = frozenset("about of on in into with called named try trying tried doing
                    "practicing practising started starting start considering consider heard hearing read reading seen saw "
                    "watching playing buying buy getting get taking take joining join is are was were like love enjoy "
                    "discovered mentioned recommended suggested for exploring explore curious understand understanding "
-                   "research researching into tried joined bought got found watched noticed be become becoming as".split())
+                   "research researching into tried joined bought got found watched noticed be become becoming as "
+                   "write writing wrote uses".split())
 _SKIP_BEFORE = frozenset(("a", "an", "the", "this", "these", "that", "those", "some", "something", "so", "thing"))
 _CONTEXT_TRAIL = re.compile(r"(?:\s+(?:in school|at school|in class|in my class|in science class|in my science class|"
                             r"lately|recently|a lot|these days|right now|for a while|online|on the news|on tv|"
                             r"on social media|from a friend|from my friend|from friends|everywhere|so much|a bit|"
-                            r"a little|more|today|this year|this week|at the moment|better|further|properly))+$")
+                            r"a little|more|today|this year|this week|at the moment|better|further|properly|"
+                            r"for (?:taking notes|note taking|studying|my studies|school|exams|my exams|tests|"
+                            r"my tests|class|my class|my classes|my students|teaching|revision|memorizing)))+$")
 # A school subject after the name is a qualifier: "the concept of slope in algebra".
 _SUBJECT_TRAIL = re.compile(r" (?:in|for) (?:my |our )?(?:science|biology|chemistry|physics|math|maths|algebra|geometry|"
                             r"calculus|statistics|graphing|history|geography|english|grammar|literature|art|music|"
@@ -245,6 +251,9 @@ class Glossary(object):
             t = self._name_at_end(sentence[:m.start()].split(), wordset)
         if t is None:
             t = self._name_at_end(sentence.split(), wordset)
+        if t is None and " for " in sentence:
+            # "i read about the jigsaw method for group work": the name comes before its purpose.
+            t = self._name_at_end(sentence.rsplit(" for ", 1)[0].split(), wordset)
         return t
 
     def _name_at_end(self, words, wordset):

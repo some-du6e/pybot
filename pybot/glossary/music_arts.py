@@ -171,7 +171,7 @@ TERMS = [
      "def": "Major and minor are the two main kinds of key or chord in Western music. Major sounds bright and happy "
             "(like \"Happy Birthday\"), while minor sounds darker or sadder, because its third note is a half step "
             "lower."},
-    {"term": "note", "sense": ["music", "musical", "notes", "pitch", "sheet", "piano", "scale", "play", "sing",
+    {"term": "note", "sense": ["music", "musical", "pitch", "sheet", "piano", "scale", "play", "sing",
                                "staff"],
      "def": "In music, a note is a single sound with a particular pitch and length, and also the symbol that writes it "
             "on sheet music. Western music names notes with the letters A to G."},

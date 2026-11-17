@@ -245,7 +245,7 @@ ENTRIES = [
                       "how much"]],
      "not": ["resume", "cv", "cover letter", "tailored to", "tailor it to", "tailor my answer*", "tailor the",
              "lesson*", "workout*", "plan*", "message", "pitch", "content", "ads", "breath", "air", "dog", "cat",
-             "stray", "deep breath"],
+             "stray", "deep breath", "class", "classes", "course", "courses", "high school", "college"],
      "answers": ["A good tailor can hem trousers and sleeves, take in or let out the waist and seat, slim trouser legs, "
                  "nip in a jacket's waist and shorten a dress or skirt, usually for $15 to $40 a job. Shoulders, jacket "
                  "length and anything that needs more fabric than the seams allow are hard or impossible to change, so "
