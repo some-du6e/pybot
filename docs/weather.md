@@ -52,9 +52,6 @@ answers at 0.85.
 
 ## Known misses (other modules)
 
-- The live module takes "How accurate are weather forecasts?", "How do weather forecasters make
-  their predictions?" and "What's the difference between a tornado watch and a warning?" at 0.85
-  with its can't-see-live reply (task #217).
 - Sports `swimming.safety` (0.80) answers "strong winds at the beach, is it safe to swim?", and
   `generic.spectator` (0.76) answers "what should I wear for a hike in the snow?".
 - `fashion.occasion.concert` (+0.2 weight) answers rain-at-the-concert asks with a dry-weather
@@ -75,3 +72,32 @@ answers at 0.85.
   clothes (curtains, an ice scraper in the car): dev 0.78 -> 0.85 on both with clothes only.
 - Still wrong on main: "Storms forecast. Should I take an umbrella?" gets the live can't-see-the-
   forecast reply, since the live rain ask reads "forecast" plus "umbrella" as "will it rain?".
+
+## Forecasts, alerts and readings (task #198)
+
+- `understanding/live.py` `_WX_CONCEPT` keeps how/why/what-does-it-mean asks about forecasts,
+  alerts and readings off the live pointer: "How accurate are forecasts?", "What's the difference
+  between a watch and a warning?", "What is a winter storm watch?", "Is a UV index of 8 bad?",
+  "What AQI is unhealthy?". A reading the user gives ("the AQI is 160") is not live either.
+  `_BARE_WX_PART` makes "What is the wind/rain/snow like today?" live (explain asks never were).
+- `knowledge/weather/alerts.py`: one entry with a function answer that names the hazard and the
+  level asked (tornado, thunderstorm, flood, hurricane, winter storm, heat, red flag, wind, cold,
+  freeze, fog, small craft, tsunami, air quality; UK colors). Action asks ("what should I do in a
+  tornado warning") stay with `weather.storms.*`.
+- `knowledge/weather/indices.py`: UV and AQI grade the number given (yes/no lead for "is 8
+  bad?"), and every reading entry answers a now-cue ("the heat index today") with "I can't see
+  today's reading" plus how to read it. The glossary skips "the UV index" on purpose (`_LIVE`).
+- Dev and val held almost no such asks: the merge moved dev +0.075, val +0.111 only with the
+  dev-gap fixes bundled in. Expect forecast/alert work to pay off on gold, not on the gate.
+
+## Twins (task #573)
+
+- Weather twins ask a second aspect of each dev topic (sea breezes, thunder too close, driving
+  in a downpour, no-AC nights, wind-blocking fabrics). Entries in `whys.py`, `situations.py`,
+  `seasonal_prep.py` and `outdoor_gear.py` answer them; most need two `also` groups (topic word
+  and ask kind) to outrank sports cells at 0.80 and the home_projects budget aspect at 0.74.
+- Phrase-only triggers ("rainy days make me sleepy") missed the twins' own wording; word triggers
+  with a topic group and an ask group ("tired" + rain words + why words) generalized.
+- Two val replies got worse from broad groups (plants + "shade", windproof + brand asks) until
+  `not` lists kept them out: run near misses for every broad `also` word.
+
