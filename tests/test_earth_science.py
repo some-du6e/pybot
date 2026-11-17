@@ -59,6 +59,26 @@ LANDS = [
     ("What is loam?", "glossary.def:loam"),
     ("What is the Mohs scale?", "glossary.def:mohs scale"),
     ("What is the Gulf Stream?", "glossary.def:gulf stream"),
+    # everyday framings of the same science
+    ("We found a glassy black stone on the beach in Hawaii with really sharp edges. What could it be?",
+     "school.earth.rock_id_obsidian"),
+    ("My son picked up a rock that floats in water and is full of holes. What kind of rock is it?",
+     "school.earth.rock_id_pumice"),
+    ("I found a rock in the creek with gold flecks in it. Could it be real gold?", "school.earth.rock_id_pyrite"),
+    ("I dug up a milky white rock in my backyard. What kind of rock is it?", "school.earth.rock_id_quartz"),
+    ("There's a sparkly rock with flakes that peel off in thin sheets. What is it?", "school.earth.rock_id_mica"),
+    ("Where does quartz come from? I keep seeing it in granite.", "school.earth.quartz_origin"),
+    ("Our new house has terrible clay soil but the next town over is sandy. Does the rock underneath change the "
+     "soil?", "school.soil.parent_rock"),
+    ("The statues in our town square look really worn down. Why does stone wear away like that?",
+     "school.earth.stone_weathering"),
+    ("My niece thinks it's hot in summer because we're closer to the Sun. Is that right?",
+     "school.weather.seasons_distance_myth"),
+    ("Is it true Earth's magnetic poles can flip?", "school.earth.magnetic_reversal"),
+    ("Why do some cities on opposite sides of the world have the same climate?", "school.climate.similar_far_apart"),
+    ("Why do city streets flood so easily when it rains?", "school.water.pavement_runoff"),
+    ("Do plants transpire more when it's windy?", "school.water.transpiration_factors"),
+    ("Why do leaves really change color in autumn?", "school.plants.leaves_change_color"),
 ]
 
 NEAR = [
@@ -80,6 +100,14 @@ NEAR = [
     "What's the best movie about dinosaurs?",
     "Is Silicon Valley a good place to start a career?",
     "Can my pet turtle live in tap water?",
+    "Why do chameleons change color?",
+    "What's the best way to clean a marble statue?",
+    "My driveway concrete is cracking. How do I fix it?",
+    "What should I pack for a trip with similar weather to London?",
+    "Is it safe to drive on a flooded street?",
+    "Which planet is closest to the Sun?",
+    "How do I identify a good diamond ring?",
+    "Is a white quartz countertop better than granite?",
 ]
 
 

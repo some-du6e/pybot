@@ -419,3 +419,130 @@ ENTRIES = [
                  "Rising seas and stronger storms also wash away nesting beaches, and warmer water damages the coral "
                  "reefs and seagrass many turtles feed in."]},
 ]
+
+# Someone describes a rock they found and asks what it is.
+_ID_ASK = ["what kind", "what type", "what is it", "what could it be", "could it be", "identify", "what rock",
+           "what is this", "what might it be", "what would it be", "is it", "what mineral", "what stone",
+           "what crystal", "could this be", "is this", "might be", "what is that", "what do you think it is"]
+_NOT_ID = ["countertop*", "kitchen", "jewelry", "jewellery", "ring", "necklace", "bracelet", "earring*", "car",
+           "paint*", "tile*", "driveway", "aquarium", "fish tank", "buy", "price", "worth", "sell"]
+_ROCK_ID = [
+    ("obsidian", ["black rock", "black stone", "shiny black", "glassy", "volcanic glass", "black glass",
+                  "sharp edges", "looks like glass", "like black glass", "glossy black", "glass-like"],
+     "That sounds like obsidian, a natural volcanic glass that forms when lava cools too fast for crystals to grow. "
+     "It's usually black and glossy and breaks into smooth, curved, razor-sharp edges, which is why ancient peoples "
+     "made arrowheads and knives from it. A dull, heavy, grainy dark rock would more likely be basalt."),
+    ("pumice", ["light rock", "lightweight rock", "rock that floats", "floating rock", "rock floats",
+                "rock full of holes", "rock with holes", "full of holes", "spongy rock", "bubbly rock",
+                "stone that floats", "floating stone", "rock that floated"],
+     "That sounds like pumice, a volcanic rock so full of gas bubbles that it's lighter than water and floats. It "
+     "forms when frothy lava cools almost instantly, trapping the bubbles, and it's usually pale gray or cream and "
+     "feels rough, like a hard sponge. Heavier, darker rock with a few holes is more likely basalt."),
+    ("pyrite", ["looks like gold", "gold colored", "gold coloured", "golden rock", "shiny gold", "gold cubes",
+                "fool's gold", "fools gold", "gold in a rock", "gold specks", "gold flecks", "real gold",
+                "gold nugget", "gold in it"],
+     "It may well be pyrite, known as fool's gold: brassy, shiny and often in little cubes. Real gold is soft enough "
+     "to dent with a pin, much heavier and leaves a gold streak when rubbed on unglazed tile, while pyrite is hard "
+     "and brittle and leaves a greenish-black streak. Glittery gold flakes that peel off in sheets are usually mica."),
+    ("quartz", ["clear crystal", "white crystal", "clear rock", "white rock", "milky white", "see-through rock",
+                "clear stone", "white stone", "translucent rock", "clear crystals", "white crystals"],
+     "It's most likely quartz, the most common crystal on Earth. Quartz is usually clear, milky white or pale pink, "
+     "often grows as six-sided pointed crystals, and is hard enough to scratch glass, which is an easy test; it "
+     "fills cracks in rock as white veins and makes up most beach sand."),
+    ("mica", ["flaky", "peels", "thin sheets", "sparkly flakes", "glittery", "sparkly rock", "glitter in",
+              "sparkles in", "flakes off", "shiny flakes", "layers that peel"],
+     "That sounds like mica, a mineral that splits into paper-thin, shiny, see-through sheets you can peel apart "
+     "with a fingernail. It's what makes granite and many sandy rocks glitter, and it comes in silvery muscovite "
+     "and dark brown or black biotite."),
+]
+ENTRIES += [{"id": "school.earth.rock_id_" + key, "any": desc, "also": [_ID_ASK], "not": _NOT_ID,
+             "answers": [text]} for key, desc, text in _ROCK_ID]
+
+ENTRIES += [
+    {"id": "school.earth.quartz_origin",
+     "any": ["quartz"],
+     "also": [["come from", "where", "form", "forms", "formed", "made", "common", "found", "natural"]],
+     "not": ["clean*", "seal*", "stain*", "scratch*", "heat", "hot pan*", "price", "cost", "vs", "versus",
+             "better", "durable", "install*", "watch", "watches", "clock", "healing", "energy", "meaning"],
+     "answers": ["Natural quartz is made of silicon and oxygen, the two most common elements in Earth's crust. It "
+                 "crystallizes as magma cools into rocks like granite and grows in cracks from hot, mineral-rich "
+                 "water, making white veins and pointed crystals. It's so hard and slow to weather that it outlasts "
+                 "other minerals, which is why most sand is quartz; quartz countertops are mostly crushed natural "
+                 "quartz bound with resin."]},
+    {"id": "school.soil.parent_rock",
+     "any": ["rock underneath", "rock beneath", "rock below", "bedrock", "underlying rock", "parent rock",
+             "rocks underneath", "rocks beneath", "rock under", "rocks under", "rocks below", "rock type",
+             "type of rock", "kind of rock"],
+     "also": [["soil", "plants", "plant", "grow", "growing", "garden*"],
+              ["affect*", "matter*", "change*", "influence*", "different", "differ*", "decide*", "determin*", "why",
+               "does", "because"]],
+     "answers": ["Yes, a lot. Soil forms as the rock beneath it weathers, so the bedrock sets much of its texture and "
+                 "chemistry: limestone and chalk give alkaline soil that suits lavender and clematis, granite and "
+                 "sandstone give sandy, acidic soil where blueberries and azaleas thrive, and shale breaks down into "
+                 "heavy clay. That's why soil can change from one yard to the next; a cheap soil test shows its pH "
+                 "and what will grow well."]},
+    {"id": "school.earth.stone_weathering",
+     "any": ["gravestone*", "headstone*", "tombstone*", "grave stone*", "statue", "statues", "stone building*",
+             "old buildings", "monument*", "stone walls", "marble statue*", "carvings", "stone steps", "old stone",
+             "stone carving*"],
+     "also": [["worn", "wear*", "fade*", "faded", "hard to read", "eroded", "erode*", "erosion", "crumbl*",
+               "smooth*", "weather*", "dissolv*", "blackened", "flak*", "pitted", "decay*", "worn down",
+               "worn away"]],
+     "not": ["how do i clean", "how to clean", "clean*", "restore*", "repair*", "buy", "cost", "price", "design*"],
+     "answers": ["That's weathering. Rain is slightly acidic, so over the decades it slowly dissolves stone like "
+                 "marble and limestone and softens carved letters, while water freezing in tiny cracks expands and "
+                 "flakes the surface away, and lichens and moss eat into it too. Hard granite stays crisp for "
+                 "centuries, which is why the oldest marble and sandstone stones are often the hardest to read."]},
+    {"id": "school.weather.seasons_distance_myth",
+     "any": ["closer to the sun", "nearer to the sun", "distance from the sun", "summer and winter",
+             "winter and summer", "close to the sun", "far from the sun", "farther from the sun",
+             "further from the sun", "closer to the sun in summer", "farther away in winter"],
+     "also": [["why", "because", "cause*", "reason", "what makes", "how come", "is it"]],
+     "not": ["planet", "planets", "mercury", "venus", "mars", "spacecraft", "probe", "parker"],
+     "answers": ["No, it's Earth's tilt, not its distance. The axis leans about 23.5 degrees, so for part of the "
+                 "year your half of the planet tips toward the Sun and gets higher, more direct sunlight and longer "
+                 "days, which is summer, and six months later it tips away, which is winter. Earth is actually "
+                 "closest to the Sun in early January, in the middle of the northern winter."]},
+    {"id": "school.earth.magnetic_reversal",
+     "any": ["swap*", "flip*", "reverse*", "reversal*", "switch*", "trade places", "change places",
+             "swap places"],
+     "also": [["pole", "poles", "magnetic field", "magnetic north", "north pole", "south pole"],
+              ["magnetic", "compass", "earth", "earth's", "field", "north and south"]],
+     "not": ["fridge", "refrigerator", "two magnets", "bar magnet*", "pole vault*", "pole dance*", "fishing pole*",
+             "tent pole*", "flagpole*", "travel*", "trip", "visit*", "santa", "battery", "batteries", "outlet"],
+     "answers": ["Yes, for the magnetic poles, not the geographic ones. Earth's magnetic field has flipped hundreds of "
+                 "times, so in the past a compass would have pointed south; the last full reversal was about 780,000 "
+                 "years ago. A flip takes roughly a thousand to several thousand years, the field weakens and gets "
+                 "messy along the way, and nothing suggests one is about to happen or that past ones harmed life."]},
+    {"id": "school.climate.similar_far_apart",
+     "any": ["similar weather", "similar climate", "similar climates", "same weather", "same climate",
+             "weather is similar", "climate is similar", "climates are similar", "weather so similar",
+             "climate so similar", "the same kind of weather", "same kind of climate"],
+     "also": [["why", "how come", "reason", "how can", "how is", "how do"]],
+     "not": ["tomorrow", "today", "this week", "forecast", "pack", "packing"],
+     "answers": ["Climate depends more on a place's setting than on distance: latitude, whether it's on a coast or "
+                 "inland, which way the winds blow, nearby ocean currents and height above sea level. Two cities at "
+                 "similar latitudes on the west coasts of their continents, like Vancouver and Dublin, both get mild, "
+                 "damp air blowing in off the ocean, so they share cool summers, mild winters and lots of drizzle."]},
+    {"id": "school.water.pavement_runoff",
+     "any": ["pavement", "paved", "concrete", "asphalt", "impervious", "parking lot*", "blacktop",
+             "hard surfaces", "city streets", "roads", "streets", "street"],
+     "also": [["runoff", "run off", "flood", "floods", "flooding", "soak in", "soak", "absorb*", "puddle*",
+               "storm drain*"],
+              ["why", "how", "cause*", "more", "does"]],
+     "not": ["seal*", "crack*", "repair*", "clean*", "stain*", "pour*", "basement", "insurance", "drive through",
+             "driving", "safe to drive", "car", "insurance", "flash flood warning", "evacuat*"],
+     "answers": ["Pavement is waterproof, so rain can't soak in the way it does into a park's soil, roots and grass. "
+                 "Instead it all races across the surface into gutters and storm drains at once, and when heavy rain "
+                 "overwhelms the drains, streets flood. Parks act like sponges, which is why cities add rain gardens, "
+                 "green roofs and permeable pavement to cut runoff."]},
+    {"id": "school.water.transpiration_factors",
+     "any": ["transpir*"],
+     "also": [["weather", "hot", "heat", "temperature", "wind", "windy", "humid*", "humidity", "sun", "sunny",
+               "sunlight", "light", "affect*", "faster", "more", "rate", "factors", "dry", "speed*", "slow*",
+               "increase*", "decrease*"]],
+     "answers": ["Yes, a lot. Plants transpire fastest when it's hot, sunny, dry and windy: heat and light open the "
+                 "leaf pores and speed evaporation, dry air pulls moisture out, and wind sweeps away the damp air "
+                 "around the leaves. On cool, humid or still days they lose much less, so on hot days water deeply "
+                 "in the morning and mulch to keep the soil moist."]},
+]
