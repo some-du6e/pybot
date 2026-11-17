@@ -127,6 +127,9 @@ SPECIES = [
      "good_pet": ("Cats make great pets if you want an affectionate companion that's fairly independent: they need "
                   "daily feeding, a clean litter box, play and a yearly vet visit, but no walks. They live 12 to 18 "
                   "years, so plan for the long run."),
+     "allergies": ("No cat is truly hypoallergenic, but Siberians, Balinese, Devon and Cornish Rex and Sphynx cats tend to "
+                   "bother allergy sufferers less, and neutered males and females make fewer allergens. Spend time with "
+                   "the cat before adopting, keep her out of your bedroom, and use a HEPA filter."),
      "aging": ("Older cats do best with a senior food and more wet food, vet checks every six months with blood work, "
                "a warm bed, ramps or steps to favorite spots and a litter box with a low side. Weight loss, drinking "
                "more and stiffness are common in older cats and very treatable when caught early."),

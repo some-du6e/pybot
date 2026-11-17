@@ -77,5 +77,5 @@ SPECIES = [
      "training": "", "weight": "", "supplies": "", "temperature": "", "cleaning": "", "nails": "", "bathing": "",
      "teeth": "", "fleas": "", "toxic": "", "not_eating": "", "vomiting": "", "litter": "", "scratching": "",
      "sleep": "", "noise": "", "chewing": "", "companionship": "", "lifespan": "", "milk": "", "rental": "",
-     "keep_happy": ""},
+     "keep_happy": "", "choosing": ""},
 ]

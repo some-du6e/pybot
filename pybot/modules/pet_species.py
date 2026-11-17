@@ -56,6 +56,10 @@ ASPECTS = [
     ("rental", [r"pet friendly (apartments?|rentals?|housing|homes?|places?|buildings?|hotels?|condos?|flats?|cities)",
                 r"landlords?", r"\blease\b", r"\brent(al|als|ing)?\b", r"(apartments?|rentals?|buildings?|places?) (that|which)"
                 r" allow", r"allow (pets|dogs|cats)"]),
+    ("choosing", [r"(what|which) (kind |type |sort |breed )?(of )?(pets?|animals?)\b(?! (food|insurance|sitter|toys?))",
+                  r"\bbest pets?\b", r"(good|great|right|ideal|perfect|best) pets? for (me|us|someone|a|my|our|people)",
+                  r"(cheap|cheapest|affordable|inexpensive|low cost) (\w+ )?(pets?|animals?|options?)",
+                  r"pets? (that are |which are )?(cheap|affordable|inexpensive|easy)"]),
     ("benefits", [r"benefits?\b", r"advantages?\b", r"\bpros\b", r"good things about",
                   r"why (should|would) (i|we|you|someone|people) (get|adopt|have|own)"]),
     ("insurance", [r"insur\w*"]),
@@ -64,7 +68,10 @@ ASPECTS = [
                     r"|good|best|right|reputable|trust\w*) (\w+ ){0,2}(vets?|veterinarians?|animal (hospital|clinic)s?)\b"]),
     ("groomer", [r"groomers?\b", r"grooming (salon|service|appointment)s?", r"(professional|mobile) groom\w*"]),
     ("foster", [r"\bfoster\w*"]),
-    ("adopt", [r"\badopt\w*", r"\bshelters?\b", r"\brescues?\b(?! (dog|cat|puppy|kitten))", r"humane society|spca"]),
+    ("adopt", [r"(where|how) (can|do|should|would|could) (i|we) (go to )?adopt", r"adoption (process|fees?|application\w*"
+               r"|requirements?|websites?|sites?|agenc\w+|centers?|centres?)", r"adopt\w* (from|at|through) (a |the |an )?"
+               r"(shelter|rescue|humane society|spca|website|site)", r"(adopt or buy|buy or adopt|adopting or buying|buying or"
+               r" adopting)", r"\bshelters?\b", r"\brescues?\b(?! (dog|cat|puppy|kitten))", r"humane society|spca"]),
     ("proofing", [r"(pet|puppy|kitten|cat|dog|bunny|rabbit|ferret|bird|baby) ?proof\w*", r"(make|making|keep|keeping|get"
                   r"|getting) (my |our |the )?(home|house|apartment|place|yard|garden) (safe|ready|pet friendly)",
                   r"prepare (my |our |the )?(home|house|apartment|place)", r"(home|house|apartment) (safe|ready) for",
@@ -179,7 +186,9 @@ ASPECTS = [
     ("moving", [r"\bmov(e|ing|ed) (to|into|house|home|homes|apartment|apartments|out|across|states?|countries|cities|"
                 r"to a new)", r"new (house|home|apartment|place)", r"relocat\w*"]),
     ("travel", [r"car (ride|rides|trip|trips|travel|journey)s?", r"road trips?", r"\bfly\w* with", r"on (a|the) plane",
-                r"airlines?", r"travel\w* with", r"take (\w+ ){0,2}(on (a|the) (trip|plane|road)|with (me|us))"]),
+                r"airlines?", r"travel\w* with", r"take (\w+ ){0,2}(on (a|the) (trip|plane|road)|with (me|us))",
+                r"(bring|take|taking|bringing) (\w+ ){0,3}(with (me|us)|along|on (the|a|our|my) (trip|vacation|holiday|flight"
+                r"|plane|cruise|road trip))", r"(can|should|could|may) (i|we) (bring|take) (my|our|the|him|her|them)\b"]),
     ("introduce", [r"introduc\w*", r"(meet|meeting) (\w+ ){0,2}(new|other)"]),
     ("indoor_outdoor", [r"(indoors?|inside) or (outdoors?|outside)", r"(outdoors?|outside) or (indoors?|inside)",
                         r"\bgo outside", r"let (\w+ ){0,2}(go )?out(side|doors)?\b",
@@ -232,7 +241,8 @@ ASPECTS = [
                    r"no (yard|garden)", r"without a (yard|garden)", r"\bdorm\w*", r"live in a (small|tiny)"]),
     ("good_pet", [r"(good|great|ideal|easy|hard|difficult|best|right|bad|nice|starter|beginner) (\w+ ){0,2}pets?\b"
                   r"(?! (groomers?|sitters?|sitting|food|insurance|stores?|shops?|supplies|products?|toys?|beds?|carriers?"
-                  r"|friendly|owners?|hair|care|names?|doors?|gates?|cameras?|fountains?|parents?|vets?|trainers?|treats?))",
+                  r"|friendly|owners?|hair|care|names?|doors?|gates?|cameras?|fountains?|parents?|vets?|trainers?|treats?"
+                  r"|adoption|shelters?|rescues?|sitting|stores?))",
                   r"(make|makes) (a )?(good|great|nice|bad|decent) (pets?|companions?)", r"low maintenance|high maintenance",
                   r"(easy|hard|difficult|easier|harder) to (care for|take care of|look after|keep|own|raise|handle)",
                   r"beginners?|first time owners?|novice", r"worth (it|getting|owning)", r"should (i|we) get",
@@ -282,7 +292,7 @@ def food_aspect(sid, focus, aspect, yesno=False):
 
 
 # An aspect no row in the parent chain has a cell for borrows this one's.
-FALLBACK = {"vacation": "left_alone", "sitter": "vacation", "keep_happy": "toys", "benefits": "good_pet", "feeding": "food", "treats": "food", "milk": "treats", "toxic": "treats", "not_eating": "illness",
+FALLBACK = {"choosing": "good_pet", "vacation": "left_alone", "sitter": "vacation", "keep_happy": "toys", "feeding": "food", "treats": "food", "milk": "treats", "toxic": "treats", "not_eating": "illness",
             "vomiting": "illness", "health": "illness", "fleas": "health", "teeth": "health", "weight": "feeding",
             "temperature": "housing", "cleaning": "housing", "supplies": "housing", "nails": "grooming",
             "bathing": "grooming", "chewing": "toys", "toys": "exercise", "exercise": "toys", "litter": "training",
@@ -396,27 +406,39 @@ def _load():
     return _CACHE
 
 
-def find_aspect(text, only=None, last=False):
-    """The aspect whose first match starts earliest in `text` (among `only`, if given), or None.
-    With last=True, the aspect named last: context sentences give the background first and the
-    problem last ("We just moved and need to find a good vet")."""
-    first = {}
+def find_aspect(text, only=None):
+    """The aspect whose first match starts earliest in `text` (among `only`, if given), or None."""
+    best = None
     for order, (name, rxs) in enumerate(_load()["aspects"]):
         if only is not None and name not in only:
             continue
         for rx in rxs:
             m = rx.search(text)
-            if m and (name not in first or (m.start(), -(m.end() - m.start())) < first[name][:2]):
-                first[name] = (m.start(), -(m.end() - m.start()), order)
-    if not first:
-        return None
-    if last:
-        # An aspect matched inside a longer match of another ("vet" in "find a good vet") yields.
-        span = dict((n, (v[0], v[0] - v[1])) for n, v in first.items())
-        outer = [n for n in first if not any(o != n and span[o][0] <= span[n][0] and span[n][1] <= span[o][1]
-                                             and span[o][1] - span[o][0] > span[n][1] - span[n][0] for o in first)]
-        return max(outer, key=lambda n: (first[n][0], -first[n][1], -first[n][2]))
-    return min(first, key=lambda n: first[n])
+            if m and (best is None or (m.start(), -(m.end() - m.start()), order) < best[0]):
+                best = ((m.start(), -(m.end() - m.start()), order), name)
+    return best[1] if best else None
+
+
+_CLAUSE = re.compile(r"\b(?:and|but|so|because|although|though)\b")
+
+
+def context_aspect(turn, focus):
+    """The aspect of the context the ask defers to: the last clause that names one, read
+    earliest-first, since the background comes first and the problem last ("We just moved and
+    need to find a good vet"), while within a clause the verb leads ("how often to clean his cage")."""
+    masked = " ".join(_strip(w) for w in senses.mask(turn.focus or "", "pets.species").split())
+    clauses = []
+    for sent in turn.sentences or (turn.text,):
+        sent = " ".join(_strip(w) for w in senses.mask(sent, "pets.species").split())
+        for ask in (focus, masked):
+            if ask and ask in sent:
+                sent = sent.replace(ask, " ")
+        clauses.extend(_CLAUSE.split(sent))
+    for clause in reversed(clauses):
+        found = find_aspect(clause)
+        if found is not None:
+            return found
+    return None
 
 
 def _strip(word):
@@ -535,14 +557,17 @@ class PetSpecies(object):
         # Aspects match with possessives dropped, so "trim my cat's nails" reads "trim my cat nails".
         focus = " ".join(_strip(w) for w in focus.split())
         flat = " ".join(words)
-        aspect = find_aspect(focus)
+        aspect, from_context = find_aspect(focus), False
         defer = bool(_DEFER.search(focus))
         if (aspect is None and _bare(focus, species_words)) or defer:
-            found = find_aspect(flat.replace(focus, " ") if focus in flat else "", last=True)
+            found = context_aspect(turn, focus)
             if found in _ASK_ONLY and not (sid == "pet" and _PROCESS.search(focus)):
                 found = None
+            # "I want to adopt a pet. Where should I start?": adopting is the plan, the ask is how.
+            if found is None and sid == "pet" and _PROCESS.search(focus) and re.search(r"\badopt\w*", text):
+                found = "adopt"
             if found is not None:
-                aspect = found
+                aspect, from_context = found, True
         if (_FACT.search(focus) and aspect != "lifespan") or _NATURE.search(focus):
             return []
         if aspect == "good_pet":
@@ -559,7 +584,7 @@ class PetSpecies(object):
         if aspect == "overview":
             score = 0.5 if turn.qtype == "statement" else 0.58
         else:
-            score = 0.65 - (0.0 if direct else 0.03) + _BONUS.get(aspect, 0.0)
+            score = 0.65 - (0.03 if from_context else 0.0) - (0.0 if direct else 0.03) + _BONUS.get(aspect, 0.0)
             # The ask itself names the pet ("How often should my chinchilla have a dust bath?"): a
             # human or household entry that matched "how often" and "dust" is the wrong topic.
             if any((" " + name + " ") in (" " + focus + " ") for _, _, name in hits):
