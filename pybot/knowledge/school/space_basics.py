@@ -33,9 +33,9 @@ ENTRIES = [
      "any": ["biggest planet", "largest planet", "biggest planets", "largest planets", "planet is the biggest",
              "planet is the largest", "planet is biggest", "planet is largest", "planet is bigger", "giant planet",
              "how big is jupiter", "size of jupiter", "jupiter so big", "jupiter the biggest"],
-     "answers": ["Jupiter is the biggest planet, about 11 times wider than Earth and more than twice as massive as "
-                 "all the other planets put together; over 1,300 Earths could fit inside it. It's a gas giant with "
-                 "a storm, the Great Red Spot, that's wider than our whole planet."]},
+     "answers": ["Jupiter is the biggest planet in our solar system: it's about 11 times wider than Earth, and more "
+                 "than 1,300 Earths could fit inside it. It's a gas giant made mostly of hydrogen and helium, famous "
+                 "for the Great Red Spot, a storm bigger than Earth that has raged for centuries."]},
     {"id": "school.space.smallest_planet",
      "any": ["smallest planet", "tiniest planet", "planet is the smallest", "planet is smallest", "littlest planet"],
      "answers": ["Mercury is the smallest planet, about 4,880 km (3,030 miles) across, only a little bigger than our "

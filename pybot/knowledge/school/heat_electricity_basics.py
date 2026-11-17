@@ -25,7 +25,7 @@ ENTRIES = [
                  "on your face."]},
     {"id": "school.heat.water_boils",
      "any": ["water boil*", "boiling point", "boil water", "water to boil", "boils at", "boiling temperature",
-             "temperature of boiling", "water boils at", "boiling water"],
+             "temperature of boiling", "water boils at", "boiling water", "to boil", "does water boil"],
      "also": [["temperature", "degrees", "point", "how hot", "celsius", "fahrenheit", "at what"]],
      "not": ["kettle", "pasta", "egg", "eggs", "rice", "potato*", "safe to drink", "purify", "tea", "coffee"],
      "answers": ["Water boils at 100 C (212 F) at sea level. Higher up the air pressure is lower, so it boils at a "
@@ -53,7 +53,7 @@ ENTRIES = [
              "thermal expansion", "expand as they", "expand on hot", "get bigger when", "gets bigger when",
              "expand when they get hot", "expand when warm", "expand in summer", "contract when", "contracts when",
              "contract in the cold", "shrink when cold", "shrink in the cold", "gaps in bridges", "gaps in railway",
-             "gaps in train tracks", "gaps between", "power lines sag"],
+             "gaps in train tracks", "gaps between", "power lines sag", "have gaps", "has gaps", "expansion joint*"],
      "also": [["heat", "heated", "heating", "hot", "hotter", "warm", "warmer", "warmed", "temperature", "thermal",
                "cold", "colder", "summer", "bridge*", "track*", "railway*", "sag"]],
      "not": ["business", "garden", "vocabulary", "network", "knowledge", "universe", "foam", "dough", "bread"],
