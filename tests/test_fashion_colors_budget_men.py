@@ -12,6 +12,10 @@ ROUTES = [
     ("What colours are appropriate for a beach wedding?", "fashion.occasion.wedding_colors"),
     ("My cousin's wedding is in December. What's the best color to wear?", "fashion.occasion.wedding_colors"),
     ("What color suit should I wear to my friend's wedding?", "fashion.occasion.wedding_colors"),
+    # wedding guests: dressy casual has its own answer; "what's appropriate" asks about attire
+    ("My invitation says dressy casual. What should I wear?", "fashion.occasion.dressy_casual"),
+    ("We're invited to a wedding at a cathedral. What's appropriate for the ceremony?",
+     "fashion.occasion.wedding_guest"),
     # buying.py: affordable picks for the item
     ("I'm looking for a new wallet. What are some affordable options?", "fashion.buy.affordable"),
     ("I need a watch that won't break the bank. Any ideas?", "fashion.buy.affordable"),
@@ -92,6 +96,19 @@ class FashionColorsBudgetMenTest(unittest.TestCase):
         self.assertIn("pastels", self.ask("What color should I wear to a spring wedding?").text)
         self.assertIn("jewel tones", self.ask("What colors are best for an evening wedding?").text)
         self.assertIn("white", self.ask("What color should I wear to a wedding?").text)
+
+    def test_wedding_guest_follows_the_setting(self):
+        self.assertIn("grass", self.ask("My friend's wedding is in a vineyard. What should guests wear?").text)
+        self.assertIn("modestly", self.ask("What do I wear to a church wedding as a guest?").text)
+        self.assertIn("city hall", self.ask("What should I wear to a small courthouse wedding?").text)
+        self.assertIn("burgundy", self.ask("What should I wear to an October wedding?").text)
+        self.assertIn("step below cocktail", self.ask("What does dressy casual attire mean for a wedding?").text)
+
+    def test_conduct_asks_stay_out_of_wedding_attire(self):
+        for msg in ["What's appropriate to bring to a wedding?", "What's appropriate to say in a wedding card?",
+                    "Is it appropriate to bring kids to a wedding?"]:
+            with self.subTest(msg=msg):
+                self.assertNotEqual(self.ask(msg).note, "fashion.occasion.wedding_guest")
 
     def test_mens_answers_name_mens_pieces(self):
         text = self.ask("I'm shopping for my dad. What shoes are trendy right now?").text

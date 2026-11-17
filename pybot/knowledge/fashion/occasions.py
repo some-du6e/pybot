@@ -35,7 +35,9 @@ BRIGHT = ("red", "pink", "yellow", "orange", "purple", "green", "blue")
 MUTED = ("navy", "charcoal", "gray", "black", "brown")
 MEN = ["man", "men", "male", "guy", "guys", "gentleman", "gentlemen", "husband", "boyfriend", "son"]
 WOMEN = ["woman", "women", "female", "girl", "girls", "lady", "ladies", "wife", "girlfriend", "daughter"]
-DRESS_NOUN = ["a dress", "what dress", "which dress", "dresses", "a gown", "skirt"]
+DRESS_NOUN = ["a dress", "what dress", "which dress", "dresses", "a gown", "skirt", "kind of dress", "type of dress",
+              "style of dress", "dress is appropriate", "dress length", "maxi dress", "midi dress", "cocktail dress",
+              "sundress", "my dress"]
 
 
 def _casual_item(turn):
@@ -87,6 +89,20 @@ def _wedding_guest(turn, ctx):
         return ("For a beach wedding, go light and breathable: a flowy sundress or maxi dress with flat sandals or "
                 "wedges for women, and a linen or cotton suit, or chinos with a linen shirt, in tan, light gray or "
                 "soft blue for men, with the tie optional. Skip stilettos, which sink into sand, and still avoid white.")
+    if has(turn, ["courthouse", "elopement", "backyard", "intimate"]) or has_phrase(turn, _SMALL_WEDDING):
+        return ("For a courthouse, city hall or small casual wedding, smart casual to cocktail is right: a nice "
+                "sundress, a midi skirt or tailored trousers with a blouse for women, and chinos or dress trousers "
+                "with a button-down and maybe a blazer for men, no tie needed. Skip white, jeans and sneakers.")
+    if has(turn, ["church", "cathedral", "chapel", "catholic", "religious", "temple", "mosque", "synagogue",
+                  "gurdwara"]):
+        return ("For a church or religious ceremony, dress a little more modestly: shoulders covered with a cardigan, "
+                "shawl or jacket and a hem at or below the knee for women, and a suit or a blazer with a tie for men. "
+                "Some faiths ask women to cover their hair, so check with the couple if unsure, and avoid white.")
+    if has(turn, ["outdoor", "outdoors", "outside", "garden", "barn", "rustic", "farm", "vineyard", "lawn", "park"]):
+        return ("For an outdoor wedding, pick breathable fabrics like cotton, linen or chiffon and shoes that handle "
+                "grass or gravel, like block heels, wedges or dressy flats instead of stilettos. Bring a light layer "
+                "for the evening and sunglasses for the ceremony; men can wear a lighter suit in tan, gray or blue. "
+                "Avoid white.")
     if has(turn, WOMEN) or has_phrase(turn, DRESS_NOUN):
         return ("A cocktail or midi dress, a dressy jumpsuit, or a skirt with a silk blouse suits most weddings, with "
                 "heels, wedges or dressy flats. Go light and floaty for daytime, richer colors and fabrics for the "
@@ -99,6 +115,14 @@ def _wedding_guest(turn, ctx):
         return ("For an evening or winter wedding, dress a step up: a dark suit and tie, or a tuxedo if it's black "
                 "tie, for men, and a cocktail or floor-length dress in a rich color or velvet, with a wrap or smart "
                 "coat, for women. Jewel tones like emerald, burgundy and navy look great, and black is fine at night.")
+    if has(turn, ["fall", "autumn", "september", "october", "november"]):
+        return ("For a fall wedding, go for rich colors and slightly heavier fabrics: a midi dress in burgundy, "
+                "emerald or rust with closed-toe heels and a wrap for women, and a navy, charcoal or brown suit, maybe "
+                "in wool flannel, for men. Bring a layer for a chilly evening, and avoid white.")
+    if has(turn, ["summer", "spring", "daytime", "morning", "afternoon", "brunch", "june", "july", "august"]):
+        return ("For a daytime, spring or summer wedding, go light and bright: a floral or pastel midi dress, a "
+                "sundress or a dressy jumpsuit with sandals or block heels for women, and a light gray, tan or blue "
+                "suit, or chinos with a blazer, for men. Cotton and linen keep you cool, and avoid white.")
     return ("Check the invitation for the dress code first. Most weddings call for cocktail attire: a midi or "
             "knee-length dress, a dressy jumpsuit, or a skirt and silk top for women, and a suit or a blazer with "
             "dress trousers and a tie for men. Avoid white and ivory, and when unsure, dress up rather than down.")
@@ -148,6 +172,26 @@ def _wedding_colors(turn, ctx):
     if _gender(turn) == "men" or has(turn, ["suit", "suits", "tux", "tuxedo"]):
         return _WEDDING_COLORS_MEN
     return _WEDDING_COLORS_ANY
+
+
+_SMALL_WEDDING = ["city hall", "civil ceremony", "small wedding", "registry office", "town hall", "casual wedding",
+                  "micro wedding", "simple wedding"]
+# "I'm going to a wedding and I need to know what's appropriate for a church ceremony": attire, though no clothes
+# word is named. Only the wedding entry takes these, since "what's appropriate to say at a funeral" is not attire.
+_APPROPRIATE = ["what is appropriate", "what would be appropriate", "what is acceptable", "what is suitable",
+                "appropriate attire", "appropriate for a", "appropriate for the"]
+_NOT_CONDUCT = ["etiquette", "behav*", "bring", "give", "giving", "say", "card", "cards", "money", "cash", "amount",
+                "rsvp", "plus one", "kids", "children", "photo*", "phone*", "drink*", "dance", "dancing", "music",
+                "song*", "seat*", "arrive", "late", "leave"]
+
+
+def _dressy_casual(turn, ctx):
+    text = ("Dressy casual is a step above everyday and a step below cocktail: dark jeans or chinos with a "
+            "button-down, polo or fine knit for men, and a casual dress, a skirt or good jeans with a dressy top for "
+            "women, with loafers, boots or flats. Skip athletic wear, ripped jeans and flip-flops.")
+    if has(turn, ["wedding", "weddings"]):
+        text += " For a wedding, lean dressier: chinos instead of jeans, and a dress or jumpsuit."
+    return text
 
 
 def _black_tie(turn, ctx):
@@ -290,7 +334,7 @@ ENTRIES = [
     {"id": "fashion.occasion.cocktail",
      "ask": "Is it a daytime or evening event?",
      "any": ["cocktail party", "cocktail parties", "cocktail attire", "cocktail event*", "cocktail hour",
-             "semi formal", "semiformal", "dressy casual", "dinner party", "dinner parties", "engagement party",
+             "semi formal", "semiformal", "dinner party", "dinner parties", "engagement party",
              "anniversary party", "rehearsal dinner", "evening party", "evening reception"],
      "also": [GATE],
      "not": ["recipe*", "menu", "food", "drinks to serve", "host*", "plan*", "guest list", "games"] + NOT_CARE,
@@ -400,8 +444,8 @@ ENTRIES = [
 
     {"id": "fashion.occasion.wedding_guest",
      "any": ["wedding", "weddings", "wedding guest*", "wedding reception", "wedding ceremony"],
-     "also": [GATE],
-     "not": NOT_CARE + NOT_WEDDING + ["wear white", "wearing white", "white dress", "wear black", "wearing black", "black dress",
+     "also": [GATE + _APPROPRIATE],
+     "not": NOT_CARE + NOT_WEDDING + _NOT_CONDUCT + ["wear white", "wearing white", "white dress", "wear black", "wearing black", "black dress",
                            "jeans", "denim", "wear red", "wearing red", "red dress"],
      "weight": 0.2,
      "answers": [_wedding_guest]},
@@ -464,6 +508,14 @@ ENTRIES = [
                         "hair", "eyeshadow", "go with", "goes with", "match", "matches", "pair with"],
      "weight": 0.2,
      "answers": [_wedding_colors]},
+
+    {"id": "fashion.occasion.dressy_casual",
+     "ask": "",
+     "any": ["dressy casual", "casual chic", "elevated casual", "dressy but casual"],
+     "also": [GATE],
+     "not": NOT_CARE,
+     "weight": 0.2,
+     "answers": [_dressy_casual]},
 
     {"id": "fashion.occasion.religious",
      "ask": "",
