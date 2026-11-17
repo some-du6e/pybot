@@ -74,6 +74,10 @@ SPECIES = [
      "fleas": ("Rabbits can get fleas, ear mites and fur mites, and some common products are deadly to them, including "
                "Frontline (fipronil) and flea collars. Ask a rabbit-savvy vet for a safe treatment such as Revolution "
                "or Advantage, and treat any dogs and cats in the home too."),
+     "spay": ("Spay or neuter rabbits at about 4 to 6 months, with a rabbit-savvy vet. Spaying prevents uterine "
+              "cancer, which is very common in unspayed females by age 4 or 5, and fixed rabbits of both sexes are "
+              "calmer, easier to litter train and can live with a bonded partner. Expect a few quiet days of recovery, "
+              "and make sure he's eating and pooping within 12 hours."),
      "vet": ("Rabbits need a yearly check-up with an exotics or rabbit-savvy vet, and twice a year once they're seniors. "
              "Where available, vaccinate against RHDV2 and myxomatosis, and spay or neuter at around 4 to 6 months, "
              "which prevents uterine cancer and makes litter training much easier."),

@@ -97,6 +97,10 @@ SPECIES = [
      "weight": ("Ask your vet for her target weight, then feed measured meals, keep treats under 10% of calories, and "
                 "add puzzle feeders and two or three play sessions a day. Aim for slow loss of about 1% of body weight "
                 "a week, since crash diets can cause a dangerous liver condition in cats."),
+     "spay": ("Most vets spay or neuter cats at about 4 to 6 months, before the first heat, which can start as early "
+              "as 5 months, and shelters safely do it as young as 8 weeks. It prevents litters, spraying, yowling and "
+              "roaming, and spaying early sharply cuts the risk of mammary cancer. Most cats bounce back within a few "
+              "days; keep her quiet and stop her licking the incision."),
      "vet": ("Adult cats need a check-up once a year, and seniors over 10 every six months, even if they stay indoors, "
              "since cats hide illness well. Core vaccines are FVRCP and rabies, boosted every one to three years, and "
              "most vets suggest spaying or neutering by about five or six months."),

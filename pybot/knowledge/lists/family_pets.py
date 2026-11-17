@@ -267,8 +267,11 @@ LISTS = [
     {"id": "pets.cat_food",
      "any": ["food*", "diet*", "brand*", "option*", "meal*"],
      "also": [_CAT],
+     # "options" alone: "I need someone to watch my cat on my trip. What are my options?" is not food.
      "not": ["toxic", "poison*", "dangerous", "can not eat", "should not eat", "bad for", "allerg*", "sensitiv*",
-             "restriction*", "intoleran*", "hypoallergenic", "dog*", "puppy", "puppies"],
+             "restriction*", "intoleran*", "hypoallergenic", "dog*", "puppy", "puppies", "trip", "trips", "travel*",
+             "vacation*", "holiday*", "away", "sitter*", "sitting", "boarding", "watch my", "look after",
+             "take care of", "litter*", "toy*", "insurance", "adopt*", "groom*"],
      "answers": ["Good cat food options are complete wet food (great for hydration), quality dry food that meets "
                  "AAFCO standards, or a mix of both, with a named meat like chicken, turkey or salmon first on "
                  "the label. Popular brands include Purina Pro Plan, Royal Canin, Hill's Science Diet, Wellness "
@@ -461,7 +464,9 @@ LISTS = [
                  "rabbits and guinea pigs, chew toys, and a wheel for hamsters. Guinea pigs also need vitamin C "
                  "every day."]},
     {"id": "pets.pet_insurance",
-     "any": ["pet insurance*", "insurance*", "insurer*", "plan*"],
+     # Not bare "plan*": "I'm planning a trip and need someone to watch my cat" is not insurance.
+     "any": ["pet insurance*", "insurance*", "insurer*", "insurance plan*", "pet plan*", "wellness plan*",
+             "health plan*", "coverage"],
      "also": [["pet", "pets", "dog*", "cat*", "puppy", "kitten*"]],
      "not": ["car", "health insurance", "travel"],
      "answers": ["Popular pet insurance companies include Trupanion, Healthy Paws, Embrace, Lemonade, Nationwide, "

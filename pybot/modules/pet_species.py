@@ -177,6 +177,8 @@ ASPECTS = [
     ("health", [r"health (problems?|issues?|concerns?|risks?|conditions?)", r"(medical|common) (problems?|issues?|conditions?)",
                 r"diseases?", r"prone to", r"(keep|stay) (\w+ ){0,2}healthy", r"\bhealth\b"]),
     ("teeth", [r"\bteeth\b", r"\btooth\b", r"dental", r"(brush\w*|clean\w*) (\w+ ){0,3}teeth", r"bad breath", r"\bgums?\b"]),
+    # Before "vet", which also matches these: a row without a spay cell falls back to its vet cell.
+    ("spay", [r"spay\w*", r"neuter\w*", r"castrat\w*", r"desex\w*", r"(get|getting|got|have|having) (\w+ ){0,2}fixed\b"]),
     ("vet", [r"how often (\w+ ){0,8}(vets?|veterinar\w*|check ?ups?)\b", r"\bvets?\b", r"veterinar\w*", r"check ?ups?", r"vaccin\w*", r"\bshots?\b", r"\bjabs?\b", r"boosters?",
              r"spay\w*", r"neuter\w*", r"castrat\w*", r"\bfixed\b"]),
     ("weight", [r"over ?weight", r"\bobes\w*", r"\bfat\b", r"chubby", r"(gain\w*|put on|putting on|lose|losing|lost) (\w+ )?weight",
@@ -217,9 +219,13 @@ ASPECTS = [
                      r"heatwave"]),
     ("litter", [r"litter\w*"]),
     ("scratching", [r"scratch\w*"]),
-    ("sitter", [r"pet ?sitt\w*", r"\bsitters?\b", r"kennels?\b", r"\bboarding\b", r"\bboard (him|her|it|them|my|our)\b",
+    ("sitter", [r"(someone|somebody|a person|a friend|anyone) to (watch|look after|take care of|feed|check on|care for"
+                r"|mind|sit|stay with)", r"who (can|could|will|would|should) (watch|look after|take care of|feed|care for"
+                r"|mind|sit|check on)", r"pet ?sitt\w*", r"\bsitters?\b", r"kennels?\b", r"\bboarding\b", r"\bboard (him|her|it|them|my|our)\b",
                 r"daycare", r"(dog|pet) walkers?"]),
-    ("vacation", [r"(go|going|went|be|being|am|are|is) (on (a |an )?(vacation|holiday|trip|business trip|cruise)|away|out of town"
+    ("vacation", [r"(planning|plan|planned|taking|take|booked|booking) (a |an |our |my )?(\w+ )?(trip|vacation|holiday"
+                  r"|cruise|getaway)\b",
+                  r"(go|going|went|be|being|am|are|is) (on (a |an )?(vacation|holiday|trip|business trip|cruise)|away|out of town"
                   r"|abroad)", r"\bvacation\w*", r"\bholidays?\b", r"while (i am|we are|i will be|we will be) (away|gone"
                   r"|traveling|travelling|on vacation|on holiday)", r"(leave|leaving|left) (\w+ ){0,3}for (a|the|\w+) "
                   r"(weekend|week|few days|days|nights|vacation|holiday|trip)", r"(off|heading|headed|flying|traveling"
@@ -305,9 +311,11 @@ ASPECTS = [
                   r"|adoption|shelters?|rescues?|sitting|stores?))",
                   r"(make|makes) (a )?(good|great|nice|bad|decent) (pets?|companions?)", r"low maintenance|high maintenance",
                   r"(easy|hard|difficult|easier|harder) to (care for|take care of|look after|keep|own|raise|handle)",
-                  r"beginners?|first time owners?|novice", r"worth (it|getting|owning)", r"should (i|we) get",
+                  r"beginners?|first time owners?|novice", r"worth (it|getting|owning)", r"should (i|we) get(?! (my|our|him|her|them|it|his|their)\b)",
                   r"pros and cons|downsides?|drawbacks?|disadvantages?|advantages", r"how much (work|care|time|effort|attention)",
-                  r"(a lot of|much) (work|care|attention|time|effort)", r"(good|bad|great|smart|wise) idea"]),
+                  r"(a lot of|much) (work|care|attention|time|effort)",
+                  # Not "Is it a good idea to get my rabbit neutered?", which is about the pet the user has.
+                  r"(good|bad|great|smart|wise) idea(?! to (get|have|take) (my|our|him|her|them|it)\b)"]),
     # After good_pet, which keeps "good pet for beginners" and refines it to this (see _REFINE).
     ("first_time", [r"first (pet|time (pet )?owners?)", r"(my|our|a) first (\w+ )?(pet|dog|cat|animal)\b",
                     r"(never|not) (had|owned|kept|have had|have owned) (a |any )?(pets?|animals?)", r"beginners?",
@@ -360,7 +368,7 @@ def food_aspect(sid, focus, aspect, yesno=False):
 
 
 # An aspect no row in the parent chain has a cell for borrows this one's.
-FALLBACK = {"choosing": "good_pet", "vacation": "left_alone", "sitter": "vacation", "keep_happy": "toys", "brand": "food", "feeding": "food", "treats": "food", "milk": "treats", "toxic": "treats", "not_eating": "illness",
+FALLBACK = {"spay": "vet", "choosing": "good_pet", "vacation": "left_alone", "sitter": "vacation", "keep_happy": "toys", "brand": "food", "feeding": "food", "treats": "food", "milk": "treats", "toxic": "treats", "not_eating": "illness",
             "vomiting": "illness", "health": "illness", "fleas": "health", "teeth": "health", "weight": "feeding",
             "temperature": "housing", "cleaning": "housing", "supplies": "housing", "nails": "grooming",
             "bathing": "grooming", "chewing": "toys", "toys": "exercise", "exercise": "toys", "litter": "training",
@@ -369,8 +377,10 @@ FALLBACK = {"choosing": "good_pet", "vacation": "left_alone", "sitter": "vacatio
             "busy": "left_alone", "first_time": "good_pet", "ready": "good_pet", "consider": "overview"}
 
 # Asks any pet shares: for every species but dogs (whose entries cover them), a row without its
-# own cell borrows the generic pet row's. No dog entry covers the ADOPTION asks, so dogs borrow those.
+# own cell borrows the generic pet row's. No dog entry covers the ADOPTION asks or choosing a
+# groomer (pets.dogs.professional_grooming says how often), so dogs borrow those (DOG_BORROWS).
 ADOPTION = frozenset(("adopt_fee", "adopt_where", "adopt_questions", "adopt_process"))
+DOG_BORROWS = ADOPTION | {"groomer"}
 ANY_PET = frozenset(("vet_choose", "sitter", "microchip", "insurance", "adopt", "foster", "proofing", "groomer",
                      "moving")) | ADOPTION
 # Asks that count only in the ask clause: "I'm adopting a kitten next week. Any tips?" wants
@@ -409,6 +419,8 @@ _GENERIC = frozenset("""
     transition used stop fix deal sure choose choosing pick find finding one ones select search choice
     choices option options idea keep keeping make help involve involves mean entail require expect like ask
     people usually typically normally generally others owners work works happen happens process
+    having issue issues problem problems trouble troubles question questions concern concerns little bit
+    age time
 """.split())
 
 # A care ask with no aspect: "What should I know?", "How do I take care of a rabbit?"
@@ -583,7 +595,7 @@ def cell(sid, aspect):
     a, tried = aspect, set()
     while a and a not in tried:
         tried.add(a)
-        borrow = chain and chain[-1] != "pet" and (chain[-1] != "dog" or a in ADOPTION)
+        borrow = chain and chain[-1] != "pet" and (chain[-1] != "dog" or a in DOG_BORROWS)
         rows = chain + ["pet"] if a in ANY_PET and borrow else chain
         for depth, rid in enumerate(rows):
             row = by_id[rid]

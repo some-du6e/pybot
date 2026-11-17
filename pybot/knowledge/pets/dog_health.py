@@ -257,6 +257,19 @@ ENTRIES = [
                  "can affect their joints. Spaying before the first or second heat lowers the risk of mammary cancer, "
                  "so ask your vet what suits your dog's breed and size."],
      "ask": "What breed is your dog?"},
+    # Any other spay or neuter ask ("What should I know?"); the "when" entry above outranks it.
+    {"id": "pets.dogs.spay_neuter",
+     "any": ["spay", "spayed", "spaying", "neuter", "neutered", "neutering", "castrat*", "desex*", "him fixed",
+             "her fixed", "dog fixed", "puppy fixed", "pup fixed"],
+     "also": [DOG],
+     "not": NOT_DOG,
+     "answers": ["Spaying or neutering is a routine surgery under anesthesia: most dogs go home the same day and "
+                 "recover in 10 to 14 days with a cone and short leash walks. It prevents unwanted litters, uterine "
+                 "infections and testicular cancer, and can cut roaming and marking. Small breeds are usually done "
+                 "around 6 months, while large breeds may do better at 12 to 18 months, so ask your vet about "
+                 "timing."],
+     "ask": "How old is your dog, and what breed?",
+     "weight": 0.1},
     {"id": "pets.dogs.microchip",
      "any": ["microchip*", "chip", "chipped"],
      "also": [DOG],

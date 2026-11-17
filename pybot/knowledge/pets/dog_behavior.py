@@ -170,7 +170,9 @@ ENTRIES = [
              "bitten", "attack*", "reactive", "lunges at", "fights", "fighting", "resource guard*", "guards his",
              "guards her", "does not like other dogs", "hates other dogs", "barks at other dogs",
              "barking at other dogs", "barks at strangers", "barking at strangers", "barks at people",
-             "barking at people", "lunges and barks", "barks and lunges"],
+             "barking at people", "lunges and barks", "barks and lunges", "not get along", "does not get along",
+             "do not get along", "will not get along", "won't get along", "never gets along",
+             "gets into fights"],
      "also": [DOG],
      "not": NOT_DOG + ["cat", "cats", "kitten", "kittens"],
      "answers": ["Growling, snapping or lunging is usually fear or guarding, so first spot the trigger, such as other "
