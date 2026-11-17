@@ -36,7 +36,9 @@ _NOT = re.compile(
     r"|grow|grows|growing|grown|plant|plants|crop|crops|pepper|peppers|wine|wines|coffee|tea"
     # Superlatives and "which state" asks want one place, not a climate (records and others own them).
     r"|warmest|coldest|hottest|wettest|driest|sunniest|rainiest|best|worst|nicest|most|least"
-    r"|which (?:state|states|country|countries|city|cities|place|places|part|parts|region|regions|area|areas))(?= |$)")
+    r"|which (?:state|states|country|countries|city|cities|place|places|part|parts|region|regions|area|areas)"
+    # Whether a climate suits something ("better for my asthma", "good for surfing") is another ask.
+    r"|better for|good for|bad for|best for|asthma|allerg\w*|arthritis|health|healthy|skin)(?= |$)")
 # Aliases that are also everyday words; "the us" is kept below.
 _SKIP = frozenset(("us", "you s", "you s a"))
 

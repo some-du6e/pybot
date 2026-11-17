@@ -156,3 +156,17 @@ tennis" and "the key to happiness" for object terms.
 - "get rid of" and "throw away" are also for smells, stains, pests, rashes and replacing worn
   things ("how often should I throw away my toothbrush"), so `_ITEM_NOT` blocks those words, and
   the dispose group has no bare "go in the" ("Do shoes go in the washing machine?").
+- Climate (`pybot/knowledge/school/climate_aspects.py`): what shapes a place's climate, altitude,
+  coasts, rain differences, the hottest/coldest/wettest/driest kinds, climate zone asks (how many,
+  the poles, the equator, four seasons, where most people live, why zones exist), CO2, how much
+  Earth has warmed, 1.5 vs 2 °C, top emitters, climate worry, and everyday asks after "I'm worried
+  about climate change." (books, documentaries, charities, careers, getting involved, school,
+  foods, nuclear, having kids, where to live, 2050, convincing family). Kinds of climate are in
+  `pybot/glossary/climate_kinds.py`.
+- `pybot/modules/place_climate.py` answers "What's the climate like in X?" for about 75 countries,
+  US states and regions (`pybot/knowledge/geography/climates.py`, names from capitals.py) at 0.84,
+  over travel_destinations' best-time rows, and stands aside for trips, months, comparisons,
+  superlatives, growing things and health asks.
+- None of this moved a dev or val reply (eval +0.000 three times, 0 changed): the val climate row
+  (12% on 3 prompts) asks something else. It merged with one dev fix (the part that makes food
+  now answers "The leaves." first, 0.70 to 0.75) and is breadth for gold.

@@ -130,6 +130,9 @@ NEAR_MISSES = [
     "I want to volunteer at an animal shelter. How do I start?",
     "What's the best place to live in the US?",
     "Are there good books about the political climate?",
+    "Which is better for my asthma, a dry or humid climate? I live in Texas.",
+    "Is the climate in Australia good for surfing?",
+    "What should I wear for the climate in Iceland?",
 ]
 
 
