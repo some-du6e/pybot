@@ -54,10 +54,10 @@ ASPECTS = [
     ("real", [r"(is|are) (\w+ ){0,3}(real|fake|scripted|staged|rigged|choreographed)",
               r"(is|are) (\w+ ){0,3}(a |an |real |actual |considered (a |an )?)sports?",
               r"count(s)? as (a |an )?sports?", r"considered (a |an )?sports?", r"qualif(y|ies) as (a |an )?sports?"]),
-    ("records", [r"records?", r"most (\w+ ){0,3}(gold medals|medals|golds|titles|championships|rings|trophies|wins|victories"
+    ("records", [r"records?", r"most (\w+ ){0,3}(gold medals|medals|golds|titles|championships|rings|trophies|wins|victories|awards|mvps"
                  r"|goals|points|home runs|touchdowns|grand slams|slams|majors|world cups|super bowls|stanley cups"
                  r"|runs|wickets|centuries|assists|yards|strikeouts|hits|world titles|races|stage wins)",
-                 r"most decorated", r"most successful (\w+ )?(athlete|athletes|olympian|olympians|player|players|swimmer|gymnast|skier|driver|boxer)",
+                 r"most (\w+ ){0,2}ballons? d'or", r"most decorated", r"most successful (\w+ )?(athlete|athletes|olympian|olympians|player|players|swimmer|gymnast|skier|driver|boxer)",
                  r"all time (leading |top |highest )?(scorer|goalscorer|goal scorer|leader|points leader|run scorer)",
                  r"(highest|top|leading) (\w+ )?(scorer|goalscorer|goal scorer|run scorer|wicket taker)",
                  r"(fastest|longest|highest|farthest|furthest|heaviest|quickest) (\w+ ){0,3}(ever|in history|recorded|of all time)",
@@ -178,7 +178,8 @@ ASPECTS = [
                     r"|swim|cycle|travel|go)", r"(what is|whats) (the )?(\w+ ){0,2}(distance|length)( of (a|an|the) \w+)?(?= \?|$)"]),
     ("format", [r"how long (is|are|does|do|will|would|can|did) (a|an|the|each|one|typical|average|most|pro|professional|an average)? ?"
                 r"(\w+ ){0,3}(game|games|match|matches|round|rounds|race|races|bout|bouts|fight|fights|inning|innings|period|periods"
-                r"|half|halves|quarter|quarters|set|sets|test|tests|event|meet|tournament|grand prix|tour|stage)( last| take| go)?\b",
+                r"|half|halves|quarter|quarters|set|sets|test|tests|event|meet|tournament|grand prix|tour|stage|program|programs"
+                r"|routine|routines)( last| take| go)?\b",
                 r"how long (does|do|will|would) (it|they|one|a game|a match|games|matches) (usually |typically )?"
                 r"(take(?! to (get|earn|reach|become|learn|master|be good|pass|qualify))|last|go on|run)",
                 r"how long (is|are) (it|they|that|this)( usually| typically)?( last| take)?( \?|$)",
@@ -482,9 +483,13 @@ _SIT_IMPROVE = re.compile(r"(?:^| )(?:improv\w*|get(?:ting)? better|be better|be
 _SIT_GEAR = re.compile(r"(?:^| )(?:looking for|shopping for|buying|buy|need|getting|choosing|choose|picking|upgrading|replacing)"
                        r" (?:a |an |some |my |new |a new |a good |good |a pair of |a new pair of |new pair of )?(?:(?:good|new|outdoor"
                        r"|indoor|cheap|beginner|kids|youth|decent|first|right|best|used|leather|wooden|lightweight|budget"
-                       r"|affordable) )*(?:\w+ )?(?:ball|balls|basketball|football|volleyball|baseball|softball|bike|bicycle"
-                       r"|board|surfboard|snowboard|skateboard|racket|racquet|paddle|skis|skates|glove|gloves|bat|clubs"
-                       r"|helmet|shoes|sneakers|cleats|wetsuit|goggles|gear|equipment|kayak|stick|bow|darts|hoop)(?= |$|\?)")
+                       r"|affordable) )*(?:(?:\w+ )?(?:ball|balls|bike|bicycle|board|surfboard|snowboard|skateboard|racket"
+                       r"|racquet|paddle|skis|skates|glove|gloves|bat|clubs|helmet|shoes|sneakers|cleats|wetsuit|goggles"
+                       r"|gear|equipment|kayak|stick|bow|darts|hoop)(?= |$|\?)"
+                       # a ball named like its sport is the ball only at the end of its phrase ("a good basketball
+                       # for outdoors"), not before a noun ("basketball tips", "a football camp")
+                       r"|(?:basketball|football|volleyball|baseball|softball)(?=$| \?| (?:for|to|that|which|i|we|and"
+                       r"|any|do|can|what|with|or)(?= |$)))")
 _SIT_START = re.compile(r"(?:^| )(?:learn\w* (?:to|how to)|new to|beginners?|novice|(?:just|recently) (?:started|began|took up|got"
                         r" into|picked up|joined|signed up)|(?:starting|started|beginning) (?:out|up|to|a|an|with|in|on)?"
                         r"|getting into|get into|got into|taking up|take up|took up|picking up|pick up"

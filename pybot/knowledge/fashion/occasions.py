@@ -503,7 +503,8 @@ ENTRIES = [
      "ask": "Is it at a private club?",
      "any": ["golf", "golfing", "golf course*", "driving range"],
      "also": [GATE],
-     "not": NOT_CARE + ["golf ball*", "golf club* to buy", "lesson*", "swing", "handicap", "tv", "watch golf"],
+     "not": NOT_CARE + ["golf ball*", "golf club* to buy", "lesson*", "swing", "handicap", "tv", "watch golf",
+             "green jacket"],
      "weight": 0.2,
      "answers": [_occasion(
          "Most courses expect a collared polo or golf shirt tucked in, tailored golf trousers, chinos or knee-length "

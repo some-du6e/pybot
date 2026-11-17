@@ -130,3 +130,26 @@ Terms and fallback rows (task #287):
   only when the object is the sport itself) and olympics' `fav_event`; a pick with one reason and the question back.
   Sports without a cell get their goat or teams cell after "Hard to pick just one, but". This moved the val
   basketball opinion prompt from about 0.5 to about 0.8.
+Bare asks, popular lists, thin sports, comparisons (task #45, L0b-w4):
+- A bare ask ("Any tips?") after a context naming a sport but no aspect now infers one from the situation
+  (`_situation`): coaching, watching, competing in an event (`generic.compete`), working on their game
+  (`improve`), buying gear (`equipment`; a ball named like its sport counts only at the end of its phrase), or
+  starting out (`beginner`). Inferred cells score 0.04 under stated ones. Definition, explain and statement asks
+  are skipped, so "What is it?" still gets the overview.
+- "What are some popular X?" no longer drops the ask when `popular` matches first: the aspect after "popular"
+  answers if it is in `LIST_ASPECTS` (tournaments -> events, players -> famous, teams, types, positions).
+- `knowledge/sports/thin_sports.py` fills common aspects for sports with thin tables (figure skating: types,
+  origin, olympic, rules, records, events, format, jump/spin skill rows; gymnastics format). `format` also
+  matches programs and routines; `records` matches "most ... awards/MVPs/Ballon d'Or".
+- `pybot/compare/sports_more.py`: ~45 sport and gear pairs (skating disciplines and jumps, boards, climbing,
+  combat styles, endurance races, cue sports, leagues, Olympic Games, bats, balls, cleats, court surfaces).
+  `pybot/glossary/sports_terms_more.py`: skating jumps, handicap, green jacket, Ballon d'Or, Iditarod.
+- Evals: the situation inference, popular re-route and thin-sport cells changed no dev or val reply. What moved
+  val was one skating comparison ("the difference between two jumps"), found by bisecting where val Sports
+  prompts land. Method: zero the winner in `Bot.respond` for a condition (module, note prefix, sport named,
+  qtype, words), eval, and compare `report --by-category` with a baseline taken from the same tree. The ~26
+  val Sports prompts split roughly: ~10 answered by the sports modules, ~3 by glossary/compare, ~3 by examples,
+  ~1 by knowledge, and ~7 by the fallback (4 on sports.* rows, 2 on fitness.running, 1 with no row at all).
+- One val Sports prompt is an advice-typed learn statement about basketball (no question mark) answered by
+  the overview plus "What would you like to know...", and it scores about 0.4 below the plain ask-for-details
+  reply. Not changed (one prompt); worth a look if more evidence turns up.
