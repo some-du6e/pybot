@@ -69,7 +69,8 @@ ENTRIES = [
     {"id": "family.parenting.screen_time",
      "any": ["screen time", "screens", "screen", "tablet", "ipad", "too much tv", "watching tv", "watch tv",
              "video games", "youtube", "phone time", "on their phone", "on his phone", "on her phone", "on the ipad",
-             "on devices", "devices", "gaming"],
+             "on devices", "devices", "gaming", "off his phone", "off her phone", "off their phone", "off the phone",
+             "off screens", "off their screens", "off the ipad", "off the tablet", "off video games"],
      "also": [KIDS + ["family", "families", "household"]],
      "not": _PETS + ["buy", "buying", "which tablet", "best tablet", "recommend*", "suggest*", "app", "apps",
                      "educational", "show", "shows", "movie*", "game for", "games for", "good games", "fun games",
@@ -114,4 +115,59 @@ ENTRIES = [
                  "family. Put family time in the calendar like any appointment, drop one or two extras, and do chores "
                  "together so they become time together too."],
      "ask": "How old are your kids?"},
+    {"id": "family.parenting.making_friends",
+     "any": ["make friends", "making friends", "find friends", "has no friends", "have no friends",
+             "does not have any friends", "does not have friends", "no friends", "lonely at school", "socialize",
+             "socializing", "fit in", "plays alone", "play alone", "sits alone"],
+     "also": [KIDS],
+     "not": _PETS + ["bullied", "bully", "bullying", "move", "moving", "new school"],
+     "answers": ["Set up easy one-on-one playdates with a single classmate, since kids bond best in small doses, and "
+                 "sign them up for an activity built around something they love, like soccer, art, scouts or a coding "
+                 "club. At home, practice simple openers ('Can I play too?') and taking turns, and don't push a shy "
+                 "child; one good friend is plenty."],
+     "ask": "How old is your child?"},
+    {"id": "family.parenting.summer_busy",
+     "any": ["busy", "entertained", "bored", "boredom", "occupied", "keep them busy", "keep my kids busy",
+             "things to do", "something to do"],
+     "also": [["summer", "summer break", "summer vacation", "summer holidays", "school holidays", "school is out",
+               "school's out", "holidays"], KIDS],
+     "not": _PETS + ["teen", "teens", "teenager", "teenagers", "job*", "camp near", "near me"],
+     "answers": ["Mix a loose daily routine with a summer bucket list: a few weeks of day camp or a class, library "
+                 "reading challenges, swimming, bike rides and park days, plus cheap fun at home like a backyard "
+                 "water slide, sidewalk chalk, baking and fort building. A box of craft supplies and a 'bored jar' of "
+                 "ideas they can pull from saves the slow days."],
+     "ask": "How old are your kids?"},
+    {"id": "family.celebrate.kids_birthday",
+     "any": ["birthday special", "special birthday", "make his birthday", "make her birthday", "make their birthday",
+             "birthday extra special", "celebrate his birthday", "celebrate her birthday", "celebrate their birthday",
+             "birthday fun", "memorable birthday", "birthday memorable"],
+     "also": [KIDS + ["kids'", "kid's"]],
+     "not": ["gift*", "present*", "cake*", "party games", "teen", "teenager", "16th", "18th", "21st"],
+     "answers": ["Start the day with a tradition, like a decorated door or a birthday breakfast with a candle, let them "
+                 "pick dinner and one special outing, and hide a few notes or small surprises through the day. A "
+                 "yearly photo with a number sign or a letter about their year becomes a keepsake, and a few close "
+                 "friends often beat a big party."],
+     "ask": "How old will they be?"},
+    {"id": "family.baby.announcement",
+     "any": ["announce*", "announcement*", "tell my family", "tell my parents", "tell our families",
+             "tell our parents", "break the news", "share the news", "surprise my parents", "surprise our parents",
+             "tell the grandparents"],
+     "also": [["pregnan*", "expecting", "a baby", "baby on the way", "new baby"]],
+     "not": ["gender reveal*", "birth announcement*", "work", "boss", "coworker*", "manager", "social media"],
+     "answers": ["Fun ways to tell family are a 'Big Brother' or 'Big Sister' shirt on an older child or even the dog, "
+                 "a wrapped ultrasound photo or a mug that says 'Promoted to Grandma', a 'bun in the oven' with a "
+                 "real bun inside, or a family photo where you say 'Say pregnant!' instead of cheese. Recording "
+                 "their reactions makes a lovely keepsake."],
+     "ask": "When is the baby due?"},
+    {"id": "family.baby.names",
+     "any": ["name for my baby", "name for our baby", "name for the baby", "name my baby", "name our baby",
+             "naming my baby", "naming our baby", "choosing a name", "choose a name", "pick a name", "picking a name",
+             "decide on a name", "agree on a name", "baby name", "baby names"],
+     "also": [["baby", "babies", "son", "daughter", "boy", "girl", "twins", "newborn", "pregnan*", "expecting",
+               "on the way"]],
+     "not": _PETS + ["popular", "common", "most popular", "list of", "meaning of", "what does the name"],
+     "answers": ["Start by each writing down names you love, then swap lists and keep the overlaps. Say each one out "
+                 "loud with your last name, check the initials and likely nicknames, and think about family names or "
+                 "meanings that matter to you. Many parents pick a final two and decide once they meet the baby."],
+     "ask": ""},
 ]

@@ -101,4 +101,27 @@ ENTRIES = [
              "topics", "questions", "conversation starter*", "restaurant*", "game night"],
      "answers": [_dinner_fun],
      "ask": "How old are your kids?"},
+    {"id": "family.meals.together",
+     "any": ["eat together", "eating together", "family dinner", "family dinners", "family meal", "family meals",
+             "dinner together", "meals together", "sit down together", "eat as a family", "eat dinner as a family"],
+     "also": [["trouble", "hard", "get my family", "get everyone", "more often", "never", "rarely", "busy",
+               "schedule*", "start", "how can we", "more"]],
+     "not": ["recipe*", "cook", "what to make", "what should i make", "dish*", "menu", "fun", "boring", "games",
+             "why", "important", "benefit*", "restaurant*"],
+     "answers": ["Start small: pick two or three nights a week that work for everyone and treat them like "
+                 "appointments, even if it's breakfast or a late snack instead of dinner. Keep the food simple, give "
+                 "each person a job, like setting the table or choosing the menu, and make it phone-free so it's "
+                 "worth showing up for."],
+     "ask": "What usually gets in the way?"},
+    {"id": "family.vacation.everyone",
+     "any": ["everyone will enjoy", "everyone can enjoy", "everyone enjoys", "everyone would enjoy", "works for everyone",
+             "keep everyone happy", "everyone happy", "for all ages", "all ages", "whole family", "for everyone",
+             "please everyone", "everyone wants"],
+     "also": [["vacation*", "trip*", "holiday", "getaway*", "travel*"]],
+     "not": ["pack*", "budget", "cheap", "afford*", "flight*", "car sick*"],
+     "answers": ["Let everyone pick one must-do, then choose a place with something for each age, like a beach town, a "
+                 "national park lodge or a resort with a kids' club. Book a rental with a kitchen and separate "
+                 "bedrooms, plan one big activity a day with downtime in between, and keep little ones' nap and meal "
+                 "times."],
+     "ask": "How old are the kids?"},
 ]

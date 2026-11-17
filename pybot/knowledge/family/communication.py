@@ -43,4 +43,14 @@ ENTRIES = [
                  "Naming their feeling ('That sounds really frustrating') shows you get it and keeps them talking. "
                  "Kids often open up most at bedtime, over a snack or side by side in the car."],
      "ask": "What's the hardest thing to talk about with them right now?"},
+    {"id": "family.communication.grades",
+     "any": ["grades", "bad grade*", "failing", "failed a test", "failed my", "report card", "test score*",
+             "bad mark*", "low grade*"],
+     "also": [["tell my parents", "talk to my parents", "talking to my parents", "telling my parents", "tell my mom",
+               "tell my dad", "tell my mum", "talk to my mom", "talk to my dad", "my parents will"]],
+     "answers": ["Tell them yourself before they find out, at a calm moment, and be honest about what happened. Bring "
+                 "a plan: which subjects slipped, what you'll change, like a study schedule, extra help from the "
+                 "teacher or a tutor, and what support you'd like from them. Parents usually take a plan much better "
+                 "than excuses."],
+     "ask": ""},
 ]

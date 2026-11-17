@@ -181,6 +181,27 @@ class FamilyMoreTest(unittest.TestCase):
         self.assertIn("legal custody", reply("What does joint custody mean?").text)
         self.assertIn("incomes", reply("I'm reading about divorce. What is child support?").text)
 
+    def test_trouble_and_ways_templates(self):
+        self.check([
+            ("How do I help my two boys get along with each other?", "family.siblings.fighting"),
+            ("How can I make my daughter's birthday extra special this year?", "family.celebrate.kids_birthday"),
+            ("We want to announce our pregnancy to our parents in a fun way. Ideas?", "family.baby.announcement"),
+            ("How do I keep my kids entertained over the summer break?", "family.parenting.summer_busy"),
+            ("My son has no friends at his school. How can I help?", "family.parenting.making_friends"),
+            ("It's so hard to get our family to sit down and eat together. Any advice?", "family.meals.together"),
+            ("How do we plan a trip the whole family will enjoy?", "family.vacation.everyone"),
+            ("I'm struggling to get my 3 year old to sleep at night.", "family.parenting.bedtime"),
+            ("How can I keep in touch better with my cousins?", "family.cousins.close"),
+            ("My wife and I can't agree on a name for our baby. Any tips?", "family.baby.names"),
+            ("How do I tell my parents I failed my math test?", "family.communication.grades"),
+            ("How do I get my 14 year old off her phone at night?", "family.parenting.screen_time"),
+        ])
+        self.check_not([
+            ("What are some popular baby names?", "family.baby.names"),
+            ("What are some fun summer activities for kids?", "family.parenting.summer_busy"),
+            ("My kids want to sleep over at a friend's house. Is that okay?", "family.parenting.bedtime"),
+        ])
+
 
 if __name__ == "__main__":
     unittest.main()

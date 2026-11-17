@@ -6,7 +6,8 @@ from .words import FAMILY, GRAND, GRANDKIDS, INLAW, KIDS, PARENTS, PARTNER, RELA
 
 # "my kids fight" is a parent asking; "my brother and I fight" is a sibling asking.
 _PARENT_SIDE = re.compile(r"\b(?:my|our|the) (?:kids|children|sons|daughters|boys|girls|twins|toddlers|little ones"
-                          r"|son and|daughter and|oldest|youngest)\b|\bmy (?:two|three|four|\d+) year olds?\b")
+                          r"|son and|daughter and|oldest|youngest)\b|\bmy (?:two|three|four|\d+) year olds?\b"
+                          r"|\b(?:my|our) (?:two|three|four|five) (?:kids|children|boys|girls|sons|daughters)\b")
 _JEALOUS = re.compile(r"\b(?:jealous\w*|envy|envious)\b")
 
 
@@ -65,11 +66,13 @@ ENTRIES = [
     {"id": "family.siblings.fighting",
      "any": ["fight", "fights", "fighting", "fought", "argue", "argues", "arguing", "argument", "arguments",
              "bicker*", "squabbl*", "do not get along", "never get along", "not get along", "get along better",
+             "get along with each other", "getting along with each other", "help them get along", "to get along",
              "rivalry", "jealous*", "envious", "mean to me", "mean to each other", "hit each other", "picks on me",
              "pick on me", "teases me", "compete with"],
      "also": [SIB + ["my kids", "my children", "our kids", "our children", "the kids", "my sons", "my daughters",
                      "my boys", "my girls", "son and daughter", "daughter and son", "my son and", "my daughter and",
-                     "the boys", "the girls"]],
+                     "the boys", "the girls", "two boys", "two girls", "two kids", "three kids", "two children",
+                     "three children", "two sons", "two daughters"]],
      "not": STEP + PARTNER + INLAW + ["friend", "friends", "classmate*", "bully*", "teacher", "coach", "school",
                                      "roommate*", "boss", "coworker*", "dog", "dogs", "cat", "cats", "puppy",
                                      "kitten"],
@@ -247,6 +250,7 @@ ENTRIES = [
                  "online game together helps you feel close too."]},
     {"id": "family.relatives.stay_close",
      "any": ["stay close", "stay connected", "keep in touch", "stay in touch", "keep connected", "keep close",
+             "staying close", "staying connected", "keeping in touch", "staying in touch", "keeping close",
              "live far", "lives far", "live far away", "long distance", "far apart", "spread out"],
      "also": [FAMILY],
      "not": GRAND + ["friend", "friends", "boyfriend", "girlfriend", "relationship", "tradition*"],
@@ -308,6 +312,7 @@ ENTRIES = [
     # ---- grandparents
     {"id": "family.grandparents.stay_in_touch",
      "any": ["stay in touch", "keep in touch", "stay connected", "keep connected", "communicat*", "contact",
+             "staying in touch", "keeping in touch", "staying connected", "keeping connected", "staying close",
              "live far", "lives far", "far away", "long distance", "smartphone*", "the internet",
              "technology", "tech savvy", "video call*", "video chat*", "call them", "talk to them",
              "stay close", "keep close", "stay close to them", "in another state", "in a different state",

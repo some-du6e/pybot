@@ -243,9 +243,10 @@ ENTRIES = [
                  "wake-ups brief and boring, with no lights, screens or play. An early bedtime, around 7 to 8 pm, "
                  "helps too, since overtired kids wake more."]},
     {"id": "family.parenting.bedtime",
-     "any": _BEDTIME,
+     "any": _BEDTIME + ["to sleep", "get to sleep", "getting to sleep"],  # "getting my toddler to sleep"
      "also": [KIDS],
-     "not": ["dog", "puppy", "cat", "kitten", "husband", "wife", "partner", "sleep through the night",
+     "not": ["dog", "puppy", "cat", "kitten", "husband", "wife", "partner", "sleep over", "sleepover*",
+             "sleep through the night",
              "sleeping through the night", "wakes up at night", "waking up at night", "keeps waking"],
      "answers": ["A simple routine in the same order every night works best: bath, pajamas, brushing teeth, two or "
                  "three books, a song or a cuddle, then lights out, in about 20 to 30 minutes. Screens off an hour "
