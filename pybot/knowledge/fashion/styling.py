@@ -345,9 +345,16 @@ _LOOK_RICH = ["look expensive", "look more expensive", "look rich", "look luxuri
 _BUDGET = ["budget", "cheap", "cheaply", "afford", "affordable", "money", "spend", "spending", "inexpensive",
            "thrift", "thrifting", "broke"]
 _WORK = ["work", "office", "job", "workplace", "professional", "professionally", "meetings", "career"]
+# Finding your own style is its own ask: the personal-style tip ("save outfits you love, pick three
+# words for your style") answers it better than a list of basics.
+_OWN_STYLE = ["personal style", "own style", "find my style", "finding my style", "my style is", "what my style",
+              "sense of style", "signature style", "develop my style", "discover my style", "define my style",
+              "suits me", "suit me", "my aesthetic", "style personality"]
 
 
 def _dress_better(turn, ctx):
+    if has_phrase(turn, _OWN_STYLE):
+        return ""
     ask = set((turn.focus or turn.text).split())
     if has_phrase(turn, _LOOK_RICH):
         return ("Stick to a tight palette of neutrals like navy, camel, cream, gray and black, choose natural fabrics "

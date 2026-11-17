@@ -28,8 +28,22 @@ DRESS_BETTER = [
     ("I'm trying to dress better, but I'm not sure where to start.", "Start with fit"),
 ]
 
+# Finding your own style gets the personal-style tip, not the dress-better basics.
+OWN_STYLE = [
+    "I want to look more stylish, but I have no idea what my style is.",
+    "I'm trying to develop my own style and look more put together. Any tips?",
+    "I want to elevate my look, but I honestly don't know what my style is.",
+]
+
 
 class FashionGoalsTest(unittest.TestCase):
+
+    def test_own_style_gets_the_personal_style_tip(self):
+        for msg in OWN_STYLE:
+            with self.subTest(msg=msg):
+                c = Bot(seed=1).respond(msg)
+                self.assertNotEqual(c.note, "fashion.style.dress_better")
+                self.assertIn("three words for your style", c.text)
 
     def test_occasion_with_a_look_goal(self):
         for msg, entry in OCCASIONS:
