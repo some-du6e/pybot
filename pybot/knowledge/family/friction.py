@@ -1,7 +1,7 @@
 """Everyday family friction told from the user's side: parents who keep arguing, parents who disapprove
 of a partner or a career choice, a relative who keeps criticizing, a busy parent, a sibling who takes
-your things, telling your parents you're moving out, hosting the in-laws, writing to a grandparent, and a
-parent giving each of several kids enough attention. Before these entries the asks fell to the generic
+your things, telling your parents you're moving out, hosting the in-laws, writing to a grandparent, a
+parent giving each of several kids enough attention, and whether siblings help with loneliness. Before these entries the asks fell to the generic
 "small rituals keep families close" tip.
 
 Fights between the user's own kids are `family.siblings.fighting` (relationships.py); in-law conflict is
@@ -59,6 +59,20 @@ def _letter(turn, ctx):
             "been enjoying lately. Ask %s a question or two, like what %s %s like at your age, so %s %s something "
             "to write back about, and end by saying you love and miss %s. A photo or a drawing makes it extra "
             "special." % (obj, sub, was, sub, has, obj))
+
+
+_ONLY_CHILD = re.compile(r"\bonly (?:child|children|kids?)\b")
+
+
+def _sibling_lonely(turn, ctx):
+    if _ONLY_CHILD.search(turn.text):
+        return ("Not really: research finds only children are, on average, just as social, happy and well adjusted "
+                "as kids with siblings, and no lonelier as adults. Friends, cousins, playdates and activities give "
+                "them plenty of company, and many enjoy the extra one-on-one time with their parents.")
+    return ("Often, yes: a sibling can be a built-in friend and confidant who shares your history and sticks around "
+            "through big changes, and close sibling ties are linked to less loneliness at every age. It's the "
+            "closeness that counts, though, so a regular call or outing with a brother or sister, or with close "
+            "friends and cousins, helps most.")
 
 
 ENTRIES = [
@@ -164,4 +178,13 @@ ENTRIES = [
                  "they pick, plus a monthly 'date' with each one, like breakfast out or a walk. Bedtime chats, car "
                  "rides and letting one help you cook count too, and kids care more about your full attention than "
                  "about equal minutes."]},
+    {"id": "family.siblings.lonely",
+     "any": ["lonely", "loneliness", "lonelier", "less alone", "companionship", "happier"],
+     "also": [["sibling", "siblings", "brother", "brothers", "sister", "sisters", "only child", "only children"],
+              ["do you think", "does having", "do siblings", "does a sibling", "would having", "would a",
+               "are only children", "is an only child", "are kids with", "is it true", "make you", "make me",
+               "make kids", "make people"]],
+     "not": ["my sister and i", "my brother and i", "spend more time with"],
+     "answers": [_sibling_lonely],
+     "ask": ""},
 ]

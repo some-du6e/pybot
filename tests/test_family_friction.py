@@ -32,6 +32,12 @@ class FamilyFrictionTest(unittest.TestCase):
             with self.subTest(msg=msg):
                 self.assertEqual(self.respond(msg).note, entry)
 
+    def test_sibling_loneliness_verdicts(self):
+        self.assertTrue(self.respond("Would having a little sister make me feel less lonely?").text.startswith("Often, yes"))
+        self.assertTrue(self.respond("Is it true only children are lonelier?").text.startswith("Not really"))
+        self.assertNotEqual(self.respond("My brother feels lonely at college. How can I help him?").note,
+                            "family.siblings.lonely")
+
     def test_pronouns_follow_the_relative(self):
         self.assertIn("with him", self.respond("My dad is always working. How can I see him more?").text)
         self.assertIn("Talk to her", self.respond("My sister keeps borrowing my clothes.").text)

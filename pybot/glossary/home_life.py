@@ -177,8 +177,8 @@ TERMS = [
      "def": "Extended family means relatives beyond parents and children: grandparents, aunts, uncles, cousins, nieces "
             "and nephews. In many cultures they live together or nearby and share childcare."},
     {"term": "cousin",
-     "def": "A cousin is the child of your aunt or uncle. A second cousin is the child of your parent's cousin, and a "
-            "first cousin once removed is your cousin's child (or your parent's cousin)."},
+     "def": "A cousin is the child of your aunt or uncle, so the two of you share a set of grandparents. For "
+            "example, if your mom's sister has a son, he's your cousin."},
     {"term": "second cousin",
      "def": "A second cousin is someone who shares a set of great-grandparents with you: they're the child of your "
             "parent's first cousin."},
