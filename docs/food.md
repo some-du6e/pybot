@@ -12,6 +12,12 @@ Knowledge files in `pybot/knowledge/food/`, one per sub-topic:
 | `eating_out.py` | how eateries differ (`PLACES`: bistro, brasserie, diner, café, pub, gastropub, trattoria, izakaya... composed into "A is ..., while B is ..."), types of restaurants, tipping in the US, fine-dining basics |
 | `facts.py` | where about 45 foods come from or who invented them (pizza, sushi, the sandwich, potatoes...), the hottest pepper, saffron, the most eaten meat, fruit and drink |
 | `favorites.py` | the bot's own pick when asked "what's your favorite cuisine / dessert / fruit", "do you like spicy food?" |
+| `groceries.py` | saving on groceries: the general plan, store brands, unit prices, what to buy in bulk, cheap staples and cheap healthy foods, loyalty cards, best day to shop, online orders, discount grocers, impulse buys, a monthly budget (coupons and in-season produce are in `cooking/planning.py`) |
+| `labels.py` | nutrition labels, % Daily Value, added sugar (a day's limit, its other names, cutting back), sodium |
+| `portions.py` | hand guide and plate method, pasta and rice per person, meat per person, fruit and veg a day, protein a day |
+| `nutrition.py` | eating healthier: where to start, eat more / less of, clean eating, healthy fats, whole grains, fiber, protein sources, less meat, organic, meals a day, counting calories, staying full, pantry staples, healthiest fruits and vegetables |
+| `storage.py` | fridge or counter, keeping produce fresh, potatoes and onions, bananas, freezer times and freezer burn, past the date, what freezes, canned food, mold, food waste, the four food safety steps |
+| `verdict_foods.py` | rows for `pybot/modules/food_verdicts.py` (no ENTRIES) |
 
 Definitions ("what is a bistro / moussaka / pavlova / horchata?") are in `pybot/glossary/food_world.py`:
 about 200 eateries, dining terms, world dishes, desserts and drinks. Names with a common second meaning
@@ -48,3 +54,17 @@ Near misses worth keeping in tests: languages ("learning Spanish", "French phras
 shepherds and pet food, browser cookies, tipping points, pie charts, Thai massage, Russian twists,
 treating acne or a fever, "what should I eat before a marathon / with the flu", "a cold winter
 night" (not a cold), and outfit questions for dinner parties and fancy restaurants (Fashion).
+
+## "Is X healthy?" (`pybot/modules/food_verdicts.py`)
+
+About 60 foods with a verdict kind (good, usually, in moderation, limit, depends) and a text with numbers.
+It answers only when the food is what the ask judges: "Are eggs good for you?", "Is it bad to drink soda
+every day?", "I love cheese, but is it bad for me?" (one food in the rest of the message), "I heard bananas
+are fattening. Is that true?", "How healthy is sushi?" and "What's the healthiest bread?" (a `best` text).
+Openers follow polarity: "Yes," to "Are eggs healthy?", "No," to "Are eggs bad for you?". Score 0.8, so a
+topical entry that matched "good for" (fridge life on "Is salmon good for you?") no longer wins. It stays
+quiet on comparisons (compare module), timing asks ("at night", "before a workout"), freshness, pets,
+babies, pregnancy and medical conditions. A row with `yesno` False (bread) leaves yes/no asks to its
+verdict cell in `pybot/topics/verdicts/food_health.py`.
+
+First eval (2026-11-16): dev +0.01 (2 changed, both better), val +0.31 (5 changed, 3 better, 1 worse).
