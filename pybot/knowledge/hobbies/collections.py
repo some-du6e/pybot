@@ -84,6 +84,11 @@ COLLECTIONS = [
      "alone": ["minerals", "fossils", "crystals", "gemstones"],
      "names": ["rocks", "minerals", "crystals", "fossils", "gems", "gemstones", "rock collection", "shells",
                "seashells"],
+     # found outdoors, not at flea markets (task #267)
+     "find": "Look wherever rock is exposed and wearing away: beaches, riverbeds and gravel bars, road cuts, and "
+             "cliffs of layered sedimentary rock, where fossils wash out after storms; shells gather at the tide line "
+             "at low tide. Many state parks, fee-dig sites and beaches let you keep what you find, but national parks "
+             "don't, and local rock and mineral clubs run field trips.",
      "store": "Keep specimens in egg cartons or compartment boxes (tackle or bead boxes work well), each with a small "
               "label saying what it is and where and when you found it. Wrap fragile pieces in tissue, keep "
               "colorful minerals out of sunlight so they don't fade, and number each piece to match a notebook.",
