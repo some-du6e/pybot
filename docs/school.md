@@ -55,6 +55,11 @@ each), so val per category is noise; read it as a check, never a target.
   val 1 better, no losses): these asks are rare in dev and val, so they are breadth for gold.
   Four glossary terms (division, multiple, musical, monsoon) answered nothing because of `sense`
   tags or a missing alias; check a term's sense list when a plain "what is X" falls back.
+- Batch 3 (29 everyday asks filed under school subjects: skincare, a small cut, body odor, local
+  events, reporting a pothole, stargazing, practicing English, winter tiredness) in
+  `everyday_basics.py`: 22 entries moved 3 val replies up and none down (+0.32 val), more than
+  the 90 fact entries of batch 2. The flat school rows on val (hygiene, community, time,
+  language) hold practical requests, so probe those shapes before more textbook facts.
 - The glossary's "how does X work" and "<context>. How does it work?" answers (0.70 to 0.72)
   outrank a knowledge entry (about 0.6), so a how-it-works entry only fires when X has no term.
 

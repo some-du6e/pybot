@@ -87,7 +87,7 @@ ENTRIES = [
              "can not wake up", "cannot wake up", "keep oversleeping", "oversleep", "hit snooze", "hitting snooze",
              "snooze button", "get up on time", "getting up on time", "wake up earlier", "get up earlier"],
      "not": _PETS + _YOUNG + ["middle of the night", "at night", "3am", "3 am", "4am", "wakes me up", "wake me up at",
-                              "teen*", "kids", "children"],
+                              "teen*", "kids", "children", "routine"],
      "answers": ["Keep the same wake-up time every day, weekends included, and work back to a bedtime that gives you 7 "
                  "to 9 hours. Put the alarm across the room so you have to get up, skip the snooze, and get bright "
                  "light right away, by opening the curtains or stepping outside. Cutting screens and caffeine late in "
