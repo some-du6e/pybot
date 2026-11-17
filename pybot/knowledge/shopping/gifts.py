@@ -422,6 +422,27 @@ ENTRIES = [
                  "show the price, and Amazon and many big stores let you return a gift without the giver being "
                  "told."],
      "ask": ""},
+    {"id": "shopping.gift.card_or_gift",
+     "any": ["gift card or", "gift card instead", "a gift card or", "or a gift card", "or just a gift card",
+             "gift cards impersonal", "gift card impersonal", "gift card tacky", "gift cards tacky", "is a gift card",
+             "are gift cards", "giving a gift card", "give a gift card", "get a gift card", "just get a gift card"],
+     "also": [["or", "instead", "impersonal", "tacky", "lazy", "okay", "ok", "rude", "better", "should i"]],
+     "not": ["expire", "expires", "expiration", "balance", "scam", "scams", "lost"],
+     "answers": ["A physical gift feels more personal when you know what they love; a gift card is better when you're "
+                 "unsure, or they're saving for something specific. A nice middle ground is a gift card to a favorite "
+                 "store or restaurant, paired with a small treat and a handwritten note."],
+     "ask": ""},
+    {"id": "shopping.gift.card_ideas",
+     "any": ["suggest some gift cards", "suggest a gift card", "recommend a gift card", "recommend some gift cards",
+             "good gift cards", "best gift cards", "popular gift cards", "gift card ideas", "which gift card",
+             "what gift card", "what gift cards", "what kind of gift card", "kinds of gift cards", "types of gift cards"],
+     "not": ["expire", "expires", "expiration", "balance", "scam", "scams", "lost"],
+     # Gift cards are the ask, not the person: the lists by relation would answer with presents instead.
+     "weight": 0.1,
+     "answers": ["Popular gift cards are Amazon, Target, Starbucks, Sephora or Ulta, Apple or Google Play, a favorite "
+                 "restaurant or DoorDash, and Visa prepaid cards if you want them to spend it anywhere. Experience "
+                 "cards for a spa, a cinema or Airbnb feel a little more special."],
+     "ask": ""},
     {"id": "shopping.gift.gift_cards",
      "any": ["expire", "expires", "expiration", "expiry", "expired", "how do gift cards work", "how does a gift card",
              "fees", "inactivity fee", "unused balance", "leftover balance", "lost a gift card",

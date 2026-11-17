@@ -1,0 +1,50 @@
+"""How to make and use a shopping list: organizing it, keeping it in an app, sticking to it and not
+forgetting things.
+
+What to put on the list (staples, essentials) is the examples row shop.grocery_list and the fallback
+topic food.shopping_list, and a list built from a meal plan is cooking.plan.shopping_list, so these
+entries answer the method asks only.
+"""
+
+LIST = ["shopping list", "shopping lists", "grocery list", "grocery lists", "a list", "my list", "the list",
+        "to do list", "list for the store", "list for shopping"]
+
+_METHOD = ["organize", "organise", "organized", "organised", "organizing", "best way to make", "best way to do",
+           "best way to write", "how do i make", "how should i make", "how to make", "how do i write",
+           "how should i write", "how do i keep", "keep track", "use an app", "an app", "app", "apps",
+           "on my phone", "digital", "stick to", "sticking to", "follow it", "stay on", "avoid forgetting",
+           "not forget", "forget things", "forgetting things", "forget anything", "forgetting anything", "remember",
+           "efficient", "efficiently", "faster", "quicker", "save time"]
+
+
+def _method(turn, ctx):
+    if turn.has_any(("stick to", "sticking to", "follow it", "stay on")):
+        return ("Eat before you go, set a spending limit, and take a basket instead of a cart if it's a small shop. "
+                "Skip the end-of-aisle displays, shop the list in store order so you're not wandering, and allow one "
+                "planned treat so the list doesn't feel too strict.")
+    if turn.has_any(("forget", "forgetting", "remember", "keep track")):
+        return ("Keep one running list on your phone or the fridge and add things the moment they run low, then check "
+                "the fridge and pantry before you leave. Planning the week's meals first means every ingredient lands "
+                "on the list, and a shared app keeps the whole household adding to it.")
+    if turn.has_any(("app", "apps", "an app", "use an app", "on my phone", "digital")):
+        return ("An app helps: AnyList, OurGroceries, Bring! and Google Keep let you share one list with your household, "
+                "sort it by aisle and reuse past lists. Paper works fine too, as long as it lives somewhere everyone "
+                "can add to it all week, like the fridge.")
+    return ("Group it by store section (produce, bakery, meat, dairy, frozen, pantry, household) in the order you walk "
+            "the store, and keep it on your phone in a shared app like AnyList or Google Keep so you can add things the "
+            "moment you run out. Check the fridge and pantry before you go so you only buy what's missing.")
+
+
+ENTRIES = [
+    {"id": "shopping.list.method",
+     "any": _METHOD,
+     "also": [LIST + ["shopping", "grocery shopping", "groceries"]],
+     "not": ["to do list", "bucket list", "packing list", "reading list", "playlist", "guest list", "wish list",
+             "gift list", "christmas list", "staples", "essentials", "what should i buy", "what to buy",
+             "what should i put", "what to put", "what should be on", "meal plan", "meal plans", "meal planning",
+             "recipe", "recipes", "budget app", "budgeting app", "clothes", "outfit", "online shopping app",
+             "shopping app", "shopping apps", "store app", "coupon", "coupons", "cashback", "cash back", "deals",
+             "spending", "expenses", "money", "online", "checkout", "check out"],
+     "answers": [_method],
+     "ask": ""},
+]

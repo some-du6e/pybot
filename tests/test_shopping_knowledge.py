@@ -23,6 +23,21 @@ ROUTES = [
     ("What's worth buying at a farmers' market in the fall?", "shopping.trip.farmers_market"),
     ("How do you haggle at a swap meet without being rude?", "shopping.trip.flea_market"),
     ("Going to some estate sales this weekend. How do I get a good deal?", "shopping.trip.flea_market"),
+    ("Heading to the shopping center Saturday. When is it least busy?", "shopping.trip.mall_best_time"),
+    ("Visiting a huge mall on my trip. What stores are worth checking out? Which stores should I visit?",
+     "shopping.trip.mall_stores"),
+    ("Spending the afternoon at the mall with a friend. What should I take with me?", "shopping.trip.mall_bring"),
+    ("This mall is enormous. How do I find my way around?", "shopping.trip.mall_find_store"),
+    ("What if my son wanders off at the mall?", "shopping.trip.lost_child"),
+    ("Any tips for finding a parking spot at the mall during the holidays?", "shopping.trip.mall_parking"),
+    ("I think I dropped my sunglasses in a store at the mall. What now?", "shopping.trip.lost_item"),
+    ("Going to the mall on a tight budget. How can I spend less?", "shopping.trip.mall_save"),
+    # shopping lists
+    ("What's the smartest way to organize a grocery list?", "shopping.list.method"),
+    ("How should I organize my shopping list so I get through the store faster?", "shopping.list.method"),
+    ("I love shopping a bit too much. Is there an app to track my spending?", "shopping.money.budget_apps"),
+    ("I always forget things at the supermarket even with a list. How do I remember everything?",
+     "shopping.list.method"),
     # timing
     ("When do TVs usually get cheaper?", "shopping.buy.best_time"),
     ("What month is best to buy a new couch?", "shopping.buy.best_time"),
@@ -76,6 +91,8 @@ ROUTES = [
     ("Is regifting a bottle of wine tacky?", "shopping.gift.regift"),
     ("My aunt gave me a scarf I'll never wear. Can I exchange it?", "shopping.gift.return_gift"),
     ("Do gift cards ever expire?", "shopping.gift.gift_cards"),
+    ("Is it lazy to give my cousin a gift card instead of a real present?", "shopping.gift.card_or_gift"),
+    ("What are the best gift cards to give a teenager? Which gift card is most popular?", "shopping.gift.card_ideas"),
     # where to buy
     ("Where is a good place to get a sofa that won't fall apart?", "shopping.where.furniture"),
     ("Which websites are good for buying dresses?", "shopping.where.clothes"),
@@ -127,6 +144,9 @@ NEAR_MISSES = [
     "Where can I buy shoes near me?",
     "Where should I go on vacation this summer?",
     "Where can I buy paint for my bedroom walls?",
+    "My kid got lost at the park. What should I do?",
+    "How much does it cost to park at the mall?",
+    "I need to make a packing list for camping. Where do I start?",
 ]
 
 

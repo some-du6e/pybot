@@ -107,6 +107,105 @@ ENTRIES = [
                  "window shopping and people-watching."],
      "ask": "Who are you going with?"},
 
+    {"id": "shopping.trip.mall_best_time",
+     "any": ["best time to go", "best time to visit", "best day to go", "best day to visit", "when should i go",
+             "when is it quiet", "when is it quietest", "least busy", "less busy", "not busy", "avoid crowds",
+             "avoid the crowds", "beat the crowds", "too crowded", "crowded", "crowds", "busiest", "busy",
+             "quietest time", "quiet time"],
+     "also": [MALL + DISTRICT],
+     "not": ["parking", "kids", "children", "toddler", "job", "work at", "working at", "hours", "open",
+             "what time does", "close", "closing"],
+     "answers": ["Weekday mornings, right after opening, are the quietest time at most malls, and weekday evenings "
+                 "are calm too. Saturday afternoons, paydays and the weeks from Black Friday to Christmas are the "
+                 "busiest, so if you must go on a weekend, arrive at opening and head to the far stores first."],
+     "ask": "Are you shopping for anything in particular?"},
+
+    {"id": "shopping.trip.mall_stores",
+     "any": ["what stores should i visit", "what stores should i go to", "which stores should i visit",
+             "which stores should i go to", "what stores are there", "what stores are in", "what stores do",
+             "what shops are there", "what shops should i visit", "popular stores", "best stores", "good stores",
+             "stores to visit", "shops to visit", "must visit stores", "what stores", "which stores", "what shops",
+             "which shops"],
+     "also": [MALL],
+     "not": ["near me", "open", "hours", "close", "closing", "job", "hiring", "work at", "working at", "kids",
+             "children", "outlet", "outlets"],
+     "answers": ["Most big malls have department stores like Macy's, Nordstrom or JCPenney, clothing chains such as "
+                 "H&M, Zara, Gap, Uniqlo and American Eagle, Sephora and Bath & Body Works for beauty, Apple and Foot "
+                 "Locker, plus a food court. The mall's website or app lists its exact stores and a map, so you can "
+                 "plan a route."],
+     "ask": "What are you hoping to buy?"},
+
+    {"id": "shopping.trip.mall_bring",
+     "any": ["what should i bring", "what to bring", "what do i need to bring", "what should i take",
+             "what to take", "what should i pack", "what to pack", "bring with me", "take with me"],
+     "also": [MALL],
+     "not": ["kids", "children", "toddler", "baby", "stroller"],
+     "answers": ["Bring your phone (for the mall map, store apps and digital coupons) and a portable charger, a card "
+                 "plus a little cash, a reusable tote, water and a snack, and comfortable shoes. A light layer helps "
+                 "too, since malls are often chilly inside."],
+     "ask": "Are you shopping for anything in particular?"},
+
+    {"id": "shopping.trip.mall_find_store",
+     "any": ["find a specific store", "find a store", "find the store", "find a shop", "find the shop", "find stores",
+             "find my way", "get around", "find what i need", "store directory", "mall directory", "mall map",
+             "map of the mall", "where a store is", "where the store is", "where stores are", "navigate"],
+     "also": [MALL],
+     "not": ["near me", "job", "hiring", "lost my", "lose my", "lost child", "lost kid"],
+     "answers": ["Use the mall directory: the touchscreen or map boards near entrances and escalators, or the store "
+                 "list and map on the mall's website or app, which often shows the nearest entrance and parking. "
+                 "Guest services or any store employee can point you the right way, too."],
+     "ask": ""},
+
+    {"id": "shopping.trip.lost_child",
+     "any": ["lose my kid", "lose my child", "lose my son", "lose my daughter", "lose my kids", "lost my kid",
+             "lost my child", "lost my son", "lost my daughter", "lost child", "lost kid", "get lost", "gets lost",
+             "got lost", "get separated", "gets separated", "got separated", "wander off", "wanders off",
+             "wandered off", "goes missing", "went missing"],
+     "also": [MALL + ["store", "stores", "shopping", "supermarket", "grocery store", "crowd", "crowds"]],
+     "not": ["dog", "cat", "pet", "car", "keys", "wallet", "phone"],
+     "answers": ["Before you go, take a photo of your child that day, agree on a meeting spot, and teach them to ask "
+                 "a cashier or a mom with kids for help and to stay put. If they go missing, tell the nearest store "
+                 "staff or mall security right away: most stores have a lost-child alert (Code Adam) that watches "
+                 "the exits within minutes."],
+     "ask": ""},
+
+    {"id": "shopping.trip.mall_parking",
+     "any": ["parking", "park", "parking spot", "parking space", "find a spot", "find a space", "find parking",
+             "parking garage", "parking lot"],
+     "also": [MALL + ["outlet mall", "outlets", "black friday", "christmas shopping", "holiday shopping"]],
+     "not": ["cost", "costs", "how much", "price", "fee", "fees", "ticket", "free parking", "validate",
+             "validation", "theme park", "national park", "water park", "amusement park", "skate park",
+             "near me", "right now"],
+     "answers": ["Arrive within the first hour of opening or on a weekday, skip the main entrance and park by a "
+                 "department store or on the upper levels of the garage, where spaces turn over fastest. Many malls "
+                 "show open spaces on their app or with green lights over each bay, and a photo of your row helps you "
+                 "find the car later."],
+     "ask": ""},
+
+    {"id": "shopping.trip.lost_item",
+     "any": ["lost my wallet", "lost my phone", "lost my keys", "lost my bag", "lost my purse", "lost my card",
+             "lost my credit card", "lost my jacket", "lost my sunglasses", "lost something", "left my",
+             "dropped my", "lost an item", "misplaced my"],
+     "also": [MALL + ["store", "shop", "supermarket", "grocery store"]],
+     "not": ["kid", "child", "son", "daughter", "kids", "children", "dog", "cat", "car"],
+     "answers": ["Retrace your steps and ask at each store you visited, then check with guest services or mall "
+                 "security, who run the lost and found, and leave your number. For a wallet, lock or freeze your "
+                 "cards in your bank's app right away; for a phone, Find My or Find My Device can show where it is."],
+     "ask": ""},
+
+    {"id": "shopping.trip.mall_save",
+     "any": ["save money", "saving money", "save some money", "spend less", "spending less", "get deals",
+             "get discounts", "find deals", "find discounts", "best deals", "good deals", "coupons", "coupon",
+             "cheaper", "on a budget", "budget"],
+     "also": [MALL],
+     "not": ["parking", "near me", "right now", "today", "this week", "currently", "happening now", "kids",
+             "children"],
+     "answers": ["Check the mall's website and store apps for coupons and sales before you go, sign up for loyalty "
+                 "programs, which often give 10 to 20% off a first purchase, and head for the clearance racks at the "
+                 "back of each store. Compare prices on your phone before you buy, and set a budget so impulse buys "
+                 "don't add up."],
+     "ask": "Are you shopping for anything in particular?"},
+
     {"id": "shopping.trip.outlet",
      "any": TIPS + ["worth it", "worth going", "really cheaper", "cheaper", "good deals", "best deals", "look out for",
                     "watch out for", "what to know", "is it worth", "save money", "saving money", "real deal",
