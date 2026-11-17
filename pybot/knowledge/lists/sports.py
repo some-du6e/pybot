@@ -55,11 +55,7 @@ LISTS = [
      "any": ["sport", "sports"],
      "not": ["team sport*", "winter sport*", "water sport*", "extreme sport*", "olympic*", "injur*", "bar",
              "bars", "drink*", "car*", "shoe*", "nutrition", "equipment", "easy", "beginner*", "kids",
-             "children", "adults", "brand*", "position*", "watch*", "movie*", "film*", "documentar*", "app", "apps",
-             "gift*", "present*", "day", "blog*", "podcast*", "book*", "career*", "job*", "scholarship*", "ticket*",
-             "commentator*", "journalis*", "analytic*", "psycholog*", "betting", "history", "oldest", "asthma",
-             "stream*", "cable", "coordination", "japan", "india", "canada", "brazil", "china", "australia", "country",
-             "countries", "party", "parties", "camp", "camps"],   # general.py answers these
+             "children", "adults", "brand*", "position*", "watch*"],
      "answers": ["The most popular sports in the world are soccer (football), cricket, basketball, field "
                  "hockey, tennis, volleyball and table tennis, with American football and baseball huge in the "
                  "US. Soccer is number one by far, with billions of fans."]},
