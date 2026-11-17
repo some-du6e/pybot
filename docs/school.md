@@ -199,3 +199,18 @@ illness are other asks and stay out; minerals with other senses (an iron) need a
   one missing fact each (word origins, Earth's rotation, "What is a billion?") or a primer that holds a
   nearby fact ("What color is linked with happiness?" got the color-and-mood primer). Feeling-to-color
   asks are in `colors_feelings.py`, big-number names in `pybot/glossary/number_names.py`.
+
+## Language, communication, culture and community (task #14)
+
+- `pybot/modules/word_origins.py` answers "where does the word X come from", etymology, "what language", "why is
+  it called X", "named after", "originally mean" and 'that word' after a sentence naming it, from the table in
+  `knowledge/school/word_origins.py` (~150 words). Add a word there; a word it lacks gets no answer. Asks that
+  name "the word" score 0.93 so they beat food-origin entries; plain "where does chocolate come from" stays food.
+- `knowledge/school/culture_symbols.py`: what symbols mean (sugar skulls, red in China, lucky 8, poppies, koi...).
+  Each entry needs the symbol's name plus a meaning cue; care and how-to senses are in `not` lists.
+- `knowledge/school/communication_everyday.py`: practical asks the twins showed (eye contact amount and across
+  cultures, body language on video, rude-sounding emails, mumbling, culture shock, coworkers' cultures).
+- The copy check flagged textbook wordings of famous etymologies (OK's "oll korrect", Hopper's moth) as copies
+  of hidden twin references: tell famous stories in your own order and words.
+- Test files that build a full `Bot` can pass the 120 s test limit when swiss is loaded; call the module
+  (glossary, knowledge, word_origins) directly where you can.
