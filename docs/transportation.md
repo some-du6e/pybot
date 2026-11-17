@@ -8,6 +8,8 @@ Where transport answers come from, most specific first:
 | X vs Y ("Uber or taxi?") | `compare` | `compare/travel_transport.py` |
 | kinds and lists ("types of bikes", "benefits of EVs") | `examples` | `knowledge/lists/travel_transport.py` |
 | mode x aspect ("Is an e-scooter safe?", "tip my Uber driver?") | `transport_modes` (0.65-0.76) | `knowledge/transport/modes_*.py` |
+| bike upkeep, sizing, which bike ("fix a flat", "what size bike for my son?") | `knowledge` | `knowledge/vehicles/bikes.py` |
+| "What is X?" for vehicle types, parts and insurance cover ("gravel bike", "gap insurance") | `glossary` | `glossary/vehicles.py` |
 | anything else with a transport word | `fallback` topic (0.03-0.05) | `topics/leisure.py` |
 
 ## transport_modes
@@ -35,6 +37,10 @@ sharing), `modes_air_water.py` (plane, ferry, cruise). Format in `knowledge/tran
 - The mode after "instead of", "rather than" or "than" is not the one asked about; a bike or
   scooter after "take my" is luggage on the other mode ("bike on the train").
 - Cells may open with "Yes, ": it is dropped for asks that are not yes/no questions.
+- Stands down (STAND_DOWN) when the ask clause's first aspect is bike `size` or `choose` ("best bike for a
+  beginner", "what size should he get?"): the bicycle row's first_time and kids cells answered those off-facet,
+  and `knowledge/vehicles/bikes.py` has the answers. `storage` comes before `weather`, so "store my bike for
+  the winter" reads the storage cell, not riding in the rain.
 - Skips live asks (fares, timetables, next bus, delays, "which bus should I take") but not place
   words alone ("in my city"), since the replies are general advice.
 - Left out on purpose because other rows answer them well: carpool benefits and safety, EV and
