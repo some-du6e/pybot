@@ -89,6 +89,22 @@ _LIFESPANS = [
                                          "to five; females die soon after their eggs hatch."),
     (("jellyfish",), "Most jellyfish live only a few months to a year as adults, but one tiny species, Turritopsis "
                      "dohrnii, can turn back into a young polyp and may never die of old age."),
+    (("kangaroo", "kangaroos"), "Kangaroos live about 6 to 8 years in the wild, and red kangaroos can reach 20 or more "
+                                "in zoos."),
+    (("koala", "koalas"), "Koalas live about 10 to 13 years in the wild, females a little longer than males."),
+    (("panda", "pandas", "giant panda", "giant pandas"), "Giant pandas live about 15 to 20 years in the wild and up to "
+                                                         "30 or more in zoos."),
+    (("zebra", "zebras"), "Zebras live about 20 to 25 years in the wild and up to 40 in zoos."),
+    (("hippo", "hippos", "hippopotamus", "hippopotamuses"), "Hippos live about 40 to 50 years in the wild, sometimes "
+                                                            "longer in zoos."),
+    (("rhino", "rhinos", "rhinoceros", "rhinoceroses"), "Rhinos live about 35 to 50 years, depending on the species."),
+    (("camel", "camels"), "Camels live about 40 to 50 years."),
+    (("cheetah", "cheetahs"), "Cheetahs live about 10 to 12 years in the wild and up to 17 to 20 in zoos."),
+    (("leopard", "leopards"), "Leopards live about 12 to 17 years in the wild and over 20 in zoos."),
+    (("sea turtle", "sea turtles"), "Sea turtles often live 50 years or more: they take 20 to 30 years just to grow up, "
+                                    "and some may pass 80."),
+    (("flamingo", "flamingos", "flamingoes"), "Flamingos live about 20 to 30 years in the wild, and some in zoos have "
+                                              "passed 60."),
     (("crocodile", "crocodiles", "alligator", "alligators"),
      "Crocodiles and alligators often live 30 to 50 years in the wild and can pass 70 in captivity."),
 ]
@@ -207,7 +223,7 @@ ENTRIES = [
      "also": [_ANIMAL_WORDS,
               ["live", "lives", "lifespan", "life span", "life expectancy", "get", "survive in the wild"]],
      "not": ["dog", "dogs", "cat", "cats", "hamster*", "rabbit*", "guinea pig*", "parrot*", "goldfish", "betta",
-             "horse", "horses", "turtle*", "tortoise*", "pet", "pets", "without", "underwater", "hold", "breath",
+             "horse", "horses", "tortoise*", "pet", "pets", "without", "underwater", "hold", "breath",
              "in the fridge", "outside the water", "out of water", "after", "eggs", "egg", "milk", "meat", "battery",
              "flight", "fly to", "web"],
      "answers": [_lifespan],
