@@ -1,4 +1,5 @@
-"""Finding your way around a mall: where the food court usually is, and where the restrooms are.
+"""Finding your way around a mall: where the food court usually is, where the restrooms are, the
+healthier picks at the food court, and leaving shopping bags in the car.
 
 What the food court serves is shopping.mall.food_court (mall.py, which the copy gate keeps frozen, so
 these rows live here and carry an extra location trigger to outrank it); finding one store is
@@ -40,5 +41,31 @@ ENTRIES = [
                  "department stores at each end, or by the elevators, and the directory maps mark them with the "
                  "usual symbols. Department stores almost always have their own, often quieter and cleaner, and "
                  "many malls put a family restroom with changing tables near guest services."],
+     "ask": ""},
+
+    {"id": "shopping.mall_map.food_court_healthy",
+     "any": ["healthy", "healthier", "healthiest", "low calorie", "lighter", "light option*", "good for you",
+             "nutritious", "on a diet", "dieting", "eat clean", "not junk", "protein"],
+     "also": [["food court", "food courts", "mall food", "food at the mall", "eat at the mall", "eating at the mall"]],
+     "weight": 0.15,
+     "answers": ["Look for grilled rather than fried: a burrito bowl with beans and salsa, a grilled chicken sandwich "
+                 "or wrap, a poke or sushi counter, a sub piled with vegetables, or a salad with the dressing on the "
+                 "side. Skip the sugary drinks and share any fries or pretzels, and the food court stays an easy "
+                 "lunch rather than a heavy one."],
+     "ask": ""},
+
+    {"id": "shopping.mall_map.bags_in_car",
+     "any": ["bags in my car", "bags in the car", "shopping bags", "purchases in my car", "purchases in the car",
+             "leave my bags", "leave bags", "leaving bags", "stuff in my car", "things in my car", "in the trunk",
+             "in my trunk", "break in*", "broken into", "car break in*"],
+     "also": [MALL + ["parking lot", "parking garage", "mall parking", "shopping", "store", "stores", "outlet",
+                      "outlets"],
+              ["safe", "safely", "okay", "ok", "risk*", "stolen", "steal*", "theft", "thieves", "break in*",
+               "broken into"]],
+     "not": ["pet", "pets", "dog", "dogs", "kid", "kids", "baby", "child", "hot car", "groceries in a hot"],
+     "answers": ["It's fine if they're out of sight: move bags into the trunk before you park, not in the lot "
+                 "where someone can watch, since thieves look for cars being loaded during busy seasons. Never leave "
+                 "anything on the seats, and for a long day, take a load back to the car and then repark or head "
+                 "to another entrance."],
      "ask": ""},
 ]

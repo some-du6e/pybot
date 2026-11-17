@@ -211,7 +211,9 @@ PAIRS = [
                ["in store", "in person", "store", "stores", "shop", "shops", "brick and mortar", "physical store",
                 "in stores", "shopping in person"]],
      "also": [["shop", "shopping", "buy", "buying", "store", "stores", "purchase", "purchases", "retail"]],
-     "not": ["class", "classes", "course", "courses", "school", "degree", "learning", "dating", "work", "job"],
+     # Black Friday and groceries have their own pairs (compare/shopping_more.py)
+     "not": ["class", "classes", "course", "courses", "school", "degree", "learning", "dating", "work", "job",
+             "black friday", "cyber monday", "doorbuster", "doorbusters", "groceries", "grocery", "instacart"],
      "answer": "Online shopping wins on convenience, choice and price comparison, and lets you read "
                "reviews first, but you wait for delivery and returns can be a hassle. Shopping in a "
                "store lets you see, touch and try things on, take them home right away, and ask "
