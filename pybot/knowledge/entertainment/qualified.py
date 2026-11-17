@@ -426,7 +426,7 @@ _MUSEUMS = [
 ]
 
 _REALITY = [
-    (("dating", "love island", "romance", "romantic", "bachelor"),
+    (("dating", "love island", "bachelor", "romantic reality", "reality romance", "romance reality"),
      "Popular dating shows are Love Island, The Bachelor and The Bachelorette, Love Is Blind, Too Hot to Handle, 90 "
      "Day Fiancé, Married at First Sight and Perfect Match."),
     (("singing", "talent", "music competition*", "dancing"),
@@ -471,6 +471,9 @@ _SERVICES = [
 ]
 
 _MUSICALS = [
+    (("romantic", "romance", "love story", "love stories", "date night", "anniversary", "for a date", "for couples"),
+     "For a romantic night at the theater, try Moulin Rouge!, The Phantom of the Opera, Hadestown, The Great Gatsby, "
+     "West Side Story or Les Misérables, or a Shakespeare comedy like Much Ado About Nothing."),
     (("classic*", "old school", "golden age", "traditional", "timeless"),
      "Classic musicals include The Sound of Music, West Side Story, Les Misérables, The Phantom of the Opera, Chicago, "
      "Cats, Fiddler on the Roof, My Fair Lady, Oklahoma! and Grease."),
@@ -678,8 +681,10 @@ ENTRIES = [
      "ask": "Is there a company performing near you?"},
     {"id": "ent.qualified.musicals",
      "any": _rows(_MUSICALS),
-     "also": [["musical", "musicals", "broadway show*", "west end show*", "broadway"], _LISTY],
-     "not": _NOT_ABOUT + ["musical instrument*", "music"],
+     "also": [["musical", "musicals", "broadway show*", "west end show*", "broadway", "theater", "theatre",
+               "show to see", "shows to see", "stage show*"], _LISTY],
+     "not": _NOT_ABOUT + ["musical instrument*", "music", "game", "games", "movie*", "film*", "cinema*", "netflix",
+                          "tv", "series", "song*", "restaurant*", "dinner"],
      "weight": 0.05,
      "answers": [_answer(_MUSICALS)],
      "ask": "Are you planning to see one live?"},

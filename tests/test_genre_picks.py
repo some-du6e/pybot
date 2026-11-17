@@ -23,6 +23,9 @@ HITS = [
     ("What are some good thriller movies that keep you on the edge of your seat?", "Se7en"),
     ("I'm a dog lover. Are there any good movies about dogs?", "Marley"),
     ("I'm looking for a movie musical to watch. Which ones are the best?", "Singin"),
+    ("We're going to the theater for our anniversary. What's a romantic show to see?", "Moulin Rouge"),
+    ("Can you recommend a good romance series?", "Bridgerton"),
+    ("What are the best dating reality shows?", "Love Island"),
 ]
 
 # (message, a word the reply must not contain)
@@ -33,6 +36,8 @@ MISSES = [
     ("I'm in my 60s. What are some good movies to watch with my grandkids?", "Great 60s films"),
     ("My daughter wants to join the drama club at school. Any tips?", "Succession"),
     ("I'm a huge thrill seeker. What are the best roller coasters?", "Se7en"),
+    ("What are some romantic games to play on date night?", "Moulin Rouge"),
+    ("What's a good romantic movie for date night at the cinema?", "Love Island"),
 ]
 
 
