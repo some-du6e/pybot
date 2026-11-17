@@ -55,3 +55,8 @@ What the evals showed (Nov 2026):
   workout asks from better entries.
 - Short "what is a/an X?" asks and "what does a X do?" role asks go to the glossary, not a skill
   row. Keep that skip narrow: "What's the best grip?" is a skill ask, and blocking it lost a val reply.
+
+Races: `5k` (with parkrun, fun runs, couch to 5k), `10k`, `half_marathon` and `marathon` are separate rows in
+`individual_sports.py`, so a first-5K plan is not a 16-week marathon plan; their `format` cells also say how long
+getting ready takes, since "how long will it take" can mean either. Motivation and bounce-back asks from a coach or
+captain ("motivate my teammates", "team morale") get `motivation_team` and `bounce_back_team`.

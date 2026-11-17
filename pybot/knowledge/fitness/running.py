@@ -233,20 +233,6 @@ ENTRIES = [
                  "pace and incline, and is handy in bad weather or the dark. Setting the treadmill to a 1% incline "
                  "makes the effort closer to running outdoors."]},
 
-    {"id": "fitness.running.first_race",
-     "any": ["first race", "first 5k", "first 10k", "first half marathon", "first fun run", "first parkrun",
-             "first road race", "first running race", "race day", "race morning", "day of the race", "before the race",
-             "before a race", "before my race", "the night before", "signed up for a", "entered a", "running a 5k",
-             "running a 10k", "running my first", "doing my first", "doing a 5k", "doing a 10k"],
-     "also": [["race", "races", "5k", "10k", "half marathon", "marathon", "fun run", "parkrun", "run", "running"]],
-     "not": ["movie", "binge", "nascar", "car", "horse", "dog", "dogs", "bike", "cycling", "triathlon", "swim*",
-             "eat", "eating", "food", "breakfast", "meal", "nervous", "nerves", "anxious", "anxiety", "pace", "pacing",
-             "breath*", "shoes"] + PAIN,
-     "answers": ["In the last week, cut your running by about a third and rest or walk the day before. On race morning, "
-                 "eat a familiar breakfast two to three hours before, arrive early to collect your number and use the "
-                 "restroom, and wear shoes and clothes you've already run in. Start slower than you think, since "
-                 "adrenaline pulls everyone out too fast, and save your push for the last stretch."]},
-
     {"id": "fitness.running.heavy_legs",
      "any": ["heavy", "like lead", "like bricks", "tired legs", "dead legs", "legs feel tired", "legs get tired",
              "legs are tired", "legs give out", "legs give up", "legs burn", "legs are burning"],
@@ -257,17 +243,6 @@ ENTRIES = [
                  "fuel, sleep or water. Slow your easy runs to a chatty pace, take a rest day between runs, eat some "
                  "carbs a few hours before, and swap one run a week for cycling or swimming. In your first few weeks it "
                  "also eases as your legs adapt."]},
-
-    {"id": "fitness.running.every_day",
-     "any": ["run every day", "running every day", "run everyday", "running everyday", "run daily", "running daily",
-             "run each day", "run 7 days", "run seven days", "jog every day", "jogging every day", "jog daily",
-             "jogging daily", "every day running", "daily runs", "daily run", "runs every day"],
-     "also": [RUN],
-     "not": _HURT + ["dog", "dogs", "puppy", "errand*", "dishwasher", "washing machine"],
-     "answers": ["It's fine once your body is used to running, as long as most runs are short and easy, but beginners do "
-                 "better with three or four runs a week and a rest or cross-training day in between. Your heart and "
-                 "lungs adapt faster than your bones and tendons, so add days gradually and back off if aches linger "
-                 "from one day to the next."]},
 
     {"id": "fitness.running.speed",
      "any": ["run faster", "running faster", "get faster", "faster runner", "improve my speed", "increase my speed",

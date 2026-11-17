@@ -1,32 +1,14 @@
-"""Motivation and consistency. "How do I stay motivated to work out?" is answered well by the
-fitness.motivation topic tip (pybot/topics/food_health.py: small goals, kit ready, a streak, a
-buddy), so messages that say "motivat*" stay there. These entries take the narrower asks around
-it: easing back in after time off (running has its own in running.py, injuries in injuries.py).
-Tired after work is recovery.py's, boredom is cardio.py's fun entry, and mornings are gym.py's.
+"""Motivation and coming back. "How do I stay motivated?" and "I'm getting back into working out
+after a break" are answered by the fitness.motivation topic tip (pybot/topics/food_health.py:
+small goals, kit ready, a streak, a buddy): a restart plan here ("half your old load") lost to
+it on val, because these asks want encouragement and habits. Running comebacks are in
+running.py, injuries in injuries.py, tired after work in recovery.py, boredom in cardio.py's fun
+entry and mornings in gym.py. This file holds getting back in shape after having a baby.
 """
 
-from ._shared import EXERCISE, PAIN
+from ._shared import EXERCISE
 
 ENTRIES = [
-    {"id": "fitness.motivation.comeback",
-     "any": ["ease back", "ease back in", "ease back into", "ease into", "get back into", "getting back into",
-             "get back to", "getting back to", "back into working out", "back into exercise", "back into exercising",
-             "back into the gym", "back to the gym", "back to working out", "back to exercising", "back to exercise",
-             "back in the gym", "start again", "starting again", "start over", "starting over", "after a break",
-             "after a long break", "after time off", "time off", "months off", "years off", "weeks off",
-             "taken a break", "took a break", "have not worked out", "have not exercised", "have not been to the gym",
-             "fell off", "fallen off", "off the wagon", "restart*", "return to the gym", "returning to the gym",
-             "return to exercise", "returning to exercise", "been a while", "it has been years", "long time since"],
-     "also": [EXERCISE + ["worked out", "exercised", "trained", "lifted", "been to the gym", "gone to the gym"]],
-     "not": PAIN + ["motivat*", "unmotivated", "run", "running", "runner", "jog", "jogging", "pregnan*", "baby",
-                    "birth", "postpartum", "c section", "surgery", "covid", "sick", "illness", "dog", "dogs", "kids",
-                    "children", "back to work", "return to work", "returning to work", "job", "school", "college",
-                    "lose weight", "weight loss", "diet"],
-     "answers": ["Restart at about half of what you used to do: shorter sessions, lighter weights and an easier pace, "
-                 "three times a week, then build back up over three or four weeks. Expect extra soreness in the first "
-                 "week, pick workouts you actually enjoy, and book them into your calendar. Muscle memory is real, so "
-                 "strength and fitness come back much faster than they took to build the first time."]},
-
     {"id": "fitness.motivation.after_baby",
      "any": ["after having a baby", "after having my baby", "after giving birth", "after the baby", "after my baby",
              "after pregnancy", "postpartum", "post partum", "since having a baby", "since having my baby",
