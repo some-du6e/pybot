@@ -32,7 +32,10 @@ OPTION_ASK = ["what are some options", "what are my options", "what options", "o
               "any options", "options are there", "options do i have"]
 JOB_NOUN = ["job", "jobs", "career", "careers", "profession", "professions", "employment", "line of work"]
 LIST_ASK = ["what are some", "what are the", "what are", "list some", "name some", "examples of", "suggest some",
-            "recommend some", "any ideas"]
+            "recommend some", "any ideas",
+            # "different types of manufacturing jobs", "what kinds of nursing jobs are there"
+            "types of", "type of", "kinds of", "kind of", "sorts of", "categories of", "variety of", "range of",
+            "tell me about", "information about", "information on", "info on", "info about"]
 # Words that are only safe as a field right before "jobs" ("office jobs", "it jobs", "nursing jobs").
 LIST_EXTRA = {"business": ["office", "admin", "administrative", "desk"], "tech": ["it", "computer", "data"],
               "healthcare": ["health", "nurse", "nursing", "doctor"], "hospitality": ["food", "kitchen", "hotel"],

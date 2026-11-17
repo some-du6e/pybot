@@ -72,7 +72,7 @@ _FACETS = [
                   r"tell each other", r"send messages?", r"sing\w*", r"songs?"])),
     ("navigate", _rx([r"navigat\w*", r"find (?:their|its) way", r"echolocat\w*", r"sonar", r"know where to (?:go|fly|swim)",
                       r"find (?:their|its) way home", r"not bump into", r"avoid (?:bumping|hitting|obstacles)",
-                      r"migrat\w*"])),
+                      r"know where to migrate", r"find (?:their|its) way when (?:they|it) migrates?"])),
     ("hunt", _rx([r"find (?:their |its |the )?(?:prey|food|flowers?|nectar|a meal|meals|mice|fish|insects|bugs)",
                   r"hunt\w*", r"catch (?:their |its )?(?:prey|food|fish|mice|insects|bugs)",
                   r"track (?:their |its )?prey", r"locate (?:their |its )?(?:prey|food)", r"sense (?:their |its )?prey"])),
