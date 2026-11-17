@@ -16,7 +16,8 @@ ITEM_ROWS = ["backpack*", "bag", "bags", "handbag*", "purse*", "wallet*", "watch
              "wedding ring*", "tights", "stockings", "pantyhose", "umbrella*", "boat shoe*", "sarong*", "kaftan*",
              "swim cover*", "rash guard*", "bra", "bras", "shapewear", "spanx", "scrubs", "duffel*", "weekender*",
              "travel bag*", "lipstick*", "lip gloss*", "nail polish*", "makeup", "sundress*", "windbreaker*",
-             "shacket*", "beret*", "anklet*", "pendant*", "corduroy*", "graphic tee*"]
+             "shacket*", "beret*", "anklet*", "pendant*", "corduroy*", "graphic tee*", "kids clothes",
+             "toddler clothes", "baby clothes", "flower girl*"]
 
 # Brands for one kind of item: (item words, answer). The brand row below picks the first item the
 # message names, so "What are some popular handbag brands?" gets brands, not handbag styles.

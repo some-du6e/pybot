@@ -173,4 +173,33 @@ LISTS = [
      "answers": ["Popular makeup brands are Fenty Beauty, Rare Beauty, Charlotte Tilbury, MAC, NARS and Dior at the "
                  "higher end, Maybelline, L'Oreal, e.l.f., NYX and Milani at drugstore prices, and Glossier and Ilia "
                  "for a natural look."]},
+    {"id": "fashion.kids_brands",
+     "any": ["kids clothes", "kids clothing", "kids' clothes", "children's clothes", "childrens clothes",
+             "children's clothing", "clothes for kids", "clothes for my kids", "clothes for children",
+             "toddler clothes", "baby clothes", "brands for kids", "kids brands", "kids' brands", "clothing for kids",
+             "clothes for my toddler", "outfit for my toddler", "outfits for my toddler", "toddler outfit*"],
+     "also": [["brand", "brands", "store", "stores", "popular", "recommend*", "suggest*", "where", "good", "best",
+               "favorite*"]],
+     "answers": ["Popular kids' clothing brands are Carter's and OshKosh for babies and toddlers, Old Navy, Gap Kids, "
+                 "H&M and Primark for affordable everyday clothes, Target's Cat & Jack, which comes with a one-year "
+                 "guarantee, Hanna Andersson for long-lasting pajamas and basics, and Zara Kids, Mini Boden and "
+                 "Janie and Jack for dressier pieces."]},
+    {"id": "fashion.teen_clothes",
+     "any": ["teens", "teen", "teenager*", "teenage", "tweens", "tween", "high schoolers", "my teenage",
+             "teen girls", "teen boys"],
+     "also": [["clothes", "clothing", "wear", "wearing", "outfit*", "fashion", "brands", "style", "styles",
+               "popular"]],
+     "not": ["acne", "skin", "skincare", "makeup", "phone*", "app*", "game*", "book*", "movie*", "show*", "music",
+             "song*", "sport*", "job*", "allowance", "curfew", "party", "parties", "driving", "car", "school supplies",
+             "dress code", "uniform*", "interview*", "costume*", "gift*"],
+     "answers": ["Popular with teens lately are baggy and wide-leg jeans, oversized hoodies and graphic tees, cargo "
+                 "pants and matching sweatsuits, with Nike Dunks, Air Force 1s, New Balance and Adidas Sambas on "
+                 "their feet; favorite brands include Brandy Melville, Aritzia, Urban Outfitters, Abercrombie, "
+                 "Hollister, Garage, Lululemon and Nike."]},
+    {"id": "fashion.flower_girl",
+     "any": ["flower girl dress*", "flower girl outfit*", "flower girl", "flower girls"],
+     "answers": ["Popular flower girl dresses are white or ivory tulle dresses, often with a satin sash in the wedding "
+                 "colors, lace-topped dresses, simple chiffon dresses in a pastel that matches the bridesmaids, and "
+                 "boho floral styles for outdoor weddings, worn with a flower crown and comfortable flats. Pick a "
+                 "soft, scratch-free fabric so she's happy all day."]},
 ]

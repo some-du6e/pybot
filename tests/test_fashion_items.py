@@ -29,6 +29,13 @@ ROWS = [
     ("What are some popular lip glosses?", "beauty.lip_products"),
     ("What are some popular nail polish brands?", "beauty.nail_polish"),
     ("What are some popular boat shoe brands?", "fashion.boat_shoes"),
+    # clothes for children
+    ("We're expecting our first baby. What clothes should I buy?", "fashion.kids.baby_clothes"),
+    ("How many clothes does a newborn really need?", "fashion.kids.baby_clothes"),
+    ("My toddler is starting to walk. What should I look for in her first shoes?", "fashion.kids.toddler_shoes"),
+    ("What are some popular brands for kids' clothes?", "fashion.kids_brands"),
+    ("What clothes are popular with teens?", "fashion.teen_clothes"),
+    ("What flower girl dresses are popular?", "fashion.flower_girl"),
 ]
 NOT_ROWS = [
     "My kitchen sink is clogged. What should I do?",
@@ -41,6 +48,8 @@ NOT_ROWS = [
     "Do I need umbrella insurance? What are some good options?",
     "What are some popular body scrubs for dry skin?",
     "I need to make up my mind about colleges. Any tips?",
+    "My teen has a curfew problem. Any advice?",
+    "How do I wash baby clothes so they stay soft?",
 ]
 ROUTES = [
     ("I have fair skin and freckles. What colors look good on me?", "fashion.style.skin_tone"),

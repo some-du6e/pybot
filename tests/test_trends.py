@@ -24,6 +24,8 @@ HITS = [
     ("What's the latest craze among teenagers?", "life.kids_crazes", "list"),
     ("What hairstyles are trending?", "beauty.hair", "list"),
     ("What nail colors are in this fall?", "beauty.nails.colors", "list"),
+    ("What do teens like to wear these days?", "fashion.teens", "list"),
+    ("What do people love to eat these days?", "food.overall", "list"),
     ("What's popular in K-pop right now?", "media.kpop", "list"),
     ("What are the trendy wedding colors this year?", "life.wedding_colors", "list"),
     ("Which handbags are in style at the moment?", "fashion.handbags", "list"),

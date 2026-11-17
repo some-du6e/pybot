@@ -65,7 +65,10 @@ _IN = re.compile(r"\b(?:is|are)\b(?: [a-z']+){0,5}? (?:still |really |actually )
                  + r"|or out|for (?:men|women|guys|girls|kids|teens)|\?)|$)")
 # "What are people wearing these days?", "What is everyone watching?"
 _DOING = re.compile(r"\b(?:people|kids|teens|teenagers|young people|gen z|millennials|guys|girls|men|women"
-                    r"|celebrities|influencers|folks|(?P<e>everyone|everybody))(?: are| is)? (?:all )?(?:wearing|watching|listening to|playing|reading|eating|drinking|buying"
+                    r"|celebrities|influencers|folks|(?P<e>everyone|everybody))(?: are| is)? (?:all )?"
+                    # "What do teens like to wear these days?"
+                    r"(?:(?:like|love) to (?:wear|watch|listen to|play|read|eat|drink|buy|use|cook|bake|stream|do)\b|"
+                    r"wearing|watching|listening to|playing|reading|eating|drinking|buying"
                     r"|using|into|doing|ordering|cooking|baking|streaming|binging|bingeing|obsessed with"
                     r"|talking about|rocking)\b")
 # "What is everyone wearing to the wedding?" asks what to wear, not what is popular.
