@@ -68,3 +68,16 @@ Probes: `tests/probes_music.py` (110 invented asks over every facet, plus near m
 - The trends module counts "who" as a bare-ask word, so "I'm looking for a new band. Who's popular
   right now?" takes the music row from the context, like "What's popular right now?" did.
   None of these moved a dev or val reply.
+
+## Qualified lists, instrument families, world instruments (task #418)
+
+- `knowledge/music/qualified.py`: performers by role (female/male singers, guitarists, drummers, DJs,
+  boy bands, girl groups...), songs by occasion, decade or language, and world music genres. A genre
+  word in the message hands the ask back to the genre rows; decades with a people word go to the
+  decade artist rows in `lists/music_genres.py`.
+- `knowledge/music/instrument_families.py`: family x aspect (common members, largest, smallest,
+  oldest, easiest, how it sounds) and orchestra superlatives. Comparisons stay with `compare`.
+- `glossary/music_world.py`: world and orchestral instruments. Accented letters normalize to a
+  space, so "cajón" is matched by the alias "caj n".
+- On the dev rows that came from val, the misses were facts about instrument families and world
+  music, not more recommendation lists.
