@@ -11,7 +11,8 @@ MEAL_PLAN = ["meal plan", "meal plans", "meal planning", "meal prep", "meal prep
              "plan our dinners", "weekly menu", "menu for the week", "prep my meals", "prep meals"]
 
 HEALTHY = ["healthy", "healthier", "eat better", "eating better", "eat well", "eating well", "eat right", "eat clean",
-           "clean eating", "nutritious", "balanced", "lose weight", "losing weight", "weight loss", "diet", "dieting"]
+           "clean eating", "nutritious", "nutrition", "balanced", "whole foods", "more vegetables", "more veggies",
+           "lose weight", "losing weight", "weight loss", "diet", "dieting"]
 
 ENTRIES = [
     {"id": "cooking.plan.healthy_meal_plan",
