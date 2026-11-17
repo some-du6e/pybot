@@ -14,8 +14,8 @@ SPORTS = [
      "types": "The main types are alpine (downhill) skiing on groomed resort slopes, cross-country (Nordic) skiing on "
               "flat or rolling trails, freestyle and park skiing with jumps and tricks, backcountry touring off-piste, "
               "telemark and ski jumping. Most beginners start with alpine lessons at a resort."},
-    {"id": "track",
-     "aka": ["running races", "running race", "road races", "foot races"],
+    {"id": "marathon",
+     "aka": ["running races", "foot races"],
      "types": "Running races range from track sprints (100 to 400 m), middle distance (800 m to the mile) and long "
               "distance (5,000 and 10,000 m) to road races like the 5K, 10K, half marathon and marathon, plus "
               "cross-country, trail races, ultramarathons, relays and obstacle races like Spartan and Tough Mudder."},

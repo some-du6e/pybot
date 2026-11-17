@@ -194,7 +194,8 @@ ASPECTS = [
     ("safety", [r"(is|are) (\w+ ){0,3}(safe|dangerous|risky)", r"how (safe|dangerous) (is|are)", r"safety", r"dangers", r"risks"]),
     ("made_of", [r"(made|make) (of|from|out of)", r"materials?", r"what (is|are) (\w+ ){0,3}made", r"what (is|is it) inside",
                  r"what (wood|metal)"]),
-    ("equipment", [r"equipment", r"\bgear\b",
+    ("equipment", [r"equipment", r"\bgear\b", r"what (should|do|does|to|can|would) (i|you|we|my \w+|one|kids|beginners|a beginner|he|she) wear",
+                   r"what to wear",
                    r"what (\w+ )?(clubs|club|rackets?|racquets?|bats?|balls?|shoes|skates|skis|boards?|gloves?|sticks?|bikes?|helmets?"
                    r"|paddles?|bows?|darts|wetsuit|goggles|cleats|pads) (should|do|does|will|would) (i|you|we|my \w+|one|a beginner"
                    r"|beginners|kids) (need|buy|get|use|start with)",
@@ -207,6 +208,22 @@ ASPECTS = [
                    r"|clubs|cleats|glove|skates|helmet|board|paddle|skis|boots|wetsuit|goggles|bike|bicycle|surfboard|snowboard|skateboard)s?\b",
                    r"(look|looking) for (in|when buying|when choosing) (a|an|the|my|new|your)? ?(\w+ ){0,2}(ball|bat|racket|racquet|stick"
                    r"|club|clubs|cleats|glove|mitt|skates|helmet|board|surfboard|snowboard|skateboard|paddle|skis|boots|wetsuit|bike|shoes)s?\b", r"(what|which) (size|weight) (ball|bat|racket|glove|stick)"]),
+    ("fear", [r"(afraid|scared|frightened|terrified|fearful|nervous|anxious|worried) (of|about) (the |deep |open |big )?(water|deep water"
+              r"|drowning|falling|fall|falls|the ball|getting hit|being hit|heights|height|waves|the ice|crashing|speed|going fast)",
+              r"(fear|phobia) of (water|deep water|drowning|falling|heights|the ball|getting hit|waves|speed)",
+              r"(afraid|scared) (to|that i will|i will|i might|i would|of) (fall|drown|get hit|crash)"]),
+    ("swim_skill", [r"not (a |the )?(very |really )?(strong|good|great|confident) swimmer", r"(weak|poor|bad|nervous) swimmer",
+                    r"(can not|cannot|do not know how to|never learned to|never learned how to) swim",
+                    r"(not|never been) (very |really )?good at swimming"]),
+    ("height", [r"(i am|he is|she is|my \w+ is) (really |very |pretty |quite |kind of |a bit |too |not )?(short|small|not (very )?tall)",
+                r"too (short|small) (for|to)", r"(have|need) to be tall", r"tall enough", r"(does|do) (my )?height matter",
+                r"height (matter|matters|important|advantage|disadvantage)", r"being (short|small)",
+                r"(short|small) (people|players|person|guys|girls|athletes|kids)"]),
+    ("position_choice", [r"(what|which) position (should|would|could|do|can) (i|my \w+|he|she|we|a beginner|beginners|you) (play|try|choose|pick|start)",
+                         r"(what|which) position (is|would be) (the )?(best|good|right|easiest) for",
+                         r"best position for (me|a beginner|beginners|my \w+|someone|kids|a kid)"]),
+    ("fitness_level", [r"out of shape", r"not (very |that |really |in )?(fit|athletic|sporty)", r"unfit",
+                       r"not in (good |great |the best )?shape", r"never been (very )?(sporty|athletic|active)"]),
     ("late_start", [r"too (old|late) (to|for)", r"(am i|i am|is it) (\w+ ){0,2}too (old|late)", r"never too (old|late)",
                     r"(start|starting|begin|beginning|learn|learning|take up|taking up|pick up|picking up|get into|getting into|try|trying)"
                     r" (\w+ ){0,3}(at|in my|in your|in their) (\d\d|thirties|forties|fifties|sixties|seventies|30s|40s|50s|60s|70s"
@@ -241,7 +258,7 @@ ASPECTS = [
                      r"(deal|cope|dealing|coping) with (a |the |our |my )?(\w+ )?(loss|losses|defeat|losing)",
                      r"(lost|losing) (a lot|every|all|again|streak|the game|the match|games|matches|so many)", r"bounce back",
                      r"(get|got|getting) over (a|the|my|our|this) (\w+ )?(loss|defeat)"]),
-    ("motivation", [r"motivat\w*", r"(team|player) morale"]),
+    ("motivation", [r"motivat\w*", r"(team|player) morale", r"(get|getting|gets|i get) bored", r"boring"]),
     ("nutrition", [r"(eat|eating|food|foods|meal|meals|snack|snacks|drink|drinks|fuel) (before|after|during|for) (a |the |my |our |each |big )?(\w+ )?"
                    r"(game|games|match|matches|practice|training|race|tournament|meet|competition|tryout|tryouts)",
                    r"(pre|post) (game|match|race) (meal|meals|snack|snacks|food)", r"what should (i|we|my \w+|athletes|players|he|she) eat",
@@ -274,7 +291,9 @@ ASPECTS = [
                  r"(tips|advice|drills|exercises|ways) (to|for|on) (improv\w*|get better|getting better|play better|playing better|up my|my game)",
                  r"improve (my|our|your|his|her|their) (\w+ )?(game|skills?|technique|play|performance|form|level)", r"get better at",
                  r"(drills|practice ideas|training tips|practice tips)", r"improve at", r"better (player|golfer|swimmer|runner|skier|boxer)"]),
-    ("beginner", [r"(how|where) (do|can|should|would|could) (i|we|you|one|my \w+|someone|beginners|adults) (start|get started|begin|get into|learn"
+    ("beginner", [r"(basic|main|key|first|fundamental|essential|core) (skills|techniques|moves)",
+                  r"what (skills|techniques) (should|do|does|must) (i|you|beginners|a beginner|my \w+) (learn|need|practice|know)",
+                  r"(how|where) (do|can|should|would|could) (i|we|you|one|my \w+|someone|beginners|adults) (start|get started|begin|get into|learn"
                   r"|pick up|take up|try)",
                   r"(tips|advice|suggestions|pointers) (for|to) (a |an |complete |absolute |total )?(beginner|beginners|newbie|newbies|new player|new players"
                   r"|first timer|first timers|getting started|start|starting|begin|beginning|learn|learning|novice|novices)",
@@ -293,6 +312,9 @@ FALLBACK = {"famous": "goat", "goat": "famous", "learn_time": "beginner", "impro
             "training": "improve", "teams": "records", "frequency": "format", "size": "equipment",
             "frequency_train": "training", "dimensions": "format", "etiquette": "spectator",
             "speed": "records"}
+
+# Worries a bare follow-up ("Is that okay?", "Can I still be good?") is about, ahead of "I want to start".
+CONCERNS = ("fear", "swim_skill", "height", "fitness_level", "late_start")
 
 # Questions of fact that a technique word earlier in the ask does not turn into a skill ask:
 # "Who has hit the most home runs?" wants the record, not batting tips.
@@ -356,7 +378,9 @@ _BARE = frozenset("""? a about all an and any anything are as at be bit can coul
     look kind type sort brand consider work works let them him her he she started starting begin
     thing things this to topic understand want was we were what whats which who why will with would you your tips
     advice suggestions pointers recommendations recommend suggest basics basic overview introduction intro
-    curious wondering fan big huge love interesting""".split())
+    curious wondering fan big huge love interesting
+    okay ok fine problem normal possible still do be good deal handle overcome over past through comfortable worried
+    worry concern issue""".split())
 # An ask about a person already named: "What did she win?", "Is he the greatest?"
 _PRONOUN = re.compile(r"(?:^| )(?:he|she|him|her|his|hers|himself|herself)(?= |$|\?)")
 _TEAM_PRONOUN = re.compile(r"(?:^| )(?:they|them|their|theirs|the team|the club|this team|that team)(?= |$|\?)")
@@ -446,6 +470,16 @@ GENERIC = {
     "injury_time": ("A mild sprain or strain usually takes one to three weeks, a moderate one three to six, and a bad "
                     "tear can take a few months. Go back once you can walk, jog, jump and change direction without pain, "
                     "start with light sessions, and see a doctor or physio if it isn't improving after a week or two."),
+    "fear": ("Start where you feel safe and build up in small steps: a beginner class with a patient coach, the right "
+             "protective gear, and practicing the scary part in a controlled way. Fear fades fastest with repetition, so "
+             "short, regular sessions beat one big push."),
+    "swim_skill": ("Take a few adult swimming lessons first, aiming to swim about 100 meters and float calmly; most water "
+                   "sports also have you wear a life jacket or stay in shallow water while you learn."),
+    "height": ("Yes. Skill, speed and practice matter more than height in most sports, and every sport has positions "
+               "where smaller, quicker players shine, so work on your technique and fitness and play to your strengths."),
+    "fitness_level": ("You don't need to be fit to start, since the sport will get you fit. Pick a beginner class or a "
+                      "relaxed league, keep the first sessions short, take breaks whenever you need them, and add a "
+                      "little more each week."),
     "late_start": ("Plenty of people take up a sport in their 30s, 40s and later. Join an adult beginner class or a "
                    "recreational league, build fitness gradually with two or three sessions a week, warm up well, and "
                    "judge your progress against yourself, not against people who started as kids."),
@@ -608,6 +642,16 @@ def _bare(text, name_words):
     return not [w for w in text.split() if w not in _BARE and w not in name_words]
 
 
+def _first_concern(text):
+    """The worry the message states, earliest first: fear, can't swim, height, fitness, age."""
+    best = None
+    for name in CONCERNS:
+        m = _ASPECT_RX[name].search(text)
+        if m and (best is None or m.start() < best[0]):
+            best = (m.start(), name)
+    return best[1] if best else None
+
+
 def _verdict(cell, focus, qtype):
     """"No, ..." for a too-old or too-late ask, "Yes, ..." for any other yes/no ask ("Can adults
     learn to skate?"), the cell as written otherwise. Late-start cells open with a common word."""
@@ -675,6 +719,11 @@ class Sports(object):
         if bare:
             # "I'm curious about the NBA draft. How does it work?": the context says what it is.
             whole = find_aspect(text, skills)
+            if whole[0] in (None, "beginner"):
+                # "I want to start basketball, but I'm short. Can I still be good?": the worry is the ask.
+                concern = _first_concern(text)
+                if concern:
+                    whole = (concern, None)
             if whole[0] is not None:
                 aspect, skill = whole
         elif aspect is None or aspect in SKILL_BEATS:

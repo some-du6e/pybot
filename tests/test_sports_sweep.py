@@ -68,7 +68,7 @@ CASES = [
     # kinds, positions, history, training, gear (the sets' own shape)
     ("I'm thinking about wrestling. What are the different styles?", "wrestling.types"),
     ("I'm new to skiing. What kinds of skiing are there?", "skiing.types"),
-    ("I'm interested in running races. What are some popular types?", "track.types"),
+    ("I'm interested in running races. What are some popular types?", "marathon.types"),
     ("What types of rock climbing are there?", "climbing.types"),
     ("I'm getting into rugby. What do the different positions do?", "rugby.positions"),
     ("I'm learning cricket. What are the fielding positions?", "cricket.positions"),
@@ -77,6 +77,19 @@ CASES = [
     ("I'm interested in the Olympics. Who is the most decorated Olympian?", "olympics.records"),
     ("I'm thinking about taking up golf. What clubs should a beginner buy?", "golf.equipment"),
     ("I coach a youth soccer team. Any tips for running a good practice?", "soccer.coaching"),
+    # "I want to start X, but <worry>": the worry is the ask
+    ("I want to learn to swim, but I'm scared of deep water. How do I get over it?", "swimming.fear"),
+    ("I'd like to try skateboarding but I'm afraid of falling. Any advice?", "skateboarding.fear"),
+    ("I want to start surfing, but I'm not a strong swimmer. Is that okay?", "surfing.swim_skill"),
+    ("I want to join a basketball team, but I'm really short. Can I still be good?", "basketball.height"),
+    ("My daughter wants to play volleyball but she's small. Is that a problem?", "volleyball.height"),
+    ("I'm out of shape but I want to join a basketball league. Can I still do it?", "generic.fitness_level"),
+    ("I want to start rock climbing. Is it expensive?", "climbing.cost"),
+    ("I want to start boxing for fitness. Do I need to spar?", "boxing.skill"),
+    ("I want to start playing volleyball. What are the basic skills I should learn first?", "volleyball.beginner"),
+    ("I'm going ice skating for the first time. What should I wear?", "figure_skating.equipment"),
+    ("Which position should my son play in soccer?", "soccer.position_choice"),
+    ("I want to start playing baseball. What position should I try?", "baseball.position_choice"),
     # tryouts, injuries
     ("My daughter has volleyball tryouts next week. How can she prepare?", "generic.tryouts"),
     ("I sprained my ankle playing basketball. How long until I can play again?", "generic.injury_time"),
@@ -95,6 +108,9 @@ NEAR_MISSES = [
     ("What's a good tennis racket for an adult beginner?", "tennis.late_start"),
     ("How does the Champions League work?", "soccer.format"),
     ("I'm playing in a soccer tournament this weekend with my team. What should I bring?", "soccer.spectator"),
+    ("I'm writing a short story about a tennis player. Any tips?", "tennis.height"),
+    ("What are the main strokes in swimming?", "swimming.beginner"),
+    ("I'm nervous about my first swim meet. Any advice?", "swimming.fear"),
 ]
 
 
