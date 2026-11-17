@@ -37,8 +37,31 @@ NAME_OFFSETS = {
     "namibia": (2, None), "zambia": (2, None), "zimbabwe": (2, None), "victoria falls": (2, None),
 }
 
+# Names that only matter for time asks: US states, Canadian provinces, the coasts, the zones themselves
+# and big cities the places tables don't have ("I'm in California. What's the time difference with New
+# York?"). They pair with a place, or with each other, in a time-difference ask and nowhere else.
+ZONES = {
+    "california": (-8, "north"), "oregon": (-8, "north"), "washington state": (-8, "north"), "nevada": (-8, "north"),
+    "seattle": (-8, "north"), "san diego": (-8, "north"), "british columbia": (-8, "north"),
+    "west coast": (-8, "north"), "pacific time": (-8, "north"),
+    "arizona": (-7, None), "phoenix": (-7, None), "colorado": (-7, "north"), "denver": (-7, "north"),
+    "utah": (-7, "north"), "salt lake city": (-7, "north"), "alberta": (-7, "north"), "calgary": (-7, "north"),
+    "mountain time": (-7, "north"),
+    "texas": (-6, "north"), "houston": (-6, "north"), "dallas": (-6, "north"), "austin": (-6, "north"),
+    "illinois": (-6, "north"), "minnesota": (-6, "north"), "wisconsin": (-6, "north"), "missouri": (-6, "north"),
+    "tennessee": (-6, "north"), "nashville": (-6, "north"), "central time": (-6, "north"),
+    "florida": (-5, "north"), "georgia state": (-5, "north"), "atlanta": (-5, "north"), "boston": (-5, "north"),
+    "massachusetts": (-5, "north"), "philadelphia": (-5, "north"), "pennsylvania": (-5, "north"),
+    "new jersey": (-5, "north"), "ohio": (-5, "north"), "michigan": (-5, "north"), "detroit": (-5, "north"),
+    "north carolina": (-5, "north"), "virginia": (-5, "north"), "toronto": (-5, "north"),
+    "montreal": (-5, "north"), "ontario": (-5, "north"), "quebec": (-5, "north"), "east coast": (-5, "north"),
+    "eastern time": (-5, "north"), "puerto rico": (-4, None),
+}
+
 # How a place reads in an answer, when its matched name will not do ("nyc", "uk").
-DISPLAY = {"nyc": "New York", "big apple": "New York", "manhattan": "New York", "uk": "the UK",
+DISPLAY = {"west coast": "the West Coast", "east coast": "the East Coast", "pacific time": "Pacific Time",
+           "mountain time": "Mountain Time", "central time": "Central Time", "eastern time": "Eastern Time",
+           "washington state": "Washington State", "georgia state": "Georgia", "nyc": "New York", "big apple": "New York", "manhattan": "New York", "uk": "the UK",
            "united kingdom": "the UK", "washington dc": "Washington, DC", "washington d c": "Washington, DC",
            "dc": "Washington, DC", "cdmx": "Mexico City", "nola": "New Orleans", "vegas": "Las Vegas",
            "south korea": "South Korea", "korea": "South Korea", "czech republic": "the Czech Republic",

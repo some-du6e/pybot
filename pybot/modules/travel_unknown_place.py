@@ -19,6 +19,10 @@ from . import travel_destinations as td
 
 SCORE = 0.25
 
+# A bare ask ("Any tips?") is a trip ask only with one of these: "going to Harvard" is not a trip.
+_TRIP_WORDS = frozenset("""trip trips vacation vacations holiday holidays travel traveling travelling visit visiting
+    getaway honeymoon sightseeing tour touring""".split())
+
 # Routing words: the place regex below needs one of them before the name.
 _TRIP = frozenset("""trip trips vacation vacations holiday holidays travel traveling travelling visit visiting
     getaway honeymoon sightseeing tour touring weekend week days nights staying""".split())
@@ -112,7 +116,7 @@ class UnknownPlace(object):
         if td._LIVE.search(focus) or td._SKIP_FOCUS.search(focus) or td._DEFINE_FOCUS.search(focus):
             return []
         aspect = td.find_aspect(focus)
-        if aspect is None and _BARE.search(focus):
+        if aspect is None and _BARE.search(focus) and turn.wordset & _TRIP_WORDS:
             aspect = "overview"
         key = _ALIASES.get(aspect, aspect)
         text = _TEMPLATES.get(key)

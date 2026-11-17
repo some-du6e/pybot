@@ -438,7 +438,7 @@ def _keywords():
     """Route on one word of every place name (all its words must appear for a match anyway)."""
     _load()
     out = set()
-    for name in _NAMES:
+    for name in list(_NAMES) + list(time_zones.ZONES):
         out.add(max(name.split(), key=len))
     return frozenset(out)
 
@@ -549,6 +549,12 @@ class TravelDestinations(object):
         trip = bool(TRIP_WORDS & turn.wordset) or bool(_TRIP_PHRASE.search(turn.text)) \
             or bool(_DEST_STRONG.search(turn.text))
         places = find_places(turn)
+        if not places and find_aspect(focus) == "timezone":
+            zones = _zones(turn)
+            if len(zones) > 1:
+                (na, ra), (nb, rb) = zones[0], zones[1]
+                return [Candidate(_pair_text(_display(na), ra, _display(nb), rb), 0.8, self.name, "zones.timezone_pair")]
+            return []
         # Practical asks are about the place whatever brings you there, home included.
         practical = (find_aspect(focus) in PRACTICAL_ASPECTS) or bool(find_aspect(focus, SEASONAL))
         # "I live in London" / "we're moving to Spain": that place is home, not a trip.
@@ -619,6 +625,23 @@ class TravelDestinations(object):
             if aspect == "timezone" and len(roots) > 1:
                 text = time_difference(places, roots[0][1], roots[1][1])
                 return [Candidate(text, 0.8, self.name, "%s.timezone_pair" % roots[0][1])] if text else []
+            # One place and a state, coast or zone: "I'm in California. What's the time difference with
+            # New York?" compares the two clocks too.
+            if aspect == "timezone":
+                zones = _zones(turn, skip=place_words)
+                pid = roots[0][1] if roots else None
+                name = next((n for _, p, adj, n in places if p == pid and not adj), None)
+                rule = (time_zones.NAME_OFFSETS.get(name) or time_zones.OFFSETS.get(pid)) if pid else None
+                if zones and rule:
+                    zn, zr = zones[0]
+                    sides = [(_display(zn), zr), (_display(name), rule)]
+                    # The side the message names first leads: "Is Hawaii behind California?"
+                    padded = " " + turn.text + " "
+                    if padded.find(" " + name + " ") < padded.find(" " + zn + " "):
+                        sides.reverse()
+                    (da, ra), (db, rb) = sides
+                    text = _pair_text(da, ra, db, rb, pid in _NA_PLACES)
+                    return [Candidate(text, 0.8, self.name, "%s.timezone_pair" % pid)]
             for rank, pid in enumerate(ranked):
                 text, depth, direct = _cell(pid, aspect)
                 if text:
@@ -664,6 +687,37 @@ def _clock(t):
     return "%d%s %s%s" % (h % 12 or 12, ":30" if half else "", "am" if h < 12 else "pm", day)
 
 
+def _display(name):
+    return time_zones.DISPLAY.get(name) or name.title()
+
+
+def _zones(turn, skip=()):
+    """[(name, (std, dst))] for the state, coast and zone names in the message, in message order."""
+    text = " " + turn.text + " "
+    found = []
+    for name, rule in time_zones.ZONES.items():
+        at = text.find(" " + name + " ")
+        if at >= 0 and not set(name.split()) & set(skip):
+            found.append((at, -len(name), name, rule))
+    found.sort()
+    out = []
+    for at, _, name, rule in found:
+        if not any(name in other for other, _ in out):
+            out.append((name, rule))
+    return out
+
+
+def _pair_text(da, rule_a, db, rule_b, both=True):
+    """'California is 3 hours behind New York...' from two (standard offset, daylight rule) pairs; `both`
+    says whether both sides are US or Canadian clocks, which get their zone names."""
+    def utc(rule, july):
+        std, dst = rule
+        return std + (1 if (dst == "north" and july) or (dst == "south" and not july) else 0)
+    labels = (_zone_label(rule_a[0], both), _zone_label(rule_b[0], both))
+    return _difference_text(da, db, utc(rule_a, False), utc(rule_b, False), utc(rule_a, True), utc(rule_b, True),
+                            labels)
+
+
 def time_difference(places, a, b):
     """'Tokyo is 8 hours ahead of Paris in January and 7 in July...' for places a and b, or None."""
     names = {}
@@ -674,23 +728,44 @@ def time_difference(places, a, b):
     jan_a, jan_b, jul_a, jul_b = _utc(a, na, False), _utc(b, nb, False), _utc(a, na, True), _utc(b, nb, True)
     if None in (jan_a, jan_b, jul_a, jul_b):
         return None
+    both = a in _NA_PLACES and b in _NA_PLACES and na not in time_zones.NAME_OFFSETS and nb not in time_zones.NAME_OFFSETS
+    std_a = (time_zones.NAME_OFFSETS.get(na) or time_zones.OFFSETS.get(a))[0]
+    std_b = (time_zones.NAME_OFFSETS.get(nb) or time_zones.OFFSETS.get(b))[0]
+    labels = (_zone_label(std_a, both), _zone_label(std_b, both))
+    return _difference_text(_display(na), _display(nb), jan_a, jan_b, jul_a, jul_b, labels)
+
+
+# US and Canadian zones by standard UTC offset, named when both sides of a pair are in them.
+_NA_ZONES = {-4: "Atlantic Time", -5: "Eastern Time", -6: "Central Time", -7: "Mountain Time", -8: "Pacific Time",
+             -9: "Alaska Time", -10: "Hawaii Time"}
+_NA_PLACES = US_PLACES | frozenset(("canada", "banff"))
+
+
+def _zone_label(std, north_american):
+    """' (Pacific Time)' for a US or Canadian clock, else ''."""
+    return " (%s)" % _NA_ZONES[std] if north_american and std in _NA_ZONES else ""
+
+
+def _difference_text(da, db, jan_a, jan_b, jul_a, jul_b, labels=("", "")):
     jan, jul = jan_a - jan_b, jul_a - jul_b
-    da = time_zones.DISPLAY.get(na) or na.title()
-    db = time_zones.DISPLAY.get(nb) or nb.title()
     da = da[0].upper() + da[1:]
+    first_a, first_b = da + labels[0], db + labels[1]
     if jan == jul == 0:
         return "%s and %s are on the same time all year." % (da, db)
 
     def side(n):
         return "%s %s" % (_hours(n), "ahead of" if n > 0 else "behind")
     if jan == jul:
-        first = "%s is %s %s." % (da, side(jan), db)
-    elif jan and jul and (jan > 0) == (jul > 0):
+        first = "%s is %s %s." % (first_a, side(jan), first_b)
+        # The same gap all year: no month needed.
+        return first + " When it's noon in %s, it's %s in %s." % (db, _clock(12 + jan), da)
+    if jan and jul and (jan > 0) == (jul > 0):
         first = "%s is %s %s in January and %s in July, since their daylight saving times differ." % (
-            da, side(jan), db, _hours(jul))
+            first_a, side(jan), first_b, _hours(jul))
     else:
-        parts = ["%s %s" % (side(n), db) if n else "on the same time as %s" % db for n in (jan, jul)]
-        first = "%s is %s in January and %s in July." % (da, parts[0], parts[1])
+        parts = ["%s %s" % (side(n), first_b if i == 0 else db) if n else
+                 "on the same time as %s" % (first_b if i == 0 else db) for i, n in enumerate((jan, jul))]
+        first = "%s is %s in January and %s in July." % (first_a, parts[0], parts[1])
     return first + " When it's noon in %s in January, it's %s in %s." % (db, _clock(12 + jan), da)
 
 

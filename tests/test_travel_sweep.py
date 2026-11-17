@@ -156,6 +156,32 @@ PLANNING_LANDS = [
     ("I'm planning a trip to Mexico. What's a good beach?", 'mexico.beaches'),
     ("I'm planning a trip to Italy. What is a good time to visit?", 'italy.best_time'),
     ("I'm going to Kyoto. What is a ryokan?", 'glossary.def:ryokan'),
+    # time differences with a state, a coast or a city the tables lack (time_zones.ZONES)
+    ("I'm in Texas and my sister lives in London. What's the time difference?", 'london.timezone_pair'),
+    ("What's the time difference between California and Florida?", 'zones.timezone_pair'),
+    ("What's the time difference between Seattle and Tokyo?", 'tokyo.timezone_pair'),
+]
+
+# Places the tables lack, or a known place with no cell for the ask (modules/travel_unknown_place.py).
+UNKNOWN_LANDS = [
+    ("I'm planning a trip to Vienna. What are some popular attractions?", 'unknown_place.attractions'),
+    ("I'm going to Budapest next month. What's the best way to get around?", 'unknown_place.transport'),
+    ("I'm planning a trip to Berlin. Which neighborhood should I stay in?", 'unknown_place.stay'),
+    ("I'm planning a trip to Hong Kong. What dishes should I try?", 'unknown_place.food'),
+    ("I'm going to Seattle in October. What are the best things to do?", 'unknown_place.attractions'),
+    ("I'm planning a trip to Cuba. What should I know before I go?", 'unknown_place.overview'),
+    ("I'm spending a week in Seville. What souvenirs should I buy?", 'unknown_place.souvenirs'),
+    ("I'm visiting Austin next week. Where should we eat?", 'unknown_place.food'),
+]
+NOT_UNKNOWN = [
+    "I'm going to Target. What should I buy?",
+    "I'm going to visit Grandma next week. Any tips for the drive?",
+    "I'm moving to Denver for a job. Which neighborhood should I live in?",
+    "I'm going to Harvard in the fall. Any tips?",
+    "I'm going to a wedding in Napa. What should I wear?",
+    "I'm planning a trip to Paris. What are some popular attractions?",
+    "I'm planning a trip to Vienna. What's the weather like in May?",
+    "I'm planning a trip to Vienna. How much does it cost?",
 ]
 
 # Written after the entries: other ways people ask the same things.
@@ -333,6 +359,16 @@ class TravelSweepTest(unittest.TestCase):
 
     def test_planning_cells_land(self):
         self._check(PLANNING_LANDS)
+
+    def test_unknown_places_get_a_general_answer_that_names_them(self):
+        self._check(UNKNOWN_LANDS)
+        self.assertIn("Vienna", ask(UNKNOWN_LANDS[0][0]).text)
+        bad = [m for m in NOT_UNKNOWN if ask(m).module == "travel_unknown_place"]
+        self.assertFalse(bad, bad)
+
+    def test_time_difference_names_both_zones(self):
+        text = ask("I have a meeting with someone in New York, but I'm in California. What's the time difference?").text
+        self.assertTrue(text.startswith("New York (Eastern Time) is 3 hours ahead of California (Pacific Time)."), text)
 
     def test_trip_kinds_land(self):
         missing = [m for m, _ in KIND_LANDS[:22] if m not in PROBES]

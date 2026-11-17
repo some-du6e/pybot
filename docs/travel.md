@@ -171,3 +171,17 @@ none. Popular cities get their own duration cell, since a missing one falls back
 - "How many islands can I see in ten days?" is a duration ask.
 - Booking overlaps: when to book, the cheapest days, airline miles and whether an upgrade pays are
   `transport.air_tickets` (task #57). booking.py keeps card and hotel points and how to get upgraded.
+
+### Unknown places and zone names (task #201, batch 4)
+
+- `modules/travel_unknown_place.py`: a trip to a place the tables lack ("a trip to Vienna. What are some
+  popular attractions?"), or a known place with no cell for the ask, gets a general answer that names the
+  place, at 0.25. It covers attractions, food, getting around, stays, culture, souvenirs, day trips and the
+  bare "What should I know?". Weather, costs, safety, money and language depend on the country, so it
+  stands down. Before, these asks got the area default, which ended "Where are you headed?". It changed
+  no dev or val reply, so long-tail places are still task #72's to answer properly.
+- Time differences: `time_zones.ZONES` holds US states, Canadian provinces, the coasts, the zones and big
+  cities the tables lack, for time asks only. Paired with a place or another zone name, they get the
+  computed answer. US and Canadian pairs name their zones ("New York (Eastern Time) is 3 hours ahead of
+  California (Pacific Time)"), the side the message names first leads, and a gap that is the same all year
+  drops "in January".

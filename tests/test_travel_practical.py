@@ -149,9 +149,10 @@ PRACTICAL = [
     ("What time zone is Japan in?", "japan.timezone", "UTC+9"),
     ("I'm flying to Tokyo next week. How many hours ahead is Japan?", "japan.timezone", "14 hours ahead"),
     ("I'm traveling to Italy. What's the time difference with the US?", "italy.timezone", "6 hours ahead"),
-    ("Is Hawaii behind California?", "hawaii.timezone", "2 hours behind Los Angeles"),
-    ("I need to call a client in New York and I'm in Seattle. What's the time difference?", "nyc.timezone",
-     "3 hours ahead"),
+    # a state or a city the tables lack pairs with the place (time_zones.ZONES)
+    ("Is Hawaii behind California?", "hawaii.timezone_pair", "Hawaii (Hawaii Time) is 2 hours behind California"),
+    ("I need to call a client in New York and I'm in Seattle. What's the time difference?", "nyc.timezone_pair",
+     "3 hours ahead of Seattle"),
     ("What's the time difference between Tokyo and Paris?", "tokyo.timezone_pair", "8 hours ahead of Paris"),
     ("What's the time difference between London and New York?", "london.timezone_pair", "5 hours ahead"),
     ("What's the time difference between Sydney and Los Angeles?", "australia.timezone_pair", "19 hours ahead"),
