@@ -124,7 +124,7 @@ ENTRIES = [
      "any": ["without spending", "without buying", "not spend", "not buy", "avoid buying", "stop myself from buying",
              "resist", "resisting", "tempted", "temptation", "impulse"],
      "also": [["window shop", "window shopping", "browse", "browsing", "just looking", "just look"]],
-     "answers": ["Leave your cards at home and bring only a little cash, set a 'look, don't buy' rule for the trip, and "
+     "answers": ["Go with a small amount of cash and no cards, set a 'look, don't buy' rule for the trip, and "
                  "snap photos of things you love instead of carrying them to the till. Wait 48 hours before buying "
                  "anything you saw; most of the urge passes, and what's left is a purchase you'll actually be happy "
                  "with."],

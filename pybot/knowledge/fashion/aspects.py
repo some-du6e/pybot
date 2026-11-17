@@ -20,8 +20,8 @@ _PETITE = {
              "part of the calf, keep your proportions; V-necks and wrap styles add length.",
     "jeans": "In jeans, go high-rise with a straight or slim leg, hemmed at the ankle or with no break, and avoid "
              "wide cuffs or heavy stacking at the hem.",
-    "trousers": "In trousers, go high-waisted with a straight or slim cut that ends at or just above the ankle, "
-                "and match your shoes to your trousers to stretch the leg line.",
+    "trousers": "In trousers, go high-waisted with a straight or slim cut that stops right at the ankle bone or a "
+                "touch higher, and keep shoes the same shade as the trousers to stretch the leg line.",
     "coat": "In coats, pick one that ends at the hip or just above the knee, with a nipped waist or a belt, "
             "rather than a long, boxy one that cuts you off mid-calf.",
 }
@@ -53,7 +53,7 @@ _JEWELRY = {
     "green": "That green mark is copper in the metal reacting with sweat and lotion; it's harmless and washes off. "
              "Paint the inside with clear nail polish, take the piece off for washing, swimming and workouts, or "
              "switch to stainless steel, sterling silver or solid gold.",
-    "silver": "Rub it with a silver polishing cloth first. For heavier tarnish, line a bowl with foil, add a "
+    "silver": "A treated silver cloth lifts light tarnish in a minute or two. For heavier tarnish, line a bowl with foil, add a "
               "tablespoon each of baking soda and salt and some hot water, soak the piece for a few minutes, then "
               "rinse and dry it well. Skip this on pieces with pearls or soft stones, and store silver in a zip "
               "bag to slow tarnish.",
@@ -74,10 +74,10 @@ def _jewelry(turn, ctx):
     return _JEWELRY["gold"]
 
 
-_ETHICS_LABOR = ("Look for outside proof rather than the word 'ethical': Fair Trade Certified factories, Fair Wear "
-                 "Foundation membership, SA8000 or B Corp status. Check the brand on the Good On You app and in the "
-                 "Fashion Transparency Index, and favor brands that publish their factory lists and a living-wage "
-                 "commitment. Vague claims with no named factories or audits are a red flag.")
+_ETHICS_LABOR = ("Ask for outside proof rather than the word 'ethical': Fair Trade Certified factories, Fair Wear "
+                 "Foundation membership, SA8000 or B Corp status. Look the brand up on the Good On You app and in the "
+                 "Fashion Transparency Index, and trust it more if it names the factories it uses and commits in "
+                 "public to a living wage. Vague claims with no named factories or audits are a red flag.")
 _ETHICS_ECO = ("Look for specific, certified claims instead of words like 'eco' or 'conscious': GOTS for organic "
                "cotton, Bluesign or OEKO-TEX for safer dyes and chemicals, and recycled-content labels with a "
                "percentage. Check the brand on the Good On You app, and be wary of a small 'green' capsule from a "
@@ -203,9 +203,10 @@ ENTRIES = [
              "hearing aid*", "speak*", "presentation", "dance", "dancing", "sing*", "gym", "workout", "date",
              "teeth", "smile", "voice"],
      "weight": 0.2,
-     "answers": ["Start by wearing it somewhere low-stakes, like errands or coffee with a friend, until it feels "
-                 "normal. Pair it with simple basics you already feel good in so it's the one statement piece, and "
-                 "remember people notice far less than you think; after a few wears it will just feel like yours."]},
+     "answers": ["Give it a few easy outings first, like a grocery run or coffee with a friend, so you get used to "
+                 "it before a big day. Keep the rest of the outfit plain and familiar so it's the only loud thing, "
+                 "and remember that people notice far less than you think; by the fourth or fifth wear it will feel "
+                 "like part of you."]},
 
     {"id": "fashion.aspect.cufflinks",
      "any": ["cufflink", "cufflinks", "cuff link", "cuff links", "shirt studs", "tuxedo studs", "french cuff",
@@ -225,10 +226,10 @@ ENTRIES = [
      "not": ["pillowcase*", "sheets", "silk road", "silkworm*", "spider*", "corn", "tofu", "flower*", "plant*",
              "wall", "walls", "rug", "carpet", "couch", "sofa"],
      "weight": 0.2,
-     "answers": ["Blot it gently with a clean cloth (never rub, which roughs up the fibers and spreads the stain), "
-                 "then dab with cool water and a drop of mild soap or silk detergent and let it air-dry. Test a "
-                 "hidden spot first, and if it doesn't lift, or it's a tie or dry-clean-only piece, take it to a "
-                 "dry cleaner and tell them what the stain is."]},
+     "answers": ["Press a clean cloth on it to soak up what you can, without rubbing, which roughs up the fibers "
+                 "and spreads the mark, then dab with cool water and a little detergent made for silk or wool and let "
+                 "it air-dry. Try it on a hidden spot first. For a tie or anything labeled dry clean only, or a mark "
+                 "that won't budge, let a dry cleaner handle it and say what the stain is."]},
 
     {"id": "fashion.aspect.ethical_brand",
      "any": ["ethical", "ethically", "fair wage*", "living wage*", "workers", "garment workers", "sweatshop*",
@@ -263,8 +264,8 @@ ENTRIES = [
                "make it to", "end up in", "end up at", "filter down"]],
      "not": ["airport", "plane", "planes", "flight", "airplane", "model", "models", "modeling", "modelling",
              "become a", "walk"],
-     "answers": ["Fast-fashion and mid-range brands watch the shows and adapt the wearable ideas, like a color, "
-                 "silhouette or print, within weeks to a few months: Zara, H&M, Mango and ASOS simplify the cuts and "
-                 "use cheaper fabrics. By the next season the looks that sold best reach department stores, and the "
+     "answers": ["High-street chains study the shows and turn the wearable ideas, like a color, silhouette or "
+                 "print, into their own versions within weeks to a few months: Zara, H&M, Mango and ASOS simplify the "
+                 "cuts and swap in cheaper fabrics. By the next season the looks that sold best reach department stores, and the "
                  "most-copied ones become that year's high-street trends."]},
 ]

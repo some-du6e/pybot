@@ -21,6 +21,12 @@ Where fashion answers come from, most specific first:
     garment, budget, thrifting, selling, streetwear, judging quality, decluttering, wardrobe
     essentials (men, women, general), comfortable shoes; "what should I look for" in sunglasses,
     watches, jeans, boots (snow, rain, hiking, leather), handbags, swimsuits and rain jackets.
+  - `aspects.py`, `aspects_care.py`: single aspects other areas used to take (work trousers for
+    sitting, petite, packing outfits, polished athleisure, jewelry cleaning, plain bags, confidence in a
+    bold piece, cufflinks, silk stains, ethical brands, new designers, runway to shops, washing so
+    clothes don't fade or pill, water spots on leather, dress length per dress code, winter
+    accessories, celebrity lines). Aspect words sit in `any` and a verb group ("clean", "save") lets
+    a bare "How do I clean it?" ask count as matching the entry.
   - `culture.py`: fashion weeks and capitals, the Met Gala, jeans history, what people wore in
     each decade (1920s to Y2K, Victorian), origins of classic pieces, fast fashion, national
     styles (Korean, Japanese, French, Italian, Scandinavian).

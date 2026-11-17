@@ -555,8 +555,8 @@ ENTRIES = [
              "tie one", "wear one"],
      "also": [["scarf", "scarves", "pashmina", "shawl", "bandana"]],
      "not": ["tie it up", "tie them up", "tie it back", "tie it down", "hair"],
-     "answers": ["Easy ways to wear a scarf: the Parisian loop (fold it in half, drape it around your neck and pull "
-                 "the ends through the loop), a simple drape with both ends hanging in front, a once-around wrap, or "
+     "answers": ["Easy ways to wear a scarf: the Parisian knot (double the scarf lengthwise, hang it over your "
+                 "neck, then thread both loose ends through the folded end), a simple drape with both ends hanging in front, a once-around wrap, or "
                  "a loose knot. Silk scarves can be tied as a neckerchief, a headband or on a bag handle, and a "
                  "blanket scarf works as a wrap over a coat."]},
 
