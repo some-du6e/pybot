@@ -237,11 +237,6 @@ FIELDS = [
      "babysitter, camp counselor, pediatric nurse, child psychologist, school counselor, speech therapist, "
      "children's librarian and youth coach. Most childcare jobs need a background check and CPR and first aid "
      "training."),
-    ("nonprofit", ["nonprofit", "nonprofits", "non profit", "non profits", "charity", "charities", "ngo", "ngos"],
-     "Nonprofits hire for program roles (program coordinator, case manager, outreach worker), fundraising and "
-     "development (grant writer, development officer, events), communications and marketing, operations and "
-     "finance, and volunteer coordination. Idealist.org and LinkedIn list many openings, and volunteering first is "
-     "a common way in."),
     ("hr", ["human resources", "hr"],
      "HR jobs include HR assistant or coordinator, recruiter or talent acquisition specialist, HR generalist, "
      "benefits and payroll specialist, training and development specialist, HR business partner and HR manager. "
