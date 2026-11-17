@@ -113,3 +113,31 @@ What the gate showed on the 1198 dev and val prompts:
   does climate change affect Venice?". A "why" that names the trip ("Why is spring a good time to
   visit Japan?") keeps the cell. Climate by place is #194.
 - None of these shapes is in dev or val (0 changed replies), so they only pay off on gold.
+
+## Placeless travel asks (task #201)
+
+`knowledge/travel/booking.py` (finding flights, which airlines, when to book, fare pricing, flight status,
+booking sites, direct vs site, upgrades, hostels, rental scams, hotel valuables, points and miles),
+`documents.py` (passport timing, lost and expiring passports, Schengen 90/180, UK ETA, Canada and Mexico
+crossings, entry documents, cancellation and travel insurance, health cover abroad, sports cover),
+`abroad.py` (eSIMs, bank notices, paying in dollars, blending in, theft and pickpockets, advisories, women
+alone, sick abroad, staying healthy, plane germs, vaccines, blood clots, pregnancy, devices on board,
+medicines and blades in carry-ons, pet paperwork, jet lag direction, group costs and plans, older parents,
+bear country, the parks pass, honeymoon cost) and `packing.py` (roll or fold, wrinkles, outfit counts,
+leaks, shoes, carry-on essentials, cubes, carry-on or checked, luggage picks, babies, camping clothes,
+jewelry). They answer with or without a place; a place cell (0.80) still wins when one fits.
+
+- Probes: `tests/probes_travel.py`, 132 invented messages. Before: 25 generic and 17 wrong-topic replies.
+  After: 9 generic (7 of them places the tables lack, task #72) and 5 wrong-topic.
+- The gate: `find_flight` lifted dev train-1957 from 0.58 to 0.82 by offering help, naming the
+  destination from the message ("a flight to Lisbon") and asking for dates and the departure city. The
+  first version cost one val reply. A bare "travel website" or "booking site" trigger gave a flight-site ask
+  the hotel-first direct-or-site answer, and "my flight was cancelled, what are my options?" got the
+  status check. Narrowing both and adding `best_sites` turned it into one val reply better.
+- Stand-downs added: transport_modes skips fare hunting ("find cheap flights, any tips?" got check-in
+  tips), `fashion.wardrobe.fold` skips trip words, and "what should I know about visiting temples" is an
+  etiquette ask in travel_destinations.
+- Shared rng: `compose.pick` draws from `ctx.rng` even for a one-answer list, and modules run in name
+  order on one ctx. So a new knowledge entry that matches, even one that loses, can change the variant a
+  later module (live, smalltalk, verdicts...) picks. If an eval moves replies your entries never produce,
+  check whether they are another module's variants before blaming a hijack.

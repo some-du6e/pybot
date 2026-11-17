@@ -82,7 +82,7 @@ PROBE_LANDS = [
     ("I'm thinking about buying a national parks pass. Is it worth it?", 'travel.parks.annual_pass'),
     ("I'm going camping in bear country. How do I store food safely?", 'travel.camping.bear_country'),
     ("I'm planning a vacation. Can I bring my dog on a plane?", 'plane.pets'),
-    ("I'm looking for pet-friendly hotels. How do I find them?", 'travel.booking.pet_friendly_stays'),
+    ("I'm looking for pet-friendly hotels. How do I find them?", 'pets.friendly_hotels'),
     ("I'm traveling with my dog to Europe. What paperwork do I need?", 'travel.pets.documents'),
     ('How long does it take to get over jet lag?', 'sleep.travel:keyed'),
     ("I'm worried about blood clots on a long flight. What can I do?", 'travel.health.blood_clots'),

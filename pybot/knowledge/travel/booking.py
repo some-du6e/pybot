@@ -1,6 +1,6 @@
 """Travel booking (task #201): finding flights and which airlines fly a route, when to book, how
 fares are set, flight status, hotels vs booking sites, room and seat upgrades, hostels, vacation
-rental scams, pet-friendly stays, hotel valuables, and earning and spending points and miles.
+rental scams, hotel valuables, and earning and spending points and miles.
 
 None of these is a place x aspect cell: the destinations module stands down on booking asks, so
 these entries answer with or without a place in the message. Where the user names a destination
@@ -216,21 +216,6 @@ ENTRIES = [
                  "transfer, Zelle, gift card or crypto, and walk away if the host asks to move the chat or payment "
                  "off the site. Choose listings with many recent reviews, reverse-image search the photos, check "
                  "the address on Google Street View, and be wary of prices far below similar places."],
-     "ask": ""},
-    {"id": "travel.booking.pet_friendly_stays",
-     "any": ["pet friendly hotel*", "dog friendly hotel*", "cat friendly hotel*", "pet friendly accommodation*",
-             "dog friendly accommodation*", "pet friendly place* to stay", "dog friendly place* to stay",
-             "pet friendly rental*", "dog friendly rental*", "pet friendly airbnb*", "dog friendly airbnb*",
-             "pet friendly stay*", "dog friendly stay*", "pet friendly lodging", "dog friendly lodging",
-             "pet friendly motel*", "dog friendly motel*", "hotels that allow dogs", "hotels that allow pets",
-             "hotels that take dogs", "hotels that take pets", "hotels that accept dogs", "hotels that accept pets",
-             "hotel that allows dogs", "hotel that allows pets", "hotels allow dogs", "hotels allow pets",
-             "stay with my dog", "stay with our dog", "stay with my pet", "stay with my cat"],
-     "not": ["restaurant*", "cafe*", "beach*", "park", "parks", "trail*", "apartment to rent", "landlord*"],
-     "answers": ["Search BringFido or use the pet-friendly filter on Booking.com, Expedia, Airbnb or Vrbo, then "
-                 "call to confirm the pet fee (often $25 to $100 a stay), any size or breed limits and whether "
-                 "pets can be left alone in the room. Kimpton hotels take pets of any size at no extra charge, "
-                 "and La Quinta, Red Roof Inn and many Marriott and Hilton hotels welcome dogs too."],
      "ask": ""},
     {"id": "travel.booking.hotel_valuables",
      "any": ["valuables", "keep my stuff safe", "keep my things safe", "keep my belongings safe",
