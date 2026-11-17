@@ -204,3 +204,21 @@ none. Popular cities get their own duration cell, since a missing one falls back
   tip (the place's stay or duration cell) and ask for dates. "Find a flight" stays with find_flight.
 - List asks that say "things / items / gifts I can get or buy" borrow the context's aspect like "Which ones?".
 - Meter (main, before the re-split): switching travel_destinations off changed 12 val replies, 11 worse.
+
+## Twins round 2 (task #606)
+
+- `knowledge/travel/trip_choices.py` and `trip_situations.py`: verdict and situation asks no place cell answers
+  (guided tour or on your own, hop-on hop-off, Navigo, JR Pass, hotel or Airbnb, room changes, late arrival,
+  homestay rules, rental arrival and missing check-in details, delay compensation, host and coworker gifts,
+  small, eco and fragile souvenirs, overnight hikes, toiletries). Weights 0.1 to 0.2 where a place cell (0.80),
+  live's booking pointer (0.85) or the day-hike list (0.82) would answer another facet.
+- live's `book.hotel` stands down on "a hotel or an Airbnb?": the compare table and the entry above answer it.
+- `culture_cells.py`: 27 places had no culture cell, so culture asks got the unknown-place template.
+  `culture shock` is not a culture ask (it stays with school.culture.culture_shock_cope).
+- `city_cells.py`, keyed by the matched name: cities folded into a country's `names` (Lisbon in Portugal)
+  answer how-many-days asks themselves; two names for one place ("Lisbon and Porto") keep the country cell.
+  trip_booking's itinerary help uses the same cell. Other aspects for those cities still come from the country.
+- Gate: these moved few dev or val replies each (+0.14, +0.03, +0.02 pp); the wins were wrong-facet replies
+  (a booking pointer for a choice, the day-hike list for an overnight trip, Portugal's route for Lisbon).
+- Never squash with `git reset --soft main` after main moved: the commit then reverts everyone's newer work.
+  Use `git reset --soft $(git merge-base HEAD main)` or just rebase.
