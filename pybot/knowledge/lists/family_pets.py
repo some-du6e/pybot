@@ -111,7 +111,8 @@ LISTS = [
      "any": ["family activit*", "activit*", "things to do", "thing to do", "fun ideas", "outings", "family fun",
              "ways to spend time", "family day*"],
      "also": [["family", "families", "kids", "children", "together"]],
-     "not": ["school", "classroom", "holiday*", "christmas"],
+     "not": ["school", "classroom", "holiday*", "christmas", "fall", "autumn", "winter", "snow", "halloween", "easter",
+             "reunion*", "gathering*", "picnic*", "camping"],
      "answers": ["Fun family activities include board game nights, picnics and hikes, bike rides, movie nights "
                  "with popcorn, baking together, visiting a museum or zoo, camping in the backyard, and a big "
                  "puzzle or craft project. Taking turns choosing the activity keeps everyone excited."]},

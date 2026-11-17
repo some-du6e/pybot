@@ -45,10 +45,10 @@ _THEIR = re.compile(r"\b(?:parents|grandparents|mom and dad|mum and dad|their|th
                     r"|aunt|uncle|in laws|cousin|boss|coworker|neighbors?)\b")
 
 
-REUNION_ACTIVITIES = ("Family reunion favorites are a big group photo, a family tree wall where everyone adds names, "
-                      "lawn games like cornhole and tug-of-war, family history trivia, a potluck cook-off, and a "
-                      "scavenger hunt for the kids. A memory table with old photos gets the older generation sharing "
-                      "stories.")
+REUNION_ACTIVITIES = ("Favorite reunion and family gathering activities are a big group photo, a family tree wall where "
+                      "everyone adds names, lawn games like cornhole and tug-of-war, family history trivia, a potluck "
+                      "cook-off, and a scavenger hunt for the kids. A memory table with old photos gets the older "
+                      "generation sharing stories.")
 ELDER_BIRTHDAY = ("For a big birthday like this, a relaxed family lunch or afternoon party works better than a late "
                   "night: invite old friends, decorate with photos from each decade, and set out a memory book where "
                   "guests write favorite stories. A video of messages from relatives far away, their favorite music "

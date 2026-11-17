@@ -4,6 +4,10 @@ from .words import KIDS, PARTNER
 
 _AGE = ["what age", "how old", "old enough", "ready for", "right age", "too young", "age should", "age to",
         "age for", "age can", "age do", "best age"]
+SINGLE_PARENT = ("The usual single-parent challenges are juggling work and childcare alone, a tight budget, little time "
+                 "to rest, making every decision solo, and kids missing their other parent. A support network of "
+                 "family, friends and other single parents, simple routines, shared childcare swaps and small "
+                 "regular breaks for yourself make a real difference.")
 _BEDTIME = ["bedtime", "bed time", "go to bed", "going to bed", "stay in bed", "go to sleep", "fall asleep",
             "falling asleep", "sleep through the night", "sleeping through the night", "wakes up at night",
             "waking up at night", "keeps waking", "night waking", "sleep routine", "nighttime routine",
@@ -276,7 +280,23 @@ ENTRIES = [
                  "adoption. Each involves an application, a home study with background checks, training, a match "
                  "with a child and a court hearing; private adoptions often cost $20,000 to $50,000."]},
 
-    # ---- school    # ---- school
+    {"id": "family.parenting.single_parent",
+     "any": ["single parent*", "single mom*", "single dad*", "single mother*", "single father*", "solo parent*",
+             "raising kids alone", "raising my kids alone", "raising a child alone", "parenting alone",
+             "raising them alone", "raising him alone", "raising her alone"],
+     "answers": [SINGLE_PARENT]},
+    {"id": "family.parenting.move",
+     "any": ["move", "moving", "relocat*", "new house", "new city", "new town", "new home", "new state",
+             "new country"],
+     "also": [["adjust", "cope", "help my", "help our", "help kids", "help the kids", "transition", "settle",
+               "prepare", "tell my", "tell our", "upset", "sad about", "make friends"], KIDS],
+     "not": ["dog", "puppy", "cat", "kitten", "pet", "school", "new school", "classroom", "grade"],
+     "answers": ["Tell them early and keep it upbeat, involve them in choices like decorating their new room, and "
+                 "keep everyday routines steady through the move. Visit the new neighborhood, school and parks "
+                 "beforehand if you can, help them say goodbye and stay in touch with old friends, and give it "
+                 "time; most kids settle in within a few months."]},
+
+    # ---- school    # ---- school    # ---- school
     {"id": "family.parenting.school_start",
      "any": ["kindergarten", "starting school", "start school", "first day of school", "preschool", "pre k",
              "first grade", "new school", "daycare"],

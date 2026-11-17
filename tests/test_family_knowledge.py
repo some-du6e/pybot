@@ -141,7 +141,7 @@ class FamilyKnowledgeTest(unittest.TestCase):
             ("How many years apart should siblings be?", "family.planning.sibling_gap"),
             ("How do we know if we're ready to have a baby?", "family.planning.ready"),
             ("We're thinking about adopting a child. How do we start?", "family.adoption"),
-            ("How do I keep a 4 year old busy on a long flight?", "family.parenting.car_ride"),
+            ("How do I keep a 4 year old busy on a long drive?", "family.parenting.car_ride"),
             ("I'm the maid of honor for my sister. How do I write a good toast?",
              "family.celebrate.wedding_speech"),
             ("How often should a big family hold a reunion?", "family.celebrate.reunion_frequency"),

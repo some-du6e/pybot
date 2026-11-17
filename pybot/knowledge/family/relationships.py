@@ -43,6 +43,10 @@ GRANDPARENT_GIFTS = ("Thoughtful gifts for grandparents are a framed family phot
                      "frame you can fill from your phone, a calendar of grandkids' pictures, a cozy blanket or "
                      "slippers, a favorite treat, or a day out together. Handmade cards and letters from the grandkids "
                      "are often the gifts they treasure most.")
+GRANDPARENTS_INVOLVED = ("Grandparents stay involved with a regular weekly call or video chat, school pickups or a "
+                         "standing sleepover night, showing up for games and recitals, letters and small care "
+                         "packages, and bedtime stories over video. Sharing a hobby like baking, fishing or gardening, "
+                         "or teaching a skill from their own childhood, builds a special bond.")
 _NEWS = re.compile(r"\b(?:going to be|gonna be|just became|about to become|soon to be|first time|new|will be)\b")
 
 
@@ -337,6 +341,13 @@ ENTRIES = [
      "not": ["anniversar*"],
      "answers": [GRANDPARENT_GIFTS]},
 
+    {"id": "family.grandparents.involved",
+     "any": ["stay involved", "be involved", "more involved", "involved in", "stay part of", "be part of",
+             "be a good grandparent", "be a better grandparent", "good grandparent", "better grandparent",
+             "good grandma", "good grandpa", "new grandparent", "new grandma", "new grandpa", "first grandchild",
+             "first grandbaby"],
+     "also": [GRAND + GRANDKIDS],
+     "answers": [GRANDPARENTS_INVOLVED]},
     {"id": "family.grandparents.role",
      "any": ["role of a grandparent", "role of grandparents", "role of the grandparents", "grandparents role",
              "grandparent's role", "grandparents' role", "importance of grandparents", "grandparents important",
