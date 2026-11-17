@@ -89,7 +89,10 @@ THINGS = [
                  "that stays on after a change needs its reset button held.",
      "clean": "Unplug it, wipe the outside and the intake and outlet grilles with a damp cloth, and vacuum or rinse "
               "the washable pre-filter, letting it dry completely. True HEPA filters can't be washed, so vacuum the "
-              "surface gently or replace it, and wipe the air quality sensor's lens with a cotton swab."},
+              "surface gently or replace it, and wipe the air quality sensor's lens with a cotton swab.",
+     "lifespan": "An air purifier itself usually lasts about 5 to 10 years with regular filter changes, since "
+                 "the fan motor is the only part that really wears. The filters are what you replace: true HEPA "
+                 "every 6 to 12 months and carbon every 3 to 6."},
     {"id": "water_softener", "names": ["water softener", "water softening system"],
      "care": "Keep the brine tank about half full of salt, checking it monthly, and use clean pellet or crystal salt "
              "rather than rock salt to avoid mushy build-up. Break up any hard salt crust with a broom handle, clean "
@@ -146,7 +149,10 @@ THINGS = [
      "problems": "If a garage door won't close, the safety sensors near the floor are usually dirty or out of line, "
                  "so wipe them and adjust them until both lights are steady. If it won't open, check the opener's "
                  "power, the remote's batteries and that the manual release isn't pulled; leave broken springs or "
-                 "cables to a pro, since they're under dangerous tension."},
+                 "cables to a pro, since they're under dangerous tension.",
+     "lifespan": "A garage door opener usually lasts about 10 to 15 years, and the door itself 15 to 30 years "
+                 "depending on the material. The springs wear out first, typically after about 10,000 cycles or "
+                 "7 to 10 years, and replacing them is a job for a pro."},
     {"id": "generator", "names": ["generator", "portable generator", "standby generator", "home generator",
                                   "whole house generator", "backup generator"],
      "not": ["random", "password", "name generator", "code", "python", "function", "image generator", "ai", "qr",
@@ -158,7 +164,10 @@ THINGS = [
      "problems": "If a generator won't start, check the fuel first (old gas is the usual culprit), then the choke, "
                  "the oil level (many shut off when it's low), the fuel valve and the spark plug. If it runs but gives "
                  "no power, reset the breaker on the generator, and one that surges usually has a carburetor gummed up "
-                 "by stale fuel."},
+                 "by stale fuel.",
+     "lifespan": "A portable generator usually lasts about 1,000 to 2,000 running hours, which is often 10 to "
+                 "15 years of occasional use, and a standby generator 20 to 30 years or about 10,000 to 30,000 "
+                 "hours with yearly servicing. Fresh fuel and regular oil changes are what make the difference."},
     {"id": "septic", "names": ["septic tank", "septic system", "septic"],
      "care": "Have the tank pumped and inspected every three to five years, spread out laundry and other heavy water "
              "use, and flush only toilet paper: no wipes, grease, paint or harsh chemicals. Keep cars off the drain "
@@ -166,7 +175,10 @@ THINGS = [
      "problems": "Signs of septic trouble are slow drains all over the house, gurgling pipes, sewage smells, soggy "
                  "ground or extra-green grass over the drain field, and backups into the lowest drains. Cut back on "
                  "water and call a septic service, since a tank overdue for pumping is the usual cause and a failed "
-                 "drain field is very expensive."},
+                 "drain field is very expensive.",
+     "lifespan": "A concrete septic tank usually lasts about 40 years or more, plastic and fiberglass tanks "
+                 "around 30 to 40, and the drain field about 20 to 30 years. Pumping every three to five years "
+                 "and keeping grease, wipes and chemicals out of it is what makes it last."},
     {"id": "pool", "names": ["pool", "swimming pool", "above ground pool", "inground pool", "in ground pool",
                              "backyard pool"],
      "not": ["pool table", "pool cue", "car pool", "carpool", "pool party", "gene pool", "pool noodle", "office pool",
@@ -195,7 +207,10 @@ THINGS = [
                  "panel point to the specific part.",
      "clean": "Every three to four months, run a line flush product through the jets, drain the tub, wipe the shell "
               "with a non-foaming spa cleaner and soak the filter in filter cleaner before refilling. In between, "
-              "wipe the waterline, rinse the filter every couple of weeks and clean the cover with mild soap."},
+              "wipe the waterline, rinse the filter every couple of weeks and clean the cover with mild soap.",
+     "lifespan": "A well-made hot tub usually lasts about 10 to 20 years, and cheaper inflatable or "
+                 "plug-and-play models closer to 5. Keeping the water balanced, the cover on and the filter "
+                 "clean protects the heater, pumps and shell, which are the parts that fail."},
     {"id": "sprinklers", "names": ["sprinkler system", "irrigation system", "lawn sprinklers", "sprinkler heads"],
      "care": "Each spring, turn the water on slowly, run every zone and look for broken or tilted heads, clogged "
              "nozzles and leaks, and aim the heads at the lawn rather than the driveway. Adjust the controller's "

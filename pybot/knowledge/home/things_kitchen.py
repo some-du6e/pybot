@@ -89,7 +89,10 @@ THINGS = [
              "minutes after.",
      "problems": "A range hood that's weak or noisy usually has clogged grease filters, so clean those first. If the "
                  "fan won't run, check the breaker and the switch; a rattle often means a loose filter or a damper flap "
-                 "stuck in the duct, and a motor that hums but won't spin needs replacing."},
+                 "stuck in the duct, and a motor that hums but won't spin needs replacing.",
+     "lifespan": "A range hood usually lasts about 10 to 15 years, and often longer, since the fan motor is the "
+                 "main part that wears out. Cleaning the grease filters regularly keeps the motor from "
+                 "straining."},
     {"id": "disposal", "names": ["garbage disposal", "garbage disposer", "waste disposal", "food disposal",
                                  "garbage disposal unit", "insinkerator", "garburator"],
      "care": "Run cold water before, during and for about 15 seconds after using it, and feed food in a little at a "
@@ -175,5 +178,9 @@ THINGS = [
                  "minutes usually needs replacing after 2 to 3 years.",
      "clean": "Empty the bin, pull out the main brush and cut away tangled hair, then pop off the side brushes and "
               "clear their axles. Tap out or rinse the filter, and wipe the cliff sensors underneath, the bumper and "
-              "the charging contacts with a dry microfiber cloth."},
+              "the charging contacts with a dry microfiber cloth.",
+     "lifespan": "A robot vacuum usually lasts about 4 to 6 years, and often longer if you replace the battery, "
+                 "which typically fades after 2 to 3 years, and keep the brushes and filter fresh. Batteries, "
+                 "brushes and wheels are cheap to swap, so it's usually worth keeping until the main board or "
+                 "motor fails."},
 ]

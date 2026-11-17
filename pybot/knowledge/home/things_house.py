@@ -117,7 +117,10 @@ THINGS = [
                  "you have a spare.",
      "clean": "Sweep or vacuum, then mop with warm water and a little dish soap or a pH-neutral tile cleaner, changing "
               "the water when it gets dirty. Scrub the grout lines with a baking soda paste (hydrogen peroxide for "
-              "stains) and a stiff brush, rinse, and dry the floor with a microfiber cloth so it doesn't streak."},
+              "stains) and a stiff brush, rinse, and dry the floor with a microfiber cloth so it doesn't streak.",
+     "lifespan": "Ceramic and porcelain tile floors can last 50 years or more, so the grout usually goes first: "
+                 "it may need resealing every year or two and regrouting after 10 to 15 years. Cracked tiles "
+                 "can be replaced one at a time if you keep a few spares."},
     {"id": "deck", "names": ["deck", "decks", "wood deck", "wooden deck", "composite deck", "decking"],
      "not": ["deck of cards", "card deck", "tarot", "deck builder", "deckbuilding", "slide deck", "pitch deck",
              "presentation", "powerpoint", "on deck", "ship", "cruise", "skateboard", "tape deck", "flight deck",
@@ -166,7 +169,10 @@ THINGS = [
              "where needed, keep plants trimmed back from it, and repaint wood siding every 5 to 10 years.",
      "clean": "Wet it with a garden hose, scrub from the bottom up with a soft brush and water with a little dish soap "
               "or a siding cleaner, then rinse from the top down. Add oxygen bleach for mildew; a pressure washer on a "
-              "low setting is fine for vinyl if you spray straight on, never up under the laps."},
+              "low setting is fine for vinyl if you spray straight on, never up under the laps.",
+     "lifespan": "Vinyl siding usually lasts about 20 to 40 years, fiber cement 30 to 50, and wood 20 to 40 "
+                 "with repainting every 5 to 10 years. Warping, cracks, soft spots, peeling paint inside the "
+                 "house or rising energy bills are signs it needs replacing."},
     {"id": "driveway", "names": ["driveway", "asphalt driveway", "concrete driveway", "gravel driveway"],
      "care": "Sweep it and hose off dirt now and then, clean oil spots quickly, and fill cracks as soon as they appear "
              "so water can't widen them. Seal asphalt every two to three years and concrete every few years with a "
@@ -176,7 +182,10 @@ THINGS = [
                  "and a sunken concrete slab can often be lifted by mudjacking instead of being replaced.",
      "clean": "Sweep it, soak up fresh oil spots with cat litter or baking soda, and scrub old ones with a degreaser or "
               "dish soap and a stiff brush. A pressure washer and degreaser work on concrete, but use a garden hose "
-              "and push broom on asphalt, which a strong pressure washer can damage."},
+              "and push broom on asphalt, which a strong pressure washer can damage.",
+     "lifespan": "An asphalt driveway usually lasts about 15 to 20 years, a concrete one 25 to 40, and pavers "
+                 "can go 40 or more if the base is good. Sealing asphalt every few years and filling cracks "
+                 "early keeps water from breaking it up."},
     {"id": "patio", "names": ["patio", "paver patio", "concrete patio", "stone patio", "pavers"],
      "not": ["patio door", "patio doors", "patio furniture", "patio heater", "patio umbrella", "patio set"],
      "clean": "Sweep it, then scrub with warm water, a little dish soap and a stiff broom, and rinse well. For moss and "
@@ -189,7 +198,10 @@ THINGS = [
      "problems": "A leaning fence usually has a rotted or loose post, which needs resetting in fresh concrete or "
                  "bracing with a steel post repair spike. Loose or cracked boards can be refastened with exterior "
                  "screws or swapped out, a sagging gate needs an anti-sag kit or a diagonal brace, and gray, splintering "
-                 "wood needs cleaning and a fresh coat of stain or sealer."},
+                 "wood needs cleaning and a fresh coat of stain or sealer.",
+     "lifespan": "A pressure-treated wood fence usually lasts about 15 to 20 years, cedar 15 to 30, vinyl 20 to "
+                 "30 or more, chain link 15 to 20 and aluminum or wrought iron decades. Staining wood every few "
+                 "years and keeping soil and sprinklers off the bottom boards adds years."},
     {"id": "grill", "names": ["grill", "gas grill", "charcoal grill", "bbq grill", "barbecue grill", "pellet grill",
                               "propane grill"],
      "not": ["grill me", "grilled cheese", "dental grill", "grillz"],
