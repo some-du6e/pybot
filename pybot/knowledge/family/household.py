@@ -43,7 +43,10 @@ ENTRIES = [
      "not": GRAND + ["dog", "cat", "pet", "work", "job", "balance", "balancing", "career", "office",
                       # the user is the child: family.parents.closer
                       "with my parents", "with my mom", "with my mum", "with my dad", "with my mother",
-                      "with my father", "with my folks"],
+                      "with my father", "with my folks",
+                      # siblings: family.siblings.bond
+                      "with my siblings", "with my brother", "with my brothers", "with my sister",
+                      "with my sisters", "my sister and i", "my brother and i", "my siblings and i"],
      "answers": ["Quality time is mostly regular, phone-free moments: family dinners a few nights a week, a weekly "
                  "game or movie night, bedtime chats, and weekend walks, bike rides or cooking together. Short "
                  "one-on-one dates with each child, even 20 minutes doing what they choose, make everyone feel "

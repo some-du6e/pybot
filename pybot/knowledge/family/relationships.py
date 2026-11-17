@@ -261,7 +261,9 @@ ENTRIES = [
                  "building up."]},
     {"id": "family.missing_family",
      "any": ["miss my family", "miss my parents", "miss my mom", "miss my mum", "miss my dad", "miss home",
-             "miss them", "missing my family", "missing home", "homesick*"],
+             "miss them", "missing my family", "missing home", "homesick*", "moved away from my family",
+             "moving away from my family", "away from my family", "far from my family", "far away from my family",
+             "living away from my family", "live away from my family"],
      "not": GRAND + ["friend", "friends", "boyfriend", "girlfriend", "dog", "cat", "pet"],
      "answers": ["Missing them is normal and usually eases after the first few months. Set up a regular video "
                  "call, like Sunday evenings, keep a family group chat going with photos of your day, and plan "

@@ -88,7 +88,19 @@ class FamilyOccasionsTest(unittest.TestCase):
              "family.celebrate.holiday_gathering_ideas"),
             ("I want more quality time with my dad but we're both busy.", "family.parents.closer"),
             ("What's family?", "glossary.def:family"),
+            ("My older sister just moved out and the house is so quiet. How do I get used to it?",
+             "family.siblings.moved_out"),
+            ("Our daughter left for college last week and I can't stop crying. How do I cope?",
+             "family.parents.empty_nest"),
+            ("My brothers and I need to split the care for our dad after his fall. Where do we start?",
+             "family.parents.share_care"),
+            ("I live far away from my family and I feel so homesick. Any advice?", "family.missing_family"),
+            ("Can we spend more quality time together, my sister and I? We're always busy.",
+             "family.siblings.bond"),
+            ("What does a ring bearer do?", "glossary.does:ring bearer"),
         ])
+        self.assertEqual(respond("I just moved out and my new apartment feels so empty. How do I furnish it?").note,
+                         "home.moving.empty_place")
         self.assertEqual(respond("We're going on a family picnic. Any meal ideas?").note, "food.picnic")
         self.assertIn("Thanksgiving", respond("Our whole family gets together for Thanksgiving. What are some "
                                               "fun things to do?").text)

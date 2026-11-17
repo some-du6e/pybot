@@ -158,7 +158,8 @@ ENTRIES = [
                "bedroom"]],
      "not": ["types of", "kinds of", "what type of", "what kind of",
              "nest", "kids moved out", "children moved out", "lonely", "loneliness", "miss", "missing", "divorce",
-             "passed away", "died"],
+             "passed away", "died", "son moved out", "daughter moved out", "youngest moved out", "kids left",
+             "children left", "left for college", "cope", "coping", "sad"],
      "answers": ["Congrats on the new place! Furnish it a piece at a time instead of all at once: start with what you use "
                  "every day, like a good bed, a sofa or comfy chair and a table, then add a rug, lamps and curtains, "
                  "which make a room feel finished fast. Plants, art and secondhand finds fill in the rest with "

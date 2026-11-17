@@ -88,6 +88,34 @@ TERMS = [
      "use": "A family therapist helps relatives talk and solve problems together, like conflict, divorce, a blended "
             "family, grief or a child's behavior, by spotting unhelpful patterns and teaching better ways to "
             "communicate. Look for a licensed marriage and family therapist (LMFT)."},
+    # wedding party
+    {"term": "best man",
+     "def": "The best man is the groom's right-hand person at a wedding, usually his brother or closest friend. He "
+            "helps plan the bachelor party, keeps the rings safe until the ceremony, stands beside the groom and "
+            "gives a toast at the reception."},
+    {"term": "maid of honor", "aka": ["matron of honor", "maid of honour", "matron of honour"],
+     "def": "The maid of honor is the bride's right-hand person at a wedding, usually her sister or closest friend "
+            "(a matron of honor if she's married). She helps plan the bridal shower and bachelorette party, helps "
+            "the bride get ready, holds her bouquet during the vows and often gives a toast."},
+    {"term": "bridesmaid",
+     "def": "A bridesmaid is one of the bride's close friends or relatives chosen to stand with her at the wedding. "
+            "Bridesmaids help with the shower and bachelorette party, wear matching or coordinated dresses, and "
+            "walk down the aisle before the bride."},
+    {"term": "groomsman", "aka": ["groomsmen"],
+     "def": "A groomsman is one of the groom's close friends or relatives chosen to stand with him at the wedding. "
+            "Groomsmen often help seat guests as ushers, wear matching suits, and walk the bridesmaids down the "
+            "aisle."},
+    {"term": "ring bearer",
+     "def": "The ring bearer is usually a young boy, often a nephew or little cousin, who walks down the aisle "
+            "before the bride carrying a pillow with the rings (often fake ones, with the best man keeping the real "
+            "rings)."},
+    {"term": "flower girl",
+     "def": "The flower girl is usually a young girl, often a niece or little cousin, who walks down the aisle just "
+            "before the bride, scattering petals or carrying a small bouquet."},
+    {"term": "officiant", "aka": ["wedding officiant"],
+     "def": "An officiant is the person who leads a wedding ceremony and makes the marriage official, like a "
+            "priest, rabbi, judge or a friend who gets ordained online. They guide the vows and ring exchange and "
+            "sign the marriage license."},
     {"term": "vow renewal", "aka": ["renewal of vows", "vow renewal ceremony"],
      "def": "A vow renewal is a ceremony where a married couple repeat or rewrite their wedding vows, often on a big "
             "anniversary like the 10th, 25th or 50th. It can be a simple backyard gathering or a second wedding, "

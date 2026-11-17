@@ -8,7 +8,7 @@
 
 import re
 
-from .words import PARENTS
+from .words import KIDS, PARENTS, SIB
 
 _THANKS = re.compile(r"\bthanksgiving\b")
 _NEW_YEAR = re.compile(r"\bnew year")
@@ -43,6 +43,42 @@ ENTRIES = [
                  "before tests, look over your homework or essays, and help you break big projects into steps. If "
                  "a subject is beyond them, they can find you a tutor or talk with your teacher, and just checking "
                  "in on how school is going helps you stay on track."]},
+    {"id": "family.siblings.moved_out",
+     "any": ["moved out", "moving out", "moves out", "left for college", "went off to college", "went away to college",
+             "left home", "leaving home", "moved away", "moving away", "moved across the country"],
+     "also": [SIB + ["siblings", "brother", "sister"],
+              ["sad", "miss", "missing", "lonely", "cope", "coping", "hard", "quiet", "empty", "strange", "weird",
+               "upset", "deal with", "get used to"]],
+     "not": ["my son", "my daughter", "my kids", "my child", "empty nest", "my parents moved", "we moved",
+             "i moved", "i am moving", "pack*", "movers", "boxes"],
+     "answers": ["It's normal to feel a bit lost when a brother or sister moves out: the house gets quieter and "
+                 "routines change. Keep a regular call or game night going online, plan a visit or a sleepover at "
+                 "their new place, and use the extra space and time to try something new for yourself."]},
+    {"id": "family.parents.empty_nest",
+     "any": ["empty nest*", "moved out", "left for college", "went off to college", "went away to college",
+             "left home", "kids are gone", "house feels empty", "house is so quiet", "house feels so quiet",
+             "all grown up and gone"],
+     "also": [KIDS + ["my youngest", "my oldest", "my last", "our youngest", "empty nest*"],
+              ["sad", "miss", "missing", "lonely", "cope", "coping", "hard", "quiet", "empty", "lost", "adjust*",
+               "deal with", "get used to", "purpose", "cry*", "empty nest*"]],
+     "not": ["pack*", "movers", "boxes", "deposit", "rent", "furnish*", "dorm room", "what to bring", "budget",
+             "brother", "sister", "sibling*", "pet", "dog", "cat"],
+     "answers": ["Empty-nest feelings are really common: pride and relief mixed with real sadness and a too-quiet "
+                 "house. Keep in touch with a regular call or text rhythm without hovering, and use the new time "
+                 "for yourself: reconnect with your partner or friends, pick up an old hobby, or try a class or "
+                 "volunteering. For most parents the sadness eases within a few months."]},
+    {"id": "family.parents.share_care",
+     "any": ["take care of our parents", "take care of our mom", "take care of our dad", "take care of our mother",
+             "take care of our father", "care for our parents", "care for our mom", "care for our dad",
+             "caring for our parents", "caring for our mom", "caring for our dad", "share the care",
+             "sharing the care", "split the care", "splitting the care", "help with our parents", "help with our mom",
+             "help with our dad", "help more with mom", "help more with dad", "do more for our parents"],
+     "also": [SIB + ["siblings", "brother", "sister", "brothers", "sisters"]],
+     "answers": ["Hold a family meeting, by video if you live apart, and list everything your parent needs: "
+                 "appointments, bills, medications, groceries, visits and house jobs. Then split it by what each "
+                 "person can really give: a nearby sibling might do visits and drives, while siblings farther away "
+                 "handle bills, insurance calls and online orders or chip in for paid help. A shared calendar or "
+                 "group chat keeps everyone updated and gives the main caregiver regular breaks."]},
     {"id": "family.celebrate.holiday_gathering_ideas",
      "any": ["celebration ideas", "party ideas", "gathering ideas", "ideas", "activities", "activity",
              "things to do", "what to do", "what can we do", "fun", "games"],
