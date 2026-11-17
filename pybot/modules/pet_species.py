@@ -53,6 +53,9 @@ _FOODS = (r"(fruits?|vegetables?|veggies?|apples?|bananas?|carrots?|lettuce|grap
 _FILL = (r"((a|an|some|any|the|little|bit|of|few|piece|pieces|small|amount|tiny|slice|slices|bite|bites|raw|cooked"
          r"|plain|fresh|frozen|dried|canned|boiled|baked|unseasoned|human|my|our) ){0,5}")
 ASPECTS = [
+    ("rental", [r"pet friendly (apartments?|rentals?|housing|homes?|places?|buildings?|hotels?|condos?|flats?|cities)",
+                r"landlords?", r"\blease\b", r"\brent(al|als|ing)?\b", r"(apartments?|rentals?|buildings?|places?) (that|which)"
+                r" allow", r"allow (pets|dogs|cats)"]),
     ("benefits", [r"benefits?\b", r"advantages?\b", r"\bpros\b", r"good things about",
                   r"why (should|would) (i|we|you|someone|people) (get|adopt|have|own)"]),
     ("insurance", [r"insur\w*"]),
@@ -75,7 +78,8 @@ ASPECTS = [
                    r"\ballergies (are|is|act up|flare)",
                    r"(cats?|dogs?|pets?|breeds?) (that are |which are )?hypoallergenic"]),
     ("happy", [r"(is|are) (\w+ ){0,2}happy\b", r"signs? (of|that) (a |my |your )?(\w+ )?(is |are )?(happy|content)",
-               r"tell if (\w+ ){1,3}(is|are) happy", r"make (\w+ ){0,2}happy", r"happier", r"keep (\w+ ){0,2}happy"]),
+               r"tell if (\w+ ){1,3}(is|are) happy", r"how (do|can|will) (i|you) know (if|whether) (\w+ ){1,3}happy"]),
+    ("keep_happy", [r"make (\w+ ){0,2}happy", r"happier", r"keep (\w+ ){0,2}happy"]),
     ("lifespan", [r"how long (do|does|will|can|would|could|did|should|might) (\w+ ){0,4}(live|last|survive)\w*",
                   r"life ?spans?", r"life expectancy", r"how old (do|does|can|will|could|would) (\w+ ){0,3}(get|live|grow)",
                   r"(average|typical|normal|usual) (age|life)\b", r"how many years (do|does|will|can|would|could)",
@@ -278,7 +282,7 @@ def food_aspect(sid, focus, aspect, yesno=False):
 
 
 # An aspect no row in the parent chain has a cell for borrows this one's.
-FALLBACK = {"vacation": "left_alone", "sitter": "vacation", "happy": "toys", "benefits": "good_pet", "feeding": "food", "treats": "food", "milk": "treats", "toxic": "treats", "not_eating": "illness",
+FALLBACK = {"vacation": "left_alone", "sitter": "vacation", "keep_happy": "toys", "benefits": "good_pet", "feeding": "food", "treats": "food", "milk": "treats", "toxic": "treats", "not_eating": "illness",
             "vomiting": "illness", "health": "illness", "fleas": "health", "teeth": "health", "weight": "feeding",
             "temperature": "housing", "cleaning": "housing", "supplies": "housing", "nails": "grooming",
             "bathing": "grooming", "chewing": "toys", "toys": "exercise", "exercise": "toys", "litter": "training",
@@ -291,6 +295,12 @@ ANY_PET = frozenset(("vet_choose", "sitter", "microchip", "insurance", "adopt", 
 # Asks that count only in the ask clause: "I'm adopting a kitten next week. Any tips?" wants
 # kitten care, not how to adopt.
 _ASK_ONLY = frozenset(("adopt", "foster"))
+
+# Adoption as context counts only for process asks: "I want to adopt a pet. Where should I start?"
+# (not "I'm thinking about adopting a pet. How do I choose?", which is about which pet).
+_PROCESS = re.compile(r"\b(where (do|should|can|would) (i|we) (start|begin|go|look)|how (does|do) (it|this|that|adoption|the"
+                      r" process) work|what is the process|what (are|is) the (steps|process)|how do (i|we) (start|begin|go"
+                      r" about it))\b")
 
 # Asks that defer to their context: "My rabbit stopped eating. Should I be worried?", "What should
 # I do?". They take the context's aspect even when they name one of their own (a vet visit).
@@ -332,7 +342,8 @@ _NEWS = re.compile(r"\b(just|finally|recently) (got|adopted|bought|brought home|
 _WARM = ("How exciting! ", "Congratulations on your new pet! ", "What a fun addition! ")
 # Grief, a lost or escaped pet: not a care question.
 _LOSS = re.compile(r"\b(died|passed away|passed on|death|put down|put to sleep|euthan\w*|rainbow bridge"
-                   r"|grieving|grief|mourning|lost my|lost our|ran away|went missing|is missing|escaped)\b")
+                   r"|grieving|grief|mourning|lost my|lost our|ran away|went missing|is missing|escaped"
+                   r"|rehom\w*|surrender\w*|(new|good|loving|forever|another) home for|give (him|her|them|it|my \w+) away)\b")
 # Asks where another module answers for pets in general (transport_modes' car trip advice is
 # written for dogs), so a species-specific cell needs to outrank it.
 _BONUS = {"travel": 0.08}
@@ -528,7 +539,7 @@ class PetSpecies(object):
         defer = bool(_DEFER.search(focus))
         if (aspect is None and _bare(focus, species_words)) or defer:
             found = find_aspect(flat.replace(focus, " ") if focus in flat else "", last=True)
-            if found in _ASK_ONLY and sid != "pet":
+            if found in _ASK_ONLY and not (sid == "pet" and _PROCESS.search(focus)):
                 found = None
             if found is not None:
                 aspect = found

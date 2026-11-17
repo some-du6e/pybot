@@ -69,12 +69,13 @@ SPECIES = [
      "happy": ("A happy pet eats and plays normally, has a relaxed body and seeks you out: in dogs, a loose, wagging tail "
                "and soft eyes; in cats, slow blinks, purring, kneading and a tail held high. New hiding, changes in "
                "appetite or destructive habits can mean stress or pain, so check with your vet."),
-     "exercise": ("Indoors, try fetch down a hallway, tug-of-war, hide-and-seek with treats, puzzle feeders and a mini "
-                  "agility course of cushions and boxes for dogs; for cats, wand toys, cat trees and a laser pointer that "
-                  "ends on a toy they can catch. Short training sessions tire pets out as much as running does."),
+     "exercise": ("Most dogs need 30 minutes to 2 hours of activity a day depending on breed and age, and cats about 20 "
+                  "to 30 minutes of active play. Indoors, try fetch down a hallway, tug-of-war, hide-and-seek with treats "
+                  "and puzzle feeders, or wand toys and a cat tree for cats."),
      "benefits": "", "kids": "", "seniors": "", "breeds": "", "toys": "", "food": "", "feeding": "", "grooming": "",
      "good_pet": "", "illness": "", "health": "", "vet_visit": "", "introduce": "", "naming": "", "travel": "",
      "training": "", "weight": "", "supplies": "", "temperature": "", "cleaning": "", "nails": "", "bathing": "",
      "teeth": "", "fleas": "", "toxic": "", "not_eating": "", "vomiting": "", "litter": "", "scratching": "",
-     "sleep": "", "noise": "", "chewing": "", "companionship": "", "lifespan": "", "milk": ""},
+     "sleep": "", "noise": "", "chewing": "", "companionship": "", "lifespan": "", "milk": "", "rental": "",
+     "keep_happy": ""},
 ]
