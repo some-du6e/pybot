@@ -195,3 +195,20 @@ Round 4 (task #42, L1-w20, 2026-11-17):
 - Hijacks outside this area, filed as tasks: sports `generic.live` answers apparel trend asks ("basketball shoes,
   what's popular right now?") with "I can't see live scores"; five fashion test routes now lose to weather,
   shopping, sports and walking modules.
+
+Round 5 (task #79, L2-w27, 2026-11-17): item x aspect, nothing merged
+
+- Built and measured, 10 evals: a wardrobe item x aspect module (what to pair it with, fit, how many, can I wear it
+  to work or to a wedding, popular shapes, cuts and styles), brands for 28 more kinds, "popular colors" with no time
+  cue from the trend rows' `colors`, snow and storm outfits, and a records guard for "most popular X right now".
+  None changed a val reply, and the one dev reply that changed scored the same, so none could pass the gate: val's
+  24 Fashion prompts don't ask these. Build them only alongside a real gain. Findings and the fixes that were
+  written are in tasks #366 (records), #367 (Fashion misroutes) and #368 (weather wear).
+- The worst finds are wrong-topic: "What are some popular shapes?" with glasses, an engagement ring, earrings, a bag
+  or nails named gets math's 2D shapes; "popular fits" for jeans gets how jeans should fit; snow outfits get the
+  shoveling tip.
+- A "popular materials" entry that answered from buying.py's plain-item material cells cost 2 val replies. Those
+  cells ignore the context (comfy pants at home got wool dress trousers, a gym tee got 100% cotton), and item words
+  have other senses ("window shades", "frames"). Gate item cells on the context, and test the other senses.
+- Bisect cheaply: switch one change off per eval after a rebase; unchanged replies are cached, so an eval that
+  changes nothing takes under a minute even on a loaded machine.
