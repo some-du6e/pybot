@@ -125,3 +125,16 @@ Notes:
 - Removing every `pets.*` fallback topic changes 15 dev and 8 val replies (val: 7 worse, 1 better),
   mostly through the follow-up question other answers borrow from the topic; only 4 dev prompts take a
   fallback tip as the answer, and those score 0.85 to 0.91, so val's Pets losses are not on those rows.
+- Human-advice rows answering pet asks (task #259): `pet_wellbeing.py` answers stress, separation
+  anxiety, teeth and bad breath, sleep hours, car sickness, sneezing, cat itching, noise fear, fleas in
+  the house, first aid kits and disaster plans for cats, small pets, birds and "my pet" (`for_kind`
+  words each answer for the species named; dogs keep their own entries). health.stress, dental,
+  immune, cuts_burns and hydration (`topics/food_health.py` PETS), sleep.hours_needed and the health
+  `_shared.PETS` group veto pet words. `pet_people.py` answers asks about people and animals (a child
+  scared of dogs, shelter volunteering, therapy and support animals). pet_species counts "I have a
+  fish/bird" as keeping one. Senses rows stop CAT scans, Cat 6 cables, the cat-cow pose and cooked
+  rabbit from picking pets rows. The vetoes and these entries moved 0 dev and 0 val replies; the val
+  win (+0.139, 281b0bf4) came from probing 60 dev-style Pets prompts and answering the 9 that reached a
+  fallback row (food ingredients, cat collars and fleas, home prep for an adopted pet, rescue vs
+  shelter, dog alone, dog hikes). Keeping only fallback-module replies from such a probe is the
+  cheapest way to find val's Pets gaps, but three more rounds (task #459) moved nothing.
