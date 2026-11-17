@@ -87,7 +87,20 @@ each), so val per category is noise; read it as a check, never a target.
   "where can I find" outscored "events"); `events.general` took any "What can I do?" worry once
   the message was live; `transport_modes` read a bare "why do I" as a benefits ask ("why do I
   feel pushed back when the car speeds up?" got car benefits); `fridge_life` took "is eating less
-  meat good for the climate?"; `space.news` took "can regular people go to space now?".
+  meat good for the climate?" and "is fish good for your brain?" (its bare "good for");
+  `space.news` took "can regular people go to space now?".
+- Batch 4 (`everyday_tables.py`): table-driven answers, one row per animal, nutrient or plant,
+  for "How long do owls live?" (56 wild and farm animals; pets keep their own rows), "What foods
+  are high in vitamin D?" (12 nutrients; iron, calcium, fiber, protein and B12 have their own
+  entries) and "What is the life cycle of a sunflower?". Almost every wild-animal lifespan got
+  the bare fallback before. Plus single facts the flat val subjects missed, found by probing in
+  the dev shapes ("I'm learning about stars. Why do stars die?"). Eval +0.04 (val 1 better).
+- The val school rows that sit near 0% (language, time, astronomy, hygiene) did not move in any
+  batch: about 250 entries moved 7 val replies, all in other categories. Whatever those rows ask,
+  it isn't a missing everyday or textbook answer in these subjects; word questions (#134) and
+  time zones (#103) are the likeliest owners.
+- The gate's import limit (30 s) is wall time: at load average 10+ a 5 s CPU warm-up reads as
+  35 s. Eval again when the load drops; main moving forces a fresh eval.
 
 ## Near misses worth keeping in tests
 
