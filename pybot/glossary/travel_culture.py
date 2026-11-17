@@ -5,68 +5,69 @@ what the thing is, when or where it happens, and the one thing a visitor should 
 TERMS = [
     # holidays and festivals around the world
     {"term": "thanksgiving", "aka": ["thanksgiving day"],
-     "def": "Thanksgiving is a holiday for giving thanks for the year's blessings, held on the fourth Thursday of "
-            "November in the US (the second Monday of October in Canada). Families gather for a big meal of roast "
-            "turkey, stuffing, mashed potatoes, cranberry sauce and pumpkin pie, a tradition traced to the Pilgrims' "
-            "1621 harvest feast with the Wampanoag."},
+     "def": "Thanksgiving is the American harvest holiday on the fourth Thursday of November (Canada's comes on "
+            "the second Monday of October), when families give thanks over a big meal of roast turkey, stuffing, "
+            "mashed potatoes, cranberry sauce and pumpkin pie. It traces back to the Pilgrims' 1621 harvest feast "
+            "with the Wampanoag people."},
     {"term": "christmas", "aka": ["christmas day", "xmas"],
-     "def": "Christmas is the Christian holiday on December 25 that celebrates the birth of Jesus, and it's also a "
-            "family holiday for people of many backgrounds. Traditions include decorating a tree, exchanging gifts, "
+     "def": "Christmas, on December 25, is when Christians celebrate the birth of Jesus, and many people of other "
+            "backgrounds keep it as a family holiday too. Traditions include decorating a tree, exchanging gifts, "
             "Santa Claus, carols, church services and a big festive meal."},
     {"term": "easter", "aka": ["easter sunday"],
-     "def": "Easter is the most important Christian holiday, celebrating the resurrection of Jesus on a Sunday in "
-            "March or April, after the 40 days of Lent. Traditions include church services, a family meal, "
+     "def": "Easter Sunday, in March or April, is the most important day of the Christian year: it marks the "
+            "resurrection of Jesus and ends the 40 days of Lent. Traditions include church services, a family meal, "
             "decorated and chocolate eggs, egg hunts and the Easter Bunny."},
     {"term": "hanukkah", "aka": ["chanukah", "hanukah"],
-     "def": "Hanukkah is the eight-day Jewish festival of lights, in November or December, remembering the "
-            "rededication of the Temple in Jerusalem, when one day's oil burned for eight days. Families light one "
-            "more candle on the menorah each night, eat fried foods like latkes and jelly doughnuts, and play "
-            "dreidel."},
+     "def": "Hanukkah, the Jewish festival of lights, lasts eight nights in November or December. It recalls the "
+            "rededication of the Temple in Jerusalem, when one day's oil burned for eight days, so families light "
+            "one more candle on the menorah each night, eat fried latkes and jelly doughnuts, and play dreidel."},
     {"term": "passover", "aka": ["pesach"],
-     "def": "Passover (Pesach) is a Jewish spring festival of seven or eight days in March or April, remembering the "
-            "Israelites' escape from slavery in Egypt. It begins with the Seder, a family meal that retells the "
-            "story with symbolic foods, and people eat matzah, flat unleavened bread, instead of bread all week."},
+     "def": "Passover (Pesach) is a Jewish spring festival of seven or eight days in March or April that recalls "
+            "how the Israelites escaped slavery in Egypt. It opens with the Seder, a family meal that retells the "
+            "story with symbolic foods, and all week people eat matzah, a flat unleavened bread, instead of bread."},
     {"term": "ramadan", "aka": ["ramadhan", "ramzan"],
-     "def": "Ramadan is the Islamic holy month when Muslims fast from dawn to sunset, with no food or drink, and "
-            "focus on prayer, reflection and charity. Each evening's fast is broken with a meal called iftar, often "
-            "starting with dates and water, and the month ends with the festival of Eid al-Fitr. Its dates move "
-            "about 11 days earlier each year."},
+     "def": "During Ramadan, the ninth month of the Islamic calendar, Muslims fast every day between dawn and "
+            "sunset, with no food or drink, and focus on prayer, reflection and charity. Each evening the fast is "
+            "broken with a meal called iftar, often starting with dates and water, and the month closes with the "
+            "festival of Eid al-Fitr. It starts about 11 days earlier each year."},
     {"term": "eid al fitr", "aka": ["eid", "eid ul fitr", "eid al-fitr", "eid mubarak"],
      "def": "Eid al-Fitr, the \"festival of breaking the fast,\" is the joyful Muslim holiday that ends Ramadan, with "
             "morning prayers at the mosque, new clothes, family visits, sweets and gifts of money for children. Eid "
             "al-Adha, about two months later, honors Abraham's faith, and families share meat with relatives and "
             "the poor."},
     {"term": "diwali", "aka": ["deepavali", "divali"],
-     "def": "Diwali is the Hindu festival of lights, celebrated over five days in October or November by Hindus, "
-            "Sikhs and Jains. Families light oil lamps called diyas, make rangoli patterns, set off fireworks, share "
-            "sweets and pray to the goddess Lakshmi for prosperity, celebrating the victory of light over darkness."},
+     "def": "Diwali, or Deepavali, is India's biggest festival: five days of lights in October or November, kept "
+            "by Hindus, Sikhs and Jains. Homes glow with clay oil lamps (diyas) and colorful rangoli patterns, "
+            "people set off fireworks, swap sweets and pray to Lakshmi, goddess of wealth, marking light's win over "
+            "darkness."},
     {"term": "holi", "aka": ["holi festival", "festival of colors", "festival of colours"],
-     "def": "Holi is the Hindu festival of colors, held in March at the full moon, when people throw bright colored "
-            "powder and water at each other in the streets to welcome spring and celebrate good triumphing over "
-            "evil. If you join in, wear old white clothes and rub oil on your skin and hair so the color washes out."},
+     "def": "Holi, the Hindu festival of colors, falls on the full moon in March: crowds throw bright powder and "
+            "colored water at each other to welcome spring and celebrate good beating evil. If you join in, wear "
+            "old white clothes and rub oil on your skin and hair so the color washes out."},
     {"term": "lunar new year", "aka": ["chinese new year"],
-     "def": "Lunar New Year, or Chinese New Year, falls between late January and mid-February and is the biggest "
-            "holiday in China and much of East Asia, each year named for one of 12 zodiac animals. Families gather "
-            "for a reunion dinner, give red envelopes of money, set off firecrackers and watch lion and dragon "
-            "dances, ending 15 days later with the Lantern Festival."},
+     "def": "Lunar New Year (Chinese New Year) is the biggest holiday in China and much of East Asia, landing "
+            "between late January and mid-February, with each year named for one of 12 zodiac animals. Families "
+            "gather for a reunion dinner, give red envelopes of money, set off firecrackers and watch lion and "
+            "dragon dances, and the season ends 15 days later with the Lantern Festival."},
     {"term": "kwanzaa",
-     "def": "Kwanzaa is a week-long celebration of African American culture and heritage, from December 26 to "
-            "January 1, created in 1966. Each night families light a candle on a kinara for one of seven "
-            "principles, like unity (umoja) and creativity (kuumba), and it ends with a feast called karamu."},
+     "def": "Kwanzaa, from December 26 to January 1, honors African American culture and heritage and was "
+            "created in 1966. Each night families light one candle on a kinara for one of seven principles, like "
+            "unity (umoja) and creativity (kuumba), and the week ends with a feast called karamu."},
     {"term": "halloween", "aka": ["all hallows eve"],
      "def": "Halloween, on October 31, grew from the Celtic festival of Samhain, when people believed the boundary "
             "between the living and the dead grew thin. Today it's a night of costumes, trick-or-treating for "
             "candy, carved jack-o'-lanterns and haunted houses."},
     {"term": "day of the dead", "aka": ["dia de los muertos", "día de los muertos", "dia de muertos",
                                         "día de muertos"],
-     "def": "The Day of the Dead (Día de los Muertos) is a Mexican holiday on November 1 and 2, when families honor "
-            "loved ones who have died. They build home altars called ofrendas with photos, orange marigolds, "
+     "def": "On November 1 and 2, Mexican families keep the Day of the Dead (Día de los Muertos) to honor "
+            "relatives who have died. They build home altars called ofrendas with photos, orange marigolds, "
             "candles, sugar skulls and the person's favorite foods, and gather at cemeteries with music and food. "
             "It's a joyful remembrance, not a Mexican Halloween."},
     {"term": "cinco de mayo",
-     "def": "Cinco de Mayo, May 5, marks Mexico's victory over the French army at the Battle of Puebla in 1862. It's a "
-            "small holiday in most of Mexico but a big celebration of Mexican culture in the US, with parades, "
-            "mariachi music and food. Mexico's Independence Day is September 16."},
+     "def": "Cinco de Mayo (May 5) remembers the day in 1862 when a smaller Mexican army beat French troops "
+            "at the Battle of Puebla. In most of Mexico it's a minor holiday, but in the US it has become a big "
+            "party for Mexican culture, with parades, mariachi music and food; Mexico's Independence Day is "
+            "September 16."},
     {"term": "carnival", "aka": ["carnaval", "rio carnival", "brazilian carnival", "venice carnival",
                                  "carnival in rio", "carnival of venice"],
      "sense": ["rio", "brazil", "brazilian", "venice", "venetian", "lent", "samba", "trinidad", "mardi", "parade",
@@ -75,14 +76,15 @@ TERMS = [
             "costumes, music and street parties. Rio de Janeiro's is the most famous, with samba schools parading "
             "in the Sambadrome and street parties called blocos, while Venice's is known for elaborate masks."},
     {"term": "mardi gras", "aka": ["fat tuesday"],
-     "def": "Mardi Gras, French for \"Fat Tuesday,\" is the last day of feasting before Lent, in February or early "
-            "March. In New Orleans it caps weeks of parades where riders on floats throw beads to the crowds, with "
-            "jazz, costumes and king cake, a ring of sweet dough with a tiny plastic baby hidden inside."},
+     "def": "Mardi Gras means \"Fat Tuesday\" in French: the last day of feasting before Lent, in February or "
+            "early March. New Orleans marks it with weeks of parades where riders on floats throw beads to the "
+            "crowds, plus jazz, costumes and king cake, a ring of sweet dough with a tiny plastic baby hidden "
+            "inside."},
     {"term": "oktoberfest",
-     "def": "Oktoberfest is the world's biggest beer festival, held in Munich for about 16 days from mid or late "
-            "September to the first Sunday of October. Millions of visitors drink liter mugs of beer in huge tents, "
-            "eat pretzels and roast chicken, and many wear lederhosen and dirndls. It began in 1810 with a royal "
-            "wedding."},
+     "def": "Munich's Oktoberfest is the world's biggest beer festival, running about 16 days from mid or late "
+            "September to the first Sunday of October. Millions of visitors drink liter mugs of beer in huge "
+            "tents, eat pretzels and roast chicken, and many wear lederhosen and dirndls; it began in 1810 with a "
+            "royal wedding."},
     {"term": "christmas market", "aka": ["christmas markets", "weihnachtsmarkt", "german christmas market"],
      "def": "A Christmas market is an outdoor holiday market, a tradition from Germany and Austria, open from late "
             "November to Christmas Eve, with wooden stalls selling ornaments, crafts, gingerbread, sausages and "
@@ -113,10 +115,10 @@ TERMS = [
             "dash ahead of six bulls through the narrow old-town streets to the bullring each morning at 8 a.m. "
             "It's dangerous, so most visitors watch from a rented balcony."},
     {"term": "songkran", "aka": ["thai new year", "songkran festival"],
-     "def": "Songkran is the Thai New Year, celebrated April 13 to 15 with a nationwide water fight: people soak "
-            "everyone in the streets with buckets and water guns, and gently pour water over Buddha statues and "
-            "elders' hands for good luck. Chiang Mai and Bangkok throw the biggest parties, so keep your phone in a "
-            "waterproof pouch."},
+     "def": "Songkran, the Thai New Year from April 13 to 15, turns the whole country into a giant water "
+            "fight: people soak everyone in the streets with buckets and water guns, and gently pour water over "
+            "Buddha statues and elders' hands for good luck. Chiang Mai and Bangkok throw the biggest parties, so "
+            "keep your phone in a waterproof pouch."},
     {"term": "loy krathong", "aka": ["yi peng"],
      "def": "Loy Krathong is a Thai festival at the full moon in November, when people float small baskets called "
             "krathongs, made of banana leaves with candles and flowers, on rivers to let go of bad luck and honor "
