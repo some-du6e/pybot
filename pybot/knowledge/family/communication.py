@@ -35,7 +35,9 @@ ENTRIES = [
      "also": [KIDS],
      "not": _NOT_HOME + ["baby", "babies", "newborn*", "infant*", "speech", "speech delay", "nonverbal", "autis*",
                          "divorce*", "separat*", "died", "death", "passed away", "sex", "puberty", "period",
-                         "periods", "adopted", "adoption", "therap*", "doctor", "school counselor"],
+                         "periods", "adopted", "adoption", "therap*", "doctor", "school counselor", "shy",
+                         "friend", "friends", "make conversation", "making conversation", "strangers", "social skills",
+                         "public speaking", "skills", "teach my", "teaching my", "teach them", "teach kids"],
      "answers": ["Put your phone down and get on their level, ask open questions like 'What was the best part of "
                  "your day?' instead of 'How was school?', and listen without jumping in to fix, lecture or judge. "
                  "Naming their feeling ('That sounds really frustrating') shows you get it and keeps them talking. "

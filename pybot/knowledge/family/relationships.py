@@ -310,8 +310,10 @@ ENTRIES = [
      "any": ["stay in touch", "keep in touch", "stay connected", "keep connected", "communicat*", "contact",
              "live far", "lives far", "far away", "long distance", "smartphone*", "the internet",
              "technology", "tech savvy", "video call*", "video chat*", "call them", "talk to them",
-             "stay close", "keep close", "stay close to them", "another state", "different state", "another country",
-             "different country", "across the country", "overseas", "abroad", "far from", "miles away"],
+             "stay close", "keep close", "stay close to them", "in another state", "in a different state",
+             "in another country", "in a different country", "across the country", "live overseas", "lives overseas",
+             "living overseas", "live abroad", "lives abroad", "living abroad", "moved overseas", "moved abroad",
+             "far from us", "far from me", "miles away"],
      "also": [GRAND],
      # spoiling and house rules are family.grandparents.boundaries ("How can I talk to them about it?")
      "not": ["dementia", "alzheimer*", "rights", "custody", "visitation", "gift*", "present*", "spoil*",
