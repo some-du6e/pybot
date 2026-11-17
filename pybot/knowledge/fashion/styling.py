@@ -407,7 +407,7 @@ _BETTER_FOR = [
 
 
 def _dress_better(turn, ctx):
-    if has_phrase(turn, _OWN_STYLE) or has(turn, _ACCESSORIES) or _SHOPPING_FOR.search(turn.text):
+    if has_phrase(turn, _OWN_STYLE) or has(turn, _ACCESSORIES):
         return ""
     ask = set((turn.focus or turn.text).split())
     if has_phrase(turn, _LOOK_RICH):
@@ -437,6 +437,8 @@ def _dress_better(turn, ctx):
                 "shirt, plain tees, a crewneck sweater, a navy blazer, white leather sneakers and brown boots or "
                 "loafers, and have a tailor hem your trousers. Stick mostly to neutrals and add a good watch and a "
                 "leather belt.")
+    if _SHOPPING_FOR.search(turn.text):
+        return ""   # "I'm looking for new jeans that look more polished": the jeans rows answer
     for words, text in _BETTER_FOR:
         if has(turn, [w for w in words if " " not in w]) or has_phrase(turn, [w for w in words if " " in w]):
             return text
