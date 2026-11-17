@@ -56,7 +56,6 @@ _ALWAYS = _rx(
     r"|when will (?:the )?(?:rain|snow|storm|heat|wind)\w*|umbrella (?:today|tonight|tomorrow)|jacket (?:today|tonight|tomorrow)"
     r"|(?:weather|forecast|rain|snow)(?: \w+){0,2} (?:for |over |on )?(?:the weekend|next week|saturday|sunday|monday|tuesday|wednesday|thursday|friday)"
     r"|what time (?:is|does) (?:the )?(?:sunset|sunrise|sun set|sun rise|sun go down|sun come up)"
-    r"|will the weather be|is the weather (?:going|supposed) to be|weather (?:going|supposed) to be"
     r"|what is the (?:water|sea|ocean|lake) temperature|(?:water|sea|ocean) temperature (?:today|now|right now|this \w+)"
     r"|fishing report|surf report|snow report|ski report|snow conditions|how is the surf|surf (?:like|looking)"
     r"|waves (?:like|looking|today)|tide times?|when is (?:high|low) tide"
@@ -134,6 +133,8 @@ _BARE_WEATHER = re.compile(r"^(?:so |and |hey |hi )?(?:what is|how is|what will|
                            r"(?: going to be| gonna be| be| look| looking| doing)?(?: like)?"
                            r"(?: (?:here|outside|out there|out|where i am|where you are|right now|now|today|tonight|tomorrow"
                            r"|this \w+|for (?:today|tonight|tomorrow|this \w+)))? ?\??$")
+# "Will the weather be nice?" (picnic on Saturday) but not "...nice in Lisbon in October?"
+_WEATHER_BE = re.compile(r"^(?:will|is) the weather (?:be|going to be|supposed to be)(?: \w+){0,2} ?\??$")
 # The user telling us the weather is not asking for it: "It's a beautiful sunny day today."
 _STATED = re.compile(r"^(?:it is|it was|it has been|it will be|it looks like|it feels like|it is going to be|we are having|we have)\b")
 
@@ -143,11 +144,6 @@ _CONCEPT = re.compile(r"^(?:how (?:do|does|is|are|can|could) (?:\w+ ){0,5}(?:wor
                       r"|decide|set|price|chosen|named|change|vary)\b"
                       r"|why (?:do|does|is|are|did|do we|does it) |what (?:causes|determines|affects|makes) "
                       r"|what (?:does|do) (?:\w+ ){1,4}mean\b|what (?:is|are) (?:a|an) \w+(?: \w+)? \??$)")
-
-# "Will the weather be nice in May?", "What's the bus fare usually?": a month, a season or "usually"
-# without a schedule or place cue asks about what is typical, not about now.
-_TYPICAL = _rx(r"in (?:january|february|march|april|may|june|july|august|september|october|november|december"
-               r"|spring|summer|autumn|fall|winter)|usually|typically|normally|on average|year round|all year")
 
 # "Are there any big ones?", "Do you know any?": an availability ask about something named earlier.
 _EXISTS = re.compile(r"^(?:are there|is there|do you know|do you have any|know of|where can i|any (?:good|big|popular) ones"
@@ -183,9 +179,7 @@ def _clauses(turn):
 def _live_clause(s, text, own):
     if _CONCEPT.match(s):
         return False
-    if _TYPICAL.search(s) and not (_SCHEDULE.search(s) or _LOCAL.search(s)):
-        return False
-    if _ALWAYS.search(s) or _LOCAL.search(s) or _BARE_WEATHER.match(s):
+    if _ALWAYS.search(s) or _LOCAL.search(s) or _BARE_WEATHER.match(s) or _WEATHER_BE.match(s):
         return True
     if _LOCAL_WORD.search(s) and not _TRAVEL.search(text):
         return True
