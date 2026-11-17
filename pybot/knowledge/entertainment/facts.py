@@ -213,7 +213,9 @@ ENTRIES = [
     {"id": "ent.facts.kpop_groups",
      "any": ["k pop", "kpop", "korean pop"],
      "also": [["group", "groups", "band", "bands", "idols", "popular", "famous", "biggest", "best", "who are"]],
-     "not": ["right now", "lately", "these days", "this year", "currently"],
+     # How idols train and debut is music.genre.kpop_training.
+     "not": ["right now", "lately", "these days", "this year", "currently", "train", "trained", "training",
+             "trainee*", "audition*", "debut*"],
      "answers": ["The biggest K-pop groups are BTS, BLACKPINK, Stray Kids, TWICE, SEVENTEEN, aespa, ENHYPEN and NewJeans, "
                  "and BTS is the most successful of all, with several Billboard Hot 100 number ones. BLACKPINK is the "
                  "biggest girl group in the world."]},

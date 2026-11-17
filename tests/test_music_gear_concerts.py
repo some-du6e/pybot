@@ -8,7 +8,7 @@ from pybot import Bot
 
 # (message, module, entry the reply must come from, a word the reply must contain)
 CASES = [
-    ("Do I need a computer to use a MIDI controller?", "knowledge", "music.gear.midi_sound", "no sound"),
+    ("Do I need a computer to use a MIDI controller?", "knowledge", "music.gear.midi_sound", "silent"),
     ("My son got a MIDI keyboard for Christmas but it makes no noise. Is it broken?", "knowledge",
      "music.gear.midi_sound", "USB"),
     ("How do I hook up my MIDI controller to GarageBand?", "knowledge", "music.gear.midi_connect", "USB cable"),
@@ -16,7 +16,7 @@ CASES = [
      "music.gear.quiet_drums", "practice pad"),
     ("Is there a way to practise drumming quietly in a flat?", "knowledge", "music.gear.quiet_drums", "pad"),
     ("Is a 61-key keyboard enough for a beginner or do I need 88 keys?", "knowledge", None, "88"),
-    ("What size keyboard should an adult beginner buy?", "knowledge", "music.gear.keyboard_keys", "88 keys"),
+    ("What size keyboard should an adult beginner buy?", "knowledge", "music.gear.keyboard_keys", "88-key"),
     ("Do I really need weighted keys to learn piano?", "knowledge", "music.gear.weighted_keys", "finger strength"),
     ("I have really short fingers. Can I still learn guitar?", "knowledge", "music.gear.small_hands",
      "short-scale"),
@@ -24,7 +24,7 @@ CASES = [
     ("Analog or digital synth for a beginner, which is better?", "knowledge", "music.gear.synth_analog_digital",
      "circuits"),
     ("What's a good beginner synthesizer?", "knowledge", "music.gear.first_synth", "MicroFreak"),
-    ("Is it rude to push to the front at a concert?", "knowledge", "music.concert.short_view", "open space"),
+    ("Is it rude to push to the front at a concert?", "knowledge", "music.concert.short_view", "fair game"),
     ("I'm pretty short and I can never see the stage at gigs. Any tricks?", "knowledge", "music.concert.short_view",
      "barrier"),
     ("We always get separated in the crowd at festivals. How do we stay together?", "knowledge",

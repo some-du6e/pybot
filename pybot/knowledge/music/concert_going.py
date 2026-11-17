@@ -22,10 +22,10 @@ ENTRIES = [
      "also": [_SHOW],
      "not": _NOT_MUSIC + ["seat*", "seated", "row"],
      "ask": "",
-     "answers": ["Moving into open space is fine, but pushing past packed groups is rude, since those people got there "
-                 "early. If you're short, arrive early for a spot on the barrier, or stand near the sound desk, a raised "
-                 "area or the sides, where the crowd thins. A friendly ask works too: people often let a shorter fan "
-                 "slip in front."]},
+     "answers": ["Slipping into a gap that opens up is fair game, but shoving through people packed tight is bad "
+                 "form, since they probably waited hours for that spot. Shorter fans do best on the barrier (be "
+                 "there when doors open), on a step or slope at the back, or by the sound desk, where there's "
+                 "often a little clearance. Asking politely works more often than you'd think."]},
     {"id": "music.concert.stay_together",
      "any": ["lose my friends", "lost my friends", "lose each other", "lost each other", "losing each other",
              "get separated", "got separated", "getting separated", "stay together", "staying together",

@@ -166,7 +166,9 @@ ENTRIES = [
      "any": ["spotify"],
      "also": [["apple music"], ["difference", "different", "better", "vs", "versus", "or", "compare*", "which",
                                 "switch*", "pros and cons"]],
-     "not": ["release*", "upload*", "my song*", "my music", "distribut*", "royalt*", "paid", "pay artists"],
+     # Moving a library across is music.stream.transfer_playlists.
+     "not": ["release*", "upload*", "my song*", "my music", "distribut*", "royalt*", "paid", "pay artists",
+             "transfer*", "migrate", "import*", "export*", "move my", "bring over", "my playlists"],
      "ask": "",
      "answers": ["Spotify has the best playlists and recommendations, a free tier with ads, and podcasts and "
                  "audiobooks in the same app; Apple Music has no free tier but includes lossless and spatial audio "

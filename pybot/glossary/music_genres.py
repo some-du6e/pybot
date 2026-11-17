@@ -100,6 +100,10 @@ TERMS = [
      "def": "Trap is a style of hip-hop from the US South, especially Atlanta, in the early 2000s, known for booming "
             "808 bass, rapid-fire hi-hats and dark synths. T.I., Gucci Mane and Young Jeezy pioneered it, and its "
             "sound now runs through most chart rap, from Migos and Future to Travis Scott."},
+    {"term": "drill music", "aka": ["drill rap", "uk drill", "chicago drill", "brooklyn drill", "ny drill"],
+     "def": "Drill is a dark, menacing style of rap that started in Chicago around 2011 with Chief Keef, then spread "
+            "to London, where UK drill added sliding 808 bass lines, and to Brooklyn with Pop Smoke. Its violent "
+            "lyrics often refer to real gang rivalries, which is why police have pushed to take some videos down."},
     {"term": "grime music", "aka": ["grime"], "sense": _MUSIC + ["mc", "mcs", "london", "uk"],
      "def": "Grime is British electronic rap from East London in the early 2000s, with fast 140 BPM beats, raw "
             "synth sounds and rapid-fire MCing. Wiley and Dizzee Rascal pioneered it, and Skepta and Stormzy later "

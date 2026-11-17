@@ -80,9 +80,14 @@ TERMS = [
     {"term": "world music",
      "def": "World music is a broad label for traditional and popular music from around the globe, especially outside "
             "the English-speaking mainstream, like Afrobeat, flamenco, qawwali and bossa nova."},
-    {"term": "afrobeats", "aka": ["afrobeat"],
+    {"term": "afrobeats",
      "def": "Afrobeats is a pop music style from West Africa, especially Nigeria and Ghana, mixing local rhythms with "
             "hip-hop, dancehall and R&B, with stars like Burna Boy and Wizkid."},
+    # Not the same genre as afrobeats, which took its name decades later.
+    {"term": "afrobeat",
+     "def": "Afrobeat is a 1970s style from Nigeria, created by Fela Kuti, that mixes West African highlife and "
+            "Yoruba rhythms with jazz and funk in long, horn-driven grooves, often with political lyrics. Tony "
+            "Allen, its drummer, shaped the beat."},
     {"term": "flamenco",
      "def": "Flamenco is a passionate art form from southern Spain combining guitar, singing, rhythmic hand clapping "
             "and dramatic dance with stamping footwork."},

@@ -17,7 +17,10 @@ TRENDS = [
     {"id": "media.songs", "timely": True, "rank": 2,
      "any": ["song*", "single*", "tune*", "hit", "hits", "track*"],
      "not": _NOT_MUSIC + ["single parent*", "single mom*", "single dad*", "singles", "track my", "tracking",
-                          "track and field", "race track*", "fitness track*", "on track"],
+                          "track and field", "race track*", "fitness track*", "on track",
+                          # Why hits sound alike is music.genre.pop_sounds_same, not what is charting.
+                          "sound the same", "sound alike", "sound so similar", "sound similar", "same chords",
+                          "four chords", "formula*"],
      "answer": "Songs that have been everywhere lately include Espresso by Sabrina Carpenter, Birds of a "
                "Feather by Billie Eilish, Die With a Smile by Lady Gaga and Bruno Mars, APT. by Rose and "
                "Bruno Mars, and Not Like Us by Kendrick Lamar. For this week's biggest songs, check the "
