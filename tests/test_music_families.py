@@ -29,6 +29,10 @@ CASES = [
     ("What are bagpipes?", "glossary", "glossary.def:bagpipes", "drones"),
     ("What is a steel drum?", "glossary", "glossary.def:steel drum", "Trinidad"),
     ("What's a cajón?", "glossary", "glossary.def:cajon", "Peru"),
+    ("I'm seeing my favorite band live on Friday. Any tips for taking photos at the concert?", "knowledge",
+     "music.concert.photography", "shutter"),
+    ("I want to get into rap. Do you know anything about hip hop?", "glossary", "glossary.explain:hip hop",
+     "Kendrick"),
 ]
 
 # Share a family or superlative word but ask something else.

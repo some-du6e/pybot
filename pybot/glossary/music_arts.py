@@ -250,7 +250,7 @@ TERMS = [
     {"term": "blues",
      "def": "The blues is a genre that grew from African American work songs and spirituals in the American South in "
             "the late 1800s. It often uses a 12-bar pattern and expresses hardship and heartache, and it shaped "
-            "jazz, rock and R&B."},
+            "jazz, rock and R&B. B.B. King, Muddy Waters and Robert Johnson are blues legends."},
     {"term": "rock music", "aka": ["rock and roll", "rock n roll", "rock"],
      "sense": _MUSIC,
      "def": "Rock is a genre built on electric guitar, bass and drums that grew out of 1950s rock and roll. It ranges "
@@ -261,7 +261,7 @@ TERMS = [
     {"term": "hip hop", "aka": ["hip-hop", "hiphop", "rap", "rap music"],
      "def": "Hip-hop is a music and culture that started in the Bronx, New York, in the 1970s. The music centers on "
             "rapping (rhythmic, rhyming lyrics) over beats, and the culture also includes DJing, breakdancing and "
-            "graffiti."},
+            "graffiti. Kendrick Lamar, Drake, Jay-Z, Tupac and Cardi B are some of its biggest names."},
     {"term": "r&b", "aka": ["r and b", "rhythm and blues", "rnb"],
      "def": "R&B (rhythm and blues) is a genre that began in African American communities in the 1940s, mixing blues, "
             "gospel and jazz. Modern R&B features smooth vocals and grooves, from artists like Beyoncé, Usher and SZA."},
@@ -275,7 +275,8 @@ TERMS = [
             "and chamber music."},
     {"term": "electronic music", "aka": ["edm", "electronic dance music"],
      "def": "Electronic music is made mainly with synthesizers, drum machines and computers. EDM (electronic dance "
-            "music) covers dance styles like house, techno, trance and dubstep, played by DJs at clubs and festivals."},
+            "music) covers dance styles like house, techno, trance and dubstep, played by DJs at clubs and festivals. "
+            "Daft Punk, Calvin Harris and Avicii are some of its best-known artists."},
     {"term": "reggae",
      "def": "Reggae is a music genre from Jamaica in the late 1960s, with a relaxed offbeat rhythm and a heavy bass "
             "line. Bob Marley made it famous worldwide, and its lyrics often speak about love, peace and justice."},
@@ -291,7 +292,8 @@ TERMS = [
             "in the late 1960s with bands like Black Sabbath. Metallica and Iron Maiden are famous metal bands."},
     {"term": "gospel music", "aka": ["gospel"], "sense": _MUSIC + ["church", "choir"],
      "def": "Gospel music is Christian music rooted in African American churches, known for powerful choir vocals, "
-            "call-and-response singing and joyful energy. It shaped soul and R&B."},
+            "call-and-response singing and joyful energy. It shaped soul and R&B, and Mahalia Jackson and Kirk "
+            "Franklin are gospel stars."},
     {"term": "soul music", "aka": ["soul"], "sense": _MUSIC,
      "def": "Soul music blends gospel and R&B, born in 1950s and 1960s America, with emotional vocals and grooves. "
             "Aretha Franklin, Ray Charles and Otis Redding are soul legends."},

@@ -69,4 +69,14 @@ ENTRIES = [
      "answers": ["That's exciting, seeing a favorite act live is the best! Check the venue's bag and camera rules "
                  "ahead of time, plan to arrive early for merch and a good spot, and bring earplugs and a charged "
                  "phone. Who are you going to see?"]},
+    {"id": "music.concert.photography",
+     "any": ["photo*", "picture*", "pics", "camera*", "shoot", "shooting", "film", "filming", "record video*"],
+     "also": [["concert*", "gig", "gigs", "live show*", "live music", "on stage", "festival*", "performance*"]],
+     "not": ["ticket*", "allowed to bring", "how much", "price*", "sell", "selling", "photo booth*", "wedding*"],
+     "weight": 0.15,
+     "ask": "",
+     "answers": ["For concert photos, use a fast shutter speed (1/250 s or faster) to freeze movement and a wide "
+                 "aperture like f/1.8 to f/2.8 for the low light, raise the ISO as needed and skip the flash, which "
+                 "is usually banned. On a phone, tap the performer to set exposure, avoid digital zoom and shoot "
+                 "bursts during the brightest stage lighting."]},
 ]
