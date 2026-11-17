@@ -107,7 +107,8 @@ ASPECTS = [
                    r"|check ?up|appointment|visit)", r"what (happens|will happen|do they do|will they do) (at|during)",
                    r"(vet|veterinar\w*|check ?up) (visit|appointment|trip)s? (\w+ ){0,3}(expect|prepare|nervous|stress\w*)",
                    r"(upcoming|first|next) (vet|check ?up)", r"carriers?\b",
-                   r"(vet|veterinar\w*) (visit|appointment|trip|exam)s?\b"]),
+                   r"(vet|veterinar\w*) (visit|appointment|trip|exam)s?\b", r"(taking|bringing|took|brought) (\w+ ){0,3}to"
+                   r" the vet", r"vet for the first time", r"first (vet|veterinary) (visit|appointment|trip|check ?up)"]),
     ("vomiting", [r"vomit\w*", r"throw\w* up", r"cough\w* up", r"threw up", r"puk\w*", r"hair ?balls?", r"regurgitat\w*",
                   r"being sick", r"sick (on|all over|everywhere)"]),
     ("not_eating", [r"(not|stopped|stop|quit|refus\w*|will not|does not|do not|did not|has not|have not|had not"
@@ -137,7 +138,7 @@ ASPECTS = [
     ("health", [r"health (problems?|issues?|concerns?|risks?|conditions?)", r"(medical|common) (problems?|issues?|conditions?)",
                 r"diseases?", r"prone to", r"(keep|stay) (\w+ ){0,2}healthy", r"\bhealth\b"]),
     ("teeth", [r"\bteeth\b", r"\btooth\b", r"dental", r"(brush\w*|clean\w*) (\w+ ){0,3}teeth", r"bad breath", r"\bgums?\b"]),
-    ("vet", [r"how often (\w+ ){0,5}(vets?|veterinar\w*|check ?ups?)\b", r"\bvets?\b", r"veterinar\w*", r"check ?ups?", r"vaccin\w*", r"\bshots?\b", r"\bjabs?\b", r"boosters?",
+    ("vet", [r"how often (\w+ ){0,8}(vets?|veterinar\w*|check ?ups?)\b", r"\bvets?\b", r"veterinar\w*", r"check ?ups?", r"vaccin\w*", r"\bshots?\b", r"\bjabs?\b", r"boosters?",
              r"spay\w*", r"neuter\w*", r"castrat\w*", r"\bfixed\b"]),
     ("weight", [r"over ?weight", r"\bobes\w*", r"\bfat\b", r"chubby", r"(gain\w*|put on|putting on|lose|losing|lost) (\w+ )?weight",
                 r"weight (loss|gain|problems?|issues?)", r"too (heavy|thin|skinny)", r"\bskinny\b", r"underweight",
@@ -147,6 +148,7 @@ ASPECTS = [
                  r"feeding (schedule|routine|times?|guide\w*|amounts?|plan|chart|frequency)", r"portions?\b",
                  r"(times|meals) (a|per|each) (day|week)", r"over ?feed\w*", r"under ?feed\w*", r"(feed|feeding) too much",
                  r"(is|are|seems|always) (\w+ )?hungry", r"(begs?|begging) for food"]),
+    ("brand", [r"\bbrands?\b"]),
     ("milk", [r"\bmilk\b", r"dairy", r"lactose"]),
     ("treats", [r"treats?\b", r"snacks?\b", r"(can|could|should|do|does|may) (i |we |you )?(give|feed|offer) (\w+ ){0,3}"
                 + _FILL + _FOODS, r"(can|could|do|does|should|may|will) (\w+ ){1,3}(eat|have|drink) " + _FILL + _FOODS,
@@ -188,7 +190,7 @@ ASPECTS = [
     ("travel", [r"car (ride|rides|trip|trips|travel|journey)s?", r"road trips?", r"\bfly\w* with", r"on (a|the) plane",
                 r"airlines?", r"travel\w* with", r"take (\w+ ){0,2}(on (a|the) (trip|plane|road)|with (me|us))",
                 r"(bring|take|taking|bringing) (\w+ ){0,3}(with (me|us)|along|on (the|a|our|my) (trip|vacation|holiday|flight"
-                r"|plane|cruise|road trip))", r"(can|should|could|may) (i|we) (bring|take) (my|our|the|him|her|them)\b"]),
+                r"|plane|cruise|road trip))", r"(can|should|could|may) (i|we) (bring|take) (my|our|the|him|her|them)\b(?!.*\bto the (vet|groomer|doctor)\b)"]),
     ("introduce", [r"introduc\w*", r"(meet|meeting) (\w+ ){0,2}(new|other)"]),
     ("indoor_outdoor", [r"(indoors?|inside) or (outdoors?|outside)", r"(outdoors?|outside) or (indoors?|inside)",
                         r"\bgo outside", r"let (\w+ ){0,2}(go )?out(side|doors)?\b",
@@ -292,7 +294,7 @@ def food_aspect(sid, focus, aspect, yesno=False):
 
 
 # An aspect no row in the parent chain has a cell for borrows this one's.
-FALLBACK = {"choosing": "good_pet", "vacation": "left_alone", "sitter": "vacation", "keep_happy": "toys", "feeding": "food", "treats": "food", "milk": "treats", "toxic": "treats", "not_eating": "illness",
+FALLBACK = {"choosing": "good_pet", "vacation": "left_alone", "sitter": "vacation", "keep_happy": "toys", "brand": "food", "feeding": "food", "treats": "food", "milk": "treats", "toxic": "treats", "not_eating": "illness",
             "vomiting": "illness", "health": "illness", "fleas": "health", "teeth": "health", "weight": "feeding",
             "temperature": "housing", "cleaning": "housing", "supplies": "housing", "nails": "grooming",
             "bathing": "grooming", "chewing": "toys", "toys": "exercise", "exercise": "toys", "litter": "training",
@@ -357,6 +359,10 @@ _LOSS = re.compile(r"\b(died|passed away|passed on|death|put down|put to sleep|e
 # Asks where another module answers for pets in general (transport_modes' car trip advice is
 # written for dogs), so a species-specific cell needs to outrank it.
 _BONUS = {"travel": 0.08}
+
+# Products a brand ask can be about; anything else ("What's a good brand for my cat?") means food.
+_PRODUCTS = frozenset(("litter_brand", "litter", "toys", "grooming", "bathing", "housing", "treats", "fleas", "teeth", "supplies",
+                       "insurance", "chewing", "nails"))
 
 # Curiosity facts, not care: "How fast can a horse run?", "How big do rabbits get?"
 _FACT = re.compile(r"\bhow (fast|high|far|strong|smart|heavy|tall|big|large|many teeth|many legs) (can|do|does|is|are|will"
@@ -568,6 +574,14 @@ class PetSpecies(object):
                 found = "adopt"
             if found is not None:
                 aspect, from_context = found, True
+        # "What's a good brand?" names no product: the product is the context's ("cat litter" -> litter).
+        if aspect == "litter" and {"brand", "brands"} & set(focus.split()):
+            aspect = "litter_brand"
+        if aspect == "brand":
+            product = find_aspect(focus.replace("brand", " "), _PRODUCTS) or context_aspect(turn, focus)
+            if product in _PRODUCTS:
+                # A litter brand is a product ask, not litter training: no row answers it.
+                aspect = "litter_brand" if product == "litter" else product
         if (_FACT.search(focus) and aspect != "lifespan") or _NATURE.search(focus):
             return []
         if aspect == "good_pet":

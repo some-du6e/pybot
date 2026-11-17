@@ -133,7 +133,14 @@ SPECIES = [
      "aging": ("Older cats do best with a senior food and more wet food, vet checks every six months with blood work, "
                "a warm bed, ramps or steps to favorite spots and a litter box with a low side. Weight loss, drinking "
                "more and stiffness are common in older cats and very treatable when caught early."),
-     "vet_visit": "", "illness": "", "health": "", "introduce": "", "litter": "", "scratching": "", "breeds": "",
+     "vet_visit": ("At a routine check-up the vet weighs your cat, takes her temperature, listens to her heart and "
+                   "lungs, checks her eyes, ears, teeth, skin and belly, and gives any vaccines due, like FVRCP or rabies. "
+                   "Bring her in a carrier with a familiar blanket, covered with a towel, plus her records and your "
+                   "questions."),
+     "brand": ("Popular, vet-trusted cat food brands include Royal Canin, Hill's Science Diet, Purina Pro Plan and "
+               "Wellness. Pick a complete and balanced formula for her life stage (look for the AAFCO statement) with a "
+               "named meat first, and mix in some wet food to keep her hydrated."),
+     "illness": "", "health": "", "introduce": "", "litter": "", "scratching": "", "breeds": "",
      "temperature": "", "cleaning": ""},
 
     {"id": "kitten", "parent": "cat",
@@ -151,6 +158,12 @@ SPECIES = [
      "milk": ("Kittens shouldn't have cow's milk, which gives them diarrhea. A kitten under four weeks old needs its "
               "mother or a kitten milk replacer like KMR from a bottle, and after weaning, water and kitten food are "
               "all she needs."),
+     "vet_visit": ("A kitten's first vet visit includes a full nose-to-tail exam, her first FVRCP vaccine, deworming and "
+                   "a stool test, and often an FeLV and FIV test. The vet will set a booster schedule every 3 to 4 weeks "
+                   "until about 16 weeks and talk about spaying or neutering and flea prevention."),
+     "brand": ("Good kitten food brands include Royal Canin Kitten, Hill's Science Diet Kitten, Purina Pro Plan Kitten "
+               "and Wellness Complete Health Kitten. Choose a complete kitten formula with meat first, and feed it until "
+               "she's about a year old."),
      "vet": ("Kittens start vaccines at 6 to 8 weeks, with FVRCP boosters every 3 to 4 weeks until about 16 weeks and "
              "rabies at 12 to 16 weeks. The vet will also deworm her, test for FeLV and FIV, and plan spaying or "
              "neutering at around five or six months."),

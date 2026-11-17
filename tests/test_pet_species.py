@@ -60,6 +60,10 @@ class PetSpeciesTest(unittest.TestCase):
         ("Can my chickens eat watermelon rinds?", "chicken.treats"),
         ("We're getting baby chicks this spring. What temperature should the brooder be?", "chick.temperature"),
         ("I just brought home two guinea pigs!", "guinea_pig.overview"),
+        ("I'm worried about my cat's vet visit next week. What will happen?", "cat.vet_visit"),
+        ("I'm taking my new kitten to the vet for the first time. What will happen there?", "kitten.vet_visit"),
+        ("I need cat food recommendations. Which brand is best?", "cat.brand"),
+        ("How often should I take my cat to the vet?", "cat.vet"),
         ("I'm thinking about getting a rabbit for my daughter. Any advice?", "rabbit.kids"),
     ]
 
@@ -134,7 +138,6 @@ class PetSpeciesTest(unittest.TestCase):
         "What are some common signs of illness in cats?",
         "My cat stopped using her litter box. What should I do?",
         "My cat keeps scratching the couch.",
-        "I'm worried about my cat's vet visit next week. What will happen?",
         "How do I introduce my new kitten to my older cat?",
         "My dog and my cat don't get along. What can I do?",
         "I'm looking for a pet sitter for my dog this weekend.",
@@ -146,6 +149,7 @@ class PetSpeciesTest(unittest.TestCase):
         "We'd like to adopt a pet from a shelter. How does it work?",
         "I'm thinking about adopting a pet. What should I consider first?",
         "I work long hours. What kind of pet should I get?",
+        "What's a good litter brand for my kitten?",
     ]
 
     def test_left_alone(self):
