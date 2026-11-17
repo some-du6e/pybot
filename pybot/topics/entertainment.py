@@ -60,6 +60,55 @@ TOPICS += [
      "ask": "Who are you going to see?"},
 ]
 
+# The other senses and parts of "theater" (task #185): ent.theater answered a cinema seat, a home
+# theater system, an acting class and opera surtitles with Broadway picks.
+TOPICS += [
+    {"id": "ent.movie_theater",
+     "any": ["movie theater", "movie theaters", "movie theatre", "movie theatres", "cinema", "cinemas", "multiplex"],
+     "tip": "For the best seat, sit in the middle of a row about two-thirds of the way back, where the sound is "
+            "mixed, and book online to pick it. Recliners and premium screens like IMAX and Dolby Cinema cost more, "
+            "while matinees and discount Tuesdays are the cheapest.",
+     "ask": "What are you going to see?"},
+    {"id": "tech.home_theater",
+     "any": ["home theater", "home theaters", "home theatre", "home theatres", "home cinema", "home cinemas",
+             "surround sound", "media room"],
+     "tip": "A soundbar with a wireless subwoofer is the easiest big upgrade over TV speakers, and a 5.1 setup, an "
+            "AV receiver with five speakers and a subwoofer, adds true surround sound. Pair it with a 4K TV or "
+            "projector, sit about 1 to 1.5 screen diagonals away and dim the room.",
+     "ask": "How big is the room?"},
+    {"id": "ent.acting",
+     "any": ["acting class*", "drama class*", "theater class*", "theatre class*", "acting lesson*", "audition*",
+             "community theater", "community theatre", "drama club", "theater club", "theatre club", "school play",
+             "theater actor", "theatre actor", "stage actor", "learn acting", "learn to act", "drama school",
+             "amateur dramatics", "theater group", "theatre group", "improv class*", "acting career"],
+     "not": ["singing", "choir", "band", "orchestra", "tv show", "talent show", "reality show"],
+     "tip": "Join a community theater or take a beginner acting or improv class: most welcome newcomers, and you'll "
+            "work on voice, movement and making scenes feel real. For auditions, prepare a one-minute monologue "
+            "that suits you, learn it cold, and take small roles or crew jobs to build experience.",
+     "ask": "Is this for you or your child?"},
+    {"id": "ent.opera",
+     "any": ["opera", "operas", "opera house", "opera houses"],
+     "not": ["soap opera*", "opera browser", "oprah"],
+     "tip": "Most opera houses show surtitles, a translation above the stage or on your seatback, so you don't need "
+            "Italian or German; read the plot summary first. Start with a tuneful classic like La Boheme, Carmen or "
+            "The Magic Flute, and expect 2.5 to 3.5 hours with intermissions.",
+     "fact": "Opera tells a story mostly through singing, with an orchestra, sets and costumes. It began in Italy "
+             "around 1600, and Verdi, Puccini and Mozart wrote the most-performed works. Most performances run 2.5 "
+             "to 3.5 hours with intermissions, and surtitles translate the words.",
+     "ask": "Which opera are you seeing?"},
+    {"id": "ent.ballet",
+     "any": ["ballet", "ballets"],
+     "not": ["class", "classes", "lesson*", "learn*", "beginner*", "start ballet", "take ballet", "adult ballet",
+             "barre", "ballet flat*", "ballet shoe*", "ballet slipper*", "dancer*", "studio"],
+     "tip": "A ballet runs about two hours with one or two intermissions, and since nobody speaks, read the story in "
+            "the program first. Tchaikovsky's The Nutcracker, Swan Lake and Sleeping Beauty are perfect first "
+            "ballets; clap after big solos and at the end of each act.",
+     "fact": "Ballet is a classical dance form that tells a story through movement and music, without words. It "
+             "began in the Italian and French royal courts in the 1500s and 1600s, which is why its steps have "
+             "French names like plie and pirouette.",
+     "ask": "Which ballet are you seeing?"},
+]
+
 YESNO = {
     "ent.tv": {
         "worth:netflix|hulu|disney|max|hbo|prime video|paramount|peacock|apple tv|streaming|subscription*": "Yes, if "

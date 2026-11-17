@@ -295,10 +295,12 @@ TOPICS = [
      "tip": "Great board games include Ticket to Ride, Catan, Codenames, Carcassonne, Pandemic, Azul and Wingspan, plus party games like Exploding Kittens and Telestrations.",
      "ask": "How many players, and do you like strategy or party games?"},
     {"id": "ent.theater",
-     "any": ["theater", "theatre", "broadway", "opera", "ballet", "west end", "musicals", "stage show*", "musical theater", "musical theatre", "see a musical", "watch a musical", "broadway musical*"],
-     # Any theater ask; first-visit etiquette has its own topic in topics/entertainment.py.
+     "any": ["theater", "theatre", "broadway", "west end", "musicals", "stage show*", "musical theater", "musical theatre", "see a musical", "watch a musical", "broadway musical*"],
+     # Any stage ask; first-visit etiquette, opera, ballet, acting and the movie and home theater
+     # senses have their own topics in topics/entertainment.py.
+     "not": ["movie theater*", "movie theatre*", "home theater*", "home theatre*", "home cinema*"],
      "tip": "Long-running hits like The Lion King, Wicked, Hamilton and Les Miserables rarely disappoint. Midweek and matinee seats cost less, and same-day lotteries, rush tickets and discount booths like TKTS in New York cut prices further; arrive 20 minutes early.",
-     "fact": "Broadway is New York City's theater district, with 41 large theaters, and London's West End is its counterpart. The Phantom of the Opera is Broadway's longest-running show, with 13,981 performances from 1988 to 2023; Chicago is the longest still running, and The Lion King has grossed the most.",
+     "fact": "Theater began in ancient Greece, with plays staged at festivals for the god Dionysus in Athens in the 500s BC. Broadway, with 41 large theaters in New York, and London's West End are its big centers today. The Phantom of the Opera is Broadway's longest-running show, with 13,981 performances.",
      "ask": "What are you going to see?"},
     {"id": "ent.theme_parks",
      "any": ["amusement park*", "theme park*", "roller coaster*", "disney*", "universal studios", "six flags", "water park*"],
