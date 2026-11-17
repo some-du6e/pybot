@@ -28,6 +28,8 @@ from ..core import registry
 from ..core.types import Candidate
 from . import follow_up
 
+SCORE_TAKE_HOBBY = 0.81  # the same take when the message is about taking up a hobby ("I want a sporty pastime"):
+                         # over the sports module's fan takes (0.76 to 0.80), which talk about watching the sport
 SCORE_SKILL = 0.82    # a technique for the subject named ("portraits at night"): over the devices
                       # module's general photo tips (0.80), which answer every photo how-to alike
 SCORE_TAKE = 0.72     # the bot's take on the hobby the ask names: over topical knowledge and list
@@ -432,8 +434,8 @@ class HobbyTalk(object):
         if row is None or not row.get("take"):
             return None
         reply = _yes(row["take"]) if group in _YES_GROUPS else row["take"]
-        return Candidate(follow_up.close(turn, ctx, reply, row.get("ask", "")), SCORE_TAKE, self.name,
-                         "hobby.%s.take" % row["id"])
+        return Candidate(follow_up.close(turn, ctx, reply, row.get("ask", "")),
+                         SCORE_TAKE_HOBBY if hobby else SCORE_TAKE, self.name, "hobby.%s.take" % row["id"])
 
     def _likes(self, turn, ctx, focus, others, hobby):
         if not hobby or _NOT_HOBBY.search(turn.text):
@@ -480,8 +482,10 @@ class HobbyTalk(object):
                 return None
             named = named["row"]
         for facet, rx in _COLLECT_FACETS:
-            # The value, find and start facets must be asked; keeping things in order may be the context.
-            if not rx.search(focus if facet != "store" else turn.text):
+            # The value, find and start facets must be asked; keeping things in order may be the context,
+            # and so may starting one before a bare "Any tips?" ("I want to start collecting vinyl. Any tips?").
+            whole = facet == "store" or facet == "start" and _BARE_TIPS.search(focus) is not None
+            if not rx.search(turn.text if whole else focus):
                 continue
             if facet == "store" and _DISPLAY.search(focus) and not rx.search(focus):
                 return None

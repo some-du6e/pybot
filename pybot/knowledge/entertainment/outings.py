@@ -284,7 +284,10 @@ ENTRIES = [
      "any": ["vinyl", "vinyl records", "record collection", "collecting records", "record player*", "turntable*"],
      "also": [["start", "starting", "begin*", "collect*", "where", "first", "tips", "get into", "new to"]],
      "not": ["broken", "fix", "will not", "not working", "repair", "skipping", "floor*", "flooring", "plank*",
-             "siding", "fence", "window*", "wrap"],
+             "siding", "fence", "window*", "wrap",
+             # keeping a collection is hobby_talk's (pybot/knowledge/hobbies/collections.py)
+             "organiz*", "organis*", "store", "stored", "storing", "storage", "clean*", "display*", "shelf", "shelves",
+             "worth", "value", "valuable", "out of hand", "protect*", "condition", "warp*", "mess", "sort*"],
      "answers": ["Start with a decent turntable that has a built-in preamp, like the Audio-Technica AT-LP120X, and "
                  "powered speakers, then buy records you'll actually play: albums you love new, and classics from used "
                  "record shops and thrift stores. Store them upright away from heat, and clean them with a "

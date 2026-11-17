@@ -108,6 +108,17 @@ class SportyTest(HobbyTopicCase):
             "My blood pressure is high. What should I do?"])
 
 
+class HobbyTakeAndCollectionTest(HobbyTopicCase):
+    def test_a_sport_as_a_hobby_gets_the_hobby_take(self):
+        self.lands("hobby.swimming.take", ["I want an active new pastime. What do you think about swimming?"])
+        self.lands("hobby.golf.take", ["I'm looking for a sporty hobby. How about golf?"])
+        self.assertEqual(ask("What do you think about tennis?").module, "sports")
+
+    def test_starting_a_collection_before_a_bare_ask(self):
+        self.lands("hobby.collect.postcards.start", ["I'd like to start collecting postcards. Any tips?"])
+        self.lands("hobby.collect.comics.start", ["I'm thinking of starting a comic collection. Any advice?"])
+
+
 class ReadingTest(HobbyTopicCase):
     def test_library(self):
         self.lands("hobbies.reading.library_ebooks", ["Can I read library books on my Kindle for free?"])
