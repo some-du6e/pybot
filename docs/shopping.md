@@ -1,0 +1,36 @@
+# Shopping
+
+Knowledge files in `pybot/knowledge/shopping/`, one per sub-topic (task #48):
+
+| file | covers |
+|------|--------|
+| `trips.py` | clothes-shopping prep and tips; mall tips, best time to go, which stores, what to bring, finding a store, a lost child or item, parking, saving money; what to do in a mall or shopping district; outlets; Black Friday prep; holiday shopping; farmers markets; buying at flea markets, garage and estate sales |
+| `timing.py` | best time to buy, by item (TVs, laptops, phones, cars, mattresses, furniture, appliances, seasonal clothes, toys, outdoor gear, decorations) |
+| `sales.py` | sale events by kind of thing: "deals on furniture for Memorial Day. Any good sales?" |
+| `prices.py` | comparing prices (weight 0.2 over the device modules, which answer the device instead) |
+| `orders.py` | damaged or missing deliveries, no receipt, extended warranties, store memberships |
+| `returns.py` | return asks answered by what is asked (window, receipt, refund, shipping, sizes, worn items, labels) |
+| `money.py`, `debt.py` | emergency fund, rent share, saving for a goal from the user's own numbers, budget apps and categories; debt and budget asks by what is asked |
+| `gifts.py`, `registry.py` | gift ideas by interest and recipient, how much to spend, wrapping, regifting, returns, gift cards; registries |
+| `where.py` | where to buy, by item |
+| `lists.py` | how to make and use a shopping list; "can you help me make a list?" |
+
+## What the evals showed
+
+- The pool reuses a few contexts with many different asks: a birthday gift for a sibling, a new
+  laptop, new clothes for the weekend, a weekend mall trip, and writing a shopping list. Probe each
+  context with ten asks; the cells that moved dev and val were mall parking, the
+  shopping-list method, comparing prices, a sale event by kind, and the clothes-trip and
+  shopping-district asks that the product-buying area default (`shop.general`) answered.
+- Tables for plausible asks the pool lacks changed no dev or val reply: gift ideas by interest,
+  where to buy by item, returns, debt and budget details. They are kept for real users, but do not
+  expect them to move the gate; bundle them with a change that does.
+- Cell entries whose answer function can return "" must list every cell phrase in `any`: the
+  knowledge module proposes only its best entry, so an empty answer hides the next-best one
+  ("What's a good budgeting app?" lost the apps entry to an empty budget-cell answer).
+- Since the calibration change (entries touching the ask clause rank first), a generic row that
+  names the person in the ask ("What can I get my brother?") outranks an interest row matched in
+  the context ("He's obsessed with video games"). The relation, kids and coworker gift rows carry
+  the interest rows' phrases in `not` for that reason.
+- Store-policy asks ("Do you offer gift wrapping / price match / student discounts?") get the live
+  pointer from `shop.offer`; typical-practice answers may score better (task board).
