@@ -11,6 +11,35 @@ glossary's.
 
 from ._shared import CHILDREN, PETS, has
 
+# Someone else is the patient ("my sister is allergic to shrimp and had one"), so the answer says "they".
+OTHER_PERSON = CHILDREN + ["friend", "friend's", "husband", "wife", "partner", "boyfriend", "girlfriend", "mom", "mum",
+                           "mother", "dad", "father", "brother", "sister", "grandma", "grandpa", "coworker",
+                           "colleague", "roommate", "guest", "student", "someone", "somebody", "he", "she", "him",
+                           "her", "his"]
+
+# A known allergy met its trigger: something was eaten, touched or stung, or a reaction has started.
+ALLERGY_EXPOSED = ["ate", "eaten", "accidentally", "by accident", "swallowed", "ingested", "had some", "just had",
+                   "bit into", "took a bite", "exposed", "touched", "stung", "reaction", "reacting", "swelling",
+                   "swollen", "swell*", "hives", "breaking out", "broke out", "trouble breathing",
+                   "difficulty breathing", "hard to breathe", "can not breathe", "wheez*", "throat is", "throat feels"]
+
+ALLERGY_ASK = ["what should i do", "what do i do", "what can i do", "what to do", "what should we do", "what do we do",
+               "how do i help", "how can i help", "how should i help", "should i call", "call 911", "emergency",
+               "go to the er", "go to the hospital", "is it serious", "is this serious", "is that serious",
+               "what now", "help"]
+
+
+def _allergic_reaction(turn, ctx):
+    if has(turn, *OTHER_PERSON):
+        return ("Act fast: if they have an epinephrine auto-injector (EpiPen), help them use it in the outer thigh "
+                "and call 911, especially at any sign of trouble breathing, throat tightness, swelling of the lips "
+                "or tongue, vomiting or dizziness. Stay with them until help arrives, even if they start to feel "
+                "better, since symptoms can come back hours later.")
+    return ("Act fast: if you have an epinephrine auto-injector (EpiPen), use it in your outer thigh and call 911, "
+            "especially at any sign of trouble breathing, throat tightness, swelling of your lips or tongue, vomiting "
+            "or dizziness. Don't drive yourself, and keep someone with you, since symptoms can come back hours "
+            "later.")
+
 NOT_BURN = PETS + ["sunburn*", "sun burn*", "calorie*", "fat", "burn out", "burned out", "burnt out", "burnout",
                    "cd", "cds", "dvd", "rice", "toast", "food", "dinner", "cookies", "cake", "bread", "pizza",
                    "popcorn", "garlic", "the bottom", "heartburn", "candle*", "wood", "fuel", "fireplace",
@@ -148,6 +177,20 @@ ENTRIES = [
                  "or hydrocortisone cream eases the itching, and ibuprofen the pain. Call 911 for swelling of the "
                  "face or throat, trouble breathing, dizziness or hives spreading over the body, and use an EpiPen if "
                  "one was prescribed."],
+     "ask": ""},
+    # A known allergy met its trigger ("I am allergic to cashews and just had one by mistake, what now?").
+    # Hay fever and pets keep their own entries.
+    {"id": "health.first_aid.allergic_reaction",
+     "any": ["allerg*", "anaphyla*", "epipen*", "epi pen*", "epinephrine"],
+     "also": [ALLERGY_EXPOSED, ALLERGY_ASK],
+     "not": PETS + ["pollen", "hay fever", "seasonal", "dust", "dander", "mold", "pet allerg*", "prevent*",
+                    "avoid*", "safe to eat", "can i eat", "what can i eat", "what to eat", "recipe*", "snack*",
+                    "menu", "test*", "allergist",
+                    # Contact rashes from things on the skin are not an emergency.
+                    "detergent*", "soap*", "lotion*", "makeup", "cosmetic*", "shampoo*", "skincare", "skin care",
+                    "moisturizer*", "sunscreen*", "perfume*", "fragrance*", "deodorant*", "jewelry", "nickel",
+                    "earring*", "fabric*", "wool", "hair dye", "tattoo*", "laundry", "nail polish"],
+     "answers": [_allergic_reaction],
      "ask": ""},
     {"id": "health.first_aid.bug_bites",
      "any": ["mosquito bite*", "bug bite*", "insect bite*", "bitten by mosquito*", "bitten by a mosquito",

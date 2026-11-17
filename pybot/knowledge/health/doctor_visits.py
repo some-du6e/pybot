@@ -79,6 +79,21 @@ def _expect(turn, ctx):
             "minutes with the doctor, so have your questions written down.")
 
 
+def _too_sick_to_go(turn, ctx):
+    lead = "Yes: call" if is_yesno(turn) else "Call"
+    return (lead + " the office and ask to switch to a video or phone visit, which many doctors offer now, or to "
+            "reschedule for when you're well enough. Many insurers also run a 24/7 nurse line or a virtual urgent "
+            "care service. If you have trouble breathing, chest pain or feel faint, call 911 instead.")
+
+
+# The patient cannot get to the visit: too unwell to go out, stuck in bed, or no ride.
+CANT_GO = ["not feeling well enough", "not well enough", "too sick", "too ill", "too unwell", "too weak",
+           "can not leave", "cannot leave", "leave my house", "leave the house", "leave home", "leave my home",
+           "from home", "from my house", "without leaving", "stuck at home", "stuck in bed", "housebound",
+           "bedridden", "get out of bed", "no ride", "do not have a ride", "do not have a car", "need a ride",
+           "no way to get", "no transportation", "can not drive",
+           "can not get there", "can not get to"]
+
 CHECKUP_WORDS = ("physical", "physicals", "checkup", "checkups", "check up", "check ups", "annual exam",
                  "wellness visit", "wellness exam", "physical exam", "routine exam", "health check", "well visit")
 
@@ -249,5 +264,16 @@ ENTRIES = [
                  "aren't right for anything that needs a hands-on exam or a test, such as chest pain, a possible "
                  "broken bone or bad stomach pain. Check your insurer's app first, since many plans cover them with "
                  "a low or no copay."],
+     "ask": ""},
+    # Too sick, or without a ride, to make it to the visit: switch to a video or phone visit.
+    {"id": "health.doctor.too_sick_to_go",
+     "any": CANT_GO,
+     "also": [DOCTOR + ["appointment*", "appt"],
+              ["appointment*", "appt", "visit", "go in", "go to", "get to", "make it", "option*", "alternative*",
+               "instead", "another way", "other way*", "any way", "a way to", "talk to a doctor",
+               "speak to a doctor", "talk to my doctor", "speak to my doctor"]],
+     "not": NOT_DOCTOR + ["dentist*", "dental", "orthodont*", "school", "work", "shift", "class", "classes",
+                          "call in sick", "sick day*", "sick note", "doctor's note", "doctor note"],
+     "answers": [_too_sick_to_go],
      "ask": ""},
 ]
