@@ -51,6 +51,7 @@ class EquipmentAsksTest(unittest.TestCase):
         reply = self.ask("Can you suggest a home routine that does not need much equipment?")
         self.assertNotIn(reply.note, ("fitness.equip.home_gym", "fitness.home_gym"))
         self.assertEqual(self.ask("What equipment should I buy for my home gym?").note, "fitness.equip.home_gym")
+        self.assertEqual(self.ask("Any workout ideas that use minimal equipment?").note, "fitness.home.full_body")
 
 
 if __name__ == "__main__":

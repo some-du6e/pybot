@@ -34,7 +34,10 @@ ENTRIES = [
              "workout at home", "workouts at home", "work out at home", "working out at home", "exercise at home",
              "exercises at home", "exercising at home", "train at home", "training at home", "bodyweight",
              "body weight exercise*", "body weight workout*", "no equipment", "without equipment",
-             "without any equipment", "without a gym", "no gym", "without going to the gym"],
+             "without any equipment", "without a gym", "no gym", "without going to the gym",
+             "without much equipment", "without a lot of equipment", "minimal equipment", "little equipment",
+             "little or no equipment", "not much equipment", "not a lot of equipment", "no weights",
+             "without weights"],
      "also": [EXERCISE + ["routine", "routines", "circuit", "moves", "ideas", "plan"]],
      "not": _NOT_CIRCUIT + PAIN,
      "answers": ["Here's a simple full-body circuit with no equipment: 15 squats, 10 push-ups (on your knees if "
