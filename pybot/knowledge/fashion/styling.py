@@ -10,7 +10,36 @@ to a wedding with a black suit?". Home and design color asks ("colors that go wi
 are kept out by DECOR.
 """
 
+import re
+
 from ._shared import DECOR, colors_in, garment_color, has, has_phrase
+
+# "What are some trendy items right now?", "What should I buy?": the ask wants the trend pieces,
+# not advice on blending them in. "What's the best way to...?" and "What are some tips...?" still
+# ask how.
+_WHAT_TRENDY = re.compile(r"^(?:what|which)\b(?! is the best way| are (?:some |the )?(?:best )?(?:ways|tips))"
+                          r"|\b(?:what|which) (?:\w+ )?(?:should|could|can) i (?:buy|wear|get|add|try)\b"
+                          r"|\bmust haves?\b")
+# "How do I keep up with them?": where to follow trends.
+_KEEP_UP = re.compile(r"\b(?:keep(?:ing)? up|stay(?:ing)? (?:on top|up to date|current|in the loop)|find out about"
+                      r"|learn about|hear about)\b")
+
+
+def _trends_into_style(turn, ctx):
+    ask = turn.focus or turn.text
+    if _WHAT_TRENDY.search(ask):
+        return ("Easy trend pieces to add lately are wide-leg or barrel-leg trousers, a suede or barn jacket, a "
+                "slouchy shoulder bag, ballet flats or slim retro sneakers like Adidas Sambas, and knits in "
+                "burgundy, chocolate brown or butter yellow. Add one or two and wear them with the basics you "
+                "already own.")
+    if _KEEP_UP.search(ask):
+        return ("Follow a few stylists and fashion editors on Instagram, TikTok or Pinterest, skim Vogue, Elle or "
+                "Who What Wear, and check the 'new in' pages of stores like Zara, H&M and Uniqlo, which pick up "
+                "runway trends fast. Then add only the one or two trends that suit you each season.")
+    return ("Pick one or two trends that suit what you already love and wear them through easy, low-cost pieces "
+            "like a bag, shoes, a belt, jewelry or a top, keeping your classic basics as the base. Try each "
+            "trend in a color or cut you know flatters you, and skip anything you can't picture wearing in a "
+            "year, so your style stays yours.")
 
 SUIT = ["suit", "suits", "tuxedo", "tux", "blazer", "sport coat", "jacket"]
 
@@ -449,10 +478,7 @@ ENTRIES = [
              "trendy but", "into my style", "into my wardrobe", "into my personal style", "into my look"],
      "also": [["trend", "trends", "trendy", "fashion", "fashionable", "on trend"]],
      "not": ["tech*", "technology", "market*", "stock*", "industry", "business", "news", "social media marketing"],
-     "answers": ["Pick one or two trends that suit what you already love and wear them through easy, low-cost pieces "
-                 "like a bag, shoes, a belt, jewelry or a top, keeping your classic basics as the base. Try each "
-                 "trend in a color or cut you know flatters you, and skip anything you can't picture wearing in a "
-                 "year, so your style stays yours."]},
+     "answers": [_trends_into_style]},
 
     {"id": "fashion.style.sustainable",
      "any": ["sustainab*", "eco friendly", "eco conscious", "ethical", "ethically", "environmentally friendly",

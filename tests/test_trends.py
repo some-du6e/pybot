@@ -126,10 +126,12 @@ MISSES = [
     "Is it cool if I bring my dog to work?",
 ]
 
-# Trends still matches these, but the live module's pointer (0.85) answers them in the full bot;
-# which should win is task #217's call (docs/trends.md: on dev the named films beat the pointer).
-LIVE_OVERLAP = frozenset(["What movies are in theaters right now?",
-                          "Are there any music festivals this summer?"])
+# Trends still matches these, but another module answers them in the full bot: the live module's
+# pointer (0.85; which should win is task #217's call, and docs/trends.md says the named films won
+# on dev) and the Home knowledge entry for bedroom colors.
+OTHER_WINS = frozenset(["What movies are in theaters right now?",
+                        "Are there any music festivals this summer?",
+                        "What paint colors are popular for bedrooms these days?"])
 
 # Color asks answer for the item, even when only the context names it; an item the ask names
 # wins over one from the context, and the first item mentioned wins among context items.
@@ -195,7 +197,7 @@ class TrendsTest(unittest.TestCase):
                 found = MODULE.describe(msg)
                 self.assertIn(row_id, (found[0], found[0] + "." + row_id.rsplit(".", 1)[-1]))
                 self.assertEqual(found[1], kind)
-                if msg in LIVE_OVERLAP:
+                if msg in OTHER_WINS:
                     continue
                 c = Bot(seed=1).respond(msg)
                 self.assertEqual((c.module, c.note), ("trends", row_id))

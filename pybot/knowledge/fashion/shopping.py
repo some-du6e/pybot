@@ -243,7 +243,10 @@ ENTRIES = [
              "basic wardrobe", "wardrobe from scratch", "new wardrobe", "start over with my wardrobe"],
      "also": [["wardrobe", "closet", "clothes", "clothing", "own", "have", "pieces", "start", "need"]],
      "not": ["kitchen", "tool*", "makeup", "skincare", "baby", "nursery", "camping", "hiking", "travel*", "pack*",
-             "trip", "college dorm", "dorm"],
+             "trip", "college dorm", "dorm",
+             # "I'm keeping up with the trends. What are this season's must-haves?" wants trend pieces
+             # (fashion.style.trends_into_style), not basics.
+             "keep up with", "keeping up with", "latest trends", "fashion trends", "on trend"],
      "answers": [_essentials]},
 
     {"id": "fashion.shop.comfortable_shoes",
