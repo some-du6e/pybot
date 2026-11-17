@@ -94,9 +94,23 @@ MODES = [
                r"ride ?shar(e|ing) with (my )?(coworkers|colleagues|neighbors|neighbours|friends)",
                r"car shar(e|ing) with (a |my )?(coworker|coworkers|colleague|colleagues|neighbor|neighbors|friend|friends)"],
      "carried": False,
-     "cost": "A fair way to split carpool costs is to divide gas, tolls and parking equally among everyone, or to take "
-             "turns driving so each person covers their own car. If one person always drives, agree on a per-mile share "
-             "of fuel and wear (many people use the IRS mileage rate as a guide) and how you'll pay, upfront.",
+     "cost": "Sharing with one other person roughly halves your gas, tolls and parking, and with three people it cuts "
+             "them by about two-thirds, often $1,000 or more a year on a typical commute. To split fairly, divide those "
+             "costs equally or take turns driving; if one person always drives, agree on a per-mile share upfront (many "
+             "use the IRS mileage rate as a guide).",
+     "downsides": "The main downsides are less flexibility and a little more time: you leave and come home on the group's "
+                  "schedule, so staying late or running errands is harder, pickups add detours, and one late rider holds "
+                  "everyone up. Agreeing on a wait limit, a cost split and a backup ride home avoids most of the friction.",
+     "pros_cons": "Pros: you split gas, tolls and parking, get to use the faster carpool lanes, and share the driving and "
+                  "the emissions. Cons: you lose some say over when you leave, pickups add time, and one late rider holds "
+                  "everyone up. It works best with two to four people who live close together and keep similar hours.",
+     "worth": "Usually, yes, if someone nearby keeps similar hours: sharing with one other person roughly halves your gas, "
+              "tolls and parking, and you can use the faster carpool lanes. It pays off less when your schedule changes "
+              "a lot or the pickup adds a big detour, so try it for a week or two before committing.",
+     "rules": "Carpooling itself needs no special license, as long as riders only share costs rather than pay the driver "
+              "a profit. Carpool (HOV) lanes usually need at least two people in the car, counting the driver, and three "
+              "on some busy highways; the signs show the minimum and the hours, and driving solo in one can cost a fine of "
+              "a few hundred dollars.",
      "etiquette": "Be ready on time, since most carpools agree on a short wait limit like five minutes, and text early if "
                   "you're running late or not coming. Agree on music, calls, food and temperature, keep the car clean, "
                   "and pay your share or take your turn driving without being reminded.",

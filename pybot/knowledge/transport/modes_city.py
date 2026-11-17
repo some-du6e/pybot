@@ -38,6 +38,15 @@ MODES = [
      "tips": "Use a transit app for live times, get a pass or rely on fare capping if you ride often, and travel just "
              "outside rush hour for a seat. Have your fare ready before you board, keep your bag in front of you, and "
              "save an offline map in case you lose signal underground.",
+     "worth": "For most commutes into a city, yes: a monthly pass usually costs far less than gas, parking and wear on a "
+              "car, and you can read or rest instead of sitting in traffic. It works best when a stop is within about a "
+              "10-minute walk and the trip needs one transfer or none, so try it for a week before you decide.",
+     "benefits": "Public transit is usually much cheaper than driving once you count gas, parking and wear, it lets you "
+                 "read, work or rest on the way, and it skips traffic stress and the hunt for parking. Per passenger it "
+                 "also produces far less CO2, and the walks to and from stops add easy daily exercise.",
+     "downsides": "The main downsides are flexibility and time: you work around the timetable, walks and transfers add "
+                  "minutes, and service thins out late at night and on weekends. Rush-hour crowding and the odd delay are "
+                  "the other common gripes, so it works best on routes with frequent service.",
      "etiquette": _TRANSIT_ETIQUETTE,
      "cost": "A single ride on city transit usually costs the equivalent of about $1.50 to $3.50, and day, weekly or "
              "monthly passes or automatic fare caps make regular riding much cheaper. Kids, students and seniors often "
