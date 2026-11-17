@@ -30,6 +30,7 @@ from . import enough, follow_up
 
 SCORE_ASK = 0.72
 SCORE_CONTEXT = 0.62
+SCORE_LIST = 0.45  # a list ask on a "lists": False row: below the examples lists (0.52+), above the catch-all
 
 
 def _rx(body):
@@ -100,10 +101,10 @@ _WHY = re.compile(r"^why\b|^how (?:does|do|can|could|would|might|is|are) .*\b(?:
 _WHAT = re.compile(r"^(?:what|whats) (?:is|are|does) |^(?:tell me|do you know (?:anything|much)|can you tell me"
                    r"|what do you know) (?:about|of) |^(?:can you )?explain ")
 # List-shaped asks ("Can you recommend some relaxing music?", "What are some good bedtime drinks?"):
-# rows marked "lists": False leave them to the examples and knowledge lists, which name things.
+# rows marked "lists": False answer them at SCORE_LIST, so the examples and knowledge lists, which
+# name things, win where they have a row.
 _LISTY = re.compile(r"^(?:can|could|would) you (?:please )?(?:recommend|suggest|name|list)|recommend\w*"
                     r"|what (?:kind|type|sort|brand)s? of|what are (?:some|good|the best|a few|any)|^(?:any|some) good")
-_LIST_OWNED = ("list", None)
 _BEST = _rx(r"best|good|ideal|optimal|right|recommended|normal|healthy|healthiest|perfect|proper|regular|typical"
             r"|average|better|good amount")
 
@@ -148,12 +149,10 @@ class _Row(object):
         self.amount_for = _rx(row["amount_for"]) if row.get("amount_for") else None
         self.lists = row.get("lists", True)
 
-    def cell(self, intent, text, focus="", listy=False):
+    def cell(self, intent, text, focus=""):
         """(cell name, wordings) for this kind of ask, or None when the row has no cell for it."""
         if self.not_ is not None and self.not_.search(text):
             return None
-        if listy and not self.lists and intent == "tip":
-            return _LIST_OWNED
         chain = _CHAINS[intent]
         if isinstance(chain, dict):
             chain = chain[self.kind]
@@ -229,7 +228,7 @@ class SleepAspects(object):
             self._rows = rows
 
     def find(self, turn):
-        """(row, cell name, wordings, in ask clause) for this turn, or None."""
+        """(row, cell name, wordings, score) for this turn, or None."""
         self.warm()
         text = turn.text
         strong = SLEEP.search(text) is not None
@@ -259,22 +258,23 @@ class SleepAspects(object):
         for group, where, in_ask in passes:
             for row in group:
                 if row.rx.search(where):
-                    found = row.cell(kind, text, focus, listy)
-                    if found is _LIST_OWNED:
-                        return None  # the examples lists own this ask; a later row must not take it
+                    found = row.cell(kind, text, focus)
                     if found:
-                        return row, found[0], found[1], in_ask
+                        score = SCORE_ASK if in_ask else SCORE_CONTEXT
+                        if listy and not row.lists and kind == "tip":
+                            score = SCORE_LIST
+                        return row, found[0], found[1], score
         return None
 
     def propose(self, turn, ctx):
         found = self.find(turn)
         if found is None or enough.MODULE.propose(turn, ctx):
             return []  # a verdict computed on the user's own hours beats a general answer
-        row, name, texts, in_ask = found
+        row, name, texts, score = found
         ans = pick(ctx.rng, texts)
         if name == "tip" and row.follow:
             ans = follow_up.close(turn, ctx, ans, row.follow)
-        return [Candidate(ans, SCORE_ASK if in_ask else SCORE_CONTEXT, self.name, row.id + ":" + name)]
+        return [Candidate(ans, score, self.name, row.id + ":" + name)]
 
 
 MODULE = SleepAspects()

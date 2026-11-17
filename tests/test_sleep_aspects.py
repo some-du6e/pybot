@@ -84,6 +84,18 @@ class SleepAspectsTest(unittest.TestCase):
         self.assertNotEqual(self.reply("Should I nap or just go to bed early tonight?").module, "sleep_aspects")
         self.assertNotEqual(self.reply("What is melatonin?").module, "sleep_aspects")
 
+    def test_list_asks_go_to_the_lists(self):
+        # Lists that name things (pieces of music, drinks, pillow types) beat a general tip.
+        for msg in ("I'm having trouble sleeping. Can you recommend some calming music?",
+                    "I'm having trouble sleeping. What are some good drinks to have before bed?",
+                    "I'm having trouble sleeping. What kind of sheets should I buy?"):
+            self.assertNotEqual(self.reply(msg).module, "sleep_aspects", msg)
+        self.assertIn("Clair de Lune", self.reply("What kind of music helps you fall asleep?").text)
+
+    def test_named_aspect_without_a_cell_keeps_general_rows_out(self):
+        c = self.reply("I'm having trouble sleeping. Any ideas to make my bedroom better for sleep?")
+        self.assertNotEqual(c.note.split(":")[0], "sleep.sleep_better")
+
     def test_hours_needs_a_sleep_word(self):
         self.assertNotIn("7 to 9", self.reply("How many hours a week should I work out?").text)
 

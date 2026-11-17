@@ -24,7 +24,8 @@ Each row (first match wins, so specific rows come before general ones):
                               # the optional tuple limits them to those kinds of ask ("cause" is
                               # both "affect" and "blame"; without one, all but a bare "what is X")
      "follow": "...",         # optional follow-up question after a tip
-     "lists": False}          # optional: list asks ("recommend some X") go to the examples lists
+     "lists": False}          # optional: list asks ("recommend some X") answer low, so the examples
+                              # lists, which name things, win where they have a row
 
 Keep each answer under about 300 characters and lead with the direct answer.
 """
@@ -137,7 +138,8 @@ ASPECTS = [
      "ask": r"chamomile|valerian|herbal teas?|(?:warm |hot |glass of )?milk|tart cherr\w*|cherry juice|magnesium"
             r"|lavender|essential oils?"
             r"|cbd|ashwagandha|passionflower|teas? (?:before|at|for) (?:bed|bedtime|night|sleep)"
-            r"|(?:drink|drinks|beverages?) (?:before|at|for) (?:bed|bedtime|night|sleep|sleeping)|bedtime drinks?"
+            r"|(?:drink|drinks|beverages?)(?: \w+){0,3} (?:before|at|for) (?:bed|bedtime|night|sleep|sleeping)"
+            r"|bedtime drinks?"
             r"|what (?:should|can|could) i drink|natural (?:remed\w*|sleep aids?|supplements?|ways|cures?)"
             r"|supplements?|home remed\w*",
      "keyed": [(r"lavender|essential oils?",

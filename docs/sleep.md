@@ -33,6 +33,10 @@ normal schedule, the optimal bedtime, bedroom tips, naps, dreams, wake-up time.
 - A verdict-first yes/no answer must match the ask's direction: "Does alcohol help me sleep?"
   wants "Not really", "Is it because I nap?" wants the harm side of naps, "Would cutting out
   caffeine help?" is a quit ask. `intent()` reads normal / blame / affect / quit / neg / pos.
+- Where an examples or knowledge list names things (music pieces, bedtime drinks, pillow types,
+  sheet fabrics), a general tip loses to it: tip cells in rows 9 to 17 cost val 0.13 until those
+  rows (`"lists": False`) answered list asks at 0.45, under the lists. When the ask names an aspect whose row has
+  no cell for it ("bedroom environment for better sleep"), the general rows stay out too.
 - Tiredness alone is not a sleep topic ("I'm so tired after work. Easy dinner ideas?").
   Babies, kids and pets, sleeping bags, sleep mode, bedtime stories and product hunts are left
   to their own modules.
