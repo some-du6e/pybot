@@ -275,11 +275,12 @@ _SUBJECT_TRAIL = re.compile(r" (?:in|for) (?:my |our )?(?:science|biology|chemis
 # A sport word in front of one of its terms: "a hockey goalie", "a basketball rebound", "an nba referee".
 _SPORT_WORD = frozenset("hockey nhl basketball nba wnba soccer football nfl baseball mlb softball tennis golf cricket "
                         "rugby volleyball lacrosse boxing".split())
-# Generic last words dropped when the whole phrase is not a name: "park and ride options", "hiit workouts".
+# Generic last words dropped when the whole phrase is not a name: "park and ride options", "hiit workouts",
+# "a hooking penalty", "a traveling violation".
 _HEAD_NOUN = re.compile(r" (?:options?|services?|programs?|programmes?|apps?|methods?|techniques?|systems?|"
                         r"platforms?|classes|class|lessons?|workouts?|exercises?|sessions?|things?|stuff|concept|"
                         r"idea|term|word|approach|strategy|style|trend|movement|lifestyle|cooking|training|practice|dance|"
-                        r"music|genre|sport|game)$")
+                        r"music|genre|sport|game|penalty|penalties|fouls?|violations?|infractions?)$")
 _COMPARE = re.compile(r" (?:difference|differences|between|versus|vs|compared|compare|or) ")
 _CLAUSE_SPLIT = re.compile(r" (?:and|but|so|because) (?=i |we |he |she |they |it |my |our |now )")
 # A definition that already says what the thing is for can answer "what is X used for?".
@@ -456,6 +457,10 @@ class Glossary(object):
                 return None, 0.0
             if head:
                 t = self._pick(head, wordset, cause)
+                hm = None if t else _HEAD_NOUN.search(head)
+                if hm and hm.start() > 0:
+                    # "a tripping penalty in hockey": the qualifier and then the head noun go.
+                    t = self._pick(head[:hm.start()], wordset, cause)
                 if t and not t.exact:
                     return t, (_SITUATIONAL_SCORE if had_the and head in _SITUATIONAL else 0.74)
         m = _HEAD_NOUN.search(s)

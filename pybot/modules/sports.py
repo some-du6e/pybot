@@ -47,6 +47,9 @@ SCORE_NO_SPORT = 0.7    # a sport-independent answer when only "the big game" sa
 SCORE_OVERVIEW = 0.6    # "Tell me about lacrosse."
 SCORE_STATEMENT = 0.5   # "I'm interested in learning more about lacrosse."
 
+_OBJECTIVE = r"(objective|objectives|goal|aim|object|point|purpose|idea)"
+_WHAT_THE = r"what (exactly |really |actually )?(is|are) (the|their|your) "
+
 # Aspect detectors, run on the normalized ask clause. The aspect whose match starts first wins;
 # ties go to the longer match, then to the earlier entry.
 ASPECTS = [
@@ -215,11 +218,19 @@ ASPECTS = [
                  r"win (a|the) (game|match|set|point|bout|fight|race)",
                  r"how (is|are) (\w+ ){0,3}(scored|judged|decided|won|counted|graded)",
                  r"(perfect|maximum|highest possible|best possible|max) (score|game|break|round|mark)"]),
+    # "What's the main objective of the game?", "What's the point of curling?": what a side tries to do.
+    # A sport without an objective cell answers with its rules (FALLBACK).
+    ("objective", [_WHAT_THE + r"(\w+ ){0,2}" + _OBJECTIVE + r" (of|in|when playing|when you play)"
+                   r" (the |this |that |a )?(game|games|sport|match|matches|playing)\b",
+                   _WHAT_THE + r"(\w+ ){0,2}" + _OBJECTIVE + r" (of|in) \w+( \w+)?( \?)?$",
+                   _WHAT_THE + r"(\w+ ){0,2}" + _OBJECTIVE + r"( \?)?$",
+                   r"(objective|objectives|goal|aim|object|point|purpose|idea) of (the |this |that )?(game|sport)\b",
+                   r"what (are|do|is) (you|players|teams|they|we|i|the players|the teams|a team|a player) (supposed|trying|meant)"
+                   r" to (do|achieve|accomplish)"]),
     ("rules", [r"(basic|main|key|simple|important|official|general|major) rules", r"rules", r"how (do|does|can|would) (you|one|people|they|it) play\b",
                r"how is (it|\w+) played", r"how to play", r"how (does|do) (it|the game|a game|the sport|this sport|that sport) work",
-               r"(explain|understand) (the )?(game|sport|basics)", r"what (is|are) the (basics|objective|goal|aim|point|object) (of|in)",
-               r"what (is|are) the purpose of (the |this |that )?(game|sport)",
-               r"object of the game", r"what are you (supposed|trying) to do", r"\bfouls?\b", r"(most )?important rule"]),
+               r"(explain|understand) (the )?(game|sport|basics)", r"what (is|are) the basics (of|in)",
+               r"\bfouls?\b", r"(most )?important rule"]),
     ("origin", [r"who (invented|created|came up with|founded|started|made up|developed)",
                 r"how long (has|have) (it|they|\w+)( \w+)? (been (played|around)|existed)",
                 r"(where|when|how|why) (did|was|were) (\w+ ){0,4}(invented|originate|originated|start|started|begin|began"
@@ -429,7 +440,7 @@ FALLBACK = {"nations": "teams", "famous": "goat", "goat": "famous", "learn_time"
             "speed": "records", "wear": "equipment", "equipment": "wear",
             "muscles": "benefits", "first_time": "beginner", "nutrition_breakfast": "nutrition",
             "nutrition_night": "nutrition", "nutrition_during": "nutrition", "hydration": "nutrition",
-            "scoring": "rules"}
+            "scoring": "rules", "objective": "rules"}
 
 # Worries a bare follow-up ("Is that okay?", "Can I still be good?") is about, ahead of "I want to start".
 CONCERNS = ("fear", "swim_skill", "height", "fitness_level", "late_start")
@@ -1236,7 +1247,7 @@ class Sports(object):
             c = self._athlete(turn, focus, athletes, aspect, bare)
             if c is not None:
                 return [c]
-        if aspect in ("rules", "format", "scoring") and ranked and _IT_ASK.search(focus):
+        if aspect in ("rules", "format", "scoring", "objective") and ranked and _IT_ASK.search(focus):
             event = _context_event(sports, ranked, focus, turn.wordset)
             if event is not None:
                 return [event]
