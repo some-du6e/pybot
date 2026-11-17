@@ -134,7 +134,7 @@ _GENERIC = frozenset("""
     days do does for fashion from good great hot hottest i in into is it items kind kinds lately
     latest like look looking me most my new newest now nowadays of on one ones or out people
     picks popular really recently right season some something stuff style styles that the these
-    thing things this to today trend trending trends trendy types up what whats which with would
+    thing things this to today trend trending trends trendy types up what whats which who with would
     year you there here still anymore back coming comeback dated outdated happening going moment
     present month week spring summer fall autumn winter advice tip tips idea ideas suggestion
     suggestions help give start begin recommend recommendations

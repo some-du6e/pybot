@@ -59,6 +59,9 @@ HITS = [
     ("What dog breeds are trendy right now?", "life.dog_breeds", "list"),
     ("Who are the most popular actors right now?", "life.actors", "list"),
     ("Who is the most popular athlete these days?", "life.athletes", "list"),
+    # a bare who-ask takes its area from the context, like a bare what-ask
+    ("I want to find a new band to listen to. Who is popular at the moment?", "media.music", "list"),
+    ("I've gotten into K-pop lately. Who's trending right now?", "media.kpop", "list"),
     ("What sneakers is everyone buying?", "fashion.sneakers", "list"),
     ("What's the it bag this season?", "fashion.handbags", "list"),
     ("What are the must-have pieces this fall?", "fashion.fall", "list"),
