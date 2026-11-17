@@ -569,6 +569,7 @@ _GAME_CUES = frozenset("""game games match matches tournament tournaments race r
     playoff championship finals team teammates coach league competition sport sports athlete athletes
     referee referees refereeing umpire umpires officiating""".split())
 # Games and matches that are not sport.
+_AVALANCHE = re.compile(r"\b(avalanche\w*|snow slides?)\b")
 _NOT_SPORT = re.compile(r"(?:^| )(?:video games?|board games?|card games?|game night|gaming|chess|poker|dating|tinder|bumble"
                         r"|a match on|interview|presentation|exam|test|recital|concert|audition|speech|debate|spelling bee"
                         r"|trivia|quiz|game show|hackathon|science fair|play date|playdate|sports cars?|sports drinks?"
@@ -1197,6 +1198,10 @@ class Sports(object):
         if aspect is None and _TREAT_IT.search(focus) and (_ASPECT_RX["injury_care"].search(text)
                                                            or _ASPECT_RX["injuries"].search(text)):
             aspect = "injury_care"
+        # "...worried about avalanches. How do I stay safe?" and "nervous about avalanches. Any advice?"
+        # are about the mountain, not the sport's injuries or game nerves: knowledge/weather/mountain_safety.py.
+        if aspect in ("safety", "mental") and _AVALANCHE.search(text):
+            return []
         if aspect in ("nutrition", "hydration"):
             if _BODY_GOAL.search(text) or _PARTY.search(text):
                 return []   # bulking up and Super Bowl party food are not game-day fuel

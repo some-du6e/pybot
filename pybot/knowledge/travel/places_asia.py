@@ -251,7 +251,7 @@ PLACES = [
                 "families and snorkelling, sunset spots in Seminyak and Canggu, and on Nusa Penida, the famous "
                 "Kelingking and Crystal Bay. The west coast has strong surf, so swim between the flags."},
 
-    {"id": "china", "names": ["china", "beijing", "shanghai"], "adj": ["chinese"], "ambiguous": True,
+    {"id": "china", "names": ["china", "beijing", "shanghai"], "adj": ["chinese"], "ambiguous": ["china"],
      "not": ["fine china", "china cabinet", "china plates", "made in china", "chinese food recipe",
              "chinese new year", "learn chinese", "chinese restaurant", "great wall of china facts"],
      "overview": "China is fascinating. A classic first trip combines Beijing (the Great Wall and the "
