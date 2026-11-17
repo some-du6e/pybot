@@ -274,7 +274,10 @@ ENTRIES = [
      "also": [["drive", "driving", "drives", "drove", "road trip", "downhill", "brakes", "braking", "uphill"]],
      "not": NOT_CAR + ["mountain bike", "mountain biking", "climb", "climbing", "hike", "hiking", "ski", "skiing",
                        "snowboard", "mountain dew", "pack", "packing", "altitude sickness", "cabin", "drive me", "scenic",
-                       "best", "recommend", "prettiest", "most beautiful"],
+                       "best", "recommend", "prettiest", "most beautiful",
+                       # "We're driving to the mountains. What fun things can we do there?" plans the stay
+                       "things to do", "what to do", "what can we do", "what can i do", "fun", "activities",
+                       "attractions", "places to stay", "where to stay"],
      "answers": ["On long downhills, shift into a lower gear (L, 2 or the paddle shifters) so the engine holds your "
                  "speed, and brake in firm bursts instead of riding the pedal, which can overheat the brakes. Slow down "
                  "before curves rather than in them, keep right and use pullouts to let faster traffic by, and on narrow "

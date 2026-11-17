@@ -21,6 +21,16 @@ NOT_DOCTOR = PETS + ["vet", "vets", "veterinarian*", "become a doctor", "becomin
                      "medical school", "med school", "doctorate", "phd", "doctor who", "car", "mechanic*",
                      "hair", "salon", "barber*", "nail*", "interview*", "job", "court"]
 
+# Entries whose `also` takes a bare "appointment*" veto appointments with someone else: "my tattoo
+# appointment", "an appointment at the bank", "the passport office", "my divorce lawyer".
+NOT_APPT = ["tattoo*", "piercing*", "bank", "banker*", "mortgage*", "loan", "loans", "lawyer*", "attorney*",
+            "solicitor*", "accountant*", "tax", "taxes", "dmv", "passport*", "visa", "embassy", "consulate", "notary",
+            "realtor*", "estate agent*", "landlord*", "groomer*", "hairdresser*", "hairstylist*", "stylist*",
+            "beautician*", "makeup", "make up artist*", "lash*", "brows",
+            "eyebrow*", "a facial", "facials", "tailor*", "photographer*", "financial advis*", "advisor*",
+            "adviser*", "contractor*", "plumber*", "electrician*", "technician*", "repair shop*", "genius bar",
+            "apple store", "insurance agent*", "teacher*", "admissions", "florist*", "caterer*", "dress fitting*"]
+
 CHECKUP = ["physical", "physicals", "checkup*", "check up", "check ups", "annual exam*", "wellness visit*",
            "wellness exam*", "physical exam*", "routine exam*", "health check*", "well visit*"]
 
@@ -81,7 +91,7 @@ ENTRIES = [
              "how long does a physical", "how long is a doctor", "how long is a typical", "how long is an appointment",
              "how long are doctor", "how long will my"],
      "also": [DOCTOR + ["appointment*"]],
-     "not": NOT_DOCTOR + ["results", "heal", "healing", "recover*", "get an appointment", "to get a", "get a doctor",
+     "not": NOT_DOCTOR + NOT_APPT + ["results", "heal", "healing", "recover*", "get an appointment", "to get a", "get a doctor",
                           "book", "booking", "wait for an appointment", "get in", "wait to see",
                           "waiting list", "to see a specialist", "referral", "medicine to work", "antibiotic*",
                           "to kick in", "contagious", "symptoms", "dentist*", "salon", "hair", "nails", "spa",
@@ -105,7 +115,7 @@ ENTRIES = [
      "any": ["feeling better", "feel better now", "feel fine now", "feeling fine now", "symptoms went away",
              "symptoms are gone", "got better", "still go", "still keep", "worth going", "should i cancel"],
      "also": [DOCTOR + ["appointment*"]],
-     "not": NOT_DOCTOR + ["how can i", "what can i do", "help me", "to feel better", "dentist*", "salon", "therap*",
+     "not": NOT_DOCTOR + NOT_APPT + ["how can i", "what can i do", "help me", "to feel better", "dentist*", "salon", "therap*",
                           "vet"],
      "answers": ["Usually it's still worth going, especially for a follow-up, a check-up or something that keeps "
                  "coming back: the doctor can confirm it's cleared up, catch anything you'd miss and answer the "
@@ -134,7 +144,7 @@ ENTRIES = [
              "somebody with me", "someone come with me", "come with me", "go with me", "support person",
              "take someone", "take a friend", "accompany me", "chaperone"],
      "also": [DOCTOR + ["appointment*"]],
-     "not": NOT_DOCTOR,
+     "not": NOT_DOCTOR + NOT_APPT,
      "answers": [_bring_someone],
      "weight": 0.05,
      "ask": ""},
@@ -157,7 +167,7 @@ ENTRIES = [
                "going to the doctor", "go to the doctor", "seeing the doctor", "see the doctor", "seeing a doctor",
                "seeing my doctor", "doctor visit*", "doctor appointment*", "doctor's appointment*", "doctors",
                "the doctor", "my doctor", "white coat", "doctor anxiety"]],
-     "not": NOT_DOCTOR + ["should i see", "should i go", "do i need to see", "need to see a doctor", "worth seeing",
+     "not": NOT_DOCTOR + NOT_APPT + ["should i see", "should i go", "do i need to see", "need to see a doctor", "worth seeing",
                           "see a doctor about", "when to see", "talk to my doctor", "tell my doctor",
                           "results", "diagnosis", "surgery", "operation", "needle*", "shot", "shots", "injection*",
                           "vaccin*", "blood test*", "blood drawn", "blood draw", "dentist*", "dental", "therapist*",

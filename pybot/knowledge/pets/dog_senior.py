@@ -16,8 +16,11 @@ ENTRIES = [
              "put my dog down", "put my old dog down", "put our dog down", "let him go", "let her go",
              "how will i know when", "is it time"],
      "also": [DOG],
+     # "Put him down" can mean setting him down; "can barely walk" is a sign that it may be time, so
+     # only walks that are outings veto it.
      "not": NOT_DOG + PUPPY + ["passed away", "died", "lost my dog", "lost our dog", "pick him up", "pick her up",
-                               "calm", "crate", "walk*", "food", "bowl", "feed*", "toy*",
+                               "calm", "crate", "after a walk", "on a walk", "on walks", "for a walk", "walk him",
+                               "walk her", "walking him", "walking her", "food", "bowl", "feed*", "toy*",
                                # after the goodbye: pets.loss.grief
                                "had to put", "grief", "griev*", "mourn*", "cope with the loss"],
      "answers": ["There's rarely a perfect moment, but a quality-of-life check helps: is your dog still eating, "

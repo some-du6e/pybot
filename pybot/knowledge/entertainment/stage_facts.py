@@ -10,7 +10,14 @@ _STAGE = ["theater", "theatre", "theaters", "theatres", "play", "plays", "musica
           "drama", "opera", "ballet", "rehearsal*", "audition*", "playwright*", "curtain", "matinee*", "scene",
           "scenes", "script", "lines", "understud*", "stagehand*", "production*"]
 
-_LIVE_MUSIC = ["concert", "concerts", "gig", "gigs", "show", "shows", "tour", "tours", "touring", "band", "bands",
+# Words that only mean the stage. Entries triggered by an everyday word ("swings", "programme", "house
+# right", "upstage me") gate on these: _STAGE's "play", "show" and "lines" fit "swings for a backyard
+# play area" or "an exercise programme to show progress".
+_THEATER = ["theater", "theatre", "theaters", "theatres", "musical", "musicals", "broadway", "west end", "opera",
+            "ballet", "playhouse*", "matinee*", "actor", "actors", "actress", "actresses", "playwright*",
+            "stagehand*", "understud*", "audition*", "rehearsal*", "curtain call*", "on stage"]
+
+_LIVE_MUSIC =["concert", "concerts", "gig", "gigs", "show", "shows", "tour", "tours", "touring", "band", "bands",
                "singer", "singers", "artist", "artists", "musician*", "festival*", "stadium*", "arena*", "setlist*",
                "set list*", "on stage", "live music"]
 
@@ -36,7 +43,7 @@ ENTRIES = [
      "ask": ""},
     {"id": "ent.stage_facts.understudy",
      "any": ["understudy", "understudies", "standby", "standbys", "swing", "swings"],
-     "also": [_STAGE, ["what is", "what are", "what does", "what do", "who is", "who are", "mean", "meaning",
+     "also": [_THEATER + ["stage", "performance*", "production*"], ["what is", "what are", "what does", "what do", "who is", "who are", "mean", "meaning",
                        "difference", "how does", "how do", "when do", "why do"]],
      "not": ["golf", "swing dance*", "swing set*", "mood swing*", "swing music", "swing era", "jazz", "swing state*",
              "swinging", "tennis", "baseball", "batting", "flight*", "airport*", "standby mode", "tv standby"],
@@ -120,6 +127,9 @@ ENTRIES = [
      "ask": ""},
     {"id": "ent.stage_facts.stage_directions",
      "any": ["stage left", "stage right", "upstage", "downstage", "house left", "house right", "stage directions"],
+     # "Is it a good time to buy a house right now?" and "my friend keeps trying to upstage me" name no stage.
+     "also": [_THEATER + ["stage left", "stage right", "downstage", "stage directions", "audience", "auditorium",
+                          "seat", "seats", "seating", "concert", "concerts", "script", "performer*"]],
      "not": ["bride", "wedding*", "coworker*", "co worker*", "boss", "sibling*", "sister", "brother"],
      "weight": 0.1,
      "answers": ["Stage left and stage right are the actor's left and right while facing the audience, so stage left "
@@ -146,11 +156,15 @@ ENTRIES = [
                  "theaters, and The Mousetrap there is the world's longest-running play, open since 1952."],
      "ask": ""},
     {"id": "ent.stage_facts.set_changes",
-     "any": ["change the set*", "change sets", "set change*", "scene change*", "move the set*", "sets move",
-             "sets so quickly", "sets so fast", "scenery", "stage crew*", "stagehand*", "backstage crew*",
-             "special effects", "how do they fly", "flying effects"],
+     # "change the set", not "change the set*": that is "change the settings so my phone shows...".
+     "any": ["change the set", "change the sets", "change sets", "set change*", "scene change*", "move the set",
+             "move the sets", "sets move", "sets so quickly", "sets so fast", "scenery", "stage crew*", "stagehand*",
+             "backstage crew*", "special effects", "how do they fly", "flying effects"],
      "also": [_STAGE],
-     "not": ["movie*", "film*", "cgi", "video game*", "camera*", "tv", "television", "series", "netflix"],
+     # Scenery on a drive or a hike, and effects at theme parks, are not stagecraft.
+     "not": ["movie*", "film*", "cgi", "video game*", "camera*", "tv", "television", "series", "netflix", "road trip*",
+             "drive", "driving", "car", "hike", "hiking", "view", "views", "nature", "national park*", "theme park*",
+             "ride", "rides", "magic", "magician*", "fireworks", "game", "games"],
      "answers": ["Set changes are planned like choreography: stagehands dressed in black move pieces on cue during "
                  "blackouts, scenery flies up above the stage on ropes and counterweights, and big shows add "
                  "turntables, rolling platforms on tracks and lifts run by computer. The stage manager calls every "
@@ -159,7 +173,10 @@ ENTRIES = [
     {"id": "ent.stage_facts.playbill",
      "any": ["playbill*", "theater program*", "theatre program*", "theatre programme*", "show program*",
              "programme", "programmes"],
-     "also": [_STAGE, ["what is", "what are", "what does", "mean", "free", "cost", "buy", "get", "keep", "do i"]],
+     # A bare "programme" is any plan ("an exercise programme to show progress"), so the theater words
+     # are the strict ones; "playbill" names the theater itself ("What is a Playbill?").
+     "also": [_THEATER + ["playbill*", "the show", "a show", "stage show*"],
+              ["what is", "what are", "what does", "mean", "free", "cost", "buy", "get", "keep", "do i"]],
      "not": ["school program*", "training program*", "tv program*", "computer program*", "software", "degree*"],
      "answers": ["Playbill is the free program handed out at Broadway shows, with the cast list, the creative team, "
                  "the scenes and songs and the actors' bios, and the name is now used for theater programs in "
