@@ -103,6 +103,17 @@ ROUTES = [
     ("What's the best drink to have with sushi?", "food.pairing.drinks"),
     ("Which drinks go well with barbecue ribs?", "food.pairing.drinks"),
     ("Is spicy food actually good for you?", "verdict.spicy food"),
+    # choosing where to eat
+    ("We like eating out but never know where to go. How do we choose a restaurant?", "food.eating_out.find_good"),
+    ("What are the signs of a good restaurant?", "food.eating_out.good_signs"),
+    ("Where should we eat for our anniversary dinner? What kind of restaurant?", "food.eating_out.date"),
+    ("What kind of restaurant is easiest with toddlers?", "food.eating_out.kids"),
+    ("We're a big group of 12. What sort of restaurant should we book?", "food.eating_out.group"),
+    ("Do I need a reservation for a restaurant on a Saturday?", "food.eating_out.reservation"),
+    ("Are all you can eat places worth the money?", "food.eating_out.buffet"),
+    ("How can I save money when eating out?", "food.eating_out.cheap"),
+    ("Which kinds of restaurants are best for vegans?", "food.eating_out.vegetarian"),
+    ("Can you trust online reviews of restaurants?", "food.eating_out.reviews"),
 ]
 
 # Openers follow the polarity of the ask.
@@ -190,6 +201,9 @@ class FoodHealthTest(unittest.TestCase):
         self.assertNotEqual(self.ask("What dips should I bring to a party?").note, "food.sauces")
         self.assertNotEqual(self.ask("What goes well with spaghetti?").note, "food.pairing.drinks")
         self.assertNotEqual(self.ask("How do I make my curry less spicy?").note, "food.craving_spicy")
+        for msg in ("What's a good restaurant near me?", "I want to open a restaurant. Where do I start?",
+                    "Should I book a hotel reservation early?", "What should I cook for a date at home?"):
+            self.assertFalse((self.ask(msg).note or "").startswith("food.eating_out."), msg)
 
     def test_pronoun_needs_one_food(self):
         self.assertEqual(self.ask("I love pasta, but is it bad for you?").note, "verdict.pasta")
