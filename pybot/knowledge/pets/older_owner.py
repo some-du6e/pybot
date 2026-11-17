@@ -1,8 +1,10 @@
 """Choosing a pet for an older person: a grown dog or cat over a puppy or kitten. Without this,
 "Is a puppy too much for my grandpa? He's in his 70s." got the grandparents' keep-in-touch tips,
-"the best dog for an elderly person" got the medical-alert tips for living alone, and "My dad is 78.
-Would an older dog be better for him than a puppy?" got the benefits of a senior pet. The
-pets.for_older_owner fallback row still catches the rest.
+"the best dog for an elderly person" got the medical-alert tips for living alone, and "Should my
+retired parents adopt a dog?" got the pets.for_older_owner fallback row. The older-pet-or-puppy choice
+("My dad is 78. Would an older dog be better for him than a puppy?") is
+pets.senior.older_pet_for_elderly (pet_senior.py), which outranks this entry when both match, and
+the pets.for_older_owner fallback row still catches the rest.
 
 The ask must be about choosing or getting a pet (`also` group 2), so a health ask about grandma's
 own old dog is left to the health entries, and a retired racing or service dog is not a retiree."""

@@ -67,7 +67,7 @@ class EntryCasesTest(unittest.TestCase):
         ("Do purebred cats ever end up in shelters?", "pets.adopt.breed_rescue"),
         ("My grandmother is 84. Is a kitten a good idea for her?", "pets.adopt.older_owner"),
         ("What kind of dog suits retired people who still like walking?", "pets.adopt.older_owner"),
-        ("My father turned 72. Should he adopt a puppy or an older dog?", "pets.adopt.older_owner"),
+        ("My father turned 72. What kind of dog would be a good fit for him?", "pets.adopt.older_owner"),
     ]
 
     MISSES = [

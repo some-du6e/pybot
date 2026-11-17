@@ -90,7 +90,8 @@ Notes:
   meet him?" passes), how long adopting takes or whether the pet goes home that day (same file),
   breed rescues and purebreds at shelters (`breed_rescue.py`, needs a breed name, so "Where can I
   adopt a dog?" stays with adopt_where), and a grown pet for an older owner (`older_owner.py`, needs
-  a choosing phrase, so health asks about grandma's old dog pass).
+  a choosing phrase, so health asks about grandma's old dog pass; the older-pet-or-puppy choice is
+  `pets.senior.older_pet_for_elderly` in `pet_senior.py`).
 - "What kind of toys/cage/food" is not a breeds ask (`_NOT_BREED`), and "What fish are good for
   beginners?" is (the fish breeds cell lists beginner species).
 - Bisecting the pet row on val (blank half the cells, eval, repeat) took four evals and found
