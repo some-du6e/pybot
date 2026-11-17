@@ -51,6 +51,31 @@ ROUTES = [
     ("We're expecting our first child. What are the must haves for a baby registry?", "shopping.gift.baby_registry"),
     ("We just got engaged. What should we put on our registry?", "shopping.gift.wedding_registry"),
     ("Do I have to buy from the registry, or can I get something else?", "shopping.gift.off_registry"),
+    # gifts by interest, recipient and occasion
+    ("My aunt is a huge bookworm. What present would she like?", "shopping.gift.readers"),
+    ("Need a birthday gift for my roommate who loves baking.", "shopping.gift.cooks"),
+    ("What's a good present for a plant lover?", "shopping.gift.gardeners"),
+    ("Gift ideas for my uncle? He's a total coffee snob.", "shopping.gift.coffee"),
+    ("What can I get my brother? He's obsessed with video games.", "shopping.gift.gamers"),
+    ("Any present ideas for a friend who is into rock climbing?", "shopping.gift.outdoors"),
+    ("What should I buy my cousin? She's a film buff.", "shopping.gift.movie_lovers"),
+    ("What do you get a sixteen year old for Christmas?", "shopping.gift.teens"),
+    ("My son is off to college in the fall. What gifts would help?", "shopping.gift.college"),
+    ("Is it weird to get my manager a Christmas gift?", "shopping.gift.boss"),
+    ("What can I send a friend who's on bed rest? I want to send a gift.", "shopping.gift.get_well"),
+    ("We're staying with friends for a week. What's a good host gift?", "shopping.gift.host"),
+    ("Our neighbor is moving overseas. Any farewell gift ideas?", "shopping.gift.farewell"),
+    ("What gift do you give someone who has everything?", "shopping.gift.experiences"),
+    ("What should I get my wife for her birthday? I'm stuck.", "shopping.gift.for_person"),
+    ("Can you help me pick something for my grandpa's birthday? I want to get him a gift.",
+     "shopping.gift.for_person"),
+    ("What's a fun present for my nephew's 8th birthday?", "shopping.gift.kids"),
+    ("We drew names for secret santa at work. What should I buy?", "shopping.gift.coworker"),
+    ("How much is too much for a gift for my girlfriend?", "shopping.gift.how_much"),
+    ("What's the neatest way to wrap a present without a box?", "shopping.gift.wrapping"),
+    ("Is regifting a bottle of wine tacky?", "shopping.gift.regift"),
+    ("My aunt gave me a scarf I'll never wear. Can I exchange it?", "shopping.gift.return_gift"),
+    ("Do gift cards ever expire?", "shopping.gift.gift_cards"),
 ]
 
 # Near misses: the shopping entries must stay out of these.
@@ -74,6 +99,15 @@ NEAR_MISSES = [
     "I need to register for a 10k race. Any tips?",
     "How do I clean up the Windows registry?",
     "I'm looking for a Christmas present for my grandpa. Any ideas?",
+    "My daughter loves to read. How do I get her to read more?",
+    "I love to cook. What should I buy for my kitchen?",
+    "My husband loves golf but I don't. How do we spend more time together?",
+    "My mom is recovering from surgery. How can I help her?",
+    "I'm planning my retirement. How much should I save?",
+    "My friend is moving away and I'm sad. How do I cope?",
+    "My teacher gave me a bad grade. What should I do?",
+    "My kids want to bake cookies. What recipe should we try?",
+    "I'm going to the store for my mom. What should I get?",
 ]
 
 

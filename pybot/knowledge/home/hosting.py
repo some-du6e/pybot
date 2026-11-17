@@ -70,6 +70,7 @@ ENTRIES = [
      "any": ["housewarming gift*", "house warming gift*", "housewarming present*", "gift for a housewarming",
              "bring to a housewarming", "bring to a house warming", "gift for a new home", "new home gift*",
              "gift for someone who just moved", "gift for new homeowner*", "gift for first time homeowner*",
+             "gift for a new homeowner*", "gift for a first time homeowner*", "present for a new homeowner*",
              "gift for their new house", "gift for their new home", "gift for their new apartment",
              "present for their new house", "housewarming party gift*", "invited to a housewarming"],
      "answers": ["Good housewarming gifts are a hard-to-kill plant like a pothos or snake plant, a nice candle, a bottle "
