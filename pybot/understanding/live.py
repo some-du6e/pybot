@@ -332,6 +332,34 @@ _CONCEPT = re.compile(r"^(?:how (?:do|does|is|are|can|could) (?:\w+ ){0,5}(?:wor
                       r"|why (?:do|does|is|are|did|do we|does it) |what (?:causes|determines|affects|makes) "
                       r"|what (?:does|do) (?:\w+ ){1,4}mean\b|what (?:is|are) (?:a|an) \w+(?: \w+)? \??$)")
 
+# Asks about how forecasts, alerts and weather readings work, not for today's (task #198): "How accurate
+# are weather forecasts?", "How do forecasters predict the weather?", "What's the difference between a
+# tornado watch and a warning?", "What is a winter storm watch?", "Is a UV index of 8 bad?", "What AQI is
+# unhealthy?". "Is there a tornado warning?" and "What's the UV index today?" stay live.
+_ALERT = r"(?:watch|watches|warning|warnings|advisory|advisories|alert|alerts)"
+_READING = r"(?:uv index|uv|uvi|aqi|air quality index|air quality|heat index|pollen count|dew point|wind chill)"
+_WX_CONCEPT = re.compile(
+    r"^(?:how (?:accurate|reliable|trustworthy|precise|dependable)\b"
+    r"|how (?:far|long|many days) (?:ahead|out|in advance)\b"
+    r"|how (?:do|does|did|can|could|are|is|would) (?:the )?(?:weather ?(?:men|man|people|forecasters?|services?"
+    r"|satellites?|radars?|balloons?|models?)|forecasters?|meteorologists?|scientists?|computers?|forecasting)\b"
+    r"|how (?:do|does|did|can|could|would) (?:they|you|people|experts) (?:\w+ ){0,2}(?:figure out|work out|calculate"
+    r"|measure|count|determine|predict|forecast|rate|name|track|issue|decide)\b"
+    r"|what (?:is|are) the differences? between\b"
+    r"|(?:can|could|should) (?:you|we|i|people|one) (?:really |ever |always )?(?:trust|rely on|believe|count on)\b"
+    r"|why (?:are|is|do|does|did) (?:the |weather )*(?:forecasts?|forecasters?|weather ?(?:men|man|apps?|reports?)"
+    r"|meteorologists?)\b"
+    r"|(?:is|are) (?:the |weather )*(?:forecasts?|weather reports?|weather apps?) (?:ever |usually |often |always "
+    r"|really )?(?:accurate|reliable|right|wrong|trustworthy)\b"
+    r"|what (?:is|are) (?:a |an )?(?:\w+ ){0,3}" + _ALERT + r" \??$"
+    r"|what (?:do|does) (?:a |an |the )?(?:\w+ ){0,3}" + _ALERT + r" (?:mean|means|stand for)\b"
+    r"|what (?:do|does) (?:a |an |the )?(?:high |low )?" + _READING + r"s? (?:\w+ )?(?:mean|means|measure|measures"
+    r"|tell|tells|show|shows|stand for|stands for)\b)"
+    r"|(?:^| )" + _READING + r"(?: \w+){0,2} (?:of |at |is |was |reading |reads )?\d+(?= |$)"
+    r"|(?:^| )(?:what|which) " + _READING + r" (?:is|are|level|reading|number|counts? as|can|should|do|does|would"
+    r"|means?|makes?)\b"
+    r"|(?:^| )(?:a|an) (?:high|low|good|bad|safe|dangerous|unhealthy|normal|comfortable|moderate) " + _READING + r"\b")
+
 # "Are there any big ones?", "Do you know any?": an availability ask about something named earlier.
 _EXISTS = re.compile(r"^(?:are there|is there|do you know|do you have any|know of|where can i|any (?:good|big|popular) ones"
                      r"|any (?:details|info|information|updates|recommendations|suggestions)\b)")
@@ -364,7 +392,7 @@ def _clauses(turn):
 
 
 def _live_clause(s, text, own, strict, raw):
-    if _CONCEPT.match(s) or (strict and general(s)):
+    if _CONCEPT.match(s) or _WX_CONCEPT.search(s) or (strict and general(s)):
         return False
     if (_ALWAYS.search(s) or _LOCAL.search(s) or _BARE_WEATHER.match(s) or _WEATHER_BE.match(s)
             or results_ask(s, text, raw) or matchup_ask(s) or (_OWN_NEXT.search(s) and not own)):
