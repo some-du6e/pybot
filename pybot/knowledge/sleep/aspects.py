@@ -30,7 +30,7 @@ ASPECTS = [
     {"id": "sleep.melatonin", "kind": "help",
      "ask": r"melatonin",
      "keyed": [(r"safe|side effects?|addict\w*|habit forming|dependen\w*|every night|each night|nightly|long term"
-                r"|too much|overdose|bad|harm\w*|dangerous|risks?",
+                r"|too much|overdose|bad|harm\w*|dangerous|risks?|ok|okay|fine|alright|all right",
                 "For most adults it's safe short term: melatonin isn't habit-forming, and side effects are usually "
                 "mild, like grogginess, headaches or vivid dreams. Stick to 0.5 to 3 mg, and check with a doctor "
                 "before taking it for months, while pregnant or alongside other medicines.",
@@ -135,7 +135,11 @@ ASPECTS = [
     {"id": "sleep.food", "kind": "harm",
      "ask": r"eat|eating|ate|foods?|meals?|dinner|supper|snacks?|snacking|sugar|sugary|sweets|spicy|diet|hungry"
             r"|hunger|chocolate|heartburn|acid reflux|reflux|indigestion|carbs?|protein|bananas?|kiwis?",
-     "keyed": [(r"heartburn|acid reflux|reflux|indigestion|gerd",
+     "keyed": [(r"sugar|sugary|sweets|desserts?|candy|chocolate",
+                "It can: sugary snacks late in the evening spike and then drop your blood sugar, which can make sleep "
+                "lighter and more restless, and chocolate adds caffeine. A small snack with some protein or fiber, "
+                "like yogurt or a banana, is a better bedtime choice.", ("cause", "neg", "plain", "why", "pos")),
+               (r"heartburn|acid reflux|reflux|indigestion|gerd",
                 "Reflux is worse lying flat, so finish dinner 3 hours before bed, keep it light and skip spicy, "
                 "fatty or acidic foods, coffee and alcohol in the evening. Raising the head of your bed by 15 to "
                 "20 cm or sleeping on your left side also helps keep acid down."),
@@ -203,7 +207,8 @@ ASPECTS = [
 
     {"id": "sleep.reading", "kind": "help",
      "ask": r"read|reading|books?|novels?|kindle|e ?readers?",
-     "not": r"read (?:that|somewhere|online|an article|a study|about|up on)|i have read|reading (?:that|about)",
+     "not": r"read (?:that|somewhere|online|an article|a study|about|up on)|i have read|reading (?:that|about)"
+            r"|(?:good|any|what|which|some) (?:\w+ )?(?:books?|novels?)|recommend\w*|suggest\w*",
      "keyed": [(r"kindle|e ?readers?|e ?books?",
                 "A basic e-ink reader is fine, especially with the light turned low and warm: it gives off far less "
                 "light than a phone or tablet and has no notifications. Tablets and phones are brighter and easier "
@@ -222,7 +227,11 @@ ASPECTS = [
      "ask": r"white noise|pink noise|brown noise|(?:sound|noise) machines?|music|songs?|podcasts?|audiobooks?|asmr"
             r"|rain sounds|nature sounds|sleep sounds|sleep stories|fan on|with a fan|headphones|earbuds",
      "not": SHOPPING,
-     "keyed": [(r"music|songs?|playlists?|podcasts?|audiobooks?|sleep stories",
+     "keyed": [(r"fan on|with a fan|fans?",
+                "Yes, for most people: a fan keeps the room cool and its steady hum masks other noises, and both help "
+                "sleep. Point it away from your face if it dries your eyes or nose, and keep it clean so it doesn't "
+                "blow dust around.", ("pos", "plain", "cause", "neg", "normal")),
+               (r"music|songs?|playlists?|podcasts?|audiobooks?|sleep stories",
                 "Yes, calm music or a quiet podcast can help you drift off: slow, lyric-free tracks around 60 beats "
                 "per minute lower your heart rate and quiet a busy mind. Keep the volume low and set a timer for 30 "
                 "to 45 minutes so it doesn't disturb your sleep later.", ("pos", "plain", "cause"))],
@@ -543,6 +552,9 @@ ASPECTS = [
                 "bedtime first.", ("neg", "pos", "plain", "normal", "cause"))],
      "yes": "Yes, a short nap is fine and can boost your alertness and mood: keep it to 10 to 20 minutes, and nap "
             "before about 3 p.m. so it doesn't keep you up at night.",
+     "bad": "It could be: naps longer than about 30 minutes, or after 3 p.m., take the edge off your sleep drive, so "
+            "you're less sleepy at bedtime. Keep naps to 10 to 20 minutes before mid-afternoon, or skip them for a "
+            "week and see if nights get easier.",
      "no": "No, a short nap is fine and can boost your alertness and mood. Keep it to 10 to 20 minutes and before "
            "about 3 p.m.; long or late naps are the ones that leave you groggy and keep you up at night.",
      "why": "Grogginess after a nap is sleep inertia: if you sleep longer than about 30 minutes you drift into deep "
@@ -559,6 +571,10 @@ ASPECTS = [
      "ask": r"(?:bedtime|night|nightly|nighttime|night time|evening|sleep|pre sleep|before bed|wind down) "
             r"(?:routines?|rituals?|habits?)|routines? (?:before|for) (?:bed|sleep)|wind(?:ing)? down"
             r"|relax\w* before bed|sleep hygiene|before bed",
+     "keyed": [(r"avoid\w*|not (?:do|eat|drink)|stay away from|skip|cut out|steer clear",
+                "Skip caffeine after early afternoon, alcohol and heavy or spicy meals in the 3 hours before bed, hard "
+                "workouts in the last hour or two, and screens for the last 30 to 60 minutes. Long or late naps and "
+                "checking the clock in bed make sleep harder too.", ("tip", "best", "what"))],
      "yes": "Yes: doing the same calm steps in the same order each night, like dimming the lights, a warm shower and "
             "reading, cues your brain to wind down, so you fall asleep faster. Give it a week or two to work.",
      "tip": "Start a 30 to 60 minute wind-down at the same time each night: dim the lights, put screens away, take "
@@ -626,9 +642,9 @@ ASPECTS = [
                 "day, and a long lie-in can wake you out of deep sleep, which leaves you groggy. Keeping your wake-up "
                 "time within about an hour of usual avoids both.", ("why",)),
                (r"weekends?|sleep in|sleeping in|lie ins?|catch(?:ing)? up on sleep|sleep debt",
-                "Try to keep your wake-up time within about an hour on weekends: sleeping in much longer shifts "
-                "your body clock and makes Monday mornings harder. If you're short on sleep, an earlier bedtime or "
-                "a short early-afternoon nap helps more than a long lie-in."),
+                "An extra hour now and then is fine, but sleeping in much longer shifts your body clock and makes "
+                "Monday mornings harder, so keep your wake-up time within about an hour. If you're short on sleep, an "
+                "earlier bedtime or a short early-afternoon nap helps more than a long lie-in."),
                (r"(?:normal|good|healthy|ideal|best|regular|typical|optimal|recommended|right|proper|consistent)"
                 r" (?:\w+ )?(?:sleep )?schedules?|schedules? (?:is|should be) (?:normal|best|good|healthy|ideal)",
                 "A healthy sleep schedule gives you 7 to 9 hours and keeps the same bedtime and wake-up time every "
@@ -639,6 +655,9 @@ ASPECTS = [
                 "Night owls can shift earlier, slowly: move your wake-up time 15 minutes earlier every few days, get "
                 "bright light right after waking, and dim the lights and put screens away in the evening. Keep the "
                 "new times on weekends too, or the clock slides back.", ("tip", "pos", "plain", "cause"))],
+     "bad": "Quite possibly: going to bed and waking at different times keeps your body clock guessing, a bit like "
+            "jet lag, so you're not sleepy at bedtime. Keeping the same wake-up time every day, weekends included, is "
+            "the quickest fix.",
      "yes": "Yes, a regular schedule is one of the most effective sleep fixes: going to bed and getting up at the "
             "same time every day, weekends included, keeps your body clock steady, so you get sleepy and wake up "
             "more easily.",

@@ -26,7 +26,7 @@ from ..core import registry
 from ..core.types import Candidate
 from ..understanding.common_words import COMMON
 from ..understanding.live import is_live
-from . import follow_up
+from . import enough, follow_up
 
 SCORE_ASK = 0.72
 SCORE_CONTEXT = 0.62
@@ -56,7 +56,9 @@ NOT = _rx(r"bab(?:y|ies)|newborns?|infants?|toddlers?|kids?|child|children|son|d
           r"|pets?|hamsters?|rabbits?|parrots?|my (?:bird|fish|horse|guinea pig)s?|sleeping bags?|sleep mode|sleepers?"
           r"|sleepovers?|put to sleep|sleep on it|sleep train\w*|camping|tent|hammock|sleeping beauty|hibernat\w*"
           r"|tired of|sick and tired|dream (?:job|jobs|vacation|holiday|home|house|car|wedding|trip|team|school|career)"
-          r"|dream of (?:becoming|being|owning|opening|starting)|bedtime stor(?:y|ies)|stories")
+          r"|dream of (?:becoming|being|owning|opening|starting)|bedtime stor(?:y|ies)|stories"
+          r"|(?:good|any|what|which|some|recommend\w*|suggest\w*) (?:\w+ )?(?:books?|novels?|movies?|films?|shows?"
+          r"|series)")
 
 # Ask clauses that name nothing of their own: the aspect may come from the context.
 _EXTRA_VAGUE = frozenset("""advice tips tip ideas idea suggestions suggestion help helps recommend recommendations
@@ -78,9 +80,11 @@ _QUIT = _rx(r"stop|stopping|quit|quitting|cut|cutting|give (?:it )?up|giving (?:
             r"|reduc\w*|less|fewer|no more|without")
 _NEG = _rx(r"bad|harm\w*|unhealthy|dangerous|wrong|hurt\w*|damag\w*|ruin\w*|worse|problem|problems|negative\w*"
            r"|disrupt\w*|interfer\w*|mess\w*")
-_CAUSE = _rx(r"affect\w*|caus\w*|because|to do with|reason|reasons|blame|impact\w*|behind|responsible|why|keep\w* me"
-             r"|keeps? (?:me )?(?:up|awake)|stop\w* me|make\w* (?:it )?(?:hard\w*|difficult|worse)|the culprit|linked"
-             r"|connection|connected|link|related|relationship|correlation")
+# "Does X affect sleep?" asks what X does; "Is X the reason I can't sleep?" suspects X of hurting it.
+_AFFECT = _rx(r"affect\w*|impact\w*|influenc\w*|to do with|linked|connection|connected|link|related|relationship"
+              r"|correlation|make a difference")
+_BLAME = _rx(r"caus\w*|because|reason|reasons|blame|behind|responsible|why|keep\w* me|keeps? (?:me )?(?:up|awake)"
+             r"|stop\w* me|make\w* (?:it )?(?:hard\w*|difficult|worse)|the culprit")
 _POS = _rx(r"help\w*|good|better|improve\w*|benefi\w*|okay|ok|fine|alright|all right|safe|healthy|work|works"
            r"|worth|recommend\w*|try|a good idea|effective|useful")
 _PERMIT = re.compile(r"^(?:can|could|may|should) (?:i|we|you|people) ")
@@ -104,7 +108,8 @@ _CHAINS = {
     "normal": ("normal", "yes", "why"),
     "quit": ("quit", "tip"),
     "neg": {"harm": ("bad", "yes", "why"), "help": ("no", "why")},
-    "cause": ("yes", "why"),
+    "affect": ("yes", "why"),
+    "blame": {"harm": ("yes", "why"), "help": ("bad", "no", "yes")},
     "pos": {"harm": ("no", "why"), "help": ("yes", "tip")},
     "plain": ("yes", "why"),
     "amount": ("amount", "tip"),
@@ -114,7 +119,7 @@ _CHAINS = {
     "tip": ("tip",),
 }
 _NOT_WHAT = frozenset(k for k in _CHAINS if k != "what")
-_YESNO_ASKS = frozenset(("normal", "quit", "neg", "cause", "pos", "plain"))
+_YESNO_ASKS = frozenset(("normal", "quit", "neg", "affect", "blame", "pos", "plain"))
 _CHOICE = re.compile(r" or (?!not(?: |$)|no(?: |$)|so(?: |$))| than ")
 
 
@@ -129,7 +134,7 @@ class _Row(object):
         self.cells = dict((k, row[k]) for k in ("yes", "no", "bad", "quit", "normal", "why", "amount", "what", "tip")
                           if row.get(k))
         # A keyed cell answers every kind of ask but a bare "what is X" unless it lists its kinds.
-        self.keyed = [(_rx(k[0]), k[1], frozenset(k[2]) if len(k) > 2 else _NOT_WHAT) for k in row.get("keyed", ())]
+        self.keyed = [(_rx(k[0]), k[1], _kinds(k[2]) if len(k) > 2 else _NOT_WHAT) for k in row.get("keyed", ())]
         self.follow = row.get("follow", "")
         self.general = bool(row.get("general"))  # names no aspect: a specific one in the context wins
         self.tired = bool(row.get("tired"))      # answers when tiredness is the only sleep word
@@ -150,6 +155,14 @@ class _Row(object):
         return None
 
 
+def _kinds(names):
+    """A keyed cell's kinds of ask; "cause" stands for both "affect" and "blame"."""
+    out = set(names)
+    if "cause" in out:
+        out.update(("affect", "blame"))
+    return frozenset(out)
+
+
 def _vague(focus):
     return all(w in COMMON or w in _EXTRA_VAGUE or not w.isalpha() for w in focus.split())
 
@@ -163,8 +176,10 @@ def intent(turn, focus):
     if yesno and not _REQUEST.match(f) and not _AMOUNT.search(f):
         if _NORMAL.search(core):
             return "normal"
-        if _CAUSE.search(core):
-            return "cause"
+        if _BLAME.search(core):
+            return "blame"
+        if _AFFECT.search(core):
+            return "affect"
         if _QUIT.search(core):
             return "quit"   # "Would cutting out caffeine help?" is about giving it up, not taking it
         if _NEG.search(core):
@@ -234,8 +249,8 @@ class SleepAspects(object):
 
     def propose(self, turn, ctx):
         found = self.find(turn)
-        if found is None:
-            return []
+        if found is None or enough.MODULE.propose(turn, ctx):
+            return []  # a verdict computed on the user's own hours beats a general answer
         row, name, texts, in_ask = found
         ans = pick(ctx.rng, texts)
         if name == "tip" and row.follow:
