@@ -473,7 +473,10 @@ ENTRIES = [
                "tuxedo", "tux", "gown"]],
      "not": DECOR + ["running", "hiking", "gym", "workout", "clean*", "wash*", "smell*", "stretch*", "break in",
                      "size", "sizes", "wide feet", "flat feet", "plantar", "pain", "hurt*", "store*", "polish*",
-                     "dress shoes for", "socks", "sock"],
+                     "dress shoes for", "socks", "sock",
+                     # "Can I wear sneakers with a dress?" is a yes/no for fashion.goal.sneakers_with_dress
+                     "sneakers with a dress", "sneakers with dresses", "sneakers with a skirt", "sneakers with skirts",
+                     "sneakers with a sundress", "trainers with a dress", "trainers with dresses"],
      "weight": 0.1,
      "answers": [_shoes]},
 
@@ -622,7 +625,9 @@ ENTRIES = [
              "elevate my look", "look classy", "look more classy", "look expensive", "look more expensive",
              "dress classy", "dress well", "dress more maturely", "look more mature", "upgrade my wardrobe",
              "improve my wardrobe", "better dressed", "well dressed", "dress nicer", "dress nicely", "look sharp",
-             "look sharper"],
+             "look sharper", "dress stylishly", "more stylishly", "dress more stylish", "dress with more style",
+             "always end up in jeans", "always wear jeans and", "wear the same thing every day",
+             "wear the same clothes every day", "stuck in a style rut", "in a style rut", "fashion rut"],
      "not": ["website", "home", "house", "room", "resume", "cv", "writing", "garden", "kids", "my son",
              "my daughter", "dog", "cat",
              # other things that can look polished or stylish: grooming, rooms, cars, slides

@@ -251,7 +251,7 @@ ENTRIES = [
              "basic wardrobe", "wardrobe from scratch", "new wardrobe", "start over with my wardrobe"],
      "also": [["wardrobe", "closet", "clothes", "clothing", "own", "have", "pieces", "start", "need"]],
      "not": ["kitchen", "tool*", "makeup", "skincare", "baby", "nursery", "camping", "hiking", "travel*", "pack*",
-             "trip", "college dorm", "dorm",
+             "trip", "college dorm", "dorm", "accessor*",
              # "I'm keeping up with the trends. What are this season's must-haves?" wants trend pieces
              # (fashion.style.trends_into_style), not basics.
              "keep up with", "keeping up with", "latest trends", "fashion trends", "on trend"],
@@ -328,7 +328,8 @@ ENTRIES = [
              "swim trunks", "board shorts"],
      "also": [LOOK + ["flatter*", "body type", "support", "supportive", "big bust", "tummy", "my body", "my figure",
                       "my shape", "curvy", "coverage", "modest", "tips", "advice", "confident"]],
-     "not": ["styles", "trend*", "popular", "types of", "wash*", "clean*", "invent*", "history", "pool rules",
+     # "styles" alone is not here: "What are some flattering styles?" is this answer; "popular styles" is the list's.
+     "not": ["trend*", "popular", "types of", "wash*", "clean*", "invent*", "history", "pool rules",
              "swim lesson*", "swimming lesson*"],
      "answers": ["Choose by what you want from it: underwire or a halter neck for bust support, ruching, high-waisted "
                  "bottoms or a one-piece with tummy control for coverage, and high-cut legs to lengthen your legs. "

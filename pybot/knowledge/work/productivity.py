@@ -12,6 +12,11 @@ NOT_HERE = FAMILY + SCHOOL + ["chores", "housework", "cleaning", "homeschool*", 
                               "my team", "my staff", "team members", "definition", "what is time management",
                               "what does time management mean"]
 
+_PRIORITIZE = ("Sort your list with the Eisenhower matrix: do what's urgent and important now, schedule what's "
+               "important but not urgent, delegate what's urgent but minor, and drop the rest. When two deadlines "
+               "clash, ask your manager which comes first rather than guessing. How many things are on your plate "
+               "right now?")
+
 ENTRIES = [
     {"id": "work.productivity.time_management",
      "any": ["time management", "manage my time", "managing my time", "manage time", "managing time",
@@ -60,15 +65,22 @@ ENTRIES = [
                  "after. What usually makes you run late?"]},
     {"id": "work.productivity.prioritize",
      "any": ["prioritiz*", "prioritis*", "set priorities", "my priorities", "too much to do", "too many tasks",
-             "so many tasks", "know where to start", "what to do first", "everything is urgent", "everything feels urgent",
+             "so many tasks", "everything is urgent", "everything feels urgent",
              "most important tasks", "urgent and important", "eisenhower"],
      "also": [WORK + ["tasks", "to do list*", "workload", "deadline*", "projects"]],
      "not": NOT_HERE + ["eisenhower was", "president"],
      "weight": 0.05,
-     "answers": ["Sort your list with the Eisenhower matrix: do what's urgent and important now, schedule what's "
-                 "important but not urgent, delegate what's urgent but minor, and drop the rest. When two deadlines "
-                 "clash, ask your manager which comes first rather than guessing. How many things are on your plate "
-                 "right now?"]},
+     "answers": [_PRIORITIZE]},
+    # "Where to start" alone is any goal's opener ("I'm trying to find a new job / dress more professionally /
+    # start a business, but I don't know where to start"), so it means a long list only next to one.
+    {"id": "work.productivity.prioritize_start",
+     "any": ["know where to start", "what to do first", "where do i start", "where to begin"],
+     "also": [["tasks", "to do list*", "to dos", "workload", "deadline*", "too much to do", "so much to do",
+               "so much work", "too much work", "too many things", "so many things", "piling up", "backlog",
+               "swamped", "buried in"]],
+     "not": NOT_HERE + ["dress*", "wear", "wearing", "clothes", "clothing", "outfit*", "wardrobe*", "attire"],
+     "weight": 0.05,
+     "answers": [_PRIORITIZE]},
     {"id": "work.productivity.multitasking",
      "any": ["multitask*", "multi task*", "juggle", "juggling", "too many things at once", "many projects at once",
              "several projects", "multiple projects", "too many projects", "switching between tasks",

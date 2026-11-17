@@ -24,7 +24,14 @@ _WHO = ["want to", "wants to", "need to", "like to", "trying to", "try to", "hop
 LOOK_GOAL = [w + " " + g for w in _WHO for g in _GOALS] + ["dress well", "dress better", "dress nicely",
                                                             "dress appropriately", "be well dressed"]
 # "my college wardrobe", "a wedding guest wardrobe": a wardrobe for the occasion is what to wear to it.
-GATE = WEAR + COLOR_ASK + LOOK_GOAL + ["wardrobe", "wardrobes"]
+# "I'm going to a graduation as a guest. Is a sundress okay?": a garment named alone asks what to wear too.
+# Whole names only: "polo" is also the sport, "maxi*" would match "maximize" and a bare "tie" a tied game.
+GARMENTS = ["sundress*", "dresses", "jumpsuit*", "romper*", "sandals", "flip flops", "chinos", "khakis", "pants",
+            "trousers", "slacks", "button down*", "blouse*", "polo shirt*", "t shirt*", "need a tie", "wear a tie",
+            "with a tie", "without a tie", "necktie*", "bow tie*", "boots", "loafers", "leggings", "hoodie*",
+            "sweater*", "cardigan*", "maxi dress*", "maxi skirt*", "midi dress*", "midi skirt*", "miniskirt*",
+            "mini skirt*", "tank top*", "crop top*"]
+GATE = WEAR + COLOR_ASK + LOOK_GOAL + GARMENTS + ["wardrobe", "wardrobes"]
 
 CASUAL = {"jeans": "jeans", "denim": "jeans", "shorts": "shorts", "sneakers": "sneakers", "trainers": "sneakers",
           "flip flops": "flip-flops", "sandals": "sandals", "t shirt": "T-shirts", "t shirts": "T-shirts",
@@ -601,7 +608,9 @@ ENTRIES = [
              "engagement photo*", "engagement picture*", "picture day", "maternity photo*", "senior photo*",
              "senior picture*", "portrait*", "holiday photo*", "holiday picture*", "christmas photo*",
              "christmas picture*", "christmas card*", "group photo*", "family portrait*", "professional photo*",
-             "linkedin photo*", "profile picture*", "graduation photo*", "graduation picture*", "family pics"],
+             "linkedin photo*", "profile picture*", "graduation photo*", "graduation picture*", "family pics",
+             # "I'm trying to look good in photos, but I never know what to wear": photos in general
+             "in photos", "in pictures", "in photographs", "in pics", "photogenic", "on camera"],
      "also": [GATE],
      "not": ["camera*", "edit*", "lighting", "pose", "poses", "posing", "photographer* cost"] + NOT_CARE,
      "weight": 0.2,
