@@ -51,8 +51,12 @@ each), so val per category is noise; read it as a check, never a target.
 - Traps found: `school.space.year_orbit` owned "leap year" (now `school.time.leap_year`); a bare
   word in a `not` list ("solar") silently blocks context sentences ("I'm learning about the solar
   system"), so exclude the phrase ("solar eclipse*") instead.
-- The glossary misses "I'm curious about X. How does it work?" (pronoun plus "how does it
-  work"), so "sign language" falls back there even though it is a term.
+- Batch 2 (168 more asks, same file): 103 got the fallback, 10 after. Eval +0.06 (dev 1 better,
+  val 1 better, no losses): these asks are rare in dev and val, so they are breadth for gold.
+  Four glossary terms (division, multiple, musical, monsoon) answered nothing because of `sense`
+  tags or a missing alias; check a term's sense list when a plain "what is X" falls back.
+- The glossary's "how does X work" and "<context>. How does it work?" answers (0.70 to 0.72)
+  outrank a knowledge entry (about 0.6), so a how-it-works entry only fires when X has no term.
 
 ## Near misses worth keeping in tests
 
