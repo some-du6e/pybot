@@ -35,6 +35,7 @@ from ..core import registry
 from ..core.types import Candidate
 from ..understanding.live import is_live
 from ..understanding.normalize import normalize
+from . import glossary
 
 SCORE_SKILL = 0.82      # a technique ask for a named sport: "how do I improve my serve?"
 SCORE_CELL = 0.8        # the sport and an aspect we hold
@@ -128,6 +129,9 @@ ASPECTS = [
     ("players", [r"how many (players|people|athletes|members|guys|girls|kids|men|women|swimmers|riders|drivers)( are| play| do you need| does it take)?"
                  r"( on| in| per| make up| play| for| to)", r"how many (are|play) (on|in) (a|each|the) (team|side|court|field|ice)",
                  r"(number of|how many) players", r"team size", r"players (per|a|on each|on a) (side|team)", r"how many on (a|each) (team|side)"]),
+    ("formations", [r"formations?", r"(which|what|best|good) (system|shape|setup|tactics|tactical system|tactical setup) "
+                    r"(should|to|for|do|would|works?)", r"(a|the|our|my|this|that|play|playing|run|running|use|using) [2-5]( [1-5]){2,4}",
+                    r"[2-5]( [1-5]){2,4} (formation|system|shape|setup)"]),
     ("positions", [r"positions?", r"roles? (on|in) (the|a) (team|field|court)"]),
     ("learn_time", [r"(is|are) (it|\w+) (\w+ )?(hard|difficult|easy|tough|tricky) to (learn|pick up|master|get into|get good at|start)",
                     r"how (hard|difficult|easy|tough) (is|are) (it|\w+)( \w+)? to (learn|pick up|master|get into)",
@@ -196,7 +200,8 @@ ASPECTS = [
                      r"when (can|could|will|should) (i|he|she|we|you|they) (\w+ )?(play|run|train|go back|get back|return|start|compete|practice)"
                      r"( \w+){0,3} again"]),
     ("injury_care", [r"(treat|heal|recover from|rehab|deal with|ice|fix) (a |an |my |the |this )?(\w+ ){0,2}(injur\w*|sprain\w*|strain\w*|pulled|torn|tear)",
-                     r"(sprained|twisted|rolled|pulled|tore|hurt|injured) (my|his|her|an|a)"]),
+                     r"(sprained|twisted|rolled|pulled|tore|hurt|injured|jammed|strained|bruised|broke|dislocated|tweaked"
+                     r"|banged) (my|his|her|an|a)"]),
     ("injuries", [r"injur\w*", r"(get|getting|got) hurt", r"sprain\w*", r"concussions?", r"shin splints"]),
     ("safety", [r"(is|are) (\w+ ){0,3}(safe|dangerous|risky)", r"how (safe|dangerous) (is|are)", r"safety", r"dangers", r"risks",
                 r"(stay|staying|keep|keeping) (\w+ )?safe"]),
@@ -286,10 +291,20 @@ ASPECTS = [
                      r"(lost|losing) (a lot|every|all|again|streak|the game|the match|games|matches|so many)", r"bounce back",
                      r"(get|got|getting) over (a|the|my|our|this) (\w+ )?(loss|defeat)"]),
     ("motivation", [r"motivat\w*", r"(team|player) morale", r"(get|getting|gets|i get) bored", r"boring"]),
+    ("hydration", [r"hydrat\w*", r"dehydrat\w*", r"how much (water|fluid|fluids)", r"sports drinks?", r"gatorade", r"powerade",
+                   r"electrolytes?", r"what (should|do|can) (i|we|my \w+|he|she|they|players|athletes|kids) drink",
+                   r"(drink|drinking) (water|enough|fluids)"]),
     ("nutrition", [r"(eat|eating|food|foods|meal|meals|snack|snacks|drink|drinks|fuel) (before|after|during|for) (a |the |my |our |each |big )?(\w+ )?"
                    r"(game|games|match|matches|practice|training|race|tournament|meet|competition|tryout|tryouts)",
                    r"(pre|post) (game|match|race) (meal|meals|snack|snacks|food)", r"what should (i|we|my \w+|athletes|players|he|she) eat",
-                   r"(sports )?nutrition", r"carb (load|loading)"]),
+                   r"(sports )?nutrition", r"carb (load|loading)",
+                   r"(eat|eating) (right |just |shortly |an hour |two hours |the night |the day |the morning )(before|after)",
+                   r"(how long|how soon|when) (before|after) (a |the |my |our )?(\w+ )?(game|match|race|practice|tournament|meet)"
+                   r" (should|can|do|must) (i|we|you|he|she|they) eat", r"when (should|do) (i|we|he|she|my \w+) eat",
+                   r"(breakfast|lunch|dinner) (before|on the day of|for) (a |the |my |our )?(\w+ )?(game|match|race|tournament|meet)",
+                   r"game day (meal|meals|food|breakfast|snacks?)", r"(team|halftime|half time) snacks?",
+                   r"snacks? (for|to bring for|to bring to) (the|my|our|a) (\w+ ){0,2}(team|kids|players)",
+                   r"(good|best|healthy|ideal|quick|light|right) (breakfast|lunch|dinner|meal|meals|snack|snacks) (\?|$|before|for (it|that|the game|the match|the race))"]),
     ("warmup", [r"warm (up|ups)", r"warmups?", r"stretch(es|ing)? (before|for)", r"cool (down|downs)"]),
     ("recovery", [r"recover(y|ing)? (after|from|between|faster|quickly)", r"(sore|soreness) (after|from)", r"recovery"]),
     ("training", [r"how (long|many weeks|many months|much time) (should|do|does|will|would) (i|you|we|it|one|my \w+) (need to |have to )?"
@@ -299,7 +314,11 @@ ASPECTS = [
                   r"(build|improve|increase|boost|work on) (my |your |our )?(stamina|endurance|speed|agility|strength|fitness|conditioning|power|explosiveness|quickness)",
                   r"(prepare|train|get ready) (for|before) (the |a |my |our |next )?(season|tryouts?|game|match|race|marathon|tournament)",
                   r"how (should|do|does|can|would|could) (i|we|he|she|they|you|my \w+) (best )?(prepare|train|get ready)",
-                  r"(run|be|get) faster", r"jump higher", r"vertical( jump)?"]),
+                  r"(run|be|get) faster", r"jump higher", r"vertical( jump)?",
+                  r"(structure|plan|organi[sz]e|build|set up|schedule) (my|a|the|your|our) (\w+ )?(training|workouts?|training plan"
+                  r"|training schedule|weeks?|program|programme)", r"training (plan|plans|schedule|program|programme|routine)",
+                  r"(training|preparing|getting ready) for (my|a|an|the|our) (first |next |big |upcoming )?(\w+ )?(race|marathon"
+                  r"|triathlon|ironman|half marathon|5k|10k|season|tournament|meet|competition|tryouts?|fight|bout|century)"]),
     ("team_building", [r"team (building|bonding|chemistry|spirit|activities|traditions)", r"bond(ing)? (as a|with my|with the) team",
                        r"(build|improve|create) (team )?(chemistry|camaraderie|trust)", r"team ?building"]),
     ("spectator", [r"(first|1st) (\w+ ){0,2}(game|match|race|tournament) (as a fan|to watch|at the stadium|in person|live)",
@@ -348,7 +367,8 @@ FALLBACK = {"famous": "goat", "goat": "famous", "learn_time": "beginner", "impro
             "training": "improve", "teams": "records", "frequency": "format", "size": "equipment",
             "frequency_train": "training", "dimensions": "format", "etiquette": "spectator",
             "speed": "records", "wear": "equipment", "equipment": "wear",
-            "muscles": "benefits", "first_time": "beginner"}
+            "muscles": "benefits", "first_time": "beginner", "nutrition_breakfast": "nutrition",
+            "nutrition_night": "nutrition", "nutrition_during": "nutrition", "hydration": "nutrition"}
 
 # Worries a bare follow-up ("Is that okay?", "Can I still be good?") is about, ahead of "I want to start".
 CONCERNS = ("fear", "swim_skill", "height", "fitness_level", "late_start")
@@ -565,7 +585,88 @@ GENERIC = {
     "late_start": ("Plenty of people take up a sport in their 30s, 40s and later. Join an adult beginner class or a "
                    "recreational league, build fitness gradually with two or three sessions a week, warm up well, and "
                    "judge your progress against yourself, not against people who started as kids."),
+    # What to eat and drink, by when (_nutrition_kind picks the key): before is the default.
+    "nutrition": ("Eat a familiar meal that's mostly carbs with some lean protein two to four hours before you play, "
+                  "like pasta with chicken, a turkey sandwich, or oatmeal with a banana. If you're hungry closer to "
+                  "the start, have a small snack 30 to 60 minutes before, like a banana, a granola bar or crackers, "
+                  "save fatty, high-fiber and spicy food for afterwards, and sip water through the day."),
+    "nutrition_breakfast": ("Have breakfast two to three hours before the start: oatmeal with a banana and honey, toast "
+                            "or a bagel with peanut butter, or eggs on toast with fruit, plus a glass of water. For an "
+                            "early start, a lighter snack like a banana or yogurt an hour before beats a big meal, and "
+                            "skip greasy food and anything new."),
+    "nutrition_night": ("Have a normal, carb-rich dinner the night before, like pasta, rice or potatoes with chicken or "
+                        "fish and some vegetables, and drink water through the evening. There's no need to stuff "
+                        "yourself, so stick to foods you know sit well, and get a good night's sleep, which matters "
+                        "just as much."),
+    "nutrition_during": ("During a game, water at every break is usually enough, with orange slices, a banana or a "
+                         "sports drink at halftime in long or hot games. At a tournament, eat small, easy snacks every "
+                         "couple of hours between games, like bananas, grapes, pretzels, granola bars or half a peanut "
+                         "butter sandwich, and save heavy or greasy food for after the last game."),
+    "nutrition_after": ("Within an hour or so of finishing, have carbs plus some protein to refuel and repair your "
+                        "muscles: chocolate milk, a turkey or peanut butter sandwich, Greek yogurt with fruit, or a "
+                        "proper meal like rice or pasta with chicken. Drink water to replace what you sweated out, "
+                        "with something salty if it was hot."),
+    "nutrition_snacks": ("Orange slices and water are the classic halftime snack, and after the game kids love simple "
+                         "things like bananas, grapes, apple slices, cheese sticks, pretzels, granola bars or popcorn. "
+                         "Check for allergies first, and skip candy and sugary drinks, since water is all most kids "
+                         "need."),
+    "nutrition_daily": ("Build everyday meals around carbs for energy (rice, pasta, oats, potatoes, bread), a "
+                        "palm-sized portion of protein at each meal (chicken, fish, eggs, beans or yogurt) and plenty "
+                        "of fruit and vegetables, with water through the day. Athletes who train hard often need more "
+                        "food than they think, so don't skip meals, and have a snack an hour or two before training."),
+    "hydration": ("For most games and practices under about an hour, water is all you need: drink a glass or two in "
+                  "the couple of hours before, sip at every break, and drink more afterwards. In long or hot games, "
+                  "or if you sweat a lot, a sports drink like Gatorade helps by replacing salt and carbs. Pale yellow "
+                  "urine means you're drinking enough."),
 }
+
+# When a what-to-eat ask is for, tested on the ask clause, then the whole message (first match in
+# this order wins; none means before the game). Body goals and party food are not game-day fuel.
+_NUTRITION_KINDS = [
+    ("nutrition_snacks", r"team snacks?|halftime snacks?|half time snacks?|snacks? (for|to bring for|to bring to) (the|my|our|a)"
+                         r" (\w+ ){0,2}(team|kids|players)|(in charge of|bringing|bring|turn to bring|turn for) (the )?snacks?"),
+    ("nutrition_daily", r"diet|in general|every day|everyday|daily|meal plan|as an athlete|during the season|in season"
+                        r"|off season|on a regular basis|on rest days|training days"),
+    ("nutrition_after", r"after|afterwards|post|recover\w*|refuel\w*"),
+    ("nutrition_during", r"during|between|halftime|half time|in between|all day"),
+    ("nutrition_night", r"night before|day before|evening before|dinner before|the night|carb (load|loading)"),
+    ("nutrition_breakfast", r"breakfast|morning game|morning match|morning race|early game|in the morning|tomorrow morning"),
+]
+_NUTRITION_KINDS = [(k, re.compile(r"(?:^| )(?:" + rx + r")(?= |$|\?)")) for k, rx in _NUTRITION_KINDS]
+_BODY_GOAL = re.compile(r"(?:^| )(?:bulk\w*|gain (?:weight|muscle|mass)|put on (?:weight|muscle|size|mass)|build (?:muscle|mass)"
+                        r"|lose (?:weight|fat)|losing weight|cut weight|make weight|weight class|lean out|get bigger|get leaner)(?= |$)")
+_PARTY = re.compile(r"(?:^| )(?:party|parties|tailgat\w*|potluck|appetizers?|dips?|wings|nachos|guests|bbq|barbecue|cook for"
+                    r"|recipes?|watch party|viewing party|watch|watching)(?= |$|\?)")
+# "I hurt my knee at practice. How should I treat it?": the injury is in the context.
+_TREAT_IT = re.compile(r"(?:^| )(?:treat|ice|wrap|tape|heal|rehab|look after|take care of|deal with|fix) (?:it|this|that|them)(?= |$|\?)")
+_SPORT_WORD = frozenset(["sport", "sports"])   # "sports drinks" is not a game
+_FORMATION_CODE = re.compile(r"(?:^| )([2-5](?: [1-5]){2,4})(?= |$|\?)")
+_IT_ASK = re.compile(r"(?:^| )(?:it|they|this|that|them)(?= |$|\?)")
+
+
+def _nutrition_kind(focus, text):
+    """The GENERIC key for a what-to-eat ask: the ask clause says when, else the whole message."""
+    for part in (focus, text):
+        for key, rx in _NUTRITION_KINDS:
+            if rx.search(part):
+                return key
+    return "nutrition"
+
+
+def _context_event(sports, ranked, focus, wordset):
+    """"I'm curious about the Ryder Cup. How does it work?": an event or league named before a
+    pronoun ask is what "it" means, so its glossary entry answers rather than the sport's rules."""
+    sid = ranked[0]
+    core = set(_BY_ID[sid].get("core") or _BY_ID[sid].get("names", ())[:1])
+    pad = " " + focus + " "
+    for _, s, n in sports:
+        if s == sid and n and n not in core and _EVENTISH.search(n) and (" " + n + " ") not in pad:
+            glossary.MODULE.warm()
+            term = glossary.MODULE._pick(n, wordset)
+            if term is not None:
+                return Candidate(term.definition, SCORE_CELL, "sports", "%s.event:%s" % (sid, n))
+    return None
+
 
 _tables = None
 _BY_ID = {}
@@ -786,6 +887,9 @@ class Sports(object):
         for _, _, _, name in found:
             name_words.update(name.split())
         if turn.qtype == "comparison":
+            if _ASPECT_RX["hydration"].search(focus) and (sports or (_GAME_CUES - _SPORT_WORD) & turn.wordset):
+                # "Are sports drinks better than water for practice?" is the hydration answer.
+                return [Candidate(GENERIC["hydration"], SCORE_GENERIC, self.name, "generic.hydration")]
             return self._comparison(sports, athletes)
         # The athlete's own sport counts as named.
         for i, aid, name in athletes:
@@ -819,6 +923,14 @@ class Sports(object):
             context = find_aspect(text, skills)
             if context[0] == "skill":
                 aspect, skill = context
+        if aspect is None and _TREAT_IT.search(focus) and (_ASPECT_RX["injury_care"].search(text)
+                                                           or _ASPECT_RX["injuries"].search(text)):
+            aspect = "injury_care"
+        if aspect in ("nutrition", "hydration"):
+            if _BODY_GOAL.search(text) or _PARTY.search(text):
+                return []   # bulking up and Super Bowl party food are not game-day fuel
+            if aspect == "nutrition":
+                aspect = _nutrition_kind(focus, text)
         if aspect in TIMELY and _NOW.search(focus):
             return []
         if aspect in HOWTO_ASPECTS and _WHY_ASK.search(focus):
@@ -829,7 +941,8 @@ class Sports(object):
             aspect = "age"
         if aspect in COACH_ASPECTS and _COACH.search(text):
             aspect = "coaching"
-        if aspect in SPECTATE_ASPECTS and _WATCHING.search(text) and not _PLAYING.search(text):
+        fuel = aspect == "hydration" or (aspect or "").startswith("nutrition") and aspect != "nutrition_snacks"
+        if (aspect in SPECTATE_ASPECTS or fuel) and _WATCHING.search(text) and not _PLAYING.search(text):
             aspect = "spectator"
         elif aspect in TRYOUT_ASPECTS and _TRYOUT.search(text):
             aspect = "tryouts"
@@ -843,6 +956,17 @@ class Sports(object):
             c = self._athlete(turn, focus, athletes, aspect, bare)
             if c is not None:
                 return [c]
+        if aspect in ("rules", "format", "scoring") and ranked and _IT_ASK.search(focus):
+            event = _context_event(sports, ranked, focus, turn.wordset)
+            if event is not None:
+                return [event]
+        if aspect == "formations":
+            # "What is a 4-2-3-1?": a sport's own table of named formations, then its formations cell.
+            for sid in ranked:
+                codes = _BY_ID[sid].get("formation_codes") or {}
+                m = _FORMATION_CODE.search(focus) or _FORMATION_CODE.search(text)
+                if m and m.group(1) in codes:
+                    return [Candidate(codes[m.group(1)], SCORE_CELL, self.name, "%s.formation" % sid)]
         if aspect == "skill":
             if _ROLE_ASK.search(focus):
                 return []

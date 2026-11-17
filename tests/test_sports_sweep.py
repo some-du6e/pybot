@@ -105,7 +105,7 @@ CASES = [
     ("I'm interested in women's soccer.", "soccer.overview"),
     # tryouts, injuries
     ("My daughter has volleyball tryouts next week. How can she prepare?", "generic.tryouts"),
-    ("I sprained my ankle playing basketball. How long until I can play again?", "generic.injury_time"),
+    ("I hurt my knee playing basketball. How long until I can play again?", "generic.injury_time"),
 ]
 
 # Near misses: never these notes (or never the sports module at all, when the note is None).
