@@ -63,3 +63,15 @@ Knowledge files in `pybot/knowledge/shopping/`, one per sub-topic (task #48):
 - The copy gate checks whole files against twin references, and `pybot/knowledge/fashion/styling.py` and
   `shopping/mall.py` already hold flagged passages, so any edit to them fails the gate. Add rows in a new file and make
   them more specific (an extra `also` group) so they outrank the old row.
+- Task #636 (2026-11-17): rows for the brief's asks and the dev twins moved dev only (+0.14 dev, val 0.00), and a
+  feature now needs val above +0.02, so they could not merge alone. Val moved (+0.06, one reply) only once the
+  batch also covered other asks on the same topics: money choices (debt or save first, checking balance, store
+  cards, paid budget apps), Black Friday TVs and channels, groceries online or in store, price trackers, haggling
+  at chains, the organic seal, stacked discounts. New files: `stock_up.py` (storm water by household size,
+  hurricane supplies), `mall_map.py` (where the food court and restrooms are, healthier food court picks, bags
+  left in the car), `first_home_list.py`, `generic_meds.py`, `grocery_gifts.py`, `money_choices.py`,
+  `brand_value.py`, `black_friday_tv.py`, `discount_maths.py` (price trackers, haggling at chains),
+  `gift_timing.py`, `organic_label.py`; `compare/shopping_more.py` (Black Friday and groceries, online or in
+  store); `transport/private_seller.py`; `travel/work_trip_packing.py`; `fashion/new_job_basics.py`;
+  `modules/laptop_brands.py` (Dell vs HP, "is Acer any good", most reliable brand; leaves student, gaming and
+  editing asks to devices.py's facets); `modules/discount_stack.py` ("30% off plus an extra 20%").
