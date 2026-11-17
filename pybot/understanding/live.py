@@ -97,7 +97,10 @@ _ALWAYS = _rx(
     # "touring" a band does; "touring an apartment" or a campus does not.
     r"|touring(?! (?:an? |the |my |our |some |new |potential |prospective )?(?:apartments?|houses?|homes?|flats?|condos?"
     r"|rentals?|propert(?:y|ies)|places?|schools?|colleges?|campus(?:es)?|universit(?:y|ies)|daycares?|open houses?))"
-    r"|where is my (?:order|package|parcel|delivery|refund)|track my|status of my|when will my"
+    # "track my steps / progress / calories" is not a delivery
+    r"|where is my (?:order|package|parcel|delivery|refund)|status of my|when will my"
+    r"|track (?:my|an|the|a) (?:order|orders|package|packages|parcel|parcels|delivery|deliveries|refund|shipment|purchase)"
+    r"|tracking (?:number|numbers|info|information|link|code|details|status)"
     r"|check my (?:order|account|balance|booking|reservation)"
     r"|my (?:order|package|parcel|delivery|flight|booking|reservation|refund|payment) (?:status|arrive|arriving|be delivered|ship|shipped|go through|confirmed|delayed|on time)"
     # one business's stock, policy or booking

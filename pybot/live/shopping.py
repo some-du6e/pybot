@@ -84,7 +84,11 @@ NEEDS = [
          "know before you go.",
      ]},
     {"id": "shop.order",
-     "any": [r"where is my (?:order|package|parcel|delivery|refund)", r"track my", r"tracking", r"status of my",
+     # "Track my steps / runs / progress" is a fitness ask, not an order: tracking needs a parcel word.
+     "any": [r"where is my (?:order|package|parcel|delivery|refund)",
+             r"track (?:my|an|the|a) (?:order|orders|package|packages|parcel|parcels|delivery|deliveries|refund|shipment"
+             r"|shipments|purchase|purchases|return)", r"tracking (?:number|numbers|info|information|link|code|details"
+             r"|page|status)", r"(?:order|package|parcel|shipment|delivery) tracking", r"status of my",
              r"when will my (?:order|package|parcel|delivery|refund)", r"my (?:order|package|parcel|delivery|refund)"],
      "answers": [
          "I can't see your order, but the confirmation email or your account on the store's website has a tracking "

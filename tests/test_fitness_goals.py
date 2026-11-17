@@ -96,6 +96,7 @@ ROUTES = [
     ("Do I need a gym membership to lose weight?", "fitness.weight.gym"),
     ("I sit at a desk all day. How can I stay active?", "fitness.home.work_from_home"),
     ("What's a good post-workout meal?", "fitness.muscle.eat_after"),
+    ("What's the best way to track my progress at the gym?", "fitness.motivation.track_progress"),
     ("I'm 35 and want to join a rec league for volleyball. Where do I look?", "fitness.teams.join_adult"),
     ("I'm the new player on my basketball team. How do I fit in with my teammates?", "fitness.teams.teammate"),
 ]
@@ -168,6 +169,14 @@ class FitnessGoalsTest(unittest.TestCase):
         self.assertEqual(self.ask("How should I prepare for my first half marathon?").note, "half_marathon.training")
         self.assertEqual(self.ask("How long does it take to train for a marathon?").note, "marathon.training")
         self.assertIn("3.1 miles", self.ask("How many miles is a 5K?").text)
+
+    def test_tracking_workouts_is_not_an_order(self):
+        for msg in ["Is there an app that can track my runs?", "What's a good app to track my steps?",
+                    "How do I track my workouts at home?"]:
+            with self.subTest(msg=msg):
+                self.assertNotEqual(self.ask(msg).note, "shop.order")
+        self.assertEqual(self.ask("Can you track my package for me?").note, "shop.order")
+        self.assertEqual(self.ask("Where do I find the tracking number for my parcel?").note, "shop.order")
 
     def test_captain_gets_team_motivation(self):
         reply = self.ask("I'm captain of our hockey team. How can I motivate everyone?")

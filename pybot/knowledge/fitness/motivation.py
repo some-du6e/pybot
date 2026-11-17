@@ -25,4 +25,18 @@ ENTRIES = [
                  "class, or a game of tennis or pickleball. Start with what they already enjoy, keep it short and "
                  "regular, like a 20-minute walk after dinner, and skip the nagging; people stick with exercise that "
                  "feels like time together, not a chore."]},
+
+    {"id": "fitness.motivation.track_progress",
+     "any": ["track my progress", "tracking my progress", "track progress", "tracking progress", "measure my progress",
+             "measure progress", "see my progress", "keep track of my", "log my workouts", "logging my workouts",
+             "track my workouts", "track my fitness", "track my training", "workout log", "workout journal",
+             "training log", "training diary"],
+     "also": [["fitness", "workout", "workouts", "gym", "training", "exercise", "lifting", "lifts", "strength", "run",
+               "running", "progress", "fitter", "stronger"]],
+     "not": ["app", "apps", "watch", "tracker", "device", "weight loss", "lose weight", "baby", "kid", "kids", "child",
+             "children", "school", "grades", "project", "work", "budget", "habit tracker"],
+     "answers": ["Write down every session in a notebook or an app like Strong, Hevy or Strava: the exercises, weights, "
+                 "reps, distances and times, so you can see them creep up. Take photos and measurements once a month, "
+                 "and retest something simple every 4 to 6 weeks, like how many push-ups you can do or how long a "
+                 "mile takes."]},
 ]
