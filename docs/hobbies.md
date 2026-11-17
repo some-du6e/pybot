@@ -62,5 +62,14 @@ for "I'm interested in X. What is it?" are in `pybot/glossary/hobbies.py`.
 - What moved val: sub-asks ("muddy watercolors", "turn my compost") changed almost nothing; val
   prompts ask the first question of a conversation ("What do you think about X?", "How do I get
   started?", "What do I need?"), so cells for those facets on more rows paid off.
+- Rows now carry cost, hard, time and improve cells for the creative catch-all, painting, drawing,
+  instruments, guitar, piano, cooking, baking, sewing, woodworking, writing and video games, and start,
+  supplies and first cells for cooking, baking, reading, chess, board games, video games and LEGO.
+  A bare "What are the benefits?" gets the take. gaming.py and favorites.py ("What's your favorite
+  book?": one pick, why, and a question back) are knowledge files too.
+- The devices module reads "What kind of camera should I get?" as a pick (its `choose` cell), not a
+  list of types: +0.08 on dev. These follow-up cells and favorites moved no val reply; keep them for
+  unseen prompts, but expect val to move only on first questions.
 - Pre-existing test failures to know about: tests/test_home_garden.py squirrels and bulbs
-  (school.animals.squirrels_garden wins).
+  (school.animals.squirrels_garden wins), tests/test_devices.py "pictures of my kids with my phone"
+  (hobby.skill.photo.kids wins, arguably rightly).
