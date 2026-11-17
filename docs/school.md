@@ -249,3 +249,20 @@ illness are other asks and stay out; minerals with other senses (an iron) need a
 - Twin references are Opus-written, so an Opus agent's natural sentence for a standard fact can match one word for
   word: the copy gate refused 7 freshly written passages of history_ancient.py (task #756). Run `swarm check`
   before submitting and say facts in a less obvious order and voice.
+## Physics facets (task #13)
+
+- New answer-first files in `pybot/knowledge/school/`: `color_feelings.py` (which color goes with a feeling or
+  idea, 24 rows behind a color-question frame), `sound_facets.py`, `light_facets.py`, `energy_facets.py`
+  (energy, electricity and heat; tables for pros/cons per source, "is X renewable" and energy changes in 17
+  devices). Glossary terms in `pybot/glossary/physics_more.py`. Probes in `tests/probes_physics.py`;
+  `tests/test_physics_facets.py` pins about 120 asks and 35 near misses.
+- Before: 55 of 136 probes got the bare fallback and two got a wrong topic ("where does Earth's energy come
+  from" got Earth's age, "faster in solids or liquids" got states of matter). Evals: +0.18, +0.02, then +0.28
+  dev on the personal-context rows ("My kid asked me why...", "My new apartment is so echoey...").
+- What won on those rows: lead with the variable the ask names (a tighter string, the counted seconds, metal vs
+  wood), and compute when the ask gives a number (`school.sound.thunder_distance`). Answer functions read
+  `turn.text` for that.
+- Senses traps: the view blanks the word after "the opposite of" for every topic (word questions), so "opposite
+  of red" can't name red in a trigger (`school.colors.opposite_on_wheel` reads the color in its answer
+  function); and it blanks "plants" after nuclear/coal/power for every `school.` id. An idiom misfired once:
+  "right around the corner" (= soon) fired the sound-diffraction entry, so that entry now needs hearing words.
