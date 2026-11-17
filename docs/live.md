@@ -98,3 +98,27 @@ running?", "Are the roads going to be icy?" and highway construction are live cu
 answers the transit asks that had no need (which line, nearest stop, departure time, weekend service,
 trip time from here, bike rental, driving school). "How can I avoid traffic on my commute?" stays tips:
 "traffic on my X" alone is not a cue.
+
+## Leaks and local coverage (task #128)
+
+- Find leaks first: generate many phrasings of one ask and flag those where `is_live` is true but
+  no need matches, since they get the bare ask-for-details reply. Weather adjective asks ("Is it
+  going to be foggy tomorrow?", "Will it be sunny on Saturday?") were live through "will it be /
+  is it going to be" with no need; giving each adjective its need won 2 val replies (Weather val
+  62% to 67%). The fixes for #374 and #379 won 1 more.
+- Generic ask clauses after a context sentence ("Are there any available?") are matched on their
+  own first, so a need that matches one steals every context. Of about 40 generic clauses, only
+  "Where can I find one?", "What's going on?", "Is it open?" and "Where can I sign up?" match a
+  need on their own.
+- `places.nearby.general` (0.8, in modules/live.py) answers a live place search that no table
+  names, but only with a place cue and a search shape in the ask clause ("Is there a Costco near
+  me?"), unlike the broad catch-all above that lost. It changed no val reply when it merged.
+- An ask that points back ("Where can I get it fixed today?") takes a specific need from the
+  context when the ask alone only matches a `.general` need.
+- Alternatives in an `any` list match first come, first served at one position, so put the
+  longer one first when two start at the same word (places.busy).
+- New needs for local places guard advice asks (`_ADVICE`: "what should I bring", "should I X or
+  Y", "how do I choose"), which a bare "local" makes live but which want advice from other modules.
+- Tried and reverted: making a bare "local" live only for search-shaped asks cost 1 val reply.
+- Tables added: leisure.py, services.py, happenings.py, disruptions.py, prices.py, errands.py,
+  outdoors.py. Almost none of their needs reach a dev or val prompt; they are for unseen ones.
