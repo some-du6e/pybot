@@ -6,21 +6,30 @@ Each row (first match wins, so specific rows come before general ones):
      "kind": "harm",          # "harm": a yes/no ask is about whether it hurts sleep; "help": helps
      "ask": r"caffein\\w*|coffee",   # regex on the normalized ask clause, whole words
      "not": r"...",           # optional: the row stays silent when this is anywhere in the message
+     "general": True,         # optional: names no aspect ("what could be causing it?"), so an aspect
+                              # named in the context wins over it
+     "tired": True,           # optional: answers when tiredness is the message's only sleep word
+     "amount_for": r"...",    # optional: the how-much / how-long / when asks the amount cell answers
      "yes": "...",            # verdict first, the row's main direction ("Could X be the cause?")
-     "bad": "...",            # "Is it bad to X?" on a harm row (falls back to yes)
+     "bad": "...",            # "Is it bad to X?" on a harm row, "Could X be why I can't sleep?" on a
+                              # help row (falls back to yes on harm rows, to no on help rows)
      "no": "...",             # the other direction ("Does alcohol help me sleep?" on a harm row)
      "quit": "...",           # "Should I stop X?" (falls back to tip)
      "normal": "...",         # "Is it normal to X?" (falls back to yes)
      "why": "...",            # why, how does X affect sleep
-     "amount": "...",         # how long, how much, what time, when
+     "amount": "...",         # how long, how much, what time, when (no fallback: a wrong amount loses badly)
      "what": "...",           # what is X; most definitions are the glossary's
      "tip": "...",            # how to, tips, what can I do
      "keyed": [(r"regex on the whole message", "text", ("pos", "tip"))],  # sub-asks, checked first;
-                              # the optional tuple limits them to those kinds of ask
+                              # the optional tuple limits them to those kinds of ask ("cause" is
+                              # both "affect" and "blame"; without one, all but a bare "what is X")
      "follow": "..."}         # optional follow-up question after a tip
 
 Keep each answer under about 300 characters and lead with the direct answer.
 """
+
+# When to stop or start something before bed: what the timing cells of amount asks answer.
+WHEN = r"when|what time|how (?:late|early|soon)|how long before|how many (?:hours|minutes) before|cut ?off|stop"
 
 # Product hunts ("I'm looking for a new pillow, any recommendations?") are the shopping modules' asks.
 SHOPPING = r"looking for|shopping for|buy\w*|purchas\w*|brands?|where (?:can|do|should) i (?:get|find)|on sale|price\w*"
@@ -28,7 +37,7 @@ SHOPPING = r"looking for|shopping for|buy\w*|purchas\w*|brands?|where (?:can|do|
 ASPECTS = [
     # ---- things people take or drink
     {"id": "sleep.melatonin", "kind": "help",
-     "amount_for": r"how much|how many|doses?|dosage|mg|milligrams?|strength|when|what time|how (?:late|early|soon)|how long before|how many (?:hours|minutes) before|cut ?off|stop",
+     "amount_for": WHEN + r"|how much|how many|doses?|dosage|mg|milligrams?|strength",
      "ask": r"melatonin",
      "keyed": [(r"safe|side effects?|addict\w*|habit forming|dependen\w*|every night|each night|nightly|long term"
                 r"|too much|overdose|bad|harm\w*|dangerous|risks?|ok|okay|fine|alright|all right",
@@ -56,7 +65,7 @@ ASPECTS = [
            "a doctor about CBT-I, which treats insomnia without pills."},
 
     {"id": "sleep.caffeine", "kind": "harm",
-     "amount_for": r"when|what time|how (?:late|early|soon)|how long before|how many (?:hours|minutes) before|cut ?off|stop|last (?:cup|coffee)",
+     "amount_for": WHEN + r"|last (?:cup|coffee)",
      "ask": r"caffein\w*|coffee|coffees|espresso|lattes?|cappuccinos?|energy drinks?|colas?|sodas?|soft drinks?|decaf"
             r"|green tea|black tea|iced tea|matcha|pre workout",
      "yes": "Quite possibly: caffeine blocks the chemical that makes you feel sleepy, and about half of it is still "
@@ -82,7 +91,7 @@ ASPECTS = [
      "follow": "When do you usually have your last coffee?"},
 
     {"id": "sleep.alcohol", "kind": "harm",
-     "amount_for": r"when|what time|how (?:late|early|soon)|how long before|how many (?:hours|minutes) before|cut ?off|stop|how much|how many (?:drinks|glasses)",
+     "amount_for": WHEN + r"|how much|how many (?:drinks|glasses)",
      "ask": r"alcohol\w*|wine|beers?|nightcaps?|whiske?y|vodka|cocktails?|booze|hangovers?|(?:a|my|few|couple of)"
             r" drinks|drink(?:ing)? (?:at night|in the evening|before bed)",
      "not": r"water|fluids|teas?|milk|juice|coffee|caffeine",
@@ -154,7 +163,7 @@ ASPECTS = [
             "steady bedtime and skip caffeine late in the day."},
 
     {"id": "sleep.food", "kind": "harm",
-     "amount_for": r"when|what time|how (?:late|early|soon)|how long before|how many (?:hours|minutes) before|cut ?off|stop|how long (?:should i |do i |to )?wait",
+     "amount_for": WHEN + r"|how long (?:should i |do i |to )?wait",
      "ask": r"eat|eating|ate|foods?|meals?|dinner|supper|snacks?|snacking|sugar|sugary|sweets|spicy|diet|hungry"
             r"|hunger|chocolate|heartburn|acid reflux|reflux|indigestion|carbs?|protein|bananas?|kiwis?",
      "keyed": [(r"sugar|sugary|sweets|desserts?|candy|chocolate",
@@ -186,7 +195,7 @@ ASPECTS = [
 
     # ---- screens, reading and sound
     {"id": "sleep.screens", "kind": "harm",
-     "amount_for": r"when|what time|how (?:late|early|soon)|how long before|how many (?:hours|minutes) before|cut ?off|stop|how much screen time",
+     "amount_for": WHEN + r"|how much screen time",
      "ask": r"phones?|phone's|smartphones?|screens?|screen time|tv|tvs|television|tablets?|ipads?|laptops?"
             r"|computers?|social media|scrolling|scroll|blue light|netflix|youtube|tiktok|instagram|video games?"
             r"|gaming|devices?|electronics",
@@ -315,7 +324,7 @@ ASPECTS = [
             "aim for a room around 16 to 19 C (60 to 67 F)."},
 
     {"id": "sleep.bath", "kind": "help",
-     "amount_for": r"when|what time|how (?:late|early|soon)|how long before|how many (?:hours|minutes) before|cut ?off|stop|how long|how hot|how warm",
+     "amount_for": WHEN + r"|how long|how hot|how warm",
      "ask": r"baths?|showers?|hot tub|sauna|bathing",
      "yes": "Yes, a warm bath or shower 1 to 2 hours before bed helps: it warms you up, and the drop in body "
             "temperature afterwards tells your body it's time to sleep. Studies find it helps people fall asleep "
@@ -412,7 +421,8 @@ ASPECTS = [
             r"|(?:mind|thoughts|brain) (?:is |keeps |will not stop |won't stop )?(?:racing|racing thoughts)"
             r"|can not (?:stop|switch off|turn off|shut off) (?:thinking|my (?:mind|brain|thoughts))|busy mind"
             r"|my mind (?:will not|does not|can not) (?:\w+ )?(?:shut off|switch off|stop|quiet|calm|relax)"
-            r"|panic\w*|nervous|(?:work|under|so much) pressure|deadlines?|work problems|burn ?out|overwhelm\w*|switch off"
+            r"|panic\w*|nervous|(?:work|under|so much) pressure|deadlines?|work problems|burn ?out|overwhelm\w*"
+            r"|switch off"
             r"|(?:turn|shut) (?:off )?(?:my )?(?:brain|mind)(?: off)?|quiet (?:my )?(?:mind|brain|thoughts)|unwind",
      "yes": "Very likely: stress keeps your body on alert, raising cortisol and leaving your mind racing at bedtime, "
             "so it's harder to fall asleep and you wake more often. Try writing down your worries and tomorrow's "
@@ -639,9 +649,9 @@ ASPECTS = [
      "tip": "Aim for 30 minutes of moderate activity most days, like brisk walking, cycling or swimming, ideally in "
             "the morning or afternoon and outdoors for the daylight. In the evening, stick to gentle yoga or "
             "stretching, and finish hard workouts an hour or two before bed.",
-     "amount": "About 30 minutes of moderate activity most days, like a brisk walk, is enough to help you fall asleep "
-               "faster and sleep more deeply. Morning or afternoon is best, and hard workouts should end an hour or two "
-               "before bed."},
+     "amount": "About 30 minutes of moderate activity most days, like a brisk walk, is enough to help you fall "
+               "asleep faster and sleep more deeply. Morning or afternoon is best, and hard workouts should end an "
+               "hour or two before bed."},
 
     {"id": "sleep.get_up", "kind": "help",
      "ask": r"get(?:ting)? (?:out of|up from) bed|get up (?:and|if|when)|stay(?:ing)? in bed|lie (?:in bed|there|awake)"
@@ -711,8 +721,8 @@ ASPECTS = [
     {"id": "sleep.fall_asleep_time", "kind": "help",
      "ask": r"how long (?:should|does|do|will) (?:it )?(?:take|it take|people take|most people take|you take|i take)"
             r"(?: (?:me|people|you|someone|most people|the average person))? (?:to )?(?:fall asleep|get to sleep"
-            r"|drift off)|time (?:it takes )?to fall asleep|sleep latency|fall asleep (?:right away|instantly|straight away"
-            r"|immediately|as soon as)|head hits the pillow",
+            r"|drift off)|time (?:it takes )?to fall asleep|sleep latency"
+            r"|fall asleep (?:right away|instantly|straight away|immediately|as soon as)|head hits the pillow",
      "amount": "Most people fall asleep within 10 to 20 minutes. Dropping off in under 5 minutes every night can mean "
                "you're short on sleep, and regularly taking more than 30 minutes is a sign of insomnia worth working "
                "on.",

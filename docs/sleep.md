@@ -1,0 +1,33 @@
+# Sleep
+
+Most sleep prompts open with a context sentence ("I'm having trouble sleeping lately.") and put
+the real ask after it: what could be causing it, is it my age / stress / the season, what's a
+normal schedule, the optimal bedtime, bedroom tips, naps, dreams, wake-up time.
+
+## Files
+
+- `pybot/modules/sleep_aspects.py`: finds the aspect the ask clause names and the kind of ask
+  (yes/no by direction, how much / how long / when, why, what is, how to) and answers from
+  `pybot/knowledge/sleep/aspects.py` (format in its docstring). 0.72 when the ask names the
+  aspect, 0.62 when it comes from the context and the ask is vague ("Any advice?").
+- `pybot/knowledge/sleep/basics.py`: nap length, hours needed, bedroom, and the catch-all
+  `sleep.fall_asleep_faster` (0.39) for "I'm having trouble sleeping. Any tips?". Keep the
+  catch-all: switching it off cost val 0.72 (docs/generalization.md).
+- Elsewhere: glossary terms (insomnia, melatonin, REM, sleep apnea, restless legs), compare rows
+  (`pybot/compare/health_fitness.py`), topic rows `sleep.*` in `pybot/topics/` (dreams,
+  snoring, naps, screens, melatonin, morning routine), `modules/enough.py` (user's own hours).
+- Probes: `tests/probes_sleep.py`; tests: `tests/test_sleep_aspects.py`.
+
+## What the evals showed (task #184)
+
+- Answering the ask instead of the context sentence: dev Sleep 68% -> 81%.
+- Ablations on val, one kind of ask switched off at a time: yes/no verdicts +0.13, tips
+  +0.12, context-sourced answers +0.09. One amount cell answering the wrong amount (a dose
+  for "how long does it take", a stop time for "how much") cost -0.11 on its own, so amount
+  cells now answer only the asks named in their `amount_for`, with no fallback to the tip.
+- A verdict-first yes/no answer must match the ask's direction: "Does alcohol help me sleep?"
+  wants "Not really", "Is it because I nap?" wants the harm side of naps, "Would cutting out
+  caffeine help?" is a quit ask. `intent()` reads normal / blame / affect / quit / neg / pos.
+- Tiredness alone is not a sleep topic ("I'm so tired after work. Easy dinner ideas?").
+  Babies, kids and pets, sleeping bags, sleep mode, bedtime stories and product hunts are left
+  to their own modules.
