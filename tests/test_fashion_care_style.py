@@ -58,6 +58,12 @@ ROUTES = [
     ("I want to develop my own style. I mostly live in comfy clothes.", "fashion.inspiration.personal", "polished"),
     ("How do I find my personal style for the office?", "fashion.inspiration.personal", "uniform"),
     ("I'm in my 50s and trying to find my style again.", "fashion.wardrobe.style_by_age", "fit"),
+    # Outfit inspiration: formulas to copy, unless the message names an occasion, trip or school.
+    ("Can you give me some new ideas for my outfits?", "fashion.inspiration.outfits", "formulas"),
+    ("I need fresh inspiration for my closet, everything feels stale.", "fashion.inspiration.outfits", "pinterest"),
+    ("I'm starting university soon. Any inspiration for my wardrobe?", "fashion.occasion.school", "layer"),
+    ("Any ideas for going-out outfits for a night with friends?", "fashion.occasion.night_out", "jeans"),
+    ("I'm building a vacation wardrobe for a two-week trip. Any tips?", "fashion.style.travel_clothes", "layer"),
     # Trend asks about a fit, with the item only in the context.
     ("I'm shopping for jeans. What fits are popular right now?", "fashion.jeans", "straight"),
     # The weekend activities list steps aside for outfits.
@@ -90,6 +96,8 @@ NEAR_MISSES = [
     ("What's a good gift for my boss? Something unique.", "fashion.inspiration"),
     ("What should I wear when biking to work?", "fashion."),
     ("My style is mostly casual. What shoes go with everything?", "fashion.inspiration"),
+    ("I'm looking for some casual outfit ideas. I like layering, but I'm not sure where to start.",
+     "fashion.inspiration"),
     # The dev-tested answers for these keep their topics.
     ("I'm trying to find my personal style, but I'm not sure where to start.", "fashion.inspiration"),
     ("I'm looking for information about vintage clothing. What's the most popular type?", "fashion.vintage."),

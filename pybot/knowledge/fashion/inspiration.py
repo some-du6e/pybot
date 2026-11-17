@@ -105,6 +105,22 @@ ENTRIES = [
      "weight": -0.15,
      "answers": [_personal]},
 
+    # "I'm looking for some inspiration for my wardrobe / my outfits / a new look": outfit formulas to copy. Below
+    # the casual-outfit, work, occasion, travel and season entries, which answer when the message names those.
+    {"id": "fashion.inspiration.outfits",
+     "any": ["inspiration", "inspire*", "ideas", "outfit ideas", "fresh ideas", "new ideas"],
+     "also": [["wardrobe", "outfit", "outfits", "closet", "my look", "new look", "new looks"]],
+     "not": NOT + SEASON_WORDS + ["layer*", "casual", "everyday", "weekend*", "work", "office", "job", "wedding",
+                                  "party", "date",
+                                  "vacation", "travel*", "trip",
+                                  "beach", "festival", "school", "college", "maternity", "kids", "baby", "costume*",
+                                  "halloween", "organiz*", "storage", "declutter*", "capsule"],
+     "weight": -0.2,   # "outfit ideas" also matches "ideas": two hits must stay below casual_outfits
+     "answers": ["A few easy outfit formulas to start from: straight jeans, a striped tee and a blazer with loafers; a "
+                 "midi skirt with a fine knit and ankle boots; tailored trousers with a crisp shirt and white sneakers; "
+                 "or a simple dress with a denim jacket and sandals. Save looks you like on Pinterest or Instagram and "
+                 "recreate them with pieces you already own, swapping in one new piece at a time."]},
+
     {"id": "fashion.inspiration.sources",
      "any": ["where can i find inspiration", "where to find inspiration", "where do i find inspiration",
              "where can i get inspiration", "where to get inspiration", "where do i get inspiration", "find inspiration",

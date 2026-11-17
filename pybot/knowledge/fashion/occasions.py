@@ -23,7 +23,8 @@ _WHO = ["want to", "wants to", "need to", "like to", "trying to", "try to", "hop
         "make me", "i"]
 LOOK_GOAL = [w + " " + g for w in _WHO for g in _GOALS] + ["dress well", "dress better", "dress nicely",
                                                             "dress appropriately", "be well dressed"]
-GATE = WEAR + COLOR_ASK + LOOK_GOAL
+# "my college wardrobe", "a wedding guest wardrobe": a wardrobe for the occasion is what to wear to it.
+GATE = WEAR + COLOR_ASK + LOOK_GOAL + ["wardrobe", "wardrobes"]
 
 CASUAL = {"jeans": "jeans", "denim": "jeans", "shorts": "shorts", "sneakers": "sneakers", "trainers": "sneakers",
           "flip flops": "flip-flops", "sandals": "sandals", "t shirt": "T-shirts", "t shirts": "T-shirts",
@@ -263,6 +264,7 @@ ENTRIES = [
     {"id": "fashion.occasion.holiday_party",
      "ask": "Do you know how dressy it is?",
      "any": ["holiday party", "holiday parties", "christmas party", "christmas parties", "office party",
+             "holiday outfit*", "christmas outfit*", "festive outfit*", "holiday look*",
              "office christmas party", "work party", "work christmas party", "company party", "company holiday party",
              "end of year party", "new year eve", "new years eve", "new year party", "new years party", "nye party"],
      "also": [GATE],
@@ -429,7 +431,8 @@ ENTRIES = [
     {"id": "fashion.occasion.night_out",
      "ask": "Where are you headed?",
      "any": ["night out", "nightclub", "nightclubs", "clubbing", "the club", "a club", "dance club", "bar hopping",
-             "girls night", "girls night out", "a bar", "the bar", "rooftop bar", "going out tonight"],
+             "girls night", "girls night out", "a bar", "the bar", "rooftop bar", "going out tonight",
+             "going out outfit*", "going out clothes", "going out look*", "going out top*"],
      "also": [GATE],
      "not": ["book club", "golf", "country club", "chess club", "running club", "club meeting", "club soda",
              "chocolate bar", "granola bar", "bar exam", "mitzvah"] + NOT_CARE,
