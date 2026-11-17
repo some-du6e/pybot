@@ -40,13 +40,28 @@ ROUTES = [
     ("The wedding invite says semi-formal. How long should my dress be?", "fashion.aspect.dress_length", "midi"),
     ("It's a black tie optional party. Is a knee length dress okay or do I need a gown?",
      "fashion.aspect.dress_length", "welcome but not required"),
-    ("My suede boots got soaked in the snow. Can I save them?", "fashion.aspect.water_spots_leather",
-     "suede brush"),
+    ("My leather satchel got soaked on the walk home. Can I save it?", "fashion.aspect.water_spots_leather",
+     "conditioner"),
     ("My leather boots got wet in the rain. What should I do?", "fashion.aspect.water_spots_leather",
      "conditioner"),
     ("Which accessories look chic in cold weather?", "fashion.aspect.winter_accessories", "scarf"),
     ("My friend is obsessed with Rare Beauty. What's the most popular product to gift?",
      "fashion.aspect.celebrity_line", "blush"),
+    # aspects_fit.py
+    ("My wrists are pretty thick. What size watch would look right?", "fashion.aspect.watch_size", "44 mm"),
+    ("Is this Louis Vuitton bag real or fake? The seller says it's authentic.", "fashion.aspect.fake_bag",
+     "stitching"),
+    ("I'd like a panama hat for summer but have no idea what hat size I am.", "fashion.aspect.hat_size",
+     "tape measure"),
+    ("Should I buy or rent a tuxedo for my brother's black tie wedding?", "fashion.aspect.rent_tux", "reserve"),
+    ("What's the best way to waterproof leather work boots?", "fashion.aspect.waterproof_boots", "wax"),
+    ("Winter left salt stains all over my boots. How do I get them off?", "fashion.aspect.waterproof_boots",
+     "vinegar"),
+    ("Do people wear no-show socks with penny loafers?", "fashion.aspect.loafer_socks", "sockless"),
+    ("My dress got creased in my suitcase and the hotel has no iron. What can I do?",
+     "fashion.aspect.creases_away", "shower"),
+    ("I'm 6'4\" and every pair of trousers is too short. Which brands do tall sizes?", "fashion.fit.tall",
+     "inseam"),
 ]
 
 # Same words, other things: none of these may reach an aspects entry.
@@ -69,6 +84,14 @@ NEAR_MISSES = [
     "What car accessories are good for winter driving?",
     "What's the weather like in Rhode Island in May?",
     "I'm a bridesmaid, how long should my dress be?",
+    "How do I measure my baby's head size?",
+    "How do I install Fedora on my laptop?",
+    "Should I rent or buy an apartment in the city?",
+    "How do I waterproof my basement?",
+    "What's the best way to pack a suit so it doesn't wrinkle?",
+    "My kid's socks always smell, how do I fix it?",
+    "Is it a real diamond or fake?",
+    "My friends say my smile looks fake in photos.",
 ]
 
 

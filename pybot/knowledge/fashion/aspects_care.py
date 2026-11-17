@@ -1,6 +1,6 @@
 """Fashion care and dress-code aspects the general entries miss: washing so clothes don't fade, shrink
 or pill (the single-problem entries step aside when the ask is how to wash), water spots on leather
-and suede, how long a dress should be for a dress code, stylish winter accessories, and what a
+(suede is care.suede's), how long a dress should be for a dress code, stylish winter accessories, and what a
 celebrity line is best known for. (Replacing running shoes belongs to the sports module's
 running.maintenance row.)
 """
@@ -73,9 +73,6 @@ def _length(turn, ctx):
     return _LENGTH_DEFAULT
 
 
-_SPOTS_SUEDE = ("Let it dry naturally away from heat, then brush the nap with a suede brush. If marks stay, dab the "
-                "whole panel evenly with a damp cloth so it dries one shade, let it dry and brush again, or rub them "
-                "with a suede eraser, then finish with a suede protector spray.")
 _SPOTS_LEATHER = ("Dampen the whole marked panel evenly with a barely damp cloth, seam to seam, so it dries one "
                   "shade instead of leaving rings, then let it air-dry away from heat, stuffed with paper to hold its "
                   "shape. Once it's dry, rub in a little leather conditioner; a protector spray helps it shed rain.")
@@ -83,10 +80,6 @@ _SPOTS_LEATHER = ("Dampen the whole marked panel evenly with a barely damp cloth
 
 _WET = ["water spot*", "water stain*", "water mark*", "watermark*", "rain spot*", "rain stain*", "rain mark*",
         "got wet", "caught in the rain", "got rained on", "soaked", "wet"]
-
-
-def _spots(turn, ctx):
-    return _SPOTS_SUEDE if has_phrase(turn, ["suede", "nubuck"]) else _SPOTS_LEATHER
 
 
 _CELEB = [
@@ -138,7 +131,7 @@ ENTRIES = [
              "stretch out"],
      "also": [["wash", "washes", "washed", "washing", "how should i be washing", "laundry", "launder*", "dryer",
                "tumble dry*", "in the wash", "every wash", "after washing"]],
-     "not": ["hair", "tattoo*", "paint", "tan", "sheets", "towels", "car", "deck", "fence", "dog", "cat",
+     "not": ["hair", "tattoo*", "paint", "tan", "sheets", "towels", "car", "deck", "fence", "dog*", "cat", "cat's",
              "medicine", "medication", "vitamin*"],
      "weight": 0.1,
      "answers": [_wash]},
@@ -152,20 +145,20 @@ ENTRIES = [
                "daytime", "afternoon", "day wedding", "evening", "gala", "dress code", "invitation", "invite",
                "wedding"]],
      "not": ["prom", "graduation", "bride", "bridesmaid*", "my wedding dress", "wedding dress shopping",
-             "kids", "daughter", "flower girl"],
+             "kid*", "daughter*", "flower girl"],
      "weight": 0.2,
      "answers": [_length]},
 
     {"id": "fashion.aspect.water_spots_leather",
      "any": _WET,
-     "also": [["leather", "suede", "nubuck"],
+     "also": [["leather"],
               # the ask is often only "How can I clean it?" or "Can I save them?"
               _WET + ["clean", "cleaning", "clean it", "fix", "fixing", "get rid of", "get them out", "get it out",
                       "remove", "removing", "save", "rescue", "ruin*", "restore", "treat", "dry", "drying"]],
-     "not": ["couch", "sofa", "car seat*", "seats", "chair", "furniture", "steering", "dog", "dogs", "puppy", "cat",
+     "not": ["suede", "nubuck", "couch", "sofa", "car seat*", "seats", "chair", "furniture", "steering", "dog*", "pupp*", "cat", "cat's",
              "collar", "leash", "harness", "saddle", "horse", "car", "notebook", "book", "journal", "phone case"],
      "weight": 0.1,
-     "answers": [_spots]},
+     "answers": [_SPOTS_LEATHER]},
 
     {"id": "fashion.aspect.winter_accessories",
      "any": ["accessories", "accessory", "accessorize", "accessorise", "accessorizing"],
@@ -182,7 +175,8 @@ ENTRIES = [
      "any": _CELEB_NAMES,
      "also": [["popular", "best", "bestseller*", "best seller*", "most loved", "favorite*", "favourite*", "gift",
                "gifts", "present", "birthday", "buy", "get her", "get him", "worth it", "known for", "famous for",
-               "recommend*", "items", "pieces", "products", "line", "brand"]],
+               "recommend*", "items", "pieces", "products", "line", "brand", "worth", "hype", "overrated",
+               "any good", "quality"]],
      "not": ["rhode island", "stock", "shares", "lawsuit", "controversy", "net worth"],
      "weight": 0.1,
      "answers": [_celeb]},

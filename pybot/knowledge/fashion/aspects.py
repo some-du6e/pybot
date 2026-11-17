@@ -34,6 +34,11 @@ _PETITE_WORDS = [
 ]
 
 
+_PETITE_GARMENTS = ["trousers", "trouser", "pants", "jeans", "slacks", "chinos", "blazer", "blazers", "jacket",
+                    "jackets", "coat", "coats", "dress", "dresses", "skirt", "skirts", "jumpsuit*", "oversized", "cut",
+                    "cuts", "length", "lengths", "hem", "hems", "rise", "inseam"]
+
+
 def _petite(turn, ctx):
     tip = ""
     for key, words in _PETITE_WORDS:
@@ -110,7 +115,7 @@ ENTRIES = [
               ["comfortable", "comfy", "comfort", "uncomfortable", "sit", "sitting", "sits", "seated", "desk",
                "dig in", "digs in", "digging in", "digs into", "digging into", "cuts into", "cutting into",
                "tight", "too tight", "squeez*", "all day"]],
-     "not": ["maternity", "pregnan*", "kid", "kids", "son", "daughter", "toddler", "baby", "construction",
+     "not": ["maternity", "pregnan*", "kid*", "son", "son's", "daughter*", "toddler*", "baby*", "construction",
              "hiking", "ski", "snow", "motorcycle", "chair", "office chair", "monitor", "keyboard"],
      "answers": ["Look for trousers with some stretch, like ponte knit, stretch chinos or wool with a little "
                  "elastane, and a higher rise at the back so the waistband doesn't dig in when you sit. Elastic-back "
@@ -121,12 +126,11 @@ ENTRIES = [
      "any": ["petite", "petites", "swamp me", "swamps me", "swamp my", "swallow me", "swallows me",
              "swallow my", "drown in", "drowning in", "look shorter", "looking shorter", "look stumpy",
              "looking stumpy", "look lost", "looking lost", "overwhelm my frame", "small frame"],
-     "also": [["trousers", "trouser", "pants", "jeans", "slacks", "chinos", "blazer", "blazers", "jacket",
-               "jackets", "coat", "coats", "dress", "dresses", "skirt", "skirts", "jumpsuit*", "oversized",
-               "clothes", "clothing", "outfit*", "wear", "wearing", "cut", "cuts", "length", "lengths", "hem",
-               "hems", "style", "styles", "fashion", "petite"]],
-     "not": ["hair", "haircut", "dog", "dogs", "cat", "puppy", "horse", "bike", "bicycle", "car", "kid", "kids",
-             "child", "son", "daughter", "plant*", "font", "screen"],
+     # A garment or cut must be named (a bare "I'm petite, what should I wear?" is fit.look_taller's); the second
+     # group lets "How do I wear one?" count as asking about it.
+     "also": [_PETITE_GARMENTS, _PETITE_GARMENTS + ["wear", "wearing", "style", "styling", "pull off", "look for"]],
+     "not": ["hair", "haircut", "dog*", "cat", "cats", "cat's", "pupp*", "horse", "bike", "bicycle", "car", "kid*",
+             "child*", "son", "son's", "daughter*", "plant*", "font", "screen"],
      "weight": 0.1,
      "answers": [_petite]},
 
@@ -139,7 +143,8 @@ ENTRIES = [
               ["pack", "packing", "trip", "vacation", "holiday", "resort", "all inclusive", "cruise", "week",
                "weekend", "suitcase", "carry on", "carryon", "travel", "traveling", "travelling", "honeymoon",
                "getaway", "beach"]],
-     "not": ["toiletr*", "liquids", "laptop", "camera", "medication*", "baby", "toddler", "kids", "dog", "cat"],
+     "not": ["toiletr*", "liquids", "laptop", "camera", "medication*", "baby*", "toddler*", "kid*", "dog*", "cat",
+             "cats", "cat's"],
      "weight": 0.1,
      "answers": ["Build it on one neutral base, like white, beige, navy or black, so every top goes with every "
                  "bottom, then add color with two or three prints or accessories. For a week, about two bottoms, "
@@ -172,7 +177,7 @@ ENTRIES = [
      "not": ["silverware", "cutlery", "silver lining", "silver hair", "grey hair", "gray hair", "hair", "car",
              "teeth", "bathtub", "tub", "toilet", "doorbell", "phone", "boxing", "onion*", "key ring", "keyring",
              "olympic*", "medal*", "chain saw", "chainsaw", "bike chain", "bicycle chain", "food chain", "supply chain",
-             "chain store*", "restaurant chain*", "dog", "collar", "fish", "tree ring*", "ring light", "sink",
+             "chain store*", "restaurant chain*", "dog*", "collar", "fish", "tree ring*", "ring light", "sink",
              "faucet", "tap", "mirror", "oven", "stove", "pan", "pans", "kettle", "makeup", "screen", "teapot*",
              "tray", "trays", "candlestick*", "flatware", "spoon*", "fork*", "platter*", "coin", "coins", "trophy"],
      "answers": [_jewelry]},
@@ -184,7 +189,7 @@ ENTRIES = [
                "more interesting", "unique", "personality", "stand out", "more fun", "dress it up", "dress up"]],
      "not": ["sleeping bag", "tea bag", "teabag", "punching bag", "bean bag", "beanbag", "trash bag", "garbage bag",
              "plastic bag", "plastic bags", "grocery bag", "lunch", "airbag", "golf bag", "ziploc", "zip bag",
-             "freezer bag", "diaper bag", "nappy", "dog", "cat", "gift bag", "goodie bag", "party bag", "bag of",
+             "freezer bag", "diaper bag", "nappy", "dog*", "cat", "cat's", "gift bag", "goodie bag", "party bag", "bag of",
              "bags of", "under my eyes", "eye bags", "eyes"],
      "answers": ["Clip on a bag charm or a fun keychain, tie a silk scarf around a handle, or add a few enamel pins "
                  "or iron-on patches; fabric paint or simple embroidery works well on canvas. A colorful or "

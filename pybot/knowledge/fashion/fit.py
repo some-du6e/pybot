@@ -227,8 +227,10 @@ ENTRIES = [
              "i am tall", "6 foot", "6 feet", "six foot", "long legs", "long arms", "long inseam", "pants long enough",
              "trousers long enough", "jeans long enough", "sleeves long enough", "shirts long enough", "tall sizes",
              "tall sizing", "tall fit", "tall clothing", "clothes for tall", "clothing for tall", "big and tall",
-             "always too short", "are always short"],
+             "always too short", "are always short", "never long enough", "not long enough", "6 1", "6 2", "6 3",
+             "6 4", "6 5", "6 6", "6 7", "6 8"],
      "also": [WEAR + ["pants", "trousers", "sleeves", "brand*", "store*", "shop*", "fit", "find", "jeans", "shirts"]],
+     "weight": 0.1,  # a height or "jeans long enough" outranks the generic where-to-shop list
      "not": ["look taller", "grow taller", "basketball", "bed", "desk", "chair", "car", "bike*", "plant*", "tree*",
              "dog", "cat", "short guy", "petite"],
      "answers": ["Look for tall ranges: men can try ASOS Tall, Gap and Old Navy Tall, J.Crew Tall, Banana Republic, "

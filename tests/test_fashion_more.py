@@ -65,7 +65,7 @@ ROUTES = [
     ("My son got grass stains on his jeans. What removes them?", "fashion.stain.grass"),
     ("How do I remove lipstick from a shirt collar?", "fashion.stain.makeup"),
     ("There's gum stuck to my pants. How do I get it off?", "fashion.stain.gum"),
-    ("How do I get a stain out of a silk dress?", "fashion.stain.general"),
+    ("How do I get a stain out of a silk dress?", "fashion.aspect.silk_stain"),  # silk: no warm wash
     # culture.py
     ("Who were the most famous fashion designers of the 20th century?", "fashion.culture.designers"),
     ("Who are the best dressed celebrities?", "fashion.culture.icons"),

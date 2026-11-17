@@ -25,8 +25,11 @@ Where fashion answers come from, most specific first:
     sitting, petite, packing outfits, polished athleisure, jewelry cleaning, plain bags, confidence in a
     bold piece, cufflinks, silk stains, ethical brands, new designers, runway to shops, washing so
     clothes don't fade or pill, water spots on leather, dress length per dress code, winter
-    accessories, celebrity lines). Aspect words sit in `any` and a verb group ("clean", "save") lets
-    a bare "How do I clean it?" ask count as matching the entry.
+    accessories, celebrity lines); `aspects_fit.py`: watch size per wrist, fake bags, hat size, renting
+    a tux, waterproofing boots, cross-trainers, socks with loafers, creases away from home. Aspect words
+    sit in `any`, and a second group of verbs ("clean", "save", "wear") lets a bare "How do I clean
+    it?" ask count as matching the entry. Possessives stay one word ("baby's"), so `not` lists use
+    "baby*", "kid*", "dog*".
   - `culture.py`: fashion weeks and capitals, the Met Gala, jeans history, what people wore in
     each decade (1920s to Y2K, Victorian), origins of classic pieces, fast fashion, national
     styles (Korean, Japanese, French, Italian, Scandinavian).
