@@ -49,11 +49,10 @@ class ForcesMagnetsFacets(unittest.TestCase):
         self.assertTrue(reply("Why is an icy step so slippery?")[1].startswith("Ice is slippery"))
         self.assertIn("Carpet", reply("Why does a ball stop rolling sooner on carpet than on the floor?")[1])
         self.assertIn("tire", reply("Why do car tires have treads?")[1])
-        self.assertIn("flip", reply("Do Earth's magnetic poles ever reverse?")[1])
         self.assertIn("solar wind", reply("Why do we need Earth's magnetic field?")[1])
         self.assertIn("cost", reply("Why aren't maglev trains everywhere?")[1])
         self.assertIn("sensor", reply("How do levitating desk toys float?")[1])
-        self.assertTrue(reply("Why doesn't my magnet stick to a soda can?")[1].startswith("Soda cans"))
+        self.assertIn("Soda cans are aluminum", reply("Why doesn't my magnet stick to a soda can?")[1])
         self.assertIn("aluminum", reply("Why don't magnets stick to aluminum pans?")[1])
         self.assertIn("doorknob", reply("Why do I get a shock from the doorknob every winter?")[1])
         self.assertIn("seat", reply("Why does my car door shock me?")[1])
@@ -73,6 +72,8 @@ class ForcesMagnetsFacets(unittest.TestCase):
                     "Why does the moon look orange tonight?",
                     "What is friction?",
                     "What is magnetic levitation?",
+                    "Do Earth's magnetic poles ever reverse?",
+                    "Is magnetic north the same as true north?",
                     "Can I take the maglev from Shanghai airport to my hotel?"]:
             self.assertNotIn(reply(msg)[0], MINE, msg)
 

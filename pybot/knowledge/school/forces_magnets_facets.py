@@ -1,7 +1,7 @@
 """Forces and magnets asks the basics miss (task #591), often relayed ("My kid asked me..."): why it's
 hard to stop or walk on ice, why the Moon and satellites don't fall, what friction does to a rolling
 ball, tire and shoe treads, a balloon let go, cutting a magnet, what makes a magnet, magnets losing
-strength, Earth's field (where it comes from, protection, flips, magnetic vs true north), maglev
+strength, Earth's field (where it comes from, what it protects us from), maglev
 trains and floating toys, and dogs lining up north-south to poop.
 
 forces_basics.py and heat_electricity_basics.py hold the basics (falling, floating, Newton's laws,
@@ -84,12 +84,6 @@ def _treads(turn, ctx):
 _FIELD_PROTECT = ("It shields us from the solar wind, the stream of charged particles pouring off the Sun, steering "
                   "most of it around the planet. Without it, the solar wind would slowly strip away the atmosphere, "
                   "as happened on Mars, and the particles that slip in near the poles light up the sky as auroras.")
-_FIELD_FLIP = ("Yes: every few hundred thousand years, on average, Earth's magnetic north and south swap places. The "
-               "last full flip was about 780,000 years ago, a reversal takes a thousand years or more, and plants "
-               "and animals came through hundreds of them with no sign of mass extinctions.")
-_FIELD_NORTH = ("Not quite: magnetic north, where a compass points, wanders and sits hundreds of kilometers from the "
-                "geographic North Pole. It has been drifting from northern Canada toward Siberia at up to about 50 km "
-                "(30 miles) a year, which is why maps print a compass correction called declination.")
 _FIELD_ORIGIN = ("Earth's outer core is a churning sea of molten iron, and as the planet spins, that flowing metal "
                  "sets up electric currents, which in turn make the magnetic field. It's called the geodynamo, and it "
                  "has kept running for billions of years.")
@@ -99,12 +93,6 @@ def _earth_field(turn, ctx):
     if _has(turn, "protect", "protects", "protecting", "protection", "shield", "shields", "without", "need",
             "important", "solar", "radiation"):
         return _FIELD_PROTECT
-    if _has(turn, "flip", "flips", "flipped", "flipping", "reverse", "reverses", "reversal", "reversals", "switch",
-            "switches", "swap", "swaps"):
-        return _FIELD_FLIP
-    if "true north" in turn.text or _has(turn, "geographic", "wander", "wanders", "drift", "drifts", "drifting",
-                                         "moving", "moves", "shift", "shifts", "shifting"):
-        return _FIELD_NORTH
     return _FIELD_ORIGIN
 
 
@@ -246,10 +234,11 @@ ENTRIES = [
              "magnetosphere"],
      "also": [["earth", "earth's", "earths", "planet", "our planet", "world"],
               ["why", "cause*", "come from", "comes from", "make*", "create*", "generate*", "produce*", "protect*",
-               "shield*", "solar wind", "without", "need", "important", "flip*", "revers*", "switch*", "swap*",
-               "true north", "geographic", "wander*", "drift*", "move", "moves", "moving", "shift*"]],
+               "shield*", "solar wind", "without", "need", "important"]],
+     # Flips are school.earth.magnetic_reversal, magnetic vs true north is a compare answer.
      "not": ["bird*", "turtle*", "pigeon*", "animal*", "dog", "dogs", "whale*", "fish", "bees", "compass app",
-             "northern lights", "aurora*", "mri", "therapy"],
+             "northern lights", "aurora*", "mri", "therapy", "flip*", "revers*", "switch*", "swap*", "trade places",
+             "change places", "true north", "geographic"],
      "ask": "",
      "weight": 0.15,
      "answers": [_earth_field]},

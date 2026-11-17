@@ -33,11 +33,14 @@ _STICKS = ("Magnets attract only a few metals: iron, nickel and cobalt, and allo
 
 _SODA_CAN = re.compile(r"\b(?:soda|pop|coke|beer|drink|drinks|aluminum|aluminium|empty|fizzy drink) cans?\b"
                        r"|\bcans? of (?:soda|pop|coke|beer)\b")
-_ONLY_IRON = ("Magnets only grab iron, nickel and cobalt and alloys made from them, like the steel in a fridge door, ")
+# The rule first, then the thing the magnet failed on: the general rule led on dev for "why not all metals?".
+_ONLY_IRON = "Magnets only pull strongly on iron, nickel and cobalt and alloys made from them, like the steel in a fridge door."
+_WHY_IRON = (" In those metals the atoms' tiny magnetic pulls line up together, while in aluminum, copper and most "
+             "other metals they point every which way and cancel out.")
 
 
 def _what_sticks(turn, ctx):
-    """Lead with the thing the magnet failed on: a soda can or foil is aluminum, a pan is aluminum or a
+    """Name the thing the magnet failed on: a soda can or foil is aluminum, a pan is aluminum or a
     nonmagnetic stainless steel, a stainless fridge is a nonmagnetic steel, coins and jewelry are copper
     alloys or precious metals."""
     w = turn.wordset
@@ -46,16 +49,15 @@ def _what_sticks(turn, ctx):
                 "way that isn't magnetic, so magnets slide off the front. The sides are often plain painted steel, "
                 "which holds them, and cheaper stainless grades with less nickel are magnetic too.")
     if _SODA_CAN.search(turn.text):
-        return ("Soda cans are made of aluminum, and aluminum is hardly affected by magnets. " + _ONLY_IRON +
-                "so a magnet holds there but just drops off the can.")
+        return _ONLY_IRON + " Soda cans are aluminum, which a magnet barely affects, so it just drops off the can." + _WHY_IRON
     if w & {"pan", "pans", "pot", "pots", "skillet"}:
         if w & {"aluminum", "aluminium"}:
-            return ("Aluminum is hardly affected by magnets. " + _ONLY_IRON + "so a magnet holds on the fridge but "
-                    "just drops off an aluminum pan.")
-        return ("Your pan is most likely aluminum or a nickel-rich stainless steel, and neither is magnetic. " +
-                _ONLY_IRON + "which is why a magnet holds on the fridge and on a cast iron pan.")
+            return (_ONLY_IRON + " Aluminum is hardly affected at all, so the magnet that holds on the fridge just "
+                    "drops off the pan." + _WHY_IRON)
+        return (_ONLY_IRON + " Your pan is most likely aluminum or a nickel-rich stainless steel, and neither is "
+                "magnetic, though a cast iron pan would hold a magnet.")
     if w & {"aluminum", "aluminium", "foil"}:
-        return "Aluminum is hardly affected by magnets. " + _ONLY_IRON + "so a magnet holds there but not on aluminum."
+        return _ONLY_IRON + " Aluminum is hardly affected, so a magnet won't hold on foil or other aluminum." + _WHY_IRON
     if w & {"copper", "gold", "silver", "brass", "coin", "coins", "jewelry", "penny", "pennies"}:
         return ("Copper, brass, gold and silver aren't magnetic, so a magnet won't hold on them; most coins are "
                 "copper or copper-nickel alloys with too little iron to grab. Magnets only pull strongly on iron, "
