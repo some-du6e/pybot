@@ -152,7 +152,11 @@ ENTRIES = [
     {"id": "fitness.running.heat",
      "any": ["heat", "hot weather", "hot day*", "when it is hot", "it is hot", "so hot", "too hot", "summer heat",
              "in the summer", "in summer", "summer running", "summer runs", "humid*", "heatwave", "heat wave",
-             "high temperatures"],
+             "high temperatures",
+             # running.clothes hands hot-weather wear asks to this entry, so it takes their wording
+             "what should i wear", "what to wear", "what do i wear", "how should i dress", "how to dress",
+             "run in the summer", "running in the summer", "run in summer", "running in summer",
+             "run in the heat", "running in the heat"],
      "also": [RUN],
      "not": ["heater", "heating", "heat rash", "hot water", "hot tub", "hot shower", "car", "engine", "laptop",
              "phone", "camp", "dog", "dogs", "puppy"],
@@ -163,7 +167,11 @@ ENTRIES = [
 
     {"id": "fitness.running.cold",
      "any": ["cold weather", "in the cold", "when it is cold", "it is cold", "so cold", "too cold", "winter",
-             "freezing", "below freezing", "below zero", "snow", "snowy", "icy", "chilly", "frosty"],
+             "freezing", "below freezing", "below zero", "snow", "snowy", "icy", "chilly", "frosty",
+             # running.clothes hands cold-weather wear asks to this entry, so it takes their wording
+             "what should i wear", "what to wear", "what do i wear", "how should i dress", "how to dress",
+             "run in the winter", "running in the winter", "run in winter", "running in winter", "winter run*",
+             "run in the cold", "running in the cold"],
      "also": [RUN],
      "not": ["a cold", "have a cold", "caught a cold", "with a cold", "cold symptoms", "common cold", "flu",
              "cold shower", "cold water", "ice bath", "car", "engine", "nose", "dog", "dogs", "puppy"],

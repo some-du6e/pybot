@@ -43,6 +43,8 @@ ROUTES = [
     ("I'm a runner. How can I keep my knees from hurting?", "running.skill", "healthy knees"),
     ("I've been jogging for months but I've hit a plateau. How do I get faster?", "running.skill", "speed session"),
     ("I want to start running, but I'm 55. Is it too late?", "running.late_start", "never too late"),
+    ("How should I dress for running in the snow?", "fitness.running.cold", "layer"),
+    ("What do I wear for a run in the summer?", "fitness.running.heat", "loose"),
 ]
 
 # Run in another sense, or a worry word with no running in it: none of these is a running answer.
@@ -58,6 +60,8 @@ NEAR_MISSES = [
     "Is it safe to leave the heater running at night?",
     "What's the best surface for a basketball court?",
     "My nose is running and it's raining. Should I stay home?",
+    "What should I wear to a winter wedding?",
+    "What should I wear to a summer barbecue?",
 ]
 
 
