@@ -153,6 +153,10 @@ ASPECTS = [
                      r"|featured|on the (program|programme|schedule)|offered|competed)",
                      # "Which sports feature in the Olympic Games?"
                      r"(what|which) (sports|events|disciplines) (feature|featured|are featured|appear) (in|at)",
+                     # "What sports will be at the next Olympics?", "Which sports can you watch at the Olympics?"
+                     r"(what|which) (sports|events|disciplines) (will be|are going to be|can (you|i|we) watch"
+                     r"|do they have|are there) (in|at|during)",
+                     r"what are (the|some|all the) (summer |winter )?olympic (sports|events|disciplines)",
                      r"(sports|events) (are )?(in|at|included in|part of) the (summer |winter )?(olympics|games|paralympics)",
                      r"how many (sports|events) (are )?(in|at)"]),
     ("types", [r"(different |main |basic |various |common |popular )?(types|kinds|styles|forms|disciplines|varieties) of",
