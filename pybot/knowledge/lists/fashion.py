@@ -238,7 +238,8 @@ LISTS = [
              "driving", "drive", "drivers", "pedal*", "flight attendant*", "cycling", "biking", "flat feet",
              "plantar*", "best for", "good for", "best shoes", "good shoes", "suitable", "safest", "safe",
              "most comfortable", "for walking", "for travel", "for traveling", "for travelling", "airport",
-             "security", "skateboard*", "longboard*", "scooter*", "truck*", "delivery", "pilot*", "uber"],
+             "security", "skateboard*", "longboard*", "scooter*", "truck*", "delivery", "pilot*", "uber",
+             "should i wear", "should we wear", "do i wear", "can i wear", "to wear", "wear on", "wear in"],
      "answers": [_by_gender(
          "Popular shoe styles include white sneakers, loafers, ankle boots, Chelsea boots, ballet flats, sandals, "
          "mules and classic pumps. A pair of white leather sneakers and some ankle boots cover most casual outfits.",
