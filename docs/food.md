@@ -17,6 +17,8 @@ Knowledge files in `pybot/knowledge/food/`, one per sub-topic:
 | `portions.py` | hand guide and plate method, pasta and rice per person, meat per person, fruit and veg a day, protein a day |
 | `nutrition.py` | eating healthier: where to start, eat more / less of, clean eating, healthy fats, whole grains, fiber, protein sources, less meat, organic, meals a day, counting calories, staying full, pantry staples, healthiest fruits and vegetables |
 | `storage.py` | fridge or counter, keeping produce fresh, potatoes and onions, bananas, freezer times and freezer burn, past the date, what freezes, canned food, mold, food waste, the four food safety steps |
+| `eating_out_tips.py` | choosing where to eat, as the pool asks it ("I'm looking for a place to eat. <ask>?"): finding a good restaurant, good signs and red flags, a date spot, with kids, with a group, reservations, buffets, eating out cheaply, vegetarian-friendly cuisines, reading reviews; live asks ("near me", "tonight") stay with the live module |
+| `pairings.py` | drinks to have with a food (pizza, burgers, tacos, sushi, curry, barbecue, Chinese, steak, seafood, dessert, brunch, pasta); needs a drink word, so "what goes well with pasta?" stays a sides ask; wine asks stay with `food.drinks.wine` |
 | `keeping.py` | how long about 30 foods keep (milk, cheese, butter, berries, greens, bread, salsa, dips, wine, condiments, tofu, fruit and veg, nuts, flour, pizza, cake), one entry per `KEEPS` row; leftovers and raw meat stay with `cooking/kitchen_tips.py` |
 | `verdict_foods.py` | rows for `pybot/modules/food_verdicts.py` (no ENTRIES), plus `SWAPS`, healthier alternatives to chips, ice cream, candy, chocolate, donuts, bacon, sugary cereal, white bread, energy drinks, instant noodles and pizza |
 | `nutrient_amounts.py` | calories, protein, carbs, sugar, fiber, fat (and caffeine, sodium, vitamin C) per serving for about 60 foods, for the same module |
@@ -35,7 +37,8 @@ babies, pregnancy; "a baby shower" still matches) and `first(turn, rows, default
 `pybot/knowledge/lists/food_more.py` adds narrower list rows: soft drinks, exotic fruits, burger and
 pancake toppings, fast food chains, sauces and hot sauces (weight 0.05 over `meals.dips`, whose `sauce*`
 answers with dips), sushi rolls, fish to eat, rice and apple varieties, candy, chip flavors, crunchy snacks.
-Keep weak qualifiers out of their triggers: "different fruits to try" took the exotic-fruit list and "eat
+Cravings ("I'm craving something spicy / savory / cheesy / sour") are rows there too, so a craving gets
+ideas instead of the health fallback's tips for resisting it. Keep weak qualifiers out of their triggers: "different fruits to try" took the exotic-fruit list and "eat
 less fast food" the chains list until their `not` lists covered cutting back (2 val replies got worse).
 
 `pybot/knowledge/lists/food.py` and `lists/ideas.py` (examples module, 0.72 on list asks, priority 2)
@@ -84,3 +87,6 @@ leading with the nutrient asked. Modifiers before a food are matched lazily so "
 Evals (2026-11-16): the first batch moved dev +0.01 and val +0.31 (5 val replies changed). Swaps, keeping
 times and nutrient amounts changed no val reply and only one dev reply (pizza, +0.05): they are for unseen
 phrasings, and the gate needs a dev or val gain to take them, so bundle such tables with a real fix.
+
+The eating-out tips moved val +0.11 with a single reply: before them, every "I'm looking for a place to eat."
+ask except a comparison or a list got the same restaurant-types fallback.
