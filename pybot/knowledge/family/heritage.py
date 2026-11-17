@@ -56,6 +56,17 @@ ENTRIES = [
                  "up with, and record their stories. Cook family recipes together, learn some of the language, read "
                  "about the history of your family's region, and go to cultural festivals or community centers. "
                  "Visiting the place itself, if you can, ties it all together."]},
+    {"id": "family.history.recipes",
+     "any": ["learn her recipe", "learn his recipe", "her recipe", "his recipe", "her recipes", "family recipe*",
+             "grandma's recipe*", "grandmother's recipe*", "mom's recipe*", "mum's recipe*", "nana's recipe*",
+             "secret recipe", "old recipe*"],
+     "also": [["learn", "get", "save", "preserve", "write down", "record", "recreate", "keep", "pass down",
+               "how can i", "how do i"]],
+     "not": ["book", "cookbook", "recipe book"],
+     "answers": ["Ask to cook with them and write everything down as they go, since family cooks often measure by "
+                 "feel: catch each 'handful' with measuring cups, note oven temperatures and timings, and photograph "
+                 "the steps. Then make it on your own and compare, and record them telling the story behind the "
+                 "dish for a lovely keepsake."]},
     {"id": "family.traditions.distance",
      "any": ["keep", "continue", "maintain", "alive", "going", "celebrate"],
      "also": [["tradition*"], ["far apart", "far away", "long distance", "different cities", "different states",

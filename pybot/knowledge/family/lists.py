@@ -2,7 +2,7 @@
 so "outdoor activities with the kids" or "Thanksgiving traditions" get their own answer. A row
 that can only tie a general one on specificity carries a small weight."""
 
-from .celebrations import ELDER_BIRTHDAY, REUNION_ACTIVITIES
+from .celebrations import ELDER_BIRTHDAY, REUNION_ACTIVITIES, anniversary_gift
 from .household import GAME_NIGHT
 from .relationships import GRANDPARENT_GIFTS
 from .words import GRAND, GRANDKIDS, KIDS
@@ -105,4 +105,55 @@ LISTS = [
      "not": ["anniversar*", "retir*", "baby", "graduat*", "wedding"],
      "weight": 0.03,
      "answers": [GRANDPARENT_GIFTS]},
+    {"id": "family.anniversary_gifts",
+     "any": ["anniversary gift*", "anniversary present*", "gift*", "present*"],
+     "also": [["anniversar*"]],
+     "weight": 0.03,
+     "answers": [anniversary_gift]},
+    {"id": "family.wedding_traditions",
+     "any": ["family tradition*", "tradition*", "custom*"],
+     "also": [["wedding*", "bride", "brides", "marriage", "married"]],
+     "not": ["culture", "country", "countries", "world", "anniversar*"],
+     "weight": 0.03,
+     "answers": ["Common wedding traditions are something old, something new, something borrowed and something "
+                 "blue, the bride being walked down the aisle, exchanging vows and rings, the first kiss and first "
+                 "dance, toasts from the best man and maid of honor, cutting the cake together, and tossing the "
+                 "bouquet. Many couples add a family tradition too, like a relative's veil."]},
+    {"id": "family.kids_party_games",
+     "any": ["party games", "games"],
+     "also": [["birthday*", "party", "parties", "sleepover*"], KIDS],
+     "not": ["drinking", "adult*", "bachelorette", "bachelor", "baby shower*", "wedding*", "office", "work",
+             "video game*", "online"],
+     "answers": ["Classic kids' party games are musical chairs, freeze dance, a treasure hunt, pin the tail on the "
+                 "donkey, sack or relay races, hot potato, a piñata and Simon Says. For ages 8 to 12, add "
+                 "minute-to-win-it challenges, a water balloon toss, charades or a karaoke contest, with small "
+                 "prizes for everyone."]},
+    {"id": "family.teen_birthday",
+     "any": ["birthday*", "party idea*"],
+     "also": [["sweet 16", "sweet sixteen", "13th", "16th", "18th", "turning 13", "turning 14", "turning 15",
+               "turning 16", "turning 17", "turning 18", "teen", "teens", "teenager", "teenager's", "teen's",
+               "tween", "tweens"]],
+     "not": ["gift*", "present*", "cake*", "card"],
+     "weight": 0.03,
+     "answers": ["Teens usually love a small party with close friends: a pizza and movie night, a sleepover, an "
+                 "escape room, laser tag, bowling or a trampoline park, or a trip to a theme park or concert. For a "
+                 "sweet 16, a nice dinner out or a themed party feels grown-up, and the best plan is the one they "
+                 "help choose."]},
+    {"id": "family.camping_activities",
+     "any": ["activit*", "things to do", "games", "fun ideas"],
+     "also": [["camping", "camp out", "campout", "campsite", "campground"]],
+     "not": ["gear", "essential*", "pack*", "equipment", "food", "meals", "recipes"],
+     "weight": 0.03,
+     "answers": ["Camping favorites are a nature scavenger hunt, s'mores and stories around the campfire, stargazing "
+                 "with a star app, a short hike to a lake or lookout, fishing or paddling, flashlight tag after dark, "
+                 "and card games in the tent. Kids love helping pitch the tent and cook foil-packet dinners too."]},
+    {"id": "family.teen_parenting",
+     "any": ["parenting strateg*", "parenting tips", "parenting advice", "strategies", "tips", "rules", "advice"],
+     "also": [["teen", "teens", "teenager", "teenagers", "teen's", "teenager's", "adolescent*"],
+              ["parent", "parents", "parenting", "my teen", "my teenager", "my son", "my daughter", "raising",
+               "our teen", "our teenager"]],
+     "answers": ["Good strategies for parenting teens are staying connected through low-pressure time, like car "
+                 "rides and meals, listening more than lecturing, setting a few clear rules with agreed "
+                 "consequences, and giving more freedom as they show responsibility. Know their friends, keep "
+                 "phones out of bedrooms at night, and pick your battles over hair and clothes."]},
 ]

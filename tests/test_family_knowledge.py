@@ -134,6 +134,46 @@ class FamilyKnowledgeTest(unittest.TestCase):
             ("My phone died and I lost my mom's number.", "family.grief"),
         ])
 
+    def test_round_two(self):
+        self.check([
+            ("How do I get my 3 month old into a routine?", "family.parenting.baby_schedule"),
+            ("We just found out we're expecting twins! Any advice?", "family.parenting.twins"),
+            ("How many years apart should siblings be?", "family.planning.sibling_gap"),
+            ("How do we know if we're ready to have a baby?", "family.planning.ready"),
+            ("We're thinking about adopting a child. How do we start?", "family.adoption"),
+            ("How do I keep a 4 year old busy on a long flight?", "family.parenting.car_ride"),
+            ("I'm the maid of honor for my sister. How do I write a good toast?",
+             "family.celebrate.wedding_speech"),
+            ("How often should a big family hold a reunion?", "family.celebrate.reunion_frequency"),
+            ("How do we split Christmas between my parents and my husband's parents?", "family.holidays.split"),
+            ("Is a 529 plan the best way to save for my kids' college?", "family.household.college_savings"),
+            ("My nana won't write down her secret recipe. How can I learn it?", "family.history.recipes"),
+            ("Would family counseling help us? We argue all the time.", "family.household.therapy"),
+        ])
+        self.check([
+            ("What are some anniversary gift ideas for my wife?", "family.anniversary_gifts"),
+            ("What are some traditions at a wedding?", "family.wedding_traditions"),
+            ("What are some party games for a 7 year old's birthday?", "family.kids_party_games"),
+            ("My daughter is turning 13. What are some birthday party ideas?", "family.teen_birthday"),
+            ("We're going camping with the kids. What are some fun activities?", "family.camping_activities"),
+            ("What are some parenting tips for raising a teenager?", "family.teen_parenting"),
+        ])
+
+    def test_family_terms(self):
+        self.check([
+            ("What is a great aunt?", "glossary.def:great aunt"),
+            ("What does cousin once removed mean?", "glossary.def:cousin once removed"),
+            ("What is a coat of arms?", "glossary.def:coat of arms"),
+            ("What is next of kin?", "glossary.def:next of kin"),
+            ("What are fraternal twins?", "glossary.def:fraternal twins"),
+        ])
+        self.check_not([
+            ("What are some fun games for teenagers at a sleepover?", "family.teen_parenting"),
+            ("What are some tips for teenagers looking for a first job?", "family.teen_parenting"),
+            ("We want to adopt a rescue dog for the kids. Where do we start?", "family.adoption"),
+            ("What's the age gap between my boyfriend and me, is 8 years too much?", "family.planning.sibling_gap"),
+        ])
+
 
 if __name__ == "__main__":
     unittest.main()

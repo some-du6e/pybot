@@ -68,7 +68,7 @@ def anniversary_year(text):
     return int(m.group(1)) if m.group(1) else _WORDS[m.group(2)]
 
 
-def _anniversary_gift(turn, ctx):
+def anniversary_gift(turn, ctx):
     year = anniversary_year(turn.text)
     if year not in GIFTS:
         return ("Traditional anniversary gifts follow the year: paper for the 1st, cotton for the 2nd, leather for "
@@ -88,7 +88,7 @@ ENTRIES = [
      "any": ["gift*", "present*", "traditional", "theme", "symbol*", "what do you get", "what to get",
              "what should i get", "what should we get", "what can i get", "what can we get"],
      "also": [["anniversar*"]],
-     "answers": [_anniversary_gift]},
+     "answers": [anniversary_gift]},
     {"id": "family.celebrate.retirement",
      "any": ["retire", "retires", "retired", "retiring", "retirement"],
      "also": [["celebrat*", "party", "parties", "gift*", "present*", "ideas", "surprise", "honor", "send off",
@@ -189,6 +189,14 @@ ENTRIES = [
                  "park pavilion, a relative's backyard or a rented lodge. Make the food a potluck or a catered "
                  "barbecue, plan a few activities like a big family photo and lawn games, and share details in a "
                  "group chat."]},
+    {"id": "family.celebrate.reunion_frequency",
+     "any": ["how often", "how frequently", "every year", "annual", "yearly", "every few years"],
+     "also": [["reunion*"]],
+     "not": ["school reunion", "class reunion", "high school", "college", "classmates"],
+     "answers": ["Many families hold a smaller reunion every year, often over a summer weekend or a holiday, while "
+                 "big extended-family reunions usually happen every two to five years because they take more "
+                 "planning and travel. A regular pattern, like every other July, makes it easier for everyone to "
+                 "save the date."]},
     {"id": "family.celebrate.reunion_activities",
      "any": ["activit*", "games", "things to do", "fun ideas", "entertain*", "icebreaker*"],
      "also": [["reunion*"]],
@@ -212,6 +220,21 @@ ENTRIES = [
                  "most couples love; close relatives often give $100 to $200. For a personal touch, add a framed "
                  "print of their venue, a cookbook of family recipes or a nice bottle to open on their first "
                  "anniversary."]},
+    {"id": "family.celebrate.wedding_speech",
+     "any": ["speech", "toast", "speeches", "toasts"],
+     "also": [["wedding*", "maid of honor", "matron of honor", "best man", "bride", "groom", "rehearsal dinner",
+               "reception", "getting married"]],
+     "answers": ["Keep it to 2 to 4 minutes: introduce yourself, share one or two short, warm stories that show who "
+                 "they are, say something kind about their partner and the two of them together, and finish by "
+                 "raising a glass to the couple. Skip inside jokes and exes, write it out, and practice it aloud a "
+                 "few times."]},
+    {"id": "family.celebrate.remember_birthdays",
+     "any": ["remember birthdays", "remember their birthdays", "remember all their birthdays", "remember everyone's",
+             "keep track of birthdays", "keep track of everyone's birthday*", "forget birthdays",
+             "forgetting birthdays", "birthday reminders", "track birthdays"],
+     "answers": ["Put every birthday in one calendar with a yearly repeat and a reminder a week ahead, like Google "
+                 "Calendar or a birthday app, so there's time to send a card. A family group chat where everyone "
+                 "posts wishes, or a printed birthday calendar on the fridge, helps the whole family remember."]},
     {"id": "family.celebrate.holidays_special",
      "any": ["make the holidays special", "make holidays special", "holidays special", "holiday special",
              "special holiday", "memorable holiday", "holidays memorable", "holidays more fun", "holiday fun",
@@ -223,7 +246,8 @@ ENTRIES = [
                  "volunteering or giving to a family in need. Letting everyone pick the one thing they most want to "
                  "do keeps it fun rather than stressful."]},
     {"id": "family.meals.benefits",
-     "any": ["benefit*", "important", "importance", "why should", "good for", "advantages", "matter", "worth it"],
+     "any": ["benefit*", "important", "importance", "why should", "good for", "advantages", "matter", "worth it",
+             "how often"],
      "also": [["family dinner*", "family meal*", "eating together", "eat together", "dinner together",
                "meals together", "eat as a family", "eating as a family", "dinner as a family"]],
      "answers": ["Regular family meals are linked to better grades, healthier eating, a bigger vocabulary in young "

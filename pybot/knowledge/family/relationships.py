@@ -175,7 +175,7 @@ ENTRIES = [
      "any": ["appreciat*", "thank my", "thank them", "grateful", "gratitude", "show my", "show them i care",
              "show them i love", "something nice for my", "do something nice", "make my mom happy",
              "make my dad happy", "make my parents happy", "make my mum happy"],
-     "also": [PARENTS + GRAND],
+     "also": [FAMILY],
      "not": ["gift*", "present*", "birthday", "mother's day", "mothers day", "father's day", "fathers day"],
      "answers": ["Tell them directly, in words or a handwritten letter about a specific thing they did that "
                  "mattered to you; parents treasure those. Small actions count too: call just to chat, cook them "
@@ -272,7 +272,8 @@ ENTRIES = [
     {"id": "family.show_love",
      "any": ["show love", "show my love", "show them love", "show them i love", "express love", "express my love",
              "show affection", "love languages", "love language", "make them feel loved", "feel loved",
-             "show i care", "show that i care"],
+             "show i care", "show that i care", "tell them i love", "tell my parents i love", "tell my mom i love",
+             "tell my dad i love", "tell my mum i love", "say i love you", "how much i love", "tell them how much"],
      "also": [FAMILY + KIDS],
      "not": ["partner", "boyfriend", "girlfriend", "husband", "wife", "dog", "cat", "pet"],
      "answers": ["Small, everyday things say it best: saying 'I love you' and 'thank you' often, hugs, giving your "
@@ -441,7 +442,20 @@ ENTRIES = [
                  "or looking through old photos. Ask what they'd most enjoy, and leave some downtime so nobody "
                  "gets worn out."]},
 
-    # ---- loss
+    {"id": "family.holidays.split",
+     "any": ["both sides of the family", "both families", "both sides", "split time", "split the holidays",
+             "splitting the holidays", "split our time", "split christmas", "split thanksgiving", "split the day",
+             "divide the holidays", "alternate holidays", "alternating holidays", "alternate years", "whose family",
+             "which family", "two families", "his family and mine", "her family and mine", "his parents and mine",
+             "her parents and mine", "between my parents and", "between our parents", "between our families",
+             "between both families"],
+     "also": [["holiday*", "christmas", "thanksgiving", "easter", "hanukkah", "new year*", "eid", "diwali"]],
+     "answers": ["Many couples alternate, like Thanksgiving with one side and Christmas with the other, then swap the "
+                 "next year, or split the day itself with lunch at one house and dinner at the other. Decide "
+                 "together before anyone asks, tell both families early, and start a tradition of your own, like "
+                 "Christmas morning at home."]},
+
+    # ---- loss    # ---- loss
     {"id": "family.grief",
      "any": ["passed away", "passed on", "died", "death", "funeral", "grieving", "grief", "mourning", "my late",
              "lost my mom", "lost my mum", "lost my dad", "lost my mother", "lost my father", "lost my grandma",

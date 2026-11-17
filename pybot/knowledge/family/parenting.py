@@ -60,7 +60,7 @@ ENTRIES = [
              "do their chores", "do chores", "do his chores", "do her chores", "chore chart*", "help at home",
              "help more at home", "pitch in", "clean their room", "clean up their", "tidy their room",
              "clean his room", "clean her room", "pick up their toys"],
-     "also": [KIDS + ["my kids", "the kids"]],
+     "also": [KIDS + ["my kids", "the kids", "family", "everyone"]],
      "answers": ["Give each child a couple of set jobs that match their age, put them on a chart, and do them at "
                  "the same time every day, like a 10-minute tidy after dinner. Make it fun with music or a timer, "
                  "praise effort over perfection, and link screen time or allowance to finishing their jobs. Doing "
@@ -195,6 +195,23 @@ ENTRIES = [
                  "put them down on their back in a bare crib, swaddle young babies, and keep nights dark, quiet and "
                  "boring, with white noise if it helps. Watch for sleepy cues like yawning or eye rubbing and put "
                  "them down drowsy but awake."]},
+    {"id": "family.parenting.baby_schedule",
+     "any": ["on a schedule", "baby schedule", "baby routine", "schedule for my baby", "routine for my baby",
+             "feeding schedule", "nap schedule", "daily schedule", "daily routine", "on a routine", "into a routine"],
+     "also": [["baby", "babies", "baby's", "newborn*", "infant*", "month old"]],
+     "answers": ["From about 2 to 4 months, most babies settle into a loose eat, play, sleep rhythm: feed when they "
+                 "wake, keep them up for a short play time, about 60 to 90 minutes at that age, then put them down at "
+                 "the first sleepy signs. Start each day at the same time, keep the same bedtime routine, and expect "
+                 "the pattern to shift every few months."]},
+    {"id": "family.parenting.twins",
+     "any": ["twins", "twin babies", "twin boys", "twin girls"],
+     "also": [["raise", "raising", "tips", "advice", "how do i", "how can i", "having", "expecting", "parent",
+               "parenting", "manage", "handle", "cope", "pregnant with"]],
+     "not": ["identical", "fraternal", "difference", "what are", "what is", "fight*", "argu*", "bicker*"],
+     "answers": ["Get both babies on the same feeding and sleep schedule early on, accept every offer of help, and "
+                 "keep a simple log of feeds and diapers. As they grow, give each twin one-on-one time, their own "
+                 "friends and activities, and avoid comparing them or always dressing them alike. Local twin parent "
+                 "groups are great for tips and hand-me-downs."]},
     {"id": "family.parenting.sleep_through",
      "any": ["sleep through the night", "sleeping through the night", "wakes up at night", "waking up at night",
              "keeps waking", "night waking", "wakes up every", "wake up at night", "wakes at night"],
@@ -226,7 +243,40 @@ ENTRIES = [
                  "accept it, and let them help shop and cook. Dips like hummus or ranch help vegetables go down, "
                  "and skip cooking separate meals."]},
 
-    # ---- school
+    # ---- planning a family
+    {"id": "family.planning.ready",
+     "any": ["starting a family", "start a family", "ready for kids", "ready for a baby", "ready to have kids",
+             "ready to have a baby", "ready to be parents", "ready to become parents", "ready for children",
+             "ready to have children", "have kids", "having kids", "have a baby", "having a baby", "have children"],
+     "also": [["ready", "how do we know", "how do i know", "right time", "should we", "when should", "prepare",
+               "thinking about"]],
+     "not": ["toddler", "my baby", "our baby", "baby shower", "gift*", "sibling", "second", "another", "dog", "pet"],
+     "answers": ["There's rarely a perfect moment, but good signs are a stable relationship where you both want it, a "
+                 "budget that covers childcare with a small safety cushion, and support from family or friends "
+                 "nearby. Talk through how you'd share night feeds, work and chores, and book a preconception "
+                 "check-up and start a prenatal vitamin with folic acid."]},
+    {"id": "family.planning.sibling_gap",
+     "any": ["age gap", "age difference", "years apart", "how far apart", "space our kids", "space them",
+             "spacing", "space between"],
+     "also": [["sibling*", "kids", "children", "baby", "babies", "second child", "another child", "pregnancy",
+               "pregnancies", "second baby"]],
+     "not": ["partner", "husband", "wife", "boyfriend", "girlfriend", "dating", "relationship"],
+     "answers": ["There's no perfect gap, but many parents aim for 2 to 3 years, close enough for the kids to play "
+                 "together with time to recover in between; doctors suggest waiting at least 18 months between "
+                 "giving birth and getting pregnant again. Closer gaps mean intense early years but shared "
+                 "interests, while 4 years or more brings less rivalry."]},
+    {"id": "family.adoption",
+     "any": ["adopt a child", "adopting a child", "adopt a baby", "adopting a baby", "adoption process",
+             "adoption work", "how to adopt", "how do i adopt", "how do we adopt", "foster to adopt",
+             "adopt from foster care", "adopting from foster care", "international adoption", "adopting a kid",
+             "adopt a kid", "thinking about adoption", "thinking about adopting"],
+     "not": ["dog", "dogs", "puppy", "cat", "cats", "kitten", "pet", "pets", "rescue", "shelter", "animal*"],
+     "answers": ["There are three main routes: adopting from foster care, which costs little or nothing and has many "
+                 "older kids waiting, domestic infant adoption through an agency or attorney, and international "
+                 "adoption. Each involves an application, a home study with background checks, training, a match "
+                 "with a child and a court hearing; private adoptions often cost $20,000 to $50,000."]},
+
+    # ---- school    # ---- school
     {"id": "family.parenting.school_start",
      "any": ["kindergarten", "starting school", "start school", "first day of school", "preschool", "pre k",
              "first grade", "new school", "daycare"],
@@ -255,7 +305,18 @@ ENTRIES = [
                  "visit the library often, and let them see you reading too. Series like Dog Man, Magic Tree House "
                  "and Diary of a Wimpy Kid hook a lot of reluctant readers."]},
 
-    # ---- big talks
+    # ---- travel with kids
+    {"id": "family.parenting.car_ride",
+     "any": ["car ride*", "road trip*", "long drive*", "car trip*", "in the car", "long trip*", "long flight*",
+             "plane ride*", "on the plane", "on a plane"],
+     "also": [["entertain*", "keep my kids", "keep the kids", "keep them busy", "bored", "busy", "games",
+               "activities", "things to do", "occupied", "happy"], KIDS],
+     "answers": ["Car games like I Spy, 20 Questions and the license plate game, kids' audiobooks and podcasts, a busy "
+                 "bag with stickers, Wikki Stix and a magnetic drawing board, and a snack pack for each kid help a "
+                 "lot. Plan a stop every 2 hours to run around, and save screens or a new small toy for the last "
+                 "stretch."]},
+
+    # ---- big talks    # ---- big talks
     {"id": "family.parenting.talk_death",
      "any": ["death", "dying", "died", "passed away", "grief", "grieving", "loss of", "losing a"],
      "also": [["talk to my", "talk to our", "talk with my", "explain", "tell my", "tell our", "help my", "help our",

@@ -47,6 +47,20 @@ ENTRIES = [
                  "the bed or baking together, seasonal themes like fall leaves or holiday pajamas, and candid moments "
                  "like piggyback rides or walking hand in hand. Coordinate outfits in two or three colors, and bring "
                  "snacks to keep the kids happy."]},
+    {"id": "family.household.college_savings",
+     "any": ["college fund", "save for college", "saving for college", "saving for my kids", "save for my kids",
+             "college savings", "529", "education savings", "pay for college", "kids' college", "kids college",
+             "children's education", "university fund", "save for their education"],
+     "answers": ["A 529 plan is the most popular choice: the money grows tax-free when spent on education, many "
+                 "states give a tax deduction, and grandparents can chip in. Starting early matters most; $50 a "
+                 "month from birth grows to about $19,000 by 18 at 6% a year, so set up automatic contributions."]},
+    {"id": "family.household.therapy",
+     "any": ["family therapy", "family therapist", "family counseling", "family counselor", "family counselling",
+             "family counsellor"],
+     "answers": ["A family therapist helps relatives talk and solve problems together, like conflict, divorce, a "
+                 "blended family, grief or a child's behavior, by spotting unhelpful patterns and teaching better "
+                 "ways to communicate. Sessions are usually weekly for a few months; look for a licensed marriage "
+                 "and family therapist (LMFT), and many accept insurance."]},
     {"id": "family.household.emergency_plan",
      "any": ["emergency plan", "family emergency", "disaster plan", "fire escape plan", "evacuation plan",
              "emergency preparedness", "go bag", "emergency supplies", "emergency kit"],
