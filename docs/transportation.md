@@ -92,6 +92,13 @@ facets, cities, rail and kinds); `tests/test_transport_sweep.py` pins where they
 - A knowledge entry that matches two phrases and two `also` groups reaches 0.81 and beats a place
   answer (0.80): "a trip to Paris, how do I get around the city?" went 0.92 -> 0.15 on dev. Give
   generic entries a negative weight, and check that place + topic asks still reach `travel_destinations`.
+- A second round of 20 kinds rows (travel classes, flight, ticket and license types, traffic signs, e-bike
+  classes, car seat and RV types, famous bridges and roads, parts of a car, bike and plane, hybrid types,
+  best-selling, iconic and luxury cars, sailboats, truck classes) changed no dev or val reply and was not
+  merged: the sets' kinds asks are the ones round one covers.
+- Leading transit cells with the clause the ask names (`compose/answer.py` answer_first) lost on dev:
+  "the biggest subway station in NYC?" went 0.75 -> 0.60 when the answer dropped the payment tips, so
+  keep the whole cell and put the fact in it instead.
 - Senses: "a road trip and ..." no longer reads as tripping and falling (`understanding/senses.py`).
 - transport_modes: `fees` (bag fees) is NO_FALLTHROUGH; record cells skip brands, makers and airlines;
   "over a regular car" drops the car like "than"; parking or speeding tickets are not fares.
