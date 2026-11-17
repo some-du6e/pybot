@@ -22,6 +22,9 @@ Each row (first match wins, so specific rows come before general ones):
 Keep each answer under about 300 characters and lead with the direct answer.
 """
 
+# Product hunts ("I'm looking for a new pillow, any recommendations?") are the shopping modules' asks.
+SHOPPING = r"looking for|shopping for|buy\w*|purchas\w*|brands?|where (?:can|do|should) i (?:get|find)|on sale|price\w*"
+
 ASPECTS = [
     # ---- things people take or drink
     {"id": "sleep.melatonin", "kind": "help",
@@ -66,6 +69,9 @@ ASPECTS = [
      "why": "Caffeine blocks adenosine, the chemical that builds up during the day and makes you sleepy, and your "
             "body takes 5 to 6 hours to clear half of it. So an afternoon coffee can delay sleep, cut your deep "
             "sleep and make you wake more often.",
+     "quit": "Probably, if you drink it after lunch: about half the caffeine from a cup is still in your body 5 to 6 "
+             "hours later. You don't need to give it up; have your last cup by early afternoon and switch to decaf or "
+             "herbal tea after that.",
      "amount": "Stop caffeine at least 8 hours before bed, so by about 2 p.m. if you go to bed at 10 or 11. Tea, "
                "cola, energy drinks and dark chocolate count too.",
      "tip": "Have your last coffee by early afternoon, about 8 hours before bed, and switch to decaf or herbal tea "
@@ -87,6 +93,9 @@ ASPECTS = [
            "bed.",
      "why": "Alcohol is a sedative, so it helps you fall asleep, but as your body processes it, it disrupts the "
             "second half of the night: less REM sleep, more waking, more bathroom trips and heavier snoring.",
+     "quit": "It may well help: alcohol breaks up the second half of the night, so many people sleep more deeply "
+             "within days of cutting back. At least finish drinks 3 to 4 hours before bed, and try a dry week to see "
+             "the difference.",
      "amount": "Finish your last drink at least 3 to 4 hours before bed, and keep it to one or two. Alternating with "
                "water helps, and a week without alcohol is a quick test of how much it's costing your sleep.",
      "tip": "Finish your last drink at least 3 to 4 hours before bed, keep it to one or two, and alternate with "
@@ -182,6 +191,9 @@ ASPECTS = [
      "why": "Screens affect sleep two ways: their bright, bluish light tells your brain it's still daytime and "
             "delays melatonin, and scrolling, messages or shows keep your mind busy when it should be winding "
             "down.",
+     "quit": "It usually helps: putting screens away 30 to 60 minutes before bed lets melatonin rise and your mind "
+             "settle, so most people fall asleep faster within a week or two. Charging your phone outside the bedroom "
+             "makes it stick.",
      "amount": "Stop screens 30 to 60 minutes before bed. That gives your brain time to wind down and melatonin "
                "time to rise, and charging your phone outside the bedroom makes the habit stick.",
      "tip": "Set a screens-off time 30 to 60 minutes before bed, charge your phone outside the bedroom and use a "
@@ -191,6 +203,7 @@ ASPECTS = [
 
     {"id": "sleep.reading", "kind": "help",
      "ask": r"read|reading|books?|novels?|kindle|e ?readers?",
+     "not": r"read (?:that|somewhere|online|an article|a study|about|up on)|i have read|reading (?:that|about)",
      "keyed": [(r"kindle|e ?readers?|e ?books?",
                 "A basic e-ink reader is fine, especially with the light turned low and warm: it gives off far less "
                 "light than a phone or tablet and has no notifications. Tablets and phones are brighter and easier "
@@ -208,6 +221,7 @@ ASPECTS = [
     {"id": "sleep.sound_aids", "kind": "help",
      "ask": r"white noise|pink noise|brown noise|(?:sound|noise) machines?|music|songs?|podcasts?|audiobooks?|asmr"
             r"|rain sounds|nature sounds|sleep sounds|sleep stories|fan on|with a fan|headphones|earbuds",
+     "not": SHOPPING,
      "keyed": [(r"music|songs?|playlists?|podcasts?|audiobooks?|sleep stories",
                 "Yes, calm music or a quiet podcast can help you drift off: slow, lyric-free tracks around 60 beats "
                 "per minute lower your heart rate and quiet a busy mind. Keep the volume low and set a timer for 30 "
@@ -223,7 +237,8 @@ ASPECTS = [
 
     # ---- the bedroom
     {"id": "sleep.noise", "kind": "harm",
-     "ask": r"nois\w*|loud|neighbou?rs?|neighbou?r's|traffic|sounds?|earplugs?|ear plugs?|quiet|barking|sirens?",
+     "ask": r"nois\w*|loud|neighbou?rs?|neighbou?r's|traffic|(?:street|outside|background|loud) sounds?|earplugs?"
+            r"|ear plugs?|barking|sirens?",
      "keyed": [(r"earplugs?|ear plugs?",
                 "Yes, soft foam earplugs are one of the cheapest fixes for a noisy room: they cut noise by roughly 30 "
                 "decibels, enough to soften traffic and snoring. Roll them thin, push them in fully, and replace them "
@@ -288,6 +303,7 @@ ASPECTS = [
 
     {"id": "sleep.weighted_blanket", "kind": "help",
      "ask": r"weighted blankets?",
+     "not": SHOPPING,
      "yes": "They help some people, especially with anxiety or restlessness: the steady pressure feels calming, a "
             "bit like a hug. Pick one about 10% of your body weight, and skip it for young children or if you have "
             "breathing or circulation problems.",
@@ -308,9 +324,10 @@ ASPECTS = [
     {"id": "sleep.mattress", "kind": "harm",
      "ask": r"mattress\w*|pillows?|duvets?|comforters?|blankets?|sheets|bedding|bed frame|new bed|uncomfortable bed"
             r"|my bed",
-     "yes": "It could be: a mattress that sags, has lumps or is more than 7 to 10 years old, or one too firm or soft "
-            "for how you sleep, causes aches and tossing and turning. If you sleep better in hotels or wake up "
-            "stiff, it's probably time for a new one.",
+     "not": SHOPPING,
+     "yes": "It could be: a mattress that sags or is more than 7 to 10 years old, or a pillow that's too flat or too "
+            "high for how you sleep, causes aches and tossing and turning. If you sleep better in hotels or wake up "
+            "stiff and sore, it's probably time for a new one.",
      "amount": "Replace a mattress every 7 to 10 years and pillows every 1 to 2 years, sooner if they sag, go lumpy "
                "or you wake up sore. A pillow that stays folded in half instead of springing back is worn out.",
      "tip": "Pick firmness by how you sleep: side sleepers usually do best on medium-soft with a thicker pillow, "
@@ -370,7 +387,7 @@ ASPECTS = [
             r"|(?:mind|thoughts|brain) (?:is |keeps |will not stop |won't stop )?(?:racing|racing thoughts)"
             r"|can not (?:stop|switch off|turn off|shut off) (?:thinking|my (?:mind|brain|thoughts))|busy mind"
             r"|my mind (?:will not|does not|can not) (?:\w+ )?(?:shut off|switch off|stop|quiet|calm|relax)"
-            r"|panic\w*|nervous|tension|pressure|deadlines?|work problems|burn ?out|overwhelm\w*|switch off"
+            r"|panic\w*|nervous|(?:work|under|so much) pressure|deadlines?|work problems|burn ?out|overwhelm\w*|switch off"
             r"|(?:turn|shut) (?:off )?(?:my )?(?:brain|mind)(?: off)?|quiet (?:my )?(?:mind|brain|thoughts)|unwind",
      "yes": "Very likely: stress keeps your body on alert, raising cortisol and leaving your mind racing at bedtime, "
             "so it's harder to fall asleep and you wake more often. Try writing down your worries and tomorrow's "
@@ -412,6 +429,10 @@ ASPECTS = [
     {"id": "sleep.allergies", "kind": "harm",
      "ask": r"allerg\w*|stuffy nose|blocked nose|runny nose|congest\w*|hay fever|sinus\w*|dust mites?|asthma"
             r"|cough\w*|a cold|the flu|flu",
+     "keyed": [(r"cough\w*|a cold|the flu|flu",
+                "A cough or cold is worse lying flat: prop your head up with an extra pillow, have a spoonful of "
+                "honey in warm water or tea before bed, run a humidifier or take a hot shower, and use saline spray "
+                "for a blocked nose. See a doctor if a cough lasts more than three weeks.")],
      "yes": "It could: a stuffy nose and itchy eyes make it harder to breathe and stay asleep, and dust mites in "
             "bedding are a common trigger. Wash bedding weekly in hot water, use allergy-proof pillow covers and "
             "try a saline rinse or a non-drowsy antihistamine.",
@@ -478,8 +499,8 @@ ASPECTS = [
             "can help if you feel low and sluggish."},
 
     {"id": "sleep.travel", "kind": "harm",
-     "ask": r"jet ?lag\w*|time ?zones?|long flights?|red ?eye|hotels?|new place|unfamiliar|away from home"
-            r"|first night|travel\w*",
+     "ask": r"jet ?lag\w*|time ?zones?|hotels?|new place|unfamiliar|away from home|first night",
+     "not": r"(?:on|in) (?:a|an|the) (?:plane|flight|airplane|train|bus|car|overnight)|planes?|airplanes?",
      "keyed": [(r"hotels?|new place|unfamiliar|away from home|first night",
                 "That's common, and it has a name, the first-night effect: part of your brain stays more alert in "
                 "a new place. Bring something familiar, like your pillow, use earplugs and an eye mask, and keep "
@@ -530,9 +551,9 @@ ASPECTS = [
      "amount": "A nap of 10 to 20 minutes is the sweet spot: you wake before deep sleep, so you feel refreshed "
                "instead of groggy. Early afternoon, around 1 to 3 p.m., is the best time, and if you have longer, "
                "90 minutes gives you a full sleep cycle.",
-     "tip": "Keep naps to 10 to 20 minutes, set an alarm, and nap in early afternoon, around 1 to 3 p.m., so it "
-            "doesn't cut into your night sleep. A coffee just before a short nap kicks in as you wake, if you need "
-            "to be sharp afterwards."},
+     "tip": "A short nap can help: 10 to 20 minutes boosts alertness and mood without leaving you groggy. Set an "
+            "alarm, and nap before about 3 p.m. so it doesn't cut into your night sleep.",
+     "follow": "How are you sleeping at night?"},
 
     {"id": "sleep.routine", "kind": "help",
      "ask": r"(?:bedtime|night|nightly|nighttime|night time|evening|sleep|pre sleep|before bed|wind down) "
@@ -547,8 +568,13 @@ ASPECTS = [
 
     {"id": "sleep.relaxation", "kind": "help",
      "ask": r"meditat\w*|mindful\w*|breath\w*|relaxation|relax|relaxing|calm (?:down|my mind|myself)|body scan"
-            r"|yoga nidra|counting sheep|count sheep|visuali[sz]\w*|progressive muscle|techniques?|apps?",
-     "keyed": [(r"apps?",
+            r"|yoga nidra|counting sheep|count sheep|visuali[sz]\w*|progressive muscle|techniques?|apps?|trackers?",
+     "not": SHOPPING,
+     "keyed": [(r"track\w*",
+                "Sleep Cycle and Pillow estimate your sleep stages from your phone or watch and wake you at a light "
+                "point, and Fitbit, Apple Watch and Oura rings track sleep on their own. Treat the stage numbers as "
+                "rough estimates and watch the trends over weeks."),
+               (r"apps?",
                 "Popular picks are Calm and Headspace for guided meditations and sleep stories, Insight Timer for a "
                 "big free library, and BetterSleep for soundscapes. Set them to stop on a timer and keep the screen "
                 "dark so the phone itself doesn't keep you up.")],
@@ -679,22 +705,17 @@ ASPECTS = [
      "follow": "Do you usually wake at the same time each night?"},
 
     {"id": "sleep.morning", "kind": "help",
-     "ask": r"morning routines?|start (?:the|my) day|wak(?:e|ing) up (?:early|earlier|on time|in the morning)"
+     "ask": r"wak(?:e|ing) up (?:early|earlier|on time|in the morning)"
             r"|get(?:ting)? up (?:early|earlier|in the morning|on time)|morning person|snooze|alarms?"
             r"|(?:good|best|right|ideal|healthy) time to wake|time to wake up|time should i wake"
             r"|(?:what time|when) (?:should|do) (?:i|we|you|people) (?:wake|get up)",
-     "keyed": [(r"morning routines?|start (?:the|my) day",
-                "A good morning routine: get up at the same time every day, open the curtains or step outside for "
-                "daylight, drink a glass of water, move for 5 to 10 minutes, then eat a breakfast with some "
-                "protein. Leave your phone until after that.", ("tip", "best", "what", "plain", "pos")),
-               (r"snooze",
+     "keyed": [(r"snooze",
                 "It's better not to: snoozing breaks your last bit of sleep into fragments that leave you groggier. "
                 "Set the alarm for the time you actually need to get up, put it across the room, and open the "
                 "curtains as soon as you're up.", ("neg", "pos", "plain", "tip", "quit"))],
-     "amount": "Most adults do well waking between 6 and 8 a.m., but the best time is the one that gives you 7 to 9 "
-               "hours after your usual bedtime and that you can keep every day, weekends included.",
-     "what": "Most adults do well waking between 6 and 8 a.m., but the best time is the one that gives you 7 to 9 "
-             "hours after your usual bedtime and that you can keep every day, weekends included.",
+     "amount": "Whatever leaves you 7 to 9 hours after bedtime and that you can keep every day: for a 6:30 a.m. "
+               "alarm, aim to be asleep by 10:30 p.m. Getting daylight right after waking makes an early start feel "
+               "easier within a week or two.",
      "tip": "Shift your wake-up time earlier by 15 minutes every few days, keep it the same on weekends, and get "
             "daylight right away by opening the curtains or stepping outside. Put the alarm across the room, and "
             "move your bedtime earlier too so you still get 7 to 9 hours."},
@@ -765,7 +786,7 @@ ASPECTS = [
             "7 to 9 hours supports any weight-loss plan."},
 
     {"id": "sleep.learning", "kind": "help",
-     "ask": r"memory|memories|learning|studying|exams?|grades|brain|focus|concentrat\w*|productiv\w*|creativity",
+     "ask": r"memory|memories|learning|studying|exams?|grades",
      "yes": "Yes, a lot: during deep and REM sleep your brain replays and stores what you learned that day, so sleep "
             "after studying helps you remember it, and even one short night hurts focus and recall. An all-nighter "
             "before an exam usually costs more than it gains.",

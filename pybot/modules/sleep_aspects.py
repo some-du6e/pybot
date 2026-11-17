@@ -74,7 +74,8 @@ _REQUEST = re.compile(r"^(?:can|could|would|will) you (?:please )?(?:recommend|s
 _THINK = re.compile(r"^(?:do|would|did) you (?:think|say|reckon|believe)(?: that)? "
                     r"|^(?:i )?wonder(?:ing)? (?:if|whether) ")
 _NORMAL = _rx(r"normal|common|usual|typical|natural|weird|strange|odd|unusual")
-_QUIT = _rx(r"stop|quit|cut (?:out|back|down)|give (?:it )?up|avoid|skip|limit|reduce|less|cut")
+_QUIT = _rx(r"stop|stopping|quit|quitting|cut|cutting|give (?:it )?up|giving (?:it )?up|avoid\w*|skip\w*|limit\w*"
+            r"|reduc\w*|less|fewer|no more|without")
 _NEG = _rx(r"bad|harm\w*|unhealthy|dangerous|wrong|hurt\w*|damag\w*|ruin\w*|worse|problem|problems|negative\w*"
            r"|disrupt\w*|interfer\w*|mess\w*")
 _CAUSE = _rx(r"affect\w*|caus\w*|because|to do with|reason|reasons|blame|impact\w*|behind|responsible|why|keep\w* me"
@@ -162,12 +163,12 @@ def intent(turn, focus):
     if yesno and not _REQUEST.match(f) and not _AMOUNT.search(f):
         if _NORMAL.search(core):
             return "normal"
-        if _QUIT.search(core) and (_PERMIT.match(core) or core.startswith(("do i need", "do i have"))):
-            return "quit"
-        if _NEG.search(core):
-            return "neg"
         if _CAUSE.search(core):
             return "cause"
+        if _QUIT.search(core):
+            return "quit"   # "Would cutting out caffeine help?" is about giving it up, not taking it
+        if _NEG.search(core):
+            return "neg"
         if _POS.search(core) or _PERMIT.match(core):
             return "pos"
         return "plain"
