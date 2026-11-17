@@ -393,6 +393,7 @@ ENTRIES = [
              "first kitchen", "stock my kitchen", "stock a kitchen", "equip my kitchen", "equip a kitchen",
              "set up my kitchen", "set up a kitchen", "tools for cooking"],
      "not": NOT_KITCHEN_KIT,
+     "weight": 0.1,
      "answers": [KITCHEN_KIT]},
 
     # Generic "what equipment do I need" only counts when the message is about cooking

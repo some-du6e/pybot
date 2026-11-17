@@ -99,6 +99,13 @@ NOT_PARTY_PLANNING = ["wear", "wearing", "outfit", "dress", "invite", "invites",
                       "table setting", "set the table", "thank you", "host gift", "hostess gift", "as a guest", "gift",
                       "gifts"]
 
+# Occasions with their own menus in pybot/knowledge/cooking/hosting.py (barbecue, brunch, a crowd, birthdays,
+# holidays), in family.celebrate (Thanksgiving) or in party_food below (appetizers).
+NOT_OCCASION_MENU = ["barbecue", "bbq", "cookout", "brunch", "appetizer", "appetizers", "starter", "starters",
+                     "hors d oeuvres", "canapes", "finger food", "finger foods", "christmas", "easter",
+                     "thanksgiving", "hanukkah", "new year's", "new years", "birthday", "crowd", "large group",
+                     "big group", "family reunion"]
+
 _MEAL_VARIANTS = [
     (("dinner party", "dinner guests", "guests", "hosting", "host a dinner", "entertaining", "impress"), _PARTY_DINNER),
     (("date night", "date", "romantic", "anniversary", "valentine", "valentines", "for two"), _DATE_DINNER),
@@ -359,7 +366,7 @@ ENTRIES = [
          "restaurant", "restaurants", "near me", "reservation", "dessert", "desserts", "drinks", "wine",
          "make with", "cook with", "do with", "use up", "using up", "leftover", "leftovers", "tips", "tip",
          "advice", "presentation", "present", "plating", "plate", "plates", "garnish", "budget", "how much food",
-         "how many"],
+         "how many"] + NOT_OCCASION_MENU,
      "weight": 0.16,
      "answers": [_meal]},
     {"id": "food.meals.breakfast_kind",

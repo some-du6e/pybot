@@ -103,7 +103,8 @@ LISTS = [
      "any": ["meal*", "dinner*", "supper*", "recipe*", "dish*"],
      "also": [["quick", "easy", "fast", "simple", "weeknight*", "busy", "minute*", "lazy"]],
      "not": ["kid*", "child*", "family", "camp*", "breakfast*", "lunch*", "dessert*", "vegan*", "vegetarian*",
-             "healthy", "healthier", "budget", "cheap", "baking", "cake*", "beginner*"],
+             "healthy", "healthier", "budget", "cheap", "baking", "cake*", "beginner*", "new to cooking",
+             "learn to cook", "learning to cook", "first time cooking", "never cooked", "novice"],
      "answers": ["Quick dinners you can make in about 20 minutes are stir-fry with rice or noodles, pasta with "
                  "garlic, olive oil and veggies, quesadillas, omelets, fried rice, tacos, grain bowls with canned "
                  "beans, and a rotisserie chicken with a bagged salad. Keeping eggs, pasta and frozen veggies on "
