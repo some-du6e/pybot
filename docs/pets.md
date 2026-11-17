@@ -114,3 +114,14 @@ Notes:
   confusion, hearing and sight, mobility and comfort, exercise; health problems are
   `pets.dogs.senior_health`): val +0.113, both replies better. A broad entry with two `also`
   groups (0.69+) swallows every specific ask that shares its words, so give each ask its own entry.
+- Shapes absent from dev and val (task #346, 2026-11-17, 6 evals, 0 dev and 0 val replies changed):
+  cat behavior (biting, hissing, shyness, being held, bonding, counters, settling in), cats fighting
+  and cat-to-cat introductions, cat symptoms (sneezing, eyes, ears, hair loss, dandruff, thirst,
+  straining, diarrhea, constipation, limping, weight loss, heat, pregnancy, a new baby, essential oils,
+  an eaten lily), litter cleaning and setup, collars, and generic "my pet" food and vet asks (fasting
+  before blood work, spay recovery, fiber, grocery or USA-made food, vet fear, what to bring). Dev has
+  one cat symptom ask ("acting weird") and val none, so work on these cannot pass the feature gate by
+  itself. Main's wrong answers to them, and the split-aspect design that fixed them, are in task #396.
+- Removing every `pets.*` fallback topic changes 15 dev and 8 val replies (val: 7 worse, 1 better),
+  mostly through the follow-up question other answers borrow from the topic; only 4 dev prompts take a
+  fallback tip as the answer, and those score 0.85 to 0.91, so val's Pets losses are not on those rows.
