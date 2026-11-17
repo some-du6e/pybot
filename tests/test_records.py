@@ -76,6 +76,7 @@ class RecordAnswers(unittest.TestCase):
         self.says("Which US state has the most people?", "California")
         self.says("What's the biggest country by population?", "India")
         self.says("Who has the most Oscars?", "Walt Disney")
+        self.assertNotEqual(ask("Who has won the most Olympic medals?").module, "records")
         self.says("Which animal has the most legs?", "millipede")
 
     def test_people_language_culture(self):

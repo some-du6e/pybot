@@ -2,8 +2,8 @@
 countries, continents, islands, waterfalls, volcanoes, cities, buildings, natural disasters.
 
 Format: pybot/knowledge/records/__init__.py. Left to other files: the hottest, coldest, wettest,
-sunniest and windiest places (weather), the coldest continent, planes, trains, cars, flights and
-airports (transport)."""
+sunniest and windiest places (weather), the coldest continent, planes, trains, cars, railways,
+flights and airports (transport)."""
 
 NOUNS = {
     "mountain": ("mountains", "peak", "peaks", "mount", "mountain peak", "mountain peaks", "summit"),
@@ -43,8 +43,6 @@ NOUNS = {
     "hurricane": ("hurricanes", "typhoon", "typhoons", "cyclone", "cyclones", "storm", "storms",
                   "tropical storm", "tropical storms"),
     "tunnel": ("tunnels",),
-    "railway": ("railways", "railroad", "railroads", "train line", "rail line", "train journey",
-                "train ride", "train route", "train trip"),
     "road": ("roads", "highway", "highways", "motorway"),
     "ship": ("ships", "boat", "boats", "vessel"),
     "port": ("ports", "seaport", "seaports", "container port", "container ports", "harbor", "harbour",
@@ -566,10 +564,6 @@ RECORDS = [
      "text": "The Gotthard Base Tunnel in Switzerland is the longest railway tunnel in the world, 57 km (35 "
              "miles) under the Alps, opened in 2016. The longest road tunnel is the Laerdal Tunnel in "
              "Norway, 24.5 km (15 miles)."},
-    {"id": "earth.railway_long", "dims": ("long",), "noun": "railway", "holder": ("trans siberian",),
-     "text": "The Trans-Siberian Railway is the longest railway line in the world, about 9,289 km (5,772 "
-             "miles) from Moscow to Vladivostok, crossing eight time zones in about a week of nonstop "
-             "travel."},
     {"id": "earth.road_long", "dims": ("long",), "noun": "road", "holder": ("pan american",),
      "text": "The Pan-American Highway is the longest road in the world, about 30,000 km (19,000 miles) from "
              "Alaska to the southern tip of Argentina, broken only by about 100 km of rainforest at the "

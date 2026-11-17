@@ -3,7 +3,8 @@ civilizations and empires, books, art, music, games, cars, pets and colors.
 
 Format: pybot/knowledge/records/__init__.py. Left to other files: the hardest and easiest
 languages to learn (school knowledge), the highest-grossing film, the longest-running show and
-the most popular video and board games (entertainment), sports records (sports), the oldest
+the most popular and best-selling video games (entertainment), sports records like the most
+Olympic medals and World Cups (sports), the best-selling car (transport), the oldest
 musical instrument (music), the most popular foods and drinks (food). Records that change every
 year (the richest person, the oldest person alive, this year's top baby names) stay out."""
 
@@ -12,8 +13,6 @@ NOUNS = {
     "man": ("men", "male", "guy"),
     "woman": ("women", "female", "lady"),
     "runner": ("runners", "sprinter", "sprinters", "athlete", "athletes"),
-    "olympian": ("olympians", "olympic athlete", "olympic athletes", "swimmer", "swimmers"),
-    "team": ("teams", "national team", "national teams", "soccer team", "football team"),
     "movie": ("movies", "film", "films", "motion picture"),
     "language": ("languages", "spoken language", "language spoken", "language in the world"),
     "word": ("words", "english word", "english words", "word in english", "word in the english language",
@@ -42,8 +41,6 @@ NOUNS = {
     "song": ("songs", "single", "singles"),
     "artist": ("artists", "band", "bands", "musician", "musicians", "singer", "singers", "music act",
                "recording artist", "music artist", "music group"),
-    "video game": ("video games", "game", "games", "computer game", "computer games"),
-    "car": ("cars", "car model", "car models", "vehicle", "vehicles"),
     "pet": ("pets", "house pet", "household pet", "animal to keep as a pet", "family pet"),
     "color": ("colors", "colour", "colours", "favorite color", "favourite colour", "favorite colour",
               "favourite color"),
@@ -51,10 +48,6 @@ NOUNS = {
 }
 
 COUNTED = {
-    "medals": ("medal", "olympic medals", "olympic medal", "gold medals", "olympic gold medals",
-               "golds", "olympic golds"),
-    "world cups": ("world cup", "world cup titles", "world cup wins", "world cup trophies",
-                   "fifa world cups", "fifa world cup titles"),
     "oscars": ("oscar", "academy awards", "academy award"),
     "words": ("word", "vocabulary words"),
     "letters": ("letter", "letters in its alphabet", "letters in the alphabet"),
@@ -103,18 +96,6 @@ RECORDS = [
      "holder": ("florence griffith joyner", "flo jo", "griffith joyner"),
      "text": "Florence Griffith-Joyner of the US is the fastest woman ever timed: her world records of 10.49 "
              "seconds for 100 meters and 21.34 seconds for 200 meters, both set in 1988, still stand."},
-    {"id": "people.most_medals", "dims": ("most medals",), "noun": ("person", "olympian", "runner", "man"),
-     "holder": ("michael phelps", "phelps"),
-     "text": "Michael Phelps, the American swimmer, has won the most Olympic medals of anyone: 28, including "
-             "a record 23 golds, from 2004 to 2016. He won eight golds at the 2008 Beijing Games alone."},
-    {"id": "people.country_most_medals", "dims": ("most medals",), "noun": ("country", "team"),
-     "holder": ("united states", "usa", "america"),
-     "text": "The United States has won the most Olympic medals of any country, more than 2,600 at the Summer "
-             "Games alone, and it topped the medal table again at Paris 2024."},
-    {"id": "people.most_world_cups", "dims": ("most world cups",), "noun": ("country", "team"),
-     "holder": ("brazil",),
-     "text": "Brazil has won the most FIFA World Cups, five: in 1958, 1962, 1970, 1994 and 2002. Germany and "
-             "Italy have four each, and Argentina, the 2022 champion, has three."},
     {"id": "people.most_oscars", "dims": ("most oscars",), "noun": ("person", "man"),
      "holder": ("walt disney", "disney"),
      "text": "Walt Disney won the most Oscars of anyone, 22 competitive awards plus 4 honorary ones, mostly "
@@ -265,10 +246,6 @@ RECORDS = [
     {"id": "music.bestselling_artist", "dims": ("bestselling",), "noun": "artist", "holder": ("beatles",),
      "text": "The Beatles are the best-selling music act of all time, with an estimated 600 million records "
              "sold, and Elvis Presley and Michael Jackson are the best-selling solo artists."},
-    {"id": "ent.bestselling_game", "dims": ("bestselling",), "noun": "video game", "holder": ("minecraft",),
-     "text": "Minecraft is the best-selling video game of all time, with more than 300 million copies sold "
-             "since 2011, ahead of Grand Theft Auto V; Tetris has sold even more if you count all its "
-             "versions and phone downloads."},
     {"id": "hist.bestselling_book", "dims": ("bestselling", "popular"), "noun": "book",
      "holder": ("bible",),
      "text": "The Bible is the best-selling book of all time, with an estimated 5 billion copies printed. "
@@ -279,11 +256,6 @@ RECORDS = [
      "text": "Don Quixote, by Miguel de Cervantes, is often named the best-selling novel, with estimates of "
              "500 million copies over four centuries, followed by A Tale of Two Cities; the best-selling "
              "series is Harry Potter, with over 600 million."},
-    {"id": "trans.bestselling_car", "dims": ("bestselling", "popular"), "noun": "car",
-     "holder": ("corolla", "toyota corolla"),
-     "text": "The Toyota Corolla is the best-selling car of all time, with more than 50 million sold since "
-             "1966, and the Ford F-Series pickup has been America's best-selling vehicle for more than 40 "
-             "years."},
     {"id": "pets.popular_pet", "dims": ("popular", "common"), "noun": "pet", "holder": ("dog", "dogs"),
      "text": "Dogs are the most popular pet, living in about half of US homes, with cats a close second in "
              "more than a third; counted one by one, though, freshwater fish outnumber them both."},
