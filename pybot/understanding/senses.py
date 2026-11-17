@@ -762,6 +762,16 @@ SENSES = [
     # The films: "Jurassic Park", "Jurassic World". Not the geologic period.
     ("jurassic", ("school.", "sci."), (r"@ (?:park|world)",)),
 
+    # Camera film and the plastic kind: "get my film developed", "cling film", "window film". Not the movies.
+    ("film films", ("ent.", "media."), (
+        r"@ (?:developed|developing|development|processed|processing|camera|cameras|photography|photographer|photos"
+        r"|roll|rolls|stock|negatives?|scanner|scanning|lab|labs|speed|iso)",
+        r"(?:develop|developing|developed|process|processing|plastic|cling|window|protective|protector|screen|tint"
+        r"|tinted|35mm|35 mm|120|medium format|instant|polaroid|disposable|expired|shoot on|shooting on|shot on) @",
+        r"(?:roll|rolls|reel of camera|canister) of @",
+        r"@ (?:on|off) (?:my|the|your|our) (?:windows?|phone|screen|car|glass|tv)",
+    )),
+
     # Prices going up: "a rent hike", "hike prices". Not hiking.
     ("hike hikes hiked hiking", ("hobbies.", "fitness.", "travel."), (
         r"(?:price|prices|rent|rate|rates|tax|taxes|fee|fees|fare|fares|wage|wages|pay|salary|toll|tariff"

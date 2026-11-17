@@ -103,4 +103,27 @@ ENTRIES = [
      "answers": ["A movie tells one complete story in about two hours, while a TV series tells its story over many "
                  "episodes and seasons, so it has room for more characters and slower arcs. Limited series sit in "
                  "between: one season with a planned ending, like Chernobyl or The Queen's Gambit."]},
+    {"id": "ent.insider.make_films",
+     "any": ["make films", "make a film", "make short films", "make a short film", "making films", "making a film",
+             "making short films", "make movies", "make a movie", "making movies", "filmmaking", "film making",
+             "shoot a short film", "shoot short films"],
+     "also": [["learn", "learning", "start", "started", "begin", "beginner*", "how do i", "how can i", "where do i",
+               "tips", "first", "want to", "get into"]],
+     "not": ["how long", "cost*", "budget*", "expensive", "career", "director", "job"],
+     "answers": ["Start with your phone and a free editor like DaVinci Resolve or CapCut: write a one-page script, "
+                 "shoot a two-minute short in good light with clear sound, and edit it tight. Rewatch films you love "
+                 "for shots to copy, and try a weekend challenge like the 48 Hour Film Project to find "
+                 "collaborators."],
+     "ask": "What kind of films would you like to make?"},
+    {"id": "ent.insider.become_director",
+     "any": ["film director", "movie director", "become a director", "becoming a director", "be a director",
+             "director of films", "directing films", "directing movies", "direct movies", "direct films"],
+     "also": [["become", "becoming", "how do i", "how can i", "how to", "career", "start", "get into", "want to be",
+               "dream", "what does it take", "path"]],
+     "not": ["who directed", "who is the director", "who was the director", "best director", "famous director*"],
+     "answers": ["Most directors start by making their own short films, at film school or with friends on a phone, "
+                 "then work up through jobs on sets like production assistant or assistant director while entering "
+                 "festivals. Build a reel of your shorts, network at festivals, and keep writing, since many "
+                 "directors break in by directing their own scripts."],
+     "ask": "Have you made any short films yet?"},
 ]
