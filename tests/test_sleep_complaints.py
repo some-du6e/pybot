@@ -23,6 +23,15 @@ EXPECT = [
     # an aspect in the context still beats the general complaint row
     ("I can't fall asleep because my neighbors are loud. What can I do?", "sleep.noise:"),
     ("I sleep in until noon on weekends. Is that bad?", "sleep.schedule:"),
+    # an ask that names only sleep itself points back at the context
+    ("My girlfriend snores like a train. How am I supposed to sleep through that?", "sleep.snoring:keyed"),
+    ("I have two lattes every afternoon. Can I still sleep well?", "sleep.caffeine:"),
+    # cells for asks that used to get a neighbor's answer
+    ("What are the warning signs of sleep apnea?", "sleep.snoring:keyed"),
+    ("I'm having trouble sleeping. What does a sleep specialist actually do?", "sleep.doctor:keyed"),
+    ("What happens at an overnight sleep study?", "sleep.doctor:keyed"),
+    ("How long does it take to reset my sleep schedule after vacation?", "sleep.schedule:amount"),
+    ("Should I wear socks to bed to fall asleep faster?", "sleep.temperature:keyed"),
 ]
 
 # share words with the complaint patterns but belong elsewhere

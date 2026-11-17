@@ -73,7 +73,8 @@ _EXTRA_VAGUE = frozenset("""advice tips tip ideas idea suggestions suggestion he
     suggest happen happens happening reason reasons cause causes causing normal okay ok fine anything something else
     do doing done about think know knows tell way ways deal fix solve stop better improve thing things true right
     correct really real accurate case connection link linked related relationship correlation
-    bad unhealthy harmful dangerous problem problems serious""".split())  # "Is that bad?" points back
+    bad unhealthy harmful dangerous problem problems serious
+    sleep sleeping asleep through supposed still well""".split())  # "Is that bad?", "How can I sleep through it?"
 
 # ---- kinds of ask, read from the ask clause
 _YESNO = re.compile(r"^(?:is|are|was|were|am|do|does|did|can|could|will|would|should|shall|may|might|must|has|have"

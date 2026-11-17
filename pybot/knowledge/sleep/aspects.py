@@ -333,8 +333,12 @@ ASPECTS = [
      "ask": r"(?:too|so|really|very|it is|it gets|getting) (?:hot|warm)|hot (?:room|bedroom|nights?|weather|summer"
             r"|days?|flat|apartment|house)|warm (?:room|bedroom|nights?|weather|house)|(?:the|summer) heat|heat ?waves?"
             r"|overheat\w*|temperatures?|too cold|cold (?:room|bedroom|feet|hands|house|nights?|weather)|freezing"
-            r"|chilly|sweat\w*|summer|humid\w*|air ?con\w*|ac|thermostat|degrees|stuffy room",
-     "keyed": [(r"too cold|cold (?:room|bedroom|feet|hands|house|nights?|weather)|freezing|chilly|winter",
+            r"|chilly|sweat\w*|summer|humid\w*|air ?con\w*|ac|thermostat|degrees|stuffy room|socks?",
+     "keyed": [(r"socks?",
+                "Socks in bed are fine and can even help: warm feet let your body shed heat, which is a cue for "
+                "sleep, so many people fall asleep a little faster in them. Pick loose cotton or wool ones, and "
+                "kick them off if you get too warm in the night."),
+               (r"too cold|cold (?:room|bedroom|feet|hands|house|nights?|weather)|freezing|chilly|winter",
                 "Warm the bed rather than the room: flannel sheets, a heavier duvet, socks for cold feet and a warm "
                 "shower before bed all help. The room itself can stay around 16 to 19 C (60 to 67 F), since a hot "
                 "room disturbs sleep too.", ("tip", "pos", "plain", "cause", "neg")),
@@ -422,7 +426,12 @@ ASPECTS = [
     # ---- other people and the body
     {"id": "sleep.snoring", "kind": "harm",
      "ask": r"snor\w*|sleep apnoea|sleep apnea|apnea|apnoea|stop(?:s|ped)? breathing|gasp\w*|chok\w*|cpap",
-     "keyed": [(r"partner|husband|wife|boyfriend|girlfriend|spouse|fianc\w*|roommate|he snores|she snores"
+     "keyed": [(r"symptoms?|signs?|how (?:do|can|would|will) (?:i|you|we) (?:know|tell)|warning",
+                "The main signs of sleep apnea are loud snoring with pauses in breathing, gasping or choking at "
+                "night, waking with a dry mouth or a headache, and feeling exhausted during the day despite a full "
+                "night in bed. A partner often notices the pauses first, and a sleep study, often done at home, "
+                "confirms it.", ("what", "best", "tip", "plain", "pos", "affect")),
+               (r"partner|husband|wife|boyfriend|girlfriend|spouse|fianc\w*|roommate|he snores|she snores"
                 r"|they snore",
                 "Earplugs and a white-noise machine help you sleep through it, and going to bed first gives you a "
                 "head start. They can try sleeping on their side, nasal strips and no alcohol in the evening; loud "
@@ -728,6 +737,11 @@ ASPECTS = [
      "tip": "Pick a fixed wake-up time and keep it every day, even after a bad night, then move your bedtime earlier "
             "by 15 to 30 minutes every few days until you get 7 to 9 hours. Get daylight soon after waking, and "
             "keep caffeine and screens out of the evening.",
+     # "How long does it take to fix my sleep schedule?": the reset time, not a number of hours
+     "amount_for": r"how long|how many (?:days|weeks)|how (?:quickly|fast|soon)",
+     "amount": "Usually one to two weeks: move your bedtime and wake-up time 15 to 30 minutes every couple of days "
+               "and keep the wake-up time fixed, weekends too. Bright light right after waking and a dim, "
+               "screen-free evening speed it up.",
      "follow": "What time do you usually go to bed and get up?"},
 
     {"id": "sleep.bedtime", "kind": "help",
@@ -875,6 +889,16 @@ ASPECTS = [
     {"id": "sleep.doctor", "kind": "help",
      "ask": r"doctor|doctors|gp|physician|specialist|sleep study|sleep clinic|sleep test|medical (?:help|advice)"
             r"|professional help|therapist|cbt ?i|cbt|therapy|treat\w* (?:for )?insomnia|cure (?:for )?insomnia",
+     "keyed": [(r"specialists?",
+                "A sleep specialist is a doctor trained in sleep problems like insomnia, sleep apnea and restless "
+                "legs. They go over your sleep habits and health, often ask for a two-week sleep diary, and may order "
+                "a sleep study, overnight at a clinic or with a kit at home, before suggesting treatment such as "
+                "CBT-I or a CPAP machine.", ("what", "best")),
+               (r"sleep (?:study|studies|test|tests)",
+                "A sleep study records your breathing, oxygen level, heart rate, brain waves and movements while you "
+                "sleep, either overnight at a sleep clinic or with a simple kit at home. It's painless, since you "
+                "just sleep with a few sensors attached, and it's the standard way to diagnose sleep apnea.",
+                ("what", "best", "why"))],  # "What happens during a sleep study?" reads as a why ask
      "yes": "It's worth seeing a doctor if poor sleep lasts more than a few weeks, affects your days, or comes with "
             "loud snoring, gasping, leg twitching or low mood. They can check for sleep apnea or thyroid problems "
             "and refer you for CBT-I, the most effective treatment for insomnia.",
