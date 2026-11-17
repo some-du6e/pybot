@@ -9,6 +9,23 @@ _STUDYING = ["study", "studying", "studies", "revise", "revising", "revision", "
 _WORK = ["at work", "my job", "my boss", "meeting", "meetings", "office", "coworker*", "colleague*", "employee*",
          "workplace", "while working", "remote work", "work from home", "working from home"]
 
+_TUTOR_FIND = ("Start with free help: ask the teacher about extra help sessions, and check the school's peer tutoring "
+               "program, your college's tutoring or writing center, or Khan Academy. For a paid tutor, sites like "
+               "Wyzant, Varsity Tutors and Tutor.com let you compare reviews and rates, often $25 to $80 an hour, and "
+               "many tutors offer a trial session. Which subject do you need help with?")
+_TUTOR_COST = ("Private tutors in the US usually charge about $25 to $80 an hour, with test-prep, college-level and "
+               "specialist tutors often $100 or more; online tutors and college students tend to cost less. Sites like "
+               "Wyzant and Varsity Tutors list each tutor's rate, and school peer tutoring, library programs and Khan "
+               "Academy are free. Which subject is it for?")
+
+
+def _tutor(turn, ctx):
+    if turn.has_any(("cost", "costs", "how much", "price", "prices", "rate", "rates", "charge", "charges",
+                     "expensive", "afford", "per hour", "an hour", "pay")):
+        return _TUTOR_COST
+    return _TUTOR_FIND
+
+
 ENTRIES = [
     {"id": "education.study.how_long",
      "any": ["how many hours", "how long should i", "how much time should i", "how much should i",
@@ -84,10 +101,7 @@ ENTRIES = [
      "not": ["become a tutor", "be a tutor", "start tutoring", "as a tutor", "i am a tutor", "tutoring business",
              "tutoring job", "work as a tutor", "my students", "language tutor", "spanish", "french", "japanese",
              "italki"],
-     "answers": ["Start with free help: ask the teacher about extra help sessions, and check the school's peer "
-                 "tutoring program, your college's tutoring or writing center, or Khan Academy. For a paid tutor, "
-                 "sites like Wyzant, Varsity Tutors and Tutor.com let you compare reviews and rates, often $25 to $80 "
-                 "an hour, and many tutors offer a trial session. Which subject do you need help with?"]},
+     "answers": [_tutor]},
     {"id": "education.study.flashcards",
      "any": ["flashcard", "flashcards", "flash card", "flash cards", "index cards", "note cards", "cue cards"],
      "also": [["make", "making", "use", "using", "best way", "how", "tips", "effective", "good", "better", "study",
@@ -120,7 +134,10 @@ ENTRIES = [
              "failing a class", "failing my class", "failing classes", "improve my gpa", "raise my gpa",
              "my gpa up", "boost my gpa", "boost my grades", "straight a", "straight as", "good student",
              "do better in school", "do well in school", "succeed in school", "do better in class",
-             "do well in class"],
+             "do well in class", "grades are slipping", "grades slipping", "grades are dropping", "grades dropping",
+             "grades have dropped", "grades went down", "grades are going down", "grades are falling",
+             "falling grades", "grades are suffering", "grades suffer", "poor grades", "grades are bad",
+             "grades got worse", "grades are getting worse", "slipping grades", "dropping grades"],
      "not": MY_KID + KIDS + ["teacher", "teach"],
      "answers": ["Find out exactly where the points are going: check your grades online, ask your teacher what "
                  "would help most, and go to extra help or office hours. Then hand in every assignment, even late or "

@@ -89,7 +89,12 @@ ENTRIES = [
      "any": ["starting middle school", "start middle school", "starts middle school", "going to middle school",
              "starting high school", "start high school", "starts high school", "going to high school",
              "middle school next year", "high school next year", "into middle school", "into high school",
-             "transition to middle school", "transition to high school"],
+             "transition to middle school", "transition to high school", "first day of high school",
+             "first day of middle school", "first week of high school", "first week of middle school",
+             "nervous about high school", "nervous about middle school", "scared of high school",
+             "scared of middle school", "worried about high school", "worried about middle school",
+             "anxious about high school", "anxious about middle school", "freshman year of high school",
+             "new to high school", "new to middle school"],
      "also": [_PARENT],
      "not": TEACHER + ["what to wear", "outfit", "clothes"],
      "answers": ["Practice the new routine before school starts: walk the building or bus route, try a locker "

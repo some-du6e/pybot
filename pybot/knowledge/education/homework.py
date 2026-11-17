@@ -116,7 +116,8 @@ ENTRIES = [
      "also": [_HW],
      "not": ["my students", "my class", "as a teacher", "i am a teacher"],
      "answers": [_too_long],
-     "weight": 0.05},
+     "weight": 0.05,
+     "ask": ""},
     {"id": "education.homework.tears",
      "any": ["cries", "crying", "cry", "tears", "meltdown*", "melt down", "melts down", "tantrum*", "breaks down",
              "frustrated", "frustration", "gets upset", "upset", "angry", "screams", "screaming", "freaks out",
@@ -128,7 +129,8 @@ ENTRIES = [
                  "rest into small pieces, and stay calm and nearby without taking over. If it happens most nights, "
                  "ask the teacher whether the work is pitched right; frequent meltdowns can also mean tiredness or "
                  "a learning difficulty."],
-     "weight": 0.05},
+     "weight": 0.05,
+     "ask": "What grade is your child in?"},
     {"id": "education.homework.new_math",
      "any": ["different from how i learned", "different from the way i learned", "different than how i learned",
              "different than the way i learned", "different from when i was", "different than when i was",
@@ -143,7 +145,8 @@ ENTRIES = [
                  "and shows you the method. Check the class website or the textbook's parent pages, ask the teacher "
                  "for a worked example, and look the topic up on Khan Academy, which teaches today's methods in "
                  "short videos. It's fine to show your way too, as long as they know the teacher may want theirs."],
-     "weight": 0.1},
+     "weight": 0.1,
+     "ask": "What grade is your child in?"},
     {"id": "education.homework.check",
      "any": ["check", "checking", "checks", "look over", "looking over", "go over", "going over",
              "correcting", "monitor", "monitoring", "keep track of", "stay on top of", "micromanag*",
@@ -153,7 +156,8 @@ ENTRIES = [
              "check out", "check my answer", "check my answers", "check my work", "can you check",
              "could you check", "please check"],
      "answers": [_check],
-     "weight": 0.05},
+     "weight": 0.05,
+     "ask": ""},
     {"id": "education.homework.routine",
      "any": ["homework routine", "homework routines", "homework schedule", "homework time", "homework habits",
              "homework habit", "homework station", "homework space", "homework area", "homework spot",
@@ -182,7 +186,8 @@ ENTRIES = [
                  "choices like which subject first or where to sit, and stay calm instead of arguing. If it keeps "
                  "happening, talk with the teacher, who can say whether the work is too hard and back you up at "
                  "school."],
-     "weight": 0.1},
+     "weight": 0.1,
+     "ask": "What grade is your child in?"},
     {"id": "education.homework.missing",
      "any": ["forgets to turn in", "forgets to hand in", "forgot to turn in", "not turning in", "not handing in",
              "does not turn in", "does not hand in", "never turns in", "missing assignments", "missing homework",
@@ -197,5 +202,6 @@ ENTRIES = [
                  "Ask the teacher to email you about missing work for a few weeks, and keep consequences small and "
                  "consistent rather than big and rare. If it keeps happening, ask the school about help with "
                  "organization, which some kids need taught."],
-     "weight": 0.1},
+     "weight": 0.1,
+     "ask": "What grade is your child in?"},
 ]

@@ -73,4 +73,22 @@ PAIRS = [
                "evidence and explain what they found, in a single lesson or a unit. Project-based learning centers "
                "on a product: over weeks, students tackle a real problem and make something public, like a "
                "presentation, model or campaign, usually using inquiry along the way."},
+    {"id": "edu.big_small_college",
+     "sides": [["big university", "large university", "big universities", "large universities", "big school",
+                "large school", "big schools", "large schools", "big college", "large college", "big state school",
+                "big state university", "large state university", "big campus", "large campus"],
+               ["small college", "small colleges", "small school", "small schools", "small university",
+                "small universities", "small liberal arts college", "small liberal arts school", "small campus",
+                "liberal arts college", "liberal arts colleges"]],
+     "answer": "It depends on how you like to learn: a big university offers more majors, research, sports and "
+               "social options, but intro classes can have hundreds of students and you have to seek out help. A "
+               "small college gives you small classes, professors who know you and a close community, with fewer "
+               "programs and a quieter scene. Visit one of each and notice where you can picture yourself."},
+    {"id": "edu.certificate_diploma",
+     "sides": [["certificate", "certificates", "certificate program", "certificate programs"],
+               ["diploma", "diplomas", "diploma program", "diploma programs"]],
+     "answer": "A certificate is a short, focused credential, often a few months to a year, in one skill like "
+               "medical billing, welding or IT support. A diploma usually means more: in the US it's what you get "
+               "for finishing high school, and in Canada, the UK and Australia it's a one- to three-year college "
+               "program that goes deeper than a certificate but is shorter than a degree."},
 ]

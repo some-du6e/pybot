@@ -2,6 +2,7 @@
 colleges, dorm packing, a gap year, community college, choosing a major, the first year and AP
 classes. Definitions (Common App, early decision, Pell Grant...) live in the glossary."""
 
+from .openers import verdict
 from .words import HOWTO
 
 _ASK = HOWTO + ["start", "steps", "process", "what do i need", "when", "where", "need to know", "prepare",
@@ -21,6 +22,32 @@ def _gpa(turn, ctx):
                                  "weighted", "unweighted", "how does gpa work", "how gpa works")):
         return _GPA_CALC
     return _GPA_GOOD
+
+
+_MAJOR_CHOOSE = ("Start with what you enjoy and do well in, then look at what jobs each major leads to and what they "
+                 "pay; the free Occupational Outlook Handbook covers hundreds of careers. Take intro classes in two "
+                 "or three options in your first year, talk to professors and older students, and remember most "
+                 "colleges let you wait until the end of sophomore year to declare.")
+_MAJOR_CHANGE = verdict("Yes, and it's very common: ", "Not usually: ", "It's very common: ",
+                        "about a third of students change majors at least once. Switching in your first two years "
+                        "usually costs little time, since general-education classes count toward most majors, but a "
+                        "late switch can add a semester or more. Meet an academic advisor to see which credits carry "
+                        "over and map out a plan before you switch.")
+_MAJOR_UNDECIDED = verdict("Yes, completely: ", "Not at all: ", "That's completely normal: ",
+                           "lots of students start undecided, and most colleges don't ask you to declare until the end "
+                           "of sophomore year. Use your general-education classes to try different subjects, talk to "
+                           "professors and the career center, and pick classes that count toward a few majors you're "
+                           "considering, so you stay on track to graduate on time.")
+
+
+def _major(turn, ctx):
+    if turn.has_any(("change my major", "changing my major", "switch my major", "switching my major", "change majors",
+                     "switch majors", "changing majors", "switching majors", "change your major",
+                     "switch your major")):
+        return _MAJOR_CHANGE(turn, ctx)
+    if turn.has_any(("undecided", "undeclared", "without a major")):
+        return _MAJOR_UNDECIDED(turn, ctx)
+    return _MAJOR_CHOOSE
 
 
 ENTRIES = [
@@ -84,7 +111,10 @@ ENTRIES = [
              "choosing a university", "pick a university", "picking a university", "which college", "which colleges",
              "which university", "right college", "right university", "decide between colleges",
              "deciding between colleges", "college to go to", "college should i", "university should i",
-             "college list", "choose between colleges", "deciding on a college", "decide on a college"],
+             "college list", "choose between colleges", "deciding on a college", "decide on a college",
+             "between two colleges", "between two universities", "between two schools", "between colleges",
+             "between universities", "two colleges", "two universities", "college offers", "college acceptances",
+             "accepted to two", "accepted into two", "into two colleges", "college decision"],
      "not": ["major", "my son", "my daughter", "my child"],
      "answers": ["Compare what matters day to day: strong programs in what you might study, the total cost after aid "
                  "(each school's net price calculator shows it), size and location, and graduation rates. Visit if "
@@ -136,12 +166,12 @@ ENTRIES = [
      "any": ["choose a major", "choosing a major", "pick a major", "picking a major", "decide on a major",
              "deciding on a major", "what should i major in", "what to major in", "which major", "undecided",
              "change my major", "changing my major", "declare a major", "my major", "college major",
-             "what should i study in college", "what to study in college", "what should i study at university"],
+             "what should i study in college", "what to study in college", "what should i study at university",
+             "switch my major", "switching my major", "change majors", "switch majors", "changing majors",
+             "switching majors", "undeclared", "without a major", "change your major", "switch your major"],
      "not": ["my son", "my daughter", "minor in", "what is a major"],
-     "answers": ["Start with what you enjoy and do well in, then look at what jobs each major leads to and what they "
-                 "pay; the free Occupational Outlook Handbook covers hundreds of careers. Take intro classes in two "
-                 "or three options in your first year, talk to professors and older students, and remember most "
-                 "colleges let you wait until the end of sophomore year to declare."]},
+     "answers": [_major],
+     "ask": "Which subjects do you enjoy most right now?"},
     {"id": "education.college.first_year",
      "any": ["freshman year", "first year of college", "first year at college", "first year of university",
              "first year at university", "start college", "starting college", "going to college",

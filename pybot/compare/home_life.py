@@ -635,7 +635,7 @@ PAIRS = [
                "retirement. Keeping them separate stops you raiding the safety net for a holiday."},
     {"id": "work.certification_degree",
      "sides": [["certification", "certifications", "certificate", "certificates"], ["degree", "degrees",
-                                                                                   "college degree", "diploma"]],
+                                                                                   "college degree"]],
      "answer": "A degree is a broad education from a college or university, taking two to four years "
                "or more, and is required for many professional careers. A certification is a "
                "shorter, focused credential showing a specific skill, like project management, IT or "
