@@ -54,6 +54,28 @@ CASES = [
     ("Are electronic drums good for a beginner?", "music.buy.electronic_drums"),
     ("What should I check when buying a used guitar?", "music.buy.used_guitar"),
     ("How do I find a good piano teacher?", "music.play.find_teacher"),
+    # picks, identifying songs, making and the business
+    ("Who's a good singer to listen to?", "music.listen.one_artist"),
+    ("Who's a good singer to listen to these days?", ("media.music",)),  # "these days" is the trends module's
+    ("Give me some happy songs to cheer me up.", "music.listen.upbeat"),
+    ("What music is good for my morning commute?", "music.listen.commute"),
+    ("How do I figure out the name of a song from a movie?", "music.listen.identify_song"),
+    ("There's a song that goes 'la la la' and I can't find it. Help?", "music.listen.identify_song"),
+    ("My friends and I want to form a band. Any advice?", "music.making.start_band"),
+    ("How can I release my song on Apple Music and Spotify?", "music.making.release"),
+    ("Do artists get paid much from Spotify streams?", "music.making.streaming_pay"),
+    ("I'd like to learn about the history of music. Any book recommendations?", "music.origins.history_start"),
+    ("Tips for choosing a first guitar?", "music.buy.guitar_what_to_look_for"),
+    ("What does music do to your brain?", "music.brain.effects"),
+    ("Why is music so important to humans?", "music.brain.why_we_like"),
+    ("Why do some people like heavy metal and others like classical?", "music.brain.taste_genres"),
+    ("Where does our taste in music come from?", "music.brain.taste"),
+    ("Why does a violin sound different from a piano playing the same note?", "music.sound.timbre"),
+    ("Why do longer strings make lower notes?", ("music.sound.size_pitch", "school.sound.instruments")),
+    ("Why does a bigger drum sound lower than a small one?", "music.sound.size_pitch"),
+    ("How does a trumpet make sound?", ("music.sound.wind", "school.sound.instruments")),
+    ("How do woodwind instruments make music?", "music.sound.wind"),
+    ("Is there a lot of math in music?", "music.sound.math"),
     # concerts
     ("How long does a symphony concert last?", "music.concert.orchestra_length"),
     ("What are the sections of an orchestra?", "music.concert.orchestra_instruments"),
@@ -79,6 +101,11 @@ NEAR_MISSES = [
     "What should I drink when I have a sore throat?",
     "I got tickets to the game tonight. How early should I get there?",
     "What should I pack for a film festival?",
+    "My rubber band snapped. Where can I get more?",
+    "How does a car horn work?",
+    "My piano sounds different since we moved it. Does it need tuning?",
+    "What's a good song to play on guitar for beginners?",
+    "I want to learn more about the history of Rome.",
 ]
 
 

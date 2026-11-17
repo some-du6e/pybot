@@ -216,6 +216,17 @@ ENTRIES = [
     _genre("lofi", ["lo fi", "lofi", "lo fi hip hop", "chillhop"],
            "Lo-fi hip-hop took off on YouTube in the 2010s with nonstop study streams like Lofi Girl, built on the "
            "jazzy, dusty beats of producers like Nujabes and J Dilla."),
+    # ---- where to start
+    {"id": "music.origins.history_start",
+     "any": ["music history", "history of music", "musical history"],
+     "also": [["start", "begin", "learn*", "interested", "where", "books", "course*", "resources", "overview",
+               "tell me", "explain", "summary", "introduction"]],
+     "ask": "",
+     "weight": 0.12,  # over hobby_talk's start-an-instrument cell (0.68), which "where should I start" reaches
+     "answers": ["A good way in is to follow the big eras: medieval chant, then Baroque (Bach, Vivaldi), Classical "
+                 "(Haydn, Mozart), Romantic (Beethoven, Chopin, Tchaikovsky) and the 20th century's jazz, blues, rock "
+                 "and roll, hip-hop and electronic music. Listen to one famous piece from each, and Ted Gioia's book "
+                 "Music: A Subversive History tells the whole story."]},
     # ---- counting notes
     {"id": "music.theory.octave_notes",
      "any": ["octave", "octaves", "notes in music", "musical notes", "music notes", "musical alphabet",

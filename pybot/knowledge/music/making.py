@@ -25,4 +25,34 @@ ENTRIES = [
                  "it sounds far cleaner than a computer's built-in input. If you only use a USB mic or make music "
                  "entirely inside the computer, skip it; the Focusrite Scarlett Solo, about $130, is the usual first "
                  "one."]},
+    {"id": "music.making.start_band",
+     "any": ["start a band", "starting a band", "form a band", "forming a band", "band members", "find bandmates",
+             "find band mates", "join a band", "joining a band", "put a band together", "musicians to play with",
+             "people to jam with", "find a drummer", "find a bassist", "find a singer for"],
+     "not": ["wedding band*", "rubber band*", "watch band*", "resistance band*", "hair band*", "band aid*"],
+     "ask": "What instrument do you play?",
+     "answers": ["Post in local musician Facebook groups and on apps like BandMix and Vampr, put flyers up at music "
+                 "shops and rehearsal studios, and go to open mics and jam nights, the best place to meet players in "
+                 "person. Agree early on the style, how often you'll rehearse and your goals, then learn a few covers "
+                 "together before writing originals."]},
+    {"id": "music.making.release",
+     "any": ["get my music on", "put my music on", "upload my music", "release my music", "my song on spotify",
+             "my songs on spotify", "my music on spotify", "distribute my music", "release a song", "release my song",
+             "upload my songs", "get my songs on", "put my songs on", "release an album", "release my album",
+             "upload a song to spotify", "get a song on spotify"],
+     "ask": "",
+     "answers": ["You can't upload straight to Spotify: a distributor like DistroKid (about $25 a year for unlimited "
+                 "releases), TuneCore or CD Baby sends your songs to Spotify, Apple Music and the rest and collects "
+                 "your royalties. Then claim your Spotify for Artists profile to add a photo and bio and pitch new "
+                 "songs to playlist editors."]},
+    {"id": "music.making.streaming_pay",
+     "any": ["make money from streaming", "money from streaming", "pay per stream", "paid per stream", "per stream",
+             "streaming royalties", "make money from spotify", "musicians make money", "artists make money",
+             "artists get paid", "musicians get paid", "spotify pay artists", "spotify pays artists",
+             "how much does spotify pay"],
+     "ask": "",
+     "answers": ["Streaming services pay roughly $0.003 to $0.005 per stream, split between the label, songwriters "
+                 "and the artist, so a million streams earns about $3,000 to $5,000 in all. Most musicians earn far "
+                 "more from concerts, merch, licensing songs to TV and ads, and fan support on Bandcamp and "
+                 "Patreon."]},
 ]

@@ -19,6 +19,61 @@ ENTRIES = [
      "answers": ["A few albums worth hearing start to finish: Fleetwood Mac's Rumours, Michael Jackson's Thriller, "
                  "Pink Floyd's The Dark Side of the Moon, Amy Winehouse's Back to Black, Kendrick Lamar's To Pimp a "
                  "Butterfly and Taylor Swift's 1989. Rumours is the easiest to love on a first listen."]},
+    {"id": "music.listen.one_song",
+     "any": ["what is a good song", "a good song to listen to", "what song should i listen to",
+             "which song should i listen to", "song should i listen to", "what is a song i should", "a song to listen to",
+             "what is one song", "one song i should hear"],
+     "not": GENRE_WORDS + ["karaoke", "wedding*", "dance", "dancing", "party", "workout*", "gym", "run", "running",
+                           "sleep*", "study*", "funeral*", "birthday", "christmas", "road trip*", "lullab*", "kids",
+                           "children", "baby", "guitar", "piano", "ukulele", "sing", "learn*", "play*"],
+     "ask": "What kind of music do you usually like?",
+     "answers": ["Try Mr. Brightside by The Killers: a huge, singalong rock anthem almost everyone loves. For "
+                 "something calmer, Here Comes the Sun by the Beatles is a perfect feel-good song."]},
+    {"id": "music.listen.one_artist",
+     "any": ["what is a good band", "who is a good band", "a good band to listen to", "what band should i listen to",
+             "which band should i listen to", "who is a good artist", "what is a good artist", "a good artist to listen to",
+             "who is a good singer", "a good singer to listen to", "what artist should i listen to",
+             "which artist should i listen to", "who should i listen to", "what should i listen to"],
+     "not": GENRE_WORDS + ["podcast*", "audiobook*", "karaoke", "wedding*", "party", "workout*", "gym", "sleep*",
+                           "study*", "kids", "children", "baby", "like"],
+     "ask": "What kind of music do you usually like?",
+     "answers": ["Try Fleetwood Mac: their album Rumours is full of timeless songs like Dreams and Go Your Own Way, and "
+                 "it's easy to love on a first listen. For something newer, Arctic Monkeys and Tame Impala are great "
+                 "places to start."]},
+    {"id": "music.listen.upbeat",
+     "any": ["something upbeat", "upbeat songs", "upbeat music", "happy songs", "happy music", "feel good songs",
+             "feel good music", "songs to cheer me up", "music to cheer me up", "songs that make you happy",
+             "songs to lift my mood", "music to lift my mood", "mood booster*", "cheerful songs", "cheerful music"],
+     "not": ["party", "dance", "dancing", "wedding*", "kids", "children", "workout*", "gym"],
+     "weight": 0.1,  # one two-word phrase scores 0.49, under the generic artists list (0.52)
+     "ask": "",
+     "answers": ["For an instant mood lift, try Walking on Sunshine (Katrina and the Waves), Happy (Pharrell "
+                 "Williams), Don't Stop Me Now (Queen), Mr. Blue Sky (Electric Light Orchestra), Good as Hell (Lizzo) "
+                 "and Shake It Off (Taylor Swift)."]},
+    {"id": "music.listen.commute",
+     "any": ["commute", "commuting", "drive to work", "train ride", "bus ride", "my drive"],
+     "also": [["music", "songs", "playlist*", "listen to", "albums"]],
+     "not": ["podcast*", "audiobook*", "road trip*", "car seat", "safe", "cost", "traffic"],
+     "ask": "",
+     "answers": ["For a commute, try something you can settle into: Spotify's Daily Mix playlists built from your "
+                 "favorites, a classic album you've never heard all the way through, or mellow, steady artists like "
+                 "Khruangbin, Tame Impala and Fleetwood Mac. Save the big singalongs for the drive home."]},
+    {"id": "music.listen.identify_song",
+     "any": ["find a song", "identify a song", "name of a song", "name of the song", "name of this song",
+             "what song is", "what song was", "song i heard", "heard a song", "remember the name of",
+             "remember part of the lyrics", "only remember the", "hum a song", "humming a song", "hum the song",
+             "song that goes", "what is this song", "identify music", "recognize a song", "find out what song",
+             "what song is playing", "song playing in", "song from a commercial", "song from a movie",
+             "song in a commercial", "song in a movie", "song from tiktok", "song on tiktok", "song in a tiktok",
+             "song in a video", "find the song", "identify the song", "shazam", "remember what it is called",
+             "what the song is called", "what this song is called", "song is called", "remember the title"],
+     "not": ["write a song", "sing a song", "learn a song", "play a song", "dedicate"],
+     "ask": "",
+     "weight": 0.1,
+     "answers": ["Shazam names a song that's playing in seconds: just hold your phone near it. If you only remember a "
+                 "bit, hum or sing it into Google's search (tap the mic and say 'What's this song?') or SoundHound, "
+                 "or type the lyrics you recall in quotes into Google; for a TikTok, tap the sound name at the bottom "
+                 "of the video, and Tunefind lists the songs in films and shows."]},
     {"id": "music.listen.greatest_album",
      "any": ["best album of all time", "greatest album of all time", "best album ever", "greatest album ever",
              "best albums of all time", "greatest albums of all time", "best albums ever", "greatest albums ever",
@@ -118,7 +173,9 @@ ENTRIES = [
                  "Iver), The Night We Met (Lord Huron), Liability (Lorde) and drivers license (Olivia Rodrigo)."]},
     {"id": "music.listen.spotify_vs_apple",
      "any": ["spotify"],
-     "also": [["apple music"]],
+     "also": [["apple music"], ["difference", "different", "better", "vs", "versus", "or", "compare*", "which",
+                                "switch*", "pros and cons"]],
+     "not": ["release*", "upload*", "my song*", "my music", "distribut*", "royalt*", "paid", "pay artists"],
      "ask": "",
      "answers": ["Spotify has the best playlists and recommendations, a free tier with ads, and podcasts and "
                  "audiobooks in the same app; Apple Music has no free tier but includes lossless and spatial audio "

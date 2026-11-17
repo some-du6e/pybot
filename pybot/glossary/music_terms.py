@@ -237,6 +237,10 @@ TERMS = [
     {"term": "unison", "sense": _NOTATION + _VOICE,
      "def": "In music, unison means two or more people singing or playing the same note or melody at the same "
             "time."},
+    {"term": "composer", "aka": ["composers", "music composer", "film composer"],
+     "def": "A composer is someone who writes music, creating the melodies, harmonies and rhythms for anything from "
+            "symphonies and operas to film scores, video games and songs. Bach, Mozart and Beethoven are famous "
+            "classical composers, and John Williams and Hans Zimmer are known for film."},
     {"term": "overture", "aka": ["overtures"],
      "def": "An overture is the instrumental piece that opens an opera, musical or ballet, often previewing its main "
             "tunes, like Rossini's William Tell Overture; some, like Tchaikovsky's 1812 Overture, stand alone."},

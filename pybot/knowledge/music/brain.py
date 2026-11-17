@@ -73,4 +73,51 @@ ENTRIES = [
                  "reading, writing or anything with words, lyrics compete for the same attention. Instrumental "
                  "music, lo-fi or video game soundtracks at low volume are the safest picks, and silence still wins "
                  "for the hardest thinking."]},
+    {"id": "music.brain.effects",
+     "any": ["music"],
+     "also": [["affect the brain", "affects the brain", "affect your brain", "affects your brain", "affect our brain",
+               "affect the mind", "effect on the brain", "effects on the brain", "do to the brain", "does to the brain",
+               "does to your brain", "do to your brain", "do to our brain", "do to our brains", "do to the mind", "in the brain", "brain react", "brain respond", "affect your mood",
+               "affects your mood", "affect our mood", "affect mood", "affect people"]],
+     "not": ["study*", "studying", "homework", "sleep*", "anxiety", "anxious", "smarter", "iq"],
+     "ask": "",
+     "answers": ["Music lights up nearly the whole brain: rhythm engages the motor areas, melody and harmony the "
+                 "auditory cortex, lyrics the language areas, and a favorite song releases dopamine, the reward "
+                 "chemical behind good food. That's why it can lift your mood, ease stress, cue memories and even help "
+                 "stroke patients relearn speech."]},
+    {"id": "music.brain.why_we_like",
+     "any": ["why do we like music", "why do people like music", "why do we love music", "why do people love music",
+             "why do humans like music", "why do humans love music", "why do we enjoy music", "why do people enjoy music",
+             "why do i love music", "why do i like music", "why do we listen to music", "why do people listen to music",
+             "why is music important", "why music is important", "why does music feel good", "why is music so powerful",
+             "why is music so important", "why does music matter", "why music matters", "importance of music",
+             "why is music such", "why is music so special", "why do we need music",
+             "why do humans make music", "why do we make music"],
+     "ask": "",
+     "answers": ["Music hooks into the brain's reward system: when a song builds a pattern and then pays it off, the "
+                 "brain releases dopamine, the chemical behind other pleasures. It also stirs memories, syncs us with "
+                 "other people when we sing or dance together and lets us feel emotions safely, which is probably why "
+                 "every culture on Earth makes music."]},
+    {"id": "music.brain.taste_genres",
+     "any": ["heavy metal", "metal music", "classical music", "classical", "jazz", "rap", "hip hop", "country music",
+             "pop music", "opera", "punk", "techno", "edm", "reggae", "k pop", "rock music"],
+     "also": [["why do some people", "why do people like", "why do people love", "why do people hate", "some people like",
+               "some people love", "others like", "others love", "why do i like", "why do i love", "why do i hate",
+               "why does everyone like", "why does everyone love", "why do so many people"]],
+     "ask": "",
+     "answers": ["Music taste comes mostly from familiarity: we tend to love what we heard in our teens and early "
+                 "twenties and what our family, friends and culture played. Personality plays a part too, since "
+                 "thrill-seekers lean toward intense styles like rock and metal, and repeated listening makes almost "
+                 "any song grow on you."]},
+    {"id": "music.brain.taste",
+     "any": ["music taste", "taste in music", "different kinds of music", "different types of music",
+             "different music", "musical taste", "musical tastes", "music tastes", "kinds of music", "types of music",
+             "certain music", "certain kinds of music", "certain genres"],
+     "also": [["why do people", "why do we", "why does everyone", "why do some people", "why do i", "where does",
+               "what decides", "what determines", "how do we develop", "how does"]],
+     "ask": "",
+     "answers": ["Music taste comes mostly from familiarity: we tend to love what we heard in our teens and early "
+                 "twenties and what our family, friends and culture played. Personality plays a part too, since "
+                 "thrill-seekers lean toward intense styles like rock and metal, and repeated listening makes almost "
+                 "any song grow on you."]},
 ]

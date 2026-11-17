@@ -163,6 +163,17 @@ ENTRIES = [
                  "sounds and a metronome, so they suit apartments; starters like the Alesis Nitro Max or Roland TD-02 "
                  "cost $300 to $600. Acoustic kits feel and sound more alive and teach dynamics better, but they're "
                  "loud, so they need a house or garage."]},
+    {"id": "music.buy.guitar_what_to_look_for",
+     "any": ["guitar", "guitars", "new guitar", "first guitar", "acoustic guitar", "electric guitar"],
+     "also": [["look for", "what to look", "what should i look", "things to check", "what to check", "choosing a",
+               "choose a", "pick out", "shopping for", "tips for buying", "before buying", "before i buy"]],
+     "not": ["used", "second hand", "secondhand", "strings", "picks", "case", "amp*", "pedal*", "capo", "lessons",
+             "teacher*"],
+     "ask": "",
+     "answers": ["Decide on acoustic or electric first, then try a few in a shop: the neck should feel comfortable, the "
+                 "strings should sit low enough to press easily, and every fret should ring without buzzing. A "
+                 "$150 to $300 beginner guitar like the Yamaha FG800, or a Squier or Epiphone electric, plays far "
+                 "better than the cheapest ones, and a store setup makes any guitar easier to play."]},
     {"id": "music.buy.used_guitar",
      "any": ["used guitar*", "second hand guitar*", "secondhand guitar*", "pre owned guitar*", "guitar used"],
      "ask": "",
