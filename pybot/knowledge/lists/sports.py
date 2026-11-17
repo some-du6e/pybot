@@ -55,7 +55,10 @@ LISTS = [
      "any": ["sport", "sports"],
      "not": ["team sport*", "winter sport*", "water sport*", "extreme sport*", "olympic*", "injur*", "bar",
              "bars", "drink*", "car*", "shoe*", "nutrition", "equipment", "easy", "beginner*", "kids",
-             "children", "adults", "brand*", "position*", "watch*"],
+             "children", "adults", "brand*", "position*", "watch*", "movie*", "film*", "documentar*", "app", "apps",
+             "gift*", "present*", "blog*", "podcast*", "career*", "job*", "scholarship*", "ticket*", "commentator*",
+             "journalis*", "analytic*", "psycholog*", "betting", "asthma", "stream*", "cable", "coordination"],
+     # (those asks are knowledge/sports/general.py's: a list of the world's top sports doesn't answer them)
      "answers": ["The most popular sports in the world are soccer (football), cricket, basketball, field "
                  "hockey, tennis, volleyball and table tennis, with American football and baseball huge in the "
                  "US. Soccer is number one by far, with billions of fans."]},

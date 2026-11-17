@@ -194,6 +194,9 @@ ENTRIES = [
                  "with good sleep."]},
     {"id": "sports.office_sports_day",
      "any": ["sports day", "field day", "office olympics", "company olympics", "work olympics", "team olympics"],
+     # A school sports day is Education's (val: a school prompt lost to this answer).
+     "also": [["office", "work", "company", "coworkers", "co workers", "colleagues", "workplace", "staff", "employees",
+               "corporate", "team building", "olympics"]],
      "answers": ["Mix easy, silly games everyone can play: relay races, tug of war, sack and three-legged races, an "
                  "egg-and-spoon race, cornhole, a water balloon toss and a short round of kickball or dodgeball. Split "
                  "people into mixed teams, keep a points board, and finish with medals and food."]},
