@@ -352,6 +352,50 @@ _OWN_STYLE = ["personal style", "own style", "find my style", "finding my style"
               "suits me", "suit me", "my aesthetic", "style personality"]
 
 
+# "I'm trying to dress better for <a situation>": the situation's own advice, checked in order.
+_BETTER_FOR = [
+    (["look older", "look more mature", "more mature", "maturely", "grown up", "more adult", "less childish"],
+     "To look more grown-up and polished, swap graphic tees and hoodies for plain knits, collared shirts and fitted "
+     "tees, trade ripped jeans for dark straight jeans or chinos, and add a blazer or a structured jacket and leather "
+     "shoes instead of worn sneakers. Good fit and neat grooming do most of the work."),
+    (["older woman", "older women", "older man", "older men", "my 30s", "my 40s", "my 50s", "my 60s", "my 70s",
+      "my thirties", "my forties", "my fifties", "my sixties", "over 40", "over 50", "over 60", "middle aged",
+      "for my age"],
+     "At any age, fit and fabric matter more than trends: tailored trousers, dark straight or wide-leg jeans, crisp "
+     "shirts, fine knits, a great blazer and a quality coat, in colors that flatter your skin and hair. Add one or two "
+     "modern touches, like fresh sneakers or bold glasses, and have a tailor adjust anything that's nearly right."),
+    (["body type", "body shape", "my body", "my figure", "my shape", "plus size", "plus sized", "petite", "curvy",
+      "my weight", "overweight", "heavier", "skinny"],
+     "Dress the body you have now: clothes that skim rather than cling or swamp you look best, so buy for your widest "
+     "part and tailor the rest. Structured jackets, dark straight jeans, V-necks and one color head to toe flatter "
+     "most figures, and a belt at your natural waist adds shape."),
+    (["school", "college", "university", "campus", "class", "classes", "student"],
+     "For school or college, aim for neat and comfortable: well-fitting jeans or chinos, plain or striped tees, a "
+     "sweatshirt or knit, a denim or utility jacket and clean sneakers. Keep a couple of smarter pieces, like a "
+     "button-down and loafers, for presentations and interviews."),
+    (["dates", "dating", "date night", "first date", "on a date", "night out", "nights out", "going out", "party",
+      "parties", "clubbing"],
+     "For dates and nights out, go one notch smarter than everyday: dark jeans or tailored trousers with a crisp shirt, "
+     "a fitted knit or a silky top, a good jacket, and clean leather shoes or boots. Add one standout piece, like a "
+     "great jacket or bold earrings, and make sure everything fits."),
+    (["travel", "traveling", "travelling", "trip", "trips", "vacation", "flying", "airport"],
+     "For travel, pack stretchy, wrinkle-resistant pieces in two or three colors that all mix: dark jeans, chinos or "
+     "knit trousers, merino tees, a button-down, a light sweater and one versatile jacket, plus comfortable shoes "
+     "that still look smart, like clean leather sneakers."),
+    (["summer", "heat", "humid", "hot weather", "hot days", "warm weather"],
+     "In the heat, choose breathable linen and cotton in relaxed but fitted shapes: linen shirts, chino shorts or "
+     "wide-leg trousers, simple dresses, and leather sandals or clean sneakers. Light colors, a crisp tee instead of "
+     "a faded one and good sunglasses look polished and keep you cool."),
+    (["winter", "cold", "freezing", "chilly"],
+     "In the cold, a great coat does most of the work: a wool coat or a sleek puffer over fine knits, turtlenecks and "
+     "dark trousers or jeans, with leather boots and a good scarf. Thin merino layers keep you warm without the bulk."),
+    (["everyday", "every day", "daily", "day to day", "casual", "weekend", "weekends", "errands"],
+     "For everyday, build a small set of basics that all mix: dark jeans or chinos, plain tees in white, gray and "
+     "navy, a button-down, a knit sweater, a casual jacket and clean white sneakers or boots. Make sure everything "
+     "fits, tuck or half-tuck your tops, and add one piece with color or texture so outfits don't feel samey."),
+]
+
+
 def _dress_better(turn, ctx):
     if has_phrase(turn, _OWN_STYLE):
         return ""
@@ -383,6 +427,9 @@ def _dress_better(turn, ctx):
                 "shirt, plain tees, a crewneck sweater, a navy blazer, white leather sneakers and brown boots or "
                 "loafers, and have a tailor hem your trousers. Stick mostly to neutrals and add a good watch and a "
                 "leather belt.")
+    for words, text in _BETTER_FOR:
+        if has(turn, [w for w in words if " " not in w]) or has_phrase(turn, [w for w in words if " " in w]):
+            return text
     return ("Start with fit: well-fitting basics in neutral colors look more polished than anything trendy, so have "
             "a tailor hem trousers and take in shirts. Build around a few quality pieces like dark jeans, tailored "
             "trousers, crisp shirts, a blazer, a good coat and clean leather shoes, keep them pressed, and add one "
