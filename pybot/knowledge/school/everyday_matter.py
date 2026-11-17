@@ -359,6 +359,16 @@ ENTRIES = [
                  "it touches the cold glass it cools and condenses into droplets on the outside. It happens more on "
                  "humid days, and a coaster or an insulated cup stops the puddle."],
      "ask": ""},
+    {"id": "school.water.mirror_fog",
+     "any": ["mirror fog", "mirror fogs", "mirror fogging", "mirror foggy", "mirror steams", "mirror steaming",
+             "mirror gets foggy", "mirror get foggy", "fogged up mirror", "foggy mirror", "steamy mirror",
+             "mirror steam up", "mirror steams up", "mirror from fogging", "mirror fog up", "mirror fogs up"],
+     "not": ["car", "rearview", "side mirror"],
+     "answers": ["Steam from a hot shower is warm, moist air, and when it touches the cooler glass it condenses into "
+                 "tiny droplets that scatter light, the way your breath fogs a window. Running the fan or opening a "
+                 "window during and after the shower helps, and rubbing a drop of dish soap or shaving cream onto the "
+                 "mirror and buffing it off leaves a thin film that keeps it clear for weeks."],
+     "ask": ""},
     {"id": "school.water.drain",
      "any": ["down the drain", "goes down the drain", "after i flush", "when i flush", "flush the toilet",
              "where does sewage go", "wastewater", "sewage go", "water go after", "where does the water go after"],
