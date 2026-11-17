@@ -740,6 +740,32 @@ SENSES = [
         r"(?<!my )(?<!our )(?<!the )(?<!your )(?<!his )(?<!her )(?<!a )@(?<!dogs) tired", r"sick as a @",
         r"(?:hot|corn|chili|chilli) @", r"@ eat dog", r"@ days of summer", r"raining cats and @", r"@ eared",
     )),
+
+    # Rainwater, a pension, data, garbage day, a parcel or the kids: not a hobby collection.
+    ("collect collects collecting collected collection collections", ("hobbies.",), (
+        r"@ (?:the |my |some |our |your )?(?:rain|rainwater|rain water|water|dew|data|information|info|feedback"
+        r"|evidence|taxes|tax|rent|payment|payments|debt|debts|unemployment|benefits|social security|pension"
+        r"|pensions|my thoughts|myself|signatures|donations|dust|eggs|honey|sap|seeds|samples|leaves|firewood"
+        r"|trash|garbage|rubbish|recycling|insurance|compensation|damages|refund|winnings|prize|award)",
+        r"(?:garbage|trash|rubbish|waste|refuse|bin|recycling|data|tax|debt|fare|toll|rent|bill|blood|sample) @",
+        r"@ (?:the |my |a |our )?(?:kids|children|son|daughter|parcel|package|order|prescription|car|luggage"
+        r"|bags?|keys|mail)",
+        r"@ call",
+    )),
+
+    # A snack, records and evidence: "trail mix", "a paper trail". Not a hiking trail.
+    ("trail trails", ("hobbies.", "travel.", "fitness."), (
+        r"@ mix", r"(?:paper|audit|email|digital|money|breadcrumb|cookie|evidence|campaign) @",
+        r"@ of (?:evidence|crumbs|smoke|blood|tears|destruction|clues)",
+    )),
+
+    # Prices going up: "a rent hike", "hike prices". Not hiking.
+    ("hike hikes hiked hiking", ("hobbies.", "fitness.", "travel."), (
+        r"(?:price|prices|rent|rate|rates|tax|taxes|fee|fees|fare|fares|wage|wages|pay|salary|toll|tariff"
+        r"|tuition|premium|insurance|interest rate) @",
+        r"@ (?:the |their |its |our |my |up )?(?:price|prices|rent|rates?|taxes|tax|fees?|fares?|wages?"
+        r"|tariffs?|tuition|premiums?|costs?|interest)",
+    )),
 ]
 
 PREFIX_EXCEPTIONS = {
