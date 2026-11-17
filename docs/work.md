@@ -47,6 +47,11 @@ How the entries are built:
 | conflict.py      | arguments, mediating two employees, rude or undermining coworkers, slackers, credit-taking, gossip, office politics, disagreeing with the boss, micromanagers, bad bosses, interrupting, chatty coworkers |
 | feedback.py      | giving feedback (SBI), taking criticism, asking for feedback, a manager with an underperformer |
 | teams.py         | teamwork and trust, morale, team-building ideas, new managers, motivating a team, one-on-ones (both sides), recognition, feeling unappreciated, delegating, meetings |
+| soft_skills.py   | getting better at leadership (and what makes a good leader), problem solving, critical thinking, adaptability, teamwork, creativity, decisions, emotional intelligence, work ethic, attention to detail, organization, technical skills, motivation, confidence, SMART goals |
+| productivity.py  | time management, focus, procrastination, your own deadlines, prioritizing (Eisenhower), multitasking |
+| stress.py        | work stress, burnout (recovery and prevention), overwhelming workload, dreading work, a mistake at work, mindfulness at work, unwinding after work |
+| balance.py       | boundaries, family time, balance in general, email after hours, saying no, taking time off, exercise, hobbies and self-care around a job |
+| breaks.py        | how long and how often, relaxing, meditating, creative ideas, games with coworkers, short walks |
 
 - Every entry needs a person or setting at work (`also`) and carries `not` lists for family, school
   and sports. Bare "work" is never a gate word ("how does communication work in bees").
@@ -55,6 +60,9 @@ How the entries are built:
 - Each answer ends with its own short follow-up question. Without one, `modules/follow_up.py` appends
   the fallback topic's question, which is often wrong here (a vendor answer got "What tends to eat up
   most of your time?").
+- Soft-skill entries need a get-better or trouble ask (`HELP`); "What does adaptability mean in a work
+  setting?" stays with the glossary, whose adaptability, critical thinking, EQ and leadership terms
+  now end with one way to practice (the brief's "a definition plus one way to practice").
 - First round: vendor deadlines 0.08 -> 0.92, coworker and team communication 0.80/0.75 -> 0.95/0.90;
   only 2 val replies changed, so these asks are rare in val.
 
