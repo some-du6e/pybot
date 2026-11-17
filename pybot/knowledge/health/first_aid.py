@@ -9,11 +9,7 @@ the sports_injuries module, and pets to the pets entries. Definitions ("what is 
 glossary's.
 """
 
-from ._shared import PETS, has
-
-KIDS = ["son", "son's", "daughter", "daughter's", "kid", "kids", "kid's", "child", "child's", "children", "toddler",
-        "toddler's", "baby", "baby's", "little one", "little brother", "little sister", "nephew", "niece",
-        "grandson", "granddaughter", "boy", "girl"]
+from ._shared import CHILDREN, PETS, has
 
 NOT_BURN = PETS + ["sunburn*", "sun burn*", "calorie*", "fat", "burn out", "burned out", "burnt out", "burnout",
                    "cd", "cds", "dvd", "rice", "toast", "food", "dinner", "cookies", "cake", "bread", "pizza",
@@ -39,7 +35,7 @@ def _burn(turn, ctx):
     first = ("Hold the burn under cool, not icy, running water for 20 minutes, then take off rings or tight clothing "
              "nearby and cover it loosely with cling film or a clean, non-fluffy dressing. Skip ice, butter and "
              "toothpaste, and ")
-    if turn.has_any(KIDS):
+    if turn.has_any(CHILDREN):
         return (first + "give children's paracetamol or ibuprofen for the pain. Get any burn on a baby or young "
                 "child checked by a doctor, and go straight to the ER if it's larger than their palm, blistered or "
                 "looks white or charred.")

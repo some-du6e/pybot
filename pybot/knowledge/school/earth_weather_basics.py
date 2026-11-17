@@ -183,7 +183,7 @@ ENTRIES = [
      "any": ["seasons", "season", "seasons change", "seasons happen", "four seasons"],
      "also": [["why", "what causes", "cause", "causes", "caused", "how come", "reason", "what makes", "how do",
                "explain", "happen"]],
-     "not": ["sports", "football", "baseball", "basketball", "soccer", "hockey", "nfl", "nba", "tv", "show", "series",
+     "not": ["sick", "ill", "allerg*", "sports", "football", "baseball", "basketball", "soccer", "hockey", "nfl", "nba", "tv", "show", "series",
              "episode*", "flu", "allergy", "allergies", "hurricane", "holiday", "christmas", "rainy season", "dry season",
              "tourist", "travel*", "visit", "trip", "fashion", "wardrobe", "clothes", "outfit*", "skin", "hair", "mood",
              "depress*", "sad", "colour", "color", "palette", "vivaldi", "song", "restaurant", "menu", "produce",

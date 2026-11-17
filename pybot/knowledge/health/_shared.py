@@ -32,6 +32,13 @@ KIDS = ["my son", "my daughter", "my child", "my kid", "my kids", "my children",
         "my teen", "my teenager", "toddler", "baby", "babies", "my students", "my class"]
 
 
+# A child is the patient: whole words, possessives included ("my son's nose"), for answers that
+# change for children (no honey under 1, children's doses, when to call the doctor).
+CHILDREN = ["son", "son's", "daughter", "daughter's", "kid", "kids", "kid's", "child", "child's", "children",
+            "toddler", "toddler's", "baby", "baby's", "little one", "little brother", "little sister", "nephew",
+            "niece", "grandson", "granddaughter", "boy", "girl"]
+
+
 def is_yesno(turn):
     """A yes/no ask ("does meditation really work?"), so the answer can open with "Yes"."""
     return turn.qtype == "yesno"
