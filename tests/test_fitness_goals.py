@@ -19,7 +19,7 @@ ROUTES = [
     ("How should I warm up before I run?", "fitness.running.warmup"),
     ("Do I stretch before or after running?", "fitness.running.stretch"),
     ("Any tips to run in the summer heat?", "fitness.running.heat"),
-    ("What should I wear to run in the winter?", "fitness.running.cold"),
+    ("What should I wear to run in the winter?", "fitness.running.cold_wear"),
     ("I stopped running two years ago. How do I start running again?", "fitness.running.comeback"),
     ("How do I find a running group to join?", "fitness.running.club"),
     ("Running uphill kills me. Any advice?", "fitness.running.hills"),

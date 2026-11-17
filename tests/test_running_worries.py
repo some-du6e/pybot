@@ -80,6 +80,17 @@ class RunningWorriesTest(unittest.TestCase):
                 c = Bot(seed=0).respond(msg)
                 self.assertFalse(c.note.startswith(("running.", "fitness.running.")), (c.note, c.text))
 
+    def test_wear_asks_get_heat_or_cold_only_when_they_say_so(self):
+        for msg in ("What should I wear for a jog in the drizzle?", "How should I dress for a trail run?",
+                    "What do I wear to run my first half marathon?", "How to dress for an evening run when it's windy?"):
+            with self.subTest(msg=msg):
+                note = Bot(seed=0).respond(msg).note
+                self.assertFalse(note.startswith(("fitness.running.heat", "fitness.running.cold")), note)
+        for msg, prefix in (("How should I dress for a jog when it's really hot?", "fitness.running.heat"),
+                            ("What should I wear for an early winter run?", "fitness.running.cold")):
+            with self.subTest(msg=msg):
+                self.assertTrue(Bot(seed=0).respond(msg).note.startswith(prefix), msg)
+
     def test_late_start_is_for_adults(self):
         c = Bot(seed=0).respond("I'm 62 and want to start running. Am I too old?")
         self.assertNotIn("Kids", c.text)

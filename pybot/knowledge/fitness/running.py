@@ -17,6 +17,31 @@ RUN = ["run", "runs", "running", "runner", "runners", "jog", "jogs", "jogging", 
 _HURT = PAIN + ["ache", "aches", "aching", "sore", "shin splint*", "blister*", "knee", "knees", "heel", "achilles",
                 "pregnan*", "postpartum", "after giving birth"]
 
+# Hot and cold weather. running.clothes leaves wear asks that name the weather to these entries, and
+# their _wear twins match the wear wording ("what should I wear", "how to dress") only next to a heat
+# or cold word, so a wear ask about rain, the dark or a race goes to its own entry.
+HEAT = ["heat", "hot weather", "hot day*", "when it is hot", "it is hot", "so hot", "too hot", "really hot",
+        "summer heat", "in the summer", "in summer", "summer running", "summer runs", "humid*", "heatwave",
+        "heat wave", "high temperatures", "run in the summer", "running in the summer", "run in summer",
+        "running in summer", "run in the heat", "running in the heat"]
+COLD = ["cold weather", "in the cold", "when it is cold", "it is cold", "so cold", "too cold", "really cold",
+        "winter", "freezing", "below freezing", "below zero", "snow", "snowy", "icy", "chilly", "frosty",
+        "run in the winter", "running in the winter", "run in winter", "running in winter", "winter run*",
+        "run in the cold", "running in the cold"]
+_WEAR = ["what should i wear", "what to wear", "what do i wear", "how should i dress", "how to dress"]
+_NOT_HEAT = ["heater", "heating", "heat rash", "hot water", "hot tub", "hot shower", "car", "engine", "laptop",
+             "phone", "camp", "dog", "dogs", "puppy"]
+_NOT_COLD = ["a cold", "have a cold", "caught a cold", "with a cold", "cold symptoms", "common cold", "flu",
+             "cold shower", "cold water", "ice bath", "car", "engine", "nose", "dog", "dogs", "puppy"]
+_HEAT_ANSWER = ("Run early in the morning or after sunset, slow down by 30 to 60 seconds per mile, and drink water "
+                "before you head out; on runs over 45 minutes, carry water or an electrolyte drink. Wear light, "
+                "loose, sweat-wicking clothes, a cap and sunscreen, and stop in the shade if you feel dizzy, sick "
+                "or get chills.")
+_COLD_ANSWER = ("Dress as if it's about 10 C (20 F) warmer than it is, because you'll heat up fast: a sweat-wicking "
+                "base layer, a light fleece when it's below freezing and a windproof jacket, plus a hat, gloves and "
+                "a buff for your ears. Warm up indoors for a few minutes, watch for ice, and change out of damp "
+                "clothes as soon as you finish.")
+
 ENTRIES = [
     {"id": "fitness.running.form",
      "any": ["running form", "my form", "good form", "proper form", "correct form", "bad form", "right form",
@@ -149,36 +174,14 @@ ENTRIES = [
                  "muscles are warm, holding each for 20 to 30 seconds: calves, hamstrings, quads, hip flexors and "
                  "glutes."]},
 
-    {"id": "fitness.running.heat",
-     "any": ["heat", "hot weather", "hot day*", "when it is hot", "it is hot", "so hot", "too hot", "summer heat",
-             "in the summer", "in summer", "summer running", "summer runs", "humid*", "heatwave", "heat wave",
-             "high temperatures",
-             # running.clothes hands hot-weather wear asks to this entry, so it takes their wording
-             "what should i wear", "what to wear", "what do i wear", "how should i dress", "how to dress",
-             "run in the summer", "running in the summer", "run in summer", "running in summer",
-             "run in the heat", "running in the heat"],
-     "also": [RUN],
-     "not": ["heater", "heating", "heat rash", "hot water", "hot tub", "hot shower", "car", "engine", "laptop",
-             "phone", "camp", "dog", "dogs", "puppy"],
-     "answers": ["Run early in the morning or after sunset, slow down by 30 to 60 seconds per mile, and drink water "
-                 "before you head out; on runs over 45 minutes, carry water or an electrolyte drink. Wear light, "
-                 "loose, sweat-wicking clothes, a cap and sunscreen, and stop in the shade if you feel dizzy, sick "
-                 "or get chills."]},
+    {"id": "fitness.running.heat", "any": HEAT, "also": [RUN], "not": _NOT_HEAT, "answers": [_HEAT_ANSWER]},
+    # A wear ask counts for hot weather only next to a heat word: "a run in the rain" is not one.
+    {"id": "fitness.running.heat_wear", "any": _WEAR, "also": [RUN, HEAT], "not": _NOT_HEAT,
+     "answers": [_HEAT_ANSWER]},
 
-    {"id": "fitness.running.cold",
-     "any": ["cold weather", "in the cold", "when it is cold", "it is cold", "so cold", "too cold", "winter",
-             "freezing", "below freezing", "below zero", "snow", "snowy", "icy", "chilly", "frosty",
-             # running.clothes hands cold-weather wear asks to this entry, so it takes their wording
-             "what should i wear", "what to wear", "what do i wear", "how should i dress", "how to dress",
-             "run in the winter", "running in the winter", "run in winter", "running in winter", "winter run*",
-             "run in the cold", "running in the cold"],
-     "also": [RUN],
-     "not": ["a cold", "have a cold", "caught a cold", "with a cold", "cold symptoms", "common cold", "flu",
-             "cold shower", "cold water", "ice bath", "car", "engine", "nose", "dog", "dogs", "puppy"],
-     "answers": ["Dress as if it's about 10 C (20 F) warmer than it is, because you'll heat up fast: a sweat-wicking "
-                 "base layer, a light fleece when it's below freezing and a windproof jacket, plus a hat, gloves and "
-                 "a buff for your ears. Warm up indoors for a few minutes, watch for ice, and change out of damp "
-                 "clothes as soon as you finish."]},
+    {"id": "fitness.running.cold", "any": COLD, "also": [RUN], "not": _NOT_COLD, "answers": [_COLD_ANSWER]},
+    {"id": "fitness.running.cold_wear", "any": _WEAR, "also": [RUN, COLD], "not": _NOT_COLD,
+     "answers": [_COLD_ANSWER]},
 
     {"id": "fitness.running.comeback",
      "any": ["get back into running", "getting back into running", "back into running", "back to running",
