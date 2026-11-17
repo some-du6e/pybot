@@ -43,6 +43,12 @@ class WordNames(unittest.TestCase):
             self.assertNotIn("CPU", ask(msg).text, msg)
             self.assertNotIn("water droplets", ask(msg).text, msg)
 
+    def test_earlier_sentence_names(self):
+        reply = ask("I keep hearing the term inflation on the news. What is it?")
+        self.assertTrue(reply.note.endswith(":inflation"), reply.note)
+        reply = ask("My daughter is really into word art. What is it?")
+        self.assertNotEqual(reply.note, "glossary.it:art")
+
     def test_word_for_asks_get_no_definition(self):
         for msg in ("What is the word for happy?", "What's the term for a baby kangaroo?",
                     "What is the word for when you can't sleep?"):
