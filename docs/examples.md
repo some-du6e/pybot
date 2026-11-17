@@ -27,7 +27,11 @@ words on each, plus one useful tip, in 160 to 400 characters.
    my yarn stash"), or the category is the subject of a sentence about the user's own thing ("My
    shoes smell bad", "my bread always comes out dense"); a replacement cue ("finally died",
    "worn out", "anymore") keeps the list.
-5. Each `also` group adds 0.02. Among matching rows the most specific wins: content words in
+5. The reply ends with the follow-up question of the message's fallback topic (`ask` in
+   `pybot/topics/`), within 450 characters, unless the row already asks or invites ("Tell me a
+   genre you enjoy...") or the question offers a choice the user already made ("I want a
+   creative hobby" skips "creative, active or relaxing?"). Write rows without a closing question.
+6. Each `also` group adds 0.02. Among matching rows the most specific wins: content words in
    the matched phrase (generic words like "types of" don't count), then `also` groups, then
    `weight`.
 

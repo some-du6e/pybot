@@ -40,7 +40,10 @@ main moves every few minutes and its drift lands in the printed delta.
 | change | dev | val | result |
 |---|---|---|---|
 | examples focus score 0.72 -> 0.60 / 0.56 / 0.52 | -0.05 / -0.02 / -0.01 | +0.16 / +0.17 / +0.19 | merged at 0.52 |
+| examples lists end with the topic's follow-up question | +0.22 | +0.10 | 63/28 better/worse |
+| ... skipping questions that offer a choice the user already made ("something creative") | +0.26 | +0.14 | merged |
 | examples context score 0.62 -> 0.44 | +0.03 | -0.19 | dropped |
+| examples context score 0.62 -> 0.56 | +0.02 | 0.00 | dropped, no val change |
 | examples treats singular "What's a good X?" as a list ask | -0.54 | -0.02 | dropped |
 | examples ranks a head-noun row over a qualifier row ("movies for a family night") | 0 | 0 | dropped |
 | examples skips "My shoes smell bad. Any ideas?" (category is the subject of a problem) | 0 | 0 | merged for unseen chat |
@@ -58,6 +61,8 @@ main moves every few minutes and its drift lands in the printed delta.
   but nothing in Entertainment, Sleep and Music: the topic rows there fit dev only.
 - A list loses to a specific answer that matched on more signals, and singular asks ("What's a
   good pose to start with?") want one pick with a reason, not a list.
+- A short follow-up question pays wherever the answer is generic enough to invite one: +0.66 val
+  for fallback tips (docs/fallback.md), +0.14 for lists. Don't ask what the user already said.
 - Probe with this pool's shapes. About 26% of prompts open "I'm looking for...", 15% "I'm
   learning about / interested in...", 6% "I'm having trouble...". Plausible chat shapes that
   this pool lacks ("My X keeps doing Y. Any ideas?") move neither dev nor val.

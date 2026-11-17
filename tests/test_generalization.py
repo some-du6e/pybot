@@ -4,12 +4,16 @@
    entry that matched on two signals, or on one long phrase, answers more specifically and wins.
 2. A bare ask after a problem with the user's own thing ("My shoes smell bad. Any ideas?") wants
    a fix, not kinds of the thing; a cue that it needs replacing still gets the list.
+3. A list ends with the topic's follow-up question, unless it already invites a reply or the
+   question offers a choice the user already made.
 """
 
 import unittest
 
 from pybot import Bot
 from pybot.core import bot as core_bot
+from pybot.core.types import Context
+from pybot.modules import examples
 from pybot.modules.examples import MODULE, SCORE_CONTEXT, SCORE_FOCUS
 from pybot.understanding.normalize import make_turn
 
@@ -61,6 +65,48 @@ class FocusListScoreTest(unittest.TestCase):
                     "What are some easy houseplants for beginners?"):
             with self.subTest(msg=msg):
                 self.assertEqual(Bot(seed=3).respond(msg).module, "examples")
+
+
+class FollowUpTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        core_bot.warm()
+
+    def respond(self, msg):
+        return Bot(seed=3).respond(msg)
+
+    def test_list_ends_with_one_topic_question(self):
+        for msg in ("What are some fun board games for a group of friends?",
+                    "What are some popular dog breeds?",
+                    "What are the main types of motorcycles?"):
+            with self.subTest(msg=msg):
+                c = self.respond(msg)
+                self.assertEqual(c.module, "examples")
+                self.assertTrue(c.text.endswith("?"))
+                self.assertEqual(c.text.count("?"), 1)
+
+    def test_no_question_after_an_invitation(self):
+        c = self.respond("Can you recommend some good books?")
+        self.assertEqual(c.module, "examples")
+        self.assertIn("Tell me", c.text)
+        self.assertNotIn("?", c.text)
+
+    def test_no_question_offering_what_the_user_said(self):
+        c = self.respond("I want a creative hobby. What are some popular ones?")
+        self.assertEqual(c.module, "examples")
+        self.assertNotIn("?", c.text)
+
+    def test_choice_options(self):
+        found = lambda ask: {a or b for a, b in examples._OPTION.findall(ask.lower())} - examples.GENERIC
+        self.assertEqual(found("Do you want something creative, active or relaxing?"),
+                         {"creative", "active", "relaxing"})
+        self.assertNotIn("pet", found("How old is your pet, and any tummy trouble or allergies?"))
+
+    def test_follow_up_respects_length_limit(self):
+        turn = make_turn("What are some popular dog breeds?")
+        long_answer = "x" * (examples.FOLLOW_UP_LIMIT - 10)
+        self.assertEqual(examples._follow_up(turn, Context(1, {}, []), MODULE.match(turn)[0], long_answer),
+                         long_answer)
 
 
 class OwnProblemTest(unittest.TestCase):
