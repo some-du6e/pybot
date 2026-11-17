@@ -36,6 +36,29 @@ WHEN = r"when|what time|how (?:late|early|soon)|how long before|how many (?:hour
 # Product hunts ("I'm looking for a new pillow, any recommendations?") are the shopping modules' asks.
 SHOPPING = r"looking for|shopping for|buy\w*|purchas\w*|brands?|where (?:can|do|should) i (?:get|find)|on sale|price\w*"
 
+# Sleep complaints, said as the context of a vague ask ("I can't seem to fall asleep lately. Any advice?",
+# "My sleep has been terrible. What can I do?") or as the ask itself ("How do I stop tossing and turning?").
+# They name no aspect, so the general rows answer them, and only after every specific row has had its turn.
+# List asks about sleep problems in general ("What are common sleep problems?") name no sufferer and miss.
+COMPLAINT = (
+    r"(?:trouble|difficulty|difficulties|problems?|issues?|(?:a )?(?:hard|tough|difficult|rough) time|struggl\w*)"
+    r" (?:with )?(?:falling |getting |going |staying )?(?:to )?(?:sleep|sleeping|asleep)"
+    r"|(?:can not|could not|unable to|not able to) (?:seem to |really |ever |actually )?(?:fall asleep|get to sleep"
+    r"|go to sleep|get (?:any |enough |much |a good )?sleep|sleep)"
+    r"|(?:not|never) (?:been )?sleeping (?:well|good|much|enough|properly|great|right|soundly)"
+    r"|(?:sleep|sleeping|slept) (?:so |really |very |pretty )?(?:badly|poorly|terribly|horribly|awfully|lightly"
+    r"|restlessly|fitfully)"
+    r"|sleep (?:has been|have been|is|was|is getting|has gotten|keeps getting) (?:so |really |very |pretty |super )?"
+    r"(?:bad|terrible|awful|poor|horrible|rough|worse|off|messed up|a mess|restless|broken|disrupted|light"
+    r"|all over the place)"
+    r"|(?:poor|bad|terrible|awful|restless|broken|disrupted|interrupted|fitful|lousy) sleep"
+    r"|(?:having|have|had|got|get|getting|with|my|of) (?:some |a lot of |lots of |bad |serious |real )?sleep"
+    r" (?:problems?|issues?|troubles?|struggles?|difficulties)"
+    r"|sleepless\w*|insomnia\w*|toss(?:ing)? and turn(?:ing)?"
+    r"|(?:light|restless|poor|bad|terrible|lousy|fitful) sleepers?"
+    r"|takes? (?:me )?(?:hours|forever|ages|so long|a long time|too long) to (?:fall asleep|get to sleep)"
+)
+
 ASPECTS = [
     # ---- things people take or drink
     {"id": "sleep.melatonin", "kind": "help",
@@ -906,12 +929,21 @@ ASPECTS = [
      "ask": r"sleep better|better sleep|improve (?:my |your |the )?(?:sleep|quality of (?:my )?sleep|sleep quality)"
             r"|fall asleep (?:faster|quicker|quickly|easier|more easily|sooner)|get to sleep (?:faster|quicker|quickly)"
             r"|help (?:me )?(?:fall )?(?:asleep|sleep)|things (?:that|to|which) (?:can )?help (?:me )?(?:fall )?"
-            r"(?:asleep|sleep)|ways to (?:fall asleep|sleep)|good night s sleep|deeper sleep|sleep (?:more )?deeply"
-            r"|quality of (?:my )?sleep|sleep quality|restful sleep|more sleep",
-     "keyed": [(r"faster|quicker|quickly|easier|more easily|sooner",
+            r"(?:asleep|sleep)|ways to (?:fall asleep|sleep)|good night'?s sleep|deeper sleep|sleep (?:more )?deeply"
+            r"|quality of (?:my )?sleep|sleep quality|restful sleep|more sleep|" + COMPLAINT,
+     "keyed": [(r"faster|quicker|quickly|easier|more easily|sooner|(?:can not|could not|unable to|not able to)"
+                r" (?:seem to |really |ever |actually )?(?:fall asleep|get to sleep)|(?:trouble|difficulty|problems?"
+                r"|issues?|(?:a )?(?:hard|tough|difficult|rough) time|struggl\w*) (?:with )?(?:falling asleep"
+                r"|getting to sleep)|takes? (?:me )?(?:hours|forever|ages|so long|a long time) to fall asleep",
                 "Try 4-7-8 breathing once you're in bed (in for 4, hold for 7, out for 8), keep the room cool and "
                 "dark with an eye mask or earplugs if needed, and play white noise or calm music on a timer. A fixed "
-                "bedtime and a screen-free last hour make the biggest difference over time.", ("tip", "best"))],
+                "bedtime and a screen-free last hour make the biggest difference over time.", ("tip", "best")),
+               (r"light sleepers?|sleep (?:so |really |very |pretty )?lightly|(?:every|the slightest|any|the smallest)"
+                r" (?:little )?(?:noise|sound)s? wakes? me",
+                "Block out what wakes you: earplugs or a fan or white-noise machine for sounds, blackout curtains or "
+                "an eye mask for light, and a cool room around 18 C (65 F). Skip caffeine after noon and alcohol in "
+                "the evening, since both make sleep lighter, and keep the same bedtime every night.",
+                ("tip", "best"))],
      "tip": "Keep the same bedtime and wake-up time every day, stop caffeine by early afternoon and give yourself a "
             "screen-free hour to wind down. Keep the bedroom cool, dark and quiet, and if you're still awake after "
             "20 minutes, get up and do something calm in dim light until you're sleepy.",
@@ -925,7 +957,10 @@ ASPECTS = [
             r"|is it (?:so )?hard (?:for me )?to) (?:\w+ )?(?:sleep|fall asleep|stay asleep|get to sleep)"
             r"|why (?:can not|do not|could not) i (?:sleep|fall asleep|stay asleep|get to sleep)"
             r"|caus(?:e|ing) (?:it|this|that|my (?:insomnia|sleep\w*|trouble|problem))|(?:keeping|stopping) me"
-            r" (?:up|awake|from sleeping)|reasons? (?:why|for) (?:i|my|this|it|insomnia|not sleeping|poor sleep)",
+            r" (?:up|awake|from sleeping)|reasons? (?:why|for) (?:i|my|this|it|insomnia|not sleeping|poor sleep)"
+            r"|why (?:do|does|did|am|is|have|has) (?:i|my) (?:\w+ ){0,3}?(?:" + COMPLAINT + r")"
+            r"|why (?:is|has) my sleep (?:been )?(?:so |really |very |always |getting )?(?:bad|poor|terrible|awful|light"
+            r"|restless|broken|disrupted|off|worse)",
      "why": "Common culprits are stress or a busy mind, an irregular schedule, caffeine or alcohol later in the day, "
             "screens in bed, and a bedroom that's too warm, bright or noisy. Pain, reflux, medicines and conditions "
             "like sleep apnea can play a part too. What's your usual evening like before bed?",

@@ -43,7 +43,9 @@ SLEEP = _rx(r"sleep|sleeps|sleeping|slept|asleep|sleepy|sleepless\w*|sleepiness|
             r"|(?:in|to|before|from|out of|my|go to|get to|going to) bed|naps?|napping|snor\w*|melatonin|jet ?lag\w*"
             r"|wake|wakes|waking|woke|awake|groggy|grogginess|nightmares?"
             r"|night shifts?|stay up|staying up|stayed up|snooz\w*|bruxism|grind(?:ing)? (?:my |his |her |their )?teeth"
-            r"|body clock|internal clock|circadian\w*"
+            r"|body clock|internal clock|circadian\w*|toss(?:ing|es)? and turn(?:ing|s)?"
+            r"|(?:light|heavy|deep|sound|side|back|stomach|front|belly|restless|poor|bad|hot|combination|fitful|lousy"
+            r"|terrible) sleepers?"
             r"|teeth grinding|racing thoughts|(?:mind|brain|thoughts) (?:keeps |is |are |will not stop )?racing"
             r"|(?:exercis\w*|work(?:ing)? out|workouts?|gym|training)"
             r" (?:at night|late at night|before bed|in the evenings?)"
@@ -54,7 +56,10 @@ TIRED = _rx(r"tired|tiredness|exhausted|exhaustion|drowsy|fatigued?|worn out|sle
 # Someone else's sleep, or another sense of the word: never this module's.
 NOT = _rx(r"bab(?:y|ies)|newborns?|infants?|toddlers?|kids?|child|children|son|daughter|sons|daughters|teens?"
           r"|teenagers?|preschoolers?|grandchild\w*|grand(?:son|daughter)s?|dogs?|pupp(?:y|ies)|cats?|kittens?"
-          r"|pets?|hamsters?|rabbits?|parrots?|my (?:bird|fish|horse|guinea pig)s?|sleeping bags?|sleep mode|sleepers?"
+          r"|pets?|hamsters?|rabbits?|parrots?|my (?:bird|fish|horse|guinea pig)s?|sleeping bags?|sleep mode"
+          # sleeper trains, sofas and baby sleepers; "a light sleeper" and "side sleepers" are the user's own sleep
+          r"|sleepers? (?:trains?|cars?|carriages?|cabins?|compartments?|berths?|bus\w*|sofas?|couch\w*|chairs?|agents?"
+          r"|cells?|hits?|apps?|seats?)|(?:the|railway|railroad|footed|zip up|fleece) sleepers?"
           r"|sleepovers?|put to sleep|sleep on it|sleep train\w*|camping|tent|hammock|sleeping beauty|hibernat\w*"
           r"|(?:put|putting|tuck|tucking) (?:my |the |your |our )?(?:garden|vegetable garden|beds|plants|roses) to bed"
           r"|flower beds?|raised beds?|garden beds?|seed beds?"
@@ -67,7 +72,8 @@ NOT = _rx(r"bab(?:y|ies)|newborns?|infants?|toddlers?|kids?|child|children|son|d
 _EXTRA_VAGUE = frozenset("""advice tips tip ideas idea suggestions suggestion help helps recommend recommendations
     suggest happen happens happening reason reasons cause causes causing normal okay ok fine anything something else
     do doing done about think know knows tell way ways deal fix solve stop better improve thing things true right
-    correct really real accurate case connection link linked related relationship correlation""".split())
+    correct really real accurate case connection link linked related relationship correlation
+    bad unhealthy harmful dangerous problem problems serious""".split())  # "Is that bad?" points back
 
 # ---- kinds of ask, read from the ask clause
 _YESNO = re.compile(r"^(?:is|are|was|were|am|do|does|did|can|could|will|would|should|shall|may|might|must|has|have"
@@ -220,7 +226,7 @@ class SleepAspects(object):
             insomnia insomniac bedtime bedtimes bed nap naps napping snore snores snoring snored melatonin jet jetlag
             lag wake wakes waking woke awake tired tiredness exhausted drowsy groggy grogginess nightmare nightmares
             night shift shifts stay staying stayed snooze snoozing bruxism grind grinding racing evening evenings
-            pee clock circadian""".split())
+            pee clock circadian toss tossing sleeper sleepers""".split())
 
     def warm(self):
         if self._rows is None:

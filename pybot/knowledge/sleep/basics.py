@@ -24,7 +24,14 @@ ENTRIES = [
                  "earplugs help, and a fan or white-noise machine can cover sudden sounds. Keep screens out of "
                  "bed and save the bed for sleep so your brain links it with rest."]},
     {"id": "sleep.fall_asleep_faster",
-     "any": ["fall asleep faster", "trouble sleeping", "can not sleep", "hard to fall asleep", "insomnia"],
+     "any": ["fall asleep faster", "trouble sleeping", "can not sleep", "hard to fall asleep", "insomnia",
+             "trouble falling asleep", "can not fall asleep", "can not seem to fall asleep", "difficulty sleeping",
+             "hard time sleeping", "hard time falling asleep", "problems sleeping", "struggling to sleep",
+             "not sleeping well", "sleeping badly", "sleeping poorly", "sleepless nights",
+             "toss and turn", "tossing and turning"],
+     # someone else's sleep: the parenting and pet entries own it
+     "not": ["baby", "babies", "newborn*", "infant*", "toddler*", "dog", "dogs", "puppy", "puppies", "cat", "cats",
+             "kitten*", "hamster*", "rabbit*", "parrot*"],
      "weight": -0.1,
      "answers": ["Go to bed and get up at the same time every day, stop caffeine after early afternoon, and put "
                  "screens away an hour before bed. If you can't fall asleep within about 20 minutes, get up and do "
