@@ -106,6 +106,23 @@ class FamilyOccasionsTest(unittest.TestCase):
                                               "fun things to do?").text)
         self.assertNotEqual(respond("How can I help my son with his homework?").note, "family.parents.help_studies")
 
+    def test_kids_classes(self):
+        self.check([
+            ("Where can my 6 year old take violin lessons? Any good programs?", "family.kids.music_classes"),
+            ("We want to sign our kids up for a pottery class. What are the options?", "family.kids.art_classes"),
+            ("Are there robotics or programming clubs for teens?", "family.kids.coding_classes"),
+            ("Can you suggest a day camp for my daughter this July?", "family.kids.summer_camps"),
+            ("My toddler needs swimming lessons. What should I look for in a swim school?",
+             "family.kids.swim_lessons"),
+            ("Is taekwondo a good class for my shy son?", "family.kids.martial_arts"),
+        ])
+        for msg in ["My daughter hates her piano lessons. Should I let her quit?",
+                    "How do I get my kids to practice their instruments?",
+                    "We're going camping with the kids this weekend. What should we pack?",
+                    "What age should kids start swimming lessons? Is two too young?"]:
+            with self.subTest(msg=msg):
+                self.assertFalse((respond(msg).note or "").startswith("family.kids."), respond(msg).note)
+
 
 if __name__ == "__main__":
     unittest.main()
