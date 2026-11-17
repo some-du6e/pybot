@@ -8,6 +8,10 @@ IGNORE = ["phone call", "phone number", "phone interview", "phone plan", "phone 
 
 DEVICES = [
     {"id": "smartphone",
+     "types": ["Most phones today are touchscreen smartphones running Apple's iOS (the iPhone) or Google's Android "
+                "(Samsung Galaxy, Google Pixel, Motorola, OnePlus), in flagship, mid-range and budget tiers. Beyond those"
+                " there are foldables like the Galaxy Z Fold and Z Flip, rugged phones for tough jobs, and simple flip or"
+                " basic phones for calls and texts."],
      "tips": ["Congrats on the new phone! Move your data with the built-in transfer tool (Quick Start on iPhone, "
                "Smart Switch on Samsung, or the setup copy option on other Android phones), turn on automatic cloud "
                "backup, and set up Face ID or a fingerprint plus Find My device. A case and a screen protector are "

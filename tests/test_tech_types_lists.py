@@ -53,6 +53,19 @@ class TechTypesListsTest(unittest.TestCase):
             with self.subTest(msg=msg):
                 self.assertEqual(self.row(msg), row_id)
 
+    def test_device_types_name_kinds_not_brands(self):
+        from pybot.core.types import Context
+        from pybot.modules.devices import MODULE as DEVICES
+        for msg, note in [("What kinds of laptops are out there?", "laptop.types"),
+                          ("what types of tvs are there nowadays", "tv.types"),
+                          ("What are the different kinds of headphones you can buy?", "headphones.types"),
+                          ("What types of printers are there for a home office?", "printer.types"),
+                          ("What are the different kinds of drones?", "drone.types"),
+                          ("What kinds of game consoles exist?", "console.types")]:
+            with self.subTest(msg=msg):
+                found = DEVICES.propose(make_turn(msg), Context(1, {}, []))
+                self.assertTrue(found and found[0].note == note, found and found[0].note)
+
     def test_misses_stay_out_of_these_rows(self):
         mine = set(row_id for _, row_id in HITS)
         for msg in MISSES:

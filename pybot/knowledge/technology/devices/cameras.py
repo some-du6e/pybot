@@ -95,6 +95,10 @@ DEVICES = [
                "popular and cheapest to run, with credit-card-sized prints; Instax Square and Wide give bigger "
                "photos, and Polaroid's Now and Go models use the classic square Polaroid film."]},
     {"id": "drone",
+     "types": ["The main types are camera drones for photos and video (the DJI Mini, Air and Mavic lines), FPV racing "
+                "drones flown with goggles, small toy and beginner drones, and large commercial drones for farming, "
+                "mapping, deliveries and inspections. Most are quadcopters with four rotors, while fixed-wing drones fly "
+                "like planes over long distances."],
      "tips": ["Exciting! Learn the rules first: in the US, take the free FAA TRUST test and register drones over "
                "250 g, fly below 400 feet, keep it in sight, and stay away from airports and crowds. Practise in an "
                "open field in calm weather and set the return-to-home height before your first flight."],

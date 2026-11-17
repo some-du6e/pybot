@@ -6,6 +6,10 @@ IGNORE = ["tv show", "tv shows", "tv series", "on tv", "tv time", "watching tv",
 
 DEVICES = [
     {"id": "headphones",
+     "types": ["The main types are over-ear headphones (cushions around your ears, the best sound and noise cancelling),"
+                " lighter on-ear headphones, in-ear earbuds, either true wireless like AirPods or wired, and open-ear or "
+                "bone-conduction headphones that let you hear traffic. Most come in wired or Bluetooth versions, and many"
+                " add active noise cancelling."],
      "tips": ["Nice! Install the maker's app to update the firmware, tune the EQ and pick noise-cancelling modes, "
                "and try the different ear-tip sizes for a good seal, which improves bass and noise cancelling. Keep "
                "the volume below about 60% for long listening to protect your hearing."],
@@ -53,6 +57,10 @@ DEVICES = [
                "the volume, and add a subwoofer for deeper bass. Sonos, Samsung, Bose, Sony and Vizio are popular "
                "brands."]},
     {"id": "tv",
+     "types": ["The main TV types are LED (LCD) sets, the cheapest and most common; QLED and Mini-LED TVs, brighter LED "
+                "sets from Samsung, TCL and Hisense; and OLED TVs from LG, Sony and Samsung, with perfect blacks and the "
+                "best picture in a dark room. Nearly all are now 4K smart TVs with built-in apps on Google TV, Roku, Fire"
+                " TV, webOS or Tizen."],
      "tips": ["Enjoy it! Switch the picture mode from Vivid or Standard to Movie, Cinema or Filmmaker mode for the "
                "most natural picture, turn off motion smoothing for films, and update the TV's software. If dialogue "
                "sounds thin, a soundbar is the best upgrade."],

@@ -9,6 +9,10 @@ _COMPUTERS = ["@laptop", "@desktop", "@chromebook", "@gaming_pc", "computer", "c
 
 DEVICES = [
     {"id": "laptop",
+     "types": ["The main types are everyday clamshell laptops (Windows models and MacBooks), ultrabooks that are thin, "
+                "light and long-lasting like the MacBook Air or Dell XPS, 2-in-1s that fold or detach into a tablet "
+                "(Microsoft Surface Pro, Lenovo Yoga), Chromebooks for simple, browser-based use, gaming laptops with "
+                "powerful graphics cards, and rugged or workstation laptops for heavy-duty work."],
      "tips": ["Nice, enjoy it! Run all the system updates first, sign in to your cloud storage so your files sync, "
                "and set up backups (Time Machine on a Mac, OneDrive or an external drive on Windows). Uninstall "
                "trial apps you won't use, and keep it out of hot cars and bags to protect the battery."],
@@ -27,6 +31,9 @@ DEVICES = [
                "runs full programs like Microsoft Office, browsers, photo editors and games anywhere. The main "
                "choices are Windows laptops, Apple's MacBooks and Google's cheaper Chromebooks."]},
     {"id": "desktop",
+     "types": ["The main types are tower PCs (the classic box, easiest to upgrade, from Dell, HP and Lenovo or custom-"
+                "built for gaming), all-in-ones with the computer built into the screen like the iMac, mini PCs such as "
+                "the Mac mini that fit in one hand, and powerful workstations for video editing and 3D work."],
      "names": ["desktop", "desktop computer", "desktop pc", "all in one computer", "all in one pc", "imac",
                "mac mini", "tower pc", "home computer", "family computer"],
      "popular": ["Popular desktops are Apple's iMac (an all-in-one with a great screen) and the compact Mac mini, "
@@ -63,6 +70,10 @@ DEVICES = [
                  "Spin, ASUS Chromebook Plus and HP Chromebook x360. Look for the Chromebook Plus label, which means "
                  "at least 8 GB of RAM and a faster chip, and check how many years of updates are left."]},
     {"id": "tablet",
+     "types": ["The main types are Apple's iPads (iPad, iPad mini, iPad Air and iPad Pro), Android tablets like "
+                "Samsung's Galaxy Tab and Lenovo's Tab series, Windows 2-in-1s such as the Microsoft Surface Pro that "
+                "double as laptops, Amazon's low-cost Fire tablets, and kids' tablets with sturdy cases. E-readers like "
+                "the Kindle are a simpler kind made just for reading."],
      "tips": ["Enjoy it! Sign in with your Apple or Google account so apps and photos sync, turn on automatic "
                "updates and backups, and set up Screen Time or Family Link if kids will use it. A case with a stand "
                "makes it much nicer for watching videos and video calls."],
@@ -97,6 +108,10 @@ DEVICES = [
                  "which read more file formats and borrow library books through OverDrive. The Kindle Colorsoft and "
                  "Kobo Libra Colour add a colour screen for comics."]},
     {"id": "monitor",
+     "types": ["Monitors differ mainly by panel: IPS for accurate color and wide viewing angles, VA for deep contrast, "
+                "TN for cheap, fast gaming, and OLED for perfect blacks. Beyond that, there are ultrawide and curved "
+                "monitors, 4K monitors for sharp detail, high-refresh gaming monitors (144 Hz and up), and portable USB-C"
+                " monitors to pair with a laptop."],
      "names": ["monitor", "computer monitor", "computer screen", "external monitor", "gaming monitor",
                "pc monitor", "second monitor", "external display"],
      "not": ["monitor my", "monitor your", "monitor his", "monitor her", "monitor their"],
@@ -108,6 +123,10 @@ DEVICES = [
                  "AOC and Acer for good budget picks. For gaming, look at LG UltraGear, Samsung Odyssey and ASUS "
                  "ROG; a 27-inch 1440p screen is the sweet spot for most people."]},
     {"id": "printer",
+     "types": ["The main types are inkjet printers (cheap to buy and good for color photos, but ink is pricey), laser "
+                "printers (fast and cheap per page, best for lots of black-and-white documents), ink tank printers like "
+                "Epson EcoTank and Canon MegaTank with refillable bottles, all-in-ones that also scan and copy, compact "
+                "photo printers, and 3D printers that build plastic objects."],
      "names": ["printer", "home printer", "inkjet printer", "laser printer", "all in one printer", "photo printer",
                "ink tank printer"],
      "not": ["3d printer", "3d printing", "3d printers"],

@@ -31,6 +31,10 @@ DEVICES = [
                "lets you see who's at a video doorbell, controls smart-home devices with a tap, and many models "
                "make video calls."]},
     {"id": "smart_home",
+     "types": ["The main kinds are smart speakers and displays (Amazon Echo, Google Nest), smart lights and plugs, "
+                "thermostats like Nest and Ecobee, security gear such as video doorbells, cameras and smart locks, robot "
+                "vacuums, and sensors for doors, motion, leaks and smoke. They connect over Wi-Fi, Zigbee or Matter and "
+                "run from one app like Alexa, Google Home or Apple Home."],
      "names": ["smart home", "smart home device", "smart home gadget", "smart home tech", "smart home technology",
                "smart home system", "smart device", "smart gadget", "home automation", "connected home",
                "internet of things", "iot", "iot device", "smart appliance", "smart house", "home smarter",

@@ -3,6 +3,10 @@ clothing. Format: docs/technology.md."""
 
 DEVICES = [
     {"id": "smartwatch",
+     "types": ["The main types are full smartwatches like the Apple Watch, Samsung Galaxy Watch and Google Pixel Watch "
+                "(apps, calls, payments and health tracking), sports and GPS watches from Garmin, Coros and Polar with "
+                "long battery life, hybrid watches with real hands and basic tracking from Withings, budget models from "
+                "Amazfit, and kids' smartwatches with calling and GPS."],
      "tips": ["Nice choice! Fill in your health profile (age, height, weight) so heart-rate and calorie numbers are "
                "accurate, turn off notifications from apps you don't need, and switch on fall detection and "
                "emergency SOS. Wear it snug, a finger's width above the wrist bone, for better heart-rate readings."],
@@ -21,6 +25,9 @@ DEVICES = [
                 "charging every day or two, Garmin lasts a week or more), fitness features like GPS and heart-rate "
                 "tracking, and a size that feels comfortable all day."]},
     {"id": "fitness_tracker",
+     "types": ["The main types are wristband trackers like the Fitbit Charge and Xiaomi Smart Band, GPS sports watches "
+                "from Garmin and Polar, smart rings such as the Oura, screenless bands like Whoop, and chest straps for "
+                "the most accurate heart rate during workouts. Simple clip-on pedometers still exist for counting steps."],
      "tips": ["Nice! Fill in your profile in the app so calories and distance are accurate, set a daily step or "
                "activity goal you can actually hit, and wear it to bed for sleep tracking. Wear it snug, a finger's "
                "width above the wrist bone, for better heart-rate readings."],
@@ -54,6 +61,10 @@ DEVICES = [
                  "assistant), Xreal and Viture glasses that act as a large virtual screen for your phone, laptop or "
                  "console, and Amazon's Echo Frames, which bring Alexa and audio to everyday frames."]},
     {"id": "vr_headset",
+     "types": ["There are standalone headsets that need no other device, like the Meta Quest 3 and 3S; PC VR headsets "
+                "that plug into a gaming computer, such as the Valve Index or HTC Vive; console VR, the PlayStation VR2 "
+                "for the PS5; and mixed-reality headsets like the Apple Vision Pro that blend apps with the room around "
+                "you."],
      "tips": ["Have fun! Clear a play space of about 2 by 2 metres, draw the guardian boundary, and start with "
                "seated or slow games to avoid motion sickness. Beat Saber, Supernatural and FitXR make great "
                "workouts, and take a break every 20 to 30 minutes at first."],

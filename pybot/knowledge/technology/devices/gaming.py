@@ -5,6 +5,10 @@ IGNORE = ["console table", "console tables", "control panel", "game controller a
 
 DEVICES = [
     {"id": "console",
+     "types": ["There are home consoles that plug into a TV, the PlayStation 5 and Xbox Series X and S; hybrids like the"
+                " Nintendo Switch 2 and Switch that play on the TV or in your hands; handheld gaming PCs such as the "
+                "Steam Deck, ROG Ally and Lenovo Legion Go; and retro mini consoles preloaded with classic games. Cloud "
+                "gaming services let you play without a console at all."],
      "names": ["game console", "gaming console", "video game console", "console", "playstation", "playstation 5",
                "ps5", "ps4", "xbox", "xbox series x", "xbox series s", "nintendo switch", "switch 2",
                "nintendo switch 2", "nintendo", "steam deck", "handheld console", "gaming handheld"],
