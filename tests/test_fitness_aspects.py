@@ -56,6 +56,16 @@ ROUTES = [
     ("Should I stretch before or after lifting weights?", "fitness.stretch.before_after"),
     ("Are paid workout apps worth it or are the free ones enough?", "fitness.apps.paid_worth"),
     ("Which app should I use to log my lifts at the gym?", "fitness.apps.lifting_log"),
+    ("Which muscles do burpees work?", "fitness.moves.muscles_worked"),
+    ("What muscles do push-ups target?", "fitness.moves.muscles_worked"),
+    ("How am I supposed to breathe during squats?", "fitness.lift.breathing"),
+    ("How can I tell if my dumbbells are too heavy?", "fitness.lift.too_heavy"),
+    ("I keep comparing myself to the strong guys at my gym. How do I stop?", "fitness.gym.comparing"),
+    ("Is a heating pad or an ice pack better for sore legs after leg day?", "fitness.recovery.heat_or_ice"),
+    ("Do I need lifting shoes for squats?", "fitness.gear.lifting_shoes"),
+    ("Is it bad to work out every day?", "fitness.gym.every_day"),
+    ("How soon can I work out after the flu?", "fitness.return.after_illness"),
+    ("How do I ease back into the gym after being sick for two weeks?", "fitness.return.after_illness"),
 ]
 
 # Same words, other topics: none of these may reach the entries above.
@@ -77,6 +87,11 @@ NEAR_MISSES = [
     "How do I cancel my fitness app subscription?",
     "How many hours a week should I work at my job?",
     "Should I stretch before bed?",
+    "Are personal trainers at the gym worth the money?",
+    "I keep comparing myself to my classmates at school.",
+    "What's a good daily workout routine?",
+    "How do I breathe better when I run?",
+    "Should I put ice on my sprained ankle?",
 ]
 
 ENTRIES = {entry for _, entry in ROUTES}
@@ -108,6 +123,13 @@ class FitnessAspectsTest(unittest.TestCase):
 
     def test_massage_gun_how_long_gets_minutes(self):
         self.assertIn("30 seconds", self.ask("How long should I use a massage gun on my calves?").text)
+
+    def test_muscles_worked_names_the_move(self):
+        self.assertIn("lats", self.ask("What muscles do pull-ups work?").text)
+        self.assertIn("quads", self.ask("Which muscles do squats work?").text)
+
+    def test_while_sick_keeps_the_neck_check(self):
+        self.assertEqual(self.ask("Can I go to the gym with a cold?").note, "fitness.recovery.when_sick")
 
     def test_kettlebell_weight_follows_who_asks(self):
         self.assertIn("16 kg", self.ask("What kettlebell weight should my husband start with?").text)
