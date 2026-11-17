@@ -334,15 +334,6 @@ LISTS = [
                  "(30 to 36 inches) above a table."],
      "pick": "For most rooms, layer a flush-mount or recessed ceiling light with lamps or sconces; over a dining table, a chandelier or pendant hung 30 to 36 inches above the top."},
     # ---- doors, windows and the outside of the house ----
-    {"id": "home.front_doors",
-     "any": ["front door*", "entry door*", "exterior door*", "entrance door*"],
-     "not": ["color*", "colour*", "paint*", "lock*", "deadbolt*", "camera*", "doorbell*", "wreath*", "decor*", "mat",
-             "mats", "knock*", "draft*", "stick*", "squeak*", "secur*", "answer the door", "package*", "porch"],
-     "answers": ["Front doors come in three main materials: fiberglass (energy-efficient, low-maintenance, and it can "
-                 "look like wood; the best all-rounder), steel (the cheapest and strongest, with an insulated core, "
-                 "but it dents and can rust if scratched) and solid wood (beautiful and heavy, but it needs "
-                 "refinishing every few years and can warp). Look for an ENERGY STAR label and good weatherstripping."],
-     "pick": "A fiberglass door is the best all-round choice: it doesn't rot, dent or rust and insulates well."},
     {"id": "home.garage_doors",
      "any": ["garage door*", "garage door opener*"],
      "not": ["fix", "broken", "stuck", "noise*", "noisy", "squeak*", "will not open", "will not close", "remote*",

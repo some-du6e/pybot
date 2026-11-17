@@ -31,7 +31,10 @@ NOT_WHERE = ["come from", "came from", "originat*", "tradition*", "history of", 
              "tonight", "tomorrow", "this weekend", "right now", "around here", "in town", "bird*", "animal*",
              "bear", "bears", "butterfl*", "geese", "goose", "duck*", "whale*", "fish", "insect*", "bees",
              "bats", "squirrel*", "frog*", "turtle*", "snake*", "penguin*", "salmon", "migrat*", "hibernat*",
-             "plant*", "tree*", "monarch*", "they go", "does it go"]
+             "plant*", "tree*", "monarch*", "they go", "does it go",
+             # chores at home: "I'm cleaning my house for the holidays. Where should I start?"
+             "clean*", "tidy*", "declutter*", "decorat*", "my house", "the house", "my apartment", "host*",
+             "cook*", "bake*", "baking"]
 
 _TWINS = []
 

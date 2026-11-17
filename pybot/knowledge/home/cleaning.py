@@ -172,7 +172,8 @@ ENTRIES = [
              "engineered wood", "parquet", "floorboards"],
      "also": [CLEAN + ["mop", "mopping", "shine", "shiny", "dull", "care", "care for", "scratch*", "protect",
                        "maintain", "polish", "look new"]],
-     "not": ["buy", "install*", "cost", "vs", "versus", "or carpet", "carpet or", "tile or", "or tile", "which is better",
+     "not": ["buy", "to install", "installing new", "install new", "should i install", "how to install", "cost", "vs",
+             "versus", "or carpet", "carpet or", "tile or", "or tile", "which is better",
              "choose", "squeak*", "creak*", "refinish*", "sand", "sanding", "furniture", "table", "countertop*"],
      "answers": ["Sweep or vacuum (on the hard-floor setting) every few days so grit doesn't scratch, then damp-mop "
                  "with a well-wrung microfiber mop and a pH-neutral wood floor cleaner like Bona. Avoid soaking the "

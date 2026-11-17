@@ -121,6 +121,8 @@ ENTRIES = [
                  "the room is safe for everyone."]},
     {"id": "education.teach.class_library",
      "any": ["classroom library", "class library", "book corner", "reading corner", "reading nook"],
+     "not": ["my house", "my home", "our house", "our home", "my apartment", "my bedroom", "my living room",
+             "at home", "in my room", "under the stairs"],
      "also": [HOWTO + ["start", "starting", "build", "building", "set up", "setting up", "organize", "organizing",
                        "books", "free", "cheap"]],
      "answers": ["Collect books cheaply from library sales, thrift stores, Scholastic book club points and parent "
