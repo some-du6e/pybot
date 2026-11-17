@@ -74,6 +74,8 @@ class PetSpeciesTest(unittest.TestCase):
         ("What kind of toys does a budgie like?", "budgie.toys"),
         ("What kind of bedding should I use for my guinea pigs?", "guinea_pig.housing"),
         ("Which fish are best for a beginner's tank?", "fish.breeds"),
+        ("Are guinea pigs cheap to keep?", "guinea_pig.budget"),
+        ("I work long hours. Can a cat handle being alone all day?", "cat.left_alone"),
     ]
 
     # The generic pet row: "pet" with no species named, and asks any pet shares.
@@ -185,6 +187,7 @@ class PetSpeciesTest(unittest.TestCase):
         "I'm buying a kitten from a breeder. What questions should I ask?",
         "Where can I find pet-friendly hotels for our road trip?",
         "How much does it cost to keep a pet rabbit each year?",
+        "My 12 year old cat has started hiding. Should I be worried?",
     ]
 
     def test_not_adoption(self):
