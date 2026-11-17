@@ -3,7 +3,9 @@ timing, winter skin, diet and recycling against climate change, ringing ears, he
 volume, echoes, soundproofing, raising a caterpillar, tadpoles and sprouting seeds (task #267).
 Answer first, two to four sentences."""
 
-_PETS = ["dog", "dogs", "dog's", "puppy", "puppies", "puppy's", "cat", "cats", "cat's", "kitten", "kittens",
+from ..weather.climate import DENIAL as CLIMATE_DENIAL
+
+_PETS =["dog", "dogs", "dog's", "puppy", "puppies", "puppy's", "cat", "cats", "cat's", "kitten", "kittens",
          "kitten's", "pet", "pets", "pet's"]
 
 ENTRIES = [
@@ -74,13 +76,14 @@ ENTRIES = [
                  "energy and planting trees."],
      "ask": ""},
     {"id": "school.climate.human_caused",
-     "any": ["humans", "human", "people", "us", "man made", "manmade", "hoax", "real", "natural cycle",
+     "any": ["humans", "human", "people", "us", "man made", "manmade", "real", "natural cycle",
              "natural causes", "naturally", "scientists agree", "proof", "evidence", "really happening"],
      "also": [["climate change", "global warming", "climate is changing", "planet is warming"],
-              ["caused", "causing", "cause", "fault", "responsible", "real", "hoax", "natural cycle",
+              ["caused", "causing", "cause", "fault", "responsible", "real", "natural cycle",
                "natural causes", "naturally", "proof", "evidence", "agree", "made", "really happening"]],
      "not": ["adapt", "affect", "affects", "effects", "impact", "what can", "how can", "help", "stop", "fight",
-             "how do", "how does", "how are", "how have", "how is", "in what ways", "what are", "what is", "which"],
+             "how do", "how does", "how are", "how have", "how is", "in what ways", "what are", "what is", "which"]
+            + CLIMATE_DENIAL,  # "Is it a hoax?" is weather.climate.hoax: a "Yes." here would read backwards
      "answers": ["Yes. Carbon dioxide in the air has risen about 50% since the 1800s, almost all of it from burning "
                  "coal, oil and gas, and the planet has warmed by more than 1 °C (2 °F) since then. Natural causes "
                  "like changes in the Sun and volcanoes would have cooled Earth slightly over that time, so they "

@@ -128,7 +128,13 @@ class WeatherKnowledgeTest(unittest.TestCase):
 
     # ---- climate change, temperature and the batch-2 singles ----
     def test_climate_change(self):
-        self.lands("weather.climate.real", ["Is global warming actually happening?", "Is climate change a hoax?"])
+        self.lands("weather.climate.real", ["Is global warming actually happening?"])
+        # A doubt answered "Yes." reads backwards ("Is it a hoax?" "Yes."): these get "It's real".
+        doubts = ["Is climate change a hoax?", "Is global warming just a myth?", "Isn't climate change exaggerated?",
+                  "My uncle says global warming is fake.", "How do scientists know climate change is real?"]
+        self.lands("weather.climate.evidence", doubts)
+        for m in doubts:
+            self.assertFalse(ask(m).text.startswith(("Yes", "No")), m)
         self.lands("weather.climate.effects", ["What will climate change mean for the future?",
                                                "I'm concerned about global warming. How does it affect us?"])
         self.lands("weather.climate.what_can_i_do", ["How can I help fight climate change?"])

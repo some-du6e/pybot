@@ -3,17 +3,33 @@ and rising seas. What climate change is and what causes it are the glossary's an
 whether it makes storms worse is weather.storms.climate_change."""
 
 _CC = ["climate change", "global warming", "climate crisis", "changing climate", "warming planet"]
+# Words that doubt it: the answer must say it's real, so a "Yes." lead would read backwards.
+DENIAL = ["hoax", "hoaxes", "myth", "scam", "fake", "made up", "a lie", "lie", "lies", "conspiracy", "fraud",
+          "not real", "is not happening", "exaggerated", "overblown", "overhyped", "bogus"]
+_HOW_KNOW = ["how do we know", "how do scientists know", "how can we be sure", "how can scientists be sure"]
 
 ENTRIES = [
     {"id": "weather.climate.real",
      "any": _CC,
-     "also": [["real", "really happening", "actually happening", "happening", "true", "hoax", "myth", "exaggerated",
-               "proof", "evidence", "how do we know", "how do scientists know", "believe", "scam", "fake"]],
-     "not": ["sea level*", "what can i do", "how can i help"],
+     "also": [["real", "really happening", "actually happening", "happening", "true", "proof", "evidence",
+               "believe"]],
+     "not": ["sea level*", "what can i do", "how can i help"] + DENIAL + _HOW_KNOW,
      "answers": ["Yes. Earth has warmed about 1.2 °C (2.2 °F) since the late 1800s, and the last ten years were the "
                  "warmest on record. The evidence comes from thermometers on land and at sea, satellites, shrinking "
                  "glaciers and sea ice and rising seas, and nearly all climate scientists agree that people are "
                  "the main cause, mostly by burning coal, oil and gas."],
+     "ask": ""},
+
+    # "Is climate change a hoax?" and "How do we know it's real?" want "it's real", not the "Yes." that
+    # answers "Is it real?"
+    {"id": "weather.climate.evidence",
+     "any": DENIAL + _HOW_KNOW,
+     "also": [_CC],
+     "not": ["sea level*", "what can i do", "how can i help"],
+     "answers": ["It's real, and the evidence is strong: Earth has warmed about 1.2 °C (2.2 °F) since the late 1800s, "
+                 "and the last ten years were the warmest on record. Thermometers on land and at sea, satellites, "
+                 "shrinking glaciers and sea ice and rising seas all show it, and nearly all climate scientists "
+                 "agree that people are the main cause, mostly by burning coal, oil and gas."],
      "ask": ""},
 
     {"id": "weather.climate.effects",
