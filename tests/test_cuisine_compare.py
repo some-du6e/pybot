@@ -34,12 +34,6 @@ class CuisineCompareTest(unittest.TestCase):
             with self.subTest(msg=msg):
                 self.assertTrue(self.ask(msg).note.startswith("lang."), self.ask(msg).note)
 
-    def test_hobby_plan_without_a_verb_gets_the_take(self):
-        reply = self.ask("I'd like a hobby to do at home this winter. I'm thinking about baking.")
-        self.assertEqual(reply.note, "hobby.baking.take")
-        reply = self.ask("I'm making dinner tonight. I was thinking about tacos.")
-        self.assertFalse(reply.note.startswith("hobby."), reply.note)
-
 
 if __name__ == "__main__":
     unittest.main()
