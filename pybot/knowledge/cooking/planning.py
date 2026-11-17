@@ -115,6 +115,36 @@ def _organize(turn, ctx):
             "too.")
 
 
+def _coupons(turn, ctx):
+    return ("Start with the store's app and weekly ad: most supermarkets have digital coupons you load onto your "
+            "loyalty card, and the biggest savings come from stacking a manufacturer coupon with a store sale on the "
+            "same item. Cashback apps like Ibotta and Fetch add a little more. Only clip coupons for things you'd buy "
+            "anyway, since a deal on something new isn't a saving.")
+
+
+_SEASONS = [
+    (("spring",), "In spring, look for asparagus, peas, artichokes, radishes, spinach, new potatoes, rhubarb and "
+                  "strawberries."),
+    (("summer",), "In summer, look for tomatoes, corn, zucchini, cucumbers, peppers, green beans, berries, peaches, "
+                  "cherries and watermelon."),
+    (("fall", "autumn"), "In fall, look for apples, pears, grapes, pumpkins and winter squash, sweet potatoes, Brussels "
+                         "sprouts, cauliflower and cranberries."),
+    (("winter",), "In winter, look for citrus like oranges, grapefruit and clementines, plus cabbage, kale, leeks, "
+                  "carrots, parsnips, beets and other root vegetables."),
+]
+
+
+def _in_season(turn, ctx):
+    for keys, text in _SEASONS:
+        if turn.has_any(keys):
+            return text + (" In-season produce is usually cheaper and tastier because it's plentiful, so plan meals "
+                           "around what's piled high and on sale, and freeze extras at their peak.")
+    return ("Learn a rough calendar: spring brings asparagus, peas and strawberries; summer tomatoes, corn, zucchini, "
+            "berries and peaches; fall apples, pears, squash and sweet potatoes; and winter citrus, cabbage, kale and "
+            "root vegetables. In-season produce is cheaper because it's plentiful, so buy what's piled high and on "
+            "sale, plan meals around it, and freeze extra berries or corn at their peak.")
+
+
 def _herbs(turn, ctx):
     return ("Treat soft herbs like flowers: trim the stems and stand parsley, cilantro and dill in a jar of water in "
             "the fridge, loosely covered with a bag, but keep basil on the counter, since cold turns it black. Wrap "
@@ -252,6 +282,29 @@ ENTRIES = [
      "not": PETS + ["recipe swap", "meal plan", "meal planning", "pantry", "fridge", "kitchen", "spices"] + ["family cookbook", "make a cookbook", "make a recipe book", "print", "publish", "gift"],
      "weight": 0.05,
      "answers": [_organize]},
+    # Grocery budgeting beyond the meal plan: coupons and buying produce in season.
+    {"id": "cooking.plan.coupons",
+     "any": ["coupon", "coupons", "couponing", "digital coupons", "cashback app", "cashback apps", "cash back apps",
+             "rebate app", "rebate apps"],
+     "also": [["grocery", "groceries", "grocery shopping", "supermarket", "food", "save", "saving", "tips", "how",
+               "use", "using", "store", "strategy", "worth it", "start"]],
+     "not": PETS + ["today", "right now", "this week", "code", "codes", "promo", "amazon", "clothes", "online shopping",
+                    "restaurant", "pizza", "uber", "doordash", "gas", "electronics", "travel"],
+     "weight": 0.1,
+     "answers": [_coupons]},
+    {"id": "cooking.plan.in_season",
+     "any": ["in season", "seasonal produce", "seasonal fruit", "seasonal fruits", "seasonal vegetables",
+             "shopping in season", "buy in season", "buying in season", "eat seasonally", "eating seasonally",
+             "seasonal eating", "shop seasonally", "shopping seasonally", "seasonal food", "seasonal foods"],
+     "also": [["produce", "fruit", "fruits", "vegetables", "veggies", "veg", "food", "foods", "grocery", "groceries",
+               "shopping", "shop", "market", "farmers", "eat", "eating", "cook", "cooking", "buy", "buying", "save",
+               "cheaper", "strategy", "money"]],
+     "not": PETS + ["fashion", "clothes", "outfit", "colors", "football", "basketball", "baseball", "hockey", "soccer",
+                    "hunting", "deer", "flu", "allergy", "allergies", "tv", "show", "anime", "travel", "visit",
+                    "vacation", "trip", "flights", "wedding", "garden", "gardening", "grow", "growing", "plant",
+                    "planting", "trend", "trends", "trendy"],
+     "weight": 0.1,
+     "answers": [_in_season]},
     {"id": "cooking.plan.store_herbs",
      "any": ["fresh herbs", "herbs fresh", "basil", "cilantro", "parsley", "coriander", "dill", "mint"],
      "also": [["store", "storing", "keep", "keeping", "last longer", "stay fresh", "fresh longer", "go bad",

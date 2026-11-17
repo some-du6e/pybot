@@ -43,6 +43,9 @@ ROUTES = [
     ("We order takeout way too much. How can I start cooking at home instead?", "cooking.plan.cook_at_home"),
     ("How should I organize all my recipes?", "cooking.plan.organize_recipes"),
     ("My cilantro always wilts in the fridge. How do I keep it fresh?", "cooking.plan.store_herbs"),
+    ("Any advice for saving money with coupons on groceries?", "cooking.plan.coupons"),
+    ("Which vegetables are in season in winter?", "cooking.plan.in_season"),
+    ("Is buying seasonal produce really cheaper?", "cooking.plan.in_season"),
 ]
 
 # Messages from other areas that share words with these entries but must not get them.
@@ -66,6 +69,9 @@ NEAR_MISSES = [
     "I'm planning a barbecue this weekend and need a new gas grill. Which one should I buy?",
     "Is it cheaper to buy or lease a car?",
     "Who won the latest season of MasterChef?",
+    "Are there any coupon codes for Amazon today?",
+    "What colors are in season for fall fashion?",
+    "What vegetables should I plant in the spring?",
 ]
 
 
@@ -93,6 +99,10 @@ class CookingOccasionsTest(unittest.TestCase):
         self.assertIn("ham", self.ask("What should we cook for Easter dinner?").text)
         self.assertIn("black-eyed peas", self.ask("Any ideas for a New Year's Eve dinner menu?").text)
         self.assertIn("latkes", self.ask("What food is traditional for a Hanukkah dinner?").text)
+
+    def test_in_season_answers_the_season_asked(self):
+        self.assertIn("apples", self.ask("What produce is in season in the fall?").text[:60])
+        self.assertIn("citrus", self.ask("What fruit is in season in winter?").text[:60])
 
     def test_show_answers_say_what_the_show_is(self):
         self.assertIn("Paul Hollywood", self.ask("What is The Great British Bake Off?").text)
