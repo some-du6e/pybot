@@ -88,9 +88,12 @@ _HOW_LONG = ["same day", "that day", "on the spot", "how long does it take to ad
              "bring home today", "happens at", "expect at", "adoption events work", "adoption event work",
              "adoption fairs work", "adoption fair work"]
 
-# Settling in after adoption has its own answers (pets.dogs.rescue_first_weeks and others).
+# Settling in after adoption has its own answers (pets.dogs.rescue_first_weeks and others), and
+# "What happens at shelters to dogs nobody adopts?" is not about adopting one.
 _NOT_SETTLING = ["decompress*", "adjust*", "settl*", "bond*", "used to", "trust*", "potty", "house train*",
-                 "spay*", "neuter*", "recover*", "heal*"]
+                 "spay*", "neuter*", "recover*", "heal*", "not adopted", "not get adopted", "never adopted",
+                 "never get adopted", "nobody adopts", "no one adopts", "euthan*", "put down", "put to sleep",
+                 "kill shelter*", "no kill"]
 
 ENTRIES = [
     {"id": "pets.adopt.what_to_bring",

@@ -73,6 +73,7 @@ class EntryCasesTest(unittest.TestCase):
     MISSES = [
         ("How long does it take a rescue cat to settle in?", "pets.adopt.how_long"),
         ("How long can families stay at a homeless shelter?", "pets.adopt.how_long"),
+        ("What happens at the shelter to cats that never get adopted?", "pets.adopt.how_long"),
         ("Where can I adopt a cat near me?", "pets.adopt.breed_rescue"),
         ("Should we get a mixed breed or a purebred from the shelter?", "pets.adopt.breed_rescue"),
         ("My grandpa's old dog is limping. What could it be?", "pets.adopt.older_owner"),
