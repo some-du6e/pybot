@@ -111,6 +111,9 @@ NEAR_MISSES = [
     ("Do I need to wear a life jacket on a kayak tour?", "fashion."),
     ("Is it okay to wear sunglasses while driving at night?", "fashion."),
     ("Should I wear a dress or a jumpsuit to the wedding?", "fashion.weather"),
+    ("Which accessories should I buy for my new guitar?", "fashion."),
+    ("What kind of jewelry did people wear in ancient Rome?", "fashion."),
+    ("What are some popular styles of architecture in Europe?", "fashion."),
     ("I'm looking for some casual outfit ideas. I like layering, but I'm not sure where to start.",
      "fashion.inspiration"),
     # The dev-tested answers for these keep their topics.

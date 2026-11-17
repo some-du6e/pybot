@@ -226,7 +226,9 @@ LISTS = [
                  "The Row and Victoria Beckham are respected high-fashion houses in their own right."]},
     {"id": "fashion.accessories",
      "any": ["accessor*"],
-     "not": ["phone*", "computer*", "laptop*", "car", "camera*", "kitchen*", "gaming"],
+     "not": ["phone*", "computer*", "laptop*", "car", "camera*", "kitchen*", "gaming", "guitar*", "violin*", "piano*",
+             "drum*", "instrument*", "ukulele*", "tablet*", "console*", "bike*", "bicycle*", "bathroom*", "home",
+             "house", "dog*", "cat*", "pet*", "aquarium*", "tank", "vacuum*", "drill*", "tool*", "printer*"],
      "answers": ["Popular accessories include a classic watch, layered necklaces, statement earrings, a leather "
                  "belt, sunglasses, a silk scarf, hats like baseball caps or wide-brim fedoras, and a "
                  "structured handbag. One statement piece, like bold earrings or a bright bag, can lift a "
