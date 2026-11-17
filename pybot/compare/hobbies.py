@@ -28,4 +28,12 @@ PAIRS = [
                "hip-hop, with a fast pattern workflow and free lifetime updates, while Ableton Live is loved for "
                "electronic music and live shows, with its clip-based Session View. Both have free trials, so try each "
                "and keep the one that clicks."},
+    {"id": "music.piano_guitar",
+     "sides": [["piano", "the piano", "keyboard", "keys"], ["guitar", "the guitar", "acoustic guitar", "electric guitar"]],
+     "also": [["learn", "learning", "play", "playing", "start", "first", "beginner", "beginners", "easier", "harder",
+               "instrument", "instruments", "lessons", "pick up", "take up"]],
+     "answer": "Both make great first instruments. Piano lays every note out in front of you, so music theory is easy to "
+               "see and you can play melody and chords from day one. Guitar is portable, cheaper to start and perfect "
+               "for strumming along to songs, though your fingertips hurt for the first few weeks. Pick the one whose "
+               "music you most want to play."},
 ]

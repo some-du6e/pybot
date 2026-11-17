@@ -267,7 +267,7 @@ FACETS = [
              "take a good photo", "take good photos", "take a picture", "taking a good photo", "photography",
              "photographer", "photographs", "good photo", "a great photo", "composition"],
      "also": [["most important", "important thing", "key thing", "consider", "basics", "basic", "fundamentals",
-               "rules", "rule of thirds", "secret", "what makes", "beginner tips", "tips for beginners",
+               "rules", "secret", "what makes", "beginner tips", "tips for beginners",
                "first thing", "main thing", "focus on", "pay attention"]],
      "not": ["job", "career", "business", "wedding photographer", "hire", "hiring", "license", "school photos"],
      "answers": ["The most important thing is light: shoot in soft light, like early morning, late afternoon or open "
@@ -281,7 +281,7 @@ FACETS = [
              "improve my photography", "take photos of", "take pictures of", "photograph my", "photos of my",
              "pictures of my"],
      "not": ["passport photo", "print", "printing", "frame", "album", "edit", "editing", "delete", "storage",
-             "back up", "backup", "send", "share", "transfer", "organize", "organise"],
+             "back up", "backup", "send", "share", "transfer", "organize", "organise", "flash", "natural light"],
      "answers": ["Clean the lens, then use soft natural light, like near a window or in the hour after sunrise or "
                  "before sunset, with the sun behind you or to the side. Turn on the grid to put your subject on a "
                  "third rather than dead centre, get closer instead of zooming, and for kids or pets, crouch to their "

@@ -92,7 +92,8 @@ _FACETS = (
         r"(?:need|have to buy|need to buy|need to get|buy|get)\b(?! (?:to )?" + _MAKE + r"\b)"
         r"|\b(?:supplies|materials|tools|equipment|gear|starter kit|kit) (?:do i need|i need|for (?:a )?beginners?|"
         r"to (?:get started|start|begin))\b"
-        r"|\bdo i (?:really )?need (?:a |an |any |special |expensive |my own |to buy (?:a |an )?)?\w+(?: \w+){0,3}"
+        r"|^(?:and |so |but |also |then )?do i (?:really )?need (?!to (?!buy\b|get\b))(?:a |an |any |special |expensive |my own |to (?:buy|get) (?:a |an )?)?"
+        r"\w+(?: \w+){0,3}"
         r" \?$"
         r"|\bneed to (?:buy|get) to (?:start|begin|get started)\b|\bshopping list\b")),
     ("phone", re.compile(
@@ -105,7 +106,7 @@ _FACETS = (
         r"|\bwithout (?:coding|code|programming|knowing how to code)\b|\bno code\b"
         r"|\b(?:need|require|requires) (?:coding|programming)\b")),
     ("class", re.compile(
-        r"\b(?:take|taking|sign up for|join|enroll in|go to) (?:a |an |some )?(?:class|classes|course|courses|"
+        r"\b(?:take|taking|sign up for|join|enroll in|go to) (?:a |an |some )?(?:\w+ )?(?:class|classes|course|courses|"
         r"lessons?|workshops?)\b"
         r"|\b(?:lessons|classes|class|a teacher|a tutor|an instructor)\b.*\bor\b.*\b(?:teach myself|self taught|"
         r"on my own|online|youtube|by myself)\b|\bteach myself\b|\bself taught\b"
@@ -119,7 +120,8 @@ _FACETS = (
         r"|\b(?:projects?|patterns?|things) (?:for|to try as) (?:a |an )?(?:beginners?|novices?|newbies?)\b"
         r"|\bwhat (?:should|can|could) (?:i|a beginner) (?:" + _MAKE[3:-1] + r"|try making)"
         r"(?: first| as a beginner| to start| to begin)?\b"
-        r"|\bwhat (?:to|should i) " + _MAKE + r" first\b"
+        r"|\bwhat (?:to|should i) " + _MAKE + r" first\b|\bwhat should my first \w+(?: \w+)? be\b"
+        r"|\b(?:good|easy|simple|fun|nice|best|great) (?:first )?subjects?\b"
         r"|\b(?:good|easy|simple|fun|nice) (?:subjects?|things?|ideas?|scenes?|objects?) (?:to|for) " + _MAKE + r"\b"
         r"|\b(?:subjects?|ideas?) (?:for|to) (?:painting|drawing|sketching|photograph\w*)\b"
         r"|\bwhat to " + _MAKE + r"\b|\b(?:painting|drawing|sketching|craft|diy) (?:ideas|projects)\b"

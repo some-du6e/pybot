@@ -126,6 +126,19 @@ HOBBIES = [
      "phone": "Yes, a recent phone is a great camera to learn on: it handles focus and exposure, so you can concentrate "
               "on light and composition. Turn on the grid, tap to focus, try Portrait and Night modes, and use the "
               "Pro or manual mode to learn shutter speed and ISO.",
+     "start": "Start with the camera you have, even your phone: learn how light falls on a subject, the rule of thirds "
+              "and the exposure triangle (aperture, shutter speed and ISO), then shoot a little every day and look back "
+              "at what worked. Free YouTube lessons and a 30-day photo challenge with one theme a day build skills "
+              "fast.",
+     "first": "Great first subjects hold still and look good in soft light: flowers and leaves, a pet napping by a "
+              "window, food on a table near daylight, your street at golden hour, reflections in puddles and portraits "
+              "of patient friends.",
+     "time": "You can learn the basics of light, composition and exposure in a few weeks of regular shooting, and most "
+             "people feel at home in manual mode within three to six months. Consistently great photos take a couple "
+             "of years of practice and honest feedback.",
+     "supplies": "Your phone is enough to start. When you upgrade, a mirrorless camera with its kit lens, a 50 mm f/1.8 "
+                 "prime for portraits, a spare battery, a fast SD card, a light tripod and a free editor like "
+                 "Snapseed or Lightroom Mobile cover almost everything.",
      "ask": "What do you like to photograph?"},
     {"id": "music_making",
      "names": ["music production", "producing music", "making music", "make music", "make my own music",
@@ -266,6 +279,21 @@ HOBBIES = [
      "class": "Free courses go a long way: Brackeys and GDQuest on YouTube teach Unity and Godot, Unity Learn has free "
               "guided courses, and CS50's game development course is online for free. Game jams on itch.io are the "
               "best way to practice.",
+     "time": "A tiny game like Pong or Flappy Bird takes a weekend to a couple of weeks with a tutorial, and a small, "
+             "polished indie game usually takes a solo developer six months to two years. Big studio games take "
+             "teams of hundreds three to five years, which is why it pays to start tiny and finish.",
+     "cost": "You can start for free: Godot is free and open source, Unity is free until you earn $200,000 a year, and "
+             "Unreal Engine is free with a 5% royalty only after a game makes $1 million. Free tools like Blender, "
+             "Krita and Audacity cover art and sound, and an ordinary laptop runs 2D games fine.",
+     "supplies": "All you need is a computer and free software: a game engine such as Godot, Unity or Unreal, a code "
+                 "editor like Visual Studio Code, Aseprite or free Piskel for pixel art, Krita or Blender for drawn "
+                 "art and 3D models, and Audacity or Bfxr for sound effects.",
+     "first": "Start with tiny classics you can finish in a weekend: Pong, Breakout, Snake, Flappy Bird or a one-screen "
+              "platformer. Remaking them teaches movement, collisions, scoring and menus, the building blocks of every "
+              "bigger game.",
+     "improve": "Finish lots of small games, join game jams on itch.io for deadlines and feedback, and study games you "
+                "love to work out why they feel good. Let friends play early builds, watch where they get stuck, and "
+                "keep a devlog so you can see your progress.",
      "ask": "What kind of game would you like to make?"},
     {"id": "creative",
      "generic": True,

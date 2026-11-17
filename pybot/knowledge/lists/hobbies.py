@@ -143,7 +143,8 @@ LISTS = [
              "audiobook*", "e book*", "ebook*", "reader*", "booking", "hotel*", "flight*", "appointment*",
              "recipe*", "photo book*", "scrapbook*", "guest book*", "address book*",
              "history", "business", "self help", "parenting", "club*", "fantasy", "romance", "mystery",
-             "thriller*", "sci fi", "science fiction", "horror", "classic*"],
+             "thriller*", "sci fi", "science fiction", "horror", "classic*", "non fiction", "nonfiction", "historical",
+             "young adult", "ya", "teen", "teens", "teenager*", "memoir*", "biograph*", "autobiograph*"],
      "answers": ["Much-loved books worth reading are To Kill a Mockingbird, 1984, Pride and Prejudice, The "
                  "Hobbit, The Kite Runner, and modern favorites like Where the Crawdads Sing, Project Hail Mary "
                  "and The Midnight Library. Tell me a genre you enjoy and I can suggest more like it."],
@@ -191,6 +192,37 @@ LISTS = [
      "answers": ["Popular self-help books include Atomic Habits by James Clear, The 7 Habits of Highly Effective "
                  "People, How to Win Friends and Influence People, Mindset by Carol Dweck, The Power of Now and "
                  "Deep Work by Cal Newport. Atomic Habits is the most practical place to start."]},
+    {"id": "hobby.nonfiction_books",
+     "any": ["book*", "read", "reads"],
+     "also": [["non fiction", "nonfiction", "true stor*", "based on real"]],
+     "answers": ["Great nonfiction reads include Sapiens by Yuval Noah Harari, Educated by Tara Westover, Atomic "
+                 "Habits by James Clear, Thinking, Fast and Slow by Daniel Kahneman, The Immortal Life of Henrietta "
+                 "Lacks, Born a Crime by Trevor Noah and Into Thin Air by Jon Krakauer. Educated and Born a Crime "
+                 "read like novels."]},
+    {"id": "hobby.historical_fiction_books",
+     "any": ["book*", "novel*", "read", "fiction"],
+     "also": [["historical fiction", "historical novel*", "set in history", "historical"]],
+     "answers": ["Much-loved historical fiction includes The Book Thief, All the Light We Cannot See, The Nightingale, "
+                 "The Pillars of the Earth, Wolf Hall, The Help, Lincoln in the Bardo and Shogun. The Book Thief and "
+                 "The Nightingale are moving, easy places to start."]},
+    {"id": "hobby.ya_books",
+     "any": ["book*", "novel*", "read", "fiction"],
+     "also": [["young adult", "ya", "teen", "teens", "teenager*", "high school*"]],
+     "answers": ["Popular young adult books include The Hunger Games, The Fault in Our Stars, Percy Jackson, The Hate "
+                 "U Give, Six of Crows, The Perks of Being a Wallflower, A Good Girl's Guide to Murder and Harry "
+                 "Potter. The Hunger Games is the classic page-turner to start with."]},
+    {"id": "hobby.horror_books",
+     "any": ["book*", "novel*", "read", "stories"],
+     "also": [["horror", "scary", "creepy", "spooky"]],
+     "answers": ["Great horror novels include Stephen King's The Shining, It and Pet Sematary, Shirley Jackson's The "
+                 "Haunting of Hill House, Dracula, Frankenstein, Mexican Gothic and Bird Box. The Shining is the "
+                 "classic place to start."]},
+    {"id": "hobby.memoirs",
+     "any": ["book*", "read", "memoir*", "biograph*", "autobiograph*"],
+     "also": [["memoir*", "biograph*", "autobiograph*", "life stor*"]],
+     "answers": ["Great memoirs and biographies include Educated by Tara Westover, Becoming by Michelle Obama, Steve "
+                 "Jobs by Walter Isaacson, Born a Crime by Trevor Noah, I Know Why the Caged Bird Sings by Maya "
+                 "Angelou, Shoe Dog by Phil Knight and The Diary of a Young Girl by Anne Frank."]},
     {"id": "hobby.book_genres",
      "any": ["genre*", "types of book*", "kinds of book*", "types of novel*", "kinds of novel*", "book type*",
              "types of literature", "literary genre*", "types of fiction", "categories of book*"],

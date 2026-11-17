@@ -81,4 +81,10 @@ KINDS = [
      "text": "Hobbies to share with kids are baking, gardening, hiking with a nature scavenger hunt, board games, LEGO, "
              "painting and simple crafts like origami, birdwatching, cycling and stargazing. Pick something where "
              "they use their hands and see results quickly."},
+    {"id": "family_creative",
+     "names": ["with my kids", "with my children", "with my son", "with my daughter", "with the kids", "with kids",
+               "with my family", "family friendly", "whole family", "with my grandkids", "with my grandchildren"],
+     "text": "Creative hobbies to share with kids are baking and decorating cookies, painting rocks or flower pots, "
+             "simple crafts like friendship bracelets, paper mache and origami, LEGO building, sunflowers and radishes "
+             "in the garden, and making a family photo book. Pick projects they can finish in one sitting."},
 ]

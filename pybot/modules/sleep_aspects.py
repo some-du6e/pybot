@@ -56,6 +56,8 @@ NOT = _rx(r"bab(?:y|ies)|newborns?|infants?|toddlers?|kids?|child|children|son|d
           r"|teenagers?|preschoolers?|grandchild\w*|grand(?:son|daughter)s?|dogs?|pupp(?:y|ies)|cats?|kittens?"
           r"|pets?|hamsters?|rabbits?|parrots?|my (?:bird|fish|horse|guinea pig)s?|sleeping bags?|sleep mode|sleepers?"
           r"|sleepovers?|put to sleep|sleep on it|sleep train\w*|camping|tent|hammock|sleeping beauty|hibernat\w*"
+          r"|(?:put|putting|tuck|tucking) (?:my |the |your |our )?(?:garden|vegetable garden|beds|plants|roses) to bed"
+          r"|flower beds?|raised beds?|garden beds?|seed beds?"
           r"|tired of|sick and tired|dream (?:job|jobs|vacation|holiday|home|house|car|wedding|trip|team|school|career)"
           r"|dream of (?:becoming|being|owning|opening|starting)|bedtime stor(?:y|ies)|stories"
           r"|(?:good|any|what|which|some|recommend\w*|suggest\w*) (?:\w+ )?(?:books?|novels?|movies?|films?|shows?"

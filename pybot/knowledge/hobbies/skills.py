@@ -194,7 +194,10 @@ SKILLS = [
     {"id": "songwriting.lyrics", "hobby": ["songwriting", "music_making", "creative_writing", "poetry", "instrument",
                                           "guitar", "piano", "singing"], "alone": True,
      "names": ["write lyrics", "writing lyrics", "write song lyrics", "writing song lyrics", "write a song",
-               "writing a song", "write my own song", "write my first song"],
+               "writing a song", "write my own song", "write my first song", "write my own songs", "write songs",
+               "writing songs", "writing my own songs", "write music", "writing music", "write my own music",
+               "compose music", "composing music", "compose songs", "composing songs", "compose a song",
+               "songwriting tips", "start songwriting"],
      "text": "Start with a title or a hook, then write about one specific feeling or moment with concrete details. Keep "
              "lines short and singable, rhyme loosely (near rhymes are fine), let the verses tell the story and the "
              "chorus sum it up, and sing as you write to hear the rhythm."},
@@ -205,4 +208,32 @@ SKILLS = [
      "text": "Take a break every 20 to 30 minutes to stretch your fingers and wrists, keep your grip and tension loose, "
              "and try ergonomic tools, like cushioned hooks or light bamboo needles. Sit with good back support and your "
              "work at a comfortable height, and see a doctor if pain or numbness keeps coming back."},
+    {"id": "photo.background_blur", "hobby": _PHOTO, "alone": True,
+     "names": ["blurry background", "blurred background", "blur the background", "blur my background", "background blur",
+               "background blurry", "background blurred", "bokeh", "shallow depth of field", "background out of focus"],
+     "not": ["zoom", "teams", "video call", "video calls", "webcam", "meeting", "meetings", "facetime", "skype"],
+     "text": "Use the widest aperture your lens allows, the smallest f-number like f/1.8 or f/2.8, zoom in or use a "
+             "longer lens, get close to your subject, and put as much distance as you can between the subject and the "
+             "background. On a phone, Portrait mode does the blurring for you."},
+    {"id": "photo.rule_of_thirds", "hobby": _PHOTO, "alone": True,
+     "names": ["rule of thirds"],
+     "text": "Turn on your camera's grid, which splits the frame into nine equal boxes, and place your subject on one of "
+             "the lines or where two lines cross instead of dead center. Put the horizon on the top or bottom line, and "
+             "leave space in front of a face or a moving subject so the photo feels balanced."},
+    {"id": "painting.clean_brushes", "hobby": ["painting", "watercolor", "creative"], "alone": True,
+     "names": ["clean my brushes", "clean brushes", "cleaning brushes", "clean paint brushes", "clean my paint brushes",
+               "clean paintbrushes", "clean my paintbrushes", "cleaning paintbrushes", "cleaning my brushes",
+               "brush cleaning", "wash my brushes", "wash brushes", "washing brushes", "care for my brushes",
+               "take care of my brushes", "brushes clean", "brush care"],
+     "not": ["makeup", "make up", "teeth", "tooth", "hair", "toilet", "dog", "cat", "grill", "bbq"],
+     "text": "Wipe off the extra paint with a paper towel, then rinse acrylic and watercolor brushes in lukewarm water and "
+             "work a little mild soap into the bristles near the metal ferrule until the water runs clear. For oils, "
+             "swish in odorless mineral spirits first, then use soap and water. Reshape the tips and dry brushes flat, "
+             "never standing on their bristles."},
+    {"id": "watercolor.muddy", "hobby": ["watercolor", "painting"], "alone": False,
+     "names": ["muddy", "mud", "getting muddy", "look muddy", "looks muddy", "turn muddy", "turns muddy", "dull colors",
+               "colors look dull", "dull colours", "overworking"],
+     "text": "Muddy watercolors usually come from mixing too many pigments or overworking wet paint. Mix no more than two "
+             "or three colors, let each layer dry completely before glazing over it, change your water often, and lay "
+             "a stroke down once instead of scrubbing it. Transparent, single-pigment paints stay brightest."},
 ]
