@@ -108,3 +108,20 @@ Lessons:
 - Recommendation asks ("can you recommend some sandals?") want named options, so buying guides leave
   them to the list rows: a guide answering one cost a val reply. Prompts often say "I need to know
   ...", so "know" in an `also` group fires far too often (it cost a val reply on `shop.suit`).
+- Where val Fashion prompts go (ablations, task #42, 2026-11-17): switching off all fashion knowledge
+  entries changes 8 val replies (6 worse), the fashion trend rows 7 (6 worse), the fashion list rows
+  about 10 (most worse); nearly every val Fashion prompt already reaches one of these. The val knowledge
+  traffic sits in occasions, care, wardrobe, shopping, culture, fit and styling; news, outfits, buying,
+  stains, accessories, etiquette, interview and fabrics answer no val prompt. So item colors, buying
+  guides for 20 more items, "where to start" asks and look goals moved no dev or val reply: they are
+  for unseen prompts, and they need a real gain in the same submit to merge.
+- Bisect against a fresh main: rebase right before each eval and read the Fashion row of
+  `report --by-category`, not the total, which carries main's drift. `fashion.style.dress_better` is
+  the one entry whose removal helped val (+0.75 Fashion): one prompt on its plain default branch, which
+  the fallback's general tip answers better. Two rewrites moved it -0.38 and 0, so differences that
+  small are judge noise; don't tune wording to one hidden prompt.
+- `dress_better` used to answer makeup, hair, beards, kitchens, cars and slides ("more polished",
+  "more stylish") with clothes basics; its `not` list now keeps those out, and its branches answer
+  budget, looking expensive, work, colors and comfort, deferring to personal-style asks.
+- Naming current pieces ("wide-leg trousers, a suede jacket or a burgundy knit") lifted the
+  trends-into-style advice from 0.75 to 0.80 on dev: abstract advice loses to examples.
