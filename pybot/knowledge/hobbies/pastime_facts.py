@@ -4,6 +4,17 @@ identifying birds, and pottery without a kiln (ENTRIES, read by the knowledge mo
 _CHESS_PIECES = ["chess", "chess pieces", "knight", "knights", "bishop", "bishops", "rook", "rooks", "pawn", "pawns"]
 
 ENTRIES = [
+    {"id": "hobbies.crafts.storage",
+     "any": ["storage", "storing", "store my", "store all", "store them", "store it", "store the", "store your",
+             "store craft*", "organiz*", "organis*", "declutter*"],
+     "also": [["craft*", "art supplies", "yarn", "yarn stash", "fabric stash", "beads", "sewing supplies",
+               "sewing stuff", "scrapbook*", "washi tape", "paintbrushes"]],
+     "not": ["craft store", "craft stores", "beer", "beers", "softener", "aircraft", "business", "inventory"],
+     "answers": ["Clear, labeled stackable bins keep supplies visible, and a rolling cart with drawers holds paints, "
+                 "tools and small kits right where you work. Hang a pegboard for scissors, tape and ribbon, sort beads "
+                 "and buttons into tackle boxes or jars, and file paper and fabric upright on shelves or in magazine "
+                 "holders so you can see everything at a glance."],
+     "ask": "What kind of crafts do you do?"},
     {"id": "hobbies.chess.piece_moves",
      "any": ["move", "moves", "moving", "movement", "movements"],
      "also": [_CHESS_PIECES],

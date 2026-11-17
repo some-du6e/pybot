@@ -80,8 +80,8 @@ _TAKE = re.compile(
     r"|^(?:do you think|would you say) (?:that )?(?P<l>[a-z0-9 ]+?) (?:is|would be|could be|will be|are|might be) "
     r"(?:a |an )?" + _ADJ + _FIT + r" ?\?? ?$"
     # A stated plan is an ask for the take too: "I'm thinking about trying pottery."
-    r"|^(?:so |and |but )?(?:i am |i have been |i was )?(?:thinking|considering) (?:about |of )?(?:trying|taking up|"
-    r"starting|learning|getting into|picking up|doing) (?P<m>[a-z0-9 ]+?) ?$"
+    r"|^(?:so |and |but )?(?:i am |i have been |i was )?(?:thinking|considering) (?:about |of )?(?:(?:trying|taking up|"
+    r"starting|learning|getting into|picking up|doing) )?(?P<m>[a-z0-9 ]+?) ?$"
     r"|^(?:so |and |but )?i (?:have )?(?:always |really |long |been )?(?:want|wanted|wanting|would like|would love|might|"
     r"plan|am planning) to (?:try|take up|start|learn|get into|pick up)(?: how to)? (?P<n>[a-z0-9 ]+?) ?$")
 _TAKE_GROUPS = ("a", "a2", "b", "c", "c2", "d", "e", "f", "g", "h", "i", "i2", "j", "k", "l", "m", "n")
