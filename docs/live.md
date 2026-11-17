@@ -54,6 +54,21 @@ ask with no matching need keeps the fallback's ask-for-details reply.
 - Eval: dev unchanged (no dev prompt has these shapes), val +0.04 (1 better, 0 worse) from the
   hours module; daylight, broadcasters and meal times changed no val reply, so their value is
   for unseen prompts.
+- Built after that merge and dropped, because not one of the 1198 dev and val prompts reached
+  them (eval: 0 changed replies, gate +0.000): busy and quiet times by place (DMV, gym, post
+  office, airport, Disney, Costco), rush hour, usual event times (concerts, July 4th and New
+  Year fireworks, trick-or-treating, movie previews, Broadway curtain), West End and
+  longest-play records, and pointer needs for jobs, used cars, salons, libraries, museums,
+  civic lookups, comedy shows, mortgage rates, gold prices, outages ("Is Gmail down?"), school
+  closings, childcare, school ratings, alterations, printing, car services, phone repair,
+  worship, hospitals, post offices, salaries, bike rental, travel advisories and what's going
+  around. The pool's live asks are the ones the needs already cover, so a new need is worth
+  building only for a shape seen in dev; the bigger val gaps are elsewhere (Entertainment 31%
+  and Music 32% on val against 87% on dev).
+- Two traps from that work: a pattern like `r"car washes?"` misses "car wash" (write
+  `wash(?:es)?`), and a new need with a longer match steals an old one's asks ("How busy is the
+  post office right now?" left places.busy until the post-office need excluded busy words), so
+  rerun tests/test_live.py after every new need.
 
 ## Adding needs
 
