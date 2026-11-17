@@ -166,6 +166,24 @@ _ROWS = [
     ("inspiring", ["inspiring", "inspirational", "motivational", "motivating", "uplifting true"],
      "Inspiring films include The Pursuit of Happyness, Rocky, Hidden Figures, Good Will Hunting, Dead Poets Society, "
      "Forrest Gump, The Shawshank Redemption and Soul."),
+    ("reviews", ["review*", "ratings", "critics", "rotten tomatoes", "imdb", "letterboxd", "metacritic",
+                 "recommendation app*", "recommendation site*", "recommendation website*", "find good movies",
+                 "find good films", "discover movies", "discover new movies", "discover films", "movie apps",
+                 "film apps", "movie websites", "film websites", "movie sites", "film sites"],
+     "Rotten Tomatoes shows what critics think, IMDb and Letterboxd show how audiences rate a film, and Metacritic "
+     "averages the big reviews. For picks that suit you, browse Letterboxd lists, and JustWatch shows where each film "
+     "is streaming."),
+    ("movie_night", ["movie night ideas", "movie night idea", "ideas for a movie night", "ideas for movie night",
+                     "plan a movie night", "planning a movie night", "host a movie night", "hosting a movie night",
+                     "movie night theme*", "themed movie night*", "movie party", "make movie night"],
+     "For a fun movie night, pick a theme (a trilogy, a decade or one director), set up a snack bar with popcorn "
+     "toppings, dim the lights, pile on blankets and pillows, and let everyone vote from a shortlist of three films so "
+     "nobody spends an hour scrolling."),
+    ("upcoming", ["coming out", "upcoming", "release date*", "come out soon", "out soon", "coming soon",
+                  "new releases", "next year", "being released", "come out next"],
+     "IMDb's and Rotten Tomatoes' Coming Soon pages and the release calendars on Fandango or your cinema's app list "
+     "what's on the way, with trailers on YouTube. Big studio films are dated a year or more ahead, so the calendars "
+     "are reliable."),
     ("theaters", ["best movie theater*", "good movie theater*", "best cinema*", "good cinema*", "cinema chain*",
                   "movie theater chain*", "best place to watch movies", "best theaters", "best movie theatre*"],
      "The big US cinema chains are AMC, Regal and Cinemark, which have IMAX and Dolby Cinema screens for blockbusters, "
