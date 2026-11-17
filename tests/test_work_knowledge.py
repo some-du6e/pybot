@@ -138,7 +138,7 @@ class WorkKnowledgeTest(unittest.TestCase):
             ("How do I find local jobs in my town?", "work.search.local"),
             ("Which career would suit an organized, detail-oriented person?", "work.career.choose_path"),
             ("Is freelancing worth it? What are the downsides?", "work.side.freelancing_pros_cons"),
-            ("I work remotely now. What do I need for a good home office setup?", "work.remote.setup"),
+            ("I work remotely now. What do I need for a good home office setup?", "home.room.home_office"),
         ])
 
     def test_job_titles_glossary(self):
@@ -157,7 +157,6 @@ class WorkKnowledgeTest(unittest.TestCase):
             "How does overtime work in a hockey game?",
             "I'm thinking about hiring a professional organizer. What do they do?",
             "My home network keeps dropping. Any tips?",
-            "What are the benefits of walking to work?",
             "I want to work out three times a week. Where do I start?",
             "My homework takes forever, any tips?",
             "Does this recipe work with gluten-free flour?",

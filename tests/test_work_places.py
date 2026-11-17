@@ -32,6 +32,11 @@ class WorkPlacesTest(unittest.TestCase):
              "work.commute.stress"),
             ("Gas is so expensive. How can I spend less on commuting?", "work.commute.cost"),
             ("I want to start riding my bike to work. What are the advantages?", "work.commute.cycling_benefits"),
+            ("Is walking to the office every day good for you? What are the benefits?", "work.commute.walking_benefits"),
+            ("Why should I walk to work instead of driving?", "work.commute.walking_benefits"),
+            ("What are the benefits of walking to work?", "work.commute.walking_benefits"),
+            ("I'm thinking about biking to work instead of driving. What are the benefits?",
+             "work.commute.cycling_benefits"),
         ])
 
     def test_environments(self):
@@ -113,6 +118,8 @@ class WorkPlacesTest(unittest.TestCase):
             "I'm presenting at a conference next month. Any tips?",
             "How do I deal with a toxic workplace?",
             "How do time zones work?",
+            "Is it safe to walk to work after dark?",
+            "Should I walk or drive to the grocery store?",
             "My partner and I disagree on everything. What should we do?",
             "I'm negotiating the price of a used car. Any tips?",
             "Should I pay for training classes for my puppy?",

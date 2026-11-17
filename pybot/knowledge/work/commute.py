@@ -57,9 +57,22 @@ ENTRIES = [
      "also": [["benefit*", "advantage*", "pros", "good idea", "worth it", "why", "good for", "healthier", "reasons"]],
      "not": NOT_HERE + ["cons", "disadvantage*", "safe", "safety", "what do i need", "what should i wear", "gear",
                         "which bike", "what bike", "buy a bike", "lock"],
-     "weight": 0.1,
+     "weight": 0.2,  # "biking instead of driving" also fires the compare row commute.bike_walk_drive at 0.70
      "answers": ["Cycling to work builds exercise into your day, which is good for your heart, weight and mood, and in "
                  "a city it's often the fastest way to cover 2 to 8 miles because you skip traffic and parking. It "
                  "also saves money on gas, fares and parking and cuts your carbon footprint; a helmet, lights and a "
                  "solid lock are all you need to start. How far is your commute?"]},
+    {"id": "work.commute.walking_benefits",
+     "any": ["walk to work", "walking to work", "walk to the office", "walking to the office", "walk to my job",
+             "walk to my office", "walking commute", "commute on foot", "commuting on foot", "walk instead of driving",
+             "walking instead of driving", "walk my commute", "walk to and from work"],
+     "also": [["benefit*", "advantage*", "pros", "good idea", "worth it", "why", "good for", "healthier", "reasons",
+               "good for you", "healthy"]],
+     "not": NOT_HERE + ["cons", "disadvantage*", "safe", "safety", "shoes", "what should i wear", "rain", "snow",
+                        "dark", "how far", "how long"],
+     "weight": 0.2,  # the compare row commute.bike_walk_drive answers "walking instead of driving" at 0.70
+     "answers": ["Walking to work builds exercise into your day, which is good for your heart, weight and mood, and it "
+                 "lowers stress so you arrive more alert. It also saves money on gas and parking, cuts your carbon "
+                 "footprint and gives you time to think or listen to a podcast; walking part of the way, from a bus "
+                 "stop or a farther parking spot, counts too. How far is your commute?"]},
 ]
