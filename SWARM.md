@@ -21,10 +21,10 @@ change anything.
   more than 500 characters longer than its reference counts as a tie at most, so long answers
   stop paying off quickly.
 - Three sets, all from the same pool and topic mix:
-  - `dev` (899 prompts): yours to study, with references and per-prompt scores. On
+  - `dev` (898 prompts): yours to study, with references and per-prompt scores. On
     2026-11-17, 300 prompts moved here from val because dev was nearly solved: look for the
     new failures in your area (`swarm -n NAME report --main --category X --worst 25`).
-  - `val` (299): hidden. The merge gate reports only its total.
+  - `val` (300): hidden. The merge gate reports only its total.
   - `gold` (1000, SmolTalkBench itself): hidden from everyone but the coordinator. This is the
     number we report. It can only rise if your rules work on prompts nobody here has seen.
 
