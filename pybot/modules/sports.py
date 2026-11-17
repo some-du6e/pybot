@@ -525,6 +525,10 @@ _COACH = re.compile(r"(?:^| )(?:i coach|we coach|coaching|(?:a|the|new|youth|vol
                     r"|basketball|baseball|football|volleyball|hockey|softball|little league) coach|coach (?:of|for)"
                     r"|my (?:players|team|squad|athletes|kids team)|our (?:players|team|squad))(?= |$|\?)")
 COACH_ASPECTS = frozenset(["improve", "training", "beginner", "warmup"])
+# Games for kids at a holiday, party or outing are not team practice (task #276).
+_FAMILY_GAMES = re.compile(r"(?:^| )(?:easter|christmas|halloween|thanksgiving|holiday|holidays|birthday|party|parties"
+                           r"|picnic|picnics|sleepover|rainy day|road trip|family|reunion|camping|beach|wedding|shower"
+                           r"|classroom|recess|indoor games|backyard)(?= |$|\?)")
 # A captain or someone motivating the others: motivation and bounce-back asks get the team answer.
 _LEADER = re.compile(r"(?:^| )(?:captain|co captain|team leader)(?= |$)"
                      r"|motivat\w* (?:my|the|our) (?:\w+ )?(?:team|teammates|players|squad|kids|girls|boys|athletes)(?= |$)"
@@ -1189,6 +1193,8 @@ class Sports(object):
             aspect = "age"
         if aspect in COACH_ASPECTS and _COACH.search(text):
             aspect = "coaching"
+        if aspect == "coaching" and _FAMILY_GAMES.search(text) and not (_COACH.search(text) or _SIT_COACH.search(text)):
+            return []
         fuel = aspect == "hydration" or (aspect or "").startswith("nutrition") and aspect != "nutrition_snacks"
         if (aspect in SPECTATE_ASPECTS or fuel) and _WATCHING.search(text) and not _PLAYING.search(text):
             aspect = "spectator"

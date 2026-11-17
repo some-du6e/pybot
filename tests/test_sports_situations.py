@@ -217,3 +217,22 @@ class SportsTeamKindsTest(unittest.TestCase):
     def test_better_is_not_betting(self):
         self.assertNotEqual(self.reply("Are team sports better than solo sports for adults?")[1], "sports.betting")
         self.assertEqual(self.reply("Is sports betting legal where I live?")[1], "sports.betting")
+
+
+class SportsNearMissTest(unittest.TestCase):
+    def reply(self, msg):
+        return Bot(seed=3).respond(msg)
+
+    def test_family_games_are_not_practice(self):
+        for msg in ["What are some fun Easter games for the kids?",
+                    "I'm planning a birthday party. What are some fun games for the kids?",
+                    "We're having a picnic. Any good outdoor games for the kids?"]:
+            self.assertNotIn("coaching", self.reply(msg).note or "", msg)
+        self.assertEqual(self.reply("I coach a U10 soccer team. What are some fun games for the kids?").note,
+                         "soccer.coaching")
+
+    def test_brief_near_misses(self):
+        c = self.reply("What's the best fantasy sports app?")
+        self.assertFalse(c.module == "sports_injuries" or (c.note or "") in ("sports.score_apps", "generic.nutrition"), c.note)
+        c = self.reply("I'm watching the game at a bar tonight. What should I order?")
+        self.assertFalse((c.note or "").endswith((".beginner", ".improve", ".compete", ".coaching")), c.note)

@@ -97,7 +97,8 @@ ENTRIES = [
      "any": ["app", "apps"],
      "also": [["score", "scores", "standings", "sports news", "follow sports", "sports updates", "live scores", "game scores",
                "sports app", "sports apps"]],
-     "not": ["test", "tests", "credit", "exam", "exams", "sat", "act", "gre", "school", "grades", "blood", "lab", "golf"],
+     "not": ["test", "tests", "credit", "exam", "exams", "sat", "act", "gre", "school", "grades", "blood", "lab", "golf",
+             "fantasy"],
      "answers": ["ESPN and theScore are the most popular all-round sports apps, with live scores, alerts and news, and "
                  "Yahoo Sports and CBS Sports are good too. For soccer, FotMob and OneFootball are favorites, and each "
                  "league's own app, like the NBA or MLB app, has the most detail for that sport."]},
