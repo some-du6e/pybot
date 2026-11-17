@@ -1,9 +1,12 @@
 """Education sweep (task #202): learning a language, homework from the parent's side, focus while
-studying and notes by hand or on a laptop.
+studying, notes by hand or on a laptop, degrees and certificates, trade school, paying for school,
+adults going back, majors and applications, homeschooling, grades and tests, tutoring and clubs,
+teacher asks and parents helping kids learn at home.
 
 PROBE_LANDS come from tests/probes_education.py, LANDS are phrasings written after the entries, and
 NEAR_MISSES are messages from other areas that share a trigger word (body language, a shy child at a
-party, a teen's phone, learning to drive, a programming language)."""
+party, a teen's phone, learning to drive, a programming language, a job-offer scam, a wedding's cost,
+a fantasy-football trade, a boss who won't reply)."""
 
 import unittest
 
@@ -16,7 +19,15 @@ except ImportError:  # run as a top-level module
 
 # What this sweep added or moved.
 PREFIX = ("education.languages.", "education.homework.", "education.focus.", "education.notes.hand_or_laptop",
-          "school.language.how_long_to_learn")
+          "school.language.how_long_to_learn", "education.degrees.", "education.trades.", "education.aid.",
+          "education.returning.", "education.choose.", "education.college.essay_length",
+          "education.college.common_app_checklist", "education.homeschool.", "education.grades.",
+          "education.exams.english_tests", "education.exams.retakes", "education.exams.sleep_before",
+          "education.tutor.", "education.school.clubs", "education.teach.motivate_students",
+          "education.teach.mindfulness", "education.teach.ell", "education.teach.classroom_culture",
+          "education.teach.struggling_students", "education.teach.kindness", "education.teach.writing",
+          "education.teach.brain_breaks", "education.teach.own_time", "education.teach.topic_lesson",
+          "education.home.", "education.class.no_reply", "edu.big_small_college", "edu.certificate_diploma")
 
 
 def ask(msg):
@@ -49,6 +60,73 @@ PROBE_LANDS = [
     ("How can I study for long hours without getting bored?", "education.focus.long_sessions"),
     ("Is it better to take notes by hand or on a laptop?", "education.notes.hand_or_laptop"),
     ("How can I be more confident when speaking in class?", "education.class.raise_hand"),
+    ("Are online degrees respected by employers?", "education.degrees.online_respected"),
+    ("How do I know if an online course is legit?", "education.degrees.course_legit"),
+    ("Can I get a job with just an online certificate?", "education.degrees.certificate_job"),
+    ("Is a Google career certificate worth it?", "education.degrees.google_certificate"),
+    ("How much does a master's degree cost?", "education.degrees.cost"),
+    ("How long does it take to get an associate degree?", "education.degrees.how_long"),
+    ("Is a community college degree respected?", "education.degrees.community_college_respected"),
+    ("What's the difference between a certificate and a diploma?", "edu.certificate_diploma"),
+    ("What are the most useful college majors?", "education.choose.useful_majors"),
+    ("Should I go to a big university or a small college?", "edu.big_small_college"),
+    ("I'm trying to decide between two colleges. What should I consider?", "education.college.choose"),
+    ("Is it okay to start college undecided?", "education.college.major"),
+    ("Can I change my major later?", "education.college.major"),
+    ("How long should a college essay be?", "education.college.essay_length"),
+    ("I'm filling out the Common App. What do I need to have ready?", "education.college.common_app_checklist"),
+    ("I'm a student and I'm worried about student loans. How can I avoid too much debt?",
+     "education.aid.avoid_debt"),
+    ("How do I write a scholarship essay?", "education.aid.scholarship_essay"),
+    ("Are there scholarships for adults going back to school?", "education.aid.adult_scholarships"),
+    ("Should I take out private student loans?", "education.aid.private_loans"),
+    ("I'm taking the TOEFL next month. Any tips?", "education.exams.english_tests"),
+    ("How many times can you take the SAT?", "education.exams.retakes"),
+    ("I failed a class this semester. What should I do?", "education.grades.failed_class"),
+    ("My grades are slipping. How can I get back on track?", "education.study.grades"),
+    ("I'm a mom and I want to finish my degree. How can I manage it with kids?", "education.returning.with_kids"),
+    ("I dropped out of college years ago. Can I go back?", "education.returning.dropped_out"),
+    ("Can I go to college online while working full time?", "education.returning.online_while_working"),
+    ("I'm thinking about trade school instead of college. Is it a good idea?", "education.trades.vs_college"),
+    ("What are the best trades to learn?", "education.trades.best"),
+    ("How much does trade school cost?", "education.trades.cost"),
+    ("How much does a tutor cost?", "education.study.tutor"),
+    ("I want to become a tutor. How do I get started?", "education.tutor.become"),
+    ("My daughter is nervous about her first day of high school. How can I help?",
+     "education.parents.new_school_level"),
+    ("What clubs should I join in high school?", "education.school.clubs"),
+    ("What are the pros and cons of homeschooling?", "education.homeschool.pros_cons"),
+    ("Is homeschooling legal everywhere?", "education.homeschool.legal"),
+    ("How do homeschooled kids make friends?", "education.homeschool.social"),
+    ("What curriculum is best for homeschooling?", "education.homeschool.curriculum"),
+    ("I'm a teacher and I'm looking for ways to motivate my students. Any ideas?",
+     "education.teach.motivate_students"),
+    ("I'm a teacher and I'm interested in using mindfulness in my classroom. How can I start?",
+     "education.teach.mindfulness"),
+    ("I'm a teacher and I'm looking for ways to support English language learners in my class.",
+     "education.teach.ell"),
+    ("I'm a teacher and I'm looking for ways to build a positive classroom culture.",
+     "education.teach.classroom_culture"),
+    ("I'm a teacher and I'm looking for ways to help students who are struggling.",
+     "education.teach.struggling_students"),
+    ("I'm a teacher and I want to teach my students about kindness. Any activities?", "education.teach.kindness"),
+    ("I'm a teacher and I'm looking for ways to teach writing to my students.", "education.teach.writing"),
+    ("I'm a teacher and I'm looking for some good brain break ideas.", "education.teach.brain_breaks"),
+    ("I'm a teacher and I'm looking for ways to manage my time better.", "education.teach.own_time"),
+    ("I'm a teacher and I'm looking for some end of the year activities.", "education.school.last_day"),
+    ("I'm a teacher and I need ideas for teaching about climate change.", "education.teach.topic_lesson"),
+    ("I'm looking for ways to make learning fun for my kids at home.", "education.home.learning_fun"),
+    ("I'm a parent and I'm looking for ways to help my child with reading. Any suggestions?",
+     "education.home.help_reading"),
+    ("I'm looking for ways to help my child with math at home.", "education.home.help_math"),
+    ("I'm looking for some educational activities for my toddler.", "education.home.learning_fun"),
+    ("I'm looking for ways to get my kids excited about science.", "education.home.science"),
+    ("I'm studying for my SATs and I'm feeling really stressed. Do you have any tips?",
+     "education.exams.test_anxiety"),
+    ("I'm having trouble with my online class. The professor isn't responding to my emails. What should I do?",
+     "education.class.no_reply"),
+    ("I'm studying for my final exams. How many hours should I sleep the night before?",
+     "education.exams.sleep_before"),
 ]
 
 LANDS = [
@@ -91,6 +169,28 @@ LANDS = [
     ("I work full time and I'm always too tired to study at night. Any tips?", "education.focus.tired"),
     ("Should I type my notes or write them by hand?", "education.notes.hand_or_laptop"),
     ("Is it better to take notes on an iPad or on paper?", "education.notes.hand_or_laptop"),
+    ("Do employers take online degrees seriously?", "education.degrees.online_respected"),
+    ("Is this coding bootcamp legit or a scam?", "education.degrees.course_legit"),
+    ("How many years is a PhD?", "education.degrees.how_long"),
+    ("How much does college cost per year?", "education.degrees.cost"),
+    ("Is it embarrassing to go to community college?", "education.degrees.community_college_respected"),
+    ("Should I go to a small liberal arts college or a big state school?", "edu.big_small_college"),
+    ("I want to switch my major to nursing. Is it too late?", "education.college.major"),
+    ("How many words is the Common App essay?", "education.college.essay_length"),
+    ("Is it smart to take out private loans for college?", "education.aid.private_loans"),
+    ("Can a single mom get grants to go back to school?", "education.aid.adult_scholarships"),
+    ("How do I prepare for the IELTS?", "education.exams.english_tests"),
+    ("How many times can I take the ACT?", "education.exams.retakes"),
+    ("I'm failing calculus. What should I do?", "education.grades.failed_class"),
+    ("How do I start a tutoring business?", "education.tutor.become"),
+    ("Which clubs should I join as a college freshman?", "education.school.clubs"),
+    ("How long is trade school?", "education.trades.how_long"),
+    ("Do you need a teaching degree to homeschool?", "education.homeschool.legal"),
+    ("How many hours a day should I homeschool?", "education.homeschool.hours"),
+    ("How much does homeschooling cost?", "education.homeschool.cost"),
+    ("I left college five years ago. How do I go back?", "education.returning.dropped_out"),
+    ("Can I study online while working a full-time job?", "education.returning.online_while_working"),
+    ("I'm a student and my professor is not responding to my emails.", "education.class.no_reply"),
 ]
 
 NEAR_MISSES = [
@@ -113,6 +213,28 @@ NEAR_MISSES = [
     "I'm learning Spanish and I want to watch some shows in Spanish. What should I watch?",
     "I have too much homework and I'm stressed out.",
     "What's the best age for kids to start piano lessons?",
+    "Is this website legit? I want to buy shoes from it.",
+    "How do I know if a job offer is a scam?",
+    "How much does a wedding cost?",
+    "What's the best trade-in value for my car?",
+    "Should I trade my running back in fantasy football?",
+    "What clubs are good for golf beginners?",
+    "Should I join a book club?",
+    "I failed my driving test. What now?",
+    "My son is failing math. What should I do?",
+    "How many times can you reuse cooking oil?",
+    "How much do personal trainers charge per hour?",
+    "How do I make friends as an adult?",
+    "My kids are going back to school next week. What should I buy?",
+    "How long does it take to become a doctor?",
+    "How can I practice mindfulness at work?",
+    "How do I build rapport with a new client?",
+    "How can I manage my time better at work?",
+    "My boss is not responding to my emails. What should I do?",
+    "How many hours of sleep does a teenager need?",
+    "I'm stressed about work. What can I do?",
+    "How can I learn at home for free?",
+    "I want to lose weight by the end of the year. How?",
 ]
 
 
@@ -156,6 +278,23 @@ class EducationSweep202Test(unittest.TestCase):
         self.assertIn("your phone", ask("Homework takes me forever every night.").text)
         self.assertIn("For a teen", ask("Should I check my teenager's homework every night?").text)
         self.assertTrue(ask("Should I check my 7 year old's homework?").text.startswith("Yes"))
+
+    def test_verdicts_follow_the_worry(self):
+        self.assertTrue(ask("Is it embarrassing to go to community college?").text.startswith("Not at all"))
+        self.assertTrue(ask("Is a community college degree respected?").text.startswith("Yes"))
+        self.assertTrue(ask("Is it bad to be undeclared in college?").text.startswith("Not at all"))
+        self.assertTrue(ask("Can I change my major later?").text.startswith("Yes"))
+        self.assertTrue(ask("I left college five years ago. How do I go back?").text.startswith("It's common"))
+
+    def test_facets_pick_their_answer(self):
+        self.assertIn("five to six years", ask("How many years is a PhD?").text)
+        self.assertIn("$60,000", ask("How much does a master's degree cost?").text)
+        self.assertIn("Up to 12 times", ask("How many times can I take the ACT?").text)
+        self.assertIn("21 days", ask("Can I retake the GRE?").text)
+        self.assertIn("$25 to $80 an hour", ask("How much does a tutor cost?").text)
+        self.assertTrue(ask("Is homeschooling legal everywhere?").text.startswith("Not everywhere"))
+        self.assertIn("NASA Climate Kids", ask("I'm a teacher and I need ideas for teaching about climate change.").text)
+        self.assertIn("picture books", ask("I'm looking for some educational activities for my toddler.").text)
 
     def test_scripts_follow_the_language(self):
         self.assertIn("33 letters", ask("I want to learn Russian but the alphabet looks scary. How do I learn it?").text)

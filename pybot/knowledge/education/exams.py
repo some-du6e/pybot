@@ -60,8 +60,10 @@ ENTRIES = [
      "any": ["test anxiety", "exam anxiety", "exam stress", "test stress", "testing anxiety", "nervous before",
              "nervous about", "anxious before", "anxious about", "freeze up", "freeze during", "go blank",
              "goes blank", "mind goes blank", "blank out", "nerves", "panic", "stressed about", "scared of",
-             "worried about", "freak out"],
-     "also": [TEST + ["sat", "act", "testing", "test taking"]],
+             "worried about", "freak out", "stressed", "stressing", "stressed out", "so stressed", "really stressed",
+             "feeling stressed", "anxious", "nervous", "overwhelmed", "dreading"],
+     "also": [TEST + ["sat", "sats", "act", "acts", "testing", "test taking", "gre", "mcat", "lsat", "gmat",
+                      "bar exam", "boards", "board exam"]],
      "not": ["covid", "pregnancy", "blood test", "medical test", "dna test", "driving test", "driver's test",
              "road test", "my son", "my daughter", "my child", "my kid", "dog", "cat"],
      "answers": ["Test nerves are normal, and practice is the best cure: do timed past papers under test conditions "

@@ -121,4 +121,22 @@ ENTRIES = [
                  "Illustrata, which teaches entirely in easy Latin. Duolingo has a free beginner course, the "
                  "Legentibus app has graded readers, and The Latin Library website has free classical texts once "
                  "you're reading."]},
+    {"id": "education.class.no_reply",
+     "any": ["not responding", "is not responding", "not answering", "will not respond", "will not answer",
+             "will not reply", "ignoring my emails", "ignores my emails", "ignoring my email", "ignoring me",
+             "no response", "has not replied", "has not responded", "has not answered", "not replying",
+             "never replies", "never responds", "never answers", "does not reply", "does not respond",
+             "does not answer", "did not reply", "did not respond", "no reply", "not gotten a reply",
+             "not heard back", "have not heard back", "not getting back to me", "never gets back to me",
+             "has not gotten back to me", "slow to respond", "takes forever to respond", "takes forever to reply"],
+     "also": [["professor", "professors", "teacher", "teachers", "instructor", "instructors", "tutor", "ta",
+               "advisor", "adviser", "lecturer", "teaching assistant", "dean", "counselor"]],
+     "not": ["my son's", "my daughter's", "my child's", "my kid's", "boss", "manager", "landlord", "client",
+             "doctor", "my students", "as a teacher", "i am a teacher"],
+     "answers": ["Give it two or three school days, then send a short, polite follow-up that restates your question, "
+                 "with your class and section in the subject line. If it's urgent, try office hours, the course "
+                 "message board, a TA or the department office, and check the syllabus for the way they prefer to be "
+                 "contacted. Keep copies of your emails in case you need to show you asked for help."],
+     "weight": 0.1,
+     "ask": ""},
 ]

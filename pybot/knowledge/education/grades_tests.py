@@ -91,4 +91,18 @@ ENTRIES = [
      "answers": [_retake],
      "weight": 0.1,
      "ask": ""},
+    {"id": "education.exams.sleep_before",
+     "any": ["sleep the night before", "sleep before an exam", "sleep before a test", "sleep before my exam",
+             "sleep before my test", "sleep before the exam", "sleep before the test", "sleep before exams",
+             "sleep before finals", "hours of sleep", "how much sleep", "how many hours should i sleep",
+             "how many hours of sleep", "how long should i sleep", "sleep before the sat", "sleep before the act",
+             "go to bed early", "what time should i go to bed", "when should i go to bed", "nap before"],
+     "also": [TEST + ["sat", "sats", "act", "studying", "study", "exam day", "test day"]],
+     "not": MY_KID + ["baby", "toddler", "newborn", "sleep study", "drug test", "blood test"],
+     "answers": ["Aim for a full night, about 7 to 9 hours, or 8 to 10 for teens, since sleep is when your brain "
+                 "locks in what you studied, and an all-nighter usually costs more points than the extra review "
+                 "gains. Stop studying an hour before bed, keep your usual bedtime, and do a light review over "
+                 "breakfast instead."],
+     "weight": 0.1,
+     "ask": ""},
 ]
