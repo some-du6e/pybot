@@ -23,6 +23,11 @@ class NumberNamesTest(unittest.TestCase):
         ]:
             self.assertEqual(note(msg), want, msg)
 
+    def test_biggest_everyday_number(self):
+        self.assertEqual(note("What's the largest number people actually use in real life?"),
+                         "school.math.biggest_everyday_number")
+        self.assertEqual(note("Is there a biggest number?"), "school.math.biggest_number")
+
     def test_other_senses_of_gross(self):
         for msg in ["That movie was gross. What is gross?", "What is gross income?"]:
             self.assertNotEqual(note(msg), "glossary.def:gross", msg)

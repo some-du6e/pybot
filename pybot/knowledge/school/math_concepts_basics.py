@@ -64,6 +64,18 @@ ENTRIES = [
      "answers": ["To find the volume of a box (a rectangular prism), multiply length × width × height: a box 4 cm "
                  "long, 3 cm wide and 2 cm high holds 4 × 3 × 2 = 24 cubic centimeters. For a cube all three are "
                  "the same, so a 3 cm cube is 3 × 3 × 3 = 27 cm³. Volume is always in cubic units."]},
+    # "the biggest number used in everyday life" wants the big numbers people meet, not infinity.
+    {"id": "school.math.biggest_everyday_number",
+     "any": ["biggest number", "largest number", "highest number", "biggest numbers", "largest numbers"],
+     "also": [["everyday", "every day", "day to day", "daily life", "real life", "normal life", "actually use",
+               "we use", "people use", "used in", "commonly used", "in the news", "regular life"]],
+     "not": ["lottery", "phone", "jersey", "dice", "powerball", "bingo", "card", "excel", "calculator", "sequence",
+             "pattern", "list", "these numbers", "which number", "of these", "my numbers", "sudoku", "score"],
+     "weight": 0.05,
+     "answers": ["In everyday life, the biggest numbers most people meet are billions and trillions: the world has "
+                 "about 8 billion people, and national budgets and debts run into the trillions of dollars. Science "
+                 "names bigger ones, like a quadrillion or a googol (1 followed by 100 zeros), but there's no largest "
+                 "number at all."]},
     {"id": "school.math.biggest_number",
      "any": ["biggest number", "largest number", "highest number", "greatest number", "numbers ever end",
              "do numbers end", "numbers go on forever", "do numbers go on", "count forever", "count to infinity",
