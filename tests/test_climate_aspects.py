@@ -38,6 +38,19 @@ LANDS = [
     ("I'm anxious about climate change. How do I cope?", "school.climate.anxiety"),
     ("Climate change makes me feel hopeless. Is that normal?", "school.climate.anxiety"),
     ("I'm worried about climate change. Should I stop eating meat?", "school.climate.diet"),
+    ("I'm learning about climate zones in school. What is the climate zone near the poles called?",
+     "school.climate.zones_poles"),
+    ("Which climate zone has four seasons?", "school.climate.zones_four_seasons"),
+    ("Which climate zone do most people live in?", "school.climate.zones_most_people"),
+    ("I'm learning about climate zones in school. How many climate zones are there?", "school.climate.zones_how_many"),
+    ("What determines a climate zone?", "school.climate.zones_why"),
+    ("Why do we have different climate zones?", "school.climate.zones_why"),
+    ("What climate zone is near the equator?", "school.climate.zones_equator"),
+    ("I'm worried about climate change. Which countries pollute the most?", "school.climate.top_emitters"),
+    ("Which country is the biggest emitter of CO2?", "school.climate.top_emitters"),
+    ("I'm worried about climate change. How does deforestation affect it?", "school.climate.deforestation"),
+    ("What happens if the earth gets 2 degrees warmer?", "school.climate.two_degrees"),
+    ("What's the difference between 1.5 and 2 degrees of warming?", "school.climate.two_degrees"),
 ]
 
 PLACES = [
@@ -91,6 +104,11 @@ NEAR_MISSES = [
     "What is the wettest place on Earth?",
     "Which state has the warmest climate in the US?",
     "Which country has the best climate?",
+    "Why is it hot near the equator?",
+    "What is the climate like at the poles?",
+    "Which hotel has the best four seasons view?",
+    "Should I set my oven 2 degrees higher?",
+    "Which city has the most pollution?",
 ]
 
 

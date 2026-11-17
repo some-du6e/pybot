@@ -121,7 +121,7 @@ _POLLUTION = [
                  "busy roads and in parks, where pollution is lowest."],
      "ask": "", "weight": 0.16},
     {"id": "school.pollution.most_polluted", "any": ["most polluted", "worst air", "dirtiest air", "worst pollution",
-                                                    "highest pollution", "most pollution", "most smog"],
+                                                    "highest pollution", "most smog"],
      "also": [["country", "countries", "city", "cities", "place", "places", "capital", "capitals", "world",
                "on earth", "nation", "nations"]],
      "not": ["river", "rivers", "ocean", "oceans", "sea", "beach*", "lake*", "my city", "in my area", "near me",

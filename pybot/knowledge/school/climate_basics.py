@@ -36,6 +36,7 @@ ENTRIES = [
                "why", "problem", "consequences"]],
      "not": ["my yard", "my garden", "backyard", "permit", "chainsaw", "how to cut", "how do i cut",
              "christmas tree", "firewood", "stump", "should i cut"],
+     "weight": 0.04,  # over the general climate effects entry when the ask names deforestation
      "answers": ["Trees soak up carbon dioxide as they grow and store the carbon in their wood, so cutting down "
                  "forests warms the climate twice over: the forests stop absorbing CO2, and burning or rotting the "
                  "wood releases what they stored. Deforestation causes roughly a tenth of the world's greenhouse "
