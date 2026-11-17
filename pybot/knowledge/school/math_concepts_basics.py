@@ -135,13 +135,4 @@ ENTRIES = [
      "answers": ["The three angles of any triangle always add up to 180 degrees, so if two are 90° and 60°, the third "
                  "must be 30°. Any four-sided shape, like a square or rectangle, adds up to 360°, and a full circle is "
                  "also 360°."]},
-    {"id": "school.math.times_tables",
-     "any": ["times tables", "times table", "multiplication tables", "multiplication table", "multiplication facts",
-             "learn my tables", "memorize multiplication", "memorise multiplication"],
-     "also": [["learn", "learning", "memorize", "memorise", "remember", "practice", "help", "tips", "best way", "how",
-               "quickly", "fast", "easier"]],
-     "answers": ["Learn them one table at a time, starting with the easy 2s, 5s and 10s, and use patterns: in the 9s the "
-                 "digits always add up to 9 (9 × 3 = 27), and the 4s are just the 2s doubled. Practice a few minutes a "
-                 "day with flashcards, songs or a game, say them out loud, and remember that 3 × 7 is the same as "
-                 "7 × 3, which halves what you need to learn."]},
 ]

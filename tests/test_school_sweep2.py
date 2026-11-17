@@ -215,7 +215,6 @@ LANDS = [
     ('How do you add fractions?', 'school.math.add_fractions'),
     ('How many degrees are in a triangle?', 'school.math.angle_sums'),
     ('How do you multiply fractions?', 'school.math.multiply_fractions'),
-    ("What's the best way to learn my times tables?", 'school.math.times_tables'),
     ('How do you convert a fraction to a decimal?', 'school.math.fraction_decimal_convert'),
     ('How many people have walked on the Moon?', 'school.space.moonwalkers'),
     ('What is a space probe?', 'glossary.def:space probe'),
