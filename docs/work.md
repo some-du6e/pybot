@@ -36,7 +36,27 @@ How the entries are built:
 - become.py has no "does a X need" or "I work as a X" triggers: "does a vet need to see my dog" is a
   pet question and "I work as a nurse" already has the job.
 - "it" (the pronoun) is never a field word; IT matches as "it support", "career in it", "it jobs".
-- Soft skills, communication, stress, work-life balance, breaks and commuting are task #38, not here.
+- Soft skills, communication, stress, work-life balance, breaks and commuting are task #38 (below).
+
+## Workplace people skills (task #38)
+
+| file             | covers                                                                          |
+|------------------|---------------------------------------------------------------------------------|
+| _people.py       | shared gates: COWORKER, BOSS, TEAM, WORK; FAMILY, FRIENDS, SCHOOL, SPORT `not` lists; IMPROVE asks |
+| relationships.py | vendors missing deadlines, vendor relations, difficult clients, scope changes, client trust, customer service skills, team / coworker / manager communication, work friendships, professional email, speaking up in meetings |
+| conflict.py      | arguments, mediating two employees, rude or undermining coworkers, slackers, credit-taking, gossip, office politics, disagreeing with the boss, micromanagers, bad bosses, interrupting, chatty coworkers |
+| feedback.py      | giving feedback (SBI), taking criticism, asking for feedback, a manager with an underperformer |
+| teams.py         | teamwork and trust, morale, team-building ideas, new managers, motivating a team, one-on-ones (both sides), recognition, feeling unappreciated, delegating, meetings |
+
+- Every entry needs a person or setting at work (`also`) and carries `not` lists for family, school
+  and sports. Bare "work" is never a gate word ("how does communication work in bees").
+- The sports module answers a bare "my team" ask (team building, motivation, trust) as coaching at
+  0.70, so team-gated entries carry weight 0.1 to 0.18; a sport word in the message leaves it to sports.
+- Each answer ends with its own short follow-up question. Without one, `modules/follow_up.py` appends
+  the fallback topic's question, which is often wrong here (a vendor answer got "What tends to eat up
+  most of your time?").
+- First round: vendor deadlines 0.08 -> 0.92, coworker and team communication 0.80/0.75 -> 0.95/0.90;
+  only 2 val replies changed, so these asks are rare in val.
 
 What the gate showed: the first round (the dev Work asks plus their obvious variants) gained +1.17
 total; later rounds of broader phrasings each changed only one hidden val reply (+0.05 to +0.06), so
