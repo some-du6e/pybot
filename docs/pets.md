@@ -85,6 +85,12 @@ Notes:
   process ("How does it work?" after an adoption context), readiness and what to consider. Dogs
   borrow these cells too (`ADOPTION`); no dog entry covers them. The catch-all `adopt` stays "": a
   single process cell for every adoption ask lost a val reply earlier.
+- Knowledge entries take four adoption asks the cells missed (task #598, eval dev +0.15, val +0.06):
+  what to bring and which papers (`adoption_day.py`, "what" asks only, so "Should I bring my dog to
+  meet him?" passes), how long adopting takes or whether the pet goes home that day (same file),
+  breed rescues and purebreds at shelters (`breed_rescue.py`, needs a breed name, so "Where can I
+  adopt a dog?" stays with adopt_where), and a grown pet for an older owner (`older_owner.py`, needs
+  a choosing phrase, so health asks about grandma's old dog pass).
 - "What kind of toys/cage/food" is not a breeds ask (`_NOT_BREED`), and "What fish are good for
   beginners?" is (the fish breeds cell lists beginner species).
 - Bisecting the pet row on val (blank half the cells, eval, repeat) took four evals and found
