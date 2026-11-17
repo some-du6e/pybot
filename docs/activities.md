@@ -59,3 +59,5 @@ Exercise, dance, water and winter activities are rows in the sports tables, answ
   dev or val reply. Filling popular-sport gaps (popular, benefits, safety, age) was the first change
   to move a val reply (+0.010 val): the common asks about common sports carry over, rare activities don't. To find gaps, print which popular sports lack a cell (loop over
   `sports._BY_ID` after `sports._load()`) and fill them with extension entries.
+- A generic "what's the first step / what should I do first" beginner pattern lost a val reply, so
+  only the running row holds a first-step skill (checkup, fitted shoes, walk-run intervals).
