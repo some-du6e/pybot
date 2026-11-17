@@ -182,6 +182,12 @@ SENSES = [
         r"|fronts|climate|climates|air|wind|winds|temperatures|temperature|outside|out|winter|winters"
         r"|season|seasons|months|room|rooms|house|houses|places|place|water|rain|hands|toes|ears)",
     )),
+    # A cold sore, a sore throat, sore eyes: not muscles sore after a workout.
+    ("sore sores", ("fitness.",), (
+        r"(?:cold|canker|mouth|bed|pressure|saddle|eye) @",
+        r"@ (?:throat|throats|eyes|eye|loser|losers|spot|subject|point|gums|gum|tooth|teeth|mouth|nipples"
+        r"|breasts|lip|lips|tongue|ear|ears|nose|from coughing)",
+    )),
     # The illness: not cold weather.
     ("cold colds", ("weather.", "school.", "fashion.", "ideas.", "travel.", "earth."), (
         r"@ (?:medicine|medicines|remedy|remedies|symptoms|symptom|virus|chills|tablets|meds|pills|cough"
@@ -426,6 +432,13 @@ SENSES = [
         r"@ (?:a|the) (?:idea|kiss|bug|flag|camera|evidence)",
     )),
 
+    # School or exercise resuming: not a resume (CV).
+    ("resume resumes", ("work.",), (
+        r"(?:will|would|does|did|can|could|should|to|classes|class|lessons|practice|play|service|services"
+        r"|flights|trains|operations|construction) @",
+        r"@ (?:normal|exercise|exercising|training|running|working out|playing|eating|my normal|normal"
+        r"|activities|driving|classes|my studies|studying|lifting|sports|school after|school on|school in)",
+    )),
     # "relative to", relative humidity: not family.
     ("relative", ("family.",), (
         r"@ (?:to|humidity|pronoun|pronouns|clause|clauses|velocity|motion|density|terms|size|position"
