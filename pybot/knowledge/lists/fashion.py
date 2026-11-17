@@ -195,7 +195,7 @@ LISTS = [
              "clothes for home", "pajama*", "sweatpants", "joggers", "lounge set*", "comfortable outfit*"],
      "not": ["exercis*", "workout*", "work out", "working out", "gym", "running", "yoga", "hik*", "sport*",
              "to work", "for work", "at work", "office", "job", "workplace", "pregnan*", "maternity", "travel*",
-             "trip", "vacation", "plane", "flight"],
+             "trip", "vacation", "plane", "flight", "camping", "camp", "outdoors", "trail*", "backpacking", "heatwave", "hot day", "car ride", "bus ride", "long drive", "sightseeing"],
      "answers": ["Popular loungewear includes joggers or sweatpants, hoodies and sweatshirts, soft cotton "
                  "T-shirts, leggings, matching knit lounge sets, pajama sets and cozy cardigans. Look for soft, "
                  "breathable fabrics like cotton, modal or fleece."]},

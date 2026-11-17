@@ -66,3 +66,31 @@ class FashionGoalsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ComfortSettingTest(unittest.TestCase):
+    """Comfortable clothes for a setting other entries don't cover (fashion/comfort.py)."""
+
+    HITS = [
+        ("What are comfortable clothes for a heatwave?", "linen"),
+        ("I want comfortable clothes for a weekend of camping. What should I pack to wear?", "moisture-wicking"),
+        ("Any comfortable outfit ideas for a long bus ride?", "stretchy layers"),
+    ]
+    # Settings that belong to other entries keep them.
+    OTHERS = [
+        "I'm looking for comfortable clothes to wear at home. What are some popular options?",
+        "What are some comfortable clothes for working out at the gym?",
+        "I need comfortable clothes for my flight to Tokyo. Any tips?",
+    ]
+
+    def test_settings(self):
+        for msg, word in self.HITS:
+            with self.subTest(msg=msg):
+                c = Bot(seed=1).respond(msg)
+                self.assertEqual(c.note, "fashion.comfort.setting")
+                self.assertIn(word, c.text)
+
+    def test_other_settings_keep_their_entries(self):
+        for msg in self.OTHERS:
+            with self.subTest(msg=msg):
+                self.assertNotEqual(Bot(seed=1).respond(msg).note, "fashion.comfort.setting")
