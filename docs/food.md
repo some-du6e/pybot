@@ -57,7 +57,7 @@ night" (not a cold), and outfit questions for dinner parties and fancy restauran
 
 ## "Is X healthy?" (`pybot/modules/food_verdicts.py`)
 
-About 60 foods with a verdict kind (good, usually, in moderation, limit, depends) and a text with numbers.
+65 food rows (267 names) with a verdict kind (good, usually, in moderation, limit, depends) and a text with numbers.
 It answers only when the food is what the ask judges: "Are eggs good for you?", "Is it bad to drink soda
 every day?", "I love cheese, but is it bad for me?" (one food in the rest of the message), "I heard bananas
 are fattening. Is that true?", "How healthy is sushi?" and "What's the healthiest bread?" (a `best` text).
