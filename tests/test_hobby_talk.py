@@ -1,0 +1,126 @@
+"""Creative hobbies (pybot/modules/hobby_talk.py, tables in pybot/knowledge/hobbies/)."""
+
+import unittest
+
+from pybot import Bot
+
+
+def reply(msg):
+    return Bot(seed=3).respond(msg)
+
+
+def note(msg):
+    return reply(msg).note
+
+
+class TakeTest(unittest.TestCase):
+    def test_take_on_a_named_hobby(self):
+        for msg, want in [
+            ("I want a creative hobby. What do you think about pottery?", "hobby.pottery.take"),
+            ("I need a new pastime. How about knitting?", "hobby.knitting.take"),
+            ("Looking for something creative to do on weekends. Thoughts on calligraphy?", "hobby.calligraphy.take"),
+            ("I'm thinking of taking up woodworking as a hobby. What do you think?", "hobby.woodworking.take"),
+            ("Would candle making be a fun hobby for me?", "hobby.candle_making.take"),
+            ("Is origami a good hobby for a beginner?", "hobby.origami.take"),
+            ("My friends say I should find a hobby. Should I try scrapbooking?", "hobby.scrapbooking.take"),
+            ("I'm after a creative outlet. What's your opinion on watercolor?", "hobby.watercolor.take"),
+            ("I want a new hobby, something creative. What do you think of writing?", "hobby.creative_writing.take"),
+            ("I'm looking for a hobby I can do in my spare time. What do you think about baking?", "hobby.baking.take"),
+            ("Do you think embroidery is a relaxing hobby?", "hobby.embroidery.take"),
+            ("I've been wanting to try birdwatching. Is it worth it?", "hobby.birdwatching.take"),
+        ]:
+            with self.subTest(msg=msg):
+                self.assertEqual(note(msg), want)
+
+    def test_yes_no_take_opens_with_yes(self):
+        self.assertTrue(reply("Is woodworking a good hobby to pick up?").text.startswith("Yes, woodworking"))
+        self.assertTrue(reply("I want a new hobby. Is LEGO a good choice?").text.startswith("Yes, LEGO"))
+        self.assertFalse(reply("I'm into crafts. What do you think about crochet?").text.startswith("Yes"))
+
+
+class FacetTest(unittest.TestCase):
+    def test_craft_facets(self):
+        for msg, want in [
+            ("I just bought my first crochet hook. What should I make first?", "hobby.crochet.first"),
+            ("I'd love to get into soap making. What do I need?", "hobby.soap_making.supplies"),
+            ("I want to learn calligraphy. Where should I start?", "hobby.calligraphy.start"),
+            ("I've been curious about macrame. Is it hard to learn?", "hobby.macrame.hard"),
+            ("I'm getting into polymer clay. Any tips for a complete beginner?", "hobby.polymer_clay.start"),
+            ("How do I get started with cross stitch?", "hobby.cross_stitch.start"),
+            ("I'm interested in jewelry making. What tools do I need?", "hobby.jewelry_making.supplies"),
+            ("Is pottery an expensive hobby?", "hobby.pottery.cost"),
+            ("I'm keen to try whittling. What supplies should I buy?", "hobby.whittling.supplies"),
+            ("I'd like to try resin art. How do I begin?", "hobby.resin_art.start"),
+            ("I'm new to knitting. What are some easy projects for beginners?", "hobby.knitting.first"),
+            ("I want to try watercolor. What do I need to buy?", "hobby.watercolor.supplies"),
+        ]:
+            with self.subTest(msg=msg):
+                self.assertEqual(note(msg), want)
+
+
+class LikesTest(unittest.TestCase):
+    def test_hobbies_that_build_on_a_liking(self):
+        for msg, want in [
+            ("I want a creative hobby. I really love music.", "hobby.likes.music"),
+            ("I'm searching for a new hobby, something creative. I'm really into fashion.", "hobby.likes.fashion"),
+            ("What creative hobbies would suit someone who loves reading?", "hobby.likes.reading"),
+            ("I'm looking for a hobby. I've always enjoyed being outdoors. Any ideas?", "hobby.likes.nature"),
+            ("I need a new creative hobby. I love making things with my hands.", "hobby.likes.hands"),
+            ("Can you suggest hobbies for people who like video games?", "hobby.likes.games"),
+            ("I like baking a lot. What other creative hobbies could I try?", "hobby.likes.baking"),
+        ]:
+            with self.subTest(msg=msg):
+                self.assertEqual(note(msg), want)
+
+    def test_kinds_of_creative_hobby(self):
+        for msg, want in [
+            ("I'm looking for a creative hobby. Can you suggest something calming?", "hobby.kinds.relaxing"),
+            ("I want a creative hobby but I'm on a tight budget. Any ideas?", "hobby.kinds.cheap"),
+            ("I want a creative hobby, but I'm not very artistic.", "hobby.kinds.untalented"),
+            ("I'm looking for a new creative hobby I can do from home. Any suggestions?", "hobby.kinds.home"),
+        ]:
+            with self.subTest(msg=msg):
+                self.assertEqual(note(msg), want)
+
+
+class CollectionTest(unittest.TestCase):
+    def test_keeping_a_collection(self):
+        for msg, want in [
+            ("I've started collecting coins. How should I store them?", "hobby.collect.coins"),
+            ("My vinyl record collection is getting out of hand. How do I organize it?", "hobby.collect.vinyl"),
+            ("I collect Pokemon cards. What's the best way to protect them?", "hobby.collect.cards"),
+            ("My comic book collection is a mess. Any advice?", "hobby.collect.comics"),
+            ("My collection keeps growing. How do I keep it organized?", "hobby.collect.any"),
+        ]:
+            with self.subTest(msg=msg):
+                self.assertEqual(note(msg), want)
+
+
+class NearMissTest(unittest.TestCase):
+    def test_other_areas_keep_their_asks(self):
+        for msg in [
+            "I'm painting my kitchen cabinets. What supplies do I need?",
+            "I'm painting the living room walls. Any tips for a beginner?",
+            "I'm buying a camera for my job. What do you think about the Sony a6400?",
+            "What do you think about cooking for a crowd of twenty?",
+            "I'm writing my resume. How do I get started?",
+            "We collect rainwater in barrels. How should we store it?",
+            "I'm collecting survey data. How should I organize it?",
+            "Is a knit sweater good for cold weather?",
+            "I'm a teacher. Is drawing good for kids?",
+            "Is photography a good career?",
+            "Is it worth hiring a photographer for our wedding?",
+            "I love music. Who invented the piano?",
+            "I'm looking for a creative hobby. I love music. What instrument should I learn first?",
+            "Should I learn to knit or crochet first?",
+            "I'm interested in pottery. What is raku?",
+            "Is Pottery Barn furniture worth the price?",
+            "I'm trying to get fit. What do you think about running?",
+            "I'm learning to bake. Is baking soda the same as baking powder?",
+        ]:
+            with self.subTest(msg=msg):
+                self.assertNotEqual(reply(msg).module, "hobby_talk", msg)
+
+
+if __name__ == "__main__":
+    unittest.main()

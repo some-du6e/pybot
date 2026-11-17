@@ -1,0 +1,223 @@
+"""The bot's take on popular pastimes: food, garden, games, outdoors, learning and making
+(format in __init__.py). Most names here are loose: "cooking" or "running" alone is about a
+hobby only when the message says so, and the specific asks stay with their own areas."""
+
+HOBBIES = [
+    {"id": "cooking",
+     "names": ["cooking as a hobby", "cooking classes", "learning to cook", "learn to cook"],
+     "loose": ["cooking", "to cook"],
+     "take": "Cooking is a great creative hobby: you can play with flavors, plating and whole new cuisines, and you get "
+             "to eat the results. Start by mastering a few dishes you love, then try one new recipe or cuisine a week "
+             "and put your own twist on it.",
+     "ask": "What kind of food do you like to cook?"},
+    {"id": "baking",
+     "names": ["baking as a hobby", "bread baking", "baking bread", "sourdough baking"],
+     "loose": ["baking", "to bake"],
+     "not": ["baking soda", "baking powder", "baking sheet", "baking sheets", "baking dish", "baking pan",
+             "baking paper", "baking tray", "baking time", "baking temperature"],
+     "take": "Baking is a lovely creative hobby: you can experiment with flavors and decorating, and everyone loves "
+             "tasting the results. Start with forgiving bakes like banana bread, cookies or muffins, weigh your "
+             "ingredients, then move on to bread and layer cakes.",
+     "ask": "What would you like to bake first?"},
+    {"id": "gardening",
+     "names": ["gardening as a hobby"],
+     "loose": ["gardening", "growing vegetables", "growing my own vegetables", "growing herbs", "a garden"],
+     "take": "Gardening is a wonderful hobby: it gets you outside, it's calming, and you can grow your own herbs, "
+             "flowers or vegetables. Start small with a few pots or one raised bed and easy plants like basil, "
+             "lettuce, cherry tomatoes or marigolds.",
+     "ask": "Do you have a yard or a balcony?"},
+    {"id": "reading",
+     "names": ["reading as a hobby", "book club", "book clubs"],
+     "loose": ["reading", "to read", "books"],
+     "not": ["reading glasses", "meter reading", "reading comprehension", "reading level", "reading to my",
+             "reading to kids", "reading to children", "read to my"],
+     "take": "Reading is a wonderful hobby: it's cheap, relaxing and takes you anywhere. Your library lends free books, "
+             "e-books and audiobooks through the Libby app, and a book club makes it social.",
+     "ask": "What kind of books do you enjoy?"},
+    {"id": "hiking",
+     "names": ["hiking as a hobby", "hillwalking"],
+     "loose": ["hiking", "to hike", "hikes"],
+     "take": "Hiking is a great hobby: it's free, good exercise and a calming way to get outdoors. Start with short, "
+             "well-marked trails of 3 to 5 km, wear comfortable shoes with good grip, and use an app like AllTrails "
+             "to find routes and read recent reviews.",
+     "ask": ""},
+    {"id": "rock_climbing",
+     "names": ["rock climbing", "bouldering", "indoor climbing", "climbing gym"],
+     "loose": ["climbing"],
+     "not": ["stairs", "mountain everest", "everest", "kilimanjaro"],
+     "take": "Rock climbing is a great hobby: it's a full-body workout, a mental puzzle and a very friendly community. "
+             "Start at an indoor climbing gym with bouldering, which needs only rented shoes and chalk, and take an "
+             "intro class to learn the basics.",
+     "ask": ""},
+    {"id": "yoga",
+     "names": ["yoga as a hobby"],
+     "loose": ["yoga"],
+     "take": "Yoga is a great hobby: it builds flexibility and strength and is wonderfully calming. Start with a "
+             "beginner or hatha class, or free videos like Yoga With Adriene, two or three times a week for 20 to 30 "
+             "minutes.",
+     "ask": ""},
+    {"id": "running",
+     "names": ["running as a hobby"],
+     "loose": ["running", "jogging"],
+     "not": ["running late", "running out", "running a business", "running errands", "running nose", "runny nose"],
+     "take": "Running is a great hobby: it's cheap, flexible and does wonders for fitness and mood. Start with a "
+             "run-walk plan like Couch to 5K three times a week, go slowly enough to talk, and get proper running "
+             "shoes fitted.",
+     "ask": ""},
+    {"id": "cycling",
+     "names": ["cycling as a hobby"],
+     "loose": ["cycling", "biking", "bike riding", "riding a bike"],
+     "take": "Cycling is a great hobby: it's easy on the joints, gets you exploring and is good exercise. Start with "
+             "short rides on quiet roads or bike paths, wear a helmet, and join a local group ride once you're "
+             "comfortable.",
+     "ask": ""},
+    {"id": "swimming",
+     "names": ["swimming as a hobby"],
+     "loose": ["swimming"],
+     "take": "Swimming is a great hobby: it works your whole body, is gentle on your joints and is very relaxing. Start "
+             "with two or three sessions a week at your local pool, and take adult lessons if you want to improve "
+             "your stroke.",
+     "ask": ""},
+    {"id": "chess",
+     "names": ["chess", "playing chess", "learning chess"],
+     "take": "Chess is a great hobby: it sharpens memory and problem-solving, and there's always more to learn. "
+             "Chess.com and Lichess let you play people at your level for free, with lessons and puzzles, and many "
+             "towns have chess clubs.",
+     "ask": ""},
+    {"id": "board_games",
+     "names": ["board games", "board gaming", "tabletop games", "tabletop gaming", "card games"],
+     "take": "Board games are a great social hobby: they bring friends and family together and there's a game for "
+             "every taste. Try modern classics like Ticket to Ride, Catan or Codenames, or visit a board game cafe to "
+             "try lots before you buy.",
+     "ask": ""},
+    {"id": "video_games",
+     "names": ["video games", "video gaming", "playing video games"],
+     "loose": ["gaming"],
+     "take": "Video games can be a great hobby: they're fun, social online, and many are creative or full of puzzles. "
+             "Cozy games like Stardew Valley, building games like Minecraft and puzzle games like Portal are great "
+             "picks, and setting a time limit keeps it balanced.",
+     "ask": ""},
+    {"id": "puzzles",
+     "names": ["jigsaw puzzles", "jigsaws", "crossword puzzles", "crosswords", "sudoku"],
+     "loose": ["puzzles"],
+     "take": "Puzzles are a great relaxing hobby: jigsaws, crosswords and sudoku keep your mind sharp and give you a "
+             "screen-free break. A 500-piece jigsaw is a nice start, and many newspapers and free apps have a daily "
+             "crossword.",
+     "ask": ""},
+    {"id": "birdwatching",
+     "names": ["birdwatching", "bird watching", "birding"],
+     "take": "Birdwatching is a lovely, relaxing hobby: it gets you outdoors, it's cheap, and you can start in your "
+             "own backyard. The free Merlin app identifies birds by sound and photo, and a pair of 8x42 binoculars is "
+             "all the gear you need.",
+     "ask": ""},
+    {"id": "fishing",
+     "names": ["fly fishing", "fishing as a hobby"],
+     "loose": ["fishing"],
+     "take": "Fishing is a relaxing hobby: it gets you outdoors and teaches patience, and it's easy to start. A simple "
+             "spinning rod and reel combo, a few hooks, bobbers and live bait are enough, and you'll need a fishing "
+             "license in most places.",
+     "ask": ""},
+    {"id": "camping",
+     "names": ["camping as a hobby"],
+     "loose": ["camping"],
+     "take": "Camping is a great hobby: it's a cheap way to travel and a great reset from screens. Start with one or "
+             "two nights at an established campground with toilets and water, close to home, and borrow or rent gear "
+             "before you buy.",
+     "ask": ""},
+    {"id": "astronomy",
+     "names": ["astronomy", "stargazing", "star gazing", "astrophotography", "amateur astronomy"],
+     "take": "Astronomy is a fascinating hobby: you can see the Moon's craters, Jupiter's moons and Saturn's rings "
+             "from your own yard. Start with binoculars and a free sky map app like Stellarium, then a beginner "
+             "telescope such as a 6 or 8 inch Dobsonian.",
+     "ask": ""},
+    {"id": "language",
+     "names": ["learning a language", "learning a new language", "learn a language", "learn a new language",
+               "language learning", "learning languages", "learning another language", "learn another language"],
+     "take": "Learning a language is a great hobby: it opens up travel, culture and new friendships, and it keeps your "
+             "brain sharp. Do 15 minutes a day with an app like Duolingo, then add podcasts, shows and a "
+             "conversation partner on italki or Tandem.",
+     "ask": "Which language are you thinking of?"},
+    {"id": "coding",
+     "names": ["learning to code", "learn to code", "coding as a hobby", "programming as a hobby"],
+     "loose": ["coding", "programming"],
+     "take": "Coding is a great creative hobby: you can build games, websites and little tools that solve your own "
+             "problems. Python is the friendliest first language, and free courses like freeCodeCamp, CS50 and "
+             "Codecademy take you from zero.",
+     "ask": ""},
+    {"id": "volunteering",
+     "names": ["volunteer work", "volunteering as a hobby"],
+     "loose": ["volunteering", "to volunteer"],
+     "take": "Volunteering is a rewarding way to spend free time: you help your community, meet people and learn new "
+             "skills. Animal shelters, food banks, libraries and parks always need help, and sites like VolunteerMatch "
+             "list local roles.",
+     "ask": ""},
+    {"id": "genealogy",
+     "names": ["genealogy", "family tree", "family history", "tracing my family", "my ancestors"],
+     "take": "Genealogy is a fascinating hobby: you uncover where your family came from and the stories behind old "
+             "photos and records. Start by interviewing older relatives, then build your tree on FamilySearch, which "
+             "is free, or Ancestry.",
+     "ask": ""},
+    {"id": "collecting",
+     "names": ["collecting as a hobby", "starting a collection", "start a collection"],
+     "loose": ["collecting"],
+     "take": "Collecting is a fun, absorbing hobby: hunting for pieces takes you to flea markets, shops and online "
+             "communities, and you learn a lot about your subject. Pick a focus you love, like stamps, coins, vinyl "
+             "or vintage toys, and set a monthly budget.",
+     "ask": "What would you like to collect?"},
+    {"id": "lego",
+     "names": ["lego", "legos", "lego sets", "building lego"],
+     "take": "LEGO is a great hobby for adults too: building a set is relaxing and absorbing, and the adult lines like "
+             "Icons, Botanicals and Architecture make lovely displays. Start with a mid-size set on a theme you love, "
+             "or build your own designs from bulk bricks.",
+     "ask": ""},
+    {"id": "3d_printing",
+     "names": ["3d printing", "3 d printing"],
+     "take": "3D printing is a fun hobby for makers: you design or download models and print toys, organizers, "
+             "replacement parts and gifts. Beginner printers like the Bambu Lab A1 Mini or Creality Ender 3 cost a "
+             "few hundred dollars, and Printables and Thingiverse have free models.",
+     "ask": ""},
+    {"id": "flower_arranging",
+     "names": ["flower arranging", "floral arranging", "flower arrangements", "floristry", "ikebana",
+               "pressed flowers", "pressing flowers"],
+     "take": "Flower arranging is a lovely creative hobby: you play with color, shape and texture, and brighten your "
+             "home every week. Start with supermarket flowers, a simple vase and floral snips, and try the classic "
+             "mix of a focal flower, filler and greenery.",
+     "ask": ""},
+    {"id": "bonsai",
+     "names": ["bonsai", "bonsai trees", "bonsai tree"],
+     "take": "Bonsai is a calm, patient hobby: you shape a small tree over years, and it teaches a lot about plants. "
+             "Start with a hardy species like a juniper outdoors or a ficus indoors, and learn watering, pruning and "
+             "wiring before you buy expensive trees.",
+     "ask": ""},
+    {"id": "beekeeping",
+     "names": ["beekeeping", "keeping bees", "bee keeping", "backyard bees"],
+     "take": "Beekeeping is a fascinating hobby: you help pollinators and harvest your own honey. Join a local "
+             "beekeeping club or take a beginner course first, check local rules, and start with two hives so you can "
+             "compare them.",
+     "ask": ""},
+    {"id": "upcycling",
+     "names": ["upcycling", "upcycle", "furniture flipping", "flipping furniture", "refurbishing furniture",
+               "restoring furniture", "painting furniture", "thrift flipping"],
+     "take": "Upcycling is a great creative hobby: you turn thrift-store and curbside finds into something new, save "
+             "money and keep things out of landfill. Start with a small piece like a side table: clean, sand, prime "
+             "and paint it with chalk paint.",
+     "ask": ""},
+    {"id": "podcasting",
+     "names": ["podcasting", "starting a podcast", "start a podcast", "my own podcast", "making a podcast"],
+     "take": "Podcasting is a fun creative hobby: you get to talk about something you love and meet interesting "
+             "guests. Start with a USB microphone like the Samson Q2U, free editing software like Audacity, and a "
+             "host like Spotify for Creators; aim for a short, regular schedule.",
+     "ask": ""},
+    {"id": "blogging",
+     "names": ["blogging", "starting a blog", "start a blog", "my own blog", "writing a blog"],
+     "take": "Blogging is a good creative hobby: it gives your writing or photos a home and connects you with people "
+             "who share your interest. Start free on WordPress.com, Substack or Medium, pick one topic, and post on a "
+             "regular schedule.",
+     "ask": ""},
+    {"id": "geocaching",
+     "names": ["geocaching"],
+     "take": "Geocaching is a fun outdoor hobby: it's a real-world treasure hunt where you use GPS on your phone to "
+             "find hidden containers. Download the free Geocaching app, pick an easy cache near you, and bring a pen "
+             "to sign the log.",
+     "ask": ""},
+]

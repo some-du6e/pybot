@@ -1,0 +1,181 @@
+"""Art, photography, music, writing and performing as hobbies (format in __init__.py). Camera
+and lens asks belong to the devices module, music software to the knowledge files: these rows
+give the bot's take and starter cells only."""
+
+# House painting, nails and faces are not the art hobby.
+_HOUSE = ["wall", "walls", "room", "rooms", "bedroom", "living room", "kitchen", "bathroom", "ceiling", "house",
+          "fence", "deck", "cabinets", "exterior", "interior", "primer", "roller", "car", "nails", "trim", "door",
+          "doors", "siding", "furniture"]
+
+HOBBIES = [
+    {"id": "painting",
+     "names": ["acrylic painting", "oil painting", "oil paints", "acrylic paints", "painting as a hobby",
+               "canvas painting", "landscape painting", "painting landscapes", "learn to paint", "learning to paint"],
+     "loose": ["painting", "paint", "to paint"],
+     "not": _HOUSE,
+     "take": "Painting is a wonderful creative hobby: it's relaxing and absorbing, and you can see yourself improve "
+             "within weeks. Acrylics are the best start, since they're cheap, quick to dry and forgiving, and simple "
+             "subjects like fruit, skies or landscapes from photos are great practice.",
+     "start": "Get a basic set of acrylics, three brushes (a large flat, a medium round and a small detail brush), "
+              "canvas panels and a palette. Learn to mix colors from the three primaries plus white, paint simple "
+              "subjects from life or photos, and follow beginner tutorials on YouTube.",
+     "first": "Start with simple subjects: a piece of fruit, a mug, a sunset sky or an easy landscape from a photo. "
+              "Block in the big shapes and colors first and add details last; Bob Ross videos are a fun way to finish "
+              "whole landscapes.",
+     "hard": "Not to start: anyone can enjoy painting from day one, and acrylics are forgiving because you can paint "
+             "over mistakes. Realistic work takes years, but you'll see real progress within a few weeks of regular "
+             "painting.",
+     "ask": "What would you like to paint?"},
+    {"id": "watercolor",
+     "names": ["watercolor", "watercolors", "watercolour", "watercolours", "watercolor painting",
+               "watercolour painting"],
+     "take": "Watercolor is a beautiful creative hobby: it's cheap to start, quick to set up and clean up, and gives "
+             "lovely glowing, loose effects. Get a small pan set, a round brush and 100% cotton paper, and start with "
+             "simple washes, skies and loose flowers.",
+     "start": "Get a student pan set (Winsor & Newton Cotman is a classic), a size 8 or 10 round brush and 100% cotton "
+              "watercolor paper, which handles water far better than cheap paper. Practice flat and graded washes and "
+              "wet-on-wet blending, then paint skies, leaves and flowers, working from light to dark.",
+     "supplies": "For watercolor you need a student pan set like Cotman, two or three round brushes (sizes 4, 8 and "
+                 "12), 300 gsm (140 lb) cotton watercolor paper, two jars of water, a palette or white plate, masking "
+                 "tape to hold the paper flat, and paper towels.",
+     "first": "Start with color swatches and simple washes, then easy subjects like skies, loose flowers, leaves, a "
+              "full moon or a simple landscape. Painting the same small scene several times teaches more than one "
+              "big piece.",
+     "hard": "Watercolor is easy to start but tricky to master, because the paint moves on its own and is hard to "
+             "correct. Work light to dark on cotton paper, and expect a few weeks of practice before it clicks.",
+     "ask": "What would you like to paint?"},
+    {"id": "drawing",
+     "names": ["drawing", "sketching", "learn to draw", "learning to draw", "to draw", "doodling", "urban sketching"],
+     "not": ["drawing blood", "drawing up", "draw up", "drawing a bath", "drawing room", "drawing board",
+             "draw blood", "draw a bath", "draw attention", "drawing attention", "lottery", "raffle", "prize draw"],
+     "take": "Drawing is one of the easiest creative hobbies to start: all you need is a pencil and a sketchbook, and "
+             "15 minutes a day brings quick progress. Draw everyday objects from life, and try a free course like "
+             "Drawabox or Proko's videos on YouTube.",
+     "start": "Get a sketchbook, an HB and a 2B pencil and an eraser, and draw a little every day from real life: mugs, "
+              "shoes, plants, your own hand. Learn to see simple shapes (circles, boxes, cylinders) and basic "
+              "shading, and follow a free course like Drawabox or Proko on YouTube.",
+     "first": "Start with simple objects from real life, like a mug, an apple, a shoe or a houseplant, broken into "
+              "basic shapes such as circles, boxes and cylinders. Then shade a sphere and a cube to learn light and "
+              "shadow.",
+     "hard": "Not to start: drawing is a skill, not a talent, and anyone who draws regularly improves. Fifteen minutes "
+             "a day from real life, focusing on shapes and shading, brings visible progress within a month or two.",
+     "ask": "What would you like to draw?"},
+    {"id": "digital_art",
+     "names": ["digital art", "digital painting", "digital drawing", "digital illustration", "procreate",
+               "drawing tablet", "drawing on an ipad", "drawing on my ipad", "pixel art"],
+     "take": "Digital art is a great creative hobby: you can undo mistakes, try any style and never run out of "
+             "supplies. An iPad with an Apple Pencil and Procreate is the popular setup, or a cheap drawing tablet "
+             "with free Krita on a computer.",
+     "start": "Pick a setup: an iPad with an Apple Pencil and Procreate (a one-time purchase of about $13), or a pen "
+              "tablet like a Wacom One or Huion with free software such as Krita. Learn layers, brushes and undo "
+              "first, then follow beginner tutorials and practice the same basics as drawing on paper.",
+     "supplies": "For digital art you need something to draw on: an iPad with an Apple Pencil and Procreate, or a pen "
+                 "tablet like a Wacom or Huion plugged into your computer. Free programs like Krita and Ibis Paint "
+                 "are great to start with.",
+     "hard": "It's no harder than drawing on paper, and undo, layers and zoom make it more forgiving. A pen tablet "
+             "feels odd for the first few hours, but most people adapt within a week.",
+     "cost": "It can be cheap: a pen tablet like a Huion or Wacom One costs about $40 to $80 and Krita is free. An "
+             "iPad with an Apple Pencil costs a few hundred dollars more, plus about $13 for Procreate.",
+     "ask": "What would you like to draw?"},
+    {"id": "photography",
+     "names": ["photography", "taking photos", "taking pictures", "take photos", "take pictures"],
+     "not": ["photographer for", "hire", "hiring", "headshots", "passport photo"],
+     "take": "Photography is a great creative hobby: it gets you out exploring, trains your eye for light and detail, "
+             "and preserves memories. You can start with your phone by learning light and composition, then move to "
+             "a mirrorless camera if you get hooked.",
+     "ask": "What do you like to photograph?"},
+    {"id": "music_making",
+     "names": ["music production", "producing music", "making music", "make music", "make my own music",
+               "making my own music", "making beats", "make beats", "beat making", "beatmaking", "producing beats",
+               "music producing", "electronic music production"],
+     "take": "Making music is a great creative hobby, and you can start for free: GarageBand on a Mac or iPhone, or "
+             "BandLab in any browser, lets you build beats, record vocals and arrange songs. Start by recreating a "
+             "song you like, which teaches rhythm, chords and structure quickly.",
+     "start": "Start with a free app: GarageBand on Mac, iPhone or iPad, or BandLab in a browser or on Android. Learn "
+              "beats, loops and simple chords by recreating a song you love, then add headphones and a small MIDI "
+              "keyboard; FL Studio and Ableton Live are the next step when you outgrow the free apps.",
+     "supplies": "To start making music you only need a computer or phone, headphones and a free app like GarageBand "
+                 "or BandLab. Add a small MIDI keyboard like an Akai MPK Mini, and later an audio interface and a "
+                 "microphone to record vocals or instruments.",
+     "hard": "It's easy to start making beats with loops in GarageBand or BandLab, and you can finish a track in an "
+             "evening. Mixing, sound design and music theory take longer, and you can learn them as you go.",
+     "ask": "What kind of music would you like to make?"},
+    {"id": "songwriting",
+     "names": ["songwriting", "song writing", "writing songs", "write songs", "writing my own songs",
+               "write my own songs", "writing lyrics", "write lyrics"],
+     "take": "Songwriting is a wonderful creative hobby: you turn your own feelings and stories into music, and you "
+             "only need a notebook and an instrument or app. Start with a simple verse and chorus over three or four "
+             "chords, like C, G, Am and F.",
+     "start": "Start with a simple verse-chorus structure over three or four chords, such as C, G, Am and F, and write "
+              "lyrics about something specific you felt or saw. Record melody ideas as voice memos, study the "
+              "structure of songs you love, and finish lots of short songs rather than polishing one.",
+     "hard": "Anyone can start: a simple song needs a few chords and an honest idea. Writing great songs takes many "
+             "tries, so finish lots of short ones and learn from each.",
+     "ask": "Do you play an instrument?"},
+    {"id": "instrument",
+     "names": ["learning an instrument", "playing an instrument", "learn an instrument", "play an instrument",
+               "learning a musical instrument", "learn a musical instrument", "playing a musical instrument",
+               "learning to play an instrument", "learn to play an instrument"],
+     "loose": ["music", "playing music", "learning music"],
+     "not": ["music festival", "concert", "concerts", "tickets", "playlist", "spotify", "listening"],
+     "take": "Learning an instrument is a great hobby: it's absorbing, good for your brain and fun to share with "
+             "others. The ukulele and keyboard are the quickest to start, and 15 to 20 minutes of practice most days "
+             "beats one long session a week.",
+     "ask": "Is there an instrument you've always wanted to play?"},
+    {"id": "singing",
+     "names": ["joining a choir", "join a choir", "a choir", "community choir"],
+     "loose": ["singing", "to sing"],
+     "take": "Singing is a great hobby: it's free, it lifts your mood, and a community choir is one of the friendliest "
+             "ways to meet people. Warm up first, sing along to songs in a comfortable range, and a few lessons will "
+             "teach you breath support.",
+     "ask": ""},
+    {"id": "creative_writing",
+     "names": ["creative writing", "writing stories", "writing short stories", "short story writing", "story writing",
+               "writing fiction", "fiction writing", "writing a novel", "write a novel", "writing a book",
+               "write a book", "write stories", "write fiction"],
+     "loose": ["writing", "to write"],
+     "not": ["resume", "cover letter", "essay", "essays", "email", "emails", "report", "thesis", "speech", "letter",
+             "business plan", "proposal", "grant", "paper", "papers", "check", "cursive", "handwriting"],
+     "take": "Creative writing is a great hobby: all you need is a notebook or laptop, and it's a wonderful outlet for "
+             "ideas and feelings. Start with short stories or a daily 10-minute freewrite from a prompt, and read "
+             "widely in the genre you love.",
+     "start": "Write a little every day, even 10 to 15 minutes, and start with short pieces you can finish: flash "
+              "fiction, short stories or poems. Use writing prompts when you're stuck, read widely in your genre, and "
+              "share drafts with a writing group for feedback.",
+     "first": "Start with short pieces you can finish: a 500-word story from a prompt, a poem, or a scene based on a "
+              "memory. Finishing small pieces teaches more than starting a novel you never end.",
+     "hard": "Anyone can start writing, and you improve quickly by writing regularly and reading widely. Writing well "
+             "takes practice, so finish short pieces and get feedback from a writing group.",
+     "ask": "What kind of stories do you like?"},
+    {"id": "poetry",
+     "names": ["poetry", "writing poetry", "write poetry", "writing poems", "write poems", "haiku"],
+     "take": "Poetry is a lovely creative hobby: poems are short, so you can finish one in a sitting, and writing them "
+             "trains you to notice small things. Read a poem a day, then try haiku or free verse about something you "
+             "saw today.",
+     "start": "Read a poem a day, from collections or the Poetry Foundation website, and notice what you like. Then "
+              "write short poems about small, concrete things you see, try forms like haiku and sonnets, and read "
+              "your drafts aloud to hear the rhythm.",
+     "ask": ""},
+    {"id": "dancing",
+     "names": ["dance classes", "dance lessons", "salsa dancing", "ballroom dancing", "swing dancing", "line dancing"],
+     "loose": ["dancing", "dance", "to dance"],
+     "take": "Dancing is a great hobby: it's fun, social and a workout that doesn't feel like one. Try a beginner "
+             "class in salsa, swing, hip-hop or ballroom, or follow free videos at home; most classes don't need a "
+             "partner.",
+     "ask": "What style of dance appeals to you?"},
+    {"id": "filmmaking",
+     "names": ["filmmaking", "film making", "making films", "making short films", "make short films",
+               "making videos", "make videos", "video editing", "editing videos"],
+     "take": "Making videos is a fun creative hobby you can start with just your phone: plan a short story or a day "
+             "out, film in good light with steady shots, and edit it with free apps like CapCut or DaVinci Resolve.",
+     "ask": "What kind of videos would you like to make?"},
+    {"id": "acting",
+     "names": ["community theater", "community theatre", "amateur dramatics", "improv", "improv classes",
+               "local theater", "local theatre"],
+     "loose": ["acting", "theater", "theatre"],
+     "not": ["tickets", "show", "broadway", "musical", "play tonight", "etiquette"],
+     "take": "Acting is a fun, confidence-building hobby: community theater and improv classes welcome beginners, and "
+             "you make friends quickly in a cast. Watch for open auditions at local theaters, or start with an improv "
+             "class, which needs no script.",
+     "ask": ""},
+]
