@@ -62,6 +62,12 @@ CASES = [
     ("I get motion sick easily. Can I still enjoy an amusement park?", "theme_park.motion_sick", "spinning"),
     ("What's the food like at Universal Studios?", "theme_park.food", "Butterbeer"),
     ("Should we buy our Cedar Point tickets online or at the gate?", "theme_park.tickets", "online"),
+    ("We're going to Disney next month with the kids. When is the best time to go?", "theme_park.best_time", "weekdays"),
+    ("We're planning a family vacation to Disney. How much does it cost?", "theme_park.cost", "$110"),
+    ("I'm planning a trip to Disney. Is the park hopper worth it?", "theme_park.hopper", "same day"),
+    ("We're going to Disney for a long weekend. How many days should we spend in the parks?", "theme_park.length",
+     "3 to 5 days"),
+    ("Heading to Universal next week. How do I avoid long lines?", "theme_park.crowds", "opening"),
     ("Is Saturday or Sunday better for an amusement park?", "theme_park.best_time", "Sunday"),
     ("What happens if I drop my phone on a roller coaster?", "theme_park.lost_items", "lost and found"),
     ("My mom doesn't like rides. What else is there to do at a theme park?", "theme_park.besides_rides", "shows"),
@@ -116,6 +122,9 @@ NOT_VENUES = [
     "Can we bring our own food into Six Flags?",
     "We're going to Legoland with our 4 year old. Which rides are good for little kids?",
     "Why do movies cost so much to make?",
+    "I'm going on a Disney cruise. What should I pack?",
+    "I want to listen to Disney songs. Any recommendations?",
+    "I'm moving to Universal City next month. Any tips?",
 ]
 
 

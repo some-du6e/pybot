@@ -8,7 +8,12 @@ VENUES = [
                r"universal orlando", r"islands of adventure", r"six flags", r"cedar point", r"legoland",
                r"busch gardens", r"seaworld", r"knott's berry farm", r"dollywood", r"kings island", r"europa park",
                r"port ?aventura", r"alton towers", r"thorpe park", r"roller ?coasters?", r"thrill rides?",
-               r"fun ?fairs?"],
+               r"fun ?fairs?",
+               # "going to Disney", "a day at Universal": the parks, not the films, songs or Disney+
+               r"(?<=to )disney(?! (plus|channel|movies?|films?|songs?|princess\w*|characters?|music|shows?|cruise\w*))",
+               r"(?<=at )disney(?! (plus|channel|movies?|films?|songs?|princess\w*|characters?|music|shows?|cruise\w*))",
+               r"(?<=to )universal(?! (remote|credit|basic income|healthcare|translator))", r"(?<=at )universal(?! (remote"
+               r"|credit|basic income|healthcare|translator))", r"disney (trip|vacation|holiday|visit)s?"],
      "keywords": ["amusement", "theme", "disneyland", "disney", "epcot", "universal", "flags", "cedar", "legoland",
                   "busch", "seaworld", "knott's", "dollywood", "kings", "europa", "portaventura", "port", "alton",
                   "thorpe", "roller", "rollercoaster", "rollercoasters", "coaster", "coasters", "thrill", "funfair",
@@ -16,7 +21,7 @@ VENUES = [
      "elsewhere": ["dress"],
      # Roller coaster heights, Disney trip lengths, rides for kids and bringing your own food have their own entries.
      "defer": {"height": r"roller ?coasters?|coasters?|rollercoasters?",
-               "length": r"disney\w*|universal orlando|how many (days|nights)",
+               "length": r"disneyland|disney world|disney parks?",
                "rides": r"kids?|children|child|toddlers?|little ones|my (son|daughter)|\d+ year old|scared|afraid|nervous",
                "food": r"bring|own (food|snacks|drinks)|outside (food|drinks)|pack\w*|coolers?|picnic"},
      "cells": {
@@ -32,6 +37,9 @@ VENUES = [
                       "Sunday is usually less crowded than Saturday. Mid-January to early March, late April to May and "
                       "September to early November beat summer, while the weeks around Christmas, Easter and "
                       "Thanksgiving are the busiest.",
+         "hopper": "A Park Hopper ticket lets you visit more than one park on the same day. It's worth it on longer "
+                   "trips or if you want, say, dinner at EPCOT after a day at Magic Kingdom, but on a short trip most "
+                   "families find one park a day is plenty.",
          "tickets": "Buy online ahead: it's usually cheaper than the gate, busy dates can sell out, and you skip the ticket "
                     "line. Load the tickets into the park's app, and check whether your date needs a park reservation.",
          "lost_items": "Go to the ride's exit or Guest Services: staff gather items after each ride and most parks run a "

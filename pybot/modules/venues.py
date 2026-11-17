@@ -31,6 +31,7 @@ from ..core.types import Candidate
 # Aspect detectors, in priority order: when the ask names several, the first listed wins ("can I
 # bring my kids" is a kids ask, "can I bring food" a food ask). Whole words on normalized text.
 ASPECTS = [
+    ("hopper", r"park hopper\w*|hop(ping)? between (the )?parks|(two|2|both|multiple) parks in (a|one|the same) day"),
     ("lost_items", r"(lose|lost|drop|dropped|dropping) (my|our|a|the) (phone|glasses|sunglasses|keys|wallet|hat|bag|camera)"
                    r"|lost and found|(phone|glasses|keys|hat|wallet) (falls?|fell|flies|flew) (out|off)"),
     ("besides_rides", r"(besides|other than|apart from|except) (the )?(rides|roller coasters|coasters)|not (really )?into (rides"
@@ -119,7 +120,7 @@ ASPECTS = [
     ("tickets", r"(get|buy|book|find|purchase|order|getting|buying|booking|finding|score|snag) (\w+ ){0,2}tickets?"
                 r"|tickets? (for|to|online|in advance)|where (to|can i|do i|should i|can we) (buy|get|find)|presales?"
                 r"|pre sale|resale|sold out|ticketmaster|scalpers?|fake tickets?|tickets?"),
-    ("length", r"how long|how many hours|running time|run time|runtime|duration|what time (does|do|will) (it|the show"
+    ("length", r"how long|how many hours|how many days (should|do|does|will|would|is|are)|running time|run time|runtime|duration|what time (does|do|will) (it|the show"
                r"|the concert|they|\w+) (end|finish|get out|let out)|how late"),
     ("intermission", r"intermissions?|interval|(a |the )?break (in|during) the (show|middle|performance)|halfway break"),
     ("group", r"how many (people|players|of us|friends|persons)|group size|(big|large|small) groups?|team size"
@@ -149,6 +150,8 @@ ASPECTS = [
                 r"|largest|most)|of all time"),
     ("artists", r"(which|what) (artists?|bands?|singers?|musicians?|celebrities|stars)|who (has|have|had) (done|played"
                 r"|performed|held)|famous (virtual|online) (concerts?|shows?)"),
+    ("things_to_do", r"what (should|to|can|could) (i|we) (see|do)( there| first)?|what is there to (see|do)"
+                     r"|things to (see|do)|must sees?"),
     ("bring", r"bring|pack|packing|take with|what to take|(what|anything) (should|do|must) (i|we) take|essentials"
               r"|checklist|what do (i|we) need|what (will|would) (i|we) need|need to (bring|have|take)"),
     ("first_time", r"first (time|ever|visit|trip|concert|festival|show|musical|play|gig|opera|ballet)|never been"
@@ -161,7 +164,7 @@ ASPECTS = [
 
 # An aspect a venue has no cell for may borrow these, in order.
 FALLBACK = {"tips": ("first_time",), "first_time": ("tips",), "how_it_works": ("first_time",),
-            "crowds": ("best_time",), "best_time": ("crowds",)}
+            "crowds": ("best_time",), "best_time": ("crowds",), "things_to_do": ("rides", "tips")}
 
 # Generic asks ("any tips?", "what should I know?") take a situational aspect from the context when there
 # is one: "I'm going to a concert alone. Any advice?" is an alone ask.

@@ -660,6 +660,7 @@ ENTRIES = [
      "any": ["disney song*", "songs from disney", "disney music", "disney soundtrack*", "disney tunes"],
      "also": [_LISTY + ["sing", "sing along", "karaoke", "playlist"]],
      "not": ["how to", "how do i", "learn to play", "piano", "guitar", "lyrics to"],
+     "weight": 0.1,
      "answers": ["Classic Disney songs include Circle of Life, Hakuna Matata, Under the Sea, A Whole New World, Beauty and "
                  "the Beast, You've Got a Friend in Me, Let It Go, How Far I'll Go, Remember Me and We Don't Talk About "
                  "Bruno, the biggest Disney hit in decades."],
