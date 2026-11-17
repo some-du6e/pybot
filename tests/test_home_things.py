@@ -83,6 +83,18 @@ class HomeThingsTest(unittest.TestCase):
         c = ask("How do I take care of my new sofa?")
         self.assertNotIn("Congratulations", c.text)
 
+    def test_fire_safety_essential(self):
+        for msg in ("What's the one thing every home needs for fire safety?",
+                    "What is the most essential fire safety item for an apartment?",
+                    "For fire safety, what's the most important thing I should buy for my house?"):
+            c = ask(msg)
+            self.assertEqual(c.note, "home.safety.fire_most_important", "%r -> %s" % (msg, c.note))
+            self.assertTrue(c.text.startswith("Working smoke alarms"), msg)
+        for msg in ("What's the most important thing to know about campfire safety?",
+                    "What is the most important fire safety rule at work?",
+                    "How can I prevent a house fire?"):
+            self.assertNotEqual(ask(msg).note, "home.safety.fire_most_important", msg)
+
     def test_near_misses(self):
         self.not_ours(
             "I'm a huge fan of the band. Any tips for meeting them?",
