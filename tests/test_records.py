@@ -121,6 +121,16 @@ class RecordAnswers(unittest.TestCase):
         self.says("When was the first photo taken?", "Niépce")
         self.says("Who was the first person to break the four minute mile?", "Roger Bannister")
 
+    def test_everyday(self):
+        self.says("What's the biggest killer worldwide?", "Heart disease")
+        self.says("Which allergy is the most common?", "Pollen")
+        self.says("Which museum is the most visited?", "Louvre")
+        self.says("What's the most common car colour?", "White")
+        self.says("What is the most common family name in America?", "Smith")
+        self.says("Who's the most followed celebrity on Instagram?", "Cristiano Ronaldo")
+        self.says("What's the most viewed video on YouTube?", "Baby Shark")
+        self.says("Which YouTuber is the most subscribed?", "MrBeast")
+
     def test_calendar(self):
         self.says("What's the longest night of the year?", "December solstice")
         self.says("When is the shortest night of the year?", "June solstice")

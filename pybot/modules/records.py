@@ -43,7 +43,8 @@ _RANKS = {
     "most abundant": "common", "most plentiful": "common", "most widespread": "common",
     "most visited": "visited", "rarest": "rare", "most endangered": "rare",
     "most expensive": "expensive", "most valuable": "expensive",
-    "most active": "active", "busiest": "busy", "most watched": "watched",
+    "most active": "active", "busiest": "busy", "most watched": "watched", "most viewed": "watched",
+    "most followed": "followed", "most subscribed": "followed", "most streamed": "streamed",
     "best selling": "bestselling", "top selling": "bestselling", "biggest selling": "bestselling",
     "most sold": "bestselling",
     "longest living": "longlived", "longest lived": "longlived", "first": "first",
@@ -110,6 +111,7 @@ _FILLER_TAILS = (
     "taken", "made", "built", "printed", "written", "painted", "launched", "invented", "discovered",
     "created", "sent", "published", "founded", "opened", "ever taken", "ever printed", "ever written",
     "ever painted", "ever launched", "ever sent", "ever published", "in history", "in the world's history",
+    "on youtube", "on spotify",
 )
 # "the biggest country by population" asks for the most populous one.
 _POP_TAILS = ("by population", "in population", "in terms of population", "population wise",
