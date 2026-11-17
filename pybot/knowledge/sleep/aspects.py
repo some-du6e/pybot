@@ -337,6 +337,7 @@ ASPECTS = [
      "amount_for": r"temperature|degrees|how (?:cold|warm|hot|cool)|thermostat",
      "ask": r"(?:too|so|really|very|it is|it gets|getting) (?:hot|warm)|hot (?:room|bedroom|nights?|weather|summer"
             r"|days?|flat|apartment|house)|warm (?:room|bedroom|nights?|weather|house)|(?:the|summer) heat|heat ?waves?"
+            r"|how (?:cold|cool|warm|hot) (?:should|does|do|is|can) (?:a |the |my |your )?(?:bed)?rooms?"
             r"|overheat\w*|temperatures?|too cold|cold (?:room|bedroom|feet|hands|house|nights?|weather)|freezing"
             r"|chilly|sweat\w*|summer|humid\w*|air ?con\w*|ac|thermostat|degrees|stuffy room|socks?",
      "keyed": [(r"socks?",
@@ -718,6 +719,24 @@ ASPECTS = [
      "tip": "If you're awake for about 20 minutes, get up, go to another room and do something calm in dim light, "
             "like reading a dull book, then go back when you're sleepy. Turn the clock away from you, since "
             "checking the time winds you up."},
+
+    # The body clock itself: does it exist, how it works, could it be off. Resetting it is sleep.schedule's
+    # (no tip cell here), and what it is the glossary's.
+    {"id": "sleep.body_clock", "kind": "help",
+     "ask": r"(?:body|internal|biological|built in|natural|inner) clocks?|body's (?:internal |natural |own )?clocks?"
+            r"|circadian(?: rhythms?| clocks?| cycles?)?|sleep wake (?:cycles?|rhythms?)",
+     "keyed": [(r"off|out of (?:sync|whack|step|balance)|messed up|thrown off|disrupted|broken|wrong|(?:the )?(?:cause"
+                r"|reason|problem)|to blame|why i am",
+                "It could be: late nights, weekend lie-ins, evening screens or shift work can push your body clock out "
+                "of step, so you feel sleepy and alert at the wrong times. A fixed wake-up time and bright light soon "
+                "after waking usually reset it within a week or two.",
+                ("plain", "pos", "neg", "affect", "blame", "normal", "why"))],
+     "yes": "Yes: your body runs on a roughly 24-hour internal clock, the circadian rhythm, controlled by a small area "
+            "of the brain and set mainly by daylight. It times when you feel sleepy and alert, so irregular hours or "
+            "late screens can throw it off and leave you tired.",
+     "why": "A small area of the brain keeps a roughly 24-hour rhythm and resets it each day from the light reaching "
+            "your eyes: morning light sets the clock, and darkness in the evening lets melatonin rise so you feel "
+            "sleepy. Meal and exercise times nudge it too."},
 
     {"id": "sleep.schedule", "kind": "help",
      "ask": r"(?:sleep|sleeping) schedules?|schedule|same time|consisten\w*|regular (?:bedtime|hours|times|schedule)"

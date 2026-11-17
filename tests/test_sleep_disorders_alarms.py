@@ -49,6 +49,12 @@ EXPECT = [
     ("How cold should a bedroom be at night?", "sleep.temperature:amount"),
     ("What does it mean when you feel sleepy all day?", "sleep.waking_tired:why"),
     ("I'm having trouble sleeping. What's a good bedtime routine to follow?", "sleep.routine:"),
+    # the body clock
+    ("Is it true that we all have a biological clock that controls sleep?", "sleep.body_clock:yes"),
+    ("I feel exhausted lately. Does the body really have a built-in clock?", "sleep.body_clock:yes"),
+    ("How does your circadian rhythm actually work?", "sleep.body_clock:why"),
+    ("I keep waking up at odd hours. Is my internal clock messed up?", "sleep.body_clock:keyed"),
+    ("How can I reset my internal clock after vacation?", "sleep.schedule:"),
 ]
 
 DREAMS = [
@@ -72,6 +78,8 @@ NEAR_MISSES = [
     ("I ran a half marathon yesterday. How do I recover?", "sleep_aspects"),
     ("What color should I paint my bedroom?", "sleep_aspects"),
     ("Good morning! What should I cook for breakfast?", "sleep_aspects"),
+    ("I'm 38 and my biological clock is ticking. Should I freeze my eggs?", "sleep_aspects"),
+    ("My kitchen clock stopped working. How do I fix it?", "sleep_aspects"),
 ]
 
 

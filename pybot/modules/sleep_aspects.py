@@ -54,7 +54,8 @@ SLEEP = _rx(r"sleep|sleeps|sleeping|slept|asleep|sleepy|sleepless\w*|sleepiness|
             r"|alarm (?:clocks?|sounds?|tones?|ringtones?|noises?|songs?|music)|(?:sunrise|vibrating|gentle|loud) alarms?"
             r"|(?:through|past|hear) (?:my |the )?alarms?|wake ?up (?:lights?|lamps?|alarms?)"
             r"|morning (?:person|people)|night owls?|chronotypes?|early risers?|all ?nighters?|pulled an all"
-            r"|(?:up|stayed up) all night"
+            r"|(?:up|stayed up) all night|built in clocks?|body's (?:internal |natural |own )?clocks?"
+            r"|(?:inner|biological|natural) (?:body )?clocks?"
             r"|(?:temperature|thermostat) (?:\w+ ){0,2}(?:for|in) (?:a |the |my |your )?bedrooms?|bedroom temperature"
             r"|(?:how (?:cold|cool|warm|hot)|what temperature) (?:\w+ ){0,3}bedrooms?")
 # Tiredness alone ("I'm so tired after work. Any easy dinners?") is not about sleep: only rows
@@ -69,7 +70,7 @@ NOT = _rx(r"bab(?:y|ies)|newborns?|infants?|toddlers?|kids?|child|children|son|d
           r"|cells?|hits?|apps?|seats?)|(?:the|railway|railroad|footed|zip up|fleece) sleepers?"
           r"|sleepovers?|put to sleep|sleep on it|sleep train\w*|camping|tent|hammock|sleeping beauty|hibernat\w*"
           r"|(?:smoke|fire|car|burglar|security|house|home|door|intruder|carbon monoxide|co) alarms?|alarm systems?"
-          r"|false alarm"
+          r"|false alarm|biological clock (?:is |keeps )?tick\w*|tick\w* biological clock"
           r"|(?:put|putting|tuck|tucking) (?:my |the |your |our )?(?:garden|vegetable garden|beds|plants|roses) to bed"
           r"|flower beds?|raised beds?|garden beds?|seed beds?"
           r"|tired of|sick and tired|dream (?:job|jobs|vacation|holiday|home|house|car|wedding|trip|team|school|career)"
@@ -108,6 +109,7 @@ _POS = _rx(r"help\w*|good|better|improve\w*|benefi\w*|okay|ok|fine|alright|all r
            r"|worth|recommend\w*|try|a good idea|effective|useful")
 _PERMIT = re.compile(r"^(?:can|could|may|should) (?:i|we|you|people) ")
 _AMOUNT = _rx(r"how (?:long|much|many|often|early|late|soon)|what time|at what (?:time|age|temperature)"
+              r"|how (?:cold|cool|warm|hot) (?:should|does|do|is|can|must)"
               r"|when (?:should|do|is|can|to|would|does|will|are)|what (?:is|are) (?:a |an |the )?(?:best|ideal|optimal"
               r"|right|recommended|good|normal|healthy|perfect|proper|average) (?:\w+ )?(?:time|times|bedtime|amount"
               r"|temperature|length|dose|number|age|hour|hours|duration)(?! (?:routines?|rituals?|habits?|snacks?"
@@ -246,7 +248,7 @@ class SleepAspects(object):
             lag wake wakes waking woke awake tired tiredness exhausted drowsy groggy grogginess nightmare nightmares
             night shift shifts stay staying stayed snooze snoozing bruxism grind grinding racing evening evenings
             pee clock circadian toss tossing sleeper sleepers alarm alarms bedroom bedrooms morning owl owls
-            chronotype chronotypes riser risers nighter nighters""".split())
+            chronotype chronotypes riser risers nighter nighters clock clocks""".split())
 
     def warm(self):
         if self._rows is None:
