@@ -160,7 +160,7 @@ _FACETS = (
         r"|\bhow many (?:years|months|weeks)\b.*\b(?:take|takes|until|till|before|to (?:learn|get|become|sound|be"
         r"|play|master))\b"
         r"|\bhow (?:quickly|fast|soon) (?:can|will|could|would|do|does|should) (?:i|you|we|someone|a beginner"
-        r"|beginners|adults|most people|people) (?:learn|get good|get better|pick up|become|master|be able"
+        r"|beginners|an adult|adults|a child|kids|most people|people) (?:learn|get good|get better|pick up|become|master|be able"
         r"|play (?:songs|a song|real songs|simple songs))\b")),
     ("hard", re.compile(
         r"\b(?:is|are) (?!there )(?:it|they|that|this|[a-z]+(?: [a-z]+)?) (?:really |very |too |that |so |actually |"
