@@ -18,6 +18,22 @@ _MALL_ONLY = ["mall", "malls", "shopping center", "shopping centers", "shopping 
 _KIDS = ["kids", "kid", "children", "child", "toddler", "toddlers", "son", "daughter", "baby", "stroller"]
 
 def _windows(turn, ctx):
+    # A shopper copying a look comes before a shop owner designing a window ("how can I...").
+    if turn.has_any(("recreate", "re create", "copy", "copying", "get the look", "get that look", "replicate",
+                     "dupe", "dupes", "cheaply", "cheaper", "on a budget", "for less", "without spending",
+                     "afford", "knock off", "lookalike", "look alike")) and \
+            not turn.has_any(("my store", "my shop", "my boutique", "my window")):
+        return ("Snap a photo of the look and note the key pieces, colors and fit, then hunt for similar items at "
+                "thrift stores or budget shops like Uniqlo, H&M, Zara or Old Navy; Google Lens or Pinterest's visual "
+                "search finds look-alikes from a photo. Start with the one statement piece and fill in with basics "
+                "you already own.")
+    if turn.has_any(("mannequin", "mannequins")) and turn.has_any((
+            "why", "head to toe", "full outfit", "full outfits", "complete outfit", "complete outfits",
+            "whole outfit", "whole outfits", "entire outfit", "entire outfits", "outfits", "dressed", "style them",
+            "styled")):
+        return ("Complete outfits help you picture how the pieces work together, and they sell more: if you love the "
+                "look, you're likely to buy the jacket, top and shoes rather than one item. Head-to-toe styling also "
+                "shows off accessories you might miss and tells you the store's style at a glance.")
     if turn.has_any(("how do i", "how can i", "how to", "how should i", "tips", "ideas", "my store", "my shop",
                      "my boutique", "my window", "design a", "create a", "make a", "set up")):
         return ("Pick one theme or story, build it around a few hero products at eye level, and group things in odd "

@@ -1,0 +1,41 @@
+"""Two buying details: storing staples bought in bulk so they keep, and converting shoe sizes between
+EU, UK and US when ordering from another country's store.
+
+What to buy in bulk and whether it's cheaper is food.bulk; fit and comfort of shoes is fashion.fit.shoes.
+"""
+
+BULK = ["bulk", "costco", "sam's club", "bj's", "warehouse club", "big bag", "huge bag", "large bag", "big bags",
+        "huge bags", "large bags", "big sack", "sack of", "50 pound", "25 pound", "20 pound", "10 pound", "50 lb",
+        "25 lb", "20 lb", "10 lb", "50 pounds", "25 pounds", "20 pounds", "10 pounds", "kilo bag", "bought a lot",
+        "stocked up", "stock up"]
+
+STAPLE = ["rice", "flour", "oats", "oatmeal", "beans", "pasta", "sugar", "grains", "lentils", "quinoa", "cereal",
+          "cornmeal", "nuts", "dry goods"]
+
+ENTRIES = [
+    {"id": "shopping.bulk.storage",
+     "any": ["store", "storing", "storage", "keep", "keep it", "keep them", "go bad", "goes bad", "going bad",
+             "spoil", "spoiling", "last", "lasts", "stay fresh", "keep fresh", "bugs", "weevils", "pantry moths",
+             "moths", "shelf life"],
+     "also": [BULK, STAPLE],
+     "not": ["cooked", "leftover", "leftovers", "fridge", "recipe", "recipes", "how to cook", "cook it"],
+     "answers": ["Move it into airtight containers, like food-grade buckets with screw-on lids, big glass jars or sealed "
+                 "bins, and keep them somewhere cool, dark and dry. Freezing flour or rice for 3 or 4 days first kills "
+                 "any pantry-bug eggs. Stored that way, white rice keeps for years, white flour about a year, and "
+                 "brown rice and whole-wheat flour about 6 months, longer in the freezer."],
+     "ask": ""},
+    {"id": "shopping.sizes.shoe_conversion",
+     "any": ["eu size", "eu sizes", "european size", "european sizes", "uk size", "uk sizes", "us size", "us sizes",
+             "american size", "american sizes", "convert", "converting", "conversion", "equivalent", "size chart",
+             "sizes chart", "eu", "european", "european shoe size", "european shoe sizes", "eu shoe size", "eu shoe sizes",
+             "us shoe size", "us shoe sizes", "uk shoe size", "uk shoe sizes", "what's that in", "what is that in",
+             "what size is that in", "in european sizes", "in eu sizes", "in us sizes", "in uk sizes"],
+     "also": [["shoe", "shoes", "sneakers", "trainers", "boots", "heels", "sandals", "loafers"],
+              ["eu", "european", "europe", "uk", "british", "us", "american", "italian", "convert", "conversion",
+               "equivalent", "translate"]],
+     "not": ["clothes", "dress", "jeans", "shirt", "bra", "ring", "kids", "toddler", "baby", "width", "wide"],
+     "answers": ["Roughly, a women's US size is the EU size minus 31 (EU 38 is about a US 7 to 7.5) and a men's US size "
+                 "is the EU size minus 33 (EU 42 is about a US 9). UK sizes run about 2 below US for women and 1 below "
+                 "for men. Brands vary, so measure your foot length in centimeters and check that brand's own chart."],
+     "ask": ""},
+]

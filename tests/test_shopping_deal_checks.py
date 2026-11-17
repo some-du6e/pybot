@@ -46,6 +46,13 @@ ROUTES = [
     ("When do winter coats get marked down?", "shopping.buy.best_time"),
     ("How much should I charge for my handmade earrings on Etsy?", "shopping.sell.pricing"),
     ("How do I take good photos of jewelry to sell online?", "shopping.sell.photos"),
+    # outlets, store windows, metals and accessories, bulk staples, shoe sizes
+    ("Should I buy shoes at the outlet or the regular store?", "shopping.trip.outlet"),
+    ("Why do mannequins in shop windows wear complete outfits?", "shopping.retail.window_displays"),
+    ("How many accessories is too many?", "fashion.accessories.how_many"),
+    ("How should I store rice I bought in bulk?", "shopping.bulk.storage"),
+    ("How do I convert EU shoe sizes to US sizes?", "shopping.sizes.shoe_conversion"),
+    ("I'm a US men's 10. What's that in European shoe sizes?", "shopping.sizes.shoe_conversion"),
 ]
 
 NEAR_MISSES = [
@@ -64,6 +71,9 @@ NEAR_MISSES = [
     ("Is a Costco membership worth it for a single person?", "shopping.order.delivery_membership"),
     ("How do I take good photos of my kids at the beach?", "shopping.sell.photos"),
     ("What should I charge for babysitting?", "shopping.sell.pricing"),
+    ("How many pieces should a capsule wardrobe have?", "fashion.accessories.how_many"),
+    ("How long does cooked rice last in the fridge?", "shopping.bulk.storage"),
+    ("Is the outlet in my bathroom safe to use?", "shopping.trip.outlet"),
 ]
 
 
@@ -89,6 +99,13 @@ class ShoppingDealChecksTest(unittest.TestCase):
     def test_wrapping_follows_the_ask(self):
         self.assertIn("furoshiki", self.ask("How can I wrap a present without using tape?").text)
         self.assertIn("gift bag", self.ask("How do I wrap a gift that's a bottle of wine?").text)
+
+    def test_windows_and_metals_follow_the_ask(self):
+        self.assertIn("thrift", self.ask("How can I recreate an outfit from a store window without spending much?").text)
+        self.assertIn("odd numbers", self.ask("How do I design a window display for my boutique?").text)
+        self.assertIn("Both work with black",
+                      self.ask("I'm wearing a little black dress to a gala. Gold or silver earrings?").text)
+        self.assertIn("mixing", self.ask("Is it okay to mix gold and silver jewelry?").text)
 
     def test_bogo_maths_follows_the_numbers(self):
         reply = self.ask("Buy one get one 30% off, or just 15% off one item: which is better?").text
