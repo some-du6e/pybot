@@ -231,7 +231,7 @@ ENTRIES = [
              "kids enjoy cooking", "help me cook", "help in the kitchen"],
      "also": [["cook", "cooking", "kitchen", "meal", "meals", "recipe", "dinner", "food", "bake", "baking",
                "make"]],
-     "not": PETS + ["recipes", "recipe", "ideas", "what are some", "snack", "snacks", "lunch", "lunches",
+     "not": PETS + ["recipes", "recipe", "ideas", "snack", "snacks", "lunch", "lunches",
                     "birthday", "party", "picky"],
      "weight": 0.1,
      "answers": [_kids]},

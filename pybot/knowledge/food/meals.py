@@ -366,7 +366,7 @@ ENTRIES = [
          "restaurant", "restaurants", "near me", "reservation", "dessert", "desserts", "drinks", "wine",
          "make with", "cook with", "do with", "use up", "using up", "leftover", "leftovers", "tips", "tip",
          "advice", "presentation", "present", "plating", "plate", "plates", "garnish", "budget", "how much food",
-         "how many"] + NOT_OCCASION_MENU,
+         "how many", "vegetarian", "vegan", "meatless", "plant based"] + NOT_OCCASION_MENU,
      "weight": 0.16,
      "answers": [_meal]},
     {"id": "food.meals.breakfast_kind",

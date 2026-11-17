@@ -359,6 +359,8 @@ ENTRIES = [
              "skills", "hold a knife", "grip", "onion", "onions", "dice", "fishing", "whittling", "carving",
              "organize", "organized", "organizing", "store", "storing", "storage", "block", "magnetic", "drawer",
              "dishwasher", "clean", "cleaning", "rust", "rusty"],
+     # A bare "any recommendations?" otherwise takes a list category from the food named in the message.
+     "weight": 0.1,
      "answers": [_knives]},
 
     {"id": "cooking.equip.blender",

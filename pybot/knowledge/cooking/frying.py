@@ -211,7 +211,8 @@ ENTRIES = [
 
     {"id": "cooking.fry.fried_rice",
      "any": ["fried rice"],
-     "not": ["restaurant", "restaurants", "order", "near me", "calories", "takeout"] + NOT_FOOD_FOR,
+     "not": ["restaurant near", "restaurants near", "best restaurant", "good restaurant", "order", "near me", "calories",
+             "takeout"] + NOT_FOOD_FOR,
      "answers": ["The secret to great fried rice is cold, day-old cooked rice: fresh rice is too moist and goes "
                  "mushy. Get a wok or large skillet very hot with a little oil, scramble an egg and set it aside, "
                  "stir-fry garlic, scallions and diced vegetables for a minute, then add the rice, press it against "

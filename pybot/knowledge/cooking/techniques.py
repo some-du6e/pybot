@@ -248,7 +248,7 @@ ENTRIES = [
      "any": ["soup", "soups"],
      "also": [["make", "making", "homemade", "from scratch", "how long", "simmer", "simmering", "tips", "how do i",
                "how to", "basic", "first time", "beginner"]],
-     "not": ["too salty", "salty", "too thin", "thicken", "watery", "runny", "ideas", "restaurant", "near me",
+     "not": ["too salty", "salty", "too thin", "thicken", "thicker", "watery", "runny", "ideas", "restaurant", "near me",
              "canned", "can of", "store", "storing", "freeze", "freezing", "reheat", "leftover", "leftovers",
              "calories", "healthy", "sick", "cold", "flu", "soup kitchen", "volunteer", "chicken soup for the soul",
              "spicy", "too spicy", "suggestions", "suggest", "kinds", "types", "what kind", "popular", "side", "sides"]
@@ -330,7 +330,7 @@ ENTRIES = [
     {"id": "cooking.tech.omelette",
      "any": ["omelette", "omelettes", "omelet", "omelets"],
      "also": [["how", "make", "making", "cook", "cooking", "fold", "flip", "perfect", "fluffy", "tips", "best",
-               "stick", "sticking", "breaks", "falls apart"]],
+               "stick", "sticking", "breaks", "falls apart", "secret", "good omelette", "good omelet"]],
      "not": ["calories", "healthy", "restaurant"] + NOT_FOOD_FOR,
      "answers": ["Whisk 2 or 3 eggs with a pinch of salt, melt a little butter in an 8 inch (20 cm) non-stick pan over "
                  "medium heat, and pour them in. Stir for a few seconds, then let them set, pushing the edges toward "
