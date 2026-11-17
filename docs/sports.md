@@ -10,7 +10,18 @@
 - `ATHLETES` (athletes_team, athletes_solo) and `TEAMS` (teams): one `bio` each. Full names, or
   surnames nobody else has; nicknames that are ordinary words go in `weak` (need "fan", "team"...).
 - `GENERIC` in the module: sport-independent advice (nerves, tryouts, coaching, team building,
-  spectators, scholarships, officiating, playing time, quitting, burnout, comeback).
+  spectators, scholarships, officiating, playing time, quitting, burnout, comeback, late starters,
+  return-to-play times, fear, can't swim well, height, fitness level, joining a league).
+- Extension files: an entry with no `names` adds cells to the sport with the same id (it fills
+  gaps only; its `aka`, `weak`, `not` and `skills` lists are appended). They hold one aspect for
+  many sports, so a new aspect needs no edit to the big tables:
+  - `more_sports`: fencing, archery, darts, rowing, karting (full entries), triathlon extras.
+  - `late_start` (`late_start`: "Is 30 too old to start soccer?"; the module adds "No, " or "Yes, ",
+    so cells open with a common word), `spectating` (`spectator`, `etiquette`), `speeds` (`speed`),
+    `gear_sizes` (`size`), `types_positions` (`types`, `positions` for sports the examples lists
+    lack), `concerns` (`fear`, `swim_skill`, `height`, `position_choice`, `cost`, `join_league`).
+- Probes: `tests/probes_sports.py` holds ~190 invented asks (never dev prompts) in the brief's
+  facets and in the sets' own "I'm <context>. <ask>?" shape; `tests/test_sports_sweep.py` pins 80+.
 
 How a reply is chosen: the aspect must be in the ask clause (`turn.focus`); a bare ask ("Any
 tips?", "How does it work?") takes the earliest aspect in the whole message, and a skill named in
@@ -27,3 +38,10 @@ What the evals showed (Nov 2026):
 - Teams, drafts, officiating, Olympic status and similar asks changed no dev or val reply; they are
   for gold. Live asks (next game, tonight's channel, standings) belong to the live module.
 - Keep facts stable: phrase records as "a men's record 24" and avoid "current champion" claims.
+- The #145 sweep (new sports, late starters, spectators, sizes, speeds, types, positions, worries)
+  changed no dev reply and no val reply: those asks are not in dev or val. Only statements ("I'm
+  looking for information about X.", "I'm a big fan of X.") moved val. Context-first worries ("I
+  want to start surfing, but I'm not a strong swimmer. Is that okay?") need the follow-up to count
+  as bare so the worry in the context is the aspect; a stated worry beats "I want to start".
+- Short "what is a/an X?" asks and "what does a X do?" role asks go to the glossary, not a skill
+  row. Keep that skip narrow: "What's the best grip?" is a skill ask, and blocking it lost a val reply.
