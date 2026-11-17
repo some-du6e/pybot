@@ -1,6 +1,7 @@
 """Creative hobbies that build on what the user already likes: "I want a creative pastime, and
 I adore baking." (format in __init__.py). Names are matched in the words after the liking verb,
-so loose names are not needed here."""
+so loose names are not needed here. Gardening has no row: the examples list hobby.gardeners
+answers "hobbies for people who like gardening"."""
 
 INTERESTS = [
     {"id": "music",
@@ -71,13 +72,6 @@ INTERESTS = [
      "text": "Since you love nature, try nature photography, birdwatching with the free Merlin app, sketching or "
              "watercolor painting outdoors, pressing flowers, or keeping a nature journal. Gardening and guided "
              "foraging walks are lovely too.",
-     "ask": ""},
-    {"id": "gardening",
-     "names": ["gardening", "plants", "flowers", "the garden", "my garden", "growing things", "houseplants",
-               "growing plants"],
-     "text": "Gardeners often love flower arranging, pressed-flower art, botanical drawing or watercolor, building "
-             "terrariums, bonsai and nature photography, and birdwatching and trips to botanical gardens fit right "
-             "in.",
      "ask": ""},
     {"id": "animals",
      "names": ["animals", "pets", "dogs", "cats", "wildlife", "birds", "horses"],
