@@ -6,6 +6,7 @@ their own (pybot/topics/other_senses.py) reach it. All messages are invented."""
 import re
 import unittest
 
+from pybot import Bot
 from pybot.core import registry
 from pybot.core.bot import warm
 from pybot.understanding import senses
@@ -108,6 +109,17 @@ class OtherSenseTest(unittest.TestCase):
         ("Is a backyard trampoline safe?", "transport.transit"),
         ("When will school resume after the break?", "work.resume"),
         ("How do I clean a stainless steel sink?", "home.laundry"),
+        ("What's the best way to store fresh herbs?", "fashion.suit_care"),
+        ("How do I keep my bread fresh longer?", "fashion.suit_care"),
+        ("I have to force myself to go to the gym.", "school.forces"),
+        ("I get winded climbing one flight of stairs.", "travel.general"),
+        ("My circuit breaker keeps tripping. What should I do?", "school.electricity"),
+        ("What are the elements of a good story?", "school.atoms"),
+        ("How do I store chicken stock?", "shop.general"),
+        ("How do I store photos so I don't lose them?", "shop.general"),
+        ("Is it worth buying store brand groceries?", "fashion.brands"),
+        ("What are some heat pump brands?", "fashion.brands"),
+        ("We're thinking of putting in a swimming pool. Is it worth it?", "sports.swimming"),
     ]
 
     def test_other_senses_do_not_pick_the_usual_topic(self):
@@ -259,12 +271,52 @@ class UsualSenseTest(unittest.TestCase):
         ("How do I handle an angry customer?", "work.customers"),
         ("Can I freeze pesto?", "food.storage"),
         ("My guitar keeps going out of tune. Any tips?", "music.instrument"),
+        ("How do I keep my wool suit from wrinkling on a trip?", "fashion.suit_care"),
+        ("How does force affect motion?", "school.forces"),
+        ("How can I find cheap flights to Europe?", "travel.flights"),
+        ("How does a simple electric circuit work?", "school.electricity"),
+        ("What are the first ten elements of the periodic table?", "school.atoms"),
+        ("What luxury brands hold their value?", "fashion.brands"),
+        ("We're planning a trip to the lake. Any tips?", "travel.general"),
     ]
 
     def test_usual_senses_still_match(self):
         for msg, want in self.CASES:
             with self.subTest(msg=msg):
                 self.assertEqual(topic_id(msg), want)
+
+
+class OtherModulesTest(unittest.TestCase):
+    """The knowledge and examples modules use the same view, so a word in another sense can not
+    pick their entries either."""
+    WRONG = [
+        ("We're thinking of putting in a swimming pool. Is it worth it?", "fitness.cardio.swimming"),
+        ("I'm trying to work out a schedule for my family. Any tips?", "fitness.home.family"),
+        ("What size tent should I buy for a family of four?", "fashion.fit.measure"),
+        ("My mom's hair keeps falling out. Should she see a doctor?", "family.reconnect"),
+        ("How do I clean a stainless steel sink?", "school.forces.float_sink"),
+        ("What are some good dates for a fall wedding?", "ideas.date_ideas"),
+        ("What are some good hard drives for backups?", "travel.road_trips"),
+    ]
+    RIGHT = [
+        ("Why do some objects sink and others float?", "school."),
+        ("My sister and I had a falling out. How do we reconnect?", "family."),
+        ("Is swimming a good workout for bad knees?", "fitness."),
+    ]
+
+    def test_other_senses_do_not_pick_entries(self):
+        warm()
+        for msg, wrong in self.WRONG:
+            with self.subTest(msg=msg):
+                self.assertNotEqual(Bot(seed=0).respond(msg).note, wrong)
+
+    def test_usual_senses_still_answer(self):
+        warm()
+        for msg, prefix in self.RIGHT:
+            with self.subTest(msg=msg):
+                c = Bot(seed=0).respond(msg)
+                self.assertEqual(c.module, "knowledge")
+                self.assertTrue(c.note.startswith(prefix), c.note)
 
 
 class SensesTableTest(unittest.TestCase):

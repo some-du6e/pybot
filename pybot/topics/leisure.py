@@ -573,7 +573,10 @@ TOPICS = [
      "ask": "What kind of company is it?"},
     {"id": "fashion.suit_care",
      "any": ["suit", "suits", "keep my suit", "suit looking", "looking good", "look good", "wrinkle*", "crisp", "fresh"],
-     "also": [["care", "look* good", "looking good", "wrinkle*", "clean*", "press*", "steam*", "keep", "maintain*", "store*", "crisp"]],
+     "also": [["care", "look* good", "looking good", "wrinkle*", "clean*", "press*", "steam*", "keep", "maintain*", "store*", "crisp"],
+              # "fresh" and "look good" alone are not about clothes ("keep my bread fresh")
+              ["suit", "suits", "blazer*", "jacket*", "tux", "tuxedo*", "shirt", "shirts", "clothes", "clothing", "outfit*",
+               "trousers", "pants", "wool", "coat", "coats", "dress", "dresses", "tie", "ties"]],
      "tip": "Hang it on a wide, shaped hanger, brush it after wearing, and give it a day's rest between wears. Steam out wrinkles instead of ironing, dry clean only a few times a year, and carry it in a garment bag on the day.",
      "ask": "Is it wool or a synthetic blend?"},
     {"id": "fashion.dress_shoes",
@@ -630,7 +633,9 @@ TOPICS = [
      "ask": "Which era do you like most?"},
     {"id": "fashion.brands",
      "any": ["brand*", "designer*", "label*", "celebrity fashion", "fashion line*"],
-     "also": [WEAR + ["fashion", "brand", "brands", "line", "lines", "celebrity"]],
+     # Its own words ("brand", "line") must not gate it: "store brand groceries", "heat pump brands".
+     "also": [WEAR + ["fashion", "celebrity", "luxury", "streetwear", "handbag*", "purse*", "sneaker*", "dresses",
+                      "jackets", "coats", "shirts", "sweater*", "activewear", "athleisure", "designer clothes"]],
      "tip": "Brands worth checking out range from affordable basics at Uniqlo, COS and Everlane to classics like Levi's, J.Crew and Ralph Lauren, trend-led Zara and & Other Stories, and sustainable labels like Patagonia and Reformation.",
      "ask": "What's your budget and style?"},
     {"id": "fashion.celebrity_lines",

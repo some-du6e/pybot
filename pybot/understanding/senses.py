@@ -496,6 +496,49 @@ SENSES = [
         r"@ (?:normal|exercise|exercising|training|running|working out|playing|eating|my normal|normal"
         r"|activities|driving|classes|my studies|studying|lifting|sports|school after|school on|school in)",
     )),
+    # Forcing yourself, the air force, a task force: not physical forces.
+    ("force forces forced forcing", ("school.",), (
+        r"@ (?:myself|yourself|himself|herself|themselves|ourselves|me|him|her|them|us|my|our|your|their"
+        r"|someone|people|it|kids|children|a smile|the issue|the conversation|the door|open)",
+        r"(?:air|police|work|task|labor|labour|sales|armed|special|security|driving|life|creative|naval"
+        r"|military|join) @", r"@ (?:of habit|of nature|to be reckoned with|field|feed|feeding|quit|quitting)",
+        r"(?:be|was|were|been|am|is|are|feel|felt|get|got) @ (?:to|into|out)", r"in @", r"the @ is strong",
+    )),
+    # A flight of stairs, fight or flight: not air travel.
+    ("flight flights", ("travel.", "transport."), (
+        r"@ of (?:stairs|steps|fancy|ideas)", r"(?:fight|freeze) or @", r"@ (?:risk|response|mode|instinct)",
+    )),
+    # A circuit breaker, a circuit workout: not school electricity.
+    ("circuit circuits", ("school.",), (
+        r"@ (?:breaker|breakers|training|workout|workouts|class|classes|board|boards)",
+        r"(?:racing|race|f1|comedy|lecture|speaking|festival|tour|tourist|gym|weights|weight|exercise) @",
+    )),
+    # Tripping a breaker, tripping over: not a trip.
+    ("trip trips tripped tripping", ("travel.", "transport."), (
+        r"@ (?:and|over|on|up)(?! (?:to|for|from|with|at|in|abroad|planning|plans|plan|ideas|itinerary"
+        r"|budget|the coast|the beach|the mountains|the lake|a road|my|our|your|his|her|their|a|an|the))",
+        r"(?:breaker|breakers|circuit|circuits|gfci|fuse|outlet) (?:keeps |kept |that keeps |is |has )?@",
+        r"@ (?:the|a|my) (?:breaker|circuit|fuse|gfci|alarm)", r"(?:power|ego|guilt|acid|bad) @",
+    )),
+    # The elements of a story or a design, the element of surprise: not chemical elements.
+    ("element elements", ("school.",), (
+        r"@ of (?:a|an|my|your|good|great|effective|successful|strong|the perfect|every|design|style|art"
+        r"|music|surprise|fashion|storytelling|fiction|poetry|composition|photography|landscaping|interior"
+        r"|nature|the story|the plot|a story|a poem|a good|a great|an essay|a speech|the design)",
+        r"(?:design|story|plot|style|decorative|surprise|fun|natural|outdoor|garden|rustic|vintage|modern"
+        r"|heating|water heater|oven|stove|dryer|kettle) @", r"in (?:my|his|her|your|their|our) @",
+    )),
+    # Storing things at home: not a shop.
+    ("store stores storing stored", ("shop.",), (
+        r"@ (?:my|the|your|our|this|these|those|it|them|leftover|leftovers|food|fresh|cooked|raw|homemade"
+        r"|extra|chicken|bread|cheese|coffee|wine|fruit|fruits|vegetables|veggies|herbs|potatoes|onions"
+        r"|batteries|photos|pictures|files|data|paint|clothes|shoes|toys|books|bikes|bike|tools|breast milk"
+        r"|milk|eggs|meat|fish|rice|soup|stock|broth|sauce|cookies|cake|seeds|bulbs|winter|summer|seasonal"
+        r"|christmas|holiday|decorations|things|stuff|everything|important|documents|passwords|jewelry)",
+        r"(?:how|where|best way|ways|way|place|places) to @", r"(?:how|where|when) (?:do|should|can|would|could) (?:i|you|we) @",
+        r"@ (?:in|at) (?:the|a|an|my|your|our) (?:fridge|freezer|pantry|cupboard|cabinet|container|jar|bag"
+        r"|closet|garage|basement|attic|cloud|shed)", r"(?:be|is|are|been|were|was|get|gets|keep|kept) @",
+    )),
     # "relative to", relative humidity: not family.
     ("relative", ("family.",), (
         r"@ (?:to|humidity|pronoun|pronouns|clause|clauses|velocity|motion|density|terms|size|position"
