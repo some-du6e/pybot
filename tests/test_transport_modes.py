@@ -143,6 +143,15 @@ class TransportModesTest(unittest.TestCase):
         self.says("What's the etiquette for parking a shared e-scooter?", "e_scooter.etiquette", "sidewalk")
         self.says("What ID do I need to fly domestically?", "plane.documents", "REAL ID")
 
+    def test_verdict_asks(self):
+        self.says("Should I buy an e-bike to get to work?", "e_bike.worth", "commuters")
+        self.says("Do you think I should start taking the bus?", "bus.pros_cons", "Pros:")
+        self.says("What do you think of electric scooters for getting around town?", "e_scooter.pros_cons", "Cons:")
+        self.says("Would you recommend car sharing for someone who rarely drives?", "car_sharing.pros_cons", "Pros:")
+        # Which-kind asks are lists, not verdicts or gear.
+        self.not_ours("What kind of bike should I get for commuting?")
+        self.not_ours("I'm thinking of getting a motorcycle. Which one should I get?")
+
     def test_trip_asks_belong_to_the_destination(self):
         # "Any tips?" with a destination is about the trip, not about flying or trains.
         self.not_ours("I'm flying to Rome next month. Any tips?")

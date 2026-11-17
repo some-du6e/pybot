@@ -85,8 +85,7 @@ ASPECTS = [
     ("security", r"stolen|steal\w*|theft|thie(f|ves)|lock(s|ing)?|locked"),
     ("weather", r"rain(y|ing)?|snow(y|ing)?|winter|cold (weather|days|mornings)|in the cold|freezing|ice|icy|wet|heat ?wave"
                 r"|hot (weather|days)|in the heat|wind(y)?|bad weather|storms?|thunderstorms?|turbulence|weather"),
-    ("gear", r"gear|helmets?|equipment|accessor(y|ies)|protective|(what|which) (?!time )(\w+ )?(should|do) i (need to )?(wear|buy|get)"
-             r"|what to wear"
+    ("gear", r"gear|helmets?|equipment|accessor(y|ies)|protective|what (should|do) i (need to )?wear|what to wear"
              r"|lights|reflective|reflectors?"),
     ("how_it_works", r"how (does|do) (an? |the )?(\w+ ){0,3}(work|fly|stay up|stay in the air|float)|how (it|they|this) works?"
                      r"|what makes (an? |the )?(\w+ ){0,2}(fly|float|go)|why (do|does|can) (an? |the )?(\w+ ){0,2}(fly|float|stay up)"),
@@ -106,9 +105,9 @@ ASPECTS = [
     ("benefits", r"benefits?|advantages?|pros|perks?|upsides?|good (idea|option|choice|way)|reasons? (to|for|why)"
                  r"|why (should|would|do) (i|we|people|you|anyone)|what is (good|great|nice) about|plus side"),
     ("health", r"exercise|healthy|healthier|health|fitness|calories|lose weight|weight loss|good for you"),
-    ("decide", r"should (i|we) (get|buy|take|use|try|ride|rent|book|switch to|consider|start|go with|choose|own)"
-               r"|(would|do) you recommend|(is it|it is|is that) (a )?(good|smart|wise|bad|great) (idea|choice|move)"
-               r"|do you think (i|we) should|thinking (of|about) (getting|buying|switching)"),
+    ("decide", r"^((so|then|and|but) )?should (i|we) (get|buy|take|use|try|ride|rent|book|switch to|consider|start|go with"
+               r"|choose|own)|(would|do) you recommend|(is it|it is|is that) (a )?(good|smart|wise|bad|great) (idea|choice|move)"
+               r"|do you think (i|we) should"),
     ("opinion", r"what do you think (of|about)|your (opinion|thoughts|take|view) on|how do you feel about|thoughts on"),
     ("tickets", r"tickets?|how (do|can|should|would) (i|we|you) pay|pay(ing)? (for|with|by|on)|(bus|train|rail|metro|subway|transit"
                 r"|monthly|weekly|day|travel|commuter) pass(es)?|book(ing)? (\w+ )?(in advance|ahead|early)|in advance|ahead of time"
@@ -140,6 +139,9 @@ FALLBACK = {"tips": ("first_time",), "first_time": ("tips",), "learn": ("first_t
 GENERIC = frozenset(("tips", "first_time"))
 SITUATIONAL = ("motion_sickness", "ears", "pets", "kids", "luggage", "weather", "safety", "first_time", "security", "eco",
                "sleep", "packing", "productive", "food")
+
+# Aspects read only from the ask clause, never from the context.
+ASK_ONLY = frozenset(("decide", "opinion"))
 
 # Superlative -> key of a mode's "records" cell. History asks ("the first car") read "oldest".
 RECORD_KEYS = [("fastest", r"fastest|quickest"), ("busiest", r"busiest|most crowded"),
@@ -334,7 +336,8 @@ class TransportModes(object):
             # A specific ask we have no cell for ("carpool safety tips") gets no answer, not a generic one.
             order, from_focus = [(a, True) for a in focus_aspects if a not in GENERIC], True
         else:
-            order, from_focus = [(a, False) for a in find_aspects(text)], False
+            # Verdict asks only count in the ask clause: "thinking of getting a bike, which kind?" is not one.
+            order, from_focus = [(a, False) for a in find_aspects(text) if a not in ASK_ONLY], False
         if not order:
             return []
         modes = set(mid for _, _, mid in found)

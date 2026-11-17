@@ -2,7 +2,7 @@
 Exercise asks with no travel in them ("Is cycling good cardio?") belong to the fitness entries."""
 
 _FITNESS = [r"exercise|workout|work out|calories|lose weight|weight loss|fitness|cardio|muscles?|toned|gym|training plan"
-            r"|endurance|hiit|spin class\w*|indoor"]
+            r"|endurance|hiit|spin class\w*|indoor|hobby|hobbies"]
 _COMMUTE = [r"to work|to school|to class|to the office|to campus|commut\w*|errands|around (town|the city)|get around|getting around"
             r"|instead of (driving|the car|the bus|the train)|in traffic|bike lanes?|on the road"]
 
