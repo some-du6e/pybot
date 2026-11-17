@@ -56,7 +56,8 @@ class HomeProjectsTest(unittest.TestCase):
         self.lands("home.improve.front_door", ["Is a fiberglass or wood front door better?"])
 
     def test_energy_and_air(self):
-        self.lands("home.eco.green_home", ["How can our family live more sustainably at home?"])
+        self.lands("home.green.eco_friendly", ["How can our family live more sustainably at home?",
+                                               "I want to make my house more eco-friendly. What can I do?"])
         self.lands("home.eco.indoor_air", ["The air in my apartment feels stuffy. How do I improve it?"])
         self.lands("home.eco.insulation_worth", ["Do I need more insulation in my attic?"])
         self.lands("home.eco.energy_audit", ["What happens during a home energy assessment?"])

@@ -80,7 +80,8 @@ ENTRIES = [
                "christmas", "thanksgiving", "visitors", "party"]],
      "not": ["declutter*", "clutter", "organiz*", "after a death", "hoard*", "car", "office", "desk", "computer",
              "laptop", "phone", "teeth", "skin", "face", "diet", "eating", "detox", "fish tank", "aquarium", "pool",
-             "spring clean*", "move out", "moving out", "garage"],
+             "spring clean*", "move out", "moving out", "move in", "moving in", "move into", "moving into",
+             "moved in", "moved into", "garage"],
      "answers": ["Start with the rooms you use most, or the ones guests will see: the kitchen, bathroom, living room "
                  "and entryway. In each room, clear clutter into a basket first, then work top to bottom (high "
                  "shelves, fans and light fixtures, then counters and mirrors, then the floors) and from the far "

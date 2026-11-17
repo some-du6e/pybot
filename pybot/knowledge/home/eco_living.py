@@ -1,27 +1,9 @@
-"""Energy and healthy-home asks in the pool's shape ("I'm thinking of <upgrade>. <ask>?", task #49): an
-eco-friendly home, indoor air quality, attic insulation, home energy audits, whether a basement needs a
-dehumidifier, what to look for in a dishwasher, and tankless water heaters. Bills and standby power are
-bills.py's; "what types of X" lists are pybot/knowledge/lists/home_more.py rows."""
+"""Energy and healthy-home asks in the pool's shape ("I'm thinking of <upgrade>. <ask>?", task #49): indoor
+air quality, attic insulation, home energy audits, whether a basement needs a
+dehumidifier, what to look for in a dishwasher, and tankless water heaters. Bills, standby power and an
+eco-friendly home are bills.py's; "what types of X" lists are pybot/knowledge/lists/home_more.py rows."""
 
 ENTRIES = [
-    {"id": "home.eco.green_home",
-     "any": ["eco friendly", "environmentally friendly", "greener", "more green", "go green", "going green",
-             "sustainable", "more sustainable", "sustainably", "carbon footprint", "zero waste", "low waste",
-             "earth friendly", "planet friendly", "better for the environment", "help the environment"],
-     "also": [["home", "house", "household", "apartment", "at home", "family", "lifestyle", "daily life",
-               "everyday", "live", "living"],
-              ["make", "become", "be more", "more", "ways", "how", "tips", "what can i do", "ideas", "start", "reduce",
-               "lower", "cut", "easy"]],
-     "not": ["car", "travel*", "vacation", "flight*", "fashion", "clothes", "clothing", "wardrobe", "diet", "food",
-             "eat*", "restaurant*", "wedding", "party", "business", "company", "office", "school", "class",
-             "garden*", "lawn", "products", "packaging", "cleaning products", "cleaners", "gift*", "baby",
-             "diaper*", "period", "recycl*", "plastic*", "bin", "bins", "compost*", "build*", "builder", "materials",
-             "energy bill*", "electric bill*", "electricity bill*"],
-     "answers": ["Start with energy, the biggest win: switch to LED bulbs, seal drafts and top up the insulation, "
-                 "wash clothes in cold water, and set the thermostat a degree or two lower in winter and higher in "
-                 "summer. Then cut water and waste: fit low-flow shower heads, fix drips, compost food scraps, and "
-                 "use reusable bags, bottles and containers. Buying less, and choosing secondhand or long-lasting "
-                 "things, helps more than any eco product."]},
     {"id": "home.eco.indoor_air",
      "any": ["indoor air", "air quality", "air in my home", "air in my house", "air in the house", "air at home",
              "stuffy", "fresher air", "fresh air", "cleaner air", "indoor pollution", "air pollution at home",

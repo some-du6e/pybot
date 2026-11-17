@@ -70,6 +70,24 @@ Depth files (task #39), for asks the breadth files above leave open:
   staying clutter-free, parents downsizing, organizer costs, minimalism.
 - `spaces.py`: cables, photo libraries, going paperless, bedrooms.
 
+Pool-shape files (task #49), keyed on the ask of "I'm <context>. <ask>?":
+
+- `garden.py`: watering, sun, poor and best soil, raised beds, pots and balconies, herbs indoors, easy and
+  shade plants, starting seeds, planning, flower beds, bulbs, planting a tree, compost, fertilizer, roses,
+  pollinators, deer and rabbits, landscaping, mowers. Lawns stay in `yard.py`.
+- `furnishing.py`: a modern look, throw pillows, arranging furniture, coffee and dining table sizes,
+  reading nooks, bedroom colors, kids' rooms, TV height, fall, Halloween and Christmas decor, outdoor
+  lighting, brightening a dark room.
+- `improvements.py`: how much paint, paint for wet and dry rooms, exterior painting weather, laminate and
+  tile DIY, shelves, kitchen and bathroom remodel costs and first steps (one function picks the room),
+  bathroom refresh, wallpaper (a good idea, removing it), front door materials.
+- `eco_living.py`: indoor air, attic insulation, energy audits, dehumidifiers, dishwasher features,
+  tankless heaters. The eco-friendly home is `home.green.eco_friendly` in `bills.py`.
+- `household.py`: home insurance, renting out a room, pools, fireplaces, oven cleaning, where to start
+  cleaning, downsizing, deck care, musty closets.
+- `lists/home_more.py`: about 60 `LISTS` rows for "I'm looking for a new X. What types are available?"
+  (appliances, climate, furniture, lighting, fixtures, house parts, safety gear, textiles, storage, outdoor).
+
 Elsewhere: lists of kinds and options ("What types of mattresses are there?") are `LISTS` rows in
 `pybot/knowledge/lists/home.py` (examples module); X-vs-Y asks are `pybot/compare/home_life.py`;
 topic-fallback texts are the `home.*` topics in `pybot/topics/home_life.py`; family stays (in-laws,
@@ -104,10 +122,36 @@ grandparents) are `family.visit.*`. `tests/probes_home.py` holds 127 invented pr
   power outage". A `not` phrase in that row's own list fixes it.
 - Run `swarm eval` only after `git rebase main`: on a stale branch the deltas count main's newer wins
   as your losses.
+- Task #49 measured it again: 21 garden entries changed 2 val replies (+0.12 val), the 60 list rows 3
+  (+0.21), 46 decor, DIY, energy and household entries 1 dev and 1 val (+0.12); Home val went from 38.9% to
+  47.4%. A further batch of about 45 entries, 46 list rows and room glossary terms changed no dev or val
+  reply at all and was not merged.
+- The commonest Home shape is a bare ask after a stated need ("I'm looking for a new microwave. What types
+  are available?"). It only works when a `LISTS` row exists for that thing; without one the reply is the
+  ask-for-details fallback. Check `lists/home.py` and `lists/home_more.py` first.
+- A context entry beats a list the ask names ("It's hot and we have no AC. What types of air conditioners
+  can I buy?" got keep-cool tips): give the context entry a `not` for "types of X".
+- Knowledge phrases take `*` only on the last word: "decorat* for christmas" never matches (list rows
+  allow it anywhere). "neighbor*" in a `not` also blocks "neighborhood".
+- When a `not` is an expression (`HOWTO + [...]`), patch the expression: the next `"not": [` in the file
+  belongs to the next entry.
+- Guards like "can i" or "what can" block the commonest ending, "What can I do?"; guard the specific ask
+  ("can i put", "what can go") instead.
 
 ## Open
 
 - Depth tasks own their areas: #70 kitchen cleaning, #80 appliances, #97 stains, laundry and pests,
   #109 room and DIY projects, #118 plant care. The entries here are breadth: one per problem.
-- Types-and-options asks for Home objects are still the examples module's; paint finish "for a
-  bathroom" gets the full finishes list rather than "semi-gloss or satin".
+- Paint finish "for a bathroom" now gets `home.improve.paint_wet_rooms`.
+- Written for task #49 but not merged (no dev or val reply changed), worth redoing alongside a change that
+  moves val: wash temperature, delicates and fabric softener; moving first steps, packing a kitchen, moving
+  with kids, picking a neighborhood; houseplant care and yellow leaves; mattress firmness and bed comfort;
+  bathroom decor; home warranties, flood prevention, tidy habits; appliance lifespans, vacuum buying, house
+  cleaners, mold signs, dust mites, jewelry storage, light fixtures; glossary rooms ("Can you tell me about
+  the living room?" gets nothing today); list rows for carpet, accent chairs, TV stands, tableware, blankets,
+  hoses, sprinklers, yard machines, bath mats and shower curtains.
+- Known grabs, each fixed by a `not` in the grabbing row: `fitness.running.how_far` takes "How long should I
+  run my sprinklers?", `fashion.shoes` takes "shoe rack", `fashion.jackets` takes "coat rack",
+  `meals.dinner_ideas` takes "dinnerware", `food.meals.special_dinner` takes "make my home welcoming for
+  guests". `home.climate.hvac_filter` misses "I'm changing my air filter. How often should I do it?",
+  `home.project.paint_cabinets` loses to a list row, `home.choose.guest_room` misses "prepare the guest room".
