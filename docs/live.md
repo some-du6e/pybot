@@ -38,6 +38,23 @@ ask with no matching need keeps the fallback's ask-for-details reply.
   lost on val (-0.02, 2 better and 2 worse) against the fallback's ask-for-details reply: only a
   specific pointer and tip wins, so add a need instead.
 
+## General asks (task #217)
+
+- `general(s)` in understanding/live.py: usually, typically, in general, most stores, ever, of all
+  time, longest-running, in the winter, in December, on Sundays, on weekends, on holidays make a
+  clause general unless a here-and-now cue is there (today, this weekend, right now, near me,
+  local, still, yet, next Monday). `live_shape(turn)` still reports them, and modules/live.py
+  answers them at `GENERAL_SCORE` 0.28: any topical answer wins, but the pointer still beats the
+  ask-for-details reply. The earlier `_TYPICAL` guard had no backstop and cost 0.14 on val.
+- Answer-first modules for the stable shapes, tables in `pybot/usual/`: `usual_hours` (opening
+  days and hours by kind of place, country and holiday, and named museums and chains, 0.88, also
+  for non-general asks like "What time does the post office close?", since the pattern plus where
+  to check beats the bare pointer), `daylight` (0.86), `broadcasters` (named events, 0.88) and
+  `meal_times` (0.79, under travel's own meals cells). Each leaves here-and-now asks to live.
+- Eval: dev unchanged (no dev prompt has these shapes), val +0.04 (1 better, 0 worse) from the
+  hours module; daylight, broadcasters and meal times changed no val reply, so their value is
+  for unseen prompts.
+
 ## Adding needs
 
 Put a need in the table for its area, with regexes for the dozens of ways people ask, a `not`

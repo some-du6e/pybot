@@ -1,7 +1,7 @@
 import unittest
 
 from pybot import Bot
-from pybot.usual import broadcast, daylight
+from pybot.usual import broadcast, daylight, meals
 
 
 class DaylightTest(unittest.TestCase):
@@ -105,6 +105,40 @@ class BroadcastersTest(unittest.TestCase):
                     self.assertLessEqual(len(e[side]), 260, (e["id"], side))
                     for word in ("2024", "2025", "2026", "this year"):
                         self.assertNotIn(word, e[side], e["id"])
+
+
+class MealTimesTest(unittest.TestCase):
+    CASES = [
+        ("What time do people eat dinner in Germany?", "germany", "Abendbrot"),
+        ("What time do Italians usually eat dinner?", "italy", "8 pm"),
+        ("When do Spanish people eat lunch?", "spain", "2 to 3:30 pm"),
+        ("What time is dinner in the UK?", "uk", "tea"),
+        ("What time do Americans usually eat dinner?", "us", "6 to 7 pm"),
+        ("What time do the French eat lunch?", "france", "noon to 2 pm"),
+        ("What time do Greeks eat dinner?", "greece", "9 pm"),
+        ("When do people in Argentina eat dinner?", "argentina", "midnight"),
+        ("We're visiting Amsterdam. What time do the Dutch have dinner?", "netherlands", "6 pm"),
+        ("Do the Japanese eat lunch early?", "japan", "11:30 am"),
+    ]
+
+    def test_meal_times_by_country(self):
+        for msg, country, phrase in self.CASES:
+            c = Bot(0).respond(msg)
+            self.assertEqual((c.module, c.note), ("meal_times", country), msg)
+            self.assertIn(phrase, c.text, msg)
+
+    def test_travel_keeps_its_place_asks(self):
+        self.assertEqual(Bot(0).respond("I'm going to Spain. What time do people eat dinner there?").module,
+                         "travel_destinations")
+
+    def test_no_country_no_answer(self):
+        for msg in ("What time should I eat dinner to lose weight?", "What are some popular Italian dinner dishes?",
+                    "What time should we eat breakfast before a long hike?", "Can you tell us what to eat for dinner?"):
+            self.assertNotEqual(Bot(0).respond(msg).module, "meal_times", msg)
+
+    def test_every_country_has_text(self):
+        from pybot.modules import meal_times
+        self.assertEqual(len(meal_times._COUNTRIES), len(meals.COUNTRIES))
 
 
 if __name__ == "__main__":

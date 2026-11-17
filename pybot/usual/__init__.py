@@ -1,5 +1,12 @@
-"""Stable "usual" patterns for asks the live module used to answer with a pointer: opening days
-and hours by kind of place (hours.py, modules/usual_hours.py).
+"""Stable "usual" patterns for asks the live module used to answer with a pointer:
+
+- hours.py: opening days and hours by kind of place, and named places (modules/usual_hours.py);
+- daylight.py: sunrise, sunset and day length by month, season and place (modules/daylight.py);
+- broadcast.py: who shows the biggest events in the US and the UK (modules/broadcasters.py);
+- meals.py: usual meal times by country (modules/meal_times.py).
+
+understanding/live.py treats habitual, seasonal and record asks as general, so these answer
+them; a here-and-now ask (today, right now, still, this weekend) stays with the live module.
 
 A place in hours.py:
 
