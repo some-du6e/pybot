@@ -17,11 +17,12 @@ ENTRIES = [
                                     "snuffle mat*", "yoga mat*", "cooling mat*", "heating mat*", "door mat*",
                                     "doormat*", "car mat*", "mat training", "go to your mat", "on the mat",
                                     "on his mat", "on her mat", "litter mat*", "litter", "hairball*"],
-     "answers": ["Work a little detangling spray or cornstarch into the mat, hold the fur at the base next to the "
-                 "skin so you do not tug, and tease it apart from the edges with your fingers and a wide-tooth comb "
-                 "before finishing with a slicker brush. Do not cut a tight mat out with scissors, since the skin "
-                 "tents up into it and is easy to nick; use a mat splitter or let a groomer clip it. A quick comb "
-                 "behind the ears and legs every few days stops new ones."],
+     "answers": ["Loosen it first by rubbing in a pet detangler or a pinch of cornstarch, then pinch the hair "
+                 "between the knot and the skin so the comb pulls against your fingers rather than the skin. Pick "
+                 "the knot apart from its outer edge with your fingertips and the end of a metal comb, a little at a "
+                 "time. A mat lying tight against the skin is safer to remove with clippers or a mat splitter than "
+                 "scissors, and a quick comb-out of the ears, armpits and back legs a few times a week stops new "
+                 "ones."],
      "ask": ""},
     {"id": "pets.grooming.undercoat_brush",
      "any": ["undercoat", "under coat", "deshed*", "de shed*", "furminator", "undercoat rake*", "shedding brush*",
@@ -31,17 +32,17 @@ ENTRIES = [
                      "blowing coat", "blows coat", "blow his coat", "blow her coat", "hair everywhere"]],
      "not": NOT_DOG + OTHER_PETS + ["teeth", "tooth", "toothbrush*"],
      "answers": [by_species(
-         "For a cat, a fine-toothed deshedding comb or a FURminator for cats once or twice a week pulls out the "
-         "loose undercoat best; go gently in the direction of growth and stop before the skin gets pink. Follow "
-         "with a soft rubber brush or grooming glove, which most cats enjoy, and use a wide-tooth comb for "
-         "long-haired breeds that tangle.",
-         "For a double coat like a retriever's, husky's or shepherd's, an undercoat rake or a deshedding tool "
-         "like the FURminator pulls out the loose undercoat best; use it in the direction of growth a few times "
-         "a week during the spring blowout, then smooth the topcoat with a slicker brush. A bath and a blow-dry "
-         "loosen lots of fur first, and never shave a double-coated dog.",
-         "An undercoat rake or a deshedding tool like the FURminator pulls out loose undercoat best; use it in "
-         "the direction of growth a few times a week while your pet sheds most, then finish with a slicker brush "
-         "or rubber grooming glove for the topcoat.")],
+         "A fine-toothed metal comb or a cat-sized deshedding tool, such as the FURminator for cats, lifts out "
+         "loose undercoat best when used gently with the grain once or twice a week, stopping before the skin "
+         "looks pink. Finish with a rubber curry brush or grooming glove, which most cats enjoy, and keep a "
+         "wide-tooth comb for long-haired breeds that tangle.",
+         "Reach for an undercoat rake first: its long teeth get down into the dense, fluffy layer a double coat "
+         "drops in spring. A FURminator-style deshedding blade works well too if you use it lightly, with the "
+         "grain, a few times a week while the coat is blowing, then smooth the top with a slicker. A warm bath "
+         "and a blow-dryer loosen a lot of fur first, and never shave a double coat.",
+         "An undercoat rake, or a deshedding blade such as the FURminator used lightly with the grain, lifts out "
+         "loose undercoat best a few times a week during heavy shedding; finish with a slicker brush or rubber "
+         "grooming glove for the top coat.")],
      "ask": ""},
     {"id": "pets.grooming.eco_shampoo",
      "any": ["shampoo", "shampoos", "shampoo bar*", "conditioner*", "dry shampoo*", "grooming wipes"],
@@ -49,10 +50,10 @@ ENTRIES = [
                      "biodegradable", "compostable", "environment*", "bottle", "bottles", "recycl*", "waste",
                      "packaging"]],
      "not": NOT_DOG + OTHER_PETS + ["flea*", "tick*", "itch*", "allerg*", "medicated", "oatmeal", "carpet*"],
-     "answers": ["Switch to a solid shampoo bar made for pets, sold plastic-free in paper and lasting dozens of "
-                 "baths, or buy a large refill pouch or bulk jug, or use a pet store refill station, and keep "
-                 "topping up one bottle. Pair it with a bamboo or wooden brush and compostable wipes, and most of "
-                 "the grooming plastic is gone."],
+     "answers": ["The easiest swap is a solid pet shampoo bar: it comes wrapped in paper or card, lathers well on "
+                 "a wet coat and lasts for months of baths. If you prefer liquid, buy a big refill pouch or bulk "
+                 "jug, or fill your own bottle at a pet store refill station, and switch to a bamboo brush and "
+                 "compostable wipes to cut the rest of the grooming plastic."],
      "ask": "",
      "weight": 0.1},
 ]

@@ -12,11 +12,12 @@ ENTRIES = [
              "radioactive", "radiation treatment", "radiation therapy"],
      "also": [CATS, ["thyroid", "hyperthyroid*", "iodine", "i 131", "radioactive*"]],
      "not": NOT_DOG + OTHER_PETS + ["cancer", "tumor*", "tumour*"],
-     "answers": ["Radioactive iodine (I-131) is a single injection under the skin. The overactive thyroid tissue "
-                 "soaks up the iodine and its radiation destroys that tissue while sparing the healthy thyroid, "
-                 "curing about 95% of cats with one treatment. Your cat stays at a licensed clinic for a few days "
-                 "to a week until the radiation drops, then you limit cuddles and handle the litter carefully for "
-                 "about two weeks. It costs about $1,500 to $3,000 but ends daily pills."],
+     "answers": ["It is one shot of radioactive iodine (I-131), usually given under the skin. The thyroid takes up "
+                 "iodine, so the radiation concentrates in the overactive tissue and kills it while healthy tissue "
+                 "and other organs are barely touched, and about 95% of cats are cured by that single dose. Your cat "
+                 "boards at a licensed hospital for several days to a week while it wears off, then you keep "
+                 "cuddles short and dispose of litter as instructed for a couple of weeks. Expect roughly $1,500 to "
+                 "$3,000."],
      "ask": ""},
     {"id": "pets.cats.hyperthyroid",
      "any": ["hyperthyroid*", "overactive thyroid", "thyroid"],
@@ -35,10 +36,10 @@ ENTRIES = [
      "also": [CATS, ["indoor*", "inside", "indoors", "house cat*", "never goes out*", "never go out*", "stays in*",
                      "never leaves", "outside", "outdoors", "apartment", "flat"]],
      "not": NOT_DOG + OTHER_PETS + ["dog", "dogs", "puppy"],
-     "answers": ["Yes, most vets recommend it. Mosquitoes that carry heartworm get indoors, and about a quarter of "
-                 "infected cats in one study lived indoors only, while fleas ride in on shoes, clothes and other "
-                 "pets. There is no cure for heartworm in cats, so a monthly combined product like Revolution Plus "
-                 "or Bravecto Plus, which covers both, is cheap insurance."],
+     "answers": ["Most vets say yes. Fleas hitch a ride indoors on shoes, clothing and other pets, and mosquitoes "
+                 "slip in through doors and screens: in one study about a quarter of cats with heartworm were "
+                 "indoor-only. Since heartworm in cats can not be cured, a monthly combined preventive like "
+                 "Revolution Plus or Bravecto Plus is cheap protection against both."],
      "ask": "",
      "weight": 0.1},
 ]

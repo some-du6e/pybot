@@ -24,11 +24,11 @@ ENTRIES = [
                        "haircut*", "food", "kibble", "treat*", "calorie*", "cut back", "cut down", "cut out",
                        "eye", "eyes", "nose bleed*", "nosebleed*", "cost*", "price*", "fight*", "bit him", "bit her",
                        "bitten", "bite", "keeps licking", "stop licking", "cone"],
-     "answers": ["Press a clean cloth or gauze pad firmly on the cut for a full five minutes without lifting it to "
-                 "peek, which stops most bleeding. Then rinse it with clean water or saline, check for any glass or "
-                 "grit, and wrap it with gauze and a self-adhesive bandage, snug but not tight, to keep it clean and "
-                 "unlicked. See a vet today if it is deep or gaping or still bleeding after 10 minutes, since paw "
-                 "pad cuts often need stitches."],
+     "answers": ["Hold firm, steady pressure on the wound with gauze or a clean towel and do not lift it for five "
+                 "minutes; most small cuts clot in that time. Once it stops, flush the area with lukewarm water or "
+                 "saline, pick out any grit or glass you can see, and cover it with a non-stick pad and self-adhesive "
+                 "wrap. If the cut is deep or gaping, or still oozing after ten minutes, see a vet the same day, "
+                 "since paw pads often need stitches."],
      "ask": ""},
     {"id": "pets.first_aid.nail_quick",
      "any": ["quick", "nail", "nails", "toenail*", "toe nail*", "claw", "claws", "dewclaw*", "dew claw*"],
