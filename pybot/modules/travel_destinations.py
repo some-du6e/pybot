@@ -21,7 +21,7 @@ Aspect keys are the names in ASPECTS below plus "overview" (used when the ask is
 CELL_FILES as CELLS = {place id: {aspect: text}}: practical_*.py (tipping, plugs, water, driving,
 dress, meals, money, timezone, seasonal sights...), trip_styles.py (kids, hidden gems, romantic,
 theme parks, shopping), places_more.py (beaches, packing, flight times, transit), history_sites.py, city_breaks.py,
-safety_cells.py and souvenir_cells.py. A missing
+safety_cells.py, souvenir_cells.py and culture_cells.py. A missing
 aspect takes the nearest ancestor's cell (rome -> italy), then a FALLBACK neighbor that mentions
 the topic (crafts -> souvenirs, car -> a getting-around cell about cars); otherwise the module
 stands down. Two places in a time-zone ask get a computed difference (knowledge/travel/time_zones.py).
@@ -34,8 +34,8 @@ to other modules, and so are comparisons between two places.
 import re
 
 from ..core.types import Candidate
-from ..knowledge.travel import (city_breaks, history_sites, places_africa_oceania, places_americas, places_asia, places_europe,
-                                practical_africa_oceania, practical_americas, practical_asia, practical_europe,
+from ..knowledge.travel import (city_breaks, culture_cells, history_sites, places_africa_oceania, places_americas,
+                                places_asia, places_europe, practical_africa_oceania, practical_americas, practical_asia, practical_europe,
                                 places_more, planning, safety_cells, souvenir_cells, time_zones, trip_styles)
 from ..understanding.normalize import normalize
 
@@ -44,7 +44,7 @@ TABLES = (places_europe, places_asia, places_americas, places_africa_oceania)
 # practical ones (tipping, plugs, tap water, driving, dress codes, meal times, seasonal sights...)
 # trip styles (family, off the beaten path, romantic, theme parks) and gap fills (beaches, packing).
 CELL_FILES = (practical_europe, practical_asia, practical_americas, practical_africa_oceania, trip_styles, places_more,
-              planning, history_sites, city_breaks, safety_cells, souvenir_cells)
+              planning, history_sites, city_breaks, safety_cells, souvenir_cells, culture_cells)
 
 # Religious sites, for dress-code asks ("what should I wear to the temples?").
 _SACRED = (r"(temples?|church(es)?|mosques?|shrines?|cathedrals?|basilicas?|monaster(y|ies)|religious (sites?|places"
@@ -189,7 +189,7 @@ ASPECTS = [
                  r"educational", r"heritage", r"castles?(?! hotels?)", r"ruins(?! (my|our|the|it|your|every))",
                  r"ancient", r"medieval", r"archaeolog\w*", r"(?<!caesars )(?<!crystal )palaces?", r"battlefields?",
                  r"forts", r"fortress(es)?", r"citadels?", r"world war (i|ii|one|two|1|2)", r"wwii", r"ww2"]),
-    ("culture", [r"cultur\w*", r"immers\w*", r"like a local", r"live like", r"authentic", r"traditions?",
+    ("culture", [r"cultur\w*(?! shock)", r"immers\w*", r"like a local", r"live like", r"authentic", r"traditions?",
                  r"traditional (experiences?|activities|things)", r"local life", r"festivals?", r"meet locals"]),
     ("language", [r"languages?", r"phrases?",
                   r"(do|does|will) (they|people|locals|everyone|most people|the locals)( \w+){0,3} speak",
