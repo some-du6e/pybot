@@ -106,3 +106,20 @@ entertainment word, `ent.*` fallback rows 7 (theme parks 2, concerts 2, theater 
 and knowledge `ent.*` entries 6. Rows that change no val reply under a wording change answer none; adding
 asks for them (batches of podcasts, anime, streaming, museums, "is it worth it", "tell me about X") moved
 nothing on val, so check with a count before writing a batch.
+
+Task #58, second pass (2026-11-17):
+
+- Genre lists lost to the plain lists on score, not coverage: `ent.picks.tv_by_genre` (0.57) and the
+  `movie_lists` genre rows (0.59) sat below the examples module's `ent.tv_shows` (0.62) and `ent.movies`
+  (0.60), so "a good sitcom / war movie / sci-fi series" got the crowd-pleaser list, and "movies about
+  dogs" got dog breeds (0.64). The TV genres now need an ask-for-picks group (`_PICK_ASK`, 0.67) and the
+  genre, subject, era and language rows of `movie_lists` carry weight 0.08 (`_KINDS`). A one-group
+  knowledge entry scores 0.59 at most: give a qualified list a second group or weight, or the plain list wins.
+  Neither change moved a dev or val reply: this pool's list asks name no genre.
+- `knowledge/entertainment/stage_facts.py`: how theater and concerts work (break a leg, understudy,
+  off-Broadway, rehearsal, pay, first musical, stage left, matinee, set changes, encores, soundcheck,
+  biggest tours). These asks used to reach the `ent.theater` and `ent.concerts` fallbacks; val +0.13,
+  Entertainment val 40.5 to 45.0, so the fallback's val prompts include facts like these.
+- Still open: "How many theaters are on Broadway?" and "What is general admission?" are taken by the live
+  module (`on broadway`, tickets); "local theater" makes any ask local, so "getting involved in local
+  theater" gets the ask-for-details reply.
