@@ -15,11 +15,13 @@ Knowledge files in `pybot/knowledge/cooking/`, one per sub-topic:
 | `healthy.py` | where to start cooking healthier, one balanced meal or plate, less sugar and natural sweeteners in baking, healthier baking, oven-frying instead of deep-frying, less oil, less salt, nutrient-friendly methods, the healthiest oil, frozen vegetables, sneaking in vegetables, general healthy swaps, lighter versions of a named dish |
 | `hosting.py` | barbecue menu, quantities (reads "for 20 people") and hosting tips, hosting a brunch, cooking for a crowd or a big family dinner, a birthday dinner at home, Christmas, Easter, New Year's Eve and Hanukkah dinners, a meal to bring someone ill or with a new baby |
 | `media.py` | Bake Off, MasterChef (and shows like it), Chopped, Top Chef, Hell's Kitchen, Nailed It!, baking competition shows, short bios of famous chefs by name, famous chefs in general, cookbooks to learn from, cooking YouTube channels, cooking classes, the best way to learn to cook |
-| `planning.py` | freezer meals, meal-prep containers, a shopping list from a meal plan, whether cooking at home is cheaper, a recipe rut, a weekend recipe, cold-weather dishes, sheet-pan and one-pot dinners, trying other cuisines, cooking with kids, cooking at home instead of takeout, organizing recipes, storing fresh herbs |
+| `planning.py` | grocery coupons, shopping in season (answers the season asked), freezer meals, meal-prep containers, a shopping list from a meal plan, whether cooking at home is cheaper, a recipe rut, a weekend recipe, cold-weather dishes, sheet-pan and one-pot dinners, trying other cuisines, cooking with kids, cooking at home instead of takeout, organizing recipes, storing fresh herbs |
 | `recipes.py` | short recipes for about 45 everyday dishes with no other entry (tomato sauce, chocolate chip cookies, lasagna, guacamole, mac and cheese, cheese sauce, caramel, no-churn ice cream, hummus, salsa, pesto, French toast, crepes, waffles, curry, risotto and its rice, carbonara, Alfredo, tacos and toppings, enchiladas, sushi, wings, bolognese, pot pie...), plus fixing an acidic tomato sauce. One table row per dish; `_dish()` adds the shared "make" trigger and not-list |
 | `recipes_baking.py` | cinnamon rolls, biscuits, cornbread, scones, chocolate and vanilla cake, cupcakes, carrot cake, tiramisu, pumpkin pie, naan, tortillas, croutons (built with `recipes._dish`; step and problem asks stay with `baking.py`) |
 | `recipes_more.py` | deli salads, Caesar and Greek salad, cheese board, parfait, roux, bechamel, hollandaise, BBQ and teriyaki sauce, dumplings, ramen, pad thai, falafel, nachos, couscous, lentils, quiche, frittata, breakfast burritos, ground beef, frozen shrimp, poached chicken, baked beans, jerky, quick pickles, yogurt, jam, hot chocolate, iced tea, milkshake, sangria |
 | `fixes.py` | a split sauce, too much garlic or sugar, bland food, egg whites that won't whip and folding them, seized and tempered chocolate, raw cookie dough, pink chicken or pork, egg and fish freshness, food left out, zesting, separating eggs, carving, brining, braising, deglazing, lasagna pan size |
+| `why.py` | why unsalted butter, what yeast does and which yeast, why salt pasta water, why chill cookie dough, why sift, what marinating does, why a cake cracks or domes |
+| `spices.py` | how long spices keep and how to store them, spices for chili, an all-purpose blend |
 | `kitchen_tips.py` | reheating (pizza, rice, fries, steak, pasta), a burnt pot, ripening avocados, freezing bread, fridge life of cooked and raw food, a cake sticking to the pan, whole-wheat bread, the beef cut for stew, wine to cook with, keeping food warm, cooking frozen vegetables, and side dishes by main course (id prefix `meals.sides`, since cooking tests keep `cooking.*` off side-dish asks) |
 | `swaps.py` | single-ingredient swaps with ratios: sour cream, mayo, heavy cream, oil in baking (applesauce), rice, pasta, breadcrumbs, wine, milk, whole-wheat flour, brown and powdered sugar, cornstarch |
 
@@ -53,6 +55,11 @@ Conventions:
 - A recipe row must skip words that make it another ask: storage, reheating, swaps, healthier
   versions, nutrition, buying, restaurants and sides are in `NOT_RECIPE`. Test each dish word for
   other senses ("curry favor", "salsa dancing", browser cookies, bird wings).
+- Glossary terms added in `pybot/glossary/food_cooking.py` (springform pan, roasting pan, double
+  boiler, ghee, shallot) and a cilantro vs parsley pair in `pybot/compare/food.py`. Give a tool a
+  `use` text too, or "what is X used for?" falls through to the fallback.
+- A batch that changes no dev or val reply fails the feature gate even when it is all good rules;
+  bundle such batches with a change that fixes real dev failures.
 - Comments and docstrings must not quote example prompts: the gate flagged invented ones that
   matched eval text. Describe the intent instead.
 
