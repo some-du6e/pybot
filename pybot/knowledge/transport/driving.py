@@ -165,16 +165,6 @@ ENTRIES = [
                  "cars, and look toward the right edge of the road instead of into their glare. If glare or blur "
                  "bothers you a lot, get your eyes checked."],
      "ask": ""},
-    {"id": "transport.driving.rain",
-     "any": ["driving in the rain", "drive in the rain", "driving in rain", "drive in rain", "driving in heavy rain",
-             "rainy roads", "wet roads", "hydroplan*", "aquaplan*", "rain driving", "driving in a storm",
-             "driving in storms", "driving in a thunderstorm", "drive in a storm", "driving in the fog",
-             "driving in fog", "drive in fog", "foggy roads"],
-     "answers": ["Slow down and leave at least a 4-second gap, since stopping takes much longer on wet roads, and turn "
-                 "your headlights on, low beams in fog. Skip cruise control and steer around standing water. If the "
-                 "car starts to hydroplane, ease off the gas and steer straight without braking hard until the tires "
-                 "grip again."],
-     "ask": ""},
     {"id": "transport.driving.speed_limits",
      "any": ["speed limit", "speed limits", "how fast can i drive", "how fast can you drive", "fastest you can drive"],
      "not": NOT_CAR + ["e scooter", "school bus", "train", "trains", "plane", "boat"],
