@@ -60,7 +60,16 @@ ASPECTS = [
     # Asked about one kind of ride, a pass, VIP or meeting the band: knowledge entries answer these.
     ("defer", r"express pass\w*|fast ?pass\w*|lightning lanes?|flash pass\w*|genie|skip the line (pass|passes|tickets?)"
               r"|vip|meet and greets?|meet (the|my|their|our) (\w+ )?(band|artist|artists|singer|idol|idols)|backstage"
-              r"|tallest|fastest|longest|steepest|highest|loops?|g forces?|how high"),
+              r"|tallest|fastest|longest|steepest|highest|loops?|g forces?|how high"
+              # How a ride, a park's upkeep or a show's crew works: entertainment/ride_facts.py, concert_facts.py.
+              r"|not (you |people |riders |we |they |i )?fall(ing)? (out|off)|stay on (the|their|its) tracks?"
+              r"|inspect\w*|how (do|does|did) (the |a |an |these |those )?(bumper cars?|dodgems?|water ?slides?"
+              r"|wave pools?|launch(ed)? (coasters?|rides?)|wristbands?) (work|go|move)"
+              r"|how (do|does|did) (\w+ ){0,3}(build|design|construct)\w* (\w+ ){0,2}(rides?|roller ?coasters?"
+              r"|coasters?|attractions?)|how (are|is) (\w+ ){0,3}(rides?|roller ?coasters?|coasters?|attractions?)"
+              r" (built|designed|constructed|made)|cost to build|take to build"
+              r"|(set|sets|setting) up (the |a )?(concert )?stage|(build|builds|building) (the |a )?stage|roadies?"
+              r"|stage crews?"),
     # Which rides to do and in what order (theme parks); rides for kids stay with the outings entries ("defer").
     ("rides", r"(best|top|good|popular|fun|must do|must ride|favorite|recommended|coolest|gentle|calm|easy|mild|great)"
               r" (\w+ )?(rides?|attractions?|coasters?|roller coasters?|slides?)|(which|what) (\w+ )?(rides?|attractions?"

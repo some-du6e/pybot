@@ -405,7 +405,8 @@ ENTRIES = [
      "also": [GATE],
      "not": ["film festival*", "food festival*", "beer festival*", "wine festival*", "diwali", "holi",
              "religious", "cultural", "christmas", "renaissance", "orchestra", "symphony", "classical", "pack",
-             "packing", "bring", "earplug*", "ear plug*", "ear protection"] + NOT_CARE,
+             "packing", "bring", "earplug*", "ear plug*", "ear protection", "earpiece*", "ear piece*",
+             "in ear*", "ear monitor*"] + NOT_CARE,
      "weight": 0.2,
      "answers": [_occasion(
          "Go for comfortable layers you can stand and dance in: jeans or shorts, a band tee or simple top, a light "
