@@ -1,0 +1,565 @@
+"""Word senses: phrases in which a topic word means something else.
+
+"How do I deal with a rude neighbor?" is not about shopping deals, "my toilet keeps running"
+is not about the sport, and "the past tense of swim" is not about stress, yet each word alone
+would pick that topic. Matchers that choose a topic from trigger words (modules/fallback.py,
+modules/examples.py) match against View(text).text_for(topic_id): inside the phrases below the
+word is blanked ("~deal") for the topic areas that use its usual sense, so it can not pick or
+gate those topics. Other areas still see the word: work.customers keeps "deal with", and
+home.plumbing keeps "running toilet". `not` lists still see the plain text.
+
+SENSES rows are (forms, areas, contexts):
+  forms     the word's forms, space separated
+  areas     topic-id prefixes that use the usual sense ("fitness.", "home.general"); () = all
+  contexts  regex fragments on the normalized message (lowercase, "do not" for "don't",
+            "-" as a space) in which "@" stands for one of the forms; whole words only
+
+PREFIX_EXCEPTIONS: words a trigger "stem*" must not match because they only share letters
+with it ("tent*" must not match "tenth", "tire*" must not match "tired"). Keys are exact stems.
+
+Add a row when a trigger word fires on a message where it means something else, and add the
+message to tests/test_fallback_senses.py.
+"""
+
+import re
+
+_NOUN_STOP = r"(?! (?:weather|day|days|night|nights|morning|mornings|snap|front|spell|wind|air|climate|temperature|temperatures))"
+
+SENSES = [
+    # Coping, not shopping: "deal with stress", "a big deal", "what's the deal with".
+    ("deal deals dealing dealt", ("shop.",), (
+        r"(?<! a )(?<! good )(?<! great )(?<! best )(?<! better )(?<! any )(?<! special )(?<! package )"
+        r"(?<! bundle )(?<! cheap )(?<! sweet )(?<! fair )(?<! new )(?<! raw )@ with",
+        r"big @", r"@ breakers?", r"(?:great|good) @ of", r"@ (?:out )?(?:the )?cards",
+    )),
+    ("dealbreaker dealbreakers", ("shop.",), (r"@",)),
+
+    # A machine left on, being late, a supply ending, a long series, an election, a fever,
+    # a business: not the sport.
+    ("running run runs ran", ("fitness.", "sports.", "fashion.", "music.", "pets."), (
+        r"@ (?:late|behind|out|low|short|errands|away|amok|wild|rampant|smoothly|smooth|hot|warm|slow"
+        r"|slowly|rough|loud|loudly|noisy|lean|dry|empty|into|across|over budget|over time|overtime"
+        r"|a (?:high )?(?:fever|temperature)|a fever of|for (?:office|president|mayor|governor|congress"
+        r"|senate|the senate|city council|council|student council|class president|school board|reelection"
+        r"|re election|election|a seat)|in (?:the|my|our|his|her|their) family|in families"
+        r"|through (?:my|his|her|your) (?:head|mind)|on (?:empty|fumes|caffeine|coffee|little sleep"
+        r"|no sleep|batteries|battery|gas|diesel|electricity|solar|windows|linux|android|ios))",
+        r"@ (?:a|an|the|my|our|your|this|that|his|her|their) (?:own )?(?:small |family |successful |local |home )?"
+        r"(?:business|company|shop|store|restaurant|cafe|bakery|household|house|team|department|meeting"
+        r"|meetings|show|program|programme|scan|virus scan|test|tests|background check|check|bath"
+        r"|dishwasher|washing machine|washer|dryer|tap|faucet|water|errand|errands|website|blog|server"
+        r"|campaign|charity|nonprofit|non profit|daycare|airbnb|farm|hotel|bar|kitchen|class|workshop"
+        r"|organization|office|book club|numbers|risk|ac|air conditioning|heater|fan|app|software|update)",
+        r"(?:toilet|toilets|tap|taps|faucet|faucets|water|shower|nose|noses|engine|motor|car|truck|fridge"
+        r"|refrigerator|freezer|dishwasher|washer|washing machine|dryer|heater|furnace|boiler|fan|ac"
+        r"|air conditioner|air conditioning|pump|sump pump|program|programs|app|apps|computer|laptop|pc"
+        r"|mac|phone|server|software|windows|game|games|tv|meter|clock|business|store|shop|printer|router"
+        r"|generator|machine|appliance|code|script|process|processes|update|scan|nose is|show|series)"
+        r"(?: is| are| was| were| keeps| kept| still| that is| that keeps| always| constantly| is still"
+        r"| is not| are not| was not| will not stop| does not stop| never stops| keeps on| has been"
+        r"| have been| seems to be| seem to be| is always| will not| does not| do not| is constantly)? @",
+        r"@ (?:water|nose|total|tally|joke|gag|commentary|mate|costs|cost|tab|theme|battle|order|stitch"
+        r"|board|boards|sore|sores)",
+        r"(?:long|longest|long time) @", r"in the long @", r"up and @",
+        r"(?:test|trial|dry|chicken|school|milk|bank|supply|beer|grocery|ski|print|production) @",
+        r"(?:feel|feeling|felt|am|is|are|look|looking|looks|so|very|really|a bit|a little|all) @ down",
+    )),
+    ("runner runners", ("fitness.", "sports.", "fashion.", "music.", "pets."), (
+        r"@ ups?", r"(?:front|table|blade|rug|carpet|hall|hallway|stair|drawer|scarlet) @",
+        r"@ (?:beans?|rugs?)",
+    )),
+
+    # Grammar, not stress: "the past tense of swim", "which tense".
+    ("tense", ("health.",), (
+        r"(?:past|present|future|perfect|continuous|progressive|simple|conditional|imperfect|preterite"
+        r"|pluperfect|verb|verbs|grammatical|grammar|english|spanish|french|german|italian|japanese|latin"
+        r"|which|what|wrong|right|correct|same|different) @",
+        r"@ (?:of|forms?|ending|endings|conjugation|conjugations|rules?|markers?|agreement|shifts?|consistency)",
+    )),
+    ("tenses", ("health.",), (r"@(?! up)",)),
+
+    # A TV or sports season, a holiday or flu season, seasoning food, Vivaldi or the hotel:
+    # not Earth's seasons.
+    ("season seasons", ("school.", "weather."), (
+        r"how many @", r"@ (?:of|in) (?:the |this |that )?(?:show|series)",
+        r"(?:next|last|latest|final|first|second|third|fourth|fifth|sixth|seventh|eighth|1st|2nd|3rd|4th"
+        r"|5th|upcoming|previous|every|each|all the|all) @ of",
+        r"@ (?:finale|finales|premiere|premieres|pass|passes|ticket|tickets|opener|one|two|three|four|five|six"
+        r"|seven|eight|nine|ten|1|2|3|4|5|6|7|8|9|10)",
+        r"(?:football|basketball|baseball|hockey|soccer|nfl|nba|mlb|nhl|mls|rugby|cricket|tennis|golf|f1"
+        r"|racing|regular|off|playoff|playoffs|holiday|festive|christmas|tax|flu|allergy|cold|wedding|prom"
+        r"|graduation|hurricane|tornado|monsoon|typhoon|cyclone|wildfire|fire|tourist|tourism|peak|busy|slow"
+        r"|shopping|exam|exams|mating|breeding|hunting|fishing|growing|planting|camping|hiking|ski|skiing"
+        r"|snowboarding|award|awards|oscar|oscars|cookie|apple|strawberry|pumpkin|harvest|grilling|bbq"
+        r"|barbecue|rainy|dry|wet|storm|bug|mosquito|tick|pollen|travel|vacation|school|sports|swim"
+        r"|swimming|beach|party|high|low|shoulder|the off|cough|virus|sick|cold and flu) @",
+        r"@ (?:the |my |your |a |with |it |them )?(?:chicken|steak|steaks|meat|beef|pork|lamb|fish|salmon"
+        r"|shrimp|vegetables|veggies|food|pan|skillet|cast iron|wok|grill|turkey|soup|rice|potatoes|eggs"
+        r"|tofu|it|them|with salt|with pepper|properly|to taste)",
+        r"(?:the )?four @ (?:hotel|hotels|resort|resorts|by vivaldi)", r"vivaldi (?:the )?four @",
+        r"(?:composed|wrote|written|compose|composer of|play|played|playing|hear|heard|listen to|listening to"
+        r"|listened to|stay at|stayed at|staying at|book|booked|booking) the four @",
+    )),
+
+    # A sales pitch, pitching a tent, a soccer pitch, a baseball pitch, pitching in: not sound.
+    ("pitch pitches pitching pitched", ("school.", "sci."), (
+        r"(?:sales|elevator|business|startup|investor|marketing|job) @",
+        r"@ (?:an?|my|our|the|your|this) (?:new )?(?:idea|ideas|product|products|business|startup|project"
+        r"|proposal|story|book|show|plan|app|company|service|services|tent|tents|deck|team)",
+        r"@ (?:to|deck|decks|meeting|meetings|black|dark)", r"@ in(?! (?:music|singing|tune))",
+        r"(?:soccer|football|rugby|cricket|hockey|grass|astroturf|camping|camp|tent|roof) @",
+        r"(?:baseball|softball|fast|curve|curveball|first|wild|knuckleball|slider|underhand|overhand) @",
+        r"@ (?:a|the) (?:ball|baseball|softball|strike|game|perfect game|no hitter)",
+        r"@ (?:for|in) (?:baseball|softball|cricket|little league)", r"@ of (?:a|the|my) roof",
+    )),
+
+    # A computer drive, a food drive, drive me crazy, inner drive: not driving a car.
+    ("drive drives driving drove driven", ("transport.", "travel.", "music."), (
+        r"(?:hard|usb|flash|thumb|external|solid state|ssd|disk|disc|google|cloud|shared|network|optical|dvd"
+        r"|cd|backup|portable|pen|c|d|team) @",
+        r"(?:food|toy|toys|blood|canned food|coat|book|clothing|clothes|charity|fundraising|fundraiser"
+        r"|membership|donation|recruitment|school supply|supply) @",
+        r"@ (?:me|him|her|us|them|you|everyone|people|my (?:wife|husband|partner|mom|dad|mother|father|parents"
+        r"|kids|children|son|daughter|boss|family|neighbors|neighbours|roommate|dog|cat|sister|brother))"
+        r" (?:crazy|nuts|insane|mad|bananas|up the wall|up a wall|batty|wild|away)",
+        r"(?:lack of|no|lost my|losing my|lose my|sex|sexual|competitive|inner|motivation and|ambition and) @",
+        r"@ to (?:succeed|win|achieve|improve|keep going|learn|do better|excel)",
+        r"what @ (?:you|people|him|her|them|success|motivation|me|us|innovation|prices|inflation)",
+        r"@ thru", r"@ through (?:window|windows|lane|restaurant|restaurants|coffee|order|orders|line|menu)",
+        r"@ in (?:movie|movies|theater|theaters|theatre|theatres|cinema|cinemas|restaurant)",
+        r"@ (?:more )?(?:traffic|sales|growth|results|engagement|innovation|revenue|conversions|leads"
+        r"|performance)",
+        r"@ (?:force|forces|factor|factors)", r"@ (?:a|the) (?:point|nail|nails|screw|screws|stake|stakes) (?:home|in|into)",
+    )),
+
+    # Cooling a room, a drink or a temper: not a workout cool-down.
+    ("cool cooling", ("fitness.",), (
+        r"@ (?:down|off) (?:a |my |the |your |our |this |that |his |her )?(?:hot |stuffy |warm |small |big"
+        r" |little |upstairs |sunny |new |old )?(?:room|rooms|house|home|apartment"
+        r"|flat|bedroom|bedrooms|office|car|garage|attic|basement|place|space|kitchen|tent|pool|drink|drinks"
+        r"|soup|food|baby|babies|dog|dogs|cat|cats|pet|pets|engine|laptop|computer|phone|pc|cpu|console"
+        r"|greenhouse|patio|porch|living room|dorm|dorm room|upstairs|downstairs|top floor|loft|camper|rv"
+        r"|van|cake|cookies|pie|coffee|tea|bath|water|oven|grill|pan|temper|anger|head)",
+        r"@ (?:down|off) (?:in|during|on) (?:a |the |this |hot |summer )?(?:heat|heatwave|heat wave|summer"
+        r"|hot day|hot days|hot weather|hot night|hot nights)",
+        r"@ (?:down|off) (?:after|when|if) (?:an? )?(?:argument|fight|fighting|arguing|angry|mad|upset"
+        r"|i am angry|i get angry|i am mad|i get mad|getting angry|i am upset|i get upset)",
+    )),
+
+    # Wooden planks: not the exercise.
+    ("plank planks", ("fitness.",), (
+        r"(?:wood|wooden|timber|pine|oak|cedar|floor|deck|decking|scaffold|scaffolding|walk the|walking the"
+        r"|vinyl|laminate|bamboo|reclaimed|barn wood|barnwood|composite) @",
+        r"@ (?:of wood|of timber|flooring|floors|floor|walls?|shelf|shelves|bridge|road|ceiling|fence)",
+    )),
+
+    # An illness: not computer security.
+    ("virus viruses", ("tech.",), (
+        r"(?:caught|catch|catching|picked up|fighting|fighting off|fight off|recovering from|recover from"
+        r"|getting over|got over|get over|coming down with|came down with|sick with|ill with)"
+        r" (?:a |the |this |that |some |some kind of |some sort of )?(?:nasty |bad |stomach |tummy |viral"
+        r" |respiratory |winter |summer |cold |flu )?@",
+        r"(?:stomach|tummy|flu|cold|respiratory|viral|norovirus|rotavirus|corona|covid|common|zika|ebola"
+        r"|hiv|herpes|polio|measles|rsv) @",
+        r"@ (?:is |are )?going around",
+        r"@ (?:symptoms|infection|infections|and bacteria|or bacteria|vs bacteria|or bacterial|vaccine|vaccines)",
+        r"(?:bacteria|bacterium|germs|bacterial infection) (?:and|or|vs|versus) (?:a )?@",
+        r"(?:kid|kids|son|daughter|baby|toddler|child|children|he|she|husband|wife|partner|mom|dad|grandma"
+        r"|grandpa|whole family) (?:has|had|have|got|caught|picked up) (?:a |the |this |some )?@",
+    )),
+
+    # A cold brew, cold feet, a cold call, a cold sore: neither the weather nor the illness.
+    ("cold", ("weather.", "school.", "fashion.", "ideas.", "travel.", "earth.", "health."), (
+        r"@ (?:sore|sores|shoulder|feet|turkey|call|calls|calling|case|cases|brew|brews|cuts|plunge|plunges"
+        r"|shower|showers|press|pressed|storage|war|email|emails|emailing|open|opening|blooded|hearted"
+        r"|sweat|sweats|sweating|fish|reading|start|starts|drink|drinks|beer|beers|soda|sodas|pizza"
+        r"|leftovers|coffee|milk|compress|compresses|pack|packs|noodles|salad|salads|dish|dishes|treat|treats"
+        r"|smoothie|smoothies|lunch|lunches|food|foods|tea)",
+    )),
+    # Cold weather: not the illness ("a cold day" is not "a cold").
+    ("cold", ("health.",), (
+        r"@ (?:weather|day|days|night|nights|morning|mornings|evening|evenings|snap|snaps|spell|spells|front"
+        r"|fronts|climate|climates|air|wind|winds|temperatures|temperature|outside|out|winter|winters"
+        r"|season|seasons|months|room|rooms|house|houses|places|place|water|rain|hands|toes|ears)",
+    )),
+    # The illness: not cold weather.
+    ("cold colds", ("weather.", "school.", "fashion.", "ideas.", "travel.", "earth."), (
+        r"@ (?:medicine|medicines|remedy|remedies|symptoms|symptom|virus|chills|tablets|meds|pills|cough"
+        r"|and cough|and flu|or flu|or the flu|and the flu|vs flu|vs the flu|or allergies|or allergy"
+        r"|and allergies|or covid|or a sinus|or sinus)",
+        r"(?:have|has|had|got|getting|caught|catch|catching|fighting|fight off|fighting off|getting over"
+        r"|get over|got over|recovering from|recover from|coming down with|came down with|nursing|still have)"
+        r" (?:a |the |this |my |his |her |another )?(?:bad |nasty |head |chest |summer |common |terrible"
+        r" |awful |horrible |little )?@(?! (?:drink|drinks|beer|beers|one|ones|day|days|night|nights|weather"
+        r"|winter|morning|mornings|snap|front|spell|wind|water|room|house|place|climate|country|countries"
+        r"|bath|pack|compress|brew|feet|hands|shower|plunge|start|call|calls|case|cases|war))",
+        r"(?:common|head|chest|summer|nasty) @" + _NOUN_STOP,
+        r"(?:cure|cures|remedies|remedy|treat|treatment|treatments|medicine|medicines|symptoms|signs)"
+        r" (?:for |of )?(?:a |the )?(?:common )?@(?! (?:weather|days|nights))",
+    )),
+
+    # Falling asleep, falling behind, a fall at home, prices falling, waterfalls: not autumn.
+    ("fall falls falling fell fallen",
+     ("fashion.", "ideas.", "travel.", "weather.", "school.", "home.garden", "ent.", "hobbies."), (
+        r"@ (?:asleep|apart|behind|off|down|over|for|out|in love|ill|sick|short|through|back|into|prey"
+        r"|victim|silent|flat|pregnant|in line|into place|under|outside|within|to pieces|to bits"
+        r"|in the shower|in the bathroom|on the ice|on ice|on the stairs)",
+        r"(?:had|took|take|takes|has|have|after|from|prevent|preventing|prevents|risk of|bad|nasty|hard"
+        r"|serious|minor|another|slip and|trip and|trips and|slips and|might|may|could|will|afraid to"
+        r"|scared to|worried about|keeps|keep|kept|always|often|elderly) (?:a )?@(?! (?:wedding|weddings"
+        r"|trip|trips|vacation|vacations|break|semester|term|season|colors|colours|foliage|leaves|fashion"
+        r"|outfit|outfits|trends|clothes|clothing|wardrobe|weather|festival|festivals|activities|activity"
+        r"|getaway|getaways|destination|destinations|garden|gardening|planting|menu|recipes|recipe|decor"
+        r"|decorations|color|colour|bucket list|sale|sales|look|looks|style|styles|break))",
+        r"(?:niagara|victoria|iguazu|angel|yosemite|multnomah|horseshoe|havasu|snoqualmie|rainbow) @",
+        r"(?:price|prices|stock|stocks|market|markets|rates|interest rates|temperatures|temperature|grades"
+        r"|sales|numbers|rise and|free) (?:will |to |might |could |may |would |keep |keeps |continue to"
+        r" |start to |begin to )?@",
+        r"@ (?:prevention|risk|risks|detection|hazard|hazards|injury|injuries|alarm|alarms|alert|alerts"
+        r"|protection)",
+    )),
+
+    # Hot springs, mattress springs, spring rolls, spring cleaning: not the season.
+    ("spring springs", ("fashion.", "ideas.", "travel."), (
+        r"@ (?:rolls?|onion|onions|water|waters|loaded|mattress|mattresses|cleaning|clean|for|up|into action"
+        r"|forward|ahead|to mind|to life|chicken|form)",
+        r"(?:hot|thermal|natural|mineral|geothermal|box|mattress|bed|coil|coils|car|door|garage door"
+        r"|trampoline|sofa|couch|seat|leaf|suspension|valve|clock) @",
+    )),
+
+    # Ironing clothes, golf irons, cast iron: not the nutrient.
+    ("iron irons ironing ironed", ("health.", "food."), (
+        r"@ (?:a|my|the|this|these|those|out|clothes|shirts|shirt|dress|dresses|pants|trousers|sheets|curtains"
+        r"|linen|linens|tablecloth|creases|wrinkles|wrinkle|collar|collars|uniform|uniforms|blouse|blouses"
+        r"|skirt|skirts|suit|suits|jeans|without|on)",
+        r"(?:steam|travel|clothes|clothing|curling|flat|hair|cast|wrought|waffle|soldering|branding|tire|golf"
+        r"|seven|7|six|6|five|5|four|4|three|3|eight|8|nine|9|pitching|long|short|mid|hybrid|electric"
+        r"|cordless|old|steam generator) @",
+        r"@ (?:board|boards|setting|settings|plate|plates|soleplate|leaves|left|scorched|burned|burnt|leaks"
+        r"|spits|marks|man|age|curtain|maiden|fist|will|chef|horse|gate|gates|fence|fences|railing|railings"
+        r"|skillet|pan|pans|pot|pots|dutch oven|works|cross)",
+        r"pumping @",
+        r"(?:an|my|the|this|our|new) @ (?:keeps|will not|does not|leaves|left|started|stopped|broke"
+        r"|is leaking|is spitting|is sticking)",
+    )),
+
+    # A tie game, tying shoelaces or the knot, family ties: not a necktie.
+    ("tie ties tied tying", ("fashion.",), (
+        r"@ (?:the|a) knot",
+        r"@ (?:my |your |his |her |their |our |the |a |these |those )?(?:shoe|shoes|shoelace|shoelaces|laces"
+        r"|lace|boots|sneakers|hair|ponytail|apron|rope|ropes|knot|knots|bag|bags|balloon|balloons|string"
+        r"|strings|dog|boat|tomato|tomatoes|plants|curtains|bandana)",
+        r"@ (?:game|games|score|scores|breaker|breakers|dye|dyed|in|up|down|back|together|line|lines|rod|rods"
+        r"|wrap|wraps|beam)",
+        r"(?:ended in|end in|ends in|ended up in|ending in|result in|results in|resulted in|finish in"
+        r"|finished in|finishes in) a @",
+        r"(?:game|games|match|matches|score|vote|votes|race) (?:is |was |ended |ends |end )?(?:in )?(?:a )?@",
+        r"(?:zip|cable|twist|family|close|strong|social|emotional|cultural|economic|political|blood) @",
+        r"@ (?:with|to|between) (?:my|our|his|her|their|the) (?:family|parents|friends|community|hometown|ex)",
+    )),
+
+    # A bathroom scale, fish scales, "on a scale of 1 to 10", scaling back: not musical scales.
+    ("scale scales", ("music.", "school.", "sci."), (
+        r"(?:bathroom|kitchen|digital|weighing|food|luggage|body fat|smart|baby|postal|weight|gym|doctors) @",
+        r"@ (?:at home|weigh|weighs|weighed|weighing|says|said|shows|showed|reading|readings|is wrong|is off"
+        r"|inaccurate|accurate)",
+        r"on (?:a|the) @ (?:of|from)", r"@ of (?:1|one|0|zero) to", r"@ (?:back|down|up)",
+        r"(?:large|small|full|grand|pay|sliding|richter|fahrenheit|celsius|kelvin|temperature|economies of"
+        r"|economy of|map|model) @",
+        r"(?:fish|snake|reptile|dragon|lizard|iguana) @",
+        r"@ (?:model|models|drawing|drawings|factor|insect|insects|buildup|build up|remover|removal)",
+    )),
+
+    # A world record, medical records, recording a call: not music records.
+    ("record records recording recorded", ("music.",), (
+        r"(?:world|personal|guinness|olympic|national|state|school|track|criminal|medical|health|dental"
+        r"|vaccination|vaccine|vet|veterinary|tax|financial|bank|employment|driving|police|public|court"
+        r"|academic|attendance|service|maintenance|immunization|birth|marriage|death|military|arrest|credit"
+        r"|family|census|all time) @",
+        r"@ (?:holder|holders|breaking|breaker|breakers|time|times|high|highs|low|lows|temperature|temperatures"
+        r"|heat|cold|rainfall|snowfall|year|number|amount|levels|keeping|keeper|keepers)",
+        r"(?:set|sets|setting|broke|break|breaking|beat|beats|beating|hold|holds|holding|smash|smashed"
+        r"|shatter|shattered|tied|tying|own|owns) (?:a |the |my |his |her |their )?(?:new |world |personal"
+        r" |olympic |all time |school |national )?@",
+        r"@ (?:my|a|the|your|this|our) (?:screen|video|videos|meeting|meetings|call|calls|zoom|lecture"
+        r"|lectures|class|classes|show|tv show|shows|game|games|gameplay|podcast|podcasts|voicemail"
+        r"|phone call|conversation|conversations|webinar|presentation|expenses|spending|symptoms|food|meals"
+        r"|workouts|progress|weight|sleep|dreams|thoughts|mileage|data|temperature|baby)",
+        r"off the @", r"on @", r"for the @",
+    )),
+
+    # Calendar dates, the fruit, play dates: not dating.
+    ("date dates", ("ideas.", "ent.", "cooking."), (
+        r"(?:due|expiration|expiry|best before|sell by|use by|release|start|end|court|delivery|return|closing"
+        r"|deadline|birth|exam|test|departure|arrival|target|launch|ship|shipping|cutoff|cut off|move in"
+        r"|move out|moving|exact|specific|calendar|todays|play) @",
+        r"(?:up to|out of|so far to|ever to) @", r"save the @", r"what @ (?:is|was|does|did|will|should)",
+        r"which @",
+        r"@ (?:of birth|and time|format|formats|range|ranges|stamp|stamps|line|palm|palms|syrup|paste|sugar"
+        r"|bars|balls|shake|shakes|smoothie|smoothies|loaf|bread|squares|cookies|cake|nut|nuts|fruit)",
+        r"(?:medjool|dried|fresh|pitted|chopped|stuffed|deglet|bacon wrapped) @",
+        r"@ (?:and|or|with) (?:figs|nuts|walnuts|almonds|raisins|prunes|apricots|cheese|bacon|peanut butter"
+        r"|tahini|oats)",
+        r"(?:figs|nuts|raisins|prunes|apricots) (?:and|or) @",
+    )),
+    ("dates", ("ideas.", "ent.", "cooking."), (
+        r"@ for (?:a|the|my|our|your) (?:\w+ )?(?:wedding|party|trip|vacation|event|meeting|conference|move"
+        r"|surgery|appointment|exam|holiday)",
+        r"@ (?:in|of|on) (?:the |this |next )?(?:calendar|year|month|week|summer|winter|spring|fall|autumn"
+        r"|january|february|march|april|may|june|july|august|september|october|november|december)",
+        r"(?:important|key|exam|test|school|holiday|travel|release|tour|concert|available|free|open"
+        r"|possible|peak|off peak|blackout) @",
+    )),
+
+    # A restaurant, a party, a shed or furniture: not starting a garden.
+    ("garden gardens", ("home.garden",), (
+        r"olive @",
+        r"(?:madison square|covent|botanical|botanic|zen|japanese|beer|rooftop|sculpture|kew|butchart"
+        r"|keukenhof|busch|tea|secret|zoo and|zoos and) @",
+        r"@ (?:shed|sheds|party|parties|furniture|wedding|weddings|gnome|gnomes|state|salad|salads|hose"
+        r"|hoses|ornament|ornaments|bench|benches|decor|lights|tour|tours|centre|center|centres|centers"
+        r"|snake|snakes|variety)",
+    )),
+
+    # Home as the place you are ("at home", "work from home", "home remedies"): the Home
+    # area's general upkeep tip does not answer these.
+    ("home homes", ("home.general",), (
+        r"(?:at|from|back|get|got|getting|come|came|coming|go|went|going|head|heading|drive|driving|drove"
+        r"|walk|walking|ride|riding|bring|brought|bringing|take|took|taking|send|sent|stay|stayed|stays"
+        r"|staying|left|leave|leaving|arrive|arrived|arriving|fly|flying|flew|move back|moved back|way|feel at"
+        r"|nursing|care|retirement|funeral|foster|group|away from|far from|close to|leave the|leaving the"
+        r"|out of the) @",
+        r"@ (?:remedy|remedies|workout|workouts|gym|gyms|exercise|exercises|school|schooling|schooled"
+        r"|schooler|schoolers|run|runs|team|game|games|page|pages|screen|screens|button|country|countries"
+        r"|town|towns|cooked|cooking|cook|made|alone|sick|depot|goods|base|video|videos|movie|movies"
+        r"|theater|theatre|cinema|studio|recording|brewing|brew|birth|births|visit|visits|care|health|nurse"
+        r"|nurses|test|tests|kit|kits|economics|assistant|automation)",
+    )),
+
+    # Working out a plan or a problem, things working out: not exercise.
+    ("work works working worked", ("fitness.",), (
+        r"@ out (?:how|what|why|when|where|whether|if|which|who|whose|the details|the kinks|the logistics"
+        r"|the math|the cost|the costs|the price|the numbers|the answer|the problem|the problems|the issue"
+        r"|the issues|a budget|my budget|our budget|the budget|a schedule|my schedule|our schedule"
+        r"|the schedule|a plan|the plan|a deal|a payment plan|an agreement|a compromise|an arrangement"
+        r"|a solution|a way|a system|our differences|their differences|things|a timetable|custody"
+        r"|childcare|a routine for)",
+        r"(?:it|things|that|this|relationship|relationships|marriage|plan|plans|job|deal|everything|anything"
+        r"|nothing|something|arrangement|situation|move|dating) (?:will |would |did not |does not |did"
+        r" |never |always |eventually |might |may |should |could |is going to |are going to )?@ out",
+        r"(?:to|will|would|could|can) @ things out",
+    )),
+
+    # Walk me through, walk-in closets and clinics, walking out on someone: not walking.
+    ("walk walks walking walked", ("pets.", "fitness.", "health.", "transport.", "travel.", "hobbies."), (
+        r"@ (?:me|us|you|him|her|them|someone|my (?:son|daughter|kids|team|mom|dad|wife|husband)) through",
+        r"@ in (?:closet|closets|shower|showers|clinic|clinics|freezer|freezers|cooler|coolers|tub|tubs"
+        r"|bathtub|bathtubs|wardrobe|wardrobes|pantry|pantries|interview|interviews|appointment|appointments"
+        r"|haircut|haircuts|customer|customers)",
+        r"@ (?:out|away) (?:on|from) (?:my|a|the|her|his|their|our|your|him|them|me|it|this|that)",
+        r"@ (?:all )?over (?:me|you|him|her|them|us|people)", r"@ of (?:shame|life|fame)", r"@ the talk",
+        r"(?:cake|sky|board|moon|space|cat|fire) @", r"@ into (?:a|the) room",
+    )),
+
+    # Heating food or a house, a dog in heat, heat damage to hair: not hot weather.
+    ("heat heats heating heated", ("weather.",), (
+        r"(?:in|into|going into|goes into|went into|comes into|come into|came into|coming into)"
+        r" @(?! (?:wave|waves|of|this|and))",
+        r"(?:medium|high|low|medium high|medium low|direct|indirect|residual|gentle|moderate|moist|even"
+        r"|oven|stove|stovetop|burner|grill|central|electric|gas|radiant|floor|underfloor|baseboard|solar"
+        r"|oil|wood|pellet|house) @",
+        r"@ (?:up|the oil|the pan|the milk|the water|the oven|the grill|leftovers|leftover|it up|them up|rash"
+        r"|rashes|pump|pumps|press|gun|guns|lamp|lamps|pad|pads|pack|packs|setting|settings|resistant|proof"
+        r"|protectant|protectants|protection|treatment|damage|damaged|styling|tools|tool|tolerance|transfer"
+        r"|source|sources|sink|shield|shields|mat|mats|of the moment|of battle|cycle|cycles|bill|bills)",
+        r"@ (?:my|the|your|our|a) (?:house|home|apartment|room|rooms|garage|pool|water|bath|tub|car|basement"
+        r"|attic|greenhouse|tent|bedroom|place|office|food|soup|milk|oil|pan|oven|leftovers|pizza|tortillas"
+        r"|bread|rice|baby bottle|bottle|formula|breast milk)",
+        r"(?:turn|turned|turning|crank|cranked|cranking) (?:up|down|on|off) the @",
+        r"(?:lower|reduce|raise|increase|adjust) the @",
+        r"the @ (?:is not working|does not work|stopped working|will not turn on|is broken|went out"
+        r"|keeps turning off|is off|is on|bill|bills)",
+    )),
+
+    # A hot laptop, a hot curry, a hot forehead: not hot weather.
+    ("hot", ("weather.",), (
+        r"(?:laptop|laptops|computer|computers|phone|phones|pc|mac|tablet|ipad|iphone|engine|tv|console|ps5"
+        r"|xbox|charger|battery|cpu|gpu|fridge|oven|dryer|router|stove|iron|motor|radiator|tires|brakes"
+        r"|sauce|pepper|peppers|chili|chilli|chilis|chilies|curry|wings|salsa|jalapeno|jalapenos|habanero"
+        r"|food|dish|soup|tea|coffee|drink|bath|shower|plate|pan|grill|forehead|skin|face|baby|ear|ears"
+        r"|head|body|neck|chest|cheeks|hands|feet|knee|joint|wound|cut)"
+        r"(?: is| are| was| keeps| kept| gets| got| feels| felt| seems| runs| running| getting| really| so"
+        r"| very| too| super| quite| always| constantly| a bit| a little| kind of| sort of| way| much)* @",
+    )),
+
+    # A crash diet or course, a sugar crash, crashing on a couch: not a computer or car crash.
+    ("crash crashes crashing crashed", ("tech.", "transport."), (
+        r"(?:sugar|energy|caffeine|afternoon|blood sugar|post lunch|carb|carbs|stock|stock market|market"
+        r"|housing|housing market|crypto|emotional|mental|adrenaline|dopamine) @",
+        r"@ (?:diet|diets|dieting|course|courses|pad|pads|landing|landings|helmet|cymbal|cymbals|out"
+        r"|and burn)",
+        r"@ (?:at|on) (?:a|my|your|his|her|their|the|our) (?:friend|friends|buddy|place|couch|sofa|floor|house)",
+        r"@ (?:after|in the) (?:eating|lunch|sugar|coffee|caffeine|carbs|meals|a meal|a big meal|working out"
+        r"|a workout|school|work|the afternoon|afternoon)",
+        r"@ (?:a|the|their|his|her) (?:party|wedding)",
+    )),
+
+    # A dating match, matches to light a fire, a tennis match: not matching colors.
+    ("match matches matched matching", ("fashion.",), (
+        r"(?:dating|tinder|bumble|hinge|okcupid) (?:app |apps |site |sites |profile )?@",
+        r"@ with (?:someone|somebody|a guy|a girl|a woman|a man|this guy|this girl|people|him|her|them)",
+        r"@ (?:to|for) (?:light|start|a fire|the fire|a candle|candles|the grill|the stove|a campfire|campfire)",
+        r"(?:box|book|pack) of @", r"(?:light|strike|lit|struck) a @", r"@ com",
+        r"(?:tennis|soccer|football|chess|boxing|wrestling|cricket|rugby|squash|badminton|ping pong"
+        r"|table tennis|golf|first|big|next|home|away|final|semifinal|quarterfinal|practice|grudge|title"
+        r"|test|hockey|volleyball|basketball|baseball|softball) @",
+    )),
+
+    # A power plant, plant-based food: not plants that grow.
+    ("plant plants", ("home.", "school.", "pets.", "earth.", "life."), (
+        r"(?:power|nuclear|coal|chemical|manufacturing|processing|water treatment|sewage|treatment|car|auto"
+        r"|assembly|steel|bottling|recycling|packing|meat packing|meatpacking|industrial|desalination|gas"
+        r"|energy|production|cement|paper|textile) @",
+        r"@ (?:manager|managers|worker|workers|floor|operator|operators|closure|closing|shutdown|shift"
+        r"|based|protein|proteins|milk|milks|butter|meat|meats|burger|burgers|diet|diets|eating|eater"
+        r"|eaters|forward)",
+        r"@ (?:a|the) (?:idea|kiss|bug|flag|camera|evidence)",
+    )),
+
+    # "relative to", relative humidity: not family.
+    ("relative", ("family.",), (
+        r"@ (?:to|humidity|pronoun|pronouns|clause|clauses|velocity|motion|density|terms|size|position"
+        r"|frequency|strength|risk|value|importance|merits|ease|safety|poverty|cost|costs|advantage"
+        r"|advantages)",
+    )),
+
+    # Reflecting on something: not light.
+    ("reflect reflects reflecting reflected reflection reflections", ("school.", "sci."), (
+        r"@ (?:on|upon)", r"self @",
+        r"(?:time|moment|moments|chance) (?:to|for|of) @",
+        r"(?:personal|quiet|deep|honest|careful|daily|spiritual) @",
+    )),
+
+    # Browser cookies: not baking.
+    ("cookie cookies", ("cooking.", "food.", "ideas."), (
+        r"(?:accept|accepting|allow|allowing|block|blocking|clear|clearing|delete|deleting|disable|disabling"
+        r"|enable|enabling|third party|browser|tracking|website|web|http|session|internet) @",
+        r"@ (?:settings|policy|policies|banner|banners|consent|tracking)",
+        r"@ on (?:my|a|the|your) (?:browser|computer|phone|website|site|laptop)",
+    )),
+]
+
+PREFIX_EXCEPTIONS = {
+    "author": "authority authorities authorize authorized authorizing authorization authorise authorised"
+              " authorisation authoritarian authoritative",
+    "bread": "breadth breadwinner breadwinners",
+    "cardio": "cardiologist cardiologists cardiology cardiogram cardiograms",
+    "chop": "chopstick chopsticks",
+    "custom": "customer customers customize customized customizing customization customise customised"
+              " customising customisation customizable",
+    "drum": "drumstick drumsticks",
+    "feed": "feedback",
+    "flood": "floodlight floodlights",
+    "frost": "frostbite frostbitten",
+    "inventor": "inventory inventories inventoried",
+    "novel": "novelty novelties",
+    "pest": "pesto pester pesters pestered pestering pestle",
+    "plank": "plankton",
+    "pose": "posed",
+    "puzzle": "puzzled puzzling",
+    "relative": "relatively",
+    "respect": "respective respectively",
+    "resume": "resumed resuming",
+    "scam": "scampi scamper scampered",
+    "sketch": "sketchy",
+    "skip": "skipper skippers",
+    "spoil": "spoiler spoilers",
+    "stain": "stainless",
+    "taxi": "taxing taxidermy taxidermist taxidermists",
+    "tent": "tenth tenths tentative tentatively tentacle tentacles",
+    "tire": "tired tiredness tiresome tireless tirelessly",
+    "trail": "trailer trailers trailblazer trailblazers trailblazing",
+    "tram": "trampoline trampolines trample trampled trampling tramp tramps",
+    "walk": "walkway walkways walkout walkouts walkie",
+}
+
+
+def prefix_exceptions(stem):
+    """Words a trigger "stem*" must not match, as a list (empty for most stems)."""
+    words = PREFIX_EXCEPTIONS.get(stem)
+    return words.split() if words else []
+
+
+def _compile():
+    rows = []
+    for forms, areas, contexts in SENSES:
+        words = forms.split()
+        alt = "|".join(re.escape(w) for w in sorted(words, key=len, reverse=True))
+        body = "|".join(c.replace("@", "(?:" + alt + ")") for c in contexts)
+        rows.append((tuple(words), tuple(areas),
+                     re.compile(r"(?<= )(?:" + body + r")(?= |\?)"),
+                     re.compile(r"(?<= )(?:" + alt + r")(?= |\?)")))
+    return rows
+
+
+_ROWS = _compile()
+
+# A word talked about as a word is not what the message is about: "the past tense of swim",
+# "how do you spell restaurant", "the opposite of hot". The next word is blanked for every topic.
+_MENTION = re.compile(
+    r"(?<= )(?:(?:(?:past|present|future) tense|past participle|plural|singular|opposite|antonym|synonym"
+    r"|spelling|pronunciation)(?: form)? (?:of|for) (?:the (?:word|verb|noun|adjective) |the |a |an )?"
+    r"|how (?:do|would|should|can) (?:you|i|we|one) (?:spell|pronounce) (?:the word )?"
+    r"|how to (?:spell|pronounce) (?:the word )?|(?:rhymes?|rhyming) with (?:the word )?"
+    r"|(?:another|a different|a better|a fancier|a nicer|a simpler) word for )(?=[a-z])")
+_MENTION_CUES = ("tense", "participle", "plural", "singular", "opposite", "antonym", "synonym",
+                 "spell", "pronounc", "rhym", "word for")
+
+
+def find(text):
+    """[(areas, position), ...]: where a word in `text` is used in another sense."""
+    found = []
+    padded = None
+    for words, areas, context, word in _ROWS:
+        if not any(w in text for w in words):
+            continue
+        if padded is None:
+            padded = " " + text + " "
+        for m in context.finditer(padded):
+            for w in word.finditer(padded, m.start(), m.end() + 1):
+                found.append((areas, w.start() - 1))
+    if any(c in text for c in _MENTION_CUES):
+        for m in _MENTION.finditer(" " + text + " "):
+            found.append(((), m.end() - 1))
+    return found
+
+
+class View(object):
+    """A message as one topic sees it: words used in another sense are blanked ("~deal") for
+    the topics in that sense's areas. text_for(topic_id) is the text to match triggers on."""
+
+    __slots__ = ("text", "found", "_cache")
+
+    def __init__(self, text):
+        self.text = text
+        self.found = find(text)
+        self._cache = {}
+
+    def text_for(self, topic_id):
+        if not self.found:
+            return self.text
+        spots = tuple(sorted(set(pos for areas, pos in self.found if not areas or topic_id.startswith(areas))))
+        if not spots:
+            return self.text
+        out = self._cache.get(spots)
+        if out is None:
+            out = self.text
+            for pos in reversed(spots):
+                out = out[:pos] + "~" + out[pos:]
+            self._cache[spots] = out
+        return out
+
+
+def mask(text, topic_id):
+    """`text` as the topic `topic_id` sees it."""
+    return View(text).text_for(topic_id)

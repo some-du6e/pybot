@@ -15,6 +15,7 @@ import re
 from ..compose.text import cap, pick
 from ..core import registry
 from ..core.types import Candidate
+from ..understanding import senses
 from ..understanding.live import is_live
 from ..understanding.normalize import normalize
 
@@ -62,9 +63,11 @@ def _forms(word):
 def _fragment(trigger):
     raw = trigger.strip()
     t = _POSSESSIVE.sub("", normalize(raw.rstrip("*"))).strip()
-    if raw.endswith("*"):
-        return re.escape(t) + r"[a-z0-9']*"
     head, _, last = t.rpartition(" ")
+    if raw.endswith("*"):
+        skip = senses.prefix_exceptions(last)
+        guard = r"(?!(?:" + "|".join(map(re.escape, skip)) + r")(?= |$|\?))" if skip else ""
+        return (re.escape(head) + " " if head else "") + guard + re.escape(last) + r"[a-z0-9']*"
     lasts = "|".join(re.escape(f) for f in _forms(last))
     return (re.escape(head) + " " if head else "") + "(?:" + lasts + ")"
 
@@ -91,19 +94,20 @@ class _Topic(object):
         self.general = self.id.endswith(".general")
         self.order = order
 
-    def hits(self, text, focus):
+    def hits(self, seen, text, focus):
         """How specifically this topic matches, or None when it does not apply: one point per
         distinct `any` trigger matched (a quarter more per extra word, double in the ask clause)
         plus one per `also` group, then characters matched. `also` words only gate the topic,
         so broad groups don't inflate it, and a long phrase in the context can't outweigh the
-        thing actually asked about."""
+        thing actually asked about. `any` and `also` match `seen`, the text with words used in
+        another sense blanked (understanding/senses.py); `not` matches the plain text."""
         if self.any is None or (self.not_ is not None and self.not_.search(text)):
             return None
-        found = set(m.strip() for m in self.any.findall(text))
+        found = set(m.strip() for m in self.any.findall(seen))
         if not found:
             return None
         for g in self.also:
-            if g.search(text) is None:
+            if g.search(seen) is None:
                 return None
         points = sum((0.75 + 0.25 * len(m.split())) * (2 if (" " + m + " ") in focus else 1) for m in found)
         return points + len(self.also), sum(len(m) for m in found)
@@ -134,6 +138,7 @@ class Fallback(object):
         if self._topics is None:
             self._load()
         text = _POSSESSIVE.sub("", turn.text)
+        view = senses.View(text)
         focus = " " + _POSSESSIVE.sub("", turn.focus or turn.text) + " "
         wanted = SLOTS.get(_kind(turn), ("tip",))[0]
         best, best_key = None, None
@@ -141,7 +146,7 @@ class Fallback(object):
             if t.general and wanted == "fact" and "fact" not in t.slots:
                 # An area tip doesn't answer a question of fact; the honest reply does better (val).
                 continue
-            n = t.hits(text, focus)
+            n = t.hits(view.text_for(t.id), text, focus)
             if n:
                 # Equal matches: prefer the topic that has the slot this kind of ask wants.
                 key = (not t.general, n[0], wanted in t.slots, n[1], -t.order)
