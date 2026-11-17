@@ -759,6 +759,9 @@ SENSES = [
         r"@ of (?:evidence|crumbs|smoke|blood|tears|destruction|clues)",
     )),
 
+    # The films: "Jurassic Park", "Jurassic World". Not the geologic period.
+    ("jurassic", ("school.", "sci."), (r"@ (?:park|world)",)),
+
     # Prices going up: "a rent hike", "hike prices". Not hiking.
     ("hike hikes hiked hiking", ("hobbies.", "fitness.", "travel."), (
         r"(?:price|prices|rent|rate|rates|tax|taxes|fee|fees|fare|fares|wage|wages|pay|salary|toll|tariff"

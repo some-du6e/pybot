@@ -54,6 +54,12 @@ def _kind(turn):
     return turn.qtype
 
 
+# A plain fact ask that wants a pick ("What's the best horror movie?", "the most popular board
+# game") is answered by a list of picks; other fact asks are not (see Fallback.rank).
+_PICK_ASK = re.compile(r"\b(?:best|greatest|top|most popular|favou?rites?|good|great|classic|classics|must see"
+                       r"|must watch|underrated|recommend\w*|worth watching|worth playing|worth reading|funniest|scariest"
+                       r"|saddest)\b")
+
 # Asks for one fact: the fact slot leads with the sentence that answers it (compose/answer.py).
 # School primers hold facts, not steps, and use one text for every ask, so every ask gets it.
 # Tip slots keep their order even for fact asks: reordering them lost on val (1 better, 4 worse).
@@ -129,7 +135,7 @@ def _tokens(text):
 
 
 class _Topic(object):
-    __slots__ = ("id", "any", "also", "not_", "slots", "ask", "general", "order", "names", "needs")
+    __slots__ = ("id", "any", "also", "not_", "slots", "ask", "general", "picks", "order", "names", "needs")
 
     def __init__(self, raw, order):
         self.id = raw["id"]
@@ -141,6 +147,7 @@ class _Topic(object):
         self.slots = {k: raw[k] for k in ("tip", "list", "howto", "fact", "yesno") if raw.get(k)}
         self.ask = raw.get("ask") or ""
         self.general = self.id.endswith(".general")
+        self.picks = bool(raw.get("picks"))
         self.order = order
 
     def hits(self, seen, text):
@@ -244,12 +251,17 @@ class Fallback(object):
         wanted = SLOTS.get(_kind(turn), ("tip",))[0]
         pred = predicate.parse(turn) if wanted == "yesno" else None
         sig = fallback_rank.Signals(text, focus, turn.text, " " + (turn.focus or turn.text) + " ", turn.question)
+        picking = _kind(turn) == "fact" and _PICK_ASK.search(focus) is not None
         found = []
         for i in self._candidates(text):
             t = self._topics[i]
             if t.general and wanted == "fact" and "fact" not in t.slots:
                 # An area tip doesn't answer a question of fact; the honest reply does better (val).
                 continue
+            if t.picks and wanted == "fact" and "fact" not in t.slots and not picking:
+                continue    # nor does a list of picks ("Who directed Jurassic Park?" got films)
+            if t.picks and wanted == "yesno" and not predicate.fits(t.slots.get("yesno"), turn, pred):
+                continue    # nor a yes/no ask its cells don't cover ("Is it weird to go alone?")
             h = t.hits(view.text_for(t.id), text)
             if h:
                 found.append((t, h))

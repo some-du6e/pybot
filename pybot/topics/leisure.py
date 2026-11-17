@@ -291,7 +291,9 @@ TOPICS = [
      "ask": "How many players, and do you like strategy or party games?"},
     {"id": "ent.theater",
      "any": ["theater", "theatre", "broadway", "opera", "ballet", "west end", "musicals", "stage show*", "musical theater", "musical theatre", "see a musical", "watch a musical", "broadway musical*"],
-     "tip": "Arrive 20 to 30 minutes early, switch your phone fully off, and stay quiet and seated during the performance; applaud after songs or scenes and at the curtain call. Smart-casual clothes are fine for most shows, and unwrap any sweets before it starts.",
+     # Any theater ask; first-visit etiquette has its own topic in topics/entertainment.py.
+     "tip": "Long-running hits like The Lion King, Wicked, Hamilton and Les Miserables rarely disappoint. Midweek and matinee seats cost less, and same-day lotteries, rush tickets and discount booths like TKTS in New York cut prices further; arrive 20 minutes early.",
+     "fact": "Broadway is New York City's theater district, with 41 large theaters, and London's West End is its counterpart. The Phantom of the Opera is Broadway's longest-running show, with 13,981 performances from 1988 to 2023; Chicago is the longest still running, and The Lion King has grossed the most.",
      "ask": "What are you going to see?"},
     {"id": "ent.theme_parks",
      "any": ["amusement park*", "theme park*", "roller coaster*", "disney*", "universal studios", "six flags", "water park*"],
@@ -779,13 +781,13 @@ TOPICS = [
      "not": ["boxing day", "boxing match", "fight tonight"],
      "tip": "Martial arts build fitness, coordination and confidence: boxing and kickboxing are great cardio, Brazilian jiu-jitsu and judo teach grappling, and karate and taekwondo focus on striking and discipline. Try a few free trial classes and pick the gym with a friendly, safety-first coach.",
      "ask": "Is it for fitness, self-defense or competition?"},
-    {"id": "ent.horror", "any": ["horror*", "scary movie*", "scary film*", "scary show*"],
+    {"id": "ent.horror", "any": ["horror*", "scary movie*", "scary film*", "scary show*", "scariest movie*", "scariest film*"],
      "tip": "Great horror picks include Get Out, Hereditary, The Conjuring, A Quiet Place, The Shining, It Follows and The Babadook; for a gentler scare, try Coraline or Scream.",
      "ask": "Do you like jump scares or slow-burn creepy?"},
-    {"id": "ent.comedy", "any": ["comedy movie*", "comedy film*", "comedies", "funny movie*", "funny film*", "something funny", "comedy show*"],
+    {"id": "ent.comedy", "any": ["comedy movie*", "comedy film*", "comedies", "funny movie*", "funny film*", "something funny", "comedy show*", "funniest movie*", "funniest film*", "funniest show*"],
      "tip": "Reliable comedies include Superbad, Bridesmaids, The Grand Budapest Hotel, Groundhog Day, Game Night, Hot Fuzz and Paddington 2, and for TV, The Office, Parks and Recreation, Schitt's Creek and Brooklyn Nine-Nine.",
      "ask": "Do you prefer silly or clever humor?"},
-    {"id": "ent.romance", "any": ["romantic comed*", "rom com*", "romcom*", "romance movie*", "romantic movie*", "date night movie*", "love stor*"],
+    {"id": "ent.romance", "any": ["romantic comed*", "rom com*", "romcom*", "romance movie*", "romantic movie*", "date night movie*", "love stor*", "movie for a date", "movie for date night", "movies for a date", "date movie*", "film for a date"],
      "tip": "Favorite romantic comedies include When Harry Met Sally, Crazy Rich Asians, 10 Things I Hate About You, Notting Hill, The Proposal, Pretty Woman and La La Land for something more bittersweet.",
      "ask": "Something classic or recent?"},
     {"id": "ent.family_movies", "any": ["family movie*", "kids movie*", "movies for kids", "animated movie*", "family film*", "movie for my kids", "disney movie*", "pixar"],
@@ -821,3 +823,12 @@ TOPICS = [
      "tip": "Netflix has the biggest mix of shows and films, Disney+ covers Marvel, Star Wars, Pixar and family titles, Max has HBO's prestige dramas, Prime Video comes with Amazon Prime, and Apple TV+ has fewer but polished originals. Most cancel anytime, so rotate them month to month.",
      "ask": "What kinds of shows do you watch most?"},
 ]
+
+# Topics whose tip is a list of picks: fact and yes/no asks they have no slot or cell for skip
+# them (modules/fallback.py), since a list of films is no answer to "Who directed Jurassic Park?".
+PICKS = {"ent.movies", "ent.tv", "ent.games", "ent.board_games", "ent.podcasts", "ent.horror", "ent.comedy",
+         "ent.romance", "ent.family_movies", "ent.documentaries", "ent.scifi", "ent.action", "ent.anime",
+         "ent.party_games", "ent.karaoke", "ent.streaming", "ent.something_fun", "ent.rainy_day", "hobbies.reading"}
+for _t in TOPICS:
+    if _t["id"] in PICKS:
+        _t["picks"] = True
