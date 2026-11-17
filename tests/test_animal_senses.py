@@ -75,6 +75,9 @@ class AnimalSensesTest(unittest.TestCase):
         "Can you hear me?",
         "What movies have dogs that can talk?",
         "Where can I buy a baseball bat that feels good?",
+        "We're going on safari in Kenya. Which animals are we likely to see?",
+        "Where is the best place to see whales in Alaska?",
+        "What animals can kids see at a petting zoo?",
     ]
 
     def test_cells(self):

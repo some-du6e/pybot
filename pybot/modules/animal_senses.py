@@ -494,6 +494,19 @@ def _sense(ask):
     return None
 
 
+# A sense verb with a person as its subject is the user seeing or hearing animals ("animals to see on a
+# safari", "where can I see whales?", "can you hear me?"), not an animal sensing.
+_PERSON = frozenset(("to", "i", "we", "you", "me", "us", "people", "kids", "children", "visitors", "tourists"))
+_VERBS = frozenset(("see", "sees", "seeing", "hear", "hears", "smell", "smells", "smelling", "taste", "tastes",
+                    "tasting"))
+
+
+def _person_senses(ask, facet):
+    if ask[facet[1]:facet[2]].strip() not in _VERBS:
+        return False
+    return not _PERSON.isdisjoint(_WORD.findall(ask[:facet[1]])[-2:])
+
+
 def _tied(ask, animal, facet):
     """True when the sense in the ask belongs to the animal: it comes after the animal ("do dogs see", "a
     cat's whiskers") or names it close behind ("the eyesight of an eagle", "night vision in cats")."""
@@ -524,7 +537,7 @@ class AnimalSenses(object):
         if _NOT.search(turn.text):
             return None
         facet = _sense(ask)
-        if facet is None:
+        if facet is None or _person_senses(ask, facet):
             return None
         animal = _first(ask, _ANIMALS)
         if animal is None:
