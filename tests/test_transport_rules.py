@@ -15,7 +15,7 @@ PREFIX = ("transport.rules.", "transport.road_trip.", "transport.commute.")
 LANDS = [
     # carpool row
     ("I'm thinking about carpooling to save money. How much can I actually save?", "carpool.cost"),
-    ("We're starting a carpool. How should we split the gas money?", "carpool.cost"),
+    ("We're starting a carpool. How should we split the gas money?", "transport.carpool.split_gas"),
     ("I'm considering joining a carpool. What are the downsides?", "carpool.downsides"),
     ("Are there any drawbacks to carpooling with coworkers?", "carpool.downsides"),
     ("I'm thinking about carpooling. What are the pros and cons?", "carpool.pros_cons"),
