@@ -18,6 +18,8 @@ _MTB_START = ("Start on easy, well-marked trails rated green at a trail center o
 SPORTS = [
     {"id": "handball",
      "names": ["handball", "team handball", "handball team", "handball player", "handball players", "handball match"],
+     # In soccer a handball is a foul: "What counts as a handball?"
+     "not": ["soccer", "football", "world cup", "premier league", "var", "fifa", "offside", "penalty kick", "foul"],
      "rules": "Handball is a fast indoor team sport: two teams of seven, six court players and a goalkeeper, pass and "
               "bounce the ball by hand and try to throw it into the other team's goal. You may take three steps or "
               "hold the ball for three seconds, and only the goalkeeper may enter the 6-meter goal area.",
@@ -70,7 +72,7 @@ SPORTS = [
 
     {"id": "ultimate",
      "names": ["ultimate frisbee", "ultimate frisbee team", "playing ultimate", "play ultimate", "ultimate league",
-               "ultimate team", "ultimate disc"],
+               "ultimate disc"],
      "rules": "Ultimate is played seven a side with a flying disc on a field with end zones. You can't run with the "
               "disc: you pass it within ten seconds, and a team scores by catching a pass in the end zone. A dropped "
               "or intercepted pass turns it over, and players call their own fouls under the Spirit of the Game.",
@@ -279,8 +281,9 @@ SPORTS = [
                "game of pool", "8 ball", "eight ball", "9 ball", "nine ball", "pool player", "pool players",
                "pool hall", "cue sports"],
      "weak": ["pool"],
-     "cues": ["cue", "cues", "pocket", "pockets", "billiards", "rack", "chalk"],
-     "not": ["swimming pool", "pool party", "car pool", "carpool", "pool cleaning", "pool water", "pool chlorine"],
+     "cues": ["cue", "cues", "billiards", "chalk"],
+     "not": ["swimming pool", "pool party", "car pool", "carpool", "pool cleaning", "pool water", "pool chlorine",
+             "magic 8 ball", "magic eight ball"],
      "rules": "In eight-ball, one player takes the solids (1 to 7) and the other the stripes (9 to 15), set by the first "
               "ball legally pocketed after the break. You keep shooting while you pot your own balls, and once your "
               "group is cleared you win by sinking the 8 in a pocket you call; potting the 8 early or scratching on "

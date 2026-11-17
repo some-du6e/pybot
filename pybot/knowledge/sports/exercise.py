@@ -25,7 +25,7 @@ SPORTS = [
                "go for a run", "going for a run", "went for a run", "go for a jog", "going for a jog", "couch to 5k",
                "c25k", "running outside", "running outdoors", "running in the rain", "running in the heat",
                "running in the cold", "running in winter", "running in the summer", "running every day",
-               "running for exercise", "running for fitness", "my morning run", "long run", "long runs"],
+               "running for exercise", "running for fitness", "my morning run", "my long run"],
      "weak": ["running", "jog", "jogs"],
      "cues": ["exercise", "exercising", "workout", "workouts", "fitness", "cardio", "miles", "mile", "km",
               "kilometers", "kilometres", "pace", "treadmill", "5k", "10k", "marathon", "stamina", "endurance",

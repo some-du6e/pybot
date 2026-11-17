@@ -135,8 +135,8 @@ ASPECTS = [
                     r"(learn|get good|master|get better|become|improve|be good|play well|get decent|pick up)",
                     r"how (quickly|fast|soon) (can|could|will|would) (i|you|one|someone|a beginner) (learn|get good|improve|pick)",
                     # "I'm curious about curling. Is it hard?", "How hard is paddleboarding?"
-                    r"(is|are) (it|\w+) (\w+ )?(hard|difficult|easy|tough|tricky)( for (a )?(beginners?|adults?|kids|children|me))?(?= \?|$)",
-                    r"how (hard|difficult|easy|tough) (is|are) (it|\w+)( \w+)?(?= \?|$)",
+                    r"(is|are) (?!(a|an|the) )(it|\w+) (\w+ )?(hard|difficult|easy|tough|tricky)( for (a )?(beginners?|adults?|kids|children|me))?(?= \?|$)",
+                    r"how (hard|difficult|easy|tough) (is|are) (?!(a|an|the) )(it|\w+)( \w+)?(?= \?|$)",
                     r"how long (until|before|till) (i|you|we|one|someone|a beginner|beginners|my \w+) (can|could|will|would|am|are|is)"]),
     ("dimensions", [r"how (high|far|tall|big|long|wide) (should|does|do|must|would) (a|an|the|my|your|you)? ?(\w+ ){0,2}"
                     r"(dartboard|dart board|hoop|basket|rim|net|oche|throw line|mound) (be|hang|go|stand|sit|from)",
@@ -228,7 +228,7 @@ ASPECTS = [
     ("muscles", [r"(what|which) muscles", r"muscles? (does|do|will|would|can) (it|\w+)( \w+)? (work|use|build|target|train|tone|strengthen)",
                  r"(work|works|use|uses|build|builds|target|targets|tone|tones) (\w+ )?muscles"]),
     ("first_time", [r"(for the|my|our|his|her|their) (very )?first time(?! (watching|at a|at the|seeing|going to|attending|to watch|to see))",
-                    r"(my|our|his|her|their) first (\w+ )?(lesson|lessons|class|session|trip|ride|outing|dive|hike|climb|swim|paddle)"]),
+                    r"(my|our|his|her|their) first (\w+ )?(lesson|lessons|class|session|ride|outing|dive|hike|climb|swim|paddle)"]),
     ("fear", [r"(afraid|scared|frightened|terrified|fearful|nervous|anxious|worried) (of|about) (the |deep |open |big )?(water|deep water"
               r"|drowning|falling|fall|falls|the ball|getting hit|being hit|heights|height|waves|the ice|crashing|speed|going fast)",
               r"(fear|phobia) of (water|deep water|drowning|falling|heights|the ball|getting hit|waves|speed)",
@@ -331,7 +331,8 @@ ASPECTS = [
                   r"(want|wants|wanted|would like|planning|plan|plans|thinking|decided|hoping|looking|trying|keen|eager|ready|excited"
                   r"|meaning|considering|aiming|dying) "
                   r"(to |of |about |on )?(start|begin|take up|get into|try|learn|pick up|taking up|getting into|starting|trying"
-                  r"|learning|picking up|beginning)",
+                  r"|learning|picking up|beginning)(?! (about|more|the|how|what|why|when|who|where|which|tickets?|watching|to watch"
+                  r"|following|to follow|my|our|his|her|their)(?= |$))",
                   r"(just|recently|finally) (started|began|took up|picked up|got into|signed up for)",
                   r"(i am|i'm|im) (\w+ )?new to", r"(i am|i'm|im) a (complete |total |absolute )?(beginner|novice|newbie)"]),
 ]

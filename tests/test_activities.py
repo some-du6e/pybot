@@ -123,6 +123,12 @@ class ActivitiesTest(unittest.TestCase):
         self.not_ours("We just got a swimming pool installed. How often should I clean it?")
         self.not_ours("My horse keeps biting me. What should I do?")
         self.not_ours("I'm thinking of taking up knitting. Any advice?")
+        self.not_ours("What counts as a handball in soccer?")
+        self.not_ours("Is my magic 8 ball accurate?")
+        self.not_ours("In the long run, is it worth buying a house?")
+        # A plan to learn about a sport is not a plan to start playing it.
+        self.assertEqual(self.ask("I'm trying to learn the rules of cricket. Can you explain them?").note, "cricket.rules")
+        self.assertEqual(self.ask("I want to learn about the history of baseball. Can you tell me?").note, "baseball.origin")
         self.not_ours("I'm running a business from home. How do I stay productive?")
         self.not_ours("I'm swimming in debt. Where do I start?")
         self.not_ours("We need to rent a golf cart for the wedding. Any tips?")
