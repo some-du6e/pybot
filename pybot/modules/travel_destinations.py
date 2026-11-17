@@ -107,6 +107,8 @@ ASPECTS = [
                      r"tourist (spots|places|sites)", r"top spots", r"highlights", r"activities",
                      r"(where|which places) (should|can|could) (i|we) (go|visit)", r"what is there to (do|see)",
                      r"(which|what) (\w+ )?(cities|city|islands?|places|parks|towns|areas|regions|countries) (should|to|would|can|are worth)",
+                     r"(which|what) (\w+ )?(country|countries|city|cities|place|places|park|parks|region|regions"
+                     r"|town|towns|area|areas) (is|are) (the )?(best|nicest|most beautiful|worth\w*)",
                      r"(should|must) (i |we )?not miss", r"can not miss", r"fun things", r"museums?",
                      r"(best|good) way to see"]),
 ]
@@ -123,7 +125,8 @@ TRIP_WORDS = frozenset((
     "vacationing", "holiday", "holidays", "honeymoon", "getaway", "tour", "touring", "tourist", "tourists",
     "sightseeing", "itinerary", "backpacking", "backpack", "cruise", "abroad", "visiting", "visit", "visited",
     "flying", "explore", "exploring", "spending", "staying", "stopover", "layover", "tourism"))
-_TRIP_PHRASE = re.compile(r"\b(on (a )?safari|on (a )?cruise|road trip|day trip|going away|time off)\b")
+_TRIP_PHRASE = re.compile(r"\b(on (a )?safari|on (a )?cruise|road trip|day trip|going away|time off"
+                          r"|(planning|plan|book|booking|take|taking|doing) (a |an |my |our )?safari)\b")
 _TO_PLACE = re.compile(r"(?:^| )(?:to|visit|visiting|visited|around|exploring|explore|touring|tour|am in|are in"
                        r"|thinking about|thinking of|considering|dreaming of|planning|plan"
                        r"|be in|(?:day|days|night|nights|week|weeks|weekend|time|honeymoon|holiday|vacation) in)"
@@ -167,6 +170,25 @@ GENERIC = frozenset((
     "suggest", "ideas", "options", "anything", "something", "others", "other", "else", "are", "my", "your",
     "?", "which", "who", "why", "tell", "give", "share", "let", "think", "hear", "say", "us", "please",
     "problem", "issue", "okay", "ok", "fine", "hard", "difficult", "easy", "possible", "worth"))
+
+# A list ask that points back at a noun in an earlier clause: "I want to buy some souvenirs.
+# What are some popular ones?", "...visit some islands. Which are the best?". These words do not
+# name an aspect, so such an ask takes its aspect from the rest of the message.
+_LIST_WORDS = frozenset((
+    "ones", "one", "popular", "famous", "recommended", "top", "favorite", "favourite", "favorites", "favourites",
+    "nice", "nicest", "cool", "coolest", "fun", "must", "choices", "choice", "kinds", "kind", "types", "type",
+    "list", "examples", "common", "typical", "iconic", "classic", "known", "well", "unique", "special",
+    "interesting", "worthwhile", "beautiful", "prettiest", "biggest", "underrated", "recommendations"))
+_LIST_CUE = re.compile(r"\b(ones?|popular|famous|best|top|which|recommend\w*|favou?rites?|worth|must|suggest\w*"
+                       r"|options|choices|iconic|nicest|prettiest|most beautiful)\b")
+# Nouns that name an aspect only when such an ask points back at them.
+_CONTEXT_NOUNS = [
+    ("islands", re.compile(r"\bislands?\b")),
+    ("attractions", re.compile(r"\b(waterfalls?|temples?|shrines?|castles?|cathedrals?|churches|monuments?|ruins"
+                               r"|palaces?|galleries|national parks?|gardens?|hikes|hiking trails?|trails"
+                               r"|volcano(es)?|glaciers?|hot springs?|viewpoints?|tours?|broadway shows?)\b")),
+    ("souvenirs", re.compile(r"\b(gifts?|presents?)\b")),
+]
 
 # Comparisons and asks we should not answer from the table.
 _SKIP_FOCUS = re.compile(r"\b(visa|visas|passport|vaccin\w*|insurance|jet lag|jetlag)\b")
@@ -319,10 +341,15 @@ class TravelDestinations(object):
         # "Is street food safe in Thailand?" asks about safety, whatever it names first.
         if turn.qtype == "yesno" and _SAFE.search(focus):
             aspect = "safety"
-        # A bare ask ("What are my options?") takes its aspect from the rest of the message.
+        # A bare ask ("What are my options?") takes its aspect from the rest of the message, and so
+        # does a list ask that points back at an earlier noun ("What are some popular ones?").
         bare = _bare(focus, place_words)
-        if aspect is None and bare:
-            aspect = find_aspect(turn.text)
+        if aspect is None:
+            list_bare = bool(_LIST_CUE.search(focus)) and _bare(focus, place_words | _LIST_WORDS)
+            if bare or list_bare:
+                aspect = find_aspect(turn.text)
+            if aspect is None and list_bare:
+                aspect = next((name for name, rx in _CONTEXT_NOUNS if rx.search(turn.text)), None)
         if aspect is not None:
             if not (trip or in_focus or aspect in TRIP_ASPECTS):
                 return []
