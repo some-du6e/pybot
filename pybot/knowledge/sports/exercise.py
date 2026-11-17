@@ -73,10 +73,6 @@ SPORTS = [
                "replace worn-out shoes and take rest days. Run facing traffic where there's no sidewalk, wear "
                "something bright or reflective, and check with a doctor first if you have heart or joint problems.",
      "skills": [
-         ([r"(most important|first|main) (thing|things|step|steps)", r"what should i do first", r"first steps?"],
-          "First, get a quick checkup if you have a health condition or haven't exercised in years, and buy a pair of "
-          "running shoes fitted at a running store. Then start with walk-run intervals, about 1 minute running and 2 "
-          "walking for 20 to 30 minutes, three times a week, slow enough to talk, adding a little each week."),
          ([r"side (stitch|stitches|cramp|cramps|ache|pain)", r"stitch(es)?", r"cramps? in my side"],
           "A side stitch usually comes from starting too fast or eating too close to a run. Slow to a walk, breathe "
           "out slowly as your opposite foot lands and press your fingers into the sore spot until it eases. To "
@@ -100,6 +96,11 @@ SPORTS = [
           "Run tall: head up with your eyes on the path ahead, shoulders relaxed and low, and a slight forward lean "
           "from your ankles. Take short, quick steps that land under your hips rather than out in front, and swing "
           "your arms forward and back at about 90 degrees, not across your body."),
+         ([r"(most important|first) (thing|things|step|steps) (to do|i should do|i need to do|to take) first",
+           r"what (is|are) the first (thing|things|step|steps)", r"what should i do first"],
+          "First, get a quick checkup if you have a health condition or haven't exercised in years, and buy a pair of "
+          "running shoes fitted at a running store. Then start with walk-run intervals, about 1 minute running and 2 "
+          "walking for 20 to 30 minutes, three times a week, slow enough to talk, adding a little each week."),
          ([r"\bpace\b", r"how (fast|slow|quickly) should (i|you|a beginner|beginners) (run|jog|go)"],
           "A good beginner pace is one where you can still talk in full sentences, which for most new runners is "
           "about 10 to 13 minutes per mile (6 to 8 minutes per km). Slow is fine: time on your feet matters far "
