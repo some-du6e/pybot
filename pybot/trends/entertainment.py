@@ -59,9 +59,9 @@ TRENDS = [
      "any": ["drama series", "drama show*", "tv drama*", "dramas"],
      "not": ["crime drama*", "medical drama*", "legal drama*", "period drama*", "k drama*", "korean drama*",
              "teen drama*"],
-     "answer": "Dramas people have been hooked on lately include Severance, The Last of Us, The White Lotus, The "
-               "Pitt, Adolescence, Slow Horses and Shogun. Severance is the twisty one, and The Pitt is the gripping "
-               "hospital show everyone recommends."},
+     "answer": "Dramas people have been hooked on lately include The Pitt, Adolescence, Shogun, Slow Horses, The White "
+               "Lotus and Severance. Severance is the twisty one, and The Pitt is the gripping hospital show everyone "
+               "recommends."},
     {"id": "media.tv_crime", "timely": True, "rank": 3,
      "any": ["crime show*", "crime series", "crime drama*", "thriller series", "thriller show*", "detective show*",
              "detective series", "mystery show*", "mystery series", "murder mystery show*", "spy show*", "spy series"],
@@ -72,9 +72,9 @@ TRENDS = [
      "any": ["sci fi show*", "sci fi series", "science fiction show*", "science fiction series", "scifi show*",
              "scifi series", "fantasy show*", "fantasy series", "superhero show*", "superhero series"],
      "not": ["book*", "novel*", "read*"],
-     "answer": "Sci-fi and fantasy series that have been big lately include Severance, Andor, Fallout, Silo, The Last "
-               "of Us, House of the Dragon and Stranger Things, which wrapped up its final season. Andor and Severance "
-               "are the critics' favorites."},
+     "answer": "Sci-fi and fantasy series that have been big lately include Andor, Severance, Silo, Fallout and House "
+               "of the Dragon, while Stranger Things wrapped up its final season. Andor and Severance are the critics' "
+               "favorites, and Fallout is the most fun."},
     # ---- games for kids ----
     {"id": "media.kids_games", "timely": True, "rank": 3,
      "any": ["video game*", "games", "game", "gaming"],
