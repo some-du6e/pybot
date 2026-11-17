@@ -51,7 +51,9 @@ class CookingAndUpcyclingTest(HobbyTopicCase):
 
 class PhotographyTest(HobbyTopicCase):
     def test_printing(self):
-        self.lands("hobbies.photo.print_where", ["Where's the best place to order prints of my vacation photos?"])
+        # "Best place to order prints" asks go to technology.apps.photo_prints (tested in test_apps_by_purpose).
+        self.lands("hobbies.photo.print_where", ["Where can I get my photos printed?",
+                                                 "Where do people get photos printed these days?"])
         self.lands("hobbies.photo.print_paper", ["Should I print my photos on glossy or matte paper?"])
         self.lands("hobbies.photo.print_size", ["How big can I print a photo from my phone?"])
         self.lands("hobbies.photo.print_home", ["Is it worth buying a photo printer to print at home?"])
@@ -240,7 +242,9 @@ class FirstQuestionTest(HobbyTopicCase):
         self.lands("hobbies.gaming.how_much", ["I love gaming. How many hours a day is a healthy amount?"])
         self.lands("hobbies.gaming.addiction", ["I think I'm spending too much time gaming. How do I cut back?"])
         self.lands("hobbies.gaming.headset", ["What's the best headset for PC gaming?"])
-        self.lands("hobbies.gaming.pick_open_world", ["Can you recommend a good open world game?"])
+        # "Recommend a good open world game" asks go to ent.qualified.video_game_genres (test_qualified_lists).
+        self.lands("hobbies.gaming.pick_open_world", ["I want an open world game I can sink hours into.",
+                                                      "I'm looking for an open world game to get lost in."])
         self.avoids("hobbies.gaming", ["My daughter plays video games all day. How much is too much?",
                                        "What's a good headset for work calls on my PC?"])
 
