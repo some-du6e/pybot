@@ -24,6 +24,8 @@ from ..core import registry
 from ..core.types import Candidate
 from ..understanding import focus as _focus
 from ..understanding.common_words import COMMON
+from . import follow_up
+from .knowledge import FACT_ASKS
 
 SCORE_ASPECT = 0.8  # a named aspect of a named job: above compare's general DIY-or-pro reply (0.78)
 SCORE_HOW = 0.7     # the steps of a named job, below the knowledge entries written for one job's steps
@@ -368,6 +370,13 @@ class HomeProjects(object):
         if found is None or found == DEFER:
             return []
         reply, score, note = found
+        if turn.qtype not in FACT_ASKS and score != SCORE_ROOM:
+            # Advice answers about a job close with the topic's follow-up question, as knowledge answers do
+            # ("What kind of walls and paint finish are you using?"), but never the area default, which asks
+            # for the room or project the user just named; room answers get none for the same reason.
+            topic = follow_up._FALLBACK.topic(turn)
+            if topic is not None and not topic.general:
+                reply = follow_up.close(turn, ctx, reply)
         return [Candidate(reply, score, self.name, note)]
 
     def _project(self, projects, turn, ask, context):
