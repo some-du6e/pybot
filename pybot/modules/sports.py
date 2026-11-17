@@ -116,7 +116,7 @@ ASPECTS = [
                 r"history", r"origins?", r"how old is", r"(first|earliest) (ever )?(played|invented|game|games|olympics|olympic|world cup|super bowl"
                 r"|match|race|tournament|modern)", r"(when|where) (was|were|did) the first", r"where does (\w+ ){0,3}come from", r"(invented|originated) (in|by|when)",
                 r"(when|where) did (it|they|\w+) (start|begin)", r"how did (it|\w+) (start|begin|get started)"]),
-    ("popular", [r"(is|are) (\w+ ){0,3}(popular|big|famous|well known|widely played|loved)", r"how popular", r"popularity",
+    ("popular", [r"(is|are) (\w+ ){1,3}(popular|big|famous|well known|widely played|loved)", r"how popular", r"popularity",
                  r"where (is|are) (\w+ ){0,3}(popular|played|big|most popular|loved)", r"most popular (in|around|outside|among|across)",
                  r"how many (people|fans|players|viewers|countries) (play|watch|follow|enjoy|participate|are there|compete)",
                  r"popular (in|around|outside|among|across)", r"fan ?base", r"viewership", r"why (is|are) (\w+ ){0,3}so (popular|loved|big)"]),
@@ -152,8 +152,10 @@ ASPECTS = [
                 r"confiden\w*", r"mentally", r"mental (game|toughness|prep|preparation|side|strength|block)", r"(stay|keep|remain) (calm|focused|composed|relaxed)",
                 r"psych\w* (up|out|myself)", r"choke|choking", r"butterflies", r"calm (down|my nerves|myself|the nerves)",
                 r"(relax|relaxed) (before|during)", r"get in the zone", r"(focus|concentrate) (better|during|in|on the)"]),
-    ("motivation", [r"motivat\w*", r"(after|from) (a|the|our|my|this) (\w+ )?(loss|losses|defeat|losing streak|bad game|tough loss)",
-                    r"(lost|losing) (a lot|every|all|again|streak|the game|the match|games|matches|so many)", r"(team|player) morale", r"bounce back"]),
+    ("bounce_back", [r"(after|from) (a|the|our|my|this|that) (\w+ )?(loss|losses|defeat|losing streak|bad game|tough loss|bad match)",
+                     r"(lost|losing) (a lot|every|all|again|streak|the game|the match|games|matches|so many)", r"bounce back",
+                     r"(get|got|getting) over (a|the|my|our|this) (\w+ )?(loss|defeat)"]),
+    ("motivation", [r"motivat\w*", r"(team|player) morale"]),
     ("nutrition", [r"(eat|eating|food|foods|meal|meals|snack|snacks|drink|drinks|fuel) (before|after|during|for) (a |the |my |our |each |big )?(\w+ )?"
                    r"(game|games|match|matches|practice|training|race|tournament|meet|competition|tryout|tryouts)",
                    r"(pre|post) (game|match|race) (meal|meals|snack|snacks|food)", r"what should (i|we|my \w+|athletes|players|he|she) eat",
@@ -166,6 +168,13 @@ ASPECTS = [
                   r"(prepare|train|get ready) (for|before) (the |a |my |our |next )?(season|tryouts?|game|match|race|marathon|tournament)",
                   r"how (should|do|can|would|could) (i|we) (prepare|train|get ready)",
                   r"(run|be|get) faster", r"jump higher", r"vertical( jump)?"]),
+    ("team_building", [r"team (building|bonding|chemistry|spirit|activities|traditions)", r"bond(ing)? (as a|with my|with the) team",
+                       r"(build|improve|create) (team )?(chemistry|camaraderie|trust)", r"team ?building"]),
+    ("spectator", [r"(first|1st) (\w+ ){0,2}(game|match|race|tournament) (as a fan|to watch|at the stadium|in person|live)",
+                   r"(going|go|taking \w+|take \w+) to (a|my|our|the|his|her) (first )?(\w+ ){0,2}(game|match|race|tournament|meet)",
+                   r"what (should|do) (i|we) (bring|wear|expect|know) (to|at|for|when going to|before going to) (a|the|my|our)",
+                   r"(attend|attending|watching) (a|my|our|the) (\w+ ){0,2}(game|match|race|tournament) (in person|live)",
+                   r"(spectator|fan) etiquette", r"etiquette (at|for|when watching)"]),
     ("coaching", [r"(run|running|plan|planning|lead|leading|organi[sz]e|organi[sz]ing|structure|structuring) (a |my |our |the |better |good |fun )?"
                   r"(practice|practices|training sessions?|sessions)", r"practice plans?", r"coaching (tips|advice|ideas)",
                   r"(drills|activities|games) for (my|our|the) (team|players|kids|squad)", r"team (building|bonding|chemistry)",
@@ -202,9 +211,10 @@ _COACH = re.compile(r"(?:^| )(?:i coach|we coach|coaching|(?:a|the|new|youth|vol
                     r"|my (?:players|team|squad|athletes|kids team)|our (?:players|team|squad))(?= |$|\?)")
 COACH_ASPECTS = frozenset(["improve", "training", "beginner", "warmup"])
 
-# Aspects that need a sport word in the message but no particular sport: sport-independent advice.
-GENERIC_ASPECTS = frozenset(["mental", "motivation", "nutrition", "warmup", "recovery", "tryouts", "injury_care",
-                             "coaching"])
+# "What's popular in esports?", "What are some popular types?" want a list (the examples module).
+_LIST_POPULAR = re.compile(r"^(?:what|which) (?:\w+ ){0,3}(?:is|are|were|was) (?:some |the |most )?(?:\w+ )?popular"
+                           r"|popular (?:types|kinds|ones|options|choices|games|events|teams|players|sports|brands|races"
+                           r"|styles|moves|tricks|clubs|leagues|positions|drills)")
 
 # Words that say the message is about sport even without a sport's name ("the big game tomorrow").
 _GAME_CUES = frozenset("""game games match matches tournament tournaments race races meet tryout tryouts season playoffs
@@ -221,7 +231,7 @@ _PET_OK = frozenset(["horse_racing"])
 _BARE = frozenset("""? a about all an and any anything are as at be bit can could do does else explain facts for give
     have hear help how i idea ideas in info information interested into is it know learn learning let like little
     lot me more much my of on one ones please quick share should so some something sport sports tell than that the
-    choose pick buy get start
+    choose pick buy get start bring wear expect pack am really very just always been keen eager excited find out read
     thing things this to topic understand want was we were what whats which who why will with would you your tips
     advice suggestions pointers recommendations recommend suggest basics basic overview introduction intro
     curious wondering fan big huge love interesting""".split())
@@ -246,16 +256,26 @@ _SPORT_WORDS = frozenset("""sport sports play plays playing played player player
     coach coaching athlete athletes tournament tournaments olympic olympics competition compete competitive championship
     club lessons lesson practice training fan fans court racket racquet season pro professional""".split())
 
+# Sport-independent answers; a sport's own cell wins over these.
 GENERIC = {
     "mental": ("Nerves before a big game are normal and mean your body is getting ready. Stick to your usual routine, "
                "take a few slow breaths (in for 4, out for 6), and picture yourself making your first few plays well. "
                "Then focus on effort and the next play, not the scoreboard."),
-    "motivation": ("After a loss, give everyone a little time, then talk first about what went well and pick just one or "
-                   "two things to fix in the next practice. Set goals the players control, like effort, communication "
-                   "and hustle, and celebrate progress, not only wins."),
-    "nutrition": ("Eat a carb-rich meal with some protein 2 to 4 hours before, like pasta with chicken, rice with eggs, or "
-                  "oatmeal with a banana, plus a light snack such as a banana an hour before if you need it. Sip water "
-                  "through the day, and refuel with carbs and protein within an hour afterward."),
+    "motivation": ("Set small goals you control, like a skill to master this month or a fitness target, and track your "
+                   "progress so you can see it. Train with friends or teammates who keep you accountable, mix in fun "
+                   "games and new challenges, and remember why you started playing."),
+    "motivation_team": ("After a loss, give everyone a little time, then talk first about what went well and pick just one "
+                        "or two things to fix in the next practice. Set goals the players control, like effort, "
+                        "communication and hustle, and celebrate progress, not only wins."),
+    "bounce_back": ("Losing stings, so give yourself a little time, then look at the game honestly: pick one or two "
+                    "things you can work on and one thing you did well. Get back to practice soon, focus on effort and "
+                    "improvement rather than the scoreboard, and remember every great player has lost a lot."),
+    "team_building": ("Mix fun challenges into practice, like relay races, partner drills and small-sided games with "
+                      "rotating teams, and plan time off the field together, such as a team meal, a movie night or "
+                      "volunteering. Pairing new players with veterans and celebrating effort build trust quickly."),
+    "spectator": ("Get there early to find your seats and soak up the warm-up, check the venue's bag policy, and bring "
+                  "layers, sunscreen or rain gear for outdoor games. Learn a couple of the team's star players and "
+                  "chants beforehand, cheer for your side without abusing the other, and stay seated during play."),
     "warmup": ("Warm up for 10 to 15 minutes: start with easy jogging to raise your heart rate, then dynamic stretches "
                "like leg swings, high knees, walking lunges and arm circles, and finish with a few drills or sprints at "
                "game speed. Save long static stretches for the cool-down."),
@@ -465,6 +485,8 @@ class Sports(object):
             return []
         if aspect in COACH_ASPECTS and _COACH.search(text):
             aspect = "coaching"
+        if aspect == "popular" and _LIST_POPULAR.search(focus):
+            return []
         # A named athlete: "Who is Usain Bolt?", "Tell me about her." win over the sport's cells.
         if athletes:
             c = self._athlete(turn, focus, athletes, aspect, bare)
@@ -478,6 +500,8 @@ class Sports(object):
                 if cell:
                     score = (SCORE_CELL if direct else SCORE_CELL - 0.04) - 0.03 * min(rank, 1)
                     return [Candidate(cell, score, self.name, "%s.%s" % (sid, aspect))]
+            if aspect in ("motivation", "bounce_back") and _COACH.search(text):
+                aspect = "motivation_team"
             if aspect in GENERIC:
                 if ranked:
                     return [Candidate(GENERIC[aspect], SCORE_GENERIC, self.name, "generic.%s" % aspect)]
@@ -488,7 +512,9 @@ class Sports(object):
             return []
         # "Tell me about cricket.", "I'm interested in learning more about lacrosse."
         cell = _BY_ID[ranked[0]].get("overview")
-        if not cell or (turn.qtype == "statement" and not _LEARN.search(text)):
+        if not cell or turn.qtype not in ("explain", "definition", "statement"):
+            return []
+        if turn.qtype == "statement" and not _LEARN.search(text):
             return []
         score = SCORE_STATEMENT if turn.qtype == "statement" else SCORE_OVERVIEW
         return [Candidate(cell, score, self.name, "%s.overview" % ranked[0])]
