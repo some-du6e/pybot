@@ -35,10 +35,10 @@ ENTRIES = [
      "also": [["photo", "photos", "picture", "pictures", "pic", "pics", "post", "posted", "instagram", "facebook",
                "tagged", "group shot"],
               ["friend", "friends", "rude", "ask her", "ask him", "ask them", "awkward", "okay to ask", "ok to ask"]],
-     "answers": ["It isn't rude at all; asking privately and kindly is completely normal. Send a quick message "
-                 "like 'Hey, would you mind swapping that one out or untagging me? I'm not loving how I look in "
-                 "it.' You can also remove the tag yourself from the photo's menu, and most friends are happy to "
-                 "help."],
+     "answers": ["It isn't rude at all; asking privately and kindly is completely normal. Send a quick message like "
+                 "'Hey, would you mind swapping that one out or untagging me? I'm not loving how I look in it.' You "
+                 "can also remove the tag yourself from the photo's menu, and most people will swap it without a "
+                 "second thought."],
      "ask": "",
      "weight": 0.15},
     {"id": "ent.social_aspects.quiz_security",
@@ -61,10 +61,10 @@ ENTRIES = [
      "also": [["music", "beats", "hip hop", "playlist*", "study", "studying", "focus", "work", "what is", "why",
                "mean", "genre", "songs", "stream"]],
      "not": ["photo*", "video quality", "audio quality", "recording quality"],
-     "answers": ["Lo-fi hip hop is mellow, slow instrumental music built on soft jazzy piano or guitar samples, "
-                 "laid-back drum loops and a deliberately fuzzy, vinyl-crackle sound. It helps people focus "
-                 "because the beat is steady and predictable, there are no lyrics competing with your thoughts, "
-                 "and nothing sudden pulls your attention; the Lofi Girl stream on YouTube made it famous."],
+     "answers": ["Lo-fi hip hop is laid-back instrumental music built on soft, jazzy piano or guitar samples, slow "
+                 "drum loops and a deliberately fuzzy, vinyl-crackle sound. It helps people focus because the beat is "
+                 "steady and predictable, there are no lyrics competing with your thoughts, and nothing sudden pulls "
+                 "your attention; the Lofi Girl stream on YouTube made it famous."],
      "ask": "",
      "weight": 0.2},
     {"id": "ent.music_aspects.adult_learn_read_music",
@@ -74,11 +74,11 @@ ENTRIES = [
                "learning", "begin", "beginner", "where", "how do i", "how can i", "i am 3*", "i am 4*",
                "i am 5*", "i am 6*", "i am 7*", "retired"]],
      "not": ["kid*", "child*", "son", "daughter", "student*", "toddler*"],
-     "answers": ["It's never too late, and adults often learn to read music faster than kids because they practice "
-                 "more deliberately. Start with the treble clef, using 'Every Good Boy Does Fine' for the lines "
-                 "and FACE for the spaces, then add note lengths and simple rhythms with free lessons on "
-                 "musictheory.net or a beginner method book. Ten to fifteen minutes a day reading easy melodies "
-                 "on a keyboard builds it quickly."],
+     "answers": ["Not at all, and adults often learn to read music faster than kids because they practice more "
+                 "deliberately. Start with the treble clef, using 'Every Good Boy Does Fine' for the lines and FACE "
+                 "for the spaces, then add note lengths and simple rhythms with free lessons on musictheory.net or a "
+                 "beginner method book. Ten to fifteen minutes a day reading easy melodies on a keyboard builds it "
+                 "quickly."],
      "ask": "Do you play an instrument already?",
      "weight": 0.1},
 ]

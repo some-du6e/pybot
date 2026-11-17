@@ -23,10 +23,10 @@ ENTRIES = [
      "any": _OWN_GAME + ["balance my game", "balanced game", "game balance", "game balanced"],
      "also": [["balance*", "fair", "unfair", "always win*", "always wins", "overpowered", "first player",
                "advantage", "one player", "runaway leader", "same person"]],
-     "answers": ["Playtest it many times with different groups and note who wins and how: if one strategy, "
-                 "resource or the first seat keeps coming out on top, raise its cost or cut its reward until "
-                 "several paths can win. Common fixes are a small bonus for later players, a catch-up mechanic "
-                 "for whoever's behind, and a cap on how many points one move can earn."],
+     "answers": ["Run lots of playtests with different groups and note who wins and how: if one strategy, resource or "
+                 "the first seat keeps coming out on top, raise its cost or cut its reward until several paths can "
+                 "win. Common fixes are a small bonus for later players, a catch-up mechanic for whoever's behind, and"
+                 " a cap on how many points one move can earn."],
      "ask": "",
      "weight": 0.15},
     {"id": "ent.game_aspects.board_game_design",
@@ -89,10 +89,10 @@ ENTRIES = [
                "turn professional", "become professional", "pro player", "pro team", "pro scene"]],
      "not": ["watch*", "streaming service*"],
      "answers": ["Young players usually get noticed by climbing into the top ranks of their game's ranked ladder, "
-                 "entering amateur and open online tournaments, and streaming or posting clips of their best "
-                 "plays. Joining a community, school or college team gets them in front of scouts, and many "
-                 "colleges now offer esports scholarships. Pro leagues set minimum ages in the mid to late "
-                 "teens, so school stays the backup plan."],
+                 "entering amateur and open online tournaments, and streaming their matches or sharing highlight "
+                 "videos. Joining a community, school or college team gets them in front of scouts, and many colleges "
+                 "now offer esports scholarships. Pro leagues set minimum ages in the mid to late teens, so school "
+                 "stays the backup plan."],
      "ask": "",
      "weight": 0.15},
     {"id": "ent.game_aspects.esports_pay",
@@ -139,8 +139,8 @@ ENTRIES = [
              "rogue lites"],
      "also": [_GENRE_ASK],
      "answers": ["A roguelike is a game where each run uses randomly generated levels and death is permanent, so "
-                 "you start over every time and no two runs play the same. Roguelites, like Hades, Dead Cells and "
-                 "The Binding of Isaac, let you keep some upgrades between runs so you slowly get stronger. The "
+                 "you start over every time and no two runs play the same. Roguelites, like Hades, The Binding of "
+                 "Isaac and Dead Cells, let you keep some upgrades between runs so you slowly get stronger. The "
                  "name comes from Rogue, a 1980 dungeon crawler."],
      "ask": "",
      "weight": 0.2},

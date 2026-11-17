@@ -25,11 +25,10 @@ ENTRIES = [
                          "seated", "if we", "if i"]],
      "not": ["late night", "stay up late", "too late to", "late fee*", "late shows", "late show", "concert*",
              "gig*", "movie*", "cinema*", "film*"],
-     "answers": ["If you arrive after curtain, an usher will usually hold you in the lobby until a suitable pause, "
-                 "often a scene change or the end of the opening number, then seat you quietly, sometimes in the "
-                 "nearest empty seats until intermission. Some shows don't seat latecomers until the interval at "
-                 "all, so call the box office if you'll be very late; you can't get a refund for missing the "
-                 "start."],
+     "answers": ["Ushers usually hold latecomers in the lobby until a natural pause, such as a scene change or the end"
+                 " of the opening number, and then lead you in as quietly as possible, sometimes to spare seats at the"
+                 " back until intermission. A few productions admit nobody until the interval, so phone the theater if"
+                 " you're running well behind; tickets aren't refunded for missing the start."],
      "ask": "",
      "weight": 0.15},
     {"id": "ent.outing_aspects.directing_community_theater",
@@ -40,11 +39,10 @@ ENTRIES = [
                "start", "how do i", "how should i", "never directed", "asked to direct", "advice", "nervous"]],
      "not": ["film*", "movie*", "video*", "music director*", "musical director*", "funeral director*",
              "director of", "board of directors", "directions"],
-     "answers": ["Read the script several times until you know what the play is about for you, then break it "
-                 "into scenes and sketch rough blocking, who moves where, on a floor plan. Meet your stage "
-                 "manager and designers to agree on the schedule and the look of the show, and at the first "
-                 "rehearsal share your vision, do a full read-through and set clear expectations for attendance "
-                 "and lines-off dates."],
+     "answers": ["Read the script again and again until you know what the play means to you, then break it into scenes"
+                 " and sketch rough blocking, who moves where, on a floor plan. Meet your stage manager and designers "
+                 "to agree on the schedule and the look of the show, and at the first rehearsal share your vision, do "
+                 "a full read-through and set clear expectations for attendance and lines-off dates."],
      "ask": "What's the show?",
      "weight": 0.15},
     {"id": "ent.outing_aspects.blocking",
@@ -71,10 +69,11 @@ ENTRIES = [
      "also": [["shakespeare*", "theatre", "theater", "elizabethan", "playhouse", "london", "burn*", "fire",
                "original", "still standing", "happened", "built"]],
      "not": ["snow globe*", "around the globe", "across the globe", "golden globe*", "globe trotter*"],
-     "answers": ["Shakespeare's company built the original Globe on London's South Bank in 1599, and it burned "
-                 "down in 1613 when a stage cannon fired during Henry VIII set the thatched roof alight. It was "
-                 "rebuilt the next year, then closed by the Puritans in 1642 and pulled down soon after. Today's "
-                 "Shakespeare's Globe is a reconstruction near the original site that opened in 1997."],
+     "answers": ["The first Globe went up on London's South Bank in 1599, built by Shakespeare's company, the Lord "
+                 "Chamberlain's Men. In 1613 a cannon shot during Henry VIII sent sparks into its thatch and the whole"
+                 " building burned in about an hour; it was rebuilt in 1614, shut by the Puritans in 1642 and "
+                 "demolished soon after. The Shakespeare's Globe you can visit now was rebuilt from old records and "
+                 "opened in 1997, a short walk from the original site."],
      "ask": "",
      "weight": 0.2},
 
@@ -114,11 +113,11 @@ ENTRIES = [
                "busch gardens", "knott*", "seaworld", "cedar point", "horror nights", "fright fest", "scary farm",
                "howl o scream", "not so scary", "boo bash", "oogie boogie"],
               _KIDS + ["too scary", "scary", "age", "ages", "young"]],
-     "answers": ["Daytime Halloween events are made for kids: Mickey's Not-So-Scary Halloween Party at Disney "
-                 "World, Disneyland's Oogie Boogie Bash and daytime trick-or-treating at many parks suit "
-                 "school-age children well. The after-dark haunts, like Universal's Halloween Horror Nights, Six "
-                 "Flags Fright Fest at night and Knott's Scary Farm, use live scare actors in mazes and aren't "
-                 "recommended for kids under 13."],
+     "answers": ["Daytime Halloween events are made for kids: Mickey's Not-So-Scary Halloween Party at Disney World, "
+                 "Disneyland's Oogie Boogie Bash and daytime trick-or-treating at many parks suit school-age children "
+                 "well. The after-dark haunts, like Universal's Halloween Horror Nights, Six Flags Fright Fest at "
+                 "night and Knott's Scary Farm, use live scare actors in mazes, and Universal itself advises against "
+                 "bringing children younger than 13."],
      "ask": "",
      "weight": 0.15},
 
@@ -128,10 +127,11 @@ ENTRIES = [
      "also": [["cheap", "cheaper", "budget", "save", "saving", "money", "afford*", "costs down", "keep costs",
                "tight", "spend", "spending", "overspend*", "broke", "expensive"]],
      "not": ["film festival*", "food festival*", "how much", "ticket price*", "cost of"],
-     "answers": ["Buy early-bird tickets the moment they go on sale, many festivals offer payment plans, and split "
-                 "gas, camping gear and food shopping with your friends. Bring your own snacks and a refillable "
-                 "bottle, since most festivals have free water stations and site food runs $15 or more a meal, "
-                 "and set a daily spending limit. Volunteering for a few shifts can get you in free."],
+     "answers": ["Grab early-bird tickets the moment they go on sale, since many festivals also offer payment plans, "
+                 "and carpool and share camping gear and groceries with your friends. Pack your own food and an empty "
+                 "water bottle to fill at the free water points, because food on site often costs $15 or more a meal, "
+                 "and set yourselves a daily spending cap. Working a few volunteer shifts can even get you in for "
+                 "free."],
      "ask": "",
      "weight": 0.1},
     {"id": "ent.outing_aspects.food_festival_tips",
@@ -139,10 +139,11 @@ ENTRIES = [
              "wine festival", "beer festival", "food and wine festival"],
      "also": [["tips", "first", "kids", "children", "overspend*", "budget", "money", "prepare", "bring",
                "overwhelmed", "advice", "plan", "how do", "how should", "make the most", "spend"]],
-     "answers": ["Set a budget before you go and bring some cash, then walk a full lap before you buy anything. "
-                 "Share small plates so everyone can try more stalls, arrive early to beat the lines, and pack "
-                 "water, wipes and a few snacks for the kids. Agree on a meeting spot and take breaks in the "
-                 "shade so nobody gets overwhelmed."],
+     "answers": ["Agree on a spending limit first and carry some cash, then walk the whole festival once before buying"
+                 " anything. Order a few dishes to pass around rather than a full meal each, so the kids can taste "
+                 "more stalls, and get there right at opening when queues are short. Pack water, wet wipes and a snack"
+                 " for anyone who gets hungry in line, pick a meeting point, and take shady breaks before anyone melts"
+                 " down."],
      "ask": "",
      "weight": 0.15},
 

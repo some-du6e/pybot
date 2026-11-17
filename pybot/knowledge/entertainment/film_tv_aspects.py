@@ -49,11 +49,11 @@ ENTRIES = [
      "any": ["jurassic park", "jurassic world"],
      "also": [["dinosaur*", "effects", "cgi", "real", "realistic", "made", "make", "animatronic*", "look", "looks",
                "how did they", "special effects", "filmed", "created"]],
-     "answers": ["Jurassic Park mixed full-size animatronic dinosaurs from Stan Winston's studio, used for "
-                 "close-ups like the sick Triceratops and the T. rex in the rain, with groundbreaking computer "
-                 "animation from Industrial Light & Magic for the running shots, such as the stampeding "
-                 "Gallimimus. Switching between real puppets on set and CGI only where needed is why it still "
-                 "looks convincing."],
+     "answers": ["It was a mix of both. Stan Winston's team built full-size animatronic dinosaurs, including a T. rex "
+                 "weighing about 9,000 pounds, for close-ups like the rainy paddock attack and the sick Triceratops, "
+                 "while Industrial Light & Magic's computer animation covered wide, fast shots like the Gallimimus "
+                 "stampede. Having real creatures on set for the actors to react to is a big part of why it still "
+                 "holds up."],
      "ask": "",
      "weight": 0.15},
     {"id": "ent.film_tv.special_effects",
@@ -82,11 +82,11 @@ ENTRIES = [
      "weight": 0.2},
     {"id": "ent.film_tv.mockumentary",
      "any": ["mockumentary", "mockumentaries", "mock documentary", "mock documentaries", "mockumentary style"],
-     "answers": ["A mockumentary is a scripted comedy filmed as if it were a real documentary: shaky handheld "
-                 "cameras, characters giving talking-head interviews and sneaking awkward looks at the lens. The "
-                 "Office, Parks and Recreation, Modern Family and What We Do in the Shadows all use it, and This "
-                 "Is Spinal Tap made it famous. A regular sitcom plays scenes as plain fiction, often with a "
-                 "studio audience or laugh track, and nobody acknowledges the camera."],
+     "answers": ["A mockumentary is a scripted comedy filmed as if it were a real documentary: shaky handheld cameras,"
+                 " characters giving talking-head interviews and sneaking awkward looks at the lens. The Office, Parks"
+                 " and Recreation, Modern Family and What We Do in the Shadows all use it, and This Is Spinal Tap made"
+                 " it famous. A regular sitcom plays scenes as plain fiction, often in front of a live crowd or with "
+                 "canned laughter, and the characters never acknowledge the camera."],
      "ask": "",
      "weight": 0.2},
     {"id": "ent.film_tv.thriller_vs_horror",
@@ -125,10 +125,10 @@ ENTRIES = [
      "any": ["rotten tomatoes", "tomatometer", "popcornmeter", "audience score", "critic score", "critics score",
              "certified fresh"],
      "not": ["garden*", "grow*", "plant*", "compost*", "recipe*", "sauce"],
-     "answers": ["The Tomatometer is the percentage of approved critics who gave a film a positive review, so 90% "
-                 "means nine in ten critics liked it, not that it earned 9 out of 10. The audience score, now "
-                 "called the Popcornmeter, is the share of viewers who rated it at least 3.5 out of 5 stars. A big "
-                 "gap between them usually means critics and fans wanted different things from the movie."],
+     "answers": ["The Tomatometer shows what share of approved critics gave a film a positive review, so 90% means "
+                 "nine in ten critics liked it, not that it earned 9 out of 10. The audience score, now called the "
+                 "Popcornmeter, is the share of viewers who rated it at least 3.5 out of 5 stars. A big gap between "
+                 "them usually means critics and fans wanted different things from the movie."],
      "ask": "",
      "weight": 0.2},
     {"id": "ent.film_tv.imdb_metacritic",
@@ -181,10 +181,10 @@ ENTRIES = [
      "any": ["friends merchandise", "friends merch", "friends themed", "friends fan", "friends fans",
              "central perk", "obsessed with friends", "loves friends", "love friends", "friends lover",
              "friends gift*"],
-     "answers": ["A Central Perk mug, the LEGO Ideas Central Perk set, the Friends trivia or Monopoly board game, "
-                 "or a T-shirt with a famous line like 'We were on a break!' or 'Pivot!' are all fan favorites. "
-                 "The official Friends cookbook is fun too, and if you live near one, tickets to The Friends "
-                 "Experience make a memorable present."],
+     "answers": ["A Central Perk mug, the LEGO Ideas Central Perk set, the Friends trivia or Monopoly board game, or a"
+                 " T-shirt with a famous line like 'We were on a break!' or 'Pivot!' are sure hits with fans. The "
+                 "official Friends cookbook is fun too, and if you live near one, tickets to The Friends Experience "
+                 "make a memorable present."],
      "ask": "",
      "weight": 0.15},
     {"id": "ent.film_tv.fan_gift",
