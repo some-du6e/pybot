@@ -46,6 +46,16 @@ ENTRIES = [
                  "like, how did you meet your partner, what was your first job? Old photos make great prompts. "
                  "Services like StoryWorth email a question a week and turn the answers into a book, and you can "
                  "keep the recordings in a shared family folder."]},
+    {"id": "family.history.culture",
+     "any": ["family's culture", "my culture", "our culture", "cultural heritage", "family's heritage",
+             "family's traditions", "cultural roots", "family's background", "cultural background",
+             "family's country", "where my parents are from", "where my grandparents are from"],
+     "also": [["learn", "learning", "explore", "connect", "discover", "find out", "start", "embrace", "teach",
+               "keep", "pass on", "more about", "interested"]],
+     "answers": ["Start by asking older relatives about the traditions, food, music, holidays and language they grew "
+                 "up with, and record their stories. Cook family recipes together, learn some of the language, read "
+                 "about the history of your family's region, and go to cultural festivals or community centers. "
+                 "Visiting the place itself, if you can, ties it all together."]},
     {"id": "family.traditions.distance",
      "any": ["keep", "continue", "maintain", "alive", "going", "celebrate"],
      "also": [["tradition*"], ["far apart", "far away", "long distance", "different cities", "different states",

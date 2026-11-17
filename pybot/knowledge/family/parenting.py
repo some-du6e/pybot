@@ -112,6 +112,35 @@ ENTRIES = [
                  "the same way, back each other up in the moment and adjust later in private, and a parenting class "
                  "or counselor helps if you keep getting stuck."]},
 
+    # ---- discipline and character
+    {"id": "family.parenting.discipline",
+     "any": ["discipline", "disciplining", "punish", "punishment", "punishments", "punishing", "time out",
+             "time outs", "timeout", "timeouts", "consequences", "misbehav*", "behave", "behaving", "listen to me",
+             "does not listen", "will not listen", "not listening"],
+     "also": [KIDS],
+     "not": ["self discipline", "dog", "dogs", "puppy", "cat", "kitten", "school", "teacher", "classroom", "student*"],
+     "answers": ["Positive discipline works best: set a few clear rules, explain them, and follow through calmly "
+                 "every time. Use natural or logical consequences, like a toy going away for the day if it's thrown, "
+                 "short time-outs for little ones, and plenty of praise for good behavior, which works better than "
+                 "punishment. Research links spanking and yelling to worse behavior over time."]},
+    {"id": "family.parenting.responsibility",
+     "any": ["responsib*", "independen*", "self reliant", "accountab*"],
+     "also": [["teach", "teaching", "raise", "raising", "encourage", "help my", "get my", "learn", "build",
+               "instill", "more"], KIDS],
+     "answers": ["Give them real jobs that match their age, like feeding a pet, packing their school bag or helping "
+                 "cook, and let them own the results, including small natural consequences when they forget. A "
+                 "simple routine chart, an allowance tied to bigger tasks, and praise for effort teach more than "
+                 "reminders or lectures."]},
+    {"id": "family.parenting.good_parent",
+     "any": ["good parent", "better parent", "great parent", "best parent", "good mom", "good dad", "better mom",
+             "better dad", "good mother", "good father", "better mother", "better father", "good mum",
+             "better mum", "parenting tips", "parenting advice", "tips for parents", "advice for parents"],
+     "not": ["new parent*", "first time", "newborn*", "baby", "teen*", "toddler*", "dog", "pet", "cat"],
+     "answers": ["The basics matter most: lots of warmth and attention, clear rules you enforce calmly and "
+                 "consistently, and routines kids can count on. Listen to them, praise effort over results, model "
+                 "the behavior you want to see, and apologize when you get it wrong. Nobody is a perfect parent, so "
+                 "look after yourself too."]},
+
     # ---- teens
     {"id": "family.parenting.teen_distance",
      "any": ["talk to me", "open up", "spend time with", "pulling away", "pulled away", "distant", "shuts me out",
@@ -147,7 +176,9 @@ ENTRIES = [
              "another baby", "baby on the way", "expecting", "pregnant", "new brother", "new sister"],
      "also": [["prepare", "prep", "get ready", "ready for", "adjust", "jealous*", "react*", "tell my", "explain",
                "help my", "introduce", "cope"],
-              KIDS + ["firstborn", "older child", "first child", "oldest"]],
+              ["toddler", "toddlers", "toddler's", "my son", "my daughter", "my kids", "my child", "my children",
+               "our son", "our daughter", "our kids", "older child", "first child", "firstborn", "my oldest",
+               "older one", "year old", "years old", "preschooler", "preschooler's"]],
      "not": ["dog", "dogs", "cat", "cats", "puppy", "kitten", "pet", "pets"],
      "answers": ["Tell them a few months before the birth, read picture books about becoming a big brother or "
                  "sister, and let them help pick something for the baby. Keep their routine steady, making big "
@@ -155,6 +186,15 @@ ENTRIES = [
                  "give them a special helper job and some one-on-one time every day."]},
 
     # ---- sleep
+    {"id": "family.parenting.baby_sleep",
+     "any": ["baby to sleep", "baby sleep", "newborn sleep", "baby sleeping", "baby will not sleep",
+             "baby does not sleep", "sleep training", "sleep train", "baby to nap", "baby nap*", "newborn to sleep",
+             "infant sleep", "baby to fall asleep"],
+     "not": ["dog", "puppy", "cat", "kitten", "bird"],
+     "answers": ["Newborns sleep 14 to 17 hours a day in short stretches, so aim for safe sleep and a simple routine: "
+                 "put them down on their back in a bare crib, swaddle young babies, and keep nights dark, quiet and "
+                 "boring, with white noise if it helps. Watch for sleepy cues like yawning or eye rubbing and put "
+                 "them down drowsy but awake."]},
     {"id": "family.parenting.sleep_through",
      "any": ["sleep through the night", "sleeping through the night", "wakes up at night", "waking up at night",
              "keeps waking", "night waking", "wakes up every", "wake up at night", "wakes at night"],

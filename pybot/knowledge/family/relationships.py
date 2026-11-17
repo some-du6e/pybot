@@ -10,20 +10,33 @@ _PARENT_SIDE = re.compile(r"\b(?:my|our|the) (?:kids|children|sons|daughters|boy
 _JEALOUS = re.compile(r"\b(?:jealous\w*|envy|envious)\b")
 
 
+_NORMAL = re.compile(r"\b(?:normal|common|natural|okay|ok|usual|typical)\b")
+_CAUSES = re.compile(r"\b(?:issues|causes?|reasons?|why do|why does|why are)\b")
+
+
 def _sibling_fights(turn, ctx):
     if _PARENT_SIDE.search(turn.text):
         return ("Some fighting and jealousy between siblings is normal, especially when they're close in age. Stay "
                 "calm, don't take sides or compare them, and coach them to name their feelings and work out a fix "
                 "together, stepping in when it gets physical or cruel. A little one-on-one time with each child "
                 "every day eases the competition for your attention.")
+    if _CAUSES.search(turn.text):
+        return ("The usual causes of sibling rivalry are competing for parents' attention, feeling that one child is "
+                "favored, fights over toys, space and screen time, jealousy when a new baby arrives, and being "
+                "compared at school or in sports. Differences in age and personality add to it, and most of it "
+                "eases as siblings grow up.")
     if _JEALOUS.search(turn.text):
         return ("Feeling jealous of a sibling is really common, especially when one seems to get more attention or "
                 "praise. Try to pin down what exactly you envy, then talk calmly with your parents or your sibling "
                 "about how you feel. Putting energy into your own strengths and interests helps the feeling fade.")
-    return ("Yes, that's completely normal: most siblings argue, especially when they're close in age, share space "
-            "or compete for attention. It helps to cool off before talking, pick your battles, and find a few "
-            "things you enjoy doing together. Lots of siblings who fought constantly as kids end up really close "
-            "as adults.")
+    if _NORMAL.search(turn.text):
+        return ("Yes, that's completely normal: most siblings argue, especially when they're close in age, share "
+                "space or compete for attention. It helps to cool off before talking, pick your battles, and find a "
+                "few things you enjoy doing together. Lots of siblings who fought constantly as kids end up really "
+                "close as adults.")
+    return ("A few things really help siblings get along: cool off before talking a fight through, pick your "
+            "battles, respect each other's space and stuff, and find a few things you enjoy doing together, like a "
+            "game, a show or a sport. Lots of siblings who clash as kids end up really close as adults.")
 
 
 _NEWS = re.compile(r"\b(?:going to be|gonna be|just became|about to become|soon to be|first time|new|will be)\b")
@@ -215,14 +228,70 @@ ENTRIES = [
                  "building up."]},
     {"id": "family.missing_family",
      "any": ["miss my family", "miss my parents", "miss my mom", "miss my mum", "miss my dad", "miss home",
-             "homesick*", "far from my family", "far away from my family", "away from my family",
-             "stay connected", "keep in touch", "stay in touch", "live far", "lives far", "long distance"],
-     "also": [FAMILY],
-     "not": GRAND + ["friend", "friends", "boyfriend", "girlfriend", "relationship"],
+             "miss them", "missing my family", "missing home", "homesick*"],
+     "not": GRAND + ["friend", "friends", "boyfriend", "girlfriend", "dog", "cat", "pet"],
      "answers": ["Missing them is normal and usually eases after the first few months. Set up a regular video "
                  "call, like Sunday evenings, keep a family group chat going with photos of your day, and plan "
                  "your next visit so there's something to look forward to. Watching the same show or playing an "
                  "online game together helps you feel close too."]},
+    {"id": "family.relatives.stay_close",
+     "any": ["stay close", "stay connected", "keep in touch", "stay in touch", "keep connected", "keep close",
+             "live far", "lives far", "live far away", "long distance", "far apart", "spread out"],
+     "also": [FAMILY],
+     "not": GRAND + ["friend", "friends", "boyfriend", "girlfriend", "relationship", "tradition*"],
+     "answers": ["A family group chat for photos and news, a regular video call, and remembering birthdays with a "
+                 "quick call or card keep relatives close. Planning one get-together a year, like a cousins' weekend "
+                 "or a summer reunion, gives everyone something to look forward to, and a shared online photo album "
+                 "helps when you live far apart."]},
+    {"id": "family.conflict_resolution",
+     "any": ["resolve conflict*", "resolving conflict*", "family conflict*", "conflict resolution", "solve conflict*",
+             "handle conflict*", "deal with conflict*", "settle arguments", "resolve arguments", "stop arguing",
+             "argue less", "fight less", "stop fighting", "resolve disagreements", "family disagreements",
+             "family arguments", "family fights"],
+     "not": KIDS + ["my kids", "my children", "work", "coworker*", "boss", "team"],
+     "answers": ["Talk when everyone has calmed down, not mid-argument, let each person speak without interruption, "
+                 "and use 'I feel' statements instead of blame. Stick to the one issue at hand, look for a compromise "
+                 "everyone can live with, and agree on a family rule, like taking a 10-minute break when voices "
+                 "rise."]},
+    {"id": "family.tough_time",
+     "any": ["tough time", "hard time", "difficult time", "rough time", "rough patch", "going through a lot",
+             "crisis", "falling apart", "hard times", "tough times", "difficult times"],
+     "also": [["my family", "our family", "family is", "we are"]],
+     "not": ["money", "financial*", "job", "work", "school", "exam*"],
+     "answers": ["I'm sorry you're going through that. In hard stretches it helps to keep a few normal routines, "
+                 "like meals together, talk openly about what's happening at a level each person can handle, and "
+                 "split up practical jobs so no one carries it all. Lean on friends, relatives or a counselor, and "
+                 "be patient with each other's moods."]},
+    {"id": "family.show_love",
+     "any": ["show love", "show my love", "show them love", "show them i love", "express love", "express my love",
+             "show affection", "love languages", "love language", "make them feel loved", "feel loved",
+             "show i care", "show that i care"],
+     "also": [FAMILY + KIDS],
+     "not": ["partner", "boyfriend", "girlfriend", "husband", "wife", "dog", "cat", "pet"],
+     "answers": ["Small, everyday things say it best: saying 'I love you' and 'thank you' often, hugs, giving your "
+                 "full attention without a phone, helping with something they're stressed about, and remembering "
+                 "what matters to them. A note in a lunchbox, a favorite meal or a surprise outing makes it feel "
+                 "special."]},
+    {"id": "family.blended.challenges",
+     "any": ["challeng*", "problem*", "issues", "difficult", "difficulties", "hard", "struggl*", "tips", "advice",
+             "make it work", "work well"],
+     "also": [["blended famil*", "stepfamil*", "step famil*", "blending our families", "blending families",
+               "merging families", "combining families"]],
+     "answers": ["Common blended-family challenges are kids feeling torn between parents, rivalry between "
+                 "stepsiblings, different rules in each home, and a stepparent unsure how much to discipline. Going "
+                 "slowly, keeping one-on-one time with your own kids, letting each parent lead on discipline for "
+                 "their own children, and regular family meetings help a lot."]},
+    {"id": "family.new_baby_sibling",
+     "any": ["new baby sister", "new baby brother", "baby sister", "baby brother", "a new sister", "a new brother",
+             "a new sibling", "new little sister", "new little brother"],
+     "also": [["help my parents", "help my mom", "help my mum", "help my dad", "help out", "what can i do",
+               "how can i help", "help with the baby", "good big", "be a big", "jealous*", "feel left out",
+               "left out", "attention"]],
+     "not": ["my son", "my daughter", "my kids", "my toddler", "my child", "our son", "our daughter"],
+     "answers": ["Congratulations on the new baby! Big siblings help a lot: fetch diapers or a burp cloth, sing or "
+                 "read to the baby, play quietly during naps, and do your own jobs without being asked, which takes "
+                 "a load off your parents. It's normal to miss their attention, so ask for a little one-on-one time "
+                 "with them too."]},
 
     # ---- grandparents
     {"id": "family.grandparents.stay_in_touch",
@@ -246,7 +315,7 @@ ENTRIES = [
                  "often keeps everyone happy."]},
     {"id": "family.grandparents.together",
      "any": ["things to do", "activit*", "what can we do", "fun ideas", "do together", "bond", "bonding",
-             "spend time", "quality time", "fun things", "closer to", "relationship with"],
+             "spend time", "spend more time", "quality time", "fun things", "closer to", "relationship with"],
      "also": [GRAND + GRANDKIDS],
      "not": ["rights", "custody", "visitation", "dementia", "alzheimer*", "gift*", "present*", "childcare",
              "babysit*"],
@@ -262,6 +331,16 @@ ENTRIES = [
                  "you can fill from your phone, a calendar of grandkids' pictures, a cozy blanket or slippers, a "
                  "favorite treat, or a day out together. Handmade cards and letters from the grandkids are often "
                  "the gifts they treasure most."]},
+
+    {"id": "family.grandparents.role",
+     "any": ["role of a grandparent", "role of grandparents", "role of the grandparents", "grandparents role",
+             "grandparent's role", "grandparents' role", "importance of grandparents", "grandparents important",
+             "grandparents so important", "grandparents matter", "benefits of grandparents", "why grandparents",
+             "what grandparents do", "grandparents usually do", "grandparents do with"],
+     "answers": ["Grandparents are often the family's storytellers and a steady source of love: they pass down "
+                 "traditions, recipes and family history, give parents a hand with childcare, and are another "
+                 "trusted adult kids can talk to. Studies link close grandparent bonds to fewer emotional problems "
+                 "in kids and less loneliness for the grandparents."]},
 
     # ---- in-laws and step-family
     {"id": "family.inlaws.conflict",

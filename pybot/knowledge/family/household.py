@@ -3,6 +3,9 @@
 from .words import FAMILY, GRAND, KIDS
 
 _TOGETHER = FAMILY + KIDS + ["together"]
+GAME_NIGHT = ("Great family game night picks are Uno, Ticket to Ride, Sushi Go!, Codenames, Dixit, Exploding Kittens "
+              "and Jenga, plus classics like charades or Pictionary that need no box. Choose games that play in under "
+              "45 minutes so younger kids stay in, add snacks, and let the winner pick next week's game.")
 
 ENTRIES = [
     {"id": "family.household.calendar",
@@ -32,18 +35,18 @@ ENTRIES = [
      "any": ["game night", "games should we play", "games to play", "family games", "games for the family",
              "games we can play", "game to play", "games for family", "games for my family"],
      "not": ["video game*", "xbox", "playstation", "nintendo", "switch", "console", "drinking"],
-     "answers": ["Great family game night picks are Uno, Ticket to Ride, Sushi Go!, Codenames, Dixit, Exploding "
-                 "Kittens and Jenga, plus classics like charades or Pictionary that need no box. Choose games that "
-                 "play in under 45 minutes so younger kids stay in, add snacks, and let the winner pick next week's "
-                 "game."]},
-    {"id": "family.household.photo_outfits",
-     "any": ["wear", "wearing", "outfit*", "dress", "clothes", "color scheme", "colors", "coordinate"],
-     "also": [["family photo*", "family picture*", "family portrait*", "photo shoot", "photoshoot", "family pics",
-               "family session", "christmas card photo*"]],
-     "answers": ["Pick a palette of two or three coordinating shades, like navy, cream and rust, instead of identical "
-                 "outfits, and add texture with knits, denim or linen. Avoid big logos, busy patterns and neon, "
-                 "choose the dressiest outfit first and build everyone else's around it, and wear comfortable "
-                 "shoes if you'll be outdoors."]},
+     "answers": [GAME_NIGHT]},
+    {"id": "family.household.photo_ideas",
+     "any": ["ideas", "idea", "pose*", "location*", "theme*", "tips", "suggestions", "props", "how do i plan",
+             "plan a"],
+     "also": [["family photo shoot", "family photoshoot", "family photo session", "family photos", "family pictures",
+               "family portrait*", "family pics", "christmas card photo*"]],
+     "not": ["wear", "wearing", "outfit*", "clothes", "dress", "old photo*", "preserve*", "scan*", "store",
+             "album*", "frame*", "digitiz*"],
+     "answers": ["Popular ideas are golden-hour shots in a park, field or beach, a cozy at-home session cuddled on "
+                 "the bed or baking together, seasonal themes like fall leaves or holiday pajamas, and candid moments "
+                 "like piggyback rides or walking hand in hand. Coordinate outfits in two or three colors, and bring "
+                 "snacks to keep the kids happy."]},
     {"id": "family.household.emergency_plan",
      "any": ["emergency plan", "family emergency", "disaster plan", "fire escape plan", "evacuation plan",
              "emergency preparedness", "go bag", "emergency supplies", "emergency kit"],
@@ -61,33 +64,4 @@ ENTRIES = [
                  "so everyone can come and go. Plan one main activity a day with options for different energy "
                  "levels, book ground-floor rooms or elevators for grandparents, keep the kids' nap and meal times, "
                  "and leave free time so no one gets worn out."]},
-]
-
-LISTS = [
-    {"id": "family.indoor_activities",
-     "any": ["indoor activit*", "indoor games", "indoor fun", "rainy day activit*", "rainy day ideas",
-             "things to do inside", "things to do indoors", "inside activit*", "activit* indoors",
-             "activit* inside", "stuck inside", "stuck indoors"],
-     "also": [KIDS + ["family", "families", "bored"]],
-     "answers": ["Rainy-day favorites are building a blanket fort, an indoor scavenger hunt, baking cookies, a "
-                 "craft table with paper, glue and paint, a living-room dance party, board games or a big puzzle, "
-                 "and a simple science experiment like a baking soda volcano. A movie afternoon with homemade "
-                 "popcorn is an easy win too."]},
-    {"id": "family.summer_activities",
-     "any": ["summer activit*", "summer fun", "summer ideas", "things to do this summer", "things to do in summer",
-             "things to do in the summer", "summer break activit*", "summer bucket list"],
-     "also": [KIDS + ["family", "families"]],
-     "answers": ["Summer favorites for kids are swimming, bike rides, picnics and hikes, running through the "
-                 "sprinkler, sidewalk chalk, catching fireflies, a backyard camp-out, berry picking, and day camps "
-                 "or library reading programs. Mixing one outing a day with plenty of unstructured play keeps the "
-                 "long weeks fun."]},
-    {"id": "family.grandparent_activities",
-     "any": ["things to do with my grandparent*", "things to do with grandparent*", "things to do with my grandma*",
-             "things to do with my grandpa*", "things to do with the grandkids", "things to do with my grandkids",
-             "things to do with my grandchildren", "activit* with grandparent*", "activit* with my grandparent*",
-             "activit* with my grandkids", "activit* with grandkids", "activit* for grandparent*"],
-     "answers": ["Grandparent-and-grandkid favorites are baking a family recipe, looking through old photo albums "
-                 "while they tell the stories, card and board games, gardening, fishing, an easy nature walk, and a "
-                 "puzzle or craft. Asking them to teach a skill from their childhood, like knitting or a card game, "
-                 "makes them feel valued."]},
 ]

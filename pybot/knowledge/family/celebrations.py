@@ -45,6 +45,16 @@ _THEIR = re.compile(r"\b(?:parents|grandparents|mom and dad|mum and dad|their|th
                     r"|aunt|uncle|in laws|cousin|boss|coworker|neighbors?)\b")
 
 
+REUNION_ACTIVITIES = ("Family reunion favorites are a big group photo, a family tree wall where everyone adds names, "
+                      "lawn games like cornhole and tug-of-war, family history trivia, a potluck cook-off, and a "
+                      "scavenger hunt for the kids. A memory table with old photos gets the older generation sharing "
+                      "stories.")
+ELDER_BIRTHDAY = ("For a big birthday like this, a relaxed family lunch or afternoon party works better than a late "
+                  "night: invite old friends, decorate with photos from each decade, and set out a memory book where "
+                  "guests write favorite stories. A video of messages from relatives far away, their favorite music "
+                  "and a cake from a family recipe make it really personal.")
+
+
 def _ordinal(n):
     suffix = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
     return "%d%s" % (n, suffix)
@@ -160,10 +170,7 @@ ENTRIES = [
              "turning 85", "turning 90", "turning 95", "turning 100", "be 90", "be 80", "be 100"],
      "also": [["birthday*", "celebrat*", "party", "turning", "be 90", "be 80", "be 100"]],
      "not": ["anniversar*"],
-     "answers": ["For a big birthday like this, a relaxed family lunch or afternoon party works better than a late "
-                 "night: invite old friends, decorate with photos from each decade, and set out a memory book "
-                 "where guests write favorite stories. A video of messages from relatives far away, their favorite "
-                 "music and a cake from a family recipe make it really personal."]},
+     "answers": [ELDER_BIRTHDAY]},
     {"id": "family.celebrate.big_birthday",
      "any": ["30th", "40th", "50th", "60th", "70th", "75th", "thirtieth", "fortieth", "fiftieth", "sixtieth",
              "seventieth", "turning 30", "turning 40", "turning 50", "turning 60", "turning 70", "turning 75"],
@@ -186,9 +193,7 @@ ENTRIES = [
      "any": ["activit*", "games", "things to do", "fun ideas", "entertain*", "icebreaker*"],
      "also": [["reunion*"]],
      "not": ["school reunion", "class reunion", "high school", "college", "classmates"],
-     "answers": ["Family reunion favorites are a big group photo, a family tree wall where everyone adds names, lawn "
-                 "games like cornhole and tug-of-war, family history trivia, a potluck cook-off, and a scavenger "
-                 "hunt for the kids. A memory table with old photos gets the older generation sharing stories."]},
+     "answers": [REUNION_ACTIVITIES]},
     {"id": "family.celebrate.graduation_gift",
      "any": ["gift*", "present*", "what to get", "what should i get", "what can i get", "how much money",
              "how much should i give", "how much to give"],
@@ -197,6 +202,34 @@ ENTRIES = [
                  "welcome. Thoughtful extras are a quality backpack or laptop bag, dorm or first-apartment "
                  "essentials, a personalized keepsake with their school and year, a nice watch, or an experience "
                  "like concert tickets, with a card full of advice."]},
+    {"id": "family.celebrate.wedding_gift",
+     "any": ["gift*", "present*", "what to get", "what should i get", "what can i get", "how much money",
+             "how much should i give", "how much to give", "how much to spend"],
+     "also": [["wedding", "getting married", "get married", "marrying", "bride", "groom", "newlyweds"]],
+     "not": ["anniversar*", "engag*", "shower", "bridesmaid*", "groomsm*", "best man", "maid of honor",
+             "flower girl", "favors"],
+     "answers": ["The safest choice is something from the couple's registry, or cash or a check in a card, which "
+                 "most couples love; close relatives often give $100 to $200. For a personal touch, add a framed "
+                 "print of their venue, a cookbook of family recipes or a nice bottle to open on their first "
+                 "anniversary."]},
+    {"id": "family.celebrate.holidays_special",
+     "any": ["make the holidays special", "make holidays special", "holidays special", "holiday special",
+             "special holiday", "memorable holiday", "holidays memorable", "holidays more fun", "holiday fun",
+             "make christmas special", "christmas special", "make christmas magical", "holidays magical",
+             "holiday spirit"],
+     "not": ["vacation", "trip", "flight", "hotel", "beach", "travel*"],
+     "answers": ["Small traditions make holidays feel special: baking a family recipe together, a cozy movie night "
+                 "in matching pajamas, a drive to see the lights, letters to each other or a gratitude jar, and "
+                 "volunteering or giving to a family in need. Letting everyone pick the one thing they most want to "
+                 "do keeps it fun rather than stressful."]},
+    {"id": "family.meals.benefits",
+     "any": ["benefit*", "important", "importance", "why should", "good for", "advantages", "matter", "worth it"],
+     "also": [["family dinner*", "family meal*", "eating together", "eat together", "dinner together",
+               "meals together", "eat as a family", "eating as a family", "dinner as a family"]],
+     "answers": ["Regular family meals are linked to better grades, healthier eating, a bigger vocabulary in young "
+                 "kids, and lower rates of risky behavior and low mood in teens. They also give everyone a daily "
+                 "check-in. Three or four meals a week, at any time of day and with phones away, brings most of the "
+                 "benefit."]},
     {"id": "family.celebrate.grandparent_birthday",
      "any": ["birthday*"],
      "also": [GRAND, ["celebrat*", "party", "ideas", "plan*", "special", "surprise"]],
