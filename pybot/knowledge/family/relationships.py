@@ -92,7 +92,9 @@ ENTRIES = [
                      "three children", "two sons", "two daughters"]],
      "not": STEP + PARTNER + INLAW + ["friend", "friends", "classmate*", "bully*", "teacher", "coach", "school",
                                      "roommate*", "boss", "coworker*", "dog", "dogs", "cat", "cats", "puppy",
-                                     "kitten"],
+                                     "kitten",
+                                     # the idiom: "get my kids to bed without a fight" is not siblings fighting
+                                     "without a fight", "without a fight every"],
      "answers": [_sibling_fights]},
     {"id": "family.siblings.copying",
      "any": ["copies", "copy me", "copying", "copycat", "imitat*", "mimic*", "follows me around",

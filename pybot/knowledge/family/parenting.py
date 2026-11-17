@@ -259,7 +259,12 @@ ENTRIES = [
     {"id": "family.parenting.picky_eaters",
      "any": ["picky", "fussy eater*", "fussy eating", "will not eat", "refuses to eat", "only eats", "try new foods",
              "try new food", "eat more vegetables", "eat their vegetables", "eat vegetables", "eat veggies",
-             "eat more veggies"],
+             "eat more veggies",
+             # ask-side wordings: when a picky-eater ask says "without a fight", the sibling-fighting entry
+             # matched "fight" in the ask clause and outranked this one
+             "try new dinners", "try new meals", "try new dishes", "try new things at dinner", "chicken nuggets",
+             "nuggets", "dinner battles", "mealtime battles", "mealtime battle", "dinnertime battles",
+             "eat what i cook", "eat what we eat", "eat what i make", "eat what i serve"],
      "also": [KIDS + ["family", "my kids", "the kids"]],
      "not": ["dog", "puppy", "cat", "kitten", "pet", "recipe", "recipes", "lunch box", "lunchbox", "packed lunch"],
      "answers": ["Picky eating is very common in young kids and usually fades by school age. Serve a small portion "
