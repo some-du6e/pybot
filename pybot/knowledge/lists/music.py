@@ -29,7 +29,7 @@ LISTS = [
      "now": "For this week's biggest songs, check the Billboard Hot 100 or Spotify's Top 50 playlist."},
     {"id": "music.workout_songs",
      "any": ["song*", "music", "playlist*"],
-     "also": [["workout*", "gym", "running", "run", "exercise*", "lifting", "cardio"]],
+     "also": [["workout*", "work out", "working out", "gym", "running", "run", "exercise*", "lifting", "cardio"]],
      "answers": ["Great workout songs include Eye of the Tiger by Survivor, Lose Yourself by Eminem, Stronger "
                  "by Kanye West, Can't Hold Us by Macklemore, Till I Collapse by Eminem, Titanium by David "
                  "Guetta and Sia, and Don't Stop Me Now by Queen. Songs around 120 to 140 beats per minute "

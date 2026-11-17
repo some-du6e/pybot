@@ -18,25 +18,37 @@ Probes: `tests/probes_music.py` (110 invented asks over every facet, plus near m
   (Queen, Drake, Prince, Eagles, Oasis, Nirvana, Madonna) need a music word and have per-row
   `not` words (Queen Elizabeth, Prince Harry, the Philadelphia Eagles). Score 0.78, over the
   trends module's popular-now answer (0.76), which "any more bands like that?" also reached.
-- Learning an instrument: hobby_talk rows in `knowledge/hobbies/instruments.py` (take, start,
-  first songs, time, practice, lessons, cost per instrument).
-- Popular right now, new releases: the trends module.
+- Terms (`glossary/music_terms.py`, 95 entries: theory, voices, performance, recording gear,
+  release formats, earworm, Mozart effect). A `sense` list must never contain the term's own
+  word: "flat" in the list for "flat" let "What is a flat in London?" through.
+- Origins (`knowledge/music/origins.py`): 40 genres, 15 instruments, and 22 titles (King of Pop,
+  Father of the Blues), which carry weight 0.15 so they beat the genre's origin entry that
+  "father of" also reaches. "history" and "roots" count only next to the name ("history of
+  jazz"), and learning or trouble words (began, developed, first, get started) are not origin
+  cues: "I began playing violin" and "I've developed wrist pain playing piano" are not history.
+- Listening, mind, making, singing, playing and concert asks: `knowledge/music/listening.py`,
+  `brain.py`, `making.py`, `singing.py`, `playing.py`, `concerts.py`. Where hobby_talk's cells
+  catch the same message with a wrong facet (its practice routine for quiet practice, its time
+  cell for "how much should I spend"), the entry carries a small weight and a comment.
+- Learning an instrument: hobby_talk rows in `knowledge/hobbies/instruments.py`. Popular right
+  now: the trends module. Music to sleep to: also `sleep_aspects` (0.72) for its own shapes.
 
 ## Measured
 
-- Similar artists plus genre rows (round 1): dev +0.00, val +0.06 (1 better, 0 worse). Before,
-  "I love Taylor Swift. Can you recommend similar artists?" got the famous painters list and
-  17 genres got the same Taylor Swift / The Weeknd list.
+- Similar artists plus genre rows: dev +0.00, val +0.06 (1 better, 0 worse). Before, "I love
+  Taylor Swift. Can you recommend similar artists?" got the famous painters list and 17 genres
+  got the same Taylor Swift / The Weeknd list.
+- Terms, origins and titles moved no dev or val reply: they are for unseen prompts, so they only
+  merge alongside a change that moves val.
 
-## Open gaps (probes)
+## Open gaps
 
 - "Who are the best X bands?" is typed as a fact ask, and the examples module only takes
-  "which/what" fact asks as lists, so every genre row misses it (metal bands got school metals).
-- No origin or history answers for genres ("Where did reggae come from?", "Who invented rock
-  and roll?"), and about 70 theory, voice and recording terms have no glossary entry (BPM, key
-  signature, sharps and flats, circle of fifths, semitone, soprano, EP, audio interface).
-- "What's a musical scale?" and "What does an orchestra conductor do?" miss the glossary
-  because only sport words are dropped as field qualifiers.
+  "which/what" fact asks as lists, so genre rows miss it (metal bands got school metals). The
+  fix (one alternation in `_FACT_LIST`, plus "start with" in `_PICK`) waits for main's red
+  test_examples (#397).
+- hobby_talk's time facet misses "how many years" and catches "how much should I spend".
+- "What does a conductor do?" with no music word gets the electrical conductor.
 
 ## Topic rows and small paths (task #185)
 

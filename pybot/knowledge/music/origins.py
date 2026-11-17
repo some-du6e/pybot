@@ -216,6 +216,16 @@ ENTRIES = [
     _genre("lofi", ["lo fi", "lofi", "lo fi hip hop", "chillhop"],
            "Lo-fi hip-hop took off on YouTube in the 2010s with nonstop study streams like Lofi Girl, built on the "
            "jazzy, dusty beats of producers like Nujabes and J Dilla."),
+    # ---- counting notes
+    {"id": "music.theory.octave_notes",
+     "any": ["octave", "octaves", "notes in music", "musical notes", "music notes", "musical alphabet",
+             "notes are there", "different notes"],
+     "also": [["how many"]],
+     "not": ["piano have", "piano has", "keys on a piano", "keys does a piano"],
+     "ask": "",
+     "answers": ["An octave holds 12 different notes, the seven white and five black keys on a piano, before the "
+                 "pattern repeats. Their letter names are just A to G, with sharps and flats in between, and a major "
+                 "scale uses eight of them counting the top note, which is where 'octave' (eighth) comes from."]},
     # ---- titles
     _title("king_of_pop", ["king of pop"],
            "Michael Jackson is the King of Pop. His Thriller (1982) is the best-selling album of all time, and the "

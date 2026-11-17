@@ -1,0 +1,175 @@
+"""Listening asks by purpose and format: albums, party and dance music, sleep, dinner, first
+dances, sad songs, Spotify and Apple Music, playlists and vinyl. Genre picks are the examples
+module's rows (knowledge/lists/music.py, music_genres.py) and they keep genre asks: entries here
+skip messages that name a genre."""
+
+from ..lists.music_genres import GENRE_WORDS
+
+_RECOMMEND = ["recommend*", "suggest*", "good", "great", "best", "new", "listen*", "favorite", "must hear",
+              "classic", "essential", "top", "worth", "any ideas", "ideas"]
+
+ENTRIES = [
+    {"id": "music.listen.albums",
+     "any": ["album", "albums"],
+     "also": [_RECOMMEND],
+     "not": GENRE_WORDS + ["photo album*", "picture album*", "wedding album*", "scrapbook*", "release*", "record an",
+                           "make an album", "album cover*", "art", "their", "his", "her", "of all time", "ever",
+                           "best selling"],
+     "ask": "What kind of music do you usually listen to?",
+     "answers": ["A few albums worth hearing start to finish: Fleetwood Mac's Rumours, Michael Jackson's Thriller, "
+                 "Pink Floyd's The Dark Side of the Moon, Amy Winehouse's Back to Black, Kendrick Lamar's To Pimp a "
+                 "Butterfly and Taylor Swift's 1989. Rumours is the easiest to love on a first listen."]},
+    {"id": "music.listen.greatest_album",
+     "any": ["best album of all time", "greatest album of all time", "best album ever", "greatest album ever",
+             "best albums of all time", "greatest albums of all time", "best albums ever", "greatest albums ever",
+             "best album ever made", "greatest album ever made", "top albums of all time"],
+     "not": GENRE_WORDS,
+     "ask": "",
+     "answers": ["Rolling Stone's 2020 list of the 500 greatest albums put Marvin Gaye's What's Going On at number "
+                 "one, ahead of the Beach Boys' Pet Sounds and Joni Mitchell's Blue. Michael Jackson's Thriller is "
+                 "the best-selling album ever, at around 70 million copies."]},
+    {"id": "music.listen.party",
+     "any": ["party music", "party songs", "party playlist*", "songs for a party", "music for a party",
+             "music for my party", "songs for my party", "songs to dance to", "song to dance to", "music to dance to",
+             "dance songs", "dance party", "dance playlist*", "get people dancing", "upbeat songs", "upbeat music",
+             "feel good songs", "feel good music", "songs that get everyone dancing"],
+     "not": ["kids", "children", "child", "toddler*", "wedding*", "christmas", "halloween", "first dance"],
+     "weight": 0.1,  # one two-word phrase scores 0.49, under the generic hit-songs list (0.52)
+     "ask": "What kind of party is it?",
+     "answers": ["Crowd-pleasers that get people dancing: Uptown Funk (Mark Ronson and Bruno Mars), September "
+                 "(Earth, Wind & Fire), Dancing Queen (ABBA), Mr. Brightside (The Killers), Levitating (Dua Lipa), "
+                 "Hey Ya! (OutKast) and I Wanna Dance with Somebody (Whitney Houston). Start mellow while people "
+                 "arrive and save the big singalongs for later."]},
+    {"id": "music.listen.workout",
+     "any": ["workout playlist*", "workout songs", "workout music", "gym playlist*", "gym music", "gym songs",
+             "running playlist*", "running songs", "running music", "music to work out to", "songs to work out to",
+             "music for working out", "music for the gym", "songs for the gym", "songs for running",
+             "music for running", "lifting music", "cardio playlist*", "music to run to", "songs to run to",
+             "music while working out", "music when i work out", "spin class playlist*"],
+     "ask": "",
+     "answers": ["High-energy picks for a workout: Eye of the Tiger (Survivor), Lose Yourself and Till I Collapse "
+                 "(Eminem), Can't Hold Us (Macklemore & Ryan Lewis), Titanium (David Guetta and Sia), Stronger (Kanye "
+                 "West) and Don't Stop Me Now (Queen). Aim for 120 to 140 beats per minute for cardio, and save the "
+                 "heaviest tracks for your hardest sets."]},
+    {"id": "music.listen.sleep",
+     "any": ["music to help me sleep", "music to help you sleep", "music for sleep", "music for sleeping",
+             "music to sleep to", "songs to sleep to", "sleep music", "music to fall asleep", "songs to fall asleep",
+             "fall asleep to", "sleep playlist*", "sleeping music", "bedtime music", "music for bedtime",
+             "relaxing music for sleep", "music to help me fall asleep", "help me sleep", "helps me sleep",
+             "help me fall asleep", "helps me fall asleep"],
+     "also": [["music", "song", "songs", "listen*", "playlist*", "tracks", "album*"]],
+     "not": ["baby", "babies", "toddler*", "lullab*", "kids", "child", "podcast*", "audiobook*", "white noise",
+             "brown noise", "pink noise", "rain sounds", "nature sounds", "medication*", "melatonin", "pill*", "tea"],
+     "ask": "",
+     "answers": ["For sleep, choose slow, steady music with no lyrics, around 60 to 80 beats per minute: Marconi "
+                 "Union's Weightless, Max Richter's Sleep, Debussy's Clair de Lune, Brian Eno's ambient albums or "
+                 "Spotify's Deep Sleep playlist. Keep the volume low and set a sleep timer for 30 to 45 minutes."]},
+    {"id": "music.listen.music_helps_sleep",
+     "any": ["music help me sleep", "music help you sleep", "music helps you sleep", "music helps me sleep",
+             "music help with sleep", "music before bed", "listening to music before bed", "sleep with music",
+             "sleeping with music", "music while sleeping", "music while i sleep", "fall asleep with music",
+             "fall asleep listening", "sleep with headphones", "sleep with earbuds", "sleeping with headphones",
+             "sleeping with earbuds", "music on while i sleep", "music on all night"],
+     "not": ["baby", "babies", "toddler*", "lullab*"],
+     "ask": "",
+     "answers": ["Yes, for many people: slow, calm music lowers your heart rate and helps you wind down, and studies "
+                 "find people sleep better after 30 to 45 minutes of relaxing music at bedtime. Keep it quiet, use a "
+                 "sleep timer, and choose a speaker or soft sleep headphones over earbuds all night."]},
+    {"id": "music.listen.dinner_party",
+     "any": ["dinner party music", "music for a dinner party", "music for dinner", "dinner music",
+             "background music for dinner", "dinner playlist*", "music while we eat", "music for a dinner",
+             "dinner party playlist*", "music should i play at dinner"],
+     "weight": 0.1,  # one two-word phrase scores 0.49, under the generic artists list (0.52)
+     "ask": "",
+     "answers": ["For a dinner party, keep it warm and low-key so people can talk: jazz like Chet Baker, Norah Jones "
+                 "and the Bill Evans Trio, bossa nova like Stan Getz and Joao Gilberto's Getz/Gilberto, or soul like "
+                 "Al Green and Sade. Spotify's Dinner with Friends playlist is an easy pick."]},
+    {"id": "music.listen.dinner_party_hosting",
+     "any": ["dinner party", "hosting dinner", "having people over for dinner", "having friends over for dinner"],
+     "also": [["music", "songs", "playlist*", "play"]],
+     "not": ["play a game", "games"],
+     "ask": "",
+     "answers": ["For a dinner party, keep the music warm and low enough to talk over: jazz like Chet Baker, Norah "
+                 "Jones and the Bill Evans Trio, bossa nova like Getz/Gilberto, or soul like Al Green and Sade. "
+                 "Spotify's Dinner with Friends playlist is an easy pick."]},
+    {"id": "music.listen.first_dance",
+     "any": ["first dance"],
+     "also": [["song*", "music", "wedding*", "play", "pick", "choose"]],
+     "ask": "",
+     "answers": ["Popular first dance songs are Perfect by Ed Sheeran, At Last by Etta James, Can't Help Falling in "
+                 "Love by Elvis Presley, All of Me by John Legend and Thinking Out Loud by Ed Sheeran. Pick one that "
+                 "means something to you both, and fade it out after about two minutes if you're shy."]},
+    {"id": "music.listen.sad_songs_why",
+     "any": ["sad songs", "sad music", "sad song", "melancholy music", "depressing songs", "depressing music",
+             "breakup songs"],
+     "also": [["why", "enjoy", "healthy", "normal", "bad for", "good for", "make me feel", "feel better",
+               "how come"]],
+     "not": ["recommend*", "suggest*", "playlist*", "some", "list", "best", "good sad"],
+     "ask": "",
+     "answers": ["Sad songs can actually feel good: they let you feel an emotion safely, without a real loss, and "
+                 "many people come away feeling understood and calmer. Some researchers think the brain also "
+                 "releases comforting hormones like prolactin, which is why we reach for them after a breakup."]},
+    {"id": "music.listen.sad_songs",
+     "any": ["sad songs", "sad music", "sad song", "breakup songs", "songs to cry to", "songs for crying",
+             "heartbreak songs", "emotional songs"],
+     "also": [["recommend*", "suggest*", "playlist*", "some", "good", "best", "any", "list"]],
+     "ask": "",
+     "answers": ["For a good cry: Someone Like You (Adele), Fix You (Coldplay), Hurt (Johnny Cash), Skinny Love (Bon "
+                 "Iver), The Night We Met (Lord Huron), Liability (Lorde) and drivers license (Olivia Rodrigo)."]},
+    {"id": "music.listen.spotify_vs_apple",
+     "any": ["spotify"],
+     "also": [["apple music"]],
+     "ask": "",
+     "answers": ["Spotify has the best playlists and recommendations, a free tier with ads, and podcasts and "
+                 "audiobooks in the same app; Apple Music has no free tier but includes lossless and spatial audio "
+                 "and fits best with iPhones, Siri and HomePod. Both cost about $11 to $12 a month with over 100 "
+                 "million songs, so try each one's free trial."]},
+    {"id": "music.listen.spotify_premium",
+     "any": ["spotify premium", "premium spotify", "pay for spotify", "paying for spotify", "spotify free"],
+     "also": [["worth*", "should i", "need", "benefit*", "difference", "free", "pay", "paying", "cost", "price",
+               "get", "upgrade"]],
+     "not": ["apple music"],
+     "ask": "",
+     "answers": ["Spotify Premium is worth it if you listen most days: for about $12 a month in the US it removes "
+                 "ads, lets you play any song on demand and download music for offline listening. The free tier is "
+                 "fine for casual listening on shuffle, and Student, Duo and Family plans cut the cost per person."]},
+    {"id": "music.listen.make_playlist_app",
+     "any": ["make a playlist", "create a playlist", "making a playlist", "build a playlist", "start a playlist",
+             "add songs to a playlist", "add songs to my playlist", "share a playlist", "share my playlist",
+             "make playlists", "create playlists"],
+     "also": [["spotify", "apple music", "youtube music", "app", "phone", "iphone", "android"]],
+     "ask": "",
+     "answers": ["In the Spotify app, tap Your Library, then the + button and Playlist, give it a name, then add songs "
+                 "from any track's three-dot menu with Add to playlist. In Apple Music it's Library, Playlists, New "
+                 "Playlist, and either app lets you share the playlist with a link."]},
+    {"id": "music.listen.good_playlist",
+     "any": ["good playlist", "great playlist", "perfect playlist", "playlist tips", "the best playlist",
+             "make a playlist", "making a playlist", "build a playlist", "put together a playlist",
+             "create a playlist", "curate a playlist"],
+     "also": [["how", "tips", "good", "great", "perfect", "best", "advice", "ideas", "help"]],
+     "not": ["spotify", "apple music", "youtube music", "app", "workout*", "gym", "running", "road trip*",
+             "wedding*", "party", "dinner*", "sleep*", "study*"],
+     "ask": "What's the playlist for?",
+     "answers": ["Pick one mood or purpose first, open with a song everyone knows, then build and vary the energy so "
+                 "it never drags, with no more than two songs in a row by the same artist. Twenty to 30 songs makes "
+                 "a good hour and a half, and a strong last track is worth choosing on purpose."]},
+    {"id": "music.listen.vinyl_comeback",
+     "any": ["vinyl", "vinyls", "records", "record"],
+     "also": [["popular again", "comeback", "coming back", "back in style", "resurgence", "revival", "trend*",
+               "so popular", "still popular", "why do people", "why are people", "why is vinyl", "why are vinyl",
+               "making a come back", "back in fashion"]],
+     "not": ["world record*", "medical record*", "criminal record*", "track record*", "guinness", "fastest"],
+     "ask": "",
+     "answers": ["Vinyl has made a big comeback: US record sales have grown every year since the mid-2000s and now "
+                 "outsell CDs. People love the warm sound, the big artwork and the ritual of playing a whole album, "
+                 "and record collecting is a hobby in itself."]},
+    {"id": "music.listen.record_player_worth",
+     "any": ["record player*", "turntable*", "vinyl player*", "get into vinyl", "collecting vinyl", "buying vinyl",
+             "vinyl collection", "vinyl worth"],
+     "also": [["worth*", "should i", "is it", "good idea", "get one", "buy one", "start", "starting"]],
+     "ask": "",
+     "answers": ["A record player is worth it if you enjoy sitting down with whole albums and like collecting: vinyl "
+                 "sounds warm and the artwork is part of the fun. A decent turntable like the Audio-Technica AT-LP60X "
+                 "or AT-LP120X costs about $100 to $300 plus speakers, and new records run $25 to $35, so for "
+                 "convenience alone, streaming wins."]},
+]
