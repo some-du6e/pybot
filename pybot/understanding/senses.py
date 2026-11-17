@@ -720,6 +720,12 @@ SENSES = [
         r"@ (?:settings|policy|policies|banner|banners|consent|tracking)",
         r"@ on (?:my|a|the|your) (?:browser|computer|phone|website|site|laptop)",
     )),
+
+    # Idioms and food: "I'm dog tired", "sick as a dog", "grilling hot dogs". Not a pet.
+    ("dog dogs", ("pets.",), (
+        r"@ tired", r"sick as a @", r"(?:hot|corn|chili|chilli) @", r"top @", r"@ eat @", r"@ days of summer",
+        r"raining cats and @", r"@ eared",
+    )),
 ]
 
 PREFIX_EXCEPTIONS = {

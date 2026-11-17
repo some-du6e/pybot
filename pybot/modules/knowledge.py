@@ -7,12 +7,17 @@ Entry format (see SWARM.md for guidance):
      "also": [["dog", "dogs", "puppy", "puppies"]],    # optional; each group needs one match
      "not": ["cat", "cats"],                           # optional; none may match
      "answers": ["Take your puppy out first thing in the morning...", "..."],  # variants
+     "ask": "How old is your puppy?",                  # optional follow-up; "" for none
      "weight": 0.0}                                    # optional, -0.2 .. +0.2
 
 Phrases are matched as whole words on the normalized message (lowercase, contractions
 expanded: write "do not", not "don't"). A trailing * matches any ending of the last word:
 "train*" matches train, trains, trained, training. An answer may also be a function
 (turn, ctx) -> str for replies that need the user's own words.
+
+Answers to advice asks end with a follow-up question (modules/follow_up.py): the entry's `ask`
+when it has one, else the question of the message's fallback topic, which is often the area
+default ("What kind of pet do you have?" after "my dog..."). Answers to factual asks get none.
 """
 
 import re
@@ -77,7 +82,7 @@ def _matches_any(phrases, split, turn, seen, words):
 
 
 class _Entry(object):
-    __slots__ = ("id", "any", "also", "not_", "answers", "weight", "also_split", "not_split")
+    __slots__ = ("id", "any", "also", "not_", "answers", "ask", "weight", "also_split", "not_split")
 
     def __init__(self, e, phrase=_Phrase):
         self.id = e.get("id") or e.get("source", "?")
@@ -85,6 +90,7 @@ class _Entry(object):
         self.also = [[phrase(p) for p in group] for group in e.get("also", ())]
         self.not_ = [phrase(p) for p in e.get("not", ())]
         self.answers = list(e.get("answers", ()))
+        self.ask = e.get("ask")  # None: the fallback topic's question
         self.weight = max(-0.2, min(0.2, float(e.get("weight", 0.0))))
         self.also_split = [_split(group) for group in self.also]
         self.not_split = _split(self.not_)
@@ -186,7 +192,7 @@ class Knowledge(object):
         if turn.qtype not in FACT_ASKS:
             # Advice and list answers close with the topic's follow-up question, as fallback tips
             # do; facts don't: val +0.12, dev +0.06 (docs/generalization.md).
-            ans = follow_up.close(turn, ctx, ans)
+            ans = follow_up.close(turn, ctx, ans, e.ask)
         return [Candidate(ans, score, self.name, e.id)]
 
 

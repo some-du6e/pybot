@@ -30,16 +30,22 @@ def options(ask):
     return {normalize(a or b) for a, b in _OPTION.findall(ask.lower())} - _NOT_OPTIONS
 
 
-def close(turn, ctx, text):
+def close(turn, ctx, text, ask=None):
     """`text` plus the topic's follow-up question, or `text` unchanged. An empty answer stays
     empty: answer functions return "" to step aside, and the arbiter skips empty candidates, so
-    a question alone must never become the reply."""
+    a question alone must never become the reply. `ask` (a wording or a tuple of them) replaces
+    the topic's question, and "" means no question: a knowledge entry knows the right question
+    for its own answer better than the area default does."""
     if not text.strip() or _ASKS_ALREADY.search(text):
         return text
-    topic = _FALLBACK.topic(turn)
-    if topic is None or not topic.ask:
+    if ask is None:
+        topic = _FALLBACK.topic(turn)
+        if topic is None or not topic.ask:
+            return text
+        ask = topic.ask
+    if not ask:
         return text
-    ask = pick(ctx.rng, topic.ask)
+    ask = pick(ctx.rng, ask)
     if options(ask) & turn.wordset or len(text) + 1 + len(ask) > LIMIT:
         return text
     return text + " " + ask

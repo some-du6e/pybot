@@ -145,6 +145,8 @@ class OtherSenseTest(unittest.TestCase):
         ("How do I draw blood for a home test kit?", "hobbies.art"),
         ("My turn signal stopped working.", "tech.wifi"),
         ("We're throwing a baby shower for my sister. Any ideas?", "home.bathroom"),
+        ("I'm dog tired after work every day. How can I get more energy?", "pets.dog_exercise"),
+        ("I've been sick as a dog all week and want to start walking again.", "pets.dog_exercise"),
     ]
 
     def test_other_senses_do_not_pick_the_usual_topic(self):
