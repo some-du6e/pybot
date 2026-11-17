@@ -148,7 +148,7 @@ ASPECTS = [
                  r"feeding (schedule|routine|times?|guide\w*|amounts?|plan|chart|frequency)", r"portions?\b",
                  r"(times|meals) (a|per|each) (day|week)", r"over ?feed\w*", r"under ?feed\w*", r"(feed|feeding) too much",
                  r"(is|are|seems|always) (\w+ )?hungry", r"(begs?|begging) for food"]),
-    ("brand", [r"\bbrands?\b"]),
+    ("brand", [r"((dog|cat|kitten|puppy|pet|rabbit|bird|fish) )?((wet|dry) )?(food|feed|kibble) brands?\b", r"\bbrands?\b"]),
     ("milk", [r"\bmilk\b", r"dairy", r"lactose"]),
     ("treats", [r"treats?\b", r"snacks?\b", r"(can|could|should|do|does|may) (i |we |you )?(give|feed|offer) (\w+ ){0,3}"
                 + _FILL + _FOODS, r"(can|could|do|does|should|may|will) (\w+ ){1,3}(eat|have|drink) " + _FILL + _FOODS,
@@ -181,7 +181,8 @@ ASPECTS = [
     ("vacation", [r"(go|going|went|be|being|am|are|is) (on (a |an )?(vacation|holiday|trip|business trip|cruise)|away|out of town"
                   r"|abroad)", r"\bvacation\w*", r"\bholidays?\b", r"while (i am|we are|i will be|we will be) (away|gone"
                   r"|traveling|travelling|on vacation|on holiday)", r"(leave|leaving|left) (\w+ ){0,3}for (a|the|\w+) "
-                  r"(weekend|week|few days|days|nights|vacation|holiday|trip)"]),
+                  r"(weekend|week|few days|days|nights|vacation|holiday|trip)", r"(off|heading|headed|flying|traveling"
+                  r"|travelling) (to|abroad)\b", r"(for|on) (a |our |my |the )?(trip|honeymoon|cruise|business trip)\b"]),
     ("left_alone", [r"(leave|leaving|left) (\w+ ){0,3}(alone|home alone|on (his|her|its|their) own|by (him|her|it|them)sel\w*)",
                     r"while (i am|we are) (at work|working|gone|out)", r"(work|working) (long hours|full time|all day)",
                     r"how long can (\w+ ){0,3}(be|stay) (alone|by)", r"home alone", r"alone (all day|during the day|while)"]),
@@ -357,12 +358,18 @@ _LOSS = re.compile(r"\b(died|passed away|passed on|death|put down|put to sleep|e
                    r"|grieving|grief|mourning|lost my|lost our|ran away|went missing|is missing|escaped"
                    r"|rehom\w*|surrender\w*|(new|good|loving|forever|another) home for|give (him|her|them|it|my \w+) away)\b")
 # Asks where another module answers for pets in general (transport_modes' car trip advice is
-# written for dogs), so a species-specific cell needs to outrank it.
-_BONUS = {"travel": 0.08}
+# written for dogs; the examples food lists don't lead with brands), so a species-specific cell
+# needs to outrank it.
+_BONUS = {"travel": 0.08, "brand": 0.05}
 
 # Products a brand ask can be about; anything else ("What's a good brand for my cat?") means food.
 _PRODUCTS = frozenset(("litter_brand", "litter", "toys", "grooming", "bathing", "housing", "treats", "fleas", "teeth", "supplies",
                        "insurance", "chewing", "nails"))
+
+# Gear a brand ask can be about; with none of these and no product aspect, a brand ask means food.
+_GEAR = re.compile(r"\b(crates?|leash\w*|collars?|harness\w*|beds?|carriers?|toys?|shampoo\w*|brush\w*|clippers?|cages?"
+                   r"|tanks?|filters?|bowls?|feeders?|fountains?|gps|trackers?|cameras?|insurance|flea|fleas|tick|ticks"
+                   r"|wormer|clothes|coats?|jackets?|boots|gates?|doors?|ramps?|strollers?|scratch\w*|trees?|condos?)\b")
 
 # Curiosity facts, not care: "How fast can a horse run?", "How big do rabbits get?"
 _FACT = re.compile(r"\bhow (fast|high|far|strong|smart|heavy|tall|big|large|many teeth|many legs) (can|do|does|is|are|will"
@@ -582,6 +589,8 @@ class PetSpecies(object):
             if product in _PRODUCTS:
                 # A litter brand is a product ask, not litter training: no row answers it.
                 aspect = "litter_brand" if product == "litter" else product
+            elif _GEAR.search(flat):
+                aspect = "gear_brand"  # "What brand of crate?": no row answers it
         if (_FACT.search(focus) and aspect != "lifespan") or _NATURE.search(focus):
             return []
         if aspect == "good_pet":

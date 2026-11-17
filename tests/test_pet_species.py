@@ -64,6 +64,9 @@ class PetSpeciesTest(unittest.TestCase):
         ("I'm taking my new kitten to the vet for the first time. What will happen there?", "kitten.vet_visit"),
         ("I need cat food recommendations. Which brand is best?", "cat.brand"),
         ("How often should I take my cat to the vet?", "cat.vet"),
+        ("We're off to Spain for ten days and the dog can't come. What are our options?", "dog.vacation"),
+        ("Which dog food brands do vets recommend?", "dog.brand"),
+        ("I'm looking for a good dog food brand. Any suggestions?", "dog.brand"),
         ("I'm thinking about getting a rabbit for my daughter. Any advice?", "rabbit.kids"),
     ]
 
@@ -150,6 +153,8 @@ class PetSpeciesTest(unittest.TestCase):
         "I'm thinking about adopting a pet. What should I consider first?",
         "I work long hours. What kind of pet should I get?",
         "What's a good litter brand for my kitten?",
+        "What brand of crate is best for my puppy?",
+        "Should I board my dog or get a sitter while I travel?",
     ]
 
     def test_left_alone(self):

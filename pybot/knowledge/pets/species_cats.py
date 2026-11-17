@@ -1,6 +1,7 @@
 """Cat and dog rows for the pet species table (pybot/modules/pet_species.py; no ENTRIES, so the
-knowledge module skips this file). Dogs have no cells: the dog entries in this folder answer
-them, and the rows exist so a dog in the message blocks another species' answer. Cat cells
+knowledge module skips this file). Dogs have only two cells (a trip without the dog, food
+brands): the dog entries in this folder answer the rest, and the rows exist so a dog in the
+message blocks another species' answer. Cat cells
 fill only what no entry or list answers; a "" cell leaves the ask to them (signs of illness and
 senior health: lists/family_pets.py; scratching and the litter box: cats.py; vet visits and
 introductions: the fallback topics)."""
@@ -14,7 +15,15 @@ SPECIES = [
                "border collie", "border collies", "labradoodle", "goldendoodle", "shih tzu", "yorkie", "pit bull",
                "pitbull", "rottweiler", "greyhound", "boxer dog", "great dane", "senior dog", "older dog", "old dog"],
      "not": ["prairie dog", "prairie dogs", "top dog", "dog days", "dog eared", "dog ear", "dog tired",
-             "sick as a dog", "downward dog", "downward facing dog", "upward dog", "dog pose", "dog fight"]},
+             "sick as a dog", "downward dog", "downward facing dog", "upward dog", "dog pose", "dog fight"],
+     # Only what no dog entry answers: a trip without the dog, and which food brand to buy.
+     "vacation": ("For a trip without your dog, the main options are a pet sitter who visits or stays in your home, a "
+                  "trusted friend, or a boarding kennel; most kennels require rabies, DHPP and Bordetella vaccines. Book "
+                  "early for holidays, check reviews, and leave food, medications and your vet's number."),
+     "brand": ("Popular, vet-trusted dog food brands include Purina Pro Plan, Hill's Science Diet, Royal Canin and "
+               "Iams, with Orijen, Acana and Blue Buffalo among the premium picks. Choose a complete formula for his size "
+               "and life stage, with the AAFCO statement and a named meat first."),
+     "left_alone": ""},
     {"id": "puppy", "parent": "dog",
      "names": ["puppy", "puppies", "pup", "pups"],
      "not": ["puppy love", "puppy fat", "hush puppy", "hush puppies"]},
