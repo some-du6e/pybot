@@ -141,6 +141,10 @@ MODES = [
                 "travel cheaply or free. If you drive on, take what you'll need for the crossing with you, since car "
                 "decks are closed while the ferry is at sea."},
     {"id": "cruise",
+     "cabin": "A balcony is worth the extra on scenic routes like Alaska, Norway or the Mediterranean and on longer "
+              "cruises, where your own outdoor space gets real use. On a short Caribbean trip where you're mostly ashore "
+              "or by the pool, an inside or ocean-view cabin saves hundreds. If you get seasick, pick a cabin low and in "
+              "the middle of the ship.",
      "keywords": ["cruise", "cruises", "cruising"],
      "names": [r"cruises?", r"cruise ships?", r"cruise lines?", r"cruising"],
      "not": [r"cruise control", r"(cruise|cruising) (altitude|speed|speeds)", r"tom cruise", r"cruise missiles?",

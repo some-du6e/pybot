@@ -40,7 +40,7 @@ ASPECTS = [
              r"|pop (my|your|their|his|her) ears|(my|your|their|his|her) ears|[a-z]+'s ears"),
     ("tipping", r"tipping|gratuit(y|ies)|(should|do|must) (i|we|you|people) (also )?tip|how much (should |do |to )?(i |we |you )?tip"
                 r"|tip (the|my|your|a|an|our) (\w+ )?(driver|drivers|cabbie|captain|crew)|tip (taxi|cab|uber|lyft) drivers"
-                r"|expected to tip|do (you|people) tip"),
+                r"|expected to tip|do (you|people) tip|(have|need|supposed|got) to tip"),
     ("pets", r"dogs?|cats?|pets?|pupp(y|ies)|kittens?|service animals?|emotional support animals?"),
     ("documents", r"passports?|visas?|documents?|paperwork|birth certificate|real id|(photo|government) id|what id"
                   r"|international (driving|drivers|driver s) (permit|license|licence)|\bidp\b"),
@@ -56,6 +56,9 @@ ASPECTS = [
     ("kids", r"kids?|child(ren)?|toddlers?|bab(y|ies)|infants?|newborns?|strollers?|prams?|pushchairs?|car seats?"
              r"|booster seats?|boosters?|my (son|daughter|little one|boy|girl)|teens?|teenagers?|minors?"
              r"|\d+ year olds?|(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve) year olds?"),
+    # Bag fees: no cells, answered by pybot/knowledge/transport/flight_day.py (NO_FALLTHROUGH).
+    ("fees", r"(baggage|bag|bags|luggage|checked bag|carry on|suitcase) fees?|fees? (for|to check) (a |my |checked )?"
+             r"(bags?|baggage|luggage|suitcases?)|(pay|charge|charged) (for|to check) (a |my |checked )?(bags?|baggage|luggage)"),
     ("luggage", r"luggage|suitcases?|baggage|bags?|carry ons?|(take|bring|carry|taking|bringing|carrying|put|load) (my|a|our|the|an)"
                 r" (\w+ )?(bike|bikes|bicycle|e bike|ebike|scooter|e scooter|surfboard|skis|wheelchair)"
                 r"|(bike|bikes|bicycle|bicycles|scooter|scooters) (on|onto|aboard|in) (the|a|an)|bike racks?"),
@@ -69,7 +72,8 @@ ASPECTS = [
              r"|buffet car|(can|may) (i|we|you) drink|drinking on"),
     ("etiquette", r"etiquette|manners|rude|impolite|polite(ly|ness)?|courte(sy|ous)|considerate|unwritten rules?|dos and do not\w*"
                   r"|(give|offer|giving|offering) (up )?(my|your|a) seat|reclin\w*|armrests?"
-                  r"|(is it|it is) (ok|okay|fine|acceptable|alright|weird|bad|rude) to (eat|drink|talk|call|sleep|play|listen|put|take)"),
+                  r"|(is it|it is) (ok|okay|fine|acceptable|alright|weird|bad|rude) to (eat|drink|talk|call|sleep|play|listen|put|take)"
+                  r"|ground rules|agree on|set (some |the )?rules"),
     ("eco", r"environment\w*|eco ?friendly|eco|green(er|est)|carbon|co2|emissions?|pollut\w*|sustainab\w*|climate|footprint"
             r"|greenhouse|good for the planet"),
     ("incentives", r"incentives?|subsid(y|ies|ized|ised)|rebates?|tax (credit|credits|break|breaks|benefit|benefits|deduction)"
@@ -90,7 +94,7 @@ ASPECTS = [
     ("range", r"range|how far (can|does|do|will|could|would) (\w+ ){1,3}(go|get|travel|ride|last)|(per|on a|on one) (single )?charge"),
     ("charging", r"charg(e|es|ing|er|ers)|plug (it )?in"),
     ("battery", r"batter(y|ies)"),
-    ("maintenance", r"maint(ain|ains|ained|aining|enance)|tune ?ups?|upkeep|servicing|(take|taking) care of (my|the|an?|it)"
+    ("maintenance", r"maint(ain|ains|ained|aining|enance)|tune ?ups?|upkeep|servicing|oil changes?|change (the|my|its|your) oil|(take|taking) care of (my|the|an?|it)"
                     r"|look(ing)? after (my|the|an?|it)|lubricat\w*|lube"),
     ("security", r"stolen|steal\w*|theft|thie(f|ves)|lock(s|ing)?|locked"),
     ("storage", r"(how|where|way|place|can i|should i|do i|to) stor(e|ing)|stor(e|ing) (my|a|an|the|our|your|it|them|bikes?|e bikes?"
@@ -104,6 +108,8 @@ ASPECTS = [
     ("how_it_works", r"how (does|do) (an? |the )?(\w+ ){0,3}(work|fly|stay up|stay in the air|float)|how (it|they|this) works?"
                      r"|what makes (an? |the )?(\w+ ){0,2}(fly|float|go)|why (do|does|can) (an? |the )?(\w+ ){0,2}(fly|float|stay up)"),
     ("learn", r"learn(ing)? (to|how to) ride|teach(ing)? (my|a|our) (\w+ ){0,2}to ride|never learned to ride"),
+    ("cabin", r"balcon(y|ies)|inside cabins?|interior cabins?|ocean ?view( cabins?| rooms?)?|staterooms?"
+              r"|(which|what) (kind of |type of |sort of )?(cabin|room)s? (should|to|is|do)|(best|good) (cabin|room)s? (on|for)"),
     ("pros_cons", r"pros and cons|advantages and disadvantages|benefits and (drawbacks|downsides|disadvantages|risks)"
                   r"|upsides and downsides|good and bad"),
     ("alternatives", r"alternatives?|instead of (a |my |the )?(car|driving|flying|plane)|other than (driving|flying)"
@@ -115,7 +121,8 @@ ASPECTS = [
                r"|precautions?|pickpocket\w*|scams?|harass\w*|crime|(alone|late) at night|at night (alone|by myself)"
                r"|travel(l?ing)? alone|by myself|as a woman|rip(ped)? off|overcharg\w*|legit(imate)?|unlicensed"),
     ("cost", r"costs?|costing|expensive|cheap|cheaper|cheapest|cheaply|inexpensive|affordable|afford|prices?|pricey|pricing"
-             r"|how much (?!(time|longer|faster|luggage|weight|stuff|can i (carry|bring|take)))|budget|save money|saving money|spend"),
+             r"|how much (?!(time|longer|faster|luggage|weight|stuff|can i (carry|bring|take)))|budget|save money|saving money|spend"
+             r"|split(ting)? (the )?(gas|costs?|fuel|bill|money|fares?|tolls?)|gas money"),
     ("benefits", r"benefits?|advantages?|pros|perks?|upsides?|good (idea|option|choice|way)|reasons? (to|for|why)"
                  r"|why (should|would|do) (i|we|people|you|anyone)|what is (good|great|nice) about|plus side"),
     ("health", r"exercise|healthy|healthier|health|fitness|calories|lose weight|weight loss|good for you"),
@@ -123,7 +130,9 @@ ASPECTS = [
                r"|choose|own)|(would|do) you recommend|(is it|it is|is that) (a )?(good|smart|wise|bad|great) (idea|choice|move)"
                r"|do you think (i|we) should"),
     ("opinion", r"what do you think (of|about)|your (opinion|thoughts|take|view) on|how do you feel about|thoughts on"),
-    ("tickets", r"tickets?|how (do|can|should|would) (i|we|you) pay|pay(ing)? (for|with|by|on)|(bus|train|rail|metro|subway|transit"
+    # A parking or speeding ticket is a fine, not a fare (pybot/knowledge/transport/driving.py).
+    ("tickets", r"(?<!parking )(?<!speeding )(?<!traffic )(?<!camera )tickets?|how (do|can|should|would) (i|we|you) pay"
+                r"|pay(ing)? (for|with|by|on)|(bus|train|rail|metro|subway|transit"
                 r"|monthly|weekly|day|travel|commuter) pass(es)?|book(ing)? (\w+ )?(in advance|ahead|early)|in advance|ahead of time"
                 r"|reserv(e|ed|ation|ations)|contactless|tap (in|on|my|your|a)|travel cards?|transit cards?|validat\w*"
                 r"|exact change|cash|credit cards?|debit cards?|apple pay|google pay"),
@@ -137,7 +146,9 @@ ASPECTS = [
                    r"|how to (use|ride|take|catch|board|navigate)|what is it like|(read|reading|understand) (a|the) (\w+ )?map"
                    r"|how (do|will|can) (i|we|you) know (when|where|which)|which (direction|platform)"
                    r"|(is it|it is) (hard|difficult|easy|tricky|scary) to (drive|ride|use|learn|get used to|handle|park)"
-                   r"|how (hard|difficult|easy) is it to (drive|ride|use|learn|handle|park)"),
+                   r"|how (hard|difficult|easy) is it to (drive|ride|use|learn|handle|park)"
+                   r"|find(ing)? (people|someone|others|riders|coworkers|colleagues|neighbors|neighbours|partners?|a partner"
+                   r"|buddies|a buddy|a group)"),
     ("tips", r"tips|advice|hacks?|tricks|pointers|anything (i|we) should know|things to know"
              r"|keep in mind|make the most of|best practices"),
 ]
@@ -154,14 +165,15 @@ GENERIC = frozenset(("tips", "first_time"))
 SITUATIONAL = ("motion_sickness", "ears", "pets", "kids", "luggage", "weather", "safety", "first_time", "security", "eco",
                "sleep", "packing", "productive", "food")
 
-# Aspects read only from the ask clause, never from the context.
-ASK_ONLY = frozenset(("decide", "opinion"))
+# Aspects read only from the ask clause, never from the context. "Walking more instead of driving.
+# How many steps a day?" has already chosen; it is not asking for alternatives to driving.
+ASK_ONLY = frozenset(("decide", "opinion", "alternatives"))
 
 # Asks other modules answer when no mode has a cell: named in the ask clause with no cell, these
 # end the search instead of falling through to a later aspect. "What size bike does my son need?"
 # is not a kids-on-a-bike ask, and "Is it worth keeping full coverage on my car?" is not asking
 # whether a car is worth owning (pybot/knowledge/vehicles/ answers both).
-NO_FALLTHROUGH = frozenset(("size", "choose", "insurance"))
+NO_FALLTHROUGH = frozenset(("size", "choose", "insurance", "fees"))
 
 # Superlative -> key of a mode's "records" cell. History asks ("the first car") read "oldest".
 RECORD_KEYS = [("fastest", r"fastest|quickest"), ("busiest", r"busiest|most crowded"),

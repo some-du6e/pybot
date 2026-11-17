@@ -166,6 +166,9 @@ MODES = [
      "food": "Most sleeper trains have a dining or cafe car, or an attendant selling drinks and snacks, and many sleeper "
              "fares include a simple breakfast. Bring your own snacks and water too, since the cafe may close late at "
              "night.",
+     "packing": "Pack a small overnight bag you can keep in your berth, with the big luggage on the rack: earplugs and an "
+                "eye mask, a light layer since cabins run warm or cold, slippers or flip-flops, toiletries, water and "
+                "snacks, and a phone charger or power bank. Sleep with your valuables beside you.",
      "arrive": "Arrive about 20 to 30 minutes before a sleeper train leaves: boarding often opens 30 minutes early, and it's "
                "easier to settle into your berth before the train fills up.",
      "tickets": "Book sleeper trains early, since berths and private cabins sell out, often weeks ahead in summer; most "

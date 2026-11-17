@@ -103,6 +103,10 @@ MODES = [
      "first_time": "Start by asking coworkers or neighbors who live nearby, or check your employer's commuter program, "
                    "your region's ride-matching service and community boards. Agree on a schedule, pickup spots, a wait "
                    "limit and how costs are split, and try it for a week or two before committing.",
+     "how_it_works": "In a carpool, two or more people who live and work near each other share one car for the trip, taking "
+                     "turns driving or splitting gas, tolls and parking. A vanpool is the bigger version: 5 to 15 commuters "
+                     "share a leased van that one or two of them drive, and the monthly fare, often subsidized by employers "
+                     "or transit agencies, covers the van, fuel and insurance.",
      "eco": "Carpooling cuts emissions per person roughly in half with two people and by two-thirds with three, since "
             "everyone shares one car's CO2. It also means fewer cars in traffic and less parking needed.",
      "kids": "For a school carpool, agree on a weekly schedule and backup drivers, make sure every car has the right car "

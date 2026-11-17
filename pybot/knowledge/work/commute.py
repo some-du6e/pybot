@@ -29,7 +29,7 @@ ENTRIES = [
                  "drive, stick to audio and leave 10 minutes early so delays don't spoil it. How long is your commute "
                  "each way?"]},
     {"id": "work.commute.stress",
-     "any": ["stress*", "less stressful", "frustrat*", "traffic", "road rage", "anxious", "anxiety", "tiring",
+     "any": ["stress*", "less stressful", "frustrat*", "traffic", "anxious", "anxiety", "tiring",
              "exhausting", "draining", "hate my commute", "dread my commute", "long commute", "awful commute",
              "terrible commute", "worn out", "too long"],
      "also": [COMMUTE],

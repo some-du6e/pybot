@@ -35,7 +35,18 @@ MODES = [
              r"drive (me|you|him|her|them|us) (crazy|nuts|mad)", r"drive (traffic|sales|growth|engagement|results|change)",
              r"drive ?(thru|through)", r"(sex|motivation|competitive) drive", r"driving range", r"(golf|tee) (drive|driving)",
              r"drunk driving", r"(cable|sleeper|sleeping|dining|rail|train|subway|street) cars?", r"car (pool|pooling|share|sharing)",
-             r"(drive|driving) in (snow|the snow|rain|the rain|fog|ice|winter)"],
+             r"(drive|driving) in (snow|the snow|rain|the rain|fog|ice|winter)",
+             # Buying, selling, fueling and licensing one car are not owning cars in general: "Is an extended
+             # warranty worth it?" is not "is a car worth it" (knowledge/transport/car_buying.py, fuel.py, driving.py).
+             r"warrant(y|ies)|service contracts?", r"premium (gas|fuel|gasoline|unleaded)|octane|regular (gas|unleaded)",
+             r"gas mileage|fuel (economy|efficient|efficiency|consumption)|mpg|miles per gallon|good on gas"
+             r"|(save|saving) (\w+ )?(on )?(gas|fuel)|use less (gas|fuel)",
+             r"sell(s|ing)? (my|our|the|this|his|her|a|an) (\w+ )?(car|cars|vehicle|truck|suv)|trade ?ins?"
+             r"|trading (it |my car |our car )?in|trade it in|private sale",
+             r"how much (should|can|do|would) (i|we) (spend|afford|pay|budget|put down)|(my|a|her|his|their|our) first car"
+             r"|how much car (can|should|could|do) (i|we)|afford (a|my|the|our|this) (\w+ )?car|down payment",
+             r"(get|getting|got) (a|my|your|their|his|her) (\w+ )?licen[cs]e|learner s permit|learners permit|learner permit"
+             r"|driving age|old enough to drive"],
      "carried": False,
      "cost": "Owning a car costs far more than the gas: in the US the average is around $12,000 a year (about $1,000 a "
              "month) once you add depreciation, insurance, fuel, maintenance, registration and loan interest. A used, "

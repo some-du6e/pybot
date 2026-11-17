@@ -168,6 +168,9 @@ MODES = [
                "mostly head injuries and broken bones from falls when the small wheels hit potholes, curbs or wet patches. "
                "Wear a helmet, ride in bike lanes, keep both hands on the bars, slow down on rough or wet ground, and "
                "never ride after drinking.",
+     "gear": "Wear a helmet every ride: head injuries are the most common serious e-scooter injury, and many places, "
+             "including California, require one for riders under 18. Add front and rear lights for dusk, closed shoes, "
+             "gloves for grip, and bright or reflective clothing so drivers see you.",
      "rules": "It depends on where you live: most US cities allow e-scooters in bike lanes and on streets but not on "
               "sidewalks, cap speeds around 15 to 20 mph, and set a minimum age of 16 or 18 for rentals. In the UK, "
               "private e-scooters are only legal on private land, while rental scooters are allowed in trial areas, so "
