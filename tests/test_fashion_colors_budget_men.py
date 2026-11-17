@@ -40,7 +40,7 @@ ROUTES = [
     ("My old shorts are worn out. Which styles are in this summer?", "fashion.shorts"),
     # brands for a style or for men; trends for teens, men and a season
     ("Can you recommend some fashion brands for guys?", "fashion.brands"),
-    ("What are the most popular streetwear brands?", "fashion.item_brands"),
+    ("What are the most popular streetwear brands?", "fashion.streetwear_brands"),
     ("Tell me about fashion trends for teens. What's popular?", "fashion.trends"),
     ("I'd like to know about the fall fashion trends. What's popular?", "fashion.fall_trends"),
     # wardrobe updates on a budget or for pieces that last
@@ -78,6 +78,8 @@ NEAR_MISSES = [
     ("What shorts are best for cycling?", "fashion.shorts"),
     ("What socks are good for long flights?", "fashion.socks"),
     ("What shoes are best for driving?", "fashion.shoes"),
+    ("What shoes should I wear on the train to work?", "fashion.shoes"),
+    ("Which shoes can I wear in the snow?", "fashion.shoes"),
     ("I'm organizing a shoe drive for donations. Any tips?", "fashion.gear.driving_shoes"),
     ("My hard drive is full of photos of shoes. How do I free space?", "fashion.gear.driving_shoes"),
     ("What should I wear on a long flight?", "fashion.gear.flight_socks"),
@@ -144,6 +146,11 @@ class FashionColorsBudgetMenTest(unittest.TestCase):
         self.assertIn("Bonobos", self.ask("Can you suggest some clothing brands for my husband?").text)
         self.assertIn("Free People", self.ask("I want to try new clothing brands. I love a boho look. Any ideas?").text)
         self.assertNotIn("slip skirts", self.ask("Tell me about the latest fashion trends for men. What's popular?").text)
+
+    def test_shoe_style_list_keeps_style_asks(self):
+        for msg in ["I need new shoes. Which styles are popular?", "What kinds of shoes are trendy for fall?"]:
+            with self.subTest(msg=msg):
+                self.assertTrue((self.ask(msg).note or "").startswith("fashion.shoes"))
 
     def test_answers_stay_short(self):
         for msg, _ in ROUTES:

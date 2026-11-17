@@ -176,8 +176,8 @@ def _wedding_colors(turn, ctx):
 
 _SMALL_WEDDING = ["city hall", "civil ceremony", "small wedding", "registry office", "town hall", "casual wedding",
                   "micro wedding", "simple wedding"]
-# "I'm going to a wedding and I need to know what's appropriate for a church ceremony": attire, though no clothes
-# word is named. Only the wedding entry takes these, since "what's appropriate to say at a funeral" is not attire.
+# "We're invited to a cathedral wedding. What's appropriate for the ceremony?": attire, though no clothes word is
+# named. Only the wedding entry takes these, since "what's appropriate to say at a funeral" is not attire.
 _APPROPRIATE = ["what is appropriate", "what would be appropriate", "what is acceptable", "what is suitable",
                 "appropriate attire", "appropriate for a", "appropriate for the"]
 _NOT_CONDUCT = ["etiquette", "behav*", "bring", "give", "giving", "say", "card", "cards", "money", "cash", "amount",

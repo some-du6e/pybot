@@ -170,3 +170,28 @@ Round 3 (task #42, L1-w19, 2026-11-17):
   outfit inspiration and the comfort settings moved no val reply: they are for unseen prompts.
 - Switching a path off and reading the better/worse split of changed val replies finds mis-served paths cheaply
   (topics, list rows, entry prefixes); stop at the path, since narrowing to a prompt's words overfits val.
+
+Round 4 (task #42, L1-w20, 2026-11-17):
+
+- New answers for unseen asks (none moved a dev or val reply): wedding guest colors by season and time of day
+  (`fashion.occasion.wedding_colors`), wedding settings (courthouse, church, outdoor, fall, daytime), dressy casual,
+  "what's appropriate" wedding asks (attire only; conduct words step aside); affordable picks per item
+  (`fashion.buy.affordable`, which steps aside for sports and outdoor gear); men's trend rows
+  (`pybot/trends/fashion_mens.py`, rank 3) and men's variants of the jeans, shoes, boots, accessories and swimwear
+  lists; loungewear brands and trends, a shorts trend row (`pybot/trends/fashion_more.py`); brands by style and for
+  men; trends for men and teens; personal-style and dress-better answers by situation; driving shoes, flight socks,
+  cycling shorts and bike shoes (`gear_wear.py`).
+- Near-miss guards: `meals.budget` needs a food word before "options" ("a new watch. Any cheap options?" got cheap
+  meals); `home.declutter.minimalism` steps aside for outfits and brands; "dress" and "suit" as verbs no longer pick
+  the dress and suit entries; the seasonal color lists step aside for cars, helmets, rooms, gardens, beauty, food and
+  lights; the shorts and socks lists step aside for sports and flights.
+- The one val gain: the shoe style list answered "What shoes should I wear <situation>?" and "best shoes for X". It
+  now keeps style asks; purpose asks go to the comfort, occasion and gear entries or the area tip (Transportation
+  val +1 reply).
+- Ablations (rebase first, then compare `report --by-category` with `--main` by name): fashion trend rows help all 10
+  val replies they serve; list rows serve about 8 (loungewear's 2 are noise-level); one occasion entry and
+  `dress_better`'s default branch are each judged worse than the area tip on one val prompt. Situation, style,
+  accessory and item branches for `dress_better` moved nothing, so that prompt is a plain ask; leave it.
+- Hijacks outside this area, filed as tasks: sports `generic.live` answers apparel trend asks ("basketball shoes,
+  what's popular right now?") with "I can't see live scores"; five fashion test routes now lose to weather,
+  shopping, sports and walking modules.

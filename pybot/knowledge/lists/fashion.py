@@ -113,11 +113,13 @@ _ITEM_BRANDS = [
      "Popular scarf brands are Acne Studios and Johnstons of Elgin for wool, Burberry for the classic check, Hermes "
      "for silk squares, and Uniqlo, J.Crew and Madewell for affordable everyday scarves."),
 ]
-# Brands for a style: "What are some popular streetwear brands?", "...fashion brands? I like minimalist styles."
+_STREETWEAR_BRANDS = ("Popular streetwear brands are Supreme, Stussy, Palace and A Bathing Ape (BAPE), Off-White and "
+                      "Fear of God (and its cheaper Essentials line), Kith, Carhartt WIP, Aime Leon Dore and Corteiz, "
+                      "plus Nike, Jordan and Adidas for sneakers. Stussy and Carhartt WIP are the easiest place to "
+                      "start on a budget.")
+# Brands for a style: "...fashion brands to check out? I like minimalist styles." (streetwear has its own row)
 _STYLE_BRANDS = [
-    (["streetwear", "street wear", "street style", "hypebeast", "skater"],
-     "Popular streetwear brands are Supreme, Stussy, Palace, Kith and BAPE, Fear of God Essentials and Aime Leon Dore "
-     "for elevated basics, Carhartt WIP for workwear, and Nike, Jordan and Adidas for sneakers and track pieces."),
+    (["streetwear", "street wear", "street style", "hypebeast", "skater"], _STREETWEAR_BRANDS),
     (["minimalist", "minimalism", "clean lines", "scandinavian"],
      "For minimalist style, try COS, Arket, Uniqlo U and Everlane for affordable basics, Aritzia, Vince and Theory in "
      "the middle, and Toteme, The Row and Jil Sander at the luxury end, all built on clean cuts and neutral colors."),
@@ -476,8 +478,7 @@ LISTS = [
              "lingerie", "bra", "bras", "underwear", "sweater*", "knitwear", "cardigan*", "jumper*", "hoodie*",
              "sweatshirt*", "sandal*", "flip flops", "loafer*", "moccasin*", "pajama*", "pyjama*", "loungewear",
              "sleepwear", "hat", "hats", "beanie*", "scarf", "scarves",
-             "streetwear", "street wear", "street style", "hypebeast", "minimalist", "minimalism", "boho", "bohemian",
-             "preppy", "old money", "plus size", "plus sized", "curvy"],
+             "minimalist", "minimalism", "boho", "bohemian", "preppy", "old money", "plus size", "plus sized", "curvy"],
      "also": [["brand", "brands", "label", "labels", "designer", "designers", "companies", "makers", "who makes"]],
      "not": ["swimsuit model*", "lawsuit*", "jumpsuit*", "tracksuit*", "wetsuit*", "suit me", "suits me",
              "car"],
@@ -738,11 +739,11 @@ LISTS = [
 
     {"id": "fashion.streetwear_brands",
      "any": ["streetwear brand*", "streetwear label*", "street wear brand*", "streetwear companies", "streetwear stores",
-             "skate brand*", "streetwear clothing brand*", "hypebeast brand*"],
-     "answers": ["Popular streetwear brands are Supreme, Stussy, Palace and A Bathing Ape (BAPE), Off-White and Fear of "
-                 "God (and its cheaper Essentials line), Kith, Carhartt WIP, Aime Leon Dore and Corteiz, plus Nike, "
-                 "Jordan and Adidas for sneakers. Stussy and Carhartt WIP are the easiest place to start on a "
-                 "budget."]},
+             "skate brand*", "streetwear clothing brand*", "hypebeast brand*",
+             # "I'm looking for information about streetwear. What are some popular brands?"
+             "streetwear", "street wear", "hypebeast"],
+     "also": [["brand", "brands", "label", "labels", "companies", "stores", "makers"]],
+     "answers": [_STREETWEAR_BRANDS]},
 
     # Kinds of things and people in fashion.
     {"id": "fashion.necklines",
