@@ -22,7 +22,7 @@ Rows live in pybot/trends/ (any .py file, subfolders too) as TRENDS = [...]:
 
 Phrases are whole words on the normalized message; a trailing * matches any ending. The
 area is looked for in the ask clause first, then in the rest of the message when the ask is
-bare ("I need a new sweatshirt. What's popular right now?"). The highest rank wins, then a
+bare ("My old boots finally wore out. Which ones are in style lately?"). The highest rank wins, then a
 match in the ask clause, then more `also` groups, then the longer phrase. See docs/trends.md.
 """
 
@@ -47,7 +47,7 @@ _STRONG = re.compile(r"\b(?:trend|trends|trending|trendy|trendier|trendiest|on t
                      r"|in vogue|out of style|out of fashion|go(?:es|ing)? out of style|fads?|craze|crazes"
                      r"|all the rage|making a comeback|comeback|must have|must haves"
                      r"|the it (?:bag|shoe|shoes|color|colour|item|piece|accessory|sneaker|boot))\b")
-# Popularity words that need a time cue in the same clause: "what's popular right now?"
+# Popularity words that need a time cue in the same clause: "anything popular with teens lately?"
 _POP = re.compile(r"\b(?:popular|popularity|hottest|biggest|coolest|stylish|fashionable"
                   r"|a thing|the thing|in demand|viral|buzzy|best selling|bestselling|best sellers?"
                   r"|catching on|taking off|blowing up|taking over|talked about)\b"
@@ -68,7 +68,7 @@ _OCCASION = re.compile(r" (?:to|for|at) (?:a|an|the|my|this|our|your|her|his|the
 # "Any popular songs right now?", "Do you know any trendy bars?": a list, though typed yes/no.
 _YESNO_LIST = re.compile(r"^(?:any|are there|is there|do you know|know (?:of )?any|got any|have you got"
                          r"|can you (?:name|suggest|recommend|list|tell me)|could you (?:name|suggest|recommend))\b")
-# "What are the current styles?", "the latest looks", "this season's colors"
+# "the newest looks", "current hairstyles", "this season's colors"
 _LATEST = re.compile(r"\b(?:latest|newest|current|this season's|this year's|today's|recent)(?: [a-z']+){0,2}"
                      r" (?:styles?|looks?|colou?rs?|designs?|fashions?|cuts?|haircuts?|hairstyles?"
                      r"|silhouettes?|prints?|patterns?|aesthetics?|crazes?|fads?|hits|obsessions?)\b")
@@ -122,7 +122,8 @@ _GENERIC = frozenset("""
     latest like look looking me most my new newest now nowadays of on one ones or out people
     picks popular really recently right season some something stuff style styles that the these
     thing things this to today trend trending trends trendy types up what whats which with would
-    year you there here still anymore back coming comeback dated outdated happening going advice tip tips idea ideas suggestion
+    year you there here still anymore back coming comeback dated outdated happening going moment
+    present month week spring summer fall autumn winter advice tip tips idea ideas suggestion
     suggestions help give start begin recommend recommendations
 """.split())
 # A bare request after a trend sentence: "I want to try the latest trends. Any advice?"
@@ -215,7 +216,7 @@ def trend_kind(turn):
 
 
 def _bare(focus):
-    """True when the ask clause names nothing of its own ("what's popular right now?")."""
+    """True when the ask clause names nothing of its own ("anything trending at the moment?")."""
     return all(w in _GENERIC for w in focus.split())
 
 

@@ -1,4 +1,5 @@
-"""Space exploration: "what's the latest on the Mars rover?". These move slowly enough to answer
+"""Space news: "any news from Perseverance lately?", "what is NASA up to these days?". These move
+slowly enough to answer
 without live data, so the rows are timely: any time cue is enough."""
 
 TRENDS = [
