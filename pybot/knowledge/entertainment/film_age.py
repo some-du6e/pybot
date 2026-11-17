@@ -11,7 +11,10 @@ _AGE_ASK = ["too scary", "scary", "scare", "scared", "scares", "frightening", "n
             "violence", "too much for", "too intense", "intense", "gory", "swearing", "pg", "pg 13", "rated r"]
 # Not "games": The Hunger Games.
 _NOT = ["book", "books", "novel*", "audiobook*", "video game*", "the game", "board game*", "lego*", "ride", "rides",
-        "theme park*", "universal studios", "islands of adventure", "wizarding world", "costume*", "toy", "toys"]
+        "theme park*", "universal studios", "islands of adventure", "wizarding world", "costume*", "toy", "toys",
+        # a review score is not an age rating
+        "imdb", "rotten tomatoes", "tomatometer", "metacritic", "letterboxd", "score", "scores", "out of 10",
+        "box office"]
 
 _ROWS = [
     ("jurassic_park", ["jurassic park", "jurassic world"],

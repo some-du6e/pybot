@@ -48,6 +48,7 @@ class TwinFillTest(unittest.TestCase):
         self.assertNotIn("film_age", note("Is the Harry Potter ride at Universal too scary for a 6 year old?"))
         self.assertNotIn("film_age", note("Is the Harry Potter book series good for a 7 year old?"))
         self.assertNotIn("film_age", note("What order should I watch the Star Wars movies in?"))
+        self.assertNotIn("film_age", note("What's the IMDb rating of the first Harry Potter film?"))
         self.assertNotIn("sold_out", note("These tickets for a sold-out show are on StubHub. Are they fake?"))
         self.assertNotIn("first_game", note("What was the very first video game ever made?"))
         self.assertNotIn("trailers_made", note("How do I back up a boat trailer?"))
