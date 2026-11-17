@@ -26,3 +26,10 @@ tables in `pybot/trends/` (`TRENDS = [...]`, one file per area).
 - What won on dev: naming current picks beat timeless lists (jeans: generic list of cuts 0.75,
   "straight and wide-leg have taken over from skinny" 0.92; "a popular show right now": classics
   0.65, recent hits 0.85). Item rows that lead with what the ask names (scarf colors) do best.
+- Color asks ("what colors are popular?") answer from the item row's `colors` (fashion items, the
+  suits and ties rows, makeup and nails), even when only the context names the item: "I'm looking
+  for a new watch. What colors are in?" used to get the clothing palette. An item the ask names
+  beats one from the context, then the first item mentioned. Rows without `colors` keep the old
+  behavior, so the palettes still answer seasons and wardrobes.
+- "watch" alone is TV (media.tv); "a new watch", "luxury watch", "men's watch" are wristwatches
+  (fashion.watches). The suits row keeps out "suit" as a verb ("suits me") and the TV show.
