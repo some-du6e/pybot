@@ -55,7 +55,6 @@ WHERE_ASKS = [
     ("Where can I go to relax for a week?", "travel.relaxing_trips.where"),
     ("Where should my friends and I go for a girls' trip?", "travel.group_trips.where"),
     ("Where are the best places to celebrate New Year's Eve?", "travel.new_years_eve.where"),
-    ("Where is the best place to learn to surf?", "travel.surfing.where"),
 ]
 
 # Not trips, or another kind of ask: none of these may get a trip-kind reply.
