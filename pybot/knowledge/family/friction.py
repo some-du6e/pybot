@@ -145,7 +145,9 @@ ENTRIES = [
                "against my", "upset about", "unhappy with", "want me to be", "wants me to be", "want me to become",
                "wants me to become", "pressur*", "pushing me", "do not accept", "does not accept", "not happy",
                "do not like", "does not like", "but i want", "but i really want", "but i would rather",
-               "i would rather", "but i love", "but i do not want", "i do not want to"],
+               "i would rather", "but i love", "but i do not want", "i do not want to", "comments", "making comments",
+               "remarks", "digs", "outdated", "old fashioned", "criticiz*", "critical of", "judg*", "nag*",
+               "looks down on", "not a real job"],
               FAMILY],
      "answers": ["Share your plan, not just your passion: explain why it matters to you and how you'll make it work, "
                  "with concrete steps like training, income and a backup. Ask what worries them, since it's usually "
