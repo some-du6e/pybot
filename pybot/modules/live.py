@@ -15,6 +15,7 @@ from ..compose.text import pick
 from ..core import registry
 from ..core.types import Candidate
 from ..understanding.live import is_live, live_shape, near_user
+from ..understanding.live_sports import KEYWORDS as _TEAM_WORDS
 
 SCORE = 0.85
 # A general ask with a live shape ("Are banks usually open on Saturdays?", "What channel is the
@@ -96,7 +97,7 @@ KEYWORDS = frozenset("""
     property real estate coach coaches counselor counselors counseling therapist therapists support grief aa na crisis
     psychiatrist psychologist mental kayak kayaking canoe canoeing paddleboard paddleboarding paddle rafting jet ski
     snorkel snorkeling scuba fishing fish guide guides sightseeing walking
-""".split())
+""".split()) | _TEAM_WORDS
 
 
 # A live place search that no table names ("Is there a laundromat near me?", "Any good bistros in my

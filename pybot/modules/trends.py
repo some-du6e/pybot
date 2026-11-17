@@ -71,6 +71,8 @@ _DOING = re.compile(r"\b(?:people|kids|teens|teenagers|young people|gen z|millen
                     r"wearing|watching|listening to|playing|reading|eating|drinking|buying"
                     r"|using|into|doing|ordering|cooking|baking|streaming|binging|bingeing|obsessed with"
                     r"|talking about|rocking)\b")
+# "How are the kids doing at school these days?" asks after them, not what kids are doing lately.
+_HOW_DOING = re.compile(r"\bhow(?: are| is| were|'re) (?:the |my |your |our |his |her |their )?(?:[a-z']+ ){0,2}doing\b")
 # "What is everyone wearing to the wedding?" asks what to wear, not what is popular.
 _OCCASION = re.compile(r" (?:to|for|at) (?:a|an|the|my|this|our|your|her|his|their)\b")
 # "Any popular songs right now?", "Do you know any trendy bars?": a list, though typed yes/no.
@@ -219,7 +221,7 @@ def trend_kind(turn):
         return "list"
     if _POP.search(focus) and _TIME_RX.search(focus):
         return "list"
-    m = _DOING.search(focus)
+    m = None if _HOW_DOING.search(focus) else _DOING.search(focus)
     if m and (_TIME_RX.search(focus) or m.group("e") and not _OCCASION.search(focus, m.end())):
         return "list"
     if _THEATERS.search(focus):

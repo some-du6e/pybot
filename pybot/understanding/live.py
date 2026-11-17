@@ -27,6 +27,8 @@ at a time (a cue never spans two sentences). Not live:
 
 import re
 
+from .live_sports import PLAY_NEXT, matchup_ask, results_ask
+
 
 def _rx(body):
     return re.compile(r"(?:^| )(?:" + body + r")(?= |$|\?)")
@@ -116,11 +118,13 @@ _ALWAYS = _rx(
     r"|flight prices?|gas prices?|price of gas|petrol prices?|exchange rate|stock price|share price|price of bitcoin|bitcoin price"
     r"|stock market (?:today|doing)|news today|today's news|latest news|in the news"
     r"|out yet|release date|on tv tonight|what is on tv|lineup|who is performing|who is playing at"
-    r"|when (?:does|is|will) (?:the )?(?:new|next|latest) \w+(?: \w+){0,5} (?:come out|coming out|be out|out|released?|premiere\w*|drop)"
+    r"|when (?:does|is|will) (?:the |her |his |their |its )?(?:new|next|latest) \w+(?: \w+){0,5} (?:come out|coming out|be out|out|released?|premiere\w*|drop)"
     r"|who (?:won|is winning) (?:the |last night's |tonight's |today's |yesterday's |this week's |last week's )?(?:\w+ )?(?:game|match|race|fight|bout)"
     r"|who (?:won|is winning)(?: \w+){0,4} (?:last night|yesterday|today|tonight|this weekend)"
     r"|final score|what (?:is|was) the (?:final |latest |current )?score(?= \?|$| of (?:the|tonight's|today's|last night's) (?:\w+ )?(?:game|match)| in the (?:game|match))"
-    r"|score of the (?:\w+ )?(?:game|match)|standings|(?:play|playing) next|how (?:did|are) the \w+(?: \w+)? (?:do|doing)"
+    # who a team plays next; how a team did is results_ask in _live_clause
+    r"|score of the (?:\w+ )?(?:game|match)|standings|" + PLAY_NEXT +
+    r"|who (?:got|was|were|is getting|will get|is going to get) (?:voted off|eliminated|sent home|kicked off)"
     r"|what time is the (?:game|show|concert|parade|fireworks|match|event)"
     r"|how busy (?:is|are|will) (?:the|it)|how long is the (?:wait|line|queue)|wait times?|how long (?:are|is) the (?:lines?|waits?|queues?)"
     r"|what is the wait|wait (?:time|times) at|on tour"
@@ -219,7 +223,7 @@ _SCHEDULE = _rx(_WEEKDAY + r"|upcoming|coming up|happening|tonight|today|tomorro
 _HARD_NOUN = _rx(r"weather|forecast\w*|rain|raining|rainy|rainfall|snow|snowing|snowfall|snowy|storms?|temperature|wind|windy"
                  r"|sunny|traffic|(?:any|big|good|best|clearance|holiday) sales?|sales? (?:on|at|going on)|on sale|deals?"
                  r"|discounts?|tickets?|delays?|delayed|cancel\w*|open|thunderstorms?|bitcoin|crypto\w*|stock market|stocks|dow|nasdaq"
-                 r"|score|scores|results?|won|lineup|crowded|surf|waves|tides?"
+                 r"|score|scores|results?|won|winners?|nominees?|nominated|nominations?|lineup|crowded|surf|waves|tides?"
                  r"|humidity|humid|heat ?waves?|frost|cold snap|cloudy|cloud cover|clear skies?|aurora\w*"
                  r"|northern lights|southern lights|outages?|power cuts?|blackouts?|closings?|closures?")
 _SOFT_NOUN = _rx(r"events?|festivals?|concerts?|gigs?|shows?|playing|showing|games?|match(?:es)?|musicals?|performances?"
@@ -329,10 +333,11 @@ def _clauses(turn):
     return turn.sentences
 
 
-def _live_clause(s, text, own, strict):
+def _live_clause(s, text, own, strict, raw):
     if _CONCEPT.match(s) or (strict and general(s)):
         return False
-    if _ALWAYS.search(s) or _LOCAL.search(s) or _BARE_WEATHER.match(s) or _WEATHER_BE.match(s):
+    if (_ALWAYS.search(s) or _LOCAL.search(s) or _BARE_WEATHER.match(s) or _WEATHER_BE.match(s)
+            or results_ask(s, text, raw) or matchup_ask(s)):
         return True
     if _LOCAL_WORD.search(s) and not _TRAVEL.search(text):
         return True
@@ -357,7 +362,7 @@ def _live(turn, strict):
         # "It's snowing today. Any ideas?" asks about the user's day, not for the weather.
         if "?" not in s and ((asks and _STATED.match(s)) or _PAST_STORY.match(s)):
             continue
-        if _live_clause(s, turn.text, own, strict):
+        if _live_clause(s, turn.text, own, strict, turn.raw):
             return True
     return False
 

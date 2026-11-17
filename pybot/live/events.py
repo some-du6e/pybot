@@ -2,9 +2,22 @@
 where a game or title is on TV or streaming, school events, adoption days, markets and
 amusement parks."""
 
+from ..understanding.live_sports import MATCHUP, PLAY_NEXT_TEAM
+
 # Asks for the famous ones ("Do you know any popular ones?") want names: the examples module.
 _FAMOUS = [r"popular ones", r"famous ones", r"best ones", r"big ones", r"biggest", r"most popular", r"well known",
            r"famous", r"best known"]
+# Who won or is up for an award ("Who won best picture this year?") or a TV contest ("Who won The Voice
+# last night?"): their own needs, never the sports-scores reply.
+_AWARDS = [r"oscars?", r"academy awards?", r"grammys?", r"grammy awards?", r"emmys?", r"golden globes?", r"tony awards?",
+           r"tonys", r"baftas?", r"nobel(?: prizes?)?", r"pulitzer(?: prizes?)?", r"booker(?: prizes?)?", r"palme d'or",
+           r"vmas?", r"brit awards?", r"(?:billboard|american) music awards?", r"cma awards?", r"bet awards?",
+           r"best (?:picture|film|movie|actor|actress|director|album|song|new artist|drama|comedy|supporting \w+)",
+           r"(?:album|song|record|artist|player|book) of the year", r"awards?(?: show| shows| ceremony| ceremonies)?"]
+_CONTESTS = [r"survivor", r"the voice", r"american idol", r"big brother", r"bake off", r"dancing with the stars",
+             r"strictly(?: come dancing)?", r"the bachelor(?:ette)?", r"masterchef", r"love island", r"x factor",
+             r"got talent", r"drag race", r"eurovision", r"the traitors", r"top chef", r"the amazing race",
+             r"reality (?:show|tv|series)", r"(?:singing|cooking|baking|dance|talent) (?:show|competition|contest)"]
 
 NEEDS = [
     {"id": "events.general",
@@ -43,7 +56,8 @@ NEEDS = [
     {"id": "events.concerts",
      "any": [r"concerts?", r"gigs?", r"live music", r"tour dates?", r"touring", r"on tour",
              r"(?:who is|what bands are|which bands are) playing"],
-     "not": _FAMOUS + [r"virtual", r"online", r"livestream\w*", r"streamed", r"tickets?"],
+     "not": _FAMOUS + [r"virtual", r"online", r"livestream\w*", r"streamed", r"tickets?", r"world series", r"finals",
+                       r"playoffs?", r"championship", r"nba", r"nfl", r"mlb", r"nhl", r"world cup", r"league"],
      "answers": [
          "I can't see current tour dates, but Songkick, Bandsintown or Ticketmaster list concerts near you, and they'll "
          "alert you when artists you like announce a show. Venue websites often post smaller local gigs that the big "
@@ -82,7 +96,7 @@ NEEDS = [
      "any": [r"next (?:game|match|fixture|race|fight)", r"when (?:do|does|is|are) (?:the |they |their )?\w+(?: \w+)? (?:play|playing|game|match)",
              r"(?:game|match|fixture)s? (?:schedule|times?|tonight|today|this weekend)", r"who is playing tonight",
              r"(?:what time|when) is (?:the |their )?(?:game|match|kickoff|kick off)", r"their next game",
-             r"(?:team|season|league)'?s? schedule"],
+             r"(?:team|season|league)'?s? schedule", PLAY_NEXT_TEAM],
      "not": [r"tv", r"channel", r"stream\w*", r"watch", r"school", r"bus", r"train", r"sleep", r"work schedule"],
      "answers": [
          "I can't see live schedules, but the team's website or app, or the league's site, has the next game time, "
@@ -111,16 +125,44 @@ NEEDS = [
      ]},
     {"id": "events.scores",
      "any": [r"who (?:won|is winning)", r"final score", r"scores?", r"results?", r"standings", r"league table",
-             r"how (?:did|are) the \w+(?: \w+)? (?:do|doing)", r"(?:play|playing) next"],
-     "not": [r"credit score", r"test", r"exam", r"sat", r"blood", r"election", r"radio"],
+             r"how(?: did| are| were|'re) the \w+(?: \w+)? (?:do|doing|doin)"],
+     "not": [r"credit score", r"test", r"exam", r"sat", r"blood", r"election", r"radio"] + _AWARDS + _CONTESTS,
      "answers": [
          "I can't see live scores, but ESPN, BBC Sport or the league's own app has live scores, results and "
          "standings, and searching the team's name on Google shows the latest result at the top. Turn on alerts "
          "in the app to get your team's scores as they happen.",
      ]},
+    {"id": "events.awards",
+     "any": [r"who (?:won|wins|will win|is going to win|is nominated|got nominated|was nominated|took home)",
+             r"winners?", r"won", r"nominees?", r"nominated", r"nominations?", r"results?"],
+     "also": [_AWARDS],
+     "answers": [
+         "I can't see the latest results, but the award's official website and the ceremony's Wikipedia page list "
+         "the winner in every category as soon as it's announced, and a quick search shows the big ones at the top. "
+         "Nominees are usually announced a month or two before the ceremony.",
+     ]},
+    {"id": "events.tv_contest",
+     "any": [r"who (?:won|wins|will win|is going to win|is winning|went home|was eliminated|got eliminated|got voted off"
+             r"|was voted off|is still in|made it to the final)", r"winners?", r"won", r"eliminated", r"voted off",
+             r"finale", r"results?"],
+     "also": [_CONTESTS],
+     "answers": [
+         "I can't see the latest episodes, but the show's official website and social media post the result right "
+         "after it airs, and searching the show and season shows it at the top. If you haven't watched yet, stay off "
+         "social media until you do, since spoilers spread fast.",
+     ]},
+    {"id": "events.matchup",
+     # who is playing in or made the final (understanding/live_sports.py)
+     "any": [MATCHUP],
+     "not": [r"halftime", r"half time", r"sing\w*", r"perform\w*", r"anthem"],
+     "answers": [
+         "I can't see this season's results, but the league's official site or app, ESPN or BBC Sport show the "
+         "bracket and who has made it through, and searching the event's name on Google shows the matchup, date and "
+         "TV channel at the top.",
+     ]},
     {"id": "events.release",
      "any": [r"come out", r"comes out", r"coming out", r"release date", r"released", r"out yet", r"next season",
-             r"new season", r"when (?:is|does) (?:the )?(?:new|next) \w+(?: \w+){0,3} (?:come|coming|out|release|premiere\w*)"],
+             r"new season", r"when (?:is|does) (?:the |her |his |their |its )?(?:new|next) \w+(?: \w+){0,3} (?:come|coming|out|release|premiere\w*)"],
      "answers": [
          "Release dates often shift, so the studio's, publisher's or artist's official site and social media are the "
          "most reliable source, and Google shows the latest date at the top of a search. For shows and films, the "
