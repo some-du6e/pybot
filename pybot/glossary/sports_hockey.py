@@ -417,4 +417,111 @@ TERMS = [
     {"term": "pp", "aka": ["ppg", "pk", "shg", "eng"], "sense": _HOCKEY,
      "def": "In hockey stats PP means power play and PPG a power-play goal, PK is the penalty kill, SHG a short-handed "
             "goal and ENG an empty-net goal."},
+    # ---- Gear ----
+    {"term": "mouthguard", "aka": ["mouth guard", "mouthguards", "mouth guards", "mouthpiece"],
+     "def": "A mouthguard is a soft plastic cover for the teeth: athletes wear one in hockey, football, rugby and "
+            "boxing to cushion blows and protect the teeth, and dentists fit night guards for teeth grinding.",
+     "use": "A mouthguard cushions blows to the mouth and jaw, protecting the teeth and lips in contact sports like "
+            "hockey, football, rugby and boxing."},
+    {"term": "neck guard", "aka": ["neck guards", "neck protector", "neck protection"],
+     "def": "A neck guard is a padded, cut-resistant collar hockey players wear around the throat to protect it from "
+            "skate blades and sticks. It's required in most youth hockey and more and more adult and pro leagues.",
+     "use": "A neck guard protects a hockey player's throat from cuts by skate blades and sticks."},
+    {"term": "shin guards", "aka": ["shin guard", "shin pads", "shin pad"],
+     "def": "Shin guards protect the shins: in ice hockey they're hard-shelled pads from the top of the skate up over "
+            "the kneecap, and in soccer and field hockey they're thinner guards worn under the socks.",
+     "use": "Shin guards protect the shins and, in hockey, the knees from sticks, pucks, balls and kicks."},
+    {"term": "elbow pads", "aka": ["elbow pad"], "sense": _HOCKEY,
+     "def": "Hockey elbow pads have a hard cap over the elbow and padding down the forearm to protect against falls "
+            "on the ice, slashes and hits into the boards.",
+     "use": "Elbow pads protect a hockey player's elbows and forearms from falls on the ice, slashes and hits into "
+            "the boards."},
+    {"term": "shoulder pads", "aka": ["shoulder pad"], "sense": _HOCKEY,
+     "def": "Hockey shoulder pads protect the shoulders, collarbone, chest and upper back from checks, pucks and "
+            "falls, with lighter versions for rec players.",
+     "use": "Shoulder pads protect a hockey player's shoulders, collarbone, chest and upper back from checks, pucks and "
+            "falls."},
+    {"term": "hockey pants", "aka": ["breezers", "hockey breezers", "hockey shorts"],
+     "def": "Hockey pants, also called breezers, are padded shorts that cover the hips, thighs, tailbone and kidneys, "
+            "worn over the protective cup and under the socks and jersey."},
+    {"term": "jock", "aka": ["cup", "protective cup", "jill", "athletic cup"], "sense": _HOCKEY,
+     "def": "In hockey a jock is the athletic support with a hard protective cup that guards the groin, and the "
+            "women's version is a jill. It's the first piece of gear to put on."},
+    {"term": "cage", "aka": ["helmet cage", "face cage", "full cage", "visor", "face shield", "half visor"],
+     "sense": _HOCKEY + ["helmet"],
+     "def": "A cage is the wire face mask on a hockey helmet that protects the eyes, nose and teeth from pucks and "
+            "sticks. Youth players must wear a full cage or shield, and most pros wear a half visor."},
+    {"term": "hockey gloves", "aka": ["hockey glove"],
+     "def": "Hockey gloves are padded gauntlets that protect the hands, fingers and wrists from slashes and pucks, "
+            "with thin palms so players can still feel the stick."},
+    {"term": "blocker", "aka": ["goalie blocker", "catching glove", "trapper", "goalie glove", "goalie gloves"],
+     "sense": _HOCKEY,
+     "def": "A hockey goalie wears a blocker, a padded rectangular board on the stick hand for deflecting shots, and "
+            "a catching glove, or trapper, on the other hand, like a big baseball mitt for snagging pucks."},
+    {"term": "goalie stick", "aka": ["goalie sticks"],
+     "def": "A goalie stick has a wide paddle above a broad blade, so it covers more of the ice to stop low shots, "
+            "and goalies also use it to pass the puck and poke it away from attackers."},
+    {"term": "hollow", "aka": ["radius of hollow", "skate hollow"], "sense": ["skate", "skates", "sharpen",
+                                                                            "sharpening", "hockey", "blade"],
+     "def": "The hollow is the groove ground into the bottom of a skate blade, leaving two sharp edges. A deeper "
+            "hollow, like 1/2 inch, bites more for turns and stops, and a shallower one, like 3/4 inch, glides "
+            "faster."},
+    {"term": "lie", "aka": ["stick lie"], "sense": ["hockey stick", "stick", "blade"],
+     "def": "The lie is the angle between a hockey stick's shaft and its blade. The right lie lets the whole blade sit "
+            "flat on the ice in your normal stance, and players who skate low use a lower lie."},
+    {"term": "curve", "aka": ["blade curve", "stick curve"], "sense": ["hockey stick", "stick", "blade"],
+     "def": "The curve is the bend in a hockey stick's blade, which helps you lift and control the puck. Heel curves "
+            "suit slap shots, toe curves quick wrist shots and dangles, and the NHL caps it at 3/4 inch."},
+    {"term": "hockey sweater", "aka": ["hockey jersey", "sweater"], "sense": _HOCKEY,
+     "def": "Hockey players often call their jersey a sweater, from the days when teams really wore wool sweaters. "
+            "Captains have a C sewn on the front and alternates an A."},
+    # ---- Cousins of hockey ----
+    {"term": "shinny",
+     "def": "Shinny is informal pickup hockey on a pond or at an open rink, with no referees, no hitting and usually "
+            "no lifting the puck, and teams picked on the spot by tossing sticks into a pile."},
+    {"term": "ringette",
+     "def": "Ringette is a Canadian ice sport like hockey, played mostly by girls and women, where players use "
+            "straight sticks to pass and shoot a rubber ring, and nobody may carry the ring over a blue line."},
+    {"term": "broomball",
+     "def": "Broomball is a hockey-like game played on ice in shoes instead of skates, with broom-shaped sticks and a "
+            "small ball, popular in rec leagues in Canada and the northern US."},
+    {"term": "floorball", "aka": ["floor hockey", "unihockey"],
+     "def": "Floorball, or floor hockey, is played indoors with light plastic sticks and a plastic ball full of holes, "
+            "five skaters and a goalie a side, with no body checking. It's big in Sweden, Finland and Switzerland."},
+    {"term": "underwater hockey", "aka": ["octopush"],
+     "def": "Underwater hockey, or octopush, is played on the bottom of a swimming pool by teams of six with masks, "
+            "snorkels and fins, who push a heavy puck along the floor with short sticks into the other team's goal."},
+    {"term": "table hockey", "aka": ["bubble hockey", "rod hockey"],
+     "def": "Table hockey is a tabletop game where players twist and slide rods to move little hockey players and "
+            "shoot a puck. Bubble hockey is a version under a clear dome, a classic in arcades and bars."},
+    # ---- Field hockey ----
+    {"term": "drag flick", "aka": ["drag flicks", "drag flicker"],
+     "def": "A drag flick is field hockey's power shot from a penalty corner: the player drags the ball along the "
+            "ground with the stick, then slings it into the air toward goal at around 75 mph."},
+    {"term": "shooting circle", "aka": ["striking circle", "the d", "the circle"], "sense": ["field hockey", "hockey",
+                                                                                            "goal", "shot", "shoot"],
+     "def": "The shooting circle, or D, is the semicircle in front of each field hockey goal. A goal only counts if "
+            "an attacker plays the ball from inside it."},
+    {"term": "green card", "aka": ["green cards"], "sense": ["field hockey", "hockey", "umpire", "card", "cards"],
+     "def": "In field hockey a green card is a warning that also sends the player off for two minutes, while a yellow "
+            "card means five or ten minutes off and a red card a permanent send-off."},
+    {"term": "long corner", "aka": ["long corners"],
+     "def": "A long corner is a field hockey restart given when a defender sends the ball over their own back line by "
+            "accident; the attackers restart on the 23 m line, level with where it went out."},
+    {"term": "obstruction", "sense": ["field hockey", "hockey", "ball", "stick", "foul"],
+     "def": "Obstruction in field hockey is using your body or stick to block an opponent from the ball when you "
+            "aren't playing it yourself, like shielding it with your back to them. It's a foul and gives a free "
+            "hit."},
+    {"term": "reverse stick", "aka": ["reverse stick hit", "reverse hit"],
+     "def": "A reverse stick shot or pass in field hockey is played on the left side of the body with the stick turned "
+            "over, since only the flat face may touch the ball."},
+    {"term": "aerial", "aka": ["aerial pass", "aerials"], "sense": ["field hockey", "hockey", "stick", "pass"],
+     "def": "An aerial is a field hockey pass lifted high over the field with a scoop or flick to land far "
+            "downfield, and the first player under it must get 5 meters of space to receive it."},
+    {"term": "penalty stroke", "aka": ["penalty strokes"],
+     "def": "A penalty stroke in field hockey is a one-on-one shot at the goalkeeper from a spot 6.4 m out, given for "
+            "a foul that stops a likely goal."},
+    {"term": "free hit", "aka": ["free hits"], "sense": ["field hockey", "hockey", "stick", "umpire"],
+     "def": "A free hit restarts field hockey after a foul: the ball is hit or pushed from where the foul happened, "
+            "and opponents must stand 5 meters away."},
 ]
