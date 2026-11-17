@@ -1,8 +1,8 @@
-"""Jobs in film, TV, theater, music and games: "What is the role of a theater director?", "What does a
-stage manager do?", "What's a foley artist?". Each definition says what the job does day to day, in the
-field's own words (play, film, set, show), so "What does a gaffer do on a film set?" still gets it.
-How to become one is in pybot/knowledge/work/become.py; directors and producers in general are
-pybot/knowledge/entertainment/origins.py and screen.py."""
+"""Jobs in film, TV, theater, music and games: "What does a dramaturg do?", "Who is the gaffer on a film?",
+"What's a foley artist?". Each definition says what the job does day to day, in the field's own words (play,
+film, set, show), so "What does a gaffer do on a film set?" still gets it. How to become one is in
+pybot/knowledge/work/become.py; directors and producers in general are pybot/knowledge/entertainment/origins.py
+and screen.py."""
 
 TERMS = [
     # ---- theater ----

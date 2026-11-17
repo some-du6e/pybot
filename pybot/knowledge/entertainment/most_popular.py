@@ -1,10 +1,11 @@
-"""The single most popular one of a kind: "I'm a big fan of superhero movies. What's the most popular one?",
-"Which board game is the most popular?", "What's the most popular anime?", "most watched TV show ever". These
-used to get the kind's list of picks (qualified.py, the examples lists), which never says which one is on
-top. Each answer names the one first, says by what measure, then the runners-up.
+"""The single most popular one of a kind, when a fan names the kind and asks which one is on top ("Which Marvel
+film did the best?", "What's the biggest anime ever?", "Top board game of all time?"). These used to get the
+kind's list of picks (qualified.py, the examples lists), which never says which one is on top. Each answer
+names the one first, says by what measure, then the runners-up.
 
 "Popular right now" asks are the trends rows' (_NOW); phrasings with the words in a row ("highest grossing
-film", "best selling video game") are facts.py's and games.py's, and these rows take the other word orders."""
+film", "best selling video game") are facts.py's and games.py's, and these rows take the other word orders.
+The top superhero film is scene_facts.py's."""
 
 _MOST = ["most popular", "most famous", "most watched", "most viewed", "most streamed", "most loved",
          "most successful", "most iconic", "most well known", "best known", "biggest", "highest grossing",
@@ -17,15 +18,6 @@ _NOW = ["right now", "currently", "at the moment", "these days", "lately", "this
 _FILM = ["movie", "movies", "film", "films"]
 
 ENTRIES = [
-    {"id": "ent.most.superhero_movie",
-     "any": _MOST,
-     "also": [["superhero", "superheroes", "marvel", "mcu", "avengers"], _FILM],
-     "not": _NOW + ["dc", "batman", "superman", "character*", "actor*", "actress*", "villain*"],
-     "weight": 0.15,
-     "answers": ["Avengers: Endgame (2019) is the most popular superhero movie, earning about $2.8 billion "
-                 "worldwide, more than any other superhero film and second only to Avatar overall. Among fans and "
-                 "critics, The Dark Knight (2008) is usually rated the best."],
-     "ask": ""},
     {"id": "ent.most.dc_movie",
      "any": _MOST,
      "also": [["dc", "batman", "superman", "dceu", "wonder woman"], _FILM],

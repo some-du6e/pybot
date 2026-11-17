@@ -1,7 +1,8 @@
-"""What makes a good one: "What makes a good video game story?", "What makes a good horror movie?",
-"What are the elements of a good board game?", "What do you think makes a TV show good?". These used to
-get the ask-for-details reply, or a list of titles from the qualified rows ("games with great stories").
-Each answer names the two or three qualities that matter, then one or two titles that show them.
+"""What makes a good one: the qualities behind a good game story, film, horror film, board game, TV show,
+podcast, villain, musical, book or song ("Why do some games have such great plots?", "What separates a great
+horror film from a bad one?"). These used to get the ask-for-details reply, or a list of titles from the
+qualified rows. Each answer names the two or three qualities that matter, then one or two titles that show
+them.
 
 Every entry needs a craft ask (_CRAFT); "popular", "rated" and "cost" asks are someone else's (why popular
 is the venues tables', ratings are screen.py's). The specific kinds (horror, comedy, game stories) carry more

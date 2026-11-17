@@ -1,9 +1,10 @@
-"""Events people ask exist or are coming up: "I'm looking for information about board game tournaments. Do
-they exist?", "Are there any food festivals happening soon?", "Do chess tournaments still happen?", "Is
-Oktoberfest worth it?". These used to get the ask-for-details reply or a wrong topic (wine styles for wine
-festivals, food ideas for food festivals). Each answer says yes, names the big ones with where and when,
-and says how to find a local one. Music and film festivals are the venues tables'; fan conventions
-(Comic-Con, PAX, anime cons) are insider.py's."""
+"""Events people ask exist or are coming up: tournaments (chess, video games, trading cards, poker)
+and festivals (beer, wine, comedy, fringe, renaissance faires, balloons), as in "Do people play chess
+competitively?", "Any good beer fests this fall?", "Is Oktoberfest worth it?". These used to get the
+ask-for-details reply or a wrong topic (wine styles for a wine festival, meal ideas for a food festival). Each
+answer names the big ones with where and when and says how to find a local one, opening with "Yes" only for a
+yes/no ask. Music and film festivals are the venues tables'; fan conventions (Comic-Con, PAX, anime cons) are
+insider.py's; board game tournaments and food festivals are scene_facts.py's."""
 
 import re
 
@@ -45,18 +46,6 @@ def _yes(lead, body):
 
 ENTRIES = [
     # ---- tournaments ----
-    {"id": "ent.events.board_game_tournaments",
-     "any": _TOURNEY,
-     "also": [["board game", "board games", "boardgame*", "tabletop game*", "catan", "settlers of catan", "scrabble",
-               "carcassonne", "monopoly", "ticket to ride"], _INFO],
-     "not": _PREP + ["video game*", "chess", "esports", "e sports", "card game*", "pokemon", "magic the gathering",
-             "online casino*"],
-     "weight": 0.1,
-     "answers": [_yes("Yes, they do.", "Catan, Scrabble and Carcassonne have national and world championships, Monopoly has held world "
-                          "championships too, and big conventions like Gen Con in Indianapolis every August and Spiel in "
-                          "Essen, Germany, every October run hundreds of tournaments. Local game stores and board game "
-                          "cafes also host regular tournament nights, the easiest way to start.")],
-     "ask": ""},
     {"id": "ent.events.chess_tournaments",
      "any": _TOURNEY + ["olympiad", "rated games", "rated game", "chess club*"],
      "also": [["chess"], _INFO],
@@ -103,18 +92,6 @@ ENTRIES = [
                           "around the clock, and many bars host free poker leagues.")],
      "ask": ""},
     # ---- festivals ----
-    {"id": "ent.events.food_festivals",
-     "any": ["food festival*", "food fest", "food fests", "food fair*", "culinary festival*", "street food festival*",
-             "food truck festival*", "food truck rall*", "bbq festival*", "barbecue festival*", "chili cook off*",
-             "taste of chicago", "food event*", "foodie event*", "foodie festival*"],
-     "also": [_INFO],
-     "not": _TIPS + ["vendor*", "sell", "selling", "booth", "stall", "permit*"],
-     "weight": 0.15,
-     "answers": [_yes("Yes,", "food festivals run all year, mostly from spring to fall. Big US ones include the Taste of "
-                          "Chicago, Epcot's International Food & Wine Festival in Florida from late summer into fall and "
-                          "the Memphis in May barbecue contest, and most cities hold food truck, barbecue and street-food "
-                          "festivals. Your city's events calendar or Eventbrite lists the next ones near you.")],
-     "ask": ""},
     {"id": "ent.events.food_festival_tips",
      "any": ["food festival*", "food fest", "food fests", "food fair*", "street food festival*", "food truck festival*",
              "taste of chicago", "bbq festival*", "barbecue festival*"],

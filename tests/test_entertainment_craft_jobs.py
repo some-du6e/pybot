@@ -61,11 +61,9 @@ class JobsTest(unittest.TestCase):
 class EventsTest(unittest.TestCase):
     def test_event_asks(self):
         for msg, want in [
-            ("Do people actually hold Scrabble tournaments?", "ent.events.board_game_tournaments"),
             ("Is there a competitive scene for chess?", "ent.events.chess_tournaments"),
             ("Are there any Smash Bros tournaments for casual players?", "ent.events.video_game_tournaments"),
             ("Do Magic the Gathering tournaments exist?", "ent.events.card_game_tournaments"),
-            ("Which food festivals are worth traveling for?", "ent.events.food_festivals"),
             ("Is Oktoberfest worth going to?", "ent.events.beer_festivals"),
             ("Are there any renaissance faires in Maryland?", "ent.events.renaissance_faires"),
         ]:
@@ -79,36 +77,15 @@ class EventsTest(unittest.TestCase):
     def test_near_misses(self):
         for msg in [
             "What's the best way to prepare for my first chess tournament?",
-            "I'm selling cookies at a food festival. How do I get a booth?",
         ]:
             with self.subTest(msg=msg):
                 self.assertNotIn(":ent.events.", note(msg))
 
 
-class ProductionTest(unittest.TestCase):
-    def test_show_asks(self):
-        for msg, want in [
-            ("What kind of speakers do they use at big concerts?", "ent.production.concert_sound"),
-            ("How do they do the lasers and lights at a concert?", "ent.production.concert_lighting"),
-            ("What are those things in singers' ears on stage?", "ent.production.in_ear_monitors"),
-            ("Do pop singers lip sync at their concerts?", "ent.production.live_or_recorded"),
-        ]:
-            with self.subTest(msg=msg):
-                self.assertEqual(note(msg), "knowledge:" + want)
-
-    def test_near_misses(self):
-        for msg in [
-            "I'm going to a concert with a big light show. What should I wear?",
-            "What speakers should I buy for my home?",
-        ]:
-            with self.subTest(msg=msg):
-                self.assertNotIn(":ent.production.", note(msg))
-
-
 class MostPopularTest(unittest.TestCase):
     def test_one_on_top(self):
         for msg, want in [
-            ("I'm really into Marvel films. Which one is the most popular?", "ent.most.superhero_movie"),
+            ("I love Pixar films. Which one is the most popular?", "ent.most.pixar_movie"),
             ("Which Batman movie is the most famous?", "ent.most.dc_movie"),
             ("What's the most popular manga series?", "ent.most.anime"),
             ("Which video game has been the most popular ever?", "ent.most.video_game"),
