@@ -45,7 +45,10 @@ ENTRIES = [
               ["gym", "workout", "workouts", "work out", "working out", "exercise", "exercises", "fitness",
                "training", "weights", "strength"]],
      "not": _COMPARE + _SPORTS + ["sore", "soreness", "recovery", "recover", "foam roller*", "massage gun*",
-                                  "yoga", "pilates", "kids", "children", "or join a gym", "or a gym"],
+                                  "yoga", "pilates", "kids", "children", "or join a gym", "or a gym",
+                                  # "a workout at home without equipment" wants bodyweight moves (fitness.home)
+                                  "without equipment", "no equipment", "without any equipment", "bodyweight",
+                                  "body weight"],
      "answers": ["Start small: a pair of adjustable dumbbells, a few resistance bands, a yoga mat and a jump rope "
                  "cover almost every exercise for a few hundred dollars. Add a doorway pull-up bar and an "
                  "adjustable bench next, and a kettlebell for swings. A squat rack and barbell only make sense once "

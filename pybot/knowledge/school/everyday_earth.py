@@ -175,6 +175,15 @@ ENTRIES = [
                  "in winter and up in summer, and turn devices off at the wall. Take shorter showers, fix drips, and "
                  "run the dishwasher and washing machine only when full. Buy less and buy used, repair what breaks, "
                  "recycle, and compost food scraps."]},
+    {"id": "school.earth.save_water",
+     "any": ["save water", "saving water", "use less water", "conserve water", "conserving water", "waste less water",
+             "reduce water use", "reduce my water use", "cut water use", "cut down on water", "water saving",
+             "save water at home", "use less water at home"],
+     "not": ["garden", "lawn", "plants", "pool", "car", "bill", "bills", "drought restrictions"],
+     "answers": ["Take shorter showers and fit a low-flow showerhead, turn the tap off while brushing your teeth, and "
+                 "fix drips and running toilets, which can waste hundreds of liters a day. Run the dishwasher and "
+                 "washing machine only when they're full, keep a jug of cold water in the fridge instead of running "
+                 "the tap, and catch rainwater or leftover cooking water for your plants."]},
     # ---- pollution and the environment ----
     {"id": "school.env.less_plastic",
      "any": ["use less plastic", "less plastic", "reduce plastic", "reducing plastic", "cut down on plastic",

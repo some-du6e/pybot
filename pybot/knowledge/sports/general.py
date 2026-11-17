@@ -263,6 +263,8 @@ ENTRIES += [
     {"id": "sports.sportsmanship",
      "any": ["sportsmanship", "good sport", "sore loser*", "good loser", "gracious loser", "good sportsman*", "sportsmanlike",
              "unsportsmanlike", "lose gracefully", "losing gracefully", "handle losing", "deal with losing"],
+     # "what's a good sport for someone who isn't athletic?" picks a sport (school.fitness.first_sport)
+     "not": ["good sport for", "good sport to", "a good sport if", "good sport that"],
      "answers": ["Being a good sport means playing fair, respecting opponents, teammates and officials, and handling both "
                  "wins and losses with grace. After a loss, shake hands and congratulate the other side even when it "
                  "stings, keep your frustration off the field, and talk about what you can learn instead of blaming the "

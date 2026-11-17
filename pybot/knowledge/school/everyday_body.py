@@ -105,6 +105,32 @@ ENTRIES = [
                  "and encouragement, and families who play music or sport together pass on the habit too, so "
                  "thousands of hours of practice matter more than most head starts."],
      "ask": ""},
+    # ---- nutrition and exercise ----
+    {"id": "school.nutrition.vegetarian_protein",
+     "any": ["vegetarian", "vegan", "plant based", "plant-based", "do not eat meat", "no meat", "without meat",
+             "stopped eating meat", "quit eating meat", "give up meat", "gave up meat", "giving up meat"],
+     "also": [["protein", "proteins", "enough protein"]],
+     "not": _PETS + ["recipe", "recipes", "dinner", "dinners", "meal plan", "restaurant", "powder", "shake*"],
+     "answers": ["You can get plenty without meat: lentils (about 18 g per cooked cup), beans, chickpeas, tofu, "
+                 "tempeh, edamame, seitan, quinoa, nuts, seeds and peanut butter, plus eggs, Greek yogurt and cottage "
+                 "cheese if you eat them. Most adults need about 0.8 g of protein per kg of body weight a day, roughly "
+                 "50 to 60 g, so a portion of beans, tofu or eggs at each meal plus a snack like nuts covers it, and "
+                 "a mix of beans and grains over the day gives you all the essential amino acids."]},
+    {"id": "school.fitness.first_sport",
+     "any": ["good sport for", "best sport for", "sport for someone", "sport for me", "which sport", "what sport",
+             "sport to try", "sport to start", "easy sport", "easiest sport", "sport for beginners",
+             "sport for adults", "sports for beginners", "sports for adults", "sport to pick up", "sport to take up",
+             "good sports for", "best sports for"],
+     "also": [["not very athletic", "not athletic", "unathletic", "beginner", "beginners", "out of shape",
+               "not sporty", "clumsy", "never played", "adult", "adults", "easy", "easiest", "try", "take up",
+               "pick up", "not good at sports", "bad at sports", "uncoordinated", "overweight"]],
+     "not": _PETS + ["my son", "my daughter", "my kid", "my child", "kids", "children", "toddler", "watch",
+                     "betting", "bet on", "fan"],
+     "answers": ["Swimming, cycling, hiking, golf, bowling, table tennis, pickleball and badminton are good places to "
+                 "start: easy to learn, gentle on the joints and fun at any fitness level. Many towns have beginner "
+                 "leagues and social clubs for pickleball, kickball and volleyball, and a martial arts or dance class "
+                 "builds coordination from scratch. Pick whichever sounds most fun, since that's the one you'll stick "
+                 "with."]},
     # ---- human body ----
     {"id": "school.body.knuckle_cracking",
      "any": ["crack my knuckles", "cracking my knuckles", "cracking knuckles", "crack knuckles", "knuckle cracking",

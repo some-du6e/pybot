@@ -331,6 +331,12 @@ LANDS = [
      "school.arts.famous_painters"),
     ("How can I make my speakers sound better?", "school.sound.speakers_better"),
     ("I always feel tired in the afternoon. How can I have more energy?", "school.health.afternoon_slump"),
+    # misfires found after batch 3
+    ("What's a good workout I can do at home without equipment?", "fitness.home.full_body"),
+    ("What's a good sport for someone who isn't very athletic?", "school.fitness.first_sport"),
+    ("What are some easy ways to save water at home?", "school.earth.save_water"),
+    ("I'm a vegetarian. How can I get enough protein?", "school.nutrition.vegetarian_protein"),
+    ("I just went vegan. Am I getting enough protein?", "school.nutrition.vegetarian_protein"),
 ]
 
 NEAR_MISSES = [
@@ -434,6 +440,11 @@ NEAR_MISSES = [
     "How do I connect my Bluetooth speaker?",
     "What's a good phone case for an iPhone 15?",
     "Why do I fall asleep on the train?",
+    "What do I need for a home gym?",
+    "How can I be a good sport when my team loses?",
+    "What sport should my kid try?",
+    "How can I lower my water bill?",
+    "What are some good vegetarian dinner recipes?",
 ]
 
 # Entry ids this sweep added (events.general is the live module's, reached by a fix).
