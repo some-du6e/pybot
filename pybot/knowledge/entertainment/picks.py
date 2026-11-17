@@ -8,7 +8,9 @@ ENTRIES = [
              "must watch movie*", "best movies of all time", "best films of all time", "greatest movies",
              "greatest films", "movies everyone should see", "movies everyone should watch", "all time classics",
              "old hollywood"],
-     "not": ["kids", "children", "family", "christmas", "horror", "disney", "streaming service*"],
+     "not": ["kids", "children", "family", "christmas", "horror", "disney", "streaming service*", "digitiz*",
+             "convert*", "develop*", "transfer*", "camera*", "vhs", "tape", "tapes", "home movie*", "roll", "rolls",
+             "negative*", "scan*", "projector*", "restore"],
      "weight": 0.1,
      "answers": ["Must-see classics include Casablanca, The Godfather, Citizen Kane, Singin' in the Rain, Psycho, 12 "
                  "Angry Men, Lawrence of Arabia, Some Like It Hot and It's a Wonderful Life. If you only watch two, "
@@ -93,4 +95,107 @@ ENTRIES = [
      "answers": ["Use JustWatch or Reelgood to see what's new across all your streaming services, check the Top 10 "
                  "rows in Netflix and other apps, and browse critics' picks on Rotten Tomatoes. Letterboxd for films "
                  "and Serializd for TV show what friends are watching and rating."]},
+]
+
+# ---- TV by genre: "I'm looking for a good mystery show." (first match wins, most specific first) ----
+_TV_GENRES = [
+    (("true crime",), "Gripping true crime docuseries include The Staircase, Making a Murderer, The Jinx, Tiger King and "
+                      "American Murder: The Family Next Door."),
+    (("k drama*", "korean drama*", "korean show*"), "Great K-dramas to start with are Crash Landing on You, Squid Game, "
+                                                    "Extraordinary Attorney Woo, Reply 1988, Business Proposal and "
+                                                    "Goblin."),
+    (("mystery", "mysteries", "detective*", "whodunit*", "murder mystery"),
+     "Great mystery shows include Only Murders in the Building, Sherlock, Broadchurch, Mare of Easttown, Poker Face, "
+     "True Detective (season 1) and Agatha Christie's Poirot."),
+    (("crime", "gangster*", "mafia", "heist*"), "Top crime dramas are Breaking Bad, The Wire, The Sopranos, Ozark, "
+                                                "Narcos, Fargo and Mindhunter."),
+    (("spy", "espionage"), "Great spy series are Slow Horses, The Americans, Killing Eve, The Night Agent, Homeland and "
+                           "The Bureau."),
+    (("medical", "hospital", "doctor show*"), "Top medical dramas are The Pitt, Grey's Anatomy, House, ER, Scrubs and "
+                                              "The Good Doctor."),
+    (("legal", "lawyer*", "courtroom"), "Great legal shows are Suits, Better Call Saul, The Good Wife, The Lincoln "
+                                        "Lawyer and How to Get Away with Murder."),
+    (("superhero*",), "The best superhero series are The Boys, Invincible, Daredevil, Loki, WandaVision and Peacemaker."),
+    (("sci fi", "science fiction", "scifi", "space"), "Great sci-fi shows are Severance, Black Mirror, The Expanse, "
+                                                      "Andor, Dark, Silo, Fallout and Stranger Things."),
+    (("fantasy", "dragons", "magic"), "Top fantasy series are Game of Thrones, House of the Dragon, Arcane, The Witcher, "
+                                      "The Wheel of Time and His Dark Materials."),
+    (("horror", "scary", "creepy"), "Scary shows worth bingeing are The Haunting of Hill House, Midnight Mass, "
+                                    "Yellowjackets, Stranger Things, From and The Walking Dead."),
+    (("historical", "period drama*", "period piece*", "history"), "Great period dramas are Shogun, The Crown, Downton "
+                                                                  "Abbey, Bridgerton, Peaky Blinders, Chernobyl and "
+                                                                  "The Last Kingdom."),
+    (("war",), "The best war series are Band of Brothers, The Pacific, Masters of the Air and Generation Kill."),
+    (("romance", "romantic", "love story", "love stories"), "Romantic series to fall for include Bridgerton, Normal "
+                                                            "People, Outlander, Heartstopper, Virgin River and Emily "
+                                                            "in Paris."),
+    (("action",), "Action-packed series include Reacher, The Boys, Jack Ryan, Daredevil, 24 and Invincible."),
+    (("animated", "cartoon*", "animation"), "Top animated series are Arcane, Avatar: The Last Airbender, BoJack "
+                                            "Horseman, Rick and Morty, The Simpsons and Bluey."),
+    (("comedy", "comedies", "funny", "sitcom*", "laugh"), "The best comedy series include The Office, Parks and "
+                                                          "Recreation, Brooklyn Nine-Nine, Schitt's Creek, Abbott "
+                                                          "Elementary, Ted Lasso and Friends."),
+    (("drama", "dramas"), "Acclaimed dramas include Succession, The Bear, The Crown, Mad Men, The Sopranos, The Last of "
+                          "Us and This Is Us."),
+]
+_TV_GENRE_WORDS = [w for names, _ in _TV_GENRES for w in names]
+
+
+def _tv_genre(turn, ctx):
+    from ..entertainment import _match_first
+    return _match_first(turn, _TV_GENRES)
+
+
+# ---- video games by platform: "What's a good game for the PS5?" ----
+_PLATFORMS = [
+    (("ps5", "ps4", "playstation", "play station"),
+     "Top PlayStation games are Astro Bot, Marvel's Spider-Man 2, God of War Ragnarök, Ghost of Tsushima, Elden Ring, "
+     "Final Fantasy VII Rebirth and Gran Turismo 7. Astro Bot is pure joy for anyone, and God of War is the epic pick."),
+    (("switch", "nintendo"),
+     "The best Switch games are Zelda: Tears of the Kingdom, Mario Kart, Super Mario Odyssey, Animal Crossing, Super "
+     "Smash Bros. Ultimate and Pokémon, and on the Switch 2, Mario Kart World and Donkey Kong Bananza."),
+    (("xbox", "game pass"),
+     "Top Xbox games are Forza Horizon 5, Halo Infinite, Indiana Jones and the Great Circle, Starfield, Sea of Thieves "
+     "and Gears 5, with hundreds more on Game Pass for a monthly fee."),
+    (("pc", "steam", "computer", "laptop"),
+     "Top PC games are Baldur's Gate 3, Cyberpunk 2077, Elden Ring, Hades II, The Witcher 3, Counter-Strike 2 and "
+     "Stardew Valley, and Steam sales make them much cheaper."),
+    (("phone", "mobile", "iphone", "android", "ipad", "tablet"),
+     "Great phone games are Monument Valley, Stardew Valley, Clash Royale, Pokémon Go, Alto's Odyssey and Genshin "
+     "Impact, and the free NYT Games app has Wordle and the crossword."),
+    (("vr", "quest", "oculus", "virtual reality"),
+     "The best VR games are Beat Saber, Superhot VR, Walkabout Mini Golf, Asgard's Wrath 2, Pistol Whip and Half-Life: "
+     "Alyx on PC."),
+]
+
+
+def _platform(turn, ctx):
+    from ..entertainment import _match_first
+    return _match_first(turn, _PLATFORMS)
+
+
+ENTRIES += [
+    {"id": "ent.picks.tv_by_genre",
+     "any": _TV_GENRE_WORDS,
+     "also": [["tv show*", "shows", "series", "tv", "sitcom*", "docuseries", "a show", "show to watch", "show to binge",
+               "binge", "k drama*", "korean drama*"]],
+     "not": ["movie", "movies", "film", "films", "book", "books", "novel*", "podcast*", "game", "games", "song*",
+             "anime", "reality", "documentar*", "cooking", "talk show*", "game show*", "kids", "children", "teen*",
+             "family", "fashion show*", "art show*", "trade show*", "car show*", "dog show*", "show me", "tv stand*",
+             "tv mount*", "smart tv*", "magic show*", "comedy show*", "comedy club*", "stand up"],
+     "answers": [_tv_genre],
+     "ask": "Do you want something light or something gripping?"},
+    {"id": "ent.picks.games_by_platform",
+     "any": ["ps5", "ps4", "playstation", "nintendo switch", "switch game*", "switch 2", "for the switch", "on the switch",
+             "for switch", "on switch", "nintendo", "xbox", "game pass", "pc game*", "steam", "games on my pc",
+             "phone game*", "mobile game*", "games on my phone", "game on my phone", "iphone game*", "android game*",
+             "ipad game*", "tablet game*", "quest game*", "vr game*", "virtual reality game*", "for my pc",
+             "on my pc", "for pc", "on pc", "computer game*"],
+     "also": [["game", "games"], ["good", "best", "recommend*", "suggest*", "top", "fun", "new", "should i play",
+                                  "what to play", "worth playing", "must play", "favorite"]],
+     "not": ["year old", "years old", "kid", "kids", "child", "children", "son", "daughter", "toddler*", "co op",
+             "coop", "two player", "2 player", "relaxing", "cozy", "cosy", "retro", "board game*", "card game*",
+             "console", "buy a", "which console", "vs", "versus", "or a", "or an", "gaming pc"],
+     "answers": [_platform],
+     "ask": "What kinds of games do you usually enjoy?"},
 ]

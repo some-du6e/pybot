@@ -256,9 +256,15 @@ ENTRIES = [
      "any": ["game night*", "games night*", "board game night*", "board game party"],
      "also": [["plan", "planning", "host", "hosting", "organize", "organise", "throw", "tips", "how do i", "set up",
                "run", "ideas"]],
-     "not": ["family", "kids", "children", "all ages"],
+     "not": ["family", "kids", "children", "all ages", "snack*", "food", "eat", "serve", "drinks"],
      "answers": ["Pick two or three games of different lengths, like a quick party game such as Codenames to warm up "
                  "and a longer one like Catan, and learn the rules beforehand so you can teach each in five minutes. "
                  "Keep snacks easy and not greasy, and plan for six to eight people around one table."],
      "ask": "How many people are coming?"},
+    {"id": "ent.games.game_night_snacks",
+     "any": ["game night*", "games night*", "board game night*", "board game party", "poker night*", "trivia night*"],
+     "also": [["snack*", "food", "eat", "serve", "drinks", "menu", "nibbles"]],
+     "answers": ["Pick snacks you can eat one-handed that won't grease the cards: popcorn, pretzels, veggies and dip, "
+                 "sliders, pigs in a blanket, a cheese and charcuterie board, and cookies or brownies. Set them on a "
+                 "side table so the game stays clear."]},
 ]

@@ -770,6 +770,7 @@ PREFIX_EXCEPTIONS = {
     "stain": "stainless",
     "taxi": "taxing taxidermy taxidermist taxidermists",
     "tent": "tenth tenths tentative tentatively tentacle tentacles",
+    "thrill": "thriller thrillers",
     "tire": "tired tiredness tiresome tireless tirelessly",
     "trail": "trailer trailers trailblazer trailblazers trailblazing",
     "tram": "trampoline trampolines trample trampled trampling tramp tramps",

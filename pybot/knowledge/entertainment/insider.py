@@ -13,17 +13,17 @@ ENTRIES = [
                  "sit just off stage, and a stage manager calls every light and scene change from a headset. Many "
                  "theaters run backstage tours, and fans can meet the cast at the stage door after the show."]},
     {"id": "ent.insider.film_set",
-     "any": ["film set*", "movie set*", "set of a movie", "set of a film", "on set", "film shoot*", "movie shoot*",
-             "filming a movie", "making of a movie", "behind the scenes"],
+     "any": ["film set*", "movie set*", "set of a movie", "set of a film", "film shoot*", "movie shoot*",
+             "filming a movie", "making of a movie", "on a movie set", "on a film set", "tv set*"],
      "also": [_LIKE + ["work", "works", "happens", "how long", "day on"]],
-     "not": ["concert*", "theater", "theatre", "broadway", "musical*", "tv set", "set up", "set the"],
+     "not": ["concert*", "theater", "theatre", "broadway", "musical*", "set up", "set the", "buy", "smart tv"],
      "answers": ["A film set involves a lot of waiting: a crew of dozens to hundreds sets up lights, cameras and sound "
                  "for every shot, and each scene is filmed many times from different angles, so a 12-hour day may "
                  "produce only a few minutes of the finished film. Actors rest in trailers between setups while the "
                  "assistant director keeps it all on schedule."]},
     {"id": "ent.insider.conventions",
      "any": ["comic con*", "comiccon*", "comic convention*", "gaming convention*", "game convention*", "fan convention*",
-             "anime convention*", "fan expo", "pax", "gamescom", "convention*"],
+             "anime convention*", "fan expo", "pax", "gamescom", "comics convention*", "cosplay convention*"],
      "also": [_LIKE + ["big ones", "biggest", "popular", "best", "famous", "any good", "happening", "where"]],
      "not": ["bring", "pack", "wear", "geneva convention*", "work convention*", "business", "sales", "trade show*",
              "naming convention*", "convention center", "conventional"],
@@ -53,15 +53,16 @@ ENTRIES = [
                  "quickly."]},
     {"id": "ent.insider.streaming_money",
      "any": ["streaming service*", "streaming platform*", "netflix", "streamers", "spotify", "disney plus", "hulu"],
-     "also": [["make money", "earn money", "profit*", "business model", "pay for", "afford", "revenue", "how do they make"]],
+     "also": [["make money", "earn money", "profit*", "business model", "revenue", "how do they make"]],
      "not": ["artist*", "musician*", "creator*", "youtuber*", "twitch", "save money", "cheaper", "cancel"],
      "answers": ["Mostly from monthly subscriptions, plus cheaper ad-supported plans that also earn from commercials; "
                  "Netflix alone has more than 300 million paying members. They spend billions on original shows and "
                  "films to keep people from cancelling, and Amazon and Apple also use streaming to sell their other "
                  "products."]},
     {"id": "ent.insider.charts",
-     "any": ["billboard chart*", "billboard hot 100", "hot 100", "billboard 200", "music charts", "the charts",
-             "top 40", "uk charts", "spotify charts", "number one song", "number 1 song"],
+     "any": ["billboard chart*", "billboard hot 100", "hot 100", "billboard 200", "music charts", "music chart",
+             "top 40", "uk charts", "official charts", "spotify charts", "number one song", "number 1 song",
+             "pop charts"],
      "also": [["how", "work", "works", "decided", "counted", "calculated", "what is", "what are", "mean"]],
      "answers": ["The Billboard Hot 100 ranks the week's most popular songs in the US by combining streams, radio "
                  "airplay and sales, and the Billboard 200 does the same for albums. Streaming counts the most today, "

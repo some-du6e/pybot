@@ -102,6 +102,30 @@ def _streaming(turn, ctx):
         return body + ". " + verdict
     return verdict + " " + body + "."
 
+# Monthly US prices as of 2025, rounded: "How much does Disney Plus cost?"
+_PRICES = [
+    (("netflix",), "Netflix's US plans run about $8 a month with ads, $18 for Standard and $25 for Premium with 4K."),
+    (("disney plus", "disney"), "Disney+ costs about $12 a month with ads or $19 without in the US, and the Disney+, "
+                                "Hulu and HBO Max bundle saves a lot if you want more than one."),
+    (("hulu",), "Hulu costs about $12 a month with ads or $19 without, and Hulu + Live TV is around $90."),
+    (("hbo max", "hbo"), "HBO Max costs about $11 a month with ads, $18.50 for Standard and $23 for Premium with 4K."),
+    (("prime video", "amazon prime"), "Prime Video comes with Amazon Prime ($15 a month or $139 a year) or costs $9 a "
+                                      "month on its own, with ads unless you pay $3 more."),
+    (("apple tv",), "Apple TV+ costs about $13 a month, and it's included in the Apple One bundle."),
+    (("paramount plus", "paramount"), "Paramount+ costs about $8 a month with ads or $13 for Premium."),
+    (("peacock",), "Peacock costs about $11 a month with ads or $17 for Premium Plus."),
+    (("spotify",), "Spotify Premium costs about $12 a month for one person in the US, with cheaper Student plans and "
+                   "Duo and Family plans for sharing."),
+    (("youtube premium",), "YouTube Premium costs about $14 a month, with ad-free videos, downloads and YouTube Music."),
+    (("youtube tv",), "YouTube TV costs about $83 a month for 100-plus live channels, including local ones."),
+]
+
+
+def _price(turn, ctx):
+    from . import _match_first
+    return _match_first(turn, _PRICES) + " Prices change every year or so, so the sign-up page shows the current ones."
+
+
 
 ENTRIES = [
     # ---- ratings and running times ----
@@ -263,6 +287,23 @@ ENTRIES = [
      "not": ["show on", "shows on", "movie on", "movies on", "watch on", "series on", "world", "land", "disneyland",
              "cruise*", "park*", "resort*", "universal studios", "stock*", "shares", "password*", "account sharing"],
      "answers": [_streaming]},
+    {"id": "ent.screen.streaming_prices",
+     "any": ["netflix", "hulu", "disney plus", "hbo max", "prime video", "apple tv", "paramount plus", "peacock",
+             "spotify", "youtube premium", "youtube tv", "disney"],
+     "also": [["how much", "cost", "costs", "price", "prices", "per month", "a month", "monthly", "subscription cost",
+               "pricing", "expensive", "fee"]],
+     "not": ["world", "land", "disneyland", "cruise*", "park*", "resort*", "stock*", "shares", "make money", "ticket*",
+             "or", "vs", "versus", "better", "worth"],
+     "answers": [_price]},
+    {"id": "ent.screen.movies_at_home",
+     "any": ["watch movies at home", "watch a movie at home", "home theater", "home theatre", "home cinema",
+             "movies at home", "watch films at home", "movie night at home", "cinema at home", "cinema experience at home"],
+     "not": ["snack*", "food", "popcorn", "eat", "kids", "family", "date", "what movie", "which movie", "recommend*",
+             "streaming service*", "which service", "which app", "subscription*", "netflix", "hulu", "disney"],
+     "answers": ["For a great movie night at home, watch in 4K on a decent TV or projector, add a soundbar for far "
+                 "better sound than the TV's speakers, dim the lights and turn off motion smoothing for a cinema "
+                 "look. Rent new releases on Apple TV, Prime Video or Google TV, and JustWatch shows which service "
+                 "has a film."]},
     {"id": "ent.screen.date_night_movie",
      "any": ["date night", "first date", "date", "romantic evening", "romantic night", "valentine*", "anniversary",
              "with my boyfriend", "with my girlfriend", "with my partner", "with my wife", "with my husband",

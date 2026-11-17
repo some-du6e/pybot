@@ -10,6 +10,59 @@ _COASTER = ["roller coaster*", "rollercoaster*", "coaster", "coasters", "thrill 
             "amusement park rides"]
 _CONCERT = ["concert", "concerts", "gig", "gigs", "live show", "arena show"]
 
+# Signature rides by park: "What are the best rides at Universal?" (first match wins).
+_RIDES = [
+    (("epic universe",), "At Epic Universe, the headliners are Harry Potter and the Battle at the Ministry, Stardust "
+                         "Racers, Mine-Cart Madness in Super Nintendo World and Monsters Unchained."),
+    (("universal studios hollywood", "universal hollywood"),
+     "At Universal Studios Hollywood, ride the Studio Tour, Harry Potter and the Forbidden Journey, Mario Kart: "
+     "Bowser's Challenge and Jurassic World: The Ride."),
+    (("universal",), "At Universal Orlando, the stars are Hagrid's Magical Creatures Motorbike Adventure, Jurassic "
+                     "World VelociCoaster and Harry Potter and the Escape from Gringotts, and next door at Epic "
+                     "Universe, Harry Potter and the Battle at the Ministry and Stardust Racers."),
+    (("disneyland paris",), "At Disneyland Paris, don't miss Big Thunder Mountain, Phantom Manor, Pirates of the "
+                            "Caribbean and Crush's Coaster, plus Ratatouille: The Adventure."),
+    (("disneyland", "california adventure"),
+     "At Disneyland, don't miss Star Wars: Rise of the Resistance, Indiana Jones Adventure, Space Mountain and Pirates "
+     "of the Caribbean, plus Radiator Springs Racers and Guardians of the Galaxy: Mission Breakout! at California "
+     "Adventure."),
+    (("disney world", "magic kingdom", "epcot", "hollywood studios", "animal kingdom", "disney"),
+     "At Walt Disney World, the headliners are TRON Lightcycle / Run and Seven Dwarfs Mine Train in Magic Kingdom, "
+     "Guardians of the Galaxy: Cosmic Rewind at EPCOT, Star Wars: Rise of the Resistance at Hollywood Studios, and "
+     "Avatar Flight of Passage at Animal Kingdom."),
+    (("cedar point",), "At Cedar Point, the must-rides are Steel Vengeance, Millennium Force, Top Thrill 2 and "
+                       "Maverick."),
+    (("magic mountain",), "At Six Flags Magic Mountain, ride X2, Twisted Colossus, Tatsu and Full Throttle."),
+    (("six flags",), "At Six Flags parks, ride the signature coasters first, like X2 and Twisted Colossus at Magic "
+                     "Mountain or El Toro and Nitro at Great Adventure, before the lines build."),
+    (("legoland",), "At Legoland, kids love the Dragon coaster, Lego Ninjago The Ride, the Driving School and Miniland."),
+    (("busch gardens",), "At Busch Gardens Tampa, ride Iron Gwazi, SheiKra and Montu, then take the Serengeti safari."),
+    (("dollywood",), "At Dollywood, the favorites are Lightning Rod, Thunderhead and the Big Bear Mountain coaster."),
+    (("alton towers",), "At Alton Towers, ride Nemesis Reborn, The Smiler, Oblivion and Wicker Man."),
+]
+_GENERIC_RIDES = ("The rides people rave about are a park's signature roller coasters, its big water ride and its "
+                  "newest attraction, plus a drop tower or Ferris wheel for the views. The park's app lists the top "
+                  "rides with live wait times, so ride the headliners first thing.")
+
+
+def _best_rides(turn, ctx):
+    from . import _match_first
+    return _match_first(turn, _RIDES + [((), _GENERIC_RIDES)]) if any(
+        (" " + n + " ") in turn.padded for names, _ in _RIDES for n in names) else _GENERIC_RIDES
+
+
+def _disney_days(turn, ctx):
+    padded = turn.padded
+    if " disney world " in padded or " walt disney world " in padded or " orlando " in padded or " florida " in padded:
+        return ("Plan four to five days for Walt Disney World: one for each of the four parks, plus a spare day for "
+                "favorites or a water park. Park hopper tickets let you split days between parks.")
+    if " paris " in padded:
+        return "Two days covers both Disneyland Paris parks comfortably, with a third if you want to redo favorites."
+    return ("Two days covers Disneyland's two parks, Disneyland Park and Disney California Adventure, at a comfortable "
+            "pace, and three lets you redo favorites. Walt Disney World in Florida, with four parks, needs four to "
+            "five days.")
+
+
 ENTRIES = [
     # ---- comedy ----
     {"id": "ent.outings.comedy_expect",
@@ -174,9 +227,9 @@ ENTRIES = [
                  "day around naps."]},
     {"id": "ent.outings.theme_park_food",
      "any": ["own food", "outside food", "bring food", "bring snacks", "bring our own", "bring my own", "pack a lunch",
-             "packed lunch", "bring a cooler", "bring lunch", "picnic"],
-     "also": [["theme park*", "amusement park*", "disney*", "universal", "six flags", "water park*", "legoland",
-               "cedar point", "the park", "parks"]],
+             "packed lunch", "bring a cooler", "bring lunch"],
+     "also": [["theme park*", "amusement park*", "disney*", "universal studios", "universal orlando", "six flags",
+               "water park*", "legoland", "cedar point", "busch gardens", "seaworld", "knott s"]],
      "not": ["dog park*", "national park*", "state park*", "car park*"],
      "answers": ["Most theme parks let you bring snacks and sealed water, and Disney's parks allow your own food and "
                  "non-alcoholic drinks, even a small soft cooler, as long as there's no glass. Some parks allow only "
@@ -194,15 +247,18 @@ ENTRIES = [
      "any": ["symphony", "orchestra", "classical concert*", "classical music concert*", "philharmonic",
              "chamber music concert*"],
      "also": [["first time", "etiquette", "expect", "tips", "rules", "clap", "applaud", "wear", "know", "never been"]],
+     "not": ["join", "joining", "play in", "playing in", "school orchestra", "youth orchestra", "audition*",
+             "instrument*", "conduct", "conducting", "practice", "practise", "band"],
      "answers": ["Arrive 15 minutes early, silence your phone, and hold your applause until the whole piece ends: most "
                  "works have several movements with pauses between them, and the program lists them. Smart casual "
                  "is fine, and if you're unsure when to clap, wait until the conductor lowers their arms and turns "
                  "around."]},
     {"id": "ent.outings.ballet",
      "any": ["ballet", "ballets"],
-     "also": [["first time", "expect", "tips", "etiquette", "know", "never been", "good for", "which", "recommend*",
-               "start"]],
-     "not": ["class", "classes", "lesson*", "dancer", "dancing", "shoes", "flats", "barre", "workout"],
+     "also": [["first time", "expect", "etiquette", "never been", "see", "watch", "performance", "tickets",
+               "show"]],
+     "not": ["class", "classes", "lesson*", "dancer", "dancing", "shoes", "flats", "barre", "workout", "learn",
+             "learning", "start", "starting", "my daughter", "my son", "kids", "adult"],
      "answers": ["A ballet tells its story through dance and music alone, so read the synopsis in the program first. "
                  "Arrive early, silence your phone, applaud after big solos and at the curtain call, and wear smart "
                  "casual clothes. The Nutcracker, Swan Lake and Giselle are wonderful first ballets."]},
@@ -225,14 +281,46 @@ ENTRIES = [
                  "smart TV, plus a Bluetooth karaoke speaker with two wireless mics, covers it for under $100. A "
                  "console sing-along game works too, and print a song list so nobody hogs the remote."]},
     {"id": "ent.outings.vinyl_collecting",
-     "any": ["vinyl", "vinyl records", "record collection", "collecting records", "record player*", "turntable*",
-             "lp", "lps"],
+     "any": ["vinyl", "vinyl records", "record collection", "collecting records", "record player*", "turntable*"],
      "also": [["start", "starting", "begin*", "collect*", "where", "first", "tips", "get into", "new to"]],
+     "not": ["broken", "fix", "will not", "not working", "repair", "skipping", "floor*", "flooring", "plank*",
+             "siding", "fence", "window*", "wrap"],
      "answers": ["Start with a decent turntable that has a built-in preamp, like the Audio-Technica AT-LP120X, and "
                  "powered speakers, then buy records you'll actually play: albums you love new, and classics from used "
                  "record shops and thrift stores. Store them upright away from heat, and clean them with a "
                  "carbon-fiber brush."],
      "ask": "What kind of music do you want to collect?"},
+    {"id": "ent.outings.best_rides",
+     "any": ["best rides", "top rides", "must do rides", "must ride", "best attractions", "top attractions",
+             "most popular rides", "best ride", "rides to do", "favorite rides", "rides are the best",
+             "rides should", "rides we should", "rides i should", "coolest rides", "must do attractions"],
+     "also": [["park", "parks", "disney*", "universal", "six flags", "cedar point", "legoland", "busch gardens",
+               "seaworld", "epic universe", "magic kingdom", "epcot", "hollywood studios", "animal kingdom",
+               "dollywood", "alton towers", "amusement", "theme", "magic mountain"]],
+     "not": ["toddler*", "little ones", "little kids", "young kids", "small kids", "preschool*", "national park*",
+             "water park*"],
+     "answers": [_best_rides]},
+    {"id": "ent.outings.disney_days",
+     "any": ["disneyland", "disney world", "walt disney world", "disney parks", "disney park", "disneyland paris"],
+     "also": [["how many days", "how long should", "how many nights", "days do we need", "days do i need",
+               "enough time", "one day enough", "two days", "three days", "how long do we need", "how long do i need",
+               "days should"]],
+     "answers": [_disney_days]},
+    {"id": "ent.outings.vip_tickets",
+     "any": ["vip ticket*", "vip package*", "meet and greet*", "vip experience*", "vip pass*", "vip access"],
+     "answers": ["VIP packages are sold through the artist's official site or Ticketmaster at presale, and usually "
+                 "bundle premium seats or early entry with exclusive merch, a lounge and sometimes a meet-and-greet. "
+                 "Join the artist's fan club or mailing list for presale codes, and expect two to five times the "
+                 "regular price."]},
+    {"id": "ent.outings.concert_ticket_cost",
+     "any": ["concert ticket*", "concert tickets", "tickets to a concert", "ticket prices", "ticket price",
+             "tickets cost", "tickets usually cost", "ticket cost", "cost to go to a concert", "concerts cost"],
+     "also": [["how much", "cost", "costs", "price", "prices", "expensive", "average", "cheap*"]],
+     "not": ["movie*", "cinema", "film*", "broadway", "musical*", "theater", "theatre", "flight*", "train", "bus",
+             "museum*", "park*", "game", "games", "match*"],
+     "answers": ["Tickets for big-name artists usually run about $50 to $150, while stadium tours by the biggest stars "
+                 "often cost $150 to $500 or more for good seats, and small club shows can be $20 to $40. Dynamic "
+                 "pricing pushes popular dates up, so buy at the presale and skip resale markups."]},
     # ---- concerts and festivals ----
     {"id": "ent.outings.concert_bring",
      "any": _CONCERT + ["first concert"],
