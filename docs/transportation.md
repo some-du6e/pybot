@@ -9,7 +9,11 @@ Where transport answers come from, most specific first:
 | X vs Y ("Uber or taxi?") | `compare` | `compare/travel_transport.py` |
 | kinds and lists ("types of bikes", "benefits of EVs") | `examples` | `knowledge/lists/travel_transport.py` |
 | mode x aspect ("Is an e-scooter safe?", "tip my Uber driver?") | `transport_modes` (0.65-0.76) | `knowledge/transport/modes_*.py` |
-| bike upkeep, sizing, which bike ("fix a flat", "what size bike for my son?") | `knowledge` | `knowledge/vehicles/bikes.py` |
+| bike upkeep, sizing, which bike or e-scooter ("fix a flat", "what size bike for my son?") | `knowledge` | `knowledge/vehicles/bikes.py` |
+| car insurance: what each cover pays, new drivers, old cars, rates after a crash ("Do I need full coverage?") | `knowledge` | `knowledge/vehicles/insurance.py` |
+| kinds of vehicle and their trade-offs (pickups, minivans, sports cars, safest cars, used EVs, train types) | `knowledge` | `knowledge/vehicles/cars.py` |
+| aircraft facts (helicopters, 737/747, Boeing vs Airbus, cruising height, contrails, busiest airport) | `knowledge` | `knowledge/vehicles/aircraft.py` |
+| rides for older or disabled people, Nordic walking gear and benefits | `knowledge` | `knowledge/vehicles/getting_around.py` |
 | "What is X?" for vehicle types, parts and insurance cover ("gravel bike", "gap insurance") | `glossary` | `glossary/vehicles.py` |
 | anything else with a transport word | `fallback` topic (0.03-0.05) | `topics/leisure.py` |
 
@@ -44,6 +48,8 @@ sharing), `modes_air_water.py` (plane, ferry, cruise). Format in `knowledge/tran
   the winter" reads the storage cell, not riding in the rain.
 - Skips live asks (fares, timetables, next bus, delays, "which bus should I take") but not place
   words alone ("in my city"), since the replies are general advice.
+- The car row skips kinds of car ("sports car", "classic car", "self-driving car"): its worth, benefits and cost
+  cells are about owning any car. Taxi and rideshare rows skip robotaxis.
 - Left out on purpose because other rows answer them well: carpool benefits and safety, EV and
   hybrid benefits, cycling and walking benefits, taxi booking and alternatives, bike upkeep,
   pedestrian safety. Driving skills and car upkeep belong to the driving task, airport logistics
