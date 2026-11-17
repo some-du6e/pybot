@@ -307,7 +307,7 @@ TOPICS = [
      "ask": "Who are you going to see?"},
     {"id": "ent.festival_packing",
      "any": ["pack", "packing", "bring", "what to bring", "what to wear", "wear"],
-     "also": [["festival*"]],
+     "also": [["festival*", "concert*", "gig", "gigs"]],
      "tip": "For a music festival, pack broken-in shoes or boots, layers and a rain poncho, sunscreen, a hat and sunglasses, earplugs, a refillable water bottle, a portable charger, hand sanitizer and wet wipes, and a small crossbody bag for valuables.",
      "ask": "Is it a day festival or are you camping?"},
     {"id": "ent.podcasts",

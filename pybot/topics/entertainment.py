@@ -66,13 +66,6 @@ TOPICS += [
      "also": [CONCERT + ["festival*", "band*", "singer*"]],
      "tip": "Buy from the official seller, usually Ticketmaster, AXS or the venue, and sign up for the artist's presale, since the best seats go first. If it sells out, use resale with a buyer guarantee, like StubHub or verified fan resale, and never pay a stranger by bank transfer.",
      "ask": "Who are you going to see?"},
-    {"id": "ent.concert_outfit",
-     "any": ["wear", "wearing", "what to wear", "outfit*", "dress", "clothes", "shoes", "bring", "what to bring",
-             "what should i bring", "what should i wear", "bag", "bags"],
-     "also": [["concert", "concerts", "gig", "gigs"]],
-     "not": ["festival*"],
-     "tip": "Wear comfortable, broken-in shoes and light layers you can tie around your waist, since venues get hot once the crowd fills in; jeans and a band T-shirt are always safe. Bring earplugs, ID and a charged phone in a small bag that fits the venue's bag policy.",
-     "ask": "Who are you going to see?"},
 ]
 
 YESNO = {
