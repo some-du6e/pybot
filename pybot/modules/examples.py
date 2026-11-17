@@ -24,7 +24,7 @@ import re
 from ..compose.text import pick
 from ..core import registry
 from ..core.types import Candidate
-from ..understanding import senses
+from ..understanding import senses, wordmatch
 from ..understanding.normalize import normalize
 from . import follow_up
 
@@ -131,10 +131,10 @@ def _own_problem(turn, phrase):
     for sentence in turn.sentences:
         if focus and sentence.endswith(focus):
             sentence = sentence[:len(sentence) - len(focus)].strip()
-        m = phrase.find(sentence) if sentence else None
+        m = phrase.span(sentence) if sentence else None
         if m is None:
             continue
-        if (not _OWN_SUBJECT.search(sentence[:m.start()]) or not _STATE_VERB.match(sentence[m.end():])
+        if (not _OWN_SUBJECT.search(sentence[:m[0]]) or not _STATE_VERB.match(sentence[m[1]:])
                 or _REPLACE_CUE.search(sentence)):
             return False
         seen = True
@@ -164,18 +164,12 @@ def _aspect_stem(word):
 _QUALIFIER = re.compile(r" (?:for|to|that|which|with|under|in|on|at|if|when|from|i|we) .*$")
 
 
-def _starred(stem):
-    """A word ending in *, minus the words that only share its letters ("tent*" not "tenth")."""
-    skip = senses.prefix_exceptions(stem)
-    guard = r"(?!(?:" + "|".join(map(re.escape, skip)) + r")(?= |$))" if skip else ""
-    return guard + re.escape(stem) + r"[a-z0-9']*"
-
-
 class _Phrase(object):
     """Whole words on the normalized message. A word ending in * matches any ending ("type* of
-    dog*" matches "types of dogs"); other words also match their possessive ("sister's")."""
+    dog*" matches "types of dogs"), minus the words that only share its letters ("tent*" not
+    "tenth"); other words also match their possessive ("sister's")."""
 
-    __slots__ = ("text", "nwords", "content", "words", "_rx")
+    __slots__ = ("text", "nwords", "content", "words", "_words")
 
     def __init__(self, raw):
         words, stars = [], []
@@ -183,12 +177,12 @@ class _Phrase(object):
             parts = normalize(tok.rstrip("*")).split()
             words.extend(parts)
             stars.extend([False] * (len(parts) - 1) + [tok.endswith("*")] if parts else [])
-        pieces = [_starred(w) if st else re.escape(w) + r"(?:'s)?" for w, st in zip(words, stars)]
         self.text = " ".join(words)
         self.nwords = len(words)
         self.content = sum(1 for w in words if w not in GENERIC)
         self.words = list(zip(words, stars))
-        self._rx = re.compile(r"(?:^| )" + " ".join(pieces) + r"(?= |$)") if words else None
+        self._words = wordmatch.Words([(w, "*", senses.prefix_exceptions(w)) if st else (w, "s", ())
+                                       for w, st in self.words]) if words else None
 
     def key(self, df):
         """Index key: its rarest word, preferring words that name something. ("prefix", stem)
@@ -197,10 +191,11 @@ class _Phrase(object):
         return ("prefix" if st else "exact"), w
 
     def search(self, s):
-        return self._rx is not None and self._rx.search(s) is not None
+        return self._words is not None and self._words.span(s) is not None
 
-    def find(self, s):
-        return self._rx.search(s) if self._rx is not None else None
+    def span(self, s):
+        """(start, end) of the first match in s, or None."""
+        return self._words.span(s) if self._words is not None else None
 
 
 class _Row(object):

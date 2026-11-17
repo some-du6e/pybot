@@ -42,12 +42,10 @@ when it has one, else the question of the message's fallback topic, which is oft
 default ("What kind of pet do you have?" after "my dog..."). Answers to factual asks get none.
 """
 
-import re
-
 from ..compose.text import pick
 from ..core import registry
 from ..core.types import Candidate
-from ..understanding import ask_kinds, focus, senses
+from ..understanding import ask_kinds, focus, senses, wordmatch
 from ..understanding.common_words import COMMON
 from ..understanding.normalize import normalize
 from . import follow_up
@@ -70,23 +68,22 @@ FACT_ASKS = frozenset(("definition", "used_for", "explain", "fact", "why", "comp
 
 
 class _Phrase(object):
-    __slots__ = ("text", "star", "nwords", "word", "vague", "_rx")
+    __slots__ = ("text", "star", "nwords", "word", "vague", "_words")
 
     def __init__(self, raw):
         raw = raw.strip()
         self.star = raw.endswith("*")
         self.text = normalize(raw.rstrip("*"))
-        self.nwords = len(self.text.split())
+        words = self.text.split()
+        self.nwords = len(words)
         # One word and no star: it matches exactly when it is one of the message's words.
         self.word = self.text if self.nwords == 1 and not self.star else None
-        self.vague = focus.vague(self.text.split())  # "tips", "how do i": names no subject
-        self._rx = None
-        if self.star and self.text:
-            head, _, last = self.text.rpartition(" ")
-            skip = senses.prefix_exceptions(last)  # "tent*" must not match "tenth"
-            guard = r"(?!(?:" + "|".join(map(re.escape, skip)) + r")(?= |$))" if skip else ""
-            self._rx = re.compile(r"(?:^| )" + (re.escape(head) + " " if head else "") + guard
-                                  + re.escape(last) + r"[a-z0-9']*(?= |$)")
+        self.vague = focus.vague(words)  # "tips", "how do i": names no subject
+        self._words = None
+        if self.star and words:
+            # "tent*" must not match "tenth"
+            self._words = wordmatch.Words([(w, "=", ()) for w in words[:-1]]
+                                          + [(words[-1], "*", senses.prefix_exceptions(words[-1]))])
 
     def fixed_words(self):
         """Words that must appear exactly (a starred last word is only a prefix)."""
@@ -97,10 +94,10 @@ class _Phrase(object):
         """`seen` is (text, padded) as the entry sees the message (senses.View), else the turn's."""
         if not self.text:
             return False
-        text, padded = seen or (turn.text, turn.padded)
+        padded = seen[1] if seen else turn.padded
         if not self.star:
             return (" " + self.text + " ") in padded
-        return self._rx.search(text) is not None
+        return self._words.test(padded)
 
 
 def _split(phrases):

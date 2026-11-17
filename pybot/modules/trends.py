@@ -35,6 +35,7 @@ import re
 
 from ..core import registry
 from ..core.types import Candidate
+from ..understanding import wordmatch
 from ..understanding.normalize import normalize
 
 SCORE_FOCUS = 0.76      # a trend ask that names its area
@@ -152,22 +153,24 @@ _BARE_REQUEST = re.compile(r"^(?:(?:do you have |got |have you got )?any (?:advi
 class _Phrase(object):
     """Whole words on the normalized message; a trailing * matches any ending of the last word."""
 
-    __slots__ = ("text", "nwords", "_rx")
+    __slots__ = ("text", "nwords", "_words")
 
     def __init__(self, raw):
         star = raw.strip().endswith("*")
         self.text = normalize(raw.strip().rstrip("*"))
-        self.nwords = len(self.text.split())
-        tail = r"[a-z0-9']*" if star else r"(?:'s)?"
-        self._rx = re.compile(r"(?:^| )" + re.escape(self.text) + tail + r"(?= |$)") if self.text else None
+        words = self.text.split()
+        self.nwords = len(words)
+        # The last word runs on when starred, else it may take a possessive ("mom's").
+        self._words = wordmatch.Words([(w, "=", ()) for w in words[:-1]]
+                                      + [(words[-1], "*" if star else "s", ())]) if words else None
 
     def search(self, s):
-        return self._rx is not None and self._rx.search(s) is not None
+        return self._words is not None and self._words.span(s) is not None
 
     def find(self, s):
         """Index of the first match in s, or -1."""
-        m = self._rx.search(s) if self._rx is not None else None
-        return m.start() if m else -1
+        m = self._words.span(s) if self._words is not None else None
+        return m[0] if m else -1
 
 
 def _phrases(raw):
