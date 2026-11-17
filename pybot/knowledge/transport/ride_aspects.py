@@ -89,7 +89,9 @@ ENTRIES = [
      "also": [["carpool*", "car pool*", "ride share", "rideshare", "ride sharing", "share a ride", "sharing a ride",
                "blablacar", "ride board", "ride match*"],
               ["stranger", "strangers", "do not know", "never met", "app", "apps", "online", "blablacar",
-               "facebook", "craigslist", "ride board"]],
+               "facebook", "craigslist", "ride board"],
+              ["safe", "safely", "safety", "dangerous", "danger", "risky", "risk", "risks", "trust", "creepy",
+               "worried", "nervous", "scared", "careful", "precautions", "sketchy"]],
      "not": ["uber eats", "doordash", "insurance", "taxable", "tax", "gas money", "split"],
      "answers": ["Generally yes, if you go through a service with verified profiles and reviews, like your "
                  "employer's program, your region's ride-match service or BlaBlaCar. Read the driver's ratings, meet "
