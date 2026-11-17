@@ -157,3 +157,17 @@ desert getaway got the world's largest deserts, a fishing trip got beginner tack
 - The hot springs row is `leisure.hot_springs`: senses blanks "springs" after "hot" for `travel.` ids,
   which mean the season.
 - Golf trips are the sports module's `golf.places`. It misses "a golf vacation, any suggestions?".
+
+### Planning cells (task #201, batch 3)
+
+`knowledge/travel/planning.py` (a CELL_FILES entry) adds about 45 `duration` cells (how many days and a
+first itinerary), 30 `daytrips` cells and 20 `budget` cells with daily costs, for popular places that had
+none. Popular cities get their own duration cell, since a missing one falls back to the country's plan.
+
+- `_DEFINE_FOCUS` no longer takes "What's a good souvenir/beach/day trip?" for a definition ask, which
+  sent places with the cell to the fallback.
+- "Where can I go on a day trip?" is a day-trip ask: the attractions pattern "where can I go" starts at
+  the same word, and the day-trip pattern is longer, so it wins the tie.
+- "How many islands can I see in ten days?" is a duration ask.
+- Booking overlaps: when to book, the cheapest days, airline miles and whether an upgrade pays are
+  `transport.air_tickets` (task #57). booking.py keeps card and hotel points and how to get upgraded.

@@ -39,7 +39,9 @@ ENTRIES = [
     {"id": "transport.air_tickets.when_to_book",
      "any": ["when to book", "when should i book", "best time to book", "best time to buy", "how far in advance",
              "how early should i book", "how early to book", "book in advance", "booking in advance", "book early",
-             "last minute", "prices go down", "prices drop", "wait to book", "cheaper closer", "book ahead"],
+             "last minute", "prices go down", "prices drop", "wait to book", "cheaper closer", "book ahead",
+             "cheapest time to book", "cheapest time to buy", "cheapest month to fly", "how far ahead",
+             "how early do i need to book"],
      "also": [FLIGHT + ["tickets"]],
      "not": NOT_OTHER,
      "answers": ["Book domestic flights about 1 to 3 months ahead and international ones 2 to 6 months ahead, earlier for "

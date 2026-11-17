@@ -34,14 +34,15 @@ import re
 from ..core.types import Candidate
 from ..knowledge.travel import (places_africa_oceania, places_americas, places_asia, places_europe,
                                 practical_africa_oceania, practical_americas, practical_asia, practical_europe,
-                                places_more, time_zones, trip_styles)
+                                places_more, planning, time_zones, trip_styles)
 from ..understanding.normalize import normalize
 
 TABLES = (places_europe, places_asia, places_americas, places_africa_oceania)
 # More cells as CELLS = {place id: {aspect: text}}, merged into the places above at load time:
 # practical ones (tipping, plugs, tap water, driving, dress codes, meal times, seasonal sights...)
 # trip styles (family, off the beaten path, romantic, theme parks) and gap fills (beaches, packing).
-CELL_FILES = (practical_europe, practical_asia, practical_americas, practical_africa_oceania, trip_styles, places_more)
+CELL_FILES = (practical_europe, practical_asia, practical_americas, practical_africa_oceania, trip_styles, places_more,
+              planning)
 
 # Religious sites, for dress-code asks ("what should I wear to the temples?").
 _SACRED = (r"(temples?|church(es)?|mosques?|shrines?|cathedrals?|basilicas?|monaster(y|ies)|religious (sites?|places"
@@ -55,7 +56,9 @@ ASPECTS = [
                      r"how many hours (is the flight|to fly|of flying|on the plane)", r"long haul flight"]),
     ("duration", [r"how many (days|nights|weeks)", r"how long (should|do|would|can) (i|we) (stay|spend|need|be|go)",
                   r"how much time (should|do|would) (i|we) (spend|need|allow)", r"itinerar\w*",
-                  r"is (a week|one week|two weeks|\w+ days) enough", r"(days|nights) (is|are) enough"]),
+                  r"is (a week|one week|two weeks|\w+ days) enough", r"(days|nights) (is|are) enough",
+                  r"how many (islands|cities|towns|places|countries|stops|parks) (can|should|could|do) (i|we) "
+                  r"(see|visit|do|fit|cover)"]),
     ("budget", [r"on a budget", r"budget", r"cheap\w*", r"inexpensive", r"affordable", r"expensive", r"pricey",
                 r"save money", r"how much (does|will|would|is) (it|a trip|the trip|a week|a holiday|a vacation)( \w+){0,3} cost",
                 r"what (does|will|would) (a|an|the) (trip|week|holiday|vacation|\w+ day trip)( \w+){0,3} cost",
@@ -185,7 +188,10 @@ ASPECTS = [
                  r"islands? (is|are) (the )?best"]),
     ("beaches", [r"beach(es)?", r"snorkel\w*", r"islands? to (visit|go)"]),
     ("daytrips", [r"day trips?", r"excursions?", r"side trips?", r"nearby (towns|places|cities|attractions|spots)",
-                  r"(trips|places) outside (of )?the city"]),
+                  r"(trips|places) outside (of )?the city",
+                  # starts where the attractions ask "where can I go" does, and is longer, so it wins the tie
+                  r"(where|which places) (should|can|could) (i|we) (go|visit) (on|for) (a |some )?"
+                  r"(day trips?|excursions?)"]),
     # Seasonal sights. One named in a when/best-time ask takes over from best_time (see SEASONAL).
     ("aurora", [r"northern lights", r"auroras?( borealis| australis)?", r"southern lights"]),
     ("blossoms", [r"cherry blossoms?", r"(cherry|plum) (trees?|blooms?|flowers?)", r"sakura", r"hanami",
@@ -377,7 +383,10 @@ _SKIP_FOCUS = re.compile(r"\b(visa|visas|passport|vaccin\w*|insurance|jet lag|je
 # "What is a ryokan?", "What's the significance of cherry blossoms?", "What do cherry blossoms
 # symbolize?", "Why are cows sacred in India?", "What's the story behind the Trevi Fountain?" ask
 # what a thing is or means: the glossary's ask, not a trip cell.
-_DEFINE_FOCUS = re.compile(r"^what (?:is|are) (?:a|an) (?:\w+ ){0,2}\w+(?: \?)?$"
+# "What's a good souvenir?" and "What's a cheap day trip?" ask for a pick, not a definition.
+_DEFINE_FOCUS = re.compile(r"^what (?:is|are) (?:a|an) (?!(?:good|great|nice|fun|cheap|popular|easy|quick|cool|safe"
+                           r"|affordable|decent|lovely|beautiful|famous|unique|romantic|relaxing|typical|common"
+                           r"|recommended|reasonable|top|must|budget|family|kid|kids)\b)(?:\w+ ){0,2}\w+(?: \?)?$"
                            r"|^what (?:is|are) the (?:significance|meaning|symbolism|importance|origins?|history|story)"
                            r" (?:of|behind) "
                            r"|^what (?:does|do|did) .+ (?:symboli[sz]e|represent|signify)\b"

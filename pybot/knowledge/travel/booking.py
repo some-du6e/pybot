@@ -1,10 +1,11 @@
-"""Travel booking (task #201): finding flights and which airlines fly a route, when to book, how
-fares are set, flight status, hotels vs booking sites, room and seat upgrades, hostels, vacation
-rental scams, hotel valuables, and earning and spending points and miles.
+"""Travel booking (task #201): finding flights and which airlines fly a route, how fares are set,
+flight status, booking sites, hotels vs booking sites, room and seat upgrades, hostels, vacation rental
+scams, hotel valuables, and earning and spending card and hotel points.
 
 None of these is a place x aspect cell: the destinations module stands down on booking asks, so
 these entries answer with or without a place in the message. Where the user names a destination
-("a trip to Lisbon. Can you help me find a flight?"), the flight answers repeat it."""
+("a trip to Lisbon. Can you help me find a flight?"), the flight answers repeat it. When to book, the
+cheapest days, airline miles and whether an upgrade pays are transport.air_tickets (task #57)."""
 
 import re
 
@@ -91,21 +92,6 @@ ENTRIES = [
      "also": [["airline", "airlines", "flight", "flights", "fly", "flies"]],
      "not": ["safest", "safety", "best airline*", "worst", "pilot*", "crash*", "bird*", "pets", "dog", "cat"],
      "answers": [_which_airlines],
-     "ask": ""},
-    {"id": "travel.booking.when_to_book",
-     "any": ["cheapest time to book", "cheapest time to buy", "cheapest time to fly", "best time to book",
-             "best time to buy", "when to book", "when should i book", "when should i buy", "how far in advance",
-             "how far ahead", "how early should i book", "how early to book", "how early do i need to book",
-             "cheapest day to fly", "cheapest days to fly", "cheapest day to book", "cheapest day to buy",
-             "cheapest month to fly", "book in advance", "booking in advance", "book early", "book last minute",
-             "last minute flight*", "wait to book", "wait to buy"],
-     "also": [FLY],
-     "not": ["hotel*", "concert*", "show", "shows", "train*", "bus", "buses", "cruise*", "taxi*", "uber", "lyft",
-             "shuttle*", "rental car*", "car rental*", "restaurant*", "table*", "tour", "tours", "appointment*"],
-     "answers": ["For the best fares, book domestic flights about 1 to 3 months ahead and international ones 2 to "
-                 "6 months ahead, earlier for holidays and summer. The day you fly matters more than the day you "
-                 "buy: Tuesdays, Wednesdays and Saturdays are usually cheapest, so set a Google Flights price "
-                 "alert for your dates and book when it dips."],
      "ask": ""},
     {"id": "travel.booking.fare_pricing",
      "any": ["airlines decide", "airlines determine", "airlines set", "airlines price", "airline pricing",
@@ -230,8 +216,8 @@ ENTRIES = [
                  "with your own padlock."],
      "ask": ""},
     {"id": "travel.booking.earn_points",
-     "any": ["airline miles", "frequent flyer miles", "frequent flier miles", "frequent flyer points",
-             "air miles", "earn miles", "earn more miles", "earning miles", "collect miles", "collecting miles",
+     # Airline miles on their own are transport.air_tickets.miles; this is points from cards and hotels.
+     "any": ["earn miles", "earn more miles", "earning miles", "collect miles", "collecting miles",
              "rack up miles", "build up miles", "earn points", "earn more points", "collect points",
              "collecting points", "rack up points", "travel points", "travel rewards", "points and miles",
              "miles and points", "credit card points", "rewards points", "reward points", "hotel points",

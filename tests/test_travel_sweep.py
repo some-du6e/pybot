@@ -45,11 +45,12 @@ PROBE_LANDS = [
     ("I'm planning a trip to Hawaii. Which island should I visit first?", 'hawaii.islands'),
     ("I'm planning a trip to Japan. Is it expensive to travel there?", 'japan.budget'),
     ("I'm planning a honeymoon. How much does an average honeymoon cost?", 'travel.cost.honeymoon'),
-    ("I'm booking a flight for the holidays. When is the cheapest time to buy tickets?", 'travel.booking.when_to_book'),
+    ("I'm booking a flight for the holidays. When is the cheapest time to buy tickets?",
+     'transport.air_tickets.when_to_book'),
     ('How do airlines decide ticket prices?', 'travel.booking.fare_pricing'),
     ("I'm planning a trip and I'm not sure whether to book a hotel or an Airbnb. Which is better?", 'stay.hotel_airbnb'),
     ("I've never stayed in a hostel before. What should I expect?", 'travel.booking.hostels'),
-    ("I'm trying to earn more airline miles. What's the best way to collect points?", 'travel.booking.earn_points'),
+    ("I'm trying to earn more airline miles. What's the best way to collect points?", 'transport.air_tickets.miles'),
     ("I'm booking a hotel. Is it cheaper to book directly or through a booking site?", 'travel.booking.direct_or_site'),
     ('How do I check if my flight is delayed?', 'travel.booking.flight_status'),
     ("I'm looking for a vacation rental. How do I avoid getting scammed?", 'travel.booking.rental_scams'),
@@ -130,6 +131,33 @@ KIND_LANDS = [
     ("I'm looking for a fun summer road trip. Any ideas?", 'travel.road_trips'),
 ]
 
+# Planning cells (knowledge/travel/planning.py) and asks the destinations module now reads right:
+# "where can I go on a day trip" is a day-trip ask, and "What's a good souvenir?" asks for a pick.
+PLANNING_LANDS = [
+    ("I'm planning a trip to Thailand. Can you suggest an itinerary for two weeks?", 'thailand.duration'),
+    ("I'm planning a trip to Portugal. How many days do I need?", 'portugal.duration'),
+    ("I'm planning a trip to Venice. How many days should I spend there?", 'venice.duration'),
+    ("I'm going to Barcelona next month. Is three days enough?", 'barcelona.duration'),
+    ("I'm planning a trip to Barcelona. What are some good day trips?", 'barcelona.daytrips'),
+    ("I'm staying in Madrid for a week. Where can I go on a day trip?", 'madrid.daytrips'),
+    ("I'm staying in London. Where can I go for a day trip by train?", 'london.daytrips'),
+    ("I'm planning a trip to Hawaii. How much does it cost?", 'hawaii.budget'),
+    ("I'm thinking about a week in Hawaii. How much does a trip like that cost?", 'hawaii.budget'),
+    ("I'm planning a family trip to Disney World. How much should we budget?", 'disney_world.budget'),
+    ("I'm planning a trip to Las Vegas. Is it expensive?", 'las_vegas.budget'),
+    ("I'm planning a trip to Egypt. How long should I stay?", 'egypt.duration'),
+    ("I'm planning a trip to Peru. Can you help me plan my itinerary?", 'peru.duration'),
+    ("I'm planning a trip to Iceland. What day trips can I take from Reykjavik?", 'iceland.daytrips'),
+    ("I'm planning a trip to Greece. How many islands can I see in ten days?", 'greece.duration'),
+    ("I'm planning a trip to Dubai. How much money should I bring?", 'dubai.budget'),
+    ("I'm planning a trip to New Zealand. Is two weeks enough?", 'new_zealand.duration'),
+    ("I'm planning a trip to Chicago. What's a good day trip?", 'chicago.daytrips'),
+    ("I'm going to Japan. What's a good souvenir?", 'japan.souvenirs'),
+    ("I'm planning a trip to Mexico. What's a good beach?", 'mexico.beaches'),
+    ("I'm planning a trip to Italy. What is a good time to visit?", 'italy.best_time'),
+    ("I'm going to Kyoto. What is a ryokan?", 'glossary.def:ryokan'),
+]
+
 # Written after the entries: other ways people ask the same things.
 LANDS = [
     ("I'm planning a trip to Lisbon. Can you help me find a flight?", 'travel.booking.find_flight'),
@@ -137,15 +165,16 @@ LANDS = [
     ("I need to find flights to New York City for next month.", 'travel.booking.find_flight'),
     ("What airlines fly to Hawaii from the East Coast?", 'travel.booking.which_airlines'),
     ("Which airlines have direct flights to London?", 'travel.booking.which_airlines'),
-    ("I'm going to Mexico in March. When should I book my flight?", 'travel.booking.when_to_book'),
-    ("How far in advance should I buy plane tickets for Christmas?", 'travel.booking.when_to_book'),
+    ("I'm going to Mexico in March. When should I book my flight?", 'transport.air_tickets.when_to_book'),
+    ("How far in advance should I buy plane tickets for Christmas?", 'transport.air_tickets.when_to_book'),
     ("Why do flight prices keep changing every time I look?", 'travel.booking.fare_pricing'),
     ("My flight might be delayed. How can I check?", 'travel.booking.flight_status'),
     ("Is it better to book a hotel through Expedia or directly with the hotel?", 'travel.booking.direct_or_site'),
     ("How do I get a free upgrade at a hotel?", 'travel.booking.room_upgrade'),
     ("Can I get upgraded to business class for free?", 'travel.booking.flight_upgrade'),
     ("Are hostels safe for solo travelers?", 'travel.booking.hostels'),
-    ("What's the best way to earn frequent flyer miles?", 'travel.booking.earn_points'),
+    ("What's the best way to earn frequent flyer miles?", 'transport.air_tickets.miles'),
+    ("How do I earn more travel points with my credit card?", 'travel.booking.earn_points'),
     ("Should I use my miles for a flight or save them?", 'travel.booking.redeem_points'),
     ("How do I know if an Airbnb listing is a scam?", 'travel.booking.rental_scams'),
     ("How long does it take to renew a passport?", 'travel.docs.passport_time'),
@@ -301,6 +330,9 @@ class TravelSweepTest(unittest.TestCase):
 
     def test_unseen_phrasings_land(self):
         self._check(LANDS)
+
+    def test_planning_cells_land(self):
+        self._check(PLANNING_LANDS)
 
     def test_trip_kinds_land(self):
         missing = [m for m, _ in KIND_LANDS[:22] if m not in PROBES]

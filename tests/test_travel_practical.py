@@ -6,8 +6,8 @@ import unittest
 
 from pybot import Bot
 from pybot.knowledge.travel import (places_africa_oceania, places_americas, places_asia, places_europe,
-                                    places_more, practical_africa_oceania, practical_americas, practical_asia,
-                                    practical_europe, trip_styles)
+                                    places_more, planning, practical_africa_oceania, practical_americas,
+                                    practical_asia, practical_europe, trip_styles)
 from pybot.modules import travel_destinations as td
 
 MOD = "travel_destinations"
@@ -220,7 +220,8 @@ FALLBACKS = [
     ("I'm going to Dubai in March. Any etiquette I should know?", "dubai.etiquette", "dress modestly"),
 ]
 
-CELL_FILES = (practical_europe, practical_asia, practical_americas, practical_africa_oceania, trip_styles, places_more)
+CELL_FILES = (practical_europe, practical_asia, practical_americas, practical_africa_oceania, trip_styles, places_more,
+              planning)
 PLACE_FILES = (places_europe, places_asia, places_americas, places_africa_oceania)
 
 
