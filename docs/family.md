@@ -13,6 +13,17 @@ Answers live in `pybot/knowledge/family/`, one file per sub-topic:
   and gifts; family roles, rules, grandparent names, parenting).
 - `pybot/glossary/family.py`: relatives (aunt, niece, great-aunt, cousin once removed), heraldry
   (coat of arms, family crest, motto), family dynamics, twins, leave types, family therapy.
+- `birth_order.py`: trait asks about oldest, middle and youngest children ("Is middle child syndrome
+  real?"), verdict first for yes/no asks; a bare "my oldest son" never reaches it.
+- `communication.py`: talking and listening as a whole family and between parents and kids.
+- `grandparents.py`: visitation rights, a grandparent kept from the grandkids, spoiling and house
+  rules, living alone safely, raising grandchildren.
+- `relatives.py`: what aunts and uncles do, getting closer to cousins, thanking a relative, adoptees
+  looking for birth family.
+- `parenting_more.py`: potty training, school mornings, children's screen time, bullying, teen anger,
+  finding time for family.
+- `lists_ages.py`: list rows by audience and occasion (kids' and teens' parties, teens' summer, little
+  graduations, New Year's Eve, family costumes, questions for parents, volunteering together).
 - `words.py`: shared trigger groups (KIDS, PARENTS, GRAND, SIB, STEP, INLAW, RELATIVES, FAMILY).
   `normalize()` keeps possessives attached ("grandma's"), so the groups include the "'s" forms.
 
@@ -47,3 +58,12 @@ Answers live in `pybot/knowledge/family/`, one file per sub-topic:
   sister's son", "the daughter of my great-uncle") by counting generations up to the shared
   ancestor and down again; spouses at either end give in-laws. A parent's child may be the user's
   own parent or the user, and the reply says so.
+- `pybot/modules/family_statements.py` (called by `family_news`, 0.8): family facts shared without a
+  question ("I have a twin sister.", "I'm adopted.", "My grandma is teaching me to knit.", "My family
+  is from Mexico."): a reaction, one point and a question, with the relative echoed. Hard times
+  (lost job, hospital, PTSD) and worries stay out.
+- Probe in the pool's own templates. Statements, age-specific lists and holiday facets changed no dev
+  or val reply at all; "I'm having trouble X.", "I'm looking for information about X. What is X?" and
+  "I'm looking for ways to X. Do you have any suggestions?" found the gaps that moved replies
+  (stepmom and potty training got "I see. What would you like to know about it?").
+- Triggers are whole phrases: "get along" does not match "getting along", so list the -ing forms.
