@@ -16,16 +16,16 @@ Tests: `tests/test_health_stress.py`, `tests/test_health_support.py`, `tests/tes
 | stress_effects.py | stress and your health, headaches, stomach, stress eating, foods, alcohol, caffeine, forgetfulness and focus, appetite |
 | methods.py | a method a stressed user wants to try: gardening, a bath, gratitude, a pet, acupuncture, books, stress toys, art, reading, a vacation, a spa day, a cold shower, laughter, volunteering, a sauna, stretching |
 | overwhelm.py | where to start when everything piles up, saying no |
-| hydration.py | whether coffee, tea, milk or juice count ("does coffee dehydrate you?" gets a no), remembering to drink, how to tell you drink enough, too much water, water-rich foods, why you're thirsty (heat or not), rehydrating, sparkling water |
-| doctor_visits.py | what to bring, bringing someone, how early to arrive, nerves before a visit, questions to ask, what a check-up involves, how often, fasting before blood work, when results come back, prescription coverage, video visits |
+| hydration.py | sports drinks outside workouts, the best time to drink, water with meals, cold or warm water, water and skin, whether coffee, tea, milk or juice count ("does coffee dehydrate you?" gets a no), remembering to drink, how to tell you drink enough, too much water, water-rich foods, why you're thirsty (heat or not), rehydrating, sparkling water |
+| doctor_visits.py | how long a visit takes, cancelling, still going when you feel better, what to expect (check-up or general visit), what to bring, bringing someone, how early to arrive, nerves before a visit, questions to ask, what a check-up involves, how often, fasting before blood work, when results come back, prescription coverage, video visits |
 | first_aid.py | burns (child variant), kitchen and serious cuts (stitches), nosebleeds (first aid or causes), stings, bug bites, ticks, sunburn, ice or heat, choking, CPR, heart attack and stroke signs, swallowed batteries or magnets and household products (Poison Control), splinters, fainting, first aid basics and courses |
-| colds_flu.py | treating a cold (child variant), avoiding colds (steps aside when the ask names another subject), sore throats, coughs, the flu, the flu shot (whether, when, side effects, where, why yearly), staying home from work or school, feeling under the weather, how long you're contagious, antibiotics, fevers (what counts, when to call) |
+| colds_flu.py | vitamin C, zinc and echinacea for colds, boosting your immune system, treating a cold (child variant), avoiding colds (steps aside when the ask names another subject), sore throats, coughs, the flu, the flu shot (whether, when, side effects, where, why yearly), staying home from work or school, feeling under the weather, how long you're contagious, antibiotics, fevers (what counts, when to call) |
 | stomach.py | nausea, food poisoning, heartburn and reflux, stomach aches (child variant), stomach bugs and vomiting (child variant), diarrhea, constipation, bloating |
-| nutrients.py | a NUTRIENTS table: signs you're low in each vitamin or mineral, and food sources for B12, iron and calcium (the others are `school.nutrition.nutrient_foods`); when to take vitamins, choosing a multivitamin, gummies, getting everything from food, B12 for vegans |
+| nutrients.py | a NUTRIENTS table: signs you're low in each vitamin or mineral, and food sources for B12, iron and calcium (the others are `school.nutrition.nutrient_foods`); when to take vitamins, choosing a multivitamin, gummies, getting everything from food, B12 for vegans, whether supplements are regulated, drug interactions, probiotics |
 | aches.py | neck pain (desk or slept wrong), toothache, sensitive teeth, dizziness, why headaches keep coming (screen and water variants) |
 | heart.py | lowering cholesterol and what its levels mean, normal blood pressure and measuring it at home, a healthy BMI |
 | habits.py | low energy, coffee when tired, working out when tired, drinking less alcohol, masks in flu season |
-| aging.py | "I'm getting older": screenings, keeping your mind sharp, exercise at your age |
+| aging.py | "I'm getting older": the shingles shot and other vaccines, joint pain, screenings, keeping your mind sharp, exercise at your age |
 | eyes_ears.py | earaches and ear infections (child variant), pink eye |
 | hygiene.py | hand sanitizer versus soap |
 
@@ -56,3 +56,11 @@ Left to other owners, on purpose:
   illness), so `health.method.cold_shower` matches "shower" and checks the plain text in its answer.
 - `understanding/senses.py` blanks stress in "which syllable is stressed", "stress test", "stress
   on a beam" and "stress the importance" for health, work, family, fitness and sleep topics.
+- Batches tried on 2026-11-17 (task #54): hydration, doctor-visit and first-aid aspects moved 2 dev and
+  2 val replies (+0.17 total); colds, flu and stomach 1 val reply; nutrients, aches, check-up numbers,
+  habits, aging and ears none at all. This pool's Health prompts reuse a few openers ("I'm trying to stay
+  hydrated", "I have a doctor's appointment tomorrow", "I'm getting older", "I'm trying to stay healthy
+  during cold season", "I'm trying to learn more about vitamins"), so aspect entries under those openers
+  are the ones that can reach val; illness and symptom asks are rare here.
+- `senses.py` blanks "cold" before season, water, drinks and similar for health entries, so "cold season"
+  and "cold water" never match a phrase in a `health.*` entry; trigger on other words of the message.

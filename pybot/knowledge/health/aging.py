@@ -19,6 +19,38 @@ NOT_OLDER = PETS + ["older brother", "older sister", "older sibling*", "older ki
                     "college", "senior prom", "aging wine", "aging cheese", "aging beef", "dry aging"]
 
 ENTRIES = [
+    {"id": "health.aging.shingles",
+     "any": ["shingles vaccine*", "shingles shot*", "shingrix", "shingles jab*", "vaccine for shingles",
+             "shot for shingles", "shingles vaccination*"],
+     "not": PETS + ["roof*", "roofing", "kid*", "child*"],
+     "answers": ["Yes, if you're 50 or older: the shingles vaccine, Shingrix, is recommended for all adults 50 and "
+                 "over, even if you've had chickenpox or shingles before. It's two shots two to six months apart and "
+                 "prevents more than 90% of cases; a sore arm, tiredness or aches for a day or two are common. Most "
+                 "insurance plans and Medicare Part D cover it."],
+     "ask": ""},
+    {"id": "health.aging.vaccines",
+     "any": ["vaccine", "vaccines", "vaccination", "vaccinations", "shots", "immunization*", "jabs", "boosters"],
+     "also": [OLDER],
+     "not": NOT_OLDER + ["flu shot*", "flu vaccine*", "shingles", "shingrix", "covid", "travel*", "trip", "dog",
+                         "cat", "kid*", "child*", "baby", "babies", "how do vaccines", "how vaccines", "history",
+                         "invented", "shots of", "photo*", "camera", "basketball", "golf", "tequila", "espresso"],
+     "answers": ["The main ones for adults 50 and up are a flu shot every fall (a high-dose one from 65), the "
+                 "two-dose shingles vaccine Shingrix, the pneumococcal vaccine against pneumonia, a tetanus booster "
+                 "every 10 years, and an RSV vaccine from 75, or from 60 if you have heart or lung disease. Your "
+                 "doctor or pharmacist can check which ones you're due for."],
+     "ask": ""},
+    {"id": "health.aging.joints",
+     "any": ["joints hurt", "joint pain", "joints ache", "joints are aching", "achy joints", "aching joints",
+             "stiff joints", "joints are stiff", "joints feel stiff", "arthritis", "joints are sore", "sore joints",
+             "joint stiffness", "my knees hurt", "knees ache", "my hips hurt", "creaky joints"],
+     "not": PETS + ["run", "running", "jog*", "soccer", "basketball", "tennis", "football", "skiing", "after my workout",
+                    "after the gym", "what is arthritis", "types of arthritis", "rheumatoid", "kid*", "child*",
+                    "weather", "rain", "barometric"],
+     "answers": ["Keep moving: low-impact exercise like walking, swimming, cycling and tai chi, plus strengthening the "
+                 "muscles around the joint, eases stiffness more than rest does. Warmth helps morning stiffness, "
+                 "losing even a little weight takes pressure off knees and hips, and paracetamol or an ibuprofen gel "
+                 "helps flare-ups. See a doctor if a joint is red, hot or swollen, or the pain limits daily life."],
+     "ask": ""},
     {"id": "health.aging.screenings",
      "any": ["screening", "screenings", "screen for", "tests should i", "tests do i need", "checks do i need",
              "health checks", "health tests", "medical tests", "check ups do i need", "checkups do i need"],

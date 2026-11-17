@@ -82,7 +82,65 @@ def _sparkling(turn, ctx):
             "water.")
 
 
+def _water_temperature(turn, ctx):
+    return ("Either is fine, so drink whichever you'll drink more of. Cold water is more refreshing during exercise "
+            "or in hot weather and helps you cool down, while warm or room-temperature water can feel gentler on the "
+            "stomach and is soothing when you have a sore throat.")
+
+
 ENTRIES = [
+    {"id": "health.hydration.sports_drinks",
+     "any": ["sports drink*", "gatorade", "powerade", "electrolyte drink*", "electrolyte water"],
+     "not": NOT_DRINKING + ["workout*", "work out", "working out", "exercis*", "gym", "run", "running", "marathon",
+                            "race", "training", "game", "match", "practice", "soccer", "football", "basketball",
+                            "tennis", "kid*", "child*", "baby", "babies", "toddler*", "recipe*", "make my own",
+                            "homemade"],
+     "answers": ["For everyday hydration, plain water is best: a bottle of Gatorade adds about 30 g of sugar you don't "
+                 "need unless you're sweating hard for over an hour, working outside in the heat, or recovering from "
+                 "vomiting or diarrhea. Then the salt and sugar help you absorb fluid faster, and a low-sugar "
+                 "electrolyte tablet in water does the same job."],
+     "ask": ""},
+    {"id": "health.hydration.best_time",
+     "any": ["best time", "what time", "when should i drink", "when to drink", "first thing in the morning",
+             "before meals", "empty stomach", "time of day"],
+     "also": [["water", "hydrat*"]],
+     "not": NOT_DRINKING + ["vitamin*", "supplement*", "medicine*", "pill*", "workout*", "exercis*", "gym", "run",
+                            "running", "coffee", "tea", "alcohol", "wine", "beer", "swim*", "beach", "fish*",
+                            "water my", "watering"],
+     "answers": ["There's no magic time; steady sips through the day work best. Good anchors are a glass when you "
+                 "wake up, one with each meal, one before and after exercise, and smaller amounts in the evening so "
+                 "you're not up at night. A glass about 30 minutes before meals can also help you eat a little less."],
+     "ask": ""},
+    {"id": "health.hydration.with_meals",
+     "any": ["with meals", "with my meals", "while eating", "during meals", "with dinner", "with lunch",
+             "while i eat", "when i eat", "with food"],
+     "also": [["water", "drink water", "drinking water", "drink*"]],
+     "not": NOT_DRINKING + ["wine", "beer", "alcohol", "cocktail*", "pills", "pill", "medicine*", "vitamin*",
+                            "supplement*", "pairing", "pair", "coffee", "tea", "soda", "juice"],
+     "answers": ["No, water with meals is fine and can even help: it softens food, aids digestion and helps you feel "
+                 "full sooner. The idea that it dilutes your stomach acid isn't supported. Just don't let it replace "
+                 "drinking between meals, and if you get reflux, sip rather than gulp."],
+     "ask": ""},
+    {"id": "health.hydration.water_temperature",
+     "any": ["room temperature", "ice water", "iced water", "warm water", "lukewarm", "cold or warm", "warm or cold",
+             "cold or hot", "hot or cold", "chilled water"],
+     "also": [["drink", "drinking", "hydrat*", "healthier", "better for you", "better for me"]],
+     "not": NOT_DRINKING + ["wash*", "shower*", "bath*", "laundry", "clothes", "dishes", "face", "hair", "rice",
+                            "pasta", "yeast", "bread", "dough", "tea", "coffee", "baby", "babies", "formula",
+                            "lemon", "honey", "salt", "gargle"],
+     "answers": [_water_temperature],
+     "ask": ""},
+    {"id": "health.hydration.skin",
+     "any": ["skin", "complexion", "acne", "wrinkles", "glowing skin", "clear skin"],
+     "also": [["drink water", "drinking water", "drink more water", "drinking more water", "drinking enough",
+               "hydrat*", "water intake", "how much water"]],
+     "not": NOT_DRINKING + ["moistur*", "cream*", "lotion*", "serum*", "sunscreen", "face wash", "cleanser",
+                            "water based", "micellar", "rose water", "mist", "spray", "mask*", "hydrating cream",
+                            "skincare", "skin care", "routine", "products", "dog", "cat"],
+     "answers": ["A little, but less than people hope: drinking enough keeps skin from looking dull and dry when "
+                 "you're dehydrated, but extra water beyond that won't clear acne or smooth wrinkles. Daily "
+                 "sunscreen, a gentle cleanser and a moisturizer, plus enough sleep, do far more for your skin."],
+     "ask": ""},
     {"id": "health.hydration.drinks_count",
      "any": list(CAFFEINE) + ["milk", "juice", "juices", "soda", "sodas", "pop", "decaf"],
      "also": [HYDRATION + ["count as water", "count toward*", "count towards", "counts toward*", "counts towards",
@@ -102,7 +160,8 @@ ENTRIES = [
                             "hate water", "do not like", "how much", "how many", "benefit*", "why", "too much",
                             "alcohol", "beer", "wine", "soda", "know if", "tell if", "signs", "sign of", "workout*",
                             "working out", "work out", "exercis*", "run", "running", "gym", "training",
-                            "count", "counts"] + list(CAFFEINE) + ["milk", "juice"],
+                            "count", "counts", "skin", "acne", "complexion", "wrinkles"] + list(CAFFEINE)
+            + ["milk", "juice"],
      "answers": ["Keep a refillable bottle with you and refill it at set points, like each meal and every time you "
                  "sit back down at your desk; a 1-liter bottle drunk twice covers most of what you need. Start the "
                  "day with a glass, have one with every meal, and use phone reminders, an app like WaterMinder or a "

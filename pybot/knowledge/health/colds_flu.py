@@ -150,7 +150,44 @@ def _fever(turn, ctx):
             "comes with a stiff neck, a rash, chest pain, trouble breathing or confusion.")
 
 
+def _cold_supplement(turn, ctx):
+    if turn.has_any(("zinc",)):
+        return ("Zinc lozenges or syrup started within a day of the first symptoms may shorten a cold by a day or two, "
+                "but they can leave a bad taste or nausea, so don't take them for more than a week, and skip zinc "
+                "nasal sprays, which can damage your sense of smell.")
+    if turn.has_any(("echinacea", "elderberry", "elderberries", "sambucol")):
+        return ("The evidence is weak: studies on echinacea and elderberry show small effects at best on how long a "
+                "cold lasts, and they don't prevent one. They're generally safe for short use, but rest, fluids and "
+                "handwashing matter more.")
+    return ("It won't prevent colds for most people, but taking 200 mg or more every day may make them a little "
+            "shorter, by about a day, while starting it once you're sick does little. An orange, a kiwi or half a red "
+            "pepper covers your daily need, and sleep, handwashing and the flu shot do more to keep you well.")
+
+
 ENTRIES = [
+    {"id": "health.cold.supplements",
+     "any": ["vitamin c", "zinc", "echinacea", "elderberry", "elderberries", "sambucol"],
+     "also": [["cold", "colds", "flu", "sick", "immune*", "cold season", "flu season", "getting sick", "prevent*",
+               "fight off", "sniffles", "illness*", "germs", "winter", "stay healthy", "staying healthy",
+               "stay well", "keep healthy"]],
+     "not": PETS + ["foods", "food", "sources", "source", "fruit*", "vegetable*", "eat", "rich in", "high in",
+                    "skin", "serum*", "face", "sunscreen", "oxide", "kid*", "child*", "baby", "babies", "toddler*",
+                    "pregnan*", "cold sore*"],
+     "answers": [_cold_supplement],
+     "weight": 0.05,
+     "ask": ""},
+    {"id": "health.immune.boost",
+     "any": ["boost my immune", "boost your immune", "boost the immune", "boost immunity", "boost my immunity",
+             "immune system", "strengthen my immune", "stronger immune", "immune boost*", "build my immunity",
+             "improve my immune", "improve my immunity", "support my immune"],
+     "not": PETS + ["autoimmune", "foods", "food", "eat", "eating", "fruit*", "vegetable*", "kid*", "child*",
+                    "son", "daughter", "toddler*", "baby", "babies", "how does the immune", "what is the immune",
+                    "what does the immune", "how does your immune", "explain", "white blood", "vaccin*"],
+     "answers": ["There's no single trick, but the basics work: sleep 7 to 9 hours, eat plenty of fruit, vegetables, "
+                 "beans and whole grains, move most days, keep stress and alcohol down, and don't smoke. Stay up to "
+                 "date on vaccines like the flu shot, and if you're low on vitamin D in winter, a supplement helps; "
+                 "most other immune-boosting supplements do little."],
+     "ask": ""},
     {"id": "health.cold.treat",
      "any": COLD,
      "also": [["remed*", "treat*", "get over", "get rid of", "feel better", "relief", "relieve", "help", "helps",

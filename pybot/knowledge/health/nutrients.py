@@ -154,6 +154,39 @@ def _from_food(turn, ctx):
 
 
 ENTRIES = _entries() + [
+    {"id": "health.supplements.regulated",
+     "any": ["regulated", "regulate", "regulation*", "fda approved", "approved by the fda", "fda approve",
+             "third party tested", "tested for", "trustworthy", "trust the label", "what is in them",
+             "contain what", "what the label says"],
+     "also": [["supplement*", "vitamin*", "multivitamin*", "fish oil", "probiotic*", "herbal", "protein powder*"]],
+     "not": PETS + ["food", "foods", "kid*", "child*", "blood sugar", "regulate my"],
+     "answers": ["Only loosely: in the US the FDA doesn't approve supplements before they're sold, so makers are "
+                 "responsible for their own safety and labels, and tests regularly find products with more, less or "
+                 "different ingredients than claimed. Look for a USP Verified, NSF Certified or ConsumerLab seal, "
+                 "which means an independent lab checked the contents, and be wary of big health claims."],
+     "ask": ""},
+    {"id": "health.supplements.interactions",
+     "any": ["interact*", "interfere*", "mix with", "combine with", "with my medication*", "with my medicine*",
+             "with my meds", "with my prescription*", "with medication*", "with medicines", "with blood thinner*",
+             "with birth control", "safe to take with", "take them with", "take it with my"],
+     "also": [["supplement*", "vitamin*", "multivitamin*", "fish oil", "herbal", "st john", "turmeric", "calcium",
+               "iron", "magnesium", "melatonin", "ginkgo", "probiotic*"]],
+     "not": PETS + ["food", "foods", "coffee", "alcohol", "grapefruit", "kid*", "child*"],
+     "answers": ["Yes, some do. St John's wort weakens birth control, antidepressants and many other drugs; vitamin K "
+                 "and high-dose fish oil, ginkgo or turmeric affect blood thinners like warfarin; and calcium, iron "
+                 "and magnesium block thyroid pills and some antibiotics taken at the same time. Show your pharmacist "
+                 "or doctor everything you take, supplements included, before starting something new."],
+     "ask": ""},
+    {"id": "health.supplements.probiotics",
+     "any": ["probiotic", "probiotics"],
+     "not": PETS + ["what are probiotics", "what is a probiotic", "what are probiotic", "foods", "food", "yogurt",
+                    "kefir", "fermented", "kid*", "child*", "baby", "babies", "infant*", "with antibiotics",
+                    "interact*", "best time", "when to take", "morning or night"],
+     "answers": ["For most healthy people they're not essential: the evidence is good mainly for preventing diarrhea "
+                 "from antibiotics and for some cases of IBS, and benefits depend on the strain. Fermented foods like "
+                 "yogurt with live cultures, kefir, sauerkraut and kimchi are an easy start; if you try a supplement, "
+                 "give it about four weeks and stop if you notice no difference."],
+     "ask": ""},
     {"id": "health.vitamins.best_time",
      "any": ["best time", "what time", "time of day", "when should i take", "when to take", "when is the best",
              "morning or night", "morning or at night", "night or morning", "with food", "with a meal",

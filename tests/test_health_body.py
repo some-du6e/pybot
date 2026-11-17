@@ -60,6 +60,16 @@ ROUTES = [
     ("I stubbed my toe hard and I think it's broken.", "health.first_aid.broken_bone"),
     ("My toddler swallowed a marble. What should I do?", "health.first_aid.swallowed_object"),
     ("Is it bad if my son swallowed a watermelon seed?", "health.first_aid.swallowed_gum"),
+    # cold season, supplements, getting older
+    ("I'm trying to stay healthy this winter. Do zinc lozenges help with colds?", "health.cold.supplements"),
+    ("Does taking vitamin C actually prevent colds?", "health.cold.supplements"),
+    ("What are the best ways to strengthen my immune system?", "health.immune.boost"),
+    ("Are vitamin supplements FDA approved?", "health.supplements.regulated"),
+    ("Is it safe to take fish oil with blood thinners?", "health.supplements.interactions"),
+    ("Do probiotics really help digestion?", "health.supplements.probiotics"),
+    ("I just turned 50. Do I need a shingles shot?", "health.aging.shingles"),
+    ("I'm in my 60s. Which vaccinations should I keep up with?", "health.aging.vaccines"),
+    ("My joints feel stiff every morning now that I'm older. What helps?", "health.aging.joints"),
 ]
 
 NEAR_MISSES = [
@@ -94,6 +104,12 @@ NEAR_MISSES = [
     "What's the best coffee maker for a small kitchen?",
     "My ears pop on every flight. How can I stop it?",
     "Should I get my ears pierced at a salon?",
+    "What foods are rich in vitamin C?",
+    "Is vitamin C serum good for my skin?",
+    "How does the immune system fight germs?",
+    "My older brother needs his vaccines for a trip to Kenya. Which ones?",
+    "My knees hurt after running. What should I do?",
+    "How do I fix my roof shingles?",
 ]
 
 

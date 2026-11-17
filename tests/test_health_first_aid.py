@@ -28,6 +28,11 @@ ROUTES = [
     ("What's the quickest way to rehydrate after a stomach bug?", "health.hydration.rehydrate"),
     ("Is seltzer as good as plain water for hydration?", "health.hydration.sparkling"),
     ("Is sparkling water bad for your teeth?", "health.hydration.sparkling"),
+    ("Is Gatorade better than water for staying hydrated?", "health.hydration.sports_drinks"),
+    ("When is the best time of day to drink water?", "health.hydration.best_time"),
+    ("Is drinking water during meals bad for digestion?", "health.hydration.with_meals"),
+    ("Is room temperature water healthier to drink than ice water?", "health.hydration.water_temperature"),
+    ("Will drinking more water clear up my skin?", "health.hydration.skin"),
     # doctor visits
     ("I'm seeing a new doctor on Friday. What do I need to bring?", "health.doctor.what_to_bring"),
     ("Is it okay to bring a friend to my doctor's appointment?", "health.doctor.bring_someone"),
@@ -41,6 +46,10 @@ ROUTES = [
     ("When do blood work results usually come back?", "health.doctor.test_results"),
     ("How do I check whether my insurance covers a medication?", "health.doctor.prescription_coverage"),
     ("Is a telemedicine visit as good as going in person?", "health.doctor.telehealth"),
+    ("How long does a typical doctor visit take?", "health.doctor.how_long"),
+    ("I need to reschedule my doctor's appointment. What's the best way?", "health.doctor.cancel"),
+    ("My cough cleared up. Should I cancel my doctor's appointment?", "health.doctor.feeling_better"),
+    ("What should I expect at my first visit with a new doctor?", "health.doctor.checkup_expect"),
     # first aid
     ("I just scalded my hand with boiling water. What should I do?", "health.first_aid.burn"),
     ("My daughter touched the iron and burned her finger. Help!", "health.first_aid.burn"),
@@ -102,6 +111,11 @@ NEAR_MISSES = [
     "My dog swallowed a sock. What should I do?",
     "That movie almost gave me a heart attack!",
     "Is it okay to give my baby water?",
+    "What's the best time to water tomato plants?",
+    "How do I make a homemade sports drink?",
+    "Should I rinse pasta with cold water?",
+    "I need to cancel my hair appointment. How much notice should I give?",
+    "How long does it take to get a doctor's appointment?",
 ]
 
 

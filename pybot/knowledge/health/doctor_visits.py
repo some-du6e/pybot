@@ -57,7 +57,62 @@ def _bring_someone(turn, ctx):
     return "Bringing a friend or family member is a good idea if you're nervous or expect a lot of information: " + tail
 
 
+def _expect(turn, ctx):
+    if turn.has_any(CHECKUP_WORDS):
+        return ("A routine check-up usually takes 20 to 30 minutes: a nurse checks your weight, blood pressure and "
+                "pulse, then the doctor asks about your health, habits, medicines and family history, listens to "
+                "your heart and lungs, and looks at your ears, throat, skin and belly. They may order blood work "
+                "such as cholesterol and blood sugar, and update vaccines and screenings for your age.")
+    return ("You'll check in with your ID and insurance card, then a nurse takes your weight, blood pressure and "
+            "temperature and asks why you've come. The doctor goes over your symptoms and history, examines you, and "
+            "explains the next steps, such as tests, a prescription or a referral. Most visits give you 15 to 20 "
+            "minutes with the doctor, so have your questions written down.")
+
+
+CHECKUP_WORDS = ("physical", "physicals", "checkup", "checkups", "check up", "check ups", "annual exam",
+                 "wellness visit", "wellness exam", "physical exam", "routine exam", "health check", "well visit")
+
 ENTRIES = [
+    {"id": "health.doctor.how_long",
+     "any": ["how long will it take", "how long does it take", "how long will it last", "how long does it last",
+             "how long will the appointment", "how long does the appointment", "how long is a", "how long are",
+             "how long will i be", "how much time", "how long do appointments", "how long does a doctor",
+             "how long does a typical", "how long does an appointment", "how long does a checkup",
+             "how long does a physical", "how long is a doctor", "how long is a typical", "how long is an appointment",
+             "how long are doctor", "how long will my"],
+     "also": [DOCTOR + ["appointment*"]],
+     "not": NOT_DOCTOR + ["results", "heal", "healing", "recover*", "get an appointment", "to get a", "get a doctor",
+                          "book", "booking", "wait for an appointment", "get in", "wait to see",
+                          "waiting list", "to see a specialist", "referral", "medicine to work", "antibiotic*",
+                          "to kick in", "contagious", "symptoms", "dentist*", "salon", "hair", "nails", "spa",
+                          "massage", "vet"],
+     "answers": ["Plan on about an hour door to door: a routine visit usually gives you 15 to 20 minutes with the "
+                 "doctor, and a first visit or annual physical 30 to 60, but check-in, forms and waiting add time. "
+                 "Arriving 10 to 15 minutes early with your medication list ready keeps it moving."],
+     "ask": ""},
+    {"id": "health.doctor.cancel",
+     "any": ["cancel", "cancelling", "canceling", "reschedul*", "change my appointment", "move my appointment",
+             "can not make it", "cannot make it", "miss my appointment", "missed my appointment", "no show"],
+     "also": [DOCTOR],
+     "not": NOT_DOCTOR + ["feeling better", "feel better", "feel fine", "insurance", "subscription", "membership",
+                          "gym", "dentist*", "salon", "flight", "hotel"],
+     "answers": ["Call the office as soon as you know, ideally at least 24 hours ahead, since many clinics charge a "
+                 "late-cancellation or no-show fee, often $25 to $50. Many also let you cancel or reschedule in their "
+                 "patient portal or app, or by replying to the reminder text, and booking the new time on the same "
+                 "call saves you waiting weeks for a slot."],
+     "ask": ""},
+    {"id": "health.doctor.feeling_better",
+     "any": ["feeling better", "feel better now", "feel fine now", "feeling fine now", "symptoms went away",
+             "symptoms are gone", "got better", "still go", "still keep", "worth going", "should i cancel"],
+     "also": [DOCTOR + ["appointment*"]],
+     "not": NOT_DOCTOR + ["how can i", "what can i do", "help me", "to feel better", "dentist*", "salon", "therap*",
+                          "vet"],
+     "answers": ["Usually it's still worth going, especially for a follow-up, a check-up or something that keeps "
+                 "coming back: the doctor can confirm it's cleared up, catch anything you'd miss and answer the "
+                 "questions you'd saved. If it was a minor one-off that's completely gone, call the office; they'll "
+                 "tell you whether to keep the slot or free it for someone else."],
+     "weight": 0.05,
+     "ask": ""},
     {"id": "health.doctor.what_to_bring",
      "any": ["bring", "take with me", "take along", "have with me", "pack"],
      "also": [DOCTOR],
@@ -128,12 +183,11 @@ ENTRIES = [
      "any": ["what happens", "what to expect", "what should i expect", "what can i expect", "what do they do",
              "what will they do", "what will happen", "what is involved", "what is included", "what do they check",
              "what do they look for", "what does a", "what goes on", "expect"],
-     "also": [CHECKUP],
-     "not": NOT_CHECKUP,
-     "answers": ["A routine check-up usually takes 20 to 30 minutes: a nurse checks your weight, blood pressure and "
-                 "pulse, then the doctor asks about your health, habits, medicines and family history, listens to "
-                 "your heart and lungs, and looks at your ears, throat, skin and belly. They may order blood work "
-                 "such as cholesterol and blood sugar, and update vaccines and screenings for your age."],
+     "also": [CHECKUP + ["doctor*", "physician*", "gp", "clinic", "medical appointment*", "primary care",
+                         "new patient"]],
+     "not": NOT_CHECKUP + ["results", "surgery", "procedure", "therap*", "specialist*", "biopsy", "mri", "scan*",
+                           "x ray", "pregnan*", "baby", "babies", "kid*", "child*", "son", "daughter"],
+     "answers": [_expect],
      "ask": ""},
     {"id": "health.doctor.how_often",
      "any": ["how often", "how frequently", "every year", "once a year", "how many times a year", "annual*", "yearly",
