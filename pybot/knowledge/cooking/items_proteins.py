@@ -78,21 +78,10 @@ ITEMS = [
                                              "(74 C). Keep the water just below a boil so the meat stays tender."),
               (PAN, "Pan-fry boneless chicken breasts in a little oil over medium-high heat for 5 to 7 minutes per "
                     "side, until they reach 165 F (74 C) inside. Pound or slice them into even cutlets about 3/4 "
-                    "inch (2 cm) thick so they cook through before the outside dries out."),
-              (OVEN, "Bake boneless chicken breasts at 400 to 425 F (200 to 220 C) for 20 to 25 minutes, until the "
-                     "thickest part reads 165 F (74 C), and bone-in, skin-on breasts for 35 to 45 minutes. Pound "
-                     "them to an even thickness and rest them 5 minutes before slicing so they stay juicy."),
-              ("", "Bake boneless chicken breasts at 400 to 425 F (200 to 220 C) for 20 to 25 minutes, until the "
-                   "thickest part reads 165 F (74 C), and bone-in, skin-on breasts for 35 to 45 minutes. Pound them "
-                   "to an even thickness and rest them 5 minutes before slicing so they stay juicy.")],
+                    "inch (2 cm) thick so they cook through before the outside dries out.")],
      "done": "Chicken breast is done at 165 F (74 C) in the thickest part, and an instant-read thermometer is the "
              "only sure test. Without one, cut into the thickest part: the meat should be white all the way through "
              "with clear juices, not pink or glossy. Rest it 5 minutes before slicing.",
-     "texture": [(r"juic\w*|moist|tender|dry|tough|rubbery",
-                  "Chicken breast dries out when it's overcooked, so pull it as soon as it reaches 165 F (74 C). "
-                  "Pound it to an even thickness, brine it for 30 minutes in 4 cups (1 liter) of water with 1/4 cup "
-                  "of salt, or salt it an hour ahead, cook it over medium-high heat and rest it 5 minutes before "
-                  "slicing.")],
      "season": CHICKEN_SEASON, "keeps": CHICKEN_KEEPS, "freeze": CHICKEN_FREEZE, "bad": CHICKEN_BAD},
 
     {"id": "chicken_wings", "keys": "wings wing chicken buffalo", "dish": True,
@@ -106,13 +95,7 @@ ITEMS = [
                       "char and crisp."),
               (r"deep fr\w*|fry|fried|frying", "Deep-fry wings at 350 to 375 F (175 to 190 C) for 8 to 12 minutes, "
                                               "until golden and 165 F (74 C) inside; frying them twice, first at "
-                                              "325 F (165 C) and then at 375 F (190 C), makes them extra crisp."),
-              (OVEN, "Bake chicken wings at 425 F (220 C) for 40 to 50 minutes, flipping halfway, on a rack set over a "
-                     "sheet pan. Pat them dry and toss them with 1 teaspoon of baking powder and some salt per pound "
-                     "(450 g) first; that's the trick to crispy skin without frying."),
-              ("", "Bake chicken wings at 425 F (220 C) for 40 to 50 minutes, flipping halfway, on a rack set over a "
-                   "sheet pan, or air-fry them at 380 F (195 C) for about 25 minutes. Pat them dry and toss them with "
-                   "a little baking powder and salt first for crispy skin.")],
+                                              "325 F (165 C) and then at 375 F (190 C), makes them extra crisp.")],
      "done": "Wings are safe at 165 F (74 C) but get more tender at 175 to 190 F (80 to 88 C), so they're hard to "
              "overcook. They're ready when the skin is golden and crisp and the meat pulls easily from the bone.",
      "texture": "For crispy wings, pat them very dry, toss them with 1 teaspoon of baking powder (not soda) and some "
@@ -127,13 +110,7 @@ ITEMS = [
      "not": NOT_CHICKEN + [r"chicken (breasts?|thighs?|wings?|legs?|drumsticks?)"],
      "time": [(GRILL, "Grill a whole chicken over medium indirect heat, about 350 to 400 F (175 to 200 C), with the lid "
                       "closed for 1 1/4 to 1 1/2 hours, or spatchcock it to cut that to 45 to 60 minutes, until the "
-                      "thickest part of the thigh reads 165 F (74 C)."),
-              (OVEN, "Roast a whole chicken at 425 F (220 C) for about 20 minutes per pound (45 minutes per kg), so "
-                     "a 4 lb (1.8 kg) bird takes about 1 1/4 hours, until the thickest part of the thigh reads 165 F "
-                     "(74 C). Rest it 10 to 15 minutes before carving."),
-              ("", "Roast a whole chicken at 425 F (220 C) for about 20 minutes per pound (45 minutes per kg), so a 4 "
-                   "lb (1.8 kg) bird takes about 1 1/4 hours, until the thickest part of the thigh reads 165 F (74 "
-                   "C). Rest it 10 to 15 minutes before carving.")],
+                      "thickest part of the thigh reads 165 F (74 C).")],
      "done": "A whole chicken is done when the thickest part of the thigh, not touching bone, reads 165 F (74 C). "
              "Without a thermometer, pierce the thigh: the juices should run clear, not pink, and the leg should "
              "wiggle loosely in its joint.",
@@ -147,28 +124,14 @@ ITEMS = [
     {"id": "chicken", "keys": "chicken", "dish": True,
      "names": [r"chicken"],
      "not": NOT_CHICKEN + [r"fried chicken", r"chicken (and|with) (rice|pasta|noodles|potatoes|vegetables|veggies)"],
-     "time": [(OVEN, "At 400 to 425 F (200 to 220 C), boneless chicken breasts take 20 to 25 minutes, bone-in thighs "
-                     "and drumsticks 35 to 45, wings 40 to 50, and a whole 4 lb (1.8 kg) chicken about 1 1/4 hours. "
-                     "Whatever the cut, it's done at 165 F (74 C) in the thickest part."),
-              ("", "At 400 to 425 F (200 to 220 C) in the oven, boneless chicken breasts take 20 to 25 minutes, "
-                   "bone-in thighs and drumsticks 35 to 45, wings 40 to 50, and a whole 4 lb (1.8 kg) chicken about "
-                   "1 1/4 hours. Whatever the cut, it's done at 165 F (74 C) in the thickest part.")],
      "done": "Chicken is done when the thickest part reads 165 F (74 C) on an instant-read thermometer. Without one, "
              "cut into the thickest piece: the meat should be white or opaque all the way through, not pink or "
              "glossy, and the juices should run clear. Thighs and drumsticks are even better at 175 F (80 C).",
-     "texture": [(r"juic\w*|moist|tender|dry|tough|rubbery",
-                  "Chicken dries out when it's overcooked, so pull it as soon as it reaches 165 F (74 C) and rest it "
-                  "5 minutes. Thighs stay juicier than breasts; for breasts, pound them to an even thickness and "
-                  "brine them for 30 minutes in 4 cups (1 liter) of water with 1/4 cup of salt, or salt them an hour "
-                  "ahead.")],
      "store": "Keep raw chicken in its package on the bottom shelf of the fridge, on a plate so it can't drip onto "
               "anything, and cook or freeze it within 1 to 2 days. Refrigerate cooked chicken within 2 hours in a "
               "sealed container and eat it within 3 to 4 days.",
      "wash": "Don't wash raw chicken: rinsing it splashes bacteria around your sink and counters without making it "
              "any safer. Pat it dry with paper towels instead; cooking it to 165 F (74 C) kills the bacteria.",
-     "reheat": "Reheat chicken gently so it doesn't dry out: covered in a 350 F (175 C) oven with a splash of broth for "
-               "10 to 20 minutes, or in the microwave on medium in short bursts, until it's steaming hot, 165 F (74 "
-               "C). Sliced or shredded chicken also reheats well in a covered pan with a little sauce.",
      "season": CHICKEN_SEASON, "keeps": CHICKEN_KEEPS, "freeze": CHICKEN_FREEZE, "bad": CHICKEN_BAD},
 
     {"id": "fried_chicken", "keys": "fried fry frying chicken", "dish": True,
@@ -228,19 +191,13 @@ ITEMS = [
      "done": "Burgers made from ground beef are safe at 160 F (71 C) in the center, which means no pink inside. Check "
              "with an instant-read thermometer pushed in from the side; for juicier burgers, use 80/20 beef and "
              "don't press the patties while they cook.",
-     "time": [(GRILL, "Grill 3/4 inch (2 cm) beef patties over medium-high heat, about 400 to 450 F (200 to 230 C), "
-                      "for 4 to 5 minutes per side, flipping once, until they reach 160 F (71 C). Press a small dent "
-                      "into the center of each patty so it doesn't puff up."),
-              (AIR, "Air-fry burger patties at 370 to 375 F (190 C) for 8 to 12 minutes, flipping halfway, until "
+     "time": [(AIR, "Air-fry burger patties at 370 to 375 F (190 C) for 8 to 12 minutes, flipping halfway, until "
                     "they reach 160 F (71 C) inside."),
               (OVEN, "Bake burger patties on a rack over a sheet pan at 400 to 425 F (200 to 220 C) for 15 to 20 "
                      "minutes, flipping halfway, until they reach 160 F (71 C) inside."),
               (PAN, "Cook 3/4 inch (2 cm) patties in a hot skillet over medium-high heat for 4 to 5 minutes per side, "
                     "until they reach 160 F (71 C) in the center. Flip them once and don't press them down, or the "
-                    "juices run out."),
-              ("", "Grill or pan-fry 3/4 inch (2 cm) beef patties over medium-high heat for 4 to 5 minutes per side, "
-                   "flipping once, until they reach 160 F (71 C) in the center. Press a small dent into each patty "
-                   "so it doesn't puff up, and don't press them while they cook.")],
+                    "juices run out.")],
      "use": [(r"meat|beef|blend|fat|lean|ground", "Use 80/20 ground chuck: the 20% fat keeps burgers juicy and "
                                                  "flavorful, while leaner beef cooks up dry. Handle it as little as "
                                                  "possible and salt only the outside just before cooking."),
@@ -278,13 +235,7 @@ ITEMS = [
               (r"oven|bak(e|ed|ing)|broil\w*|roast\w*", "For a thick steak, sear it in a hot oven-safe skillet for 2 to "
                                                       "3 minutes per side, then finish it in a 400 F (200 C) oven for "
                                                       "4 to 8 minutes, until it reaches 130 to 135 F (54 to 57 C) for "
-                                                      "medium-rare. Rest it 5 minutes before slicing."),
-              (PAN, "Pan-sear a 1 inch (2.5 cm) steak in a very hot cast-iron skillet with a little oil for 3 to 4 "
-                    "minutes per side for medium-rare, or 4 to 5 for medium, until it reads 130 to 135 F (54 to 57 C). "
-                    "Pat it dry and salt it first, and rest it 5 minutes before cutting."),
-              ("", "Sear a 1 inch (2.5 cm) steak in a very hot pan or over a hot grill for 3 to 4 minutes per side for "
-                   "medium-rare, or 4 to 5 for medium, until it reads 130 to 135 F (54 to 57 C) inside. Pat it dry and "
-                   "salt it first, and rest it 5 minutes before cutting.")],
+                                                      "medium-rare. Rest it 5 minutes before slicing.")],
      "use": [(r"\bcuts?\b|kind|type|sort", "Ribeye is the juiciest and most flavorful, thanks to its marbling; New "
                                          "York strip is beefy with a little more chew; filet mignon is the most "
                                          "tender but milder; sirloin is the budget pick. For grilling and searing, "
@@ -320,15 +271,7 @@ ITEMS = [
                       "reach 145 F (63 C), then rest them 3 to 5 minutes. Thicker bone-in chops may need a few extra "
                       "minutes over indirect heat."),
               (AIR, "Air-fry 1 inch (2.5 cm) boneless pork chops at 400 F (200 C) for 10 to 14 minutes, flipping "
-                    "halfway, until they reach 145 F (63 C)."),
-              (PAN, "Sear 1 inch (2.5 cm) pork chops in a hot oiled skillet over medium-high heat for 4 to 5 minutes "
-                    "per side, until they reach 145 F (63 C), then rest them 5 minutes."),
-              (OVEN, "Bake 1 inch (2.5 cm) boneless pork chops at 400 F (200 C) for 15 to 20 minutes and bone-in ones "
-                     "for 20 to 25, until they reach 145 F (63 C). Searing them in a hot skillet for 2 minutes per "
-                     "side first gives them a golden crust."),
-              ("", "Sear 1 inch (2.5 cm) pork chops in a hot oiled skillet for 4 to 5 minutes per side, or bake them "
-                   "at 400 F (200 C) for 15 to 20 minutes, until they reach 145 F (63 C). Rest them 5 minutes before "
-                   "serving.")],
+                    "halfway, until they reach 145 F (63 C).")],
      "done": "Pork chops are done at 145 F (63 C) in the thickest part, followed by a 3 minute rest; a little pink in "
              "the middle is safe and keeps them juicy. Without a thermometer, the juices should run clear and the "
              "meat should feel firm with a slight give.",
@@ -347,13 +290,8 @@ ITEMS = [
                     "layer."),
               (r"microwav\w*", "Microwave bacon between paper towels on a plate for about 1 minute per slice on high, "
                                "so 4 to 6 minutes for 4 to 6 slices."),
-              (OVEN, "Bake bacon on a foil- or parchment-lined sheet pan at 400 F (200 C) for 15 to 20 minutes, "
-                     "depending on thickness, with no flipping needed. Drain it on paper towels."),
               (PAN, "Cook bacon in a cold skillet over medium heat for 8 to 12 minutes, turning occasionally, until "
-                    "crisp; starting cold renders the fat slowly so it crisps evenly without burning."),
-              ("", "Bake bacon on a lined sheet pan at 400 F (200 C) for 15 to 20 minutes with no flipping, or cook it "
-                   "in a cold skillet over medium heat for 8 to 12 minutes, turning occasionally, until crisp. Drain "
-                   "it on paper towels.")],
+                    "crisp; starting cold renders the fat slowly so it crisps evenly without burning.")],
      "texture": "For crispy bacon, bake it on a rack over a sheet pan at 400 F (200 C) for 15 to 20 minutes, or start "
                 "it in a cold pan over medium heat so the fat renders slowly. Thinner slices crisp faster; drain it "
                 "on paper towels.",
@@ -410,18 +348,10 @@ ITEMS = [
               (AIR, "Air-fry fish fillets at 390 to 400 F (200 C) for 8 to 12 minutes, depending on thickness, until "
                     "the flesh is opaque and flakes easily."),
               (PAN, "Pan-fry fish fillets in a hot skillet with a little oil and butter over medium-high heat for 2 to "
-                    "4 minutes per side, depending on thickness, until opaque and flaky; flip them only once."),
-              (OVEN, "Bake white fish fillets like cod or tilapia at 400 F (200 C) for 10 to 15 minutes, about 10 "
-                     "minutes per inch (2.5 cm) of thickness, until the flesh is opaque and flakes easily with a "
-                     "fork."),
-              ("", "Bake fish fillets at 400 F (200 C) for 10 to 15 minutes, about 10 minutes per inch (2.5 cm) of "
-                   "thickness, or pan-fry them for 2 to 4 minutes per side, until the flesh is opaque and flakes "
-                   "easily with a fork.")],
+                    "4 minutes per side, depending on thickness, until opaque and flaky; flip them only once.")],
      "done": "Fish is done when the flesh turns opaque all the way through and flakes easily with a fork at the "
              "thickest part, or reads 145 F (63 C) on a thermometer. A good rule of thumb is about 10 minutes of "
              "cooking per inch (2.5 cm) of thickness.",
-     "bad": "Fresh fish should smell mild and like the ocean, with firm, moist flesh that springs back when pressed. A "
-            "strong fishy, sour or ammonia smell, a slimy film, or dull, mushy flesh means it has gone bad.",
      "keeps": "Raw fish keeps only 1 to 2 days in the fridge, so cook or freeze it soon after buying. Cooked fish keeps "
               "3 to 4 days in a sealed container, and frozen fish is best within 3 to 6 months.",
      "season": "Mild white fish goes well with lemon, garlic, butter, parsley and dill, or paprika and a little cayenne "
@@ -461,9 +391,6 @@ ITEMS = [
      "not": [r"cold turkey", r"turkey (trot|hunting|vulture|burgers?|bacon|sausages?|meatballs|chili|sandwich|"
              r"sandwiches|breast|mince|deli)", r"ground turkey", r"wild turkey", r"(in|to|from|visit\w*|trip|travel\w*|"
              r"vacation|holiday) turkey", r"istanbul", r"ankara", r"turkish"],
-     "time": "Roast a whole turkey at 325 F (165 C) for about 13 to 15 minutes per pound (30 minutes per kg) if it's "
-             "unstuffed, so a 12 to 14 lb (5.5 to 6.5 kg) bird takes 3 to 3 3/4 hours; add about 30 minutes if it's "
-             "stuffed. It's done at 165 F (74 C) in the thickest part of the thigh and breast.",
      "done": "A turkey is done when the thickest part of the breast and the innermost part of the thigh, not touching "
              "bone, both read 165 F (74 C) on an instant-read thermometer. Pop-up timers often trigger late, so "
              "check it yourself, and let it rest 20 to 30 minutes before carving.",
@@ -486,13 +413,7 @@ ITEMS = [
               (AIR, "Air-fry sausages at 370 to 380 F (190 C) for 10 to 14 minutes, turning halfway, until they reach "
                     "160 F (71 C) inside."),
               (OVEN, "Bake sausages at 400 F (200 C) for 20 to 25 minutes, turning halfway, until browned and 160 F (71 "
-                     "C) inside."),
-              (PAN, "Pan-fry sausages over medium heat in a little oil for 12 to 15 minutes, turning often, until "
-                    "browned all over and 160 F (71 C) inside. A splash of water and a lid for the first 5 minutes "
-                    "cooks them through without burning the outside."),
-              ("", "Pan-fry or grill sausages over medium heat for 12 to 20 minutes, turning often, or bake them at "
-                   "400 F (200 C) for 20 to 25 minutes, until they reach 160 F (71 C) inside, or 165 F (74 C) for "
-                   "chicken or turkey sausages.")],
+                     "C) inside.")],
      "done": "Pork and beef sausages are done at 160 F (71 C) inside, and chicken or turkey ones at 165 F (74 C). "
              "Without a thermometer, cut one open: the inside should be firm with no pink, and the juices should run "
              "clear."},
@@ -535,9 +456,6 @@ ITEMS = [
                ("", "Fresh eggs keep 3 to 5 weeks in the fridge from the day you buy them, often well past the date on "
                     "the carton. Keep them in their carton on a shelf rather than in the door, where the temperature "
                     "swings.")],
-     "bad": "Do the float test: put the egg in a bowl of water. A fresh egg sinks and lies flat, an older one stands on "
-            "end but is still fine to eat, and one that floats has gone bad. When you crack it, a sulfur smell is the "
-            "sure sign.",
      "store": "Store eggs in their carton on a fridge shelf, not in the door, where the temperature swings. In the US "
               "they must be refrigerated because they're washed; unwashed farm eggs can sit on the counter for a "
               "couple of weeks.",

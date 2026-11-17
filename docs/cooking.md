@@ -25,7 +25,16 @@ Knowledge files in `pybot/knowledge/cooking/`, one per sub-topic:
 | `kitchen_tips.py` | reheating (pizza, rice, fries, steak, pasta), a burnt pot, ripening avocados, freezing bread, fridge life of cooked and raw food, a cake sticking to the pan, whole-wheat bread, the beef cut for stew, wine to cook with, keeping food warm, cooking frozen vegetables, and side dishes by main course (id prefix `meals.sides`, since cooking tests keep `cooking.*` off side-dish asks) |
 | `swaps.py` | single-ingredient swaps with ratios: sour cream, mayo, heavy cream, oil in baking (applesauce), rice, pasta, breadcrumbs, wine, milk, whole-wheat flour, brown and powdered sugar, cornstarch |
 
-`items_proteins.py`, `items_dishes.py` and `items_produce.py` hold ITEMS rows for `modules/cook_items.py`: one row per food (chicken cuts, steak, salmon, eggs, rice, pasta, potatoes, avocado, lasagna, chili, cookies, brownies, bread...) with one cell per aspect (time, temp, done, use, season, texture, store, keeps, freeze, bad, ripe, ahead, thicken, toppings...). The aspect comes from the ask clause in precedence order (freeze before keeps before time), the food from the ask or its context. Time cells are lists keyed by method, and the default answers only when no method is named. Doneness scores 0.93 to beat the all-meats list in `safety.py`; other cells 0.78 to 0.8. A row with no cell for the aspect, or an ask with words the cell does not cover, leaves the ask to the entries here. Add a cell rather than a new entry for a per-food aspect.
+`items_proteins.py`, `items_dishes.py` and `items_produce.py` hold ITEMS rows for `modules/cook_items.py`: one
+row per food (chicken cuts, steak, salmon, eggs, rice, pasta, potatoes, avocado, lasagna, chili, cookies,
+brownies, bread...) with one cell per aspect (time, temp, done, use, season, texture, store, keeps, freeze,
+bad, ripe, ahead, thicken, toppings...). The aspect comes from the ask clause in precedence order (freeze
+before keeps before time), the food from the ask or its context. Time cells are lists keyed by method, and the
+default answers only when no method is named. Doneness scores 0.93 to beat the all-meats list in `safety.py`,
+other cells 0.8. A row with no cell for the aspect, or an ask with words the cell does not cover, leaves the
+ask to the entries here. Add a cell only where today's reply is a recipe, a generic list or the wrong food:
+the first eval also answered cells that `boiling.py`, `oven.py`, `baking.py`, `food.keeps.*` and the freezing
+verdicts already answer per food, those swaps came out worse, and they were cut.
 
 `_shared.py` holds `NOT_FOOD_FOR` (pets, babies, pregnancy: "can dogs eat boiled eggs?" is not
 a cooking question) and `is_yesno(turn)`, used by answers that open with "Yes," only for yes/no asks.

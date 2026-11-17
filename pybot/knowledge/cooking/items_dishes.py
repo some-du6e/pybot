@@ -32,9 +32,6 @@ ITEMS = [
      "ahead": "Lasagna is ideal to make ahead: assemble it, cover it tightly and refrigerate it for up to 24 hours, "
               "then bake it covered at 375 F (190 C) for about 45 minutes and uncovered for 15 to 20 more. It often "
               "tastes even better the next day.",
-     "freeze": "Yes, lasagna freezes beautifully for up to 3 months, baked or unbaked. Wrap the pan tightly in plastic "
-               "wrap and foil, then bake it from frozen, covered, at 375 F (190 C) for about 1 1/2 hours and "
-               "uncovered for 15 minutes more, or thaw it overnight in the fridge first.",
      "keeps": "Leftover lasagna keeps 3 to 5 days in the fridge, covered. Reheat single slices in the microwave, or the "
               "whole pan covered with foil at 350 F (175 C) for 20 to 30 minutes.",
      "texture": [(r"watery|runny|soupy|soggy|fall apart|falls apart|falling apart",
@@ -60,19 +57,11 @@ ITEMS = [
      "ingredients": "A classic chili needs ground beef or turkey, onion, garlic, canned tomatoes, kidney or pinto "
                     "beans, and spices: chili powder, cumin, paprika and oregano, with salt and a pinch of cayenne. A "
                     "spoonful of tomato paste and some broth give it body.",
-     "season": "The core chili spices are chili powder, about 2 to 3 tablespoons per pound (450 g) of meat, plus "
-               "cumin, smoked paprika and oregano, with garlic, salt, pepper and cayenne or chipotle for heat. A "
-               "pinch of cinnamon or a spoonful of cocoa adds depth.",
      "thicken": "To thicken chili, simmer it uncovered for 15 to 30 minutes, mash some of the beans against the side "
                 "of the pot, or stir in 1 to 2 tablespoons of masa harina or cornmeal mixed with a little water and "
                 "simmer it 10 minutes more.",
      "toppings": "Top chili with shredded cheddar, sour cream, chopped onions or scallions, avocado and sliced "
                  "jalapenos, and serve it with cornbread, tortilla chips or rice.",
-     "serve": "Chili goes well with cornbread, rice, baked potatoes or tortilla chips, plus a crisp green salad or "
-              "slaw. Set out toppings like cheddar, sour cream, scallions and avocado.",
-     "freeze": "Yes, chili freezes very well for 4 to 6 months. Cool it quickly, pack it in freezer containers or flat "
-               "freezer bags with a little headspace, and thaw it overnight in the fridge before reheating it until "
-               "it's piping hot.",
      "keeps": "Chili keeps 3 to 4 days in the fridge in a covered container; cool it within 2 hours of cooking and "
               "reheat it until it's steaming hot. It often tastes even better the next day.",
      "ahead": "Chili is perfect for making ahead, since it tastes better after a night in the fridge as the flavors "
@@ -86,22 +75,14 @@ ITEMS = [
      "freeze": [(r"cream\w*|dairy|milk|potato\w*|noodles?|pasta",
                  "Soups with cream, milk, potatoes or pasta don't freeze as well: dairy can separate and pasta and "
                  "potatoes go soft. Freeze the base for up to 3 months and stir in the cream or cook fresh pasta when "
-                 "you reheat it."),
-                ("", "Yes, most soups freeze well for 2 to 3 months. Cool them quickly, leave about an inch (2.5 cm) "
-                     "of headspace for expansion, and freeze them flat in bags to save space. Add pasta, rice or "
-                     "cream when you reheat.")],
+                 "you reheat it.")],
      "keeps": "Homemade soup keeps 3 to 4 days in the fridge in a sealed container. Cool it within 2 hours of "
               "cooking and bring it back to a boil when reheating; seafood soups are best within 2 days.",
-     "thicken": "To thicken soup, simmer it uncovered to reduce it, blend part of it and stir it back in, or whisk 1 "
-                "tablespoon of cornstarch into 2 tablespoons of cold water per 2 cups (500 ml) of soup and simmer "
-                "for a couple of minutes. A mashed potato or a handful of oats also works.",
      "season": "For more flavor, cook the onions, garlic, carrots and celery well before adding liquid, use a good "
                "stock, add a bay leaf and thyme, and finish with salt and a squeeze of lemon or a splash of vinegar "
                "to brighten it. A Parmesan rind simmered in it adds depth.",
      "ahead": "Most soups taste even better made a day ahead. Cool it quickly, refrigerate it covered for up to 3 "
-              "days and reheat it gently, adding any pasta, rice, fresh herbs or cream at the end.",
-     "serve": "Serve soup with crusty bread, a grilled cheese sandwich, a green salad or crackers; a hearty soup with "
-              "a sandwich makes a full meal."},
+              "days and reheat it gently, adding any pasta, rice, fresh herbs or cream at the end."},
 
     {"id": "stew", "keys": "stew stews", "dish": True,
      "names": [r"(beef |lamb |chicken |irish )?stews?"],
@@ -124,15 +105,9 @@ ITEMS = [
                                      "than buying mixed stew meat, which can stay dry."),
              (r"potato\w*", "Use Yukon Gold or red potatoes in stew: they hold their shape, where russets fall apart "
                             "and thicken the broth.")],
-     "thicken": "To thicken stew, simmer it uncovered for the last 20 to 30 minutes, mash a few of the potatoes into "
-                "the liquid, or stir in 1 tablespoon of cornstarch or flour mixed with 2 tablespoons of cold water "
-                "and simmer it a few minutes more. Tossing the beef in flour before browning thickens it from the "
-                "start.",
      "texture": [(r"tender|tough|chewy|dry",
                   "Tough stew meat just needs more time: keep it at a gentle simmer, covered, until a fork slides in "
                   "easily, usually 2 to 3 hours for chuck. Boiling makes it tough, and lean cuts never turn tender.")],
-     "freeze": "Yes, stew freezes well for up to 3 months, though potatoes can turn a little grainy. Cool it quickly, "
-               "freeze it in airtight containers with some headspace and thaw it overnight in the fridge.",
      "keeps": "Stew keeps 3 to 4 days in the fridge in a covered container and tastes even better the next day. "
               "Reheat it until it's steaming hot all the way through."},
 
@@ -155,9 +130,6 @@ ITEMS = [
      "thicken": "To thicken curry, simmer it uncovered for 10 to 15 minutes, stir in a spoonful of tomato paste or "
                 "ground almonds, or add 1 teaspoon of cornstarch mixed with a tablespoon of cold water. Coconut cream "
                 "or yogurt also make it richer and thicker.",
-     "freeze": "Yes, most curries freeze well for up to 3 months, and many taste better the next day. Freeze it "
-               "without the rice; creamy curries may separate a little but come back together when stirred as they "
-               "reheat.",
      "keeps": "Curry keeps 3 to 4 days in the fridge in a covered container. Reheat it until it's steaming hot, adding "
               "a splash of water if it has thickened."},
 
@@ -225,12 +197,7 @@ ITEMS = [
                            "cotija is traditional on street tacos.")],
      "season": "For taco meat, use per pound (450 g) of beef 1 tablespoon of chili powder, 1 teaspoon each of cumin "
                "and paprika, 1/2 teaspoon each of garlic powder, onion powder and oregano, salt, pepper and a pinch "
-               "of cayenne, simmered with a splash of water until saucy.",
-     "toppings": "Classic taco toppings are shredded lettuce, diced tomatoes, onion and cilantro, shredded cheese, sour "
-                 "cream, salsa or pico de gallo, guacamole or sliced avocado, pickled jalapenos and a squeeze of "
-                 "lime.",
-     "serve": "Serve tacos with Mexican rice, refried or black beans, chips with salsa and guacamole, or Mexican "
-              "street corn. A simple slaw or a lime and cilantro salad keeps things fresh."},
+               "of cayenne, simmered with a splash of water until saucy."},
 
     {"id": "pancakes", "keys": "pancake pancakes flapjacks hotcakes", "dish": True,
      "names": [r"pancakes?", r"flapjacks?", r"hotcakes?"],
@@ -286,13 +253,7 @@ ITEMS = [
                             "cook the stretched dough 2 to 3 minutes until it firms up, flip it, add the toppings and "
                             "cook 3 to 5 minutes more."),
               (r"air ?fr\w*", "Air-fry a small pizza at 375 to 400 F (190 to 200 C) for 6 to 8 minutes, until the crust "
-                              "is golden and the cheese bubbles."),
-              (OVEN, "Bake homemade pizza as hot as your oven goes, usually 475 to 500 F (245 to 260 C), for 8 to 12 "
-                     "minutes on a pizza stone or steel preheated for 45 minutes, until the crust is golden and the "
-                     "cheese bubbles and browns in spots."),
-              ("", "Bake homemade pizza as hot as your oven goes, usually 475 to 500 F (245 to 260 C), for 8 to 12 "
-                   "minutes on a pizza stone or steel preheated for 45 minutes, until the crust is golden and the "
-                   "cheese bubbles and browns in spots.")],
+                              "is golden and the cheese bubbles.")],
      "use": [(r"chees\w*|mozzarella", "Low-moisture whole-milk mozzarella is the best pizza cheese: it melts smoothly "
                                       "and browns without making the pizza soggy. Fresh mozzarella suits "
                                       "Neapolitan-style pizza if you tear it and pat it dry, and a little Parmesan or "
@@ -308,8 +269,6 @@ ITEMS = [
                   "For a crisp crust, preheat a pizza stone or steel, or an upside-down baking sheet, at the oven's "
                   "highest setting for 45 minutes, stretch the dough thin, go light on the sauce and wet toppings, "
                   "and use low-moisture mozzarella.")],
-     "keeps": "Leftover pizza keeps 3 to 4 days in the fridge, wrapped or in a sealed container; don't leave it out "
-              "overnight. Reheat it in a hot skillet for a crisp bottom.",
      "freeze": "Yes, baked pizza freezes well for 1 to 2 months: wrap slices tightly in plastic wrap and foil, and "
                "reheat them from frozen in a 375 F (190 C) oven for 10 to 15 minutes."},
 
@@ -327,8 +286,6 @@ ITEMS = [
                   "couple of minutes. Make extra sauce if you're baking it, since the pasta soaks it up.")],
      "time": "Bake mac and cheese at 350 to 375 F (175 to 190 C) for 20 to 30 minutes, until it's bubbling and golden "
              "on top; a breadcrumb or cheese topping browns best in the last 5 minutes under the broiler.",
-     "reheat": "Reheat mac and cheese with a splash of milk, covered, in the microwave in 30 to 60 second bursts, or on "
-               "the stove over low heat, stirring, so the sauce turns creamy again.",
      "ahead": "Make mac and cheese up to a day ahead: assemble it in the baking dish with a little extra sauce, cover "
               "and refrigerate it, then bake it at 350 F (175 C) for 30 to 40 minutes, adding the topping for the "
               "last 10."},
@@ -365,20 +322,10 @@ ITEMS = [
              r"tracking", r"third party", r"cookie (banners?|policy|policies|settings|consent|jar|cutters?)",
              r"fortune cookies?", r"cookies? (on|in) (my|the) (phone|computer|laptop|browser)", r"privacy"],
      "words": "dough chocolate chip chips",
-     "time": "Bake most drop cookies at 350 F (175 C) for 8 to 12 minutes, until the edges are golden and set but the "
-             "centers still look slightly soft; they firm up as they cool on the tray for 5 minutes. Larger cookies "
-             "take 12 to 15 minutes, and chilled dough a minute or two longer.",
      "done": "Cookies are done when the edges are golden brown and set while the centers still look slightly puffy "
              "and underbaked; they keep cooking on the hot tray as they cool. Pull them a minute early for chewy "
              "cookies, or wait until they're golden all over for crisp ones.",
-     "texture": [(r"chew\w*|soft|softer",
-                  "For soft, chewy cookies, use more brown sugar than white, melt the butter, add an extra egg yolk, "
-                  "chill the dough for at least 30 minutes, and take them out while the centers still look slightly "
-                  "underbaked."),
-                 (r"crisp\w*|crunch\w*", "For crisp cookies, use more white sugar than brown, cream the butter well, "
-                                         "flatten the dough balls a little and bake them a couple of minutes "
-                                         "longer, until they're golden all over."),
-                 (r"flat|spread\w*|thin", "Cookies spread flat when the butter is too warm, there's too little flour, "
+     "texture": [(r"flat|spread\w*|thin", "Cookies spread flat when the butter is too warm, there's too little flour, "
                                           "or the tray is hot. Chill the dough for 30 minutes, spoon and level the "
                                           "flour or weigh it, and bake on a cool, parchment-lined sheet."),
                  (r"hard|dry", "Hard, dry cookies are usually overbaked or have too much flour: take them out while "
@@ -388,12 +335,7 @@ ITEMS = [
               "kinds separate; a slice of bread in the container keeps soft cookies soft.",
      "freeze": [(r"dough", "Cookie dough freezes beautifully for up to 3 months: scoop it into balls, freeze them on a "
                            "tray, then bag them. Bake them straight from frozen at the usual temperature, adding 1 to "
-                           "2 minutes."),
-                ("", "Baked cookies freeze well for up to 3 months in an airtight container or freezer bag; thaw them "
-                     "at room temperature for about 15 minutes. Freezing scooped balls of dough is even better, so you "
-                     "can bake a few fresh ones anytime.")],
-     "keeps": "Most baked cookies keep 3 to 5 days at room temperature in an airtight container and up to 3 months "
-              "frozen; cookie dough keeps 3 to 5 days in the fridge.",
+                           "2 minutes.")],
      "ingredients": "Classic chocolate chip cookies need 1 cup (225 g) of softened butter, 3/4 cup each of white and "
                     "brown sugar, 2 eggs, 2 teaspoons of vanilla, 2 1/4 cups (280 g) of all-purpose flour, 1 "
                     "teaspoon each of baking soda and salt, and 2 cups (340 g) of chocolate chips."},
@@ -407,11 +349,7 @@ ITEMS = [
      "done": "Brownies are done when the edges are set and pulling away from the pan and a toothpick in the center "
              "comes out with a few moist crumbs, not wet batter; for fudgy brownies, don't wait for it to come out "
              "clean. The top should look dry and slightly crackly.",
-     "texture": [(r"fudg\w*|gooey|moist|dense",
-                  "For fudgy brownies, use more butter and chocolate than flour, melt the butter rather than creaming "
-                  "it, use only about 1/2 cup (65 g) of flour for an 8 inch pan, and take them out when a toothpick "
-                  "still shows moist crumbs."),
-                 (r"cak\w*|fluffy|light", "For cakey brownies, cream the butter and sugar, add a little more flour "
+     "texture": [(r"cak\w*|fluffy|light", "For cakey brownies, cream the butter and sugar, add a little more flour "
                                           "and 1/2 teaspoon of baking powder, and bake them until a toothpick comes "
                                           "out clean."),
                  (r"dry|hard", "Dry brownies are almost always overbaked: take them out when a toothpick still shows "
@@ -423,9 +361,7 @@ ITEMS = [
                                   "plus a few tablespoons of Dutch-process cocoa for depth; chocolate chips have "
                                   "stabilizers and melt less smoothly.")],
      "store": "Store brownies in an airtight container at room temperature for 3 to 4 days, uncut if you can so they "
-              "stay moist, or freeze them, wrapped individually, for up to 3 months.",
-     "freeze": "Yes, brownies freeze very well for up to 3 months: cool them completely, cut them, wrap each one in "
-               "plastic wrap and put them in a freezer bag. Thaw them at room temperature for an hour."},
+              "stay moist, or freeze them, wrapped individually, for up to 3 months."},
 
     {"id": "banana_bread", "keys": "banana bread loaf", "dish": True,
      "names": [r"banana (bread|loaf|loaves|cake)"],
@@ -451,38 +387,20 @@ ITEMS = [
 
     {"id": "cupcakes", "keys": "cupcake cupcakes", "dish": True,
      "names": [r"cupcakes?"],
-     "time": "Bake standard cupcakes at 350 F (175 C) for 18 to 22 minutes and minis for 10 to 12, filling the liners "
-             "about two-thirds full. They're done when a toothpick in the center comes out clean and the tops spring "
-             "back when pressed.",
      "done": "Cupcakes are done when a toothpick in the center comes out clean or with a few dry crumbs and the tops "
              "spring back when lightly pressed, usually after 18 to 22 minutes at 350 F (175 C).",
      "store": "Keep cupcakes in an airtight container at room temperature for 2 to 3 days, or in the fridge if the "
-              "frosting has cream cheese or whipped cream; let them come to room temperature before serving.",
-     "freeze": "Unfrosted cupcakes freeze well for up to 3 months: cool them completely, wrap them individually or "
-               "freeze them in a sealed container, and thaw them at room temperature before frosting."},
+              "frosting has cream cheese or whipped cream; let them come to room temperature before serving."},
 
     {"id": "cake", "keys": "cake cakes", "dish": True,
      "names": [r"cakes?"],
      "not": [r"piece of cake", r"(rice|crab|fish|urinal|pan|cheese|cup|potato|salmon|corn) ?cakes?", r"cake pops?"],
      "words": "layers layer frosting sponge",
-     "time": "Bake a cake at 350 F (175 C): two 8 or 9 inch (20 to 23 cm) round layers take 25 to 35 minutes, a 9x13 "
-             "inch sheet cake 30 to 40, a Bundt cake 45 to 60 and cupcakes 18 to 22. It's done when a toothpick in "
-             "the center comes out clean or with a few dry crumbs.",
-     "done": "A cake is done when a toothpick in the center comes out clean or with a few dry crumbs, the top springs "
-             "back when lightly pressed, and the edges start to pull away from the pan; the center reads about 200 to "
-             "210 F (93 to 99 C).",
      "store": "Keep an unfrosted cake, or one with buttercream, covered at room temperature for 2 to 3 days. Cakes with "
               "cream cheese frosting, whipped cream or fresh fruit go in the fridge, where they keep 3 to 5 days.",
-     "freeze": "Yes, cake freezes very well for up to 3 months: wrap cooled, unfrosted layers tightly in plastic wrap "
-               "and then foil, and thaw them still wrapped at room temperature. Frosted cakes freeze too; chill them "
-               "uncovered until firm, then wrap them.",
      "ahead": "Bake the layers 1 to 2 days ahead and keep them tightly wrapped at room temperature, or freeze them for "
               "up to a month; chilled layers are also easier to frost. Frost the cake the day before or the morning "
               "of serving.",
-     "texture": [(r"moist|dry|dense|crumbly",
-                  "For a moist cake, measure the flour carefully by spooning and leveling or weighing it, don't "
-                  "overmix once it goes in, use oil, buttermilk or sour cream in the batter, and check it a few "
-                  "minutes early so it doesn't overbake. Brushing the layers with simple syrup also adds moisture.")],
      "use": [(r"flour", "Cake flour makes the softest, finest crumb because it's low in protein; all-purpose works for "
                         "most cakes and is a little sturdier. To make your own cake flour, replace 2 tablespoons of "
                         "each cup of all-purpose flour with cornstarch.")]},
@@ -532,9 +450,7 @@ ITEMS = [
      "texture": [(r"dense|tough|dry|rubbery|flat|dome\w*|fluffy|moist",
                   "For tender, domed muffins, mix the batter just until the flour disappears, lumps and all, fill the "
                   "cups almost to the top, and start them at 425 F (220 C) for 5 minutes before lowering the heat. "
-                  "Overmixing is what makes them tough and dense.")],
-     "freeze": "Muffins freeze well for up to 3 months: cool them completely, freeze them in a freezer bag, and thaw "
-               "them at room temperature or warm them in the microwave for 20 to 30 seconds."},
+                  "Overmixing is what makes them tough and dense.")]},
 
     {"id": "bread", "keys": "bread breads loaf loaves", "dish": True,
      "names": [r"breads?", r"loaf", r"loaves"],
@@ -556,10 +472,5 @@ ITEMS = [
                         "foamy.")],
      "store": "Keep bread at room temperature in a bread box or paper bag, or wrapped in a cloth, for 2 to 3 days for "
               "crusty loaves or up to a week for sandwich bread. Don't refrigerate it, which makes it stale faster; "
-              "freeze what you won't eat in time.",
-     "keeps": "Homemade bread keeps 2 to 3 days at room temperature and store-bought sandwich bread 5 to 7 days; both "
-              "keep about 3 months in the freezer. Mold means it's time to throw out the whole loaf.",
-     "freeze": "Yes, bread freezes very well for up to 3 months. Let it cool completely, slice it, wrap it tightly in "
-               "plastic wrap and foil or a freezer bag, and toast slices straight from frozen or thaw the loaf at "
-               "room temperature."},
+              "freeze what you won't eat in time."},
 ]

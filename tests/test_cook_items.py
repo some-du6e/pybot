@@ -29,9 +29,9 @@ class CookItemsTest(unittest.TestCase):
                                    "I bought some salmon fillets. How long do I bake them?"])
         self.lands("eggs.time", ["How many minutes for jammy soft boiled eggs?",
                                  "How long do I poach an egg?"])
-        self.lands("potatoes.time", ["How long do baked potatoes take at 400?"])
+        self.lands("potatoes.time", ["How long do potato wedges take in the air fryer?"])
         self.lands("chili.time", ["My chili is in the slow cooker. How long should it go on low?"])
-        self.lands("whole_chicken.time", ["How long does it take to roast a whole chicken?"])
+        self.lands("whole_chicken.time", ["How long does a whole chicken take on the grill?"])
         self.assertIn("Grill", ask("How long does salmon take on the grill?").text)
         self.assertIn("air-fry", ask("How long should I cook chicken breasts in the air fryer?").text.lower())
 
@@ -51,9 +51,8 @@ class CookItemsTest(unittest.TestCase):
 
     def test_storing_and_freezing(self):
         self.lands("avocado.store", ["How do I stop half an avocado going brown?"])
-        self.lands("bananas.store", ["How should I store bananas so they don't ripen too fast?"])
         self.lands("tomatoes.store", ["Should tomatoes go in the fridge?"])
-        self.lands("chili.freeze", ["I made way too much chili. Can I freeze it?"])
+        self.lands("soup.freeze", ["I made a big pot of cream of mushroom soup. Will it freeze okay?"])
         self.lands("cookies.freeze", ["Can you freeze cookie dough?"])
         self.lands("butter.store", ["Is it okay to leave butter out on the counter?"])
         self.lands("bread.store", ["What's the best way to store homemade bread?"])
@@ -62,7 +61,7 @@ class CookItemsTest(unittest.TestCase):
         self.lands("avocado.ripe", ["How can you tell when an avocado is ripe?"])
         self.lands("ground_beef.bad", ["How can I tell if ground beef has gone bad?"])
         self.lands("rice.texture", ["Why does my rice always turn out mushy?"])
-        self.lands("cookies.texture", ["How do I make my cookies chewy instead of crunchy?"])
+        self.lands("cookies.texture", ["Why do my cookies always spread out so flat?"])
         self.lands("chicken_wings.texture", ["How do I get crispy wings without frying them?"])
         self.lands("chili.thicken", ["My chili is too watery. How do I thicken it?"])
 
