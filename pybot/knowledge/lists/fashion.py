@@ -1,5 +1,9 @@
 """Fashion: clothes, shoes, bags, colors, brands and styles."""
 
+# Items with rows of their own: the general and seasonal trend rows step aside when one is named
+# ("I'm looking for a new backpack. What are some stylish options?").
+ITEM_ROWS = ["backpack*", "bag", "bags", "handbag*", "purse*", "wallet*", "watches", "sunglasses", "glasses", "hat", "hats", "beanie*", "cap", "caps", "scarf", "scarves", "gloves", "jewelry", "earrings", "necklace*", "coat", "coats", "parka*", "puffer*", "boots", "sandals", "sneakers", "swimsuit*", "swimwear", "bikini*", "perfume*", "fragrance*"]
+
 LISTS = [
     {"id": "fashion.handbags",
      "any": ["handbag*", "purse*", "tote*", "clutch*", "crossbody*", "shoulder bag*", "designer bag*"],
@@ -69,7 +73,7 @@ LISTS = [
      "any": ["fashion trend*", "trend*", "in style", "in fashion", "fashionable", "runway*", "fashion look*",
              "what people are wearing", "stylish"],
      "not": ["music", "tech*", "food", "diet*", "fitness", "workout*", "hair*", "nail*", "makeup", "decor*",
-             "interior*", "home", "stock*", "market*", "social media", "video*", "song*"],
+             "interior*", "home", "stock*", "market*", "social media", "video*", "song*"] + ITEM_ROWS,
      "answers": ["Styles that keep coming back are wide-leg trousers, oversized blazers, straight-leg jeans, "
                  "white sneakers, trench coats, slip skirts and quiet-luxury basics in neutral tones, with pops "
                  "of color like burgundy or cobalt. Adding one trendy piece to classic basics is the easiest "
@@ -79,7 +83,7 @@ LISTS = [
      "any": ["trend*", "in style", "in fashion", "fashionable", "popular look*", "styles", "looks", "outfit*",
              "what to wear", "what people are wearing"],
      "also": [["summer", "spring", "warm weather", "hot weather", "beach"]],
-     "not": ["hair*", "nail*", "makeup", "decor*", "home", "food", "drink*", "color*", "colour*"],
+     "not": ["hair*", "nail*", "makeup", "decor*", "home", "food", "drink*", "color*", "colour*"] + ITEM_ROWS,
      "answers": ["Summer looks that come back every year are breezy linen shirts and trousers, flowy midi dresses "
                  "and skirts, crochet and knit tops, white and soft pastel colors, relaxed shorts, strappy sandals "
                  "or espadrilles, and straw bags and hats. A linen set or a simple slip dress is an easy way to "
@@ -88,7 +92,7 @@ LISTS = [
      "any": ["trend*", "in style", "in fashion", "fashionable", "popular look*", "styles", "looks", "outfit*",
              "what to wear", "what people are wearing"],
      "also": [["fall", "autumn", "winter", "cold weather"]],
-     "not": ["hair*", "nail*", "makeup", "decor*", "home", "food", "drink*", "color*", "colour*"],
+     "not": ["hair*", "nail*", "makeup", "decor*", "home", "food", "drink*", "color*", "colour*"] + ITEM_ROWS,
      "answers": ["Fall and winter looks that come back every year are long wool coats, chunky knit sweaters, "
                  "leather or suede jackets, knee-high and Chelsea boots, turtlenecks, plaid and houndstooth, and "
                  "rich colors like burgundy, olive, camel and chocolate brown. Layering a sweater over a collared "
@@ -143,11 +147,73 @@ LISTS = [
                  "berets, Panama hats and cowboy hats. A neutral beanie for winter and a wide-brim or bucket "
                  "hat for summer cover most needs."]},
     {"id": "fashion.watches",
-     "any": ["watch brand*", "watches", "wristwatch*", "watch for men", "watch for women"],
-     "not": ["movie*", "show*", "tv", "film*"],
+     "any": ["watch brand*", "watches", "wristwatch*", "watch for men", "watch for women", "new watch", "a watch",
+             "good watch", "nice watch", "first watch", "dress watch*", "luxury watch*"],
+     "not": ["movie*", "show*", "tv", "film*", "watch party", "watch list", "watchlist", "neighborhood watch",
+             "night watch", "watch dog*", "watchdog*", "keep watch", "on watch", "to watch"],
      "answers": ["Popular watch brands range from Casio, Timex and Seiko (affordable and reliable) to Tissot "
                  "and Citizen (mid-range) and Rolex, Omega, TAG Heuer and Cartier for luxury. For smartwatches, "
                  "the Apple Watch, Samsung Galaxy Watch and Garmin lead the pack."]},
+    {"id": "fashion.sandals",
+     "any": ["sandal", "sandals", "slides", "flip flops", "espadrille*"],
+     "not": ["water slide*", "playground", "slides for", "powerpoint", "presentation*"],
+     "answers": ["Popular sandal styles are slides, flip-flops, flat strappy sandals, sporty sandals like Tevas and "
+                 "Chacos, cork footbed sandals like Birkenstocks, espadrilles, and block-heel or wedge sandals for "
+                 "dressier looks. Birkenstock Arizonas and Teva Hurricanes are comfortable all-day favorites."]},
+    {"id": "fashion.t_shirts",
+     "any": ["t shirt*", "tshirt*", "tees", "tee shirt*", "basic tee*", "plain tee*", "white tee*"],
+     "not": ["golf", "design*", "print*", "custom*", "slogan*", "make my own"],
+     "answers": ["Great T-shirts come from Uniqlo (Supima and U tees, very affordable), Hanes Beefy-T and Comfort "
+                 "Colors (tough and cheap), J.Crew, Everlane and Buck Mason in the mid-range, and Sunspel or James "
+                 "Perse at the premium end. Look for 100% cotton or a heavier weight, around 180 gsm or more, which "
+                 "holds its shape."]},
+    {"id": "fashion.backpacks",
+     "any": ["backpack*", "rucksack*", "book bag*", "bookbag*", "laptop bag*"],
+     "not": ["hiking", "hike", "camping", "trek*", "backpacking", "mountain*", "trail*"],
+     "answers": ["Popular backpacks are the Herschel Little America (classic and stylish), the Fjallraven Kanken "
+                 "(boxy and iconic), JanSport and The North Face Borealis for school and commuting, Osprey for travel, "
+                 "and Bellroy or Peak Design for laptops and work. A padded laptop sleeve and comfortable straps "
+                 "matter most for daily use."]},
+    {"id": "fashion.winter_coats",
+     "any": ["winter coat*", "winter jacket*", "warm coat*", "warm jacket*", "parka*", "puffer*", "down jacket*",
+             "down coat*", "peacoat*", "overcoat*", "wool coat*"],
+     "answers": ["Popular winter coat styles are the down puffer and the longer parka for real cold, the wool "
+                 "overcoat and peacoat for the city and work, the duffle coat, the shearling or teddy coat, and a "
+                 "trench with a warm liner. A hip-length parka with a hood is the warmest everyday pick."]},
+    {"id": "fashion.wallets",
+     "any": ["wallet", "wallets", "card holder*", "cardholder*", "money clip*", "billfold*"],
+     "not": ["digital wallet*", "crypto*", "apple wallet", "google wallet", "app", "apps", "bitcoin", "e wallet",
+             "lost my wallet", "stolen"],
+     "answers": ["Popular wallet styles are the classic leather bifold, slim card holders, trifolds, zip-around "
+                 "wallets, money clips and phone-case wallets. Bellroy, Ridge and Fossil are favorites for men, and "
+                 "Kate Spade, Coach and Michael Kors for women; a slim card holder is the easiest everyday upgrade."]},
+    {"id": "fashion.fragrances",
+     "any": ["perfume*", "fragrance*", "cologne*", "signature scent*", "eau de"],
+     "not": ["candle*", "laundry", "detergent", "home", "room", "car", "allerg*", "headache*", "dog", "cat",
+             "diffuser*", "soap", "lotion", "fragrance free", "unscented", "essential oil*"],
+     "answers": ["Popular fragrances include Chanel No. 5 and Coco Mademoiselle, Dior J'adore and Miss Dior, YSL "
+                 "Libre, Marc Jacobs Daisy and Maison Margiela Replica, and for men Dior Sauvage, Bleu de Chanel, "
+                 "Acqua di Gio and Versace Eros. Test a scent on your skin and wait a few hours before you buy."]},
+    {"id": "fashion.suits",
+     "any": ["suit", "suits", "suit style*", "styles of suit*", "types of suit*"],
+     "not": ["swimsuit*", "bathing suit*", "wetsuit*", "lawsuit*", "jumpsuit*", "tracksuit*", "space suit*",
+             "suit me", "suits me", "suit my", "suit your", "follow suit", "card*", "best suited", "suit up"],
+     "answers": ["Popular suit styles are the single-breasted two-button (the most versatile), the double-breasted, "
+                 "the three-piece with a waistcoat, slim and relaxed modern fits, and the tuxedo for black tie. Navy "
+                 "and charcoal suit almost every occasion, while tan or light blue linen suits summer weddings."]},
+    {"id": "fashion.trousers",
+     "any": ["pants", "trousers", "slacks", "pant style*", "trouser style*"],
+     "not": ["yoga pants", "sweatpants", "leggings", "jeans", "ski pants", "snow pants", "hiking", "potty",
+             "diaper*", "pajama*", "rain pants"],
+     "answers": ["Popular trouser styles are wide-leg and straight-leg trousers, slim cigarette pants, pleated "
+                 "trousers, chinos, cargo pants, flared trousers and relaxed joggers. A pair of high-waisted "
+                 "wide-leg or straight trousers in black, navy or camel goes from the office to the weekend."]},
+    {"id": "fashion.skirts",
+     "any": ["skirt", "skirts", "skirt style*"],
+     "not": ["tennis skirt*", "golf skirt*", "baseboard*", "skirting", "car", "table skirt*"],
+     "answers": ["Popular skirt styles are the satin midi slip skirt, A-line, pencil, pleated, wrap, denim mini and "
+                 "flowy maxi skirts. A neutral satin or pleated midi works with sneakers, boots or heels, and a "
+                 "denim skirt is the easiest casual pick."]},
     {"id": "fashion.sunglasses",
      "any": ["sunglass*", "shades", "eyewear"],
      "answers": ["Popular sunglasses styles are aviators, wayfarers, round frames, cat-eye, oversized and "
