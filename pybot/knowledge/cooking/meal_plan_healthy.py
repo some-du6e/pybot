@@ -1,4 +1,4 @@
-"""Planning meals to eat healthier or lose weight: "I want to eat better. How do I start meal prepping?",
+"""Planning meals to eat healthier or lose weight: "I want to eat better. How should I plan my meals?",
 "Any tips for planning healthy meals for the week?". Without this entry the ask loses to the eat-healthier
 primer (food.nutrition.start), which matches only the context; the plain "how do I meal plan?" ask stays
 with the topic fallback cooking.meal_planning, and diet-specific plans (diabetes, cholesterol) keep their

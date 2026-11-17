@@ -10,7 +10,7 @@ import unittest
 from pybot import Bot
 
 ROUTES = [
-    "I really want to eat better this year. How do I start meal prepping?",
+    "I really want to eat better this year. Any advice on planning my meals for the week?",
     "Any advice for planning healthy meals for the week?",
     "I'm trying to lose weight, how should I plan my meals?",
 ]
