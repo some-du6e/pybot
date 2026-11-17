@@ -1,6 +1,6 @@
 """Family relations worked out from the user's own words.
 
-Birth order: "I have an older brother and a younger sister. What's the birth order?", "I have two older
+Birth order: "I've got a big sister and two little brothers, where do I fall?", "I have three older
 sisters. Am I the youngest?" Relatives: "What do you call your mother's sister's son?", "What is my
 cousin's son to me?", "How am I related to the daughter of my great-uncle?" Each relative is a path of
 steps up to a common ancestor and down again, so any chain of parents, siblings, children and spouses
