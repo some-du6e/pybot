@@ -129,6 +129,14 @@ PRACTICAL = [
     ("We're going to Disney World in July. What should we pack?", "disney_world.packing", "poncho"),
     ("I'm going to Yellowstone in September. What should I bring?", "yellowstone.packing", "bear spray"),
     ("I'm visiting Ireland in the spring. What clothes should I pack?", "ireland.packing", "waterproof"),
+    # flight times from the US and city transit systems (places_more.py)
+    ("I'm planning a trip to Peru from the US. What's the typical flight duration?", "peru.flight_time", "Lima"),
+    ("I'm planning a trip to Ireland. How long is the flight from New York?", "ireland.flight_time", "Dublin"),
+    ("Thinking about South Korea from the US. How long does it take to fly there?", "korea.flight_time", "Seoul"),
+    ("I'm going to visit Chicago soon. What is the main train system in Chicago?", "chicago.transit", "'L'"),
+    ("I'm planning a trip to Rome. What's the main metro system called?", "rome.transit", "Termini"),
+    ("I'm visiting Washington DC. What's the name of the subway system?", "washington_dc.transit", "Metrorail"),
+    ("I'm planning a trip to Singapore. How many MRT lines are there?", "singapore.transit", "six lines"),
     # vacation rentals and B&Bs are where-to-stay asks
     ("I'm going to Paris next month and want to rent an apartment. Any tips?", "paris.stay", "Marais"),
     ("I'm planning a trip to Bali and want to stay in a villa. Any suggestions?", "bali.stay", "Ubud"),
@@ -162,6 +170,7 @@ STAND_DOWN = [
     "What time do restaurants serve dinner in Yellowstone?",
     "We're moving to Spain next year. What plugs do they use there?",
     "What causes the northern lights in Iceland?",
+    "I'm planning a trip to Japan from London. How long is the flight?",
 ]
 
 # Near misses: these words do not make a practical ask, so the practical cell must not answer.

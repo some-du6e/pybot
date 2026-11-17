@@ -114,7 +114,7 @@ ASPECTS = [
              r"(types|kinds) of cars?", r"cars? (are )?available", r"\bdriv(e|ing)\b", r"road trip"]),
     ("transit", [r"(main|biggest|busiest|largest|oldest|longest|deepest) (subway|metro|train|rail|transit|underground"
                  r"|tube|bus)( (system|station|line|network))?", r"(subway|metro|underground|tube|transit|rail) "
-                 r"(system|network) (called|named)", r"how many (subway |metro |tube |train )?(stations|lines)",
+                 r"(system|network) (called|named)", r"how many (subway |metro |tube |train |mrt |u bahn |l |bart )?(stations|lines)",
                  r"what is the (name of the )?(subway|metro|underground|tube)( system)?",
                  r"what (subway|metro|transit|rail) (system|network)", r"(biggest|busiest|largest) (\w+ )?stations?"]),
     ("transport", [r"get(ting)? around", r"get(ting)? from", r"travel(l?ing)? (around|between)", r"move around",
@@ -279,6 +279,11 @@ TRIP_ASPECTS = frozenset(("best_time", "stay", "souvenirs", "crafts", "daytrips"
 PRACTICAL_ASPECTS = frozenset(("tipping", "plugs", "water", "driving", "dress", "meals", "language", "aurora",
                                "blossoms", "foliage", "monsoon"))
 _IN_PLACE = re.compile(r"\b(in|for|to|around|across|throughout)$")
+
+# US places: as a flight's origin ("from New York") they leave the US-based flight times valid.
+US_PLACES = frozenset(("nyc", "grand_canyon", "hawaii", "maui", "oahu", "kauai", "big_island", "las_vegas",
+                       "disney_world", "san_francisco", "los_angeles", "washington_dc", "chicago", "new_orleans",
+                       "yellowstone", "yosemite", "alaska", "miami"))
 
 # Words that make the trip real when they appear anywhere in the message.
 TRIP_WORDS = frozenset((
@@ -570,8 +575,12 @@ class TravelDestinations(object):
                     and not _TRIP_IN_ASK.search(focus):
                 return []
             # Flight times are written for flights from the US: "from London" means another origin.
-            if aspect == "flight_time" and any(" ".join(turn.words[max(0, i - 1):i]) == "from" for i, _, _, _ in places):
-                return []
+            # A US city as the origin ("from New York") is fine; it just isn't the destination.
+            origins = set(pid for i, pid, _, _ in places if " ".join(turn.words[max(0, i - 1):i]) == "from")
+            if aspect == "flight_time" and origins:
+                if origins - US_PLACES:
+                    return []
+                ranked = [pid for pid in ranked if pid not in origins]
             for rank, pid in enumerate(ranked):
                 text, depth, direct = _cell(pid, aspect)
                 if text:
