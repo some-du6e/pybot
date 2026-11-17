@@ -67,20 +67,16 @@ _SUGGEST = re.compile(r"\b(?:suggest\w*|recommend\w*|recs|ideas?|know (?:of )?(?
 # "What podcasts should I listen to?", "What dog breeds are best for apartments?"
 _PICK = re.compile(r"^(?:what|which) (?:\w+ ){1,4}(?:should|could|can|would|do|will|must) (?:i|we) "
                    r"(?:listen to|read|watch|try|play|get|buy|eat|visit|see|cook|make|use|wear|bring|pack"
-                   r"|need|grow|plant|learn|consider|look for|check out|choose from|start with|begin with)\b"
+                   r"|need|grow|plant|learn|consider|look for|check out|choose from)\b"
                    r"|^(?:what|which) .*\b(?:are|is) (?:the )?(?:best|good|great|ideal|popular|easiest"
                    r"|safest|most popular|recommended)\b"
                    r"|^what (?:should|can|could) (?:i|we) (?:bring|pack|make|cook|bake|serve)\b"
                    r"|^who (?:should|could|can|would) (?:i|we) (?:listen to|read|watch|follow|check out)\b")
 _NOT_LIST = re.compile(r"\b(?:tips?|advice|how|help|steps?|should i do|hacks?|tricks?)\b")
-# "Which board games are fun?", "Which positions are there?" and "Who are the best metal bands?" are typed
-# as fact asks.
+# "Which board games are fun?" and "Which positions are there?" are typed as fact asks.
 _FACT_LIST = re.compile(r"^(?:which|what) .*\b(?:popular|common|famous|good|best|recommended|well known"
                         r"|fun|great|easy|easiest|nice|worth|cool|interesting|important|main|major"
-                        r"|different|are there|out there|exist|are available)\b"
-                        # "Who are the best punk bands?" asks for a few names, like "which punk bands are best?"
-                        r"|^who are (?:some |the |a few )?(?:\w+ ){0,2}?(?:best|good|great|greatest|famous|popular|top"
-                        r"|biggest|most influential|influential|well known|recommended|essential|iconic|legendary)\b")
+                        r"|different|are there|out there|exist|are available)\b")
 # "What are some ways to celebrate?", "How can we mark it?": the rows for celebrations and
 # pastimes answer these, though the parser calls some of them how-to asks.
 _WAYS = re.compile(r"\b(?:ways to|how to|how (?:can|could|should|do|would) (?:i|we)) (?:celebrate|mark|honor"

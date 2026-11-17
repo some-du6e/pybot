@@ -151,9 +151,6 @@ _SUBJECT_TRAIL = re.compile(r" (?:in|for) (?:my |our )?(?:science|biology|chemis
 # A sport word in front of one of its terms: "a hockey goalie", "a basketball rebound", "an nba referee".
 _SPORT_WORD = frozenset("hockey nhl basketball nba wnba soccer football nfl baseball mlb softball tennis golf cricket "
                         "rugby volleyball lacrosse boxing".split())
-# Music field words work the same way: "a musical scale", "an orchestra conductor". Instrument names stay out:
-# "a piano key" is the key you press, not the musical key.
-_FIELD_WORD = _SPORT_WORD | frozenset("musical music orchestra orchestral symphony choir".split())
 # Generic last words dropped when the whole phrase is not a name: "park and ride options", "hiit workouts".
 _HEAD_NOUN = re.compile(r" (?:options?|services?|programs?|programmes?|apps?|methods?|techniques?|systems?|"
                         r"platforms?|classes|class|lessons?|workouts?|exercises?|sessions?|things?|stuff|concept|"
@@ -262,7 +259,7 @@ class Glossary(object):
         if t:
             return t, (_SITUATIONAL_SCORE if had_the and s in _SITUATIONAL else 0.78)
         sport, _, rest = s.partition(" ")
-        if sport in _FIELD_WORD and rest:
+        if sport in _SPORT_WORD and rest:
             # "What does a hockey goalie do?": the sport word qualifies a term of that sport, so only an
             # entry about that sport answers ("a hockey period" must not get the punctuation mark).
             t = self._pick(rest, wordset)

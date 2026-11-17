@@ -54,6 +54,9 @@ TERMS = [
      "def": "A waltz is a graceful dance, and the music for it, in 3/4 time, counted ONE-two-three. It was made "
             "famous in 19th-century Vienna by Johann Strauss II, whose The Blue Danube is the best-known waltz."},
     # ---- pitch, scales and keys
+    {"term": "musical scale", "aka": ["music scale", "musical scales", "music scales"],
+     "def": "A musical scale is a set of notes in order of pitch, going up or down, that melodies and keys are built "
+            "from. The C major scale is C, D, E, F, G, A, B and C, all the white keys on a piano."},
     {"term": "key signature", "aka": ["key signatures"],
      "def": "A key signature is the group of sharps or flats at the start of each line of sheet music, telling you "
             "which notes to play sharp or flat all the way through. One sharp (F sharp) means G major or E minor; "
@@ -206,6 +209,10 @@ TERMS = [
      "def": "Being truly tone deaf (amusia) means not hearing differences in pitch, and it's rare, only about 1 to 4% "
             "of people. Most people who think they're tone deaf just haven't trained their voice yet."},
     # ---- forms and performance
+    {"term": "orchestra conductor", "aka": ["music conductor", "choir conductor", "symphony conductor",
+                                           "orchestral conductor", "band conductor"],
+     "def": "An orchestra conductor leads the musicians with a baton and gestures, setting the tempo, cueing "
+            "entrances and shaping the volume and mood; in rehearsals they decide how the piece should sound."},
     {"term": "riff", "aka": ["riffs", "guitar riff", "guitar riffs"],
      "def": "A riff is a short, repeated musical phrase, often on guitar, that a song is built around, like the "
             "openings of Smoke on the Water or Seven Nation Army."},

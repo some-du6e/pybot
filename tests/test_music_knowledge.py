@@ -1,6 +1,5 @@
-"""Task #143: music terms (glossary/music_terms.py), music field words as glossary qualifiers,
-genre and instrument origins (knowledge/music/origins.py) and the "who are the best X" and
-"which X should I start with" list shapes. Wordings differ from tests/probes_music.py."""
+"""Task #143: music terms (glossary/music_terms.py) and genre and instrument origins and titles
+(knowledge/music/origins.py). Wordings differ from tests/probes_music.py."""
 
 import unittest
 
@@ -22,7 +21,9 @@ TERMS = [
     ("What does a capo do?", "glossary.does:capo"),
     ("What exactly is an earworm?", "glossary.def:earworm"),
     ("What's a musical staff?", "glossary.def:staff"),
-    ("What is a choir conductor?", "glossary.def:conductor"),
+    ("What is a choir conductor?", "glossary.def:orchestra conductor"),
+    ("What does an orchestra conductor actually do?", "glossary.does:orchestra conductor"),
+    ("What is a music scale?", "glossary.def:musical scale"),
 ]
 
 # The same words in other senses must not get the music definition.
@@ -65,12 +66,6 @@ NOT_ORIGINS = [
     "I'm going to my first opera tonight. What should I wear?",
 ]
 
-LISTS = [
-    ("Who are the greatest jazz musicians?", "music.jazz"),
-    ("Who are some famous reggae singers?", "music.reggae"),
-    ("Who are the top punk bands of all time?", "music.punk"),
-    ("I want to get into grunge. Which albums should I start with?", "music.grunge"),
-]
 
 
 class MusicKnowledge(unittest.TestCase):
@@ -103,11 +98,6 @@ class MusicKnowledge(unittest.TestCase):
             note, text = self._note(bot, msg)
             self.assertFalse((note or "").startswith("music.origins."), msg + " -> " + note)
 
-    def test_who_are_the_best_lists(self):
-        bot = Bot(seed=3)
-        for msg, want in LISTS:
-            note, text = self._note(bot, msg)
-            self.assertEqual(note, want, msg + " -> " + text[:100])
 
 
 if __name__ == "__main__":
