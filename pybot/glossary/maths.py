@@ -392,9 +392,10 @@ TERMS = [
             "to the true weight."},
     # time
     {"term": "time", "no_plural": True,
-     "def": "Time is the ongoing sequence of events from the past through the present into the future. We measure it "
-            "in seconds, minutes, hours, days and years, based on regular cycles like Earth spinning once a day and "
-            "orbiting the Sun once a year."},
+     "def": "Time is the ongoing sequence of events from the past through the present into the future, which tells us "
+            "how long things last and in what order they happen. We measure it in seconds, hours and years, and in "
+            "physics it's a dimension like space: Einstein showed it runs slower at high speed and in strong "
+            "gravity."},
     {"term": "second", "sense": ["time", "minute", "minutes", "clock", "unit", "measure", "seconds", "long"],
      "def": "A second is the basic unit of time, about one heartbeat at rest. There are 60 seconds in a minute and "
             "3,600 in an hour, and scientists define it precisely using vibrations of cesium atoms."},
