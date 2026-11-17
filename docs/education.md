@@ -62,3 +62,19 @@ Notes:
   an entry whose `any` phrase also satisfies its own `also` group ("how many colleges" + "colleges")
   fires on "How many colleges are there in the US?".
 - Batch 2 eval after rebasing: dev 0 changed, val 1 better and 0 worse (+0.10 val).
+- Batch 3: `platform_verdicts.py` ("is Coursera/Udemy/Duolingo... worth it, any good, good for", +0.03
+  so a name-plus-verdict beats one-phrase topical entries but not lists that name the platform),
+  `classroom_ideas.py` (gamification, math fun with a parent version, assessment, vocabulary, ADHD,
+  parent communication, word walls, substitutes, teacher burnout), `student_skills.py`, `school_days.py`
+  (picture day, career day, awards, concerts), `majors.py` (major for a career, table by field),
+  `coding_resources.py` (resources by language), `glossary/education_methods.py` (about 30 named study,
+  note-taking, teaching, reading and math methods). The `edu.teaching` fallback's fact slot defined the
+  flipped classroom for every unknown method; it now names common approaches instead.
+- The glossary drops a leading "word" ("the word X"), so "word wall" became "wall": that one is a
+  knowledge entry.
+- Batch 3 breadth (about 70 entries and 30 terms) changed no dev or val reply; a class-presentation
+  entry changed one val reply for the worse (bisected; removed, since `work.presentations` already
+  says the same plus nerves advice). Evals compare against main at that moment: rebase before every
+  bisect step or main's own merges show up as your changes. What moved dev were two general fixes
+  for answers that missed the asked facet: language-specific coding resources (0.72 -> 0.93) and
+  senior class portrait attire (0.72 -> 0.95).
