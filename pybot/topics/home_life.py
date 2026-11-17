@@ -76,6 +76,10 @@ TOPICS = [
      "ask": "Are you thinking of a dog or a cat?"},
     {"id": "pets.vet_visit",
      "any": ["vet", "veterinarian", "check up", "checkup", "vaccin*", "shots", "neuter*", "spay*"],
+     # A check-up, vaccine or shots is a pet's only beside a pet word or the vet: "I'm due for a health
+     # check-up, what vaccinations do I need?" is the user's own.
+     # Not "bird", "chicken" or "animal": bird flu, chickenpox and rabies shots after an animal bite are people's.
+     "also": [PET + ["vet", "vets", "veterinarian*", "neuter*", "spay*", "horse", "horses"]],
      "tip": "A routine vet visit usually covers weight, temperature, heart and lungs, eyes, ears, teeth and skin, plus any vaccines due. Bring vaccination records and a list of questions, and use a carrier or a short lead with a few treats to keep your pet calm.",
      "ask": "Is it a routine check-up, or is something bothering your pet?"},
     {"id": "pets.parasites",

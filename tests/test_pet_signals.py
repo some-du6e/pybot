@@ -1,5 +1,6 @@
 """Pet body language and quirks (pybot/knowledge/pets/pet_signals.py), the Earth-only tilt topic
-(school.earth_tilt), and the near misses that must keep their own answers. All messages are invented."""
+(school.earth_tilt), the pet vet row kept off people's vaccine asks (health.vaccines.adults_need), and
+the near misses that must keep their own answers. All messages are invented."""
 
 import unittest
 
@@ -120,6 +121,28 @@ class EarthTiltTest(unittest.TestCase):
                     "What is a tilted uterus?", "Why does my dog tilt his head?"):
             with self.subTest(msg=msg):
                 self.assertNotIn(reply(msg).note, ("school.seasons", "school.earth_tilt"))
+
+
+class VetRowGateTest(unittest.TestCase):
+    """pets.vet_visit takes check-ups, vaccines and shots only beside a pet word or the vet."""
+
+    def test_people_get_the_adult_vaccine_answer(self):
+        for msg in ("Which vaccines should grown ups get?", "My yearly physical is coming up. What shots will I need?",
+                    "What immunizations do adults need to stay up to date?"):
+            with self.subTest(msg=msg):
+                self.assertEqual(reply(msg).note, "health.vaccines.adults_need")
+
+    def test_pets_keep_their_vet_answers(self):
+        for msg in ("What vaccines does my puppy need?", "My cat is due for her shots.",
+                    "I'm taking my rabbit for a checkup next week. Any tips?"):
+            with self.subTest(msg=msg):
+                self.assertNotEqual(reply(msg).note, "health.vaccines.adults_need")
+
+    def test_other_shots_are_not_vaccines(self):
+        for msg in ("How many shots of espresso is too much?", "Should my kids get the flu shot?",
+                    "Do I need any vaccines to travel to Thailand?"):
+            with self.subTest(msg=msg):
+                self.assertNotEqual(reply(msg).note, "health.vaccines.adults_need")
 
 
 if __name__ == "__main__":
