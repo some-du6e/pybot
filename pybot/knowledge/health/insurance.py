@@ -26,10 +26,10 @@ ENTRIES = [
      "any": ["deductible", "deductibles"],
      "not": NOT_OTHER,
      "weight": 0.05,
-     "answers": ["The deductible is what you pay yourself each year before your plan starts sharing costs, so until "
-                 "you've met it you owe the insurer's negotiated price for care. After that you pay only a copay or "
-                 "coinsurance, often 10 to 30%, until you reach the out-of-pocket maximum. Preventive checkups are "
-                 "usually free, so ask whether tests were billed as diagnostic."],
+     "answers": ["Until you meet the deductible, you pay the insurer's negotiated price for visits and tests "
+                 "yourself; it's the amount you spend each year before the plan pays part of the bill. After that "
+                 "you owe just a copay or a percentage, often 10 to 30%, up to your out-of-pocket maximum. "
+                 "Preventive checkups are usually free, so ask if any tests were billed as diagnostic."],
      "ask": ""},
     {"id": "health.insurance.copay",
      "any": ["copay", "copays", "co pay", "co pays", "copayment*", "coinsurance", "co insurance"],

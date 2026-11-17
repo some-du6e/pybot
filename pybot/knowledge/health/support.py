@@ -186,10 +186,10 @@ ENTRIES = [
      "also": [THERAPY_WORDS],
      "not": NOT_TALK_THERAPY,
      "weight": 0.1,
-     "answers": ["Yes, several. Many therapists offer sliding-scale fees based on income, Open Path Collective lists "
-                 "sessions for about $30 to $80, and community mental health centers and university training clinics "
-                 "charge far less than private practice. Check whether your employer has a free assistance program or "
-                 "your insurance covers therapy, which can bring it down to a copay."],
+     "answers": ["Yes, quite a few. Ask therapists whether they have a sliding scale tied to income, look up Open "
+                 "Path Collective, where sessions run roughly $30 to $80, and try a community mental health center "
+                 "or a university clinic where supervised trainees see clients cheaply. Your employer's assistance "
+                 "program may cover a few free sessions, and insurance can cut it to a copay."],
      "ask": ""},
     {"id": "health.help.first_session",
      "any": ["first session", "first therapy session", "first appointment", "first time seeing a therapist",

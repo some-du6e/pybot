@@ -62,9 +62,10 @@ _OVERNIGHT = ("overnight", "all night", "last night", "since yesterday", "all da
 
 def _sit_out(turn, ctx):
     if any((" %s " % w) in turn.padded for w in _OVERNIGHT):
-        return ("It's safest to throw it out. Cooked food left out more than 2 hours, or 1 hour above 90 F (32 C), can "
-                "grow bacteria whose toxins reheating won't destroy, even if it looks and smells fine. Next time, "
-                "refrigerate leftovers within 2 hours; splitting a big pot into shallow containers cools it fast.")
+        return ("Sadly, it's not worth the risk: throw it out. Bacteria multiply fast in food that sits between 40 and "
+                "140 F (4 and 60 C) for over 2 hours, and some make toxins that boiling doesn't break down, even when it "
+                "looks and smells fine. Next time, split a big pot into shallow containers so it cools quickly, and get "
+                "it into the fridge within 2 hours.")
     return ("Cooked food is safe at room temperature for up to 2 hours, or 1 hour when it's above 90 F (32 C), such as "
             "at a picnic; after that, bacteria multiply fast between 40 and 140 F (4 and 60 C). Refrigerate leftovers "
             "within that window, and throw out anything left out overnight.")

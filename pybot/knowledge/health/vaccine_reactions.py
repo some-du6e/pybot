@@ -23,10 +23,10 @@ ENTRIES = [
      "also": [SHOT],
      "not": PETS + BABY,
      "weight": 0.05,
-     "answers": ["Yes, a sore arm for a day or two is the most common reaction to any shot; it's your immune system "
-                 "getting to work where the vaccine went in. Keep the arm moving, hold a cool compress on it, and take "
-                 "ibuprofen or acetaminophen afterward if it aches. Call your doctor if redness keeps spreading after 2 "
-                 "days."],
+     "answers": ["That's completely normal: soreness where the needle went in, lasting a day or two, is the most "
+                 "common reaction to any vaccine, because your immune system is getting to work right there. Keep "
+                 "using the arm, since moving it eases the ache, and a cool pack or ibuprofen afterward helps; call "
+                 "your doctor if redness keeps spreading after 2 days."],
      "ask": ""},
     {"id": "health.vaccine.side_effects",
      "any": ["side effect*", "achy", "aches", "aching", "tired", "exhausted", "wiped out", "fever", "feverish",

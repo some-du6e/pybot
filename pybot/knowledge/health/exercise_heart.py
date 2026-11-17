@@ -17,9 +17,10 @@ ENTRIES = [
      "not": PETS + ["lift*", "weights", "reps", "sets", "squat*", "bench", "deadlift*", "study", "studying", "work on",
                     "job", "my boss", "pregnan*"],
      "weight": 0.05,
-     "answers": ["Use the talk test: at a moderate pace you can speak in short sentences but couldn't sing, and that's "
-                 "the level that builds heart health, aiming for 150 minutes a week. If you can only get out a few "
-                 "words, that's vigorous, where 75 minutes a week counts the same; a rough heart rate for moderate "
-                 "effort is 50 to 70% of 220 minus your age."],
+     "answers": ["A simple check is whether you can still chat: if you can manage a few sentences but couldn't sing "
+                 "along to music, you're at moderate effort, which is what strengthens your heart; aim for 150 "
+                 "minutes of it a week. If you can only gasp out a word or two, that's vigorous, and 75 minutes a "
+                 "week counts the same. As a rough number, moderate effort is 50 to 70% of 220 minus your age, in "
+                 "beats per minute."],
      "ask": ""},
 ]

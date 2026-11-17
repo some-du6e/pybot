@@ -21,10 +21,10 @@ ENTRIES = [
                      "the right way", "correct way", "correctly", "get them clean", "get clean", "steps",
                      "thoroughly"]],
      "not": NOT_HANDS,
-     "answers": ["Scrub with soap for at least 20 seconds, about as long as humming \"Happy Birthday\" twice, which is "
-                 "longer than most people go. Get the backs of the hands, between the fingers, the thumbs and under "
-                 "the nails, then rinse and dry on a clean towel; a song or a sand timer by the sink helps kids keep "
-                 "going."],
+     "answers": ["Twenty seconds of lathering is the target, roughly two rounds of the \"Happy Birthday\" song, and "
+                 "most people stop well short of it. Rub the palms, backs, thumbs, the spaces between the fingers "
+                 "and the fingertips and nails, then rinse and dry on a clean towel; a sand timer or a favorite song "
+                 "by the sink keeps kids going."],
      "ask": ""},
     {"id": "health.hands.when",
      "any": HANDS,

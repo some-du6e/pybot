@@ -24,10 +24,10 @@ ENTRIES = [
      "not": NOT_SCREEN + ["prep", "prepare", "preparing", "before my colonoscopy", "before a colonoscopy",
                           "symptom*", "sign*"],
      "weight": 0.05,
-     "answers": ["Yes, most US guidelines now start colorectal cancer screening at 45 for people at average risk. The "
-                 "main options are a colonoscopy every 10 years, a yearly at-home FIT stool test, or a stool DNA test "
-                 "like Cologuard every 3 years, with a colonoscopy to follow up any positive result. Start earlier if "
-                 "a parent or sibling had colon cancer."],
+     "answers": ["That's right: US guidelines now begin colorectal cancer screening at 45 for anyone at average "
+                 "risk. You can choose a colonoscopy once every 10 years, a FIT stool kit you mail in every year, or "
+                 "a stool DNA test like Cologuard every 3 years; a positive stool test then needs a colonoscopy. If "
+                 "a parent or sibling had colon cancer, start earlier."],
      "ask": ""},
     {"id": "health.screening.colonoscopy_prep",
      "any": ["colonoscopy", "colonoscopies"],

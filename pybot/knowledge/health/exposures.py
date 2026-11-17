@@ -21,10 +21,10 @@ ENTRIES = [
      "not": PETS + ["swallowed", "drank", "ate some", "allerg*", "asthma attack", "smoke", "smoking", "cigarette*",
                     "vape", "vaping", "cold", "flu", "covid", "carbon monoxide", "gas leak", "mold"],
      "weight": 0.1,
-     "answers": ["Get everyone out into fresh air right away, open windows on the way if it's quick, and don't go back "
-                 "in until the room has aired out. Call Poison Control at 1-800-222-1222 for advice, and call 911 if "
-                 "anyone has trouble breathing, chest pain or wheezing, or the coughing won't settle. Rinse any "
-                 "splashes off skin or eyes with running water for 15 minutes."],
+     "answers": ["Leave the room and get to fresh air now, opening windows on the way only if it's quick, and keep "
+                 "everyone out until it airs out. Call Poison Control at 1-800-222-1222 for advice, and call 911 if "
+                 "anyone is wheezing, struggling to breathe or has chest pain, or the coughing won't stop. Rinse any "
+                 "splashes off skin or eyes under running water for 15 minutes."],
      "ask": ""},
     {"id": "health.first_aid.epipen_use",
      "any": ["epipen", "epipens", "epi pen", "epi pens", "auto injector*", "autoinjector*", "epinephrine pen*",

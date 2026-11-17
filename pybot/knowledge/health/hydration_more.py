@@ -19,10 +19,10 @@ ENTRIES = [
      "not": PETS + ["plant*", "garden*", "pipes", "pipe", "car", "radiator", "hose", "pool", "hot water", "heater",
                     "boil*", "cold water", "ice water", "shower*", "bath*", "swim*", "face", "hair", "skin"],
      "weight": 0.1,
-     "answers": ["Yes, about as much: cold, dry air pulls moisture out with every breath, altitude makes you breathe "
-                 "faster, and the cold dulls your thirst, so you can get dehydrated without noticing. Sip water "
-                 "through the day even when you're not thirsty, carry a bottle inside your jacket so it doesn't "
-                 "freeze, and go easy on alcohol at altitude."],
+     "answers": ["Yes, about the same amount: every breath of dry winter air carries moisture away, altitude speeds "
+                 "up your breathing, and in the cold you simply feel less thirsty, so it's easy to fall behind. "
+                 "Drink on a schedule, like a few gulps every lift ride or hour, keep the bottle inside your jacket "
+                 "so it won't freeze, and take it easy on alcohol up high."],
      "ask": ""},
     {"id": "health.hydration.enhancers",
      "any": ["water drops", "flavor drops", "flavored drops", "flavoured drops", "flavor drop", "water enhancer*",
@@ -31,9 +31,9 @@ ENTRIES = [
              "drops in my water", "drops to my water", "drops for my water", "drops for my bottle"],
      "not": PETS,
      "weight": 0.1,
-     "answers": ["They're fine in moderation: most are sugar-free, sweetened with sucralose, acesulfame or stevia, and "
-                 "if they help you drink more water, that's a win. Some add dyes, caffeine or a lot of sodium, so check "
-                 "the label; for a cleaner option, try sparkling water, a squeeze of lemon or lime, or a splash of 100% "
-                 "juice."],
+     "answers": ["In moderation they're okay. Most are sugar-free, sweetened with sucralose, acesulfame potassium or "
+                 "stevia, which are considered safe, and anything that gets you drinking more water helps. Some also "
+                 "add dyes, caffeine or a lot of sodium, so read the label, and for a simpler swap try sparkling "
+                 "water, sliced citrus or cucumber, or a little 100% fruit juice."],
      "ask": ""},
 ]

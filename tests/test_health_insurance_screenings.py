@@ -110,7 +110,7 @@ class HealthCoverageTest(unittest.TestCase):
 
     def test_overnight_food_gets_the_verdict(self):
         reply = self.ask("I left the chili out overnight. Is it still safe?").text
-        self.assertTrue(reply.startswith("It's safest to throw it out"), reply)
+        self.assertTrue(reply.startswith("Sadly, it"), reply)
 
 
 if __name__ == "__main__":

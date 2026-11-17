@@ -15,10 +15,10 @@ ENTRIES = [
      "not": PETS + ["toenail*", "nail", "nails", "get rid of", "treat", "treating", "remove", "removing", "pull it",
                     "pull out", "tweez*", "infected", "infection", "pus", "already have", "dig", "pop it", "popping"],
      "weight": 0.05,
-     "answers": ["Exfoliate gently a couple of times a week, shave after a warm shower with a sharp blade and plenty of "
-                 "shaving cream, go in the direction the hair grows without pulling the skin tight, and moisturize "
-                 "afterward. Fewer passes over the same spot help too, and a lotion with salicylic or glycolic acid "
-                 "keeps pores clear if you're prone to them."],
+     "answers": ["Shave after a warm shower with a fresh blade and plenty of shaving cream, follow the way the hair "
+                 "grows instead of pulling the skin tight, and keep passes over each spot to a minimum. A gentle "
+                 "scrub or exfoliating mitt a couple of times a week and a lotion with salicylic or glycolic acid "
+                 "stop hairs getting trapped under the skin."],
      "ask": ""},
     {"id": "health.shaving.ingrown_treat",
      "any": INGROWN,

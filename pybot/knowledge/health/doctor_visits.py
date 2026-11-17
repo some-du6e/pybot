@@ -264,10 +264,10 @@ ENTRIES = [
                "anything i should know"]],
      "not": PETS + ["prescri*", "refill*", "insurance", "cover*", "cost*"],
      "weight": 0.1,
-     "answers": ["Test your camera, microphone and internet beforehand, charge your device, and find a quiet, "
-                 "well-lit spot with some privacy. Jot down your symptoms and when they started, your medicines and "
-                 "your questions, keep your pharmacy details handy, and log in 10 minutes early in case the app needs "
-                 "an update."],
+     "answers": ["Log in 10 to 15 minutes early so app updates or camera and sound problems get sorted before the "
+                 "doctor joins, and sit somewhere private with good light facing you. Have a list ready of your "
+                 "symptoms and when they started, the medicines you take and what you want to ask, plus your "
+                 "pharmacy's name, and a thermometer or blood pressure cuff if you own one."],
      "ask": ""},
     {"id": "health.doctor.telehealth_prescriptions",
      "any": ["prescri*", "medication*", "medicine*", "refill*", "antibiotic*", "birth control"],

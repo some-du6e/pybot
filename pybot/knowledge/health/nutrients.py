@@ -185,10 +185,11 @@ ENTRIES = _entries() + [
                "garlic pill*", "garlic supplement*", "herbal", "st john*", "green tea extract", "cod liver oil"]],
      "not": PETS,
      "weight": 0.05,
-     "answers": ["It could be, so check with your doctor or pharmacist before your next dose. Vitamin K works against "
-                 "warfarin, so the amount needs to stay steady or stop, and fish oil, vitamin E, turmeric, ginkgo and "
-                 "garlic pills can all raise bleeding risk with any blood thinner. Newer ones like Eliquis or Xarelto "
-                 "aren't affected by vitamin K, but the bleeding risk still applies."],
+     "answers": ["Possibly, so ask your pharmacist or doctor before taking your next dose of either. Vitamin K "
+                 "counteracts warfarin, so your intake has to stay steady or stop, and fish oil, vitamin E, "
+                 "turmeric, ginkgo and garlic pills can all add to the bleeding risk of any blood thinner. Newer "
+                 "drugs such as Eliquis and Xarelto aren't affected by vitamin K, but the bleeding risk still "
+                 "counts."],
      "ask": ""},
     {"id": "health.vitamins.vegetarian",
      "any": ["vegetarian", "vegetarians", "vegan", "vegans", "plant based", "do not eat meat", "does not eat meat",
@@ -196,11 +197,11 @@ ENTRIES = _entries() + [
      "also": [["supplement*", "vitamin*", "multivitamin*", "deficien*", "nutrient*", "iron", "missing out",
                "lacking", "enough protein and", "what should i take", "what should she take", "what should he take"]],
      "not": PETS + ["b12", "b 12", "recipe*", "meal*", "restaurant*", "protein powder*"],
-     "answers": ["The nutrients vegetarians most often run short on are iron, vitamin B12, vitamin D, omega-3s and "
-                 "zinc, and low iron or B12 is a common cause of tiredness, especially in teenage girls. A blood test "
-                 "from the doctor shows what's actually low before you buy anything; B12 is the one most vegetarians "
-                 "end up taking, and iron improves with beans, lentils, tofu and fortified cereal eaten with vitamin "
-                 "C."],
+     "answers": ["Iron, B12, vitamin D, zinc and omega-3s are the usual gaps on a meat-free diet, and a shortage of "
+                 "iron or B12 often shows up as tiredness, especially in teenage girls, who also lose iron through "
+                 "periods. A quick blood test tells you which one, if any, is low; B12 is the supplement most "
+                 "vegetarians end up needing, and iron goes further when beans, lentils, tofu or fortified cereal "
+                 "are eaten with vitamin C."],
      "ask": ""},
     {"id": "health.vitamins.vitamin_d_dose",
      "any": ["vitamin d", "vit d", "vitamin d3", "d3"],
