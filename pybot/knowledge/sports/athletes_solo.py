@@ -62,6 +62,24 @@ ATHLETES = [
             "was the first Asian player ranked world No. 1 in singles. She also helped open up conversations about "
             "athletes' mental health."},
 
+    {"id": "john_mcenroe", "sport": "tennis", "names": ["john mcenroe", "mcenroe"],
+     "bio": "John McEnroe is an American player famous for his serve-and-volley artistry and temper, who won seven Grand "
+            "Slam singles titles, including three Wimbledons and four US Opens, plus nine major men's doubles "
+            "titles. His rivalry with Bjorn Borg is legendary."},
+    {"id": "bjorn_borg", "sport": "tennis", "names": ["bjorn borg", "björn borg"],
+     "bio": "Bjorn Borg is a Swedish player who won 11 Grand Slam titles, six French Opens and five straight Wimbledons "
+            "from 1976 to 1980, then retired at 26. His calm style earned him the nickname Ice Borg."},
+    {"id": "arthur_ashe", "sport": "tennis", "names": ["arthur ashe"],
+     "bio": "Arthur Ashe was the first Black man to win the US Open (1968), the Australian Open (1970) and Wimbledon "
+            "(1975), and a lifelong campaigner against apartheid and for AIDS awareness. The US Open's main stadium is "
+            "named after him."},
+    {"id": "chris_evert", "sport": "tennis", "names": ["chris evert"],
+     "bio": "Chris Evert is an American player who won 18 Grand Slam singles titles, including a record seven French "
+            "Opens, with one of the best winning percentages in tennis history. Her rivalry with Martina Navratilova "
+            "defined the 1970s and 80s."},
+    {"id": "rod_laver", "sport": "tennis", "names": ["rod laver"],
+     "bio": "Rod Laver is an Australian left-hander and the only player to win the calendar-year Grand Slam twice, in 1962 "
+            "and 1969. The Australian Open's main court is named after him."},
     # ---- Golf ----
     {"id": "tiger_woods", "sport": "golf", "names": ["tiger woods"],
      "bio": "Tiger Woods is one of the greatest golfers ever: he won 15 major championships, second only to Jack "
@@ -123,6 +141,13 @@ ATHLETES = [
      "bio": "Roger Bannister was a British runner who became the first person to run a mile in under four minutes, 3:59.4, "
             "at Oxford on May 6, 1954. He later became a leading neurologist."},
 
+    {"id": "wilma_rudolph", "sport": "track", "names": ["wilma rudolph"],
+     "bio": "Wilma Rudolph overcame childhood polio to become the fastest woman in the world, winning three gold medals "
+            "in the 100 m, 200 m and relay at the 1960 Rome Olympics, the first American woman to win three track golds "
+            "at one Games."},
+    {"id": "sebastian_coe", "sport": "track", "names": ["sebastian coe", "seb coe"],
+     "bio": "Sebastian Coe is a British middle-distance runner who won 1,500 m gold at the 1980 and 1984 Olympics and set "
+            "several world records, then led London's 2012 Olympics and World Athletics."},
     # ---- Swimming and gymnastics ----
     {"id": "michael_phelps", "sport": "swimming", "names": ["michael phelps", "phelps"],
      "bio": "Michael Phelps is the most decorated Olympian ever, an American swimmer with 28 Olympic medals, 23 of them "
@@ -144,6 +169,9 @@ ATHLETES = [
             "Games, aged 14, on her way to three golds there. The scoreboard could only show 1.00, because nobody "
             "expected a 10."},
 
+    {"id": "greg_louganis", "sport": "diving", "names": ["greg louganis"],
+     "bio": "Greg Louganis is an American diver often called the greatest ever, who won springboard and platform golds at "
+            "both the 1984 and 1988 Olympics, including a comeback after hitting his head on the board in 1988."},
     # ---- Boxing and MMA ----
     {"id": "muhammad_ali", "sport": "boxing", "names": ["muhammad ali", "cassius clay"],
      "bio": "Muhammad Ali is often called the greatest boxer of all time. Born Cassius Clay, he won Olympic gold in 1960 "
@@ -178,6 +206,23 @@ ATHLETES = [
      "bio": "Khabib Nurmagomedov is a Russian MMA fighter from Dagestan who retired as UFC lightweight champion with a "
             "perfect 29-0 record, famous for his relentless wrestling and his 2018 win over Conor McGregor."},
 
+    {"id": "joe_louis", "sport": "boxing", "names": ["joe louis"],
+     "bio": "Joe Louis, the Brown Bomber, was heavyweight champion from 1937 to 1949, a record 25 title defenses, and his "
+            "first-round knockout of Germany's Max Schmeling in 1938 made him an American hero."},
+    {"id": "rocky_marciano", "sport": "boxing", "names": ["rocky marciano"],
+     "bio": "Rocky Marciano is the only heavyweight champion to retire undefeated, at 49-0 with 43 knockouts, holding the "
+            "title from 1952 to 1956."},
+    {"id": "sugar_ray_leonard", "sport": "boxing", "names": ["sugar ray leonard"],
+     "bio": "Sugar Ray Leonard was a dazzling American boxer who won Olympic gold in 1976 and world titles in five weight "
+            "divisions, with famous fights against Roberto Duran, Thomas Hearns and Marvin Hagler."},
+    {"id": "george_foreman", "sport": "boxing", "names": ["george foreman"],
+     "not": ["grill", "grills"],
+     "bio": "George Foreman was a heavyweight champion who lost his title to Muhammad Ali in the 1974 Rumble in the "
+            "Jungle, then came back to win it again at 45 in 1994, the oldest heavyweight champion ever. He later sold "
+            "millions of George Foreman grills."},
+    {"id": "evander_holyfield", "sport": "boxing", "names": ["evander holyfield", "holyfield"],
+     "bio": "Evander Holyfield is the only boxer to win the heavyweight title four times, and he was also undisputed "
+            "cruiserweight champion. He beat Mike Tyson twice, the second time after Tyson bit his ear."},
     # ---- Motor racing and cycling ----
     {"id": "lewis_hamilton", "sport": "formula1", "names": ["lewis hamilton"],
      "bio": "Lewis Hamilton is a British Formula 1 driver who shares the record of seven world championships with "

@@ -557,8 +557,9 @@ class Sports(object):
             whole = find_aspect(text, skills)
             if whole[0] is not None:
                 aspect, skill = whole
-        elif aspect in SKILL_BEATS:
-            # "I'm working on my serve. Any tips to improve?": the skill is in the context.
+        elif aspect is None or aspect in SKILL_BEATS:
+            # "I'm working on my serve. Any tips to improve?", "I'm worried there won't be enough snow.
+            # Will the slopes be open?": the skill is in the context (an earlier aspect there wins).
             context = find_aspect(text, skills)
             if context[0] == "skill":
                 aspect, skill = context

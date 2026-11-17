@@ -242,6 +242,88 @@ ATHLETES = [
             "win the scoring title (twice). He won eight straight Norris Trophies and two Stanley Cups, scoring the "
             "famous flying Cup-winning goal in 1970."},
 
+    # ---- More legends ----
+    {"id": "joe_dimaggio", "sport": "baseball", "names": ["joe dimaggio", "dimaggio"],
+     "bio": "Joe DiMaggio, Joltin' Joe, was a graceful New York Yankees center fielder who won nine World Series and "
+            "three MVP awards. His 56-game hitting streak in 1941 is one of the most unbreakable records in sports."},
+    {"id": "roberto_clemente", "sport": "baseball", "names": ["roberto clemente"],
+     "bio": "Roberto Clemente was a Puerto Rican right fielder for the Pittsburgh Pirates with 3,000 hits, 12 Gold Gloves "
+            "and a legendary throwing arm. He died in a 1972 plane crash delivering aid to Nicaragua, and MLB's award "
+            "for community service is named after him."},
+    {"id": "cal_ripken", "sport": "baseball", "names": ["cal ripken", "cal ripken jr"],
+     "bio": "Cal Ripken Jr., the Iron Man, played shortstop and third base for the Baltimore Orioles and broke Lou "
+            "Gehrig's record by playing 2,632 consecutive games from 1982 to 1998. He won two MVP awards and the 1983 "
+            "World Series."},
+    {"id": "dirk_nowitzki", "sport": "basketball", "names": ["dirk nowitzki", "nowitzki"],
+     "bio": "Dirk Nowitzki is a German 7-footer who spent all 21 seasons with the Dallas Mavericks, won the 2007 MVP and "
+            "led Dallas to the 2011 title. His one-legged fadeaway made him one of the best-shooting big men ever."},
+    {"id": "hakeem_olajuwon", "sport": "basketball", "names": ["hakeem olajuwon", "olajuwon", "hakeem"],
+     "bio": "Hakeem Olajuwon, The Dream, was a Nigerian-born center who led the Houston Rockets to back-to-back NBA "
+            "titles in 1994 and 1995 and is the league's all-time leader in blocked shots. His footwork, the Dream "
+            "Shake, is still studied."},
+    {"id": "allen_iverson", "sport": "basketball", "names": ["allen iverson"],
+     "bio": "Allen Iverson, The Answer, was a 6-foot guard for the Philadelphia 76ers who won four scoring titles and "
+            "the 2001 MVP, famous for his crossover and fearless drives. He also changed NBA fashion and culture."},
+    {"id": "scottie_pippen", "sport": "basketball", "names": ["scottie pippen", "pippen"],
+     "bio": "Scottie Pippen was Michael Jordan's Hall of Fame sidekick on the Chicago Bulls, winning six NBA titles in "
+            "the 1990s, and one of the best defensive forwards ever. He also won two Olympic golds."},
+    {"id": "charles_barkley", "sport": "basketball", "names": ["charles barkley"],
+     "bio": "Charles Barkley, Sir Charles, was a powerful forward who won the 1993 MVP with the Phoenix Suns and two "
+            "Olympic golds, though never an NBA title. He's now known as an outspoken TV analyst."},
+    {"id": "dennis_rodman", "sport": "basketball", "names": ["dennis rodman"],
+     "bio": "Dennis Rodman was a rebounding and defensive specialist who led the NBA in rebounds seven straight years and "
+            "won five titles, two with the Detroit Pistons and three with the Bulls, famous also for his dyed hair."},
+    {"id": "sue_bird", "sport": "basketball", "names": ["sue bird"],
+     "bio": "Sue Bird is a point guard who played her whole WNBA career with the Seattle Storm, winning four titles and "
+            "five Olympic golds, and retired in 2022 as the league's all-time assists leader."},
+    {"id": "diana_taurasi", "sport": "basketball", "names": ["diana taurasi", "taurasi"],
+     "bio": "Diana Taurasi is the WNBA's all-time leading scorer, a Phoenix Mercury guard who won three WNBA titles, a "
+            "record six Olympic golds and three NCAA titles at UConn."},
+    {"id": "dan_marino", "sport": "american_football", "names": ["dan marino"],
+     "bio": "Dan Marino was the Miami Dolphins quarterback famous for his quick release, who set many passing records, "
+            "including 5,084 yards and 48 touchdowns in 1984, but never won a Super Bowl."},
+    {"id": "john_elway", "sport": "american_football", "names": ["john elway"],
+     "bio": "John Elway was the Denver Broncos quarterback known for late comebacks like The Drive, who won back-to-back "
+            "Super Bowls in his last two seasons (1997 and 1998), the second as Super Bowl MVP."},
+    {"id": "brett_favre", "sport": "american_football", "names": ["brett favre"],
+     "bio": "Brett Favre was a gunslinging Green Bay Packers quarterback who won three straight MVP awards (1995 to 1997) "
+            "and Super Bowl XXXI, and started a record 297 straight regular-season games."},
+    {"id": "aaron_rodgers", "sport": "american_football", "names": ["aaron rodgers"],
+     "bio": "Aaron Rodgers is a quarterback famous for his accuracy and low interception rate, who won Super Bowl XLV with "
+            "the Green Bay Packers and four MVP awards before moving to the Jets and later the Steelers."},
+    {"id": "barry_sanders", "sport": "american_football", "names": ["barry sanders"],
+     "bio": "Barry Sanders was a Detroit Lions running back famous for his elusive cutbacks, who ran for 2,053 yards in "
+            "1997 and retired suddenly in 1999, within reach of the career rushing record."},
+    {"id": "lawrence_taylor", "sport": "american_football", "names": ["lawrence taylor"],
+     "bio": "Lawrence Taylor, LT, was a New York Giants linebacker often called the greatest defensive player ever, who "
+            "changed how teams protect the quarterback and won the 1986 MVP and two Super Bowls."},
+    {"id": "franz_beckenbauer", "sport": "soccer", "names": ["franz beckenbauer", "beckenbauer"],
+     "bio": "Franz Beckenbauer, Der Kaiser, was a German defender who invented the modern attacking sweeper role. He "
+            "captained West Germany to the 1974 World Cup, coached them to the 1990 title, and won three European Cups "
+            "with Bayern Munich."},
+    {"id": "thierry_henry", "sport": "soccer", "names": ["thierry henry"],
+     "bio": "Thierry Henry is Arsenal's all-time top scorer and a French striker who won the 1998 World Cup and Euro 2000, "
+            "two Premier League titles including the unbeaten 2003-04 season, and the 2009 Champions League with "
+            "Barcelona."},
+    {"id": "ronaldinho", "sport": "soccer", "names": ["ronaldinho"],
+     "bio": "Ronaldinho was a Brazilian playmaker famous for his joyful flair and tricks, who won the 2002 World Cup, the "
+            "2005 Ballon d'Or and the 2006 Champions League with Barcelona."},
+    {"id": "zlatan_ibrahimovic", "sport": "soccer", "names": ["zlatan ibrahimovic", "zlatan"],
+     "bio": "Zlatan Ibrahimovic is a Swedish striker known for spectacular goals and huge confidence, who won league "
+            "titles in the Netherlands, Italy, Spain and France and is Sweden's all-time top scorer."},
+    {"id": "robert_lewandowski", "sport": "soccer", "names": ["robert lewandowski", "lewandowski"],
+     "bio": "Robert Lewandowski is a Polish striker, one of the great goalscorers of his era: he scored 41 Bundesliga goals "
+            "in 2020-21, breaking Gerd Muller's record, and won the 2020 Champions League with Bayern Munich before "
+            "joining Barcelona."},
+    {"id": "luka_modric", "sport": "soccer", "names": ["luka modric", "luka modrić", "modric", "modrić"],
+     "bio": "Luka Modric is a Croatian midfielder who won the 2018 Ballon d'Or after leading Croatia to the World Cup "
+            "final, and six Champions Leagues with Real Madrid."},
+    {"id": "george_best", "sport": "soccer", "names": ["george best"],
+     "bio": "George Best was a Northern Irish winger for Manchester United, one of the most gifted dribblers ever, who won "
+            "the 1968 European Cup and Ballon d'Or before his career faded in his twenties."},
+    {"id": "gianluigi_buffon", "sport": "soccer", "names": ["gianluigi buffon", "buffon"],
+     "bio": "Gianluigi Buffon is an Italian goalkeeper considered one of the greatest ever, who won the 2006 World Cup and "
+            "ten Serie A titles with Juventus in a career that lasted until he was 45."},
     # ---- Cricket and rugby ----
     {"id": "sachin_tendulkar", "sport": "cricket", "names": ["sachin tendulkar", "tendulkar", "sachin"],
      "bio": "Sachin Tendulkar is India's greatest batsman, the Little Master, who played 24 years of international "

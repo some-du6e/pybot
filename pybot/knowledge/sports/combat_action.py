@@ -206,6 +206,12 @@ SPORTS = [
              "about $40 to $70 a day. Buying passes early (like Epic or Ikon), skiing midweek and choosing smaller local "
              "hills save a lot.",
      "skills": [
+         ([r"(make|makes|making) (their own |its own |artificial |fake |man made |more )?snow", r"snow ?making",
+           r"(use|uses|using) (artificial|fake|man made) snow", r"(artificial|fake|man made) snow", r"snow guns?",
+           r"snow cannons?", r"(enough|not enough|little|lack of) snow"],
+          "Yes, most ski resorts make their own snow: snow guns spray a fine mist of water into cold air, where it "
+          "freezes into tiny ice grains, which works best below about -2 C (28 F) in dry air. Many resorts can cover "
+          "their main runs this way, so check the resort's snow report and open-runs page before you go."),
          ([r"stop(ping)?", r"slow down", r"pizza"],
           "To stop, push the tails of your skis out into a wedge, the pizza, with the tips close together, and press on "
           "the inside edges; the wider the wedge, the faster you slow. Once you're linking turns, a hockey stop, "
