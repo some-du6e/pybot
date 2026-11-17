@@ -88,7 +88,10 @@ LOOK = ["look for", "what to look for", "what should i look for", "choose", "cho
         "how do i choose", "how to choose", "worth it", "worth the money", "tips for buying", "buying tips",
         "before buying", "before i buy", "when buying", "when shopping", "shopping for", "what makes a good",
         "how do i find", "important", "what should i consider", "should i consider", "what do i need to know",
-        "what should i know", "any tips", "any advice", "help me choose", "help me pick", "what matters"]
+        "what should i know", "any tips", "any advice", "help me choose", "help me pick", "what matters",
+        # "I'm looking for a new backpack, but I'm not sure where to start."
+        "where to start", "where do i start", "where should i start", "where to begin", "where do i begin",
+        "where should i begin", "help me decide"]
 LIST_ASK = ["style", "styles", "trend*", "popular", "types of", "kinds of", "in fashion", "in style", "current",
             "brands", "brand"]
 

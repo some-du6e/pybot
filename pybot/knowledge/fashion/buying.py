@@ -18,28 +18,53 @@ ITEMS = [
     ("boots", ["boots", "boot", "ankle boots", "chelsea boots"]),
     ("heels", ["heels", "pumps", "high heels", "stilettos"]),
     ("sandals", ["sandals", "sandal", "slides"]),
+    ("flats", ["flats", "ballet flats", "ballet flat"]),
+    ("loafers", ["loafers", "loafer", "penny loafers", "moccasins"]),
+    ("slippers", ["slippers", "slipper", "house shoes"]),
     ("leather_jacket", ["leather jacket", "leather jackets", "biker jacket", "moto jacket"]),
     ("winter_coat", ["winter coat", "winter coats", "coat", "coats", "parka", "parkas", "puffer", "puffer jacket",
                      "overcoat", "wool coat", "down jacket", "winter jacket"]),
     ("blazer", ["blazer", "blazers", "sport coat", "sports coat"]),
     ("suit", ["suit", "suits"]),
+    ("jacket", ["jacket", "jackets", "bomber jacket", "denim jacket", "jean jacket", "utility jacket",
+                "light jacket", "spring jacket"]),
     ("jeans", ["jeans", "jean", "denim", "pair of jeans"]),
+    ("hoodie", ["hoodie", "hoodies", "sweatshirt", "sweatshirts", "zip up hoodie"]),
     ("sweater", ["sweater", "sweaters", "cardigan", "cardigans", "jumper", "knitwear", "pullover"]),
     ("tshirt", ["t shirt", "t shirts", "tee", "tees", "tshirt", "tshirts"]),
-    ("dress", ["dress", "dresses", "gown", "gowns"]),
+    ("polo", ["polo shirt", "polo shirts", "polo", "polos"]),
+    ("shirt", ["dress shirt", "dress shirts", "button down", "button downs", "button up", "button ups",
+               "oxford shirt", "blouse", "blouses", "shirt", "shirts"]),
+    ("pajamas", ["pajamas", "pyjamas", "pjs", "pajama set", "sleepwear", "nightgown", "nightgowns"]),
+    ("leggings", ["leggings", "yoga pants"]),
+    ("trousers", ["trousers", "pants", "slacks", "chinos", "khakis", "dress pants", "work pants"]),
+    ("shorts", ["shorts", "chino shorts"]),
+    ("skirt", ["skirt", "skirts"]),
+    ("socks", ["socks", "sock", "dress socks"]),
+    ("backpack", ["backpack", "backpacks", "rucksack", "book bag", "bookbag", "school bag"]),
     ("handbag", ["handbag", "handbags", "purse", "purses", "tote", "totes", "tote bag", "crossbody", "bag", "bags"]),
+    ("wallet", ["wallet", "wallets", "card holder", "cardholder"]),
     ("watch", ["watch", "watches", "wristwatch", "timepiece"]),
     ("sunglasses", ["sunglasses", "sunnies", "shades"]),
     ("eyeglasses", ["glasses", "eyeglasses", "frames", "spectacles"]),
     ("belt", ["belt", "belts"]),
+    ("tie", ["tie", "ties", "necktie", "neckties", "bow tie", "bow ties"]),
+    ("scarf", ["scarf", "scarves"]),
+    ("hat", ["hat", "hats", "cap", "caps", "beanie", "beanies", "baseball cap", "fedora", "sun hat", "bucket hat"]),
+    ("gloves", ["gloves", "glove", "mittens"]),
+    # Last, so "dress shoes", "dress shirt", "dress pants", "dress socks" and "a dress watch" go to their item.
+    ("dress", ["dress", "dresses", "gown", "gowns"]),
 ]
 _WORDS = dict(ITEMS)
 
 
 def _item(turn, keys):
-    for key, words in ITEMS:
-        if key in keys and has_phrase(turn, words):
-            return key
+    """The item the ask clause names, else the first one in the message: "I have a navy blazer.
+    What color pants should I get?" is about the pants."""
+    for text in (" %s " % (turn.focus or ""), turn.padded):
+        for key, words in ITEMS:
+            if key in keys and any((" " + w + " ") in text for w in words):
+                return key
     return ""
 
 
@@ -93,6 +118,35 @@ COLOR = {
                       "softer and more vintage, and suede in tan is a casual alternative.",
     "blazer": "Navy is the most versatile blazer color, going with jeans, chinos and gray trousers, followed by charcoal "
               "and black; camel or tan is a great second blazer for spring and fall.",
+    "backpack": "Black is the most versatile backpack color, hiding dirt and suiting work and school,"
+                " with navy, gray and olive close behind. Tan or brown leather looks smart for work, "
+                "and a bright color is easiest to spot when traveling.",
+    "wallet": "Black and dark brown leather are the classics, with tan or cognac looking warmer and "
+              "aging into a nice patina. Navy, burgundy or green make a stylish second choice, and a "
+              "bright color is easier to find in a bag.",
+    "hat": "Black, navy, gray and camel are the most versatile hat colors, going with most coats and "
+           "outfits. A tan or natural straw works for summer, and a cream, olive or khaki cap looks "
+           "easy and casual.",
+    "scarf": "Camel, gray, navy and cream go with almost every coat, and a classic plaid or tartan "
+             "adds pattern without clashing. Burgundy, red or forest green add a pop of color in "
+             "winter.",
+    "jacket": "Navy, black, olive and khaki are the most versatile jacket colors, going with jeans, "
+              "chinos and most tops. A mid-blue denim jacket is the classic casual pick, and tan or "
+              "brown suede looks great in fall.",
+    "trousers": "Navy, charcoal and mid-gray are the most versatile trouser colors for work, and "
+                "khaki, stone and olive for chinos. Black suits evenings, and a cream or light gray "
+                "pair looks fresh in summer.",
+    "loafers": "Dark brown or burgundy leather loafers are the most versatile, going with navy, gray "
+               "and khaki, while black loafers suit dark suits and evenings. Tan suede is great for "
+               "summer and casual looks.",
+    "flats": "Black and nude, a shade close to your skin tone, are the most versatile flats, since "
+             "they go with almost everything. Tan, burgundy or metallic flats make a great second "
+             "pair.",
+    "hoodie": "Heather gray is the classic hoodie color, followed by black, navy and cream, which go "
+              "with jeans and joggers alike. Olive, brown or a washed color add some personality.",
+    "skirt": "Black, navy and camel are the most versatile skirt colors, pairing with almost any top."
+             " Denim is the easy casual pick, and a print or bright color works once you have the "
+             "basics.",
 }
 
 MATERIAL = {
@@ -134,6 +188,77 @@ MATERIAL = {
                   "in rich colors, and titanium or steel frames are light and thin.",
     "leather_jacket": "Lambskin is the softest and lightest, cowhide the toughest, and goatskin sits between. Full-grain "
                       "leather ages best, so skip 'genuine' or bonded leather, which peels.",
+    "blazer": "Wool is the best all-rounder: it drapes well, breathes and resists wrinkles, with "
+              "flannel or tweed for winter. Linen, cotton or seersucker blazers keep you cool in "
+              "summer, and a wool blend with a little stretch is great for travel.",
+    "heels": "Leather uppers breathe and mold to your feet, suede looks rich but needs care in rain, "
+             "and patent leather is shiny but stiff. Look for a leather or cushioned insole and a "
+             "rubber heel tip that grips and can be replaced.",
+    "sandals": "Leather straps soften and mold to your feet, and a cork or contoured footbed like "
+               "Birkenstock's gives the best support. Rubber or EVA soles are light and waterproof "
+               "for the beach, and synthetic straps dry fast but can rub.",
+    "flats": "Leather is the best all-rounder: it breathes, molds to your feet and lasts, while suede"
+             " is softer but needs protecting from rain. Knit and canvas flats are light and washable"
+             " for casual wear, and a rubber sole grips better than a slick leather one.",
+    "loafers": "Full-grain or calfskin leather is the classic and most durable choice, polished for "
+               "office wear, while suede loafers look relaxed and suit warmer, drier days. A leather "
+               "sole is dressier, and a rubber or commando sole grips better in rain.",
+    "slippers": "Sheepskin and shearling are the warmest and naturally wick moisture, wool felt is "
+                "breathable and cozy, and fleece or memory-foam slippers are soft and cheap but trap "
+                "sweat. A suede upper with a rubber sole handles quick trips outside.",
+    "jacket": "It depends on the job: cotton canvas, denim or waxed cotton for casual jackets, wool "
+              "for warmth and polish, leather for durability, and nylon or polyester shells with a "
+              "waterproof membrane like Gore-Tex for rain. Down or synthetic fill gives the most "
+              "warmth for the weight.",
+    "hoodie": "Heavyweight cotton fleece or French terry is the classic: soft, breathable and long-"
+              "lasting. A cotton-polyester blend shrinks and wrinkles less and dries faster, while "
+              "100% polyester pills and traps sweat. Look for 300 gsm or more for a hoodie that keeps"
+              " its shape.",
+    "polo": "Cotton pique is the classic: textured, breathable and it holds its shape. Pima or Supima"
+            " cotton jersey feels smoother and dressier, and performance polyester blends wick sweat "
+            "for golf, tennis or hot days.",
+    "shirt": "100% cotton is best for most shirts: oxford cloth is sturdy and casual, poplin or "
+             "broadcloth is smooth and crisp for the office, and twill resists wrinkles. Linen keeps "
+             "you coolest in summer, and non-iron cotton saves time but breathes a little less.",
+    "pajamas": "Cotton is the best all-rounder, breathable and easy to wash, with flannel for winter."
+               " Bamboo viscose and modal feel silky and cool if you run hot, silk regulates "
+               "temperature and feels luxurious, and polyester fleece is warm but can make you sweat.",
+    "leggings": "Look for nylon or polyester blended with about 15 to 25% spandex: nylon feels softer"
+                " and lasts longer, and polyester wicks sweat well. Cotton leggings are comfy for "
+                "lounging but stretch out and stay damp during workouts.",
+    "trousers": "Wool or a wool blend drapes best and breathes for dress trousers, cotton twill is "
+                "the go-to for chinos, and linen keeps you cool in summer. 2 to 3% elastane adds "
+                "comfort, while mostly polyester trousers look shiny and trap heat.",
+    "shorts": "Cotton twill is the classic for chino shorts, linen or seersucker keeps you coolest in"
+              " heat, and a cotton blend with a little stretch moves best. For sports, choose "
+              "lightweight polyester or nylon that wicks sweat and dries fast.",
+    "skirt": "It depends on the style: wool or a wool blend for structured work skirts, cotton or "
+             "denim for casual ones, and silk, satin or viscose for flowy midi and slip skirts. A "
+             "little stretch makes pencil skirts comfortable, and a lining stops light fabrics "
+             "clinging.",
+    "socks": "Merino wool is the best all-rounder: warm, breathable and odor-resistant. Cotton "
+             "blended with nylon and a little spandex is comfortable and durable for everyday wear, "
+             "bamboo viscose feels soft, and polyester or nylon blends wick sweat for running and "
+             "sports.",
+    "backpack": "Cordura or ballistic nylon is the toughest and most water-resistant, polyester is "
+                "lighter and cheaper, canvas looks classic but soaks up water unless it's waxed, and "
+                "leather is stylish but heavy. A coated or waterproof base helps protect a laptop.",
+    "wallet": "Full-grain leather is the most durable and develops a nice patina, while top-grain "
+              "leather is a little thinner and cheaper. Canvas, nylon and recycled fabrics are light "
+              "and casual, and aluminum or carbon-fiber card holders are slim but hold fewer cards.",
+    "tie": "Silk is the classic: it knots neatly, has a subtle sheen and suits every suit. Wool and "
+           "cashmere ties add texture for fall and winter, knit silk looks relaxed, linen and cotton "
+           "suit summer, and polyester is cheap but knots stiffly and looks shiny.",
+    "scarf": "Cashmere is the softest and warmest for its weight, merino and lambswool are warm and "
+             "more affordable, and acrylic is cheap but pills. For lighter scarves, silk is smooth "
+             "and elegant, while cotton, linen and modal breathe well in spring and summer.",
+    "hat": "Wool felt keeps its shape and sheds light rain for fedoras and wide brims, straw like "
+           "toquilla (Panama) or raffia is best for sun, and cotton twill is the go-to for caps. For "
+           "beanies, merino or a wool blend is warmer and less itchy than acrylic.",
+    "gloves": "Leather, especially lambskin or deerskin, is warm, wind-resistant and smart, best with"
+              " a cashmere, wool or fleece lining. Knit wool or merino gloves are cozy for casual "
+              "wear, and for snow, look for a waterproof shell with synthetic insulation like "
+              "Thinsulate.",
 }
 
 PRICE = {
@@ -199,6 +324,86 @@ GUIDE = {
     "eyeglasses": "Pick frames about as wide as your face, with the top line near your brows and lenses centered on your "
                   "eyes, in a shape that contrasts your face shape. Ask for anti-reflective coating, and check they sit "
                   "comfortably on your nose and ears without pinching.",
+    "blazer": "Fit at the shoulders comes first, since it's the hardest thing to alter: the seams "
+              "should end at your shoulder bone and the buttoned jacket should lie flat without "
+              "pulling. Sleeves should show a little shirt cuff, and a navy wool blazer is the most "
+              "versatile first pick for jeans, chinos or trousers.",
+    "flats": "Look for a cushioned insole with some arch support, a flexible but sturdy sole, and "
+             "soft leather or suede that molds to your foot without pinching the toes or gaping at "
+             "the sides. Pointed or almond toes look dressier, round toes more casual, and black, "
+             "nude or tan go with almost everything.",
+    "loafers": "Choose leather or suede with neat, even stitching, ideally on a Blake-stitched or "
+               "Goodyear-welted sole that can be resoled. Since loafers don't lace, they should grip "
+               "your heel without slipping and feel snug at first, as the leather stretches. Brown or"
+               " black penny loafers are the most versatile first pair.",
+    "slippers": "Look for a cushioned or memory-foam footbed with some arch support, a warm lining "
+                "like wool, shearling or fleece, and a rubber sole if you step outside to get the "
+                "mail. Closed-back styles stay on better on stairs, and sheepskin keeps feet warm "
+                "without getting sweaty.",
+    "jacket": "Start with what you'll wear it for most: a denim, bomber or utility jacket for casual "
+              "days, a waterproof shell for rain, and a down or synthetic puffer for real cold. Check"
+              " that the shoulders fit with a sweater underneath, the sleeves reach your wrist, and "
+              "the zips and stitching feel sturdy.",
+    "hoodie": "Look for heavyweight cotton or cotton-rich fleece, around 300 to 400 gsm, which keeps "
+              "its shape and feels substantial, plus ribbed cuffs and hem, flat seams and a lined "
+              "hood. Pre-shrunk cotton won't surprise you in the wash, and sizing up once gives the "
+              "relaxed, oversized look.",
+    "polo": "Look for cotton pique or a soft jersey that holds its shape, a collar that lies flat "
+            "instead of curling, and sleeves that end mid-bicep. It should skim your body without "
+            "clinging and end around the middle of your fly so it looks right untucked. Navy, white "
+            "and gray are the most versatile.",
+    "shirt": "Check the collar and shoulders first: a finger should slide into the buttoned collar, "
+             "and the shoulder seams should sit at your shoulder bone. Look for 100% cotton like "
+             "oxford or poplin, sleeves that end at the wrist and enough length to stay tucked in. "
+             "White and light blue go with everything.",
+    "pajamas": "Choose breathable natural fabrics: cotton jersey or poplin for most of the year, "
+               "flannel for cold nights, and bamboo, modal or silk if you sleep hot. A relaxed fit "
+               "with a soft elastic or drawstring waist, flat seams and no scratchy tags is the most "
+               "comfortable to sleep in.",
+    "leggings": "Look for thick, squat-proof fabric, usually nylon or polyester with about 20% "
+                "spandex, that stays opaque when you bend, plus a high, wide waistband that doesn't "
+                "roll down. A gusset and flat seams prevent chafing, and moisture-wicking fabric is "
+                "best for workouts; Lululemon, Athleta and Girlfriend Collective are popular.",
+    "trousers": "Fit the waist and seat first: they should sit comfortably without pulling or "
+                "sagging, with a straight or slightly tapered leg that just touches your shoes. Wool "
+                "or wool blends drape best for work, cotton chinos are the casual choice, and a "
+                "little stretch adds comfort. Navy, gray and khaki go with most tops.",
+    "shorts": "Pick an inseam that suits your height, about 5 to 7 inches (13 to 18 cm) for most "
+              "people, so they end above the knee, and a fit that's neither tight nor baggy at the "
+              "thigh. Cotton, linen or a stretch chino breathes well, and navy, khaki, olive and gray"
+              " go with almost every top.",
+    "skirt": "Start with a shape that suits your plans: a knee-length or midi A-line or pencil skirt "
+             "works for the office and dressier days, while a denim or slip skirt is the easy casual "
+             "pick. Check that the waist stays comfortable when you sit, light fabrics are lined, and"
+             " it goes with tops you already own.",
+    "socks": "Choose the fiber for the job: merino wool for warmth and hiking, since it wicks sweat "
+             "and resists odor, cotton blended with a little nylon and spandex for everyday wear, and"
+             " moisture-wicking synthetics for sports. Reinforced heels and toes make them last, and "
+             "dress socks should match your trousers.",
+    "backpack": "Look for padded, adjustable shoulder straps and a padded back panel, a laptop sleeve"
+                " if you carry one, tough fabric like Cordura nylon, canvas or leather, and sturdy "
+                "YKK zips. Around 20 to 30 liters suits school, work and day trips, and a chest strap"
+                " helps with heavy loads.",
+    "wallet": "Decide what you carry first: a slim card holder suits a few cards, a bifold fits cards"
+              " and cash, and a zip-around wallet holds everything, including coins. Full-grain "
+              "leather lasts longest and ages well, and a slim wallet in a front pocket is kinder to "
+              "your back than a thick one you sit on.",
+    "tie": "Choose a 100% silk tie with a little weight, which knots neatly and drapes well, about 7 "
+           "to 8 cm (2.75 to 3.25 inches) wide to match standard lapels. Solid navy, burgundy or "
+           "gray, or a small pattern, goes with almost every suit and shirt, and the tip should reach"
+           " the middle of your belt buckle.",
+    "scarf": "Pick the fabric for the season: wool, cashmere or a wool blend for warmth in winter, "
+             "and silk, cotton or linen for a light scarf in spring and summer. Around 180 cm (70 "
+             "inches) long lets you loop or knot it easily, and camel, gray, navy or a classic plaid "
+             "goes with most coats.",
+    "hat": "Measure around your head just above the ears and eyebrows to get the size right, then "
+           "pick a shape that balances your face: wider brims suit longer faces and taller crowns "
+           "suit rounder ones. Wool felt holds its shape in cold weather, straw breathes in summer, "
+           "and a cotton cap is the easy everyday pick.",
+    "gloves": "Measure around your palm below the knuckles to get the size, since gloves should fit "
+              "snugly without straining at the seams. Leather lined with cashmere, wool or fleece is "
+              "warm and smart, knit wool suits casual days, and touchscreen fingertips are handy. For"
+              " real cold, insulated waterproof gloves or mittens are warmest.",
 }
 
 COLOR_Q = ["what color", "what colors", "which color", "which colors", "what colour", "which colour",
@@ -226,12 +431,34 @@ NOT_ITEM = ["laptop", "gym bag", "trash bag*", "garbage bag*", "sleeping bag*", 
             "hair", "paint*", "stain*", "clean*", "wash*", "repair*"] + DECOR
 
 
+# Other things the same words name: "a life jacket", "a tie game", "water polo", "a crypto wallet",
+# "flats to rent", "YouTube shorts", "boxing gloves"; and items whose words contain this one's.
+GUIDE_NOT = {
+    "jacket": ["life jacket*", "yellow jacket*", "dust jacket*", "jacket potato*", "book jacket*", "leather jacket*",
+               "winter jacket*", "down jacket*", "puffer jacket*", "suit jacket*", "rain jacket*"],
+    "tie": ["tie game*", "tie breaker*", "tiebreaker*", "tie dye*", "tied", "tie my", "tie a", "tie the", "tie up",
+            "hair tie*", "zip tie*"],
+    "hat": ["hard hat*", "bottle cap*", "ice cap*", "cap and gown", "knee cap*", "salary cap*", "gas cap*",
+            "hat trick*"],
+    "gloves": ["boxing glove*", "baseball glove*", "golf glove*", "goalkeeper glove*", "goalie glove*",
+               "latex glove*", "rubber glove*", "disposable glove*", "oven glove*", "gardening glove*",
+               "garden glove*", "work glove*"],
+    "polo": ["water polo", "polo match*", "play polo", "playing polo", "polo pony", "polo horse*"],
+    "shirt": ["t shirt*", "tshirt*", "tee", "tees", "polo*"],
+    "shorts": ["youtube", "video*", "short film*", "swim shorts", "board shorts"],
+    "flats": ["rent*", "landlord*", "apartment*", "tenant*", "lease*", "flat tire*", "flat tyre*"],
+    "wallet": ["crypto*", "digital wallet*", "apple wallet", "google wallet", "wallet app*", "bitcoin"],
+    "socks": ["sock puppet*"],
+}
+
+
 def _guide(key):
     words = _WORDS[key]
     return {"id": "fashion.buy.guide_" + key, "any": words, "also": [ASKS],
             "not": NOT_ITEM + LIST_ASK + COLOR_Q + MATERIAL_Q + PRICE_Q + ["wear with", "go with", "goes with",
                                                                          "wedding", "funeral", "interview*", "prom",
-                                                                         "running", "hiking", "basketball"],
+                                                                         "running", "hiking", "basketball"]
+            + GUIDE_NOT.get(key, []),
             "answers": [GUIDE[key]]}
 
 

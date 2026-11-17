@@ -49,6 +49,13 @@ Where fashion answers come from, most specific first:
     vintage shopping, timeless pieces. `fabrics.py`: fabric for heat, cold, sweat, sleep and a
     summer suit. `stains.py`: grease, wine, coffee, blood, ink, makeup, grass, tomato, curry,
     dairy, gum and a general answer, all gated on a clothes word.
+  - `buying.py` also has guides, materials and colors for blazers, flats, loafers, slippers, jackets,
+    hoodies, polos, shirts, pajamas, leggings, trousers, shorts, skirts, socks, backpacks, wallets, ties,
+    scarves, hats and gloves, and "where to start" asks ("I'm looking for a new backpack, but I'm not
+    sure where to start", in `LOOK`). The item named in the ask clause wins over the context ("I have a
+    navy blazer. What color pants should I get?"), and "dress" comes last in `ITEMS` so dress shoes,
+    shirts, pants, socks and watches keep their own item. Tie and shirt colors stay with styling.py,
+    which reads the suit's color.
   - `buying.py`: "I'm looking for a new X. What color / what material / how much should I spend?" for
     about 15 items (one aspect entry each, answer picked by the item named), and buying guides for
     sneakers, sweaters, dresses, dress shoes, belts, tees, heels, sandals and eyeglasses. `etiquette.py`:
