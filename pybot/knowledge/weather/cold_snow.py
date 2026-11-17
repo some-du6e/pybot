@@ -1,5 +1,5 @@
 """Cold and snow: shoveling, driving on snow and ice, a winter car kit, frost on plants, snow
-on roofs, the coldest places and avalanche safety. How snow forms is school.weather.snow; frozen pipes and
+on roofs and the coldest places. How snow forms is school.weather.snow; frozen pipes and
 cold-weather clothes have their own entries (home.*, fashion.*)."""
 
 _SNOW = ["snow", "snowy", "snowing", "snowed", "snowfall", "snowstorm*", "blizzard*", "sleet"]
@@ -90,22 +90,5 @@ ENTRIES = [
                  "direction. All the colors of sunlight get scattered about equally, so the mix reaches your eyes as "
                  "white, even though a single ice crystal is clear. Deep snow can look faintly blue, because ice "
                  "soaks up a little red light."],
-     "ask": ""},
-
-    # The ski or mountain words count as hits, so a ski trip's avalanche ask beats the skiing safety cell.
-    {"id": "weather.snow.avalanche_safety",
-     "any": ["avalanche*", "ski", "skiing", "ski trip", "ski resort*", "backcountry", "off piste", "out of bounds",
-             "snowboard*", "mountain*", "snowshoe*", "hike", "hiking", "hikers", "climb*", "mountaineering",
-             "winter camping"],
-     "also": [["avalanche*"],
-              ["safe", "safety", "stay safe", "keep safe", "what should i do", "what do i do", "what to do", "tips",
-               "avoid", "survive", "protect", "prepare*", "precaution*", "dangerous", "danger", "risk", "risky",
-               "worried", "worry", "scared", "afraid", "nervous", "gear", "equipment", "beacon*", "need to know"]],
-     "not": ["movie", "film", "song", "band", "hockey", "colorado avalanche", "avalanche of"],
-     "answers": ["Check the avalanche forecast for the area before you go, from the local avalanche center, and stay "
-                 "on open, patrolled runs inside the resort boundary, where ski patrol controls the slopes. Most "
-                 "avalanche deaths happen in the backcountry, so if you head out of bounds, go with a partner, carry "
-                 "a beacon, probe and shovel, and take an avalanche safety course first."],
-     "weight": 0.05,
      "ask": ""},
 ]
