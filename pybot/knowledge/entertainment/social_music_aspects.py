@@ -100,7 +100,9 @@ ENTRIES = [
              "post a picture", "upload photos", "uploading photos", "put photos", "putting photos", "put pictures",
              "putting pictures", "post their photos", "post their pictures", "post my kids", "posting my kids"],
      "also": [["kid", "kids", "child", "children", "son", "daughter", "baby", "babies", "toddler*", "newborn",
-               "grandkid*", "grandchild*", "grandson", "granddaughter"]],
+               "grandkid*", "grandchild*", "grandson", "granddaughter"],
+              ["online", "social media", "instagram", "facebook", "tiktok", "internet", "post", "posting", "share",
+               "sharing", "upload*", "should i", "safe", "okay", "ok", "public"]],
      "not": ["print*", "frame*", "album", "camera*", "lighting", "take better", "edit*", "photo book", "school photo*",
              "passport", "shutter", "blurry", "blur*", "lens*", "focus*", "settings", "resolution", "quality"],
      "answers": ["It's fine to share some, but keep them to people you know: set your account to private or use a "

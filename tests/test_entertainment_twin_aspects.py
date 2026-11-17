@@ -75,6 +75,8 @@ class AspectRoutingTest(unittest.TestCase):
             ("I want a short sleeve shirt for summer", "ent.game_aspects.card_sleeves"),
             ("I get carsick on long car rides. Any tips?", "ent.outing_aspects.ride_sickness"),
             ("What's the best time to post a letter?", "ent.social_aspects.best_time_to_post"),
+            ("My photos of my kids at the park keep coming out blurry. What setting should I use?",
+             "ent.social_aspects.kids_photos_online"),
         ]:
             with self.subTest(msg=msg):
                 self.assertNotEqual(note(msg), "knowledge:" + avoid)
