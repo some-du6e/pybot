@@ -137,9 +137,10 @@ ENTRIES = [
                  "for after the run."]},
 
     {"id": "fitness.running.stretch",
-     "any": ["stretch before or after", "stretching before or after", "stretch before", "stretching before",
-             "stretches before", "stretch after", "stretching after", "stretches after", "stretches for runners",
-             "stretches for running", "stretching for runners", "stretch for running", "should i stretch"],
+     "any": ["stretch before or after", "stretching before or after", "stretches before or after",
+             "before or after running", "before or after a run", "before or after i run", "before or after my run",
+             "should i stretch", "do i need to stretch", "do i stretch", "is it bad to stretch", "should runners stretch",
+             "static stretch*"],
      "also": [RUN],
      "not": _HURT + ["dog", "dogs", "cat", "cats"],
      "answers": ["Do both, in different ways: before a run, warm up with 5 minutes of easy jogging and dynamic moves "
@@ -205,7 +206,7 @@ ENTRIES = [
      "any": ["stamina", "endurance", "running endurance", "running stamina", "endurance for running",
              "build stamina", "build endurance", "build up stamina", "build up endurance", "build up my stamina",
              "improve my stamina", "improve my endurance", "increase my stamina", "more stamina", "wiped out",
-             "out of gas",
+             "out of gas", "getting tired", "keep getting tired", "tired after", "so tired", "exhausted",
              "stamina for running", "endurance when running", "stamina when running", "get tired", "tired quickly", "tire quickly", "tire easily", "gas out",
              "run longer", "run further", "run farther", "run without stopping", "run nonstop", "run non stop",
              "keep running", "longer distances", "heavy legs", "legs feel heavy", "legs feel like lead"],
@@ -267,4 +268,28 @@ ENTRIES = [
                  "better with three or four runs a week and a rest or cross-training day in between. Your heart and "
                  "lungs adapt faster than your bones and tendons, so add days gradually and back off if aches linger "
                  "from one day to the next."]},
+
+    {"id": "fitness.running.speed",
+     "any": ["run faster", "running faster", "get faster", "faster runner", "improve my speed", "increase my speed",
+             "improve my pace", "improve my time", "faster time", "faster times", "faster pace", "beat my time",
+             "personal best", "speed work", "speedwork", "speed workout*", "interval run*", "tempo run*",
+             "speed up my running", "quicker runner", "run quicker", "shave time", "knock time off"],
+     "also": [RUN],
+     "not": _HURT + ["marathon", "5k", "10k", "half marathon", "race day", "treadmill speed"],
+     "answers": ["Keep most runs easy and add one speed session a week: 6 to 8 repeats of 400 m (one lap of a track) at "
+                 "a hard effort with a 2-minute jog between, or a 20-minute tempo run at a comfortably hard pace. Short "
+                 "hill sprints and two strength sessions a week for your glutes and calves help too, and you'll "
+                 "usually see faster times within 6 to 8 weeks."]},
+
+    {"id": "fitness.running.clothes",
+     "any": ["what should i wear", "what to wear", "what do i wear", "what clothes", "which clothes", "clothing",
+             "outfit", "gear", "sports bra", "running shorts", "leggings", "socks", "what should i buy",
+             "what do i need to buy", "what do i need to start"],
+     "also": [RUN],
+     "not": ["cold", "winter", "freezing", "snow", "chilly", "rain", "heat", "hot", "summer", "shoe*", "sneaker*",
+             "trainers", "watch", "headphones", "app", "marathon", "5k", "10k", "dog", "dogs"] + PAIN,
+     "answers": ["Wear sweat-wicking synthetic or merino tops and shorts or leggings, not cotton, which stays wet and "
+                 "rubs, plus running socks and properly fitted running shoes; women will want a supportive sports bra. "
+                 "Dress as if it's a little warmer than it is, since you heat up fast, and add a cap and sunscreen on "
+                 "bright days."]},
 ]

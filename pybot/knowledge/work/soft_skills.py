@@ -180,7 +180,8 @@ ENTRIES = [
            "new skill to learn, and if the boredom lasts, ask your manager for a new project. Is it the work itself "
            "or something else that's draining you?",
            gate=WORK, extra_not=["my team", "my employees", "my staff", "gym", "workout*", "exercise", "diet",
-                                 "weight", "running", "study", "homework"]),
+                                 "weight", "running", "study", "homework", "work out", "working out", "fitness",
+                                 "jog", "jogging", "lifting", "yoga"]),
     _skill("confidence",
            ["confident", "confidence", "self doubt", "doubt myself", "impostor syndrome", "imposter syndrome",
             "insecure", "feel like a fraud"],

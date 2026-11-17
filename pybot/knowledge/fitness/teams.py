@@ -21,10 +21,12 @@ ENTRIES = [
              "find a local team", "find a local league", "rec league", "recreational league", "adult league",
              "adult leagues", "social league", "sign up for a team", "play on a team", "get on a team",
              "pickup game*", "pick up game*", "free agent", "join an adult", "adult team", "adult teams",
-             "team sport as an adult", "team sports as an adult", "play sports as an adult"],
+             "team sport as an adult", "team sports as an adult", "play sports as an adult", "team to join",
+             "sports team to join", "league to join", "teams to join", "leagues to join"],
      "also": [_SPORT],
      "not": _NOT + ["kid", "kids", "child", "children", "my son", "my daughter", "toddler", "school team", "tryout*",
-                    "try out", "make the team", "varsity", "college", "running club", "run club"],
+                    "try out", "make the team", "varsity", "college", "running club", "run club", "for beginners",
+                    "good for beginners", "beginner friendly", "not very athletic", "not athletic", "easiest"],
      "answers": ["Check your city's parks and recreation department, community centers and local social sports "
                  "leagues (search adult rec league plus your sport and town), as well as Meetup and Facebook groups. "
                  "Most leagues let you sign up alone as a free agent and place you on a team, social or beginner "
@@ -44,4 +46,17 @@ ENTRIES = [
                  "the ball, warn teammates and cheer them on, especially after a mistake. Accept the role you're "
                  "given, take feedback from the coach without sulking, and celebrate other people's goals as much as "
                  "your own; that's what makes teammates and coaches trust you."]},
+
+    {"id": "fitness.teams.beginner_sports",
+     "any": ["for beginners", "good for beginners", "beginner friendly", "easy to learn", "easiest", "not very athletic",
+             "not athletic", "unathletic", "not sporty", "not very sporty", "not good at sports", "bad at sports",
+             "never played", "never played sports", "out of shape", "for adults", "to start with", "to try"],
+     "also": [["team sport", "team sports", "sports team", "sports teams", "sport", "sports", "league", "leagues"],
+              ["what", "which", "any", "good", "suggest*", "recommend*", "ideas", "options"]],
+     "not": _NOT + ["kid", "kids", "child", "children", "my son", "my daughter", "toddler", "watch", "watching", "tv",
+                    "fan", "bet", "betting", "fantasy", "bar", "drinks", "car", "cars"],
+     "answers": ["Volleyball, kickball, ultimate frisbee, softball and dodgeball are the most forgiving team sports for "
+                 "beginners: the rules are simple, you need little gear, and social leagues welcome newcomers. Soccer "
+                 "and basketball are great too if you want more running, and many cities run beginner or social "
+                 "divisions so you play people at your level."]},
 ]

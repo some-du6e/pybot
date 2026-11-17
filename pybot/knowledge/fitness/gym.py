@@ -50,7 +50,8 @@ def _beginner(turn, ctx):
 ENTRIES = [
     {"id": "fitness.gym.beginner",
      "any": _GYM + ["lifting weights", "lift weights", "lifted weights", "weightlifting", "weight lifting",
-                    "weight training",
+                    "weight training", "start lifting", "starting lifting", "begin lifting", "new to lifting",
+                    "get into lifting", "getting into lifting", "started lifting",
                     "strength training", "resistance training", "free weights"],
      "also": [["beginner", "beginners", "new to", "i am new", "first time", "for the first time", "just started",
                "just joined", "just signed up", "starting out", "start", "started", "starting", "get started",

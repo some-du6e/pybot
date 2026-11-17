@@ -8,6 +8,8 @@ sets and reps are gym.py's, definitions (creatine, progressive overload) the glo
 
 import re
 
+from ._shared import is_yesno
+
 MUSCLE = ["build muscle", "building muscle", "build muscles", "gain muscle", "gaining muscle", "muscle gain",
           "muscle gains", "muscle growth", "grow muscle", "grow my muscles", "put on muscle", "putting on muscle",
           "add muscle", "muscle mass", "bulk up", "bulking", "get bigger", "bigger muscles", "build up muscle",
@@ -38,6 +40,17 @@ def _protein(turn, ctx):
                     "weight (0.7 to 1 g per pound) is the range that maximizes muscle growth." % (lo, hi)) + tail
     return ("Aim for about 1.6 g of protein per kg of body weight a day (about 0.7 g per pound), which is roughly "
             "110 g for a 70 kg (155 lb) person; up to 2.2 g per kg is fine but adds little." + tail)
+
+
+def _bulky(turn, ctx):
+    text = ("lifting builds firm, defined muscle and strength, not bulk, especially for women, who make far less "
+            "testosterone than men; the very muscular look takes years of heavy, targeted training and eating to gain "
+            "on purpose. ")
+    if is_yesno(turn):
+        return ("No: " + text + "Two or three strength sessions a week also protect your bones, boost your "
+                "metabolism and make everyday life easier.")
+    return (text[0].upper() + text[1:] + "To get stronger and leaner, lift two or three times a week with weights you "
+            "can manage for 8 to 15 reps, and eat around your maintenance calories rather than in a surplus.")
 
 
 ENTRIES = [
@@ -82,6 +95,8 @@ ENTRIES = [
              "naturally thin", "very thin", "so thin"],
      "not": _NOT_PEOPLE + ["kid", "kids", "child", "children", "my son", "my daughter", "teen*", "pregnan*",
                            "gained weight", "gaining weight even though", "not losing", "lose weight", "skinny jeans",
+                           "do not want to bulk", "do not want to get bulky", "without bulking", "not bulk", "not to bulk",
+                           "never bulk", "too bulky",
                            "skinny fat", "thin hair", "hair", "crust", "pancake*", "sauce"],
      "answers": ["Eat about 300 to 500 calories more than you burn, aiming to gain 0.25 to 0.5 kg (half a pound to a "
                  "pound) a week: three meals and two or three snacks, with calorie-dense foods like whole milk, "
@@ -109,7 +124,8 @@ ENTRIES = [
              "with bodyweight", "calisthenics", "push ups and", "only push ups"],
      "also": [MUSCLE + ["muscle", "muscles", "strength", "stronger"]],
      "not": _NOT_PEOPLE + ["kid", "kids", "child", "children", "lose weight", "weight loss", "cardio", "eat", "protein",
-                           "how much protein"],
+                           "how much protein", "dumbbell*", "kettlebell*", "barbell*", "resistance band*",
+                           "with weights", "home gym"],
      "answers": ["Yes, bodyweight training builds real muscle as long as you keep making it harder. Do push-ups (then "
                  "decline or archer push-ups), split squats and Bulgarian split squats, rows under a sturdy table or "
                  "pull-ups on a bar, chair dips and single-leg glute bridges, 3 or 4 sets close to failure, three "
@@ -144,7 +160,8 @@ ENTRIES = [
      "also": [["before a workout", "before my workout", "before workouts", "before working out", "before i work out",
                "before the gym", "before gym", "before exercise", "before exercising", "before i exercise",
                "before lifting", "before weight training", "before strength training", "before training",
-               "before a training session", "before a session", "before my session", "morning workout"]],
+               "before a training session", "before a session", "before my session", "morning workout",
+               "pre workout", "preworkout", "pre gym"]],
      "not": _NOT_PEOPLE + ["kid", "kids", "child", "children", "game", "match", "race", "marathon", "run", "running",
                            "supplement*", "powder", "pills"],
      "answers": ["Eat a carb-based meal with some protein two to three hours before, like oatmeal with fruit, a "
@@ -167,12 +184,22 @@ ENTRIES = [
 
     {"id": "fitness.muscle.bulky",
      "any": ["make me bulky", "make you bulky", "get bulky", "getting bulky", "look bulky", "become bulky", "too bulky",
-             "bulk me up", "too muscular", "look manly", "look masculine", "look like a bodybuilder", "bulky"],
+             "bulk me up", "too muscular", "look manly", "look masculine", "look like a bodybuilder", "bulky",
+             "do not want to bulk", "without bulking", "not bulk up", "not to bulk up", "never bulk up"],
      "also": [LIFT + ["weights", "muscle", "muscles", "gym", "strength", "dumbbells", "kettlebell*"]],
      "not": _NOT_PEOPLE + ["sweater", "jacket", "coat", "clothes", "shirt", "dress", "furniture", "sofa", "tv",
                            "bulky items", "bulky waste"],
-     "answers": ["No: lifting builds firm, defined muscle and strength, not bulk, especially for women, who make far less "
-                 "testosterone than men. The very muscular look takes years of heavy, targeted training and eating to "
-                 "gain on purpose. Two or three strength sessions a week also protect your bones, boost your metabolism "
-                 "and make everyday life easier."]},
+     "answers": [_bulky]},
+
+    {"id": "fitness.muscle.cardio",
+     "any": ["cardio", "running", "run", "jogging", "cycling", "hiit"],
+     "also": [MUSCLE + ["lifting", "lift weights", "weight training", "strength training"],
+              ["should i", "do i need", "can i", "is it okay", "is it ok", "will", "does", "kill my gains", "hurt my gains",
+               "too much", "how much", "how often", "also", "too", "as well", "and"]],
+     "not": _NOT_PEOPLE + ["lose weight", "weight loss", "lose fat", "burn fat", "before or after", "after or before",
+                           "or weights", "weights or", "cardio or", "or cardio", "versus", "vs", "marathon", "5k", "10k"],
+     "answers": ["Yes, in moderation: two or three 20 to 30-minute sessions a week of easy to moderate cardio, like "
+                 "cycling, brisk walking or swimming, keeps your heart healthy and helps recovery without eating into "
+                 "muscle gains. Do it after lifting or on separate days, keep most of it easy, and eat a little more to "
+                 "cover the extra calories."]},
 ]

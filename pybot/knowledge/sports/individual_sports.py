@@ -287,9 +287,9 @@ SPORTS = [
      "beginner": "A couch-to-5K plan gets most beginners running 5 km in about 9 weeks with three runs a week, starting "
                  "with 60 seconds of running and 90 seconds of walking. Keep the pace easy enough to talk, rest a day "
                  "between runs, and get fitted for proper running shoes.",
-     "format": "Most people finish a 5K in 25 to 40 minutes, and around 30 minutes is a common first-race time; just "
-               "running the whole way is a great first goal. Strong club runners go under 20 minutes, and elite men "
-               "run under 13.",
+     "format": "Most people finish a 5K in 25 to 40 minutes, and around 30 minutes is a common first-race time; "
+               "getting ready from scratch takes about 6 to 9 weeks of three runs a week. Strong club runners go "
+               "under 20 minutes, and elite men run under 13.",
      "dimensions": "A 5K is 5 kilometers, or about 3.1 miles: twelve and a half laps of a standard 400 m track.",
      "nutrition": "A 5K needs no special fuel: eat a light, familiar breakfast like toast with peanut butter or a banana "
                   "one to two hours before, drink a glass of water, and don't try anything new on race day. Afterwards "
@@ -322,7 +322,7 @@ SPORTS = [
                  "week: two easy runs and a long run that grows each week. Walk breaks are fine, and keep the weekly "
                  "increase to about 10%.",
      "format": "Most recreational runners finish a 10K in 50 to 75 minutes, with an hour a common goal, and elite men "
-               "run under 27 minutes.",
+               "run under 27 minutes. If you can already run 5 km, preparing takes about 8 to 10 weeks.",
      "dimensions": "A 10K is 10 kilometers, or about 6.2 miles: 25 laps of a standard 400 m track.",
      "nutrition": "For a 10K, a light carb breakfast two to three hours before, like oatmeal or a bagel with a banana, is "
                   "plenty, and you won't need gels unless you'll be out more than an hour. Sip water at the aid "
@@ -348,7 +348,7 @@ SPORTS = [
                  "a week: two short easy runs and a long run that grows each week to about 10 miles. Run-walk is "
                  "perfectly fine, and keep the weekly increase to about 10%.",
      "format": "Most runners finish a half marathon in about 2 to 2.5 hours, with under 2 hours a popular goal, and elite "
-               "men run under an hour.",
+               "men run under an hour. Training for one takes about 10 to 14 weeks if you can already run 5 km.",
      "dimensions": "A half marathon is 21.1 km (13.1 miles), exactly half of the 42.195 km (26.2-mile) marathon.",
      "nutrition": "Eat a familiar, carb-rich dinner the night before and a light breakfast like oatmeal or a bagel with "
                   "a banana two to three hours before the start. During the race, sip water or sports drink at aid "

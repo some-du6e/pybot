@@ -68,6 +68,16 @@ def _yes(text):
     return answer
 
 
+def _recomp(turn, ctx):
+    """Losing fat while building muscle: "Yes," only for "Can I...?"."""
+    how = ("eat a small deficit of about 300 to 500 calories, get about 1.6 to 2.2 g of protein per kg of body weight "
+           "(0.7 to 1 g per pound), lift three times a week adding weight or reps over time, and sleep 7 to 9 hours. "
+           "The scale moves slowly this way, so track your waist and your lifts as well.")
+    if is_yesno(turn):
+        return "Yes, especially if you're new to lifting or coming back after a break: " + how
+    return "Do both at once: " + how
+
+
 ENTRIES = [
     {"id": "fitness.weight.goal",
      "any": ["pounds", "pound", "lbs", "lb", "kilos", "kilo", "kg", "kgs", "kilograms", "stone", "stones"],
@@ -144,7 +154,8 @@ ENTRIES = [
              "workouts for weight loss", "exercise for weight loss"],
      "also": [WL],
      "not": _NOT_PEOPLE + ["belly", "stomach", "tummy", "love handles", "arms", "thighs", "face", "chin",
-                           "or weights", "or cardio", "cardio or", "weights or", "versus", "vs"],
+                           "or weights", "or cardio", "cardio or", "weights or", "versus", "vs", "routine", "plan",
+                           "program", "schedule"],
      "answers": ["The best exercise for weight loss is the one you'll keep doing, ideally a mix: cardio such as brisk "
                  "walking, running, cycling, swimming or HIIT burns the most calories per session, and two or three "
                  "strength sessions a week keep your muscle and metabolism up. Food does most of the work on the "
@@ -164,7 +175,10 @@ ENTRIES = [
      "any": ["run", "running", "runs", "jog", "jogging", "runner"],
      "also": [WL],
      "not": _NOT_PEOPLE + ["run or walk", "walk or run", "running or walking", "walking or running", "versus", "vs",
-                           "or swimming", "or cycling", "running out", "run out"],
+                           "or swimming", "or cycling", "running out", "run out", "hate running", "hate to run",
+                           "hate jogging", "do not like running", "do not like to run", "do not enjoy running",
+                           "can not run", "not a runner", "instead of running", "other than running",
+                           "besides running", "without running", "no running"],
      "answers": [_yes("Running burns roughly 100 calories per mile (60 per km), more than most exercise, so it's a "
                       "great tool when paired with a modest calorie deficit. Start with run-walk intervals three "
                       "times a week and build slowly, since extra weight adds stress to joints, and watch the bigger "
@@ -199,15 +213,13 @@ ENTRIES = [
 
     {"id": "fitness.weight.recomp",
      "any": ["at the same time", "both", "and build muscle", "and gain muscle", "and get stronger", "and tone",
-             "and tone up", "while building muscle", "while gaining muscle", "without losing muscle", "keep my muscle",
+             "and tone up", "get toned", "and get toned", "tone up", "toned up", "toning", "get fit and",
+             "and get fit", "while building muscle", "while gaining muscle", "without losing muscle", "keep my muscle",
              "keep muscle", "recomp*", "body recomposition", "build muscle and lose", "gain muscle and lose",
              "tone up and lose", "build muscle while", "gain muscle while", "lean muscle"],
      "also": [WL],
      "not": _NOT_PEOPLE,
-     "answers": ["Yes, especially if you're new to lifting or coming back after a break. Eat a small deficit of about "
-                 "300 to 500 calories, get about 1.6 to 2.2 g of protein per kg of body weight (0.7 to 1 g per "
-                 "pound), lift three times a week adding weight or reps over time, and sleep 7 to 9 hours. The "
-                 "scale moves slowly this way, so track your waist and your lifts as well."]},
+     "answers": [_recomp]},
 
     {"id": "fitness.weight.fast",
      "any": ["fast", "quickly", "quick", "in a month", "in two weeks", "in 2 weeks", "in a week", "in one week",
@@ -262,4 +274,50 @@ ENTRIES = [
                  "you burn at rest. Eating enough protein (it takes more energy to digest), moving more through the "
                  "day with walks and standing breaks, and sleeping 7 to 9 hours help too, while green tea, chili and "
                  "fat-burning pills make very little difference."]},
+
+    {"id": "fitness.weight.routine",
+     "any": ["routine", "workout plan", "exercise plan", "training plan", "fitness plan", "program", "programme",
+             "schedule", "weekly plan", "plan for the week", "weekly exercise plan", "weekly workout plan",
+             "weekly routine", "exercise routine", "workout routine", "exercise schedule", "workout schedule",
+             "exercise program", "workout program"],
+     "also": [WL],
+     "not": _NOT_PEOPLE + ["meal plan", "diet plan", "eating plan", "food", "eat", "eating", "sleep", "skincare",
+                           "morning routine", "bedtime routine"],
+     "answers": ["A simple week: three days of 30 to 45 minutes of cardio you enjoy, like brisk walking, cycling, "
+                 "swimming or the elliptical, and two or three days of full-body strength work such as squats, "
+                 "push-ups, rows, lunges, glute bridges and planks, 2 or 3 sets of 10 to 15. Walk on the other days, "
+                 "and pair it with a modest calorie deficit, since food drives most of the loss."]},
+
+    {"id": "fitness.weight.carbs",
+     "any": ["carbs", "carb", "carbohydrate*", "bread", "pasta", "rice", "potatoes", "low carb", "keto", "sugar",
+             "sweets", "dessert*"],
+     "also": [WL],
+     "not": _NOT_PEOPLE + ["diabet*", "pregnan*", "recipe", "recipes", "cook", "cooking", "bake", "baking"],
+     "answers": ["Carbs don't make you gain weight on their own; total calories do. Favor fiber-rich ones like oats, "
+                 "whole grains, beans, potatoes, fruit and vegetables, keep portions to about a quarter of your plate, "
+                 "and cut back on refined carbs, sweets and sugary drinks, which are easy to overeat. Low-carb diets "
+                 "like keto work for some people mainly because they cut calories."]},
+
+    {"id": "fitness.weight.count_calories",
+     "any": ["count calories", "counting calories", "calorie counting", "count my calories", "track calories",
+             "tracking calories", "track my calories", "log my food", "logging my food", "track my food",
+             "tracking my food", "food diary", "food journal", "count macros", "counting macros", "track macros",
+             "tracking macros", "calorie tracking", "calorie counter"],
+     "also": [WL + ["weight", "diet", "fat"]],
+     "not": _NOT_PEOPLE + ["app", "apps"],
+     "answers": ["It helps many people: logging everything for even two or three weeks in an app like MyFitnessPal or "
+                 "Lose It! shows where extra calories hide, like drinks, cooking oil and snacks. If tracking every "
+                 "bite feels stressful, use simpler habits instead, like protein and vegetables at each meal, smaller "
+                 "plates and no sugary drinks, and check a weekly weigh-in."]},
+
+    {"id": "fitness.weight.no_running",
+     "any": ["hate running", "hate to run", "hate jogging", "do not like running", "do not like to run",
+             "do not enjoy running", "can not run", "not a runner", "instead of running", "other than running",
+             "besides running", "without running", "no running", "alternative to running", "alternatives to running"],
+     "also": [WL],
+     "not": _NOT_PEOPLE,
+     "answers": ["You don't need to run: brisk walking, cycling, swimming, rowing, dance classes and hiking all burn "
+                 "plenty of calories, and two or three strength sessions a week keep your metabolism up. Pick whatever "
+                 "you enjoy enough to do three to five times a week, and let a modest calorie deficit do most of the "
+                 "work."]},
 ]

@@ -29,9 +29,9 @@ def _warmup_lifting(turn, ctx):
 
 ENTRIES = [
     {"id": "fitness.recovery.rest_days",
-     "any": ["rest day*", "day off", "days off", "how much rest", "need rest", "enough rest", "rest between workouts",
-             "rest in between", "take a break from", "take breaks from", "days of rest", "recovery day*",
-             "rest days a week"],
+     "any": ["rest day*", "recovery day*", "rest days a week", "rest between workouts", "day off from the gym",
+             "days off from the gym", "day off from working out", "days off from working out", "day off from training",
+             "days off from training", "day off from running", "days off from running", "day off from lifting"],
      "not": _NOT_PEOPLE + ["work", "job", "school", "vacation", "holiday", "between sets", "sets", "pregnan*",
                            "what is a rest day", "what are rest days", "injur*", "surgery", "sick", "cold", "flu"],
      "answers": ["Rest days are when your muscles repair and get stronger, so take at least one or two a week and "
@@ -128,4 +128,16 @@ ENTRIES = [
                  "finish hard sessions an hour or two before bed so your heart rate and body temperature can settle. "
                  "If you feel wired at bedtime, move intense workouts earlier and keep late ones to easy cardio, "
                  "yoga or stretching."]},
+
+    {"id": "fitness.recovery.tired_after_workout",
+     "any": ["tired after", "exhausted after", "drained after", "wiped out after", "fatigued after", "sleepy after",
+             "no energy after", "wiped after", "knackered after", "tired all day after"],
+     "also": [["workout", "workouts", "working out", "exercise", "exercising", "the gym", "gym", "training", "a run",
+               "my run", "running", "lifting", "class", "spin", "hiit"]],
+     "not": _NOT_PEOPLE + ["kid", "kids", "child", "children", "work", "job", "school", "shift", "eating", "lunch",
+                           "dinner", "sore", "pain", "dizzy", "chest"],
+     "answers": ["Some tiredness after a hard or new workout is normal, especially in the first few weeks, and it should "
+                 "ease within a few hours. If you're wiped out for the rest of the day, you may be pushing too hard or "
+                 "running low on food or sleep: eat carbs and protein within a couple of hours, drink water, sleep 7 to "
+                 "9 hours and keep some sessions easy."]},
 ]

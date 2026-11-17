@@ -79,6 +79,17 @@ ROUTES = [
     ("Will exercising at night mess up my sleep?", "fitness.recovery.evening_sleep"),
     ("I've been going to the gym for two weeks. When will I notice a difference?", "fitness.muscle.results"),
     ("I haven't worked out in a year. How do I ease back into it?", "fitness.motivation.comeback"),
+    ("I need a weekly exercise plan to lose weight. What do you suggest?", "fitness.weight.routine"),
+    ("Do I have to cut out bread to lose weight?", "fitness.weight.carbs"),
+    ("Is counting calories the best way to lose weight?", "fitness.weight.count_calories"),
+    ("I want to lose weight, but I really don't like running. What are my options?", "fitness.weight.no_running"),
+    ("Will cardio kill my gains if I'm trying to build muscle?", "fitness.muscle.cardio"),
+    ("I want to become a faster runner. What should I change?", "fitness.running.speed"),
+    ("What clothes should I get for jogging?", "fitness.running.clothes"),
+    ("How can I avoid injuries during HIIT classes?", "fitness.injury.prevent_general"),
+    ("Why am I so exhausted after the gym?", "fitness.recovery.tired_after_workout"),
+    ("Which team sports are easiest for adults who've never played?", "fitness.teams.beginner_sports"),
+    ("How soon can I exercise after giving birth?", "fitness.motivation.after_baby"),
     ("I'm 35 and want to join a rec league for volleyball. Where do I look?", "fitness.teams.join_adult"),
     ("I'm the new player on my basketball team. How do I fit in with my teammates?", "fitness.teams.teammate"),
 ]
@@ -105,6 +116,11 @@ NEAR_MISSES = [
     "I want to run my own business someday. Where do I start?",
     "How do I gain weight on my skinny puppy?",
     "My toddler is too thin. Should I be worried?",
+    "I'm baking bread for the first time. How long should the dough rise?",
+    "What's a good morning routine for being productive?",
+    "I'm looking for gear for my first camping trip.",
+    "My sister is a new mom. What gift should I get her?",
+    "I don't want to bulk up my budget this month. How do I cut spending?",
 ]
 
 

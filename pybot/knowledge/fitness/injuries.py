@@ -169,4 +169,18 @@ ENTRIES = [
                  "to do, with shorter, easier sessions and a rest day between. Mild discomfort, up to about 3 out of "
                  "10, that settles by the next morning is usually fine; sharper or lingering pain means back off. "
                  "Keep up your rehab exercises and build by about 10% a week."]},
+
+    {"id": "fitness.injury.prevent_general",
+     "any": ["prevent", "preventing", "prevention", "avoid", "avoiding", "reduce the risk", "lower the risk",
+             "lower my risk", "reduce my risk", "injury free", "without getting hurt", "without hurting myself",
+             "without getting injured", "not get hurt", "not get injured", "stay safe", "be safe"],
+     "also": [["injury", "injuries", "injured", "injure", "hurt", "hurting myself", "getting hurt"],
+              EXERCISE + ["sport", "sports", "active", "fit", "class", "classes", "hiit", "crossfit"]],
+     "not": ["run", "running", "runner", "jog", "jogging", "marathon", "5k", "10k", "lift", "lifting", "weights",
+             "squat*", "deadlift*", "kid", "kids", "child", "children", "teen*", "son", "daughter", "pregnan*", "dog",
+             "dogs", "work", "job", "office", "desk", "back pain", "knee", "knees"],
+     "answers": ["Warm up for 5 to 10 minutes first, build intensity gradually (about 10% more a week), learn good form "
+                 "with light loads, and rest at least a day between hard sessions for the same muscles. Wear proper "
+                 "shoes for the activity, stay hydrated, and stop if you feel sharp pain rather than ordinary effort; "
+                 "mixing in strength and mobility work protects joints too."]},
 ]
