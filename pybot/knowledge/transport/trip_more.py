@@ -19,7 +19,7 @@ ENTRIES = [
              "5am", "4am", "6am", "5 am", "4 am", "6 am", "early morning", "early flight", "dawn"],
      "also": [["airport"],
               ["cheap", "cheaper", "cheapest", "budget", "affordable", "save money", "without paying", "not pay",
-               "do not want to pay", "taxi prices", "alternatives", "alternative", "other ways", "options"],
+               "do not want to pay", "taxi prices"],
               ["early", "5am", "4am", "6am", "5 am", "4 am", "6 am", "early morning", "early flight", "dawn",
                "morning", "tomorrow", "taxi", "taxis", "cab", "cabs"]],
      "not": ["jfk", "lax", "heathrow", "gatwick", "ohare", "o hare", "newark", "laguardia", "cdg", "parking at",
