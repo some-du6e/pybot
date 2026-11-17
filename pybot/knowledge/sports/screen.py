@@ -28,15 +28,17 @@ _NOT = [
     "directed by", "box office", "how many oscars", "running time", "run time", "runtime",
     # filming a game or a movie theater
     "to film", "film my", "film our", "film his", "film her", "film the game", "camera", "cameras",
-    "record", "recording", "drone", "drones", "movie theater", "movie theatre", "movie theaters",
-    "video game", "video games",
+    "to record", "record my", "record our", "recording", "drone", "drones", "movie theater", "movie theatre",
+    "movie theaters", "video game", "video games",
+    # game film is how teams study opponents
+    "game film", "film study", "study film", "studying film", "film session", "film sessions",
 ]
 
 _DOC_ASK = re.compile(r" (?:documentar\w*|docuseries|docu series|series|tv shows?|shows?) ")
 _YES_ASK = re.compile(r"^(?:is there|are there|has there been|have there been|have they made|do they make|"
                       r"do you know (?:of )?(?:a|an|any|some)|is anyone|are any) ")
 
-# (sport, phrases, films, documentaries and series, more `not` phrases, docs may lead)
+# (sport, phrases, films, documentaries and series, more `not` phrases, docs may lead[, weight: 0.1])
 _ROWS = [
     ("baseball", ["baseball", "mlb", "little league", "softball"],
      "Great baseball movies include Field of Dreams, The Sandlot, Moneyball, A League of Their Own, Bull "
@@ -190,6 +192,38 @@ _ROWS = [
      "The Boys in the Boat, about the University of Washington crew that won gold at the 1936 Berlin Olympics, "
      "is the big rowing film, and The Social Network has a famous rowing race at Henley.",
      "", ["rowing machine", "rowing machines"], False),
+    ("volleyball", ["volleyball", "beach volleyball"],
+     "The Miracle Season, about an Iowa high school team, is the best-known volleyball film, and the anime "
+     "Haikyu!! is a huge fan favorite.",
+     "", [], False),
+    ("lacrosse", ["lacrosse"],
+     "Crooked Arrows, about a Native American high school team, is the best-known lacrosse film, and the "
+     "sport's roots as a Haudenosaunee game are a big part of its story.",
+     "", [], False),
+    ("extreme_sports", ["extreme sport", "extreme sports", "action sports", "adrenaline sports"],
+     "Great extreme sports films include Free Solo, about climbing El Capitan without ropes, Point Break, "
+     "Lords of Dogtown and Riding Giants, and The Art of Flight is the snowboarding classic.",
+     "", [], False),
+    ("fishing", ["fishing", "fly fishing", "angling"],
+     "Great fishing films include A River Runs Through It, about fly fishing in Montana, The Old Man and the "
+     "Sea and Salmon Fishing in the Yemen.",
+     "", ["phishing", "fishing for"], False),
+    ("dance", ["dance", "dancing", "dancer", "dancers", "ballet", "ballroom", "hip hop dance"],
+     "Great dance movies include Dirty Dancing, Footloose, Saturday Night Fever, Billy Elliot, Step Up, Black "
+     "Swan, Center Stage and Save the Last Dance.",
+     "For documentaries, First Position follows young ballet dancers to a big competition, and Pina is Wim "
+     "Wenders's tribute to choreographer Pina Bausch.",
+     ["first dance", "wedding", "weddings", "school dance", "prom", "dance party", "dance parties"], True),
+    # Last: any sport or a fan of sports, for asks that name no sport ("I'm a big sports fan. Any good
+    # movies?"). No weight, so the general list (sports.movies, 0.64) keeps "a sports movie".
+    ("general", ["sport", "sports", "athlete", "athletes", "sportsman", "sportswoman", "sports fan",
+                 "sports fans", "sports lover", "sports lovers", "underdog", "underdogs", "underdog story"],
+     "Great sports movies include Rocky, Remember the Titans, Moneyball, Hoosiers, Miracle, Rudy, A League of "
+     "Their Own, Cool Runnings, Creed and Ford v Ferrari.",
+     "The Last Dance, about Michael Jordan's Chicago Bulls, and the Oscar winners Free Solo and Icarus are the "
+     "standout sports documentaries.",
+     ["sports bar", "sports bars", "sports car", "sports cars", "sports drink", "sports drinks", "sports bra",
+      "sports bras", "sports betting", "sports injury", "sports injuries", "esports"], True, 0.05),
 ]
 
 
@@ -212,8 +246,8 @@ ENTRIES = [
      "also": [_SCREEN],
      "not": _NOT + extra_not,
      # over the general sports-film lists (0.64), which name no film for most sports
-     "weight": 0.1,
+     "weight": weight,
      "ask": "Have you seen any of these?",
      "answers": [_answer(films, docs, docs_lead)]}
-    for sport, phrases, films, docs, extra_not, docs_lead in _ROWS
+    for sport, phrases, films, docs, extra_not, docs_lead, weight in [r + (0.1,) * (7 - len(r)) for r in _ROWS]
 ]

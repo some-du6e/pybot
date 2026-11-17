@@ -27,6 +27,10 @@ CASES = [
     ("What are some good movies about soccer for kids?", "soccer"),
     ("Do you know any good NBA documentaries?", "basketball"),
     ("I'm into skateboarding. What skate films should I see?", "skateboarding"),
+    ("I'm a huge sports fan. Can you recommend a good movie?", "general"),
+    ("My daughter loves ballet. Are there any good dance movies for her?", "dance"),
+    ("Is there a film about the world record in the Olympic 100 meters?", "olympics"),
+    ("We play beach volleyball every weekend. Is there a volleyball movie?", "volleyball"),
 ]
 
 NEAR_MISSES = [
@@ -42,6 +46,9 @@ NEAR_MISSES = [
     "I like to surf the web while I watch movies. How can I speed up my internet?",
     "I'm interested in running. How do I start?",
     "Who is the best soccer player of all time?",
+    "I coach high school football. How should we use game film?",
+    "What's a good song for our first dance at the wedding? We met at a movie.",
+    "I'm a big sports fan. Where is a good sports bar to watch the game?",
 ]
 
 
