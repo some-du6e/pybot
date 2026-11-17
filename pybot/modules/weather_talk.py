@@ -21,30 +21,73 @@ _ASKING = re.compile(r"\b(?:need|needs|want to|wants to|would like|looking for|t
                      r"scares|afraid|nervous|anxious|anxiety|panic\w*|fear|fears|terrif\w+|frighten\w*|"
                      r"forecast\w*|tell me|let me know|is it|are there|will it)\b")
 _OTHER = re.compile(r"\b(?:dog|dogs|puppy|cat|cats|kitten|pet|pets|baby|son|daughter|kids|wedding|flight|trip|"
-                    r"vacation|holiday|game|match|race|garden|plants|lawn|car|roof|power|pipes|allerg\w*|sick|"
+                    r"vacation|holiday|game|match|race|garden|plants|lawn|car|roof|power|pipes|allerg\w*|sick(?! of)|"
                     r"headache|migraine|asthma|joints?|knees?|arthritis|hot chocolate|hot tub|hot dog|hot sauce|"
-                    r"cold brew|cold drink|a cold|my cold)\b")
+                    r"cold brew|cold drink|a cold|my cold|won|lost|beat|playoffs?|finals|nba|nhl|wnba)\b")
+# The weather word in another sense: an idiom ("the cold shoulder", "snowed under at work", "stole my
+# thunder", "brain fog", "a rain check"), a thing named for the weather ("a lightning cable", "a heat
+# pump") or a team ("the Heat won", "a huge Lightning fan").
+_FIGURATIVE = re.compile(
+    r"\b(?:cold (?:shoulder|feet|turkey|calls?|calling|case|war|blooded|hearted|sores?|sweats?|water|showers?|"
+    r"coffee|tea|pizza|medicine|symptoms?)|cold going around|snowed under|snow (?:job|white|globes?|peas?|crab|"
+    r"cones?|blowers?|plows?|shovels?)|(?:stole|steal|steals|stealing) (?:\w+ )?thunder|"
+    r"weather (?:the|this|that|a) storm|storm(?:ed|s|ing)? (?:off|out)|by storm|perfect storm|"
+    r"lightning (?:cables?|ports?|connectors?|chargers?|adapters?|fast|quick|round|deals?)|"
+    r"(?:heat|thunder|lightning|storm) (?:fans?|games?|season tickets)|"
+    r"rain ?checks?|right as rain|make it rain|rain on (?:\w+ )?parade|rainy day fund|for a rainy day|"
+    r"pour(?:ing|ed|s)? (?:my|his|her|their|our|your) heart|brain fog|in a fog|"
+    r"(?:brain|head|mind|memory|thinking) (?:is |feels |has been |was |gets )?(?:so |really |very |a bit |"
+    r"kind of |a little )?(?:foggy|misty|cloudy)|misty eyed|heat of the moment|the heat is on|"
+    r"turn(?:s|ed|ing)? up the heat|heat (?:rash|packs?|pads?|lamps?|guns?|press|pumps?|stroke|exhaustion)|"
+    r"hot (?:takes?|topics?|market|sellers?|items?|spots?|deals?|mess|potato|flash\w*|coffee|tea|water|"
+    r"showers?|bath|wings|yoga)|wind (?:down|chimes?|instruments?|section|turbines?|knocked)|"
+    r"sunny side|sunny (?:disposition|personality))\b")
+# What "so hot" or "too cold" describes when it is not the weather: a drink, a dish, a body part, a
+# person, a room or a market. A heat or cold statement that names one is left to other modules.
+_THING = re.compile(r"\b(?:coffee|tea|soup|food|meal|drinks?|water|shower|bath|curry|chili|chilli|peppers?|salsa|"
+                    r"spicy|spices?|pizza|oven|stove|pan|grill|feet|hands|toes|fingers|nose|ears|skin|body|she|he|"
+                    r"they|her|him|them|wife|husband|boyfriend|girlfriend|partner|boss|friend|friends|coworkers?|"
+                    r"colleagues?|mom|dad|mother|father|sister|brother|people|market|stocks?|prices?|room|bedroom|"
+                    r"house|apartment|flat|office|classroom|basement|attic|shop|store|gym|school|fridge|freezer|"
+                    r"heater|heating|furnace|thermostat|radiator|ac|air conditioning|air conditioner)\b")
+# "So hot" with no "it" is the weather only next to a weather or time word: "So hot today!"
+_ANCHOR = re.compile(r"\b(?:outside|out there|outdoors|out today|today|tonight|this morning|this afternoon|"
+                     r"this evening|this week|this weekend|all week|lately|these days|weather|degrees|"
+                     r"temperatures?|temps|the sun|sunny|sunshine|humid\w*|windy|breeze|heat ?wave|summer|winter|"
+                     r"spring|fall|autumn)\b")
 
+# A season the user loves or hates, but not a season's thing: "I love spring rolls", "I love summer camp".
+_SEASON_THING = (r"(?! (?:rolls?|camps?|breaks?|cleaning|fashion|clothes|clothing|wardrobe|outfits?|semesters?|"
+                 r"terms?|classes|class|school|sessions?|sales?|internships?|jobs?|olympics|games|league|reading|"
+                 r"vacations?|holidays?|trips?|weddings?|menus?|recipes?|salads?|squash|onions?|training|tires?|"
+                 r"collections?|concerts?|festivals?|music|movies?|shows?|series|fling|romance|blockbusters?|"
+                 r"sports?|programs?|courses?|quarter|drinks?|cocktails?|ball|formal|carnival|fair|market)\b)")
 _SEASON = re.compile(r"\bi (?:really |just |absolutely )?(?:love|like|enjoy|adore|hate|dislike|do not like|"
-                     r"can not stand|cannot stand) (?:the )?(fall|autumn|spring|summer|winter)\b|"
-                     r"\b(fall|autumn|spring|summer|winter) is (?:my favou?rite|the best|finally here|here|coming|"
+                     r"can not stand|cannot stand) (?:the )?(fall|autumn|spring|summer|winter)\b" + _SEASON_THING
+                     + r"|\b(fall|autumn|spring|summer|winter) is (?:my favou?rite|the best|finally here|here|coming|"
                      r"the worst|so long|too long)\b")
+_IT_IS = r"\bit (?:is|was|has been|is getting|got|gets) (?:so |really |too |very |super |way too |incredibly )?"
+_BARE = r"\b(?:so|too|really|very|super) (?:so |really |too |very |super |way too |incredibly )?"
+_HOT = r"(?:hot|humid|muggy|sweltering|boiling|scorching)\b"
+_COLD = r"(?:cold|freezing|chilly|frigid|icy)\b"
+# "It's a beautiful day", "What a gorgeous day!" (the exclamation is cut off before this runs), but
+# not "I had a lovely day with my grandma" or "It was a nice day at work".
+_DAY = (r"(?:^|\bit is |\bit was |\bsuch |\btoday is )(?:such )?(?:an? )?(?:really |very |so |truly |absolutely )?"
+        r"(?:beautiful|gorgeous|lovely|nice|perfect|glorious) day\b(?! (?:at|with|of)\b)")
+# (kind, pattern, pattern that counts only next to a weather or time word). Heat and cold also skip a
+# statement that names a _THING.
 _KINDS = (
-    ("snow", re.compile(r"\b(?:snow|snowed|snowing|snowy|snowfall|snowstorm|blizzard|snowflakes)\b")),
-    ("storm", re.compile(r"\b(?:storm|storms|stormy|thunderstorm|thunderstorms|thunder|lightning)\b")),
+    ("snow", re.compile(r"\b(?:snow|snowed|snowing|snowy|snowfall|snowstorm|blizzard|snowflakes)\b"), None),
+    ("storm", re.compile(r"\b(?:storm|storms|stormy|thunderstorm|thunderstorms|thunder|lightning)\b"), None),
     ("rain", re.compile(r"\b(?:rain|raining|rained|rainy|drizzl\w*|pouring|downpour|gloomy|gray day|grey day|"
-                        r"overcast|dreary|cloudy)\b")),
-    ("fog", re.compile(r"\b(?:fog|foggy|misty)\b")),
-    ("wind", re.compile(r"\b(?:windy|so much wind|the wind|gusty|blustery)\b")),
-    ("heat", re.compile(r"\b(?:it is|it was|it has been|it is getting|it got|so|too|really|very|super) "
-                        r"(?:so |really |too |very |super |way too |incredibly )?(?:hot|humid|muggy|sweltering|"
-                        r"boiling|scorching)\b|\bheat ?wave\b|\bthe heat\b")),
-    ("cold", re.compile(r"\b(?:it is|it was|it has been|it is getting|it got|so|too|really|very|super) "
-                        r"(?:so |really |too |very |super |way too |incredibly )?(?:cold|freezing|chilly|frigid|"
-                        r"icy)\b|\bthe cold\b")),
-    ("sun", re.compile(r"\b(?:sunshine|sunny|the sun is out|sun is shining|beautiful day|gorgeous day|lovely day|"
-                       r"nice day|perfect day|beautiful weather|gorgeous weather|lovely weather|nice weather|"
-                       r"great weather|perfect weather|blue skies|blue sky|clear skies)\b")),
+                        r"overcast|dreary|cloudy)\b"), None),
+    ("fog", re.compile(r"\b(?:fog|foggy|misty)\b"), None),
+    ("wind", re.compile(r"\b(?:windy|so much wind|the wind|gusty|blustery)\b"), None),
+    ("heat", re.compile(_IT_IS + _HOT + r"|\bheat ?wave\b|\bthe heat\b"), re.compile(_BARE + _HOT)),
+    ("cold", re.compile(_IT_IS + _COLD + r"|\bthe cold\b"), re.compile(_BARE + _COLD)),
+    ("sun", re.compile(r"\b(?:sunshine|sunny|the sun is out|sun is shining|beautiful weather|gorgeous weather|"
+                       r"lovely weather|nice weather|great weather|perfect weather|blue skies|blue sky|"
+                       r"clear skies)\b|" + _DAY), None),
 )
 # "What a gloomy day." parses as a question of fact; without a "?" it is an exclamation.
 _EXCLAIM = re.compile(r"^(?:oh |wow |ah |man |gosh )?what (?:an? )?(?=(?:\w+ ){0,3}(?:day|weather|morning|afternoon|"
@@ -54,7 +97,7 @@ _NEGATIVE = re.compile(r"\b(?:hate|hates|do not like|does not like|dislike|can n
                        r"depressing|gloomy|dreary|ugh|unbearable|exhausting|exhausted|too hot|too cold|so hot|"
                        r"so cold|freezing|boiling|scorching|sweltering|stuck inside|stuck indoors|bored|annoying|"
                        r"the worst|so long|too long|again|loud|kept me up|kept me awake|woke me|woke us|"
-                       r"could not sleep|scary|intense)\b")
+                       r"could not sleep|scary|intense|brutal|harsh|bitter|killing me)\b")
 
 _REPLIES = {
     ("snow", True): ["Snow days are the best! Sledding, a snowman or a snowball fight, then hot chocolate to warm "
@@ -112,15 +155,20 @@ _REPLIES = {
 
 def kind_of(text):
     """(kind, liked) for a weather statement, or None. A season the user loves or hates comes first,
-    then the weather words in the order of _KINDS."""
+    then the weather words in the order of _KINDS. A weather word used in another sense is no
+    weather statement."""
+    if _FIGURATIVE.search(text):
+        return None
     m = _SEASON.search(text)
     if m:
         season = m.group(1) or m.group(2)
         season = "fall" if season == "autumn" else season
         liked = not _NEGATIVE.search(text)
         return season, liked
-    for kind, rx in _KINDS:
-        if rx.search(text):
+    for kind, rx, bare in _KINDS:
+        if rx.search(text) or (bare is not None and bare.search(text) and _ANCHOR.search(text)):
+            if bare is not None and _THING.search(text):
+                continue
             return kind, not _NEGATIVE.search(text)
     return None
 
