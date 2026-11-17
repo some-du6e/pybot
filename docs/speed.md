@@ -1,0 +1,37 @@
+# Speed
+
+Mean reply CPU is gated at 15 ms (SWARM.md rule 5). Notes for the next agent on it.
+
+## Where the time goes
+
+Per reply, 599 dev prompts, measured with each module's `propose()` wrapped in
+`time.process_time()` after `warm()`:
+
+| module | before the indexes | after |
+|---|---|---|
+| knowledge | 3.4 ms | 1.0 ms |
+| fallback | 2.6 ms | 0.3 ms |
+| examples | 1.4 ms | 0.6 ms |
+| glossary | 0.8 ms | 0.8 ms |
+| make_turn | 0.3 ms | 0.3 ms |
+
+Everything else is under 0.2 ms. `fallback.rank()` runs up to three times a turn (fallback
+itself, verdicts, and `follow_up.close` from knowledge and examples), so its cost multiplies:
+part of what looks like knowledge and examples time is ranking topics for the follow-up.
+
+## How to measure
+
+Take the prompts from the `Q:` lines of `swarm -n NAME report --main --worst 700`, keep them
+in your worktree's git-ignored `.swarm/` folder, time each `Bot(seed=i).reply(p)` after
+`warm()`, and save every reply. A speed change must leave all 599 replies identical.
+
+## The trigger indexes
+
+- `knowledge.py` files each `any` phrase under its rarest exact word (or a lone starred
+  word's prefix) and tests only the phrases whose key is in the message. One-word `not` and
+  `also` phrases are a set test unless a word is blanked for the entry (senses.View).
+- `fallback.py` files each topic trigger under the rarest thing it needs (`_needs`: an exact
+  word, the last word's plural forms, or a starred prefix) and runs only those topics.
+- Both only skip what cannot match. `tests/test_speed_index.py` compares them with a full
+  scan. If you change how triggers match (`_Phrase.match`, `_fragment`), keep
+  `fixed_words` / `_needs` in step, or that test fails.

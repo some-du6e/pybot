@@ -93,12 +93,32 @@ def _group(triggers):
     return re.compile(r"(?:^| )(?:" + "|".join(frags) + r")(?= |$|\?)")
 
 
+def _needs(trigger):
+    """What a message must contain for `trigger` to match, as _fragment builds it: the words
+    before the last one exactly, then the last word in one of its _forms, or as a prefix when
+    it is starred. A determiner after a preposition is optional, so it is never needed. None
+    when the trigger can match nothing."""
+    raw = trigger.strip()
+    words = _POSSESSIVE.sub("", normalize(raw.rstrip("*"))).strip().split()
+    if not words:
+        return None
+    if raw.endswith("*"):
+        return words[:-1], (), words[-1]
+    return words[:-1], _forms(words[-1]), None
+
+
+def _tokens(text):
+    """The words a trigger can see in `text`, "?" split off as the trigger regexes allow."""
+    return frozenset(text.replace("?", " ? ").split(" "))
+
+
 class _Topic(object):
-    __slots__ = ("id", "any", "also", "not_", "slots", "ask", "general", "order", "names")
+    __slots__ = ("id", "any", "also", "not_", "slots", "ask", "general", "order", "names", "needs")
 
     def __init__(self, raw, order):
         self.id = raw["id"]
         self.any = _group(raw.get("any", ()))
+        self.needs = [n for n in (_needs(t) for t in raw.get("any", ())) if n]
         self.names = fallback_rank.name_words(self.id)
         self.also = [_group(g) for g in raw.get("also", ()) if g]
         self.not_ = _group(raw.get("not", ()))
@@ -128,6 +148,26 @@ class _Topic(object):
         return found, matched, sum(len(m) for m in found)
 
 
+def _index(topics):
+    """({word: topic indexes}, {prefix: topic indexes}). Each `any` trigger is filed under the
+    rarest thing it needs (one of its exact words, its last word's forms, or a starred last
+    word's prefix), so a topic is tested only when one of its triggers could match."""
+    df = {}
+    for t in topics:
+        for head, forms, star in t.needs:
+            for key in set(head) | set(forms) | ({"*" + star} if star else set()):
+                df[key] = df.get(key, 0) + 1
+    by_word, by_prefix = {}, {}
+    for i, t in enumerate(topics):
+        for head, forms, star in t.needs:
+            options = [(df[w], 0, (w,)) for w in head]
+            options.append((df["*" + star], 1, (star,)) if star else (sum(df[f] for f in set(forms)), 0, forms))
+            _, kind, keys = min(options)
+            for key in keys:
+                (by_prefix if kind else by_word).setdefault(key, set()).add(i)
+    return by_word, by_prefix
+
+
 class Fallback(object):
     name = "fallback"
     always = True
@@ -135,6 +175,8 @@ class Fallback(object):
 
     def __init__(self):
         self._topics = None
+        self._by_word = {}
+        self._by_prefix = {}
 
     def warm(self):
         if self._topics is None:
@@ -153,7 +195,22 @@ class Fallback(object):
             slot = cells.get(t.id) or t.slots.get("yesno")
             if slot:
                 t.slots["yesno"] = predicate.Cells(slot, _group)
+        self._by_word, self._by_prefix = _index(topics)
         self._topics = topics
+
+    def _candidates(self, text):
+        """Indexes of the topics whose triggers can match `text`, in table order: every topic
+        rank() would find, without running each topic's regex on every message."""
+        found = set()
+        for w in _tokens(text):
+            s = self._by_word.get(w)
+            if s:
+                found.update(s)
+            for k in range(1, len(w) + 1):
+                s = self._by_prefix.get(w[:k])
+                if s:
+                    found.update(s)
+        return sorted(found)
 
     def rank(self, turn):
         """[(key, topic)] for every topic that matches this turn, best first. Points: one per
@@ -170,7 +227,8 @@ class Fallback(object):
         pred = predicate.parse(turn) if wanted == "yesno" else None
         sig = fallback_rank.Signals(text, focus, turn.text, " " + (turn.focus or turn.text) + " ", turn.question)
         found = []
-        for t in self._topics:
+        for i in self._candidates(text):
+            t = self._topics[i]
             if t.general and wanted == "fact" and "fact" not in t.slots:
                 # An area tip doesn't answer a question of fact; the honest reply does better (val).
                 continue

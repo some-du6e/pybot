@@ -29,13 +29,15 @@ FACT_ASKS = frozenset(("definition", "used_for", "explain", "fact", "why", "comp
 
 
 class _Phrase(object):
-    __slots__ = ("text", "star", "nwords", "_rx")
+    __slots__ = ("text", "star", "nwords", "word", "_rx")
 
     def __init__(self, raw):
         raw = raw.strip()
         self.star = raw.endswith("*")
         self.text = normalize(raw.rstrip("*"))
         self.nwords = len(self.text.split())
+        # One word and no star: it matches exactly when it is one of the message's words.
+        self.word = self.text if self.nwords == 1 and not self.star else None
         self._rx = None
         if self.star and self.text:
             head, _, last = self.text.rpartition(" ")
@@ -59,8 +61,22 @@ class _Phrase(object):
         return self._rx.search(text) is not None
 
 
+def _split(phrases):
+    """(the one-word phrases as a set, the other phrases), so a set test answers most of a list."""
+    return frozenset(p.word for p in phrases if p.word), [p for p in phrases if not p.word]
+
+
+def _matches_any(phrases, split, turn, seen, words):
+    """Whether one of `phrases` matches, as `any(p.match(turn, seen) ...)` would say. When no word
+    is blanked for the entry (`seen` is None), its one-word phrases are a set test on `words`."""
+    if seen is not None:
+        return any(p.match(turn, seen) for p in phrases)
+    single, rest = split
+    return not single.isdisjoint(words) or any(p.match(turn) for p in rest)
+
+
 class _Entry(object):
-    __slots__ = ("id", "any", "also", "not_", "answers", "weight")
+    __slots__ = ("id", "any", "also", "not_", "answers", "weight", "also_split", "not_split")
 
     def __init__(self, e):
         self.id = e.get("id") or e.get("source", "?")
@@ -69,6 +85,8 @@ class _Entry(object):
         self.not_ = [_Phrase(p) for p in e.get("not", ())]
         self.answers = list(e.get("answers", ()))
         self.weight = max(-0.2, min(0.2, float(e.get("weight", 0.0))))
+        self.also_split = [_split(group) for group in self.also]
+        self.not_split = _split(self.not_)
 
 
 class Knowledge(object):
@@ -97,26 +115,33 @@ class Knowledge(object):
                     df[w] = df.get(w, 0) + 1
         exact, prefix = {}, {}
         for idx, e in enumerate(entries):
-            for p in e.any:
+            for pos, p in enumerate(e.any):
                 fixed = p.fixed_words()
                 if fixed:
                     key = min(fixed, key=lambda w: (df.get(w, 0), w))
-                    exact.setdefault(key, set()).add(idx)
+                    exact.setdefault(key, []).append((idx, pos))
                 elif p.text:
-                    prefix.setdefault(p.text, set()).add(idx)
-        self._exact, self._prefix = exact, prefix
+                    prefix.setdefault(p.text, []).append((idx, pos))
+        self._exact = {k: tuple(v) for k, v in exact.items()}
+        self._prefix = {k: tuple(v) for k, v in prefix.items()}
         self._entries = entries
 
-    def _candidates(self, turn):
-        found = set()
-        for w in turn.wordset:
+    def _candidates(self, turn, words=None):
+        """{entry index: positions in its `any` list of the phrases whose key is in the message}.
+        A phrase can only match when its key word (or prefix) is one of the message's words, so
+        the entry's other phrases are never tested. Same result as testing every phrase."""
+        pairs = set()
+        for w in (words if words is not None else frozenset(turn.text.split(" "))):
             s = self._exact.get(w)
             if s:
-                found |= s
-            for k in range(2, len(w) + 1):
+                pairs.update(s)
+            for k in range(1, len(w) + 1):
                 s = self._prefix.get(w[:k])
                 if s:
-                    found |= s
+                    pairs.update(s)
+        found = {}
+        for idx, pos in pairs:
+            found.setdefault(idx, []).append(pos)
         return found
 
     def propose(self, turn, ctx):
@@ -124,24 +149,18 @@ class Knowledge(object):
             self._load()
         best = None
         view = senses.View(turn.text)  # words used in another sense can not pick or gate an entry
-        for idx in sorted(self._candidates(turn)):
+        words = frozenset(turn.text.split(" "))  # what a whole-word test on turn.padded sees
+        for idx, positions in sorted(self._candidates(turn, words).items()):
             e = self._entries[idx]
             seen = view.pair_for(e.id)
-            hits = [p for p in e.any if p.match(turn, seen)]
+            hits = [e.any[i] for i in positions if e.any[i].match(turn, seen)]
             if not hits:
                 continue
-            if any(p.match(turn) for p in e.not_):
+            if _matches_any(e.not_, e.not_split, turn, None, words):
                 continue
-            groups = 0
-            ok = True
-            for group in e.also:
-                if any(p.match(turn, seen) for p in group):
-                    groups += 1
-                else:
-                    ok = False
-                    break
-            if not ok:
+            if not all(_matches_any(g, split, turn, seen, words) for g, split in zip(e.also, e.also_split)):
                 continue
+            groups = len(e.also)
             longest = max(p.nwords for p in hits)
             score = 0.45 + min(0.2, 0.1 * (len(hits) - 1)) + min(0.2, 0.1 * groups) + min(0.1, 0.02 * longest) + e.weight
             score = max(0.3, min(0.92, score))
