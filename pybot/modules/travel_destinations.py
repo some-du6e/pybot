@@ -370,9 +370,12 @@ _LIST_WORDS = frozenset((
     "ones", "one", "popular", "famous", "recommended", "top", "favorite", "favourite", "favorites", "favourites",
     "nice", "nicest", "cool", "coolest", "fun", "must", "choices", "choice", "kinds", "kind", "types", "type",
     "list", "examples", "common", "typical", "iconic", "classic", "known", "well", "unique", "special",
-    "interesting", "worthwhile", "beautiful", "prettiest", "biggest", "underrated", "recommendations"))
+    "interesting", "worthwhile", "beautiful", "prettiest", "biggest", "underrated", "recommendations",
+    # "...want to buy some souvenirs. What are some practical things I can get?"
+    "practical", "useful", "things", "thing", "items", "item", "stuff", "get", "buy", "bring", "pick", "gifts",
+    "gift", "presents", "present", "affordable", "cheap", "inexpensive", "small", "lightweight"))
 _LIST_CUE = re.compile(r"\b(ones?|popular|famous|best|top|which|recommend\w*|favou?rites?|worth|must|suggest\w*"
-                       r"|options|choices|iconic|nicest|prettiest|most beautiful)\b")
+                       r"|options|choices|iconic|nicest|prettiest|most beautiful|things|items|stuff|gifts?|presents?)\b")
 # Nouns that name an aspect only when such an ask points back at them.
 _CONTEXT_NOUNS = [
     ("islands", re.compile(r"\bislands?\b")),

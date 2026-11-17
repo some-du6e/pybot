@@ -172,4 +172,26 @@ ENTRIES = [
                  "scene. Keep the drive under about two hours each way, leave early to beat the crowds, and pack "
                  "snacks and water."],
      "ask": "What's within a couple of hours of you?"},
+
+    # "I'm planning a weekend trip to the beach. What foods should I try there?" got the beach packing list.
+    {"id": "travel.prep.beach_food",
+     "any": ["beach*", "seaside", "boardwalk*", "the shore", "the coast", "coastal town*"],
+     "also": [["food", "foods", "eat", "eating", "dish", "dishes", "snack*", "treat*", "cuisine", "must try",
+               "restaurant*", "local specialt*"]],
+     "not": ["pack*", "bring", "picnic*", "cooler", "lunch box*", "wear", "sand", "seagull*", "dog", "dogs",
+             "birds", "pollution", "plastic", "food chain*", "food web*", "animals", "crab*", "turtle*"],
+     "answers": ["At the beach, go for fresh seafood: fish tacos, grilled shrimp, fried clams, a lobster roll or "
+                 "fish and chips from a shack by the water, and raw oysters if they're local. For treats, get ice "
+                 "cream, saltwater taffy, funnel cake or shaved ice from the boardwalk."],
+     "ask": ""},
+
+    {"id": "travel.prep.toiletries",
+     "any": ["toiletries", "toiletry", "toiletry bag*", "toiletry kit*", "wash bag*", "dopp kit*"],
+     "also": [["pack", "packing", "bring", "take", "need", "carry", "essentials", "list", "forget"]],
+     "not": ["donate", "donating", "shelter*", "homeless", "care package*", "gift basket*"],
+     "answers": ["Pack travel-size versions of the basics: toothbrush and toothpaste, deodorant, shampoo and "
+                 "conditioner, face wash, moisturizer, sunscreen, a razor, a hairbrush and any medications. In a "
+                 "carry-on, liquids must be 100 ml (3.4 oz) or less in one clear quart-size bag, so solid shampoo "
+                 "bars help, and most hotels already supply soap, shampoo and a hair dryer."],
+     "ask": ""},
 ]

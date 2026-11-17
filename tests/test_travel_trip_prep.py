@@ -19,7 +19,7 @@ HITS = [
     ("How can I avoid paying tourist prices at markets on vacation?", "travel.prep.tourist_traps"),
     ("What's the safest way to carry my passport while sightseeing?", "travel.prep.valuables"),
     ("Is a money belt worth it for a backpacking trip?", "travel.prep.valuables"),
-    ("Could you help me plan an itinerary for a ten day vacation?", "travel.prep.itinerary"),
+    ("Any tips for building an itinerary for a ten day vacation?", "travel.prep.itinerary"),
     ("Any tips for planning a trip with lots of stops?", "travel.prep.itinerary"),
     ("Which guidebook should I buy for my trip?", "travel.prep.guidebooks_apps"),
     ("We're renting a cabin in the mountains. What clothes should we bring?", "travel.prep.mountain_packing"),
@@ -28,6 +28,16 @@ HITS = [
      "travel.prep.beach_activities"),
     ("What can we do at the beach with two young kids?", "travel.prep.beach_activities"),
     ("Can you suggest a good day trip for this Saturday?", "travel.prep.day_trip_ideas"),
+    ("We're renting a cottage by the seaside. What local food should we try?", "travel.prep.beach_food"),
+    ("How many toiletries should I bring for a two week trip?", "travel.prep.toiletries"),
+    ("I always forget toiletries when I travel. What do I need?", "travel.prep.toiletries"),
+]
+
+# Souvenir asks that point back with "things I can get" take the place's souvenirs cell.
+SOUVENIR_CELLS = [
+    ("We're off to Thailand next month and want souvenirs. What are some practical things we could buy?",
+     "thailand.souvenirs"),
+    ("I want to bring gifts home from Greece. What are some useful items I can get?", "greece.souvenirs"),
 ]
 
 # Near misses: these must not get any trip_prep entry.
@@ -43,12 +53,19 @@ MISSES = [
     "I'm planning a road trip. How much will gas cost?",
     "Should I learn Python or JavaScript first?",
     "What games can we play at a beach party?",
+    "What food should I pack in the cooler for a beach day?",
+    "Where can I donate toiletries to a shelter?",
 ]
 
 
 class TripPrepTest(unittest.TestCase):
     def test_hits(self):
         for msg, note in HITS:
+            c = Bot(seed=0).respond(msg)
+            self.assertEqual(c.note, note, "%s -> %s %s" % (msg, c.module, c.note))
+
+    def test_souvenir_cells(self):
+        for msg, note in SOUVENIR_CELLS:
             c = Bot(seed=0).respond(msg)
             self.assertEqual(c.note, note, "%s -> %s %s" % (msg, c.module, c.note))
 

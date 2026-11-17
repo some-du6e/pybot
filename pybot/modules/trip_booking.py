@@ -21,13 +21,17 @@ from . import travel_destinations as td
 SCORE = 0.86  # just above the live module's "I can't make bookings" pointer (0.85)
 
 _REQUEST = re.compile(r"\b(?:(?:can|could|would|will) you(?: please)?(?: help(?: me| us)?)?(?: to)?"
-                      r" (?:book|reserve|find|rent|get|arrange|look for|search for)"
+                      r" (?:book|reserve|find|rent|get|arrange|look for|search for|plan|organize)"
                       r"|help (?:me|us)(?: to)? (?:book|reserve|find|rent|get|arrange|look for|search for|choose|pick)"
                       r"|(?:can|could|would|will) you help(?: me| us)?(?: out)?(?: with)?\b"
-                      r"|(?:i|we) (?:need|would like|want|could use) (?:some )?help (?:with |to |finding |booking )?)")
+                      r"|(?:i|we) (?:need|would like|want|could use) (?:some )?help (?:with |to |finding |booking )?"
+                      r"|(?:can|could|would|will) you(?: please)? (?:create|make|plan|put together|build|draw up|write)"
+                      r"(?: me| us)? (?:a|an|my|our)(?: \w+)? itinerar)")
 
 # (kind, pattern on the normalized text); the first kind that matches wins.
 _KINDS = [
+    ("itinerary", re.compile(r"\b(?:itinerar(?:y|ies)|plan (?:out )?(?:my|our|the) (?:trip|days|vacation|holiday|visit)"
+                             r"|(?:day by day|daily) (?:plan|schedule))\b")),
     ("tour", re.compile(r"\b(?:book|reserve|find|get) (?:a |an |some |me a |us a )?(?:guided |walking |food |"
                         r"boat |bus |day |city |private )?(?:tours?|excursions?)\b")),
     ("cruise", re.compile(r"\bcruises?\b")),
@@ -52,13 +56,17 @@ _SKIP = re.compile(r"\b(?:restaurants?|dinner|lunch|table for|appointments?|doct
 
 _KIND_WORDS = frozenset("""hotel hotels motel motels room rooms accommodation accommodations lodging stay
     airbnb airbnbs resort resorts flight flights plane airline car cars suv van vehicle rental rent hire
-    cruise cruises tour tours excursion excursions package packages""".split())
+    cruise cruises tour tours excursion excursions package packages itinerary itineraries plan schedule""".split())
 
 _IN_PLACE = re.compile(r"\b(?:in|near|to|around|visit|visiting|explore|exploring)\s+(?:the\s+)?"
                        r"([A-Z][A-Za-z'-]+(?: [A-Z][A-Za-z'-]+){0,2})")
 
 _HOLIDAY = re.compile(r"(?:New Year|Spring Break|Labor Day|Memorial Day|Valentine|Halloween|Mother|Father|"
                       r"Independence Day|Fourth|July|Easter|Christmas|Thanksgiving)")
+
+# The message already says how long the trip is: "three days in Rome", "a week in Lisbon".
+_DAYS = re.compile(r"\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|a|one|two) (?:days?|nights?|weeks?)\b"
+                   r"|\bweekend\b")
 
 _SITE_STAY = ("Google Hotels or Booking.com let you compare prices, ratings and locations on a map, and a "
               "free-cancellation rate keeps your plans flexible.")
@@ -95,9 +103,26 @@ def _stay_cell(turn):
     return ""
 
 
+def _plan_cell(turn):
+    """The destinations table's how-long cell for the place named (what fits in a first visit), or ""."""
+    for _, pid, adj, _ in td.find_places(turn):
+        if not adj:
+            text, _, direct = td._cell(pid, "duration")
+            if text and direct:
+                return text.strip()
+    return ""
+
+
 def compose(kind, turn, where):
     at = " in " + where if where else ""
     to = " to " + where if where else ""
+    if kind == "itinerary":
+        plan = _plan_cell(turn) or ("Start with your dates and three or four must-sees, then group sights by "
+                                    "neighborhood so each day stays in one area, with one or two big things a day and "
+                                    "free time around them.")
+        ask = "What do you most want to see?" if _DAYS.search(turn.text) else \
+            "How many days do you have, and what do you most want to see?"
+        return "Happy to help you plan your trip%s. %s %s" % (to, plan, ask)
     if kind == "hotel":
         tip = _stay_cell(turn) or _SITE_STAY
         return ("Happy to help you find a hotel%s. %s What dates are you going, what's your budget per night, "
