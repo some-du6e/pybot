@@ -189,3 +189,18 @@ none. Popular cities get their own duration cell, since a missing one falls back
 - `places_more.py` had transit cells for nine cities whose table rows already had one. CELLS merge with
   `setdefault`, so the table text always won and these never answered. They are gone, so
   test_travel_practical's collision check passes again.
+
+## Trip prep, booking help and the re-split (task #296, L3x-w5)
+
+- The sets were re-split (dev 898, val 300): about 14 former val Travel prompts are now visible in dev, and
+  they show what val misses look like: a facet the reply skips, not a missing place. Beach food got the beach
+  packing list, toiletries got general packing, "practical things I can get" (souvenirs context) got the
+  generic souvenir tip, and "help me create an itinerary" for Paris got the how-long cell.
+- `knowledge/travel/trip_prep.py`: placeless prep asks that reached travel.general (first trip abroad, phrases
+  and whether you need the language, tourist traps, valuables, itineraries, guidebooks, mountain packing,
+  beach activities and food, day trips, toiletries). Only beach food and toiletries moved dev; none moved val.
+- `modules/trip_booking.py` (0.86, above live's "I can't make bookings" at 0.85): explicit help requests for a
+  hotel, flight booking, rental car, tour, cruise, package or itinerary offer help, name the place, give one
+  tip (the place's stay or duration cell) and ask for dates. "Find a flight" stays with find_flight.
+- List asks that say "things / items / gifts I can get or buy" borrow the context's aspect like "Which ones?".
+- Meter (main, before the re-split): switching travel_destinations off changed 12 val replies, 11 worse.
