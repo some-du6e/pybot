@@ -3,7 +3,7 @@ fixing salty or spicy dishes, resting meat, eggs (poached, scrambled, omelettes)
 tofu, herbs and spices, stock, gravy and vinaigrette.
 """
 
-from ._shared import IDEA_ASKS, NOT_FOOD_FOR, has
+from ._shared import NOT_FOOD_FOR, has
 
 MEATS = ["meat", "steak", "steaks", "roast", "chicken", "turkey", "brisket", "pork", "lamb", "beef", "prime rib",
          "tenderloin"]
@@ -183,7 +183,8 @@ ENTRIES = [
              "healthy", "healthier", "diet", "nutrients", "vitamins", "roast", "roasted", "roasting", "steam",
              "steamed", "steaming", "grill", "grilled", "grilling", "boil", "boiled", "boiling", "stir fry", "soup",
              "frozen", "canned", "store", "storing", "keep fresh", "vegetarian", "vegan", "recipes", "recipe", "dish",
-             "dishes"] + IDEA_ASKS + NOT_FOOD_FOR,
+             "dishes"] + NOT_FOOD_FOR,
+     "not_qtypes": ["ideas"],
      "answers": ["Use high heat so vegetables brown instead of going soft and watery: roast them at 425 F (220 C) for 20 "
                  "to 40 minutes, or saute them over medium-high heat for 5 to 8 minutes, in a single layer with a "
                  "little oil and salt. Cook them just until tender-crisp, then finish with something bright, like a "
@@ -198,15 +199,17 @@ ENTRIES = [
              "planting", "kids", "kid", "children", "picky", "toddler", "diet", "healthy", "healthier", "store",
              "storing", "keep fresh", "freeze", "soup", "salad", "smoothie", "juice", "raw", "recipe", "recipes",
              "cake", "muffins", "bread", "fries", "chips", "pie", "casserole", "golf", "putting", "lawn", "course",
-             "squash court", "racket", "racquet", "play squash", "playing squash", "dish", "dishes"] + IDEA_ASKS
+             "squash court", "racket", "racquet", "play squash", "playing squash", "dish", "dishes"]
             + NOT_FOOD_FOR,
+     "not_qtypes": ["ideas"],
      "answers": [_cook_vegetable]},
 
     {"id": "cooking.tech.fresh_pasta",
      "any": ["homemade pasta", "fresh pasta", "pasta from scratch", "pasta dough", "make my own pasta",
              "make your own pasta", "homemade noodles"],
      "not": ["store bought", "buy", "restaurant", "gluten", "calories", "sauce", "sauces", "dish", "dishes",
-             "recipe ideas"] + IDEA_ASKS + NOT_FOOD_FOR,
+             "recipe ideas"] + NOT_FOOD_FOR,
+     "not_qtypes": ["ideas"],
      "answers": ["Fresh pasta needs just flour and eggs: about 100 g (3/4 cup) of \"00\" or all-purpose flour per large "
                  "egg, with one egg per person. Make a well in the flour, beat the eggs into it with a fork, then knead "
                  "8 to 10 minutes until smooth and silky, wrap it and rest it 30 minutes. Roll it very thin with a pin "
@@ -217,7 +220,8 @@ ENTRIES = [
      "also": [["how long", "simmer", "simmering", "make", "making", "cook", "cooking", "tender", "tough", "tips",
                "first time", "slow cooker", "oven"]],
      "not": ["thicken", "too thin", "watery", "runny", "too salty", "too spicy", "leftover", "leftovers", "freeze",
-             "store", "reheat", "let it stew", "stew over", "stewing over", "toppings"] + IDEA_ASKS + NOT_FOOD_FOR,
+             "store", "reheat", "let it stew", "stew over", "stewing over", "toppings"] + NOT_FOOD_FOR,
+     "not_qtypes": ["ideas"],
      "answers": ["For a tender beef stew, brown 2 lb (900 g) of chuck cut into 1 1/2 inch (4 cm) cubes in batches, then "
                  "soften onions and garlic, stir in a spoonful of tomato paste and a little flour, and add about 4 cups "
                  "(1 liter) of broth. Cover and simmer gently for 2 to 2 1/2 hours on the stove or in a 325 F (165 C) "
@@ -229,8 +233,9 @@ ENTRIES = [
                "flavor", "flavour", "homemade", "first time", "cook", "cooking"]],
      "not": ["chili pepper", "chili peppers", "chilli pepper", "peppers", "too spicy", "spicy", "chili flakes",
              "chili powder", "chilli flakes", "sweet chili", "chili oil", "red hot chili", "thicken", "too thin",
-             "watery", "too salty", "leftover", "leftovers", "freeze", "cook off", "contest", "toppings"] + IDEA_ASKS
+             "watery", "too salty", "leftover", "leftovers", "freeze", "cook off", "contest", "toppings"]
             + NOT_FOOD_FOR,
+     "not_qtypes": ["ideas"],
      "answers": ["Brown 1 to 2 lb (450 to 900 g) of ground beef with onion and garlic, then stir in 2 to 3 tablespoons of "
                  "chili powder, a tablespoon of cumin and a little oregano and cook them for a minute so the spices "
                  "bloom. Add crushed tomatoes, a spoonful of tomato paste, beans and a cup of broth, and simmer "

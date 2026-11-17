@@ -8,7 +8,13 @@ Entry format (see SWARM.md for guidance):
      "not": ["cat", "cats"],                           # optional; none may match
      "answers": ["Take your puppy out first thing in the morning...", "..."],  # variants
      "ask": "How old is your puppy?",                  # optional follow-up; "" for none
+     "not_qtypes": ["ideas"],                          # optional; kinds of ask it skips
      "weight": 0.0}                                    # optional, -0.2 .. +0.2
+
+"qtypes" (the kinds of ask the entry answers) and "not_qtypes" (the kinds it skips) take
+Turn.qtype values and the derived kinds of understanding/ask_kinds.py, such as "ideas" for asks
+that want options: a method answer keeps off them with "not_qtypes": ["ideas"]. They test the
+ask, where a `not` word tests the whole message. Entries without them answer every kind.
 
 Phrases are matched as whole words on the normalized message (lowercase, contractions
 expanded: write "do not", not "don't"). A trailing * matches any ending of the last word:
@@ -29,7 +35,7 @@ import re
 from ..compose.text import pick
 from ..core import registry
 from ..core.types import Candidate
-from ..understanding import focus, senses
+from ..understanding import ask_kinds, focus, senses
 from ..understanding.common_words import COMMON
 from ..understanding.normalize import normalize
 from . import follow_up
@@ -98,7 +104,8 @@ def _touches(e, hits, ask):
 
 
 class _Entry(object):
-    __slots__ = ("id", "any", "also", "not_", "answers", "ask", "weight", "also_split", "not_split")
+    __slots__ = ("id", "any", "also", "not_", "answers", "ask", "weight", "also_split", "not_split", "qtypes",
+                 "not_qtypes")
 
     def __init__(self, e, phrase=_Phrase):
         self.id = e.get("id") or e.get("source", "?")
@@ -110,6 +117,12 @@ class _Entry(object):
         self.weight = max(-0.2, min(0.2, float(e.get("weight", 0.0))))
         self.also_split = [_split(group) for group in self.also]
         self.not_split = _split(self.not_)
+        self.qtypes = frozenset(e["qtypes"]) if e.get("qtypes") else None  # None: every kind
+        self.not_qtypes = frozenset(e.get("not_qtypes", ()))
+
+    def fits(self, kinds):
+        """Whether the entry answers an ask of these kinds (ask_kinds.kinds)."""
+        return (self.qtypes is None or not kinds.isdisjoint(self.qtypes)) and kinds.isdisjoint(self.not_qtypes)
 
 
 class Knowledge(object):
@@ -182,6 +195,7 @@ class Knowledge(object):
         view = senses.View(turn.text)  # words used in another sense can not pick or gate an entry
         words = frozenset(turn.text.split(" "))  # what a whole-word test on turn.padded sees
         ask = focus.own_subject(turn)
+        kinds = None  # the ask's kinds, worked out for the first entry that declares qtypes
         for idx, positions in sorted(self._candidates(turn, words).items()):
             e = self._entries[idx]
             seen = view.pair_for(e.id)
@@ -192,6 +206,11 @@ class Knowledge(object):
                 continue
             if not all(_matches_any(g, split, turn, seen, words) for g, split in zip(e.also, e.also_split)):
                 continue
+            if e.qtypes is not None or e.not_qtypes:
+                if kinds is None:
+                    kinds = ask_kinds.kinds(turn)
+                if not e.fits(kinds):
+                    continue
             groups = len(e.also)
             longest = max(p.nwords for p in hits)
             score = 0.45 + min(0.2, 0.1 * (len(hits) - 1)) + min(0.2, 0.1 * groups) + min(0.1, 0.02 * longest) + e.weight

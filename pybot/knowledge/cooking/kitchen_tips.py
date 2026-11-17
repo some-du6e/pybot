@@ -307,6 +307,7 @@ ENTRIES = [
                     "side effects", "side hustle", "side job", "sides of the", "other side", "side of the road",
                     "left side", "right side", "inside", "outside", "dessert", "desserts", "spice", "spices",
                     "herbs", "seasoning", "seasonings", "marinade", "rub", "cheese", "salad dressing"],
+     "not_qtypes": ["quantity", "when"],  # how long or how hot to cook the side is the side's own entry
      "weight": 0.1,
      "answers": [_sides]},
 ]
