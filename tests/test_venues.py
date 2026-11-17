@@ -78,6 +78,9 @@ NOT_VENUES = [
     "We're visiting Cannes next summer. Is it expensive?",
     "I'm afraid of heights. Should I go up the tower at the theme park?",
     "I'm learning to play a musical instrument. How long should I practice?",
+    "What are some good theme parks for young kids?",
+    "Which music festival is best for a first-timer?",
+    "Can you recommend a water park for toddlers?",
 ]
 
 

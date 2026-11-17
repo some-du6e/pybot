@@ -138,6 +138,9 @@ FALLBACK = {"tips": ("first_time",), "first_time": ("tips",), "how_it_works": ("
 GENERIC = frozenset(("tips", "first_time"))
 SITUATIONAL = ("access", "kids", "alone", "safety", "weather", "camping", "first_time")
 
+# Facts about the kind of venue: "which film festival is the oldest?" is not asking to pick one.
+FACT_ASPECTS = frozenset(("history", "records", "awards", "submit"))
+
 # Named in the ask with no cell, these end the search: another module or entry has the answer
 # (fashion entries for what to wear, outings entries for rides, passes and VIP).
 NO_FALLTHROUGH = frozenset(("defer", "dress"))
@@ -153,6 +156,14 @@ _LIVE = re.compile(
     r"|sold out \?|near me|nearby|nearest|closest|in my (area|city|town|neighbou?rhood)|around here|right now"
     r"|at the moment|currently|today|tonight|this (year|summer|month|week|weekend|season|spring|fall|autumn|winter)"
     r"|next (week|month|weekend|year)|upcoming|coming up|happening|schedule|dates)(?![a-z0-9])")
+
+# A venue named right after a list lead ("what are some good theme parks for kids?", "which festival",
+# "recommend a water park") is the thing asked for: lists of parks and festivals are the examples module's.
+_PICKY = r"(?: (?:good|great|popular|best|top|fun|nice|cool|famous|biggest|well known|most popular|recommended|other|different))*"
+_LIST_LEAD = re.compile(r"(?:^| )(?:(?:what|which) (?:are|is|were|was)(?: (?:some|the|a few|any|a|an))?" + _PICKY
+                        + r"|which|(?:recommend|suggest|name|list)(?: me)?(?: (?:some|any|a few|a|an))?" + _PICKY
+                        + r"|(?:know of|know|heard of) (?:any|some|a few|a)" + _PICKY
+                        + r"|(?:best|top|good|great|popular|famous|favou?rite|biggest|nicest)) $")
 
 SCORE = 0.62
 SCORE_GENERIC = 0.58
@@ -261,8 +272,11 @@ class Venues(object):
         found = find_venues(text)
         if not found:
             return []
-        in_focus = set(v["id"] for _, _, v in find_venues(focus))
+        named = find_venues(focus)
         focus_aspects = find_aspects(focus)
+        if any(_LIST_LEAD.search(focus[:start]) for start, _, _ in named) and not FACT_ASPECTS.intersection(focus_aspects):
+            return []
+        in_focus = set(v["id"] for _, _, v in named)
         if focus_aspects and all(a in GENERIC for a in focus_aspects):
             context = [a for a in find_aspects(text) if a in SITUATIONAL and a not in focus_aspects]
             order = [(a, False) for a in context] + [(a, True) for a in focus_aspects]

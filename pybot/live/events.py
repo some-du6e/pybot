@@ -140,6 +140,8 @@ NEEDS = [
     {"id": "events.streaming",
      "any": [r"(?:on|streaming on) (?:netflix|hulu|disney plus|disney|prime video|amazon prime|max|hbo max|hbo|peacock|paramount plus|apple tv)",
              r"where can i (?:watch|stream)", r"streaming (?:anywhere|now|yet)", r"available to stream"],
+     # esports stream free on Twitch and YouTube (the sports module's esports watch cell)
+     "not": [r"e ?sports?", r"competitive gaming"],
      "answers": [
          "Streaming catalogs change by country and month, so JustWatch or Reelgood will tell you where a title is "
          "streaming right now, or whether it's only to rent or buy. New movies usually reach streaming a few weeks "

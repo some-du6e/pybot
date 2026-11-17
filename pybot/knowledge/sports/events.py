@@ -204,7 +204,8 @@ SPORTS = [
     },
 
     {"id": "esports",
-     "names": ["esports", "e sports", "esport", "competitive gaming", "pro gaming", "pro gamer", "pro gamers"],
+     "names": ["esports", "e sports", "esport", "competitive gaming", "pro gaming", "pro gamer", "pro gamers",
+               "professional gamer", "professional gamers", "professional gaming", "professional video gamer"],
      "overview": "Esports are organized video game competitions, where pro players and teams compete in games like League "
                  "of Legends, Counter-Strike 2, Valorant, Dota 2 and Fortnite for big prize pools. Major tournaments "
                  "fill arenas and draw millions of online viewers.",
@@ -217,6 +218,32 @@ SPORTS = [
      "beginner": "Pick one game you love and get really good at it: play ranked matches, study pro streams and VODs, "
                  "join a team or a school esports club and enter amateur tournaments. Few players go pro, so keep it "
                  "fun and balance it with sleep and exercise.",
+     "events": "The biggest esports events are the League of Legends World Championship (Worlds), the most-watched of "
+               "all, Dota 2's The International, the Counter-Strike Majors, Valorant Champions and the Esports World "
+               "Cup in Riyadh, which has the largest total prize pool, over $70 million.",
+     "watch": "Most esports stream free on Twitch and YouTube, on official channels like LoL Esports, ESL, BLAST and "
+              "Valorant Esports, and big finals also fill arenas you can buy tickets for. Liquipedia lists the "
+              "schedules and results for every game.",
+     "go_pro": "Pick one game and climb to the top of its ranked ladder, where scouts look, then play amateur, college "
+               "and online cups, stream or post clips to get noticed, and find teams and tryouts through the game's "
+               "Discord communities. Very few players make a living, so keep school or work going alongside.",
+     "teams": "The best-known esports teams are T1, home of League of Legends legend Faker, Natus Vincere (NAVI), Team "
+              "Vitality, G2 Esports, Fnatic, Team Liquid, FaZe Clan, Cloud9 and Team Spirit.",
+     "famous": "Famous esports players include Faker (League of Legends), s1mple and ZywOo (Counter-Strike), N0tail "
+               "(Dota 2, a two-time The International winner), Bugha (the 2019 Fortnite World Cup champion) and TenZ "
+               "(Valorant), and Ninja is the best-known gaming streamer.",
+     "goat": "Faker, T1's League of Legends star, is widely called the greatest esports player ever, with more world "
+             "titles than anyone since his first in 2013; s1mple is the usual pick as the greatest in Counter-Strike.",
+     "origin": "Esports began with a 1972 Spacewar! contest at Stanford, and Atari's 1980 Space Invaders Championship "
+               "drew 10,000 players. Pro gaming took off in South Korea around 2000 with StarCraft, and Twitch "
+               "streaming from 2011 turned it into a global industry.",
+     "scholarship": "Yes, hundreds of US colleges now have varsity esports teams, and many offer scholarships, often a "
+                    "few thousand dollars a year and sometimes more; Robert Morris University started the first in "
+                    "2014. NACE, the National Association of Collegiate Esports, lists member schools.",
+     "age": "Most pro leagues set a minimum age of 16 to 18 (League of Legends pro play starts at 17), but players "
+            "compete much younger in amateur, high school and online leagues.",
+     "tickets": "Tickets for big esports events go on sale on the organizer's site, usually through Ticketmaster or AXS, "
+                "and arena finals often sell out fast, while early group-stage days are cheaper and easier to get.",
     },
 
     {"id": "collectibles",
