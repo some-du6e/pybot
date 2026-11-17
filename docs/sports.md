@@ -77,3 +77,20 @@ Playing side (task #45):
 - An event named before "How does it work?" (Ryder Cup, Super Bowl, Stanley Cup) answers with its glossary entry,
   not the parent sport's rules.
 - First eval: dev -0.02, val +0.14; 3 of 1198 replies changed. Most playing-side asks are not in dev or val.
+- Gear care (`maintenance`: replace, restring, regrip, sharpen, wax, lube) and `lessons` are aspects with cells in
+  `knowledge/sports/gear_care.py` and GENERIC answers; "how often" alone is still `frequency`, and generic verbs
+  (wash, clean, replace) need a gear noun ("How often should I wash my hair after swimming?" is not gear care).
+  "Lessons or teach myself?" and "sports drinks or water?" are comparisons that the advice answers.
+- `goat_women` cells (`athletes_women.py`) answer when the ask says female/women's/WNBA/LPGA, or the message names a
+  women's game ("I'm a fan of women's soccer. Who's the greatest?"); "I'm a woman who loves tennis" keeps `goat`.
+- "Who are some of the best?" is a `famous` ask (it fell to the fallback for every sport); "best teams" stays `teams`.
+- An event or league named in a statement ("I'm looking for information about the Tour de France.") answers with
+  its glossary entry; leagues (NFL, NBA, MLS, UFC, FIFA...) are in `pybot/glossary/sports_leagues.py`.
+- Extension rows can use `skills_first` to go ahead of a sport's broad rows (football's kicking row took "When
+  does the Super Bowl kick off?").
+- `knowledge/sports/general.py`: asks with no sport named (watching without cable, score apps, sports movies, gifts
+  for a fan, popular sports by country, kids and sport, how pros train and eat, asthma, season tickets, a new sport
+  to try, office sports days). The examples module's "most popular sports" list has these words in its `not` list.
+- Evals for this batch: gear care, lessons, women's greatest, leagues, event statements and famous-player asks
+  changed no dev or val reply. general.py changed two val replies; bisecting showed "sports day" took a school
+  prompt from Education, so that entry now needs a work word.
