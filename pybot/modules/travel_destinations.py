@@ -20,7 +20,8 @@ Aspect keys are the names in ASPECTS below plus "overview" (used when the ask is
 "Any tips?", "Can you help me plan?", or a bare "I'm off to Bali next week!"). More cells live in
 CELL_FILES as CELLS = {place id: {aspect: text}}: practical_*.py (tipping, plugs, water, driving,
 dress, meals, money, timezone, seasonal sights...), trip_styles.py (kids, hidden gems, romantic,
-theme parks, shopping), places_more.py (beaches, packing, flight times, transit) and history_sites.py. A missing
+theme parks, shopping), places_more.py (beaches, packing, flight times, transit), history_sites.py, city_breaks.py
+and safety_cells.py. A missing
 aspect takes the nearest ancestor's cell (rome -> italy), then a FALLBACK neighbor that mentions
 the topic (crafts -> souvenirs, car -> a getting-around cell about cars); otherwise the module
 stands down. Two places in a time-zone ask get a computed difference (knowledge/travel/time_zones.py).
@@ -33,9 +34,9 @@ to other modules, and so are comparisons between two places.
 import re
 
 from ..core.types import Candidate
-from ..knowledge.travel import (history_sites, places_africa_oceania, places_americas, places_asia, places_europe,
+from ..knowledge.travel import (city_breaks, history_sites, places_africa_oceania, places_americas, places_asia, places_europe,
                                 practical_africa_oceania, practical_americas, practical_asia, practical_europe,
-                                places_more, planning, time_zones, trip_styles)
+                                places_more, planning, safety_cells, time_zones, trip_styles)
 from ..understanding.normalize import normalize
 
 TABLES = (places_europe, places_asia, places_americas, places_africa_oceania)
@@ -43,7 +44,7 @@ TABLES = (places_europe, places_asia, places_americas, places_africa_oceania)
 # practical ones (tipping, plugs, tap water, driving, dress codes, meal times, seasonal sights...)
 # trip styles (family, off the beaten path, romantic, theme parks) and gap fills (beaches, packing).
 CELL_FILES = (practical_europe, practical_asia, practical_americas, practical_africa_oceania, trip_styles, places_more,
-              planning, history_sites)
+              planning, history_sites, city_breaks, safety_cells)
 
 # Religious sites, for dress-code asks ("what should I wear to the temples?").
 _SACRED = (r"(temples?|church(es)?|mosques?|shrines?|cathedrals?|basilicas?|monaster(y|ies)|religious (sites?|places"
@@ -156,6 +157,9 @@ ASPECTS = [
                 r"(less|non|not so|not too) touristy", r"away from the (tourist )?crowds", r"without the crowds",
                 r"secret (spots|places|gems)", r"where (do |would )?(the )?locals (go|hang out)", r"local (secrets|favou?rites|haunts)",
                 r"undiscovered", r"overlooked", r"(quiet|quieter) (spots|places|areas|corners|towns|villages|islands|beaches)"]),
+    # "a city break in Europe": the region's best cities for a few days, not its first-trip route.
+    ("city_break", [r"city (breaks?|trips?|getaways?|vacations?|holidays?|weekends?|escapes?)",
+                    r"urban (getaways?|trips?|breaks?|vacations?|escapes?)"]),
     ("romantic", [r"romantic\w*", r"romance", r"honeymoon\w*", r"(for|as) (a )?couples?", r"anniversary", r"date night"]),
     ("theme_parks", [r"theme parks?", r"amusement parks?", r"water ?parks?", r"disneyland", r"disneysea",
                      r"universal studios", r"roller ?coasters?"]),
@@ -290,6 +294,7 @@ FALLBACK = {
     "romantic": [("attractions", None)],
     "theme_parks": [("kids", _PARK_WORDS), ("attractions", _PARK_WORDS)],
     "history": [("attractions", None)],
+    "city_break": [("attractions", None)],
 }
 _FALLBACK_RX = {a: [(b, re.compile(rx, re.I) if rx else None) for b, rx in pairs] for a, pairs in FALLBACK.items()}
 
@@ -302,12 +307,12 @@ SEASONAL = ("aurora", "blossoms", "foliage", "monsoon")
 STYLES = (("theme_parks", ("attractions", "culture", "kids")), ("shopping", ("attractions",)),
           ("hidden", ("attractions", "beaches", "daytrips", "culture", "history")),
           ("kids", ("attractions", "culture", "history")), ("romantic", ("attractions", "culture")),
-          ("history", ("attractions",)))
+          ("history", ("attractions",)), ("city_break", ("attractions",)))
 # Kids count anywhere in the message ("We're taking the kids to Hawaii. What should we do?"), and a
 # bare ask ("Any tips?") with kids in it gets the kids cell. A bare ask otherwise takes its aspect from
 # the rest of the message without the styles, so "...the kids love the beach. Which ones?" is beaches.
 # History counts anywhere too: "I love history. What should I see in Rome?" wants the historic sights.
-_STYLE_ANYWHERE = frozenset(("kids", "romantic", "history"))
+_STYLE_ANYWHERE = frozenset(("kids", "romantic", "history", "city_break"))
 # A history ask must be about going to see things, not the place's past as a school topic ("Tell me
 # about the history of Rome"), and not a fact about one sight ("When was Edinburgh Castle built?").
 _HISTORY_SEE = re.compile(r"\b(visit\w*|see|seeing|sights?|sites?|places|spots|landmarks?|castles?|ruins|palaces?"
@@ -338,7 +343,8 @@ TRIP_WORDS = frozenset((
     "sightseeing", "itinerary", "backpacking", "backpack", "cruise", "abroad", "visiting", "visit", "visited",
     "flying", "explore", "exploring", "spending", "staying", "stopover", "layover", "tourism"))
 _TRIP_PHRASE = re.compile(r"\b(on (a )?safari|on (a )?cruise|road trip|day trip|going away|time off"
-                          r"|(planning|plan|book|booking|take|taking|doing) (a |an |my |our )?safari)\b")
+                          r"|(planning|plan|book|booking|take|taking|doing) (a |an |my |our )?safari"
+                          r"|city (break|breaks|trip|trips|getaway|getaways|vacation|holiday|weekend|escape))\b")
 _TO_PLACE = re.compile(r"(?:^| )(?:to|visit|visiting|visited|around|exploring|explore|touring|tour|am in|are in"
                        r"|thinking about|thinking of|considering|dreaming of|planning|plan"
                        r"|be in|(?:day|days|night|nights|week|weeks|weekend|time|honeymoon|holiday|vacation) in"
@@ -632,6 +638,10 @@ class TravelDestinations(object):
                     and find_aspect(turn.text if anywhere else focus, (style,)):
                 aspect = style
                 break
+        # A city break in a city ("a city break in Rome") wants that city's sights, not its country's
+        # list of cities.
+        if aspect == "city_break" and _BY_ID[ranked[0]].get("parent"):
+            aspect = "attractions"
         # "Where can I go shopping for crafts?" names what to buy: the crafts or souvenir cell answers.
         if aspect == "shopping":
             aspect = find_aspect(focus, ("crafts", "souvenirs")) or aspect
