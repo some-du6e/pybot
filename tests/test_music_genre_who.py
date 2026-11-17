@@ -36,6 +36,9 @@ EXPECT = [
     ("We're going to the philharmonic. What does the conductor do?", "glossary.does:conductor"),
     ("What is a music video?", "glossary.def:music video"),
     ("What does an audio engineer do?", "glossary.does:sound engineer"),
+    ("I took up the violin at 40. How many years until I sound decent?", "hobby.violin.time"),
+    ("How many months does it take to learn guitar?", "hobby.guitar.time"),
+    ("How quickly can an adult learn piano?", "hobby.piano.time"),
 ]
 
 # Shares words with the rows above but asks something else.
@@ -55,6 +58,7 @@ NEAR_MISSES = [
     ("Should I keep my tax records on paper or digital?", "music.listen.vinyl_sound"),
     ("Is copper a good conductor of heat?", "glossary.does:conductor"),
     ("Do I need to learn music theory to play by ear?", "music.learn.play_by_ear"),
+    ("How fast can you play the drums?", "hobby.drums.time"),
 ]
 
 

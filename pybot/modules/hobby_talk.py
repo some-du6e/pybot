@@ -156,7 +156,12 @@ _FACETS = (
         r"|\bpracti[cs]e (?:more )?(?:effectively|efficiently|better|smarter)\b"
         r"|\bhow (?:should|do|can) i (?:structure my )?practi[cs]e\b(?! (?:for|before))")),
     ("time", re.compile(
-        r"\bhow long\b|\bhow (?:much|often)\b.*\b(?:time|practi[cs]e|spend|take|takes|hours?|minutes?|days?|week)\b")),
+        r"\bhow long\b|\bhow (?:much|often)\b.*\b(?:time|practi[cs]e|spend|take|takes|hours?|minutes?|days?|week)\b"
+        r"|\bhow many (?:years|months|weeks)\b.*\b(?:take|takes|until|till|before|to (?:learn|get|become|sound|be"
+        r"|play|master))\b"
+        r"|\bhow (?:quickly|fast|soon) (?:can|will|could|would|do|does|should) (?:i|you|we|someone|a beginner"
+        r"|beginners|adults|most people|people) (?:learn|get good|get better|pick up|become|master|be able"
+        r"|play (?:songs|a song|real songs|simple songs))\b")),
     ("hard", re.compile(
         r"\b(?:is|are) (?!there )(?:it|they|that|this|[a-z]+(?: [a-z]+)?) (?:really |very |too |that |so |actually |"
         r"generally )?(?:hard|difficult|easy|tricky|complicated|challenging)(?: to (?:learn|pick up|get into|"
