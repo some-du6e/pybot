@@ -1,0 +1,236 @@
+"""Travel sweep (task #201): booking flights and stays, points and miles, passports, visas and
+insurance, phones and money abroad, safety and health on the road, carry-on rules, group trips,
+camping and parks, pets, jet lag and packing.
+
+Each message lands on the entry or cell that answers it. PROBE_LANDS come from
+tests/probes_travel.py, LANDS are phrasings written after the entries, and NEAR_MISSES are messages
+from other areas that share a trigger word (a video game's points, a leaking roof, a stolen bike,
+drawer folding, a shelter adoption, a package that is late)."""
+
+import unittest
+
+from pybot import Bot
+
+try:
+    from .probes_travel import PROBES
+except ImportError:  # run as a top-level module
+    from probes_travel import PROBES
+
+# What this sweep added: knowledge ids under pybot/knowledge/travel/{booking,documents,abroad,packing}.py.
+PREFIX = ('travel.booking.', 'travel.docs.', 'travel.insurance.', 'travel.phone.', 'travel.money.',
+          'travel.safety.', 'travel.health.', 'travel.flying.', 'travel.group.', 'travel.camping.',
+          'travel.parks.', 'travel.cost.', 'travel.packing.', 'travel.pets.')
+
+
+def ask(msg):
+    return Bot(seed=1).respond(msg)
+
+
+def mine(note):
+    return (note or "").startswith(PREFIX)
+
+
+# From tests/probes_travel.py: the sweep's entries plus cells and rows that already answered.
+PROBE_LANDS = [
+    ("I'm planning a trip to Seoul. What food should I try?", 'korea.food'),
+    ("I'm planning a trip to Bangkok. How expensive is it?", 'thailand.budget'),
+    ("I'm staying in Rome for a week. What are some good day trips?", 'rome.daytrips'),
+    ("I'm planning a trip to Greece. Which islands should I visit?", 'greece.islands'),
+    ("I'm visiting Tokyo. Are there any good day trips from the city?", 'tokyo.daytrips'),
+    ("I'm planning a trip to Hawaii. Which island should I visit first?", 'hawaii.islands'),
+    ("I'm planning a trip to Japan. Is it expensive to travel there?", 'japan.budget'),
+    ("I'm planning a honeymoon. How much does an average honeymoon cost?", 'travel.cost.honeymoon'),
+    ("I'm booking a flight for the holidays. When is the cheapest time to buy tickets?", 'travel.booking.when_to_book'),
+    ('How do airlines decide ticket prices?', 'travel.booking.fare_pricing'),
+    ("I'm planning a trip and I'm not sure whether to book a hotel or an Airbnb. Which is better?", 'stay.hotel_airbnb'),
+    ("I've never stayed in a hostel before. What should I expect?", 'travel.booking.hostels'),
+    ("I'm trying to earn more airline miles. What's the best way to collect points?", 'travel.booking.earn_points'),
+    ("I'm booking a hotel. Is it cheaper to book directly or through a booking site?", 'travel.booking.direct_or_site'),
+    ('How do I check if my flight is delayed?', 'travel.booking.flight_status'),
+    ("I'm looking for a vacation rental. How do I avoid getting scammed?", 'travel.booking.rental_scams'),
+    ("I'm thinking about using my credit card points for a trip. Should I use them for flights or hotels?", 'travel.booking.redeem_points'),
+    ("I'm staying at a nice hotel for my birthday. How can I get a room upgrade?", 'travel.booking.room_upgrade'),
+    ("I'm traveling to Europe this summer. Do I need a visa?", 'travel.docs.europe_visa'),
+    ("I'm planning a trip overseas. How long does it take to get a passport?", 'travel.docs.passport_time'),
+    ('My passport expires in four months. Can I still travel internationally?', 'travel.docs.passport_validity'),
+    ("I'm planning a trip to the UK. Do I need an ETA to enter?", 'travel.docs.uk_eta'),
+    ("I'm traveling to Brazil next year. What documents do I need?", 'travel.docs.entry_documents'),
+    ('I lost my passport while on vacation. What should I do?', 'travel.docs.lost_passport'),
+    ("I'm booking an expensive trip. Is trip cancellation insurance worth it?", 'travel.insurance.cancellation'),
+    ("I'm traveling abroad for a month. Will my health insurance cover me there?", 'travel.insurance.health_abroad'),
+    ("I'm comparing travel insurance plans. How much does travel insurance usually cost?", 'travel.insurance.cost'),
+    ("I'm going skiing in the Alps. Do I need special travel insurance?", 'travel.insurance.activities'),
+    ("I'm traveling abroad. How can I use my phone without huge roaming charges?", 'travel.phone.esim_or_sim'),
+    ("I'm going to Europe for two weeks. Should I get a local SIM card or an eSIM?", 'travel.phone.esim_or_sim'),
+    ("I'm traveling to Japan. Should I bring cash or use my cards?", 'japan.money'),
+    ("I'm going abroad next week. Do I need to tell my bank I'm traveling?", 'travel.money.tell_bank'),
+    ("I'm going to Mexico. Can I pay in US dollars there?", 'travel.money.pay_in_dollars'),
+    ("I'm traveling to Thailand. Will my phone charger work there?", 'thailand.plugs'),
+    ("I'm going to Japan. Should I tip at restaurants?", 'japan.tipping'),
+    ("I'm planning a trip to Thailand. What should I know about visiting temples?", 'thailand.etiquette'),
+    ("I'm planning a trip to Barcelona. How can I avoid pickpockets?", 'barcelona.safety'),
+    ("I'm a woman traveling alone for the first time. How can I stay safe?", 'travel.safety.women_alone'),
+    ("I'm going abroad. What should I do if I get sick on vacation?", 'travel.health.sick_abroad'),
+    ("I'm staying in a hotel. How can I keep my valuables safe?", 'travel.booking.hotel_valuables'),
+    ("I'm planning a trip to Mexico. Is it safe to drink the tap water?", 'mexico.water'),
+    ("I'm visiting a big city for the first time. How do I avoid looking like a tourist?", 'travel.safety.blend_in'),
+    ("I'm worried about getting robbed while traveling. Any tips?", 'travel.safety.theft'),
+    ("I'm planning a trip with a group of friends. How do we split the costs fairly?", 'travel.group.split_costs'),
+    ("I'm planning a trip with my elderly parents. Any tips?", 'travel.group.older_parents'),
+    ("I'm going on a trip with friends. How do we plan an itinerary everyone likes?", 'travel.group.plan_together'),
+    ("I'm going on a Caribbean cruise. Do I need a passport?", 'cruise.documents'),
+    ("I'm thinking about buying a national parks pass. Is it worth it?", 'travel.parks.annual_pass'),
+    ("I'm going camping in bear country. How do I store food safely?", 'travel.camping.bear_country'),
+    ("I'm planning a vacation. Can I bring my dog on a plane?", 'plane.pets'),
+    ("I'm looking for pet-friendly hotels. How do I find them?", 'travel.booking.pet_friendly_stays'),
+    ("I'm traveling with my dog to Europe. What paperwork do I need?", 'travel.pets.documents'),
+    ('How long does it take to get over jet lag?', 'sleep.travel:keyed'),
+    ("I'm worried about blood clots on a long flight. What can I do?", 'travel.health.blood_clots'),
+    ("I'm flying to Asia next week. Is jet lag worse flying east or west?", 'travel.health.jet_lag_direction'),
+    ("I'm flying with a carry-on only. What size bag is allowed?", 'plane.luggage'),
+    ("I'm going on a trip. Can I bring my razor in my carry-on?", 'travel.flying.sharp_items'),
+    ("I'm flying soon. Can I take a power bank on the plane?", 'power.bank_on_plane'),
+    ("I'm going on a business trip. How do I pack a suit without wrinkling it?", 'travel.packing.wrinkles'),
+    ("I'm going on a trip soon. Is it better to roll or fold clothes?", 'travel.packing.roll_or_fold'),
+    ("I'm traveling with prescription medication. Can I bring it on the plane?", 'travel.flying.medication'),
+]
+
+# Written after the entries: other ways people ask the same things.
+LANDS = [
+    ("I'm planning a trip to Lisbon. Can you help me find a flight?", 'travel.booking.find_flight'),
+    ("Can you help me find a cheap flight to Denver?", 'travel.booking.find_flight'),
+    ("I need to find flights to New York City for next month.", 'travel.booking.find_flight'),
+    ("What airlines fly to Hawaii from the East Coast?", 'travel.booking.which_airlines'),
+    ("Which airlines have direct flights to London?", 'travel.booking.which_airlines'),
+    ("I'm going to Mexico in March. When should I book my flight?", 'travel.booking.when_to_book'),
+    ("How far in advance should I buy plane tickets for Christmas?", 'travel.booking.when_to_book'),
+    ("Why do flight prices keep changing every time I look?", 'travel.booking.fare_pricing'),
+    ("My flight might be delayed. How can I check?", 'travel.booking.flight_status'),
+    ("Is it better to book a hotel through Expedia or directly with the hotel?", 'travel.booking.direct_or_site'),
+    ("How do I get a free upgrade at a hotel?", 'travel.booking.room_upgrade'),
+    ("Can I get upgraded to business class for free?", 'travel.booking.flight_upgrade'),
+    ("Are hostels safe for solo travelers?", 'travel.booking.hostels'),
+    ("What's the best way to earn frequent flyer miles?", 'travel.booking.earn_points'),
+    ("Should I use my miles for a flight or save them?", 'travel.booking.redeem_points'),
+    ("How do I know if an Airbnb listing is a scam?", 'travel.booking.rental_scams'),
+    ("How long does it take to renew a passport?", 'travel.docs.passport_time'),
+    ("What should I do if my passport is stolen abroad?", 'travel.docs.lost_passport'),
+    ("Do Americans need a visa to visit Italy?", 'travel.docs.europe_visa'),
+    ("Do I need a visa to visit London?", 'travel.docs.uk_eta'),
+    ("Does Medicare cover me if I get sick in Mexico?", 'travel.insurance.health_abroad'),
+    ("Do I need an international data plan when I visit Japan?", 'travel.phone.esim_or_sim'),
+    ("Do restaurants in Cancun take US dollars?", 'travel.money.pay_in_dollars'),
+    ("How can I avoid getting pickpocketed in Paris?", 'travel.safety.pickpockets'),
+    ("Can I bring my insulin on the plane?", 'travel.flying.medication'),
+    ("Can I take scissors in my carry-on?", 'travel.flying.sharp_items'),
+    ("How do I keep from getting sick when traveling to India?", 'travel.health.stay_healthy'),
+    ("We're a group of six renting a beach house. How do we split the costs?", 'travel.group.split_costs'),
+    ("How do I keep my food safe from bears when camping?", 'travel.camping.bear_country'),
+    ("How much does a typical honeymoon cost?", 'travel.cost.honeymoon'),
+    ("We're moving to Japan with our cat. What are the requirements?", 'travel.pets.documents'),
+    ("I'm going to Kyoto. Any tips for visiting temples?", 'kyoto.etiquette'),
+    ("I'm going on a business trip. How do I pack a suit without wrinkling it?", 'travel.packing.wrinkles'),
+    ("I'm going on a trip soon. How do I keep my clothes from wrinkling in my suitcase?", 'travel.packing.wrinkles'),
+    ("I'm going to a wedding out of town. How do I pack a dress?", 'travel.packing.wrinkles'),
+    ("I'm going on a week-long trip. How many outfits should I pack?", 'travel.packing.how_many_outfits'),
+    ("I'm flying next week. How do I pack my toiletries so they don't leak?", 'travel.packing.toiletries_leak'),
+    ("I'm going on a trip. How do I pack shoes in a suitcase?", 'travel.packing.shoes'),
+    ("I'm going on a trip soon and I'm not sure what to bring in my personal item.",
+     'travel.packing.carry_on_essentials'),
+    ("I'm going on a trip soon. What should I pack in my carry-on in case my luggage gets lost?",
+     'travel.packing.carry_on_essentials'),
+    ("I'm going on a trip soon. Are packing cubes worth it?", 'travel.packing.cubes'),
+    ("I'm going on a trip soon. Should I check a bag or just bring a carry-on?", 'travel.packing.carry_on_or_check'),
+    ("I'm going on a trip with my baby. What should I pack?", 'travel.packing.baby'),
+    ("I'm going camping this weekend. What clothes should I pack?", 'travel.packing.camping_clothes'),
+    ("I'm going on a trip soon. How do I pack jewelry so it doesn't tangle?", 'travel.packing.jewelry'),
+]
+
+# Other areas and other senses of the same words: none may land on this sweep's entries.
+NEAR_MISSES = [
+    "I'm playing a video game where you collect points. Any tips?",
+    "How do I earn more points on my credit card for groceries?",
+    "What's the cheapest time to buy a TV?",
+    "Ticket prices for the concert keep going up. Why?",
+    "How can I check if my package is delayed?",
+    "I need to upgrade my phone. Any tips?",
+    "How do I avoid scams when buying a used car?",
+    "Where can I find pet-friendly apartments?",
+    "Where should I keep my valuables at the beach?",
+    "How long does it take to get a driver's license?",
+    "My driver's license expires next month. Can I still drive?",
+    "Can I use my Visa card in Europe?",
+    "What's the ETA on my order?",
+    "What documents do I need to rent an apartment?",
+    "Is car insurance expensive?",
+    "Does my health insurance cover physical therapy?",
+    "I'm going skiing for the first time. Any tips?",
+    "How do I tell my bank about a fraudulent charge?",
+    "How many dollars is 100 euros?",
+    "How do I blend in at a new school?",
+    "My bike was stolen. What should I do?",
+    "How do I stop my dog from stealing food?",
+    "What should I do if I get sick at work?",
+    "How can I stay healthy this winter?",
+    "My feet swell when I stand all day at work.",
+    "Can I take my medication with grapefruit juice?",
+    "What's the best razor for sensitive skin?",
+    "How do roommates split the costs of utilities?",
+    "How do I plan a party everyone will like?",
+    "How can I help my elderly parents at home?",
+    "Are there bears in Yellowstone?",
+    "What do bears eat?",
+    "Is the Disney annual pass worth it?",
+    "How much does a wedding cost?",
+    "I keep having dreams about flying. What do they mean?",
+    "How do I fold t-shirts so my drawers fit more?",
+    "How do I get rid of wrinkles around my eyes?",
+    "My roof is leaking. What should I do?",
+    "What clothes should I buy for my baby?",
+    "How do I organize my shoes in my closet?",
+    "How do I clean my jewelry?",
+    "What are the rules for adopting a dog from a shelter?",
+    "My dog needs a rabies shot. How often?",
+    "I want to visit temples in Kyoto. Which ones are best?",
+]
+
+
+class TravelSweepTest(unittest.TestCase):
+    def _check(self, rows):
+        bad = []
+        for msg, want in rows:
+            c = ask(msg)
+            if c.note != want:
+                bad.append("%r -> %s %s (want %s): %s" % (msg, c.module, c.note, want, c.text[:60]))
+        self.assertFalse(bad, "\n".join(bad))
+
+    def test_probes_land(self):
+        missing = [m for m, _ in PROBE_LANDS if m not in PROBES]
+        self.assertFalse(missing, missing)
+        self._check(PROBE_LANDS)
+
+    def test_unseen_phrasings_land(self):
+        self._check(LANDS)
+
+    def test_near_misses_stay_away(self):
+        bad = []
+        for msg in NEAR_MISSES:
+            c = ask(msg)
+            if mine(c.note):
+                bad.append("%r -> %s: %s" % (msg, c.note, c.text[:60]))
+        self.assertFalse(bad, "\n".join(bad))
+
+    def test_flight_answers_name_the_destination(self):
+        self.assertIn("flight to Lisbon.", ask("I'm planning a trip to Lisbon. Can you help me find a flight?").text)
+        self.assertIn("flight to New York City.", ask("I need to find flights to New York City for next month.").text)
+        self.assertIn("find a flight.", ask("Can you help me find a cheap flight?").text)
+
+    def test_probes_rarely_get_a_generic_reply(self):
+        # Before the sweep 25 of the 132 probes got a generic reply (the ask-for-details line or the
+        # area default) and 17 a wrong-topic one; places the tables lack are task #72's.
+        generic = [m for m in PROBES if ask(m).note in ("", "travel.general")]
+        self.assertLessEqual(len(generic), 14, generic)
+
+
+if __name__ == '__main__':
+    unittest.main()

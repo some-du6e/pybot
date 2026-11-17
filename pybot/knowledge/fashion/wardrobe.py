@@ -217,7 +217,7 @@ ENTRIES = [
                "leggings", "socks", "underwear", "laundry"]],
      "not": ["pocket square*", "suitcase", "pack*", "luggage", "carry on", "fitted sheet*", "napkin*", "paper",
              "origami", "chair*", "table*", "stroller*", "map*", "towel*", "flag*", "bed sheet*", "sheets",
-             "business", "poker"],
+             "business", "poker", "trip", "trips", "travel*", "vacation*", "holiday*", "flight*"],
      "weight": 0.1,
      "answers": ["Use the file fold: fold each piece into a small rectangle that stands up on its own, then line them "
                  "up on edge in the drawer like files, so you can see everything and nothing gets buried. Roll "

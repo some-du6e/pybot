@@ -159,7 +159,11 @@ ASPECTS = [
               r"street food", r"delicac(y|ies)", r"specialt(y|ies)", r"specialit(y|ies)", r"must try",
               r"what (should|can|to) (i|we )?try", r"desserts?", r"\bdrinks? should", r"local drinks?"]),
     ("etiquette", [r"etiquette", r"customs?\b", r"manners", r"\brude\b", r"offend\w*", r"respectful",
-                   r"disrespectful", r"dos and don'?t\w*", r"do and do not", r"taboos?", r"cultural norms?"]),
+                   r"disrespectful", r"dos and don'?t\w*", r"do and do not", r"taboos?", r"cultural norms?",
+                   # "What should I know about visiting temples?", "Any tips for entering a mosque?"
+                   r"(know|remember|keep in mind|be aware of|tips?|advice|rules) (about |for |before |when )"
+                   r"(visiting|going to|going into|entering|touring|i visit|we visit|you visit) (a |the |any |some )?"
+                   r"(\w+ )?" + _SACRED]),
     ("culture", [r"cultur\w*", r"immers\w*", r"like a local", r"live like", r"authentic", r"traditions?",
                  r"traditional (experiences?|activities|things)", r"local life", r"festivals?", r"meet locals"]),
     ("language", [r"languages?", r"phrases?",
