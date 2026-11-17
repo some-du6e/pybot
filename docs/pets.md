@@ -7,6 +7,13 @@ Where pet replies come from, in the order the arbiter usually ranks them:
   (training and problems), `dog_health.py` (care, health, fleas, vet prep), `dog_food.py` (feeding
   schedules, "can my dog eat X") and `dog_life.py` (getting a dog, services, exercise, weight, old
   age). Cats are in `cats.py`.
+- `pybot/knowledge/pets/pet_food.py` and `pet_toys.py`: cat and dog food and toy asks with a
+  specific angle (grain-free, raw, homemade, switching, labels, ingredients to avoid, organic,
+  fresh delivery, eco, supplements, picky, sensitive stomach; tough chewers, safe chews, toys to
+  avoid, DIY, puzzle toys, catnip, lasers, scratching posts, cat trees), 0.67 to 0.87. Each answer
+  has a cat, dog and generic wording (`by_species`), and OTHER_PETS (`words.py`) vetoes "pet food
+  for my hamster". Weights sit just above pet_species' cat cells (0.70 when the ask names the cat).
+  They moved 0 dev and 2 val replies (val +0.05): these shapes are rare in dev and val.
 - `pybot/knowledge/lists/family_pets.py`: "popular X" lists for the examples module (breeds,
   brands, toys, supplies), about 0.54 to 0.64.
 - `pybot/topics/home_life.py` and `pets_worries.py`: fallback topic rows (0.05), one tip per
