@@ -33,6 +33,8 @@ class ActivitiesTest(unittest.TestCase):
         self.says("I started running last month. What should I eat before a run?", "banana")
         self.says("I'm a beginner runner. What's the right way to land, on my heels or toes?", "under your hips")
         self.says("I go running every morning. What should I wear when it's cold out?", "layers")
+        self.says("I'm thinking about taking up jogging. What's the first step?", "checkup")
+        self.says("I want to start golf. What's the most important thing to do first?", "lesson")
 
     def test_hiking(self):
         self.says("My friends invited me on a day hike. What should I pack?", "ten essentials")

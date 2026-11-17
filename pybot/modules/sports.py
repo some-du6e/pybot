@@ -335,6 +335,8 @@ ASPECTS = [
                   r"|learning|picking up|beginning)(?! (about|more|the|how|what|why|when|who|where|which|tickets?|watching|to watch"
                   r"|following|to follow|my|our|his|her|their)(?= |$))",
                   r"(just|recently|finally) (started|began|took up|picked up|got into|signed up for)",
+                  r"(most important|first|main|best) (thing|things|step|steps) (to do|i should do|i need to do|to take)",
+                  r"(what|which) (is|are) the first steps?", r"what should i do first",
                   r"(i am|i'm|im) (\w+ )?new to", r"(i am|i'm|im) a (complete |total |absolute )?(beginner|novice|newbie)"]),
 ]
 

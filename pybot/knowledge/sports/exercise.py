@@ -73,6 +73,10 @@ SPORTS = [
                "replace worn-out shoes and take rest days. Run facing traffic where there's no sidewalk, wear "
                "something bright or reflective, and check with a doctor first if you have heart or joint problems.",
      "skills": [
+         ([r"(most important|first|main) (thing|things|step|steps)", r"what should i do first", r"first steps?"],
+          "First, get a quick checkup if you have a health condition or haven't exercised in years, and buy a pair of "
+          "running shoes fitted at a running store. Then start with walk-run intervals, about 1 minute running and 2 "
+          "walking for 20 to 30 minutes, three times a week, slow enough to talk, adding a little each week."),
          ([r"side (stitch|stitches|cramp|cramps|ache|pain)", r"stitch(es)?", r"cramps? in my side"],
           "A side stitch usually comes from starting too fast or eating too close to a run. Slow to a walk, breathe "
           "out slowly as your opposite foot lands and press your fingers into the sore spot until it eases. To "
