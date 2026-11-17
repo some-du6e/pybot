@@ -80,6 +80,8 @@ ENTRIES = [
              "make money from stream*", "money from spotify", "how much do artists", "how much does an artist"],
      "also": [_SERVICES + ["stream", "streams", "streaming"]],
      "ask": "",
+     # "Which streaming service pays artists the most?" otherwise takes the service comparison.
+     "weight": 0.15,
      "answers": ["Spotify pays roughly $0.003 to $0.005 per stream, so a million streams earn about $3,000 to $5,000, "
                  "shared between the label, the songwriters and the artist. Apple Music pays a bit more, close to a "
                  "cent a stream, and since 2024 Spotify pays nothing for a track with under 1,000 streams a year."]},

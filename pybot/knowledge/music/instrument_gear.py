@@ -87,7 +87,7 @@ ENTRIES = [
      "also": [["beginner*", "first", "starter", "start*", "good", "recommend*", "best", "buy", "buying", "cheap*",
                "affordable", "budget"]],
      "not": ["pop", "band", "bands", "song", "songs", "album*", "artist*", "wave", "synthwave", "punk", "analog",
-             "analogue", "voice"],
+             "analogue", "voice", "musician", "musicians", "invent*", "history", "pioneer*", "popular*"],
      "not_qtypes": ["definition"],
      "ask": "",
      "answers": ["Good first synths are the Arturia MicroFreak or Korg Minilogue XD, or a Korg Volca for under $200. "
