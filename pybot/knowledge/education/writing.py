@@ -122,7 +122,7 @@ ENTRIES = [
                "tips", "how", "handle", "deal with", "what should i do", "what do i do", "their part",
                "their share", "fair share", "does nothing", "slacking", "slacker"]],
      "not": ["at work", "my job", "coworker*", "colleague*", "my boss", "manager", "employee*", "teacher here",
-             "i am a teacher", "my students"],
+             "i am a teacher", "my students", "my classroom", "my pupils", "as a teacher", "i teach"],
      "answers": ["Meet early to split the work into clear pieces, give each person a task and a deadline a few days "
                  "before the real one, and keep everything in a shared doc so progress is visible. If someone isn't "
                  "pulling their weight, talk to them privately first, then tell the teacher with specifics if nothing "
