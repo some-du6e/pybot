@@ -2,6 +2,7 @@
 day you pick the pet up, and the documents shelters ask for. Without this, "What should I bring
 to the adoption event?" got the travel packing tips, a cat-shelter ask got pet_species' cat
 travel cell, and "What paperwork do I need to adopt a cat?" got the pets.choosing fallback row.
+How long adopting takes ("Can I take the dog home the same day?") got the bare fallback.
 
 The requirements, the process and the fees stay with pet_species' adopt cells, and getting the
 home ready with pets.adopt.prepare_home (adoption.py). Triggers are "what" asks ("what should I
@@ -30,18 +31,22 @@ _BRING = ["what should i bring", "what should we bring", "what do i bring", "wha
 _ADOPT = ["adopt*", "shelter*", "rescue*", "humane society", "spca", "aspca", "the pound"]
 
 # The animal: a cat or dog word, "pet", or a small pet that also leaves in a carrier. An adoption
-# event or fair is a pet one even when the message names no animal.
+# event or fair, or a shelter (people's shelters are vetoed below), is a pet one even when the
+# message names no animal.
 _ANIMAL = PET + CAT_MORE + ["animal", "animals", "animal's", "rabbit", "rabbits", "bunny", "bunnies",
-                            "guinea pig*", "adoption event*", "adoption fair*"]
+                            "guinea pig*", "adoption event*", "adoption fair*", "shelter*", "humane society", "spca",
+                            "aspca", "the pound"]
 
 _NOT = NOT_DOG + [
     # adopting a child
     "adopt a child", "adopting a child", "adopt a baby", "adopting a baby", "adoption agency", "foster care",
     "orphan*", "home study", "birth mother", "birth parent*",
     # helping a shelter rather than adopting from it
-    "volunteer*", "donat*",
+    "volunteer*", "donat*", "shift", "shifts",
     # shelters for people
-    "homeless", "storm", "hurricane*", "tornado*", "evacuat*", "wildfire*", "disaster*",
+    "homeless", "storm", "hurricane*", "tornado*", "evacuat*", "wildfire*", "disaster*", "emergency", "flood*",
+    "earthquake*", "red cross", "refugee*", "women*", "domestic", "abuse*", "youth shelter*", "family shelter*",
+    "night shelter*",
     # outings and visits with a pet you already have
     "vet", "vets", "vet's", "veterinarian*", "trip", "trips", "flight*", "vacation*", "camping", "hike", "hikes",
     "hiking", "beach", "hotel*", "airport*", "plane", "dog park*", "daycare", "day care", "boarding", "groomer*",
@@ -74,6 +79,19 @@ def _answer(turn, ctx):
     return "Bring " + text
 
 
+# How long adopting takes, whether the pet can go home that day, and what happens at an event.
+_HOW_LONG = ["same day", "that day", "on the spot", "how long does it take to adopt", "how long does adoption take",
+             "how long does adopting take", "how long does the adoption", "how long is the adoption",
+             "how long do adoptions take", "how long will adoption take", "how long will the adoption",
+             "adoption process take", "approval take", "application take", "to get approved", "get approved",
+             "take home today", "take him home today", "take her home today", "take it home today",
+             "bring home today", "happens at", "expect at", "adoption events work", "adoption event work",
+             "adoption fairs work", "adoption fair work"]
+
+# Settling in after adoption has its own answers (pets.dogs.rescue_first_weeks and others).
+_NOT_SETTLING = ["decompress*", "adjust*", "settl*", "bond*", "used to", "trust*", "potty", "house train*",
+                 "spay*", "neuter*", "recover*", "heal*"]
+
 ENTRIES = [
     {"id": "pets.adopt.what_to_bring",
      "any": _BRING,
@@ -81,5 +99,15 @@ ENTRIES = [
      "not": _NOT,
      "answers": [_answer],
      "ask": "Do you have other pets at home?",
+     "weight": 0.1},
+    {"id": "pets.adopt.how_long",
+     "any": _HOW_LONG,
+     "also": [_ADOPT, _ANIMAL],
+     "not": _NOT + _NOT_SETTLING,
+     "answers": ["Many shelters and adoption events let you meet a pet, fill out an application and take them home "
+                 "the same day once you're approved and the fee is paid. Rescues that keep animals in foster homes "
+                 "usually take a few days to two weeks, since they call references, may check with your landlord "
+                 "and sometimes visit your home first, so ask the group about its steps before you go."],
+     "ask": "Have you found a pet you like yet?",
      "weight": 0.1},
 ]

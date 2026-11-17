@@ -1,5 +1,6 @@
-"""What to bring when adopting a cat or dog (pybot/knowledge/pets/adoption_day.py), and the
-asks it must leave alone. All messages are invented."""
+"""Adoption asks: what to bring and how long it takes (pybot/knowledge/pets/adoption_day.py),
+breed rescues (breed_rescue.py) and a pet for an older owner (older_owner.py), with the asks each
+must leave alone. All messages are invented."""
 
 import unittest
 
@@ -52,6 +53,46 @@ class AdoptionDayTest(unittest.TestCase):
 
     def test_yes_no_ask_opens_with_yes(self):
         self.assertTrue(reply("Do I need a photo ID to adopt a dog?").text.startswith("Yes"))
+
+
+class EntryCasesTest(unittest.TestCase):
+    # (message, entry that must answer it)
+    HITS = [
+        ("Do shelters let you bring a cat home on the same day you apply?", "pets.adopt.how_long"),
+        ("How long will the adoption take if we apply to a dog rescue this week?", "pets.adopt.how_long"),
+        ("What should I expect at my first adoption fair?", "pets.adopt.how_long"),
+        ("How long does adoption take at the humane society?", "pets.adopt.how_long"),
+        ("Are there rescues that specialize in beagles?", "pets.adopt.breed_rescue"),
+        ("Where can I find a husky to adopt instead of buying one?", "pets.adopt.breed_rescue"),
+        ("Do purebred cats ever end up in shelters?", "pets.adopt.breed_rescue"),
+        ("My grandmother is 84. Is a kitten a good idea for her?", "pets.adopt.older_owner"),
+        ("What kind of dog suits retired people who still like walking?", "pets.adopt.older_owner"),
+        ("My father turned 72. Should he adopt a puppy or an older dog?", "pets.adopt.older_owner"),
+    ]
+
+    MISSES = [
+        ("How long does it take a rescue cat to settle in?", "pets.adopt.how_long"),
+        ("How long can families stay at a homeless shelter?", "pets.adopt.how_long"),
+        ("Where can I adopt a cat near me?", "pets.adopt.breed_rescue"),
+        ("Should we get a mixed breed or a purebred from the shelter?", "pets.adopt.breed_rescue"),
+        ("My grandpa's old dog is limping. What could it be?", "pets.adopt.older_owner"),
+        ("Is a retired racing greyhound good with cats?", "pets.adopt.older_owner"),
+        ("My lab is 70 pounds. Should he lose weight?", "pets.adopt.older_owner"),
+    ]
+
+    def test_hits(self):
+        for msg, note in self.HITS:
+            with self.subTest(msg=msg):
+                self.assertEqual(reply(msg).note, note)
+
+    def test_misses(self):
+        for msg, note in self.MISSES:
+            with self.subTest(msg=msg):
+                self.assertNotEqual(reply(msg).note, note)
+
+    def test_breed_rescue_species(self):
+        self.assertIn("AKC", reply("Is there a rescue group just for dachshunds?").text)
+        self.assertNotIn("AKC", reply("Is there a rescue group just for Ragdoll cats?").text)
 
 
 if __name__ == "__main__":
