@@ -73,7 +73,8 @@ _COLD = r"(?:cold|freezing|chilly|frigid|icy)\b"
 # "It's a beautiful day", "What a gorgeous day!" (the exclamation is cut off before this runs), but
 # not "I had a lovely day with my grandma" or "It was a nice day at work".
 _DAY = (r"(?:^|\bit is |\bit was |\bsuch |\btoday is )(?:such )?(?:an? )?(?:really |very |so |truly |absolutely )?"
-        r"(?:beautiful|gorgeous|lovely|nice|perfect|glorious) day\b(?! (?:at|with|of)\b)")
+        r"(?:beautiful|gorgeous|lovely|nice|perfect|glorious) day\b"
+        r"(?! (?:at (?:work|school|the office|my job)|with (?:my|our|the|her|his|their)|of my life)\b)")
 # (kind, pattern, pattern that counts only next to a weather or time word). Heat and cold also skip a
 # statement that names a _THING.
 _KINDS = (
