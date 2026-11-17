@@ -84,7 +84,8 @@ ENTRIES = [
                              "i am so stressed", "i am really stressed", "i am anxious", "i am so anxious", "i am nervous",
                              "i am a little nervous", "i am a bit nervous", "i am really nervous", "i feel stressed",
                              "i feel anxious", "i feel nervous", "stressing me", "stresses me", "stressed me",
-                             "makes me anxious", "makes me nervous", "nervous about", "anxious about"],
+                             "makes me anxious", "makes me nervous", "nervous about", "anxious about", "vet",
+                             "vets", "vet's", "veterinarian*", "vet visit*", "appointment*"],
      "weight": -0.1,
      "answers": [for_kind(
          pet=("Pets show stress by hiding, pacing, eating less, overgrooming or having accidents. Keep their routine "
@@ -257,6 +258,17 @@ ENTRIES = [
                "a sudden bang doesn't make her thrash around in the dark. Soft music or the TV masks the noise, and "
                "talking calmly to her helps more than taking her out."))],
      "ask": "How does she react: hiding, shaking, or trying to escape?"},
+    {"id": "pets.care.fleas_home",
+     "any": ["flea", "fleas", "flea infestation*", "infested with fleas"],
+     "also": [["house", "home", "apartment", "flat", "carpet*", "rug", "rugs", "couch", "sofa", "furniture", "bed",
+               "beds", "bedding", "yard", "garden", "everywhere", "room", "rooms"]],
+     "not": NOT_PET + ["flea market*", "flea markets", "flea collar*", "collar", "collars", "shampoo*"],
+     "answers": ["Treat every pet in the home with a vet-recommended flea product first, since most of a flea "
+                 "problem is eggs and larvae in the house rather than adults on the pet. Vacuum carpets, furniture "
+                 "and floor cracks every day for two to three weeks and empty the vacuum outside, wash bedding in hot "
+                 "water, and use a home spray with an insect growth regulator. Keep treating the pets monthly, since "
+                 "breaking the life cycle takes about three months."],
+     "ask": ""},
     {"id": "pets.care.first_aid_kit",
      "any": ["first aid kit", "first aid kits", "emergency kit", "emergency kits", "first aid supplies"],
      "also": [ALL_PETS],

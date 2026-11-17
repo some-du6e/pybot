@@ -35,6 +35,16 @@ class PetWellbeingTest(unittest.TestCase):
         ("The neighbors set off fireworks every weekend and my rabbits are terrified. What can I do?",
          "pets.care.noise_fear"),
         ("My dog is scared of tornado sirens. What can I do?", "pets.dogs.noise_fear"),
+        ("How do I get rid of fleas in my house?", "pets.care.fleas_home"),
+        ("There are fleas all over our carpet and couch. What should we do?", "pets.care.fleas_home"),
+        ("I'm worried that my cat is lonely. Should I get another cat?", "pets.cats.second_cat"),
+        ("We're thinking about getting our cat a friend. Is that a good idea?", "pets.cats.second_cat"),
+        ("How do I introduce my new kitten to my older cat?", "pets.cats.introduce_cats"),
+        ("My son is terrified of dogs. How can I help him?", "pets.people.scared_of_dogs"),
+        ("I'd like to volunteer at an animal shelter. What should I expect?", "pets.people.shelter_volunteer"),
+        ("What animals make good therapy pets?", "pets.people.therapy_animals"),
+        ("How do I get an emotional support animal?", "pets.people.emotional_support"),
+        ("My dog eats too fast. How can I slow him down?", "pets.dogs.eating_fast"),
     ]
 
     # Human asks and dog asks that keep their own answers.
@@ -53,6 +63,14 @@ class PetWellbeingTest(unittest.TestCase):
         "Is there a cat food that helps with tartar on her teeth?",
     ]
 
+    # Other senses of a pet word, and asks that only mention a pet in passing: no pets row or entry.
+    NOT_PETS = [
+        "My doctor wants me to get a CAT scan. What should I expect?",
+        "Do I need a Cat 6 cable for gaming?",
+        "How do I cook rabbit?",
+        "How can I volunteer at a homeless shelter?",
+    ]
+
     def test_cases(self):
         for msg, note in self.CASES:
             with self.subTest(msg=msg):
@@ -62,6 +80,19 @@ class PetWellbeingTest(unittest.TestCase):
         for msg in self.NOT_PET_CARE:
             with self.subTest(msg=msg):
                 self.assertFalse(reply(msg).note.startswith("pets.care."), reply(msg).note)
+
+    def test_other_senses(self):
+        for msg in self.NOT_PETS:
+            with self.subTest(msg=msg):
+                note = reply(msg).note
+                self.assertFalse(note.startswith("pets.") or note.startswith("pet."), note)
+
+    def test_lonely_cat_toys_is_a_toys_ask(self):
+        self.assertNotEqual(reply("My cat seems lonely. What toys can I get her?").note, "pets.cats.second_cat")
+
+    def test_dog_friendly_park_is_not_getting_a_dog(self):
+        msg = "I'm looking for a dog-friendly park. Any tips for finding one?"
+        self.assertNotEqual(reply(msg).note, "pets.dogs.before_getting")
 
     def test_human_rows_skip_pets(self):
         for msg in ["How much sleep does my pet need?", "How do I keep my pet's teeth healthy?",

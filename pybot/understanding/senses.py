@@ -732,6 +732,20 @@ SENSES = [
         r"(?<!my )(?<!our )(?<!the )(?<!your )(?<!his )(?<!her )(?<!a )@(?<!dogs) tired", r"sick as a @",
         r"(?:hot|corn|chili|chilli) @", r"@ eat dog", r"@ days of summer", r"raining cats and @", r"@ eared",
     )),
+    # A CAT scan, a Cat 6 cable, cat-eye glasses, the cat-cow pose, a catnap, idioms: not a pet.
+    ("cat cats", ("pets.",), (
+        r"@ (?:5e?|6a?|7|8|five|six|seven|eight)(?! (?:years?|months?|weeks?|days?|lbs?|pounds?|kg|kilos?|kittens?))",
+        r"@ scans?", r"@ eye (?:liner|eyeliner|makeup|glasses|sunglasses|frames?|looks?|flicks?|wings?|styles?|nails?)",
+        r"@ cow", r"@ naps?", r"@ napping", r"@ burglars?", r"@ and mouse", r"curiosity killed the @",
+        r"let the @ out", r"@ got your tongue", r"raining @ and",
+    )),
+    # Rabbit on the plate or down a rabbit hole: not a pet.
+    ("rabbit rabbits", ("pets.",), (
+        r"(?:cook|cooking|cooked|roast|roasting|roasted|braise|braised|braising|stew|stewed|fry|fried|grill|grilled"
+        r"|marinate|marinated|hunt|hunting|skin|skinning|butcher|butchering) (?:a |the |some |wild |whole )?@",
+        r"@ (?:stew|meat|recipes?|dish|dishes|ragu|pie|loin|legs?|sauce|curry|terrine|pate|ragout|confit)",
+        r"@ holes?",
+    )),
 
     # Rainwater, a pension, data, garbage day, a parcel or the kids: not a hobby collection.
     ("collect collects collecting collected collection collections", ("hobbies.",), (

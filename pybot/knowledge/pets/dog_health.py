@@ -197,6 +197,7 @@ ENTRIES = [
      "also": [DOG],
      "not": NOT_DOG + ["died", "passed away", "put down", "put to sleep", "lie down", "lies down", "lay down",
                        "sit down", "calm down", "settle down", "cool down", "slow down", "slowing down", "down the",
+                       "slow him down", "slow her down", "slow them down", "slow it down",
                        "down stairs", "downstairs", "up and down", "i am sad", "i feel sad", "i am depressed",
                        "makes me sad", "my depression", "when i leave", "alone", "jump*"],
      "answers": ["A down dog often sleeps more, loses interest in walks, play or food, hides or gets clingy, usually "

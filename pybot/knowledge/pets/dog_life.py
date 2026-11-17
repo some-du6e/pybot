@@ -31,7 +31,9 @@ ENTRIES = [
              "first time dog owner*", "what to expect", "what to consider", "things to consider", "tips for",
              "advice for", "prepare for", "preparing for", "how do i prepare"],
      "also": [DOG, _GET + ["first time owner*", "first time dog owner*", "a dog", "a puppy"]],
-     "not": NOT_DOG + ["breed*", "name*", "vet", "flight", "fly", "plane", "baby", "new baby", "cat", "kitten"],
+     # "a dog friendly park" is not getting a dog.
+     "not": NOT_DOG + ["breed*", "name*", "vet", "flight", "fly", "plane", "baby", "new baby", "cat", "kitten",
+                       "dog friendly", "dog park*", "park", "parks"],
      "answers": ["A dog is a 10 to 15-year commitment, so be ready for walks and play every day, training, and around "
                  "$1,500 to $2,500 a year in food, vet care and supplies. Choose a breed or mix whose energy and size "
                  "fit your home and schedule, check that your lease allows dogs, and line up a vet, a crate and "
