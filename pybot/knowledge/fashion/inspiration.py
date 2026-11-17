@@ -71,6 +71,52 @@ PERSONAL = [
      "Pick three words that sum up the outfits you love most, like 'relaxed, classic, earthy' or 'polished, minimal, "
      "bold'. If you want labels, the common ones are classic, minimalist, bohemian, preppy, romantic, edgy, "
      "streetwear and sporty, and most people mix two of them."),
+    # "I'm trying to find my personal style, but <what is in the way>"
+    (["budget", "afford", "money", "cheap", "spend", "spending", "expensive", "broke"],
+     "You can find your style without spending much: save outfits you love on Pinterest, notice the colors and "
+     "shapes they share, then try those looks with what you own and with thrifted pieces from Goodwill, ThredUp or "
+     "Depop. Add one versatile piece at a time that goes with at least three things in your closet."),
+    (["body type", "body shape", "my body", "my figure", "my shape", "curvy", "petite", "plus size", "plus sized",
+      "tall", "my size", "my weight", "my height"],
+     "Start from what flatters you, then add your taste: notice which of your clothes get compliments and feel great, "
+     "and find the common cut, like high-waisted trousers, a wrap top or a structured blazer. Follow people with a "
+     "build like yours on Instagram or Pinterest, and copy the outfits you love from them."),
+    (["like too many", "like so many", "like everything", "all over the place", "too many styles",
+      "different styles", "do not know what i like", "not sure what i like", "unsure what i like",
+      "know what i like", "indecisive", "mix of styles"],
+     "That's normal. Save 30 or so outfits you love on Pinterest, then look for what keeps repeating, like neutral "
+     "colors, wide-leg trousers or vintage pieces, and make two or three of those your core. Let your other tastes "
+     "show up in accessories, so your style is mixed but still yours."),
+    (["rut", "boring", "bored", "same thing", "same things", "same outfit", "same outfits", "same clothes",
+      "always wear", "stuck", "outdated", "frumpy"],
+     "Change one thing at a time: try a new color, a different shape like wide-leg trousers or a cropped jacket, or one "
+     "statement piece like bold shoes or a great coat, and wear it with what you already own. Save looks you like on "
+     "Pinterest and keep the experiments that make you feel most like yourself."),
+    (["confident", "confidence", "self conscious", "insecure", "shy", "stand out", "afraid", "nervous", "scared"],
+     "Confidence starts with clothes that fit well and feel good, so build on those, then add one bolder piece at a "
+     "time, like a bright color, a sharp jacket or statement earrings. Wearing something new a few times makes it feel "
+     "natural, and soon it's simply part of your style."),
+    (["trend", "trends", "trendy", "fit in", "everyone else", "copying", "fads"],
+     "Treat trends as a menu, not a rulebook: keep the pieces you love and that suit your life, and only try trends "
+     "that match your colors and shapes. Save looks for a few weeks, and anything you'd still wear in two years "
+     "belongs in your personal style."),
+    (["overwhelmed", "overwhelming", "so many options", "too many options", "so many choices", "too many choices",
+      "confused", "confusing", "feel lost", "i am lost", "so lost"],
+     "Narrow it down: pick three words for how you want to feel, like 'relaxed, polished, warm', and only save or buy "
+     "pieces that fit them. Start with a few core colors and two or three go-to outfits, then build out from there "
+     "instead of trying everything at once."),
+    (["no time", "busy", "do not have time", "little time", "not much time", "quick", "easy"],
+     "Build a simple uniform: two or three outfit formulas you love, like jeans with a tee and a blazer or a dress with "
+     "sneakers, in a few colors that all mix. Save looks you like on Pinterest so shopping stays quick, and lay out "
+     "tomorrow's outfit the night before."),
+    (["mom", "mum", "mother", "new parent", "postpartum", "after having a baby", "stay at home"],
+     "Pick practical pieces that still feel like you: stretchy jeans or wide-leg trousers, soft knits, a great jacket "
+     "and comfy sneakers or flats, in colors you love. Add one personal touch, like a favorite print, jewelry or a bold "
+     "bag, so your style shows even on busy days."),
+    (["student", "teen", "teenager", "high school", "college", "university"],
+     "Experiment while it's cheap: thrift, borrow and swap clothes with friends, try different looks, and note what you "
+     "love wearing. Save outfits from people you find stylish, then pick two or three pieces, like a favorite jacket or "
+     "sneakers, to build your looks around."),
 ]
 
 
