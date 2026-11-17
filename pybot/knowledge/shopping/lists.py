@@ -36,6 +36,16 @@ def _method(turn, ctx):
 
 
 def _help(turn, ctx):
+    if turn.has_any(("healthy", "healthier", "eat better", "eating better", "eat healthy", "eat healthier",
+                     "clean eating", "lose weight", "losing weight", "diet")):
+        return ("Sure! For a healthier week, fill the cart with vegetables and fruit (fresh and frozen), lean proteins "
+                "like chicken, fish, eggs, beans and Greek yogurt, whole grains like oats, brown rice and whole-wheat "
+                "bread, and nuts, hummus or fruit for snacks. Plan four or five dinners first so nothing goes to waste.")
+    if turn.has_any(("budget", "cheap", "cheaply", "save money", "saving money", "tight on money", "low on money",
+                     "broke", "afford", "frugal")):
+        return ("Sure! A budget list that stretches far: rice, pasta, oats, dried or canned beans and lentils, eggs, "
+                "frozen vegetables, bananas, apples, carrots, onions and potatoes, canned tomatoes, peanut butter and "
+                "store-brand milk and bread. Plan meals around what's on sale this week and check the pantry first.")
     return ("Sure! Start with the meals you're planning this week and anything you've run out of, then add the "
             "staples: milk, eggs, bread, fruit and vegetables, a protein like chicken, fish or beans, rice or pasta, "
             "and snacks. Group it by store section so you shop in one pass.")

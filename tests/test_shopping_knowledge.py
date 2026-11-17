@@ -216,6 +216,10 @@ class ShoppingKnowledgeTest(unittest.TestCase):
         self.assertIn("mattress", text)
         self.assertIn("Black Friday", self.ask("What kind of Black Friday deals do TVs get?").text)
 
+    def test_list_help_follows_the_goal(self):
+        text = self.ask("Trying to eat better this month. Could you help me make a grocery list?").text
+        self.assertIn("healthier week", text)
+
     def test_verdict_leads_yes_no_asks(self):
         self.assertTrue(self.ask("Are outlet malls really cheaper?").text.startswith("Often, but not always"))
         self.assertTrue(self.ask("Is an extended warranty on a laptop worth it?").text.startswith("Usually not"))
