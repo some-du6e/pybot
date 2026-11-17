@@ -25,6 +25,20 @@ HOBBIES = [
      "hard": "Not to start: anyone can enjoy painting from day one, and acrylics are forgiving because you can paint "
              "over mistakes. Realistic work takes years, but you'll see real progress within a few weeks of regular "
              "painting.",
+     "improve": "Paint often, even small 20-minute studies, and copy paintings you admire to see how they were made. "
+                "Squint or photograph your work in black and white to check the values, limit yourself to a few "
+                "colors, and get feedback from a class or an online art group.",
+     "techniques": "Good beginner techniques are blocking in big shapes before details, working dark to light with "
+                   "acrylics, wet-on-wet blending, dry brushing for texture, glazing thin transparent layers, and "
+                   "stippling or sponging for leaves. Practice each on scrap paper before a full painting.",
+     "class": "A class is a great idea if you can: a teacher corrects habits early, and you learn color mixing and "
+              "brushwork much faster. Community centers, art stores and colleges run beginner courses, and online "
+              "classes on Domestika or Skillshare are cheaper and go at your pace.",
+     "famous": "Famous painters worth knowing are Leonardo da Vinci (Mona Lisa), Vincent van Gogh (The Starry Night), "
+               "Claude Monet (Water Lilies), Frida Kahlo (her self-portraits), Pablo Picasso (Guernica), Johannes "
+               "Vermeer (Girl with a Pearl Earring) and Georgia O'Keeffe (her flower paintings).",
+     "time": "Even 30 minutes two or three times a week is enough to improve steadily, and short regular sessions beat "
+             "one long one. Most beginners see clear progress within a month or two.",
      "ask": "What would you like to paint?"},
     {"id": "watercolor",
      "names": ["watercolor", "watercolors", "watercolour", "watercolours", "watercolor painting",
@@ -59,6 +73,15 @@ HOBBIES = [
               "shadow.",
      "hard": "Not to start: drawing is a skill, not a talent, and anyone who draws regularly improves. Fifteen minutes "
              "a day from real life, focusing on shapes and shading, brings visible progress within a month or two.",
+     "supplies": "To start drawing you need a sketchbook with smooth, medium-weight paper, a few graphite pencils (an "
+                 "HB, a 2B and a 4B or 6B), a kneaded eraser and a sharpener. Staedtler Mars Lumograph and "
+                 "Faber-Castell 9000 are great pencils; add charcoal or ink pens later.",
+     "class": "A class helps a lot: a teacher spots problems with proportions and shading early. Community colleges "
+              "and art stores run beginner drawing courses, and free online lessons like Drawabox and Proko's "
+              "YouTube videos are excellent if you'd rather learn at home.",
+     "techniques": "Key beginner techniques are breaking objects into simple shapes, measuring proportions with your "
+                   "pencil, contour drawing, hatching and cross-hatching for shading, and blending with a tissue or "
+                   "stump. Quick 30 to 60 second gesture drawings loosen you up.",
      "ask": "What would you like to draw?"},
     {"id": "digital_art",
      "names": ["digital art", "digital painting", "digital drawing", "digital illustration", "procreate",
@@ -78,11 +101,31 @@ HOBBIES = [
              "iPad with an Apple Pencil costs a few hundred dollars more, plus about $13 for Procreate.",
      "ask": "What would you like to draw?"},
     {"id": "photography",
-     "names": ["photography", "taking photos", "taking pictures", "take photos", "take pictures"],
+     "names": ["photography", "taking photos", "taking pictures", "take photos", "take pictures", "take better photos",
+               "take better pictures", "taking better photos", "taking better pictures", "take good photos",
+               "take good pictures", "take great photos", "take nice pictures", "better photos", "better pictures",
+               "photographing", "photographs"],
      "not": ["photographer for", "hire", "hiring", "headshots", "passport photo"],
      "take": "Photography is a great creative hobby: it gets you out exploring, trains your eye for light and detail, "
              "and preserves memories. You can start with your phone by learning light and composition, then move to "
              "a mirrorless camera if you get hooked.",
+     "class": "Free online lessons take you far: YouTube channels and sites like Cambridge in Colour explain exposure "
+              "and composition well. A local class or photo walk is great for feedback, and a camera club gives you "
+              "regular challenges and critiques.",
+     "famous": "Famous photographers include Ansel Adams (black-and-white landscapes of Yosemite), Henri "
+               "Cartier-Bresson (street photography and the 'decisive moment'), Dorothea Lange (Migrant Mother), "
+               "Annie Leibovitz (celebrity portraits), Steve McCurry (Afghan Girl) and Vivian Maier, whose street "
+               "photos were found after her death.",
+     "improve": "Shoot a little every day and give yourself themes, like one color or shadows, then review your shots "
+                "to see what works. Learn manual mode (aperture, shutter speed and ISO), study photographers you "
+                "admire, edit lightly in Lightroom or Snapseed, and share your work in a camera club for feedback.",
+     "hard": "No, photography is easy to start with your phone, since good light and composition matter more than gear. "
+             "Learning manual exposure on a camera takes a few weeks of practice, and there's always more to explore.",
+     "cost": "It doesn't have to be: your phone is enough to learn on. A used entry-level mirrorless camera with a kit "
+             "lens costs about $400 to $600 and a 50 mm f/1.8 lens about $100 to $200; lenses are where costs add up.",
+     "phone": "Yes, a recent phone is a great camera to learn on: it handles focus and exposure, so you can concentrate "
+              "on light and composition. Turn on the grid, tap to focus, try Portrait and Night modes, and use the "
+              "Pro or manual mode to learn shutter speed and ISO.",
      "ask": "What do you like to photograph?"},
     {"id": "music_making",
      "names": ["music production", "producing music", "making music", "make music", "make my own music",
@@ -115,12 +158,24 @@ HOBBIES = [
     {"id": "instrument",
      "names": ["learning an instrument", "playing an instrument", "learn an instrument", "play an instrument",
                "learning a musical instrument", "learn a musical instrument", "playing a musical instrument",
-               "learning to play an instrument", "learn to play an instrument"],
-     "loose": ["music", "playing music", "learning music"],
+               "learning to play an instrument", "learn to play an instrument", "playing music", "learning music",
+               "play music", "learn music", "musician"],
+     "loose": ["music"],
      "not": ["music festival", "concert", "concerts", "tickets", "playlist", "spotify", "listening"],
      "take": "Learning an instrument is a great hobby: it's absorbing, good for your brain and fun to share with "
              "others. The ukulele and keyboard are the quickest to start, and 15 to 20 minutes of practice most days "
              "beats one long session a week.",
+     "start": "Pick an instrument you love the sound of, ideally a quick starter like the ukulele or keyboard, and get a "
+              "beginner book, app or teacher. Practice 15 to 20 minutes a day, learn a few chords or a simple scale "
+              "first, then play along with songs you know.",
+     "class": "Both work: a teacher fixes bad habits early and keeps you motivated, while free resources like "
+              "JustinGuitar or apps like Simply Piano and Yousician suit self-starters. Many people mix them, with "
+              "a few lessons to start and online lessons at home in between.",
+     "time": "Practice 15 to 30 minutes a day, five or six days a week: short daily sessions build muscle memory far "
+             "better than one long weekly one. Most beginners can play simple songs within one to three months.",
+     "hard": "It depends on the instrument: the ukulele and keyboard give quick results, while violin and guitar take "
+             "longer to sound good. With 15 to 30 minutes of practice a day, most beginners play simple songs within "
+             "a few months.",
      "ask": "Is there an instrument you've always wanted to play?"},
     {"id": "singing",
      "names": ["joining a choir", "join a choir", "a choir", "community choir"],
@@ -177,5 +232,45 @@ HOBBIES = [
      "take": "Acting is a fun, confidence-building hobby: community theater and improv classes welcome beginners, and "
              "you make friends quickly in a cast. Watch for open auditions at local theaters, or start with an improv "
              "class, which needs no script.",
+     "ask": ""},
+    {"id": "game_dev",
+     "names": ["game development", "game dev", "making games", "make games", "making video games",
+               "make video games", "game design", "designing games", "developing games", "make my own game",
+               "making my own game", "make a game", "making a game", "game developer", "indie game"],
+     "take": "Game development is a great creative hobby: it mixes art, storytelling, music and problem-solving, and "
+             "you can start for free. Godot and Unity are popular free engines, and finishing a tiny game like Pong "
+             "teaches you a lot.",
+     "start": "Pick one engine, like Godot or Unity, and follow a beginner tutorial to make a tiny 2D game such as "
+              "Pong, Flappy Bird or a simple platformer. Finish small games before big ones, learn programming basics "
+              "as you go, and join a game jam on itch.io for deadlines and feedback.",
+     "hard": "It's easy to start but takes time to master: following a tutorial, you can make a simple 2D game in a "
+             "weekend. Bigger games need programming, art and design skills, so keep early projects tiny and finish "
+             "them.",
+     "code": "Not at first: GameMaker, Construct and Unreal's Blueprints let you build games visually, and Scratch "
+             "teaches game logic with blocks. To go further, learn the engine's language, such as C# for Unity or "
+             "GDScript for Godot, which reads like Python.",
+     "class": "Free courses go a long way: Brackeys and GDQuest on YouTube teach Unity and Godot, Unity Learn has free "
+              "guided courses, and CS50's game development course is online for free. Game jams on itch.io are the "
+              "best way to practice.",
+     "ask": "What kind of game would you like to make?"},
+    {"id": "creative",
+     "generic": True,
+     "names": ["creative hobbies", "creative hobby", "a creative hobby", "something creative", "being creative",
+               "creative projects", "creative activities", "arts and crafts", "diy projects", "diy crafts",
+               "crafting", "crafts", "creativity", "creative outlet"],
+     "take": "Creative hobbies are great for you: they lower stress (repetitive crafts like knitting work almost like "
+             "meditation), give you a sense of accomplishment, keep your brain sharp as you learn, and connect you "
+             "with people through classes and groups. And you end up with things you made yourself.",
+     "start": "Pick one hobby that excites you, get a beginner kit or the basic supplies, and follow a free YouTube "
+              "tutorial or a beginner class for your first few projects. Give it a few weeks before you judge it, "
+              "and keep your supplies out where you'll see them.",
+     "class": "Domestika, Skillshare and Craftsy have affordable online classes in drawing, watercolor, knitting, "
+              "calligraphy and more, and YouTube has excellent free ones, like Proko for drawing. Your library card "
+              "may also give free access to Creativebug for craft classes.",
+     "time": "Even 15 to 30 minutes a few times a week is enough to make progress and enjoy it: a short, regular habit "
+             "beats long, rare sessions. Many people set aside one evening a week for a class or a bigger project.",
+     "first": "Fun creative DIY projects are a macrame plant hanger, homemade candles, painted plant pots, a tie-dye "
+              "T-shirt, a hand-lettered sign, string art, a photo collage wall and upcycled jar lanterns. Each takes "
+              "an afternoon and costs little.",
      "ask": ""},
 ]

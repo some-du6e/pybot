@@ -1,15 +1,17 @@
-"""Creative hobbies: the bot's take on a hobby, hobbies that build on what the user already
-likes, starter answers for crafts, and keeping a collection in order.
+"""Creative hobbies: the bot's take on a hobby, starter answers for each craft and art (gear,
+techniques, facets), hobbies that build on what the user likes, and collections.
 
-    "I'm looking for a new hobby, something creative. What do you think about pottery?"
-    "I'm thinking of taking up knitting. Would it be a good hobby?"         -> take
-    "I'm looking for a new hobby. I've always liked music, so maybe something related."
-    "What are some good hobbies for people who like gardening?"           -> builds_on
-    "I'm interested in candle making. What do I need to get started?"     -> supplies
-    "I'm into calligraphy. Is it hard to learn?"                          -> hard
-    "I'm a stamp collector. How should I keep my stamps organized?"       -> store
+    "I'm looking for a new hobby, something creative. What do you think about pottery?"   take
+    "I'm thinking of taking up knitting. Would it be a good hobby?"                      take
+    "I'm interested in candle making. What do I need to get started?"                   facet
+    "I'm into calligraphy. Is it hard to learn?"                                         facet
+    "I'm interested in painting as a hobby. What kind of brushes should I buy?"          gear
+    "I'm interested in photography as a hobby. How do I take photos at night?"           skill
+    "I'm looking for a new hobby. I've always liked music, so maybe something related."  likes
+    "I want a creative hobby. Can you suggest something relaxing?"                       kinds
+    "I'm a stamp collector. How should I keep my stamps organized?"                      collect
 
-Rows are data in pybot/knowledge/hobbies/ (any file there may define HOBBIES, INTERESTS or
+Rows are data in pybot/knowledge/hobbies/ (HOBBIES, GEAR, SKILLS, INTERESTS, KINDS and
 COLLECTIONS; formats in that folder's __init__.py). Names are whole-word phrases of the
 normalized text. A row's `loose` names ("cooking", "writing", "painting") only count when the
 message is about hobbies ("hobby", "creative", "free time"...), so "What do you think about
@@ -17,7 +19,7 @@ cooking for a crowd?" or "I'm writing a cover letter" stay with their own areas.
 
 Each intent answers only the ask it recognizes and returns nothing otherwise: definitions
 ("what is macrame") go to the glossary, "X or Y" to compare, "popular X" to examples and the
-popular module, and local or live asks to the live module.
+popular module, camera and lens asks to devices, and local or live asks to the live module.
 """
 
 import re
@@ -26,14 +28,15 @@ from ..core import registry
 from ..core.types import Candidate
 from . import follow_up
 
+SCORE_SKILL = 0.82    # a technique for the subject named ("portraits at night"): over the devices
+                      # module's general photo tips (0.80), which answer every photo how-to alike
 SCORE_TAKE = 0.72     # the bot's take on the hobby the ask names: over topical knowledge and list
                       # answers (0.45 to 0.67), level with exact definitions (glossary 0.72+)
-SCORE_ASPECT = 0.68   # a starter cell for the craft and the facet asked (supplies, first project...)
-SCORE_BUILDS = 0.66   # hobbies that build on what the user likes, over the generic creative list (0.54-0.64)
-SCORE_STORE = 0.66    # keeping a named collection in order, over the display tip of the fallback
+SCORE_GEAR = 0.70     # a pick for the item asked ("the best paint for beginners")
+SCORE_FACET = 0.68    # a starter cell for the hobby and the facet asked (supplies, first project...)
+SCORE_LIKES = 0.66    # hobbies that build on what the user likes, over the generic creative list (0.54-0.64)
 SCORE_KINDS = 0.66    # creative hobbies for a stated need (relaxing, cheap, at home), over the generic list
-
-ASPECTS = ("supplies", "first", "hard", "cost", "start")
+SCORE_COLLECT = 0.66  # keeping, valuing or finding a collection, over the display tip of the fallback
 
 # The message is about taking up a hobby: a loose name counts only with one of these.
 _HOBBY = re.compile(r"\b(?:hobby|hobbies|pastimes?|creative|creatively|crafts?|crafty|crafting|free time|"
@@ -76,25 +79,62 @@ _TAKE = re.compile(
 _TAKE_GROUPS = ("a", "a2", "b", "c", "c2", "d", "e", "f", "g", "h", "i", "j", "k", "l")
 _YES_GROUPS = frozenset(("f", "j", "k", "l"))   # yes/no asks: the take opens with "Yes,"
 
-# Facets of a craft, tried in order: "What do I need to get started?" is a supplies ask.
-_ASPECT = (
+_MAKE = r"(?:make|knit|crochet|sew|paint|draw|build|carve|stitch|fold|bake|write|sketch|photograph|shoot)"
+
+# Facets of a hobby, tried in order; a row without the first facet that matches tries the next.
+# "What do I need to get started?" is a supplies ask before it is a start ask.
+_FACETS = (
     ("supplies", re.compile(
         r"\b(?:what|which) (?:\w+ ){0,3}?(?:supplies|materials|tools|equipment|gear|stuff|things|kit|kits|items|"
-        r"essentials|basics)\b(?! (?:to|should i) (?:make|knit|crochet|sew|paint|draw|build|carve|stitch))"
+        r"essentials|basics)\b(?! (?:to|should i) " + _MAKE + r")"
         r"|\bwhat (?:do|would|will|should|does) (?:i|you|we|one|a beginner|beginners) (?:really |actually )?"
-        r"(?:need|have to buy|need to buy|need to get|buy|get)\b(?! (?:to )?(?:make|knit|crochet|sew|paint|draw)\b)"
+        r"(?:need|have to buy|need to buy|need to get|buy|get)\b(?! (?:to )?" + _MAKE + r"\b)"
         r"|\b(?:supplies|materials|tools|equipment|gear|starter kit|kit) (?:do i need|i need|for (?:a )?beginners?|"
         r"to (?:get started|start|begin))\b"
         r"|\bdo i (?:really )?need (?:a |an |any |special |expensive |my own |to buy (?:a |an )?)?\w+(?: \w+)?"
         r"(?: to (?:start|begin|get started))? \?$"
         r"|\bneed to (?:buy|get) to (?:start|begin|get started)\b|\bshopping list\b")),
+    ("phone", re.compile(
+        r"\b(?:can|could|should) i (?:just |really )?(?:use|start with|shoot with|learn on|learn with|stick with|"
+        r"get by with) (?:my |a |an |the )?(?:phone|smartphone|iphone|android|cell phone|mobile)\b"
+        r"|\b(?:is|are) (?:my |a |an )?(?:phone|smartphone|iphone|phones|smartphones) (?:camera |cameras )?"
+        r"(?:good )?enough\b")),
+    ("code", re.compile(
+        r"\b(?:need to|have to|must|should i) (?:know|learn) (?:how to )?(?:code|coding|program|programming)\b"
+        r"|\bwithout (?:coding|code|programming|knowing how to code)\b|\bno code\b"
+        r"|\b(?:need|require|requires) (?:coding|programming)\b")),
+    ("class", re.compile(
+        r"\b(?:take|taking|sign up for|join|enroll in|go to) (?:a |an |some )?(?:class|classes|course|courses|"
+        r"lessons?|workshops?)\b"
+        r"|\b(?:lessons|classes|class|a teacher|a tutor|an instructor)\b.*\bor\b.*\b(?:teach myself|self taught|"
+        r"on my own|online|youtube|by myself)\b|\bteach myself\b|\bself taught\b"
+        r"|\bonline (?:classes|courses|lessons|tutorials|resources)\b|\b(?:classes|courses|lessons|tutorials) online\b"
+        r"|\b(?:youtube channels|tutorials|online resources|resources|courses|books|websites) (?:for|to (?:learn|help))\b"
+        r"|\bwhere (?:can|do|should) i (?:learn|take lessons|find (?:a |good )?(?:class|classes|lessons|tutorials|"
+        r"teacher|course))\b")),
     ("first", re.compile(
         r"\b(?:first|beginner|beginners|easy|easiest|simple|starter|good|fun|quick) (?:\w+ )?(?:projects?|patterns?|"
         r"models?|pieces?|designs?)\b"
         r"|\b(?:projects?|patterns?|things) (?:for|to try as) (?:a |an )?(?:beginners?|novices?|newbies?)\b"
-        r"|\bwhat (?:should|can|could) (?:i|a beginner) (?:make|knit|crochet|sew|paint|draw|build|carve|stitch|"
-        r"fold|bake|write|try making)(?: first| as a beginner| to start| to begin)?\b"
-        r"|\bwhat (?:to|should i) (?:make|knit|crochet|sew|paint|draw|build|carve|stitch|fold) first\b")),
+        r"|\bwhat (?:should|can|could) (?:i|a beginner) (?:" + _MAKE[3:-1] + r"|try making)"
+        r"(?: first| as a beginner| to start| to begin)?\b"
+        r"|\bwhat (?:to|should i) " + _MAKE + r" first\b"
+        r"|\b(?:good|easy|simple|fun|nice) (?:subjects?|things?|ideas?|scenes?|objects?) (?:to|for) " + _MAKE + r"\b"
+        r"|\b(?:subjects?|ideas?) (?:for|to) (?:painting|drawing|sketching|photograph\w*)\b"
+        r"|\bwhat to " + _MAKE + r"\b|\b(?:painting|drawing|sketching|craft|diy) (?:ideas|projects)\b")),
+    ("famous", re.compile(
+        r"\b(?:famous|well known|greatest|best known|most influential|iconic|legendary) (?:painters?|artists?|"
+        r"paintings?|photographers?|photos|photographs|works|potters|guitarists|pianists|musicians|writers|authors|"
+        r"poets|sculptors)\b|\bmasterpieces\b")),
+    ("improve", re.compile(
+        r"\bhow (?:can|do|could|should|would) i (?:get better|improve|become better|become a better|level up|"
+        r"progress|grow|keep improving)\b|\bimprov(?:e|ing) my\b|\bget better at\b|\bbecome (?:a )?better\b"
+        r"|\bnext level\b|\bimprove (?:at|in|faster|quickly)\b")),
+    ("techniques", re.compile(
+        r"\btechniques?\b|\b(?:basic|beginner|essential|main) (?:skills|strokes|stitches|methods)\b"
+        r"|\bwhat (?:stitches|strokes|knots|methods) should i (?:learn|know)\b")),
+    ("time", re.compile(
+        r"\bhow (?:much|long|often)\b.*\b(?:time|practice|practise|spend|take|takes|hours?|minutes?|days?|week)\b")),
     ("hard", re.compile(
         r"\b(?:is|are) (?!there )(?:it|they|that|this|[a-z]+(?: [a-z]+)?) (?:really |very |too |that |so |actually |"
         r"generally )?(?:hard|difficult|easy|tricky|complicated|challenging)(?: to (?:learn|pick up|get into|"
@@ -119,6 +159,25 @@ _ASPECT = (
         r"|\bbeginner (?:tips|advice)\b|\bfirst steps?\b|\bwhat should i know\b|\bbest way to (?:start|begin|learn)\b"
         r"|^(?:do you have )?any (?:tips|advice|pointers)\b|^(?:what are )?some tips\b")),
 )
+_NO_ASK_FACETS = frozenset(("hard", "cost", "phone", "code", "famous", "time"))   # answers, not invitations
+
+# A pick asked for: "What's the best paint for beginners?", "What kind of brushes should I buy?",
+# "Do I need an easel?", "Can you recommend a guitar?"
+_GEAR = re.compile(
+    r"\b(?:what|which) (?:is |are |would be )?(?:the |a |some |any )?(?:best|good|great|recommended|right|ideal|"
+    r"decent|cheap|affordable|first|beginner|starter|nice|quality)\b"
+    r"|\b(?:what|which) (?:kind|kinds|type|types|sort|sorts|brand|brands|size|sizes|model|models) of\b"
+    r"|\b(?:what|which) (?:\w+ ){1,2}(?:is|are) (?:the )?(?:best|good|recommended|ideal|easiest|right)\b"
+    r"|\b(?:what|which) (?:\w+ ){1,2}(?:should|do|would|could|can) (?:i|you|we) (?:buy|get|use|start with|choose|"
+    r"pick|recommend|go for|look for)\b"
+    r"|\bdo i (?:really |actually )?need (?:a|an|any|to buy|my own|special|expensive)\b"
+    r"|\b(?:can|could) you (?:recommend|suggest)\b|\brecommend (?:a|an|some|any)\b|\brecommendations? (?:for|on)\b"
+    r"|\bany (?:\w+ )?recommendations\b|\bshould i (?:buy|get|invest in)\b")
+# A technique asked for: "How do I take portraits?", "Any tips for drawing faces?"
+_HOWTO = re.compile(
+    r"\bhow (?:do|can|should|would|could|does) (?:i|you|one|we|people|a beginner)\b|\bhow to\b|\btips?\b|\badvice\b"
+    r"|\bbest way to\b|\bany (?:tricks|secrets|pointers)\b|\btricks?\b|\bwhat (?:is|are) the (?:secret|secrets|key|trick)\b"
+    r"|\bget better at\b|\bimprove my\b|\bstruggl\w+ (?:with|to)\b|\bhaving trouble\b|\bwhat is the right way\b")
 
 # A liking clause: "I've always loved music", "I'm really into fashion", "people who like gardening".
 _LIKES = re.compile(
@@ -139,20 +198,31 @@ _GENERIC = frozenset("""
     there these thing things this those think to try type types want what which who would you your with folks
     anyone combine combines involving involves enjoy enjoys love loves likes suggest suggestion suggestions
     could pick hobbie pastime pastimes outlet outlets get into take up out check consider fit suit suits
-    possibly well too them their its should start choose not no very really
+    possibly well too them their its should start choose not no very really crafts craft adults adult
+    projects project diy but though although however because since if when
 """.split())
 
-# Keeping a collection in order. Display asks stay with the topic fallback's display tip, and
-# collecting data, rainwater, debts or donations is not a hobby collection.
+# Collections. Collecting data, rainwater, debts or donations is not a hobby collection, and display
+# asks stay with the topic fallback's display tip.
 _COLLECTION = re.compile(r"\b(?:collector|collectors|collectibles?|collectables?|philatel\w*|numismat\w*|"
                          r"collections?|collecting|i collect)\b")
 _NOT_COLLECTION = re.compile(r"\b(?:data|rain ?water|garbage|trash|waste|recycling|debts?|tax|taxes|fees?|"
                              r"payments?|donations?|samples?|evidence|feedback|information|info|points|rewards|"
                              r"miles|museum|library|bills?|rent)\b")
-_STORE = re.compile(r"\b(?:organi[sz]\w*|stor(?:e|es|ed|ing|age)|keep(?:ing)? (?:\w+ ){0,3}?(?:organi[sz]ed|safe|"
-                    r"in (?:good |great |mint |top )?(?:condition|shape|order)|tidy|neat|track|protected|clean|"
-                    r"from)|protect\w*|preserv\w*|sort(?:ing)?|catalog\w*|inventory|track of|arrang\w*|clutter\w*|"
-                    r"messy|mess|condition|clean(?:ing)?)\b")
+_COLLECT_FACETS = (
+    ("value", re.compile(r"\b(?:worth|valuable|value|values|valuing|appraise\w*|apprais\w*|price guide|"
+                         r"how much (?:is|are|money|can i (?:get|sell))|sell for)\b")),
+    ("find", re.compile(r"\bwhere (?:can|do|should|could|would) i (?:find|buy|get|look for|shop for|search for|"
+                        r"hunt for|pick up|trade)\b|\bfind (?:more|new|rare|good)\b|\badd to my collection\b"
+                        r"|\b(?:grow|expand|build) my collection\b|\bbest places? to (?:find|buy|look)\b")),
+    ("start", re.compile(r"\b(?:start|begin|starting|beginning) (?:a |my |collecting|to collect)\b"
+                         r"|\bget(?:ting)? started\b|\bnew collector\b|\bjust started collecting\b"
+                         r"|\bhow (?:do|can|should) i (?:start|begin)\b")),
+    ("store", re.compile(r"\b(?:organi[sz]\w*|stor(?:e|es|ed|ing|age)|keep(?:ing)? (?:\w+ ){0,3}?(?:organi[sz]ed|"
+                         r"safe|in (?:good |great |mint |top )?(?:condition|shape|order)|tidy|neat|track|protected|"
+                         r"clean|from)|protect\w*|preserv\w*|sort(?:ing)?|catalog\w*|inventory|track of|arrang\w*|"
+                         r"clutter\w*|messy|mess|condition|clean(?:ing)?)\b")),
+)
 _DISPLAY = re.compile(r"\b(?:display\w*|show (?:it|them|off)|showcas\w*|exhibit\w*|hang|frame|framing)\b")
 # A choice between things ("knitting or crochet?") is the compare module's.
 _CHOICE = re.compile(r"\b(?:or|than|versus|vs|instead of|compared to|compared with|difference)\b")
@@ -180,24 +250,29 @@ class _Rows(object):
         self.by_name = {}
         for row in rows:
             for n in row.get("names", ()):
-                self.by_name.setdefault(n, (row, False))
+                self.by_name.setdefault(n, []).append((row, False))
             for n in row.get("loose", ()):
-                self.by_name.setdefault(n, (row, True))
+                self.by_name.setdefault(n, []).append((row, True))
             row["_not"] = _phrase_rx(row.get("not", ()))
         names = sorted(self.by_name, key=lambda n: (-len(n), n))
-        self.rx = re.compile(r"(?:^| )(" + "|".join(re.escape(n) for n in names) + r")(?= |$)")
+        self.rx = re.compile(r"(?:^| )(" + "|".join(re.escape(n) for n in names) + r")(?= |$)") if names else None
+
+    def all(self, text, hobby, whole):
+        """Rows named in `text`, in order of appearance: loose names need a hobby context, and a
+        row's `not` phrases are checked on the whole message."""
+        out = []
+        for m in (self.rx.finditer(text) if self.rx is not None else ()):
+            for row, loose in self.by_name[m.group(1)]:
+                if loose and not hobby or row in out:
+                    continue
+                if row["_not"] is not None and row["_not"].search(whole):
+                    continue
+                out.append(row)
+        return out
 
     def first(self, text, hobby, whole):
-        """The first row named in `text`: loose names need a hobby context, and a row's `not`
-        phrases are checked on the whole message."""
-        for m in self.rx.finditer(text):
-            row, loose = self.by_name[m.group(1)]
-            if loose and not hobby:
-                continue
-            if row["_not"] is not None and row["_not"].search(whole):
-                continue
-            return row
-        return None
+        rows = self.all(text, hobby, whole)
+        return rows[0] if rows else None
 
 
 def _gather(attr):
@@ -233,14 +308,17 @@ class HobbyTalk(object):
 
     def __init__(self):
         self.hobbies = _Rows(_gather("HOBBIES"))
+        self.gear = _Rows(_gather("GEAR"))
+        self.skills = _Rows(_gather("SKILLS"))
         self.interests = _Rows(_gather("INTERESTS"))
-        self.collections = _Rows(_gather("COLLECTIONS"))
         self.kinds = _Rows(_gather("KINDS"))
+        self.collections = _Rows(_gather("COLLECTIONS"))
         generic = [r for r in self.collections.rows if r.get("generic")]
         self.any_collection = generic[0] if generic else None
         # Likes and needs ("I love music", "something relaxing") count only in a hobby context, so
-        # the context words route them; hobby and collection names route the other intents.
-        self.keywords = frozenset(_words(self.hobbies.rows) | _words(self.collections.rows) | set("""
+        # the context words route them; hobby, item and collection names route the other intents.
+        self.keywords = frozenset(_words(self.hobbies.rows) | _words(self.gear.rows) | _words(self.skills.rows)
+                                  | _words(self.collections.rows) | set("""
             hobby hobbies pastime pastimes creative creatively crafts craft crafty crafting artistic artsy free
             spare downtime skill activity beginner beginners fun collect collects collected collecting collection
             collections collector collectors collectible collectibles collectable collectables philately
@@ -248,28 +326,66 @@ class HobbyTalk(object):
 
     def propose(self, turn, ctx):
         text = turn.text
-        focus = (turn.focus or text).replace("?", " ?").strip()
-        focus = " ".join(focus.split())
+        focus = " ".join((turn.focus or text).replace("?", " ?").split())
         hobby = _HOBBY.search(text) is not None
-        others = " ".join(s for s in turn.sentences if s.replace("?", " ?").strip() != focus) or text
-        for intent in (self._store, self._aspect, self._take, self._builds_on, self._kinds):
+        others = " ".join(s for s in turn.sentences if " ".join(s.replace("?", " ?").split()) != focus) or text
+        for intent in (self._collect, self._skill, self._gear, self._facet, self._likes, self._take, self._kinds):
             found = intent(turn, ctx, focus, others, hobby)
             if found:
                 return [found]
         return []
 
-    def _row(self, table, focus, others, hobby, text):
-        return table.first(focus, hobby, text) or table.first(others, hobby, text)
+    def _hobby(self, focus, others, hobby, text):
+        """The hobby the ask is about: named in the ask clause, else in the rest of the message. The
+        catch-all row ("something creative") counts only when no specific hobby is named."""
+        for part in (focus, others):
+            rows = self.hobbies.all(part, hobby, text)
+            if rows:
+                specific = [r for r in rows if not r.get("generic")]
+                return (specific or rows)[0]
+        return None
 
-    def _aspect(self, turn, ctx, focus, others, hobby):
-        for aspect, rx in _ASPECT:
-            if rx.search(focus):
-                row = self._row(self.hobbies, focus, others, hobby, turn.text)
-                if row is None or not row.get(aspect):
+    def _item(self, table, focus, others, hobby, turn):
+        """The first row of `table` named in the ask that fits the message's hobby or stands alone
+        ("sewing machine", "easel")."""
+        rows = table.all(focus, True, turn.text)
+        if not rows:
+            return None
+        about = self._hobby(focus, others, hobby, turn.text)
+        for row in rows:
+            if row.get("alone") or about is not None and about["id"] in row.get("hobby", ()):
+                return row
+        return None
+
+    def _skill(self, turn, ctx, focus, others, hobby):
+        if not _HOWTO.search(focus):
+            return None
+        row = self._item(self.skills, focus, others, hobby, turn)
+        if row is None:
+            return None
+        return Candidate(follow_up.close(turn, ctx, row["text"], ""), SCORE_SKILL, self.name, "hobby.skill.%s" % row["id"])
+
+    def _gear(self, turn, ctx, focus, others, hobby):
+        if not _GEAR.search(focus):
+            return None
+        row = self._item(self.gear, focus, others, hobby, turn)
+        if row is None:
+            return None
+        return Candidate(follow_up.close(turn, ctx, row["text"], ""), SCORE_GEAR, self.name, "hobby.gear.%s" % row["id"])
+
+    def _facet(self, turn, ctx, focus, others, hobby):
+        row = None
+        for facet, rx in _FACETS:
+            if not rx.search(focus):
+                continue
+            if row is None:
+                row = self._hobby(focus, others, hobby, turn.text)
+                if row is None:
                     return None
-                ask = "" if aspect in ("hard", "cost") else row.get("ask", "")
-                return Candidate(follow_up.close(turn, ctx, row[aspect], ask), SCORE_ASPECT, self.name,
-                                 "hobby.%s.%s" % (row["id"], aspect))
+            if row.get(facet):
+                ask = "" if facet in _NO_ASK_FACETS else row.get("ask", "")
+                return Candidate(follow_up.close(turn, ctx, row[facet], ask), SCORE_FACET, self.name,
+                                 "hobby.%s.%s" % (row["id"], facet))
         return None
 
     def _take(self, turn, ctx, focus, others, hobby):
@@ -278,18 +394,18 @@ class HobbyTalk(object):
             return None
         group = next(g for g in _TAKE_GROUPS if m.group(g) is not None)
         about = m.group(group).replace("?", " ").strip()
-        row = self.hobbies.first(focus, hobby, turn.text)
-        if row is None:
-            if about not in _PRONOUN and not about.startswith(("it ", "this ", "that ", "doing it", "trying it")):
-                return None   # the ask names something that is not a hobby in the table
-            row = self.hobbies.first(others, hobby, turn.text)
+        named = self.hobbies.all(focus, hobby, turn.text)
+        if not named and about not in _PRONOUN and not about.startswith(("it ", "this ", "that ", "doing it",
+                                                                           "trying it")):
+            return None   # the ask names something that is not a hobby in the table
+        row = self._hobby(focus, others, hobby, turn.text)
         if row is None or not row.get("take"):
             return None
         reply = _yes(row["take"]) if group in _YES_GROUPS else row["take"]
         return Candidate(follow_up.close(turn, ctx, reply, row.get("ask", "")), SCORE_TAKE, self.name,
                          "hobby.%s.take" % row["id"])
 
-    def _builds_on(self, turn, ctx, focus, others, hobby):
+    def _likes(self, turn, ctx, focus, others, hobby):
         if not hobby or _NOT_HOBBY.search(turn.text):
             return None
         row = None
@@ -304,11 +420,11 @@ class HobbyTalk(object):
         if row is None:
             return None
         names = set()
-        for n in list(row.get("names", ())) + list(row.get("loose", ())):
+        for n in row.get("names", ()):
             names.update(n.split())
         if not _open_ask(focus, names) and _LIKES.search(focus) is None:
             return None   # a specific ask ("What instrument should I learn?") wants its own answer
-        return Candidate(follow_up.close(turn, ctx, row["text"], row.get("ask", "")), SCORE_BUILDS, self.name,
+        return Candidate(follow_up.close(turn, ctx, row["text"], row.get("ask", "")), SCORE_LIKES, self.name,
                          "hobby.likes.%s" % row["id"])
 
     def _kinds(self, turn, ctx, focus, others, hobby):
@@ -322,16 +438,23 @@ class HobbyTalk(object):
         return Candidate(follow_up.close(turn, ctx, row["text"], ""), SCORE_KINDS, self.name,
                          "hobby.kinds.%s" % row["id"])
 
-    def _store(self, turn, ctx, focus, others, hobby):
-        if not _COLLECTION.search(turn.text) or _NOT_COLLECTION.search(turn.text) or not _STORE.search(turn.text):
+    def _collect(self, turn, ctx, focus, others, hobby):
+        if not _COLLECTION.search(turn.text) or _NOT_COLLECTION.search(turn.text):
             return None
-        if _DISPLAY.search(focus) and not _STORE.search(focus):
-            return None
-        row = self.collections.first(turn.text, True, turn.text) or self.any_collection
-        if row is None:
-            return None
-        return Candidate(follow_up.close(turn, ctx, row["store"], row.get("ask", "")), SCORE_STORE, self.name,
-                         "hobby.collect.%s" % row["id"])
+        for facet, rx in _COLLECT_FACETS:
+            # The value, find and start facets must be asked; keeping things in order may be the context.
+            if not rx.search(focus if facet != "store" else turn.text):
+                continue
+            if facet == "store" and _DISPLAY.search(focus) and not rx.search(focus):
+                return None
+            row = self.collections.first(turn.text, True, turn.text)
+            text = (row or {}).get(facet) or (self.any_collection or {}).get(facet)
+            if not text:
+                return None
+            ask = row.get("ask", "") if row is not None and facet == "store" else ""
+            return Candidate(follow_up.close(turn, ctx, text, ask), SCORE_COLLECT, self.name,
+                             "hobby.collect.%s.%s" % ((row or self.any_collection)["id"], facet))
+        return None
 
 
 MODULE = HobbyTalk()
