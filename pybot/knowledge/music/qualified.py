@@ -255,6 +255,19 @@ ENTRIES = [
      "weight": 0.15,
      "ask": "",
      "answers": [_answer(_PERFORMERS)]},
+    {"id": "music.qualified.world_genres",
+     "any": ["world music", "world music genre*", "music from around the world", "music from other countries",
+             "music from different countries", "music from other cultures", "international music", "global music",
+             "music genres from around the world", "genres from around the world", "genres from other countries",
+             "traditional music from"],
+     "also": [_LISTY_SONGS + ["genre*", "style*", "kinds", "types", "explore", "discover"]],
+     "not": _NOT_ABOUT + ["world music day"],
+     "weight": 0.1,
+     "ask": "",
+     "answers": ["Great world music genres to explore are reggae from Jamaica, samba and bossa nova from Brazil, "
+                 "Afrobeat and Afrobeats from West Africa, flamenco from Spain, salsa from Cuba, fado from Portugal, "
+                 "K-pop from Korea and Bollywood and bhangra from India. Bob Marley, Fela Kuti and Buena Vista Social "
+                 "Club are great places to start."]},
     {"id": "music.qualified.songs",
      "any": _rows(_SONGS),
      "also": [["song", "songs", "tune", "tunes", "track", "tracks", "music", "playlist*", "hits", "anthem*",
