@@ -1,4 +1,5 @@
-"""Travel mode x aspect tables for pybot/modules/transport_modes.py.
+"""Travel mode x aspect tables for pybot/modules/transport_modes.py, and the cities and interstate
+corridors in routes.py for pybot/modules/routes.py.
 
 Every .py file here may define MODES = [...], one row per travel mode:
 

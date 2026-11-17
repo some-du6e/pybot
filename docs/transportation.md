@@ -4,6 +4,7 @@ Where transport answers come from, most specific first:
 
 | ask | module | data |
 |-----|--------|------|
+| two named cities: highways, drive time, flight time ("Chicago to Denver?") | `routes` (0.82-0.86) | `knowledge/transport/routes.py` |
 | place + getting around ("metro in Paris") | `travel_destinations` (0.8) | `knowledge/travel/places_*.py` |
 | X vs Y ("Uber or taxi?") | `compare` | `compare/travel_transport.py` |
 | kinds and lists ("types of bikes", "benefits of EVs") | `examples` | `knowledge/lists/travel_transport.py` |
@@ -47,3 +48,14 @@ sharing), `modes_air_water.py` (plane, ferry, cruise). Format in `knowledge/tran
   hybrid benefits, cycling and walking benefits, taxi booking and alternatives, bike upkeep,
   pedestrian safety. Driving skills and car upkeep belong to the driving task, airport logistics
   and fear of flying to the airports task.
+
+## routes
+
+`pybot/modules/routes.py` needs both ends ("from A to B", "between A and B", "to B from A", "how far
+is A from B", "I live in A ... to B") and a route, time or distance ask (or a bare "planning a road trip
+from A to B."). Drives are the shortest path over CORRIDORS (ordered waypoints per interstate, a 120 km
+penalty per change of road, US highways weighted 1.2x), told as legs with the signed direction (odd
+numbers north-south) and the states crossed (3 to 8) or the big cities passed. It stays quiet when the
+path is over 1.45x the straight line: add the missing road rather than raising that. Flights anywhere in
+CITIES use great-circle distance at airliner speeds. City keys that are also words or other places
+(mobile, gary, naples, florence) carry a state suffix so only "naples florida" matches.
