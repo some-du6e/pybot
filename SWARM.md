@@ -78,7 +78,7 @@ Breaking these gets your work reverted.
    have not seen? Write those unseen messages into your tests.
 4. Deterministic replies. The reply must depend only on the message, the seed and the
    conversation: use `ctx.rng` for variety, never the global `random`, the clock or the date.
-5. Fast. Mean CPU time per reply must stay under 40 ms, and each reply under 2 s of CPU.
+5. Fast. Mean CPU time per reply must stay under 15 ms, and each reply under 2 s of CPU.
    Route your module with `keywords` instead of `always = True` unless it truly needs every
    turn. Do expensive loading (building indexes, compiling regexes) at import or in a
    `warm()` method on your module, which runs before anything is timed, never per reply.
