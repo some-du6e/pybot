@@ -95,7 +95,7 @@ ENTRIES = [
              "stand out as tourists", "obvious tourist", "spot a tourist", "look like a local", "blend in",
              "fit in with locals", "not look like a tourist"],
      "also": [TRIP + ["city", "cities", "locals", "local", "europe", "paris", "rome", "london", "new york"]],
-     "not": ["camouflage", "animal*", "school", "new job", "work", "party"],
+     "not": ["camouflage", "animal*", "school", "new job", "work", "party", "tourist trap*"],
      "answers": ["Dress like the locals do, which in most cities means simple, darker clothes and everyday shoes "
                  "instead of hiking gear, logo T-shirts, a fanny pack or flip-flops, and keep your voice down on "
                  "transit. Check your route before you set off rather than stopping mid-sidewalk with a map, keep "
