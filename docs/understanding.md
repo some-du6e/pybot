@@ -59,3 +59,11 @@ X is." and "I'm looking for a winter coat.").
   Rules are tried in order, and the first match wins. Put narrow rules above broad ones.
 - New typo or chat-speak spellings of question words: `understanding/lexicon/question_words.py`.
 - Add a test case to `tests/test_asks.py` for every rule, using your own example messages.
+
+## Word senses (senses.py)
+
+`View(text).text_for(topic_id)` is the message as one topic sees it: words used in another
+sense are blanked for the topic areas of their usual sense ("~deal" in "deal with stress" for
+`shop.` topics). The fallback, examples and knowledge matchers use it; any matcher that picks
+a topic from trigger words can. Rows are (forms, areas, regex contexts with "@" for the word).
+`prefix_exceptions(stem)` lists words a `stem*` trigger must not match ("tent*" not "tenth").

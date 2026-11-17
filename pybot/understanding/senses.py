@@ -539,6 +539,45 @@ SENSES = [
         r"@ (?:in|at) (?:the|a|an|my|your|our) (?:fridge|freezer|pantry|cupboard|cabinet|container|jar|bag"
         r"|closet|garage|basement|attic|cloud|shed)", r"(?:be|is|are|been|were|was|get|gets|keep|kept) @",
     )),
+    # A plane's cabin, cabin fever: not a mountain cabin.
+    ("cabin cabins", ("travel.mountains",), (
+        r"@ (?:crew|crews|bag|bags|baggage|luggage|pressure|fever|class|attendant|attendants|air|filter|lights)",
+        r"(?:airplane|plane|aircraft|economy|business|first class|premium|main) @",
+    )),
+    # Tapping into something, tap dance, tap to pay: not a water tap.
+    ("tap taps tapping tapped", ("home.",), (
+        r"@ (?:into|dance|dancing|dancer|dancers|shoes|to pay|and pay|out|the screen|the button|your card|my card"
+        r"|card|class|classes|my phone|the phone|my foot|my feet|my fingers)",
+        r"(?:screen|card|double|triple|phone) @",
+    )),
+    # Freezing up with nerves, a frozen laptop, a credit freeze: not freezing food.
+    ("freeze freezes freezing froze frozen", ("food.", "weather."), (
+        r"@ up", r"brain @",
+        r"(?:i|we|he|she|they|you|my mind|my brain|my body)(?: always| just| totally| completely| kind of"
+        r"| sort of| tend to| usually| often)? @(?= (?:when|whenever|during|in|on|at|every|before|if|and|up|$))",
+        r"(?:computer|laptop|phone|screen|app|apps|game|games|pc|mac|tablet|ipad|iphone|tv|browser|chrome|zoom"
+        r"|program|software|windows|xbox|ps5|console|mouse|keyboard|video|stream)(?: keeps| kept| is| was"
+        r"| always| just| that keeps| constantly| randomly| keeps on| has been| will)? @",
+        r"@ (?:my|our|your|his|her) (?:account|accounts|card|credit|credit card|eggs)",
+        r"(?:hiring|pay|price|wage|rent|credit) @",
+    )),
+    # A smoke detector's or a watch's battery: not phone battery life.
+    ("battery batteries", ("tech.",), (
+        r"(?:smoke detector|smoke alarm|carbon monoxide|detector|alarm|remote|tv remote|watch|clock|toy|toys"
+        r"|flashlight|torch|doorbell|thermostat|scale|hearing aid|pacemaker|garage door|key fob|car key|keyfob"
+        r"|lawn mower|mower|golf cart|boat|motorcycle|ebike|e bike|scooter|wheelchair|drill|power tool"
+        r"|power tools|aa|aaa|9 volt|9v|alkaline|button|coin) @",
+        r"@ (?:[a-z]+ ){0,2}(?:my|the|a|our|your) (?:smoke detector|smoke alarm|detector|remote|watch|clock|toy|toys"
+        r"|flashlight|doorbell|thermostat|scale|hearing aid|garage door opener|key fob|car key|drill)",
+    )),
+    # Feeling fried, a fried laptop or fried hair: not frying food.
+    ("fried", ("cooking.",), (
+        r"(?:i am|i feel|i felt|i was|we are|totally|completely|so|really|feeling|feel|brain|my brain is"
+        r"|mentally|absolutely|my hair is|hair is|nerves are)(?: totally| completely| so| really| just)? @"
+        r"(?! (?:food|foods|chicken|rice|eggs|egg|fish|potatoes|foods|dishes|snacks|stuff))",
+        r"@ (?:my|the|a|our|his|her) (?:laptop|computer|phone|motherboard|circuit|circuits|tv|charger|hair"
+        r"|brain|nerves)",
+    )),
     # "relative to", relative humidity: not family.
     ("relative", ("family.",), (
         r"@ (?:to|humidity|pronoun|pronouns|clause|clauses|velocity|motion|density|terms|size|position"

@@ -120,6 +120,13 @@ class OtherSenseTest(unittest.TestCase):
         ("Is it worth buying store brand groceries?", "fashion.brands"),
         ("What are some heat pump brands?", "fashion.brands"),
         ("We're thinking of putting in a swimming pool. Is it worth it?", "sports.swimming"),
+        ("What does the cabin crew do during turbulence?", "travel.mountains"),
+        ("I need some inspiration for my essay. Any ideas?", "fashion.personal_style"),
+        ("Where can I find inspiration for decorating my living room?", "fashion.personal_style"),
+        ("How do I tap into my creativity?", "home.plumbing"),
+        ("I freeze up during presentations. How do I stop?", "food.storage"),
+        ("What battery does my smoke detector need?", "tech.battery"),
+        ("I'm totally fried after work. How do I recharge?", "cooking.frying"),
     ]
 
     def test_other_senses_do_not_pick_the_usual_topic(self):
@@ -278,6 +285,12 @@ class UsualSenseTest(unittest.TestCase):
         ("What are the first ten elements of the periodic table?", "school.atoms"),
         ("What luxury brands hold their value?", "fashion.brands"),
         ("We're planning a trip to the lake. Any tips?", "travel.general"),
+        ("Can I freeze cooked rice?", "food.storage"),
+        ("My kitchen tap keeps dripping.", "home.plumbing"),
+        ("I'm looking for some fashion inspiration for work outfits.", "fashion.personal_style"),
+        ("We're renting a cabin in the woods. What should we bring?", "travel.mountains"),
+        ("Is fried food really that bad for you?", "cooking.frying"),
+        ("My apartment is freezing at night. How do I warm it up?", "weather.cold"),
     ]
 
     def test_usual_senses_still_match(self):

@@ -40,6 +40,21 @@ has `top3(msg)` to print it. The signals live in `modules/fallback_rank.py`:
   (generic aspect topics like `travel.packing` beat entity topics like `travel.ski`), and
   counting "storm" and "storms" as one trigger (the tables were tuned with forms counted apart).
 
+## Word senses
+
+A trigger word used in another sense must not pick a topic: "my toilet keeps running" is not
+running advice, "how do I deal with a rude neighbor" is not shopping deals, "the past tense of
+swim" is not stress. `understanding/senses.py` lists such phrases per word, with the topic-id
+prefixes that use the usual sense; for those topics the word is blanked (`~running`) before
+`any` and `also` match (`not` still sees the plain text). The knowledge and examples modules
+use the same view. It also holds per-stem prefix exceptions (`tent*` must not match "tenth",
+`tire*` not "tired") and blanks a word talked about as a word ("the plural of cactus").
+When a word misfires, add a row there and a message to `tests/test_fallback_senses.py`;
+give the other sense its own topic when it is common (`topics/other_senses.py`: running
+toilet, running late, fever, falls, breakups, picky eaters, pet loss, neighbors).
+Keep `also` gates free of the topic's own ambiguous words, or one word passes both
+(`fashion.brands` gated on "brand" answered "store brand groceries").
+
 ## The judge-order gate
 
 The gate re-judges winning changed replies with the order swapped and fails on any that win in

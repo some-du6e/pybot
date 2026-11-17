@@ -553,7 +553,7 @@ TOPICS = [
      "ask": "Is it for everyday wear or a vacation?"},
     {"id": "fashion.personal_style",
      "any": ["personal style", "my style", "find my style", "own style", "style inspiration", "fashion inspiration", "inspiration", "my look"],
-     "also": [WEAR + ["style", "inspiration", "fashion"]],
+     "also": [WEAR + ["style", "fashion"]],  # "inspiration for my essay" is not about clothes
      "tip": "Save outfits you love on Pinterest or Instagram and look for patterns in colors, shapes and mood, then notice which pieces you reach for most. Pick three words for your style, like 'relaxed, classic, earthy', and buy only pieces that fit them.",
      "ask": "Who or what do you find stylish?"},
     {"id": "fashion.capsule",
