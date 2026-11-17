@@ -319,6 +319,8 @@ FACETS = [
      "any": ["podcast", "podcasts", "podcasting"],
      "also": [["equipment", "gear", "setup", "set up", "what do i need", "do i need", "need to buy", "microphone",
                "microphones", "mic", "mics", "start", "starting"]],
+     # Listening, not making: "I'm new to podcasts. Where do I start?" (pybot/knowledge/entertainment/reading.py).
+     "not": ["listen*", "new to podcasts", "into podcasts", "recommend*", "suggest*"],
      "answers": ["For a podcast you need a decent microphone (a USB mic like the Samson Q2U, Blue Yeti or Shure "
                  "MV7 plugs straight into a computer), closed-back headphones to hear yourself, a quiet room with "
                  "soft furnishings to cut echo, and free recording software such as Audacity or GarageBand. A pop "

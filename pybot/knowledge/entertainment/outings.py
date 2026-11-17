@@ -1,0 +1,262 @@
+"""Outings: comedy, magic and circus shows, escape rooms, drive-ins, arcades, trampoline parks,
+theme park rides, concerts and festivals, Vegas shows, and nights out on a budget."""
+
+_COMEDY = ["comedy club*", "comedy show*", "stand up show*", "standup show*", "stand up comedy", "comedy night*",
+           "comedy gig*", "open mic*", "improv show*", "stand up set*", "comedy set*", "comedy special*"]
+_EXPECT = ["expect", "first time", "never been", "what is it like", "what it is like", "what happens", "tips",
+           "etiquette", "know before", "should i know", "need to know", "rules"]
+_LENGTH = ["how long", "length", "last", "lasts", "hours", "minutes", "running time", "runtime"]
+_COASTER = ["roller coaster*", "rollercoaster*", "coaster", "coasters", "thrill ride*", "big rides", "theme park rides",
+            "amusement park rides"]
+_CONCERT = ["concert", "concerts", "gig", "gigs", "live show", "arena show"]
+
+ENTRIES = [
+    # ---- comedy ----
+    {"id": "ent.outings.comedy_expect",
+     "any": _COMEDY,
+     "also": [_EXPECT],
+     "not": ["comedy movie*", "comedy film*", "comedy series"],
+     "answers": ["Expect a host who warms up the room, then a couple of comics doing 10 to 20 minutes each before "
+                 "the headliner, so a club show runs about 90 minutes. Many clubs have a two-drink minimum, phones "
+                 "stay in your pocket, and the front rows are where comics chat with the crowd."],
+     "ask": "Who are you going to see?"},
+    {"id": "ent.outings.comedy_length",
+     "any": _COMEDY,
+     "also": [_LENGTH],
+     "not": ["comedy movie*", "comedy film*"],
+     "answers": ["A comedy club show usually runs 60 to 90 minutes: an emcee, one or two openers for 10 to 20 "
+                 "minutes each, then the headliner for 45 minutes to an hour. Theater tours and comedy specials "
+                 "are about the same, an hour to 90 minutes of the main act."]},
+    {"id": "ent.outings.comedy_crowd_work",
+     "any": ["front row*", "pick on", "picks on", "picked on", "roast*", "crowd work", "make fun of", "single out",
+             "singled out", "called out", "talk to the audience", "interact with the audience"],
+     "also": [["comedian*", "comic", "comics", "comedy", "stand up", "standup"]],
+     "answers": ["Sometimes: crowd work is part of many comics' sets, and the front rows are where they look first, "
+                 "usually asking your name or job and riffing on it. It's almost always good-natured, so smile and "
+                 "keep your answers short. If you'd rather stay out of it, sit a few rows back or off to the side."]},
+    {"id": "ent.outings.hecklers",
+     "any": ["heckl*"],
+     "also": [["comedian*", "comic", "comics", "comedy", "stand up", "standup", "show", "club"]],
+     "answers": ["Comics usually shut a heckler down with one quick put-down and move on, and club staff remove "
+                 "anyone who keeps shouting. Talking or yelling during a set is the one big no at a comedy show, "
+                 "even if you mean it kindly."]},
+    # ---- magic and circus ----
+    {"id": "ent.outings.magic_show",
+     "any": ["magic show*", "magician*", "illusionist*", "magic act*"],
+     "also": [_EXPECT + ["good for", "kids", "children", "worth", "like", "see"]],
+     "not": ["how do magicians", "how does a magician", "trick work*", "tricks work*", "secret*", "learn*",
+             "become a magician"],
+     "answers": ["A magic show mixes close-up tricks with cards and coins, big stage illusions and a lot of comedy, "
+                 "and most run about an hour to 90 minutes. Magicians love volunteers, so sit near the front if "
+                 "you'd like to be picked, and keep an eye on the hand that isn't moving."],
+     "ask": "Is it for a family outing or a night out?"},
+    {"id": "ent.outings.learn_magic",
+     "any": ["magic trick*", "card trick*", "learn magic", "learning magic", "doing magic", "coin trick*",
+             "sleight of hand", "magic tricks", "become a magician", "becoming a magician"],
+     "also": [["learn*", "start*", "begin*", "easy", "simple", "teach*", "practice", "practise", "how do i",
+               "how can i", "first", "become", "becoming", "get into"]],
+     "not": ["how do magicians", "how does a magician"],
+     "answers": ["Start with self-working card tricks, which run on math rather than sleight of hand, then learn a "
+                 "basic false shuffle and the double lift. The Royal Road to Card Magic and Mark Wilson's Complete "
+                 "Course in Magic are the classic books, and practice in front of a mirror until each move looks "
+                 "natural."],
+     "ask": "Do you want to do card tricks or a show for kids?"},
+    {"id": "ent.outings.magic_secrets",
+     "any": ["how do magicians", "how does a magician", "how do magic tricks work", "how magic tricks work",
+             "how do card tricks work", "how are magic tricks done", "how is a magic trick done",
+             "how do they do magic", "how do illusionists"],
+     "answers": ["Most tricks rest on a few hidden techniques: sleight of hand like palming or the double lift, "
+                 "forcing a card on you while you think you chose freely, a secretly arranged or gimmicked deck, "
+                 "and misdirection, which steers your eyes away at the key moment. Years of practice make the "
+                 "moves invisible."]},
+    {"id": "ent.outings.circus",
+     "any": ["circus", "circuses", "big top"],
+     "not": ["cirque*", "media circus", "circus music", "piccadilly circus", "oxford circus"],
+     "answers": ["A modern circus is a two-hour show with an intermission, packed with acrobats, trapeze and aerial "
+                 "silks, jugglers, clowns and daredevil acts like the motorcycle globe. Most big circuses no longer "
+                 "use wild animals; Ringling Bros. came back in 2023 with human performers only. Arrive early to "
+                 "find your seats, and bring a little cash for popcorn."],
+     "ask": "Are you taking kids along?"},
+    {"id": "ent.outings.cirque_du_soleil",
+     "any": ["cirque du soleil", "cirque"],
+     "answers": ["Cirque du Soleil is a Canadian circus company with no animals, just acrobats, aerialists, clowns "
+                 "and live music woven into a dreamlike story, and most shows run 90 minutes to two hours. Kids "
+                 "from about 5 usually love it, and the touring big-top shows and Las Vegas favorites like Mystère "
+                 "and \"O\" work for all ages."]},
+    # ---- escape rooms, drive-ins, arcades, trampoline parks ----
+    {"id": "ent.outings.escape_room_tips",
+     "any": ["escape room*", "escape game*"],
+     "also": [["tip*", "advice", "first time", "strategy", "strategies", "win", "beat", "good at", "succeed",
+               "never done", "never been", "hint*", "prepare", "coworkers", "team", "how do we", "how can we"]],
+     "answers": ["Search the whole room first and pile every key, clue and code in one spot, then call out "
+                 "everything you find, since puzzles often need pieces from different corners. Split up to cover "
+                 "ground, don't force anything, and ask for a hint once you're stuck for five minutes; most "
+                 "groups that escape use a couple."]},
+    {"id": "ent.outings.drive_in_how",
+     "any": ["drive in", "drive ins"],
+     "also": [["movie*", "theater*", "theatre*", "cinema*", "film*", "screen*"]],
+     "not": ["bring", "pack", "take with", "restaurant*", "burger*", "food"],
+     "answers": ["You pay per car or per person, park facing a giant outdoor screen, and tune your car radio to the "
+                 "FM station they give you for the sound. Films start after sunset, often as a double feature, and "
+                 "there's usually a snack bar, so arrive 30 to 60 minutes early for a central spot."]},
+    {"id": "ent.outings.drive_in_bring",
+     "any": ["drive in", "drive ins"],
+     "also": [["bring", "pack", "take with", "what to take", "need"]],
+     "answers": ["Bring blankets and pillows, camping chairs if you'd like to sit outside, bug spray, a phone "
+                 "charger and a portable radio so you don't drain the car battery. Check whether outside food is "
+                 "allowed, since many drive-ins rely on their snack bar, and arrive early for a central spot."]},
+    {"id": "ent.outings.arcades",
+     "any": ["arcade", "arcades", "barcade*", "dave and busters", "dave and buster", "dave busters", "round1"],
+     "not": ["arcade game history", "first arcade game"],
+     "answers": ["Yes, arcades are back in a big way: barcades pair retro cabinets like Pac-Man and Street Fighter "
+                 "with drinks, and family centers like Dave & Buster's and Round1 add prize games, VR, air hockey "
+                 "and bowling. Most now use a reloadable game card instead of tokens, so set a budget before you "
+                 "start."]},
+    {"id": "ent.outings.trampoline_park",
+     "any": ["trampoline park*", "jump park*", "sky zone", "urban air", "trampoline place*"],
+     "answers": ["Book the party package a few weeks ahead, and have every parent sign the online waiver before the "
+                 "day, since nobody jumps without one. Most parks require their grip socks and give about an hour "
+                 "of jumping plus 30 to 45 minutes in a party room, with a separate zone for little ones."],
+     "ask": "How old is the birthday kid?"},
+    {"id": "ent.outings.activity_first_date",
+     "any": ["first date*", "date idea*", "good date", "fun date"],
+     "also": [["mini golf", "minigolf", "crazy golf", "putt putt", "bowling", "arcade*", "escape room*", "karaoke",
+               "trivia", "axe throwing", "go kart*", "ice skating", "roller skating", "museum*", "zoo",
+               "aquarium"]],
+     "answers": ["Yes, activity dates like that make great first dates: there's something to do and laugh about, so "
+                 "the conversation flows on its own, and a little friendly competition breaks the ice. Plan a "
+                 "drink or a bite afterward so you can actually talk."]},
+    # ---- theme parks ----
+    {"id": "ent.outings.coaster_fear",
+     "any": _COASTER + ["drop tower*", "big drops"],
+     "also": [["scared", "afraid", "fear*", "nervous", "anxious", "terrified", "phobia", "get over", "panic*",
+               "brave"]],
+     "answers": ["Work up to it: start with a family coaster with no loops, then try a bigger one, and sit in the "
+                 "middle of the train, where the ride feels smoothest. Keep your eyes open, breathe out or scream "
+                 "on the drops, and hold the bar. Coasters are extremely safe; the drive to the park is far "
+                 "riskier."]},
+    {"id": "ent.outings.coaster_height",
+     "any": _COASTER + ["ride*", "rides"],
+     "also": [["how tall", "height", "inches", "tall enough", "minimum height", "too short", "big enough"]],
+     "not": ["bike*", "bicycle*", "horse*", "car seat*", "booster*"],
+     "answers": ["Most big roller coasters need riders to be at least 48 inches (122 cm) tall, and the biggest "
+                 "thrill rides ask for 52 to 54 inches, while family and kiddie coasters start at about 36 to 42 "
+                 "inches. Every park lists each ride's minimum in its app and measures kids at the entrance."]},
+    {"id": "ent.outings.coaster_records",
+     "any": ["fastest roller coaster*", "fastest coaster*", "fastest ride*", "tallest roller coaster*",
+             "tallest coaster*", "biggest roller coaster*", "biggest coaster*", "scariest roller coaster*",
+             "longest roller coaster*", "highest roller coaster*", "craziest roller coaster*"],
+     "answers": ["The fastest roller coaster is Formula Rossa at Ferrari World Abu Dhabi, which launches to 149 mph "
+                 "(240 km/h) in under five seconds, and Falcon's Flight in Saudi Arabia was built to beat it. In "
+                 "the US, Top Thrill 2 at Cedar Point is the tallest and fastest, at 420 feet and 120 mph."]},
+    {"id": "ent.outings.express_pass",
+     "any": ["express pass*", "fast pass*", "fastpass*", "lightning lane*", "flash pass*", "fast track pass*",
+             "skip the line pass*", "line skip*", "genie plus", "genie"],
+     "answers": ["It's worth it on busy days: on weekends, holidays and in summer, an Express Pass or Lightning Lane "
+                 "can save hours of waiting and let you ride everything in a day. On a quiet weekday, arriving at "
+                 "opening and riding the headliners first often works just as well, so check a crowd calendar "
+                 "before you pay."]},
+    {"id": "ent.outings.rides_little_kids",
+     "any": ["rides", "ride", "attractions"],
+     "also": [["toddler*", "little ones", "little kids", "young kids", "small kids", "preschool*", "2 year old",
+               "3 year old", "4 year old", "5 year old", "small children", "young children", "little one"]],
+     "not": ["bike*", "bicycle*", "car seat*", "scooter*", "horse*", "car ride*", "long drive*"],
+     "answers": ["Little ones love carousels, teacups, kiddie coasters, boat rides and gentle dark rides; at Disney, "
+                 "Dumbo, Peter Pan's Flight, It's a Small World and Winnie the Pooh are classics. Check height "
+                 "limits before you go, use rider switch so adults can take turns on the big rides, and plan the "
+                 "day around naps."]},
+    # ---- concerts and festivals ----
+    {"id": "ent.outings.concert_bring",
+     "any": _CONCERT + ["first concert"],
+     "also": [["bring", "pack", "take with", "what to take", "need to take", "allowed in", "bag"]],
+     "not": ["festival*"],
+     "answers": ["Bring your ticket on your phone (screenshot it in case the signal is bad), ID, a charged phone and "
+                 "a small power bank, earplugs, and a card or a little cash. Check the venue's bag policy first: "
+                 "many arenas allow only small or clear bags and don't let in water bottles."],
+     "ask": "Who are you going to see?"},
+    {"id": "ent.outings.concert_arrive",
+     "any": _CONCERT,
+     "also": [["how early", "what time should", "when should i arrive", "when to arrive", "when should i get",
+               "arrive", "get there", "doors open", "line up", "queue", "start time"]],
+     "answers": ["With an assigned seat, getting there 30 to 45 minutes before the opener is plenty, and the "
+                 "headliner usually comes on an hour or more after that. For a general admission floor, fans line "
+                 "up hours early to get close, so aim for when doors open or earlier if you want the front."],
+     "ask": "Do you have a seat or a standing ticket?"},
+    {"id": "ent.outings.biggest_festival",
+     "any": ["biggest", "largest", "most famous", "most popular", "best known", "oldest"],
+     "also": [["festival", "festivals", "music festival*"]],
+     "not": ["film festival*", "food festival*"],
+     "answers": [lambda turn, ctx: (
+         "The most famous music festivals are Glastonbury in England, Coachella in California, Tomorrowland in "
+         "Belgium and Rock in Rio, while Vienna's free Donauinselfest draws around 3 million people over three "
+         "days, and Milwaukee's Summerfest bills itself as the world's largest music festival."
+         if "music" in turn.wordset or "musical" in turn.wordset else
+         "The Kumbh Mela in India is the biggest gathering on Earth: the 2025 Maha Kumbh drew hundreds of "
+         "millions of pilgrims over six weeks. For music, the biggest names are Glastonbury, Coachella, "
+         "Tomorrowland and Rock in Rio.")]},
+    {"id": "ent.outings.pick_festival",
+     "any": ["festival", "festivals", "music festival*"],
+     "also": [["pick", "choose", "which one", "decide", "first festival", "first music festival", "right one",
+               "how do i find", "which festival"]],
+     "not": ["film festival*", "food festival*"],
+     "answers": ["Start with the lineup: pick the one where you'd happily see at least five acts, then weigh size, "
+                 "camping or day tickets, and travel costs. A smaller festival is easier for a first time, with "
+                 "shorter lines and less walking, and early-bird tickets are always the cheapest."],
+     "ask": "What kind of music do you like?"},
+    {"id": "ent.outings.film_festival_tickets",
+     "any": ["film festival*", "sundance", "tribeca", "cannes", "tiff", "toronto international film festival",
+             "berlinale", "venice film festival", "movie festival*"],
+     "also": [["ticket*", "pass", "passes", "attend", "go to", "get in", "how do i", "public", "can anyone",
+               "badge*", "going to"]],
+     "answers": ["Most film festivals sell passes and single tickets to the public on their website: Sundance, "
+                 "Toronto (TIFF) and Tribeca all have public screenings, while Cannes is mostly industry-only apart "
+                 "from free open-air beach screenings. Tickets go on sale weeks ahead and premieres sell out fast, "
+                 "but standby lines at the door often get you in."]},
+    {"id": "ent.outings.karaoke_songs",
+     "any": ["karaoke"],
+     "also": [["song", "songs", "sing", "what to sing", "tune", "tunes", "track*", "pick"]],
+     "answers": ["Karaoke crowd-pleasers are Don't Stop Believin', Bohemian Rhapsody, Livin' on a Prayer, I Will "
+                 "Survive, Dancing Queen, Mr. Brightside and Sweet Caroline. For an easy solo, try I Want It That "
+                 "Way, Valerie or Mamma Mia, and group songs like Wannabe take the pressure off nervous singers."]},
+    {"id": "ent.outings.cosplay_start",
+     "any": ["cosplay*"],
+     "also": [["start*", "begin*", "how do i", "first", "new to", "get into", "tips", "how to", "ideas"]],
+     "answers": ["Pick a character you love with a simple, recognizable outfit, and start by closet cosplaying: "
+                 "build the look from thrifted clothes, a wig and a prop or two made from EVA foam or cardboard. "
+                 "Kamui Cosplay's tutorials are a great guide, and a local convention is the friendliest place to "
+                 "debut your first costume."],
+     "ask": "Which character are you thinking of?"},
+    # ---- Las Vegas shows ----
+    {"id": "ent.outings.vegas_shows",
+     "any": ["vegas", "las vegas"],
+     "also": [["show", "shows", "entertainment", "residenc*", "performance*", "cirque", "magic", "concert*",
+               "see"]],
+     "not": ["weather", "hotel*", "flight*", "wedding*", "gambl*", "casino*"],
+     "answers": ["Vegas classics are Cirque du Soleil's \"O\" at the Bellagio and Mystère at Treasure Island, "
+                 "Absinthe at Caesars Palace, and Blue Man Group at the Luxor. Check which singers have a "
+                 "residency while you're there, and the free Bellagio fountains are a great extra."],
+     "ask": "Are you after a big production or a comedy or magic show?"},
+    # ---- nights out ----
+    {"id": "ent.outings.cheap_fun",
+     "any": ["cheap", "free", "on a budget", "without spending", "low cost", "inexpensive", "not much money",
+             "no money", "broke", "budget friendly", "frugal", "spend much", "costs nothing"],
+     "also": [["fun", "things to do", "something to do", "weekend", "activities", "activity", "entertain*",
+               "bored", "night out", "date"]],
+     "not": ["app", "apps", "software", "game*", "flight*", "hotel*", "trip*", "vacation*", "travel*"],
+     "answers": ["Plenty is free or nearly free: a hike or picnic in a park, a museum's free day, your library "
+                 "(books, films, games and events), a farmers' market, an outdoor concert or movie night, a game "
+                 "night or potluck at home, or a bike ride through a part of town you've never explored."],
+     "ask": "Is it for you, a date or the family?"},
+    {"id": "ent.outings.night_ideas",
+     "any": ["friday night", "saturday night", "weekend night", "night out", "evening out", "tonight", "this evening"],
+     "also": [["fun", "something to do", "things to do", "what to do", "what can we do", "what can i do", "ideas",
+               "plans", "not a bar", "instead of a bar", "besides a bar", "other than", "isn't a bar",
+               "is not a bar"]],
+     "not": ["watch", "movie*", "film*", "cook*", "dinner", "eat", "recipe*", "sleep*", "kids", "baby", "work",
+             "study", "homework", "date", "dates", "partner", "boyfriend", "girlfriend", "wife", "husband",
+             "anniversary"],
+     "answers": ["Pick something with a built-in activity: bowling, an escape room, a comedy club, karaoke, a trivia "
+                 "night, a late museum opening, axe throwing or mini golf. For a night in, a game night or a themed "
+                 "movie and pizza night works, and local listings show live music and pop-up events."],
+     "ask": "Is it for a group of friends or a date?"},
+]
