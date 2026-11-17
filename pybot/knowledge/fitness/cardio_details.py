@@ -74,13 +74,15 @@ ENTRIES = [
              "adding miles", "increase my distance", "increase distance", "increasing distance", "run longer",
              "running longer", "longer runs", "run further", "run farther", "10 percent", "ten percent",
              "weekly miles", "miles a week", "miles per week", "km a week", "kilometers a week", "up my mileage",
-             "build up my", "add distance", "adding distance"],
+             "build up my", "add distance", "adding distance", "weekly mileage", "my mileage", "running mileage",
+             "add more miles", "adding more miles", "increase my mileage", "increasing my mileage"],
      "also": [["how", "when", "how fast", "how quickly", "how much", "safe", "safely", "ready", "too much",
                "too fast", "should i", "rule"],
               ["run", "runs", "running", "runner", "jog", "jogging", "5k", "10k", "half marathon", "marathon",
                "race", "mileage", "miles", "km"]],
      "not": ["car", "cars", "lease", "vehicle", "truck", "mpg", "gas", "fuel", "flight", "frequent flyer", "airline",
              "points", "bike", "biking", "cycling", "commute", "dog", "dogs", "used"],
+     "weight": 0.15,
      "answers": ["Add about 10% a week at most, so 10 miles this week becomes 11 next, and put most of it into your "
                  "long run rather than every run. Every third or fourth week, cut back by about a quarter so your "
                  "legs can catch up, and only add more when the day after a run feels normal, with no lingering "
@@ -93,6 +95,7 @@ ENTRIES = [
              "run on my toes", "running on my toes", "on the balls of my feet"],
      "also": [["run", "running", "runner", "runs", "jog", "jogging", "stride", "land", "landing"]],
      "not": ["high heels", "dance", "dancing", "ballet", "jump rope", "skipping rope"],
+     "weight": 0.1,
      "answers": ["You don't need to switch: studies haven't shown that landing on your forefoot prevents injuries, and "
                  "forcing it tends to shift strain to your calves and Achilles. The bigger fix is overstriding: "
                  "shorten your stride and take slightly quicker steps, about 5 to 10% more per minute, so each foot "

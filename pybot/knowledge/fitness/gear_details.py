@@ -46,6 +46,46 @@ def _foam_roller(turn, ctx):
             "spots for 20 to 30 seconds while you breathe out. Ten minutes covers calves, quads, hamstrings, glutes "
             "and upper back, it's fine to do daily, and keep it off bones, joints and your lower back.")
 
+def _mat_care(turn, ctx):
+    if turn.wordset & {"slippery", "slipping", "slip", "slips", "slide", "sliding", "grip", "sticky", "traction"}:
+        return ("New mats are often slick until the factory coating wears off: scrub it with a damp cloth and a "
+                "little coarse salt or mild soap, then let it dry. If sweaty hands are the problem, a natural rubber "
+                "or PU-topped mat grips better than PVC, and a microfiber towel on top helps in hot classes.")
+    return ("After most sessions, wipe it with water and a few drops of dish soap, or a half-and-half water and "
+            "white vinegar spray, then let it air-dry flat or hung up, out of direct sun. Skip bleach, harsh "
+            "alcohol wipes and the washing machine unless the label allows them, since they break down rubber and "
+            "PU tops.")
+
+
+def _dumbbell_weight(turn, ctx):
+    words = turn.wordset
+    tail = " The right weight lets you do 10 to 12 clean reps with the last two feeling hard."
+    if words & {"woman", "women", "female", "girl", "she", "her", "wife", "mom", "mum"}:
+        return ("Get two pairs: about 5 to 10 lb (2 to 4.5 kg) for shoulder presses, curls and lateral raises, and "
+                "15 to 20 lb (7 to 9 kg) for squats, lunges, rows and deadlifts, which use bigger muscles." + tail)
+    if words & {"man", "men", "male", "guy", "he", "him", "husband", "dad"}:
+        return ("Get two pairs: about 10 to 20 lb (4.5 to 9 kg) for shoulder presses, curls and lateral raises, and "
+                "25 to 35 lb (11 to 16 kg) for squats, lunges, rows and deadlifts, which use bigger muscles." + tail)
+    return ("Get two pairs, a light one for shoulder presses, curls and raises and a heavier one for squats, lunges "
+            "and rows. Many beginner women start around 5 to 10 lb and 15 to 20 lb, and men around 10 to 20 lb and "
+            "25 to 35 lb." + tail)
+
+
+_GUN_HOW = {"long", "minutes", "seconds", "often", "use", "using", "speed", "setting", "settings"}
+_GUN_BUY = {"worth", "buy", "which", "best", "recommend", "brand", "cheap", "money", "expensive"}
+
+
+def _massage_gun(turn, ctx):
+    words = turn.wordset
+    if words & _GUN_HOW and not words & _GUN_BUY:
+        return ("Glide it slowly over each muscle for 30 seconds to 2 minutes, starting on the lowest speed with the "
+                "round head and letting the gun's weight do the work. Five to ten minutes covers a full session, "
+                "before a workout to loosen up or after it for soreness, and keep it off bones, joints, your neck and "
+                "any injury.")
+    return ("They're worth it if you'll use them: a few minutes on sore or tight muscles eases soreness and loosens "
+            "you up for a while, much like foam rolling, though they don't speed up real recovery much. A mid-range "
+            "model around $100 to $200, like a Theragun Mini or Hypervolt Go, is plenty for most people.")
+
 
 ENTRIES = [
     {"id": "fitness.gear.adjustable_dumbbells",
@@ -125,5 +165,76 @@ ENTRIES = [
                  "Triangle or a forward fold, or sit on one cross-legged so your hips and back relax. A pair of foam "
                  "blocks costs about $10 to $20, a strap helps when you can't reach your feet, and a stack of thick "
                  "books works meanwhile."],
+     "ask": ""},
+
+    {"id": "fitness.gear.ball_as_chair",
+     "any": _BALL + ["ball chair*", "on a stability ball", "on an exercise ball", "on a yoga ball", "on a swiss ball",
+                     "on a balance ball", "on a fitness ball"],
+     "also": [["chair", "chairs", "office chair", "desk chair", "sit on", "sitting on", "sit at my desk", "desk",
+               "at work", "while working", "instead of a chair", "seat"]],
+     "not": ["dog", "dogs", "cat", "cats", "pregnan*", "labor", "labour", "birth", "baby"],
+     "weight": 0.1,
+     "answers": ["Fine in short spells, but not all day: studies find a ball doesn't burn meaningfully more calories or "
+                 "improve posture, and most people slump as they tire. Sit on it for 20 to 30 minutes at a time and "
+                 "switch back to a supportive chair, pick a size that puts your hips a little above your knees at "
+                 "desk height, or try a ball chair with a frame and backrest."],
+     "ask": ""},
+
+    {"id": "fitness.yoga.mat_care",
+     "any": ["clean", "cleaning", "wash", "washing", "disinfect*", "sanitiz*", "sanitis*", "smell*", "stink*",
+             "dirty", "mold", "mould", "slippery", "slipping", "slip", "grip", "sticky", "traction"],
+     "also": [["mat", "mats", "yoga mat*", "exercise mat*", "workout mat*", "pilates mat*"],
+              ["yoga", "pilates", "exercise", "workout", "gym", "stretching", "fitness", "hot yoga"]],
+     "not": ["bath mat*", "bathmat*", "door mat*", "doormat*", "car mat*", "floor mat*", "mouse mat*", "placemat*",
+             "kitchen mat*", "rug", "rugs", "carpet", "dog", "dogs", "cat", "cats", "shoes", "socks", "clothes",
+             "leggings", "towel", "towels", "water bottle*"],
+     "answers": [_mat_care],
+     "ask": ""},
+
+    {"id": "fitness.gear.bands_vs_weights",
+     "any": ["resistance band*", "exercise band*", "bands"],
+     "also": [["as much muscle", "as good as", "as effective", "replace", "instead of", "vs", "versus", "compared",
+               "compare", "better than", "or dumbbells", "or weights", "or free weights", "build muscle",
+               "gain muscle", "really work", "actually work", "enough"],
+              ["weights", "dumbbell", "dumbbells", "free weights", "barbell", "barbells", "gym", "lifting", "muscle",
+               "muscles", "strength"]],
+     "not": _MUSIC,
+     "answers": ["They can: studies find bands build strength and muscle about as well as weights when you push each "
+                 "set close to failure. Their limit is load, so as you get stronger you'll need heavier or doubled "
+                 "bands and slower reps, and heavy leg work like squats is easier to keep progressing with dumbbells "
+                 "or a barbell."],
+     "ask": ""},
+
+    {"id": "fitness.gear.band_door_anchor",
+     "any": ["door anchor*", "anchor", "anchors", "anchoring", "attach", "attaching", "door", "doorframe",
+             "door frame"],
+     "also": [["resistance band*", "exercise band*", "band", "bands", "tube band*", "tubing"]],
+     "not": _MUSIC + ["dog", "dogs", "cat", "cats", "rubber band*", "wedding", "watch"],
+     "answers": ["Use a door anchor, a padded strap with a foam knob: set it on the hinge side of the door, close and "
+                 "lock it, and stand on the side the door opens away from, so pulling only pushes it shut. Loop the "
+                 "band through at high, middle or low height for the move, give it a sharp tug before each set, and "
+                 "replace bands that show nicks or cracks."],
+     "ask": ""},
+
+    {"id": "fitness.gear.dumbbell_weight",
+     "any": ["dumbbell", "dumbbells"],
+     "also": [["weight", "how heavy", "what weight", "which weight", "lb", "lbs", "pound", "pounds", "kg", "kilo",
+               "kilos", "heavy"],
+              ["buy", "start", "starting", "start with", "beginner", "beginners", "first", "get", "should i", "what",
+               "which", "how"]],
+     "not": ["adjustable", "lose weight", "losing weight", "weight loss", "exercise", "exercises", "workout",
+             "workouts", "routine", "moves", "how to use", "kettlebell*", "barbell", "barbells", "vs", "versus",
+             "difference"],
+     "answers": [_dumbbell_weight],
+     "ask": ""},
+
+    {"id": "fitness.gear.massage_gun",
+     "any": ["massage gun*", "percussion gun*", "percussive", "theragun*", "hypervolt*", "percussion massager*",
+             "muscle gun*"],
+     "also": [["worth", "buy", "use", "using", "how", "should", "good", "help", "helps", "recommend", "best", "which",
+               "work", "does", "do", "is", "are", "can"]],
+     "not": ["pregnan*", "dog", "dogs", "cat", "cats", "baby"],
+     "weight": 0.15,
+     "answers": [_massage_gun],
      "ask": ""},
 ]

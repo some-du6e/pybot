@@ -87,6 +87,20 @@ def _beyond_scale(turn, ctx):
                  "snacks often hide a few hundred calories a day.")
     return body
 
+def _need_spotter(turn, ctx):
+    words = turn.wordset
+    if words & {"dumbbell", "dumbbells"}:
+        return ("Usually not: with dumbbells you can lower them to your chest and drop them to the sides if a rep "
+                "fails, so most people press them alone. A spotter helps when you go really heavy, and they should "
+                "help at your wrists, not your elbows.")
+    if words & {"squat", "squats", "squatting"}:
+        return ("Not if you squat in a power rack with the safety bars set just below your lowest point: if a rep "
+                "fails, you sit down and let the bar rest on them. Without safeties, use a spotter or stop a couple "
+                "of reps short of failure.")
+    return ("For a barbell bench press, have a spotter or safety arms whenever you push near failure. Alone, bench in "
+            "a rack with the safeties set just below your chest, leave the collars off so you can tip the plates "
+            "off, and stop a rep or two before failure. Dumbbell presses are a safe solo option.")
+
 
 ENTRIES = [
     {"id": "fitness.lift.machine_setup",
@@ -127,7 +141,8 @@ ENTRIES = [
      "ask": ""},
 
     {"id": "fitness.lift.full_body_often",
-     "any": ["full body", "total body", "whole body"],
+     "any": ["full body", "total body", "whole body", "full body workout*", "full body session*",
+             "full body routine*", "full body training", "full body day*", "total body workout*"],
      "also": [["how often", "how many times", "how many days", "how many sessions", "times a week", "days a week",
                "times per week", "days per week", "every day", "everyday", "daily", "back to back", "in a row",
                "each week", "a week", "per week"],
@@ -189,5 +204,18 @@ ENTRIES = [
      "not": ["dog", "dogs", "cat", "cats", "baby", "kitchen scale", "luggage", "suitcase", "fish", "piano", "music",
              "scale model", "pay scale", "richter"],
      "answers": [_beyond_scale],
+     "ask": ""},
+
+    {"id": "fitness.lift.need_spotter",
+     "any": ["need a spotter", "need a spot", "need someone to spot", "spotter necessary", "without a spotter",
+             "without a spot", "no spotter", "bench alone", "bench press alone", "lift alone", "lifting alone",
+             "squat alone", "bench by myself", "lift by myself", "lifting by myself", "squat by myself",
+             "bench on my own", "lift on my own", "lifting on my own", "squat on my own", "safe to bench",
+             "safely bench", "bench safely", "train alone", "training alone"],
+     "also": [["bench", "bench press", "benching", "squat", "squats", "squatting", "dumbbell", "dumbbells", "barbell",
+               "press", "lift", "lifting", "heavy", "weights"]],
+     "not": ["motivat*", "lonely", "friends", "boring", "period", "pregnan*"],
+     "weight": 0.05,
+     "answers": [_need_spotter],
      "ask": ""},
 ]

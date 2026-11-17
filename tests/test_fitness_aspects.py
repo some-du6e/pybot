@@ -43,6 +43,19 @@ ROUTES = [
      "fitness.together.new_teammates"),
     ("I always lose my temper at the umpire during softball games. How do I stay calm?",
      "fitness.together.losing_temper"),
+    ("Is it okay to sit on a stability ball at my desk all day?", "fitness.gear.ball_as_chair"),
+    ("What's the best way to clean a sweaty yoga mat?", "fitness.yoga.mat_care"),
+    ("My new yoga mat is so slippery. How do I fix it?", "fitness.yoga.mat_care"),
+    ("Can resistance bands replace free weights for building muscle?", "fitness.gear.bands_vs_weights"),
+    ("How do I attach my resistance band to a door?", "fitness.gear.band_door_anchor"),
+    ("What weight dumbbells should a beginner woman buy?", "fitness.gear.dumbbell_weight"),
+    ("Are massage guns worth it for runners?", "fitness.gear.massage_gun"),
+    ("Do I need a spotter for dumbbell presses?", "fitness.lift.need_spotter"),
+    ("Is it safe to bench press alone at home?", "fitness.lift.need_spotter"),
+    ("How much cardio should I do each week to stay healthy?", "fitness.dose.weekly_minutes"),
+    ("Should I stretch before or after lifting weights?", "fitness.stretch.before_after"),
+    ("Are paid workout apps worth it or are the free ones enough?", "fitness.apps.paid_worth"),
+    ("Which app should I use to log my lifts at the gym?", "fitness.apps.lifting_log"),
 ]
 
 # Same words, other topics: none of these may reach the entries above.
@@ -60,6 +73,10 @@ NEAR_MISSES = [
     "My teen wants a part-time job. How do we help her find one?",
     "How do I lose weight after losing my job?",
     "Is James Bond a good team player in the films?",
+    "How do I clean my bath mat?",
+    "How do I cancel my fitness app subscription?",
+    "How many hours a week should I work at my job?",
+    "Should I stretch before bed?",
 ]
 
 ENTRIES = {entry for _, entry in ROUTES}
@@ -88,6 +105,9 @@ class FitnessAspectsTest(unittest.TestCase):
         self.assertEqual(reply.note, "fitness.progress.beyond_scale")
         self.assertTrue(reply.text.startswith("Probably not."))
         self.assertIn("log your food", reply.text)
+
+    def test_massage_gun_how_long_gets_minutes(self):
+        self.assertIn("30 seconds", self.ask("How long should I use a massage gun on my calves?").text)
 
     def test_kettlebell_weight_follows_who_asks(self):
         self.assertIn("16 kg", self.ask("What kettlebell weight should my husband start with?").text)
