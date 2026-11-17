@@ -4,6 +4,8 @@ remodels. An empty cell ("cost": "") leaves that aspect to the knowledge entry t
 it (home.improve.remodel_cost, home.improve.remodel_start, home.repair.caulk). Prices are rough US
 figures."""
 
+DONE = " (\\w+ ){0,2}(installed|put in|put up|fitted|replaced|redone|laid|done)"  # "have a ceiling fan installed", "get the floors done"
+
 REDO = (r"(remodel|remodeling|remodelling|remodeled|renovate|renovating|renovated|redo|redoing|gut|gutting|overhaul"
         r"|overhauling|redesign|redesigning|rebuild|rebuilding|refit|refitting)")
 
@@ -35,7 +37,7 @@ PROJECTS = [
     {"id": "tile_backsplash",
      "names": [r"(tile|tiling|retile|re tile|install|installing|put up|putting up|put in|putting in|add|adding|redo"
                r"|redoing|replace|replacing|new|change|changing|update|updating|choose|choosing|pick|picking) ~(kitchen )?"
-               r"backsplash\w*", r"backsplash (tile|tiles|tiling|ideas|options|installation)"],
+               r"backsplash\w*", r"backsplash (tile|tiles|tiling|ideas|options|installation)", r"backsplash" + DONE],
      "not": [r"peel and stick", r"stick on", r"self adhesive"],
      "words": "backsplash tile tiles kitchen wall walls counter",
      "how": "Switch off the power and remove the outlet covers, clean the wall and mark a level line just above the "
@@ -63,6 +65,7 @@ PROJECTS = [
                r"~(caulk|caulking|sealant|silicone)"],
      "not": [r"clean\w* (\w+ ){0,2}caulk\w*"],
      "words": "caulk caulking tub bathtub shower sink silicone sealant joint bead mold mould",
+     "how": "",  # home.repair.caulk
      "which": "Use 100% silicone caulk labeled for kitchens and baths, with a mildew-resistant additive, such as GE "
               "Advanced Silicone or DAP 100% Silicone: it stays flexible and waterproof far longer than acrylic latex. "
               "Siliconized acrylic is easier to smooth and can be painted, but it won't last as long in a wet tub "
@@ -99,7 +102,7 @@ PROJECTS = [
 
     {"id": "replace_faucet",
      "names": [r"(replace|replacing|install|installing|change|changing|swap|swapping|put in|putting in|upgrade|upgrading"
-               r"|fit|fitting) ~(faucet|faucets|tap|taps|mixer tap|mixer taps)"],
+               r"|fit|fitting) ~(faucet|faucets|tap|taps|mixer tap|mixer taps)", r"(new )?(faucet|faucets)" + DONE],
      "not": [r"drip\w*", r"leak\w*", r"washers?", r"cartridges?", r"aerators?", r"bathtub", r"tub"],
      "words": "faucet faucets tap taps sink kitchen bathroom water lines",
      "how": "Shut off the hot and cold valves under the sink and open the faucet to drain it. Disconnect the supply "
@@ -122,7 +125,7 @@ PROJECTS = [
                r"|lighting fixtures?|ceiling lights?|ceiling fixtures?|ceiling lamps?|pendant lights?|pendant lamps?"
                r"|pendants|chandeliers?|wall sconces?|sconces?|vanity lights?|vanity lighting|flush mount\w*|semi flush"
                r"\w*|light fittings?)", r"(light fixture|chandelier|pendant light|ceiling light) (installation|replacement"
-               r"|swap)"],
+               r"|swap)", r"(light fixture|light fixtures|chandelier|pendant light|pendant lights|ceiling light)" + DONE],
      "not": [r"bulbs?", r"christmas", r"string lights?", r"fairy lights?"],
      "words": "light lights fixture fixtures ceiling wire wires wiring electrical box breaker",
      "how": "Switch off the breaker, not just the wall switch, and check the wires with a non-contact voltage tester. "
@@ -148,6 +151,10 @@ PROJECTS = [
      "words": "kitchen kitchens remodel renovation cabinets counters layout",
      "start": "",
      "cost": "",
+     "ideas": "Popular looks right now are warm wood or two-tone cabinets, such as white uppers with wood or green "
+              "lowers, quartz counters with a simple slab or handmade-look tile backsplash, open shelves on one wall, "
+              "a big island with seating, and brushed brass or matte black hardware. Popular upgrades are a walk-in "
+              "pantry, panel-front appliances and under-cabinet lighting.",
      "how": "Start with what doesn't work in your kitchen now and a firm budget with 10 to 20% set aside for surprises. "
             "Keeping the sink, stove and fridge where they are saves thousands, so decide the layout early, then "
             "storage, counter space and lighting. Choose durable materials such as quartz counters, plywood "
@@ -178,6 +185,10 @@ PROJECTS = [
      "words": "bathroom bathrooms bath shower tub vanity toilet tile",
      "start": "",
      "cost": "",
+     "ideas": "Popular bathroom looks right now are walk-in showers with glass panels instead of a tub, large-format or "
+              "handmade-look tile, floating vanities in warm wood, brushed brass or matte black fixtures, and soft "
+              "greens, warm whites and earthy tones. Heated floors, a lit mirror and a niche in the shower wall are "
+              "the most popular upgrades.",
      "how": "Decide early whether the toilet, shower and sink stay where they are, because moving plumbing is the "
             "biggest cost. Set a budget with 15 to 20% extra, then plan ventilation (an exhaust fan vented outside), "
             "waterproofing behind any tile, good lighting at the mirror, storage and non-slip flooring. Order the "

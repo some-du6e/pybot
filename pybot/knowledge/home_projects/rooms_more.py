@@ -123,6 +123,10 @@ ROOMS = [
                 "clothes, and a fold-down drying rack on the wall. A slim rolling cart fits between the washer and "
                 "dryer, labeled bins hold supplies, and a three-section hamper sorts loads before washing. A "
                 "countertop over front-loaders gives you a folding surface.",
+     "functional": "Set it up in the order you work: a sorting hamper by the washer, detergent on a shelf right above "
+                   "it, a rod or fold-down rack for drying next to the dryer, and a counter or table for folding. A "
+                   "slim rolling cart in the gap beside the machines and a small bin for lint save steps, and a "
+                   "countertop over front-loaders doubles as the folding station.",
      "update": "Light, cheerful paint, a peel-and-stick backsplash or wallpaper behind the machines, open shelves "
                "with matching baskets and a new light fixture change it quickly. Add a countertop over front-loaders "
                "for folding, a washable rug, and hooks or a rod for drying."},
@@ -154,4 +158,13 @@ ROOMS = [
                 "a few labeled bins per child, and hooks at their own height. Bunk beds with drawers or under-bed "
                 "boxes, a tall bookcase between the beds and over-the-door organizers add space without crowding the "
                 "floor."},
+
+    {"id": "mantel",
+     "names": [r"mantels?", r"mantelpieces?", r"mantles?", r"fireplace (shelf|surround)"],
+     "not": [r"earth'?s mantle", r"mantle (rock|plume|convection|layer)", r"take up the mantle"],
+     "words": "mantel mantle fireplace",
+     "decorate": "Start with one anchor piece centered or set a little off-center, like a large mirror, framed art or a "
+                 "round wreath, then add smaller things in groups of three at different heights: candlesticks, a vase "
+                 "with branches, a stack of books and a small plant. Leave some empty space, swap a few pieces with the "
+                 "seasons, and keep the colors tied to the room."},
 ]

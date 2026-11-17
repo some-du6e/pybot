@@ -110,6 +110,10 @@ ROOMS = [
                "framed mirror over the old one, and a new shower head, keeping the original to put back. "
                "Peel-and-stick tiles or decals cover dated floors or walls, and adhesive hooks and an over-the-toilet "
                "shelf add storage without drilling.",
+     "accessible": "Start with grab bars by the toilet and in the shower, screwed into studs, and a non-slip mat or "
+                   "strips in the tub. A shower chair and a handheld shower head make bathing safer, a raised toilet "
+                   "seat or comfort-height toilet helps with standing up, and a walk-in shower or a tub cut-out removes "
+                   "the biggest step. Add a night-light and lever handles on the taps.",
      "kids": "Set the water heater to 49 C (120 F) to prevent scalds, put a non-slip mat in the tub and a sturdy step "
              "stool at the sink, and lock away medicines, razors and cleaners. A toilet lock and a soft spout cover "
              "help with toddlers, and never leave a young child alone in the bath, even for a moment.",
@@ -130,10 +134,12 @@ ROOMS = [
              "string lights if you like. Then add softness and texture: a big rug, a throw and cushions on the sofa, "
              "curtains hung high, plants, and art or photos that mean something to you. A tidy entry with a hook "
              "for your keys makes it feel like home the moment you walk in.",
-     "bigger": "Divide it into zones so it reads as several rooms: a rug under the seating area, an open bookcase or "
-               "curtain to screen the bed, and a pendant or lamp marking the dining spot. Choose furniture on legs, a "
-               "sofa bed or daybed if you need guest space, a bed with storage, and a big mirror opposite the window, "
-               "and keep one color palette throughout so it flows.",
+     # Zoning is studio advice; other apartments get home.decor.look_bigger.
+     "bigger": [(r"studios?|one room|single room|open plan|bachelor|dorm", "Divide it into zones so it reads as several "
+                 "rooms: a rug under the seating area, an open bookcase or curtain to screen the bed, and a pendant or "
+                 "lamp marking the dining spot. Choose furniture on legs, a sofa bed or daybed if you need guest space, "
+                 "a bed with storage, and a big mirror opposite the window, and keep one color palette throughout so it "
+                 "flows."), ("", "")],
      "quiet": "Soften the hard surfaces with rugs on felt pads, heavy curtains, and a bookcase or upholstered "
               "headboard against the shared wall, which all absorb sound. Seal gaps with weatherstripping and a door "
               "sweep on the front door, and use a white-noise machine or fan to mask voices and footsteps. If the "

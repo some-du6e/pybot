@@ -20,6 +20,7 @@ PROJECTS = [
                r"|vanities)", FOR + r"(cabinets|cupboards|vanity|vanities)", r"(cabinets|cupboards|vanity) (\w+ ){0,2}(re)?paint(ed|ing)?", r"cabinet paint\w*"],
      "not": ART,
      "words": WORDS + "cabinet cabinets cupboards doors kitchen",
+     "how": "",  # home.project.paint_cabinets
      "which": "Use a hard-curing cabinet enamel rather than wall paint: a waterborne alkyd or urethane enamel such as "
               "Benjamin Moore Advance or Sherwin-Williams Emerald Urethane, in satin or semi-gloss so it wipes clean. "
               "Under it, use a bonding primer, or a shellac or oil-based one like Zinsser BIN or Cover Stain over "
@@ -75,6 +76,7 @@ PROJECTS = [
                r"|staining|sand|sanding|redo|redoing) ~" + FURNITURE],
      "not": ART + [r"floors?", r"deck", r"paint\w*"],
      "words": WORDS + "furniture wood wooden piece drawers finish stain varnish",
+     "how": "",  # home.furniture.refinish
      "tools": "A screwdriver for the hardware, a chemical stripper with a plastic scraper or a random-orbit sander with "
               "80, 120 and 220-grit discs, steel wool for curved parts, a tack cloth, gloves and a mask. Then stain if "
               "you want a new color, rags or a natural-bristle brush, and a finish such as wipe-on polyurethane, "

@@ -88,6 +88,26 @@ class HomeProjectCellsTest(unittest.TestCase):
         self.says("Any tips for putting together an IKEA wardrobe?", "flatpack.how", "anti-tip")
         self.says("What are some easy DIY projects for beginners around the house?", "diy_projects.ideas", "raised garden")
 
+    def test_more_jobs(self):
+        self.says("We might take out the wall between our kitchen and dining room. What do we need to know?",
+                  "remove_wall.plan", "load-bearing")
+        self.says("Should we refinish our old kitchen cabinets or just replace them?", "kitchen_cabinets.choose",
+                  "plywood")
+        self.says("Would a kitchen island be a good idea in a narrow kitchen?", "kitchen_island.worth", "42 inches")
+        self.says("We're thinking of turning the garage into a bedroom. How much does that cost?", "garage_convert.cost",
+                  "$10,000")
+        self.says("How do I build a paver patio?", "patio_build.how", "polymeric sand")
+        self.says("Is swapping a light switch for a dimmer something I can do myself?", "switch_outlet.diy", "breaker")
+        self.says("How long does it take to replace a toilet?", "replace_toilet.time", "two to three hours")
+        self.says("How much does it cost to have a ceiling fan installed?", "ceiling_fan.cost", "electrician")
+        self.says("Is it a good idea to paint the knotty pine paneling in our den?", "paint_paneling.worth", "primer")
+        self.says("How can I soundproof the spare room so my son can play drums?", "soundproof_music.how", "Green Glue")
+        self.says("We want to build a garden shed. What should we know first?", "shed.plan", "permit")
+        self.says("We are remodeling our kitchen. What are some popular design ideas?", "kitchen_remodel.ideas", "two-tone")
+        self.says("We're ripping out the carpet in our bedroom. What should we replace it with?", "flooring.which", "cork")
+        self.says("How high should I hang a mirror over the bathroom sink?", "hang_mirror.height", "15 to 25 cm")
+        self.says("How do I turn my attic into a bedroom?", "attic_convert.how", "headroom")
+
     def test_rooms(self):
         self.says("How can I make our guest bedroom feel more welcoming?", "guest_room.cozy", "Wi-Fi")
         self.says("Any ideas to make a tiny bathroom feel bigger?", "bathroom.bigger", "floating vanity")
@@ -110,6 +130,11 @@ class HomeProjectCellsTest(unittest.TestCase):
         self.says("How can I make my entryway more inviting?", "entryway.cozy", "mirror")
         self.says("How can I make my small kitchen more functional?", "kitchen.functional", "zones")
         self.says("How can we get more privacy in our backyard?", "yard.private", "arborvitae")
+        self.says("We need to make our bathroom wheelchair accessible. Where do we start?", "bathroom.accessible",
+                  "grab bars")
+        self.says("How do I make our laundry room more efficient?", "laundry_room.functional", "sorting hamper")
+        self.says("Our long hallway looks so boring. How can we decorate it?", "entryway.cozy", "runner")
+        self.says("Any ideas for styling a fireplace mantel?", "mantel.decorate", "groups of three")
         self.says("My teenager's bedroom still looks like a kid's room. How can we make it more grown-up?",
                   "kids_room.update", "accent wall")
         self.says("I'm looking for an easy weekend project to spruce up my home. Any ideas?", "diy_projects.ideas",
@@ -124,6 +149,9 @@ class HomeProjectCellsTest(unittest.TestCase):
                       "How do I organize my closet? It's a disaster.",
                       "Is wallpaper a good idea in a small bathroom?",
                       "How can I make my small kitchen feel bigger?",
+                      "How can I make my small apartment feel more spacious?",
+                      "How do I hang curtains at the right height?",
+                      "How long does it take to install a ceiling fan myself? Is it safe to do?",
                       "We're painting the nursery. What kind of paint should we use for the crib?",
                       "I'm renting and want to decorate without losing my deposit. Any tips?",
                       "How do I build a raised garden bed?",
@@ -150,7 +178,11 @@ class HomeProjectCellsTest(unittest.TestCase):
                       "I'm painting my living room. What color curtains go with sage green walls?",
                       "How long should I wait between coats when painting my bedroom?",
                       "How do I hang Christmas lights on my porch?",
-                      "How do I deal with office politics at work?")
+                      "How do I deal with office politics at work?",
+                      "How do I climb a rock wall at the gym?",
+                      "What is the Earth's mantle made of?",
+                      "How do I switch careers at 40?",
+                      "My dog sheds a lot. How do I keep up with it?")
 
     def test_rows_and_cells(self):
         projects, rooms = H._load()
@@ -160,7 +192,7 @@ class HomeProjectCellsTest(unittest.TestCase):
             for key, cell in r.items():
                 if key.startswith("_") or key in ("id", "names", "not", "words") or not cell:
                     continue
-                for text in [t for _, t in cell] if isinstance(cell, list) else [cell]:
+                for text in [t for _, t in cell if t] if isinstance(cell, list) else [cell]:
                     self.assertTrue(120 <= len(text) <= 450, "%s.%s is %d chars" % (r["id"], key, len(text)))
 
 

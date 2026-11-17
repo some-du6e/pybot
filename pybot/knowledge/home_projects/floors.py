@@ -1,6 +1,8 @@
 """Floor jobs for pybot/modules/home_projects.py: vinyl plank and laminate, tile, refinishing hardwood,
 and new flooring of any kind. The narrow rows come first. Prices are rough US figures."""
 
+DONE = " (\\w+ ){0,2}(installed|put in|put up|fitted|replaced|redone|laid|done)"  # "have a ceiling fan installed", "get the floors done"
+
 LAY = (r"(install|installing|installed|lay|laying|put down|putting down|put in|putting in|replace|replacing|redo|redoing"
        r"|fit|fitting|change|changing|get|getting|add|adding|new|switch to|switching to|go with)")
 NOT_FLOOR = [r"floor (lamps?|plans?|mats?|cushions?|pillows?|rugs?|length|space|exercises?|routine)",
@@ -8,11 +10,20 @@ NOT_FLOOR = [r"floor (lamps?|plans?|mats?|cushions?|pillows?|rugs?|length|space|
              r"(first|second|third|ground|top|upper|lower|bottom|main) floor", r"on the floor", r"countertops?",
              r"counters?", r"worktops?", r"cabinets?"]
 
+PICKS = ("Pick by room: waterproof luxury vinyl plank or porcelain tile for kitchens, bathrooms and basements, hardwood "
+         "or engineered wood for living areas, and carpet for bedrooms if you want warmth underfoot. Laminate is the "
+         "budget wood look for dry rooms, and vinyl plank is the most forgiving with kids and pets.")
+CARPET_SWAP = ("Popular swaps for bedroom carpet are engineered hardwood or laminate, which look like wood and work with a "
+               "big area rug for warmth, luxury vinyl plank, which is quiet, soft-ish and waterproof, and cork, which is "
+               "warm and springy underfoot. Hardwood under old carpet is worth checking for first, since refinishing it "
+               "costs less than a new floor.")
+
 PROJECTS = [
     {"id": "vinyl_plank",
      "names": [LAY + r" ~(vinyl plank|vinyl planks|luxury vinyl|lvp|lvt|vinyl flooring|vinyl floors?|laminate|laminate "
                r"flooring|laminate floors?|floating floors?|click lock floor\w*|click floor\w*)",
-               r"(vinyl plank|luxury vinyl|lvp|laminate) (floor\w*|planks?)"],
+               r"(vinyl plank|luxury vinyl|lvp|laminate) (floor\w*|planks?)",
+               r"(vinyl plank|luxury vinyl|lvp|laminate)( floor\w*)?" + DONE],
      "not": NOT_FLOOR,
      "words": "floor floors flooring plank planks vinyl laminate lvp subfloor room boards",
      "how": "Let the planks sit in the room for 48 hours, then make sure the subfloor is clean, dry and flat, and lay "
@@ -92,13 +103,13 @@ PROJECTS = [
              "a third of that."},
 
     {"id": "flooring",
-     "names": [LAY + r" ~(flooring|floors|floor)", r"(flooring|floor) (installation|replacement|project)"],
+     "names": [LAY + r" ~(flooring|floors|floor)", r"(flooring|floor) (installation|replacement|project)",
+               r"(replace|replacing|rip|ripping|pull|pulling|tear|tearing|get rid of|getting rid of) (out |up )?~(carpet"
+               r"|carpets|carpeting)", r"(new )?(floors|flooring)" + DONE],
      "not": NOT_FLOOR + [r"(tile|tiles|vinyl|laminate|hardwood|carpet|wood) (\w+ )?(floor|floors|flooring)"],
-     "words": "floor floors flooring room house",
-     "which": "Pick by room: waterproof luxury vinyl plank or porcelain tile for kitchens, bathrooms and basements, "
-              "hardwood or engineered wood for living areas, and carpet for bedrooms if you want warmth underfoot. "
-              "Laminate is the budget wood look for dry rooms, and vinyl plank is the most forgiving with kids and "
-              "pets.",
+     "words": "floor floors flooring room house carpet carpets carpeting",
+     "which": [(r"carpet\w*", CARPET_SWAP), ("", PICKS)],
+     "ideas": [(r"carpet\w*", CARPET_SWAP), ("", PICKS)],
      "diy": "It depends on the type: click-together vinyl plank and laminate are the most DIY-friendly floors, tile is "
             "a moderate project that rewards patience, and nail-down hardwood, glue-down floors and carpet are best "
             "left to installers. Hire a pro too if the subfloor is uneven, damaged or squeaky, since that has to be "

@@ -8,11 +8,14 @@ HANG = (r"(hang|hangs|hanging|hung|put up|putting up|install|installing|installe
 PROJECTS = [
     {"id": "hang_mirror",
      "names": [HANG + r" ~(mirror|mirrors)"],
-     "words": "mirror mirrors heavy wall walls plaster drywall holes hole drill drilling nails screws",
+     "words": "mirror mirrors heavy wall walls plaster drywall holes hole drill drilling nails screws sink vanity dresser sofa couch bed headboard fireplace mantel console sideboard table",
      "how": "Never trust one nail with a heavy mirror: screw into a stud, or use two heavy-duty anchors such as "
             "snap-toggle bolts rated for at least twice its weight, which is usually printed on the back. A French "
             "cleat or two D-rings on two hooks keeps it level. Hang it with its center about 145 to 150 cm (57 to 60 "
             "inches) up, or 15 to 25 cm (6 to 10 inches) above a sink or dresser.",
+     "height": "Hang a mirror so its center sits about 145 to 150 cm (57 to 60 inches) from the floor, or so the top "
+               "third reflects faces at standing eye level. Over a sink, vanity or dresser, leave 15 to 25 cm (6 to 10 "
+               "inches) between the furniture and the bottom of the frame, and center it on the piece below.",
      "nodrill": "Lean a big floor mirror against the wall with a small adhesive strip or furniture strap behind the "
                 "top, or stand one on a dresser or mantel. Light, frameless mirrors under about 2 kg (5 lb) can go up "
                 "with heavy-duty Command strips on smooth painted walls. Anything heavier needs screws, which leave "
@@ -22,11 +25,15 @@ PROJECTS = [
      "names": [r"gallery walls?", r"(picture|photo|frame) walls?", r"(group|cluster|collection|arrangement) of (frames"
                r"|pictures|photos|prints|art)", HANG + r" ~(several|multiple|lots of|a bunch of|a group of|a few|many) "
                r"(frames|pictures|photos|prints|posters)"],
-     "words": "frames frame pictures photos art prints layout wall walls",
+     "words": "frames frame pictures photos art prints layout wall walls sink vanity dresser sofa couch bed headboard fireplace mantel console sideboard table",
      "how": "Lay the frames out on the floor first, or trace each one on kraft paper and tape the templates to the "
             "wall so you can shuffle the layout. Start with the largest piece at eye level, with its center about 145 "
             "cm (57 inches) up, keep 5 to 8 cm (2 to 3 inches) between frames and build outward. Matching frames or "
             "one shared color make a mix of art look planned.",
+     "height": "Treat the whole group as one big picture: its center should sit about 145 cm (57 inches) from the floor, "
+               "and over a sofa or console its lowest frames should be 20 to 25 cm (8 to 10 inches) above the furniture. "
+               "Keep 5 to 8 cm (2 to 3 inches) between frames and make the group about two thirds the width of the "
+               "furniture below.",
      "ideas": "Popular layouts are a tight grid of matching frames, a salon-style mix of sizes around one big "
               "centerpiece, a row lined up along the top or center of the frames above a sofa, and a staircase wall "
               "that rises with the steps. Mix art, family photos and a small mirror or textile, and keep one color "
@@ -37,7 +44,11 @@ PROJECTS = [
                r"|posters?|paintings?|canvas|canvases|wall art|wall decor|tapestry|tapestries)"],
      "not": [r"christmas", r"lights"],
      "words": "art artwork picture pictures photo photos frame frames poster posters print prints painting paintings "
-              "wall walls holes hole drill drilling nails screws",
+              "wall walls holes hole drill drilling nails screws sink vanity dresser sofa couch bed headboard fireplace mantel console sideboard table",
+     "how": "",  # home.decor.hang_art
+     "height": "Hang art so its center sits about 145 to 150 cm (57 to 60 inches) from the floor, the average eye level "
+               "galleries use. Over a sofa, bed or console, leave 20 to 25 cm (8 to 10 inches) between the furniture "
+               "and the bottom of the frame, and pick a piece, or group, about two thirds as wide as the furniture.",
      "tools": "A hammer and picture hooks or nails cover most frames; use a drill and wall anchors, or a stud, for "
               "anything over about 9 kg (20 lb). Add a level, a tape measure, a pencil and painter's tape to mark the "
               "spot. D-rings and picture wire on the back make hanging easier.",
@@ -52,6 +63,7 @@ PROJECTS = [
      "not": [r"shower curtains?", r"stage", r"theat(er|re)"],
      "words": "curtain curtains rod rods drapes window windows bracket brackets panels holes hole drill drilling "
               "screws wall walls",
+     "height": "",  # home.decor.curtain_height
      "how": "Mount the rod 10 to 15 cm (4 to 6 inches) above the window frame, or halfway to the ceiling, and 10 to "
             "25 cm (4 to 10 inches) past each side so open panels don't block the glass. Screw the brackets into "
             "studs or wall anchors, add a center bracket on rods longer than about 150 cm (60 inches), and choose "
@@ -95,6 +107,7 @@ PROJECTS = [
                r"(wallpaper|wall paper) (\w+ ){0,2}(removal|off|down)"],
      "not": [r"(phone|computer|desktop|laptop|screen|iphone|android)"],
      "words": "wallpaper paper wall walls glue paste",
+     "how": "",  # home.improve.wallpaper_remove
      "tools": "A scoring tool, a spray bottle or garden sprayer with hot water and a little fabric softener or a "
               "remover like DIF, a wide scraper, drop cloths and towels along the baseboards, and a sponge to wash off "
               "the old paste. For stubborn or painted-over paper, rent or buy a wallpaper steamer.",
@@ -204,6 +217,7 @@ PROJECTS = [
                r"floating shel(f|ves)", r"wall shelving"],
      "not": [r"shelf life", r"elf on the shelf", r"off the shelf"],
      "words": "shelf shelves shelving bracket brackets wall walls drywall stud studs anchor anchors heavy books",
+     "how": "",  # home.improve.hang_shelves
      "tools": "A stud finder, a drill with bits, a level (a 60 cm, 24 inch, one is ideal), a tape measure and pencil, "
               "screws long enough to go 3 to 4 cm (1.5 inches) into the studs, and wall anchors rated for the load "
               "where there's no stud: snap-toggle or toggle bolts for heavy shelves, since plastic plugs only hold "

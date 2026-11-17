@@ -57,6 +57,7 @@ PROJECTS = [
      "names": [r"raised (garden |vegetable |veggie |planter |flower )?beds?", r"(build|building|make|making|built) "
                r"~(garden bed|garden beds|planter box|planter boxes|garden box|garden boxes|veggie bed|vegetable bed)"],
      "words": "bed beds garden soil wood boards lumber cedar vegetables",
+     "how": "",  # home.garden.raised_beds
      "cost": "A DIY 4 by 8 foot bed costs about $60 to $250 for the lumber and screws, cheapest in untreated pine and "
              "dearest in cedar, plus $50 to $200 for soil, since it holds about a cubic yard at 30 cm (12 inches) "
              "deep. Metal kits run about $70 to $250 and last the longest.",
@@ -97,6 +98,7 @@ PROJECTS = [
                r"|decking)", r"deck (build|building|project|installation)", r"new deck"],
      "not": NOT_DECK,
      "words": "deck decks decking backyard boards wood composite",
+     "how": "",  # home.project.deck
      "which": "The main choices are pressure-treated pine, the cheapest, which needs sealing every two to three years, "
               "cedar or redwood, prettier and naturally rot-resistant at a middle price, composite such as Trex, "
               "which costs more up front but needs no staining and lasts 25 years or more, and tropical hardwoods "
