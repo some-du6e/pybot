@@ -94,3 +94,14 @@ class ComfortSettingTest(unittest.TestCase):
         for msg in self.OTHERS:
             with self.subTest(msg=msg):
                 self.assertNotEqual(Bot(seed=1).respond(msg).note, "fashion.comfort.setting")
+
+
+class InterviewDressCodeTest(unittest.TestCase):
+    """A dress-code definition asked before an interview says whether it suits one."""
+
+    def test_interview_tie_in(self):
+        c = Bot(seed=1).respond("I have a job interview on Monday. What is business attire for women?")
+        self.assertEqual(c.note, "fashion.occasion.business_gendered")
+        self.assertIn("For an interview", c.text)
+        c = Bot(seed=1).respond("What does business attire mean for men?")
+        self.assertNotIn("interview", c.text)

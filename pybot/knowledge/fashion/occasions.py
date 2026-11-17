@@ -151,6 +151,15 @@ _BUSINESS = {
 }
 
 
+# "I'm going to a job interview. What is business attire for men?": say whether it suits one.
+_FOR_INTERVIEW = {
+    "formal": "For an interview it's the safest choice, and navy or charcoal with a white shirt rarely goes wrong; "
+              "at a casual company, a blazer with chinos is enough.",
+    "casual": "It suits most office interviews, and when in doubt, dress one step up.",
+    "smart": "It suits an interview at a relaxed company; add a blazer if you're unsure.",
+}
+
+
 def _business(turn, ctx):
     g = _gender(turn)
     if has_phrase(turn, ["smart casual"]):
@@ -159,9 +168,11 @@ def _business(turn, ctx):
         code = "casual"
     else:
         code = "formal"
-    if g:
-        return _BUSINESS[(code, g)]
-    return ""
+    if not g:
+        return ""
+    if has(turn, ["interview", "interviews", "interviewing"]):
+        return _BUSINESS[(code, g)] + " " + _FOR_INTERVIEW[code]
+    return _BUSINESS[(code, g)]
 
 
 NOT_WEDDING = ["wedding dress*", "wedding gown*", "bride", "brides", "bridal", "bridesmaid*", "groom", "grooms",
