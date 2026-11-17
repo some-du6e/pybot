@@ -133,6 +133,11 @@ _ASKS = (
                          + r"(?:" + _HAPPEN_WORDS + r"|(?:is|are|was|were|get|gets) " + _FORMED + r")(?: .+)?$")),
     ("cause", re.compile(r".*(?:^| )(?:know|wonder|wondering|wondered|sure|curious|explain|tell me|understand|idea|learn"
                          r"|learning|figure out) why " + _WHO + r" " + _OFTEN + r"(?:(?:have|get|need) )?(?P<s>.+)$")),
+    # "Why do zebras have stripes?", "why can't penguins fly?", "what makes cats purr?": the rest of the question
+    # is the name, so only a row that lists that phrase answers (causes_why.py).
+    ("cause", re.compile(r".*(?:^| )why (?:do not|does not|did not|is not|are not|can not|cannot|do|does|did|is|are"
+                         r"|was|were|can) (?P<s>.+)$")),
+    ("cause", re.compile(r".*(?:^| )what (?:makes|made) (?P<s>.+)$")),
     ("use", re.compile(r".*(?:^| )what (?:exactly |actually |really |usually |mainly )?(?:is|are) (?P<s>.+?) (?:used for"
                        r"|used in|good for|for)$")),
     ("use", re.compile(r".*(?:^| )what (?:do|does|can|would) (?:you|people|we|i|someone|one) use (?P<s>.+?) for$")),

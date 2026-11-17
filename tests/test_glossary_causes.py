@@ -61,6 +61,18 @@ class GlossaryCauses(unittest.TestCase):
             with self.subTest(msg=msg):
                 self.assertEqual(note(msg), "glossary:glossary.cause_it:" + term)
 
+    def test_whole_why_phrases(self):
+        for msg, term in [
+            ("why does a zebra have stripes", "zebra stripes"),
+            ("How come giraffes have such long necks? Why do giraffes have long necks?", "giraffe necks"),
+            ("Why don't penguins fly?", "penguins fly"),
+            ("why do trees lose their leaves", "falling leaves"),
+            ("What makes popcorn pop?", "popcorn popping"),
+            ("Why do kittens purr when you pet them?", "purring"),
+        ]:
+            with self.subTest(msg=msg):
+                self.assertEqual(note(msg), "glossary:glossary.cause:" + term)
+
     def test_near_misses_stay_quiet(self):
         for msg in [
             "What causes my dog to bark at night?",
@@ -76,6 +88,9 @@ class GlossaryCauses(unittest.TestCase):
             "How do they make the holes in cheese?",
             "The weather has been weird lately. What causes it?",
             "I like glaciers and geysers. How do they form?",
+            "Why is my cat so lazy?",
+            "What makes you happy?",
+            "Why do people celebrate Halloween?",
         ]:
             with self.subTest(msg=msg):
                 self.assertNotIn("glossary.cause", note(msg))

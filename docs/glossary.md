@@ -104,3 +104,6 @@ cause-text name anywhere in it ("I saw a mirage on the highway. How does that ha
   have knowledge entries written for the cause ask (0.57 to 0.75), and a 0.76 row would replace them.
 - "feel" is left out of the who-verbs on purpose: "why do I always feel cold" is not about colds,
   which is also why the cold row lists "a cold" and "colds" but not bare "cold".
+- Whole-phrase rows (`causes_why.py`): after `why do/does/is/are/can't` or `what makes`, the rest of
+  the question is the name, so a row lists the phrases people type without the article: "zebras
+  have stripes", "penguins fly" (from "why can't penguins fly"), "my cat purr", "leaves to fall".
