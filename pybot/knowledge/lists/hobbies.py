@@ -129,7 +129,8 @@ LISTS = [
                  "great places to start, since you can practice anywhere with any camera."]},
     {"id": "hobby.cameras",
      "any": ["camera*"],
-     "not": ["security camera*", "dash cam*", "doorbell*", "web cam*", "webcam*", "phone camera*", "ring"],
+     "not": ["security camera*", "dash cam*", "doorbell*", "web cam*", "webcam*", "phone camera*", "ring",
+             "camera bag*", "camera strap*"],
      "answers": ["The main camera types are smartphones, compact point-and-shoots, mirrorless cameras (light "
                  "with interchangeable lenses, the most popular choice now), DSLRs, action cameras like GoPro "
                  "and instant cameras like Fujifilm Instax. A beginner mirrorless kit such as the Sony a6400, "

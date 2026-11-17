@@ -46,6 +46,14 @@ LANDS = [
     ("What are some popular winter accessories?", "fashion.accessories_winter"),
     ("What accessories are trending this summer?", "fashion.accessories_summer"),
     ("Which accessories are in style for fall?", "fashion.accessories_fall"),
+    # clothes named after a sport, a drink or a person are clothes
+    ("I want a new golf shirt for the summer. Which styles are in right now?", "fashion.golf_wear"),
+    ("I need a ski jacket for my trip. What's trending these days?", "fashion.ski_wear"),
+    ("Are retro soccer jerseys still trending right now?", "fashion.jerseys"),
+    ("What bike shorts are trendy right now?", "fashion.bike_shorts"),
+    ("Which boyfriend jeans are in style right now?", "fashion.jeans"),
+    ("Which dress pants are in style right now?", "fashion.pants"),
+    ("Are maxi skirts trending right now?", "fashion.skirts"),
 ]
 
 # (message, note prefix that must not answer it)
@@ -68,6 +76,8 @@ NEAR_MISSES = [
     ("What cocktails are popular right now?", "fashion."),
     ("I'm going to a beach party this weekend. What should I wear?", "fashion.resort_wear"),
     ("What phone accessories are popular right now?", "fashion.accessories"),
+    ("Who's winning the NBA game right now?", "fashion."),
+    ("What e-bikes are popular right now?", "fashion."),
 ]
 
 

@@ -797,6 +797,15 @@ _LIVE_SPORTS = re.compile(r"(?:^| )(?:scores?|results?|standings|who is playing|
                           r"|next (?:game|match|race|fight|bout)|tonight|this weekend|last night|yesterday|today|right now"
                           r"|this season|currently|latest|upcoming)(?= |$|\?)")
 _BUY_ASK = re.compile(r"(?:^| )(?:buy|get|find|where|cost|costs|price|prices|cheap|cheapest|book|how much)(?= |$|\?)")
+# "I'm looking for a new golf shirt. What styles are popular right now?": clothes named after a sport ask
+# what is in style, not live scores, so the live reply steps aside for the trend and fashion rows.
+_SPORT_GARMENT = re.compile(
+    r"\b(?:golf|tennis|football|soccer|baseball|basketball|hockey|ski|skiing|snowboard|snowboarding|rugby"
+    r"|cricket|bowling|polo|cycling|running|track|yoga|gym|workout|surf|surfing|swim|varsity|team"
+    r"|nfl|nba|mlb|nhl|mls|wnba|college) "
+    r"(?:shirts?|polos?|jerseys?|jackets?|coats?|pants|trousers|skirts?|dress|dresses|shorts|caps?|hats?|socks"
+    r"|tops?|tees|t shirts?|hoodies?|sweaters?|sweatshirts?|vests?|outfits?|clothes|clothing|apparel|wear"
+    r"|attire|leggings|bibs|suits?|gear)\b")
 _ITEM_ASK = re.compile(r"(?:^| )(?:worth|value|valuable|appraise\w*|signed|autograph\w*|jersey|jerseys|memorabilia"
                        r"|rookie card|card|cards)(?= |$|\?)")
 _TRIVIA_ASK = re.compile(r"(?:^| )(?:mascots?|troph(?:y|ies)|rivalr(?:y|ies)|superstitions?|superstitious|quotes?|hall of fame)(?= |$|\?)")
@@ -1189,7 +1198,7 @@ class Sports(object):
             aspect = "tickets"   # "I'm looking for tickets to see the Yankees. Where's the best place to buy them?"
         if (aspect in TIMELY and _NOW.search(focus)) or (aspect is None and ranked and _LIVE_SPORTS.search(focus)):
             # "Who's playing in the NBA Finals?", "the score of last night's Lakers game": live facts we can't see.
-            if not ranked:
+            if not ranked or _SPORT_GARMENT.search(text):
                 return []
             return [Candidate(GENERIC["live"], SCORE_CELL, self.name, "generic.live")]
         if aspect in HOWTO_ASPECTS and _WHY_ASK.search(focus):

@@ -7,7 +7,10 @@ _MEN = ["men", "mens", "man", "guy", "guys", "male", "gentleman", "gentlemen", "
         "father", "brother", "menswear", "groom", "groomsmen"]
 _NOT = ["women", "womens", "woman", "ladies", "lady", "girls", "girl", "female", "wife", "girlfriend", "unisex",
         "still", "anymore", "any more", "out of style", "out of fashion", "outdated", "dated", "comeback",
-        "coming back", "back in style", "in or out", "passe", "man made"]
+        "coming back", "back in style", "in or out", "passe", "man made",
+        # "boyfriend jeans", "a boyfriend blazer": relaxed women's cuts named after him
+        "boyfriend jean*", "boyfriend fit*", "boyfriend style*", "boyfriend cut*", "boyfriend blazer*",
+        "boyfriend shirt*", "boyfriend cardigan*", "boyfriend sweater*", "boyfriend tee*", "boyfriend t shirt*"]
 
 TRENDS = [
     {"id": "fashion.mens_shoes", "rank": 3,
@@ -48,7 +51,7 @@ TRENDS = [
     {"id": "fashion.mens_jeans", "rank": 3,
      "any": ["jean", "jeans", "denim"],
      "also": [_MEN],
-     "not": _NOT + ["jean jacket*", "denim jacket*"],
+     "not": _NOT + ["jean jacket*", "denim jacket*", "denim skirt*", "jean skirt*"],
      "answer": "Lately men's jeans have relaxed: straight-leg and loose or baggy fits have taken over from skinny "
                "jeans, with tapered athletic cuts for bigger thighs and dark raw denim for a dressier look. A "
                "mid-blue straight leg, like Levi's 501s, with a slight break or a small cuff is the safest pick.",

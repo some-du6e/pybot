@@ -180,7 +180,9 @@ TRENDS = [
     {"id": "life.ebikes", "rank": 3,
      "any": ["e bike*", "ebike*", "electric bike*", "electric bicycle*", "e scooter*", "electric scooter*",
              "scooter*", "bike*", "bicycle*", "cycling"],
-     "not": ["motorbike*", "dirt bike*", "exercise bike*", "stationary bike*", "spin bike*", "bike lane*"],
+     "not": ["motorbike*", "dirt bike*", "exercise bike*", "stationary bike*", "spin bike*", "bike lane*",
+             # "biker shorts", "a biker jacket": clothes (pybot/trends/fashion_occasions.py)
+             "biker short*", "bike short*", "biker jacket*", "moto jacket*", "biker boot*"],
      "answer": "E-bikes have been one of the fastest-growing ways to get around lately, especially "
                "commuter and cargo e-bikes, along with gravel bikes for riding on and off road and "
                "electric scooters for short city trips. Many cities and employers now offer rebates "

@@ -1,5 +1,5 @@
 """Fashion rows for dressing up and getting away: cocktail and party dresses, resort and vacation wear,
-and accessories, overall and per season. "I'm looking for a new cocktail dress. What styles are
+accessories overall and per season, and clothes named after a sport (jerseys, ski, golf, bike shorts). "I'm looking for a new cocktail dress. What styles are
 popular right now?" is a dress, not a drink (food.cocktails keeps clothes words out), and "What
 accessories are trending this summer?" gets straw bags and sunglasses, not the general list."""
 
@@ -31,6 +31,35 @@ TRENDS = [
      "answer": "Lately the big resort looks are matching linen sets, crochet and knit cover-ups, flowy maxi dresses "
                "and kaftans, bold tropical prints alongside crisp white, wide-leg linen trousers, raffia bags and "
                "oversized straw hats. A linen set you can wear together or apart packs the most outfits."},
+
+    {"id": "fashion.jerseys", "rank": 2,
+     "any": ["jersey", "jerseys", "football shirt*", "soccer shirt*", "blokecore", "throwback jersey*",
+             "retro jersey*", "vintage jersey*"],
+     "not": ["new jersey", "jersey city", "jersey shore", "jersey cow*", "jersey fabric", "cotton jersey",
+             "worth", "value", "signed", "autograph*", "memorabilia"],
+     "answer": "Lately vintage and retro sports jerseys are big as streetwear: 90s soccer shirts in the 'blokecore' "
+               "look with jeans and Adidas Sambas, oversized NFL, NBA and hockey jerseys, and throwback designs from "
+               "teams' classic years. Wear one a size up with baggy jeans or track pants and retro sneakers."},
+    {"id": "fashion.ski_wear", "rank": 2,
+     "any": ["ski jacket*", "ski coat*", "ski pants", "ski suit*", "ski bib*", "ski wear", "skiwear", "ski clothes",
+             "ski outfit*", "snowboard jacket*", "snowboard pants", "snowboard outfit*", "apres ski", "ski gear"],
+     "answer": "Lately the big ski looks are retro one-piece ski suits, bright color-blocked jackets in 80s and 90s "
+               "styles, cropped puffer ski jackets and slim insulated pants or bibs, from brands like Arc'teryx, "
+               "Patagonia, Helly Hansen, The North Face and Perfect Moment. Whatever the color, pick a waterproof "
+               "jacket rated 10,000 mm or more with pit zips."},
+    {"id": "fashion.golf_wear", "rank": 2,
+     "any": ["golf shirt*", "golf polo*", "golf clothes", "golf clothing", "golf apparel", "golf outfit*",
+             "golf wear", "golf attire", "golf pants", "golf shorts", "golf skirt*", "golf fashion", "golf style"],
+     "answer": "Lately golf style has gone relaxed: knit and quarter-zip pullovers, boxier polos with retro collars, "
+               "wide-leg trousers or tailored joggers, and spikeless golf shoes that look like sneakers, from brands "
+               "like Malbon, Peter Millar, Lululemon, Rhoback and Travis Mathew. A plain navy or white polo with "
+               "slim chinos suits almost any course's dress code."},
+    {"id": "fashion.bike_shorts", "rank": 2,
+     "any": ["biker short*", "bike short*"],
+     "not": ["padded", "chamois", "long ride*", "road bike*", "mountain bik*", "cycling race*"],
+     "answer": "Lately bike shorts are an athleisure staple: high-waisted 5- to 8-inch pairs in black or soft "
+               "neutrals, worn with an oversized tee, a sweatshirt or even a blazer, and matching sets from brands "
+               "like Lululemon, Alo and Girlfriend Collective. Chunky sneakers and crew socks finish the look."},
 
     {"id": "fashion.accessories_summer", "rank": 2, "any": _ACCESSORIES, "also": [_SUMMER], "not": _NOT_ACC,
      "answer": "For summer, the big accessories lately are straw and bucket hats, oversized or slim retro "

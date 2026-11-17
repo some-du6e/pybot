@@ -127,7 +127,7 @@ TRENDS = [
      "colors": "Lately the big denim washes are mid-blue and light vintage washes, with dark indigo still "
                "the dressiest and most versatile, plus black, ecru and even brown denim for something "
                "different. A mid-blue straight leg goes with almost everything.",
-     "not": ["jean jacket*", "denim jacket*"],
+     "not": ["jean jacket*", "denim jacket*", "denim skirt*", "jean skirt*"],
      "answer": "Lately straight-leg, wide-leg and baggy jeans have taken over from skinny jeans, usually "
                "high-waisted, with barrel and horseshoe cuts as the newer shapes and light or mid washes "
                "very popular. If you want just one pair, a high-rise straight leg in a mid-blue wash goes "
@@ -321,7 +321,9 @@ TRENDS = [
                "red, soft blue and pastels for daytime, plus florals and polka dots. A black or deep jewel-"
                "tone dress works for almost any event.",
      "not": ["dress code", "dress up", "dress for", "dress like", "how to dress", "dress my", "dress your",
-             "wedding dress*", "bridal", "dress shoe*", "dress shirt*", "to dress"],
+             "wedding dress*", "bridal", "dress shoe*", "dress shirt*", "to dress",
+             "dress pants", "dress trousers", "dress slacks", "dress socks", "dress watch*", "dress belt*",
+             "dress boot*", "skirt", "skirts", "maxi skirt*", "midi skirt*", "mini skirt*"],
      "answer": "Lately the big dresses are slip dresses, flowy midi and maxi dresses, sundresses with "
                "smocking or tie straps, and polished shirt dresses, with lace trims, polka dots and drop "
                "waists having a moment too. A midi dress is the easiest to wear anywhere, with sneakers "

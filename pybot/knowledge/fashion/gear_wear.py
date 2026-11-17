@@ -76,7 +76,9 @@ ENTRIES = [
      "any": ["shorts", "bib shorts", "chamois", "padded shorts", "bike shorts", "cycling shorts"],
      "also": [["cycling", "cyclist", "cyclists", "bike", "biking", "bicycle", "bicycling", "ride", "rides",
                "riding", "spin class", "spin classes", "peloton"]],
-     "not": ["motorcycle*", "motorbike*", "dirt bike*", "horse*", "youtube", "video*"],
+     "not": ["motorcycle*", "motorbike*", "dirt bike*", "horse*", "youtube", "video*",
+             # "What bike shorts are trendy?" is athleisure (pybot/trends/fashion_occasions.py)
+             "trend*", "in style", "in fashion", "fashionable", "stylish", "outfit*"],
      "weight": 0.2,
      "answers": ["Padded cycling shorts with a chamois are best for any ride over half an hour: Lycra bib shorts for "
                  "road riding, or baggy mountain-bike shorts with a padded liner for trails and commuting. Wear them "
