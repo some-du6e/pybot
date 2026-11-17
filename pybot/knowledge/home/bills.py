@@ -120,14 +120,14 @@ ENTRIES = [
                  "to save the most."]},
     {"id": "home.green.eco_friendly",
      "any": ["eco friendly", "environmentally friendly", "greener", "more sustainable", "sustainable home",
-             "green home", "reduce waste", "zero waste", "less plastic", "low waste", "carbon footprint", "go green",
+             "green home", "carbon footprint", "go green",
              "going green", "eco conscious", "environmentally conscious", "better for the environment",
-             "kinder to the planet", "reduce our waste", "reduce my waste", "less waste"],
+             "kinder to the planet"],
      "also": [["home", "house", "household", "apartment", "flat", "at home", "kitchen", "bathroom", "family",
                "everyday", "daily"]],
      "not": ["car", "travel", "flight*", "fashion", "clothes", "wardrobe", "wedding", "party", "business", "company",
              "office", "school", "classroom", "diet", "vegan", "baby", "diapers", "cleaning products", "detergent",
-             "garden", "lawn", "yard", "funeral", "pet*", "dog", "cat"],
+             "garden", "lawn", "yard", "funeral", "pet*", "dog", "cat", "recycl*", "compost*", "items", "products"],
      "answers": ["Start with the big three, energy, water and waste: switch to LED bulbs, set the thermostat a couple of "
                  "degrees lower and wash clothes in cold water, fix drips and fit a low-flow showerhead, then cut waste "
                  "with reusable bags, bottles and containers, a compost bin for food scraps and buying in bulk. Replace "

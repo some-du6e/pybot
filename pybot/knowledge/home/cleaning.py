@@ -162,7 +162,8 @@ ENTRIES = [
              "house is always a mess", "home is always a mess", "house always looks messy", "house is a mess",
              "home is a mess", "apartment is a mess", "apartment is always messy", "keeping the house clean",
              "keeping my house clean", "keeping the house tidy", "clean house with", "messy house"],
-     "not": ["organiz*", "organis*", "declutter*", "schedule", "chores for kids", "chore chart"],
+     "not": ["organiz*", "organis*", "declutter*", "schedule", "chores for kids", "chore chart", "products", "supplies",
+             "cleaners", "cleaner", "tools", "gadget*", "vacuum*", "mop", "mops", "brands", "what should i buy"],
      "answers": ["Do a 10 to 15 minute reset every evening, where everyone puts things back, dishes go in the "
                  "dishwasher and counters get wiped, and tackle one bigger job a day, like bathrooms Monday and floors "
                  "Thursday. With kids and pets, washable mats at every door, a basket in each room for quick toy "
