@@ -1,15 +1,15 @@
-"""Cleaning routines and methods: how often to wash or clean each household thing (one entry
-answered from a table, HOW_OFTEN), what to clean daily, weekly and monthly, the supplies a home
-needs, cleaning with vinegar and homemade sprays, the order to clean a room, staying motivated,
-and single jobs the other files lack: baseboards, blinds, painted walls, shower heads, shower
-curtains, bathtubs, toilets and mirrors. Spring cleaning, whole bathrooms, grout, hard water,
-windows, carpets, floors, sofas and mattresses are in cleaning.py (#141); kitchen appliances
-are tasks #70 and #80. Add a household thing to HOW_OFTEN, never a second "how often" entry."""
+"""Cleaning routines and methods that cleaning.py (task #141) leaves out: how often to wash,
+replace or service the things its home.clean.how_often table lacks (bedding extras, soft
+furnishings, fixtures and upkeep, in HOW_OFTEN below, answered by one entry), the supplies a home
+needs, vinegar and homemade sprays, the order to clean a room, staying motivated, and single jobs:
+shower curtains, bathtubs, toilets and mirrors. Rooms, floors, sheets, towels and appliances on a
+schedule are rows in cleaning.py's table, so add those there; rows that answer "replace", "flip"
+or "service", which that table skips, belong here."""
 
 import re
 
-# (words that name the thing, the answer). Checked in order, so put narrower things first:
-# "pillowcases" must reach the sheets row before "pillow" reaches the pillows row.
+# (words that name the thing, the answer). Checked in order, so narrower things go first:
+# "shower curtain" before "curtain", "air purifier" before "vent".
 HOW_OFTEN = [
     (["shower curtain*", "shower liner*", "curtain liner*"],
      "Wash a fabric shower curtain or plastic liner about once a month: put it in the machine on warm with a couple of "
@@ -25,72 +25,20 @@ HOW_OFTEN = [
      "Vacuum the mattress and rotate it head to foot every 3 to 6 months, and wash its protector monthly; most "
      "modern one-sided mattresses shouldn't be flipped. Expect to replace it every 7 to 10 years, or sooner if it "
      "sags or you wake up sore."),
-    (["pillowcase*", "pillow case*", "pillow slip*", "sheets", "bed sheets", "bedsheets", "bedding", "bed linen*",
-      "linens", "change my bed", "change the bed", "strip the bed"],
-     "Wash sheets and pillowcases once a week, or every two weeks at most, in the warmest water the care label "
-     "allows. Weekly matters most if you sweat at night, have allergies or let pets on the bed."),
     (["pillow", "pillows"],
      "Wash the pillows themselves every 3 to 6 months, since most down, feather and polyester ones can go in the "
      "machine, and change pillowcases weekly. Replace pillows every 1 to 2 years, or when one stays folded in half."),
-    (["bath towel*", "towel", "towels", "hand towel*", "dish towel*", "tea towel*", "kitchen towel*"],
-     "Wash bath towels after three or four uses, roughly once or twice a week, and hang them spread out so they dry "
-     "fully between uses. Hand towels need a wash every couple of days and kitchen towels every day or two."),
     (["curtain", "curtains", "drapes", "draperies"],
      "Vacuum curtains monthly with the brush attachment and wash or dry-clean them every 3 to 6 months, more often "
      "in a kitchen, near a busy street or with smokers in the house."),
-    (["fridge", "refrigerator", "freezer"],
-     "Wipe up spills as they happen, clear out old leftovers and expired food once a week before you shop, and deep "
-     "clean the fridge every 3 to 4 months: empty it, wash the shelves and drawers in warm soapy water and wipe the "
-     "inside with a spoonful of baking soda in warm water. Vacuum the coils at the back once a year."),
-    (["oven", "ovens"],
-     "Wipe up spills once the oven has cooled after cooking, and give it a deep clean every 3 to 6 months, or sooner "
-     "if it smokes when you heat it."),
-    (["microwave", "microwaves"],
-     "Wipe the microwave out once a week. Heating a bowl of water with a slice of lemon for 3 minutes first loosens "
-     "the splatters so they wipe right off."),
-    (["dishwasher", "dishwashers"],
-     "Clean the dishwasher filter about once a month, weekly if you don't scrape plates, and every month or two run "
-     "an empty hot cycle with a cup of white vinegar upright on the top rack."),
-    (["washing machine*", "washer", "washers"],
-     "Clean the washing machine once a month: run an empty hot cycle with washer cleaner or 2 cups of white vinegar, "
-     "wipe the door seal and detergent drawer, and leave the door open between loads so it dries."),
-    (["toilet", "toilets"],
-     "Clean the toilet bowl once a week, and wipe the seat, handle and rim every few days, more often with small "
-     "kids in the house."),
-    (["shower", "bathtub*", "tub", "bathroom", "bathrooms"],
-     "Give the bathroom a full clean once a week, including the toilet, sink, shower or tub, mirror and floor, and "
-     "wipe the sink and counter every day or two. A quick squeegee after each shower stops soap scum building up."),
-    (["counter*", "countertop*", "stovetop*", "stove top*", "stove", "kitchen"],
-     "Wipe kitchen counters, the stovetop and the sink every day, and disinfect counters after raw meat. Mop the "
-     "kitchen floor weekly and give the cabinets and appliance fronts a wipe every month."),
     (["sponge", "sponges", "dish brush*"],
      "Replace a kitchen sponge every week or two. In between, wring it out and let it dry after each use, and run it "
      "through the dishwasher or microwave it damp for a minute every few days."),
-    (["shampoo the carpet*", "shampoo my carpet*", "carpet cleaning", "deep clean the carpet*",
-      "deep clean my carpet*", "deep clean carpet*", "steam clean*", "carpet shampoo*"],
-     "Deep clean or shampoo carpets every 12 to 18 months, or every 6 months with pets, kids or allergies, and "
-     "vacuum them once or twice a week in between."),
-    (["vacuum*", "hoover*", "carpet", "carpets", "rug", "rugs"],
-     "Vacuum high-traffic areas and rugs twice a week and the rest of the house once a week, or every day or two if "
-     "you have pets or allergies. Mop hard floors weekly, and the kitchen and entryway more often."),
-    (["mop", "mopping", "floor", "floors"],
-     "Sweep or vacuum hard floors a couple of times a week and mop them once a week, with the kitchen, bathroom and "
-     "entryway more often since they get the most dirt."),
-    (["dust", "dusting"],
-     "Dust surfaces once a week, working top to bottom with a damp microfiber cloth, and do high spots like ceiling "
-     "fans, light fixtures and the tops of cabinets once a month."),
-    (["window", "windows"],
-     "Clean the inside of windows every month or two and the outside twice a year, in spring and fall, and wipe the "
-     "sills and tracks when you do."),
     (["blinds", "shutters"],
      "Dust blinds every week or two with a microfiber cloth or the vacuum brush, and give them a full wipe-down "
      "every few months."),
     (["baseboard*", "skirting board*"],
      "Dust baseboards every couple of weeks and wash them with warm soapy water every few months."),
-    (["dryer vent*", "dryer duct*", "lint trap*", "lint filter*", "lint screen*"],
-     "Empty the lint filter every load, and clean the whole dryer vent duct to the outside once a year, or every few "
-     "months if you dry a lot of laundry; clothes taking longer to dry is the sign it's clogging, and clogged ducts "
-     "are the main cause of dryer fires."),
     (["chimney*", "fireplace*", "wood stove*", "wood burning stove*", "flue"],
      "Have a certified chimney sweep inspect the chimney once a year, ideally before the heating season, and clean "
      "it whenever soot or creosote builds up, which for a fireplace or wood stove used regularly usually means "
@@ -125,10 +73,11 @@ HOW_OFTEN = [
     (["water filter*", "brita", "filter pitcher*", "pitcher filter*"],
      "Change a pitcher filter like a Brita about every 2 months or 40 gallons (150 liters), and a fridge water "
      "filter about every 6 months."),
-    (["house", "home", "apartment", "flat", "place"],
-     "Most homes stay on top of things with a few daily habits (dishes, wiping counters, a 10-minute tidy), a weekly "
-     "round of bathrooms, floors, dusting and sheets, and a monthly deeper pass on appliances, baseboards and vents."),
 ]
+
+HOUSE_ROUTINE = ("Most homes stay on top of things with a few daily habits (dishes, wiping counters, a 10-minute "
+                 "tidy), a weekly round of bathrooms, floors, dusting and sheets, and a monthly deeper pass on "
+                 "appliances, baseboards and vents.")
 
 
 def _compile(words):
@@ -152,61 +101,41 @@ def how_often(turn, ctx):
         for rx, answer in _HOW_OFTEN:
             if rx.search(text or ""):
                 return answer
-    return HOW_OFTEN[-1][1]
+    return HOUSE_ROUTINE
 
 
+HOW_OFTEN_ASK = ["how often", "how frequently", "how regularly", "how many times a", "how many times per",
+                 "how many times should", "how many times do", "how frequent", "every how many"]
+HOW_OFTEN_DO = ["wash", "washing", "clean", "cleaning", "change", "changing", "replace", "replacing", "vacuum*",
+                "mop", "mopping", "dust", "dusting", "wipe", "wiping", "launder*", "rotate", "flip", "deep clean*",
+                "shampoo", "strip", "freshen", "hoover*", "disinfect*", "sanitize*", "scrub*", "empty", "take out",
+                "flush", "drain", "descale", "service", "serviced", "swept", "sweep", "sweeping", "cleaned", "washed",
+                "changed", "replaced", "vacuumed", "dusted", "wiped", "flushed", "descaled", "rotated", "flipped",
+                "emptied", "sanitized", "disinfected", "laundered", "inspected"]
+NOT_HOW_OFTEN = ["hair", "face", "hands", "body", "teeth", "toothbrush*", "makeup", "brushes", "car", "car's", "jeans",
+                 "bra", "bras", "clothes", "fish tank*", "aquarium",
+                 "cage*", "litter", "contact lens*", "bottle*", "pump parts", "baby", "oil change*", "tires", "tyres",
+                 "air filter*", "furnace filter*", "hvac filter*", "ac filter*", "gutter*", "smoke alarm*",
+                 "smoke detector*", "co alarm*", "co detector*", "battery", "batteries", "pool", "hot tub*",
+                 "computer", "laptop", "keyboard", "pc", "phone"]
 CLEAN = ["clean", "cleaning", "cleaned", "chore", "chores", "tidy", "tidying", "housework", "housekeeping",
          "cleaning routine*", "cleaning list*", "cleaning checklist*", "cleaning schedule*"]
-NOT_SELF = ["kid*", "child*", "son", "daughter", "teen*", "roommate*", "partner", "husband", "wife", "dog", "dogs",
-            "cat", "cats", "pet", "pets", "teeth", "face", "skin", "hair", "makeup", "car", "car's", "pool", "aquarium",
-            "fish", "litter", "workout*", "exercise*", "shower", "bathe", "laptop", "phone", "keyboard", "jewelry",
-            "jewellery", "shoes", "sneakers", "eat", "eating", "diet", "water", "walk", "walking"]
 
 ENTRIES = [
+    # The weight lets a narrower thing here ("shower curtain") beat a broader row of home.clean.how_often
+    # ("shower") when both fire; the two tables share no things, so it decides nothing else.
     {"id": "home.routine.how_often",
-     "any": ["how often", "how frequently", "how regularly", "how many times a", "how many times per",
-             "how many times should", "how many times do", "how frequent", "every how many"],
-     "also": [["wash", "washing", "clean", "cleaning", "change", "changing", "replace", "replacing", "vacuum*",
-               "mop", "mopping", "dust", "dusting", "wipe", "wiping", "launder*", "rotate", "flip", "deep clean*",
-               "shampoo", "strip", "freshen", "hoover*", "disinfect*", "sanitize*", "scrub*", "empty", "take out",
-               "flush", "drain", "descale", "service", "serviced", "swept", "sweep"],
-              HOW_OFTEN_THINGS],
-     "not": ["hair", "face", "hands", "body", "teeth", "toothbrush*", "makeup", "brushes", "car", "car's", "jeans", "bra",
-             "bras", "clothes", "dog", "dogs", "cat", "cats", "puppy", "kitten", "fish tank*", "aquarium", "cage*",
-             "litter", "contact lens*", "bottle*", "pump parts", "baby", "oil change*", "tires", "tyres", "air filter*",
-             "furnace filter*", "hvac filter*", "ac filter*", "gutter*", "smoke alarm*", "smoke detector*",
-             "co alarm*", "co detector*", "battery", "batteries", "pool", "hot tub*", "computer", "laptop", "keyboard",
-             "pc", "phone"],
+     "any": HOW_OFTEN_ASK,
+     "also": [HOW_OFTEN_DO, HOW_OFTEN_THINGS],
+     "not": NOT_HOW_OFTEN,
+     "weight": 0.02,
      "answers": [how_often]},
 
-    {"id": "home.routine.daily",
-     "any": ["every day", "daily", "each day", "everyday", "day to day"],
-     "also": [CLEAN],
-     "not": NOT_SELF + ["weekly", "monthly", "schedule", "planner", "habits", "routine for kids", "work"],
-     "answers": ["A short daily list keeps a home under control: make the bed, wash the dishes or load the dishwasher, "
-                 "wipe the kitchen counters and stovetop, give the bathroom sink a quick wipe, and spot-sweep the "
-                 "floors where crumbs collect. A 10-minute reset in the evening, putting things back where they "
-                 "live, means you never wake up to a mess. Bigger jobs can wait for a weekly round."]},
-
-    {"id": "home.routine.weekly",
-     "any": ["weekly", "every week", "each week", "once a week", "per week"],
-     "also": [CLEAN],
-     "not": NOT_SELF + ["daily", "every day", "monthly", "how often", "how many hours", "how much time",
-                        "meal*", "grocer*"],
-     "answers": ["Once a week, clean the bathrooms (toilet, sink, shower and mirror), vacuum and mop the floors, dust "
-                 "surfaces, change the sheets, wipe down the kitchen appliances and microwave, empty every bin, and "
-                 "clear old food out of the fridge before you shop. Doing one zone a day, like bathrooms on Monday "
-                 "and floors on Tuesday, keeps each session to 20 or 30 minutes."]},
-
-    {"id": "home.routine.monthly",
-     "any": ["monthly", "every month", "each month", "once a month", "per month"],
-     "also": [CLEAN],
-     "not": NOT_SELF + ["daily", "weekly", "every day", "how often", "cost*", "price*", "pay", "service*",
-                        "cleaner cost*", "hire", "hiring", "budget"],
-     "answers": ["Once a month, dust baseboards, vents, ceiling fans and light fixtures, vacuum under furniture and the "
-                 "upholstery, wipe light switches, door handles and cabinet fronts, clean the dishwasher filter and "
-                 "the washing machine seal, wash the shower curtain and bath mats, and wipe out the fridge shelves. "
-                 "Every few months, add the windows, curtains and the oven."]},
+    {"id": "home.routine.how_often_house",
+     "any": HOW_OFTEN_ASK,
+     "also": [HOW_OFTEN_DO, ["house", "home", "apartment", "flat", "place", "whole house", "entire house"]],
+     "not": NOT_HOW_OFTEN,
+     "answers": [HOUSE_ROUTINE]},
 
     {"id": "home.routine.supplies",
      "any": ["cleaning supplies", "cleaning products", "cleaning tools", "cleaning kit", "cleaning essentials",
@@ -246,49 +175,6 @@ ENTRIES = [
                  "of dish soap and, if you like, about 10 drops of lemon or tea tree oil for scent. For scrubbing "
                  "sinks and tubs, use a paste of baking soda and a little water. Skip the vinegar spray on marble, "
                  "granite and waxed wood, and use plain warm water with a drop of dish soap there instead."]},
-
-    {"id": "home.routine.baseboards",
-     "any": ["baseboard*", "skirting board*", "skirting", "base boards"],
-     "also": [["clean*", "dust*", "dirty", "wipe", "scuff*", "wash*", "grime", "gross"]],
-     "not": ["paint*", "install*", "caulk*", "replace*", "how often"],
-     "answers": ["Vacuum them first with the brush attachment, then wipe with a damp microfiber cloth and a drop of "
-                 "dish soap in warm water. To skip the kneeling, use a flat mop or a duster on an extension pole, and "
-                 "rub scuffs off with a melamine sponge. Wiping a dryer sheet along them afterward helps keep dust "
-                 "from settling for a while."]},
-
-    {"id": "home.routine.blinds",
-     "any": ["blinds", "venetian blind*", "mini blind*", "vertical blind*", "wood blind*", "slats"],
-     "also": [["clean*", "dust*", "dirty", "wipe", "grime", "greasy", "wash*", "grimy"]],
-     "not": ["blind people", "blind person", "visually impaired", "blind date*", "blind spot*", "color blind*",
-             "colour blind*", "double blind", "how often", "buy", "types"],
-     "answers": ["Close the slats flat and wipe them top to bottom with a microfiber cloth, or an old sock over your "
-                 "hand, dipped in warm water with a little vinegar or dish soap, then flip them and do the other "
-                 "side. A vacuum brush attachment handles weekly dust. For really grimy metal or vinyl blinds, take "
-                 "them down and soak them in a bathtub of warm soapy water for an hour; wood and fabric ones just "
-                 "get a dry dusting."]},
-
-    {"id": "home.routine.walls",
-     "any": ["walls", "wall", "painted walls", "painted wall"],
-     "also": [["clean", "cleaning", "wash", "washing", "wipe", "wiping", "scuff*", "marks", "crayon", "fingerprints",
-               "dirty", "grime", "grimy", "grease", "greasy", "smudge*", "scrub*"]],
-     "not": ["painting", "repaint*", "before painting", "before i paint", "prep the walls", "prepare the walls",
-             "preparing the walls", "prime*", "primer", "wall art", "climbing", "great wall", "firewall", "paywall",
-             "drywall", "hole*", "crack*", "mold", "mould", "mildew", "wallpaper", "shower", "tile*", "brick",
-             "fence", "garden wall", "pool", "dog", "cat"],
-     "answers": ["Dust the walls first with a dry microfiber mop, then wash with warm water and a few drops of dish "
-                 "soap on a soft sponge wrung almost dry, testing a hidden spot first. Flat and matte paint marks "
-                 "easily, so dab gently there; satin and semi-gloss take more scrubbing. A lightly used melamine "
-                 "sponge lifts scuffs and crayon, and a little baking soda paste handles grease near the stove."]},
-
-    {"id": "home.routine.shower_head",
-     "any": ["shower head*", "showerhead*"],
-     "also": [["clean*", "clog*", "blocked", "descale*", "limescale", "mineral*", "build up", "buildup", "calcium",
-               "spray*", "weak", "low pressure", "sputter*", "gunk", "crusty", "dirty"]],
-     "not": ["install*", "replace*", "buy", "best", "filter*", "change"],
-     "answers": ["Fill a plastic bag with white vinegar, tie it over the shower head with a rubber band so the nozzles "
-                 "sit in it, and leave it for an hour or overnight. Then scrub the nozzles with an old toothbrush, "
-                 "rub any blocked rubber jets with your finger, and run hot water for a minute to flush out the "
-                 "loosened scale. On brass or nickel finishes, limit the soak to about 30 minutes."]},
 
     {"id": "home.routine.shower_curtain",
      "any": ["shower curtain*", "shower liner*", "curtain liner*"],

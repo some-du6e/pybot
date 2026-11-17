@@ -1,10 +1,9 @@
-"""Home security in depth: monitored or DIY alarms, cameras (what to look for, where to put them,
-wired or wireless, subscriptions, do they deter), smart lock safety, doors, sliding doors,
-windows, garage doors, safes, package theft, renter-friendly security and what to do after a
-break-in. What a device is and popular picks stay with the devices module
-(knowledge/technology/devices); these rows answer the questions people ask around them.
-`any` names the ask, `also` names the thing, so "where should I put a camera" and "is a smart
-lock safe" get their own answers. Photography and car cameras are kept out with NOT_PHOTO."""
+"""Home security in depth: monitored or DIY alarms, what to look for in a camera, wired or
+wireless, camera subscriptions, whether cameras deter burglars, smart lock safety, doors, sliding
+doors, windows, garage doors, safes, package theft, renter-friendly security and what to do after
+a break-in. Camera placement and lock types are in safety.py and choices.py (#141), and what a
+device is and popular picks stay with the devices module (knowledge/technology/devices).
+`any` names the ask and `also` names the thing; NOT_PHOTO keeps photography and car cameras out."""
 
 CAMERA = ["camera", "cameras", "cam", "cams", "cctv", "surveillance", "doorbell cam*", "doorbell camera*",
           "video doorbell*", "ring doorbell*", "nest cam*", "arlo", "wyze", "blink camera*", "eufy", "reolink"]
@@ -49,17 +48,6 @@ ENTRIES = [
                  "IP65 for outdoor use. Check how it stores footage: a microSD card or home base avoids monthly fees, "
                  "while cloud plans run about $3 to $10 a month. Eufy, Reolink, Arlo, Ring and Wyze are popular "
                  "picks."]},
-
-    {"id": "home.security.camera_placement",
-     "any": ["where", "placement", "place", "put", "position", "positioning", "mount", "mounting", "install",
-             "installing", "how high", "angle"],
-     "also": [CAMERA, HOME_SEC],
-     "not": NOT_PHOTO + ["buy", "purchase", "order", "store", "shop", "sell"],
-     "answers": ["Cover the front door first, since most break-ins start there, then the back or side doors, the "
-                 "driveway or garage, and any ground-floor window hidden from the street; inside, a camera facing "
-                 "the main hallway or stairs catches anyone moving through. Mount outdoor cameras about 2.5 to 3 "
-                 "meters (8 to 10 feet) up, angled down and out of reach, under an eave if you can, and don't point "
-                 "them into the sun or at a neighbor's windows."]},
 
     {"id": "home.security.smart_lock_safety",
      "any": ["safe", "secure", "hack*", "hackable", "safer", "worth it", "good idea", "reliable", "risk*",

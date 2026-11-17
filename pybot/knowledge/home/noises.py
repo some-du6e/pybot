@@ -1,8 +1,8 @@
-"""Odd noises around the house, the likely cause first, then the quick check and when to call
-someone: a washing machine banging in the spin, a squeaking dryer, a grinding dishwasher, a
-popping water heater, banging pipes (water hammer), a furnace that booms on, AC buzzing or
-hissing, a buzzing freezer or ice maker, a humming microwave, a ticking or wobbling ceiling fan,
-and a house that creaks at night. A noisy fridge stays with the fallback row home.fridge.
+"""Odd noises around the house, likely cause first, then the quick check and when to call
+someone: a squeaking dryer, a grinding dishwasher, a popping water heater, banging pipes (water
+hammer), a furnace that booms on, AC buzzing or hissing, a buzzing freezer or ice maker, a humming
+microwave, a clicking or wobbling ceiling fan, and a house that creaks at night. A washer that
+shakes or bangs is appliances.py (#141), and a noisy fridge the fallback row home.fridge.
 Noise words are spelled out instead of starred so "pop*" can't match "popular"."""
 
 NOISE = ["noise", "noises", "noisy", "loud", "louder", "sound", "sounds", "bang", "bangs", "banging", "banged",
@@ -20,18 +20,6 @@ NOT_SHOP = ["quiet", "quietest", "quieter", "buy", "buying", "recommend*", "deci
             "scared", "afraid", "neighbor*", "neighbour*", "car", "car's", "cars"]
 
 ENTRIES = [
-    {"id": "home.noise.washer",
-     "any": NOISE + ["shake", "shakes", "walk across", "walks across", "moves across", "moving across", "jumps",
-                     "off balance", "unbalanced", "out of balance"],
-     "also": [["washing machine*", "washer", "washers", "washer dryer*", "clothes washer*", "front loader*",
-               "top loader*"]],
-     "not": NOT_SHOP + ["pressure washer*", "power washer*", "dishwasher*", "faucet", "tap"],
-     "answers": ["Banging in the spin cycle almost always means an unbalanced load: stop it, spread the wet clothes "
-                 "evenly or pair a heavy item like a comforter with towels, and spin again. If it bangs with normal "
-                 "loads, check it's level (adjust the feet until it doesn't rock) and, on a new machine, that the "
-                 "shipping bolts were taken out. A loud rumble or grinding that grows with speed points to worn drum "
-                 "bearings, a job for a repair person."]},
-
     {"id": "home.noise.dryer",
      "any": NOISE,
      "also": [["dryer", "dryers", "tumble dryer*", "clothes dryer*"]],

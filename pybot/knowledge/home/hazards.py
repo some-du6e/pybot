@@ -1,10 +1,10 @@
 """Hazards around the house and what to do about them: water (bath time with small children,
-water heater temperature, pools and hot tubs, hidden leaks, leak sensors, a flooded basement and
-keeping one dry), electrical (warning signs, extension cords and power strips), fire (escape
-plans, dryer lint, candles), poisoning (carbon monoxide symptoms, medicine storage), old-house
-materials (radon, lead paint, asbestos), furniture tip-overs, ladders, first aid kits and power
-outages. Smoke and CO alarm placement, childproofing in general, gas smells, space heaters and
-mold are in safety.py, climate.py and odors.py (task #141); these rows go deeper."""
+water heater temperature, pools and hot tubs, hidden leaks, leak sensors), electrical (warning
+signs, extension cords and power strips), fire (escape plans, candles), poisoning (carbon monoxide
+symptoms, medicine storage), old-house materials (radon, lead paint, asbestos), furniture
+tip-overs, ladders, first aid kits and power outages. Alarms, childproofing, gas smells and the
+safety checklist are in safety.py, flooded basements in rooms.py, dryer vents in appliances.py,
+space heaters in climate.py and mold in odors.py (all #141); these rows go deeper."""
 
 KIDS = ["toddler*", "baby", "babies", "infant*", "kid", "kids", "child", "children", "little one*", "preschooler*",
         "grandkid*", "grandchild*"]
@@ -71,31 +71,6 @@ ENTRIES = [
                  "drop. Water damage is one of the most common and expensive home insurance claims, and some insurers "
                  "give a discount for sensors. A smart shut-off valve on the main line (Moen Flo, Phyn) costs a few "
                  "hundred dollars and can turn the water off for you."]},
-
-    {"id": "home.hazard.flooded_basement",
-     "any": ["flooded", "flooding", "flood", "floods", "water in my basement", "water in the basement",
-             "standing water", "under water", "underwater"],
-     "also": [["basement", "cellar", "crawl space", "crawlspace", "ground floor", "downstairs", "laundry room"]],
-     "not": ["prevent*", "stop it from", "keep it from", "keep water out", "waterproof*", "before", "insurance quote*",
-             "flood zone*", "buy", "buying", "from flooding", "keep my basement", "keep the basement",
-             "keep our basement", "protect"],
-     "answers": ["Stay out of the water until the power to that area is off at the breaker, and call an electrician if "
-                 "the panel itself is wet. Then photograph everything for insurance, pump or wet-vac the water out, "
-                 "and get the space drying within 24 to 48 hours with fans and a dehumidifier to stop mold. Throw out "
-                 "soaked carpet padding, cardboard and drywall below the waterline, and find the source: gutters, a "
-                 "failed sump pump or a leak."]},
-
-    {"id": "home.hazard.dry_basement",
-     "any": ["prevent*", "stop", "keep", "waterproof*", "protect"],
-     "also": [["flood*", "water in", "water from", "water coming in", "water getting in", "leak*", "wet", "damp",
-               "water out"],
-              ["basement", "basements", "cellar", "crawl space", "crawlspace", "foundation"]],
-     "not": ["car", "car's", "boat", "phone", "tent", "roof leak*", "pipe*", "freez*", "smell*", "musty", "mold", "mould"],
-     "answers": ["Most basement water comes from the roof and yard, so keep gutters clear, extend downspouts 1.2 to "
-                 "1.8 meters (4 to 6 feet) from the house, and grade the soil to slope away from the foundation. Seal "
-                 "cracks in walls and floors, run a dehumidifier to keep humidity under 50%, and test the sump pump "
-                 "every few months by pouring a bucket of water into the pit; add a battery backup if storms knock "
-                 "the power out."]},
 
     {"id": "home.hazard.electrical",
      "any": ["electrical hazard*", "electrical safety", "electric safety", "electrical problem*",
@@ -208,14 +183,6 @@ ENTRIES = [
                  "gloves, an instant cold pack and a thermometer, plus pain relievers, an antihistamine and "
                  "hydrocortisone cream. Keep it where everyone can find it, tape emergency numbers inside the lid, "
                  "and check expiry dates twice a year."]},
-
-    {"id": "home.hazard.dryer_fire",
-     "any": ["dryer fire*", "dryer vent*", "dryer duct*", "dryer lint", "lint trap*", "lint filter*", "lint screen*",
-             "dryer safety", "dryer catch fire", "dryer catching fire", "dryer caught fire", "dryer hose"],
-     "answers": ["Clean the lint filter before or after every load, and once a year clean the whole vent duct to the "
-                 "outside with a brush kit or hire a pro; clogged ducts cause most dryer fires, and clothes taking "
-                 "longer to dry is the warning sign. Replace flimsy plastic or foil ducts with rigid or semi-rigid "
-                 "metal ones, keep the area around the dryer clear, and don't run it while you're asleep or out."]},
 
     {"id": "home.hazard.candles",
      "any": ["candle", "candles"],

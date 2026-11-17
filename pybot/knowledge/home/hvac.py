@@ -43,6 +43,7 @@ ENTRIES = [
                "ac", "a c", "heating system", "central air", "return vent*", "air handler", "merv"]],
      "not": ["vacuum*", "purifier*", "water filter*", "fish", "aquarium", "car", "car's", "cabin filter*", "camera",
              "instagram", "coffee"],
+     "weight": 0.1,
      "answers": ["MERV 8 to 11 suits most homes: it traps dust, pollen, pet dander and mold spores without choking "
                  "airflow. Go up to MERV 13 if someone has allergies or asthma or there's wildfire smoke, but check "
                  "your system can take it, since denser filters make older furnaces work harder. True HEPA filters "
