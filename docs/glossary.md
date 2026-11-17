@@ -69,3 +69,8 @@ Add an entry to the table for its subject (keep files under about 50 KB, split b
 - Holiday definitions in textbook wording ("X is the Hindu festival of lights celebrated...") hit
   the copy check by accident: lead with your own sentence shape (the date, who keeps it, what
   people do).
+- "I'm wondering what X is" (and "I've been wondering", "just curious what X is") is a definition ask
+  like "I was wondering": the embedded pattern takes bare `wondering` and `curious` (task #57).
+- "What's the etiquette?" after a context sentence asks for that place's manners: with "the", the
+  etiquette definition scores 0.5 (`_SITUATIONAL`), below the bus, subway, carpool, gym or fine-dining
+  answers and above the ask-for-details reply ("I'm going to a funeral. What's the etiquette?").

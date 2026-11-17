@@ -91,3 +91,10 @@ methods do you accept?") get what big stores typically do from `live/store_polic
 policy is the entry's `any`, matched on the ask clause first, and the store-directed ask is an `also`
 group, so these outrank `shop.offer`, whose pointer now answers only asks naming no policy. No dev or val
 prompt asks one (0 of 1198 replies changed, 2026-11-17), so they are for unseen prompts.
+
+Transport (task #57): traffic asks without a now word ("Is there traffic on the highway?", "How is the
+traffic?", "Will there be a lot of traffic in the morning?"), "Is there a bus that goes there?", "Is it still
+running?", "Are the roads going to be icy?" and highway construction are live cues. `live/transit_local.py`
+answers the transit asks that had no need (which line, nearest stop, departure time, weekend service,
+trip time from here, bike rental, driving school). "How can I avoid traffic on my commute?" stays tips:
+"traffic on my X" alone is not a cue.

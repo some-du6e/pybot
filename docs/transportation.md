@@ -26,6 +26,12 @@ Where transport answers come from, most specific first:
 | airport transfers, park and ride, light rail, electric buses, vanpools, walking pace, kids walking to school, bike commuting, US high-speed rail, travel footprint | `knowledge` | `knowledge/transport/getting_around.py` |
 | why motion sickness happens, ginger, escalators, cars on ferries, cruise destinations, sailing upwind | `knowledge` | `knowledge/transport/riding.py` |
 | the Model T, the first traffic light | `knowledge` | `knowledge/transport/history.py` |
+| carpool lanes (who counts, solo, EVs and motorcycles, fines), school-bus stops, back-seat belts, a new state's license, why some countries drive on the left, phones at the wheel, a teen's first solo drives | `knowledge` | `knowledge/transport/road_rules.py` |
+| cross-country routes and time, West and East Coast, Route 66, staying awake at the wheel | `knowledge` | `knowledge/transport/road_trips.py` |
+| average commute, carpool-matching apps | `knowledge` | `knowledge/transport/commuting.py` |
+| airline tickets: a bare "information about airline tickets.", cheapest day, when to book, cabin classes, upgrades, basic economy, refunds and changes, budget airlines, boarding passes, miles | `knowledge` | `knowledge/transport/air_tickets.py` |
+| flight time with a country at either end ("Australia from the UK") | `routes` (0.82) | `FLIGHT_ALIASES` in `knowledge/transport/route_countries.py` |
+| local asks with no other need: which bus or train, nearest stop, departure time, weekend service, trip time from here, bike rental, driving school | `live` (0.78-0.85) | `live/transit_local.py` |
 | anything else with a transport word | `fallback` topic (0.03-0.05) | `topics/leisure.py` |
 
 ## transport_modes
@@ -102,3 +108,25 @@ facets, cities, rail and kinds); `tests/test_transport_sweep.py` pins where they
 - Senses: "a road trip and ..." no longer reads as tripping and falling (`understanding/senses.py`).
 - transport_modes: `fees` (bag fees) is NO_FALLTHROUGH; record cells skip brands, makers and airlines;
   "over a regular car" drops the car like "than"; parking or speeding tickets are not fares.
+
+## Task #57: what the evals showed
+
+`tests/test_transport_rules.py`, `test_air_tickets.py`, `test_route_countries.py` and `test_transit_live.py`
+pin about 100 invented phrasings and near misses.
+
+- About 70 entries, cells and live needs for asks the probes got wrong (carpool lane rules, road rules,
+  road trips, commute facts, airline-ticket facets, country flight ends, local transit) changed no dev
+  reply and at most one val reply each round: the sets don't ask them. Breadth for unseen prompts only.
+- A transit `benefits` cell replaced the examples list `transport.public_transit_benefits` and lost a
+  val reply with nearly the same content, so transit has `worth` and `downsides` cells but no `benefits`
+  (and so no composed Pros/Cons).
+- The carpool row has `cost` (savings and the split), `downsides`, `pros_cons`, `worth` (also the borrowed
+  verdict for "Is it a good idea?") and `rules` (no license needed; lane minimums). Still no `benefits` or
+  `safety` cell: the examples list and the topic fallback answer the dev asks well.
+- The one dev gain: "I'm looking for information about airline tickets." 0.60 -> 0.85 with the
+  essentials plus "What would you like to know: prices, baggage or changing a ticket?". The overview entry
+  carries `not: ["?"]`, so only bare statements reach it ("?" stays a token in Turn.text).
+- `live/transit_local.py` needs live detection first: "Is there traffic on the highway?", "Will there be
+  a lot of traffic?", "Is there a bus that goes there?", "Is it still running?" and highway construction
+  are cues in `understanding/live.py`. `transit.which_line` scores 0.78 so a place's own transport cell
+  (0.80) answers "I'm in Rome. Is there a bus that goes to the Vatican?".
