@@ -176,3 +176,21 @@ tennis" and "the key to happiness" for object terms.
 iron, potassium, magnesium, zinc, sodium, iodine and omega-3. Sources, amounts, deficiency, supplements and treating an
 illness are other asks and stay out; minerals with other senses (an iron) need a body or diet word. Protein stays
 `school.health.why_protein`, which now also takes "used for" and "function" asks.
+
+## Primer facets (task #176)
+
+- `pybot/modules/stages.py` answers one position in an ordered sequence from `pybot/knowledge/stages/`
+  (format in its `__init__.py`): "What is the first/second/last stage of X?", "What comes after/before
+  the pupa?", "How many stages...?", "What does a tadpole turn into?", "What stage is a chrysalis?",
+  "What stage of life is the Sun in?". 30 life cycles (insects, amphibians, birds, reptiles, fish,
+  mammals, plants, trees, ferns, fungi, stars) plus the water cycle, hurricanes, the scientific method,
+  grief and labor. Whole-cycle list asks score 0.5, so glossary and examples answers keep them.
+  Rows whose names have everyday senses (chicken, bee, plant, fish) need "life cycle" in the message.
+  Add a sequence as a table row; moon phases and the rock cycle are the obvious next ones.
+- The life-cycle primer had a bare "first stage" trigger: "What is the first stage of grief?" and
+  "...of labor?" got frog eggs. It now has no such trigger and a `not` list for product, software and
+  business life cycles.
+- The 300 prompts moved from val to dev on 2026-11-17 hold the school misses that never moved before:
+  one missing fact each (word origins, Earth's rotation, "What is a billion?") or a primer that holds a
+  nearby fact ("What color is linked with happiness?" got the color-and-mood primer). Feeling-to-color
+  asks are in `colors_feelings.py`, big-number names in `pybot/glossary/number_names.py`.
