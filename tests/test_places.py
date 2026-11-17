@@ -120,6 +120,16 @@ class PlaceAnswers(unittest.TestCase):
             self.silent(msg)
 
 
+class MultipleCapitals(unittest.TestCase):
+    def test_countries_with_several_capitals(self):
+        for msg in ("Does any country have more than one capital?", "Which country has three capital cities?",
+                    "Is it true some countries have two capitals?"):
+            r = ask(msg)
+            self.assertIn("South Africa", r.text, msg)
+            self.assertIn("Pretoria", r.text, msg)
+        self.assertNotIn("Pretoria", ask("How do I use capital letters correctly?").text)
+
+
 class PlaceTables(unittest.TestCase):
     def test_every_row_is_complete_and_named_like_capitals(self):
         names = {row[0] for row in capitals_data.COUNTRIES}
