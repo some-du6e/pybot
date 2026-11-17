@@ -111,10 +111,11 @@ ENTRIES = [
      "any": ["best time to go", "best time to visit", "best day to go", "best day to visit", "when should i go",
              "when is it quiet", "when is it quietest", "least busy", "less busy", "not busy", "avoid crowds",
              "avoid the crowds", "beat the crowds", "too crowded", "crowded", "crowds", "busiest", "busy",
-             "quietest time", "quiet time"],
+             "quietest time", "quiet time", "peak hours", "peak times", "rush hour"],
      "also": [MALL + DISTRICT],
+     # "What time does it open?" is a live ask, but "What time does it usually get busy?" is this one.
      "not": ["parking", "kids", "children", "toddler", "job", "work at", "working at", "hours", "open",
-             "what time does", "close", "closing"],
+             "close", "closing"],
      "answers": ["Weekday mornings, right after opening, are the quietest time at most malls, and weekday evenings "
                  "are calm too. Saturday afternoons, paydays and the weeks from Black Friday to Christmas are the "
                  "busiest, so if you must go on a weekend, arrive at opening and head to the far stores first."],

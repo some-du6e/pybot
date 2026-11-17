@@ -13,6 +13,9 @@ Knowledge files in `pybot/knowledge/shopping/`, one per sub-topic (task #48):
 | `money.py`, `debt.py` | emergency fund, rent share, saving for a goal from the user's own numbers, budget apps and categories; debt and budget asks by what is asked |
 | `gifts.py`, `registry.py` | gift ideas by interest and recipient, how much to spend, wrapping, regifting, returns, gift cards; last-minute and budget gifts (recipient-aware: kids, office), homemade gifts, gift baskets, making it special, sending a gift to someone, the card message; registries |
 | `online.py` | online orders by ask: delivery time, shipping cost, express/overnight/same-day, cancelling or changing an order, paying (PayPal, buy now pay later), whether clothes will fit, promo codes, trusting reviews, benefits of online shopping; grocery delivery apps (how they work, fees) |
+| `mall.py` | mall food court, safety, sales this weekend; shopping-district tips, what to bring, the world's famous districts (a named city is travel_destinations' shopping aspect); window displays, store layouts, visual merchandisers |
+| `kids.py` | shopping with kids by ask: keeping them busy, begging for toys, meltdowns, safety in crowds |
+| `clothes_trip.py` | clothes-shopping trip: alone or with a friend, a clothes budget, what to wear to go shopping |
 | `where.py` | where to buy, by item |
 | `lists.py` | how to make and use a shopping list; "can you help me make a list?" |
 
