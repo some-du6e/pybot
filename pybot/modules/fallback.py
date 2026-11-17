@@ -18,6 +18,7 @@ from ..core.types import Candidate
 from ..understanding import senses
 from ..understanding.live import is_live
 from ..understanding.normalize import normalize
+from . import fallback_rank
 
 GENERIC_Q = ("That's a good question. It depends on the details, so could you tell me a bit more about your situation?",
              "Good question. Can you give me a little more detail so I can point you in the right direction?")
@@ -60,16 +61,27 @@ def _forms(word):
     return (word, word + "s")
 
 
+# After a preposition inside a trigger, a determiner may follow: "driving in snow" also
+# matches "driving in the snow", "kind of pet" matches "kind of a pet".
+_PREP = frozenset(("in", "on", "at", "for", "of", "to", "with", "from", "into", "about"))
+_DET = r"(?:(?:a|an|the|my|your|our|his|her|their|this|that|some) )?"
+
+
+def _phrase(words):
+    return "".join(re.escape(w) + " " + (_DET if w in _PREP else "") for w in words)
+
+
 def _fragment(trigger):
     raw = trigger.strip()
     t = _POSSESSIVE.sub("", normalize(raw.rstrip("*"))).strip()
-    head, _, last = t.rpartition(" ")
+    words = t.split() or ["\x00"]
+    head, last = words[:-1], words[-1]
     if raw.endswith("*"):
         skip = senses.prefix_exceptions(last)
         guard = r"(?!(?:" + "|".join(map(re.escape, skip)) + r")(?= |$|\?))" if skip else ""
-        return (re.escape(head) + " " if head else "") + guard + re.escape(last) + r"[a-z0-9']*"
+        return _phrase(head) + guard + re.escape(last) + r"[a-z0-9']*"
     lasts = "|".join(re.escape(f) for f in _forms(last))
-    return (re.escape(head) + " " if head else "") + "(?:" + lasts + ")"
+    return _phrase(head) + "(?:" + lasts + ")"
 
 
 def _group(triggers):
@@ -82,11 +94,12 @@ def _group(triggers):
 
 
 class _Topic(object):
-    __slots__ = ("id", "any", "also", "not_", "slots", "ask", "general", "order")
+    __slots__ = ("id", "any", "also", "not_", "slots", "ask", "general", "order", "names")
 
     def __init__(self, raw, order):
         self.id = raw["id"]
         self.any = _group(raw.get("any", ()))
+        self.names = fallback_rank.name_words(self.id)
         self.also = [_group(g) for g in raw.get("also", ()) if g]
         self.not_ = _group(raw.get("not", ()))
         self.slots = {k: raw[k] for k in ("tip", "list", "howto", "fact", "yesno") if raw.get(k)}
@@ -94,23 +107,25 @@ class _Topic(object):
         self.general = self.id.endswith(".general")
         self.order = order
 
-    def hits(self, seen, text, focus):
-        """How specifically this topic matches, or None when it does not apply: one point per
-        distinct `any` trigger matched (a quarter more per extra word, double in the ask clause)
-        plus one per `also` group, then characters matched. `also` words only gate the topic,
-        so broad groups don't inflate it, and a long phrase in the context can't outweigh the
-        thing actually asked about. `any` and `also` match `seen`, the text with words used in
-        another sense blanked (understanding/senses.py); `not` matches the plain text."""
+    def hits(self, seen, text):
+        """What this topic matches, or None when it does not apply: the distinct `any`
+        matches, the words its `also` groups matched, and the characters matched. `any` and
+        `also` match `seen`, the text with words used in another sense blanked
+        (understanding/senses.py); `not` matches the plain text."""
         if self.any is None or (self.not_ is not None and self.not_.search(text)):
             return None
         found = set(m.strip() for m in self.any.findall(seen))
         if not found:
             return None
+        matched = set()
         for g in self.also:
-            if g.search(seen) is None:
+            m = g.search(seen)
+            if m is None:
                 return None
-        points = sum((0.75 + 0.25 * len(m.split())) * (2 if (" " + m + " ") in focus else 1) for m in found)
-        return points + len(self.also), sum(len(m) for m in found)
+            matched.update(m.group().split())
+        for m in found:
+            matched.update(m.split())
+        return found, matched, sum(len(m) for m in found)
 
 
 class Fallback(object):
@@ -133,26 +148,54 @@ class Fallback(object):
                     topics.append(_Topic(raw, len(topics)))
         self._topics = topics
 
-    def topic(self, turn):
-        """The best matching topic for this turn, or None."""
+    def rank(self, turn):
+        """[(key, topic)] for every topic that matches this turn, best first. Points: one per
+        distinct `any` match (a quarter more per extra word, double when it is part of the
+        ask), plus one per `also` group. `also` words only gate the topic, so broad groups
+        don't inflate it, and a long phrase in the context can't outweigh the thing actually
+        asked about. The other signals are explained in fallback_rank.py."""
         if self._topics is None:
             self._load()
         text = _POSSESSIVE.sub("", turn.text)
         view = senses.View(text)
         focus = " " + _POSSESSIVE.sub("", turn.focus or turn.text) + " "
         wanted = SLOTS.get(_kind(turn), ("tip",))[0]
-        best, best_key = None, None
+        sig = fallback_rank.Signals(text, focus, turn.text, " " + (turn.focus or turn.text) + " ")
+        found = []
         for t in self._topics:
             if t.general and wanted == "fact" and "fact" not in t.slots:
                 # An area tip doesn't answer a question of fact; the honest reply does better (val).
                 continue
-            n = t.hits(view.text_for(t.id), text, focus)
-            if n:
-                # Equal matches: prefer the topic that has the slot this kind of ask wants.
-                key = (not t.general, n[0], wanted in t.slots, n[1], -t.order)
-                if best is None or key > best_key:
-                    best, best_key = t, key
-        return best
+            h = t.hits(view.text_for(t.id), text)
+            if h:
+                found.append((t, h))
+        phrases = [" " + m + " " for _, h in found for m in h[0] if (" " + m + " ") in sig.head]
+        out = []
+        for t, (matches, matched, chars) in found:
+            points = len(t.also)
+            in_head = 0
+            in_focus = False
+            for m in matches:
+                asked = sig.asked(m, phrases)
+                points += (0.75 + 0.25 * len(m.split())) * (2 if asked else 1)
+                in_head += asked and (" " + m + " ") in sig.head
+                in_focus = in_focus or (" " + m + " ") in focus
+            about = sig.subj is not None and sig.about(t, matched)
+            # A topic matched only by context words that ignores the owned subject ("my puppy",
+            # "my laptop") ranks below every topic about it. Equal points prefer the slot this
+            # kind of ask wants, then the narrower topic (more `also` gates: anniversary x
+            # celebrate over celebrate), then matches in the head of the ask ("common injuries
+            # | for runners"), then a topic about the family member the message is about.
+            key = (about or in_focus or not sig.strong, not t.general, points, wanted in t.slots, len(t.also),
+                   in_head, about, chars, -t.order)
+            out.append((key, t))
+        out.sort(key=lambda kt: kt[0], reverse=True)
+        return out
+
+    def topic(self, turn):
+        """The best matching topic for this turn, or None."""
+        ranked = self.rank(turn)
+        return ranked[0][1] if ranked else None
 
     def compose(self, turn, topic, ctx):
         slot = "tip"
