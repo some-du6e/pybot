@@ -244,4 +244,72 @@ TERMS = [
      "def": "Bandy is a winter sport like ice hockey but played with a small orange ball, short curved sticks and "
             "11 players a side on an ice field the size of a soccer pitch. It's most popular in Russia, Sweden and "
             "Finland."},
+    # ---- More of the game ----
+    {"term": "lines on the ice", "aka": ["lines on a hockey rink", "lines on the rink", "lines on a rink",
+                                         "hockey rink lines", "rink lines", "lines on the hockey rink",
+                                         "different lines on the ice", "different lines on the rink", "hockey lines",
+                                         "lines in hockey", "markings on the ice", "markings on a hockey rink"],
+     "def": "A hockey rink has five main lines: the red center line splits it in half, two blue lines mark off the "
+            "defending, neutral and attacking zones, and a thin red goal line runs between each goal's posts. The "
+            "circles and dots are where faceoffs happen."},
+    {"term": "boards", "aka": ["the boards", "glass", "the glass", "boards and glass"], "sense": _HOCKEY,
+     "def": "The boards are the waist-high walls around a hockey rink, topped with shatterproof glass that protects "
+            "the fans. Players battle for the puck along them, and bank passes off them."},
+    {"term": "trapezoid", "sense": _HOCKEY + ["net"],
+     "def": "The trapezoid is the area marked behind a hockey net where the goalie may play the puck. A goalie who "
+            "handles it behind the goal line outside the trapezoid gets a two-minute penalty."},
+    {"term": "two line pass", "aka": ["two-line pass", "two line passes"],
+     "def": "A two-line pass was a hockey pass from your own end across both your blue line and the red line, which "
+            "used to be offside. The NHL dropped the rule in 2005 to open up the game."},
+    {"term": "power play goal", "aka": ["power-play goal", "power play goals", "ppg"], "sense": _HOCKEY + ["power play"],
+     "def": "A power-play goal is scored while the other team has a player in the penalty box, the payoff of a power "
+            "play. Good NHL power plays score on roughly a fifth to a quarter of their chances."},
+    {"term": "goal judge", "aka": ["goal light", "goal lamp", "goal horn"], "sense": _HOCKEY + ["goal", "net"],
+     "def": "A goal judge sits behind a hockey net and switches on the red light when the puck crosses the goal line. "
+            "In the NHL, video review in Toronto has the final say, and the home arena sounds its goal horn."},
+    {"term": "save percentage", "aka": ["save %", "sv%"],
+     "def": "Save percentage is the share of shots on goal a hockey goalie stops, written like .915, meaning 91.5%. "
+            "Good NHL starters usually finish around .910 or better."},
+    {"term": "goals against average", "aka": ["gaa", "goals-against average"],
+     "def": "Goals against average, GAA, is a hockey goalie stat: the goals allowed per 60 minutes played. Under 2.50 "
+            "is excellent in today's NHL."},
+    {"term": "penalty minutes", "aka": ["pim", "pims"], "sense": _HOCKEY + ["penalty", "penalties", "stat", "stats"],
+     "def": "Penalty minutes, PIM in hockey stats, are the total time a player has been sent to the penalty box. "
+            "Tiger Williams holds the NHL career record with 3,966."},
+    {"term": "playoff beard", "aka": ["playoff beards"],
+     "def": "A playoff beard is the hockey tradition of not shaving from the start of the playoffs until your team is "
+            "knocked out or wins the Stanley Cup. The New York Islanders made it famous in the 1980s."},
+    {"term": "stanley cup final", "aka": ["stanley cup finals", "the stanley cup final"],
+     "def": "The Stanley Cup Final is the NHL's championship series each June: the Eastern and Western Conference "
+            "champions play a best-of-seven, and every player on the winning team gets a day with the Cup."},
+    {"term": "hockey tape", "aka": ["stick tape", "tape on a hockey stick", "taping a hockey stick"],
+     "def": "Hockey players tape the blade of the stick for grip on the puck and to protect the blade, and tape the "
+            "top of the handle, the knob, so it's easy to grip and pick up off the ice."},
+    {"term": "hockey stop",
+     "def": "A hockey stop is the quickest way to stop on skates: you turn both skates sideways to your direction of "
+            "travel, bend your knees and dig in the edges, spraying snow."},
+    {"term": "trade deadline", "aka": ["the trade deadline"], "sense": _HOCKEY + _SPORT + ["trade", "trades", "mlb",
+                                                                                           "nfl", "nhl"],
+     "def": "The trade deadline is the last day in a pro season when teams can trade players, early March in the NHL "
+            "and February in the NBA. Contenders add veterans for a playoff run while rebuilding teams sell."},
+    {"term": "general manager", "aka": ["gm"], "sense": _HOCKEY + _SPORT + ["trade", "trades", "draft", "nfl", "mlb"],
+     "def": "In pro sports the general manager builds the roster, signing, trading and drafting players and hiring the "
+            "head coach, who then runs practices and games."},
+    {"term": "captain", "aka": ["team captain", "alternate captain"], "sense": _HOCKEY,
+     "def": "A hockey team's captain wears a C on the jersey and the alternate captains an A. They lead the team on and "
+            "off the ice and are the players allowed to talk to the referees about calls."},
+    {"term": "referee", "aka": ["referees", "ref", "refs"], "sense": _HOCKEY,
+     "def": "An NHL game has two referees, with orange armbands, who call penalties and decide goals, and two "
+            "linesmen, who call offside and icing, drop the puck for most faceoffs and break up fights."},
+    {"term": "linesman", "aka": ["linesmen"], "sense": _HOCKEY,
+     "def": "In hockey the two linesmen call offside and icing, drop the puck for most faceoffs and break up fights, "
+            "while the two referees call the penalties."},
+    {"term": "penalty corner", "aka": ["short corner"],
+     "def": "A penalty corner in field hockey is given for some defending fouls in the shooting circle: the ball is "
+            "pushed from the backline to attackers at the top of the circle, while up to five defenders rush out "
+            "from the goal."},
+    {"term": "4 nations face off", "aka": ["4 nations face-off", "four nations face off", "four nations face-off",
+                                           "4 nations"],
+     "def": "The 4 Nations Face-Off was a February 2025 NHL tournament between Canada, the United States, Sweden and "
+            "Finland. Canada beat the US 3-2 in overtime in the final in Boston."},
 ]

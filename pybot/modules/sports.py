@@ -441,7 +441,9 @@ _ROLE_ASK = re.compile(r"^(?:what|who) (?:does|do) (?:a|an|the) (?:\w+ ){1,3}do(
                        r"|^what (?:is|are) (?:a|an) (?!(?:good|best|great|right|proper|correct|ideal|easy|fun|basic|common|simple)"
                        r"(?= ))(?:\w+ )?\w+(?: \?)?$")
 # "What is a slap shot in hockey?": a term with the sport after it, answered by its glossary entry if it has one.
-_DEFINE_IN = re.compile(r"^what (?:is|are) (?:a |an |the )?(?P<s>(?:\w+ ){0,2}\w+) (?:in|for) (?:\w+ ){0,2}\w+(?: \?)?$")
+_DEFINE_IN = re.compile(r"^what (?:is|are) (?:a |an |the )?(?P<s>(?:\w+ ){0,2}\w+) (?:in|for) (?:\w+ ){0,2}\w+(?: \?)?$"
+                        r"|^what (?:is|was) the (?:main )?(?:role|job|purpose|point) of (?:a |an |the )?"
+                        r"(?P<r>(?:\w+ ){0,2}\w+)(?: (?:in|on) (?:\w+ ){0,2}\w+)?(?: \?)?$")
 # "Is 30 too old to start soccer?" wants "No, ..."; "Can adults learn to skate?" wants "Yes, ...".
 _TOO_LATE = re.compile(r"(?:^| )too (?:old|late)(?= |$|\?)")
 
@@ -1089,7 +1091,7 @@ class Sports(object):
             if _ROLE_ASK.search(focus):
                 return []
             term = _DEFINE_IN.search(focus)
-            if term and _event_definition(term.group("s"), turn.wordset):
+            if term and _event_definition(term.group("s") or term.group("r"), turn.wordset):
                 return []   # "What is a jump shot in basketball?" wants the glossary's definition, not a drill
             return [Candidate(skill[0], SCORE_SKILL, self.name, "%s.skill" % skill[1])]
         if aspect is not None and aspect != "skill":
