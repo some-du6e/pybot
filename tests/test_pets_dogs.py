@@ -59,6 +59,16 @@ class DogEntriesTest(unittest.TestCase):
         ("We found fleas all over our dog's bed. How do we get rid of them?", "pets.dogs.flea_treatment"),
         # "I live with my dog" is context, not a lifespan ask
         ("I live with my dog in a small flat. How long should our walks be?", "pets.dogs.exercise_needs"),
+        ("Which crate would you recommend for a lab puppy?", "pets.dogs.gear_crate"),
+        ("Can you suggest a sturdy collar for a big dog?", "pets.dogs.gear_leash_collar"),
+        ("Any good options for a camera to keep an eye on my pup while I'm away?", "pets.dogs.gear_camera"),
+        ("Does my dog need a sweater this winter? She's a whippet.", "pets.dogs.gear_clothes"),
+        ("We're taking our dog kayaking. Does she need a life vest?", "pets.dogs.gear_life_jacket"),
+        ("What can I do to keep my dog cool during this heat wave?", "pets.dogs.summer_heat"),
+        ("Any ideas for a getaway with our dog this fall?", "pets.dogs.trip_ideas"),
+        ("Which sports are good for an energetic australian shepherd?", "pets.dogs.dog_sports"),
+        ("Can you recommend a book on puppy training?", "pets.dogs.training_books"),
+        ("Our pup's first birthday is Saturday. How should we celebrate?", "pets.dogs.birthday"),
     ]
 
     def test_each_case_reaches_its_entry(self):
@@ -90,6 +100,10 @@ class DogNearMissTest(unittest.TestCase):
         "My chocolate lab loves swimming. Any good lakes?",
         "I'm trying to lose weight. Would walking my dog every day help?",
         "My son's daycare is closed next week. Any ideas to keep him busy?",
+        "I'm planning my daughter's birthday party at the dog park.",
+        "I'm looking for a good children's book about a dog.",
+        "What's the best camera for taking photos of my dog?",
+        "My son wants to try a new sport this fall. Any ideas?",
     ]
 
     def test_near_misses_skip_dog_entries(self):

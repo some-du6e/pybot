@@ -54,7 +54,10 @@ ENTRIES = [
              "deshed*", "undercoat", "blow coat", "blowing coat"],
      "also": [DOG],
      "not": NOT_DOG + ["teeth", "tooth", "toothbrush*", "toothpaste", "rain coat", "raincoat", "winter coat",
-                       "jacket", "sweater", "cold", "snow", "eco friendly", "products", "product"],
+                       "jacket", "sweater", "cold", "snow", "eco friendly", "products", "product",
+                       # breed asks are the examples lists' ("a dog that doesn't shed")
+                       "breed", "breeds", "hypoallergenic", "does not shed", "do not shed", "will not shed",
+                       "low shedding", "non shedding", "shed less", "sheds less", "that sheds", "less hair"],
      "answers": ["Brush short-coated dogs about once a week and long or double-coated breeds, like huskies, goldens and "
                  "shepherds, several times a week, and daily during the spring and fall shedding seasons. A slicker "
                  "brush plus an undercoat rake or deshedding tool pulls out loose fur before it lands on the sofa, and "
@@ -245,10 +248,12 @@ ENTRIES = [
     {"id": "pets.dogs.winter",
      "any": ["winter", "cold weather", "snow", "snowy", "freezing", "icy", "ice", "cold", "salt", "chilly",
              "below zero"],
-     "also": [DOG, ["walk", "walks", "walking", "outside", "outdoors", "paws", "paw", "coat", "jacket", "sweater",
-                    "booties", "boots", "warm"]],
+     "also": [DOG, ["walk", "walks", "walking", "outside", "outdoors", "paws", "paw", "warm", "safe", "tips",
+                    "care", "protect"]],
+     # clothing asks are dog_gear.py's ("does my dog need a sweater this winter?")
      "not": NOT_DOG + ["a cold", "has a cold", "caught a cold", "kennel cough", "sneez*", "cough*", "runny nose",
-                       "ice cream", "ice cube*", "cold water"],
+                       "ice cream", "ice cube*", "cold water", "sweater*", "jumper*", "coat", "coats", "jacket*",
+                       "boots", "booties", "clothes"],
      "answers": ["In winter, shorten walks on bitter days and put a coat on short-haired, small or senior dogs, who feel "
                  "the cold most. Wipe paws after every walk to remove salt and de-icer, which burn pads and are toxic "
                  "if licked, or use booties or paw balm. Keep them away from antifreeze, which tastes sweet but is "
