@@ -8,14 +8,14 @@ pybot/knowledge/school/color_feelings.py or sound_facets.py."""
 import unittest
 
 from pybot import Bot
-from pybot.knowledge.school import color_feelings, light_facets, sound_facets
+from pybot.knowledge.school import color_feelings, energy_facets, light_facets, sound_facets
 
 
 def ask(msg):
     return Bot(seed=1).respond(msg)
 
 
-ENTRIES = color_feelings.ENTRIES + sound_facets.ENTRIES + light_facets.ENTRIES
+ENTRIES = color_feelings.ENTRIES + sound_facets.ENTRIES + light_facets.ENTRIES + energy_facets.ENTRIES
 MINE = {e["id"] for e in ENTRIES}
 
 LANDS = [
@@ -84,6 +84,47 @@ LANDS = [
     ("What color do you get when you mix all the colors of light?", "school.colors.mix_all"),
     ("What happens if you mix all the colors of paint together?", "school.colors.mix_all"),
     ("What are the primary colors of light?", "school.colors.primaries_light"),
+    # energy
+    ("Can you give me an example of potential energy turning into kinetic energy?",
+     "school.energy.potential_to_kinetic"),
+    ("What are some examples of kinetic energy?", "school.energy.kinetic_examples"),
+    ("Where does the energy in our food come from?", "school.energy.food_from_sun"),
+    ("Is coal a renewable resource?", "school.energy.renewable_coal"),
+    ("Is nuclear energy renewable or nonrenewable?", "school.energy.renewable_nuclear"),
+    ("Is water a renewable resource?", "school.energy.renewable_water"),
+    ("Why are fossil fuels called non-renewable?", "school.energy.fossil_why_nonrenewable"),
+    ("What are the advantages of solar energy?", "school.energy.solar_pros"),
+    ("What are the disadvantages of wind power?", "school.energy.wind_cons"),
+    ("What are the pros and cons of nuclear power?", "school.energy.nuclear_pros_cons"),
+    ("What's bad about fossil fuels?", "school.energy.fossil_cons"),
+    ("What are the benefits of renewable energy?", "school.energy.renewable_pros"),
+    ("Can energy be created or destroyed?", "school.energy.conservation"),
+    ("Where does the energy go when a car brakes?", "school.energy.conservation"),
+    ("What energy changes happen in a flashlight?", "school.energy.device_flashlight"),
+    ("What type of energy does a toaster use?", "school.energy.device_toaster"),
+    ("What type of energy do nuclear plants use?", "school.energy.device_nuclear_plant"),
+    ("What kind of energy does a moving car have?", "school.energy.moving_objects"),
+    ("I'm learning about energy. What are some examples of energy transfer?", "school.energy.transfer_examples"),
+    ("Why is it important to save energy?", "school.energy.why_save"),
+    ("Why do we need to conserve electricity?", "school.energy.why_save"),
+    ("What is energy measured in?", "school.energy.units"),
+    ("Where does most of the energy on Earth come from?", "school.energy.earth_from_sun"),
+    ("How do solar panels create energy?", "school.energy.solar_panels_how"),
+    # electricity
+    ("Why is copper used in electrical wires?", "school.electricity.copper_wires"),
+    ("Why are wires covered in plastic?", "school.electricity.wire_coating"),
+    ("What does a switch do in a circuit?", "school.electricity.switch"),
+    ("Is lightning a kind of electricity?", "school.electricity.lightning"),
+    ("Who discovered electricity?", "school.electricity.who_discovered"),
+    ("What happens if a circuit is broken?", "school.electricity.broken_circuit"),
+    ("Is water a conductor of electricity?", "school.electricity.water_conductor"),
+    # heat
+    ("Why does a metal spoon get hot in hot soup?", "school.heat.spoon_conduction"),
+    ("Why does hot air rise?", "school.heat.hot_air_rises"),
+    ("Why does a hot air balloon float?", "school.heat.hot_air_rises"),
+    ("What happens to particles when you heat them?", "school.heat.particles"),
+    ("How does the sun heat the Earth?", "school.heat.sun_heats_earth"),
+    ("How does heat from the sun travel to Earth?", "school.heat.sun_heats_earth"),
     # glossary terms (pybot/glossary/physics_more.py)
     ("What is chemical energy?", "glossary.def:chemical energy"),
     ("I'm learning about energy. What is mechanical energy?", "glossary.def:mechanical energy"),
@@ -118,6 +159,15 @@ NEAR_MISSES = [
     "Can my cat see in the dark?",
     "What's the best light bulb for a reading lamp?",
     "Why do leaves look green?",
+    "What are the benefits of the solar system?",
+    "What are the disadvantages of nuclear families?",
+    "Are solar panels worth it for my house?",
+    "My upstairs is always hot because heat rises, what can I do?",
+    "How do I replace a light switch?",
+    "Is it safe to shower during lightning?",
+    "How can I save energy at home?",
+    "Which energy companies have the cheapest green energy plans?",
+    "How do I feel less tired and get more energy?",
 ]
 
 
