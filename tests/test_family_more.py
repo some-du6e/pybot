@@ -116,6 +116,42 @@ class FamilyMoreTest(unittest.TestCase):
         ])
         self.assertIn("little graduate", reply("My son is graduating from kindergarten. How can we celebrate?").text)
 
+    def test_family_facts_shared_without_a_question(self):
+        self.check([
+            ("I'm a twin.", "family_news.twin"),
+            ("We have twin boys.", "family_news.twin"),
+            ("My parents have been married for 40 years.", "family_news.anniversary"),
+            ("My little brother was adopted.", "family_news.adopted"),
+            ("My grandmother came from Ireland.", "family_news.heritage"),
+            ("My uncle is in the navy.", "family_news.served"),
+            ("Our daughter is starting kindergarten.", "family_news.school"),
+            ("I'm spending Christmas with my in-laws.", "family_news.time_with"),
+            ("My cousin and I are super close.", "family_news.close"),
+            ("My brother lives in Canada.", "family_news.far"),
+            ("I'm a stay-at-home mom.", "family_news.stay_home"),
+            ("My aunt is pregnant.", "family_news.pregnant"),
+            ("I'm flying out to see my grandparents next month.", "family_news.visiting"),
+        ])
+        self.assertIn("silver", reply("My grandparents just celebrated their 25th wedding anniversary.").text)
+        self.assertIn("Learning to bake from your grandma", reply("My grandma is teaching me how to bake.").text)
+        self.assertIn("his service", reply("My great grandpa served in the Korean War.").text)
+        self.assertIn("your in-laws", reply("I'm spending Christmas with my in-laws.").text)
+
+    def test_family_facts_near_misses(self):
+        self.check_not([
+            ("I have a twin sister and we fight all the time.", "family_news.twin"),
+            ("My grandma lives in a nursing home.", "family_news.far"),
+            ("My parents live in a small town.", "family_news.far"),
+            ("My son is starting kindergarten and he's nervous.", "family_news.school"),
+            ("My dad was in the army and now he has PTSD.", "family_news.served"),
+            ("I'm staying with my parents because I lost my job.", "family_news.time_with"),
+            ("My kids are visiting their grandparents this weekend.", "family_news.visiting"),
+            ("How do I teach my son how to ride a bike?", "family_news.teaching"),
+        ])
+        self.check([
+            ("I'm adopted and I want to find my birth parents.", "family.adoption.birth_family"),
+        ])
+
 
 if __name__ == "__main__":
     unittest.main()

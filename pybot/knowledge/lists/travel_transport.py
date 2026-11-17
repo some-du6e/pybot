@@ -372,7 +372,7 @@ LISTS = [
                  "assist, a backup camera, rear cross-traffic alert, adaptive cruise control, plenty of airbags and "
                  "stability control. Check a model's crash ratings from the IIHS or NHTSA before you buy."]},
     {"id": "transport.family_cars",
-     "any": ["car*", "vehicle*", "suv*", "minivan*"],
+     "any": ["car", "cars", "vehicle*", "suv*", "minivan*"],  # not "car*": card, caring, cartoons, career
      "also": [["family", "families", "kids", "children", "baby", "car seat*"]],
      "not": ["insurance", "rental*", "seat* for", "games", "game*", "snack*", "trip*", "sick*"],
      "answers": ["Popular family cars are minivans like the Honda Odyssey, Toyota Sienna and Kia Carnival, and "

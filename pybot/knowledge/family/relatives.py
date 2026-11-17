@@ -1,4 +1,5 @@
-"""Aunts, uncles and cousins: what they do in a family, getting closer to cousins, thanking a relative.
+"""Aunts, uncles and cousins: what they do in a family, getting closer to cousins, thanking a relative;
+adoptees looking for birth relatives.
 
 Becoming a good aunt or uncle is `family.aunt_uncle` (relationships.py); "What is the role of an
 uncle?" is the glossary's `use` text for the term; who counts as a second cousin is the glossary
@@ -50,6 +51,25 @@ def _thanks(turn, ctx):
             "remember %s birthday and the little things that matter to %s." % (obj, pos, obj, sub, pos, obj))
 
 
+_MEET = re.compile(r"\b(?:meet|meeting|reunite|reunion|first contact)\b")
+
+
+def _birth_family(turn, ctx):
+    t = turn.text
+    if _MEET.search(t):
+        return ("Go slowly: make first contact by letter or email, or through an intermediary, keep the first meeting "
+                "short and somewhere neutral like a cafe, and bring someone supportive. Feelings can run high on both "
+                "sides, so let the relationship build at its own pace; an adoption-aware counselor can help.")
+    if "adopt" not in t:
+        return ("A DNA test like AncestryDNA or 23andMe is the most common way people find a biological parent today, "
+                "since it matches you with relatives who have tested. Your birth certificate and older relatives may "
+                "hold clues too. Go gently, since contact can stir up big feelings on both sides.")
+    return ("Start with the adoption agency or the court that handled your adoption, and check whether your state or "
+            "country lets adult adoptees request their original birth certificate. Mutual-consent registries and DNA "
+            "tests like AncestryDNA or 23andMe often connect people with birth relatives. Many adoptees find a "
+            "support group or counselor helpful for the emotional side.")
+
+
 ENTRIES = [
     {"id": "family.relatives.role",
      "any": ["aunt do", "uncle do", "aunts do", "uncles do", "aunts and uncles do", "auntie do", "aunt usually do",
@@ -85,5 +105,15 @@ ENTRIES = [
      "not": ["gift*", "present*", "birthday", "christmas", "wedding"],
      "answers": [_thanks],
      "weight": 0.03,  # ties family.parents.appreciation, whose text is about parents
+     "ask": ""},
+    {"id": "family.adoption.birth_family",
+     "any": ["birth parent*", "birth mother*", "birth father*", "birth mom", "birth dad", "biological parent*",
+             "biological mother*", "biological father*", "biological mom", "biological dad", "bio mom", "bio dad",
+             "birth family", "birth relatives", "biological family", "real parents"],
+     "also": [["find", "finding", "search*", "look for", "looking for", "locate", "contact*", "reach out", "meet",
+               "meeting", "reunite", "reunion", "track down", "get in touch", "learn about", "know about",
+               "know more about", "information about"]],
+     "not": ["dog", "dogs", "puppy", "cat", "cats", "kitten", "pet", "pets"],
+     "answers": [_birth_family],
      "ask": ""},
 ]

@@ -9,6 +9,7 @@ left to the knowledge entries and the fallback, except loss and illness, where w
 import re
 
 from ..core.types import Candidate
+from . import family_statements
 
 _REL = (r"(?:mom|mum|mother|mommy|dad|father|daddy|parents|sister|sisters|brother|brothers|sibling|siblings|"
         r"grandma|grandmother|nana|granny|grandpa|grandfather|grandparents|aunt|auntie|uncle|cousin|cousins|"
@@ -87,6 +88,8 @@ _AWAY = re.compile(r"\bvisiting (?:my|our|their|his|her|the|a) ")
 # "Guess what? My sister got engaged!" is news, not a question.
 _OPENER = re.compile(r"^(?:guess what|you know what|big news|great news|good news|sad news|some news|exciting news)"
                      r" ?[?!.,]? ?")
+# "My grandma is teaching me how to knit" shares news; its "how" is no question.
+_TAUGHT_HOW = re.compile(r"\b(?:teaching|taught|teaches|showing|showed|shows) me how to\b")
 _THINKING = re.compile(r"\b(?:thinking about|been thinking about|thinking of|miss|missing) (?:my|our) family\b")
 
 
@@ -212,7 +215,9 @@ class FamilyNews(object):
         daughter kids children husband wife partner family baby pregnant expecting engaged married wedding
         passed died funeral hospital graduated graduating retired retiring retires birthday visiting moving
         aunts uncles relatives youngest oldest eldest middle grandchild grandbaby grandson granddaughter steps
-        tooth eloped laws coming stay staying visit""".split())
+        tooth eloped laws coming stay staying visit child only twin twins adopted adopting adopt stepdad stepmom
+        stepfather stepmother stepbrother stepsister stepbrothers stepsisters stepsiblings stepparent anniversary
+        reunion gave welcomed""".split())
     priority = 2
 
     def propose(self, turn, ctx):
@@ -221,12 +226,12 @@ class FamilyNews(object):
             return []
         if "?" in text:
             return []
-        if _NEED.search(text) or (_PET.search(text) and not _WHO.search(text)):
+        if _NEED.search(_TAUGHT_HOW.sub(" ", text)) or (_PET.search(text) and not _WHO.search(text)):
             return []
         for kind, rx in _KINDS:
             if rx.search(text):
                 if kind == "visit" and _AWAY.search(text):
-                    return []
+                    break  # the user is the visitor: family_statements answers "I'm visiting my cousins"
                 if kind not in _SAD_OK and _WORRY.search(text):
                     return []
                 reply = _reply(kind, text)
@@ -234,6 +239,10 @@ class FamilyNews(object):
                     return []
                 score = 0.78 if kind == "big_family" else 0.85
                 return [Candidate(reply, score, self.name, "family_news." + kind)]
+        # Facts rather than news ("I have a twin sister.", "My grandma is teaching me to knit.").
+        found = None if _WORRY.search(text) else family_statements.reply(turn, text)
+        if found:
+            return [Candidate(found[1], 0.8, self.name, "family_news." + found[0])]
         if _THINKING.search(text) and not _WORRY.search(text) and len(turn.words) <= 12:
             return [Candidate("Family is a big thing to have on your mind. Is something going on with them at the "
                               "moment, or are you just missing them?", 0.5, self.name, "family_news.thinking")]
