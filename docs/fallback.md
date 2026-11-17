@@ -100,6 +100,13 @@ the opening word). `tests/test_fallback_primers.py` lists asks that must not get
   cooking.general (its tip only answered "how do I cook better", now `cooking.improve`) were
   removed: val 5 better, 0 worse. Metered one at a time, the health, family, shop, fitness and
   work defaults help (removing each made 1 to 4 val replies worse), so keep those.
+- Food, health and home rows split the same way (November): grilling, slow cooking, tea, juice,
+  vegetarian, allergies, aging, mental health, yoga, childcare and appliances parents are general,
+  and the old text lives in grill_types, pot_roast, herbal_tea, juice_kinds, vegetarian_mains,
+  hay_fever, allergy_season, aging_supplements, therapy, yoga_start, grandparent_care and
+  efficient_appliances; pan_care, spice_storage and tomato_problems are new facets. Together they
+  moved one val reply (better), so one row's rewrite won't show on val: batch them. A general
+  home.garden_start (sun, soil, water) lost a val reply to the old "start small" text, so it stays.
 - Keep the parent's follow-up on a subtopic unless the new one is clearly better: knowledge and
   examples answers close with the topic's `ask`, and terse new asks made 3 val replies worse.
 - Find where val traffic is before rewriting: filter an area out of TOPICS at the end of its
