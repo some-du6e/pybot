@@ -78,3 +78,19 @@ Notes:
   bisect step or main's own merges show up as your changes. What moved dev were two general fixes
   for answers that missed the asked facet: language-specific coding resources (0.72 -> 0.93) and
   senior class portrait attire (0.72 -> 0.95).
+
+## Task #483 (2026-11-17)
+
+- `knowledge/education/methods.py`: verdict-first answers for teaching methods named in opinion and how-to asks
+  ("What do you think about peer teaching / the flipped classroom?"). The glossary still answers "what is X";
+  it has no opinion frame, so these asks used to fall back. Teacher group work needs a teacher phrase
+  (`TEACHER`), so a student's own group project keeps `education.write.group_project`.
+- `knowledge/education/study_asks.py`: focus or memory while reading (it used to get workday productivity
+  tips) and a pile of homework tonight (it used to get the job-and-school balance answer).
+- `compare/languages.py`: 17 language pairs (which to learn, how two differ). Language names are nationality
+  words too, so each pair has a food, dog, sport and culture `not` list. compare.py now also takes
+  "how different are X and Y" and "X is harder to learn than Y".
+- `modules/school_dates.py`: "When is my school's prom / spring break / field day / picture day?" and
+  "What time does school start?" answer with an honest line, the event's usual timing and where the date is
+  posted (0.82). Most of these asks are not `is_live`, so a live need would not fire. Tips, best-time,
+  "when did" and age asks are skipped.
