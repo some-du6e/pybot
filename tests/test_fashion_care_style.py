@@ -64,6 +64,10 @@ ROUTES = [
     ("I'm starting university soon. Any inspiration for my wardrobe?", "fashion.occasion.school", "layer"),
     ("Any ideas for going-out outfits for a night with friends?", "fashion.occasion.night_out", "jeans"),
     ("I'm building a vacation wardrobe for a two-week trip. Any tips?", "fashion.style.travel_clothes", "layer"),
+    # Wearing or bringing one piece for the weather: the rule of thumb for that piece.
+    ("Is it warm enough to wear sandals this weekend?", "fashion.weather.should_i_wear", "70"),
+    ("Heading out for a walk later. Do I need a coat?", "fashion.weather.should_i_wear", "50"),
+    ("Do I need sunglasses when it's overcast?", "fashion.weather.should_i_wear", "uv"),
     # Trend asks about a fit, with the item only in the context.
     ("I'm shopping for jeans. What fits are popular right now?", "fashion.jeans", "straight"),
     # The weekend activities list steps aside for outfits.
@@ -96,6 +100,10 @@ NEAR_MISSES = [
     ("What's a good gift for my boss? Something unique.", "fashion.inspiration"),
     ("What should I wear when biking to work?", "fashion."),
     ("My style is mostly casual. What shoes go with everything?", "fashion.inspiration"),
+    ("Do kids have to wear a seatbelt in the back seat?", "fashion."),
+    ("Do I need to wear a life jacket on a kayak tour?", "fashion."),
+    ("Is it okay to wear sunglasses while driving at night?", "fashion."),
+    ("Should I wear a dress or a jumpsuit to the wedding?", "fashion.weather"),
     ("I'm looking for some casual outfit ideas. I like layering, but I'm not sure where to start.",
      "fashion.inspiration"),
     # The dev-tested answers for these keep their topics.

@@ -554,9 +554,12 @@ TOPICS = [
     # ---- Fashion ----
     {"id": "fashion.general",
      "any": ["fashion*", "clothes", "clothing", "outfit*", "wardrobe*", "wear", "dress", "shoes", "jeans", "shirt*", "jacket*", "style"],
-     # "my own style as a painter", "a writing style": style in another craft
+     # "my own style as a painter", "a writing style": style in another craft; "wear a seatbelt": safety gear
      "not": ["artist", "artists", "painter", "painters", "painting", "drawing", "illustrator", "sculptor", "poet",
-             "author", "writing", "writer", "musician", "singer", "songwriter", "handwriting"],
+             "author", "writing", "writer", "musician", "singer", "songwriter", "handwriting", "seatbelt", "seatbelts",
+             "seat belt", "seat belts", "helmet", "helmets", "life jacket", "life jackets", "life vest", "life vests",
+             "safety glasses", "goggles", "face mask", "mask", "masks", "hard hat", "high vis", "hi vis",
+             "reflective", "knee pads", "mouthguard", "shin guards", "harness"],
      "tip": "Build around well-fitting basics in neutral colors, like dark jeans, plain tees, a white shirt, a knit sweater, a good jacket and clean sneakers or boots, then add personality with one bold color, pattern or accessory. Fit matters more than brand, so a tailor is worth it.",
      "ask": "What's the occasion or style you're going for?"},
     # "What should I wear on a long train ride?": dress for the situation, not wardrobe basics. An area

@@ -56,7 +56,7 @@ ENTRIES = [
                      "in the house", "in someone's house", "in a building", "in the office", "at work", "in a store",
                      "in school", "keep it on", "keep them on", "keep on", "take off", "taking off"] + ["at night", "keep sunglasses on", "wear sunglasses inside"]],
      "not": ["buy", "brand*", "popular", "best", "polarized", "uv", "case", "clean*", "scratch*", "prescription",
-             "lamp*", "window*", "curtain*", "paint*", "color*"],
+             "lamp*", "window*", "curtain*", "paint*", "color*", "drive", "driving", "car", "cycling", "biking"],
      "answers": ["Generally yes, it's seen as rude unless you have a reason like light sensitivity or a migraine, "
                  "because it hides your eyes and can seem unfriendly. Take them off when you go inside, especially "
                  "when you talk to someone, and hook them on your shirt or put them in a case."]},
