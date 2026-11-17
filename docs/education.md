@@ -94,3 +94,16 @@ Notes:
   "What time does school start?" answer with an honest line, the event's usual timing and where the date is
   posted (0.82). Most of these asks are not `is_live`, so a live need would not fire. Tips, best-time,
   "when did" and age asks are skipped.
+
+## Twin aspect rows (task #567)
+
+The Opus twins ask one practical aspect of a dev topic, so the rows that won need the topic plus an aspect
+word and answer that aspect only: `knowledge/education/study_aspects.py` (a step of SQ3R, the Cornell cue
+column, highlighting, notes, planners, homework timing and triage), `school_event_aspects.py` (play costume,
+lines, nerves, casting, recording; sports day races, nerves, packing; senior photo posing, timing, cost, hair;
+grad cap, gown, invites; bake sale pricing, fundraiser promotion, inclusive class party), `teach_aspects.py`
+(flipped classroom, peer teaching, group grading and forming, tiered reading, tutoring) and
+`platform_aspects.py` / `platform_certificates.py` (Duolingo minutes and streaks, course length, app screen
+time, what a certificate is worth). Function answers pick the branch from the user's own words. Dev twins
+moved 31 replies, val only about +0.17: more val comes from new aspects of the same topics, not from more
+wording for the dev ones.
