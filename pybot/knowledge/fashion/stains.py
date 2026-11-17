@@ -24,8 +24,9 @@ QUESTION = "Is the stain fresh, or has it been through the dryer?"
 
 
 def _stain(key, words, answer, extra_not=()):
+    # The weight lets the named stain outrank the general answer, which scores 0.69 on "get the stain out".
     return {"id": "fashion.stain." + key, "any": words, "also": [ASK, CLOTHES],
-            "not": NOT_SURFACES + list(extra_not), "answers": [answer + " " + QUESTION]}
+            "not": NOT_SURFACES + list(extra_not), "answers": [answer + " " + QUESTION], "weight": 0.03}
 
 
 ENTRIES = [
