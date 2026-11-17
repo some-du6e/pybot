@@ -70,8 +70,8 @@ TERMS = [
             "practice helps everyone."},
     {"term": "critical thinking",
      "def": "Critical thinking is analyzing information carefully before you believe it: asking where it comes from, "
-            "what the evidence is, what's missing and whether other explanations fit. It's key for spotting "
-            "misinformation and making good decisions."},
+            "what the evidence is, what's missing and whether other explanations fit. Practice by listening to other "
+            "viewpoints and listing two or three options before you decide."},
     {"term": "procrastination",
      "def": "Procrastination is putting off tasks you know you should do, usually because they feel boring, hard or "
             "stressful. Breaking work into tiny first steps and setting a timer for 10 minutes are simple ways to get "
@@ -298,11 +298,12 @@ TERMS = [
             "leadership, organization and problem solving. They're key when changing careers."},
     {"term": "adaptability",
      "def": "Adaptability at work means adjusting quickly and positively to change, like new tools, shifting "
-            "priorities, a reorganized team or an unexpected problem. Adaptable people stay calm, learn fast and look "
-            "for solutions, which is why employers rank it among the top soft skills."},
+            "priorities, a reorganized team or an unexpected problem. To build it, volunteer for a new project or "
+            "learn a new tool before you need it, and when plans change, ask why and look for the next step."},
     {"term": "emotional intelligence", "aka": ["eq", "emotional quotient"],
      "def": "Emotional intelligence (EQ) is the ability to recognize and manage your own emotions and understand other "
-            "people's. It helps with teamwork, leadership and handling conflict calmly."},
+            "people's. It helps with teamwork, leadership and handling conflict calmly; a simple way to practice is "
+            "pausing to name what you feel before you react."},
     {"term": "time management",
      "def": "Time management is planning and controlling how you spend your hours so the important things get done. "
             "Prioritizing with a to-do list, blocking time in your calendar and tackling the hardest task first are "
@@ -316,7 +317,8 @@ TERMS = [
             "supporting each other. Clear roles and regular check-ins keep a team on track."},
     {"term": "leadership",
      "def": "Leadership is guiding and motivating people toward a goal. Good leaders set a clear direction, listen, "
-            "give credit, make decisions and lead by example."},
+            "give credit, make decisions and lead by example; leading a small project or mentoring a newer "
+            "colleague is a good way to practice."},
     {"term": "micromanagement", "aka": ["micromanaging", "micromanager"],
      "def": "Micromanagement is when a manager controls every small detail of their team's work instead of trusting "
             "them. It hurts morale; agreeing on goals and regular check-ins can ease it."},

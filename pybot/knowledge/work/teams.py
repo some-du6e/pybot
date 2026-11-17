@@ -26,7 +26,7 @@ ENTRIES = [
              "trust one another", "build trust", "building trust", "team cohesion", "silos", "on the same page",
              "functioning team", "dysfunctional team", "stronger team", "better team"],
      "also": [WORK_TEAM],
-     "not": NOT_TEAM + ["play", "playing", "field", "court"],
+     "not": NOT_TEAM + ["play", "playing", "field", "court", "team player"],
      "weight": 0.15,
      "answers": ["Teams work best when everyone knows the shared goal and who owns what, so write both down and "
                  "revisit them weekly. Build trust with small habits: keep commitments, share credit, admit "
