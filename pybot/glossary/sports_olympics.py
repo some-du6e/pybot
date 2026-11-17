@@ -192,19 +192,10 @@ TERMS = [
      "def": "The steeplechase is a 3,000 m track race with 28 barriers and 7 water jumps along the way. Kenyan men "
             "won it at every Olympics they entered from 1968 to 2016. In horse racing, a steeplechase is a race over "
             "fences."},
-    {"term": "relay race", "aka": ["4x100 relay", "4x400 relay", "4x100", "4x400", "4 x 100 relay", "4 x 400 relay",
-                                   "relay races", "relays"],
-     "def": "A relay is a team race where four runners or swimmers each cover one leg, passing a baton to the next "
-            "runner or touching the wall in the pool. The 4x100 m and 4x400 m are the Olympic track relays, and "
-            "clean baton passes inside the exchange zone win them."},
     {"term": "breaking", "aka": ["breakdancing", "break dancing", "breakdance"], "sense": _OLYMPIC,
      "def": "Breaking, or breakdancing, is a street dance style judged in one-on-one battles of power moves, "
             "footwork and freezes. It made its Olympic debut at Paris 2024 but isn't on the program for Los Angeles "
             "2028."},
-    {"term": "sport climbing", "aka": ["competition climbing", "olympic climbing"],
-     "def": "Sport climbing became an Olympic sport at Tokyo 2020, with three disciplines: speed, racing up a 15 m "
-            "wall; bouldering, short hard problems without ropes; and lead, climbing as high as you can on a tall "
-            "wall in a set time."},
     # ---- Other multi-sport games ----
     {"term": "youth olympic games", "aka": ["youth olympics", "youth olympic"],
      "def": "The Youth Olympic Games are an Olympic event for athletes aged 15 to 18, first held in Singapore in 2010, "
