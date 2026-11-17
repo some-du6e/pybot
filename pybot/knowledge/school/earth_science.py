@@ -501,8 +501,8 @@ ENTRIES += [
      "not": ["planet", "planets", "mercury", "venus", "mars", "spacecraft", "probe", "parker"],
      "answers": ["No, it's Earth's tilt, not its distance. The axis leans about 23.5 degrees, so for part of the "
                  "year your half of the planet tips toward the Sun and gets higher, more direct sunlight and longer "
-                 "days, which is summer, and six months later it tips away, which is winter. Earth is actually "
-                 "closest to the Sun in early January, in the middle of the northern winter."]},
+                 "days, which is summer, and six months later it tips away, which is winter. In fact our orbit "
+                 "brings us nearest the Sun around January 3, right in the middle of the northern winter."]},
     {"id": "school.earth.magnetic_reversal",
      "any": ["swap*", "flip*", "reverse*", "reversal*", "switch*", "trade places", "change places",
              "swap places"],
