@@ -2,10 +2,11 @@
 knowledge module skips this file): "pet" with no species named ("How often should I take my pet
 to the vet?"). It answers only when no other species is in the message, and for any species but
 dogs it also answers the asks in the module's ANY_PET set (choosing a vet, sitters, microchips,
-insurance, fostering, pet-proofing, groomers, moving). A "" cell leaves the ask to the lists in
-pybot/knowledge/lists/family_pets.py and the fallback rows, which answer the common dev shapes
-well (benefits, pets for kids or seniors, breeds, toys, food, grooming products). How to adopt
-is one of them: an adoption-process cell lost on val (2026-11-17)."""
+insurance, fostering, pet-proofing, groomers, moving, and the adoption asks, which dogs borrow too).
+A "" cell leaves the ask to the lists in pybot/knowledge/lists/family_pets.py and the fallback rows,
+which answer the common dev shapes well (benefits, breeds, toys, food, grooming products, "which
+pet?" with no constraint). The catch-all "adopt" cell stays "": one process cell for every
+adoption ask lost on val (2026-11-17), so each adoption ask has its own cell instead."""
 
 SPECIES = [
     {"id": "pet",

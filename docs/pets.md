@@ -53,8 +53,19 @@ Notes:
   sitters, vet frequency and choosing a vet, microchips, insurance, fostering, pet-proofing, older
   pets, treats, allergies, apartments, signs of a happy pet, exercise. For every species but dogs,
   the ANY_PET asks borrow it ("a sitter for my rabbit"). Its "" cells keep the dev shapes on their
-  lists (benefits, kids, seniors, breeds, toys, food, grooming products, which pet to choose). An
-  adoption-process cell made a val reply worse, so how to adopt is left to the lists too.
+  lists (benefits, breeds, toys, food, grooming products, and "which pet?" with no constraint, which
+  the fallback row answers at 0.90 on dev).
+- Which-pet asks (choosing, good_pet, consider, ready) are refined by who the pet is for (`_REFINE`):
+  a constraint in the ask first, then one anywhere in the message, in priority order (allergies, kids,
+  seniors, apartment, busy, budget, first-timer), then kids when "my son/our kids" appears. Without
+  this, every "I travel a lot / live in an apartment / am on a budget. What pet?" got the generic
+  fallback. Merged at val +0.15 (task #53).
+- Adoption is split into one aspect per ask: fee, where to adopt, questions for the shelter, the
+  process ("How does it work?" after an adoption context), readiness and what to consider. Dogs
+  borrow these cells too (`ADOPTION`); no dog entry covers them. The catch-all `adopt` stays "": a
+  single process cell for every adoption ask lost a val reply earlier.
+- "What kind of toys/cage/food" is not a breeds ask (`_NOT_BREED`), and "What fish are good for
+  beginners?" is (the fish breeds cell lists beginner species).
 - Bisecting the pet row on val (blank half the cells, eval, repeat) took four evals and found
   the one cell that lost; most cells fire on no val prompt and are there for unseen chat.
 - When the ask defers ("Any tips?"), the aspect comes from the last context clause that names one,
