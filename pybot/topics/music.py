@@ -27,7 +27,7 @@ TOPICS = [
              "easier to learn", "hardest instrument*"],
      "also": [INSTRUMENTS],
      "not": ["oldest", "ever made", "ever invented", "invented", "history", "ancient", "earliest"],
-     "tip": "The ukulele and keyboard or piano are the easiest instruments to start: you can play recognizable songs within weeks, and piano teaches music theory clearly. Guitar is very versatile for pop and rock, though fingertips need a few weeks to toughen up; practice 15 to 20 minutes a day.",
+     "tip": "The ukulele and keyboard are the easiest to start: you can play real songs within weeks, and keyboard teaches music theory clearly. Guitar suits pop and rock, though fingertips need a few weeks to toughen up; practice 15 to 20 minutes a day.",
      "ask": "What kind of music do you want to play?"},
     {"id": "music.guitar",
      "any": ["guitar", "guitars", "guitarist*", "acoustic guitar*", "electric guitar*", "classical guitar*",

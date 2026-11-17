@@ -436,7 +436,7 @@ TOPICS = [
      "any": ["music software", "daw", "music production", "produce music", "producing music", "making beats", "make beats", "garageband", "ableton", "fl studio", "logic pro", "record music", "recording music", "software", "program", "app"],
      # No bare "recording": "a good app for recording lectures" is a voice recorder (technology/recording.py).
      "also": [["music", "song", "songs", "beats", "instrument*", "producing", "daw", "garageband", "ableton", "fl studio", "logic pro"]],
-     "tip": "Good beginner music software includes GarageBand (free on Mac and iPhone), BandLab (free, in the browser), and FL Studio or Ableton Live Lite, which often comes free with a MIDI keyboard. A cheap USB audio interface and headphones are all the gear you need to start.",
+     "tip": "Good beginner music software includes GarageBand (free on Mac and iPhone), BandLab (free in the browser), and FL Studio or Ableton Live Lite, often free with a MIDI keyboard. A cheap audio interface and headphones are all you need to start.",
      "ask": "Do you want to record an instrument or make beats?"},
     {"id": "fashion.accessories_general",
      "any": ["accessor*", "jewelry", "jewellery", "necklace*", "earring*", "bracelet*"],
@@ -468,7 +468,7 @@ TOPICS = [
      "ask": "What style do you like to sing?"},
     {"id": "music.theory",
      "any": ["music theory", "chord*", "read music", "reading music", "sheet music", "musical notes", "scales"],
-     "tip": "The musical alphabet runs A to G, a major scale follows the pattern whole-whole-half-whole-whole-whole-half, and chords stack every other note, like C-E-G for C major. Learning to read the treble clef first (Every Good Boy Does Fine) makes sheet music much easier.",
+     "tip": "The musical alphabet runs A to G, a major scale follows whole-whole-half-whole-whole-whole-half steps, and chords stack every other note, like C-E-G for C major. Learning the treble clef first (Every Good Boy Does Fine) makes sheet music easier.",
      "ask": "Which instrument are you learning on?"},
     {"id": "music.focus",
      "any": ["music for study*", "music to study", "focus music", "relaxing music", "music while studying", "calming music", "music to relax", "music for sleep"],
