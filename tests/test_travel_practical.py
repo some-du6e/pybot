@@ -6,8 +6,8 @@ import unittest
 
 from pybot import Bot
 from pybot.knowledge.travel import (places_africa_oceania, places_americas, places_asia, places_europe,
-                                    practical_africa_oceania, practical_americas, practical_asia,
-                                    practical_europe)
+                                    places_more, practical_africa_oceania, practical_americas, practical_asia,
+                                    practical_europe, trip_styles)
 from pybot.modules import travel_destinations as td
 
 MOD = "travel_destinations"
@@ -113,6 +113,22 @@ PRACTICAL = [
     ("What are some fun things to do with kids in London?", "london.kids", "Natural History"),
     ("We're taking the kids to Hawaii. What should we do there?", "hawaii.kids", "Hanauma Bay"),
     ("I'm planning a trip to Japan with my kids. Any tips?", "japan.kids", "DisneySea"),
+    ("I'm planning a honeymoon in Italy. What are some romantic places to visit?", "italy.romantic", "Positano"),
+    ("We're going to Paris for our anniversary. What should we do?", "paris.romantic", "Seine"),
+    ("We're going to Greece for our honeymoon. Any tips?", "greece.romantic", "Oia"),
+    ("I'm planning a trip to Japan. Are there any good theme parks?", "japan.theme_parks", "DisneySea"),
+    ("I'm visiting Los Angeles with my kids. Which theme parks are best?", "los_angeles.theme_parks", "Anaheim"),
+    ("I'm planning a trip to Spain with my family. Are there any amusement parks?", "spain.theme_parks",
+     "PortAventura"),
+    # beaches and packing for places whose region tables had none (places_more.py)
+    ("I'm planning a trip to Mexico. What are the best beaches?", "mexico.beaches", "Tulum"),
+    ("I'm going to Cancun next month. Which beaches are good for swimming?", "cancun.beaches", "Playa Langosta"),
+    ("Heading to Portugal in June. Where are the nicest beaches?", "portugal.beaches", "Algarve"),
+    ("We're visiting Sydney in January. Which beaches should we go to?", "australia.beaches", "Bondi"),
+    ("I'm planning a trip to Alaska. What should I pack?", "alaska.packing", "rain jacket"),
+    ("We're going to Disney World in July. What should we pack?", "disney_world.packing", "poncho"),
+    ("I'm going to Yellowstone in September. What should I bring?", "yellowstone.packing", "bear spray"),
+    ("I'm visiting Ireland in the spring. What clothes should I pack?", "ireland.packing", "waterproof"),
     # vacation rentals and B&Bs are where-to-stay asks
     ("I'm going to Paris next month and want to rent an apartment. Any tips?", "paris.stay", "Marais"),
     ("I'm planning a trip to Bali and want to stay in a villa. Any suggestions?", "bali.stay", "Ubud"),
@@ -173,7 +189,7 @@ FALLBACKS = [
     ("I'm going to Dubai in March. Any etiquette I should know?", "dubai.etiquette", "dress modestly"),
 ]
 
-CELL_FILES = (practical_europe, practical_asia, practical_americas, practical_africa_oceania)
+CELL_FILES = (practical_europe, practical_asia, practical_americas, practical_africa_oceania, trip_styles, places_more)
 PLACE_FILES = (places_europe, places_asia, places_americas, places_africa_oceania)
 
 
@@ -209,12 +225,16 @@ class TravelPracticalTest(unittest.TestCase):
     def test_practical_tables_are_clean(self):
         aspects = {name for name, _ in td.ASPECTS} | {"overview"}
         places = {p["id"]: p for mod in PLACE_FILES for p in mod.PLACES}
+        self.assertEqual(set(CELL_FILES), set(td.CELL_FILES))
+        seen = set()
         for mod in CELL_FILES:
             for pid, cells in mod.CELLS.items():
                 self.assertIn(pid, places)
                 for aspect, text in cells.items():
                     self.assertIn(aspect, aspects, pid)
                     self.assertNotIn(aspect, places[pid], "%s.%s is already in the places table" % (pid, aspect))
+                    self.assertNotIn((pid, aspect), seen, "%s.%s is in two cell files" % (pid, aspect))
+                    seen.add((pid, aspect))
                     self.assertLessEqual(len(text), 300, "%s.%s" % (pid, aspect))
 
     def test_fallback_neighbors_are_aspects(self):

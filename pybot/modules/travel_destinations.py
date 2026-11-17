@@ -32,14 +32,14 @@ import re
 from ..core.types import Candidate
 from ..knowledge.travel import (places_africa_oceania, places_americas, places_asia, places_europe,
                                 practical_africa_oceania, practical_americas, practical_asia, practical_europe,
-                                trip_styles)
+                                places_more, trip_styles)
 from ..understanding.normalize import normalize
 
 TABLES = (places_europe, places_asia, places_americas, places_africa_oceania)
 # More cells as CELLS = {place id: {aspect: text}}, merged into the places above at load time:
 # practical ones (tipping, plugs, tap water, driving, dress codes, meal times, seasonal sights...)
-# and trip styles (family trips, off the beaten path).
-CELL_FILES = (practical_europe, practical_asia, practical_americas, practical_africa_oceania, trip_styles)
+# trip styles (family, off the beaten path, romantic, theme parks) and gap fills (beaches, packing).
+CELL_FILES = (practical_europe, practical_asia, practical_americas, practical_africa_oceania, trip_styles, places_more)
 
 # Religious sites, for dress-code asks ("what should I wear to the temples?").
 _SACRED = (r"(temples?|church(es)?|mosques?|shrines?|cathedrals?|basilicas?|monaster(y|ies)|religious (sites?|places"
@@ -142,6 +142,9 @@ ASPECTS = [
                 r"(less|non|not so|not too) touristy", r"away from the (tourist )?crowds", r"without the crowds",
                 r"secret (spots|places|gems)", r"where (do |would )?(the )?locals (go|hang out)", r"local (secrets|favou?rites|haunts)",
                 r"undiscovered", r"overlooked", r"(quiet|quieter) (spots|places|areas|corners|towns|villages|islands|beaches)"]),
+    ("romantic", [r"romantic\w*", r"romance", r"honeymoon\w*", r"(for|as) (a )?couples?", r"anniversary", r"date night"]),
+    ("theme_parks", [r"theme parks?", r"amusement parks?", r"water ?parks?", r"disneyland", r"disneysea",
+                     r"universal studios", r"roller ?coasters?"]),
     ("food", [r"\bfoods?\b", r"\bdish(es)?\b", r"\beat\b", r"eating", r"cuisine", r"restaurants?", r"snacks?",
               r"street food", r"delicac(y|ies)", r"specialt(y|ies)", r"specialit(y|ies)", r"must try",
               r"what (should|can|to) (i|we )?try", r"desserts?", r"\bdrinks? should", r"local drinks?"]),
@@ -232,6 +235,8 @@ _DEST_VETO = re.compile(r"\b(?:avoid\w*|beaten (?:path|track)|hidden gems?|under
 # Anything else stands down: a confident cell about another aspect loses to an honest generic reply.
 _DRESS_WORDS = r"\b(cover\w*|dress\w*|shoulders|knees|sarongs?|scarf|scarves|modest\w*)\b"
 _DRIVE_WORDS = r"\b(driv\w*|traffic|parking|roads?)\b"
+_PARK_WORDS = (r"\b(theme parks?|amusement parks?|water ?parks?|eco-parks|disney\w*|universal|legoland|waterbom"
+               r"|gardaland|portaventura|magic kingdom|epcot)\b")
 FALLBACK = {
     "crafts": [("souvenirs", None)],
     "hotels": [("stay", None)],
@@ -247,6 +252,8 @@ FALLBACK = {
     "foliage": [("best_time", r"\b(foliage|(autumn|fall|maple|red) leaves|(autumn|fall) colou?rs)\b")],
     "monsoon": [("best_time", r"\b(monsoons?|rain\w*|wet season|green season|hurricanes?|typhoons?|cyclones?)\b")],
     "kids": [("attractions", None)],
+    "romantic": [("attractions", None)],
+    "theme_parks": [("kids", _PARK_WORDS), ("attractions", _PARK_WORDS)],
 }
 _FALLBACK_RX = {a: [(b, re.compile(rx, re.I) if rx else None) for b, rx in pairs] for a, pairs in FALLBACK.items()}
 
@@ -256,11 +263,12 @@ SEASONAL = ("aurora", "blossoms", "foliage", "monsoon")
 # Trip styles named anywhere in the ask win over the plainer aspect they come with: "What are some
 # family-friendly attractions?" wants the kids cell, "any hidden gems worth seeing?" the off-the-
 # beaten-path one. Without a kids cell the attractions cell still answers (FALLBACK).
-STYLES = (("hidden", ("attractions", "beaches", "daytrips", "culture")), ("kids", ("attractions", "culture")))
+STYLES = (("theme_parks", ("attractions", "culture", "kids")), ("hidden", ("attractions", "beaches", "daytrips", "culture")),
+          ("kids", ("attractions", "culture")), ("romantic", ("attractions", "culture")))
 # Kids count anywhere in the message ("We're taking the kids to Hawaii. What should we do?"), and a
 # bare ask ("Any tips?") with kids in it gets the kids cell. A bare ask otherwise takes its aspect from
 # the rest of the message without the styles, so "...the kids love the beach. Which ones?" is beaches.
-_STYLE_ANYWHERE = frozenset(("kids",))
+_STYLE_ANYWHERE = frozenset(("kids", "romantic"))
 
 # Asks that only ever mean a trip, so the place may sit anywhere in the message.
 TRIP_ASPECTS = frozenset(("best_time", "stay", "souvenirs", "crafts", "daytrips", "islands", "flight_time", "plugs",
@@ -407,7 +415,7 @@ def _keywords():
 
 
 _COMPILED = [(name, [re.compile(r"\b(?:%s)(?![a-z0-9])" % rx) for rx in rxs]) for name, rxs in ASPECTS]
-_PLAIN = tuple(name for name, _ in ASPECTS if name not in ("kids", "hidden"))
+_PLAIN = tuple(name for name, _ in ASPECTS if name not in ("kids", "hidden", "romantic"))
 
 
 def find_aspect(text, only=None):
