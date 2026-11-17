@@ -105,10 +105,6 @@ ASPECTS = [
     ("benefits", r"benefits?|advantages?|pros|perks?|upsides?|good (idea|option|choice|way)|reasons? (to|for|why)"
                  r"|why (should|would|do) (i|we|people|you|anyone)|what is (good|great|nice) about|plus side"),
     ("health", r"exercise|healthy|healthier|health|fitness|calories|lose weight|weight loss|good for you"),
-    ("decide", r"^((so|then|and|but) )?should (i|we) (get|buy|take|use|try|ride|rent|book|switch to|consider|start|go with"
-               r"|choose|own)|(would|do) you recommend|(is it|it is|is that) (a )?(good|smart|wise|bad|great) (idea|choice|move)"
-               r"|do you think (i|we) should"),
-    ("opinion", r"what do you think (of|about)|your (opinion|thoughts|take|view) on|how do you feel about|thoughts on"),
     ("tickets", r"tickets?|how (do|can|should|would) (i|we|you) pay|pay(ing)? (for|with|by|on)|(bus|train|rail|metro|subway|transit"
                 r"|monthly|weekly|day|travel|commuter) pass(es)?|book(ing)? (\w+ )?(in advance|ahead|early)|in advance|ahead of time"
                 r"|reserv(e|ed|ation|ations)|contactless|tap (in|on|my|your|a)|travel cards?|transit cards?|validat\w*"
