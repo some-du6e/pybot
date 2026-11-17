@@ -379,7 +379,7 @@ FOODS = [
 
 # Healthier alternatives, keyed by a row's first name: "What's a healthier alternative to chips?", "I love ice
 # cream. Is there a healthier option?" Leave out foods another entry already swaps: soda (drinks.py), fries,
-# fried food, pasta, pizza and burgers (cooking/healthy.py, lists/food.py), white rice and sugar (cooking).
+# fried food, pasta and burgers (cooking/healthy.py), white rice and sugar (cooking).
 SWAPS = {
     "potato chips":
         "For the crunch, try air-popped popcorn, roasted chickpeas, baked kale or veggie chips, a small handful of "
@@ -417,6 +417,10 @@ SWAPS = {
         "Black coffee, green tea or matcha give you caffeine without the sugar, at roughly 95, 30 and 70 mg a cup. "
         "For energy without caffeine, try water with lemon, a protein snack like nuts or yogurt, a short walk "
         "outside, or more sleep, since tiredness is often dehydration or a skipped meal.",
+    "pizza":
+        "Build it on a thin whole-wheat crust or a cauliflower base, or use pita, naan or a portobello cap, then pile "
+        "on vegetables like peppers, mushrooms, onions and spinach. Go lighter on the cheese with part-skim "
+        "mozzarella, choose grilled chicken or turkey sausage over pepperoni, and add a side salad.",
     "instant noodles":
         "Make it a meal: cook the noodles in low-sodium broth with half the seasoning packet, then add an egg, "
         "frozen vegetables, spinach or leftover chicken. Or try soba, udon or rice noodles in a quick homemade broth "

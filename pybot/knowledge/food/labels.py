@@ -78,8 +78,10 @@ ENTRIES = [
              "cutting down on sugar", "cutting back on sugar", "less sugar", "eat less sugar", "eating less sugar",
              "quit sugar", "give up sugar", "stop eating sugar", "cut out sugar", "lower my sugar",
              "sugar consumption", "sugar cravings"],
+     # "How much sugar is in a banana?" is a nutrient amount (pybot/modules/food_verdicts.py).
      "not": NOT_FOOD_FOR + _COOKING + ["blood sugar", "diabetes", "diabetic", "glucose", "sugar glider",
-                                       "sugar gliders", "sugar daddy", "tea", "coffee"],
+                                       "sugar gliders", "sugar daddy", "tea", "coffee", "is in", "are in",
+                                       "sugar in"],
      "answers": [_sugar]},
 
     {"id": "food.labels.sodium",

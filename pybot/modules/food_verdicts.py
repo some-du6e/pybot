@@ -15,6 +15,7 @@ rows live in pybot/knowledge/food/verdict_foods.py.
 import re
 
 from ..core.types import Candidate
+from ..knowledge.food.nutrient_amounts import AMOUNTS, UNITS
 from ..knowledge.food.verdict_foods import FOODS, OPENERS, SWAPS
 
 # A verdict on the food asked about ("Is salmon good for you?") outranks topical entries that matched
@@ -98,6 +99,48 @@ _INSTEAD = re.compile(r"\b(?:instead of|in place of|rather than|substitute for|a
 _ASKS_FOR = re.compile(r"\bwhat\b|\bany\b|\bideas?\b|\bsuggest|\brecommend|\boptions?\b|\bswaps?\b")
 _ALT_ONLY = re.compile(r"\b" + _BETTER + r" " + _ALT + r"\b")
 
+# Nutrient amounts: "How many calories are in a banana?", "How much protein does an egg have?", "Do bananas
+# have a lot of sugar?", "How much sugar is in a can of coke?"
+_NUT = r"(?P<nut>calories|calorie|protein|sugars|sugar|carbohydrates|carbs|fibre|fiber|fat|caffeine|sodium|salt|vitamin c)"
+_QTY = (r"(?:(?:a |an |one |the |1 )?(?:can|glass|cup|bottle|slice|piece|serving|bowl|bag|pack|packet|scoop|tablespoon|"
+        r"teaspoon|spoonful|handful|bar|ear|stick|fillet|portion|medium|large|small|whole) (?:of )?)?")
+# Up to two modifiers before the food ("a glazed donut", "a hard boiled egg"), lazily, so a longer food name
+# wins over a modifier: "diet soda" is the diet soda row, not "diet" + soda.
+_MOD = r"(?:[a-z]+ ){0,2}?"
+_AMOUNT_FOOD = ("(?P<food>" + "|".join(re.escape(n) for n in sorted(set(_BY_NAME) | set(AMOUNTS),
+                                                                      key=lambda n: (-len(n), n))) + ")")
+_AMOUNTS = [
+    re.compile(r"\b(?:how many|how much|amount of|number of)(?: grams of| mg of| g of)? " + _NUT
+               + r"\b(?: [a-z]+){0,3}? (?:in|does|do|is|are|has|have) " + _LEAD + _QTY + _MOD + _AMOUNT_FOOD + r"\b"),
+    re.compile(r"\b" + _NUT + r" (?:count |content )?(?:in|of|for) " + _LEAD + _QTY + _MOD + _AMOUNT_FOOD + r"\b"),
+    re.compile(r"\b(?:do|does|is|are) " + _LEAD + _QTY + _AMOUNT_FOOD + r" (?:have|contain|got|high in|low in|rich in|"
+               r"full of|loaded with)(?: a lot of| lots of| much| many| any| too much| enough| a lot)? " + _NUT + r"\b"),
+    re.compile(r"\b(?:a lot of|lots of|much|so much|too much) " + _NUT + r" in " + _LEAD + _QTY + _MOD + _AMOUNT_FOOD + r"\b"),
+]
+_NUT_NAME = {"calorie": "calories", "sugars": "sugar", "carbohydrates": "carbs", "fibre": "fiber", "salt": "sodium"}
+
+
+def _num(x):
+    return "{:,}".format(int(x)) if float(x).is_integer() else str(x)
+
+
+def amounts(name, nutrient):
+    """ "A medium banana has about 105 calories, with 27 g of carbs, ..." or "" when the table lacks it."""
+    row = AMOUNTS.get(name) or (AMOUNTS.get(_BY_NAME[name][0][0]) if name in _BY_NAME else None)
+    nutrient = _NUT_NAME.get(nutrient, nutrient)
+    if row is None or nutrient not in row[1]:
+        return ""
+    serving, values, note = row
+    others = [UNITS[k].format(_num(v)) for k, v in values.items() if k != nutrient and v][:3]
+    if values[nutrient]:
+        lead = "about " + UNITS[nutrient].format(_num(values[nutrient]))
+    else:
+        lead = "no " + UNITS[nutrient].format("").strip().replace("g of ", "").replace("mg of ", "")
+    text = _cap(serving) + " has " + lead
+    if others:
+        text += ", with " + (", ".join(others[:-1]) + " and " + others[-1] if len(others) > 1 else others[0])
+    return text + "." + (" " + note if note else "")
+
 
 def _food(m):
     d = m.groupdict()
@@ -154,7 +197,9 @@ class FoodVerdicts(object):
     keywords = frozenset(("healthy", "unhealthy", "healthiest", "nutritious", "fattening", "good", "bad", "benefits",
                           "nutrition", "nutritional", "nutrients", "superfood", "junk", "harmful", "okay", "ok",
                           "fine", "alternative", "alternatives", "substitute", "substitutes", "swap", "swaps",
-                          "instead", "replace", "replacement", "option", "options", "version", "healthier"))
+                          "instead", "replace", "replacement", "option", "options", "version", "healthier",
+                          "calories", "calorie", "protein", "sugar", "sugars", "carbs", "carbohydrates", "fiber",
+                          "fibre", "fat", "caffeine", "sodium", "salt"))
     priority = 1
 
     def propose(self, turn, ctx):
@@ -168,6 +213,11 @@ class FoodVerdicts(object):
             return [Candidate(SWAPS[key], SCORE, note="swap." + key)]
         if _COMPARE.search(focus) or _WHEN.search(focus):
             return []
+        for rx in _AMOUNTS:
+            m = rx.search(focus)
+            if m:
+                reply = amounts(m.group("food"), m.group("nut"))
+                return [Candidate(reply, SCORE, note="amount." + m.group("food"))] if reply else []
         reply, score, name = self._reply(text, focus)
         return [Candidate(reply, score, note="verdict." + _BY_NAME[name][0][0])] if reply else []
 

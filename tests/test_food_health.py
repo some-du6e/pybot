@@ -77,6 +77,12 @@ ROUTES = [
     ("How long does an opened jar of marinara last?", "food.keeps.salsa"),
     ("Does ketchup go bad once it's opened?", "food.keeps.condiments"),
     ("How long does pizza keep in the fridge?", "food.keeps.pizza"),
+    ("I love pizza but I'm trying to cut calories. Any healthier versions of pizza?", "swap.pizza"),
+    # nutrient amounts
+    ("How many calories does a medium apple have?", "amount.apple"),
+    ("How much fiber is in a cup of lentils?", "amount.lentils"),
+    ("Does peanut butter have a lot of protein?", "amount.peanut butter"),
+    ("Calories in a glazed donut?", "amount.donut"),
 ]
 
 # Openers follow the polarity of the ask.
@@ -150,6 +156,12 @@ class FoodHealthTest(unittest.TestCase):
         self.assertIn("palm", self.ask("How big should a portion of food be?").text)
         self.assertIn("Aldi", self.ask("What's the cheapest supermarket to shop at?").text)
         self.assertIn("165 F", self.ask("How do I prevent food poisoning at home?").text)
+
+    def test_amount_leads_with_the_nutrient_asked(self):
+        self.assertTrue(self.ask("How much protein is in a can of tuna?").text.startswith(
+            "A drained 5 oz (142 g) can of tuna in water has about 26 g of protein"))
+        self.assertIn("no sugar", self.ask("How much sugar is in a diet soda?").text)
+        self.assertNotEqual(self.ask("Which has more protein, tofu or eggs?").note or "", "amount.tofu")
 
     def test_pronoun_needs_one_food(self):
         self.assertEqual(self.ask("I love pasta, but is it bad for you?").note, "verdict.pasta")
