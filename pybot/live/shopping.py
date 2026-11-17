@@ -69,7 +69,10 @@ NEEDS = [
      "any": [r"admission", r"admission price", r"entry (?:fee|price|cost)", r"entrance fee", r"tickets? (?:cost|prices?)",
              r"price of (?:the )?tickets?", r"how much (?:are|is|do|does) (?:the )?(?:tickets?|admission|entry|it cost to get in)",
              r"how much does it cost to (?:get in|go|visit|enter)"],
-     "not": [r"bus", r"train", r"subway", r"metro", r"tram", r"ferry", r"plane", r"flights?", r"airline\w*"],
+     "not": [r"bus", r"train", r"subway", r"metro", r"tram", r"ferry", r"plane", r"flights?", r"airline\w*",
+             # college admission is not a ticket: "rolling admission", "applying for admission"
+             r"rolling", r"colleges?", r"universit\w*", r"apply\w*", r"applicat\w*", r"admitted",
+             r"(?:law|med|medical|grad|graduate|business|nursing) school"],
      "answers": [
          "Prices change by date and age group, so the official website has the current price, and booking online ahead "
          "is often cheaper than paying at the gate. Ask about student, senior, family or membership deals, and look "

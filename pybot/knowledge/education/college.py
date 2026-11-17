@@ -49,7 +49,7 @@ ENTRIES = [
     {"id": "education.college.essay",
      "any": ["college essay", "college essays", "application essay", "application essays", "admissions essay",
              "admission essay", "personal statement", "common app essay", "college application essay",
-             "essay for college", "essay for my college", "essays for college", "supplemental essay*"],
+             "essay for college", "essay for my college", "essays for college"],
      "also": [HOWTO + ["write", "writing", "start", "good", "topic", "topics", "stand out", "about", "great",
                        "strong", "begin", "brainstorm"]],
      "answers": ["Tell one specific story only you could tell, a moment, a challenge or even a small everyday "

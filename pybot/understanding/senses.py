@@ -771,6 +771,13 @@ SENSES = [
         r"@ (?:the |their |its |our |my |up )?(?:price|prices|rent|rates?|taxes|tax|fees?|fares?|wages?"
         r"|tariffs?|tuition|premiums?|costs?|interest)",
     )),
+    # "Does it matter", "grades matter", "no matter what": the verb, not physical matter.
+    ("matter matters mattered", ("school.",), (
+        r"(?:does|do|did|will|would|should|could|might|really|still|even|it|that|this|they|not|no|grades|scores"
+        r"|gpa|size|age|subject|which) @",
+        r"@ (?:more|most|less|much|to me|to you|to them|for|if|which|what|how|whether|anymore|at all|either)",
+        r"a @ of",
+    )),
     # A dream school or dream job is a goal, not sleep: "I got waitlisted at my dream school".
     ("dream dreams", ("sleep.",), (
         r"@ (?:school|schools|college|colleges|university|universities|job|jobs|career|careers|home|house"
