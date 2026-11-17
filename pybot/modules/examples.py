@@ -260,8 +260,13 @@ def _load():
             p = made[raw] = _Phrase(raw)
         return p
 
+    tables = set()  # a module that imports another's LISTS (family/home_asks.py) holds the same list
     for mod in registry._walk("pybot.knowledge"):
-        for raw in getattr(mod, "LISTS", ()):
+        table = getattr(mod, "LISTS", ())
+        if id(table) in tables:
+            continue
+        tables.add(id(table))
+        for raw in table:
             row = _Row(raw, mod.__name__, phrase)
             if row.any and row.answers:
                 rows.append(row)

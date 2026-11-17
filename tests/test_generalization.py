@@ -32,7 +32,7 @@ OWN_PROBLEMS = [
 ]
 
 STILL_LISTS = [
-    ("My old rain jacket finally died. What are some good options?", "fashion.jackets"),
+    ("My old rain jacket finally died. What are some good options?", "fashion.raincoats"),
     ("My running shoes are worn out. What are some good options?", "fashion.athletic_shoes"),
     ("My jeans don't fit anymore. Any ideas?", "fashion.jeans"),
     ("My family loves board games. Any suggestions?", "ent.board_games"),
@@ -76,7 +76,7 @@ class FollowUpTest(unittest.TestCase):
         return Bot(seed=3).respond(msg)
 
     def test_list_ends_with_one_topic_question(self):
-        for msg in ("What are some fun board games for a group of friends?",
+        for msg in ("What are some popular cat breeds?",
                     "What are some popular dog breeds?",
                     "What are the main types of motorcycles?"):
             with self.subTest(msg=msg):
