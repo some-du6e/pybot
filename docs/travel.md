@@ -30,4 +30,42 @@ Lessons from the gate:
 - Ties at the same score go to devices (higher priority), which now covers cameras and photo
   tips; the `photo` cells win only for destination-specific asks.
 
-Still open: trip planning, packing, solo travel and vacation types (no place named).
+- A list ask that points back at an earlier noun takes its aspect from that clause: "...bring
+  home some gifts. Which ones are best?" gets souvenirs, "...visit the islands. Which are
+  nicest?" gets islands. Islands, sights and gifts count as context nouns. A plain "Any tips?"
+  still gets the overview.
+- "Planning a safari" is a trip cue, and "which country is best" asks for attractions.
+
+## Trip kinds, no place named (knowledge/lists/travel_trips.py)
+
+Examples rows answer "I'm looking for a romantic getaway. Any suggestions?" for honeymoons, winter
+sun, winter and summer trips, diving, snorkeling, northern lights, glamping, wine regions, bucket
+list, food, history, group trips, spring break, eco, hiking, city breaks, weekend getaways,
+relaxing trips, fall foliage, Christmas markets, New Year's Eve, surfing and a first trip abroad.
+Older rows for solo, adventure, all-inclusive, beach, family, budget, cruise and ski trips live in
+lists/travel_transport.py.
+
+- Each row pairs its kind with generic trip nouns like "destination*" and "getaway*" and requires
+  the kind in `also`. With weight -0.04 a context-only match scores 0.60. That ties the
+  destinations overview, and the destinations module wins ties, so "our honeymoon in Italy" gets
+  the Italy answer.
+- The examples module never answers "where" asks. Each row has a knowledge twin in the file's
+  `ENTRIES` list that needs "where" plus a go, visit or see word. It scores about 0.59 and gives
+  the same reply.
+- Seasonal `ideas.*` rows match "Any ideas?" in the ask, so they carry trip words in `not`.
+
+What the gate showed on the 1198 dev and val prompts:
+
+- The first batch of trip kinds changed 5 val replies, for +0.1 pp. Nothing after it changed a
+  single dev or val reply: about 55 placeless tips entries for jet lag, liquids, visas, cruises,
+  budgets and hostels, ambiguous names without a trip word ("Where should I stay in Paris?"),
+  region places for Asia, South America and Scandinavia, and 13 more trip kinds. Dev's travel
+  prompts almost always read "I'm planning a trip to X. <ask>" or "I'm looking for a <kind of
+  trip>."
+- That second batch first made 5 val replies worse. Probing then found 4 of its 13 rows answering
+  other areas' asks: "lake house" took decorating, "places to take my dog" took dog outings,
+  "backpacking" took hiking trails and "seniors" took places for seniors to live. A merged row's
+  "bachelor*" also took careers for a bachelor's degree. Probe every trigger word in non-travel
+  sentences before you merge a row.
+- Not on main: a `shopping` aspect for streets, malls and markets, separate from souvenirs. Today
+  "Where's the best shopping in Paris?" gets the Paris souvenir list.
