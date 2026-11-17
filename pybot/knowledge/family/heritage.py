@@ -1,6 +1,6 @@
 """Family heritage: genealogy, family trees, old photos, heirlooms, family stories and traditions."""
 
-from .words import FAMILY, GRAND, PARENTS, RELATIVES
+from .words import FAMILY, GRAND, GRANDKIDS, KIDS, PARENTS, RELATIVES
 
 ENTRIES = [
     {"id": "family.history.genealogy",
@@ -84,4 +84,27 @@ ENTRIES = [
                  "loyalty. Kids learn them mostly by watching you, so model them, talk about them when they come "
                  "up in daily life, and praise your kids when they show them. Some families write their top three "
                  "to five on the fridge."]},
+    {"id": "family.history.teach_kids",
+     "any": ["family history", "family's history", "family heritage", "our heritage", "our roots", "family roots",
+             "where we come from", "where our family comes from", "ancestors", "family stories", "family tree",
+             "our culture", "family culture"],
+     "also": [["teach", "teaching", "tell", "share", "sharing", "learn", "learning", "show", "interested in",
+               "pass down", "pass on", "involve"], KIDS + GRANDKIDS],
+     "not": ["dna test*", "ancestry dna", "23andme", "school project", "homework"],
+     "answers": ["Make it hands-on: look through old photos and tell the story behind each one, cook a family recipe "
+                 "together, and build a simple family tree with pictures they can add to. Let them interview a "
+                 "grandparent with a few questions, visit places that matter to your family, and keep a box of "
+                 "keepsakes they're allowed to explore."],
+     "ask": "How old are your kids?"},
+    {"id": "family.history.scrapbook",
+     "any": ["scrapbook*", "memory book*", "family album*", "photo album*", "photo book*", "memory box*",
+             "keepsake box*"],
+     "also": [FAMILY + KIDS + GRANDKIDS + ["family", "families", "our trip", "vacation"]],
+     "not": ["gift for", "buy", "app", "apps", "digitiz*", "scan*", "old photos", "store photos", "organize photos",
+             "wedding album*"],
+     "answers": ["Organize it by year, trip or person, and mix photos with keepsakes: ticket stubs, maps, kids' "
+                 "drawings, handwritten recipes and funny quotes. Add a family tree page, an 'interview' page with a "
+                 "grandparent's answers, and short captions with names, dates and places, which you'll treasure "
+                 "later. Shutterfly or Mixbook can print it as a bound book."],
+     "ask": ""},
 ]

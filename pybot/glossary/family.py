@@ -98,4 +98,22 @@ TERMS = [
      "def": "Parental leave is time off work for either parent to care for a new baby or adopted child. In the US, "
             "the FMLA gives eligible workers up to 12 weeks unpaid with job protection, states like California and "
             "New York add paid leave, and many European countries offer a year or more."},
+    {"term": "family leave", "aka": ["family and medical leave", "fmla", "family medical leave"],
+     "def": "Family leave is time off work to care for a new baby, an adopted or foster child, or a seriously ill "
+            "family member. In the US, the Family and Medical Leave Act (FMLA) gives eligible employees up to 12 "
+            "weeks of unpaid, job-protected leave a year, and some states and employers add paid leave."},
+    # custody and support after a separation
+    {"term": "child support",
+     "def": "Child support is money one parent pays the other after a separation or divorce to help cover a child's "
+            "everyday costs, like food, housing, clothes and school. It's usually set by a court or a state formula "
+            "based on both parents' incomes and how much time the child spends with each, and it typically lasts "
+            "until the child turns 18."},
+    {"term": "joint custody", "aka": ["shared custody", "joint physical custody", "joint legal custody"],
+     "def": "Joint custody means separated or divorced parents share responsibility for their child. Joint legal "
+            "custody means both make the big decisions about school, health and religion; joint physical custody "
+            "means the child lives with each parent part of the time, like alternating weeks."},
+    {"term": "sole custody", "aka": ["full custody"],
+     "def": "Sole or full custody means one parent has the child living with them and makes the major decisions, "
+            "while the other parent often still has visitation. Courts usually grant it when sharing custody "
+            "wouldn't be in the child's best interest."},
 ]

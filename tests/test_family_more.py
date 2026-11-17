@@ -152,6 +152,35 @@ class FamilyMoreTest(unittest.TestCase):
             ("I'm adopted and I want to find my birth parents.", "family.adoption.birth_family"),
         ])
 
+    def test_everyday_parenting(self):
+        self.check([
+            ("We're starting potty training with our 2 year old. Any advice?", "family.parenting.potty_training"),
+            ("Getting my kids out the door for school is chaos. Any tips?", "family.parenting.mornings"),
+            ("How many hours of screen time should a 6 year old have?", "family.parenting.screen_time"),
+            ("Our whole family is glued to screens. How do we cut down?", "family.parenting.screen_time"),
+            ("Some kids at school keep picking on my daughter. What should I do?", "family.parenting.bullying"),
+            ("My 15 year old has a terrible temper lately. How should I respond?", "family.parenting.teen_anger"),
+            ("As a single dad I never get enough time with my kids. Any ideas?", "family.time.finding"),
+            ("How can I make our family dinners less boring?", "family.household.dinner_fun"),
+            ("How do I get my grandkids interested in our family history?", "family.history.teach_kids"),
+            ("I want to make a scrapbook of our family vacation. Any tips?", "family.history.scrapbook"),
+            ("I'm struggling with my mother-in-law. How can we get on with each other better?",
+             "family.inlaws.conflict"),
+            ("I have trouble connecting with my stepdad.", "family.step.child_side"),
+        ])
+        self.assertIn("Stay calm, get the full story", reply("My son is bullying other kids at school. Help!").text)
+        self.check_not([
+            ("My puppy isn't potty trained yet. Any tips?", "family.parenting.potty_training"),
+            ("What are some good educational apps for my kids?", "family.parenting.screen_time"),
+            ("My kids are fighting over screen time. How do I make it fair?", "family.parenting.screen_time"),
+            ("My toddler wakes up at 5 every morning. What can I do?", "family.parenting.mornings"),
+        ])
+
+    def test_custody_and_leave_terms(self):
+        self.assertIn("12 weeks", reply("What is family leave?").text)
+        self.assertIn("legal custody", reply("What does joint custody mean?").text)
+        self.assertIn("incomes", reply("I'm reading about divorce. What is child support?").text)
+
 
 if __name__ == "__main__":
     unittest.main()

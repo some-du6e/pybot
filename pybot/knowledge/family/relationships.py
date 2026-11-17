@@ -170,7 +170,7 @@ ENTRIES = [
              "strengthen our relationship", "connect with my", "relationship with my", "spend more time with my",
              "things to do with my", "fun things to do with", "activities with my", "do with my"],
      "also": [PARENTS],
-     "not": STEP + KIDS + GRAND + ["my kids", "my children", "baby", "newborn"],
+     "not": STEP + KIDS + GRAND + INLAW + ["my kids", "my children", "baby", "newborn"],
      "answers": ["Do something together that they enjoy, like a walk, a game, fishing, cooking their favorite meal "
                  "or watching their team, since talking side by side is easier than face to face. Ask about their "
                  "childhood or their first job; most parents love sharing their stories. A regular call or weekly "
@@ -370,7 +370,10 @@ ENTRIES = [
     {"id": "family.inlaws.conflict",
      "any": ["get along", "does not like me", "do not like me", "hates me", "hate me", "conflict", "tension",
              "difficult", "problem*", "criticiz*", "critical", "deal with", "cope with", "relationship with",
-             "rude", "overbearing", "interfer*", "meddl*", "judg*", "disrespect*", "not close"],
+             "rude", "overbearing", "interfer*", "meddl*", "judg*", "disrespect*", "not close", "getting along",
+             "get on with", "getting on with", "connect with", "connecting with", "bond with", "bonding with",
+             "closer to", "closer with", "hard time with", "improve our relationship", "improve my relationship",
+             "better relationship", "trouble with"],
      "also": [INLAW],
      "not": ["staying with", "visiting", "come to stay", "coming to stay"],
      "answers": ["Aim for polite and steady rather than close: stay friendly, find one or two safe topics or "
@@ -380,7 +383,8 @@ ENTRIES = [
     {"id": "family.step.child_side",
      "any": ["get along", "do not like", "does not like", "hate", "hates", "conflict", "tension", "argue*",
              "fight*", "relationship with", "bond with", "connect with", "deal with", "accept", "adjust",
-             "used to", "closer"],
+             "used to", "closer", "getting along", "get on with", "getting on with", "connecting with",
+             "bonding with", "hard time with", "trouble with"],
      "also": [["my stepdad", "my stepfather", "my stepmom", "my stepmother", "my step dad", "my step mom",
                "my step father", "my step mother", "my stepparent", "my step parent", "my stepbrother",
                "my stepsister", "my step brother", "my step sister", "my stepsiblings", "my step siblings",

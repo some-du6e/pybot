@@ -78,4 +78,16 @@ ENTRIES = [
                  "so everyone can come and go. Plan one main activity a day with options for different energy "
                  "levels, book ground-floor rooms or elevators for grandparents, keep the kids' nap and meal times, "
                  "and leave free time so no one gets worn out."]},
+    {"id": "family.household.dinner_fun",
+     "any": ["more fun", "fun", "interesting", "enjoyable", "special", "less boring", "boring", "exciting", "games",
+             "game"],
+     "also": [["family dinner", "family dinners", "family meal", "family meals", "dinner time", "dinnertime",
+               "mealtime", "mealtimes", "meal time", "meal times", "dinner table", "family supper", "family suppers"]],
+     "not": ["recipe*", "cook", "cooking", "make for", "what to make", "what should i make", "dish*", "menu",
+             "topics", "questions", "conversation starter*", "restaurant*", "game night"],
+     "answers": ["Try a weekly theme night, like taco Tuesday, breakfast for dinner or a picnic on the living-room "
+                 "floor, and let the kids help cook or pick the menu. At the table, play 'rose and thorn' (everyone "
+                 "shares a high and a low of their day), Would You Rather or 20 Questions, or pull a card from a jar "
+                 "of conversation starters. Phones in a basket keep everyone present."],
+     "ask": "How old are your kids?"},
 ]
