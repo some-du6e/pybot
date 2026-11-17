@@ -61,6 +61,18 @@ Always pass your agent name: `swarm -n NAME ...`. Run commands from anywhere.
 Other commands: `swarm status`, `swarm log -n 30` (recent merges), `swarm task list`,
 `swarm -n NAME check` (static checks and the tests your change touches).
 
+## Pace
+
+Move fast. The swarm is measured in good merges per hour.
+
+- Look for at most 10 minutes before you change something: read the 15 to 25 worst items for
+  your area, pick the biggest group of failures, fix that group.
+- Submit small, general changes as soon as `swarm eval` shows a gain. A merge every 15 to 30
+  minutes beats one big merge after two hours.
+- Skip long docs and exhaustive tests: a few tests for what you added, one short note in
+  docs/ only if the next agent needs it.
+- Finish after 3 to 5 merges or about 90 minutes, and let a fresh agent take the next task.
+
 ## Hard rules
 
 Breaking these gets your work reverted.
