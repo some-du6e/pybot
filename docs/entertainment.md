@@ -12,12 +12,24 @@ Where the answers live:
 - `pybot/trends/media.py`, `pybot/trends/entertainment.py`: "popular right now" (0.72 to 0.76); the
   genre rows (horror films, sitcoms, crime shows, kids' games...) are rank 3, so they beat the general
   film, TV and games rows.
-- `pybot/modules/venues.py` with tables in `pybot/knowledge/venues/`: outing x aspect ("what should I
-  bring to a water park?", "best seats for a musical?", "festival alone?", "how do films get into
-  Sundance?"), 0.58 to 0.68. A venue answers only the aspects it has cells for; `elsewhere` lists the
-  aspects outings/stage/fashion entries already answer (concert bring, arrive and cost, theater length
-  and etiquette, what to wear), so asked, the module stays out. Few val asks are shaped like this (2 of
-  599 changed when it landed), so it is for unseen prompts; add a cell before adding a knowledge entry.
+- `pybot/modules/venues.py` with tables in `pybot/knowledge/venues/`: outing or kind x aspect ("what should I
+  bring to a water park?", "best seats for a musical?", "festival alone?", "how do films get into Sundance?",
+  "which rides first?", "I'm planning to attend a music festival. Is it worth it?", "Why are podcasts so
+  popular?"), 0.58 to 0.68. Venues: theme and water parks ("going to Disney", "at Universal" count), concerts,
+  music and virtual festivals, theater, cinemas, film festivals, escape rooms; kinds (`media.py`, `"kind": True`):
+  TV, films, video games, board games, podcasts. A row answers only the aspects it has cells for: `elsewhere`
+  and `defer` name the asks the outings, stage and fashion entries answer (concert bring and arrive, what to
+  wear, theater etiquette and length, coaster heights, rides for little kids), and asked, the module stays out.
+  Asks about the kind as a whole (worth, why popular, benefits, how to choose) need the kind in the ask or a
+  pronoun back to it; a venue named after a list lead ("what are some good theme parks...") is a list ask.
+  A time word alone is not live ("How early should I get to the park this weekend?"); `_LIVE` keeps only
+  real live cues. Add a cell here before writing a knowledge entry for an outing.
+- `pybot/knowledge/entertainment/qualified.py`: a kind with a qualifier ("board games for adults", "open-world
+  games", "shows with short episodes", "superhero movies", "EDM festivals", "theme parks in Europe", "podcasts
+  for kids", "action anime", "cheapest streaming service", "what to watch on Hulu"), 0.72 to 0.89, each with a
+  qualifier table answered by `_match_first`. These moved val most: 5 of 5 changed val replies better,
+  Entertainment val 31.8 to 37.8. `watch_order.py`: film series watch order. `pybot/glossary/entertainment_names.py`:
+  famous studios, franchises, shows, musicals, filmmakers, actors, game makers and parks for "tell me about X".
 - `pybot/topics/leisure.py`: fallback topic rows (0.05), the last resort.
 
 What #142 found (160 invented probes in `tests/probes_entertainment.py`, 60 dev-shaped siblings):
@@ -86,3 +98,11 @@ The outing rows had the same problem in other areas: "my child is exhibiting sig
 cultural festivals the music-festival packing list, gig work and a school band concert `ent.concerts`'s
 ticket tips. Their `not` lists now hold those senses, and school concerts and recitals have
 `ent.school_concert`. "Is Disney+ worth it?" can't be told from the parks: normalizing drops the "+".
+
+Counting which path answers val (task #58): change one path's wording harmlessly (a "," to ";" in its reply)
+and run `swarm eval` without submitting: "val changed replies N" is how many val prompts that path answers,
+and the per-category val % shows where. On 2026-11-17 the ask-for-details reply took 2 val prompts with an
+entertainment word, `ent.*` fallback rows 7 (theme parks 2, concerts 2, theater 3), examples `ent.*` rows 6
+and knowledge `ent.*` entries 6. Rows that change no val reply under a wording change answer none; adding
+asks for them (batches of podcasts, anime, streaming, museums, "is it worth it", "tell me about X") moved
+nothing on val, so check with a count before writing a batch.
