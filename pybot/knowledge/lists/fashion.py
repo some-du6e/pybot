@@ -34,6 +34,18 @@ def _by_gender(general, men):
     return answer
 
 
+# Colored things that are not outfits: "What's the best color for a car in summer?", "What color helmet is most
+# visible in winter?", "Which colors are in for Christmas decorations?" get no seasonal wardrobe palette.
+NOT_OUTFIT_COLORS = ["car", "cars", "truck*", "suv", "suvs", "van", "vans", "vehicle*", "bike", "bikes", "bicycle*",
+                     "motorcycle*", "scooter*", "helmet*", "boat*", "paint*", "wall", "walls", "room", "rooms",
+                     "house", "home", "kitchen*", "bedroom*", "bathroom*", "living room", "decor*", "furniture",
+                     "couch*", "sofa*", "curtain*", "rug", "rugs", "door", "doors", "cabinet*", "porch*", "deck",
+                     "fence*", "garden*", "flower*", "plant*", "tulip*", "nail*", "hair*", "makeup", "lipstick*",
+                     "eyeshadow*", "cake*", "frosting", "icing", "cookie*", "wedding theme*", "wedding colors",
+                     "party theme*", "table setting*", "tablescape*", "invitation*", "logo*", "website*",
+                     "graphic*", "poster*", "phone*", "light", "lights", "ornament*", "wrapping", "candle*",
+                     "sky", "sunset*", "bird*", "foliage"]
+
 # Brands for one kind of item: (item words, answer). The brand row below picks the first item the
 # message names, so "What are some popular handbag brands?" gets brands, not handbag styles.
 _ITEM_BRANDS = [
@@ -254,19 +266,21 @@ LISTS = [
     {"id": "fashion.seasonal_colors_fall",
      "any": ["color*", "colour*", "shade*", "palette*"],
      "also": [["fall", "autumn"]],
-     "not": ["leaves", "leaf", "tree*"],
+     "not": ["leaves", "leaf", "tree*"] + NOT_OUTFIT_COLORS,
      "answers": ["Classic fall colors are burgundy and deep wine, rust and burnt orange, olive and forest "
                  "green, mustard yellow, camel and chocolate brown, with navy and charcoal as neutrals. A camel "
                  "coat or a burgundy sweater is an easy way to wear them."]},
     {"id": "fashion.seasonal_colors_spring",
      "any": ["color*", "colour*", "shade*", "palette*"],
      "also": [["spring", "summer"]],
+     "not": NOT_OUTFIT_COLORS,
      "answers": ["Spring and summer favorites are soft pastels like lavender, mint and baby blue, crisp white, "
                  "butter yellow, coral, sage green and bright cobalt. Pair one bright shade with white or "
                  "beige for an easy fresh look."]},
     {"id": "fashion.seasonal_colors_winter",
      "any": ["color*", "colour*", "shade*", "palette*"],
      "also": [["winter", "holiday season", "christmas"]],
+     "not": NOT_OUTFIT_COLORS,
      "answers": ["Winter wardrobes lean on black, charcoal, navy and camel, with jewel tones like emerald, "
                  "sapphire and deep burgundy, and icy white or cream for contrast. A jewel-tone sweater or "
                  "scarf brightens a dark coat."]},
