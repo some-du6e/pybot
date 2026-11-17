@@ -168,7 +168,9 @@ TERMS = [
             "the Sun is low."},
     {"term": "prism",
      "def": "A prism is a clear, usually triangular piece of glass that bends light. White light passing through it "
-            "spreads out into a rainbow of colors, because each color bends by a slightly different amount."},
+            "spreads out into a rainbow of colors, because each color bends by a slightly different amount.",
+     "use": "A prism is used to bend light and split white light into a rainbow of colors, which is how scientists "
+            "study the colors in light. Prisms also redirect light inside binoculars, cameras and periscopes."},
     {"term": "prism", "sense": ["shape", "shapes", "geometry", "math", "maths", "faces", "3d", "solid", "volume"],
      "def": "In geometry, a prism is a 3D shape with two identical, parallel ends joined by flat sides. A triangular "
             "prism looks like a tent or a Toblerone box, and a rectangular prism is a box shape like a brick."},

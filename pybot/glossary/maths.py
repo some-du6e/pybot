@@ -371,10 +371,11 @@ TERMS = [
     {"term": "fahrenheit", "aka": ["degrees fahrenheit"],
      "def": "Fahrenheit is the temperature scale used mainly in the US, where water freezes at 32 °F and boils at "
             "212 °F. Normal body temperature is about 98.6 °F; to convert to Celsius, subtract 32 and multiply by 5/9."},
-    {"term": "ruler", "sense": ["measure", "measuring", "length", "inches", "centimeters", "draw", "line", "lines",
-                                "math", "school", "tool"],
+    {"term": "ruler",
      "def": "A ruler is a flat strip of wood, plastic or metal marked in units like centimeters and inches, used to "
-            "measure lengths and draw straight lines."},
+            "measure lengths and draw straight lines.",
+     "use": "A ruler is used to measure short lengths, in centimeters and millimeters or inches, and to draw straight "
+            "lines. Most school rulers are 30 cm (12 inches) long."},
     {"term": "scale", "sense": ["map", "maps", "distance", "drawing", "model"],
      "def": "A map's scale shows how distances on the map compare to real distances. A scale of 1:100,000 means 1 cm "
             "on the map is 1 km on the ground."},
