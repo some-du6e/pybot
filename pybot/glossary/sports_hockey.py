@@ -133,8 +133,9 @@ TERMS = [
      "def": "Slashing is a hockey penalty for swinging your stick at an opponent's body or stick, usually two minutes "
             "in the penalty box, and more if it causes an injury."},
     {"term": "hooking", "sense": _HOCKEY,
-     "def": "Hooking is a hockey penalty for using the blade of your stick to tug or hold back an opponent, a "
-            "two-minute minor."},
+     "def": "Hooking is a hockey penalty for catching an opponent with the blade of your stick, around the body, arm "
+            "or stick, to hold them up, often just after they've skated past you. It's a two-minute minor, and the "
+            "other team gets a power play while you're in the box."},
     {"term": "tripping", "sense": _HOCKEY,
      "def": "Tripping is a hockey penalty for using your stick, knee or foot to knock an opponent off their feet. It's "
             "a two-minute minor, and a penalty shot if it stops a clear breakaway."},

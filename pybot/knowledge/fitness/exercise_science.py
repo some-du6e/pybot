@@ -121,7 +121,9 @@ ENTRIES = [
      "any": ["team sport*", "playing on a team", "being on a team", "playing in a team", "being part of a team"],
      "also": [["benefit", "benefits", "good for", "why", "important", "importance", "advantages", "teach", "learn",
                "what do kids get"]],
-     "not": ["what are some", "which", "list", "examples", "popular", "best team sports", "work", "office", "job"],
+     # "What are some team sports?" is a list ask, but "what are some benefits of team sports?" is this one.
+     "not": ["what are some team sport*", "what are some good team sport*", "what are some fun team sport*",
+             "which", "list", "examples", "popular", "best team sports", "work", "office", "job"],
      "answers": ["Team sports build fitness and coordination, and they teach teamwork, communication, leadership and "
                  "how to handle winning and losing. Kids who play them tend to gain confidence, make friends and stay "
                  "more active as they grow up."]},

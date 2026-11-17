@@ -213,6 +213,8 @@ ASPECTS = [
     ("scoring", [r"how (do|does|is|are|can|did) (you|they|a team|teams|one|people|players|a player|points|goals|runs)? ?"
                  r"(score|scored|keep score|count|counted|win (a )?points?|get points|earn points|tally)\b",
                  r"scoring", r"keep(ing)? score", r"how many points (is|are|for|does|do|you get|is a|are a)",
+                 # "What is a touchdown worth?", "How much is a try worth in rugby?", not "Is golf worth it?"
+                 r"(is|are) (a |an |the |one )?(\w+ ){0,2}worth( in (the )?\w+( \w+)?)?( \?)?$",
                  r"points? (system|work|works)", r"how (are|is) (the )?(points|score|scores|goals) (awarded|counted|given|worked out|calculated)",
                  r"how (do|does|can|is) (you|a team|one|a player|someone|a fighter|a boxer|a match|a game|the match|the game) (win|won|decided)",
                  r"win (a|the) (game|match|set|point|bout|fight|race)",

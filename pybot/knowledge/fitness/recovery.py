@@ -57,7 +57,10 @@ ENTRIES = [
              "when i feel sick", "when ill", "while ill", "if i am ill", "feeling sick", "under the weather",
              "sore throat", "the flu", "flu", "fever", "stuffy nose", "runny nose", "congested", "chest cold"],
      "also": [["work out", "working out", "workout", "exercise", "exercising", "go to the gym", "gym", "go running",
-               "run", "running", "lift", "lifting", "train", "training", "go for a run", "jog", "jogging", "yoga"]],
+               "run", "running", "lift", "lifting", "train", "training", "go for a run", "jog", "jogging", "yoga",
+               "play sports", "playing sports", "play soccer", "play basketball", "play football", "play tennis",
+               "play hockey", "play volleyball", "play baseball", "go to practice", "sports practice",
+               "play in my game", "play in the game", "play my match", "swim", "swimming"]],
      "not": _NOT_PEOPLE + ["kid", "kids", "child", "children", "my son", "my daughter", "covid", "pregnan*", "heart",
                            "chest pain", "air conditioning", "cold weather", "in the cold", "cold outside"],
      "answers": ["Use the neck check: if your symptoms are above the neck, like a runny nose or a mild sore throat, a "
