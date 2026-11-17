@@ -171,6 +171,23 @@ TERMS = [
      "def": "An urban heat island is a city that's noticeably hotter than the countryside around it, because asphalt, "
             "concrete and buildings soak up heat and there are fewer trees. Parks, green roofs and light-colored "
             "surfaces help cool it."},
+    # kinds of ecosystem
+    {"term": "marine ecosystem", "aka": ["ocean ecosystem", "saltwater ecosystem", "sea ecosystem"],
+     "def": "A marine ecosystem is a saltwater one: the open ocean, coral reefs, kelp forests, mangroves, salt "
+            "marshes and the deep sea. Together they cover about 70% of Earth, and tiny drifting plankton are the "
+            "producers that feed everything from fish and sea turtles to whales."},
+    {"term": "freshwater ecosystem", "aka": ["fresh water ecosystem"],
+     "def": "A freshwater ecosystem is a pond, lake, river, stream or wetland with little or no salt. They hold "
+            "only a tiny share of Earth's water but are home to about a tenth of all known species, like frogs, "
+            "trout, dragonflies and water lilies."},
+    {"term": "terrestrial ecosystem", "aka": ["land ecosystem"],
+     "def": "A terrestrial ecosystem is one on land, such as a forest, grassland, desert or tundra. Its climate, "
+            "mainly temperature and rainfall, decides which plants grow there, and those plants decide which "
+            "animals can live there."},
+    {"term": "aquatic ecosystem", "aka": ["water ecosystem"],
+     "def": "An aquatic ecosystem is one in water. There are two kinds: freshwater, like ponds, lakes and rivers, "
+            "and marine, like oceans and coral reefs. Algae and water plants are the producers, feeding insects, "
+            "fish, birds and mammals."},
     {"term": "wildfire", "aka": ["forest fire", "bushfire"],
      "def": "A wildfire is an uncontrolled fire burning through forest, grassland or brush, sparked by lightning or "
             "people and spread by wind and dry vegetation. Hotter, drier summers are making fire seasons longer."},

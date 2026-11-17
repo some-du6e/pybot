@@ -34,6 +34,9 @@ ATHLETES = [
             "(1984 to 1986). A great shooter and passer, his rivalry with Magic Johnson, which began in the 1979 NCAA "
             "final, helped make the NBA hugely popular."},
     {"id": "wilt_chamberlain", "sport": "basketball", "names": ["wilt chamberlain", "wilt"],
+     "not": ["plant", "plants", "flower", "flowers", "leaf", "leaves", "seedling", "seedlings", "lettuce", "spinach",
+             "greens", "basil", "herbs", "vegetables", "tomato", "tomatoes", "roses", "tulips", "garden", "salad",
+             "wilting", "wilted", "wilts"],
      "bio": "Wilt Chamberlain was a dominant 7-foot-1 center who holds some of the NBA's most famous records: 100 points "
             "in a single game in 1962 and an average of 50.4 points a game that season. He won two NBA titles and four "
             "MVPs."},
