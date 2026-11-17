@@ -73,3 +73,25 @@ for "I'm interested in X. What is it?" are in `pybot/glossary/hobbies.py`.
 - Pre-existing test failures to know about: tests/test_home_garden.py squirrels and bulbs
   (school.animals.squirrels_garden wins), tests/test_devices.py "pictures of my kids with my phone"
   (hobby.skill.photo.kids wins, arguably rightly).
+
+## Sweep of invented asks (task #204)
+
+`tests/probes_hobbies.py` holds 109 invented messages (crafts, art, collecting, reading, puzzles,
+outdoor, models, brewing, first questions on pastimes); `tests/test_hobby_probes.py` pins 40 of them
+plus unseen variants and near misses. Generic plus wrong-topic replies on the first 99 went 22 -> 7.
+
+- New rows: brewing.py (homebrewing, winemaking), puzzles.py (jigsaw, crosswords, sudoku, Rubik's
+  cube, juggling), model_hobbies.py (model trains, model aircraft), book_club and metal_detecting in
+  pastimes.py; the old puzzles row keeps only loose "puzzles". Entries in pastime_facts.py: chess
+  piece moves and openings, bird ID, pottery without a kiln, craft and yarn storage, collectibles as
+  investments, paddling what-to-bring, book club picks, candle safety, staying focused while reading.
+- Facets: `solve` (strategy, "how do I solve", "when I'm stuck") is soft (`_SOFT`): rows without the
+  cell let later facets try. `sell` has no cells on purpose, so selling asks go to hobby_life.py's
+  selling entry instead of the start cell. A bare ask ("What should I do?", "What's next?", "Any
+  tips?") borrows `improve` from the context ("I'm not improving", "take it more seriously") only
+  where the row has an improve cell.
+- Skills: an ask of up to 12 tokens with it/them/these/those reads skill names from the context
+  ("My acrylic brushes keep getting stiff. How should I be cleaning and storing them?").
+- What moved: first-question sweeps moved no dev or val reply; the 2026-11-17 synthetic dev items
+  (`syn-*`) are specific sub-asks (washes, brush care, yarn storage, reading focus), and skill rows
+  and narrow entries for those moved 5 dev replies. Probe the sub-asks inside each hobby next.
