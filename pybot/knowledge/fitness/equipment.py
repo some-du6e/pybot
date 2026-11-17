@@ -3,6 +3,8 @@ resistance band workouts, jump ropes, cardio machines, and foam rollers and mass
 muscles. "What is a kettlebell?" belongs to the glossary and "dumbbells vs barbells" to the
 compare module."""
 
+import re
+
 from ._shared import is_yesno
 
 _COMPARE = ["difference", "differences", "vs", "versus", "compare", "compared", "comparison", "better than"]
@@ -37,6 +39,23 @@ def _jump_rope(turn, ctx):
             "and jump just an inch off the ground. Start with 30 seconds on, 30 seconds off for 10 minutes.")
 
 
+_BALL_SIZE = re.compile(r"\b(size|sizes|sized|how big|what diameter|how tall|my height|cm|inch|inches)\b")
+
+
+def _stability_ball(turn, ctx):
+    """A size ask leads with the size chart; other asks lead with the moves."""
+    moves = ("Try ball crunches, forearm planks on the ball, hamstring curls (lie on your back with your heels on "
+             "the ball and roll it toward you), wall squats with the ball behind your back, and back extensions "
+             "over the ball.")
+    if _BALL_SIZE.search(turn.text):
+        return ("Go by your height, so your knees sit at about 90 degrees when you sit on it: a 55 cm ball if "
+                "you're under about 5 ft 4 (163 cm), 65 cm from 5 ft 4 to 5 ft 11 (163 to 180 cm), and 75 cm if "
+                "you're 6 ft (183 cm) or taller. Pick an anti-burst ball and pump it until it's firm but gives a "
+                "little when you sit.")
+    return (moves + " Choose a size that puts your knees at about 90 degrees when you sit on it: 55 cm under "
+            "about 5 ft 4 (163 cm), 65 cm up to 5 ft 11 (180 cm) and 75 cm above that.")
+
+
 ENTRIES = [
     {"id": "fitness.equip.home_gym",
      "any": ["home gym", "gym at home", "garage gym", "basement gym", "equipment", "gear"],
@@ -48,7 +67,10 @@ ENTRIES = [
                                   "yoga", "pilates", "kids", "children", "or join a gym", "or a gym",
                                   # "a workout at home without equipment" wants bodyweight moves (fitness.home)
                                   "without equipment", "no equipment", "without any equipment", "bodyweight",
-                                  "body weight"],
+                                  "body weight", "does not require", "do not require", "does not need",
+                                  "do not need", "without much", "without a lot of", "not much equipment",
+                                  "not a lot of equipment", "little equipment", "minimal equipment",
+                                  "little or no equipment", "less equipment", "without weights", "no weights"],
      "answers": ["Start small: a pair of adjustable dumbbells, a few resistance bands, a yoga mat and a jump rope "
                  "cover almost every exercise for a few hundred dollars. Add a doorway pull-up bar and an "
                  "adjustable bench next, and a kettlebell for swings. A squat rack and barbell only make sense once "
@@ -140,11 +162,7 @@ ENTRIES = [
      "also": [["exercise", "exercises", "workout", "workouts", "use", "using", "moves", "do with", "do on",
                "routine", "core", "abs", "size", "what size", "sit on", "sitting on"]],
      "not": ["dog", "dogs", "cat", "cats", "pregnan*", "labor", "birth", "desk chair", "office chair"],
-     "answers": ["Try ball crunches, forearm planks on the ball, hamstring curls (lie on your back with your heels "
-                 "on the ball and roll it toward you), wall squats with the ball behind your back, and back "
-                 "extensions over the ball. Choose a size that puts your knees at about 90 degrees when you sit on "
-                 "it: a 55 cm ball suits people about 155 to 170 cm (5 ft 1 to 5 ft 7) tall, and a 65 cm ball "
-                 "fits up to about 188 cm (6 ft 2)."]},
+     "answers": [_stability_ball]},
 
     {"id": "fitness.equip.soreness",
      "any": ["sore", "soreness", "doms", "aching muscles", "achy muscles", "muscle ache*", "muscles ache",

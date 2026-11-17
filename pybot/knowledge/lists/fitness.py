@@ -152,7 +152,12 @@ LISTS = [
      "any": ["home gym*", "gym equipment", "exercise equipment", "workout equipment", "fitness equipment",
              "equipment", "piece* of equipment", "gear"],
      "also": [["gym", "workout*", "exercise*", "fitness", "training", "strength"]],
-     "not": ["cardio*", "sport*", "soccer", "football", "basketball", "hik*", "camp*", "ski*", "golf*"],
+     # "a routine that doesn't need much equipment" asks for workouts, not for what to buy
+     "not": ["cardio*", "sport*", "soccer", "football", "basketball", "hik*", "camp*", "ski*", "golf*",
+             "does not require", "do not require", "does not need", "do not need", "without much",
+             "without a lot of", "not much equipment", "not a lot of equipment", "little equipment",
+             "minimal equipment", "little or no equipment", "less equipment", "no equipment",
+             "without equipment", "without any equipment"],
      "answers": ["Good home gym basics are adjustable dumbbells, resistance bands, a yoga mat, a kettlebell, a "
                  "pull-up bar, a jump rope and a stability ball. Adjustable dumbbells save space and cover "
                  "most strength exercises, and bands are perfect for warm-ups and travel."],
