@@ -149,11 +149,12 @@ class ExamplesModuleTest(unittest.TestCase):
     def test_fast(self):
         msgs = [m for m, _ in HITS] + MISSES
         turns = [make_turn(m) for m in msgs]
-        start = time.perf_counter()
+        # CPU time, like the speed gate: wall time swings with the other agents' load
+        start = time.process_time()
         for _ in range(5):
             for t in turns:
                 MODULE.match(t)
-        per_call = (time.perf_counter() - start) / (5 * len(turns))
+        per_call = (time.process_time() - start) / (5 * len(turns))
         self.assertLess(per_call, 0.002)
 
 
