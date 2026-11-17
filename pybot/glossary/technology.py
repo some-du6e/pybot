@@ -450,7 +450,10 @@ TERMS = [
     {"term": "social media analytics",
      "def": "Social media analytics means collecting and studying data from platforms like Instagram, TikTok and "
             "Facebook, such as likes, shares, reach, follower growth and comments, to see what content works and who "
-            "your audience is. Tools like Meta Business Suite, Hootsuite and Sprout Social show these numbers."},
+            "your audience is. Tools like Meta Business Suite, Hootsuite and Sprout Social show these numbers.",
+     "use": "The main purpose of social media analytics is to show what's working: tracking likes, shares, reach, "
+            "clicks and follower growth tells you which posts land with your audience, when to post and whether "
+            "your social media is paying off, so you can improve your content and strategy."},
     {"term": "influencer", "aka": ["social media influencer"],
      "def": "An influencer is someone with a large, engaged following on social media who can sway what their "
             "audience buys or thinks. Brands pay them to promote products in their posts and videos."},
