@@ -104,9 +104,14 @@ def _stay_cell(turn):
 
 
 def _plan_cell(turn):
-    """The destinations table's how-long cell for the place named (what fits in a first visit), or ""."""
-    for _, pid, adj, _ in td.find_places(turn):
+    """The destinations table's how-long cell for the place named (what fits in a first visit), or "".
+    A city folded into its country ("Bangkok" in Thailand) gets its own plan when it has one."""
+    places = td.find_places(turn)
+    for _, pid, adj, _ in places:
         if not adj:
+            _, text = td.city_cell(places, pid, "duration")
+            if text:
+                return text.strip()
             text, _, direct = td._cell(pid, "duration")
             if text and direct:
                 return text.strip()

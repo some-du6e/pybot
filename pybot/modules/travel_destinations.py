@@ -34,9 +34,9 @@ to other modules, and so are comparisons between two places.
 import re
 
 from ..core.types import Candidate
-from ..knowledge.travel import (city_breaks, culture_cells, history_sites, places_africa_oceania, places_americas,
-                                places_asia, places_europe, practical_africa_oceania, practical_americas, practical_asia, practical_europe,
-                                places_more, planning, safety_cells, souvenir_cells, time_zones, trip_styles)
+from ..knowledge.travel import (city_breaks, city_cells, culture_cells, history_sites, places_africa_oceania,
+                                places_americas, places_asia, places_europe, practical_africa_oceania,
+                                practical_americas, practical_asia, practical_europe, places_more, planning, safety_cells, souvenir_cells, time_zones, trip_styles)
 from ..understanding.normalize import normalize
 
 TABLES = (places_europe, places_asia, places_americas, places_africa_oceania)
@@ -59,6 +59,8 @@ ASPECTS = [
     ("duration", [r"how many (days|nights|weeks)", r"how long (should|do|would|can) (i|we) (stay|spend|need|be|go)",
                   r"how much time (should|do|would) (i|we) (spend|need|allow)", r"itinerar\w*",
                   r"is (a week|one week|two weeks|\w+ days) enough", r"(days|nights) (is|are) enough",
+                  r"is (a (long )?weekend|\w+ nights?|a few days|\w+ hours) enough",
+                  r"enough time (for|in|to (see|do|explore|visit))",
                   r"how many (islands|cities|towns|places|countries|stops|parks) (can|should|could|do) (i|we) "
                   r"(see|visit|do|fit|cover)",
                   # "How do we divide our days between Rome and Florence?"
@@ -713,6 +715,10 @@ class TravelDestinations(object):
                     text = _pair_text(da, ra, db, rb, pid in _NA_PLACES)
                     return [Candidate(text, 0.8, self.name, "%s.timezone_pair" % pid)]
             for rank, pid in enumerate(ranked):
+                city, text = city_cell(places, pid, aspect)
+                if text:
+                    return [Candidate(text, 0.8 - 0.04 * min(rank, 1), self.name,
+                                      "%s.%s" % (city.replace(" ", "_"), aspect))]
                 text, depth, direct = _cell(pid, aspect)
                 if text:
                     score = 0.8 - 0.06 * depth - (0.0 if direct else 0.04) - 0.04 * min(rank, 1)
@@ -846,6 +852,19 @@ def _difference_text(da, db, jan_a, jan_b, jul_a, jul_b, labels=("", "")):
                  "on the same time as %s" % (first_b if i == 0 else db) for i, n in enumerate((jan, jul))]
         first = "%s is %s in January and %s in July." % (first_a, parts[0], parts[1])
     return first + " When it's noon %s in January, it's %s %s." % (_at(db), _clock(12 + jan), _at(da))
+
+
+def city_cell(places, pid, aspect):
+    """(city, text): the cell of the one city name the message uses for `pid`, when that city has
+    its own cell for the aspect (knowledge/travel/city_cells.py): "Lisbon" for Portugal. (None, None)
+    when the message names the place some other way too ("Lisbon and Porto", "Portugal ... Lisbon"),
+    since a city cell answers for that city alone."""
+    names = set(n for _, p, adj, n in places if p == pid and not adj)
+    if len(names) != 1:
+        return None, None
+    name = city_cells.ALIASES.get(next(iter(names)), next(iter(names)))
+    text = city_cells.CELLS.get(name, {}).get(aspect)
+    return (name, text) if text else (None, None)
 
 
 def _before_is_trip(turn, i):
