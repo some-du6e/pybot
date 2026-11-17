@@ -158,4 +158,86 @@ CAUSES = [
      "cause": "The Industrial Revolution began in Britain in the late 1700s because several things came together: "
               "plenty of coal and iron, inventions like James Watt's steam engine and spinning machines, money from "
               "trade to invest, and better farming that freed people to move to cities and work in factories."},
+    {"term": "turbulence",
+     "cause": "Turbulence is caused by bumpy, uneven air: warm air rising off hot ground, wind tumbling over "
+              "mountains, storms, and fast jet streams sliding past slower air. Planes are built to handle far "
+              "stronger jolts than passengers ever feel, so it's uncomfortable rather than dangerous, and keeping "
+              "your seatbelt fastened protects you from sudden bumps."},
+    {"term": "gravity",
+     "cause": "Gravity is caused by mass: everything with mass pulls on everything else, and the more mass an object "
+              "has and the closer you are to it, the stronger the pull. Einstein showed that mass actually bends "
+              "space and time around it, and Earth's huge mass is what keeps your feet on the ground and the Moon "
+              "in orbit."},
+    {"term": "magnetism",
+     "cause": "Magnetism comes from moving electric charges, mostly the spin of electrons inside atoms, which makes "
+              "each one a tiny magnet. In most materials they point every which way and cancel out, but in iron, "
+              "nickel and cobalt they line up in large groups, so the whole piece acts as one magnet."},
+    {"term": "sound",
+     "cause": "Sound is caused by vibrations: when something shakes, like a guitar string, a drum skin or your vocal "
+              "cords, it pushes on the air next to it and sends a wave of pressure rippling outward. When that "
+              "wave reaches your ear it makes your eardrum vibrate, and your brain turns those vibrations into the "
+              "sounds you hear."},
+    {"term": "evaporation",
+     "cause": "Evaporation happens when water molecules at the surface pick up enough energy from heat or sunlight "
+              "to break free and drift into the air as water vapor. It's fastest when it's warm, dry and breezy, "
+              "which is why puddles vanish quickly on hot, windy days and laundry dries faster outside."},
+    {"term": "condensation",
+     "cause": "Condensation happens when warm, moist air touches something colder, like a cold drink or a window on "
+              "a winter morning, and cools down. Cooler air can't hold as much water vapor, so the extra vapor "
+              "turns back into tiny droplets on the surface; the same thing forms clouds, fog and dew."},
+    {"term": "evolution",
+     "cause": "Evolution is driven mainly by natural selection. Living things vary slightly because of random "
+              "changes in their genes, and those with traits that help them survive and reproduce pass those traits "
+              "on more often, so over many generations a population slowly changes and new species can form."},
+    {"term": "power outage", "aka": ["power cut", "power failure"],
+     "cause": "Most power outages are caused by weather: high winds, ice and snow bring trees and branches down on "
+              "power lines, lightning hits equipment, and heat waves overload the grid when everyone runs air "
+              "conditioning. Squirrels getting into equipment, cars hitting poles and worn-out parts cause many of "
+              "the rest."},
+    {"term": "pothole",
+     "cause": "Potholes start when water seeps into cracks in the road, freezes and expands, pushing the pavement up "
+              "and weakening the layer below. When the ice melts it leaves a gap under the surface, and the weight "
+              "of passing cars breaks the weakened asphalt into a hole, which is why they pop up most in late "
+              "winter and spring."},
+    {"term": "renaissance",
+     "cause": "The Renaissance began in Italy in the 1300s, helped by rich trading cities like Florence and Venice, "
+              "where wealthy families such as the Medici paid artists and scholars. Rediscovered ancient Greek and "
+              "Roman writings, scholars arriving from Constantinople and, later, the printing press spreading new "
+              "ideas quickly all fed it."},
+    {"term": "irish potato famine", "aka": ["the irish potato famine", "potato famine", "the potato famine",
+                                            "the great famine", "irish famine", "the irish famine"], "no_plural": True,
+     "cause": "The Irish Potato Famine of 1845 to 1852 was caused by potato blight, a mold-like disease that rotted "
+              "the potato crop most poor Irish families lived on. British policies made it far worse, as other food "
+              "kept being shipped out of Ireland, and about a million people died while another million "
+              "emigrated."},
+    {"term": "great depression", "aka": ["the great depression"], "no_plural": True,
+     "cause": "The Great Depression was set off by the Wall Street stock market crash of October 1929, which wiped "
+              "out savings and confidence. Thousands of banks then failed, people stopped spending, businesses cut "
+              "jobs, and trade between countries collapsed under new tariffs, so by 1933 about a quarter of "
+              "American workers were out of work."},
+    {"term": "american revolution", "aka": ["the american revolution", "revolutionary war", "the revolutionary war",
+                                            "american revolutionary war", "american war of independence"],
+     "no_plural": True,
+     "cause": "The American Revolution was caused mainly by anger over British taxes, like the Stamp Act and the "
+              "tax on tea, that colonists had no say in: no taxation without representation. Protests like the "
+              "Boston Tea Party led Britain to crack down harder, fighting broke out at Lexington and Concord in "
+              "1775, and the colonies declared independence in 1776."},
+    {"term": "american civil war", "aka": ["the american civil war", "the civil war", "us civil war",
+                                           "the us civil war", "war between the states"], "no_plural": True,
+     "cause": "The American Civil War was caused mainly by the fight over slavery, especially whether it would spread "
+              "into new western states. When Abraham Lincoln, who opposed its spread, was elected in 1860, eleven "
+              "Southern states broke away to form the Confederacy, and the war began when Confederates fired on "
+              "Fort Sumter in April 1861."},
+    {"term": "french revolution", "aka": ["the french revolution"], "no_plural": True,
+     "cause": "The French Revolution was caused by a country deep in debt from wars, a tax system that made ordinary "
+              "people pay while nobles and the church paid little, and bread prices soaring after bad harvests. "
+              "Enlightenment ideas about rights and equality fed the anger at King Louis XVI, and in 1789 crowds in "
+              "Paris stormed the Bastille."},
+    {"term": "fall of rome", "aka": ["the fall of rome", "fall of the roman empire", "the fall of the roman empire",
+                                     "fall of the western roman empire", "the fall of the western roman empire"],
+     "no_plural": True,
+     "cause": "The Western Roman Empire fell in AD 476 after centuries of trouble: civil wars and weak emperors, a "
+              "huge border that was costly to defend, heavy taxes and a sinking economy, and waves of Germanic "
+              "peoples and Huns pushing in. Splitting the empire in two also left the western half poorer and "
+              "easier to overrun."},
 ]

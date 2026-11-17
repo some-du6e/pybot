@@ -159,4 +159,38 @@ CAUSES = [
               "lining of your belly or a cramping diaphragm as your organs jostle with each stride. It's more "
               "common if you eat or drink a lot before exercising; slowing down and breathing deeply usually makes "
               "it fade."},
+    {"term": "allergy", "aka": ["allergies"], "no_plural": True,
+     "cause": "Allergies happen when your immune system mistakes something harmless, like pollen, dust mites, pet "
+              "dander, mold or a food such as peanuts, for a threat. It makes antibodies against it, and the next "
+              "time you meet it your body releases histamine, which causes the sneezing, itching, runny nose or "
+              "hives; the tendency often runs in families."},
+    {"term": "flu", "aka": ["the flu", "influenza"], "no_plural": True,
+     "cause": "The flu is caused by influenza viruses, which spread through droplets when infected people cough, "
+              "sneeze or talk, and on hands and surfaces. The viruses change a little every year, which is why "
+              "there's a new flu shot each fall, and flu season peaks in winter when people spend more time "
+              "crowded indoors."},
+    {"term": "sore throat", "aka": ["scratchy throat"],
+     "cause": "Most sore throats are caused by viruses, the same ones behind colds and flu, which inflame the back of "
+              "the throat. Strep bacteria cause some, especially in children, and dry air, allergies, smoke and "
+              "yelling can irritate it too; see a doctor if it's severe, lasts more than a week or comes with a "
+              "high fever."},
+    {"term": "baby teeth", "aka": ["baby tooth", "milk teeth", "milk tooth", "primary teeth"], "no_plural": True,
+     "cause": "We have baby teeth because a young child's small jaw has no room for a full set of big adult teeth. "
+              "The 20 baby teeth let kids chew and learn to talk while the 32 permanent teeth form underneath, and "
+              "from about age 6 the adult teeth push them out as the jaw grows."},
+    {"term": "dark circles", "aka": ["dark circles under my eyes", "dark circles under the eyes",
+                                     "dark circles under eyes", "under eye circles", "dark under eye circles"],
+     "no_plural": True,
+     "cause": "Dark circles mostly come from genes and the thin skin under your eyes, which lets bluish veins show "
+              "through, and they get more noticeable as skin thins with age. Lack of sleep, allergies, rubbing your "
+              "eyes, dehydration and too much sun make them look darker."},
+    {"term": "scar", "aka": ["scarring"],
+     "cause": "A scar forms when a wound goes deeper than the top layer of skin and your body patches it with tough "
+              "collagen fibers laid down fast instead of normal skin. The new tissue lines up differently and has no "
+              "hair or sweat glands, so it looks shinier, flatter or raised, though most scars fade a lot within a "
+              "year or two."},
+    {"term": "wart",
+     "cause": "Warts are caused by human papillomavirus (HPV) getting into the top layer of skin through tiny cuts or "
+              "scrapes and making skin cells grow fast into a rough bump. They spread by touch and in damp places "
+              "like pool decks and showers, and most go away on their own within a year or two."},
 ]

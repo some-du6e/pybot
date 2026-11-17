@@ -207,4 +207,18 @@ CAUSES = [
               "packed into an incredibly hot, dense state that suddenly started expanding. As it spread out and "
               "cooled, the first atoms formed, then gravity pulled gas into stars and galaxies, and it's still "
               "expanding today."},
+    {"term": "humidity",
+     "cause": "Humidity comes from water evaporating out of oceans, lakes, rivers, plants and wet ground into the "
+              "air. Warm air can hold far more water vapor than cold air, so summer days near the coast or after "
+              "rain feel muggy and sticky, while cold winter air, especially once it's heated indoors, feels dry."},
+    {"term": "sleet", "aka": ["freezing rain"],
+     "cause": "Sleet forms when snow falls through a layer of warm air and melts into raindrops, then passes through "
+              "a cold layer near the ground and refreezes into little ice pellets before landing. If that cold "
+              "layer is too thin to refreeze them, the drops land as freezing rain and turn into a glaze of ice on "
+              "contact."},
+    {"term": "ocean acidification",
+     "cause": "Ocean acidification happens because the sea absorbs about a quarter of the carbon dioxide people "
+              "release by burning coal, oil and gas. The CO2 reacts with seawater to form carbonic acid, which "
+              "lowers the ocean's pH and makes it harder for corals, oysters, clams and some plankton to build "
+              "their shells and skeletons."},
 ]
