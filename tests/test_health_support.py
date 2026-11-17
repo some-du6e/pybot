@@ -103,7 +103,7 @@ class HealthSupportTest(unittest.TestCase):
                         .startswith("Now and then"))
 
     def test_list_asks_stay_with_the_lists(self):
-        self.assertEqual(self.ask("I'm feeling stressed and overwhelmed. What are some therapy options?").note,
+        self.assertEqual(self.ask("Burnout is wearing me down. What kinds of therapy could I look into?").note,
                          "health.therapy")
 
 

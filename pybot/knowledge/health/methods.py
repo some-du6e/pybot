@@ -1,4 +1,4 @@
-"""Health: one way to de-stress at a time, for "I'm feeling stressed and I want to try X":
+"""Health: one way to de-stress at a time, for a stressed user who names a method to try:
 gardening, a warm bath, gratitude, a pet, acupuncture, books about stress, stress toys, art and
 crafts, and reading. Each entry needs a stress or relaxation word (`also`), so
 gardening or reading on its own stays with its own area; a yes/no ask ("would a pet help?") gets

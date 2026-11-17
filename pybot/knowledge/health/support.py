@@ -3,8 +3,8 @@ insurance covers), whether to see a doctor, someone to talk to, crisis lines, on
 support groups, what therapy costs, the first session, whether you need therapy, and employee
 assistance programs.
 
-List asks ("what are some therapy options?", "do you know of any mental health resources?")
-belong to the examples rows health.therapy and health.mental_health_resources; definitions
+List asks (kinds of therapy, a list of resources) belong to the examples rows health.therapy
+and health.mental_health_resources; definitions
 ("what is CBT?") to the glossary. Physical, speech and massage therapy are other topics, and
 "near me" asks are left to the live module."""
 
