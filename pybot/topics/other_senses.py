@@ -15,7 +15,7 @@ PETS = ["dog", "dogs", "cat", "cats", "puppy", "kitten", "pet", "pets", "rabbit"
 PARTNER = ["boyfriend", "girlfriend", "partner", "fiance", "fiancee", "ex", "relationship", "dating",
            "heartbroken", "heartbreak", "breakup", "spouse", "crush"]
 TROUBLE = ["rude", "loud", "noise", "noisy", "complain*", "problem*", "issue*", "dispute*", "conflict*",
-           "annoying", "parking", "parks", "fence", "barking", "deal with", "dealing with", "trouble",
+           "annoying", "parking", "parks", "fence", "deal with", "dealing with", "trouble",
            "difficult", "argument*", "music", "smoke", "smoking", "trash", "garbage",
            "property line", "tree", "trees", "nosy", "keeps", "always", "boundar*"]
 

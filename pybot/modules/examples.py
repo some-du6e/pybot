@@ -24,7 +24,6 @@ import re
 from ..compose.text import pick
 from ..core import registry
 from ..core.types import Candidate
-from ..understanding import senses
 from ..understanding.normalize import normalize
 
 SCORE_FOCUS = 0.72      # the ask names the category
@@ -126,13 +125,6 @@ def _aspect_stem(word):
 _QUALIFIER = re.compile(r" (?:for|to|that|which|with|under|in|on|at|if|when|from|i|we) .*$")
 
 
-def _starred(stem):
-    """A word ending in *, minus the words that only share its letters ("tent*" not "tenth")."""
-    skip = senses.prefix_exceptions(stem)
-    guard = r"(?!(?:" + "|".join(map(re.escape, skip)) + r")(?= |$))" if skip else ""
-    return guard + re.escape(stem) + r"[a-z0-9']*"
-
-
 class _Phrase(object):
     """Whole words on the normalized message. A word ending in * matches any ending ("type* of
     dog*" matches "types of dogs"); other words also match their possessive ("sister's")."""
@@ -145,7 +137,7 @@ class _Phrase(object):
             parts = normalize(tok.rstrip("*")).split()
             words.extend(parts)
             stars.extend([False] * (len(parts) - 1) + [tok.endswith("*")] if parts else [])
-        pieces = [_starred(w) if st else re.escape(w) + r"(?:'s)?" for w, st in zip(words, stars)]
+        pieces = [re.escape(w) + (r"[a-z0-9']*" if st else r"(?:'s)?") for w, st in zip(words, stars)]
         self.text = " ".join(words)
         self.nwords = len(words)
         self.content = sum(1 for w in words if w not in GENERIC)
@@ -334,8 +326,6 @@ class Examples(object):
         proper = proper_nouns(turn)
         aspects = {_aspect_stem(a) for a in _ASPECT.findall(focus)}
         rows = self._data[0]
-        # Words used in another sense ("deal with stress") can not pick or gate a row.
-        tview, fview = senses.View(text), senses.View(focus)
         for idx in sorted(self._candidates(turn)):
             row = rows[idx]
             if proper and not proper <= row.vocab:
@@ -344,16 +334,15 @@ class Examples(object):
                 continue
             if any(p.search(text) for p in row.not_):
                 continue
-            seen, fseen = tview.text_for(row.id), fview.text_for(row.id)
             groups = 0
             for group in row.also:
-                if not any(p.search(seen) for p in group):
+                if not any(p.search(text) for p in group):
                     groups = -1
                     break
                 groups += 1
             if groups < 0:
                 continue
-            hits = [p for p in row.any if p.search(fseen)]
+            hits = [p for p in row.any if p.search(focus)]
             level, score = 1, SCORE_FOCUS
             if not hits:
                 if bare is None:
@@ -364,7 +353,7 @@ class Examples(object):
                     howto = bool(_HOWTO_CONTEXT.search(text.replace(focus.rstrip(" ?"), " ")))
                 if howto:
                     continue
-                hits = [p for p in row.any if p.search(seen)]
+                hits = [p for p in row.any if p.search(text)]
                 if not hits:
                     continue
                 level, score = 0, SCORE_CONTEXT

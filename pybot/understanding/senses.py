@@ -85,7 +85,7 @@ SENSES = [
         r"(?:next|last|latest|final|first|second|third|fourth|fifth|sixth|seventh|eighth|1st|2nd|3rd|4th"
         r"|5th|upcoming|previous|every|each|all the|all) @ of",
         r"@ (?:finale|finales|premiere|premieres|pass|passes|ticket|tickets|opener|one|two|three|four|five|six"
-        r"|seven|eight|nine|ten|1|2|3|4|5|6|7|8|9|10)",
+        r"|seven|eight|nine|ten|[0-9]+)",
         r"(?:football|basketball|baseball|hockey|soccer|nfl|nba|mlb|nhl|mls|rugby|cricket|tennis|golf|f1"
         r"|racing|regular|off|playoff|playoffs|holiday|festive|christmas|tax|flu|allergy|cold|wedding|prom"
         r"|graduation|hurricane|tornado|monsoon|typhoon|cyclone|wildfire|fire|tourist|tourism|peak|busy|slow"
@@ -239,8 +239,8 @@ SENSES = [
         r"|linen|linens|tablecloth|creases|wrinkles|wrinkle|collar|collars|uniform|uniforms|blouse|blouses"
         r"|skirt|skirts|suit|suits|jeans|without|on)",
         r"(?:steam|travel|clothes|clothing|curling|flat|hair|cast|wrought|waffle|soldering|branding|tire|golf"
-        r"|seven|7|six|6|five|5|four|4|three|3|eight|8|nine|9|pitching|long|short|mid|hybrid|electric"
-        r"|cordless|old|steam generator) @",
+        r"|three|four|five|six|seven|eight|nine|[3-9]|pitching|long|short|mid|hybrid|electric|cordless|old"
+        r"|steam generator) @",
         r"@ (?:board|boards|setting|settings|plate|plates|soleplate|leaves|left|scorched|burned|burnt|leaks"
         r"|spits|marks|man|age|curtain|maiden|fist|will|chef|horse|gate|gates|fence|fences|railing|railings"
         r"|skillet|pan|pans|pot|pots|dutch oven|works|cross)",
@@ -436,6 +436,8 @@ SENSES = [
     ("resume resumes", ("work.",), (
         r"(?:will|would|does|did|can|could|should|to|classes|class|lessons|practice|play|service|services"
         r"|flights|trains|operations|construction) @",
+        r"(?:will|would|does|do|did|when|once|until) (?:school|schools|classes|class|lessons|practice|the season"
+        r"|games|play|work|services|flights|trains) @",
         r"@ (?:normal|exercise|exercising|training|running|working out|playing|eating|my normal|normal"
         r"|activities|driving|classes|my studies|studying|lifting|sports|school after|school on|school in)",
     )),
@@ -479,10 +481,10 @@ PREFIX_EXCEPTIONS = {
     "pest": "pesto pester pesters pestered pestering pestle",
     "plank": "plankton",
     "pose": "posed",
-    "puzzle": "puzzled puzzling",
+    "puzzle": "puzzled",
     "relative": "relatively",
     "respect": "respective respectively",
-    "resume": "resumed resuming",
+    "resume": "resumed",
     "scam": "scampi scamper scampered",
     "sketch": "sketchy",
     "skip": "skipper skippers",
