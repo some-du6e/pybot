@@ -96,6 +96,13 @@ TOPICS += [
              "around 1600, and Verdi, Puccini and Mozart wrote the most-performed works. Most performances run 2.5 "
              "to 3.5 hours with intermissions, and surtitles translate the words.",
      "ask": "Which opera are you seeing?"},
+    {"id": "ent.school_concert",
+     "any": ["school concert*", "band concert*", "concert band", "choir concert*", "orchestra concert*", "recital",
+             "recitals", "piano recital*", "dance recital*", "spring concert*", "winter concert*", "holiday concert*"],
+     "tip": "School concerts and recitals usually run 45 to 90 minutes. Arrive 15 minutes early for a good seat, "
+            "silence your phone, film only your child's piece without blocking anyone's view, and clap at the end "
+            "of each piece. Flowers or a small treat afterward make it special.",
+     "ask": "What does your child play?"},
     {"id": "ent.ballet",
      "any": ["ballet", "ballets"],
      "not": ["class", "classes", "lesson*", "learn*", "beginner*", "start ballet", "take ballet", "adult ballet",

@@ -44,3 +44,24 @@ class TheaterSensesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OutingSensesTest(unittest.TestCase):
+    """Other senses of the outing rows' triggers (museums, theme parks, concerts, festivals)."""
+    NOT = [
+        ("My son keeps exhibiting signs of stress before tests. How can I help?", "ent.museums"),
+        ("Our puppy exhibits fear of strangers. What should we do?", "ent.museums"),
+        ("This year has been an emotional roller coaster. How do I stay calm?", "ent.theme_parks"),
+        ("Which Disney movies are best for a three year old?", "ent.theme_parks"),
+        ("We're celebrating Holi with friends. What should I wear?", "ent.festival_packing"),
+        ("Is gig work a good way to earn extra money?", "ent.concerts"),
+    ]
+
+    def test_near_misses(self):
+        for msg, avoid in self.NOT:
+            self.assertNotEqual(topic_id(msg), avoid, msg)
+
+    def test_school_concert(self):
+        self.assertEqual(topic_id("My daughter has her first piano recital on Friday. Any tips for us?"),
+                         "ent.school_concert")
+        self.assertEqual(topic_id("We're going to the museum's new dinosaur exhibition. Any tips?"), "ent.museums")
