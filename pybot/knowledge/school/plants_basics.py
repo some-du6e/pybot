@@ -22,6 +22,10 @@ _LEAVES = ("The leaves make a plant's food. Using sunlight, the green chlorophyl
            "roots and carbon dioxide from the air into sugar, a process called photosynthesis, and they give off "
            "oxygen as they do it. Tiny pores under each leaf also let water vapor out, which helps pull more water "
            "up from the roots.")
+# "Which part makes the food?" wants the part first and nothing about water loss.
+_LEAVES_FOOD = ("The leaves. They're the plant's food factories: using sunlight, the green chlorophyll inside them "
+                "turns water from the roots and carbon dioxide from the air into sugar, a process called "
+                "photosynthesis, and they give off oxygen as they do it.")
 
 ENTRIES = [
     {"id": "school.plants.roots_job",
@@ -62,7 +66,7 @@ ENTRIES = [
      "not": _PART_NOT + _LEAF_NOT + ["plant based", "vegan", "vegetarian", "diet", "meal*", "cook*", "recipe*",
                                      "kitchen", "restaurant", "factory", "machine", "animal*", "fungi", "fungus",
                                      "mushroom*", "power plant*"],
-     "answers": [_LEAVES]},
+     "answers": [_LEAVES_FOOD]},
     {"id": "school.plants.flower_job",
      "any": ["purpose of a flower", "purpose of flowers", "purpose of the flower", "flowers do", "flower do",
              "job of a flower", "job of the flower", "function of a flower", "function of flowers",
