@@ -16,8 +16,11 @@ as PLACES lists, imported in TABLES below (data only; add a place or a cell ther
     not        phrases that mean it is not the place ("new york times", "paris hilton")
 
 Aspect keys are the names in ASPECTS below plus "overview" (used when the ask is generic:
-"Any tips?", "Can you help me plan?", or a bare "I'm off to Bali next week!"). Missing
-aspects fall back along FALLBACK (crafts -> souvenirs, etiquette -> culture, ...).
+"Any tips?", "Can you help me plan?", or a bare "I'm off to Bali next week!"). Practical cells
+(tipping, plugs, water, driving, dress, meals, aurora, blossoms, foliage, monsoon...) live in
+knowledge/travel/practical_*.py as CELLS = {place id: {aspect: text}}. A missing aspect takes
+the nearest ancestor's cell (rome -> italy), then a FALLBACK neighbor that mentions the topic
+(crafts -> souvenirs, car -> a getting-around cell about cars); otherwise the module stands down.
 
 Fires only when the place is real travel context: the ask itself names the place, or the
 message has a trip cue. Live and booking asks (flights, tickets, prices, tonight) are left
@@ -27,10 +30,18 @@ to other modules, and so are comparisons between two places.
 import re
 
 from ..core.types import Candidate
-from ..knowledge.travel import places_africa_oceania, places_americas, places_asia, places_europe
+from ..knowledge.travel import (places_africa_oceania, places_americas, places_asia, places_europe,
+                                practical_africa_oceania, practical_americas, practical_asia, practical_europe)
 from ..understanding.normalize import normalize
 
 TABLES = (places_europe, places_asia, places_americas, places_africa_oceania)
+# Practical cells (tipping, plugs, tap water, driving, dress codes, meal times, seasonal sights...)
+# as CELLS = {place id: {aspect: text}}, merged into the places above at load time.
+PRACTICAL = (practical_europe, practical_asia, practical_americas, practical_africa_oceania)
+
+# Religious sites, for dress-code asks ("what should I wear to the temples?").
+_SACRED = (r"(temples?|church(es)?|mosques?|shrines?|cathedrals?|basilicas?|monaster(y|ies)|religious (sites?|places"
+           r"|buildings)|holy (sites?|places)|sacred (sites?|places)|(the )?vatican|wats?|pagodas?|gurdwaras?)")
 
 # Aspect detectors, run on the normalized ask clause (then the whole message when the ask
 # is generic). The aspect whose match starts first wins; ties go to the earlier entry.
@@ -42,13 +53,55 @@ ASPECTS = [
                   r"how much time (should|do|would) (i|we) (spend|need|allow)", r"itinerar\w*",
                   r"is (a week|one week|two weeks|\w+ days) enough", r"(days|nights) (is|are) enough"]),
     ("budget", [r"on a budget", r"budget", r"cheap\w*", r"inexpensive", r"affordable", r"expensive", r"pricey",
-                r"save money", r"how much (does|will|would|is) (it|a trip|the trip|a week|a holiday|a vacation)( \w+)? cost",
+                r"save money", r"how much (does|will|would|is) (it|a trip|the trip|a week|a holiday|a vacation)( \w+){0,3} cost",
+                r"what (does|will|would) (a|an|the) (trip|week|holiday|vacation|\w+ day trip)( \w+){0,3} cost",
                 r"how much (money|cash) (should|do|will) (i|we)", r"costs? of"]),
-    ("safety", [r"\bsafe\b", r"safety", r"dangerous", r"danger", r"scams?", r"crime", r"pickpocket\w*", r"risky",
-                r"tap water", r"drink the water"]),
-    ("money", [r"tipping", r"(do|should|must) (i|we|you|people) tip", r"how much (should|do) (i|we|you) tip",
-               r"tip (the|in|at|waiters?|servers?|drivers?|staff)", r"currency", r"\bcash\b", r"credit cards?",
-               r"\batms?\b", r"exchange (rate|money|currency)", r"pay (with|by) card", r"what money"]),
+    # Practical asks. Each has its own cells (knowledge/travel/practical_*.py); a place without
+    # one stands down unless a FALLBACK neighbor cell mentions the topic.
+    ("meals", [r"(what time|when) (do|does|is|are|should|will) (\w+ )?(people |locals |they |families |restaurants |we |i |you )?"
+               r"(usually |normally |typically |generally |traditionally |commonly )?(eat|have|serve|start serving|open for"
+               r"|go (out )?for) (dinner|lunch|breakfast|supper|meals?)",
+               r"meal ?times?", r"(dinner|lunch|supper) ?(time|times|hours?)", r"(eat|have|serve|serving|eating) (dinner|lunch)"
+               r" (so |really |very )?(late|early)", r"late (dinners?|lunch(es)?|eaters?)",
+               r"what time (is|are) (dinner|lunch|breakfast|meals?)",
+               r"(restaurants?|kitchens?) (usually |typically |normally )?(open|close|start serving)( for dinner)?"]),
+    ("tipping", [r"tipping", r"tips? (are |is )?(expected|customary|required|necessary|included|mandatory|appreciated|normal"
+                 r"|common|the norm)",
+                 r"(do|should|must|will|would|are|can) (i|we|you|people|tourists|visitors|travell?ers|americans|locals|one)"
+                 r" (still |really |usually |normally |generally |actually |also )?(need to |have to |be expected to |expected to"
+                 r" |supposed to |meant to )?tip",
+                 r"how much (should|do|to|would|can|must|does) (i |we |you |one |people |tourists |visitors )?(\w+ )?tip",
+                 r"(need|have|expected|supposed|customary|necessary|polite|rude|normal|usual|common|okay|ok|meant) (not )?to tip",
+                 r"tip (the |my |our |a |your )?(waiters?|waitress(es)?|servers?|staff|drivers?|guides?|taxis?|cab drivers?"
+                 r"|porters?|bartenders?|housekeep\w*|hotel staff|restaurants?)",
+                 r"tip (in|at) (a |the )?(restaurants?|cafes?|bars?|hotels?|taxis?)", r"leave (a )?tips?",
+                 r"gratuit(y|ies)", r"service charges?"]),
+    ("plugs", [r"plugs?(?! in\b)", r"(power|plug|travel|electrical|universal|outlet|voltage) (adapters?|adaptors?|converters?)",
+               r"adapters?", r"adaptors?", r"voltages?", r"volts?", r"(electrical|electric|power|wall) (outlets?|sockets?|points?)",
+               r"sockets?", r"(?<!currency )converters?", r"electricity",
+               r"(chargers?|hair ?dryers?|blow ?dryers?|straighteners?|curling irons?|shavers?|razors?|electronics"
+               r"|appliances?) (\w+ )?(work|be (ok|okay|fine|safe))"]),
+    ("water", [r"tap water", r"drink(ing)? (the |tap |local )?water", r"(drinking|bottled) water",
+               r"water (is |be )?(safe|ok|okay|fine|clean|drinkable|potable) (to drink|for drinking)", r"safe to drink",
+               r"drink (from )?the tap", r"water from the tap", r"drinkable", r"potable",
+               r"(is|are) (the |local )?water (safe|ok|okay|fine|clean|good)(?! (for|to) (?!drink))"
+               r"(?!.*\b(swim\w*|beach\w*|sea|ocean|snorkel\w*|surf\w*|div(e|ing)|pools?|rivers?|lakes?)\b)"]),
+    ("driving", [r"side of the road", r"(drive|driving|drives) on the (left|right)", r"(left|right) hand (drive|traffic)",
+                 r"(drive|driving) (rules|laws|regulations|age)", r"driv(ing|er's|ers|er) (licen[cs]es?|permits?)",
+                 r"international (driving |drivers? )?(permit|licen[cs]e)", r"idp",
+                 r"(you s|us|american|foreign|uk|british|canadian|home|own) (driving |driver's |drivers )?licen[cs]e",
+                 r"(safe|easy|hard|difficult|scary|stressful|tricky|dangerous) to drive",
+                 r"driving (there |in \w+ )?(is |be )?(safe|easy|hard|difficult|scary|stressful|tricky|dangerous|like)",
+                 r"speed limits?", r"toll roads?", r"roundabouts?", r"vignettes?"]),
+    ("dress", [r"dress codes?", r"(cover|covering) (up )?(my |your |our |the |their |his |her )?(shoulders|knees|heads?|hair|legs|arms)",
+               r"dress(ed)? (modestly|conservatively|appropriately|respectfully)",
+               r"modest(ly)? (clothing|clothes|dress\w*|attire|outfits?)", r"head ?scar(f|ves)", r"hijabs?", r"abayas?",
+               r"(wear|dress|attire|clothing|clothes)( \w+){0,5} " + _SACRED,
+               _SACRED + r"( \w+){0,4} (wear|dress\w*|cover\w*|attire|clothing|clothes)",
+               r"(wear|wearing) (shorts|tank tops?|sleeveless|short skirts?|revealing)"]),
+    ("safety", [r"\bsafe\b", r"safety", r"dangerous", r"danger", r"scams?", r"crime", r"pickpocket\w*", r"risky"]),
+    ("money", [r"currency", r"\bcash\b", r"credit cards?", r"\batms?\b", r"exchange (rate|money|currency)",
+               r"pay (with|by) card", r"what money"]),
     ("photo", [r"photo\w*", r"camera\w*", r"lens(es)?", r"pictures?", r"\bpics\b", r"instagram\w*", r"videos?", r"selfies?",
                r"\bdrone\w*"]),
     ("crafts", [r"crafts?", r"handicrafts?", r"handmade", r"artisan\w*"]),
@@ -82,24 +135,42 @@ ASPECTS = [
                    r"disrespectful", r"dos and don'?t\w*", r"do and do not", r"taboos?", r"cultural norms?"]),
     ("culture", [r"cultur\w*", r"immers\w*", r"like a local", r"live like", r"authentic", r"traditions?",
                  r"traditional (experiences?|activities|things)", r"local life", r"festivals?", r"meet locals"]),
-    ("language", [r"languages?", r"phrases?", r"(do|does|will) (they|people|locals|everyone|most people) speak",
-                  r"speak english", r"learn (some|a few|basic) \w+", r"(do not|can not) speak",
-                  r"language barrier", r"communicat\w*", r"words? (in|of) (japanese|french|italian|spanish|thai|greek)"]),
-    ("packing", [r"\bpack\b", r"packing", r"\bwear\b", r"\bclothes\b", r"clothing", r"outfits?", r"dress code",
+    ("language", [r"languages?", r"phrases?",
+                  r"(do|does|will) (they|people|locals|everyone|most people|the locals)( \w+){0,3} speak",
+                  r"(need|have|want) to speak (the )?(local language|english|french|spanish|italian|german|portuguese"
+                  r"|japanese|chinese|mandarin|korean|thai|arabic|greek|dutch|turkish|vietnamese|\w+ language)",
+                  r"what (do|does) (they|people|locals|the locals|\w+ people) speak", r"speak english",
+                  r"learn (some|a few|basic) \w+", r"(do not|can not|cannot) speak", r"language barrier", r"communicat\w*",
+                  r"words? (in|of) (japanese|french|italian|spanish|thai|greek|german|portuguese|korean|chinese|mandarin"
+                  r"|arabic|turkish|vietnamese|dutch|hindi|swahili|icelandic|croatian|czech|irish)",
+                  r"(is|will|does) english (\w+ )?(spoken|work|enough|common|understood)", r"english (widely )?spoken",
+                  r"get by (in|with|speaking|on) english", r"(basic|useful|common|key|essential|handy|simple|polite) (words"
+                  r"|expressions|greetings|sayings)",
+                  r"how (do|to|would|can) (i |you |we )?say (hello|thank you|thanks|please|goodbye|good morning|cheers"
+                  r"|excuse me|sorry)"]),
+    ("packing", [r"\bpack\b", r"packing", r"\bwear\b", r"\bclothes\b", r"clothing", r"outfits?",
                  r"what (to|should i|should we|do i need to) bring(?! back| home)", r"bring with", r"luggage", r"suitcase"]),
     ("islands", [r"(which|what) (\w+ )?islands? (should|to|would|is|are|do)", r"best (\w+ )?islands?\b(?! to)",
                  r"islands? (is|are) (the )?best"]),
     ("beaches", [r"beach(es)?", r"snorkel\w*", r"islands? to (visit|go)"]),
     ("daytrips", [r"day trips?", r"excursions?", r"side trips?", r"nearby (towns|places|cities|attractions|spots)",
                   r"(trips|places) outside (of )?the city"]),
+    # Seasonal sights. One named in a when/best-time ask takes over from best_time (see SEASONAL).
+    ("aurora", [r"northern lights", r"auroras?( borealis| australis)?", r"southern lights"]),
+    ("blossoms", [r"cherry blossoms?", r"(cherry|plum) (trees?|blooms?|flowers?)", r"sakura", r"hanami",
+                  r"blossom (season|time|festival|viewing)"]),
+    ("foliage", [r"(fall|autumn) (foliage|leaves|colou?rs)", r"foliage", r"leaf peeping", r"leaves (change|turn)\w*",
+                 r"(maple|red|autumn) leaves", r"koyo", r"momiji"]),
+    ("monsoon", [r"monsoons?", r"(rainy|wet|green|typhoon|hurricane|cyclone|storm|stormy) seasons?", r"hurricanes?",
+                 r"typhoons?", r"cyclones?"]),
     ("best_time", [r"(best|good|ideal|right|nicest|cheapest) (time|times|season|seasons|month|months)( of (the )?year)?"
                    r"( (to|for) (visit|go|travel|see|be there|head|plan|take|book|explore|hike|experience|catch|spot"
                    r"|watch|enjoy|a trip|visiting|traveling|travelling|a visit|vacation|wildlife|safari|photograph"
                    r"|whale|surf|ski|snorkel|div)\w*| \?|$)",
                    r"when (should|can|do|would|is it best to) (i|we )?(go|visit|travel|plan|book|head|take)",
                    r"when to (go|visit|travel|book)", r"(what|which) (month|months|season|time of year)",
-                   r"time of (the )?year", r"(rainy|dry|wet|monsoon|hurricane|typhoon|peak|off|shoulder|tourist) season",
-                   r"\bweather\b", r"\bclimate\b", r"avoid (the )?crowds", r"cherry blossoms?", r"northern lights"]),
+                   r"time of (the )?year", r"(dry|peak|off|shoulder|tourist|high|low) season",
+                   r"\bweather\b", r"\bclimate\b", r"avoid (the )?crowds"]),
     ("attractions", [r"attractions?", r"\bsights?\b", r"sightseeing", r"landmarks?", r"must (see|do|visit)",
                      r"things to (do|see)", r"what to (do|see)", r"to (do|see) (there|while)", r"see and do",
                      r"what (should|can|could|would|do) (i|we|you) (do|see|visit)\b(?! about| with| if)",
@@ -107,7 +178,7 @@ ASPECTS = [
                      r"tourist (spots|places|sites)", r"top spots", r"highlights", r"activities",
                      r"(where|which places) (should|can|could) (i|we) (go|visit)", r"what is there to (do|see)",
                      r"where to (go|visit|head|explore)\b(?! for| to)",
-                     r"(which|what) (\w+ )?(cities|city|islands?|places|parks|towns|areas|regions|countries) (should|to|would|can|are worth)",
+                     r"(which|what) (\w+ )?(cities|city|places|parks|towns|areas|regions|countries) (should|to|would|can|are worth)",
                      r"(which|what) (\w+ )?(country|countries|city|cities|place|places|park|parks|region|regions"
                      r"|town|towns|area|areas) (is|are) (the )?(best|nicest|most beautiful|worth\w*)",
                      r"(should|must) (i |we )?not miss", r"can not miss", r"fun things", r"museums?",
@@ -139,11 +210,44 @@ _DEST_VETO = re.compile(r"\b(?:avoid\w*|beaten (?:path|track)|hidden gems?|under
                         r"|kids|children|sightsee|honeymoon|travel|visitors)"
                         r"|^(?:is|are|was|were|would|will|should|does|do) (?!there|you|any)")
 
-# An aspect the place has no cell for borrows this one's.
-FALLBACK = {"crafts":"souvenirs", "etiquette": "culture", "car": "transport", "islands": "attractions", "hotels": "stay"}
+# When no place up the parent chain has a cell for the aspect, a neighbor cell may answer, but only
+# when it really answers the ask: its text must match the pattern (None: the neighbor always does).
+# A souvenir list names the crafts; where-to-stay cells name the areas and kinds of hotel. The
+# others answer only when they mention the topic: Iceland's getting-around cell is about renting a
+# car, Thailand's etiquette cell covers temple dress, Japan's best-time cell dates the blossoms.
+# Anything else stands down: a confident cell about another aspect loses to an honest generic reply.
+_DRESS_WORDS = r"\b(cover\w*|dress\w*|wear\w*|shoulders|knees|sarongs?|scarf|scarves|modest\w*)\b"
+_DRIVE_WORDS = r"\b(driv\w*|traffic|parking|roads?)\b"
+FALLBACK = {
+    "crafts": [("souvenirs", None)],
+    "hotels": [("stay", None)],
+    "car": [("transport", r"\b(cars?|driv\w*|rent\w*|hire)\b"), ("driving", None)],
+    "driving": [("car", _DRIVE_WORDS), ("transport", _DRIVE_WORDS)],
+    "islands": [("attractions", r"\bislands?\b")],
+    "etiquette": [("culture", r"\b(cover\w*|shoes|greet\w*|queue\w*|polite\w*|rude|modest\w*|respect\w*|tip\w*"
+                              r"|right hand)\b")],
+    "tipping": [("money", r"\btip\w*")],
+    "dress": [("etiquette", _DRESS_WORDS), ("culture", _DRESS_WORDS), ("packing", r"\b(temples?|church\w*|mosques?)\b")],
+    "aurora": [("best_time", r"\b(northern lights|auroras?)\b")],
+    "blossoms": [("best_time", r"\bblossoms?\b")],
+    "foliage": [("best_time", r"\b(foliage|(autumn|fall|maple|red) leaves|(autumn|fall) colou?rs)\b")],
+    "monsoon": [("best_time", r"\b(monsoons?|rain\w*|wet season|green season|hurricanes?|typhoons?|cyclones?)\b")],
+}
+_FALLBACK_RX = {a: [(b, re.compile(rx, re.I) if rx else None) for b, rx in pairs] for a, pairs in FALLBACK.items()}
+
+# Seasonal sights: one named in a when or best-time ask is what the ask is about ("When can I see the
+# northern lights in Iceland?"), so its cell answers rather than the general best-time cell.
+SEASONAL = ("aurora", "blossoms", "foliage", "monsoon")
 
 # Asks that only ever mean a trip, so the place may sit anywhere in the message.
-TRIP_ASPECTS = frozenset(("best_time", "stay", "souvenirs", "crafts", "daytrips", "islands", "flight_time"))
+TRIP_ASPECTS = frozenset(("best_time", "stay", "souvenirs", "crafts", "daytrips", "islands", "flight_time", "plugs",
+                          "aurora", "blossoms", "foliage"))
+# Practical asks state a fact about the place itself (which side they drive on, whether to tip), true
+# whatever the reason for asking, so they need no trip cue; for an ambiguous name, "in Paris" or
+# "for Sydney" is enough to mean the place.
+PRACTICAL_ASPECTS = frozenset(("tipping", "plugs", "water", "driving", "dress", "meals", "language", "aurora",
+                               "blossoms", "foliage", "monsoon"))
+_IN_PLACE = re.compile(r"\b(in|for|to|around|across|throughout)$")
 
 # Words that make the trip real when they appear anywhere in the message.
 TRIP_WORDS = frozenset((
@@ -261,6 +365,11 @@ def _load():
             maxn = max(maxn, len(key.split()))
         for n in p.get("adj", ()):
             names.setdefault(normalize(n), (p["id"], True))
+    for mod in PRACTICAL:
+        for pid, cells in mod.CELLS.items():
+            if pid in by_id:
+                for aspect, text in cells.items():
+                    by_id[pid].setdefault(aspect, text)
     _BY_ID, _NAMES, _MAXN = by_id, names, maxn
     _PLACES = list(by_id.values())
 
@@ -277,10 +386,12 @@ def _keywords():
 _COMPILED = [(name, [re.compile(r"\b(?:%s)(?![a-z0-9])" % rx) for rx in rxs]) for name, rxs in ASPECTS]
 
 
-def find_aspect(text):
-    """The aspect whose first match starts earliest in `text`, or None."""
+def find_aspect(text, only=None):
+    """The aspect whose first match starts earliest in `text` (among `only`, if given), or None."""
     best = None
     for order, (name, rxs) in enumerate(_COMPILED):
+        if only is not None and name not in only:
+            continue
         for rx in rxs:
             m = rx.search(text)
             if m and (best is None or (m.start(), -(m.end() - m.start()), order) < best[0]):
@@ -309,7 +420,7 @@ def find_places(turn):
     return found
 
 
-def _place_ok(turn, idx, pid, adj, name, trip):
+def _place_ok(turn, idx, pid, adj, name, trip, practical=False):
     p = _BY_ID[pid]
     if any(n in turn.padded for n in p["_not"]):
         return False
@@ -320,27 +431,27 @@ def _place_ok(turn, idx, pid, adj, name, trip):
         after = turn.words[idx + len(name.split()):idx + len(name.split()) + 1]
         return trip or bool(after and after[0] in _PLACE_NOUNS)
     if p.get("ambiguous"):
-        return trip or bool(_TO_PLACE.search(" " + before + " "))
+        return trip or bool(_TO_PLACE.search(" " + before + " ")) or (practical and bool(_IN_PLACE.search(before)))
     return True
 
 
 def _cell(pid, aspect):
-    """(text, depth, direct) for the aspect on this place or its ancestors (depth = how many
-    parents up), following FALLBACK on each; direct is False when a FALLBACK aspect answered."""
-    seen = set()
-    depth = 0
-    while pid and pid not in seen:
+    """(text, depth, direct): the aspect's own cell on this place or its nearest ancestor (depth =
+    how many parents up), so Rome's dress-code ask gets Italy's dress cell before Rome's culture
+    cell. Failing that, the nearest FALLBACK neighbor cell that passes its check (direct False)."""
+    chain, seen = [], set()
+    while pid and pid not in seen and pid in _BY_ID:
         seen.add(pid)
-        p = _BY_ID.get(pid)
-        if p is None:
-            break
-        a = aspect
-        while a:
-            if p.get(a):
-                return p[a], depth, a == aspect
-            a = FALLBACK.get(a)
-        pid = p.get("parent")
-        depth += 1
+        chain.append(_BY_ID[pid])
+        pid = _BY_ID[pid].get("parent")
+    for depth, p in enumerate(chain):
+        if p.get(aspect):
+            return p[aspect], depth, True
+    for depth, p in enumerate(chain):
+        for other, rx in _FALLBACK_RX.get(aspect, ()):
+            text = p.get(other)
+            if text and (rx is None or rx.search(text)):
+                return text, depth, False
     return None, 0, False
 
 
@@ -382,7 +493,8 @@ class TravelDestinations(object):
         if not places or (_RESIDENT.search(turn.text) and not trip):
             return []
         trip = trip or any(_before_is_trip(turn, i) for i, _, adj, _ in places if not adj)
-        places = [x for x in places if _place_ok(turn, x[0], x[1], x[2], x[3], trip)]
+        practical = (find_aspect(focus) in PRACTICAL_ASPECTS) or bool(find_aspect(focus, SEASONAL))
+        places = [x for x in places if _place_ok(turn, x[0], x[1], x[2], x[3], trip, practical)]
         if not places:
             return []
         ranked = _ranked(turn, places)
@@ -393,8 +505,12 @@ class TravelDestinations(object):
             place_words.update(name.split())
         in_focus = any((" " + name + " ") in (" " + focus + " ") for _, _, _, name in places)
         aspect = find_aspect(focus)
-        # "Is street food safe in Thailand?" asks about safety, whatever it names first.
-        if turn.qtype == "yesno" and _SAFE.search(focus):
+        # "When can I see the northern lights?" asks about the lights, not the best time in general.
+        if aspect == "best_time":
+            aspect = find_aspect(focus, SEASONAL) or aspect
+        # "Is street food safe in Thailand?" asks about safety, whatever it names first; the water
+        # and driving cells say themselves whether drinking the water or driving is safe.
+        if turn.qtype == "yesno" and _SAFE.search(focus) and aspect not in ("water", "driving"):
             aspect = "safety"
         # "What are some popular destinations?" names no aspect but means the place's highlights;
         # a destination noun is a trip cue of its own.
@@ -410,9 +526,10 @@ class TravelDestinations(object):
             if aspect is None and list_bare:
                 aspect = next((name for name, rx in _CONTEXT_NOUNS if rx.search(turn.text)), None)
         if aspect is not None:
-            if not (trip or in_focus or aspect in TRIP_ASPECTS):
+            if not (trip or in_focus or aspect in TRIP_ASPECTS or aspect in PRACTICAL_ASPECTS):
                 return []
-            if aspect == "best_time" and _CAUSE_FOCUS.search(focus) and not _TRIP_IN_ASK.search(focus):
+            if (aspect == "best_time" or aspect in SEASONAL) and _CAUSE_FOCUS.search(focus) \
+                    and not _TRIP_IN_ASK.search(focus):
                 return []
             # Flight times are written for flights from the US: "from London" means another origin.
             if aspect == "flight_time" and any(" ".join(turn.words[max(0, i - 1):i]) == "from" for i, _, _, _ in places):

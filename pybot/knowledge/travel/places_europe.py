@@ -196,6 +196,9 @@ PLACES = [
                   "the Lake District or the Highlands, and remember they drive on the left."},
 
     {"id": "scotland", "names": ["scotland", "edinburgh", "scottish highlands", "isle of skye"], "adj": ["scottish"],
+     "islands": "Scotland's must-see islands are Skye for the Old Man of Storr, the Fairy Pools and the Quiraing, "
+                "Mull and Iona for wildlife and history, Islay for whisky distilleries, and Orkney for Neolithic "
+                "sites like Skara Brae.",
      "not": ["scottish fold"],
      "overview": "Scotland is a great choice. Spend a few days in Edinburgh, then head to the Highlands by car"
                  " or tour for Glencoe, Loch Ness and the Isle of Skye. Visit May to September, pack a "
@@ -274,6 +277,10 @@ PLACES = [
                  "Trastevere, the Borghese Gallery or a day trip."},
 
     {"id": "italy", "names": ["italy"], "adj": ["italian"],
+     "islands": "Italy's best islands are Sicily for history, food and Mount Etna, Sardinia for beaches with "
+                "turquoise water, Capri for glamour and the Blue Grotto, and the volcanic Aeolian Islands (Lipari, "
+                "Stromboli, Salina) for island hopping. Ischia and Procida, near Naples, are quieter alternatives "
+                "to Capri.",
      "not": ["italian dressing", "italian sausage", "italian seasoning", "italian bread", "italian greyhound",
              "italian restaurant"],
      "flight_time": "A nonstop flight from New York to Rome takes about 8.5 to 9 hours, and the return about "
@@ -350,6 +357,9 @@ PLACES = [
              "grazing, and Chianti wine country is right next door."},
 
     {"id": "spain", "names": ["spain"], "adj": ["spanish"],
+     "islands": "Spain's islands come in two groups: the Balearics in the Mediterranean, with Mallorca for beaches "
+                "and mountain villages, Ibiza for nightlife and hidden coves, and quieter Menorca; and the Canary "
+                "Islands off Africa, like Tenerife and Gran Canaria, which are warm all year.",
      "not": ["spanish class", "spanish homework", "learn spanish", "spanish rice", "spanish omelette recipe",
              "spanish teacher"],
      "stay": "In Madrid, stay around Sol, Huertas or Malasaña to walk to the sights; in Barcelona, the Gothic "
@@ -409,6 +419,9 @@ PLACES = [
                     "Rastro flea market and a tapas crawl through La Latina are great local experiences."},
 
     {"id": "portugal", "names": ["portugal", "lisbon", "porto", "algarve"], "adj": ["portuguese"],
+     "islands": "Portugal's islands are the Azores, nine green volcanic islands with crater lakes, hot springs and "
+                "whale watching (São Miguel is the easiest start), and Madeira, with dramatic cliffs, levada walks "
+                "and mild weather all year.",
      "overview": "Portugal is a great choice. Spend a few days in Lisbon with a day trip to Sintra, take the "
                  "train to Porto for the port cellars and the Douro Valley, and finish on the Algarve's "
                  "beaches. Spring and autumn are ideal, and it's one of Western Europe's best-value countries.",
@@ -500,6 +513,9 @@ PLACES = [
                   "and fewer crowds. December is magical for the Christmas markets, but cold."},
 
     {"id": "croatia", "names": ["croatia", "dubrovnik", "split croatia"], "adj": ["croatian"],
+     "islands": "Croatia's favourite islands are Hvar for its lively harbour town and lavender fields, Korčula for "
+                "its walled old town and wine, Brač for Zlatni Rat beach, Vis for unspoiled quiet, and Mljet for "
+                "its national park. Ferries and catamarans from Split and Dubrovnik link them.",
      "attractions": "Croatia's highlights are Dubrovnik's old town and city walls, Diocletian's Palace in Split, "
                     "the waterfalls of Plitvice Lakes National Park, the islands of Hvar and Korčula, and Krka "
                     "National Park. Ferries link the coast and islands in summer.",

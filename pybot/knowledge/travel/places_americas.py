@@ -381,6 +381,9 @@ PLACES = [
 
     {"id": "caribbean", "names": ["caribbean", "jamaica", "bahamas", "aruba", "barbados", "punta cana",
                                   "dominican republic", "puerto rico", "st lucia", "turks and caicos"],
+     "islands": "For a first Caribbean trip, Aruba is reliably sunny and outside the hurricane belt, Jamaica and "
+                "St Lucia have the most dramatic scenery, Turks and Caicos has Grace Bay's beaches, Puerto Rico "
+                "needs no passport for Americans, and the Bahamas are a short hop from Florida.",
      "overview": "The Caribbean is perfect for a beach getaway. Pick an island by vibe: Jamaica or Barbados "
                  "for culture and food, Aruba for reliable sunshine, Turks and Caicos or the Bahamas for "
                  "turquoise water, and Puerto Rico for Old San Juan and rainforest hikes. Go between December "

@@ -3,6 +3,9 @@ modules/travel_destinations.py. See that module's docstring for the keys."""
 
 PLACES = [
     {"id": "japan", "names": ["japan"], "adj": ["japanese"],
+     "islands": "Japan's island highlights are Okinawa for beaches, coral reefs and its own culture, Miyajima for "
+                "the floating torii gate near Hiroshima, Yakushima for ancient cedar forests, and Naoshima for art "
+                "museums in the Seto Inland Sea.",
      "not": ["japanese beetle", "japanese maple", "japanese class", "learn japanese", "japanese restaurant",
              "sea of japan"],
      "flight_time": "Nonstop flights from the US West Coast to Tokyo take about 11 to 12 hours, and from the "
@@ -197,6 +200,9 @@ PLACES = [
               "required, though leaving small change or 20 to 100 baht for good service is appreciated."},
 
     {"id": "bali", "names": ["bali", "ubud", "seminyak", "canggu", "uluwatu"], "adj": ["balinese"],
+     "islands": "From Bali, the easiest island trips are Nusa Penida and Nusa Lembongan for cliffs, manta rays and "
+                "snorkelling, the car-free Gili Islands off Lombok for beaches and turtles, and Lombok itself for "
+                "quieter beaches and Mount Rinjani.",
      "flight_time": "From the US, getting to Bali takes about 20 to 30 hours with one or two connections, "
                     "usually via Tokyo, Seoul, Taipei, Singapore, Hong Kong or Doha; from the West Coast, 20 "
                     "to 24 hours is typical.",
