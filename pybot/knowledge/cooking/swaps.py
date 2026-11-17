@@ -107,6 +107,16 @@ def _powdered_sugar(turn, ctx):
             "it before using it in frosting or glaze.")
 
 
+def _meat(turn, ctx):
+    if turn.has_any(("burger", "burgers", "patty", "patties")):
+        return ("Black bean or chickpea patties are the classic homemade swap: mash a can of beans with breadcrumbs, an "
+                "egg and spices, shape and pan-fry them 4 to 5 minutes a side. Grilled portobello mushroom caps work "
+                "well too, and plant-based patties like Beyond or Impossible cook just like beef.")
+    return ("Crumbled firm tofu, lentils, black beans or finely chopped mushrooms and walnuts all soak up seasoning "
+            "like ground meat does, so they work in tacos, chili, bolognese and stuffed peppers. Tempeh and seitan are "
+            "chewier, and plant-based grounds like Beyond or Impossible cook just like beef.")
+
+
 def _cornstarch(turn, ctx):
     return ("Use 2 tablespoons of all-purpose flour for each tablespoon of cornstarch to thicken sauces, gravies "
             "and pie fillings, and simmer a couple of minutes to cook out the raw taste. Arrowroot, potato starch "
@@ -203,6 +213,17 @@ ENTRIES = [
      "not": NOT_FOOD_FOR,
      "weight": 0.05,
      "answers": [_powdered_sugar]},
+    {"id": "cooking.swap.meat",
+     "any": ["meat substitute", "meat substitutes", "meat alternative", "meat alternatives", "instead of meat",
+             "replace meat", "replace the meat", "substitute for meat", "without meat", "meatless", "meat free",
+             "instead of ground beef", "instead of beef", "substitute for ground beef", "replace ground beef",
+             "plant based meat", "vegetarian burger", "veggie burger", "veggie burgers"],
+     "also": [["taco", "tacos", "burger", "burgers", "patty", "patties", "chili", "bolognese", "lasagna", "meatballs",
+               "sauce", "recipe", "recipes", "cook", "cooking", "dish", "dishes", "dinner", "meal", "meals", "use",
+               "good", "best"]],
+     "not": NOT_FOOD_FOR + ["restaurant", "fast food", "healthy", "healthier", "protein powder", "monday"],
+     "weight": 0.1,
+     "answers": [_meat]},
     {"id": "cooking.swap.cornstarch",
      "any": ["cornstarch", "corn starch", "cornflour"],
      "also": [SUB],

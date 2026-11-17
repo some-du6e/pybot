@@ -154,6 +154,12 @@ DISHES = [
      "a chilled plate. Pour it into clean, hot jars; it keeps about 3 weeks in the fridge, or longer if you process the "
      "jars in a water bath.", ["traffic", "printer", "paper jam", "music", "jam session", "jelly beans", "jellyfish",
                                "peanut butter and jelly", "door"]),
+    ("sandwich", ["sandwich", "sandwiches", "good sandwich", "perfect sandwich"],
+     "Start with good bread, toasted if the filling is wet, and spread something creamy edge to edge, like mayo, "
+     "pesto, hummus or mustard, which also stops the bread going soggy. Layer protein and cheese first, then crisp "
+     "vegetables and greens, season the tomatoes with salt and pepper, and slice it in half with a sharp knife.",
+     ["ideas", "fillings ideas", "kinds", "lunch ideas", "tuna", "chicken salad", "egg salad", "grilled cheese",
+      "club", "near me", "shop", "bread for"]),
     ("hot_chocolate", ["hot chocolate", "hot cocoa", "drinking chocolate"],
      "Whisk 2 tablespoons each of cocoa powder and sugar with a splash of milk into a paste in a saucepan, then whisk in "
      "1 cup (240 ml) of milk and heat until steaming, not boiling. Add a pinch of salt and a drop of vanilla, or melt "

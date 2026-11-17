@@ -71,6 +71,10 @@ def _less_sugar(turn, ctx):
 
 
 def _healthy_baking(turn, ctx):
+    if has(turn, ("pancakes", "pancake", "waffles", "waffle")):
+        return ("Swap half the flour for whole-wheat or oat flour, add a mashed banana or a scoop of Greek yogurt to the "
+                "batter for moisture and protein, and cut the sugar. Cook them in a non-stick pan with just a wipe of "
+                "oil, and top with fresh berries and a spoon of nut butter or yogurt instead of lots of syrup.")
     return ("Swap half the white flour for whole-wheat or oat flour, replace half the butter or oil with "
             "unsweetened applesauce, mashed banana or Greek yogurt, and cut the sugar by a quarter. Oats, nuts, "
             "grated carrot or berries add fiber, and vanilla and cinnamon keep the flavor up. Baking muffins "
@@ -229,7 +233,7 @@ ENTRIES = [
     {"id": "cooking.healthy.baking",
      "any": HEALTHY,
      "also": [["bake", "baking", "baked goods", "cake", "cakes", "cupcakes", "cookie", "cookies", "muffin", "muffins",
-               "brownie", "brownies", "banana bread", "baked treats", "treats"]],
+               "brownie", "brownies", "banana bread", "baked treats", "treats", "pancakes", "pancake", "waffles"]],
      "not": NOT_FOOD_FOR + SUGAR_WORDS + ["dessert", "desserts", "ideas", "list", "recipes", "examples", "options",
                                           "baked potato", "baked potatoes", "bake chicken", "baked chicken", "fish",
                                           "salmon", "vegetables", "fries", "air fry", "air fryer", "fried",
@@ -351,6 +355,7 @@ ENTRIES = [
                "casseroles", "mashed potatoes", "potatoes", "bolognese", "nachos"]],
      "not": NOT_FOOD_FOR + NOT_EATING_OUT + SUGAR_WORDS + FRY_WORDS + BAKE_WORDS + [
          "pizza", "lighter fluid", "ideas", "list", "examples", "options", "recipes for", "suggest",
-         "suggestions", "kinds", "types", "oil", "salt", "sodium", "frozen", "boxed"],
+         "suggestions", "kinds", "types", "oil", "salt", "sodium", "frozen", "boxed", "healthier than",
+         "better than", "than beef", "than regular", "vs", "versus", "compared", "impossible", "beyond meat"],
      "answers": [_makeover]},
 ]

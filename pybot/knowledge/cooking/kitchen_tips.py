@@ -98,6 +98,17 @@ def _whole_wheat_bread(turn, ctx):
             "tames the bitterness.")
 
 
+def _slow_cooker_chicken(turn, ctx):
+    if turn.has_any(("frozen",)):
+        lead = "No, thaw it first. " if is_yesno(turn) else "Thaw it first. "
+        return lead + ("Frozen chicken warms so slowly in a slow cooker that it can sit for hours between 40 and 140 F "
+                       "(4 and 60 C), where bacteria multiply. Thaw it overnight in the fridge or in cold water, or use "
+                       "a pressure cooker like an Instant Pot, which can cook it from frozen.")
+    return ("Boneless chicken breasts take about 3 to 4 hours on low or 2 to 3 on high, and thighs 4 to 6 hours on low "
+            "or about 3 on high, until they reach 165 F (74 C). Breasts dry out if left all day, so use thighs for long "
+            "cooking, and shred the meat with two forks right in the sauce.")
+
+
 def _stew_cut(turn, ctx):
     return ("Beef chuck is the best cut for stew: it's well marbled and full of connective tissue that melts into "
             "tender, juicy meat after 2 to 3 hours of gentle simmering. Brisket, short ribs and bottom round also "
@@ -236,6 +247,13 @@ ENTRIES = [
                     "vs", "versus", "or white", "than white"],
      "weight": 0.05,
      "answers": [_whole_wheat_bread]},
+    {"id": "cooking.tips.slow_cooker_chicken",
+     "any": ["slow cooker", "slow cookers", "crock pot", "crockpot", "slow cooking"],
+     "also": [["chicken", "chicken breast", "chicken breasts", "chicken thighs"]],
+     "not": PETS + ["recipes", "recipe ideas", "ideas", "what can i make", "soup", "chili", "buy", "brand", "instant pot or",
+                    "or instant pot", "vs", "versus"],
+     "weight": 0.1,
+     "answers": [_slow_cooker_chicken]},
     {"id": "cooking.tips.stew_cut",
      "any": ["cut of beef", "cut of meat", "cuts of beef", "cuts of meat", "best beef", "best meat", "which beef",
              "what beef", "kind of beef", "kind of meat", "type of beef", "type of meat"],

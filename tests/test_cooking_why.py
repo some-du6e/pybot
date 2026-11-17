@@ -16,6 +16,12 @@ ROUTES = [
     ("What exactly is ghee?", "glossary.def:ghee"),
     ("What is a double boiler?", "glossary.def:double boiler"),
     ("Is cilantro different from parsley?", "herb.cilantro_parsley"),
+    ("Do dried spices ever expire?", "cooking.spices.storage"),
+    ("Which spices make a really good chili?", "cooking.spices.chili"),
+    ("What can I swap for ground beef in a vegetarian chili?", "cooking.swap.meat"),
+    ("Is it safe to cook frozen chicken breasts in a crock pot?", "cooking.tips.slow_cooker_chicken"),
+    ("Any way to make waffles a bit healthier?", "cooking.healthy.baking"),
+    ("What's the secret to making a great sandwich?", "cooking.recipe.sandwich"),
 ]
 
 NEAR_MISSES = [
@@ -24,6 +30,9 @@ NEAR_MISSES = [
     "Why does my phone screen have a crack on top?",
     "Is salted butter healthier?",
     "How long should I chill the dough for pie crust?",
+    "How do I spice up my relationship?",
+    "Is the Impossible Burger healthier than beef?",
+    "What's a good sandwich place near me?",
 ]
 
 
@@ -39,7 +48,9 @@ class CookingWhyTest(unittest.TestCase):
     def test_near_misses(self):
         for msg in NEAR_MISSES:
             with self.subTest(msg=msg):
-                self.assertFalse(self.ask(msg).note.startswith("cooking.why."))
+                note = self.ask(msg).note
+                self.assertFalse(note.startswith(("cooking.why.", "cooking.spices.", "cooking.swap.meat",
+                                                  "cooking.healthy.", "cooking.recipe.sandwich")), note)
 
 
 if __name__ == "__main__":
