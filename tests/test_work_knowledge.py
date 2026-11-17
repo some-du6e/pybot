@@ -25,6 +25,23 @@ class WorkKnowledgeTest(unittest.TestCase):
             ("What jobs can I get without a degree?", "work.jobs.no_degree"),
         ])
 
+    def test_field_types_asked_as_information(self):
+        # The field sits inside the phrase ("types of healthcare jobs") and the ask points back. Any of the
+        # field's three rows (plain, _options, _list) carries the same answer.
+        for msg, field in [
+            ("Hospital jobs have always interested me. Could you tell me more?", "healthcare"),
+            ("I'd like some info on bank jobs, what kinds are there?", "finance"),
+            ("Can you tell me about different types of IT jobs?", "tech"),
+            ("What kinds of government jobs are out there?", "government"),
+            ("I'm interested in learning about engineering careers. Can you tell me about them?", "engineering"),
+            ("I'm thinking about getting a factory job. What kinds of positions are there?", "manufacturing"),
+        ]:
+            with self.subTest(msg=msg):
+                self.assertIn(entry(msg), ["work.jobs." + field + s for s in ("", "_options", "_list")])
+        for msg in ("Can you tell me about different types of yoga?", "I'm learning about different kinds of tea."):
+            with self.subTest(msg=msg):
+                self.assertFalse(entry(msg).startswith("work.jobs"))
+
     def test_resumes_and_cover_letters(self):
         self.check([
             ("My CV is ancient. What should a resume include these days?", "work.resume.basics"),
@@ -89,7 +106,7 @@ class WorkKnowledgeTest(unittest.TestCase):
             ("What qualifications do teachers need?", "work.become.teacher"),
             ("Is law school the only way to be a lawyer?", "work.become.lawyer"),
             ("How hard is it to become an airline pilot?", "work.become.pilot"),
-            ("How do I get my CDL to drive trucks?", "work.become.truck_driver"),
+            ("How do I get my CDL to drive trucks?", "transport.car_owner.truck_driver_career"),
         ])
 
     def test_more_fields_and_situations(self):
@@ -135,7 +152,7 @@ class WorkKnowledgeTest(unittest.TestCase):
             ("What are some common work from home jobs?", "work.remote.find"),
             ("How does a staffing agency work for job seekers?", "work.search.temp_agencies"),
             ("Are there jobs that will train me on the job?", "work.search.on_the_job_training"),
-            ("How do I find local jobs in my town?", "work.search.local"),
+            ("How do I find local jobs in my town?", "places.jobs"),
             ("Which career would suit an organized, detail-oriented person?", "work.career.choose_path"),
             ("Is freelancing worth it? What are the downsides?", "work.side.freelancing_pros_cons"),
             ("I work remotely now. What do I need for a good home office setup?", "home.room.home_office"),

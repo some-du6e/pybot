@@ -25,7 +25,8 @@ ASK = ASK_STRONG + ["jobs in", "careers in", "roles in", "positions in", "what r
                     "careers are in", "jobs exist", "careers exist", "roles exist", "job roles", "jobs does",
                     "jobs do", "job involve", "jobs involve", "job entail", "work involve", "options besides",
                     "options other than", "jobs besides", "careers besides", "common roles", "main roles",
-                    "typical roles", "roles are common"]
+                    "typical roles", "roles are common", "kinds of positions", "sorts of careers", "sorts of roles",
+                    "kinds of work", "types of work", "lines of work", "jobs are out there", "careers are out there"]
 # "What are some options?" is everywhere ("...a hotel in Rome. What are some options?"), so option asks
 # also need a job noun, and list asks ("what are some...") need the field named with "jobs" ("office jobs").
 OPTION_ASK = ["what are some options", "what are my options", "what options", "other options", "some options",
@@ -33,9 +34,11 @@ OPTION_ASK = ["what are some options", "what are my options", "what options", "o
 JOB_NOUN = ["job", "jobs", "career", "careers", "profession", "professions", "employment", "line of work"]
 LIST_ASK = ["what are some", "what are the", "what are", "list some", "name some", "examples of", "suggest some",
             "recommend some", "any ideas",
-            # "different types of manufacturing jobs", "what kinds of nursing jobs are there"
+            # Type and information asks put the field inside the phrase ("kinds of nursing jobs", "info on
+            # bank jobs") or point back to it, so they only fire with "<field> jobs" named.
             "types of", "type of", "kinds of", "kind of", "sorts of", "categories of", "variety of", "range of",
-            "tell me about", "information about", "information on", "info on", "info about"]
+            "tell me about", "tell me more", "information about", "information on", "info about", "info on",
+            "learn about", "learning about", "know about", "overview of", "what is out there", "what is available"]
 # Words that are only safe as a field right before "jobs" ("office jobs", "it jobs", "nursing jobs").
 LIST_EXTRA = {"business": ["office", "admin", "administrative", "desk"], "tech": ["it", "computer", "data"],
               "healthcare": ["health", "nurse", "nursing", "doctor"], "hospitality": ["food", "kitchen", "hotel"],
