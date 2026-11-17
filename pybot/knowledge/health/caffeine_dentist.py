@@ -12,6 +12,20 @@ _DENTIST = ["dentist*", "dental appointment*", "dental visit*", "dental check*",
             "teeth cleaning*", "teeth cleaned", "orthodontist*", "hygienist*"]
 
 ENTRIES = [
+    {"id": "health.caffeine.limit",
+     "any": ["caffeine", "coffee", "coffees", "cups of coffee", "espresso*", "energy drink*", "lattes", "cold brew"],
+     "also": [["too much", "safe amount", "safe limit", "limit", "how many cups", "how much caffeine", "how much coffee",
+               "overdo*", "is that bad", "is that okay", "is that ok", "is that a lot", "bad for me",
+               "bad for you", "unhealthy", "healthy amount", "max", "maximum"]],
+     "not": PETS + ["grounds", "brew ratio", "ratio", "french press", "beans", "scoop*", "tablespoon*", "grams of coffee",
+                    "maker", "machine", "price", "cost", "cut back", "cut down", "quit*", "withdrawal", "pregnan*",
+                    "breastfeed*", "kid*", "child*", "teen*", "son", "daughter", "stain*", "teeth", "hydrat*",
+                    "dehydrat*", "water", "fluid*", "diuretic", "count toward*"],
+     "answers": ["Up to about 400 mg of caffeine a day is fine for most healthy adults, roughly four 8-ounce cups of "
+                 "brewed coffee, though a large cafe coffee can hold 300 mg on its own. Jitters, a racing heart, an "
+                 "upset stomach or poor sleep mean you're past your own limit, so cut back gradually and stop by early "
+                 "afternoon."],
+     "ask": ""},
     {"id": "health.caffeine.cut_back",
      "any": ["caffeine withdrawal", "coffee withdrawal", "withdrawal headache*", "caffeine headache*",
              "cut back on coffee", "cut down on coffee", "cutting back on coffee", "cutting down on coffee",

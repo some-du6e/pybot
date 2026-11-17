@@ -92,6 +92,37 @@ ENTRIES = [
                  "mostly use-it-or-lose-it by the end of the plan year, though some plans allow a small carryover. "
                  "Both cover copays, prescriptions, glasses and dental work."],
      "ask": ""},
+    {"id": "health.insurance.denied_claim",
+     "any": ["denied", "denial", "rejected", "turned down", "will not cover", "would not cover", "refused to cover",
+             "refuses to cover", "not covered", "is not covering", "stopped covering", "declined"],
+     "also": [["claim", "claims", "insurance", "insurer", "coverage", "health plan", "my plan"]],
+     "not": NOT_OTHER + ["visa", "loan", "credit", "mortgage", "apartment", "rental", "warranty", "phone", "laptop"],
+     "weight": 0.05,
+     "answers": ["Yes, you can appeal, and many denials get overturned. Call your insurer and ask for the exact reason, "
+                 "since it's often a billing code error or missing prior authorization the doctor's office can fix and "
+                 "resubmit. If not, file a written appeal before the deadline on the letter, usually 180 days, with a "
+                 "letter from your doctor explaining why you need it."],
+     "ask": ""},
+    {"id": "health.insurance.prior_authorization",
+     "any": ["prior authorization", "prior authorisation", "prior auth", "preauthorization", "pre authorization",
+             "preauthorisation", "pre approval", "preapproval", "pre approved", "preapproved", "pre cert*"],
+     "also": [CARE + ["mri", "scan", "surgery", "procedure", "medication*", "drug", "drugs", "test"]],
+     "not": NOT_OTHER + ["loan", "mortgage", "credit card", "apartment", "car loan"],
+     "answers": ["Prior authorization means your insurer has to approve a test, drug or procedure before you get it, or "
+                 "it may not pay. Your doctor's office sends the request, so ask them to confirm it's approved before "
+                 "your appointment, and call your insurer if it's taken more than a week or two."],
+     "ask": ""},
+    {"id": "health.insurance.approval",
+     "any": ["approve", "approves", "approved", "approval", "sign off", "authorize", "authorise", "authorization"],
+     "also": [["insurance", "insurer", "health plan", "my plan", "medicare", "medicaid"],
+              ["mri", "scan", "surgery", "procedure", "medication*", "drug", "drugs", "test", "tests", "treatment",
+               "specialist", "referral", "physical therapy", "first"]],
+     "not": NOT_OTHER + ["loan", "mortgage", "credit card", "apartment", "car loan", "denied", "denial", "rejected"],
+     "answers": ["Often, yes: many plans need prior authorization for MRIs, CT scans, surgery and some medicines, "
+                 "meaning the insurer approves it first or may not pay. Your doctor's office sends the request, so ask "
+                 "them to confirm it's approved before your appointment, and call the number on your card if it's "
+                 "taking more than a week or two."],
+     "ask": ""},
     {"id": "health.insurance.medical_bill",
      "any": ["medical bill*", "hospital bill*", "doctor bill*", "doctor's bill*", "er bill*", "bill from my doctor",
              "bill from the doctor", "bill from the hospital", "bill from my checkup", "surprise bill*",

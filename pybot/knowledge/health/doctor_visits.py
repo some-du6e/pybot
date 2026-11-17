@@ -167,7 +167,8 @@ ENTRIES = [
      "any": ["how early", "arrive early", "get there early", "show up early", "be early", "what time should i arrive",
              "what time should i get there", "when should i arrive", "when should i get there", "early should i",
              "minutes early", "minutes before", "running late", "be late", "am late", "i am late"],
-     "also": [DOCTOR],
+     "also": [DOCTOR + ["new patient", "paperwork", "intake form*", "dentist*", "dental", "blood test*", "blood work",
+                        "lab work", "x ray", "mri", "scan", "procedure", "surgery"]],
      "not": NOT_DOCTOR + ["flight", "airport", "train", "concert", "class", "school"],
      "answers": ["Aim for 10 to 15 minutes early for a routine visit, and 15 to 20 minutes for your first visit "
                  "with a new doctor, since there are forms about your history and insurance. Many clinics let you "
@@ -253,6 +254,32 @@ ENTRIES = [
                  "website or app, or call the member services number on your card. Your pharmacy can also run the "
                  "prescription through your insurance and tell you the price before you pay. If it isn't covered, "
                  "ask your doctor about a generic or a covered alternative, or check discount programs like GoodRx."],
+     "ask": ""},
+    {"id": "health.doctor.telehealth_prepare",
+     "any": ["video visit*", "video appointment*", "video call with my doctor", "video call with the doctor",
+             "telehealth", "telemedicine", "virtual visit*", "virtual appointment*", "online appointment*",
+             "video consult*", "zoom appointment*", "appointment over video", "appointment on video"],
+     "also": [["prepare", "prep", "ready", "set up", "first time", "first one", "never done", "never had", "tips",
+               "what do i need", "how does it work", "how do they work", "what to expect", "what should i expect",
+               "anything i should know"]],
+     "not": PETS + ["prescri*", "refill*", "insurance", "cover*", "cost*"],
+     "weight": 0.1,
+     "answers": ["Test your camera, microphone and internet beforehand, charge your device, and find a quiet, "
+                 "well-lit spot with some privacy. Jot down your symptoms and when they started, your medicines and "
+                 "your questions, keep your pharmacy details handy, and log in 10 minutes early in case the app needs "
+                 "an update."],
+     "ask": ""},
+    {"id": "health.doctor.telehealth_prescriptions",
+     "any": ["prescri*", "medication*", "medicine*", "refill*", "antibiotic*", "birth control"],
+     "also": [["video visit*", "video appointment*", "video call", "telehealth", "telemedicine", "virtual visit*",
+               "virtual appointment*", "online doctor*", "over video", "online appointment*", "phone appointment*",
+               "over the phone", "online visit*", "virtual doctor*", "video chat"]],
+     "not": PETS,
+     "weight": 0.1,
+     "answers": ["Yes, for most things: a doctor on a video visit can prescribe common medicines like antibiotics, birth "
+                 "control, allergy and blood pressure pills, and refills, and send them straight to your pharmacy. Some "
+                 "controlled drugs, like strong painkillers or ADHD medicine, may need an in-person visit first, and "
+                 "they'll ask you to come in if they need to examine you or run a test."],
      "ask": ""},
     {"id": "health.doctor.telehealth",
      "any": ["telehealth", "telemedicine", "virtual visit*", "virtual appointment*", "video visit*",

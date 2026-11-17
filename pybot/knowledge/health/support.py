@@ -113,6 +113,28 @@ ENTRIES = [
                  "text 988 in the US, or Samaritans on 116 123 in the UK, any time."],
      "ask": ""},
 
+    {"id": "health.help.hotline",
+     "any": ["hotline", "hotlines", "helpline", "helplines", "warmline*", "warm line*", "crisis line*", "crisis text",
+             "number i can call", "number to call", "line i can call", "text line", "someone i can call",
+             "call just to talk", "call to talk", "anyone i can call", "somewhere i can call", "text someone"],
+     "not": PETS + ["customer service", "bank", "airline", "tech support", "insurance", "poison", "swallowed",
+                    "abuse hotline", "domestic", "suicid*", "kill myself", "end my life", "want to die"],
+     "weight": 0.05,
+     "answers": ["Yes. In the US you can call or text 988 any time, day or night, and you don't need to be in crisis; "
+                 "they talk with people who are just overwhelmed too. You can also text HOME to 741741 for the Crisis "
+                 "Text Line, or call Samaritans on 116 123 in the UK. Many US states also run free warmlines staffed "
+                 "by peers for when you just want to talk."],
+     "ask": ""},
+    {"id": "health.help.free_apps",
+     "any": ["app", "apps"],
+     "also": [["free", "no subscription", "without paying", "cheap"],
+              ["anxiety", "anxious", "stress", "stressed", "mental health", "panic", "depression", "low mood", "mood",
+               "worry", "worrying", "overthinking", "calm down"]],
+     "not": PETS + ["dating", "budget*", "bank*", "game*", "kids", "child*"],
+     "answers": ["A few good free ones: MindShift CBT teaches anxiety skills step by step, Insight Timer has thousands of "
+                 "free guided meditations, Medito is completely free with no ads, and UCLA Mindful has short guided "
+                 "sessions. Headspace and Calm are good too, but they need a subscription after the free trial."],
+     "ask": ""},
     {"id": "health.help.crisis",
      "any": ["suicid*", "kill myself", "end my life", "ending my life", "want to die", "self harm", "harm myself",
              "harming myself", "want to hurt myself", "cutting myself", "crisis line*", "crisis hotline*",

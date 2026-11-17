@@ -202,6 +202,28 @@ ENTRIES = _entries() + [
                  "end up taking, and iron improves with beans, lentils, tofu and fortified cereal eaten with vitamin "
                  "C."],
      "ask": ""},
+    {"id": "health.vitamins.vitamin_d_dose",
+     "any": ["vitamin d", "vit d", "vitamin d3", "d3"],
+     "also": [["how much", "dose", "dosage", "iu", "mcg", "should i take", "do i need", "need to take", "winter",
+               "supplement*", "worth taking", "pill*", "every day", "daily"]],
+     "not": PETS + ["too much", "overdose", "overdo*", "toxic*", "dangerous", "harmful", "upper limit", "how much is too",
+                    "foods", "food", "eat", "deficien*", "low vitamin d",
+                    "symptom*", "sign*", "kid*", "child*", "baby", "babies", "infant*", "with k2", "and k2"],
+     "weight": 0.1,
+     "answers": ["Most adults need 600 IU (15 mcg) of vitamin D a day, or 800 IU (20 mcg) after 70, and a supplement "
+                 "makes sense in winter or if you get little sun, since food rarely covers it. Many doctors suggest "
+                 "1,000 to 2,000 IU of D3 a day, taken with a meal; a blood test shows whether you need more."],
+     "ask": ""},
+    {"id": "health.vitamins.vitamin_d_too_much",
+     "any": ["vitamin d", "vit d", "vitamin d3", "d3"],
+     "also": [["too much", "overdose", "overdo*", "toxic*", "toxicity", "dangerous", "harmful", "upper limit", "how much is too"]],
+     "not": PETS,
+     "weight": 0.05,
+     "answers": ["Yes, though it's hard to do by accident: the safe upper limit for adults is 4,000 IU (100 mcg) a day, "
+                 "and toxicity usually comes from 10,000 IU or more for months. Too much raises blood calcium, causing "
+                 "nausea, weakness, thirst, frequent peeing and eventually kidney stones, so stick to the label dose "
+                 "unless your doctor prescribes more."],
+     "ask": ""},
     {"id": "health.supplements.probiotics",
      "any": ["probiotic", "probiotics"],
      "not": PETS + ["what are probiotics", "what is a probiotic", "what are probiotic", "foods", "food", "yogurt",

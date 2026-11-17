@@ -1,6 +1,7 @@
-"""Health: insurance terms, adult screenings, shaving skin, hand washing, supplement safety and
-therapy costs (pybot/knowledge/health/insurance.py, screenings.py, shaving.py, hygiene.py,
-nutrients.py, support.py), plus cooked food left out overnight (cooking/fixes.py).
+"""Health: insurance terms, adult screenings, shaving skin, hand washing, supplement safety, therapy
+costs, vaccine reactions, fumes and EpiPens, hotlines, caffeine, vitamin D, telehealth, cold-weather
+hydration and exercise intensity (pybot/knowledge/health/*.py), plus cooked food left out overnight
+(cooking/fixes.py).
 
 Every message is invented. ROUTES must reach the named entry; NEAR_MISSES share a trigger word
 (deductible, network, screening, blade, vegetarian, wash) but are about cars, taxes, wifi, films,
@@ -12,7 +13,10 @@ import unittest
 from pybot import Bot
 
 OURS = ("health.insurance.", "health.screening.", "health.shaving.", "health.hands.", "hygiene.hands.",
-        "health.supplements.blood_thinners", "health.vitamins.vegetarian", "health.help.therapy_affordable")
+        "health.supplements.blood_thinners", "health.vitamins.vegetarian", "health.help.therapy_affordable",
+        "health.vaccine.", "health.first_aid.fumes", "health.first_aid.epipen_use", "health.help.hotline",
+        "health.help.free_apps", "health.caffeine.limit", "health.vitamins.vitamin_d", "health.doctor.telehealth_",
+        "weather.cold.hydration", "health.hydration.enhancers", "health.heart.exercise_intensity")
 
 ROUTES = [
     ("The hospital says I haven't hit my deductible yet. Does that mean I pay the whole thing?",
@@ -46,6 +50,27 @@ ROUTES = [
     ("Therapy is too expensive for me. Are there cheaper options?", "health.help.therapy_affordable"),
     ("How much does a counselor usually charge per session?", "health.help.therapy_cost"),
     ("We left the soup on the stove overnight. Can we still eat it?", "cooking.safety.sit_out"),
+    ("My claim for physical therapy got denied. Can I fight it?", "health.insurance.denied_claim"),
+    ("Does my health insurance have to approve a CT scan first?", "health.insurance.approval"),
+    ("I got a tetanus shot this morning and now my arm is sore. Is that normal?", "health.vaccine.sore_arm"),
+    ("I feel achy and have chills after my shingles vaccine. Is that a normal reaction?",
+     "health.vaccine.side_effects"),
+    ("My 4 month old has been cranky since her shots yesterday. Should I worry?", "health.vaccine.baby_reaction"),
+    ("I cleaned the shower with bleach and now my throat burns. What should I do?", "health.first_aid.fumes"),
+    ("My nephew carries an epi pen. Where do I inject it if he has a reaction?", "health.first_aid.epipen_use"),
+    ("My grandson chewed on a dishwasher pod. What now?", "health.first_aid.swallowed_product"),
+    ("Is there a helpline I can text when my anxiety gets bad at night?", "health.help.hotline"),
+    ("Is there a free app for stress that doesn't need a subscription?", "health.help.free_apps"),
+    ("I have two energy drinks and three coffees a day. Is that too much?", "health.caffeine.limit"),
+    ("How much vitamin D should I take every day?", "health.vitamins.vitamin_d_dose"),
+    ("Is it dangerous to take 10000 IU of vitamin D?", "health.vitamins.vitamin_d_too_much"),
+    ("My telehealth visit is tomorrow and I've never had one. What do I need?",
+     "health.doctor.telehealth_prepare"),
+    ("Can I get antibiotics from an online doctor?", "health.doctor.telehealth_prescriptions"),
+    ("We're going snowboarding at high altitude. Do we need to drink more water?", "weather.cold.hydration"),
+    ("Are those water enhancer squirts bad for you?", "health.hydration.enhancers"),
+    ("How do I know if I'm pushing hard enough on my bike rides to help my heart?",
+     "health.heart.exercise_intensity"),
 ]
 
 NEAR_MISSES = [
@@ -59,6 +84,12 @@ NEAR_MISSES = [
     "How do I hand wash a wool sweater?",
     "Is premium gas worth it for my car?",
     "How long should I boil rice on the stove?",
+    "My loan application was denied. What now?",
+    "My dog had his vaccines today and seems tired.",
+    "What's the customer service hotline for my bank?",
+    "How hard should I push myself when lifting weights?",
+    "How do I keep my pipes from freezing this winter?",
+    "How much coffee should I use for a French press?",
 ]
 
 
