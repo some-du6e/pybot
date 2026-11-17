@@ -12,6 +12,7 @@ beats a made-up fact, and messages with no known topic.
 
 import re
 
+from ..compose.answer import answer_first
 from ..compose.text import cap, pick
 from ..core import registry
 from ..core.types import Candidate
@@ -51,6 +52,19 @@ def _kind(turn):
     if turn.qtype == "statement" and _LEARN.search(turn.text):
         return "explain"
     return turn.qtype
+
+
+# Asks for one fact: the fact slot leads with the sentence that answers it (compose/answer.py).
+# School primers hold facts, not steps, so their list and how-to asks get it too.
+_FACT_KINDS = frozenset(("fact", "quantity", "when", "definition", "used_for", "why",
+                         "comparison", "explain"))
+
+
+def _answers_first(turn, topic, slot):
+    kind = _kind(turn)
+    if slot == "fact" and kind in _FACT_KINDS:
+        return True
+    return topic.id.startswith("school.") and kind in ("list", "howto")
 
 
 def _forms(word):
@@ -281,6 +295,8 @@ class Fallback(object):
             slot = "fact"
         if core is None:
             core = pick(ctx.rng, topic.slots[slot])
+            if _answers_first(turn, topic, slot):
+                core = answer_first(core, turn, LIMIT)
         if _NEWS.search(turn.sentences[0] if turn.sentences else turn.text):
             core = "Congratulations! " + core
         ask = pick(ctx.rng, topic.ask) if topic.ask else ""
