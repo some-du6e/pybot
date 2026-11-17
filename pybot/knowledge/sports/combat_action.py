@@ -3,8 +3,11 @@ surfing, skateboarding, climbing and bowling. Format in pybot/modules/sports.py.
 
 SPORTS = [
     {"id": "boxing",
-     "names": ["boxing", "boxing match", "boxing matches", "heavyweight", "heavyweights", "prize fight", "title fight"],
-     "not": ["boxing day", "kickboxing", "kick boxing", "boxing up", "boxing things", "boxing stuff", "shadow boxing class"],
+     "names": ["boxing", "boxing match", "boxing matches", "heavyweight", "heavyweights", "prize fight", "title fight",
+               "boxer", "boxers", "learn to box", "learning to box", "how to box"],
+     "not": ["boxing day", "kickboxing", "kick boxing", "boxing up", "boxing things", "boxing stuff", "shadow boxing class",
+             "boxer dog", "boxer dogs", "boxer puppy", "boxer puppies", "boxer shorts", "boxer briefs", "boxers or briefs",
+             "boxer rebellion"],
      "overview": "Boxing is a combat sport in which two fighters punch each other with padded gloves inside a roped ring, "
                  "scoring with clean blows to the head and body. Pro bouts are scheduled for up to 12 three-minute "
                  "rounds and are won by knockout, stoppage or the judges' decision.",
@@ -113,6 +116,13 @@ SPORTS = [
                "and WWE dates back to the 1950s.",
      "scoring": "In freestyle and Greco-Roman wrestling, a takedown earns 2 points (4 or 5 for big throws), exposing your "
                 "opponent's back earns 2, and a pin ends the match. A 10-point lead (8 in Greco-Roman) also wins.",
+     "rules": "You win amateur wrestling by pinning both of your opponent's shoulders to the mat, by building a big lead, "
+              "or on points for takedowns, escapes, reversals and turning them onto their back. Greco-Roman bans holds "
+              "below the waist and using your legs to trip, freestyle allows both, and punching, choking and joint "
+              "locks are illegal in every style.",
+     "format": "Olympic freestyle and Greco-Roman matches are two 3-minute periods with a 30-second break, while US high "
+               "school folkstyle uses three 2-minute periods and college a 3-minute first period and two 2-minute "
+               "ones. A pin or a big points lead ends it early.",
      "beginner": "Join a school team or a local wrestling club, where you'll learn stance, motion, shots and basic holds "
                  "before live wrestling. Build conditioning and grip strength, and focus on technique over strength.",
      "goat": "Aleksandr Karelin, the Russian Greco-Roman wrestler who went 13 years unbeaten and won three Olympic golds, "
@@ -304,6 +314,10 @@ SPORTS = [
           "For an ollie, put your back foot on the tail and your front foot just behind the front bolts, crouch, then "
           "snap the tail down hard while jumping and sliding your front foot up toward the nose to level the board. "
           "Practice standing still on grass or carpet first."),
+         ([r"tricks?", r"what (should|can) i (learn|try) (first|next)"],
+          "Start with pushing, kickturns and manuals (riding on your back wheels), then the ollie, the base of most "
+          "street tricks. After that come the pop shove-it, frontside and backside 180s, the kickflip and heelflip, and "
+          "50-50 grinds and boardslides on a low ledge or rail."),
      ]},
 
     {"id": "climbing",
@@ -324,6 +338,13 @@ SPORTS = [
      "safety": "Indoor climbing is quite safe with proper training: learn to belay and tie in correctly, do partner "
                "checks every time, and fall with bent knees onto the pad when bouldering. Outdoors, wear a helmet and "
                "climb with experienced partners.",
+     "skills": [
+         ([r"(climbing|bouldering|route|routes|problem|problems|difficulty) grades?", r"grades? (mean|work)",
+           r"grading (system|scale)s?", r"what (do|does) (the )?grades? mean", r"v\d{1,2}", r"5 \d{1,2}[abcd]?"],
+          "Bouldering problems are graded on the V scale in North America, from V0 (easy) up to V17, or the Font scale "
+          "in Europe; roped routes use the Yosemite Decimal System in the US, from 5.5 up to 5.15d, or French grades from "
+          "4 to 9c. Most beginners start around V0 to V2 or 5.6 to 5.9, and gyms often add their own color systems."),
+     ],
     },
 
     {"id": "bowling",
@@ -351,5 +372,13 @@ SPORTS = [
           "To pick up spares, use the 3-6-9 system: for pins on the right, move your feet left about 3, 6 or 9 boards "
           "while aiming at the same arrow, and the reverse for pins on the left. Many bowlers switch to a straight shot "
           "with a plastic ball for single-pin spares."),
+         ([r"strikes?", r"(higher|better|bigger) (score|scores|average)", r"improve my (score|average)"],
+          "For more strikes, aim for the pocket, between the 1 and 3 pins for right-handers (1 and 2 for lefties): "
+          "pick a target arrow, usually the second from the right, start from the same spot every time and keep your "
+          "swing straight. A slight hook into the pocket carries far more strikes than a straight ball."),
+         ([r"handicaps?"],
+          "A league handicap evens out bowlers of different levels: it's usually 80 to 90 percent of the gap between "
+          "your average and a base score, often 200 to 230, added to every game. Averaging 150 in a league using 90% "
+          "of 220, you'd get 63 pins a game."),
      ]},
 ]

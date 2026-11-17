@@ -75,7 +75,7 @@ SPORTS = [
           "A beginner usually shoots 100 to 120 for 18 holes, and breaking 100 is the first big goal; the average "
           "recreational golfer scores around 90 to 100. Count every stroke honestly, and play from the forward tees "
           "while you learn."),
-         ([r"swing\w*", r"driv(e|es|er|ing)", r"tee shots?", r"hit (it|the ball) (farther|further|straighter|longer)",
+         ([r"swing\w*", r"driv(e|es|er|ing)", r"tee shots?", r"hit (it|the ball|a golf ball|the golf ball|my ball|my drives?|my tee shots?) (farther|further|straighter|longer)",
            r"distance"],
           "For a solid swing, set up with your knees flexed and back straight, turn your shoulders away while keeping "
           "your head steady, then start the downswing with your hips and swing through to a full, balanced finish. "
@@ -407,7 +407,7 @@ SPORTS = [
      ]},
 
     {"id": "figure_skating",
-     "names": ["figure skating", "figure skater", "figure skaters", "ice skating", "ice skater", "ice skaters"],
+     "names": ["figure skating", "figure skater", "figure skaters", "ice skating", "ice skater", "ice skaters", "ice skate"],
      "overview": "Figure skating combines jumps, spins and footwork set to music on ice, in singles, pairs and ice "
                  "dance. Skaters are judged on the difficulty and quality of their elements and on program components "
                  "like skating skills and artistry, and it's one of the Winter Olympics' most watched sports.",

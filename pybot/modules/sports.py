@@ -52,7 +52,7 @@ ASPECTS = [
     ("real", [r"(is|are) (\w+ ){0,3}(real|fake|scripted|staged|rigged|choreographed)",
               r"(is|are) (\w+ ){0,3}(a |an |real |actual |considered (a |an )?)sports?",
               r"count(s)? as (a |an )?sports?", r"considered (a |an )?sports?", r"qualif(y|ies) as (a |an )?sports?"]),
-    ("records", [r"records?", r"most (\w+ ){0,2}(gold medals|medals|golds|titles|championships|rings|trophies|wins|victories"
+    ("records", [r"records?", r"most (\w+ ){0,3}(gold medals|medals|golds|titles|championships|rings|trophies|wins|victories"
                  r"|goals|points|home runs|touchdowns|grand slams|slams|majors|world cups|super bowls|stanley cups"
                  r"|runs|wickets|centuries|assists|yards|strikeouts|hits|world titles|races|stage wins)",
                  r"all time (leading |top |highest )?(scorer|goalscorer|goal scorer|leader|points leader|run scorer)",
@@ -88,7 +88,14 @@ ASPECTS = [
     ("parents", [r"(difficult|pushy|angry|upset|overbearing|demanding|crazy|helicopter|sideline) parents?", r"deal(ing)? with (the )?parents",
                  r"parents (yelling|complaining|who yell|who complain)"]),
     ("burnout", [r"burn(ed|t)? out", r"burnout", r"(tired|sick) of (playing|training|practicing)"]),
-    ("size", [r"what size (\w+ )?(ball|balls|bat|bats|racket|rackets|racquet|glove|gloves|stick|sticks|club|clubs|bike|board|skis|skates|cleats|shoes|helmet)",
+    ("size", [r"what size (\w+ ){0,2}(ball|balls|bat|bats|racket|rackets|racquet|glove|gloves|stick|sticks|club|clubs|bike|board|skis|skates|cleats|shoes|helmet"
+              r"|basketball|basketballs|football|footballs|volleyball|volleyballs|softball|baseball|frame|surfboard|snowboard"
+              r"|skateboard|deck|paddle|wetsuit)",
+              r"how (heavy|big|long|tall|wide) (should|does|do|must) (a|an|the|my|his|her|your|our) (\w+ ){0,2}(ball|bat|racket|racquet"
+              r"|stick|club|clubs|bike|frame|board|surfboard|snowboard|skateboard|deck|skis|paddle|glove)s?( be)?",
+              r"what (weight|length|size) (\w+ )?(ball|bat|stick|skis|board|club|clubs|racket|paddle|frame)s?",
+              r"frame sizes?", r"(size|sizing) (a|my|the|your) (\w+ )?(bike|frame|board|racket|glove|bat|stick|skis)",
+              r"(pick|choose|find|get) (the )?right size",
               r"what size (should|do|does|will|would) (i|we|he|she|my \w+|they|kids|a \w+ year old) (get|buy|need|use|have)",
               r"which size", r"what length (bat|stick|skis|board|club|racket)", r"(right|correct|best) size (for|of)?"]),
     ("frequency_train", [r"how (often|many times a week|many days a week|many hours a week) (should|do|can|must) (i|we|you|my \w+|kids|athletes) "
@@ -123,7 +130,9 @@ ASPECTS = [
                     r"how long (does|will|would|did|should|could) it (usually |typically |normally )?take (to|for) (\w+ ){0,3}"
                     r"(learn|get good|master|get better|become|improve|be good|play well|get decent|pick up)",
                     r"how (quickly|fast|soon) (can|could|will|would) (i|you|one|someone|a beginner) (learn|get good|improve|pick)"]),
-    ("dimensions", [r"how (big|large|long|wide|tall|high|heavy|deep|far|thick) (is|are) (a|an|the|each)? ?(\w+ ){0,2}(court|courts|field|fields"
+    ("dimensions", [r"how (high|far|tall|big|long|wide) (should|does|do|must|would) (a|an|the|my|your|you)? ?(\w+ ){0,2}"
+                    r"(dartboard|dart board|hoop|basket|rim|net|oche|throw line|mound) (be|hang|go|stand|sit|from)",
+                    r"how (big|large|long|wide|tall|high|heavy|deep|far|thick) (is|are) (a|an|the|each)? ?(\w+ ){0,2}(court|courts|field|fields"
                     r"|pitch|pitches|rink|rinks|hoop|hoops|basket|baskets|rim|net|nets|ball|balls|goal|goals|pool|pools|track|tracks"
                     r"|course|courses|green|wicket|wickets|diamond|ring|table|lane|lap|marathon|half marathon|5k|10k|race|mile|bases|puck"
                     r"|bat|racket|board|mound|base|hole|holes|shuttlecock|end zone|stumps|triathlon|ironman|tour)",
@@ -133,12 +142,14 @@ ASPECTS = [
                     r"what size (is|are) (a|an|the) (\w+ ){0,2}(court|field|pitch|rink|pool|track|course|ring|table|goal|hoop|basket)",
                     r"how far (is it )?(between|from)"]),
     ("format", [r"how long (is|are|does|do|will|would|can|did) (a|an|the|each|one|typical|average|most|pro|professional|an average)? ?"
-                r"(\w+ ){0,2}(game|games|match|matches|round|rounds|race|races|bout|bouts|fight|fights|inning|innings|period|periods"
+                r"(\w+ ){0,3}(game|games|match|matches|round|rounds|race|races|bout|bouts|fight|fights|inning|innings|period|periods"
                 r"|half|halves|quarter|quarters|set|sets|test|tests|event|meet|tournament|grand prix|tour|stage)( last| take| go)?\b",
                 r"how long (does|do|will|would) (it|they|one|a game|a match|games|matches) (usually |typically )?(take|last|go on|run)",
                 r"how long (is|are) (it|they|that|this)( usually| typically)?( last| take)?( \?|$)",
                 r"how many (quarters|periods|innings|halves|sets|rounds|holes|overs|frames|laps|games|ends|downs|outs|stages|minutes|hours)",
                 r"(length|duration) of (a|an|the|each)",
+                r"how (does|do|is|are) (a|an|the) (\w+ )?(race weekend|weekend|grand prix|race day|meet|swim meet|track meet)"
+                r" (work|works|run|structured|set up|organized|organised)",
                 r"how (is|are) (a|the) (game|match|tournament|race|season|competition) (structured|organized|organised|set up|divided|played)"]),
     ("scoring", [r"how (do|does|is|are|can|did) (you|they|a team|teams|one|people|players|a player|points|goals|runs)? ?"
                  r"(score|scored|keep score|count|counted|win (a )?points?|get points|earn points|tally)\b",
@@ -165,6 +176,13 @@ ASPECTS = [
                   r"(health|fitness|mental) (benefits|perks|advantages|reasons)", r"why (should|would|do) (i|you|people|someone|kids) (play|do|try|take up|start)",
                   r"(is|are) (\w+ ){0,2}(good|great|healthy|a good|a great) (for|exercise|workout|sport for)", r"advantages",
                   r"burn (calories|fat)", r"calories"]),
+    ("injury_time", [r"how (long|soon) (until|till|before) (i|you|he|she|we|they|my \w+) (can |could |will |would )?(\w+ )?(play|run|train"
+                     r"|go back|get back|return|be back|compete|skate|swim|ride|practice)",
+                     r"how long (does|will|would|do|did|should) (it|a|an|my|his|her|the|this|that) (\w+ ){0,3}(usually |normally |typically )?"
+                     r"(take|need) to (heal|recover|get better|mend)",
+                     r"(recovery|healing) (time|times|timeline)",
+                     r"when (can|could|will|should) (i|he|she|we|you|they) (\w+ )?(play|run|train|go back|get back|return|start|compete|practice)"
+                     r"( \w+){0,3} again"]),
     ("injury_care", [r"(treat|heal|recover from|rehab|deal with|ice|fix) (a |an |my |the |this )?(\w+ ){0,2}(injur\w*|sprain\w*|strain\w*|pulled|torn|tear)",
                      r"(sprained|twisted|rolled|pulled|tore|hurt|injured) (my|his|her|an|a)"]),
     ("injuries", [r"injur\w*", r"(get|getting|got) hurt", r"sprain\w*", r"concussions?", r"shin splints"]),
@@ -176,11 +194,29 @@ ASPECTS = [
                    r"(?! to (know|learn|understand|do|be|remember|consider|think|watch|expect|work|practice))\b",
                    r"what (kind|type|sort|size|brand|weight|length) of (\w+ )?(ball|balls|bat|bats|racket|rackets|racquet|racquets|stick|sticks"
                    r"|club|clubs|shoes|cleats|glove|gloves|skates|helmet|helmets|pads|board|boards|paddle|paddles|goggles|wetsuit|skis|boots"
-                   r"|strings|mouthguard)",
+                   r"|strings|mouthguard|bow|bows|arrows|darts|kart|karts|sword|surfboard|snowboard|skateboard)",
                    r"(choos\w*|pick\w*|buy\w*|get|getting|shop\w*|looking for) (for )?(a|an|the|my|new|first|good|some)? ?(\w+ ){0,2}(ball|bat|racket|racquet|stick|club"
-                   r"|clubs|cleats|glove|skates|helmet|board|paddle|skis|boots|wetsuit|goggles|bike|bicycle)s?\b", r"(what|which) (size|weight) (ball|bat|racket|glove|stick)"]),
+                   r"|clubs|cleats|glove|skates|helmet|board|paddle|skis|boots|wetsuit|goggles|bike|bicycle|surfboard|snowboard|skateboard)s?\b",
+                   r"(look|looking) for (in|when buying|when choosing) (a|an|the|my|new|your)? ?(\w+ ){0,2}(ball|bat|racket|racquet|stick"
+                   r"|club|clubs|cleats|glove|mitt|skates|helmet|board|surfboard|snowboard|skateboard|paddle|skis|boots|wetsuit|bike|shoes)s?\b", r"(what|which) (size|weight) (ball|bat|racket|glove|stick)"]),
+    ("late_start", [r"too (old|late) (to|for)", r"(am i|i am|is it) (\w+ ){0,2}too (old|late)", r"never too (old|late)",
+                    r"(start|starting|begin|beginning|learn|learning|take up|taking up|pick up|picking up|get into|getting into|try|trying)"
+                    r" (\w+ ){0,3}(at|in my|in your|in their) (\d\d|thirties|forties|fifties|sixties|seventies|30s|40s|50s|60s|70s"
+                    r"|late \w+|mid \w+|age \d\d|my age|this age)",
+                    r"as an? (adult|grown up|older adult|senior|retiree)",
+                    r"adults? (can |could )?(\w+ )?(learn|start|take up|pick up|get into|begin)", r"(at|in) my age",
+                    r"(can|could) (i|you|someone|one|a person|people) still (learn|start|take up|get into|get good|become)",
+                    r"late (starter|starters|bloomer|bloomers)",
+                    r"(i am|i'm|im) (\d\d|in my (thirties|forties|fifties|sixties|seventies|30s|40s|50s|60s|70s))"
+                    r"(?= (and|but|so|can|could|is|will|would))"]),
     ("age", [r"what age", r"how old (should|do|does|must|can|would) (my|a|kids|children|you|one|he|she) (\w+ )?(be|start|play|begin)",
-             r"(too young|too old) (to|for)", r"(right|best|good|safe|minimum) age", r"(for|start) (kids|children|toddlers) (to|at)"]),
+             r"too young (to|for)", r"(right|best|good|safe|minimum) age", r"(for|start) (kids|children|toddlers) (to|at)"]),
+    ("speed", [r"how fast (do|does|can|is|are|did|will|would) (a |an |the )?(\w+ ){0,2}(cars?|horses?|runners?|sprinters?|swimmers?"
+               r"|cyclists?|riders?|bikes?|boats?|skiers?|pitchers?|pitches|balls?|serves?|pucks?|shuttlecocks?|shuttles?|drivers?"
+               r"|players?|athletes?|bolt|jockeys?|rowers?|skaters?|karts?|racehorses?|thoroughbreds?|shots?|slapshots?|smash\w*"
+               r"|throws?|fastballs?|it|they)( (go|run|swim|ride|drive|travel|throw|hit|serve|skate|move|fly|race|reach|get|bowl))?",
+               r"top speeds?", r"(average|maximum|max|record) speeds?", r"what speeds? (do|does|can|is|are)",
+               r"how many (mph|miles per hour|miles an hour|km/h|kph|kilometers per hour|kilometres per hour)"]),
     ("cost", [r"expensive", r"how much (does|do|will|would|is|are) (it|\w+)( \w+)? (cost|run|set)", r"(cost|price) (of|to)",
               r"cheap(ly|est)? (way|to)", r"on a budget", r"affordable"]),
     ("season", [r"when (does|is|do|did) (the )?(\w+ ){0,2}season", r"(how long|how many games|how many weeks|how many months) (is|are|in) (the|a) (\w+ )?season",
@@ -208,7 +244,7 @@ ASPECTS = [
                   r"(get|stay|be) (in shape|fit|fitter|stronger|faster|in better shape) (for|before)",
                   r"(build|improve|increase|boost|work on) (my |your |our )?(stamina|endurance|speed|agility|strength|fitness|conditioning|power|explosiveness|quickness)",
                   r"(prepare|train|get ready) (for|before) (the |a |my |our |next )?(season|tryouts?|game|match|race|marathon|tournament)",
-                  r"how (should|do|can|would|could) (i|we) (prepare|train|get ready)",
+                  r"how (should|do|does|can|would|could) (i|we|he|she|they|you|my \w+) (best )?(prepare|train|get ready)",
                   r"(run|be|get) faster", r"jump higher", r"vertical( jump)?"]),
     ("team_building", [r"team (building|bonding|chemistry|spirit|activities|traditions)", r"bond(ing)? (as a|with my|with the) team",
                        r"(build|improve|create) (team )?(chemistry|camaraderie|trust)", r"team ?building"]),
@@ -217,6 +253,8 @@ ASPECTS = [
                    r"what (should|do) (i|we) (bring|wear|expect|know) (to|at|for|when going to|before going to) (a|the|my|our)",
                    r"(attend|attending|watching) (a|my|our|the) (\w+ ){0,2}(game|match|race|tournament) (in person|live)",
                    r"(spectator|fan) etiquette", r"etiquette (at|for|when watching)"]),
+    ("etiquette", [r"etiquette", r"(unwritten|unspoken) rules", r"(polite|rude|courteous|good manners|bad manners)"
+                   r" (\w+ ){0,3}(on|at|in) (the|a) (course|court|lanes?|alley|slopes?|mountain|wall|gym|water|lineup|range)"]),
     ("coaching", [r"(run|running|plan|planning|lead|leading|organi[sz]e|organi[sz]ing|structure|structuring) (a |my |our |the |better |good |fun )?"
                   r"(practice|practices|training sessions?|sessions)", r"practice plans?", r"coaching (tips|advice|ideas)",
                   r"(drills|activities|games) for (my|our|the) (team|players|kids|squad)", r"team (building|bonding|chemistry)",
@@ -243,7 +281,34 @@ _NOW = re.compile(r"(?:^| )(?:right now|currently|current|this (?:season|year|we
 # Missing aspects fall back along this map: "famous players" can take the greatest-of-all-time cell.
 FALLBACK = {"famous": "goat", "goat": "famous", "learn_time": "beginner", "improve": "beginner",
             "training": "improve", "teams": "records", "frequency": "format", "size": "equipment",
-            "frequency_train": "training"}
+            "frequency_train": "training", "dimensions": "format", "etiquette": "spectator",
+            "speed": "records"}
+
+# Questions of fact that a technique word earlier in the ask does not turn into a skill ask:
+# "Who has hit the most home runs?" wants the record, not batting tips.
+FACTS = frozenset(["records", "goat", "famous", "teams", "origin", "olympic", "host", "events", "speed",
+                   "popular", "frequency"])
+
+# "I'm going to my first baseball game. What should I know?": the user will watch, not play.
+_WATCHING = re.compile(r"(?:^| )(?:(?:going|go|headed|heading|taking \w+|take \w+|bringing \w+) to (?:see |watch )?(?:a|an|my|our|the|his"
+                       r"|her) (?:first )?(?:\w+ ){0,3}(?:game|match|race|tournament|meet|grand prix|test match|bout|fight)"
+                       r"|(?:watch|watching|see|seeing|attend|attending) (?:a |an |my |our |the )?(?:\w+ ){0,3}(?:games?|match|matches"
+                       r"|races?|tournament|meet|grand prix) (?:for the first time|live|in person)"
+                       r"|(?:never|first time) (?:been to|going to|watching|at) (?:a |an )?(?:\w+ ){0,3}(?:game|match|race|stadium"
+                       r"|ballpark|arena)|tickets (?:to|for) (?:a|the|my|our) (?:\w+ ){0,3}(?:game|match|race|tournament)"
+                       r"|(?:going|go|headed|heading) to (?:watch |see )?(?:wimbledon|roland garros|the (?:us|french|australian) open"
+                       r"|the masters|augusta|the super bowl|the world series|the world cup|the olympics|the kentucky derby"
+                       r"|the derby|royal ascot|ascot|a grand prix|the grand prix|the tour de france|the indy 500|daytona"
+                       r"|the daytona 500|wembley|twickenham|lord's|lords|fenway|wrigley|yankee stadium|anfield|old trafford"
+                       r"|the stanley cup final|the nba finals|march madness|the final four))(?= |$|\?)")
+_PLAYING = re.compile(r"(?:^| )(?:play|playing|plays|compete|competing|my team|our team|i coach|coaching|race in|racing in"
+                      r"|running in|i am running|swim in|tryouts?|trying out)(?= |$|\?)")
+SPECTATE_ASPECTS = frozenset([None, "beginner", "learn_time", "improve", "equipment", "etiquette"])
+# "My daughter has volleyball tryouts next week. How can she prepare?"
+_TRYOUT = re.compile(r"(?:^| )(?:try ?outs?|trying out|try out)(?= |$|\?)")
+TRYOUT_ASPECTS = frozenset([None, "training", "improve", "beginner"])
+# "Is 30 too old to start soccer?" wants "No, ..."; "Can adults learn to skate?" wants "Yes, ...".
+_TOO_LATE = re.compile(r"(?:^| )too (?:old|late)(?= |$|\?)")
 
 # A sport's own technique ask beats these broad advice aspects ("how can I improve my serve?").
 SKILL_BEATS = frozenset(["improve", "beginner", "training", "learn_time", "equipment"])
@@ -366,6 +431,12 @@ GENERIC = {
     "injury_care": ("For a sprain or strain, follow RICE for the first two days: rest, ice for 15 to 20 minutes every few "
                     "hours, a compression wrap and keeping it raised. Ease back with gentle movement as the pain allows, and "
                     "see a doctor if you can't bear weight, it's badly swollen or numb, or it isn't better in a week."),
+    "injury_time": ("A mild sprain or strain usually takes one to three weeks, a moderate one three to six, and a bad "
+                    "tear can take a few months. Go back once you can walk, jog, jump and change direction without pain, "
+                    "start with light sessions, and see a doctor or physio if it isn't improving after a week or two."),
+    "late_start": ("Plenty of people take up a sport in their 30s, 40s and later. Join an adult beginner class or a "
+                   "recreational league, build fitness gradually with two or three sessions a week, warm up well, and "
+                   "judge your progress against yourself, not against people who started as kids."),
 }
 
 _tables = None
@@ -403,7 +474,8 @@ def find_aspect(text, skills=()):
         m = rx.search(text)
         if m and (first is None or (order, m.start()) < first[0]):
             first = ((order, m.start()), answer)
-    if first and (aspect is None or aspect in SKILL_BEATS or first[0][1] <= best[0][0]):
+    if first and (aspect is None or aspect in SKILL_BEATS
+                  or (first[0][1] <= best[0][0] and aspect not in FACTS)):
         return "skill", first[1]
     return aspect, None
 
@@ -413,9 +485,32 @@ def _load():
     if _tables is not None:
         return
     sports, athletes, names, maxn = {}, {}, {}, 1
-    for mod in registry.data_modules("pybot.knowledge.sports"):
+    mods = list(registry.data_modules("pybot.knowledge.sports"))
+    defined, extensions = {}, []
+    for mod in mods:
         for raw in getattr(mod, "SPORTS", ()):
-            s = dict(raw)
+            if raw.get("names"):
+                defined[raw["id"]] = dict(raw)
+            else:
+                extensions.append(raw)
+    for raw in extensions:
+        # An entry without "names" extends the sport with that id: its cells fill gaps, and its
+        # "aka" (more names), "weak", "not" and "skills" lists are added after the sport's own.
+        base = defined.get(raw["id"])
+        if base is None:
+            continue
+        for key, value in raw.items():
+            if key == "aka":
+                base["names"] = list(base["names"]) + list(value)
+            elif key in ("weak", "not", "skills"):
+                base[key] = list(base.get(key, ())) + list(value)
+            elif key != "id":
+                base.setdefault(key, value)
+    for mod in mods:
+        for raw in getattr(mod, "SPORTS", ()):
+            if not raw.get("names") or defined.get(raw["id"], {}).get("_kind"):
+                continue
+            s = defined[raw["id"]]
             s["_kind"] = "sport"
             s["_not"] = [" " + normalize(p) + " " for p in s.get("not", ())]
             s["_skills"] = [(_compile(rxs), (answer, s["id"])) for rxs, answer in s.get("skills", ())]
@@ -500,6 +595,18 @@ def _bare(text, name_words):
     return not [w for w in text.split() if w not in _BARE and w not in name_words]
 
 
+def _verdict(cell, focus, qtype):
+    """"No, ..." for a too-old or too-late ask, "Yes, ..." for any other yes/no ask ("Can adults
+    learn to skate?"), the cell as written otherwise. Late-start cells open with a common word."""
+    if _TOO_LATE.search(focus):
+        lead = "No, "
+    elif qtype == "yesno":
+        lead = "Yes, "
+    else:
+        return cell[:1].upper() + cell[1:]
+    return lead + cell[:1].lower() + cell[1:]
+
+
 def _cell(sport, aspect):
     """(text, direct) for the aspect on this sport, following FALLBACK once."""
     if sport.get(aspect):
@@ -567,6 +674,10 @@ class Sports(object):
             return []
         if aspect in COACH_ASPECTS and _COACH.search(text):
             aspect = "coaching"
+        if aspect in SPECTATE_ASPECTS and _WATCHING.search(text) and not _PLAYING.search(text):
+            aspect = "spectator"
+        elif aspect in TRYOUT_ASPECTS and _TRYOUT.search(text):
+            aspect = "tryouts"
         if aspect == "popular" and _LIST_POPULAR.search(focus):
             return []
         # A named athlete: "Who is Usain Bolt?", "Tell me about her." win over the sport's cells.
@@ -581,16 +692,21 @@ class Sports(object):
                 cell, direct = _cell(_BY_ID[sid], aspect)
                 if cell and cell.startswith("Yes, ") and turn.qtype != "yesno":
                     cell = cell[5:6].upper() + cell[6:]
+                if cell and aspect == "late_start":
+                    cell = _verdict(cell, focus, turn.qtype)
                 if cell:
                     score = (SCORE_CELL if direct else SCORE_CELL - 0.04) - 0.03 * min(rank, 1)
                     return [Candidate(cell, score, self.name, "%s.%s" % (sid, aspect))]
             if aspect in ("motivation", "bounce_back") and _COACH.search(text):
                 aspect = "motivation_team"
             if aspect in GENERIC:
+                answer = GENERIC[aspect]
+                if aspect == "late_start":
+                    answer = _verdict(answer, focus, turn.qtype)
                 if ranked:
-                    return [Candidate(GENERIC[aspect], SCORE_GENERIC, self.name, "generic.%s" % aspect)]
+                    return [Candidate(answer, SCORE_GENERIC, self.name, "generic.%s" % aspect)]
                 if _GAME_CUES & set(turn.words) and not _NOT_SPORT.search(text):
-                    return [Candidate(GENERIC[aspect], SCORE_NO_SPORT, self.name, "generic.%s" % aspect)]
+                    return [Candidate(answer, SCORE_NO_SPORT, self.name, "generic.%s" % aspect)]
             return []
         if not ranked or not bare:
             return []

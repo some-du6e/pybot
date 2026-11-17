@@ -140,6 +140,14 @@ SPORTS = [
           "Toss the ball at least 16 cm straight up from your open palm and hit it as it falls, so it bounces once on "
           "each side. Vary spin by brushing under the ball for backspin or across it for sidespin, and keep serves short "
           "and low so they're hard to attack."),
+         ([r"backhands?"],
+          "For a backhand drive, stand square to the table with the bat in front of your stomach, elbow forward, then "
+          "brush forward and slightly up from your waist with a relaxed wrist, finishing with the bat pointing at your "
+          "target. Stay low and close to the table, and practice it slowly until it's consistent."),
+         ([r"forehands?"],
+          "For a forehand drive, stand side-on with your right foot slightly back (for right-handers), rotate your waist "
+          "and swing the bat forward and up from hip height, contacting the ball at the top of the bounce and "
+          "finishing near your forehead. Let your body turn, not just your arm."),
      ]},
 
     {"id": "badminton",

@@ -137,7 +137,8 @@ SPORTS = [
      ]},
 
     {"id": "basketball",
-     "names": ["basketball", "nba", "wnba", "march madness", "ncaa basketball", "college basketball", "hoops"],
+     "names": ["basketball", "nba", "wnba", "march madness", "ncaa basketball", "college basketball", "hoops",
+               "free throw", "free throws", "jump shot", "jump shots", "layup", "layups"],
      "not": ["basketball shorts", "basketball wives"],
      "overview": "Basketball is played five against five on a court with a hoop 10 feet high at each end: a basket is "
                  "worth 2 points inside the arc, 3 from beyond it and 1 per free throw. Invented in 1891, it's one of "
@@ -768,6 +769,14 @@ SPORTS = [
                   "stick, a chest protector and throat guard.",
      "players": "Men's field lacrosse has 10 players a side (three attackers, three midfielders, three defenders and a "
                 "goalie), women's has 12, and box lacrosse, played indoors, has six.",
+     "rules": "Players catch, carry and pass the ball with their sticks and may not touch it with their hands, except the "
+              "goalie inside the crease. In men's lacrosse each team must keep four players in its defensive half and "
+              "three in its attacking half, and body checks are allowed, while women's lacrosse bans them. Fouls send "
+              "a player to the penalty box for 30 seconds to 3 minutes.",
+     "scoring": "A goal is worth one point when the whole ball crosses the goal line, and the team with the most goals "
+                "wins; the Premier Lacrosse League also counts shots from beyond a 15-yard arc as two points.",
+     "format": "College and international men's games are four 15-minute quarters, high school games four 12-minute "
+               "quarters, and tied games go to sudden-death overtime. With stoppages a game takes about two hours.",
     },
 
     {"id": "field_hockey",
