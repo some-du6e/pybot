@@ -66,8 +66,8 @@ grandparents) are `family.visit.*`. `tests/probes_home.py` holds 127 invented pr
 - `home.clean.how_often` answers "how often should I clean/vacuum/mop/wash X" from one table
   (`_HOW_OFTEN` in cleaning.py): the first thing named in the ask picks the line. Add a row there
   rather than a new entry.
-- In context-first prompts the opening sentence names the topic and the second the ask: "I'm trying
-  to reduce my waste at home. What can be recycled?" must not get eco tips. Key entries on the ask
+- In context-first prompts the opening sentence names the topic and the second the ask: "We want a
+  greener household. Which plastics go in the blue bin?" must not get general eco tips. Key entries on the ask
   words, and add the specific ask nouns (recycl*, products, supplies) to `not`.
 - After the first merge, about 150 more entries (batches of invented problems, cleaning, appliances,
   choosing things) changed no dev or val reply at all: no false positives on 1198 unseen prompts, but

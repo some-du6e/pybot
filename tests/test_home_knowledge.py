@@ -307,7 +307,7 @@ class HomeKnowledgeTest(unittest.TestCase):
             "I need to run to the toilet all the time at night. Is that normal?",
             "How should I store fresh spices so they stay fresh?", "I keep my cake frosting in the fridge. Is that ok?",
             "Is my neighborhood safe at night?", "What's the best fencing class for kids?",
-            "I'm trying to reduce my waste at home. What are some common items that can be recycled?"])
+            "We want a greener household. Which plastics go in the blue bin?"])
 
     def test_touring_a_home_is_not_live(self):
         c = ask("What should I look for when touring an apartment?")
