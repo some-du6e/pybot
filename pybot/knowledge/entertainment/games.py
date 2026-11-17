@@ -60,9 +60,10 @@ ENTRIES = [
          "language, and online lobbies have unfiltered voice chat. Most parents wait until about 15 or older; "
          "Fortnite or Splatoon are good shooters for younger kids.")]},
     {"id": "ent.games.first_game",
-     "any": ["never played", "first game", "new to gaming", "new to video games", "non gamer*", "never gamed",
-             "start gaming", "getting into gaming", "get into gaming", "get into video games", "into gaming",
-             "beginner game*", "games for beginners", "game for beginners", "easy game*", "not a gamer"],
+     "any": ["never played video games", "never played a video game", "first video game to", "new to gaming",
+             "new to video games", "non gamer*", "never gamed", "start gaming", "getting into gaming",
+             "get into gaming", "get into video games", "beginner video game*", "video games for beginners",
+             "video game for beginners", "not a gamer", "first console"],
      "also": [["game", "games", "gaming", "gamer", "video game*", "console*"]],
      "not": _NOT_BOARD + ["what was the first", "first ever", "first video game ever", "invented", "history", "kid*",
                           "child*", "son", "daughter", "chess"],
@@ -77,7 +78,7 @@ ENTRIES = [
              "play with my wife", "play with my husband", "play with my boyfriend", "play with my girlfriend",
              "games to play together", "game to play together", "multiplayer game*", "two player video game*",
              "2 player video game*", "games for couples", "game for couples"],
-     "also": [["game", "games", "gaming", "play"]],
+     "also": [["game", "games", "gaming", "video game*"]],
      "not": _NOT_BOARD,
      "answers": ["The best co-op games for two are It Takes Two and Split Fiction, which are built for pairs, plus "
                  "Overcooked 2, Stardew Valley, Unravel Two, Portal 2's co-op mode and Minecraft. For something "
@@ -105,10 +106,11 @@ ENTRIES = [
                  "are fun to collect, though prices have climbed."],
      "ask": "Which era or console do you remember most?"},
     {"id": "ent.games.relaxing",
-     "any": ["relaxing", "relax", "cozy", "cosy", "chill", "calm", "calming", "peaceful", "low stress",
-             "stress free", "wholesome", "unwind", "laid back"],
-     "also": [["game", "games", "gaming", "video game*"]],
-     "not": _NOT_BOARD + ["after a game", "before a game", "watch*"],
+     "any": ["relaxing game*", "relaxing video game*", "cozy game*", "cosy game*", "chill game*", "calming game*",
+             "peaceful game*", "wholesome game*", "low stress game*", "stress free game*", "games to relax",
+             "game to relax", "games to unwind", "game to unwind", "laid back game*", "cozy video game*"],
+     "not": _NOT_BOARD + ["watch*"],
+     "weight": 0.1,
      "answers": ["Top relaxing games are Stardew Valley, Animal Crossing: New Horizons, Unpacking, A Short Hike, "
                  "Spiritfarer, PowerWash Simulator and Minecraft in creative mode. They have no timers or fail "
                  "states, so you can play at your own pace."],
@@ -207,16 +209,14 @@ ENTRIES = [
                  "triple a letter or word, and using all 7 tiles in one turn earns a 50-point bonus. Highest score "
                  "when the tiles run out wins."]},
     {"id": "ent.games.clue",
-     "any": ["clue", "cluedo"],
-     "also": [_HOW_PLAY + ["board game*", "game"]],
-     "not": ["no clue", "a clue", "any clue", "clue me in", "clues", "crossword*"],
+     "any": ["clue board game", "game of clue", "play clue", "playing clue", "cluedo", "the game clue",
+             "clue the board game", "rules of clue", "rules for clue", "board game clue"],
      "answers": ["In Clue (Cluedo), one suspect, weapon and room card are hidden in an envelope, and players move "
                  "from room to room making suggestions like \"Colonel Mustard in the library with the rope.\" Other "
                  "players secretly show a card that disproves it, and the first to name all three correctly wins."]},
     {"id": "ent.games.risk",
-     "any": ["risk"],
-     "also": [["board game", "the game", "game of", "how do you play", "how to play", "rules of", "the board game"]],
-     "not": ["at risk", "risk factor*", "risky", "risks"],
+     "any": ["risk board game", "game of risk", "play risk", "playing risk", "risk the board game", "board game risk",
+             "rules of risk", "rules for risk", "the game risk"],
      "answers": ["In Risk, 2 to 6 players spread armies across a world map of 42 territories, then take turns adding "
                  "troops, attacking neighboring territories with dice rolls and moving forces. Holding a whole "
                  "continent earns extra armies each turn, and the goal is to conquer the world, which can take "

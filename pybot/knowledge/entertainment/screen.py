@@ -3,7 +3,8 @@ mood or a person, reality TV, live TV without cable, record-holding shows, and c
 
 import re
 
-_WATCH = ["movie", "movies", "film", "films", "watch", "show", "shows", "series", "something to watch"]
+_WATCH = ["movie", "movies", "film", "films", "to watch", "watch together", "something to watch", "tv show*",
+          "a show", "series", "netflix", "binge"]
 
 # "What does PG-13 mean?": lead with the rating asked about, then the whole scale.
 _RATINGS = [
@@ -14,7 +15,7 @@ _RATINGS = [
     (re.compile(r"\b(?:rated r|r rated|r rating|an r|rating of r|r movie|r movies)\b"),
      "R means restricted: anyone under 17 needs a parent or adult guardian with them, because of strong language, "
      "violence, sex or drug use"),
-    (re.compile(r"\b(?:rated pg|pg rated|pg rating|a pg|pg movie|pg movies)\b"),
+    (re.compile(r"\bpg\b(?! 13)"),
      "PG means parental guidance suggested: some material may not suit young children, but anyone can go in"),
     (re.compile(r"\b(?:rated g|g rated|g rating|a g rating)\b"), "G means general audiences: suitable for all ages"),
 ]
@@ -105,7 +106,7 @@ def _streaming(turn, ctx):
 ENTRIES = [
     # ---- ratings and running times ----
     {"id": "ent.screen.movie_ratings",
-     "any": ["pg 13", "pg13", "rated r", "r rated", "r rating", "rated pg", "pg rated", "pg rating", "nc 17",
+     "any": ["pg 13", "pg13", "rated r", "r rated", "r rating", "rated pg", "pg rated", "pg rating", "nc 17", "pg",
              "rated g", "g rated", "movie rating*", "film rating*", "mpa rating*", "mpaa", "movie ratings"],
      "not": ["game*", "esrb", "pegi", "imdb", "rotten tomatoes", "stars out of"],
      "answers": [_rating]},
@@ -137,7 +138,8 @@ ENTRIES = [
                  "and visual effects. Animated films often take four years or more."]},
     {"id": "ent.screen.movie_budget",
      "any": ["cost", "costs", "budget*", "expensive", "so much money"],
-     "also": [["movie", "movies", "film", "films", "blockbuster*"]],
+     "also": [["movie", "movies", "film", "films", "blockbuster*"],
+              ["make", "making", "made", "produce*", "production", "to film", "shoot*", "why"]],
      "not": ["ticket*", "popcorn", "snack*", "streaming", "subscription*", "netflix", "rent", "buy", "date",
              "go to the movies", "cinema"],
      "answers": ["A big studio film often costs $150 to $250 million to make, and most of it goes on star salaries, "
@@ -176,9 +178,9 @@ ENTRIES = [
                  "January, and are watched as an Oscar preview."]},
     # ---- how film and TV get made ----
     {"id": "ent.screen.movie_extra",
-     "any": ["movie extra*", "film extra*", "an extra", "background actor*", "background extra*", "background work",
-             "extra in a movie", "extra in a film", "be an extra", "become an extra", "extras casting",
-             "background acting", "extra in a tv show", "extras in movies"],
+     "any": ["movie extra*", "film extra*", "background actor*", "background extra*", "extra in a movie",
+             "extra in a film", "be an extra in", "become an extra", "becoming an extra", "work as an extra",
+             "extras casting", "background acting", "extra in a tv show", "extras in movies"],
      "answers": ["Sign up with background casting agencies in a city where productions shoot, like Central Casting "
                  "in Los Angeles, New York and Atlanta, and follow casting calls on Backstage or local Facebook "
                  "groups. You'll need a few recent photos, your measurements and flexible days, and expect long "
@@ -220,8 +222,10 @@ ENTRIES = [
     {"id": "ent.screen.with_teens",
      "any": ["teen", "teens", "teenager*", "teenage", "13 year old", "14 year old", "15 year old", "16 year old",
              "high schooler*", "tween*"],
-     "also": [["show", "shows", "series", "tv", "movie", "movies", "film", "films", "watch"]],
-     "not": ["screen time", "too much", "addict*", "limit*", "social media", "phone*", "game*"],
+     "also": [["show", "shows", "series", "tv", "movie", "movies", "film", "films", "watch"],
+              ["good", "recommend*", "suggest*", "what should", "something", "ideas", "enjoy", "best", "fun"]],
+     "not": ["screen time", "too much", "addict*", "limit*", "social media", "phone*", "game*", "talk to", "rules",
+             "ban", "allowed", "let my", "should i let"],
      "answers": ["Shows teens and parents both enjoy include Stranger Things, Wednesday, The Good Place, Brooklyn "
                  "Nine-Nine, Avatar: The Last Airbender and The Mandalorian; for movies, try the Spider-Verse films, "
                  "School of Rock or Back to the Future. Common Sense Media lists the content of each by age."]},
@@ -297,10 +301,8 @@ ENTRIES = [
     # ---- celebrities ----
     {"id": "ent.screen.celebrity_news",
      "any": ["celebrity news", "celebrity gossip", "celeb news", "celeb gossip", "entertainment news",
-             "hollywood news", "hollywood gossip", "celebrity updates", "pop culture news", "celebrity",
-             "celebrities", "celebs"],
-     "also": [["news", "gossip", "keep up", "follow", "latest", "updates", "where can i", "stay updated",
-               "stay up to date"]],
+             "hollywood news", "hollywood gossip", "celebrity updates", "pop culture news", "news about celebrities",
+             "keep up with celebrities", "keep up with celebrity", "follow celebrities", "latest on celebrities"],
      "answers": ["For celebrity news, People, E! News, Entertainment Weekly and Variety cover the big stories, and "
                  "Deadline and The Hollywood Reporter break industry scoops. Following the stars themselves on "
                  "Instagram or TikTok is the fastest way to hear their news first."],
@@ -319,8 +321,8 @@ ENTRIES = [
     {"id": "ent.screen.creator_pay",
      "any": ["youtuber*", "youtube channel*", "youtube", "content creator*", "influencer*", "tiktoker*",
              "instagrammer*", "creators"],
-     "also": [["make money", "earn", "earns", "earning", "paid", "get paid", "income", "money", "salary",
-               "make a living", "how much do"]],
+     "also": [["make money", "earn", "earns", "earning", "paid", "get paid", "income", "salary", "make a living",
+               "how much do"]],
      "answers": [_creator_pay]},
     {"id": "ent.screen.twitch",
      "any": ["twitch"],
@@ -330,7 +332,7 @@ ENTRIES = [
                  "It's free to watch, and streamers earn from subscriptions, Bits (tips) and ads."]},
     {"id": "ent.screen.cut_back_scrolling",
      "any": ["tiktok", "instagram", "social media", "scrolling", "doomscroll*", "reels", "youtube shorts", "youtube",
-             "twitter", "facebook", "snapchat", "reddit", "my phone", "screen time"],
+             "twitter", "facebook", "snapchat", "reddit"],
      "also": [["cut back", "cut down", "too much time", "spend less", "stop scrolling", "less time", "quit",
                "addicted", "addiction", "addictive", "break from", "detox", "hooked", "spend too much",
                "waste time", "wasting time", "wasting so much time", "stop using"]],

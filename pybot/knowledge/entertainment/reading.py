@@ -22,7 +22,7 @@ ENTRIES = [
                  "Bring five or six discussion questions (many books have reader's guides online), and cap the group "
                  "at about 6 to 12 people so everyone gets to talk."]},
     {"id": "ent.reading.reluctant_reader",
-     "any": ["do not read", "does not read", "not a reader", "not much of a reader", "never read", "hate reading",
+     "any": ["do not read", "does not read", "not a reader", "not much of a reader", "hate reading",
              "hates reading", "reluctant reader*", "do not usually read", "does not usually read", "non reader*",
              "do not like reading", "does not like reading", "do not read much", "does not read much",
              "not into reading", "not a big reader"],
@@ -35,7 +35,8 @@ ENTRIES = [
      "any": ["reading habit", "read more", "reading again", "back into reading", "into reading again",
              "habit of reading", "make time to read", "make time for reading", "read every day", "read daily",
              "read more books", "get into reading", "start reading again", "reading more"],
-     "not": ["kid*", "child*", "son", "daughter", "toddler*", "student*", "class"],
+     "not": ["kid*", "child*", "son", "daughter", "toddler*", "student*", "class", "read more about", "read more on",
+             "learn more"],
      "answers": ["Start with ten pages or ten minutes a day at a set time, like in bed or on your commute, and keep "
                  "your book where your phone usually sits. Read what you genuinely want to, not what you think you "
                  "should, give yourself permission to quit a dull book, and count audiobooks and library apps like "
@@ -73,7 +74,7 @@ ENTRIES = [
     {"id": "ent.reading.podcast_start",
      "any": ["new to podcasts", "never listened to a podcast", "never listened to podcasts", "get into podcasts",
              "getting into podcasts", "start listening to podcasts", "into podcasts", "first podcast",
-             "where to start with podcasts", "listen to podcasts", "listening to podcasts"],
+             "where to start with podcasts"],
      "not": ["start a podcast", "starting a podcast", "my own podcast", "my podcast", "record*", "microphone*",
              "mic", "equipment", "host a podcast", "launch"],
      "weight": 0.2,

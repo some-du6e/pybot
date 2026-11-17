@@ -71,7 +71,8 @@ ENTRIES = [
                  "moves invisible."]},
     {"id": "ent.outings.circus",
      "any": ["circus", "circuses", "big top"],
-     "not": ["cirque*", "media circus", "circus music", "piccadilly circus", "oxford circus"],
+     "not": ["cirque*", "media circus", "circus music", "piccadilly circus", "oxford circus", "like a circus",
+             "is a circus", "a total circus", "an absolute circus"],
      "answers": ["A modern circus is a two-hour show with an intermission, packed with acrobats, trapeze and aerial "
                  "silks, jugglers, clowns and daredevil acts like the motorcycle globe. Most big circuses no longer "
                  "use wild animals; Ringling Bros. came back in 2023 with human performers only. Arrive early to "
@@ -93,15 +94,18 @@ ENTRIES = [
                  "ground, don't force anything, and ask for a hint once you're stuck for five minutes; most "
                  "groups that escape use a couple."]},
     {"id": "ent.outings.drive_in_how",
-     "any": ["drive in", "drive ins"],
+     "any": ["drive in movie*", "drive in theater*", "drive in theatre*", "drive in cinema*", "drive ins",
+             "a drive in", "the drive in", "drive in screen*"],
      "also": [["movie*", "theater*", "theatre*", "cinema*", "film*", "screen*"]],
      "not": ["bring", "pack", "take with", "restaurant*", "burger*", "food"],
      "answers": ["You pay per car or per person, park facing a giant outdoor screen, and tune your car radio to the "
                  "FM station they give you for the sound. Films start after sunset, often as a double feature, and "
                  "there's usually a snack bar, so arrive 30 to 60 minutes early for a central spot."]},
     {"id": "ent.outings.drive_in_bring",
-     "any": ["drive in", "drive ins"],
+     "any": ["drive in movie*", "drive in theater*", "drive in theatre*", "drive in cinema*", "drive ins",
+             "a drive in", "the drive in"],
      "also": [["bring", "pack", "take with", "what to take", "need"]],
+     "not": ["restaurant*", "burger*", "bank*", "pharmac*"],
      "answers": ["Bring blankets and pillows, camping chairs if you'd like to sit outside, bug spray, a phone "
                  "charger and a portable radio so you don't drain the car battery. Check whether outside food is "
                  "allowed, since many drive-ins rely on their snack bar, and arrive early for a central spot."]},
@@ -136,22 +140,23 @@ ENTRIES = [
                  "on the drops, and hold the bar. Coasters are extremely safe; the drive to the park is far "
                  "riskier."]},
     {"id": "ent.outings.coaster_height",
-     "any": _COASTER + ["ride*", "rides"],
+     "any": _COASTER + ["theme park ride*", "amusement park ride*", "park rides", "rides at", "disney rides",
+                        "ride at disney", "universal rides", "ride the big"],
      "also": [["how tall", "height", "inches", "tall enough", "minimum height", "too short", "big enough"]],
      "not": ["bike*", "bicycle*", "horse*", "car seat*", "booster*"],
      "answers": ["Most big roller coasters need riders to be at least 48 inches (122 cm) tall, and the biggest "
                  "thrill rides ask for 52 to 54 inches, while family and kiddie coasters start at about 36 to 42 "
                  "inches. Every park lists each ride's minimum in its app and measures kids at the entrance."]},
     {"id": "ent.outings.coaster_records",
-     "any": ["fastest roller coaster*", "fastest coaster*", "fastest ride*", "tallest roller coaster*",
-             "tallest coaster*", "biggest roller coaster*", "biggest coaster*", "scariest roller coaster*",
-             "longest roller coaster*", "highest roller coaster*", "craziest roller coaster*"],
+     "any": _COASTER,
+     "also": [["fastest", "tallest", "biggest", "longest", "highest", "scariest", "craziest", "record", "records",
+               "most extreme", "most intense", "fastest ride*"]],
      "answers": ["The fastest roller coaster is Formula Rossa at Ferrari World Abu Dhabi, which launches to 149 mph "
                  "(240 km/h) in under five seconds, and Falcon's Flight in Saudi Arabia was built to beat it. In "
                  "the US, Top Thrill 2 at Cedar Point is the tallest and fastest, at 420 feet and 120 mph."]},
     {"id": "ent.outings.express_pass",
      "any": ["express pass*", "fast pass*", "fastpass*", "lightning lane*", "flash pass*", "fast track pass*",
-             "skip the line pass*", "line skip*", "genie plus", "genie"],
+             "skip the line pass*", "line skip*", "genie plus"],
      "answers": ["It's worth it on busy days: on weekends, holidays and in summer, an Express Pass or Lightning Lane "
                  "can save hours of waiting and let you ride everything in a day. On a quiet weekday, arriving at "
                  "opening and riding the headliners first often works just as well, so check a crowd calendar "
@@ -159,7 +164,9 @@ ENTRIES = [
     {"id": "ent.outings.rides_little_kids",
      "any": ["rides", "ride", "attractions"],
      "also": [["toddler*", "little ones", "little kids", "young kids", "small kids", "preschool*", "2 year old",
-               "3 year old", "4 year old", "5 year old", "small children", "young children", "little one"]],
+               "3 year old", "4 year old", "5 year old", "small children", "young children", "little one"],
+              ["park", "parks", "disney*", "universal", "legoland", "fair", "carnival", "theme park*",
+               "amusement park*", "six flags", "funfair", "sesame place", "dollywood"]],
      "not": ["bike*", "bicycle*", "car seat*", "scooter*", "horse*", "car ride*", "long drive*"],
      "answers": ["Little ones love carousels, teacups, kiddie coasters, boat rides and gentle dark rides; at Disney, "
                  "Dumbo, Peter Pan's Flight, It's a Small World and Winnie the Pooh are classics. Check height "
@@ -182,32 +189,35 @@ ENTRIES = [
                  "headliner usually comes on an hour or more after that. For a general admission floor, fans line "
                  "up hours early to get close, so aim for when doors open or earlier if you want the front."],
      "ask": "Do you have a seat or a standing ticket?"},
-    {"id": "ent.outings.biggest_festival",
+    {"id": "ent.outings.biggest_music_festival",
      "any": ["biggest", "largest", "most famous", "most popular", "best known", "oldest"],
-     "also": [["festival", "festivals", "music festival*"]],
+     "also": [["music festival*", "rock festival*", "edm festival*", "festival", "festivals"],
+              ["music", "musical", "rock", "edm", "concert*", "bands", "lineup", "coachella", "glastonbury"]],
      "not": ["film festival*", "food festival*"],
-     "answers": [lambda turn, ctx: (
-         "The most famous music festivals are Glastonbury in England, Coachella in California, Tomorrowland in "
-         "Belgium and Rock in Rio, while Vienna's free Donauinselfest draws around 3 million people over three "
-         "days, and Milwaukee's Summerfest bills itself as the world's largest music festival."
-         if "music" in turn.wordset or "musical" in turn.wordset else
-         "The Kumbh Mela in India is the biggest gathering on Earth: the 2025 Maha Kumbh drew hundreds of "
-         "millions of pilgrims over six weeks. For music, the biggest names are Glastonbury, Coachella, "
-         "Tomorrowland and Rock in Rio.")]},
+     "answers": ["The most famous music festivals are Glastonbury in England, Coachella in California, Tomorrowland "
+                 "in Belgium and Rock in Rio, while Vienna's free Donauinselfest draws around 3 million people over "
+                 "three days, and Milwaukee's Summerfest bills itself as the world's largest music festival."]},
+    {"id": "ent.outings.biggest_festival_world",
+     "any": ["biggest", "largest"],
+     "also": [["festival", "festivals", "gathering", "celebration"], ["world", "earth", "planet", "ever"]],
+     "not": ["music", "film*", "food", "beer", "wine"],
+     "answers": ["The Kumbh Mela in India is the biggest gathering on Earth: the 2025 Maha Kumbh at Prayagraj drew "
+                 "hundreds of millions of pilgrims over six weeks. For music, the biggest names are Glastonbury, "
+                 "Coachella, Tomorrowland and Rock in Rio."]},
     {"id": "ent.outings.pick_festival",
      "any": ["festival", "festivals", "music festival*"],
      "also": [["pick", "choose", "which one", "decide", "first festival", "first music festival", "right one",
-               "how do i find", "which festival"]],
+               "how do i find", "which festival"],
+              ["music", "lineup", "concert*", "bands", "artists", "camping", "edm", "rock"]],
      "not": ["film festival*", "food festival*"],
      "answers": ["Start with the lineup: pick the one where you'd happily see at least five acts, then weigh size, "
                  "camping or day tickets, and travel costs. A smaller festival is easier for a first time, with "
                  "shorter lines and less walking, and early-bird tickets are always the cheapest."],
      "ask": "What kind of music do you like?"},
     {"id": "ent.outings.film_festival_tickets",
-     "any": ["film festival*", "sundance", "tribeca", "cannes", "tiff", "toronto international film festival",
-             "berlinale", "venice film festival", "movie festival*"],
-     "also": [["ticket*", "pass", "passes", "attend", "go to", "get in", "how do i", "public", "can anyone",
-               "badge*", "going to"]],
+     "any": ["film festival*", "movie festival*", "sundance", "tribeca", "tiff", "toronto international film festival",
+             "berlinale", "venice film festival", "cannes film festival"],
+     "also": [["ticket*", "pass", "passes", "attend", "attending", "get in", "public", "can anyone", "badge*"]],
      "answers": ["Most film festivals sell passes and single tickets to the public on their website: Sundance, "
                  "Toronto (TIFF) and Tribeca all have public screenings, while Cannes is mostly industry-only apart "
                  "from free open-air beach screenings. Tickets go on sale weeks ahead and premieres sell out fast, "
@@ -238,8 +248,10 @@ ENTRIES = [
      "ask": "Are you after a big production or a comedy or magic show?"},
     # ---- nights out ----
     {"id": "ent.outings.cheap_fun",
-     "any": ["cheap", "free", "on a budget", "without spending", "low cost", "inexpensive", "not much money",
-             "no money", "broke", "budget friendly", "frugal", "spend much", "costs nothing"],
+     "any": ["cheap", "for free", "free things", "free activities", "free fun", "free stuff", "free ideas",
+             "free events", "free or cheap", "cheap or free", "on a budget", "without spending", "low cost",
+             "inexpensive", "not much money", "no money", "broke", "budget friendly", "frugal", "spend much",
+             "costs nothing"],
      "also": [["fun", "things to do", "something to do", "weekend", "activities", "activity", "entertain*",
                "bored", "night out", "date"]],
      "not": ["app", "apps", "software", "game*", "flight*", "hotel*", "trip*", "vacation*", "travel*"],
@@ -248,9 +260,9 @@ ENTRIES = [
                  "night or potluck at home, or a bike ride through a part of town you've never explored."],
      "ask": "Is it for you, a date or the family?"},
     {"id": "ent.outings.night_ideas",
-     "any": ["friday night", "saturday night", "weekend night", "night out", "evening out", "tonight", "this evening"],
+     "any": ["friday night", "saturday night", "weekend night", "night out", "evening out"],
      "also": [["fun", "something to do", "things to do", "what to do", "what can we do", "what can i do", "ideas",
-               "plans", "not a bar", "instead of a bar", "besides a bar", "other than", "isn't a bar",
+               "not a bar", "instead of a bar", "besides a bar", "other than", "isn't a bar",
                "is not a bar"]],
      "not": ["watch", "movie*", "film*", "cook*", "dinner", "eat", "recipe*", "sleep*", "kids", "baby", "work",
              "study", "homework", "date", "dates", "partner", "boyfriend", "girlfriend", "wife", "husband",
