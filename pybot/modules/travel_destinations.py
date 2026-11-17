@@ -16,11 +16,13 @@ as PLACES lists, imported in TABLES below (data only; add a place or a cell ther
     not        phrases that mean it is not the place ("new york times", "paris hilton")
 
 Aspect keys are the names in ASPECTS below plus "overview" (used when the ask is generic:
-"Any tips?", "Can you help me plan?", or a bare "I'm off to Bali next week!"). Practical cells
-(tipping, plugs, water, driving, dress, meals, aurora, blossoms, foliage, monsoon...) live in
-knowledge/travel/practical_*.py as CELLS = {place id: {aspect: text}}. A missing aspect takes
-the nearest ancestor's cell (rome -> italy), then a FALLBACK neighbor that mentions the topic
-(crafts -> souvenirs, car -> a getting-around cell about cars); otherwise the module stands down.
+"Any tips?", "Can you help me plan?", or a bare "I'm off to Bali next week!"). More cells live in
+CELL_FILES as CELLS = {place id: {aspect: text}}: practical_*.py (tipping, plugs, water, driving,
+dress, meals, money, timezone, seasonal sights...), trip_styles.py (kids, hidden gems, romantic,
+theme parks, shopping) and places_more.py (beaches, packing, flight times, transit). A missing
+aspect takes the nearest ancestor's cell (rome -> italy), then a FALLBACK neighbor that mentions
+the topic (crafts -> souvenirs, car -> a getting-around cell about cars); otherwise the module
+stands down. Two places in a time-zone ask get a computed difference (knowledge/travel/time_zones.py).
 
 Fires only when the place is real travel context: the ask itself names the place, or the
 message has a trip cue. Live and booking asks (flights, tickets, prices, tonight) are left

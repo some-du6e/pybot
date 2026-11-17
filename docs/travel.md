@@ -15,8 +15,8 @@ the module's `TABLES`). To add a place or a cell, edit the table, not the module
   best_time, transport, transit (system facts: name, biggest station), stay, hotels,
   souvenirs, crafts, food, culture, etiquette, money, language, safety, packing, photo,
   islands, beaches, daytrips, duration, budget, car, plus overview for generic asks.
-- A missing cell falls back to the parent place (kyoto -> japan) and along `FALLBACK`
-  (crafts -> souvenirs, etiquette -> culture, car -> transport, hotels -> stay). With no cell
+- A missing cell falls back to the parent place (kyoto -> japan), then to a gated `FALLBACK`
+  neighbor (crafts -> souvenirs, hotels -> stay, car -> transport that mentions cars). With no cell
   the module stays silent: an answer about another aspect loses.
 - Skipped on purpose: live and booking asks (flights, tickets, prices, tonight), visas and
   vaccines, comparisons of two places, and the user's home town ("I live in London").
@@ -43,6 +43,32 @@ Lessons from the gate:
   destination?"). Plain nouns (cities, regions) need a trip cue or an appeal word, so "the
   biggest cities in Japan" stays geography. A sightseeing verb before an ambiguous name ("do in
   Paris", "stay in Paris") counts as a trip cue. On val these asks were rare: 2 replies moved.
+
+### More cells, merged by place id (task #218)
+
+Besides the region tables, the module merges `CELLS = {place id: {aspect: text}}` from
+`practical_*.py` (tipping, plugs, water, language, driving, dress, budget, meals, money, timezone,
+aurora, blossoms, foliage, monsoon, etiquette), `trip_styles.py` (kids, hidden, romantic,
+theme_parks, shopping) and `places_more.py` (beaches, packing, flight_time, transit gap fills).
+A key may live in only one file; `tests/test_travel_practical.py` checks ids, aspects, collisions
+and the 300-character cap.
+
+- Cell lookup: the aspect's own cell on the place or its nearest ancestor first (Rome's dress ask gets
+  Italy's dress cell), then a `FALLBACK` neighbor, which answers only when its text matches the pair's
+  check (car -> a getting-around cell that mentions cars; monsoon -> a best-time cell that mentions
+  rain). Otherwise the module stands down.
+- Practical asks (`PRACTICAL_ASPECTS`) are facts about the place: no trip cue needed, "in Paris" is
+  enough for an ambiguous name, and they hold for people who live there or are moving there.
+- A seasonal sight in a when-ask takes over from best_time ("When can I see the northern lights?").
+  Trip styles take over from the plainer aspect they come with (`STYLES`): theme parks and shopping
+  in the ask, hidden gems in the ask, kids or romance anywhere in the message.
+- Time zones: one place gets its cell (offsets from New York and Los Angeles); two places get a
+  computed answer from `time_zones.py` (UTC offset plus daylight-saving rule, January vs July).
+
+What the gate showed: the practical cells (about 250) and the beaches, packing, romantic, theme-park,
+flight-time, transit, shopping and currency batches changed no dev or val reply. Dev and val
+rarely ask those, but gold has 1000 prompts. One val reply moved with the kids, hidden-gems and
+vacation-rental asks, and one dev reply with time zones (a New York and California time difference).
 
 ## Trip kinds, no place named (knowledge/lists/travel_trips.py)
 
@@ -75,8 +101,8 @@ What the gate showed on the 1198 dev and val prompts:
   "backpacking" took hiking trails and "seniors" took places for seniors to live. A merged row's
   "bachelor*" also took careers for a bachelor's degree. Probe every trigger word in non-travel
   sentences before you merge a row.
-- Not on main: a `shopping` aspect for streets, malls and markets, separate from souvenirs. Today
-  "Where's the best shopping in Paris?" gets the Paris souvenir list.
+- A `shopping` aspect (streets, malls, markets) is separate from souvenirs: "Where's the best
+  shopping in Paris?" gets the Paris shopping cell, and "shopping for crafts" the crafts cell.
 
 ## Asks travel_destinations leaves to others (L2-w20)
 
