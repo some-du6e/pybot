@@ -50,6 +50,9 @@ CELLS = {
         "etiquette": "In the UK, queue patiently and never cut in, say please, thank you and sorry often, and stand "
                      "on the right on escalators. In pubs, order and pay at the bar, and take turns buying rounds "
                      "if you're with a group.",
+        "money": "The UK uses the pound sterling (£, GBP), and contactless cards and phones work almost "
+                 "everywhere, including buses and the Tube, so you'll need very little cash. Scotland and Northern "
+                 "Ireland print their own notes, which are occasionally refused in England.",
     },
     "scotland": {
         "tipping": "Tipping in Scotland follows UK norms: 10 to 12.5% at restaurants when service isn't on the bill, "
@@ -67,6 +70,8 @@ CELLS = {
         "aurora": "On dark, clear nights from about September to March, the northern lights can appear "
                   "over northern Scotland, best in Shetland, Orkney, Caithness and the Highlands, far from town "
                   "lights. An alert app like AuroraWatch UK tells you when to look.",
+        "money": "Scotland uses the British pound (£), with its own Scottish banknotes alongside Bank of England "
+                 "ones; cards and contactless work almost everywhere, though small Highland shops may prefer cash.",
     },
     "ireland": {
         "tipping": "In Ireland, tip about 10 to 15% in restaurants for table service, unless a service charge is "
@@ -87,6 +92,8 @@ CELLS = {
         "etiquette": "Irish etiquette is relaxed: be friendly and up for a chat, take your turn buying a round if "
                      "you join a group at the pub, and never call Ireland part of Britain or the UK. Queueing "
                      "politely and a simple thanks go a long way.",
+        "money": "Ireland uses the euro (€), while Northern Ireland, which is part of the UK, uses the pound; "
+                 "cards and contactless work almost everywhere, even in pubs and taxis.",
     },
     "italy": {
         "tipping": "Tipping isn't expected in Italy: most restaurants add a coperto (cover charge) of €1 to €3 per "
@@ -171,6 +178,8 @@ CELLS = {
         "meals": "In Portugal, lunch runs from about 12:30 to 2:30 pm and dinner from 7:30 to 10 pm, a little "
                  "earlier than in Spain. The bread, olives and cheese put on the table aren't free: you pay only "
                  "for what you eat.",
+        "money": "Portugal uses the euro (€). Cards are widely accepted, but small cafés, markets and taxis may "
+                 "want cash; Multibanco bank ATMs are everywhere, while Euronet machines charge high fees.",
     },
     "amsterdam": {
         "tipping": "Tipping in the Netherlands is modest: service is included, so round up or leave 5 to 10% at "
@@ -185,6 +194,8 @@ CELLS = {
         "etiquette": "In Amsterdam, never walk in the red bike lanes, don't photograph the windows in the Red Light "
                      "District, and keep cannabis to coffeeshops, since smoking it in the street is banned in the "
                      "old centre. The Dutch are direct, so don't take blunt answers personally.",
+        "money": "The Netherlands uses the euro (€), and cards rule: many shops and cafés are card-only, and a few "
+                 "still refuse credit cards, so a contactless debit card is handy.",
     },
     "germany": {
         "tipping": "In Germany, round up or tip 5 to 10% at restaurants, and say the total you want to pay as you "
@@ -204,6 +215,9 @@ CELLS = {
         "etiquette": "In Germany, be punctual, wait for the green light before crossing even on an empty street, and "
                      "keep Sundays quiet, since shops are closed. Greet with a handshake and Guten Tag, and don't "
                      "mistake direct, no-small-talk service for rudeness.",
+        "money": "Germany uses the euro (€), and it loves cash more than most of Europe: some cafés, bakeries and "
+                 "small restaurants still don't take cards, so carry some cash, though contactless is spreading "
+                 "fast.",
     },
     "switzerland": {
         "tipping": "Tipping isn't expected in Switzerland, since service is included by law; locals round up or "
@@ -221,6 +235,8 @@ CELLS = {
         "budget": "Switzerland is one of Europe's most expensive countries: plan on about CHF 200 to 300 a day per "
                   "person mid-range. A Swiss Travel Pass or Half Fare Card, supermarket picnics from Coop or "
                   "Migros, and free fountain water help.",
+        "money": "Switzerland uses the Swiss franc (CHF), not the euro, though many shops and hotels take euros at "
+                 "a poor rate and give change in francs. Cards and contactless work almost everywhere.",
     },
     "prague": {
         "tipping": "In Czechia, tip about 10% at restaurants and round up in cafés and pubs; tell the server the "
@@ -233,6 +249,9 @@ CELLS = {
         "budget": "Prague is good value: plan on about €70 to €110 a day per person mid-range. Czechia uses the "
                   "koruna (CZK), not the euro, so pay in crowns and avoid exchange booths advertising zero "
                   "commission.",
+        "money": "Czechia uses the Czech koruna (crown, CZK), not the euro. Cards and contactless work almost "
+                 "everywhere; use bank ATMs, and avoid street exchange booths and Euronet ATMs, which give bad "
+                 "rates.",
     },
     "croatia": {
         "tipping": "In Croatia, tipping around 10% at restaurants is appreciated for good service, and rounding up "
@@ -248,6 +267,8 @@ CELLS = {
         "budget": "Croatia uses the euro and costs about €80 to €130 a day per person mid-range, much more in "
                   "Dubrovnik and Hvar in July and August. Konobas (family taverns), slow ferries and June or "
                   "September dates save money.",
+        "money": "Croatia has used the euro (€) since 2023, when it replaced the kuna. Cards work in most places, "
+                 "but keep some cash for small konobas, markets and island ferries.",
     },
     "greece": {
         "tipping": "Tipping in Greece is appreciated but modest: leave 5 to 10% or round up at tavernas, give taxi "
@@ -271,6 +292,9 @@ CELLS = {
         "etiquette": "In Greece, greet with yassas or kalimera, and never push an open palm towards someone, which "
                      "is an insult (the moutza). Dress modestly at churches, accept the hospitality you're offered, "
                      "and put toilet paper in the bin, since old pipes clog.",
+        "money": "Greece uses the euro (€). Cards are accepted in most hotels, restaurants and shops, but carry "
+                 "cash for small tavernas, kiosks and island taxis, and use bank ATMs rather than Euronet "
+                 "machines.",
     },
     "iceland": {
         "tipping": "Tipping isn't expected in Iceland, since service is included in prices, though leaving a little "
@@ -290,6 +314,8 @@ CELLS = {
         "etiquette": "In Iceland, shower without a swimsuit before entering geothermal pools (it's required), "
                      "never drive off-road, stay behind the ropes at waterfalls and black-sand beaches, and don't "
                      "walk on the moss. Icelanders are informal, go by first names and don't expect tips.",
+        "money": "Iceland uses the Icelandic króna (ISK), but you'll barely need cash: cards and phones work "
+                 "everywhere, even for small purchases, and unstaffed gas stations need a card with a PIN.",
     },
     "istanbul": {
         "tipping": "In Turkey, tip about 5 to 10% at restaurants in cash, round up taxi fares, and tip hammam "
@@ -309,6 +335,8 @@ CELLS = {
         "etiquette": "In Turkey, take off your shoes in homes and mosques, accept the tea you're offered, and haggle "
                      "with a smile in the Grand Bazaar. Cover your shoulders and knees at mosques, and keep public "
                      "displays of affection low-key in conservative neighbourhoods.",
+        "money": "Turkey uses the Turkish lira (TRY). Cards are widely accepted in Istanbul, but carry cash for "
+                 "bazaars, taxis and small shops, and pay in lira rather than euros or dollars for better prices.",
     },
     "europe": {
         "tipping": "Tipping in Europe is much smaller than in the US: service is usually included, so round up or "

@@ -137,6 +137,14 @@ PRACTICAL = [
     ("I'm planning a trip to Rome. What's the main metro system called?", "rome.transit", "Termini"),
     ("I'm visiting Washington DC. What's the name of the subway system?", "washington_dc.transit", "Metrorail"),
     ("I'm planning a trip to Singapore. How many MRT lines are there?", "singapore.transit", "six lines"),
+    # where to shop, and what currency to bring
+    ("I'm planning a trip to Paris. Where's the best place to go shopping?", "paris.shopping", "Galeries Lafayette"),
+    ("I'm going to Tokyo next month. Where should I go shopping?", "tokyo.shopping", "Ginza"),
+    ("I'm visiting Istanbul. Any tips for shopping at the Grand Bazaar?", "istanbul.shopping", "haggle"),
+    ("I'm planning a trip to Mexico. Where can I go shopping for crafts?", "mexico.crafts", "Talavera"),
+    ("I'm planning a trip to Switzerland. What currency do they use?", "switzerland.money", "Swiss franc"),
+    ("I'm going to Peru. Should I bring cash or will cards work?", "peru.money", "sol"),
+    ("What currency is used in the Czech Republic?", "prague.money", "koruna"),
     # vacation rentals and B&Bs are where-to-stay asks
     ("I'm going to Paris next month and want to rent an apartment. Any tips?", "paris.stay", "Marais"),
     ("I'm planning a trip to Bali and want to stay in a villa. Any suggestions?", "bali.stay", "Ubud"),

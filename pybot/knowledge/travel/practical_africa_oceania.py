@@ -34,6 +34,8 @@ CELLS = {
                    "bridges as signed.",
         "budget": "New Zealand costs about NZ$200 to $300 a day per person mid-range; campervans and holiday parks "
                   "save money.",
+        "money": "New Zealand uses the New Zealand dollar (NZD), and cards and contactless work almost everywhere, "
+                 "even at small cafés, though some places add a small card surcharge.",
     },
     "egypt": {
         "tipping": "In Egypt, tipping (baksheesh) is expected for almost every service: leave about 10% at "
@@ -48,6 +50,8 @@ CELLS = {
         "dress": "At mosques in Egypt, cover your shoulders, arms and legs, women cover their hair with a scarf, and "
                  "everyone takes off their shoes. Elsewhere, loose clothing that covers shoulders and knees is "
                  "respectful and keeps the sun off.",
+        "money": "Egypt uses the Egyptian pound (EGP). Cash is king for taxis, markets and tips, so carry small "
+                 "notes; hotels and bigger restaurants take cards, and ATMs are common in cities.",
     },
     "morocco": {
         "tipping": "Tipping is customary in Morocco: leave about 10% at restaurants, a few dirhams at cafés, and tip "
@@ -67,6 +71,9 @@ CELLS = {
         "etiquette": "In Morocco, greet with salam alaykum, use your right hand to eat and give things, haggle with "
                      "a smile in the souks, and ask before photographing people, who may expect a small tip. During "
                      "Ramadan, avoid eating or drinking in public in the daytime.",
+        "money": "Morocco uses the dirham (MAD), a closed currency you get on arrival from ATMs or exchange "
+                 "offices. You need cash in the souks, taxis and small restaurants, while riads and big hotels "
+                 "take cards.",
     },
     "south_africa": {
         "tipping": "In South Africa, tip 10 to 15% at restaurants, a few rand to car guards and petrol attendants, "
@@ -80,6 +87,8 @@ CELLS = {
         "driving": "South Africa drives on the left, and an English-language US licence is accepted. Keep doors "
                    "locked and windows up in cities, avoid driving after dark in remote areas, and watch for "
                    "animals on rural roads.",
+        "money": "South Africa uses the rand (ZAR). Cards and contactless are accepted almost everywhere, even at "
+                 "markets, but carry some cash for tips to car guards and petrol attendants.",
     },
     "safari": {
         "tipping": "On safari, tip your guide about $10 to $20 per person per day and the camp staff about $5 to $10 "
@@ -99,5 +108,8 @@ CELLS = {
                      "says so, don't call out to or feed animals, and keep a respectful distance. Ask before "
                      "photographing people, especially in Maasai villages, and follow your camp's rules about "
                      "walking at night.",
+        "money": "On safari, US dollars are widely used for tips and some park fees in Kenya and Tanzania (bring "
+                 "newer bills, printed after 2009), and lodges take cards; South Africa, Botswana and Namibia have "
+                 "their own currencies, and cards work well there.",
     },
 }

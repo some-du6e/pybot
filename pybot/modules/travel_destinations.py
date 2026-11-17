@@ -107,8 +107,13 @@ ASPECTS = [
     ("photo", [r"photo\w*", r"camera\w*", r"lens(es)?", r"pictures?", r"\bpics\b", r"instagram\w*", r"videos?", r"selfies?",
                r"\bdrone\w*"]),
     ("crafts", [r"crafts?", r"handicrafts?", r"handmade", r"artisan\w*"]),
+    # Where to shop (streets, malls, markets); what to bring home is souvenirs.
+    ("shopping", [r"shopping", r"(go|going|went) shop\w*", r"(where|best places?|good places?|best areas?|best streets?)"
+                  r" (to|for) (shop|go shopping|buy clothes)", r"(department|designer|luxury|vintage|thrift) (stores?"
+                  r"|shops|boutiques)", r"malls?", r"boutiques", r"flea markets?", r"bazaars?", r"souks?",
+                  r"outlets? (malls?|stores?|shopping|villages?)"]),
     ("souvenirs", [r"souvenirs?", r"keepsakes?", r"mementos?", r"bring (back|home)", r"take (back|home)",
-                   r"what (to|should i|can i|should we|can we) buy", r"things to buy", r"\bshopping\b",
+                   r"what (to|should i|can i|should we|can we) buy", r"things to buy",
                    r"gifts? (to bring|from|for (my )?(family|friends|coworkers|colleagues|people) back)"]),
     ("car", [r"rent(ing)? a car", r"car rentals?", r"rental cars?", r"hire a car", r"car hire", r"need a car",
              r"(types|kinds) of cars?", r"cars? (are )?available", r"\bdriv(e|ing)\b", r"road trip"]),
@@ -252,6 +257,7 @@ FALLBACK = {
     "foliage": [("best_time", r"\b(foliage|(autumn|fall|maple|red) leaves|(autumn|fall) colou?rs)\b")],
     "monsoon": [("best_time", r"\b(monsoons?|rain\w*|wet season|green season|hurricanes?|typhoons?|cyclones?)\b")],
     "kids": [("attractions", None)],
+    "shopping": [("souvenirs", r"\b(markets?|shops?|stores?|malls?|bazaars?|souks?|streets?|districts?)\b")],
     "romantic": [("attractions", None)],
     "theme_parks": [("kids", _PARK_WORDS), ("attractions", _PARK_WORDS)],
 }
@@ -263,7 +269,7 @@ SEASONAL = ("aurora", "blossoms", "foliage", "monsoon")
 # Trip styles named anywhere in the ask win over the plainer aspect they come with: "What are some
 # family-friendly attractions?" wants the kids cell, "any hidden gems worth seeing?" the off-the-
 # beaten-path one. Without a kids cell the attractions cell still answers (FALLBACK).
-STYLES = (("theme_parks", ("attractions", "culture", "kids")), ("hidden", ("attractions", "beaches", "daytrips", "culture")),
+STYLES = (("theme_parks", ("attractions", "culture", "kids")), ("shopping", ("attractions",)), ("hidden", ("attractions", "beaches", "daytrips", "culture")),
           ("kids", ("attractions", "culture")), ("romantic", ("attractions", "culture")))
 # Kids count anywhere in the message ("We're taking the kids to Hawaii. What should we do?"), and a
 # bare ask ("Any tips?") with kids in it gets the kids cell. A bare ask otherwise takes its aspect from
@@ -568,6 +574,9 @@ class TravelDestinations(object):
                     and find_aspect(turn.text if anywhere else focus, (style,)):
                 aspect = style
                 break
+        # "Where can I go shopping for crafts?" names what to buy: the crafts or souvenir cell answers.
+        if aspect == "shopping":
+            aspect = find_aspect(focus, ("crafts", "souvenirs")) or aspect
         if aspect is not None:
             if not (trip or in_focus or aspect in TRIP_ASPECTS or aspect in PRACTICAL_ASPECTS):
                 return []

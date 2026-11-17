@@ -16,6 +16,10 @@ CELLS = {
                     "wander the Île Saint-Louis, and book a candlelit dinner in Le Marais or Saint-Germain.",
         "theme_parks": "Disneyland Paris is about 40 minutes from central Paris on the RER A, with two parks side "
                        "by side, and Parc Astérix, north of the city, has France's best roller coasters.",
+        "shopping": "For shopping in Paris, head to the department stores Galeries Lafayette and Printemps on "
+                    "Boulevard Haussmann (with a free rooftop), luxury boutiques on Avenue Montaigne and "
+                    "Rue du Faubourg Saint-Honoré, independent designers and vintage in Le Marais, and the "
+                    "Saint-Ouen flea market at weekends.",
     },
     "france": {
         "hidden": "For a quieter France, try the Dordogne's castles and cliff villages, Alsace's wine route, the "
@@ -28,6 +32,9 @@ CELLS = {
         "hidden": "Lesser-known London gems include Sir John Soane's Museum, Leighton House, the canals of Little "
                   "Venice, Columbia Road Flower Market on Sundays, Highgate Cemetery and the free views from the Sky "
                   "Garden (book ahead).",
+        "shopping": "London's best shopping is on Oxford Street for big chains and Selfridges, Regent Street and "
+                    "Liberty, Covent Garden, Harrods in Knightsbridge, Carnaby Street, and markets like Camden, "
+                    "Portobello Road and Borough for food.",
     },
     "uk": {
         "hidden": "For a less touristy Britain, try Northumberland's castles and empty beaches, the Peak District, "
@@ -44,11 +51,17 @@ CELLS = {
         "romantic": "Italy's most romantic spots are Venice by gondola, Positano and Ravello on the Amalfi Coast, "
                     "the lakeside villas of Lake Como, Tuscany's hill towns and vineyards, and Rome's Trevi "
                     "Fountain at night.",
+        "shopping": "Italy's shopping capital is Milan, with the Quadrilatero della Moda and the Galleria Vittorio "
+                    "Emanuele II; Florence is best for leather, Rome has Via del Corso and Via Condotti, and "
+                    "outlets like The Mall near Florence sell designer brands for less.",
     },
     "rome": {
         "hidden": "Beyond Rome's classics, try the Quartiere Coppedè, the Aventine Keyhole view of St. Peter's, the "
                   "layered underground of the Basilica di San Clemente, Testaccio's food market, and a walk along "
                   "the ancient Appian Way.",
+        "shopping": "Rome's shopping streets are Via Condotti for luxury brands below the Spanish Steps, Via del "
+                    "Corso for high-street fashion, Monti and Via del Governo Vecchio for vintage and independent "
+                    "boutiques, and the Porta Portese flea market on Sunday mornings.",
     },
     "spain": {
         "kids": "Spain is very family-friendly, and kids are welcome everywhere, even at late dinners. Try "
@@ -60,6 +73,9 @@ CELLS = {
     "barcelona": {
         "hidden": "Barcelona's quieter corners include the Bunkers del Carmel for sunset views, the squares of "
                   "Gràcia, the Art Nouveau Hospital de Sant Pau, Montjuïc's gardens and the Poblenou neighbourhood.",
+        "shopping": "Barcelona's best shopping is on Passeig de Gràcia for luxury brands and Gaudí views, Portal "
+                    "de l'Àngel for high-street chains, El Born and Gràcia for independent boutiques, and La "
+                    "Boqueria market off La Rambla for food.",
     },
     "portugal": {
         "hidden": "Off Portugal's beaten track, explore the Alentejo's cork forests and Évora, the schist villages "
@@ -95,11 +111,17 @@ CELLS = {
                        "anywhere, Universal Studios Japan in Osaka with Super Nintendo World and the Wizarding "
                        "World of Harry Potter, and Fuji-Q Highland's record-breaking roller coasters near Mount "
                        "Fuji.",
+        "shopping": "Japan's best shopping cities are Tokyo (Ginza for luxury, Shibuya and Harajuku for fashion, "
+                    "Akihabara for electronics and anime), Osaka's Shinsaibashi and Namba, and Kyoto's Nishiki "
+                    "Market and Teramachi arcades; show your passport for tax-free shopping.",
     },
     "tokyo": {
         "hidden": "Tokyo's quieter side includes the old-style Yanaka neighbourhood, Shimokitazawa's thrift shops "
                   "and cafés, the leafy Todoroki Valley, Koenji's tiny music bars, and the Rikugien and Kiyosumi "
                   "gardens.",
+        "shopping": "Tokyo's best shopping is in Ginza for luxury and department stores, Shibuya and Harajuku's "
+                    "Takeshita Street for youth fashion, Omotesando for designer flagships, Akihabara for "
+                    "electronics and anime, and Don Quijote stores for cheap, fun everything.",
     },
     "kyoto": {
         "hidden": "To escape Kyoto's crowds, visit Ohara's temples, the moss garden at Gio-ji, the mountain hike "
@@ -112,6 +134,9 @@ CELLS = {
                 "markets full of snacks.",
         "hidden": "Beyond Bangkok and Phuket, try Pai and Chiang Rai in the north, quiet islands like Koh Lanta, "
                   "Koh Mook and Koh Kood, Khao Sok's floating lake bungalows, and the temples and food of Isan.",
+        "shopping": "Bangkok's best shopping is at the Chatuchak Weekend Market, with thousands of stalls, the "
+                    "Siam malls (Siam Paragon, CentralWorld, MBK for bargains), ICONSIAM by the river and the "
+                    "night markets; in Chiang Mai, don't miss the Sunday Walking Street.",
     },
     "bali": {
         "kids": "Bali is great with kids: the Bali Safari and Marine Park, Waterbom Bali in Kuta, the Ubud Monkey "
@@ -132,6 +157,9 @@ CELLS = {
         "romantic": "For romance in New York, walk the Brooklyn Bridge at sunset, row a boat or take a carriage "
                     "ride in Central Park, see the city lights from Top of the Rock, catch a Broadway show and end "
                     "with dinner in the West Village.",
+        "shopping": "New York's best shopping is on Fifth Avenue for flagships and Saks, SoHo for brands and "
+                    "boutiques, Madison Avenue for luxury, Macy's in Herald Square, and Williamsburg in Brooklyn "
+                    "for vintage and indie shops, plus Chelsea Market for browsing.",
     },
     "hawaii": {
         "kids": "Hawaii is perfect with kids: snorkelling with turtles at Hanauma Bay on Oahu, a luau, the Pearl "
@@ -191,10 +219,16 @@ CELLS = {
         "theme_parks": "LA's big theme parks are Disneyland and Disney California Adventure in Anaheim, Universal "
                        "Studios Hollywood with its studio tour and Super Nintendo World, Six Flags Magic Mountain "
                        "for roller coasters, and Knott's Berry Farm.",
+        "shopping": "LA's best shopping is on Rodeo Drive in Beverly Hills for luxury, The Grove and Melrose "
+                    "Avenue for fashion, Abbot Kinney in Venice for independent shops, and the Rose Bowl Flea "
+                    "Market on the second Sunday of each month.",
     },
     "korea": {
         "theme_parks": "Seoul's big theme parks are Lotte World, the world's largest indoor theme park, and "
                        "Everland, about an hour south, with Korea's best roller coasters and a safari.",
+        "shopping": "Seoul's best shopping is in Myeongdong for Korean skincare, Dongdaemun's late-night fashion "
+                    "malls, Hongdae for indie fashion, Garosu-gil in Gangnam for designer boutiques, and the big "
+                    "department stores, with tax refunds for tourists.",
     },
     "china": {
         "theme_parks": "China's top theme parks are Shanghai Disneyland and Universal Beijing Resort, plus Hong "
@@ -204,9 +238,30 @@ CELLS = {
         "theme_parks": "Dubai's theme parks include IMG Worlds of Adventure (indoors), Dubai Parks and Resorts "
                        "with Motiongate and Legoland, and the Aquaventure and Wild Wadi water parks; Ferrari World "
                        "and Warner Bros. World are on Yas Island in Abu Dhabi.",
+        "shopping": "Dubai is a shopping capital: the Dubai Mall next to the Burj Khalifa, Mall of the Emirates "
+                    "with its indoor ski slope, the gold and spice souks in Deira for bargaining, and the Dubai "
+                    "Shopping Festival's big sales from mid-December to January.",
     },
     "singapore": {
         "theme_parks": "Singapore's Universal Studios is on Sentosa Island, next to the S.E.A. Aquarium and "
                        "Adventure Cove Waterpark, and the Night Safari is another family favourite.",
+        "shopping": "Singapore's shopping centres on Orchard Road's malls, like ION Orchard and Takashimaya, the "
+                    "luxury shops at Marina Bay Sands, and bargains in Chinatown, Bugis Street and Little India's "
+                    "Mustafa Centre, which is open 24 hours.",
+    },
+    "istanbul": {
+        "shopping": "Istanbul's classic shopping is the Grand Bazaar, with thousands of shops selling carpets, "
+                    "lamps, ceramics and leather (haggle politely), and the Spice Bazaar for Turkish delight; for "
+                    "modern shopping, try İstiklal Avenue and Nişantaşı.",
+    },
+    "morocco": {
+        "shopping": "Morocco's best shopping is in the souks of Marrakech's medina and Fes's old town, for rugs, "
+                    "leather, lanterns, ceramics and argan oil; haggle with a smile, starting at about a third of "
+                    "the first price.",
+    },
+    "las_vegas": {
+        "shopping": "Las Vegas shopping centres on the Strip's malls: the Forum Shops at Caesars, the Grand Canal "
+                    "Shoppes at the Venetian, the Fashion Show mall, and Crystals for luxury, plus the North and "
+                    "South Premium Outlets for bargains.",
     },
 }

@@ -74,6 +74,9 @@ CELLS = {
         "etiquette": "In Bali, use your right hand to give and receive things, dress modestly away from the beach, "
                      "don't touch anyone's head, and step around the offerings on the pavement. Wear a sarong at "
                      "temples, and keep calm and smiling when you bargain.",
+        "money": "Bali uses the Indonesian rupiah (IDR), with big numbers: a simple meal might cost 50,000 rupiah. "
+                 "Cards work in hotels and nicer restaurants, but carry cash for warungs, markets and drivers, and "
+                 "use ATMs attached to banks.",
     },
     "vietnam": {
         "tipping": "Tipping isn't required in Vietnam, but it's appreciated: leave small change or 5 to 10% at nicer "
@@ -93,6 +96,9 @@ CELLS = {
         "etiquette": "In Vietnam, dress modestly at temples, take off your shoes in homes, use both hands to give or "
                      "receive things from elders, and keep your cool when bargaining, since losing your temper "
                      "means losing face.",
+        "money": "Vietnam uses the dong (VND), with notes up to 500,000 dong (about $20). Cash rules at street "
+                 "stalls, markets and taxis, while hotels and nicer restaurants take cards; the blue 20,000 and "
+                 "500,000 notes look alike, so check before you pay.",
     },
     "korea": {
         "tipping": "Tipping isn't expected in South Korea, and people may be puzzled if you leave extra; upscale "
@@ -115,6 +121,8 @@ CELLS = {
         "etiquette": "In South Korea, bow slightly when greeting, use both hands to give or receive things "
                      "(especially with elders), take off your shoes in homes and some restaurants, and let the "
                      "eldest start eating first. Don't stick chopsticks upright in rice.",
+        "money": "South Korea uses the won (KRW). Cards and phones work almost everywhere, even in taxis and "
+                 "markets, but carry some cash for street food, and use a T-money card for transport.",
     },
     "china": {
         "tipping": "Tipping isn't customary in China and may even be refused in restaurants; the exception is "
@@ -162,6 +170,9 @@ CELLS = {
         "etiquette": "In India, greet with namaste, use your right hand to eat and to give or take things, take off "
                      "your shoes at temples and homes, and dress modestly, covering shoulders and knees. Public "
                      "displays of affection are frowned on, and it's polite to ask before photographing people.",
+        "money": "India uses the rupee (₹, INR). Cash is still essential for street food, rickshaws and markets, "
+                 "while hotels and restaurants take cards; visitors can't bring rupees in from abroad, so use an "
+                 "ATM on arrival.",
     },
     "singapore": {
         "tipping": "Tipping isn't expected in Singapore: restaurants add a 10% service charge plus GST, and nobody "
@@ -176,6 +187,8 @@ CELLS = {
         "etiquette": "Singapore is strict about rules: no littering, no eating or drinking on the MRT, no "
                      "jaywalking, and chewing gum isn't sold, all with real fines. At hawker centres, a packet of "
                      "tissues on a table means the seat is taken.",
+        "money": "Singapore uses the Singapore dollar (SGD), and cards and contactless work almost everywhere, "
+                 "including the MRT; some hawker stalls take only cash or QR payments, so carry a little cash.",
     },
     "dubai": {
         "tipping": "In Dubai, many restaurants add a service charge, but tipping another 10 to 15% is common; round "
@@ -193,6 +206,8 @@ CELLS = {
                    "and the old town, plus swimwear for the beach and pool, sunglasses, a hat and high-SPF "
                    "sunscreen. Bring a light layer or scarf, since malls, taxis and the metro are strongly "
                    "air-conditioned.",
+        "money": "Dubai uses the UAE dirham (AED), pegged to the US dollar at about 3.67; cards are accepted "
+                 "almost everywhere, but carry some cash for the souks, small shops and the abra water taxis.",
     },
     "maldives": {
         "tipping": "Maldives resorts add a 10% service charge, but many guests also tip their butler, room "
@@ -206,5 +221,7 @@ CELLS = {
         "monsoon": "The Maldives' wet southwest monsoon runs from about May to October, bringing more rain, wind "
                    "and choppy seas, while December to April is the dry, sunny season. The wet months are cheaper "
                    "and still warm.",
+        "money": "The Maldives uses the rufiyaa (MVR), but resorts price everything in US dollars and charge it to "
+                 "your room, so you rarely need cash; bring small US bills for tips.",
     },
 }

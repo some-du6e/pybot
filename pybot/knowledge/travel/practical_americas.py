@@ -48,6 +48,8 @@ CELLS = {
         "budget": "Costa Rica is pricier than most of Central America: plan on about $80 to $150 a day per person "
                   "mid-range. Eat at local sodas, where a casado plate costs $8 to $12, and use shuttles or buses "
                   "instead of a rental car.",
+        "money": "Costa Rica uses the colón (CRC), but US dollars are widely accepted in tourist areas, and cards "
+                 "work in hotels and most restaurants; carry small bills in colones for sodas, buses and markets.",
     },
     "peru": {
         "tipping": "In Peru, tip about 10% at restaurants if service isn't included, and plan to tip your guides, "
@@ -63,6 +65,8 @@ CELLS = {
                    "and the best time for Machu Picchu.",
         "budget": "Peru is good value: plan on about $50 to $90 a day per person mid-range, plus the train and "
                   "entry tickets for Machu Picchu, which can add $150 or more.",
+        "money": "Peru uses the sol (PEN). Cards work in hotels and nicer restaurants in Lima and Cusco, but carry "
+                 "cash in soles for markets, taxis and small towns, with a few clean US dollars as a backup.",
     },
     "canada": {
         "tipping": "Tipping in Canada works like in the US: 15 to 20% at restaurants, a dollar or two per drink at "
@@ -82,6 +86,8 @@ CELLS = {
                    "Mont-Tremblant, Ontario's Algonquin Park and Nova Scotia's Cabot Trail.",
         "budget": "Canada costs about CA$150 to $250 a day per person mid-range, more in Vancouver, Toronto and "
                   "Banff in summer.",
+        "money": "Canada uses the Canadian dollar (CAD), nicknamed the loonie, and cards and tap payments work "
+                 "almost everywhere; US dollars are sometimes accepted near the border, but at poor rates.",
     },
     "alaska": {
         "aurora": "Fairbanks is one of the best places on earth to see the northern lights, from late August "
@@ -107,6 +113,9 @@ CELLS = {
         "monsoon": "Atlantic hurricane season runs from June 1 to November 30 and peaks from mid-August to October, "
                    "so many travellers avoid September. Aruba, Bonaire and Curaçao sit south of the hurricane belt, "
                    "and travel insurance is worth it in season.",
+        "money": "Most Caribbean islands accept US dollars, and Puerto Rico, the US Virgin Islands and Turks and "
+                 "Caicos use them officially; others have their own currency, like the Jamaican dollar or the "
+                 "Dominican peso, and cards work at resorts.",
     },
     "nyc": {
         "etiquette": "New York etiquette is about keeping things moving: walk briskly and step aside if you stop, "
