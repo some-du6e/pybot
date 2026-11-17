@@ -20,9 +20,9 @@ PAIRS = [
     {"id": "lang.spanish_french",
      "sides": [["spanish"], ["french"]],
      "not": _NOT,
-     "answer": "Spanish is spoken in Spain, Mexico and most of Central and South America, by about 500 million native "
-               "speakers, while French is spoken in France, Canada, Belgium, Switzerland and much of West and "
-               "Central Africa. Spanish is usually a bit easier for English speakers since it's spelled the way it "
+     "answer": "With about 500 million native speakers, Spanish runs from Mexico to Argentina plus Spain itself, while "
+               "French takes you to Paris, Quebec, Brussels, Geneva and a big part of Africa, from Senegal to Congo. "
+               "Spanish is usually a bit easier for English speakers since it's spelled the way it "
                "sounds; French has silent letters and trickier vowels."},
     {"id": "lang.spanish_german",
      "sides": [["spanish"], ["german"]],
@@ -34,31 +34,30 @@ PAIRS = [
     {"id": "lang.french_german",
      "sides": [["french"], ["german"]],
      "not": _NOT,
-     "answer": "French is a Romance language spoken in France, Canada, Belgium, Switzerland and much of Africa, and it "
-               "shares lots of vocabulary with English. German is spoken by about 95 million people in Germany, "
-               "Austria and Switzerland, with a more phonetic spelling but harder grammar: three genders and four "
-               "cases. French is usually quicker to learn, about 30 weeks against 36."},
+     "answer": "French lent English thousands of words, so its vocabulary feels familiar, and it reaches from Quebec to "
+               "West Africa. German counts about 95 million native speakers, centered on Berlin, Vienna and Zurich, "
+               "and spells more phonetically, but its grammar is tougher, with three genders and four cases. French is usually quicker to learn, about 30 weeks against 36."},
     {"id": "lang.spanish_italian",
      "sides": [["spanish"], ["italian"]],
      "not": _NOT,
      "answer": "Spanish and Italian are close cousins with much of their vocabulary and grammar in common, and both are "
-               "spelled almost exactly as they sound. " + _ROMANCE + " Spanish has about 500 million native speakers "
-               "across Spain and Latin America; Italian has about 65 million, mostly in Italy, and suits art, food "
-               "and travel lovers."},
+               "spelled almost exactly as they sound. " + _ROMANCE + " Spanish gets you much further, with about "
+               "500 million native speakers against Italian's 65 million, but Italian rewards lovers of opera, art, "
+               "food and trips to Italy."},
     {"id": "lang.french_italian",
      "sides": [["french"], ["italian"]],
      "not": _NOT,
-     "answer": "French and Italian share a lot of vocabulary, but Italian is easier to pronounce and spell, since nearly "
-               "every letter is spoken, while French has many silent endings and nasal vowels. French reaches further, as "
-               "an official language in about 29 countries across Europe, Canada and Africa; Italian is spoken by "
-               "about 65 million people, mostly in Italy."},
+     "answer": "French and Italian share a lot of vocabulary, but Italian is easier to pronounce and spell, since nearly"
+               " every letter is sounded, while French has many silent endings and nasal vowels. French reaches further,"
+               " with official status in about 29 countries; Italian's roughly 65 million native speakers live mostly in"
+               " Italy and southern Switzerland."},
     {"id": "lang.spanish_portuguese",
      "sides": [["spanish"], ["portuguese"]],
      "not": _NOT,
-     "answer": "Spanish and Portuguese are very close on paper, sharing most of their vocabulary, so speakers of one can "
-               "often read the other. The sounds differ more: Portuguese has nasal vowels like 'ão' and many more "
-               "vowel sounds, so it's harder to understand by ear. Spanish covers most of Latin America and Spain; "
-               "Portuguese is spoken by about 250 million people, mainly in Brazil and Portugal."},
+     "answer": "On paper they're very close, sharing most of their vocabulary, so a reader of one can often follow the "
+               "other. By ear they differ more: Portuguese has nasal vowels like 'ão' and many more vowel sounds. Brazil"
+               " alone gives Portuguese about 215 million speakers, while Spanish is the language of nearly every other "
+               "Latin American country."},
     {"id": "lang.japanese_korean",
      "sides": [["japanese"], ["korean"]],
      "not": _NOT,
@@ -97,46 +96,46 @@ PAIRS = [
     {"id": "lang.german_dutch",
      "sides": [["german"], ["dutch", "flemish"]],
      "not": _NOT,
-     "answer": "Dutch and German are close relatives, and Dutch often sounds like a mix of English and German. Dutch "
-               "grammar is simpler, with no case endings and only two genders in practice, while German has three "
-               "genders and four cases. German has about 95 million native speakers; Dutch about 25 million in the "
-               "Netherlands, Belgium and Suriname."},
+     "answer": "Dutch and German are close relatives, and Dutch often sounds like a mix of English and German. Its "
+               "grammar is simpler, with no case endings and only two genders in practice, against German's three "
+               "genders and four cases. German counts about 95 million native speakers; Dutch about 25 million, in the "
+               "Netherlands, Flanders and Suriname."},
     {"id": "lang.mandarin_cantonese",
      "sides": [["mandarin", "mandarin chinese", "putonghua"], ["cantonese"]],
      "not": _NOT,
-     "answer": "Mandarin and Cantonese are both Chinese, but spoken they're as different as Spanish and French. Mandarin "
-               "is the official language of China and Taiwan, with over 900 million native speakers and four tones; "
-               "Cantonese is spoken in Hong Kong, Macau and Guangdong, with six tones. They share most written "
-               "characters, though Hong Kong uses traditional ones and mainland China simplified."},
+     "answer": "Both are Chinese, but spoken aloud they're about as far apart as Spanish and French. Mandarin, the "
+               "standard in mainland China and Taiwan, has four tones and over 900 million native speakers; Cantonese, "
+               "the everyday tongue of Hong Kong, Macau and Guangdong, has six. They share most written characters, "
+               "though Hong Kong keeps the traditional forms and the mainland uses simplified ones."},
     {"id": "lang.spanish_latin",
      "sides": [["spanish"], ["latin"]],
      "not": _NOT + ["latin america*", "latin american", "latino", "latina", "latinx", "latin music", "latin dance*",
                     "pig latin"],
-     "answer": "Spanish is a living language you can speak with about 500 million people, useful for travel, work and "
-               "everyday conversation. Latin isn't spoken anymore, but it's the root of Spanish, French and Italian "
-               "and of most English academic words, so it builds vocabulary and grammar skills that help in science, "
-               "law and medicine. Choose Spanish for speaking, Latin for word roots and reading."},
+     "answer": "Spanish lets you talk with about 500 million native speakers, so it pays off for travel, work and "
+               "everyday conversation. Latin has no native speakers left, but it's the parent of Spanish, French and "
+               "Italian and the source of most English academic words, which helps in science, law and medicine. Choose "
+               "Spanish for speaking, Latin for word roots and reading."},
     {"id": "lang.spanish_asl",
      "sides": [["spanish"], ["asl", "american sign language", "sign language"]],
      "not": _NOT,
-     "answer": "Spanish is spoken by about 40 million people in the US alone and opens up travel across Latin America "
-               "and Spain. American Sign Language is a full language with its own grammar, using handshapes, "
-               "movement and facial expression, and it connects you with Deaf communities in the US and Canada. Many "
-               "high schools and colleges accept ASL for the language requirement, but check yours first."},
+     "answer": "About 40 million people in the US speak Spanish at home, and it opens up travel across Latin America and"
+               " Spain. American Sign Language has its own grammar, built from handshapes, movement and facial "
+               "expression, and it connects you with Deaf communities in the US and Canada. Many high schools and "
+               "colleges accept ASL for the language requirement, but check yours first."},
     {"id": "lang.spain_latin_american_spanish",
      "sides": [["castilian", "castilian spanish", "spain spanish", "spanish from spain", "spanish in spain",
                 "european spanish", "spanish of spain"],
                ["latin american spanish", "mexican spanish", "spanish in mexico", "spanish from mexico",
                 "spanish in latin america", "spanish in south america", "south american spanish"]],
-     "answer": "They're the same language and fully understandable to each other, like British and American English. "
-               "Spain uses 'vosotros' for 'you all', where Latin America says 'ustedes', and many Spaniards say "
-               "'z' and soft 'c' like English 'th'. Some everyday words differ too, like coche and carro for car, "
-               "or ordenador and computadora for computer."},
+     "answer": "Speakers from Madrid and Mexico City understand each other easily, much like British and American "
+               "English speakers. Spain uses 'vosotros' for 'you all', where Latin America says 'ustedes', and many "
+               "Spaniards say 'z' and soft 'c' like English 'th'. Some everyday words differ too, like coche and carro "
+               "for car, or ordenador and computadora for computer."},
     {"id": "lang.european_brazilian_portuguese",
      "sides": [["european portuguese", "portuguese from portugal", "portuguese in portugal", "portugal portuguese"],
                ["brazilian portuguese", "portuguese in brazil", "portuguese from brazil", "brazil portuguese"]],
-     "answer": "They're one language with different accents and some vocabulary, like British and American English. "
-               "Brazilian Portuguese sounds more open and melodic, while European Portuguese swallows unstressed "
-               "vowels and sounds more clipped. Brazil uses 'você' for 'you' where Portugal often says 'tu', and with "
-               "about 215 million speakers, Brazilian is the version most courses teach."},
+     "answer": "Lisbon and Rio speak one language with different accents and some different words, like British and "
+               "American English. Brazilian Portuguese sounds more open and melodic, while European Portuguese swallows "
+               "unstressed vowels and sounds more clipped. Brazil uses 'você' for 'you' where Portugal often says 'tu', "
+               "and with about 215 million speakers, Brazil's version is the one most courses teach."},
 ]
