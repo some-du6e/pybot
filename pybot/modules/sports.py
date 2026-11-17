@@ -79,7 +79,8 @@ ASPECTS = [
                  r"leads?|wins? the most|won the most|has won the most|have won the most|has the most|have the most)",
                  r"(best|strongest|top|dominant|leading|greatest|most successful) (\w+ )?(country|countries|nation|nations)"
                  r"(?= at(?= )|$| \?)"]),
-    ("teams", [r"how many teams", r"(best|most successful|greatest|biggest|top|most popular|popular|famous|winningest|most decorated"
+    ("teams", [r"how many teams", r"(which|what) (\w+ ){0,2}(team|teams|club|clubs|franchise|franchises) (is|are|was|were) "
+               r"(the )?(best|greatest|strongest|most successful|top|most dominant|winningest)", r"(best|most successful|greatest|biggest|top|most popular|popular|famous|winningest|most decorated"
                r"|dominant|strongest) (\w+ ){0,2}(teams?|clubs?|franchises?|nations?|countries|country)",
                r"(which|what) (team|club|country|nation|franchise) (has|have|won|is the most|holds)",
                r"which (teams|clubs|countries) (have|won)"]),

@@ -61,6 +61,24 @@ SPORTS = [
            r"(three|3) point record", r"(threes|three pointers|3 pointers) record"],
           "Stephen Curry holds the NBA record for career three-pointers: he passed Ray Allen's 2,973 in 2021 and "
           "became the first to make 4,000 in 2025. He also set the single-season record, 402, in 2015-16."),
+         ([r"most (career )?triple doubles", r"triple doubles? record"],
+          "Russell Westbrook holds the NBA record for career triple-doubles, passing Oscar Robertson's 181 in 2021 and "
+          "going on past 200, and Nikola Jokic is the modern master of them."),
+         ([r"most all ?star (appearances|selections|games|nods)", r"all ?star (record|appearances record)"],
+          "LeBron James holds the record for NBA All-Star selections, well past Kareem Abdul-Jabbar's 19, and he "
+          "started his streak as a 21-year-old in 2005."),
+         ([r"(highest|best) (career )?free throw (percentage|shooter|shooting)", r"best free throw shooter"],
+          "Stephen Curry has the best career free throw percentage in NBA history, about 91%, just ahead of Steve "
+          "Nash, and he also holds the career three-point record."),
+         ([r"longest (championship |title )?drought", r"(gone|waited) the longest (without|for) a (championship|title)"],
+          "The Sacramento Kings have the NBA's longest title drought: their only championship came in 1951, when they "
+          "were the Rochester Royals."),
+         ([r"most watched (nba |basketball )?(game|games|finals)", r"(biggest|largest) (tv )?audience"],
+          "The most-watched NBA game in the US is Game 6 of the 1998 Finals, Michael Jordan's last title-winning shot "
+          "with the Bulls, seen by about 36 million people."),
+         ([r"(city|cities) (has|have|with) the most (nba |basketball )?teams"],
+          "Los Angeles and New York each have two NBA teams, the Lakers and Clippers and the Knicks and Brooklyn Nets; "
+          "every other NBA city has one."),
          ([r"most (career )?rebounds"],
           "Wilt Chamberlain holds the NBA rebounding records: 23,924 in his career and 55 in a single game, against "
           "Bill Russell's Celtics in 1960. Russell is second with 21,620."),
