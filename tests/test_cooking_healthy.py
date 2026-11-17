@@ -55,6 +55,10 @@ NEAR_MISSES = [
     "Can I replace the screen on my phone myself?",
     "Is frozen yogurt a healthy dessert?",
     "What are some healthy dinner ideas?",
+    "What's the healthiest food for my dog?",
+    "Is homemade dog food healthier than kibble?",
+    "Can you recommend a good Italian restaurant in town?",
+    "Where can I get a healthy lunch near my office?",
 ]
 
 

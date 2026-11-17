@@ -229,6 +229,12 @@ PAIRS = [
                "marketing label. True yams are a different plant from Africa and Asia, with rough, "
                "bark-like skin and dry, starchy white flesh, and they can grow huge. Sweet potatoes "
                "have smooth skin and moist, sweet flesh, and the orange ones are rich in vitamin A."},
+    {"id": "herb.cilantro_parsley",
+     "sides": [["cilantro", "coriander leaves", "fresh coriander"], ["parsley", "flat leaf parsley", "italian parsley"]],
+     "answer": "They look alike, but cilantro has a bright, citrusy flavor (soapy to some people) and is used "
+               "in Mexican, Thai, Indian and Vietnamese food, while parsley is milder and grassy, at home in "
+               "Mediterranean and European dishes. To tell them apart, smell them: cilantro is far stronger, "
+               "and its leaves are rounder and more lacy."},
     {"id": "produce.sweet_potato_potato",
      "sides": [["sweet potato", "sweet potatoes"], ["potato", "potatoes", "white potato", "white potatoes",
                                                     "regular potato", "regular potatoes"]],

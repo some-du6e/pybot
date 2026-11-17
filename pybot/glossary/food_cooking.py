@@ -213,6 +213,32 @@ TERMS = [
     {"term": "parchment paper", "aka": ["baking paper"],
      "def": "Parchment paper is a nonstick, heat-resistant paper used to line baking sheets and cake pans, so food "
             "doesn't stick and cleanup is easy. It's oven-safe up to about 220 to 230 °C (425 to 450 °F)."},
+    {"term": "springform pan", "aka": ["springform", "springform tin", "spring form pan"],
+     "def": "A springform pan is a round cake pan with a removable base and a side that unlatches with a clamp, so you "
+            "can release delicate cakes like cheesecake and tortes without turning them upside down. Wrap the outside "
+            "in foil if you bake it in a water bath, since the seam can leak.",
+     "use": "A springform pan is used for cakes you can't flip out of a pan, like cheesecake, tortes, mousse cakes and "
+            "deep-dish quiche: unclip the side and lift it away, leaving the cake on the base. Wrap it in foil for a "
+            "water bath, since the seam can leak."},
+    {"term": "roasting pan", "aka": ["roasting tin", "roaster pan"],
+     "def": "A roasting pan is a large, sturdy pan with low sides, often with a rack, for roasting turkeys, chickens "
+            "and big cuts of meat. The rack lifts the meat so hot air circulates, and the drippings collect "
+            "underneath for gravy.",
+     "use": "A roasting pan is used to roast turkey, whole chickens, hams and large joints of meat, usually on a rack "
+            "so the heat circulates and the drippings collect below for gravy. It's also handy for big batches of "
+            "roasted vegetables or lasagna."},
+    {"term": "double boiler", "aka": ["bain marie", "bain-marie"],
+     "def": "A double boiler is a heatproof bowl or pan set over a pot of barely simmering water, so steam heats the "
+            "food gently. It's used to melt chocolate and to make custards, hollandaise and other delicate sauces "
+            "without scorching them; a heatproof bowl over a saucepan works the same way."},
+    {"term": "ghee", "aka": ["clarified butter"],
+     "def": "Ghee is butter simmered until the milk solids brown and are strained out, leaving a golden fat with a "
+            "nutty flavor and a high smoke point, about 250 °C (480 °F). It's a staple of Indian cooking for frying "
+            "spices, curries and dal, and it keeps for months without refrigeration."},
+    {"term": "shallot", "aka": ["shallots"],
+     "def": "A shallot is a small, mild member of the onion family with coppery skin that grows in clusters of cloves "
+            "like garlic. It tastes sweeter and more delicate than onion, so it's great raw in vinaigrettes or "
+            "cooked into pan sauces; one shallot gives about 2 tablespoons chopped."},
     {"term": "ramekin",
      "def": "A ramekin is a small, round ceramic dish, used for baking individual desserts like crème brûlée and "
             "soufflés, or for serving dips and sauces."},
