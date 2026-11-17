@@ -52,6 +52,9 @@ How the entries are built:
 | stress.py        | work stress, burnout (recovery and prevention), overwhelming workload, dreading work, a mistake at work, mindfulness at work, unwinding after work |
 | balance.py       | boundaries, family time, balance in general, email after hours, saying no, taking time off, exercise, hobbies and self-care around a job |
 | breaks.py        | how long and how often, relaxing, meditating, creative ideas, games with coworkers, short walks |
+| commute.py       | making a commute enjoyable or productive, less stressful, cheaper; why cycle to work (modes in depth are transport's) |
+| environments.py  | what it's like to work in a restaurant, hospital, factory or warehouse, store, construction, call center, lab; first day in each (built on new_job.py's triggers plus a setting group) |
+| performance.py   | improving job performance in general, feeling stuck in a job or career |
 
 - Every entry needs a person or setting at work (`also`) and carries `not` lists for family, school
   and sports. Bare "work" is never a gate word ("how does communication work in bees").
@@ -63,8 +66,12 @@ How the entries are built:
 - Soft-skill entries need a get-better or trouble ask (`HELP`); "What does adaptability mean in a work
   setting?" stays with the glossary, whose adaptability, critical thinking, EQ and leadership terms
   now end with one way to practice (the brief's "a definition plus one way to practice").
+- The Work fallback topics `work.resume`, `work.first_day` and `work.schedule` keep out CV joints, a
+  child's first day of school and "exhausted after my shifts" (tests/test_work_knowledge.py near misses).
 - First round: vendor deadlines 0.08 -> 0.92, coworker and team communication 0.80/0.75 -> 0.95/0.90;
-  only 2 val replies changed, so these asks are rare in val.
+  only 2 val replies changed, so these asks are rare in val. Second round (skills, stress, balance,
+  breaks): 7 better / 2 worse on val. Third round (commute, environments, performance): 3 better / 0
+  worse on val, no dev change.
 
 What the gate showed: the first round (the dev Work asks plus their obvious variants) gained +1.17
 total; later rounds of broader phrasings each changed only one hidden val reply (+0.05 to +0.06), so
