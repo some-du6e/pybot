@@ -15,6 +15,10 @@ expanded: write "do not", not "don't"). A trailing * matches any ending of the l
 "train*" matches train, trains, trained, training. An answer may also be a function
 (turn, ctx) -> str for replies that need the user's own words.
 
+When the ask names its own subject ("I just started a new job. How do I deal with a difficult
+coworker?"), entries that matched the ask rank above entries that matched only the context
+(understanding/focus.py, docs/calibration.md).
+
 Answers to advice asks end with a follow-up question (modules/follow_up.py): the entry's `ask`
 when it has one, else the question of the message's fallback topic, which is often the area
 default ("What kind of pet do you have?" after "my dog..."). Answers to factual asks get none.
