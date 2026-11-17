@@ -56,8 +56,8 @@ SPECIES = [
                "failure), onions, garlic and chives, chocolate, grapes and raisins, alcohol, caffeine and xylitol. "
                "Sago palms, tulips, daffodils and dog flea products with permethrin are toxic too."),
      "grooming": ("Brush a short-haired cat once or twice a week and a long-haired one like a Persian or Maine Coon "
-                  "every day or two, which prevents mats and cuts down on hairballs. Trim her nails every 2 to 3 "
-                  "weeks, and skip baths unless she gets into something, since cats keep themselves clean."),
+                  "every day or two; regular brushing cuts down on shedding, mats and hairballs. A slicker brush or a "
+                  "rubber grooming mitt works well, and short sessions ending in a treat keep it a good experience."),
      "nails": ("Trim a cat's nails every 2 to 3 weeks with cat clippers: press the toe pad to extend the claw and clip "
                "only the clear tip, well away from the pink quick. Do a paw or two at a time when she's sleepy, with "
                "a treat after. Declawing is an amputation, so nail caps or scratching posts are the kinder fix."),
