@@ -63,6 +63,23 @@ class SportsGearTest(unittest.TestCase):
         self.says("What's a perfect game in bowling?", "bowling.scoring", "300")
         self.says("I'm new to fantasy football. Any tips on drafting?", "fantasy_sports.draft")
 
+    def test_events_and_leagues_named_in_a_statement(self):
+        self.says("I'm looking for information about the Boston Marathon.", "marathon.event:boston marathon",
+                  "oldest annual")
+        c = self.ask("I'm hoping to learn more about the Champions League.")
+        self.assertIn("UEFA", c.text)   # the glossary's "about" ask or the sports module, same entry
+        c = self.says("I'm a huge fan of the NHL.", "hockey.fan", "Stanley Cup")
+        self.assertTrue(c.text.endswith("?"), c.text)
+        c = self.ask("What is the MLS?")
+        self.assertEqual((c.module, c.note), ("glossary", "glossary.def:mls"))
+        self.says("I'm interested in learning more about volleyball.", "volleyball.overview")
+
+    def test_more_single_asks(self):
+        self.says("My nephew wants to learn how to play chess. Where should he start?", "chess.beginner", "castle early")
+        self.says("When does the Super Bowl kick off?", "american_football.skill", "6:30 p.m.")
+        self.says("Do you know any good jogging routes I could try?", "running.skill", "Strava")
+        self.says("I'm shopping for a pair of hockey skates. What should I look for?", "hockey.equipment")
+
 
 if __name__ == "__main__":
     unittest.main()

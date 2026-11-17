@@ -524,7 +524,7 @@ SPORTS = [
      "season": "The NHL regular season runs from early October to mid-April, 82 games per team, and the Stanley Cup "
                "playoffs run from April into June.",
      "skills": [
-         ([r"skat\w*", r"stride", r"crossovers?", r"stop(ping)? on (the )?ice", r"hockey stop"],
+         ([r"skat(e|ing|er|ers)", r"stride", r"crossovers?", r"stop(ping)? on (the )?ice", r"hockey stop"],   # not "skates", the gear
           "Bend your knees deeply, keep your back straight and push each stride out to the side, fully extending your "
           "leg before bringing it back under you. Practice edges, crossovers and stops on both sides, and take "
           "power-skating classes if you can."),

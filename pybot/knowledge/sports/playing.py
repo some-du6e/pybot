@@ -134,3 +134,28 @@ _WALL = ([r"hit(ting|s)? the wall", r"bonk\w*", r"run(ning)? out of (energy|gas|
          "at a pace you can hold, and taking a gel or sports drink with 30 to 60 grams of carbs every 30 to 45 "
          "minutes from early on. Practice that fueling on your long training sessions.")
 SPORTS += [{"id": sid, "skills": [_WALL]} for sid in ("marathon", "half_marathon", "running", "cycling", "triathlon")]
+
+SPORTS += [
+    {"id": "chess",
+     "rules": "Each player starts with 16 pieces: a king, a queen, two rooks, two bishops, two knights and eight pawns, "
+              "and white moves first. The goal is checkmate, attacking the other king so it can't escape. Learn how "
+              "each piece moves, then castling, en passant and promotion, and practice on Chess.com or Lichess, whose "
+              "free lessons and puzzles teach you fast.",
+     "beginner": "Learn how the pieces move and three opening rules: control the center, bring out your knights and "
+                 "bishops, and castle early. Then play lots of games and solve tactics puzzles on Chess.com or Lichess, "
+                 "which are free, and look back at your losses to see where you dropped pieces."},
+    {"id": "running",
+     "aka": ["running route", "running routes", "running trail", "running trails", "running path", "running paths",
+             "jogging route", "jogging routes", "place to run", "places to run"],
+     "skills": [([r"(running|jogging|run) (routes?|trails?|paths?|loops?)", r"(routes?|trails?|places) (to|for) (run|jog)"],
+                 "Strava and MapMyRun show popular routes near you and let you plan a loop of a set distance, and "
+                 "AllTrails lists trails. Parks, riverside paths and school tracks make easy, traffic-free options, and "
+                 "local running clubs and running stores often host free group runs.")]},
+    {"id": "american_football",
+     "skills_first": [([r"what time (does|is|do|will) (the )?super bowl", r"when (does|is|do|will) (the )?super bowl (start|kick off|begin|on)",
+                  r"super bowl (start|kickoff|kick off) time"],
+                 "The Super Bowl kicks off at about 6:30 p.m. Eastern (3:30 p.m. Pacific) on the second Sunday in "
+                 "February, with the pregame show starting hours earlier and the halftime show at around 8 p.m. "
+                 "Eastern.")]},
+]
+

@@ -243,6 +243,8 @@ ASPECTS = [
                    r"(look|looking) for (in|when buying|when choosing) (a|an|the|my|new|your)? ?(\w+ ){0,2}(ball|bat|racket|racquet|stick"
                    r"|club|clubs|cleats|glove|mitt|skates|helmet|board|surfboard|snowboard|skateboard|paddle|skis|boots|wetsuit|bike|shoes)s?\b", r"(what|which) (size|weight) (ball|bat|racket|glove|stick)",
                    r"what (shoes|boots|gear|equipment|kit) (do|should|will|would|does) (i|you|we|my \w+|she|he|they|one|a beginner|beginners) (need|get|buy|use|wear)",
+                   r"(looking for|need|want|buy\w*|get|getting|shop\w*( for)?|choos\w*|pick\w*) (a |an |some |my )?(\w+ )?(pair|pairs|set|sets) of"
+                   r" (\w+ ){0,2}(cleats|shoes|skates|skis|gloves|clubs|goggles|boots|sneakers|pads|shin guards|irons|trainers)",
                    r"(do|will|would|should) (i|we|you|he|she|they|my \w+) need (special|any|my own|new|proper|a|an)? ?(\w+ )?"
                    r"(shoes|boots|gear|equipment|clothes|clothing|helmet|board|skis|paddle|kit)"]),
     ("muscles", [r"(what|which) muscles", r"muscles? (does|do|will|would|can) (it|\w+)( \w+)? (work|use|build|target|train|tone|strengthen)",
@@ -479,7 +481,8 @@ _BARE = frozenset("""? a about all an and any anything are as at be bit can coul
     curious wondering fan big huge love interesting
     okay ok fine problem normal possible still do be good deal handle overcome over past through comfortable worried
     worry concern issue racing looking women's womens men's mens college pro professional youth high school olympic
-    international competitive recreational amateur girls boys watching following women men tv television""".split())
+    international competitive recreational amateur girls boys watching following women men tv television
+    tournament tournaments event events""".split())
 # An ask about a person already named: "What did she win?", "Is he the greatest?"
 _PRONOUN = re.compile(r"(?:^| )(?:he|she|him|her|his|hers|himself|herself)(?= |$|\?)")
 _TEAM_PRONOUN = re.compile(r"(?:^| )(?:they|them|their|theirs|the team|the club|this team|that team)(?= |$|\?)")
@@ -502,7 +505,7 @@ _FAN_OF = dict([(sid, "team") for sid in ("soccer", "basketball", "american_foot
 # Names in the ask that are an event, league or trophy, not the sport itself ("What is the Ryder Cup?").
 _EVENTISH = re.compile(r"(?:^| )(?:cup|open|masters|series|bowl|championships?|league|tour|games|olympics?|derby|classic"
                        r"|grand prix|grands prix|madness|final four|playoffs|draft|nba|wnba|nfl|mlb|nhl|pga|lpga|wwe|aew|ufc|mls"
-                       r"|fifa|uefa|ncaa|ipl|ryder|wimbledon|roland garros|daytona|indy|le mans|stanley|super)(?= |$)")
+                       r"|fifa|uefa|ncaa|ipl|ryder|wimbledon|roland garros|daytona|indy|le mans|stanley|super|marathon)(?= |$)")
 
 # American football is the default meaning of "football" (the references are American); these
 # words say the message means soccer.
@@ -687,18 +690,27 @@ def _nutrition_kind(focus, text):
     return "nutrition"
 
 
+def _event_definition(name, wordset):
+    """The glossary's definition of an event or league ("ryder cup", "nfl"), or None."""
+    glossary.MODULE.warm()
+    term = glossary.MODULE._pick(name, wordset)
+    return term.definition if term is not None else None
+
+
+def _events_named(sports, sid):
+    """Names of events and leagues in the message that point to sport `sid` but are not its own name."""
+    core = set(_BY_ID[sid].get("core") or _BY_ID[sid].get("names", ())[:1])
+    return [n for _, s, n in sports if s == sid and n and n not in core and _EVENTISH.search(n)]
+
+
 def _context_event(sports, ranked, focus, wordset):
     """"I'm curious about the Ryder Cup. How does it work?": an event or league named before a
     pronoun ask is what "it" means, so its glossary entry answers rather than the sport's rules."""
-    sid = ranked[0]
-    core = set(_BY_ID[sid].get("core") or _BY_ID[sid].get("names", ())[:1])
     pad = " " + focus + " "
-    for _, s, n in sports:
-        if s == sid and n and n not in core and _EVENTISH.search(n) and (" " + n + " ") not in pad:
-            glossary.MODULE.warm()
-            term = glossary.MODULE._pick(n, wordset)
-            if term is not None:
-                return Candidate(term.definition, SCORE_CELL, "sports", "%s.event:%s" % (sid, n))
+    for n in _events_named(sports, ranked[0]):
+        definition = (" " + n + " ") not in pad and _event_definition(n, wordset)
+        if definition:
+            return Candidate(definition, SCORE_CELL, "sports", "%s.event:%s" % (ranked[0], n))
     return None
 
 
@@ -759,7 +771,8 @@ def _load():
                 extensions.append(raw)
     for raw in extensions:
         # An entry without "names" extends the sport with that id: its cells fill gaps, and its
-        # "aka" (more names), "weak", "not" and "skills" lists are added after the sport's own.
+        # "aka" (more names), "weak", "not" and "skills" lists are added after the sport's own, and
+        # "skills_first" rows before them.
         base = defined.get(raw["id"])
         if base is None:
             continue
@@ -768,6 +781,8 @@ def _load():
                 base["names"] = list(base["names"]) + list(value)
             elif key in ("weak", "not", "skills"):
                 base[key] = list(base.get(key, ())) + list(value)
+            elif key == "skills_first":   # narrow rows that a sport's broad rows would shadow
+                base["skills"] = list(value) + list(base.get("skills", ()))
             elif key != "id":
                 base.setdefault(key, value)
     for mod in mods:
@@ -945,6 +960,8 @@ class Sports(object):
             skills.extend(_BY_ID[sid]["_skills"])
         aspect, skill = find_aspect(focus, skills)
         bare = _bare(focus, name_words)
+        if bare and _ROLE_ASK.search(focus):
+            return []   # "I'm new to soccer. What does a center back do?" is the glossary's
         if bare:
             # "I'm curious about the NBA draft. How does it work?": the context says what it is.
             whole = find_aspect(text, skills)
@@ -1035,13 +1052,15 @@ class Sports(object):
             return []
         if not ranked or not bare:
             return []
-        # "Tell me about cricket.", "I'm interested in learning more about lacrosse." An event or
-        # league named in the ask ("What is the Ryder Cup?") is not the sport: leave it to the glossary.
-        core = set(_BY_ID[ranked[0]].get("core") or _BY_ID[ranked[0]].get("names", ())[:1])
-        if any(n and n not in core and _EVENTISH.search(n) and (" " + n + " ") in (" " + focus + " ")
-               for _, s, n in sports if s == ranked[0]):
-            return []
+        # "Tell me about cricket.", "I'm interested in learning more about lacrosse." An event or league
+        # named in the ask ("I'm looking for information about the Tour de France.") is not the sport: its
+        # glossary entry answers, and with none we stand down. The glossary itself answers "What is it?".
         cell = _BY_ID[ranked[0]].get("overview")
+        note = "%s.overview" % ranked[0]
+        events = [n for n in _events_named(sports, ranked[0]) if (" " + n + " ") in (" " + focus + " ")]
+        if events:
+            cell = _event_definition(events[0], turn.wordset)
+            note = "%s.event:%s" % (ranked[0], events[0])
         if not cell or turn.qtype not in ("explain", "definition", "statement", "advice"):
             return []
         # "I'm looking for information about the Winter Olympics." reads as advice; it wants the overview.
@@ -1053,7 +1072,7 @@ class Sports(object):
             fav = _FAN_OF.get(ranked[0], "player")
             return [Candidate("Nice, that's a great one to follow! %s Do you have a favorite %s?" % (cell, fav),
                               SCORE_STATEMENT + 0.1, self.name, "%s.fan" % ranked[0])]
-        return [Candidate(cell, score, self.name, "%s.overview" % ranked[0])]
+        return [Candidate(cell, score, self.name, note)]
 
     def _rank(self, sports, focus):
         """Sport ids to answer about, best first: a sport's own name before a weak one ("softball"
