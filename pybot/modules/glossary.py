@@ -141,10 +141,11 @@ _ASKS = (
     ("use", re.compile(r".*(?:^| )what (?:exactly |actually |really |usually |mainly )?(?:is|are) (?P<s>.+?) (?:used for"
                        r"|used in|good for|for)$")),
     ("use", re.compile(r".*(?:^| )what (?:do|does|can|would) (?:you|people|we|i|someone|one) use (?P<s>.+?) for$")),
-    ("does", re.compile(r".*(?:^| )what (?:exactly |actually |really )?is the (?:main |real |actual |primary |basic )?"
-                        r"(?:purpose|point|use|function|job|role) of (?P<s>.+)$")),
-    ("does", re.compile(r".*(?:^| )what (?:the )?(?:main |real |actual |primary |basic )?(?:purpose|point|use|function|"
-                        r"job|role) of (?P<s>.+?) (?:is|are)$")),
+    # "What's the main goal of natural language processing?" asks what it is for, like its purpose.
+    ("does", re.compile(r".*(?:^| )what (?:exactly |actually |really )?is the (?:main |real |actual |primary |basic "
+                        r"|overall |ultimate )?(?:purpose|point|use|function|job|role|goal|aim|objective) of (?P<s>.+)$")),
+    ("does", re.compile(r".*(?:^| )what (?:the )?(?:main |real |actual |primary |basic |overall |ultimate )?(?:purpose"
+                        r"|point|use|function|job|role|goal|aim|objective) of (?P<s>.+?) (?:is|are)$")),
     ("does", re.compile(r".*(?:^| )(?:i was wondering|i wonder|wondering|do you know|can you tell me|i want to know|"
                         r"not sure|curious about) what (?P<s>.+?) (?:does|do)$")),
     ("does", re.compile(r".*(?:^| )what (?:does|do) (?P<s>.+?) do(?: (?P<q>(?:in|on|at|during|within|inside) .+))?$")),
