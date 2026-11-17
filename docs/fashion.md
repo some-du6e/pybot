@@ -77,6 +77,18 @@ Where fashion answers come from, most specific first:
 - `comfort.py`: comfortable clothes for a hot day, the cold, hiking, a long day on your feet, a long
   ride or school; home, work, exercise, travel, sleep and pregnancy keep their own entries.
   `kids.py`: what to buy for a baby and toddler shoes.
+- Task #79 (November): `goals.py` (warm without bulk, sneakers with a dress, bridesmaid, new-job
+  wardrobe, must-have accessories, sizes that differ between stores, finding a tailor) and
+  `subject.py` (fashion history, industry size, design skills, modeling, starting a clothing line,
+  why trends come back, why cashmere costs so much). Style rows for watches, sneakers, tees and
+  jewelry plus seasonal accessories, cocktail dresses and resort wear are in
+  `knowledge/lists/fashion_styles.py`; their "right now" rows are in `trends/fashion_occasions.py`
+  (also jerseys, ski and golf wear, bike shorts) and `trends/fashion_categories.py` (streetwear,
+  formal, vintage, office, light jackets, sandals, date night, graduation, kids). Occasion entries
+  step aside for "trend(s), trending, in style" asks (NOT_CARE), and GARMENTS in occasions.py lets a
+  named garment ("Is a sundress okay?") pass the GATE. The real val misses were compound names whose
+  modifier means something else (cocktail dress, golf shirt, biker shorts, boyfriend jeans, camera
+  bag) and seasonal qualifiers (summer accessories, resort wear): probe those first.
 - Dress-code definitions asked before an interview end with whether the code suits one (dev 0.80 ->
   higher on "What is business attire for men?" after "I'm going to a job interview").
 - The fallback `fashion.fabrics` topic asks "Do you tend to run hot or cold?": its old "Is it for
