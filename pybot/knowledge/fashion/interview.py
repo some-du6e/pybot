@@ -62,6 +62,17 @@ ENTRIES = [
      "weight": 0.2,
      "answers": [_casual]},
 
+    {"id": "fashion.interview.dress",
+     "any": ["a dress", "dresses", "wear a dress", "wearing a dress", "skirt", "skirts", "jumpsuit"],
+     "also": INTERVIEW,
+     "not": NOT_INTERVIEW + ["dress code", "dress shirt*", "dress shoes", "dress pants", "how to dress",
+                             "dress for", "dress up", "dressed"],
+     "weight": 0.2,
+     "answers": ["Yes, a tailored dress is a great interview choice: a knee-length sheath, wrap or A-line dress in a "
+                 "solid, muted color like navy, gray, black or burgundy, with sleeves or a blazer or cardigan over it "
+                 "and closed-toe shoes. A pencil or A-line skirt with a blouse works too; skip anything tight, short "
+                 "or low-cut."]},
+
     {"id": "fashion.interview.avoid",
      "any": ["not wear", "avoid wearing", "never wear", "should not wear", "what to avoid", "avoid",
              "mistakes", "do not wear", "faux pas", "too casual", "inappropriate"],

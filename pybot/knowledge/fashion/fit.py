@@ -104,6 +104,16 @@ def _face(turn, ctx):
     return _FACE_DEFAULT
 
 
+def _coat_fit(turn, ctx):
+    if has(turn, ["leather", "denim", "jean", "bomber", "bombers"]):
+        return ("A leather, denim or bomber jacket should be snug but not tight: shoulder seams at the edge of your "
+                "shoulders, sleeves ending at the wrist bone, and a hem at the top of your hips or waistband. Leather "
+                "softens and stretches a little, so size for a close fit over a tee or thin knit.")
+    return ("A winter coat should close easily over a sweater or blazer without pulling at the buttons, with shoulders "
+            "at or just past your own, sleeves covering your shirt cuffs to the base of your thumb, and room to raise "
+            "and cross your arms. Hip to knee length keeps you warmest.")
+
+
 ENTRIES = [
     {"id": "fashion.fit.suit",
      "any": ["suit", "suits", "blazer", "blazers", "suit jacket*", "sport coat*", "sports coat*"],
@@ -271,6 +281,15 @@ ENTRIES = [
      "also": [["glasses", "sunglasses", "frames", "frame", "eyeglasses", "specs", "spectacles", "eyewear", "shades"]],
      "not": ["hair*", "beard*", "makeup", "contour*", "haircut*", "mask*", "sunscreen", "acne", "skin"],
      "answers": [_face]},
+
+    {"id": "fashion.fit.coat",
+     "any": ["coat", "coats", "overcoat*", "parka*", "puffer*", "peacoat*", "trench coat*", "leather jacket*",
+             "denim jacket*", "jean jacket*", "bomber*", "winter jacket*", "rain jacket*"],
+     "also": [["fit", "fits", "fitting", "too big", "too small", "too tight", "size up", "sizing", "what size",
+               "how big", "should it be", "too long", "too short", "sleeve length", "sleeves"]],
+     "not": ["fur", "dog*", "cat*", "paint*", "kid*", "child*", "baby", "toddler*", "closet", "storage", "zip*",
+             "button* fell", "wash*", "clean*"],
+     "answers": [_coat_fit]},
 
     {"id": "fashion.fit.maternity",
      "any": ["maternity", "pregnant", "pregnancy", "baby bump", "growing bump", "my bump", "bump is growing",

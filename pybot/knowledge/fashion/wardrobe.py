@@ -78,7 +78,7 @@ ENTRIES = [
                  "are often covered. For suits and tuxedos, The Black Tux and Generation Tux rent by mail."]},
 
     {"id": "fashion.wardrobe.last_longer",
-     "any": ["last longer", "clothes last", "clothing last", "make my clothes", "extend the life", "lifespan of",
+     "any": ["last longer", "clothes last", "clothing last", "make my clothes last", "extend the life", "lifespan of",
              "keep my clothes", "keep clothes", "take care of my clothes", "take care of clothes",
              "care for my clothes", "care for clothes", "looking new", "look new", "like new", "wear out",
              "wearing out", "worn out", "wears out"],
@@ -243,6 +243,37 @@ ENTRIES = [
                  "Etsy, eBay, Depop and Vinted, plus curated sellers like Beyond Retro. Know your measurements, since "
                  "vintage sizes run small, check the seams, zips and underarms, and ask about returns before you "
                  "buy."]},
+
+    {"id": "fashion.wardrobe.event_dress",
+     "any": ["keep my dress", "keep the dress", "keep a dress", "dress looking good", "dress looking nice",
+             "dress looking fresh", "dress from wrinkling", "dress wrinkle free", "dress from creasing", "keep my gown",
+             "gown looking", "outfit looking good", "keep my outfit", "outfit looking nice", "outfit looking fresh",
+             "dress stays nice", "dress stay nice", "dress clean all day"],
+     "not": ["suit", "suits", "tux", "tuxedo"],
+     "answers": ["Hang it in a breathable garment bag, steam out creases the day before (or hang it in a steamy "
+                 "bathroom), and get dressed last so it stays clean. On the day, carry a stain pen, safety pins and "
+                 "fashion tape, sit carefully, and blot any spill right away instead of rubbing."]},
+
+    {"id": "fashion.wardrobe.how_often_buy",
+     "any": ["how often should i buy", "how often should you buy", "how often do people buy", "how often to buy",
+             "how often should i replace", "how often should you replace", "when should i replace",
+             "how often to replace", "how long should clothes last", "how long do clothes last"],
+     "also": [["clothes", "clothing", "wardrobe", "shirts", "jeans", "underwear", "socks", "bras", "bra", "shoes",
+               "sneakers", "outfits"]],
+     "not": ["running shoes", "toothbrush*", "mattress*", "pillow*", "phone*", "tires", "car", "towels"],
+     "answers": ["There's no set rule: replace things as they wear out rather than on a schedule. As a guide, socks and "
+                 "underwear every 6 to 12 months, bras every 6 to 12 months of regular wear, tees every year or two, "
+                 "jeans every few years, and good coats and leather shoes 5 to 10 years with care."]},
+
+    {"id": "fashion.wardrobe.shoe_count",
+     "any": ["pairs of shoes", "pair of shoes", "shoes", "sneakers"],
+     "also": [["how many", "number of"]],
+     "not": ["kids", "child*", "baby", "toddler*", "donate*", "running", "store*", "organiz*", "rack", "size*",
+             "cost*", "price*", "brand*"],
+     "weight": 0.1,
+     "answers": ["Most people do well with 5 to 8 pairs: everyday sneakers, a dressy pair like oxfords, loafers or "
+                 "heels, comfortable flats or loafers for work, boots for cold or rain, sandals for summer, and "
+                 "athletic shoes. Rotating pairs lets each one dry out and last longer."]},
 
     {"id": "fashion.wardrobe.timeless",
      "any": ["timeless piece*", "timeless item*", "timeless clothes", "timeless clothing", "timeless fashion",

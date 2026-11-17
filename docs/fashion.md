@@ -49,6 +49,11 @@ Where fashion answers come from, most specific first:
     vintage shopping, timeless pieces. `fabrics.py`: fabric for heat, cold, sweat, sleep and a
     summer suit. `stains.py`: grease, wine, coffee, blood, ink, makeup, grass, tomato, curry,
     dairy, gum and a general answer, all gated on a clothes word.
+  - `buying.py`: "I'm looking for a new X. What color / what material / how much should I spend?" for
+    about 15 items (one aspect entry each, answer picked by the item named), and buying guides for
+    sneakers, sweaters, dresses, dress shoes, belts, tees, heels, sandals and eyeglasses. `etiquette.py`:
+    sneakers with a suit, hats and sunglasses indoors, matching shoes and bags, men in pink, tucking,
+    rolling sleeves, shirt cuffs. `fit.py` also has coat and jacket fit.
   - `culture.py` also answers "who are some famous designers / style icons" (the examples module
     does not treat "who are some X" as a list ask), the priciest brands and a designer's job.
 - `fashion.item_brands` (lists): "what are some popular X brands" for 19 kinds of items gets
@@ -86,3 +91,6 @@ Lessons:
   that already route to a decent entry. A broad new entry can take a val prompt from a better
   one: `fashion.style.what_suits_me` cost a val reply until it stepped aside for personal style.
   Bisect with an `_OFF` set of entry ids and an eval per half; unchanged replies are cached.
+- Recommendation asks ("can you recommend some sandals?") want named options, so buying guides leave
+  them to the list rows: a guide answering one cost a val reply. Prompts often say "I need to know
+  ...", so "know" in an `also` group fires far too often (it cost a val reply on `shop.suit`).

@@ -76,6 +76,11 @@ def _by_age(turn, ctx):
 
 
 def _update(turn, ctx):
+    if has(turn, ["work", "office", "job", "career", "professional", "workplace"]):
+        return ("Build a small work capsule first: two pairs of tailored trousers or a skirt, three or four "
+                "button-downs, blouses or fine knits, one blazer that goes with everything, and one pair of polished "
+                "shoes, all in navy, gray, black or camel so every piece mixes. Then add color through a sweater or "
+                "accessories, and buy quality over quantity.")
     if has(turn, WARM):
         return ("Start by packing away heavy knits and coats, then fill gaps with light layers like a trench or denim "
                 "jacket, linen shirts and trousers, a few tees in white and soft colors, a midi skirt or dress, and "
@@ -89,6 +94,17 @@ def _update(turn, ctx):
     return ("Start with a closet edit: keep what fits and what you love, and donate the rest. Then list the gaps, like "
             "good jeans, a blazer, a white shirt or comfortable shoes, and buy a few versatile pieces in colors that "
             "mix, adding one or two current pieces a season instead of overhauling everything.")
+
+
+def _exercise(turn, ctx):
+    if has(turn, ["running", "run", "runs", "jogging", "jog", "marathon", "5k", "10k"]):
+        return ("For running, choose technical fabrics that wick sweat, like polyester, nylon or merino: running shorts "
+                "or tights, a light fitted tee or tank, a supportive sports bra and cushioned running socks, plus "
+                "proper running shoes. Skip cotton, which soaks up sweat and chafes, and add a light wind layer when "
+                "it's cool.")
+    return ("Activewear made from breathable, moisture-wicking fabrics is the most comfortable: tops and leggings, "
+            "joggers or shorts in polyester, nylon or merino with some stretch, plus a supportive sports bra and proper "
+            "athletic shoes. Skip cotton, which soaks up sweat and stays heavy and damp.")
 
 
 _JEANS = [
@@ -180,7 +196,8 @@ ENTRIES = [
              "everyday outfit*", "casual look*", "outfits for the weekend", "weekend look*", "casual wear",
              "casual clothes", "everyday look*", "simple outfit*", "easy outfit*", "cute outfit*", "casual style",
              "laid back outfit*", "relaxed outfit*", "outfits for everyday", "everyday wear"],
-     "not": ["baby", "babies", "toddler*", "dog*", "costume*", "halloween", "uniform*", "layer*"],
+     "not": ["baby", "babies", "toddler*", "dog*", "costume*", "halloween", "uniform*", "layer*", "work",
+             "office", "job", "workplace", "professional", "interview*"],
      "answers": [_casual]},
 
     {"id": "fashion.wardrobe.style_by_age",
@@ -217,6 +234,7 @@ ENTRIES = [
      "not": ["budget", "cheap", "afford*", "trend*", "sustainab*", "eco", "ethical", "personal style", "body",
              "home", "room", "decor*", "kitchen", "color*", "colour*", "popular", "inspiration", "capsule",
              "essential*", "pack*", "kids", "baby"],
+     "weight": 0.15,
      "answers": [_update]},
 
     {"id": "fashion.style.comfortable_work",
@@ -231,6 +249,48 @@ ENTRIES = [
                  "a soft knit blazer instead of a structured one, merino or cotton knits, and wrinkle-resistant shirts "
                  "or blouses. Pair them with loafers, flats or leather sneakers if your office allows, and keep a "
                  "cardigan at your desk for chilly air conditioning."]},
+
+    {"id": "fashion.style.exercise_clothes",
+     "any": ["comfortable clothes", "comfy clothes", "comfortable clothing", "comfortable outfit*",
+             "comfortable workout clothes", "comfortable gym clothes", "comfortable activewear", "clothes for exercising",
+             "clothes for working out", "clothes to exercise in", "clothes to work out in", "clothes for the gym",
+             "workout clothes", "gym clothes", "exercise clothes", "athletic clothes", "running clothes",
+             "clothes for running", "clothes to run in", "what to wear to the gym", "what to wear for running",
+             "what to wear while exercising", "what to wear to exercise", "what to wear to work out"],
+     "also": [["exercis*", "workout*", "work out", "working out", "gym", "running", "jogging", "run", "runs",
+               "fitness", "training", "cycling", "spin class", "athletic", "cardio", "aerobics", "zumba",
+               "weightlifting", "lifting weights"]],
+     "not": ["brand*", "store*", "where to buy", "cheap", "affordable", "budget", "yoga", "pilates", "hik*",
+             "baby", "toddler", "dog", "pregnan*", "wash*", "smell*", "odor*", "stink*", "clean*"],
+     "weight": 0.1,
+     "answers": [_exercise]},
+
+    {"id": "fashion.style.travel_clothes",
+     "any": ["comfortable clothes", "comfy clothes", "comfortable clothing", "comfortable outfit*", "travel clothes",
+             "travel outfit*", "clothes for traveling", "clothes for travelling", "clothes to travel in",
+             "what to wear while traveling", "what to wear when traveling", "what to wear while travelling",
+             "travel wardrobe", "sightseeing outfit*", "what to wear sightseeing"],
+     "also": [["travel*", "trip", "trips", "vacation", "sightseeing", "road trip", "touring", "tour", "holiday"]],
+     "not": ["pack*", "suitcase", "luggage", "carry on", "plane", "flight", "flying", "airport", "pregnan*",
+             "baby", "toddler", "dog", "beach", "cruise", "paris", "london", "rome", "italy", "japan", "europe"],
+     "weight": 0.1,
+     "answers": ["Go for stretchy, wrinkle-resistant pieces you can layer: joggers or stretch chinos, dark jeans with a "
+                 "little stretch, merino or cotton tees (merino resists odor for days), a zip-up or cardigan, a light "
+                 "packable jacket and broken-in sneakers or slip-ons. Stick to a few colors that mix, so every top "
+                 "goes with every bottom."]},
+
+    {"id": "fashion.style.work_dresses",
+     "any": ["dress", "dresses"],
+     "also": [["work", "office", "job", "workplace", "professional", "business casual", "meetings", "the office",
+               "corporate"]],
+     "not": ["dress code", "dress up", "dress down", "how to dress", "dressed", "dressing", "dress for", "dress shirt*",
+             "dress shoes", "dress pants", "dress trousers", "dress socks", "interview*", "holiday party",
+             "christmas party", "wedding", "funeral", "first day", "remote", "home", "dress well", "dress better",
+             "dress professionally", "nurse*", "uniform*", "wash*", "clean*", "iron*", "stain*", "rent*"],
+     "weight": 0.1,
+     "answers": ["Sheath, wrap, shift and A-line dresses in solid colors or small prints suit most offices: knee-length "
+                 "or a little below, with sleeves or a cardigan or blazer over sleeveless styles. Pair them with pumps, "
+                 "loafers or flats, and skip anything clingy, sheer or low-cut."]},
 
     {"id": "fashion.fit.jeans_body",
      "any": ["jeans", "jean", "denim"],

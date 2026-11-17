@@ -119,6 +119,31 @@ ENTRIES = [
                  "or lavender sachets, hang coats in cloth garment bags, and keep it all somewhere cool, dry and "
                  "dark, not a damp basement or hot attic. Skip vacuum bags for wool and down, which need to breathe."]},
 
+    {"id": "fashion.care.linen",
+     "any": ["linen"],
+     "also": [["iron*", "wrinkl*", "creas*", "crumpled", "steam*", "wash*", "dry", "dryer", "shrink*", "care for",
+               "take care", "clean*"]],
+     "not": ["sheets", "bedding", "duvet*", "pillow*", "tablecloth*", "napkin*", "curtain*", "closet", "cupboard"],
+     "weight": 0.1,
+     "answers": ["Linen creases easily and a little rumple is part of its charm, so casual linen can skip the iron. For a "
+                 "crisp look, iron it while it's still slightly damp on the hot linen setting, or steam it. Wash it in "
+                 "cool or warm water on gentle, and line-dry or tumble on low and pull it out damp to limit shrinking "
+                 "and creases."]},
+
+    {"id": "fashion.care.smell_fresh",
+     "any": ["smell fresh", "smell good", "smell nice", "smell better", "musty", "mildew*", "stinky", "smelly",
+             "smells bad", "smell bad", "odor", "odour", "odors", "body odor", "bo smell", "sour smell",
+             "stink", "stinks"],
+     "also": [["clothes", "clothing", "laundry", "shirts", "shirt", "towels", "wardrobe", "closet", "workout clothes",
+               "gym clothes", "jeans", "sweaters", "jacket", "hoodie"]],
+     "not": ["shoe*", "sneaker*", "boots", "feet", "foot", "dog*", "cat*", "fridge", "car", "house", "room",
+             "carpet*", "breath", "mouth", "armpit*", "deodorant*", "drain*", "dishwasher*", "washing machine",
+             "washer", "basement", "mattress*"],
+     "answers": ["Use a little less detergent (too much traps odor), add half a cup of white vinegar to the rinse or "
+                 "baking soda to the wash for musty or sweaty smells, and dry everything quickly and completely. Wash "
+                 "workout clothes soon after wearing, inside out in cool water, and store clothes with some airflow "
+                 "and a cedar block or lavender sachet."]},
+
     {"id": "fashion.care.wrinkles",
      "any": ["wrinkl*", "creased", "creases", "crinkl*", "without an iron", "without ironing", "no iron",
              "do not have an iron", "dewrinkl*", "wrinkly"],

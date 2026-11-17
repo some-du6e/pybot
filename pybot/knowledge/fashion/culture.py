@@ -250,6 +250,46 @@ ENTRIES = [
                  "around $10,000, have waiting lists and often resell for far more. Chanel, Brioni and Loro Piana are "
                  "close behind on prices, and Louis Vuitton and Hermes are the most valuable luxury brands overall."]},
 
+    {"id": "fashion.culture.brides_white",
+     "any": ["why"],
+     "also": [["bride", "brides", "wedding dress*", "wedding gown*", "bridal"], ["white"]],
+     "answers": ["Queen Victoria made the white wedding dress fashionable when she married in 1840; before that, brides "
+                 "simply wore their best dress in any color. White came to stand for purity and also showed wealth, "
+                 "since a white dress was hard to keep clean. In China and India, red is the traditional bridal "
+                 "color."]},
+
+    {"id": "fashion.culture.black_funerals",
+     "any": ["why"],
+     "also": [["black", "dark colors", "dark clothes"], ["funeral*", "mourning", "wake", "memorial*"]],
+     "weight": 0.2,
+     "answers": ["Black has been the Western color of mourning since Roman times, when mourners wore dark togas, and "
+                 "Queen Victoria made it a strict custom after Prince Albert died in 1861. Dark, muted clothes show "
+                 "respect and keep attention off the mourner. In many East Asian and Hindu traditions, white is the "
+                 "color of mourning."]},
+
+    {"id": "fashion.culture.women_trousers",
+     "any": ["pants", "trousers", "slacks", "pantsuit*"],
+     "also": [["women", "woman", "ladies", "female", "girls"],
+              ["when did", "when were", "when was", "history", "first", "start*", "began", "begin*", "allowed",
+               "why did", "how long have", "who was the first", "invented", "invent"]],
+     "not": ["buy", "size*", "fit", "fits", "style*", "popular", "which pants", "what pants", "should", "wear to",
+             "best", "brand*", "hem*", "stain*", "wash*"],
+     "answers": ["Women wore trousers for work and sport from the late 1800s, like bloomers for cycling, but they spread "
+                 "in the 1930s and 40s, when stars like Marlene Dietrich and Katharine Hepburn wore them and women in "
+                 "World War II took factory jobs. By the 1970s they were everyday wear, and pantsuits became office "
+                 "staples."]},
+
+    {"id": "fashion.culture.designer_prices",
+     "any": ["designer clothes", "designer clothing", "designer brands", "luxury brands", "luxury clothes",
+             "designer bags", "designer handbags", "designer items", "luxury fashion", "designer labels",
+             "high end clothes", "designer shoes"],
+     "also": [["expensive", "so much", "cost so", "pricey", "price*", "worth it", "worth the money", "markup"]],
+     "not": ["cheap", "where to buy", "discount*", "sale", "dupes"],
+     "answers": ["You pay for fine fabrics and skilled work in small batches, often in Italy or France, plus design, "
+                 "runway shows, flagship stores, marketing and celebrity deals, but above all for the brand name and "
+                 "its exclusivity: prices are often many times the cost of making the piece. Quality varies, so check "
+                 "fabric and seams rather than the logo."]},
+
     {"id": "fashion.culture.designer_job",
      "any": ["fashion designer*", "fashion designing", "clothing designer*"],
      "also": [["what does", "what do", "what is the job", "job of", "role of", "responsibilit*", "day to day",

@@ -9,6 +9,13 @@ PAIRS = [
      "answer": "A cardigan opens down the front with buttons or a zip, so you can wear it open as a light layer, "
                "while a sweater (a pullover or jumper) has no opening and goes on over your head. Cardigans are "
                "easier to take on and off indoors; pullovers are a little warmer."},
+    {"id": "clothes.dress_casual_shirt",
+     "sides": [["dress shirt", "formal shirt"], ["casual shirt", "casual button down", "casual button up",
+                                                   "everyday shirt"]],
+     "answer": "A dress shirt has a stiffer collar (often with collar stays), long tails that stay tucked, sleeves "
+               "sized to the cuff and smooth fabrics like poplin or twill, made to wear with a suit and tie. A casual "
+               "shirt has a softer or button-down collar, a shorter, straight hem to wear untucked and textured "
+               "fabrics like oxford cloth, chambray, linen or flannel."},
     {"id": "clothes.sweater_sweatshirt",
      "sides": [["sweater", "knit sweater", "jumper"], ["sweatshirt", "crewneck sweatshirt"]],
      "not": ["hoodie", "cardigan"],

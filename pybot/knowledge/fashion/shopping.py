@@ -87,7 +87,8 @@ LOOK = ["look for", "what to look for", "what should i look for", "choose", "cho
         "find the right", "find a good", "what to consider", "things to consider", "how do i pick", "how to pick",
         "how do i choose", "how to choose", "worth it", "worth the money", "tips for buying", "buying tips",
         "before buying", "before i buy", "when buying", "when shopping", "shopping for", "what makes a good",
-        "how do i find", "important"]
+        "how do i find", "important", "what should i consider", "should i consider", "what do i need to know",
+        "what should i know", "any tips", "any advice", "help me choose", "help me pick", "what matters"]
 LIST_ASK = ["style", "styles", "trend*", "popular", "types of", "kinds of", "in fashion", "in style", "current",
             "brands", "brand"]
 
@@ -150,7 +151,7 @@ ENTRIES = [
              "suit should i get", "suit should i buy", "kind of suit", "type of suit"],
      "also": [["color*", "colour*", "first", "look for", "buy*", "choose", "choosing", "pick", "get", "should",
                "recommend*", "brand*", "where", "which", "what kind", "what type", "budget", "versatile",
-               "suggest*"]],
+               "suggest*", "tips", "advice", "consider"]],
      "not": CARE + ["rent*", "swimsuit*", "wetsuit*", "lawsuit*", "jumpsuit*", "tracksuit*", "suit me", "suit my",
                     "suits me", "tie", "ties", "shoes", "socks", "belt"],
      "answers": ["Start with navy or charcoal gray: both work for interviews, weddings, funerals and the office, and "

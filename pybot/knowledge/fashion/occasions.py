@@ -116,7 +116,9 @@ def _black_tie(turn, ctx):
 # Care, repair and shopping asks about an outfit for an occasion belong to other entries.
 NOT_CARE = ["stain*", "spill*", "spilled", "wash*", "clean*", "iron*", "wrinkl*", "shrink*", "shrunk", "smell*",
             "repair*", "sew*", "mend*", "alter*", "tailor*", "where to buy", "where can i buy", "where can i find",
-            "where do i buy", "cost*", "price*", "how much", "afford*", "pack my", "packing", "accessoriz*", "accessoris*"]
+            "where do i buy", "cost*", "price*", "how much", "afford*", "pack my", "packing", "accessoriz*", "accessoris*",
+            "keep my dress", "keep the dress", "keep my outfit", "keep my suit", "dress looking", "outfit looking",
+            "suit looking"]
 
 _BUSINESS = {
     ("formal", "men"): "For men, business attire means a matching suit in navy, charcoal or gray, a white or light "
@@ -158,7 +160,8 @@ NOT_WEDDING = ["wedding dress*", "wedding gown*", "bride", "brides", "bridal", "
                "spill*", "care for", "take care", "maintain*", "store", "pack", "packing", "tie", "ties", "necktie*",
                "bow tie*", "gift*", "present", "speech", "toast", "budget", "rent", "renting", "afford", "watch",
                "watches", "wristwatch*", "shoe", "shoes", "footwear", "heels", "flats", "loafers", "oxfords",
-               "pumps", "wedges"]
+               "pumps", "wedges", "sock", "socks", "pocket square*", "belt", "belts", "cufflink*", "tie clip*",
+               "tie bar*", "boutonniere*"]
 
 ENTRIES = [
     {"id": "fashion.occasion.funeral",

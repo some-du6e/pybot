@@ -6,7 +6,7 @@ ITEM_ROWS = ["backpack*", "bag", "bags", "handbag*", "purse*", "wallet*", "watch
              "sock", "socks", "glove", "mittens", "vest", "vests", "waistcoat*", "jumpsuit*", "romper*", "slipper",
              "slippers", "heels", "pumps", "flats", "ring", "rings", "polo shirt*", "polos", "sweater", "sweaters",
              "cardigan*", "knitwear", "blazer", "blazers", "denim jacket*", "jean jacket*", "leggings", "raincoat*",
-             "rain jacket*", "eyeglasses"]
+             "rain jacket*", "eyeglasses", "accessor*"]
 
 # Brands for one kind of item: (item words, answer). The brand row below picks the first item the
 # message names, so "What are some popular handbag brands?" gets brands, not handbag styles.
@@ -18,6 +18,9 @@ _ITEM_BRANDS = [
     (["jeans", "denim"],
      "Popular jeans brands are Levi's (the 501 and 511 are classics), Wrangler and Lee, Madewell, AGOLDE, Abercrombie "
      "and Good American for women's fits, Uniqlo and Gap for budget basics, and A.P.C. and Nudie for raw denim."),
+    (["hiking boots", "hiking boot", "hiking shoes", "trail shoes", "walking boots", "hiking footwear"],
+     "Popular hiking boot brands are Merrell (the Moab is a bestseller), Salomon, Keen, Columbia and Vasque, with "
+     "Lowa, Scarpa and La Sportiva for serious mountain boots. Try them on late in the day with your hiking socks."),
     (["boots", "boot", "booties"],
      "Popular boot brands are Dr. Martens, Timberland, Blundstone, Red Wing, Clarks, UGG and Sorel, with Frye and "
      "Thursday Boot Co. for leather boots and Sam Edelman and Steve Madden for women's fashion boots."),
@@ -181,7 +184,8 @@ LISTS = [
      "any": ["loungewear", "lounge wear", "comfortable clothes", "comfy clothes", "clothes to wear at home",
              "clothes for home", "pajama*", "sweatpants", "joggers", "lounge set*", "comfortable outfit*"],
      "not": ["exercis*", "workout*", "work out", "working out", "gym", "running", "yoga", "hik*", "sport*",
-             "to work", "for work", "at work", "office", "job", "workplace"],
+             "to work", "for work", "at work", "office", "job", "workplace", "pregnan*", "maternity", "travel*",
+             "trip", "vacation", "plane", "flight"],
      "answers": ["Popular loungewear includes joggers or sweatpants, hoodies and sweatshirts, soft cotton "
                  "T-shirts, leggings, matching knit lounge sets, pajama sets and cozy cardigans. Look for soft, "
                  "breathable fabrics like cotton, modal or fleece."]},
@@ -568,6 +572,14 @@ LISTS = [
                  "Columbia and The North Face for travel and hiking, Scandinavian rubberized coats from Rains and "
                  "Stutterheim, Barbour's waxed jackets, and hooded parkas that cover your hips. For real downpours, "
                  "pick a fully waterproof fabric with taped seams."]},
+
+    {"id": "fashion.streetwear_brands",
+     "any": ["streetwear brand*", "streetwear label*", "street wear brand*", "streetwear companies", "streetwear stores",
+             "skate brand*", "streetwear clothing brand*", "hypebeast brand*"],
+     "answers": ["Popular streetwear brands are Supreme, Stussy, Palace and A Bathing Ape (BAPE), Off-White and Fear of "
+                 "God (and its cheaper Essentials line), Kith, Carhartt WIP, Aime Leon Dore and Corteiz, plus Nike, "
+                 "Jordan and Adidas for sneakers. Stussy and Carhartt WIP are the easiest place to start on a "
+                 "budget."]},
 
     # Kinds of things and people in fashion.
     {"id": "fashion.necklines",

@@ -442,6 +442,8 @@ ENTRIES = [
 
     {"id": "fashion.style.trends_into_style",
      "any": ["incorporate", "incorporating", "add trends", "adding trends", "mix trends", "keep up with",
+             "trendy pieces", "trendy and classic", "classic and trendy", "trendy with classic", "classic with trendy",
+             "mix trendy", "mixing trendy", "trendy items", "trend pieces",
              "keeping up with", "follow trends", "following trends", "stay on trend", "staying on trend",
              "stay trendy", "be trendy", "look trendy", "stay fashionable", "trendy without", "trends without",
              "trendy but", "into my style", "into my wardrobe", "into my personal style", "into my look"],
