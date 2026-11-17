@@ -8,7 +8,7 @@ from .words import CAT, CAT_MORE, DOG, NOT_DOG, PUPPY
 ENTRIES = [
     {"id": "pets.dogs.noise_fear",
      "any": ["firework*", "thunder*", "storm*", "loud noise*", "loud bang*", "bangs", "fourth of july", "4th of july",
-             "new year's eve", "new years eve", "bonfire night", "noise phobia"],
+             "new year's eve", "new years eve", "bonfire night", "noise phobia", "siren*", "tornado*"],
      # Fear, not "my dog loves running in storms".
      "also": [DOG, ["afraid", "scared", "fear*", "terrified", "panic*", "shak*", "trembl*", "hide", "hides", "hiding",
                     "anxious", "anxiety", "nervous", "freak*", "upset", "stress*", "pant*", "pacing", "cower*",

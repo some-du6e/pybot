@@ -26,7 +26,9 @@ OTHER_SENSE = ["syllable*", "stress fracture*", "stress test*", "tensile", "stre
                "pronounc*"]
 
 PETS = ["dog", "dogs", "puppy", "puppies", "cat", "cats", "kitten", "kittens", "pet", "pets", "horse", "horses",
-        "bird", "parrot", "rabbit", "hamster"]
+        "bird", "parrot", "rabbit", "hamster", "dog's", "cat's", "pet's", "puppy's", "kitten's", "kitty", "kitties",
+        "bunny", "bunnies", "rabbits", "hamsters", "parrots", "guinea pig*", "gerbil*", "ferret*", "chinchilla*",
+        "budgie*", "parakeet*", "cockatiel*"]
 
 KIDS = ["my son", "my daughter", "my child", "my kid", "my kids", "my children", "my toddler", "my baby",
         "my teen", "my teenager", "toddler", "baby", "babies", "my students", "my class"]

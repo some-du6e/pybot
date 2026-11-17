@@ -1,0 +1,84 @@
+"""Cat, small-pet, bird and "my pet" care asks that human-advice rows used to answer
+(pybot/knowledge/pets/pet_wellbeing.py), and the human asks that must keep their human answers.
+All messages are invented."""
+
+import unittest
+
+from pybot import Bot
+
+
+def reply(msg):
+    return Bot(seed=3).respond(msg)
+
+
+class PetWellbeingTest(unittest.TestCase):
+    # (message, entry that must answer it)
+    CASES = [
+        ("My cat seems stressed since we moved. How can I help her relax?", "pets.care.stress"),
+        ("Our pets have been really stressed since the renovation started. How can I help them?", "pets.care.stress"),
+        ("How can I keep my parrot calm and less stressed?", "pets.care.stress"),
+        ("My bunny seems so nervous all the time. How can I help him feel safe?", "pets.care.stress"),
+        ("How do I keep my pet's teeth healthy?", "pets.care.dental"),
+        ("What's the best way to look after my pets' teeth and gums?", "pets.care.dental"),
+        ("My cat has bad breath. What could cause it?", "pets.care.bad_breath"),
+        ("Why does my dog's breath smell so bad?", "pets.care.bad_breath"),
+        ("How much sleep does my pet need?", "pets.care.sleep_hours"),
+        ("My pet gets carsick. What can I do?", "pets.care.car_sickness"),
+        ("My cat drools and throws up in the car. What can I do?", "pets.care.car_sickness"),
+        ("My kitten has been sneezing all week. Does she have a cold?", "pets.care.sneezing"),
+        ("My kitty keeps licking herself bald on her belly. Why?", "pets.care.cat_itching"),
+        ("My cat has been scratching herself a lot. Could it be allergies?", "pets.care.cat_itching"),
+        ("What do I need in a first aid kit for my cat?", "pets.care.first_aid_kit"),
+        ("We live in a wildfire area. How do we plan for our pets if we need to evacuate?", "pets.care.disaster_plan"),
+        ("My cat meows when I leave for work. Is it separation anxiety?", "pets.care.separation_anxiety"),
+        ("Our cat hides and shakes whenever there's a thunderstorm. How can we help her?", "pets.care.noise_fear"),
+        ("The neighbors set off fireworks every weekend and my rabbits are terrified. What can I do?",
+         "pets.care.noise_fear"),
+        ("My dog is scared of tornado sirens. What can I do?", "pets.dogs.noise_fear"),
+    ]
+
+    # Human asks and dog asks that keep their own answers.
+    NOT_PET_CARE = [
+        "I'm so stressed at work, how can I relax?",
+        "Is bird watching good for stress?",
+        "How do I keep my teeth healthy?",
+        "How much sleep do I need?",
+        "I get carsick on long drives, any tips?",
+        "I keep sneezing every morning, is it a cold?",
+        "What should I put in a first aid kit for hiking?",
+        "How do I prepare for a hurricane?",
+        "I'm nervous about my cat's surgery tomorrow. Any advice?",
+        "My dog gets carsick on long drives. What can I do?",
+        "How often should I brush my dog's teeth?",
+        "Is there a cat food that helps with tartar on her teeth?",
+    ]
+
+    def test_cases(self):
+        for msg, note in self.CASES:
+            with self.subTest(msg=msg):
+                self.assertEqual(reply(msg).note, note)
+
+    def test_near_misses(self):
+        for msg in self.NOT_PET_CARE:
+            with self.subTest(msg=msg):
+                self.assertFalse(reply(msg).note.startswith("pets.care."), reply(msg).note)
+
+    def test_human_rows_skip_pets(self):
+        for msg in ["How much sleep does my pet need?", "How do I keep my pet's teeth healthy?",
+                    "My cat seems stressed since we moved. How can I help her relax?"]:
+            with self.subTest(msg=msg):
+                self.assertNotIn(reply(msg).note, ("sleep.hours_needed", "health.dental", "health.stress"))
+
+    def test_small_pet_wording(self):
+        text = reply("How do I take care of my gerbil's teeth?").text
+        self.assertNotIn("toothpaste", text)
+
+    def test_human_sleep_still_answered(self):
+        self.assertEqual(reply("How much sleep do I need?").note, "sleep.hours_needed")
+
+    def test_furniture_scratching_kept(self):
+        self.assertEqual(reply("How do I stop my cat from scratching the sofa?").note, "pets.cats.scratching_furniture")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,3 +1,8 @@
+from ..pets.words import PET
+
+_PETS = PET + ["hamster*", "guinea pig*", "rabbit*", "bunny", "bunnies", "parrot*", "budgie*", "ferret*", "my bird",
+               "pet bird*"]
+
 ENTRIES = [
     {"id": "sleep.nap_length",
      "any": ["nap", "naps", "napping", "power nap"],
@@ -7,7 +12,8 @@ ENTRIES = [
     {"id": "sleep.hours_needed",
      "any": ["how many hours", "how much sleep", "enough sleep", "hours of sleep"],
      "also": [["sleep*", "slept", "asleep", "bed", "bedtime", "nap*"]],  # "how many hours" alone is study or gym time
-     "weight": -0.1,  # the group is a gate, not extra evidence: keeps the score it had without one
+     "weight": -0.1,
+     "not": _PETS,  # "How much sleep does my pet need?" (pybot/knowledge/pets/pet_wellbeing.py)  # the group is a gate, not extra evidence: keeps the score it had without one
      "answers": ["Most adults need 7 to 9 hours of sleep a night. Teens need 8 to 10 and school-age children "
                  "9 to 12. If you regularly need an alarm to drag you out of bed or feel tired by mid-morning, "
                  "you are probably not getting enough."]},

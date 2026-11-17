@@ -2,6 +2,11 @@
 
 FOODISH = ["food", "foods", "dish", "dishes", "cuisine", "eat", "eating", "meal", "meals", "cook", "cooking",
            "recipe", "restaurant", "dinner", "lunch", "try", "taste", "flavor"]
+# Kept animals: a message about one is a pet ask, not human health advice ("My cat seems stressed",
+# "How do I keep my pet's teeth healthy?"). pybot/knowledge/pets/pet_wellbeing.py answers those.
+PETS = ["dog", "puppy", "puppies", "cat", "kitten", "kitty", "kitties", "pet", "hamster", "guinea pig", "rabbit",
+        "bunny", "bunnies", "parrot", "budgie", "parakeet", "cockatiel", "ferret", "gerbil", "chinchilla", "my bird",
+        "pet bird", "vet", "veterinarian"]
 WORKOUT = ["workout", "work out", "working out", "exercise", "exercising", "gym", "fitness", "get fit", "strength training",
            "weight training", "routine", "cardio", "strength", "sport", "sports", "active"]
 
@@ -326,6 +331,7 @@ TOPICS = [
      "ask": "Is there a particular symptom or goal you're thinking about?"},
     {"id": "health.stress",
      "any": ["stress*", "overwhelm*", "anxious", "anxiety", "relax*", "calm down", "unwind", "tense", "on edge", "worrying too much"],
+     "not": PETS,
      "tip": "Try slow breathing for a few minutes, in for 4 counts and out for 6, take a short walk outside, and write down what's on your mind so it stops looping. Regular exercise, enough sleep, less caffeine and talking to someone you trust lower stress over time.",
      "list": "Good relaxation techniques are box breathing, progressive muscle relaxation, a 10-minute guided meditation, gentle yoga, a walk in nature, journaling and a warm bath before bed.",
      "ask": "Is it mostly work, home or something else weighing on you?"},
@@ -362,6 +368,7 @@ TOPICS = [
      "ask": "Do you know if the doctor is in your plan's network?"},
     {"id": "health.hydration",
      "any": ["hydrat*", "dehydrat*", "how much water", "drink more water", "drinking water", "water a day", "plain water", "water intake", "thirst*"],
+     "not": PETS,
      "tip": "Most adults need about 2 to 3 liters (8 to 12 cups) of fluid a day, more in heat or when exercising, and pale yellow urine means you're on track. If plain water bores you, try sparkling water, water with lemon, cucumber or berries, herbal tea, or watery foods like melon and oranges.",
      "ask": "Do you find it hard to remember, or just don't enjoy water?"},
     {"id": "health.vitamins",
@@ -371,6 +378,7 @@ TOPICS = [
      "ask": "Is there a specific vitamin you're wondering about?"},
     {"id": "health.immune",
      "any": ["immune*", "getting sick", "get sick", "sick a lot", "keep getting sick", "catch a cold", "catching colds", "cold season", "flu season", "the flu", "a cold", "common cold", "sore throat", "cough*"],
+     "not": PETS,
      "tip": "Sleep 7 to 9 hours, eat plenty of fruit and vegetables, stay active, manage stress, wash your hands often and get your flu shot. For a cold itself, rest, fluids and honey for a sore throat help while it runs its course in about a week.",
      "ask": "Is this a recent cold or something that keeps coming back?"},
     {"id": "health.handwashing",
@@ -388,6 +396,7 @@ TOPICS = [
      "ask": "How are they doing right now?"},
     {"id": "health.cuts_burns",
      "any": ["cut my", "cut myself", "minor burn*", "burned my", "burnt my", "scald*", "bleeding", "scrape*", "graze*", "blister*", "first aid"],
+     "not": PETS,
      "tip": "For a minor cut, press with a clean cloth until it stops bleeding, rinse under running water and cover with a bandage. For a small burn, hold it under cool running water for 20 minutes and cover loosely; get help for deep cuts or burns bigger than your palm.",
      "ask": "How big is it?"},
     {"id": "health.headache",
@@ -408,6 +417,7 @@ TOPICS = [
      "ask": "Will you be outdoors for long?"},
     {"id": "health.dental",
      "any": ["teeth", "tooth", "dental", "dentist*", "floss*", "cavit*", "toothbrush*", "gums"],
+     "not": PETS,
      "tip": "Brush twice a day for two minutes with fluoride toothpaste, floss or use interdental brushes once a day, and cut back on sugary snacks and drinks between meals. See a dentist for a check-up and cleaning every 6 to 12 months.",
      "ask": "Is anything bothering you, like sensitivity or bleeding gums?"},
     {"id": "health.self_care",
