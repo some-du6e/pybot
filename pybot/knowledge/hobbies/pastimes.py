@@ -188,8 +188,8 @@ HOBBIES = [
              "controls, like Minecraft, Stardew Valley, Animal Crossing and Mario Kart. Competitive "
              "shooters and fighting games take more practice, so start relaxed and work up.",
      "ask": ""},
-    {"id": "puzzles",
-     "names": ["jigsaw puzzles", "jigsaws", "crossword puzzles", "crosswords", "sudoku"],
+    {"id": "puzzles",   # jigsaws, crosswords and sudoku have their own rows in puzzles.py
+     "names": ["puzzles as a hobby", "doing puzzles", "puzzle books", "logic puzzles", "brain teasers"],
      "loose": ["puzzles"],
      "take": "Puzzles are a great relaxing hobby: jigsaws, crosswords and sudoku keep your mind sharp and give you a "
              "screen-free break. A 500-piece jigsaw is a nice start, and many newspapers and free apps have a daily "
@@ -200,6 +200,18 @@ HOBBIES = [
      "take": "Birdwatching is a lovely, relaxing hobby: it gets you outdoors, it's cheap, and you can start in your "
              "own backyard. The free Merlin app identifies birds by sound and photo, and a pair of 8x42 binoculars is "
              "all the gear you need.",
+     "start": "Start in your own backyard or a local park: put up a feeder, learn the dozen or so common birds "
+              "near you, and use the free Merlin Bird ID app, which names birds from a photo or their song. Go "
+              "out early in the morning, when birds are most active, and log what you see on eBird.",
+     "supplies": "All you need is a pair of 8x42 binoculars, bright and easy to hold steady (the Nikon Prostaff or "
+                 "Vortex Diamondback are good starters at about $100 to $250), plus a regional field guide like "
+                 "Sibley or Peterson, or the free Merlin Bird ID app.",
+     "hard": "Not at all: you can start with a dozen common backyard birds and the free Merlin app, which "
+             "identifies them by photo or song. Telling similar sparrows, warblers or gulls apart takes years, "
+             "but that is part of the fun.",
+     "cost": "No, it is one of the cheapest hobbies: decent 8x42 binoculars cost about $100 to $250, the Merlin "
+             "and eBird apps are free, and a feeder with seed costs about $30. Travel to see rare birds is where "
+             "it adds up.",
      "ask": ""},
     {"id": "fishing",
      "names": ["fly fishing", "fishing as a hobby"],
@@ -316,5 +328,15 @@ HOBBIES = [
      "take": "Geocaching is a fun outdoor hobby: it's a real-world treasure hunt where you use GPS on your phone to "
              "find hidden containers. Download the free Geocaching app, pick an easy cache near you, and bring a pen "
              "to sign the log.",
+     "start": "Download the free Geocaching app, make an account and pick a nearby cache rated difficulty 1 or 1.5 "
+              "and terrain 1, the easiest finds. Walk to the coordinates, look for a container hidden in plain "
+              "sight, sign the logbook, put it back exactly where it was, and log your find in the app.",
+     "supplies": "All you need is the free Geocaching app on your phone and a pen to sign the logs. Bring small "
+                 "trinkets to trade if a cache has swag, plus water, a flashlight for dark hiding spots and gloves "
+                 "for rough places.",
+     "cost": "Geocaching is basically free: the Geocaching app's basic membership costs nothing and shows "
+             "thousands of caches, and Premium, about $40 a year, unlocks more caches and offline maps.",
+     "hard": "Not at all: caches are rated for difficulty and terrain from 1 to 5, so start with 1s and 1.5s, which "
+             "are usually quick finds. Tiny micro caches and puzzle caches are the tricky ones.",
      "ask": ""},
 ]

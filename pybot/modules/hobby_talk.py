@@ -96,7 +96,7 @@ _FACETS = (
     ("supplies", re.compile(
         r"\b(?:what|which) (?:\w+ ){0,3}?(?:supplies|materials|tools|equipment|gear|stuff|things|kit|kits|items|"
         r"essentials|basics)\b(?! (?:to|should i) " + _MAKE + r")"
-        r"|\bwhat (?:do|would|will|should|does) (?:i|you|we|one|a beginner|beginners) (?:really |actually )?"
+        r"|\bwhat (?:do|would|will|should|does) (?:i|you|we|one|a beginner|beginners|he|she|they) (?:really |actually )?"
         r"(?:need|have to buy|need to buy|need to get|buy|get)\b(?! (?:to )?" + _MAKE + r"\b)"
         r"|\b(?:supplies|materials|tools|equipment|gear|starter kit|kit) (?:do i need|i need|for (?:a )?beginners?|"
         r"to (?:get started|start|begin))\b"
@@ -149,8 +149,13 @@ _FACETS = (
         r"progress|grow|keep improving)\b|\bimprov(?:e|ing) my\b|\bget better at\b|\bbecome (?:a )?better\b"
         r"|\bnext level\b|\bimprove (?:at|in|faster|quickly)\b")),
     ("techniques", re.compile(
-        r"\btechniques?\b|\b(?:basic|beginner|essential|main) (?:skills|strokes|stitches|methods)\b"
+        r"\btechniques?\b|\b(?:basic|beginner|essential|main) (?:\w+ )?(?:skills|strokes|stitches|methods)\b"
         r"|\bwhat (?:stitches|strokes|knots|methods) should i (?:learn|know)\b")),
+    # Solving a puzzle: only puzzle rows have this cell, and rows without it let the later facets try (_SOFT).
+    ("solve", re.compile(
+        r"\bstrateg(?:y|ies)\b|\bhow (?:do|can|should|would|could) (?:i|you|one|we|people) (?:solve|crack)\b"
+        r"|\b(?:tips|tricks|advice) (?:for|on|to) (?:solve|solving)\b|\bsolving (?:tips|tricks|methods?)\b"
+        r"|\bwhen (?:i am|i get) stuck\b|\bget(?:ting)? unstuck\b")),
     ("practice", re.compile(
         r"\bwhat should i practi[cs]e\b|\bpracti[cs]e (?:routine|schedule|plan)\b"
         r"|\bpracti[cs]e (?:more )?(?:effectively|efficiently|better|smarter)\b"
@@ -172,7 +177,7 @@ _FACETS = (
     ("cost", re.compile(
         r"\b(?:is|are) (?!there )(?:it|they|that|this|[a-z]+(?: [a-z]+)?) (?:an |a )?(?:really |very |too )?"
         r"(?:expensive|costly|pricey|cheap)\b"
-        r"|\bhow much (?:does|do|will|would|did) (?:it|that|this|[a-z]+(?: [a-z]+)?) (?:usually |typically )?cost\b"
+        r"|\bhow much (?:does|do|will|would|did) (?:it|that|this|[a-z]+(?: [a-z]+){0,2}) (?:usually |typically )?cost\b"
         r"|\bhow much (?:money )?(?:do|would|will|should) i (?:need|spend|have to spend|expect to spend)\b"
         r"|\b(?:an )?expensive hobby\b|\bon a budget\b|\bstartup cost\w*|\bcost to (?:start|get started|begin)\b")),
     ("start", re.compile(
@@ -187,6 +192,7 @@ _FACETS = (
         r"|^(?:do you have )?any (?:tips|advice|pointers)\b|^(?:what are )?some tips\b")),
 )
 _FALL = {"class": "start"}
+_SOFT = frozenset(("solve",))   # facets a row may lack without ending the search
 # A bare "Any tips?" after a problem ("my hands hurt after knitting") asks about the problem, not how to start.
 _BARE_TIPS = re.compile(r"^(?:do you have |got )?(?:any|some) (?:tips|advice|pointers|suggestions|ideas)\b|^(?:what are )?some tips\b")
 _TROUBLE = re.compile(r"\b(?:hurts?|hurting|pain|painful|sore|aches?|aching|trouble|struggl\w*|problems?|issues?|keeps?|"
@@ -425,6 +431,8 @@ class HobbyTalk(object):
                 return None
             if facet == "start" and _BARE_TIPS.search(focus) and _TROUBLE.search(others):
                 return None
+            if facet in _SOFT and not row.get(facet):
+                continue
             facet = facet if row.get(facet) else _FALL.get(facet)
             if facet is None or not row.get(facet):
                 return None   # the first facet asked decides: a supplies ask is not a start ask

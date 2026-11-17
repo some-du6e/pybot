@@ -47,7 +47,9 @@ HOBBIES = [
              "depending on the yarn weight and stitch. Crochet usually goes a little faster than knitting.",
      "ask": "What would you like to make first?"},
     {"id": "sewing",
-     "names": ["sewing", "learn to sew", "learning to sew", "sew my own clothes", "sewing my own clothes"],
+     "names": ["sewing", "learn to sew", "learning to sew", "sew my own clothes", "sewing my own clothes",
+               "make my own clothes", "making my own clothes", "make your own clothes", "making your own clothes",
+               "make clothes", "making clothes", "sew clothes", "sewing clothes", "dressmaking"],
      "not": ["button", "buttons", "hem", "repair", "rip", "tear", "hole", "patch"],
      "take": "Sewing is a really useful creative hobby: you can make and alter your own clothes, mend things and sew "
              "gifts and home decor. Start with simple straight-seam projects like a tote bag, a pillow cover or "
@@ -85,6 +87,9 @@ HOBBIES = [
               "backstitch, or a small design on a denim jacket or tote bag. Kits with a printed pattern are easiest.",
      "hard": "No, embroidery is easy to start: the basic stitches take minutes to learn and a few weeks to get neat. "
              "Begin with backstitch and satin stitch on a simple printed pattern.",
+     "techniques": "The basic embroidery stitches are the running stitch, backstitch and split stitch for lines, "
+                   "the stem stitch for curves, the satin stitch for filling shapes, and French knots and lazy "
+                   "daisies for dots and petals. A stitch sampler on one hoop is the quickest way to learn them.",
      "ask": "What would you like to stitch first?"},
     {"id": "cross_stitch",
      "names": ["cross stitch", "cross stitching", "counted cross stitch", "needlepoint"],
@@ -274,6 +279,9 @@ HOBBIES = [
              "most people see big progress after a few weeks of 15-minute daily drills.",
      "cost": "No, it's cheap to start: a couple of brush pens and a pad of smooth paper cost about $15 to $25. A dip "
              "pen set with a holder, nibs and ink costs about the same.",
+     "time": "With 15 to 20 minutes of practice a day, most people get comfortable with the basic strokes in two "
+             "to four weeks and write a whole alphabet that looks good in two to three months. Daily drills of "
+             "upstrokes, downstrokes and ovals are the fastest way to improve.",
      "ask": ""},
     {"id": "woodworking",
      "names": ["woodworking", "woodwork", "woodworker", "woodworkers", "working with wood", "build furniture",
