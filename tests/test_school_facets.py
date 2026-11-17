@@ -1,6 +1,11 @@
-"""Stage asks (pybot/modules/stages.py over pybot/knowledge/stages/): one position in a life cycle
-or process, the stage after or before a named one, the count, and what a young stage turns into.
-Near misses from other areas must stay out. Messages are invented."""
+"""School facets the primers only implied (task #176), one warm-up for all three:
+
+- stages (pybot/modules/stages.py over pybot/knowledge/stages/): one position in a life cycle or
+  process, the stage after or before a named one, the count, and what a young stage turns into;
+- feeling-to-color asks (pybot/knowledge/school/colors_feelings.py);
+- big-number names (pybot/glossary/number_names.py, pybot/knowledge/school/number_names.py).
+
+Messages are invented; near misses from other areas must keep their own answers."""
 
 import unittest
 
@@ -95,6 +100,55 @@ class StagesTest(unittest.TestCase):
     def test_primer_keeps_business_life_cycles_out(self):
         c = ask("I'm learning about the product life cycle in business. What is the first stage?")
         self.assertNotIn("egg", c.text)
+
+
+class ColorsFeelingsTest(unittest.TestCase):
+    def lands(self, note, messages, start):
+        for m in messages:
+            c = ask(m)
+            self.assertEqual(c.note, note, "%r -> %s %s: %s" % (m, c.module, c.note, c.text[:80]))
+            self.assertTrue(c.text.startswith(start), "%r -> %s" % (m, c.text[:80]))
+
+    def test_feelings(self):
+        self.lands("school.colors.feeling_happiness", ["Which color do people link with joy?",
+                                                       "My art teacher asked what colour represents happiness."],
+                   "Yellow")
+        self.lands("school.colors.feeling_love", ["Which color symbolizes romance?"], "Red")
+        self.lands("school.colors.feeling_sadness", ["what colour is associated with being sad"], "Blue")
+        self.lands("school.colors.feeling_envy", ["Which color stands for jealousy?"], "Green")
+        self.lands("school.colors.feeling_royalty", ["What color is connected to royalty?"], "Purple")
+        self.lands("school.colors.feeling_danger", ["What color usually means warning?"], "Red")
+        self.lands("school.colors.feeling_peace", ["What color represents peace?"], "White")
+
+    def test_near_misses(self):
+        for m in ["What color should I paint my bedroom to feel calm?", "What does the color red mean?",
+                  "What color dress should I wear to a funeral?", "I'm so happy, my favorite color is green!",
+                  "What color should I wear to a job interview to look trustworthy?"]:
+            c = ask(m)
+            self.assertFalse((c.note or "").startswith("school.colors.feeling_"), "%r -> %s" % (m, c.note))
+
+
+class NumberNamesTest(unittest.TestCase):
+    def starts(self, messages, start):
+        for m in messages:
+            c = ask(m)
+            self.assertTrue(c.text.startswith(start), "%r -> %s %s: %s" % (m, c.module, c.note, c.text[:80]))
+
+    def test_names(self):
+        self.starts(["My son asked me what a billion is.", "what's a billion"], "A billion is 1,000,000,000")
+        self.starts(["Can you tell me what a trillion is?"], "A trillion is 1,000,000,000,000")
+        self.starts(["What is a googol?"], "A googol is 1 followed by 100 zeros")
+        self.starts(["What does four score mean?"], "As a number, a score is 20")
+
+    def test_relations(self):
+        self.starts(["How many millions are in a billion?", "how many billions make a trillion"],
+                    "Each name is 1,000 times the one before")
+        self.starts(["Which is larger, a trillion or a billion?"], "A trillion is the biggest")
+
+    def test_near_misses(self):
+        for m in ["What is a score in basketball?", "What's a good credit score?", "How many zeros are in a billion?"]:
+            c = ask(m)
+            self.assertFalse(c.text.startswith(("As a number, a score", "Each name is 1,000")), "%r -> %s" % (m, c.note))
 
 
 if __name__ == "__main__":
