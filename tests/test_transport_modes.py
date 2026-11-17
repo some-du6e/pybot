@@ -27,7 +27,7 @@ class TransportModesTest(unittest.TestCase):
         self.says("My daughter wants to take the night bus home. Are buses safe at night?", "bus.safety", "driver")
         self.says("We're catching a ferry to the islands. How safe are ferries?", "ferry.safety", "life jackets")
         self.says("Should I be worried about safety on a plane?", "plane.safety", "safest")
-        self.says("Any safety tips for riding the metro late at night?", "subway.safety", "conductor")
+        self.says("Any safety tips for riding the metro by myself?", "subway.safety", "conductor")
 
     def test_yes_opener_only_for_yes_no_asks(self):
         self.assertTrue(self.says("Is train travel safe for a solo traveler?", "train.safety").text.startswith("Yes"))
@@ -41,10 +41,10 @@ class TransportModesTest(unittest.TestCase):
         self.says("I'm renting a car for the first time next month. What do I need?", "car_rental.first_time", "credit card")
 
     def test_cost_and_worth(self):
-        self.says("Roughly how much does an Uber ride cost?", "rideshare.cost", "surge")
+        self.says("Is Uber expensive compared to just driving myself?", "rideshare.cost", "surge")
         self.says("Is an electric bike worth the money for a 6 mile commute?", "e_bike.worth", "commuters")
         self.says("What does it really cost to own a car each year?", "car.cost", "12,000")
-        self.says("How expensive is a taxi ride usually?", "taxi.cost", "meter")
+        self.says("How much does a good e-scooter cost to buy?", "e_scooter.cost", "$300")
 
     def test_situational_aspects(self):
         self.says("Can I bring my cat on a train?", "train.pets", "carrier")

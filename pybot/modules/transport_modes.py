@@ -124,8 +124,9 @@ RECORD_KEYS = [("fastest", r"fastest|quickest"), ("busiest", r"busiest|most crow
 # Health asks are not about travel safety: "Is it safe to fly while pregnant?"
 _HEALTH = re.compile(r"\b(pregnan\w*|surgery|blood clots?|ear infection|covid|flu|a cold|heart condition|medical condition)\b")
 # A mode right after these is the one the user is moving away from: "instead of driving".
-_ALT = re.compile(r"\b(instead of|rather than|than|switch(ing)? from|moving from|no longer|not|stop(ped)?|quit|without)"
-                  r"( (taking|using|driving|riding|owning|having|buying|getting|renting|a|an|the|my|our))*\s*$")
+_ALT = re.compile(r"\b(instead of|rather than|than|compared (to|with)|versus|vs|switch(ing)? from|moving from|no longer|not"
+                  r"|stop(ped)?|quit|without)( (just|taking|using|driving|riding|owning|having|buying|getting|renting|a|an|the"
+                  r"|my|our))*\s*$")
 # Facts only a live feed knows: fares, timetables, delays, which line goes where.
 _LIVE = re.compile(r"\b(fares?|timetables?|schedules?|(next|last) (bus|train|tram|ferry|flight|subway|metro|shuttle)"
                    r"|what time (does|is|do)|when (does|is|do) the (next|last|first)|running (late|on time|today|now)|on time"
