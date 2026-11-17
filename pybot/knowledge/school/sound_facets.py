@@ -49,8 +49,8 @@ _SECONDS_RX = re.compile(r"\b(\d{1,2}|" + "|".join(_NUM) + r")(?: whole| full)? 
 def _thunder_distance(turn, ctx):
     """Divide the counted seconds by 3 for kilometers and by 5 for miles."""
     m = _SECONDS_RX.search(turn.text)
-    rule = ("Light reaches you almost instantly, but sound covers only about a kilometer every 3 seconds, or a mile "
-            "every 5, so divide the seconds you count by 3 for kilometers or by 5 for miles.")
+    rule = ("The flash reaches you almost instantly, but thunder is slow: it needs roughly 3 seconds to cross each "
+            "kilometer and 5 for each mile, so divide your count by 3 for kilometers or by 5 for miles.")
     if not m:
         return rule
     raw = m.group(1) or m.group(2)
@@ -85,8 +85,8 @@ ENTRIES = [
              "bounce back", "reflect*", "reflection", "strikes a wall", "meets a wall"],
      "also": [_SOUND],
      "not": ["light", "mirror*", "ball", "balls", "soundproof*", "neighbor*", "neighbour*", "light wave*"],
-     "answers": ["When sound hits a wall, some of it bounces back, which is called reflection, and the rest is "
-                 "absorbed or passes through. Hard, smooth surfaces like tile, concrete and glass reflect the most, "
+     "answers": ["When sound reaches a wall, part of it bounces back toward you (that's reflection) and the rest is "
+                 "soaked up by the wall or passes through it. Hard, smooth surfaces like tile, concrete and glass reflect the most, "
                  "which is why empty halls and canyons echo, while soft things like curtains and carpet soak sound "
                  "up."]},
     {"id": "school.sound.absorb",
@@ -108,8 +108,8 @@ ENTRIES = [
      "not": ["alexa", "amazon echo", "echo dot"],
      "answers": ["Hard, bare walls, floors and ceilings bounce sound back instead of soaking it up, so in an empty "
                  "room or a canyon the reflected sound reaches you a moment after the original, and you hear an "
-                 "echo. Soft things like rugs, curtains, cushions, bookshelves and a sofa absorb and scatter sound, "
-                 "so even a big rug and some curtains make a room much less echoey."]},
+                 "echo. Soft furnishings like a sofa, a big rug, heavy curtains and full bookshelves absorb and "
+                 "scatter sound, so furnishing even part of a room makes it much less echoey."]},
     {"id": "school.sound.pitch_cause",
      "any": ["high pitch", "high pitched", "low pitch", "low pitched", "higher pitch", "lower pitch",
              "high sound", "high sounds", "low sound", "low sounds", "deep sound", "deep sounds", "higher sound*",
