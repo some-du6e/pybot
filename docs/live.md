@@ -34,6 +34,9 @@ ask with no matching need keeps the fallback's ask-for-details reply.
 - A guard that treated "usually", months and seasons as not live cost 0.14 on val: people ask
   "what time does the store usually close?". Only the bare "Will the weather be nice?" form is
   live; "...nice in Lisbon in October?" is a climate ask and stays out.
+- A catch-all pointer for live asks no table covers ("check the official website or Google Maps")
+  lost on val (-0.02, 2 better and 2 worse) against the fallback's ask-for-details reply: only a
+  specific pointer and tip wins, so add a need instead.
 
 ## Adding needs
 
