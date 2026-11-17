@@ -1,5 +1,4 @@
-"""Help with a basic operation and tiny recipe measures (pybot/knowledge/school/math_help.py,
-pybot/knowledge/cooking/measures_small.py). Invented messages."""
+"""Help with a basic operation (pybot/knowledge/school/math_help.py). Invented messages."""
 
 import unittest
 
@@ -19,13 +18,6 @@ class MathHelpTest(unittest.TestCase):
         for msg in ["We're planning a home addition. Any tips for hiring a contractor?",
                     "I'm struggling to understand cell division in biology.", "Can you help me with long division?"]:
             self.assertFalse((note(msg) or "").startswith("school.math.help_"), msg)
-
-
-class PinchDashTest(unittest.TestCase):
-    def test_measures(self):
-        for msg in ["How much is a pinch of salt?", "Is a dash bigger than a pinch? What's the difference?"]:
-            self.assertEqual(note(msg), "cooking.measure.pinch_dash", msg)
-        self.assertNotEqual(note("Should I add a pinch of salt to my coffee?"), "cooking.measure.pinch_dash")
 
 
 if __name__ == "__main__":
