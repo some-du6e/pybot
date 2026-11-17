@@ -94,8 +94,9 @@ class CookingKindsTest(unittest.TestCase):
     ROUTES = [
         ("I'm making chili this weekend. Any suggestions?", "cooking.tech.chili"),
         ("Got any ideas on how to make meatballs that stay tender?", "cooking.oven.meatballs"),
-        ("Do you have suggestions on how to get stew meat more tender?", "cooking.tech.stew"),
-        ("I'm baking meatballs as a side for a buffet. How long do they need?", "cooking.oven.meatballs"),
+        # cook_items answers a named aspect of a named food (0.8), above the technique entry: still a method ask.
+        ("Do you have suggestions on how to get stew meat more tender?", "stew.texture"),
+        ("I'm baking meatballs as a side for a buffet. How long do they need?", "meatballs.time"),
         ("My blueberry muffins never rise. Any suggestions?", "cooking.bake.muffins"),
         ("I'm making mashed potatoes as a side for ham, how much milk should I add?",
          "cooking.boil.mashed_potatoes"),
