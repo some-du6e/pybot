@@ -302,6 +302,8 @@ ASPECTS = [
     ("watch", [r"(on|available on|watch it on|shown on|air on|airing on) (regular |normal |free |network |cable |live )?(tv|television)\b",
                r"pay per view", r"\bppv\b", r"(tv|television) (channel|network|station)", r"what channel", r"stream\w*",
                r"(where|how) (can|do|could|should) (i|we) (watch|see|catch|follow)", r"broadcast\w*", r"televised"]),
+    ("watch_place", [r"(a |some |any )?(place|places|somewhere|spot|spots|bar|bars|pub|pubs) to (watch|see|catch)"]),
+    ("tickets", [r"(?<!season )tickets?", r"(buy|get|book|find) (good |cheap )?seats", r"box office"]),
     ("tryouts", [r"try ?outs?", r"trying out", r"try out for", r"make the (team|cut|varsity|squad)"]),
     ("mental", [r"stress(ed|ful)? (out )?(before|about|over|for)", r"nervous", r"nerves", r"anxi\w*", r"(under|handle|handling|deal with|cope with|manage) (the )?pressure", r"pressure",
                 r"confiden\w*", r"mentally", r"mental (game|toughness|prep|preparation|side|strength|block)", r"(stay|keep|remain) (calm|focused|composed|relaxed)",
@@ -347,7 +349,9 @@ ASPECTS = [
                    r"what (should|do) (i|we) (bring|wear|expect|know) (to|at|for|when going to|before going to) (a|the|my|our)"
                    r"(?! (\w+ ){0,2}(class|classes|lesson|lessons|practice|practices|training|session|sessions|workout|course))",
                    r"(attend|attending|watching) (a|my|our|the) (\w+ ){0,2}(game|match|race|tournament) (in person|live)",
-                   r"(spectator|fan) etiquette", r"etiquette (at|for|when watching)"]),
+                   r"(spectator|fan) etiquette", r"etiquette (at|for|when watching)",
+                   r"how early (should|do|to) (i|we|you)? ?(get|arrive|show up|be) (to|at)? ?(the )?(stadium|ballpark|arena|game|match"
+                   r"|race|track|venue|park)"]),
     ("etiquette", [r"etiquette", r"(unwritten|unspoken) rules", r"(polite|rude|courteous|good manners|bad manners)"
                    r" (\w+ ){0,3}(on|at|in) (the|a) (course|court|lanes?|alley|slopes?|mountain|wall|gym|water|lineup|range)"]),
     ("coaching", [r"(run|running|plan|planning|lead|leading|organi[sz]e|organi[sz]ing|structure|structuring) (a |my |our |the )?(better |good |fun |great |productive )?"
@@ -615,6 +619,17 @@ GENERIC = {
     "late_start": ("Plenty of people take up a sport in their 30s, 40s and later. Join an adult beginner class or a "
                    "recreational league, build fitness gradually with two or three sessions a week, warm up well, and "
                    "judge your progress against yourself, not against people who started as kids."),
+    "live": ("I can't see live scores or schedules, but the ESPN app, the league's or team's own app, or a quick web "
+             "search shows the latest scores, results and who's playing next, and you can turn on alerts for your team."),
+    "watch": ("Big events are usually on a national TV network, with earlier rounds or extra coverage on cable or "
+              "streaming. The event's or league's official website and app list the broadcasters in your country, and "
+              "searching the event's name with 'TV schedule' shows the times."),
+    "watch_place": ("A sports bar or pub showing the game is the classic choice: call ahead to check they'll have it on "
+                    "with sound, and book a table for a big final. Many cities also host free public screenings in fan "
+                    "zones, or you can host a watch party at home with friends and snacks."),
+    "tickets": ("Buy from the team's or event's official website or app, often through Ticketmaster, for face-value "
+                "seats, or from resale sites like StubHub, SeatGeek and Vivid Seats, comparing all-in prices with fees. "
+                "Weeknight games and upper-level seats are cheapest, and resale prices often drop close to game time."),
     "maintenance": ("Clean and air-dry your gear after every use, store it away from heat and direct sun, and check it "
                     "now and then. Replace protective gear like helmets, mouthguards and pads as soon as it's cracked, "
                     "worn or doesn't fit, and sports shoes once the cushioning goes flat, usually after six months to a "
@@ -684,6 +699,11 @@ _WOMENS_SPORT = re.compile(r"(?:^| )(?:(?:women's|womens|women|female|ladies|gir
 _SPORT_WORD = frozenset(["sport", "sports"])
 _LEARN_ASK = " What would you like to know, the rules, the big events or how to get started?"
 _EVENTS_ASK = re.compile(r"(?:^| )(?:different|main|olympic|competitive|various) events(?= |$|\?)")
+_LIVE_SPORTS = re.compile(r"(?:^| )(?:scores?|results?|standings|who is playing|who plays|playing tonight|schedule|fixtures?"
+                          r"|(?:who|which (?:teams?|players?|countries)) (?:is|are|will be) (?:playing|in)"
+                          r"|next (?:game|match|race|fight|bout)|tonight|this weekend|last night|yesterday|today|right now"
+                          r"|this season|currently|latest|upcoming)(?= |$|\?)")
+_BUY_ASK = re.compile(r"(?:^| )(?:buy|get|find|where|cost|costs|price|prices|cheap|cheapest|book|how much)(?= |$|\?)")
 _CHOICE = re.compile(r"(?:^| )(?:or|between|versus|vs|which (?:one|is|would|should|sport|of))(?= |$)")
 _KID_CHOICE = ("Both are great choices, and the best one is the sport your child enjoys and wants to keep playing. Let "
                "them try a season or a few practices of %s and %s, ideally with friends, and see which one they ask to "
@@ -1008,8 +1028,15 @@ class Sports(object):
             aspect = "events" if aspect == "types" else "types"
         if aspect in ("goat", "famous") and (_WOMEN.search(focus) or _WOMENS_SPORT.search(text)):
             aspect = "goat_women"   # the greatest-ever cells lead with men
-        if aspect in TIMELY and _NOW.search(focus):
-            return []
+        if aspect == "places" and _ASPECT_RX["watch_place"].search(focus):
+            aspect = "watch_place"   # "Where's the best place to watch the Super Bowl?"
+        if aspect in (None, "places") and _ASPECT_RX["tickets"].search(text) and _BUY_ASK.search(focus):
+            aspect = "tickets"   # "I'm looking for tickets to see the Yankees. Where's the best place to buy them?"
+        if (aspect in TIMELY and _NOW.search(focus)) or (aspect is None and ranked and _LIVE_SPORTS.search(focus)):
+            # "Who's playing in the NBA Finals?", "the score of last night's Lakers game": live facts we can't see.
+            if not ranked:
+                return []
+            return [Candidate(GENERIC["live"], SCORE_CELL, self.name, "generic.live")]
         if aspect in HOWTO_ASPECTS and _WHY_ASK.search(focus):
             return []
         if aspect == "watch" and turn.qtype == "statement" and _FAN.search(text):
@@ -1065,7 +1092,9 @@ class Sports(object):
                 if aspect == "late_start":
                     answer = _verdict(answer, focus, turn.qtype)
                 if ranked:
-                    return [Candidate(answer, SCORE_GENERIC, self.name, "generic.%s" % aspect)]
+                    # Where to watch and buy tickets are specific answers, which trends' popular-TV list (0.76) took.
+                    score = SCORE_CELL if aspect in ("watch", "watch_place", "tickets") else SCORE_GENERIC
+                    return [Candidate(answer, score, self.name, "generic.%s" % aspect)]
                 if _GAME_CUES & set(turn.words) and not _NOT_SPORT.search(text) and not _CHOOSE.search(focus):
                     return [Candidate(answer, SCORE_NO_SPORT, self.name, "generic.%s" % aspect)]
             return []
@@ -1115,7 +1144,7 @@ class Sports(object):
     def _athlete(self, turn, focus, athletes, aspect, bare):
         """The athlete's bio when the ask is about them: named in the ask ("Who is Usain Bolt?"),
         or named before a bare or he/she ask ("I love Serena Williams. What did she win?")."""
-        if aspect == "skill":
+        if aspect in ("skill", "tickets", "watch", "watch_place", "spectator"):
             return None
         pad = " " + focus + " "
         named = [aid for _, aid, name in athletes if (" " + name + " ") in pad]

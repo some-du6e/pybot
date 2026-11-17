@@ -77,7 +77,10 @@ class SportsTest(unittest.TestCase):
     def test_team_near_misses(self):
         self.not_ours("I'm visiting Barcelona next month. What should I see?")
         self.not_ours("What should I pack for a trip to Liverpool?")
-        self.not_ours("How do the Lakers look this season?")
+        # A live ask about a team gets where to look, never the team's bio (the live module didn't take this one,
+        # and a knowledge entry about Earth's seasons did).
+        c = self.ask("How do the Lakers look this season?")
+        self.assertEqual(c.note, "generic.live", c.text[:80])
         self.not_ours("When do the Cowboys play next?")
         self.not_ours("I loved the old cowboys movies. Any westerns you'd recommend?")
 

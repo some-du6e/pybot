@@ -65,7 +65,19 @@ class SportsGeneralTest(unittest.TestCase):
         self.says("Why do women's sports get less coverage?", "sports.womens_sports_attention", "coverage")
         self.says("What does a sports medicine doctor do?", "sports.sports_medicine", "injuries")
 
+    def test_live_watching_and_tickets(self):
+        # Live facts we can't see get where to look (the live module answers first when it fires, at 0.85).
+        self.says("I'm trying to find the score from yesterday's Celtics game.", "generic.live", "ESPN")
+        self.says("Which teams are playing in the Stanley Cup Final?", "generic.live")
+        self.says("Is the Kentucky Derby shown on regular TV?", "generic.watch", "official website")
+        self.says("Where's a good place to watch the Super Bowl if I don't have cable?", "generic.watch_place",
+                  "sports bar")
+        self.says("I want to take my dad to see the Red Sox. How do I get tickets?", "generic.tickets", "StubHub")
+        self.says("How early should we get to the ballpark for a baseball game?", "baseball.spectator")
+
     def test_near_misses(self):
+        self.not_note("Who won the World Cup in 2014?", "generic.live")
+        self.not_note("How long is the NFL season?", "generic.live")
         self.not_note("Are there any good sports bars near me?", "sports.sports_bar")
         self.not_note("My son plays soccer. Is it better than football for his knees?", "generic.kid_choice")
         self.not_note("What's a good app for checking my kids' test scores?", "sports.")
