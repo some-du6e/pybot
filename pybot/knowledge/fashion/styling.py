@@ -352,6 +352,8 @@ _OWN_STYLE = ["personal style", "own style", "find my style", "finding my style"
               "suits me", "suit me", "my aesthetic", "style personality"]
 
 
+_STYLE_ASK = ["improve my style", "upgrade my style", "step up my style", "elevate my style", "more stylish",
+              "more fashionable", "better style", "my style game", "style game"]
 # "I'm trying to dress better for <a situation>": the situation's own advice, checked in order.
 _BETTER_FOR = [
     (["look older", "look more mature", "more mature", "maturely", "grown up", "more adult", "less childish"],
@@ -430,6 +432,12 @@ def _dress_better(turn, ctx):
     for words, text in _BETTER_FOR:
         if has(turn, [w for w in words if " " not in w]) or has_phrase(turn, [w for w in words if " " in w]):
             return text
+    if has_phrase(turn, _STYLE_ASK):
+        # "How can I improve my style?" asks what suits the person, not only how to look neat.
+        return ("Start by working out what you like: save outfits you love on Pinterest or Instagram and look for what "
+                "they share, like colors, shapes or a mood, then sum it up in three words. Build a few well-fitting "
+                "basics in those colors, like dark jeans, a crisp shirt and a good jacket, and add one signature "
+                "piece at a time.")
     return ("Start with fit: well-fitting basics in neutral colors look more polished than anything trendy, so have "
             "a tailor hem trousers and take in shirts. Build around a few quality pieces like dark jeans, tailored "
             "trousers, crisp shirts, a blazer, a good coat and clean leather shoes, keep them pressed, and add one "
