@@ -27,6 +27,11 @@ Where fashion answers come from, most specific first:
   - Also in `styling.py`: "how do I style X" for about 25 pieces (`_STYLE_PIECES`); in `fit.py`:
     frames for a face shape, maternity clothes; in `occasions.py`: cruises, golf, court, games,
     theme parks, family gatherings and meeting a partner's parents.
+  - Dress codes answer for the gender asked: `fashion.occasion.business_gendered` (business,
+    professional, business casual, smart casual "for men/women", beating the two-gender glossary
+    definition) and men's and women's variants in the black tie, formal and cocktail answers.
+- `fashion.item_brands` (lists): "what are some popular X brands" for 19 kinds of items gets
+  brands, not the item's style list; it wins on its `also` group of brand words.
 - `pybot/knowledge/lists/fashion.py` (examples module, 0.62 to 0.72): "popular X" lists of
   styles, brands and colors. The general and seasonal trend rows step aside when a message names
   an item that has its own row (`ITEM_ROWS`), so "a new backpack, any stylish options?" never gets
