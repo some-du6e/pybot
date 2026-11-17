@@ -73,8 +73,8 @@ ENTRIES = [
                  "games like charades, Pictionary or Quizlet Live and a word wall, since most students need ten or "
                  "more meetings with a word before it sticks."],
      "ask": "What grade do you teach?"},
-    # A knowledge entry, not a glossary term: the glossary drops a leading "word" ("the word X"), so
-    # "what is a word wall" looked up "wall".
+    # "What is a word wall?" gets the glossary term (glossary/word_compounds.py); this entry answers
+    # the other word wall asks, like setting one up or using it in class.
     {"id": "education.teach.word_wall",
      "any": ["word wall", "word walls"],
      "not": ["paint", "wallpaper", "decal*", "sticker*", "for my living room", "for my bedroom"],

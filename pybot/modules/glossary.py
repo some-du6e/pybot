@@ -94,7 +94,8 @@ _ASKS = (
     ("does", re.compile(r".*(?:^| )what (?:does|do) (?P<s>.+?) do(?: (?P<q>(?:in|on|at|during|within|inside) .+))?$")),
     ("def", re.compile(r".*(?:^| )what (?:does|do) (?P<s>.+?) (?:mean|stand for|refer to|refers to)"
                        r"(?: (?:in|at|for|when|to|exactly) .+)?$")),
-    ("def", re.compile(r".*(?:^| )what is (?:meant by|the meaning of|the definition of|the term|the word) (?P<s>.+)$")),
+    ("def", re.compile(r".*(?:^| )what is (?:meant by|the meaning of|the definition of) (?P<s>.+)$")),
+    ("def", re.compile(r".*(?:^| )what is (?P<s>the (?:term|word) .+)$")),
     # "What do people mean by X?", "what does my teacher mean by X?"
     ("def", re.compile(r".*(?:^| )what (?:do|does|did) (?!(?:it|that|this) )(?:\w+ ){1,2}?mean by (?P<s>.+)$")),
     ("def", re.compile(r"^(?:please )?(?:(?:can|could|would|will) you (?:please )?)?(?:define|(?:(?:give|tell) me )?"
@@ -149,8 +150,10 @@ _FINDERS = tuple((mode, rx.match if rx.pattern.startswith(".*") else rx.search) 
 _IT_MODES = frozenset(("it", "it_does", "it_for"))
 _SCORE_CAP = {"explain": 0.70, "about": 0.70, "symbol": 0.74}
 
-_LEAD = re.compile(r"^(?:(?:a|an|the|exactly|actually|really|so called|word|term|phrase|expression|concept of|"
-                   r"idea of|notion of|process of|topic of|basics of)\s+)+")
+_LEAD = re.compile(r"^(?:(?:a|an|the|exactly|actually|really|so called|concept of|idea of|notion of|process of|"
+                   r"topic of|basics of)\s+)+")
+# "the word serendipity", "the term ad hoc": a word that names the next one. See _drop_lead.
+_META = re.compile(r"^(?:words?|terms?|phrases?|expressions?)\s+")
 _TRAIL = re.compile(r"(?:\s+(?:exactly|actually|really|again|anyway|though|then|please|for me|briefly|in short|"
                     r"in simple terms|in simple words|in plain english|in a nutshell|in layman's terms|in general|"
                     r"for kids|for a kid|for children|for a child|for beginners|for a beginner|to me|to a kid|"
@@ -182,9 +185,11 @@ _INTRO = frozenset("about of on in into with called named try trying tried doing
                    "research researching into tried joined bought got found watched noticed be become becoming as "
                    "write writing wrote uses celebrate celebrates celebrated celebrating understood across explained "
                    "taught covered covering discussed discussing learned learnt encountered introduced".split())
-# "I keep hearing the term inflation": a word naming the name ("term", "word") is skipped like an article.
-_SKIP_BEFORE = frozenset(("a", "an", "the", "this", "these", "that", "those", "some", "something", "so", "thing", "term",
-                          "word", "phrase", "expression", "concept", "acronym", "abbreviation"))
+# "I keep hearing the term inflation": a word naming the name ("term", "word") is skipped like an article,
+# but only after "the", "this" or "that": in "a word cloud" or "word art" it is part of the name.
+_NAMING = frozenset(("term", "word", "phrase", "expression", "concept", "acronym", "abbreviation"))
+_SKIP_BEFORE = frozenset(("a", "an", "the", "this", "these", "that", "those", "some", "something", "so",
+                          "thing")) | _NAMING
 _CONTEXT_TRAIL = re.compile(r"(?:\s+(?:in school|at school|in class|in my class|in science class|in my science class|"
                             r"lately|recently|a lot|these days|right now|for a while|online|on the news|on tv|"
                             r"on social media|from a friend|from my friend|from friends|everywhere|so much|a bit|"
@@ -307,7 +312,7 @@ class Glossary(object):
             t = self._pick(s, wordset)  # names that keep their article: "the cloud", "the renaissance"
             if t:
                 return t, 0.78
-        s = _LEAD.sub("", s).strip()
+        s = self._drop_lead(s)
         if not s or (had_the and (s in _NOT_AFTER_THE or s in _LIVE)):
             return None, 0.0
         t = self._pick(s, wordset)
@@ -336,10 +341,26 @@ class Glossary(object):
                 return t, 0.74
         if " and " in s:
             left, right = s.split(" and ", 1)
-            a, b = self._pick(_LEAD.sub("", left), wordset), self._pick(_LEAD.sub("", right), wordset)
+            a, b = self._pick(self._drop_lead(left), wordset), self._pick(self._drop_lead(right), wordset)
             if a and b and a is not b:
                 return (a, b), 0.72
         return None, 0.0
+
+    def _drop_lead(self, s):
+        """`s` without leading articles and qualifiers ("a", "the concept of"). After "the", a word that
+        names the next one goes too ("the word serendipity" asks about "serendipity"), unless the phrase
+        starts with a name of its own ("the word processor on my laptop"). Without "the" it stays, since
+        "a word wall", "word of mouth" and "a term paper" are names, not words about words."""
+        m = _LEAD.match(s)
+        lead, s = (m.group(0).split(), s[m.end():]) if m else ([], s)
+        meta = _META.match(s)
+        if meta and lead and lead[-1] == "the" and not self._starts_with_name(s):
+            s = _LEAD.sub("", s[meta.end():])
+        return s.strip()
+
+    def _starts_with_name(self, s):
+        words = s.split()
+        return any(" ".join(words[:n]) in self._index for n in range(2, min(self._longest, len(words)) + 1))
 
     def _mentioned(self, sentence, wordset):
         """A name the user mentioned at the end of a context sentence ("i am interested in smart clothing")."""
@@ -371,6 +392,8 @@ class Glossary(object):
                 continue
             i = len(words) - n - 1
             while i >= 0 and words[i] in _SKIP_BEFORE:
+                if words[i] in _NAMING and (i == 0 or words[i - 1] not in ("the", "this", "that")):
+                    break
                 i -= 1
             if i < 0 or words[i] in _INTRO:
                 t = self._pick(name, wordset)
