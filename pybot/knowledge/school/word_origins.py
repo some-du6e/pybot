@@ -8,9 +8,9 @@ ORIGINS = {
     "quarantine": "Quarantine comes from the Italian quaranta giorni, 'forty days'. During the plague outbreaks of "
                   "the 1300s, ships arriving in Venice had to wait 40 days before anyone could come ashore, to make "
                   "sure no one aboard was sick.",
-    "ok": "OK started as a joke in Boston newspapers in 1839: it stood for 'oll korrect', a playful misspelling of "
-          "'all correct'. It caught on in 1840, when supporters of President Martin Van Buren, nicknamed 'Old "
-          "Kinderhook', formed 'OK Clubs', and now it's one of the most used words in the world.",
+    "ok": "OK is short for 'oll korrect', a jokey way of spelling 'all correct'. Boston newspapers loved silly "
+          "abbreviations in 1839, and this one spread nationwide in 1840, when backers of Martin Van Buren, whose "
+          "nickname was Old Kinderhook, formed OK Clubs for his campaign.",
     "salary": "Salary comes from the Latin salarium, which is linked to sal, 'salt'. It probably meant an allowance "
               "paid to Roman soldiers or officials, perhaps for buying salt, though the popular story that they "
               "were paid in actual salt isn't proven.",
@@ -253,9 +253,9 @@ ORIGINS = {
     "radar": "Radar is an acronym for RAdio Detection And Ranging, coined by the US Navy in 1940. It reads the same "
              "backwards, as a palindrome.",
     "scuba": "Scuba is an acronym for Self-Contained Underwater Breathing Apparatus, coined in 1952.",
-    "bug": "Engineers have called glitches bugs since at least Thomas Edison in the 1870s. In 1947 Grace Hopper's team "
-           "found a real moth stuck in the Harvard Mark II computer and taped it into the logbook as the 'first "
-           "actual case of bug being found'.",
+    "bug": "Calling a glitch a bug is older than computers: Thomas Edison wrote about bugs in his inventions in "
+           "the 1870s. The famous moth came later, in 1947, when operators of the Harvard Mark II pulled one "
+           "out of a relay and taped it into their logbook as the first actual bug found.",
     "spam": "Spam for junk messages comes from a 1970 Monty Python sketch in which a group of Vikings sing 'Spam, "
             "Spam, Spam' until no one can hear anything else. Early internet users borrowed it for messages that "
             "drown out everything.",
