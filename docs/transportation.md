@@ -5,9 +5,11 @@ Where transport answers come from, most specific first:
 | ask | module | data |
 |-----|--------|------|
 | two named cities: highways, drive time, flight time ("Chicago to Denver?") | `routes` (0.82-0.86) | `knowledge/transport/routes.py` |
-| place + getting around ("metro in Paris") | `travel_destinations` (0.8) | `knowledge/travel/places_*.py` |
+| two named cities by train or bus ("How long is the train from Rome to Florence?") | `routes` (0.84) | `knowledge/transport/rail_times.py` |
+| place + getting around ("metro in Paris"), what its transit system is called ("main train system in Chicago?") | `travel_destinations` (0.8) | `transport` and `transit` cells in `knowledge/travel/places_*.py` |
 | X vs Y ("Uber or taxi?") | `compare` | `compare/travel_transport.py` |
 | kinds and lists ("types of bikes", "benefits of EVs") | `examples` | `knowledge/lists/travel_transport.py` |
+| kinds the lists above lack (EVs, engines, transmissions, ships, buses, roads, fuel grades, tires, scooters, taxi services, bike lanes), famous trains, biggest airlines, motorcycle brands, family SUVs | `examples` | `knowledge/lists/transport_kinds.py` |
 | mode x aspect ("Is an e-scooter safe?", "tip my Uber driver?") | `transport_modes` (0.65-0.76) | `knowledge/transport/modes_*.py` |
 | bike upkeep, sizing, which bike or e-scooter ("fix a flat", "what size bike for my son?") | `knowledge` | `knowledge/vehicles/bikes.py` |
 | car insurance: what each cover pays, new drivers, old cars, rates after a crash ("Do I need full coverage?") | `knowledge` | `knowledge/vehicles/insurance.py` |
@@ -15,6 +17,15 @@ Where transport answers come from, most specific first:
 | aircraft facts (helicopters, 737/747, Boeing vs Airbus, cruising height, contrails, busiest airport) | `knowledge` | `knowledge/vehicles/aircraft.py` |
 | rides for older or disabled people, Nordic walking gear and benefits | `knowledge` | `knowledge/vehicles/getting_around.py` |
 | "What is X?" for vehicle types, parts and insurance cover ("gravel bike", "gap insurance") | `glossary` | `glossary/vehicles.py` |
+| car upkeep intervals and parts ("How often should I rotate my tires?") | `knowledge` | `knowledge/transport/car_care.py` |
+| car symptoms and what to do (battery keeps dying, check-engine light, overheating, leaks, shaking, won't start) | `knowledge` | `knowledge/transport/car_trouble.py` |
+| driving skills and rules, parking, tolls, car seats, traffic, road-trip packing and breaks, scenic drives | `knowledge` | `knowledge/transport/driving.py` |
+| buying, financing and selling a car, warranties, renting under 25, reliable brands, SUVs, family cars | `knowledge` | `knowledge/transport/car_buying.py` |
+| saving gas, premium or regular, AC or windows, efficient speed, finding EV chargers | `knowledge` | `knowledge/transport/fuel.py` |
+| flight day: cancellations, missed connections, layovers, PreCheck, seats, bag fees, liquids, biggest US airports | `knowledge` | `knowledge/transport/flight_day.py` |
+| airport transfers, park and ride, light rail, electric buses, vanpools, walking pace, kids walking to school, bike commuting, US high-speed rail, travel footprint | `knowledge` | `knowledge/transport/getting_around.py` |
+| why motion sickness happens, ginger, escalators, cars on ferries, cruise destinations, sailing upwind | `knowledge` | `knowledge/transport/riding.py` |
+| the Model T, the first traffic light | `knowledge` | `knowledge/transport/history.py` |
 | anything else with a transport word | `fallback` topic (0.03-0.05) | `topics/leisure.py` |
 
 ## transport_modes
@@ -65,3 +76,22 @@ numbers north-south) and the states crossed (3 to 8) or the big cities passed. I
 path is over 1.45x the straight line: add the missing road rather than raising that. Flights anywhere in
 CITIES use great-circle distance at airliner speeds. City keys that are also words or other places
 (mobile, gary, naples, florence) carry a state suffix so only "naples florida" matches.
+
+## Sweep #147: what the evals showed
+
+`tests/probes_transport.py` holds 301 invented probes (car care, symptoms, buying, driving, fuel,
+parking, transit, bikes, motorcycles, ferries, flight days, history, the sets' own shapes with other
+facets, cities, rail and kinds); `tests/test_transport_sweep.py` pins where they land.
+
+- 104 entries for car upkeep, car trouble, driving, buying, fuel and flight days changed no dev
+  or val reply: neither set asks about them. They are breadth for unseen prompts, nothing more.
+- The only reply in either set that the car, flight and city work touched was a val prompt where
+  "get around" was an idiom; `transport.around.new_city` lost it (-0.083) and was removed.
+- Kinds and types lists (`lists/transport_kinds.py`) were the first change to move val (+1 better).
+  That matches #107's note that the remaining Transportation val misses are kinds, routes and live asks.
+- A knowledge entry that matches two phrases and two `also` groups reaches 0.81 and beats a place
+  answer (0.80): "a trip to Paris, how do I get around the city?" went 0.92 -> 0.15 on dev. Give
+  generic entries a negative weight, and check that place + topic asks still reach `travel_destinations`.
+- Senses: "a road trip and ..." no longer reads as tripping and falling (`understanding/senses.py`).
+- transport_modes: `fees` (bag fees) is NO_FALLTHROUGH; record cells skip brands, makers and airlines;
+  "over a regular car" drops the car like "than"; parking or speeding tickets are not fares.
