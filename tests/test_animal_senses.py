@@ -78,6 +78,8 @@ class AnimalSensesTest(unittest.TestCase):
         "We're going on safari in Kenya. Which animals are we likely to see?",
         "Where is the best place to see whales in Alaska?",
         "What animals can kids see at a petting zoo?",
+        "Why does my dog howl at night?",
+        "My cat runs around like crazy in the dark. Why?",
     ]
 
     def test_cells(self):

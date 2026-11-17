@@ -87,8 +87,10 @@ _FACETS = [
     ("hearing", _rx([r"hear", r"hears", r"hearing", r"ears?", r"sense of hearing", r"dog whistles?",
                      r"high ?pitch\w*", r"ultrasound", r"infrasound"])),
     ("touch", _rx([r"whiskers?", r"sense of touch", r"feelers?", r"antennae", r"antennas?", r"barbels?"])),
-    ("dark", _rx([r"in the dark", r"at night", r"night ?vision", r"in (?:dim|low) light", r"darkness",
-                  r"pitch black", r"(?:with|when there is) no light"])),
+    # Darkness tied to sight: "why does my dog howl at night" is not a night vision ask.
+    ("dark", _rx([r"night ?vision", r"(?:see|sees|seeing|eyesight|vision|sight|eyes) (?:\w+ ){0,3}?(?:in the dark|at night|"
+                  r"in (?:dim|low) light|in (?:the )?darkness|in pitch black|in total darkness|when it is dark|"
+                  r"with no light)", r"(?:in the dark|at night) (?:\w+ ){0,2}?(?:see|sees|eyes)"])),
     ("sight", _rx([r"eyesight", r"vision", r"sight", r"eyes", r"eye", r"see", r"sees", r"seeing", r"nearsighted",
                    r"farsighted"])),
     ("senses", _rx([r"senses", r"sense", r"super ?senses", r"perceive", r"experience the world", r"sense the world"])),
