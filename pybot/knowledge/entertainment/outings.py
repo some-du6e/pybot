@@ -218,10 +218,12 @@ ENTRIES = [
     {"id": "ent.outings.rides_little_kids",
      "any": ["rides", "ride", "attractions"],
      "also": [["toddler*", "little ones", "little kids", "young kids", "small kids", "preschool*", "2 year old",
-               "3 year old", "4 year old", "5 year old", "small children", "young children", "little one"],
+               "3 year old", "4 year old", "5 year old", "small children", "young children", "little one",
+               "6 year old", "7 year old", "kids are", "my kids", "our kids", "year olds"],
               ["park", "parks", "disney*", "universal", "legoland", "fair", "carnival", "theme park*",
                "amusement park*", "six flags", "funfair", "sesame place", "dollywood"]],
-     "not": ["bike*", "bicycle*", "car seat*", "scooter*", "horse*", "car ride*", "long drive*"],
+     "not": ["bike*", "bicycle*", "car seat*", "scooter*", "horse*", "car ride*", "long drive*", "teen*",
+             "thrill*", "scariest", "fastest", "biggest", "intense", "coaster fan*"],
      "answers": ["Little ones love carousels, teacups, kiddie coasters, boat rides and gentle dark rides; at Disney, "
                  "Dumbo, Peter Pan's Flight, It's a Small World and Winnie the Pooh are classics. Check height "
                  "limits before you go, use rider switch so adults can take turns on the big rides, and plan the "
