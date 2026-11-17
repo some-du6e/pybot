@@ -9,10 +9,18 @@ specific need wins the tie-break.
 # An ask about opening hours goes to shop.hours, not to finding the place.
 _HOURS = [r"open", r"opening", r"hours", r"closed", r"closing"]
 
+# A "local" in the message makes it live, but an advice ask about the place ("What should I bring
+# to my local shelter?", "Should I use a local groomer or do it myself?") wants the advice, which
+# other modules give; these needs only answer where-is-one asks.
+_ADVICE = [r"what should (?:i|we) (?:ask|bring|expect|consider|know|look for|wear|pack|say|check)",
+           r"what (?:do|does|should) (?:i|we) need to (?:know|bring|ask)", r"should (?:i|we) (?:\w+ ){0,6}or",
+           r"how (?:do|can|should) (?:i|we) (?:choose|pick|prepare|get ready|tell|know)", r"what are the rules",
+           r"is it (?:safe|ok|okay|worth it|a good idea|normal)", r"what to (?:expect|bring|look for|ask)"]
+
 NEEDS = [
     {"id": "places.escape_room",
      "any": [r"escape rooms?", r"escape games?"],
-     "not": _HOURS,
+     "not": _ADVICE + _HOURS,
      "answers": [
          "Google Maps, Yelp or TripAdvisor show the escape rooms near you with ratings, and each venue's site lists "
          "its rooms with difficulty, group size and price. Book a slot online, since weekends fill up, and pick a "
@@ -21,7 +29,7 @@ NEEDS = [
     {"id": "places.bowling",
      "any": [r"bowling(?: alleys?| lanes?| centers?)?", r"places? to bowl", r"(?:go|went) bowling"],
      # "What's the score of a perfect game in bowling?" is a fact, and a league wants places.leagues.
-     "not": _HOURS + [r"score", r"leagues?", r"perfect game"],
+     "not": _ADVICE + _HOURS + [r"score", r"leagues?", r"perfect game"],
      "answers": [
          "Google Maps shows bowling alleys near you with prices and reviews, and most let you reserve a lane online, "
          "which is worth doing on Friday and Saturday nights. Many run cheaper weekday or late-night specials like "
@@ -33,7 +41,7 @@ NEEDS = [
              r"axe throwing", r"paintball", r"batting cages?", r"board game (?:cafes?|bars?)", r"climbing gyms?",
              r"bouldering(?: gyms?)?", r"rock climbing(?: gyms?)?", r"indoor play (?:areas?|centers?|places?)",
              r"family (?:fun|entertainment) cent(?:er|re)s?", r"(?:vr|virtual reality) arcades?"],
-     "not": _HOURS,
+     "not": _ADVICE + _HOURS,
      "answers": [
          "Google Maps or Yelp shows the ones near you with ratings, photos and prices, and each venue's own site "
          "lists its hours, deals and booking. Weekday afternoons are usually the quietest and cheapest, and many "
@@ -41,7 +49,7 @@ NEEDS = [
      ]},
     {"id": "places.karaoke",
      "any": [r"karaoke(?: bars?| rooms?| places?| spots?| nights?| clubs?| lounges?)?"],
-     "not": _HOURS + [r"machines?", r"apps?", r"songs?", r"at home"],
+     "not": _ADVICE + _HOURS + [r"machines?", r"apps?", r"songs?", r"at home"],
      "answers": [
          "Google Maps or Yelp lists karaoke bars and private karaoke rooms near you, and bars usually post their "
          "karaoke nights on their website or Instagram. Private rooms are booked by the hour, so going with a "
@@ -52,7 +60,7 @@ NEEDS = [
              r"piano bars?", r"live music (?:venues?|bars?|spots?|places?|tonight|nights?)", r"music venues?",
              r"bars? with live music", r"places? (?:with|to (?:hear|see|listen to)) live music",
              r"places? to (?:hear|see|listen to) (?:jazz|blues|a band|bands|live bands?)"],
-     "not": _HOURS,
+     "not": _ADVICE + _HOURS,
      "answers": [
          "Songkick, Bandsintown and the venue's own website or Instagram list who's playing near you each night, "
          "and a Google Maps search for 'live music' or 'jazz club' shows the spots with reviews. Many jazz clubs "
@@ -63,7 +71,7 @@ NEEDS = [
              r"cocktail bars?", r"rooftop bars?", r"dive bars?", r"speakeas(?:y|ies)", r"nightclubs?",
              r"night clubs?", r"dance clubs?", r"clubs to go dancing", r"places? to go dancing", r"gay bars?",
              r"bars?", r"nightlife", r"places? (?:to|for) (?:a )?drinks?", r"places? to go out", r"happy hours?"],
-     "not": _HOURS + [r"sports bars?", r"(?:watch|see|catch|show|showing) the (?:game|match|fight|race)",
+     "not": _ADVICE + _HOURS + [r"sports bars?", r"(?:watch|see|catch|show|showing) the (?:game|match|fight|race)",
                       r"bar exam", r"granola bars?", r"protein bars?", r"salad bars?", r"bars? of soap",
                       r"chocolate bars?", r"pull up bars?", r"monkey bars?", r"handlebars?"],
      "answers": [
@@ -77,7 +85,7 @@ NEEDS = [
              r"skate ?parks?", r"(?:running|athletics) tracks?",
              r"(?:play|practice|shoot) (?:some )?(?:tennis|pickleball|basketball|hoops|volleyball|soccer|football|badminton|squash"
              r"|frisbee|disc golf)"],
-     "not": _HOURS,
+     "not": _ADVICE + _HOURS,
      "answers": [
          "Your city's parks and recreation website lists its public courts and fields, most of them free and "
          "first come, first served, and Google Maps shows the ones near you. Many cities let you book tennis or "
@@ -87,6 +95,7 @@ NEEDS = [
      "any": [r"pick ?up (?:games?|basketball|soccer|football|volleyball|hockey|ultimate)",
              r"(?:play|join|find) (?:a |some )?(?:pick ?up|casual|drop in) (?:games?|basketball|soccer|volleyball|hockey)",
              r"drop in (?:basketball|soccer|volleyball|hockey|games?)", r"people to play (?:basketball|soccer|tennis|pickleball|volleyball|football) with"],
+     "not": _ADVICE,
      "answers": [
          "Busy public courts and fields usually have regular pickup games in the early evening and on weekend "
          "mornings, so showing up then is the easiest way in. Meetup, local Facebook groups and apps like "
@@ -96,7 +105,7 @@ NEEDS = [
      "any": [r"swimming pools?", r"(?:public|community|outdoor|indoor|local|city|heated) pools?", r"pools?",
              r"lap swim(?:ming)?", r"open swim", r"aquatic(?:s)? cent(?:er|re)s?", r"swimming baths",
              r"places? to (?:go )?swim(?:ming)?", r"(?:somewhere|where) (?:to|i can|can i|we can|can we) (?:go )?swim(?:ming)?"],
-     "not": _HOURS + [r"pool (?:table|tables|hall|halls|cue|cues)", r"car ?pool\w*", r"swim lessons?", r"swimming lessons?",
+     "not": _ADVICE + _HOURS + [r"pool (?:table|tables|hall|halls|cue|cues)", r"car ?pool\w*", r"swim lessons?", r"swimming lessons?",
                       r"pool (?:cleaning|cleaner|service|chemicals?|chlorine)"],
      "answers": [
          "Your city's parks and recreation website lists its public pools with lap swim and open swim times, and "
@@ -106,7 +115,7 @@ NEEDS = [
     {"id": "places.golf",
      "any": [r"golf courses?", r"driving ranges?", r"golf (?:ranges?|simulators?)", r"places? to (?:play|practice) golf",
              r"tee times?", r"(?:play|playing) (?:a round of )?golf", r"topgolf"],
-     "not": _HOURS + [r"mini ?golf", r"miniature golf", r"crazy golf", r"putt putt"],
+     "not": _ADVICE + _HOURS + [r"mini ?golf", r"miniature golf", r"crazy golf", r"putt putt"],
      "answers": [
          "GolfNow and each course's own website show public courses near you with tee times and green fees, and "
          "booking online is often cheaper, especially for twilight rounds late in the day. A driving range is the "
@@ -117,7 +126,7 @@ NEEDS = [
              r"(?:soccer|softball|kickball|volleyball|basketball|hockey|flag football|ultimate frisbee|ultimate|pickleball"
              r"|tennis|dodgeball|baseball|rugby|cricket|netball|darts|pool) (?:leagues?|teams? to join|clubs?)",
              r"sports? leagues?", r"teams? (?:i|we) (?:can|could) join", r"join (?:a|an) (?:\w+ )?team"],
-     "not": [r"little league", r"youth", r"kids'?", r"children'?s?", r"high school", r"premier league",
+     "not": _ADVICE + [r"little league", r"youth", r"kids'?", r"children'?s?", r"high school", r"premier league",
              r"champions league", r"major league", r"nfl", r"nba", r"mlb", r"nhl", r"fantasy"],
      "answers": [
          "Your city's parks and recreation department runs cheap adult leagues each season, and social sports "
@@ -129,7 +138,7 @@ NEEDS = [
              r"half marathons?", r"marathons?", r"triathlons?", r"duathlons?", r"color runs?", r"turkey trots?",
              r"charity (?:walks?|runs?|rides?|races?)", r"obstacle (?:races?|courses? races?)", r"mud runs?",
              r"(?:bike|cycling) (?:races?|events?)", r"races? (?:to (?:run|enter|sign up for)|i can (?:run|enter))"],
-     "not": [r"f1", r"formula (?:1|one)", r"nascar", r"grand prix", r"horse", r"derby", r"motogp", r"indycar",
+     "not": _ADVICE + [r"f1", r"formula (?:1|one)", r"nascar", r"grand prix", r"horse", r"derby", r"motogp", r"indycar",
              r"tour de france", r"train\w* plan", r"how (?:do|should|can) i (?:train|prepare)", r"\d+k (?:steps|followers)"],
      "answers": [
          "RunSignup, Active.com and Running in the USA list upcoming races near you by date and distance, and local "
