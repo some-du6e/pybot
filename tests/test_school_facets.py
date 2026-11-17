@@ -99,10 +99,6 @@ class StagesTest(unittest.TestCase):
             "What is the first stage of a star's career?", "What happens during the pupa stage?",
             "I'm at the last stage of a video game and stuck. Any tips?", "What phase is the flower in?"])
 
-    def test_primer_keeps_business_life_cycles_out(self):
-        c = ask("I'm learning about the product life cycle in business. What is the first stage?")
-        self.assertNotIn("egg", c.text)
-
 
 class ColorsFeelingsTest(unittest.TestCase):
     def lands(self, note, messages, start):

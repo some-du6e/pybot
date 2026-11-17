@@ -187,9 +187,14 @@ illness are other asks and stay out; minerals with other senses (an iron) need a
   grief and labor. Whole-cycle list asks score 0.5, so glossary and examples answers keep them.
   Rows whose names have everyday senses (chicken, bee, plant, fish) need "life cycle" in the message.
   Add a sequence as a table row; moon phases and the rock cycle are the obvious next ones.
-- The life-cycle primer had a bare "first stage" trigger: "What is the first stage of grief?" and
-  "...of labor?" got frog eggs. It now has no such trigger and a `not` list for product, software and
-  business life cycles.
+- The life-cycle primer in `pybot/topics/school.py` has a bare "first stage" trigger, so a stage ask the
+  stages module can't answer ("the first stage of a product life cycle") gets frog eggs. Dropping the
+  trigger and adding a `not` list for product, software and business life cycles is still to do: on
+  2026-11-17 the copy gate flagged four older passages in that file, so any edit to it is refused until
+  they are reworded.
+- `pybot/modules/planet_facts.py`: day and year length, travel time, gravity, moons and distance for each
+  planet, the Moon and Pluto. A missing cell stands down, so Earth's year, the Moon's distance and the
+  tides stay with `knowledge/school/space_basics.py`.
 - The 300 prompts moved from val to dev on 2026-11-17 hold the school misses that never moved before:
   one missing fact each (word origins, Earth's rotation, "What is a billion?") or a primer that holds a
   nearby fact ("What color is linked with happiness?" got the color-and-mood primer). Feeling-to-color
