@@ -108,6 +108,28 @@ ENTRIES = [
                  "Chicago's Magnificent Mile, Oxford Street and Regent Street in London, the Champs-Elysees in Paris, "
                  "Milan's Via Montenapoleone, Tokyo's Ginza and Shibuya, and Orchard Road in Singapore."],
      "ask": ""},
+    {"id": "shopping.mall.window_shopping",
+     "any": ["benefits of window shopping", "why do people window shop", "why window shop", "is window shopping",
+             "what is window shopping", "point of window shopping", "window shopping good", "enjoy window shopping",
+             "make the most of window shopping", "window shopping tips", "tips for window shopping",
+             "fun of window shopping", "people love window shopping", "people like window shopping",
+             "why window shopping", "why go window shopping"],
+     "not": ["without spending", "without buying", "not spend", "not buy", "avoid buying", "resist", "tempted",
+             "temptation", "impulse"],
+     "answers": ["Window shopping lets you enjoy the displays, spot new trends and compare prices with no pressure to "
+                 "buy, and a couple of hours browsing is an easy few miles of walking. It's also smart planning: try "
+                 "things on, note what you love, and buy later only if you still want it, often once it's on sale."],
+     "ask": ""},
+    {"id": "shopping.mall.window_no_spend",
+     "any": ["without spending", "without buying", "not spend", "not buy", "avoid buying", "stop myself from buying",
+             "resist", "resisting", "tempted", "temptation", "impulse"],
+     "also": [["window shop", "window shopping", "browse", "browsing", "just looking", "just look"]],
+     "answers": ["Leave your cards at home and bring only a little cash, set a 'look, don't buy' rule for the trip, and "
+                 "snap photos of things you love instead of carrying them to the till. Wait 48 hours before buying "
+                 "anything you saw; most of the urge passes, and what's left is a purchase you'll actually be happy "
+                 "with."],
+     "ask": ""},
+
     {"id": "shopping.retail.window_displays",
      "any": ["window display", "window displays", "store display", "store displays", "shop display", "shop displays",
              "window dressing", "store windows", "shop windows", "store window", "shop window", "holiday windows",

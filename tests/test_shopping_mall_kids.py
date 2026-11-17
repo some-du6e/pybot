@@ -22,6 +22,8 @@ ROUTES = [
     ("Every time we go to Target my daughter begs for toys. What should I do?", "shopping.kids.begging"),
     ("My 3 year old throws a fit at the checkout every time. Help?", "shopping.kids.meltdown"),
     ("The mall gets crowded on weekends. How do I keep my kids safe there?", "shopping.kids.safety"),
+    ("Why do so many people love window shopping?", "shopping.mall.window_shopping"),
+    ("How do I go window shopping without being tempted to buy everything?", "shopping.mall.window_no_spend"),
     ("Is it better to go clothes shopping with friends or by myself?", "shopping.clothes.with_friend"),
     ("How much should I spend on clothes each month?", "shopping.clothes.budget"),
     ("Going to the mall to try on jeans. What should I wear to the mall?", "shopping.clothes.what_to_wear"),

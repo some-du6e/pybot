@@ -1,10 +1,11 @@
 """How to make and use a shopping list: organizing it, keeping it in an app, sticking to it and not
-forgetting things.
+forgetting things; "What should I buy?" on a grocery run (the staples); "Can you remind me to buy milk?".
 
-What to put on the list (staples, essentials) is the examples row shop.grocery_list and the fallback
-topic food.shopping_list, and a list built from a meal plan is cooking.plan.shopping_list, so these
-entries answer the method asks only.
+List asks for what to put on it ("What should be on my shopping list?") are the examples row
+shop.grocery_list, and a list built from a meal plan is cooking.plan.shopping_list.
 """
+
+import re
 
 LIST = ["shopping list", "shopping lists", "grocery list", "grocery lists", "a list", "my list", "the list",
         "to do list", "list for the store", "list for shopping"]
@@ -61,6 +62,19 @@ _HELP_ASKS = ["help me make a shopping list", "help me make a grocery list", "he
               "write me a shopping list", "write me a grocery list", "help me plan my shopping",
               "help me plan my grocery"]
 
+
+_ITEM = re.compile(r"(?:remind me|remember) to (?:buy|get|pick up) ((?:some |the |a |an )?[a-z]+(?: [a-z]+)?)")
+
+
+def _remind(turn, ctx):
+    m = _ITEM.search(turn.text)
+    item = m.group(1) if m else "milk"
+    for stop in (" when", " at", " on", " from", " tomorrow", " today", " tonight", " later"):
+        item = item.split(stop)[0]
+    return ("I can't set reminders myself, but your phone can: say 'Hey Siri, remind me to buy %s when I get to the "
+            "store' or ask Google Assistant, and both can pop up when you arrive. A shared list in AnyList, Google Keep "
+            "or Apple Reminders works too, so anything you add now is there when you shop." % item)
+
 ENTRIES = [
     {"id": "shopping.list.help",
      "any": _HELP_ASKS,
@@ -83,13 +97,42 @@ ENTRIES = [
     {"id": "shopping.list.healthy",
      "any": ["healthy foods", "healthy food", "healthier foods", "healthier food", "healthy things", "healthy items",
              "healthy options", "healthy staples", "healthy groceries", "healthier options", "healthier choices",
-             "healthy choices", "good for me", "nutritious foods", "nutritious food"],
+             "healthy choices", "good for me", "nutritious foods", "nutritious food", "healthy week", "healthier week",
+             "eat healthy", "eat healthier", "eating healthy", "eating healthier", "healthy diet", "healthier diet",
+             "healthy meals"],
      "also": [LIST + ["grocery shopping", "groceries", "cart", "basket"]],
      "not": ["snack", "snacks", "kids lunch", "lunchbox", "restaurant", "eating out", "dog", "cat", "pet"],
      "answers": ["For a healthier week, fill the cart with vegetables and fruit (fresh and frozen), lean proteins like "
                  "chicken, fish, eggs, beans and Greek yogurt, whole grains like oats, brown rice and whole-wheat "
                  "bread, and nuts, hummus or fruit for snacks. Shop the fresh sections first, then the pantry aisles."],
      "ask": "What meals are you planning this week?"},
+    # "What should I buy?" on a grocery run: the staples, then the week's meals.
+    {"id": "shopping.list.staples",
+     "any": ["what should i buy", "what should i get", "what do i need to buy", "what to buy", "what should i pick up",
+             "what to get", "what do i need to get", "what are the essentials", "what are some essentials",
+             "essentials", "staples", "basics", "must haves", "must have items", "what should i stock up on",
+             "stock up on", "what do i need"],
+     "also": [["grocery", "groceries", "grocery store", "supermarket", "grocery shopping", "food shopping",
+               "weekly shop", "for the week", "the store"]],
+     "not": ["picnic", "party", "bbq", "barbecue", "to make", "recipe", "recipes", "for dinner", "for lunch",
+             "for breakfast", "healthy", "healthier", "diet", "vegan", "vegetarian", "keto", "gluten", "baby",
+             "newborn", "apartment", "dorm", "camping", "hurricane", "emergency", "storm", "thanksgiving",
+             "christmas", "gift", "gifts", "present", "birthday", "for my mom", "for my dad", "dog", "cat", "pet",
+             "app", "apps", "on sale", "deals", "organic", "bulk"],
+     "answers": ["Stock the basics first: milk, eggs, bread, butter and cheese; fruit and vegetables you'll eat, like "
+                 "bananas, apples, onions, carrots and salad greens; a couple of proteins such as chicken, ground beef, "
+                 "beans or tofu; and pantry staples like rice, pasta, canned tomatoes, oats and cooking oil. Then add "
+                 "what your planned meals need and anything you've run out of."],
+     "ask": "What meals are you planning this week?"},
+    # "Can you remind me to buy milk?": we can't, but the phone can, and a shared list keeps it.
+    {"id": "shopping.list.remind",
+     "any": ["remind me", "set a reminder", "reminder to buy", "reminder to get", "remember to buy",
+             "remember to get", "remember to pick up", "reminders"],
+     "also": [["buy", "get", "pick up", "store", "grocery", "groceries", "shopping", "supermarket", "list"]],
+     "not": ["birthday", "appointment", "meeting", "medicine", "medication", "pills", "bill", "bills", "call",
+             "homework", "deadline", "water", "drink"],
+     "answers": [_remind],
+     "ask": ""},
     {"id": "shopping.list.method",
      "any": _METHOD,
      "also": [LIST + ["shopping", "grocery shopping", "groceries"]],

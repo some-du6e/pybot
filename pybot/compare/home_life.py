@@ -273,6 +273,14 @@ PAIRS = [
                "in your offer. Net pay, or take-home pay, is what actually lands in your account "
                "after income tax, social security or national insurance, retirement contributions "
                "and health insurance are deducted. Budget with your net pay."},
+    {"id": "shopping.amazon_ebay",
+     "sides": [["amazon"], ["ebay"]],
+     "not": ["sell my", "selling", "to sell", "seller fees", "side hustle", "start a business"],
+     "answer": "Amazon mostly sells new items at fixed prices, from Amazon itself and third-party sellers, "
+               "with fast Prime shipping and easy returns. eBay is a marketplace where people and businesses "
+               "sell new and used items, often by auction, so it's better for bargains, used gear and rare "
+               "finds, but shipping and returns depend on the seller; its Money Back Guarantee covers items "
+               "that don't arrive or aren't as described."},
     {"id": "shopping.refurbished_used_new",
      "sides": [["refurbished", "renewed", "certified refurbished", "refurb"],
                ["used", "second hand", "secondhand", "pre owned"], ["new", "brand new"]],

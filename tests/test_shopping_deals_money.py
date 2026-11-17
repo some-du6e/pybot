@@ -23,6 +23,9 @@ ROUTES = [
     ("For everyday spending, is it smarter to use cash or a card?", "shopping.money.cash_or_card"),
     ("Where should I keep my savings so they earn something?", "shopping.money.savings_account"),
     ("Are there apps that help you save money automatically?", "shopping.money.savings_apps"),
+    ("Doing the weekly shop at the supermarket tomorrow. What staples do I need?", "shopping.list.staples"),
+    ("Could you remind me to get bread at the grocery store?", "shopping.list.remind"),
+    ("Trying to eat healthier. What should go in my cart when I'm grocery shopping?", "shopping.list.healthy"),
 ]
 
 NEAR_MISSES = [
@@ -36,6 +39,8 @@ NEAR_MISSES = [
     "Where can I donate my old laptop?",
     "How do I recycle an old phone?",
     "Should I tip in cash or on the card at a restaurant?",
+    "Can you remind me to take my medicine?",
+    "I'm going to the store. What do I need to make spaghetti?",
 ]
 
 
@@ -50,7 +55,8 @@ class ShoppingDealsMoneyTest(unittest.TestCase):
 
     def test_near_misses(self):
         prefixes = ("shopping.deals.", "shopping.money.retirement", "shopping.money.cash_or_card",
-                    "shopping.money.savings", "shopping.gift.subscription_box")
+                    "shopping.money.savings", "shopping.gift.subscription_box", "shopping.list.staples",
+                    "shopping.list.remind")
         for msg in NEAR_MISSES:
             with self.subTest(msg=msg):
                 note = self.ask(msg).note or ""
@@ -60,6 +66,12 @@ class ShoppingDealsMoneyTest(unittest.TestCase):
         self.assertIn("November 23 and 29", self.ask("When does Black Friday start?").text)
         self.assertIn("Open-box", self.ask("Is an open box laptop a good deal?").text)
         self.assertIn("A high-yield savings account is", self.ask("What is a high yield savings account?").text)
+
+    def test_amazon_and_ebay_compare(self):
+        self.assertEqual(self.ask("Which is better for buying headphones, Amazon or eBay?").note, "shopping.amazon_ebay")
+
+    def test_reminder_names_the_item(self):
+        self.assertIn("buy eggs", self.ask("Can you remind me to buy eggs later?").text)
 
     def test_money_terms_are_defined(self):
         self.assertEqual(self.ask("What's the envelope system for budgeting?").note, "glossary.def:envelope method")

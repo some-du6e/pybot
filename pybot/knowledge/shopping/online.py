@@ -207,11 +207,10 @@ ENTRIES = [
      "any": ["what if it does not fit", "what if they do not fit", "if it does not fit", "if they do not fit",
              "it does not fit", "they do not fit", "does not fit", "do not fit", "did not fit", "will it fit",
              "will they fit", "if they will fit", "if it will fit", "if something will fit", "if clothes will fit",
-             "whether it will fit", "whether they will fit", "what size should i order", "what size to order",
-             "which size should i order", "which size to order", "order the right size", "ordering the right size",
-             "get the right size", "pick the right size", "choose the right size", "wrong size", "too small",
+             "whether it will fit", "whether they will fit", "wrong size", "too small",
              "too big", "fit me", "will not fit", "would not fit", "might not fit", "may not fit", "not going to fit",
              "worried about the fit", "worried about fit", "get the fit right"],
+     # Which size to order is fashion.fit.measure; this row is the worry that it won't fit, and what then.
      "also": [["online", "order", "ordering", "ordered", "website", "web site", "delivery", "shipping", "shipped",
                "package", "internet", "amazon", "asos", "shein", "zara", "h m", "old navy"]],
      "not": NOT_PARCEL + ["car", "garage", "suitcase", "luggage", "carry on", "overhead", "parking", "couch", "sofa",
@@ -294,5 +293,29 @@ ENTRIES = [
                  "over $35 and Walmart's low prices, and Instacart+ ($9.99 a month or $99 a year) waives delivery fees "
                  "over $35 at many stores. Without a membership, expect a $4 to $10 delivery fee plus service fees "
                  "and a tip, while free curbside pickup is cheapest of all."],
+     "ask": ""},
+
+    {"id": "shopping.online.grocery_schedule",
+     "any": ["schedule a delivery", "schedule delivery", "schedule my delivery", "schedule the delivery",
+             "delivery window", "delivery windows", "delivery slot", "delivery slots", "delivery time slot",
+             "pick a time", "choose a time", "choose when", "in advance", "ahead of time", "same day",
+             "how soon can", "how fast can", "how quickly can"],
+     "also": [GROCERY_DELIVERY],
+     "not": ["meal kit", "meal kits", "restaurant", "takeout", "pizza", "driver", "job", "jobs"],
+     "answers": ["Yes: Instacart, Walmart, Amazon Fresh and most supermarket apps let you pick a delivery window at "
+                 "checkout, often up to a week ahead, or take the soonest slot, sometimes within an hour or two. "
+                 "Weekend mornings and the days before holidays fill up first, so book those early."],
+     "ask": ""},
+
+    {"id": "shopping.online.ebay_safe",
+     "any": ["safe to buy", "safe to shop", "safe to order", "is ebay safe", "is ebay legit", "is ebay reliable",
+             "trust ebay", "buy from ebay", "buying from ebay", "buy on ebay", "buying on ebay", "scammed on ebay",
+             "ebay scam", "ebay scams"],
+     "also": [["ebay"]],
+     "not": ["sell", "selling", "seller fees", "my listing", "list an item"],
+     "answers": ["Generally, yes: eBay's Money Back Guarantee covers items that don't arrive or aren't as described, as "
+                 "long as you pay through eBay and never off the site. Buy from sellers with 98% or higher positive "
+                 "feedback and plenty of sales, read the item condition and return policy, and for electronics look "
+                 "for eBay Refurbished listings with a warranty."],
      "ask": ""},
 ]

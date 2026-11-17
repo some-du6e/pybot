@@ -26,6 +26,8 @@ ROUTES = [
     ("What are the advantages of shopping online over going to a store?", "shopping.online.benefits"),
     ("My neighbor uses Instacart. How does it work?", "shopping.online.grocery_how"),
     ("Which grocery delivery service has the lowest fees?", "shopping.online.grocery_cost"),
+    ("Can I pick a delivery window on Instacart?", "shopping.online.grocery_schedule"),
+    ("Is eBay legit for buying a used camera?", "shopping.online.ebay_safe"),
     # gifts
     ("My best friend's birthday is today and I still don't have a present for her. Help!",
      "shopping.gift.last_minute"),

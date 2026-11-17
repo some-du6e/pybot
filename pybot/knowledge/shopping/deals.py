@@ -78,8 +78,12 @@ ENTRIES = [
              "used phones", "used iphone", "used tv", "used computer", "used camera", "used electronics",
              "buy used", "buying used", "second hand", "secondhand", "pre owned", "preowned"],
      "also": [ELECTRONICS],
+     # Comparisons ("refurbished or new?") are the compare pair shopping.refurbished_used_new.
      "not": ["car", "cars", "clothes", "clothing", "furniture", "books", "textbooks", "battery recycling",
-             "recycle", "recycling", "sell my", "selling my", "trade in my old", "donate"],
+             "recycle", "recycling", "sell my", "selling my", "trade in my old", "donate", "difference between",
+             "or new", "or used", "or refurbished", "or a new", "or a used", "or a refurbished", "vs", "versus",
+             "compared to", "better than", "brand new", "is ebay", "ebay legit", "ebay safe", "trust ebay",
+             "ebay scam", "ebay scams"],
      # Over the device modules, which would describe the device instead of the deal (as prices.py does).
      "weight": 0.2,
      "answers": [_refurb],

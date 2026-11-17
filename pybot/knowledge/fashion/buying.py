@@ -589,7 +589,11 @@ ENTRIES = [
                                                "selling", "insurance", "look cheap", "looks cheap", "looking cheap",
                                                "cheap looking", "cheaply made", "fell apart", "falling apart",
                                                "worth it", "worth the", "is it worth", "difference between", "vs",
-                                               "versus", "kids", "kid", "toddler*", "baby", "babies"] + SPORT_GEAR,
+                                               "versus", "kids", "kid", "toddler*", "baby", "babies",
+                                               # "When are winter coats cheapest?" is shopping.buy.best_time.
+                                               "when are", "when is", "when do", "when does", "cheapest time",
+                                               "best time", "what month", "time of year", "wait for a sale",
+                                               "go on sale", "goes on sale"] + SPORT_GEAR,
      "weight": 0.15,
      "answers": [_aspect(CHEAP)]},
 ] + [_guide(key) for key in sorted(GUIDE)]
