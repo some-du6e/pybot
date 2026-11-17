@@ -1,0 +1,141 @@
+"""Pet species x aspect table (pybot/modules/pet_species.py, pybot/knowledge/pets/species_*.py).
+All messages are invented."""
+
+import unittest
+
+from pybot import Bot
+from pybot.modules import pet_species
+
+
+def reply(msg):
+    return Bot(seed=3).respond(msg)
+
+
+class PetSpeciesTest(unittest.TestCase):
+    # (message, cell that must answer it)
+    CASES = [
+        ("Are cats a good choice if I live in a small apartment?", "cat.apartment"),
+        ("Roughly how many years do indoor cats usually live?", "cat.lifespan"),
+        ("Can I give my cat a little bit of milk as a treat?", "cat.milk"),
+        ("My cat coughs up a hairball every week, is that normal?", "cat.vomiting"),
+        ("How often does an indoor cat really need to see the vet?", "cat.vet"),
+        ("Which houseplants are poisonous to cats?", "cat.toxic"),
+        ("What's the right way to clip my cat's claws?", "cat.nails"),
+        ("Our cat hasn't touched her food since yesterday morning.", "cat.not_eating"),
+        ("My kitten attacks my feet and bites my hands constantly. How do I make her stop?", "kitten.training"),
+        ("When does a kitten get its first round of shots?", "kitten.vet"),
+        ("Is it safe for a bunny to eat iceberg lettuce?", "rabbit.toxic"),
+        ("Can my cat have a bit of plain cooked chicken?", "cat.treats"),
+        ("Can my rabbit have a little rhubarb from the garden?", "rabbit.toxic"),
+        ("Can guinea pigs eat strawberries?", "guinea_pig.treats"),
+        ("Are grapes safe for my cat?", "cat.toxic"),
+        ("How much hay and pellets should my rabbit get each day?", "rabbit.feeding"),
+        ("Can I give my bunny a bath? She smells a bit.", "rabbit.bathing"),
+        ("Can a guinea pig be happy living by itself?", "guinea_pig.companionship"),
+        ("How big should a cage be for two guinea pigs?", "guinea_pig.housing"),
+        ("Do Syrian hamsters get lonely on their own?", "hamster.companionship"),
+        ("My hamster runs on his wheel all night and keeps me awake.", "hamster.exercise"),
+        ("How often should I clean out my hamster's cage?", "hamster.cleaning"),
+        ("We're thinking of a gerbil for our 9 year old. Good idea?", "gerbil.kids"),
+        ("Do pet rats need a friend or can they live alone?", "rat.companionship"),
+        ("Why does my ferret smell so musky?", "ferret.cleaning"),
+        ("How often should my chinchilla have a dust bath?", "chinchilla.grooming"),
+        ("Can I give my chinchilla a bath in water?", "chinchilla.bathing"),
+        ("What temperature does a hedgehog need?", "hedgehog.temperature"),
+        ("My budgie keeps fluffing up and sitting on the cage floor.", "budgie.illness"),
+        ("What should a cockatiel eat every day?", "cockatiel.food"),
+        ("How many years can an African grey parrot live?", "parrot.lifespan"),
+        ("Is avocado dangerous for pet birds?", "bird.toxic"),
+        ("How many gallons does one goldfish need?", "goldfish.housing"),
+        ("What water temperature should my betta fish have?", "betta.temperature"),
+        ("How many neon tetras should I keep together?", "tropical_fish.companionship"),
+        ("How often should I change the water in my fish tank?", "fish.cleaning"),
+        ("What do baby bearded dragons eat?", "bearded_dragon.food"),
+        ("My leopard gecko hasn't eaten in a week. Should I be worried?", "leopard_gecko.not_eating"),
+        ("My ball python refuses to eat its mouse.", "ball_python.not_eating"),
+        ("How hot should the basking spot be for my red eared slider?", "turtle.temperature"),
+        ("How long do tortoises live as pets?", "tortoise.lifespan"),
+        ("How much hay does a horse eat in a day?", "horse.feeding"),
+        ("How many eggs will my backyard hens lay each week?", "chicken.eggs"),
+        ("Can my chickens eat watermelon rinds?", "chicken.treats"),
+        ("We're getting baby chicks this spring. What temperature should the brooder be?", "chick.temperature"),
+        ("I just brought home two guinea pigs!", "guinea_pig.overview"),
+        ("I'm thinking about getting a rabbit for my daughter. Any advice?", "rabbit.kids"),
+    ]
+
+    def test_cases(self):
+        for msg, cell in self.CASES:
+            c = reply(msg)
+            self.assertEqual((c.module, c.note), ("pet_species", cell), msg)
+
+    def test_reply_length(self):
+        for msg, _ in self.CASES:
+            self.assertLessEqual(len(reply(msg).text), 420, msg)
+
+    # Not a pet, or not a care ask: the module must stay out.
+    NEAR_MISSES = [
+        "I'm making hot dogs for the party. Any topping ideas?",
+        "I fell down a rabbit hole reading about history last night.",
+        "What's a good chicken recipe for dinner?",
+        "I'm planning to cook chicken for dinner. How do I handle it safely?",
+        "I'm working on a pet project in Python. Any tips?",
+        "Do I need a cat5 or cat 6 cable for my router?",
+        "My computer mouse keeps freezing. What should I do?",
+        "We have mice in the kitchen. How do I get rid of them?",
+        "I saw a snake on the hiking trail. Was it dangerous?",
+        "I bought a snake plant. How often should I water it?",
+        "What's the best way to grill fish?",
+        "How do I keep rabbits out of my vegetable garden?",
+        "I want to go bird watching this weekend. Any tips?",
+        "A flock of birds keeps landing on my roof.",
+        "I'm going to the Canary Islands next month. What should I pack?",
+        "I feel like a hamster on a wheel at work.",
+        "Are kitten heels still in style?",
+        "Why are sea turtles endangered?",
+        "How fast can a horse run?",
+        "What should I wear for my first horse riding lesson?",
+        "I'm hosting a hen party next weekend. Any ideas?",
+        "I'm the guinea pig for my friend's new recipe tonight.",
+        "My hamster died last night and I can't stop crying.",
+        "I just got a hamster and I need a name for him.",
+    ]
+
+    def test_near_misses(self):
+        for msg in self.NEAR_MISSES:
+            self.assertNotEqual(reply(msg).module, "pet_species", msg)
+
+    # Dogs and the cat asks covered elsewhere (lists, the litter box and scratching entries,
+    # the vet-visit and introduction fallback rows) are left to them.
+    LEFT_ALONE = [
+        "My dog keeps barking at the mailman. How do I stop it?",
+        "How often should I bathe my golden retriever?",
+        "My puppy cries in his crate at night.",
+        "What are some common signs of illness in cats?",
+        "My cat stopped using her litter box. What should I do?",
+        "My cat keeps scratching the couch.",
+        "I'm worried about my cat's vet visit next week. What will happen?",
+        "How do I introduce my new kitten to my older cat?",
+        "My dog and my cat don't get along. What can I do?",
+    ]
+
+    def test_left_alone(self):
+        for msg in self.LEFT_ALONE:
+            self.assertNotEqual(reply(msg).module, "pet_species", msg)
+
+    def test_parents_and_fallbacks(self):
+        # kitten -> cat, budgie -> bird; feeding -> food; a "" cell stops the search.
+        self.assertTrue(pet_species.cell("kitten", "lifespan")[0].startswith("Indoor cats"))
+        self.assertEqual(pet_species.cell("budgie", "toxic")[1], 1)
+        self.assertFalse(pet_species.cell("gerbil", "feeding")[2])
+        self.assertIsNone(pet_species.cell("kitten", "illness")[0])
+        self.assertIsNone(pet_species.cell("dog", "food")[0])
+
+    def test_cells_are_short(self):
+        for row in pet_species._load()["by_id"].values():
+            for key, value in row.items():
+                if isinstance(value, str) and key not in ("id", "parent"):
+                    self.assertLessEqual(len(value), 400, "%s.%s" % (row["id"], key))
+
+
+if __name__ == "__main__":
+    unittest.main()

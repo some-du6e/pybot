@@ -11,6 +11,14 @@ Where pet replies come from, in the order the arbiter usually ranks them:
   brands, toys, supplies), about 0.54 to 0.64.
 - `pybot/topics/home_life.py` and `pets_worries.py`: fallback topic rows (0.05), one tip per
   subtopic for any species.
+- `pybot/modules/pet_species.py`: species x aspect table, cells in
+  `pybot/knowledge/pets/species_*.py` (cats and kittens, small mammals, birds and chickens, fish,
+  reptiles, horses), 0.62 to 0.70. The species can be anywhere in the message; the aspect
+  (food, housing, lifespan, vet, grooming, toxic foods, left alone...) comes from the ask, or from
+  the context when the ask is bare or defers ("What should I do?", "Should I be worried?").
+  Missing aspects fall back along FALLBACK, then to the parent row (kitten -> cat, budgie ->
+  bird). Dogs have no cells, and a "" cell on the cat row leaves an ask to the entries and lists
+  that answer it (illness signs, senior health, litter box, scratching, vet visits).
 
 Notes:
 
@@ -31,3 +39,9 @@ Notes:
 - Dev and val Pets prompts are mostly adoption, choosing a pet, food brands, toys and vet visits,
   so dog problem entries move them little (task #44: 4 dev and 4 val replies changed); they are
   for gold and unseen chat.
+- Species names that are also food, pests, wild animals or gadgets (chicken, fish, bird, rat,
+  mouse, snake) count only with a keeping cue ("my", "pet", a cage, a tank, a coop), and `anti`
+  words veto them ("cook", "recipe"; "trap"; "feeder"). Keep near misses in
+  `tests/test_pet_species.py` when adding names.
+- "Can my rabbit eat X?" picks the toxic cell when it names X and the treats cell does not
+  recommend it, so name the main foods to avoid in both cells.
