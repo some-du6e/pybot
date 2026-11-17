@@ -63,9 +63,9 @@ ENTRIES = [
              "certificates much.", "What skill are you after?"),
     _verdict("edx", ["edx"],
              "Yes, for university-level learning: you can audit most courses from Harvard, MIT and others free, "
-             "including CS50, watching the lectures and doing the practice. The catch is that graded assignments "
-             "and the verified certificate cost extra, roughly $50 to $300, and audit access can end after the "
-             "course's set length. It's strongest for academic subjects and programs like MicroMasters.",
+             "including CS50, with the lectures and practice included. What you pay for, roughly $50 to $300, is "
+             "graded work and a certificate, and a free audit can expire after the course's set length. It's "
+             "strongest for academic subjects and programs like MicroMasters.",
              "What subject are you interested in?"),
     _verdict("futurelearn", ["futurelearn", "future learn"],
              "Partly: most FutureLearn courses can be joined free for a limited time, usually the length of the "
