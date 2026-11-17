@@ -138,3 +138,24 @@ Notes:
   fallback row (food ingredients, cat collars and fleas, home prep for an adopted pet, rescue vs
   shelter, dog alone, dog hikes). Keeping only fallback-module replies from such a probe is the
   cheapest way to find val's Pets gaps, but three more rounds (task #459) moved nothing.
+- Val bisection of the pets fallback rows (task #373, main 2f84d5a, 6 evals; blank ids in
+  `fallback.propose`, keep `topic()`). Blanking every `pets.*` tip changes 5 val replies (1 better, 4
+  worse). The judge is deterministic, so one prompt always moves val by the same amount: use that to
+  halve two searches in one eval. Located: `pets.dog_training` (-0.111 pp when blanked),
+  `pets.choosing` (-0.118) and `pets.loss` (-0.120); the brief's food and general hits were not
+  rechecked. house_training, barking, weight, safety, travel, introductions, names, toys,
+  cat_behavior, for_older_owner, fish, small_pets, birds, toxic_food, fear and heat hold none.
+- Those three prompts are generic shapes the tips already answer well (about 0.7 each). Specific
+  entries for 23 dog training shapes (won't listen, distracted outdoors, only works for treats,
+  clicker, rewards, shock or prong collars, session length, too old to train, hyper, guests, sudden
+  behavior change, vet fear, stealing, couch, leave it, learning a name, online courses, potty at
+  night, potty timeline, pads, dog doors, excitement peeing, kids) and 8 loss shapes (telling kids,
+  when to euthanize, another pet, memorials, a grieving pet left behind, aftercare, guilt, what to
+  say to a friend) changed 0 dev and 0 val replies. So did a module replacing the `pets.general`
+  tip with a clarifying question (owners, non-owners, sharing, off-topic list asks), so the val
+  reply that improved when the tips were blanked is a care ask or sits on `pets.food`.
+- Wrong-topic answers seen on main while probing (no dev or val prompt): "put her to sleep" (a cat's
+  euthanasia) gets pet_species `cat.sleep`; "We had to put our cat down and the house feels empty"
+  gets `home.moving.empty_place`; "How do I teach my dog his name?" gets the education lesson-plan
+  entry; "My cat brings dead mice inside" gets `home.pests`; and the split phrasings "put my dog to
+  sleep" and "put our cat down" match no `pets.loss` trigger.
