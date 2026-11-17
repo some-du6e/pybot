@@ -1,6 +1,11 @@
 ENTRIES = [
     {"id": "pets.cats.scratching_furniture",
-     "any": ["scratch*", "claw*"],
+     "any": ["scratch*", "claw*",
+             # a second, specific hit, so "...scratching the couch. Can I train her to stop?" beats cat training
+             "scratching the couch", "scratches the couch", "scratch the couch", "scratching the sofa",
+             "scratches the sofa", "scratch the sofa", "scratching the furniture", "scratches the furniture",
+             "scratch the furniture", "scratching furniture", "scratching the carpet", "scratches the carpet",
+             "scratching the rug", "scratching the door", "scratching my couch", "scratching my sofa"],
      "also": [["cat", "cats", "kitten", "kittens"]],
      # A cat scratching herself is itching (pets.care.cat_itching in pet_wellbeing.py).
      "not": ["dog", "dogs", "herself", "himself", "itself", "itch*", "allerg*", "flea*", "skin", "scab*", "ear", "ears",

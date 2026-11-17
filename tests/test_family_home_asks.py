@@ -50,6 +50,22 @@ class HomeAsksTest(unittest.TestCase):
             with self.subTest(msg=msg):
                 self.assertNotEqual(note(msg), bad)
 
+    def test_lifted_over_other_modules(self):
+        # pet_species answers cat training at 0.65 and the occasions Christmas cell scores 0.72
+        found = answer("Our kitten keeps scratching the sofa. Can I train him out of it?")
+        self.assertEqual(found.note, "pets.cats.scratching_furniture")
+        self.assertGreater(found.score, 0.65)
+        found = answer("My aunt sends a handmade ornament every Christmas. How can I start a gift tradition like "
+                       "hers for my nieces?")
+        self.assertEqual(found.note, "family.traditions.start_new")
+        self.assertGreater(found.score, 0.72)
+
+    def test_cousin_note(self):
+        from pybot.modules.family_relations import relation
+        text = make_turn("What is my cousin's daughter to me?").text
+        self.assertIn("first cousin once removed", relation(text))
+        self.assertIn("just say cousin", relation(text))
+
     def test_wording(self):
         self.assertIn(" him", answer("My dad just retired and he's lonely. What can we do together?").text)
         self.assertIn("the baby", answer("My parents want to watch our newborn twice a week. What should we "

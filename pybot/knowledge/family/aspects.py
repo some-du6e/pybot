@@ -151,7 +151,10 @@ ENTRIES = [
      "any": ["start a", "start our", "start my", "start new", "start some", "starting a", "starting our",
              "starting new", "create a", "create our", "create new", "make a new", "begin a", "new tradition",
              "new traditions", "own tradition", "own traditions", "tradition with", "tradition for",
-             "traditions with", "traditions for", "own kids", "own children", "own family"],
+             "traditions with", "traditions for", "own kids", "own children", "own family",
+             # "start a gift tradition like that": these lift it over the Christmas customs cell
+             "gift tradition", "gift traditions", "giving tradition", "tradition like that",
+             "traditions like that", "tradition like hers", "tradition like his"],
      "also": [["tradition", "traditions", "ritual", "rituals"]],
      "not": ["office", "work", "team", "coworker", "coworkers", "company", "classroom", "my class", "students"],
      "answers": ["Choose something small enough to repeat on the same date every year, because steady beats "

@@ -193,7 +193,8 @@ def _blood_name(up, down, g):
 _WHY = {
     "first cousin": "the child of your aunt or uncle",
     "second cousin": "you share a set of great-grandparents",
-    "first cousin once removed": "you're one generation apart, and 'removed' counts the generations between you",
+    "first cousin once removed": ("you're one generation apart, which is what 'removed' counts, and in everyday "
+                                  "life most families just say cousin"),
 }
 
 
