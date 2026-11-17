@@ -94,7 +94,8 @@ ASPECTS = [
     ("awards", r"awards?|prizes?|palme d'or|palme|golden (lion|bear)s?|who (won|wins)|winners?|top prize"),
     ("history", r"history|historical|oldest|first (ever|one|film festival|festival|theme park|amusement park|modern)"
                 r"|origins?|originat\w*|when did (it|they|the \w+|\w+) (start|begin|open|first)|who (invented|started"
-                r"|created|founded|came up with)|how did (it|they|\w+) (start|begin)|been around"),
+                r"|created|founded|came up with)|how did (it|they|\w+( \w+)?) (start|begin|get started|come about|originate)"
+                r"|been around"),
     ("volunteer", r"volunteer\w*|work (at|for) (a|the) (festival|park|theater|theatre)|staff (jobs?|positions?)"),
     ("kids", r"kids?|kiddos?|child(ren)?|toddlers?|bab(y|ies)|infants?|little ones?|my (son|daughter|boy|girl|grandkids"
              r"|grandchildren|grandson|granddaughter)s?|\d+ year olds?|(two|three|four|five|six|seven|eight|nine|ten"
