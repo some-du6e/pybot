@@ -15,7 +15,7 @@ import re
 from ..compose.text import cap, pick
 from ..core import registry
 from ..core.types import Candidate
-from ..understanding import senses
+from ..understanding import predicate, senses
 from ..understanding.live import is_live
 from ..understanding.normalize import normalize
 from . import fallback_rank
@@ -141,11 +141,18 @@ class Fallback(object):
             self._load()
 
     def _load(self):
-        topics = []
+        topics, cells = [], {}
         for mod in registry.data_modules("pybot.topics"):
             for raw in getattr(mod, "TOPICS", ()):
                 if raw.get("id") and raw.get("any") and (raw.get("tip") or raw.get("fact")):
                     topics.append(_Topic(raw, len(topics)))
+            for tid, c in getattr(mod, "YESNO", {}).items():
+                cells.setdefault(tid, {}).update(c)
+        for t in topics:
+            # yes/no cells by predicate (pybot/topics/verdicts/, see understanding/predicate.py)
+            slot = cells.get(t.id) or t.slots.get("yesno")
+            if slot:
+                t.slots["yesno"] = predicate.Cells(slot, _group)
         self._topics = topics
 
     def rank(self, turn):
@@ -160,6 +167,7 @@ class Fallback(object):
         view = senses.View(text)
         focus = " " + _POSSESSIVE.sub("", turn.focus or turn.text) + " "
         wanted = SLOTS.get(_kind(turn), ("tip",))[0]
+        pred = predicate.parse(turn) if wanted == "yesno" else None
         sig = fallback_rank.Signals(text, focus, turn.text, " " + (turn.focus or turn.text) + " ", turn.question)
         found = []
         for t in self._topics:
@@ -181,12 +189,13 @@ class Fallback(object):
                 in_head += asked and (" " + m + " ") in sig.head
                 in_focus = in_focus or (" " + m + " ") in focus
             about = sig.subj is not None and sig.about(t, matched)
+            has = predicate.fits(t.slots.get("yesno"), turn, pred) if wanted == "yesno" else wanted in t.slots
             # A topic matched only by context words that ignores the owned subject ("my puppy",
             # "my laptop") ranks below every topic about it. Equal points prefer the slot this
             # kind of ask wants, then the narrower topic (more `also` gates: anniversary x
             # celebrate over celebrate), then matches in the head of the ask ("common injuries
             # | for runners"), then a topic about the family member the message is about.
-            key = (about or in_focus or not sig.strong, not t.general, points, wanted in t.slots, len(t.also),
+            key = (about or in_focus or not sig.strong, not t.general, points, has, len(t.also),
                    in_head, about, chars, -t.order)
             out.append((key, t))
         out.sort(key=lambda kt: kt[0], reverse=True)
@@ -198,14 +207,19 @@ class Fallback(object):
         return ranked[0][1] if ranked else None
 
     def compose(self, turn, topic, ctx):
-        slot = "tip"
+        slot, core = "tip", None
         for name in SLOTS.get(_kind(turn), ("tip",)):
+            if name == "yesno":
+                core = predicate.cell(topic.slots.get("yesno"), turn, ctx.rng)
+                if core is None:
+                    continue    # no cell for this predicate: the next slot answers
             if name in topic.slots:
                 slot = name
                 break
         if slot not in topic.slots:
             slot = "fact"
-        core = pick(ctx.rng, topic.slots[slot])
+        if core is None:
+            core = pick(ctx.rng, topic.slots[slot])
         if _NEWS.search(turn.sentences[0] if turn.sentences else turn.text):
             core = "Congratulations! " + core
         ask = pick(ctx.rng, topic.ask) if topic.ask else ""

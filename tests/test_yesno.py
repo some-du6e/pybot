@@ -1,0 +1,249 @@
+import re
+import unittest
+
+from pybot.core import registry
+from pybot.core.bot import warm
+from pybot.core.types import Context
+from pybot.understanding import predicate
+from pybot.understanding.normalize import make_turn
+
+
+def pred(msg):
+    p = predicate.parse(make_turn(msg))
+    return (p.family, p.neg) if p else None
+
+
+def fallback_reply(msg, seed=0):
+    warm()
+    fb = [m for m in registry.modules() if m.name == "fallback"][0]
+    return fb.propose(make_turn(msg), Context(seed, {}, []))[0].text
+
+
+class ParseTest(unittest.TestCase):
+    CASES = [
+        ("Is coffee bad for you?", ("healthy", True)),
+        ("Are eggs healthy?", ("healthy", False)),
+        ("Is it unhealthy to eat pasta every night?", ("healthy", True)),
+        ("I just started drinking green tea. Is it good for you?", ("healthy", False)),
+        ("Is it safe to swim right after eating?", ("safe", False)),
+        ("Is hiking dangerous?", ("safe", True)),
+        ("My son wants to play rugby. Is it a dangerous sport?", ("safe", True)),
+        ("Is chocolate bad for dogs?", ("safe", True)),
+        ("Is it risky to travel alone in South America?", ("safe", True)),
+        ("Is it okay to nap in the afternoon?", ("okay", False)),
+        ("Is it bad to sleep with the TV on?", ("okay", True)),
+        ("Is it fine to wear sneakers to the office?", ("okay", False)),
+        ("Is it rude to leave a party early?", ("polite", True)),
+        ("Would it be inappropriate to wear jeans to a funeral?", ("polite", True)),
+        ("Is it weird to go to a comedy show alone?", ("normal", True)),
+        ("I'm learning to swim as an adult. Is it embarrassing?", ("normal", True)),
+        ("Is it common to feel tired after a long flight?", ("normal", False)),
+        ("I'm interested in pickleball. Is it popular?", ("popular", False)),
+        ("Is soccer popular in the United States?", ("popular", False)),
+        ("Is golf a popular sport?", ("popular", False)),
+        ("I'm thinking of getting solar panels. Are they worth it?", ("worth", False)),
+        ("Is it worth buying an electric car?", ("worth", False)),
+        ("Are designer handbags a waste of money?", ("worth", True)),
+        ("Is it a good idea to buy a used car?", ("idea", False)),
+        ("Would it be a bad idea to quit my job before finding another one?", ("idea", True)),
+        ("Is Python a good first language?", ("good", False)),
+        ("I love board games. Are they good for kids?", ("good", False)),
+        ("Is walking good exercise?", ("good", False)),
+        ("Should I stretch before running?", ("should", False)),
+        ("Should we book the hotel now?", ("should", False)),
+        ("Do I need a visa to visit Canada?", ("need", False)),
+        ("Do I need to warm up before lifting weights?", ("need", False)),
+        ("Is it necessary to wear a helmet when cycling?", ("need", False)),
+        ("Do plants need sunlight to grow?", ("need", False)),
+        ("Is sunscreen necessary on cloudy days?", ("need", False)),
+        ("Do I have to tip the movers?", ("need", False)),
+        ("Can I freeze cooked rice?", ("can", False)),
+        ("Can hamsters live together?", ("can", False)),
+        ("Is it possible to learn a language in six months?", ("can", False)),
+        ("Can you get sick from being cold?", ("can", False)),
+        ("Is knitting hard to learn?", ("hard", False)),
+        ("I'm going to Paris. Is the metro easy to use?", ("hard", True)),
+        ("Is yoga good for beginners?", ("hard", True)),
+        ("I'm 45. Am I too old to learn the piano?", ("late", False)),
+        ("Is it too late to plant tomatoes?", ("late", False)),
+        ("I'm thinking of buying an air purifier. Do they really work?", ("works", False)),
+        ("Does stretching help prevent injuries?", ("works", False)),
+        ("I've been feeling stressed. Can exercise help?", ("works", False)),
+        ("Is meditation effective for anxiety?", ("works", False)),
+        ("Is eight hours of sleep enough?", ("enough", False)),
+        ("Can I get enough protein on a vegan diet?", ("enough", False)),
+        ("I'm planning a trip to Iceland. Is it expensive?", ("cost", False)),
+        ("Is it cheaper to cook at home?", ("cost", True)),
+        ("Is it legal to drive barefoot?", ("legal", False)),
+        ("Are e-scooters allowed on the sidewalk?", ("legal", False)),
+        ("Is it illegal to swim in a lake?", ("legal", True)),
+        ("Is bamboo fabric eco-friendly?", ("eco", False)),
+        ("Is it a problem if my cat skips a meal?", ("worry", False)),
+        ("Should I be worried about my dog's cough?", ("worry", False)),
+        ("I was wondering if it's safe to eat raw cookie dough.", ("safe", False)),
+        ("Do you think I should get a dog?", ("should", False)),
+    ]
+
+    # Requests and other asks shaped like yes/no questions: no predicate, so replies stay as they were.
+    NOT_YESNO = [
+        "Do you have any tips?",
+        "Can you recommend a good restaurant in Rome?",
+        "Can you help me plan a trip to Spain?",
+        "Do you know any good books about history?",
+        "Is there a good app for budgeting?",
+        "Could you suggest some ideas for a birthday party?",
+        "Would you recommend a laptop for college?",
+        "Can you tell me about the Eiffel Tower?",
+        "Do you have any suggestions for a rainy day?",
+        "Are there any good hiking trails near Denver?",
+        "Can you give me a recipe for pancakes?",
+        "Is there a way to make bread without yeast?",
+        "Can you explain how photosynthesis works?",
+        "Do you know of any fun games for kids?",
+        "Could you help me write a cover letter?",
+        "Can you suggest a healthy breakfast?",
+        "Do you have a favorite movie?",
+        "What are some healthy snacks?",
+        "How do I stay safe while hiking?",
+        "Should I fly or take the train to Chicago?",
+        "Is it better to run in the morning or the evening?",
+        "Is fast food cheaper than cooking at home?",
+        "Are frozen vegetables as good as fresh ones?",
+        "Is it true that goldfish have a three second memory?",
+        "Is it normal to feel tired after lunch?",
+        "Is a tomato a fruit?",
+        "Do you think it's because of the cold weather?",
+    ]
+
+    def test_families(self):
+        for msg, want in self.CASES:
+            self.assertEqual(pred(msg), want, msg)
+
+    def test_requests_are_not_verdict_asks(self):
+        for msg in self.NOT_YESNO:
+            self.assertIsNone(pred(msg), msg)
+
+    def test_flip(self):
+        self.assertEqual(predicate.flip("Yes, it's safe."), "No, it's safe.")
+        self.assertEqual(predicate.flip("Not really: it's easy."), "Yes: it's easy.")
+        self.assertEqual(predicate.flip("Generally, yes: fine."), "Generally, no: fine.")
+        self.assertEqual(predicate.flip("Usually, yes: harmless."), "Usually not: harmless.")
+        self.assertEqual(predicate.flip("It depends on the dog."), "It depends on the dog.")
+        self.assertEqual(predicate.flip("Notable fact."), "Notable fact.")
+
+
+class FallbackVerdictTest(unittest.TestCase):
+    # (message, start of the reply): the verdict comes first and flips for the opposite word.
+    CASES = [
+        ("Is coffee bad for you?", "No,"),
+        ("Is it okay to drink coffee every day?", "Yes,"),
+        ("Is green tea healthy?", "Yes,"),
+        ("Is it safe to swim right after eating?", "Yes,"),
+        ("Is it dangerous to go swimming after lunch?", "No,"),
+        ("Is it weird to go to the movies by myself?", "No,"),
+        ("Is it strange to see a concert alone?", "No,"),
+        ("I'm thinking about taking up knitting. Is it hard to learn?", "No,"),
+        ("Is crochet easy for beginners?", "Yes,"),
+        ("I'm going camping for the first time. Is it safe to camp alone?", "Generally, yes"),
+        ("Is hiking dangerous?", "Generally, no"),
+        ("Do I need a passport to fly to Mexico?", "Yes,"),
+        ("Do I need a visa for Thailand?", "It depends"),
+        ("Am I too old to learn the violin at 50?", "No,"),
+        ("Is it too late to learn Spanish at 60?", "No,"),
+        ("I'm 40. Is it too late to start playing the drums?", "No,"),
+        ("Can I teach myself guitar with YouTube?", "Yes,"),
+        ("Is it worth learning the piano as an adult?", "Yes,"),
+        ("Are solar panels worth it?", "Usually, yes"),
+        ("Is meal prep worth the effort?", "Yes,"),
+        ("Is it cheaper to cook at home than eat out?", None),
+        ("I'm trying to save money. Is it cheaper to cook at home?", "Yes,"),
+        ("Is buying in bulk cheaper?", "Yes,"),
+        ("Do I need an expensive camera to get into photography?", "No,"),
+        ("Is sunscreen necessary when it's cloudy?", "Yes,"),
+        ("Is it bad to sleep with the TV on?", "Yes:"),
+        ("Is it okay to scroll in bed before sleeping?", "Not really"),
+        ("Is it okay to take a nap every afternoon?", "Yes,"),
+        ("Is melatonin safe?", "Generally, yes"),
+        ("Can you catch a cold from going outside with wet hair?", "Not directly"),
+        ("Is it a good idea to buy a used car?", "Yes,"),
+        ("Are board games good for kids?", "Yes,"),
+        ("Is running bad for your knees?", "No,"),
+        ("Is it safe to go running in the rain?", "Yes,"),
+        ("Is yoga good for beginners?", "Yes,"),
+        ("Do air purifiers really work?", "Yes,"),
+        ("Do I need primer before painting my bedroom?", "Not always"),
+        ("Is it hard to start composting?", "No,"),
+        ("Are eggs bad for you?", "No,"),
+        ("Is pasta unhealthy?", "No,"),
+        ("Is it safe to eat undercooked chicken?", "No,"),
+        ("Is rare steak safe to eat?", "Yes,"),
+        ("Is it safe to leave cooked food out overnight?", "No,"),
+        ("Is snoring dangerous?", "Usually not"),
+        ("Is travel insurance worth it?", "Usually, yes"),
+        ("Is it safe to travel by plane?", "Yes,"),
+        ("Is Python a good first language to learn?", "Yes,"),
+        ("Am I too old to learn to code?", "No,"),
+        ("Do I need an emergency fund?", "Yes,"),
+        ("Is it hard to learn Japanese?", "It depends"),
+        ("Can I get enough protein as a vegetarian?", "Yes,"),
+        ("Is it okay to ask my boss for a raise?", "Yes,"),
+        ("Is it safe for teenagers to lift weights?", "Yes,"),
+        ("Do I need a fishing license?", "Usually, yes"),
+        ("Do I need to floss every day?", "Yes,"),
+        ("Are cruises safe?", "Yes,"),
+    ]
+
+    # Same topics, asks the cells were not written for: the topic's own tip answers.
+    KEEP_TIP = [
+        "Is coffee safe during pregnancy?",
+        "Is it okay to give my dog coffee?",
+        "Can I freeze bread dough?",
+        "Is memory foam good for back pain?",
+        "Is a smartphone camera good enough for travel photos?",
+        "Are protein shakes healthy?",
+    ]
+
+    def test_verdict_first(self):
+        for msg, start in self.CASES:
+            text = fallback_reply(msg)
+            if start is None:
+                continue
+            self.assertTrue(text.startswith(start), "%s -> %s" % (msg, text))
+
+    def test_cells_stay_in_their_lane(self):
+        for msg in self.KEEP_TIP:
+            text = fallback_reply(msg)
+            self.assertFalse(re.match(r"(?:Yes|No|Not really|Generally|Usually)\b", text), "%s -> %s" % (msg, text))
+
+
+class CellTableTest(unittest.TestCase):
+    OPENERS = re.compile(r"(?:Yes|No|Not really|Not at all|Generally, (?:yes|no)|Usually, yes|Usually not)\b")
+
+    def test_cells_are_well_formed(self):
+        topics = {}
+        for mod in registry.data_modules("pybot.topics"):
+            for t in getattr(mod, "TOPICS", ()):
+                topics[t["id"]] = t
+        cells = []
+        for mod in registry.data_modules("pybot.topics"):
+            for tid, c in getattr(mod, "YESNO", {}).items():
+                self.assertIn(tid, topics)
+                cells.extend((tid, k, v) for k, v in c.items())
+        for tid, t in topics.items():
+            if isinstance(t.get("yesno"), dict):
+                cells.extend((tid, k, v) for k, v in t["yesno"].items())
+        self.assertGreater(len(cells), 100)
+        for tid, key, value in cells:
+            if key == "not":
+                continue
+            self.assertIn(key.split(":")[0], predicate.FAMILIES, tid + " " + key)
+            for text in ((value,) if isinstance(value, str) else value):
+                self.assertLessEqual(len(text), 250, tid + " " + key)
+                # an opening yes/no must be one the flip understands, or none at all
+                first = " ".join(text.split()[:3]).lower()
+                if not self.OPENERS.match(text):
+                    self.assertNotRegex(first, r"\b(?:yes|no)\b", tid + " " + key)
+
+
+if __name__ == "__main__":
+    unittest.main()
