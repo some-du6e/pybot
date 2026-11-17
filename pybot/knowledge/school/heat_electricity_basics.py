@@ -3,6 +3,66 @@
 "What is conduction/voltage/a magnet?" belong to the glossary (pybot/glossary/physical_science.py);
 these entries answer the causes, temperatures and everyday puzzles around them."""
 
+import re
+
+
+def _static(turn, ctx):
+    """Lead with the shock the ask names: a balloon on hair, a car door, or a doorknob in winter."""
+    w = turn.wordset
+    if w & {"balloon", "balloons", "hair"} and not w & {"doorknob", "doorknobs", "door"}:
+        return _STATIC_BALLOON
+    if w & {"car", "cars"}:
+        return ("Sliding out across the seat rubs extra electrons onto you, and rubber-soled shoes keep them from "
+                "draining away, so when you touch the metal door the charge jumps across as a spark. Hold the metal "
+                "frame while you get out, or touch it with your key first, and the charge drains off without a zap.")
+    return ("Walking across carpet or wearing wool rubs extra electrons onto your body, and they build up because "
+            "your shoes and the dry air keep them from leaking away. When your hand nears a metal doorknob, the charge "
+            "jumps the gap all at once as a tiny spark. Winter makes it worse because cold air holds little moisture, "
+            "and damp air would carry the charge off before it built up.")
+
+
+_STATIC_BALLOON = ("Rubbing a balloon on your hair moves tiny negative charges called electrons from your hair onto the "
+                   "balloon, and because opposite charges attract, the charged balloon then clings to the wall or "
+                   "pulls your hair up. The same static charge builds up when you shuffle across carpet, and it jumps "
+                   "off as a little shock when you touch metal.")
+
+_STICKS = ("Magnets attract only a few metals: iron, nickel and cobalt, and alloys like steel that contain them. "
+           "That's why a magnet sticks to a steel fridge door, but not to aluminum foil, copper, gold, silver, or to "
+           "wood, plastic and glass.")
+
+
+_SODA_CAN = re.compile(r"\b(?:soda|pop|coke|beer|drink|drinks|aluminum|aluminium|empty|fizzy drink) cans?\b"
+                       r"|\bcans? of (?:soda|pop|coke|beer)\b")
+_ONLY_IRON = ("Magnets only grab iron, nickel and cobalt and alloys made from them, like the steel in a fridge door, ")
+
+
+def _what_sticks(turn, ctx):
+    """Lead with the thing the magnet failed on: a soda can or foil is aluminum, a pan is aluminum or a
+    nonmagnetic stainless steel, a stainless fridge is a nonmagnetic steel, coins and jewelry are copper
+    alloys or precious metals."""
+    w = turn.wordset
+    if "stainless" in w:
+        return ("Most stainless steel fridges use a nickel-rich kind of stainless steel whose atoms are arranged in a "
+                "way that isn't magnetic, so magnets slide off the front. The sides are often plain painted steel, "
+                "which holds them, and cheaper stainless grades with less nickel are magnetic too.")
+    if _SODA_CAN.search(turn.text):
+        return ("Soda cans are made of aluminum, and aluminum is hardly affected by magnets. " + _ONLY_IRON +
+                "so a magnet holds there but just drops off the can.")
+    if w & {"pan", "pans", "pot", "pots", "skillet"}:
+        if w & {"aluminum", "aluminium"}:
+            return ("Aluminum is hardly affected by magnets. " + _ONLY_IRON + "so a magnet holds on the fridge but "
+                    "just drops off an aluminum pan.")
+        return ("Your pan is most likely aluminum or a nickel-rich stainless steel, and neither is magnetic. " +
+                _ONLY_IRON + "which is why a magnet holds on the fridge and on a cast iron pan.")
+    if w & {"aluminum", "aluminium", "foil"}:
+        return "Aluminum is hardly affected by magnets. " + _ONLY_IRON + "so a magnet holds there but not on aluminum."
+    if w & {"copper", "gold", "silver", "brass", "coin", "coins", "jewelry", "penny", "pennies"}:
+        return ("Copper, brass, gold and silver aren't magnetic, so a magnet won't hold on them; most coins are "
+                "copper or copper-nickel alloys with too little iron to grab. Magnets only pull strongly on iron, "
+                "nickel and cobalt and steels made from iron.")
+    return _STICKS
+
+
 ENTRIES = [
     # ---- heat ----
     {"id": "school.heat.metal_feels_cold",
@@ -118,16 +178,15 @@ ENTRIES = [
     {"id": "school.electricity.static_shocks",
      "any": ["balloon", "balloons", "static shock*", "static electricity", "shocked when i touch", "shock when i touch",
              "shocks when i touch", "get shocked", "getting shocked", "keep getting shocked", "static cling",
-             "hair stand up", "hair stands up", "zapped by", "zap me"],
+             "hair stand up", "hair stands up", "zapped by", "zap me", "get a shock", "got a shock", "shock from",
+             "shocks from", "shocks me", "shock me", "shocked me", "zaps me"],
      "also": [["hair", "rub", "rubbing", "rubbed", "stick", "sticks", "wall", "static", "shock", "shocks", "shocked",
                "door", "doorknob*", "door handle*", "touch", "car door", "carpet", "sweater", "blanket"],
               ["why", "how", "what makes", "what causes", "cause*", "how come"]],
      "not": ["birthday", "party", "decor*", "helium", "arch", "garland", "animal*", "hot air balloon*", "balloon ride*",
              "water balloon*"],
-     "answers": ["Rubbing a balloon on your hair moves tiny negative charges called electrons from your hair onto the "
-                 "balloon, and because opposite charges attract, the charged balloon then clings to the wall or "
-                 "pulls your hair up. The same static charge builds up when you shuffle across carpet, and it jumps "
-                 "off as a little shock when you touch metal."]},
+     "ask": "",
+     "answers": [_static]},
     {"id": "school.electricity.battery_dies",
      "any": ["battery die*", "batteries die", "battery run out", "batteries run out", "battery runs out",
              "batteries go dead", "battery go dead", "battery goes dead", "batteries go flat", "battery go flat"],
@@ -141,8 +200,10 @@ ENTRIES = [
     # ---- magnets ----
     {"id": "school.magnets.compass_north",
      "any": ["compass", "compasses", "compass needle*"],
-     "also": [["north", "point", "points", "pointing", "needle", "needles"]],
+     "also": [["north", "point", "points", "pointing", "needle", "needles", "work", "works", "working"]],
      "not": ["compass rose", "moral compass", "app", "phone"],
+     "ask": "",
+     "weight": 0.2,
      "answers": ["A compass needle is a small magnet, and Earth acts like a giant magnet because of the molten iron "
                  "swirling in its outer core. The needle's north end is pulled toward Earth's magnetic north pole, "
                  "which lies near the geographic North Pole, so it always swings round to point north."]},
@@ -153,9 +214,9 @@ ENTRIES = [
      "also": [["magnet", "magnets", "magnetic"]],
      "not": ["poles", "pole", "push", "repel*", "each other", "two magnets", "people", "partner", "personality",
              "mri", "therapy", "bracelet*", "jewelry", "eyelash*", "phone"],
-     "answers": ["Magnets attract only a few metals: iron, nickel and cobalt, and alloys like steel that contain them. "
-                 "That's why a magnet sticks to a steel fridge door, but not to aluminum foil, copper, gold, silver, "
-                 "or to wood, plastic and glass."]},
+     "ask": "",
+     "weight": 0.05,
+     "answers": [_what_sticks]},
     {"id": "school.magnets.poles_repel",
      "any": ["repel", "repels", "repelling", "push each other", "push away", "pushes away", "push apart",
              "attract each other", "pull each other", "two magnets", "north poles", "south poles", "like poles",
