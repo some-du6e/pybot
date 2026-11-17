@@ -309,10 +309,20 @@ FOODS = [
      "deli meats, soups and takeout, so cooking at home and tasting before you salt help the most.",
      None, True),
     # ---- best kept as treats ----
-    (("sugar", "added sugar", "white sugar", "sugars", "sweets", "candy"), "L",
+    (("sugar", "added sugar", "white sugar", "sugars"), "L",
      "added sugar has calories but no nutrients, and too much is linked to weight gain, type 2 diabetes, heart "
      "disease and tooth decay. The American Heart Association suggests at most about 25 g (6 teaspoons) a day for "
      "women and 36 g (9 teaspoons) for men; the natural sugar in whole fruit and plain milk isn't the problem.",
+     None, True),
+    (("candy", "candies", "sweets", "gummies", "gummy bears", "lollipops", "candy bars", "candy bar"), "L",
+     "candy is almost pure sugar: a candy bar or a small bag of gummies has 25 to 50 g, around a day's recommended "
+     "limit, with no fiber or protein to fill you up. Keep it as an occasional treat, and have it after a meal "
+     "rather than on an empty stomach.",
+     None, True),
+    (("donuts", "doughnuts", "donut", "doughnut", "pastries", "pastry", "croissants"), "L",
+     "donuts and pastries are mostly refined flour, sugar and fat, about 250 to 350 calories each with little "
+     "fiber or protein, so they leave you hungry again soon. They're best as a weekend treat rather than an "
+     "everyday breakfast.",
      None, True),
     (("chocolate", "milk chocolate", "chocolates"), "L",
      "chocolate is a treat: milk chocolate is mostly sugar and fat, about 230 calories in a 1.5 oz bar. If you want "
@@ -366,3 +376,49 @@ FOODS = [
      "for a side salad or fruit, and drink water.",
      None, True),
 ]
+
+# Healthier alternatives, keyed by a row's first name: "What's a healthier alternative to chips?", "I love ice
+# cream. Is there a healthier option?" Leave out foods another entry already swaps: soda (drinks.py), fries,
+# fried food, pasta, pizza and burgers (cooking/healthy.py, lists/food.py), white rice and sugar (cooking).
+SWAPS = {
+    "potato chips":
+        "For the crunch, try air-popped popcorn, roasted chickpeas, baked kale or veggie chips, a small handful of "
+        "nuts, or cucumber, carrot and bell pepper sticks with hummus or salsa. If you do want real chips, pour one "
+        "serving into a bowl instead of eating from the bag.",
+    "ice cream":
+        "Try frozen bananas blended into 'nice cream', Greek yogurt or frozen yogurt with berries, fruit sorbet, "
+        "frozen grapes or a smoothie bowl. Lighter ice creams like Halo Top or Yasso bars have about a third of the "
+        "calories, and a small scoop in a cup instead of a bowl helps too.",
+    "candy":
+        "Reach for fruit first, like grapes, berries, dates or a frozen banana, or try a square or two of 70% dark "
+        "chocolate, dried mango, or strawberries dipped in a little melted chocolate. Pairing something sweet with "
+        "protein, like apple slices with peanut butter, keeps the craving away longer.",
+    "chocolate":
+        "Switch to dark chocolate with 70% cocoa or more, which has less sugar and more antioxidants, and enjoy a "
+        "square or two after a meal. Cacao nibs in yogurt, cocoa-dusted almonds, strawberries dipped in melted dark "
+        "chocolate, or hot cocoa made with unsweetened cocoa powder and milk hit the same spot.",
+    "donuts":
+        "Try a whole-grain English muffin or toast with peanut butter and banana, Greek yogurt with granola and "
+        "berries, a homemade banana-oat muffin, or a baked apple with cinnamon. When only a donut will do, a donut "
+        "hole or half of one with a coffee satisfies the craving.",
+    "bacon":
+        "Turkey or chicken sausage and lower-sodium turkey slices are lighter, though still processed. For a smoky, "
+        "salty hit, try smoked salmon, roasted chickpeas or mushrooms with smoked paprika, or tempeh 'bacon', and "
+        "keep the real thing for weekends.",
+    "cereal":
+        "Swap sugary cereal for oatmeal or overnight oats, plain shredded wheat, bran flakes or plain Cheerios with "
+        "fresh fruit, or Greek yogurt with berries and a few nuts. Look for at least 3 g of fiber and under 6 g of "
+        "sugar per serving, and add banana or cinnamon for sweetness.",
+    "bread":
+        "Swap white bread for 100% whole-wheat, whole-grain, rye or sprouted bread, which have more fiber and keep "
+        "you fuller, or use whole-wheat pitas and tortillas, lettuce wraps or slices of roasted sweet potato. Look "
+        "for 'whole' as the first ingredient and at least 3 g of fiber per slice.",
+    "energy drinks":
+        "Black coffee, green tea or matcha give you caffeine without the sugar, at roughly 95, 30 and 70 mg a cup. "
+        "For energy without caffeine, try water with lemon, a protein snack like nuts or yogurt, a short walk "
+        "outside, or more sleep, since tiredness is often dehydration or a skipped meal.",
+    "instant noodles":
+        "Make it a meal: cook the noodles in low-sodium broth with half the seasoning packet, then add an egg, "
+        "frozen vegetables, spinach or leftover chicken. Or try soba, udon or rice noodles in a quick homemade broth "
+        "with ginger, garlic and soy sauce, which takes about 10 minutes.",
+}

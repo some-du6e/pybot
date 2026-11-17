@@ -15,7 +15,7 @@ rows live in pybot/knowledge/food/verdict_foods.py.
 import re
 
 from ..core.types import Candidate
-from ..knowledge.food.verdict_foods import FOODS, OPENERS
+from ..knowledge.food.verdict_foods import FOODS, OPENERS, SWAPS
 
 # A verdict on the food asked about ("Is salmon good for you?") outranks topical entries that matched
 # one of its words ("good for" in a fridge-life entry); a pick or overview ("the healthiest bread") is a
@@ -87,6 +87,17 @@ _TRUTH = re.compile(r"\b(?:is|are) (?:that|this|it) (?:really |actually )?(?:tru
 _CLAIM = re.compile(r"\b" + _FOOD + r" (?:is|are) " + _ADV + r"(?:(?P<neg>" + _NEG + r")|(?P<pos>" + _POS + r"))\b")
 _ANY_FOOD = re.compile(r"\b" + _FOOD + r"\b")
 
+# Healthier alternatives: "a healthier alternative to chips", "what can I eat instead of candy?", and with
+# the food earlier in the message, "I love ice cream. Is there a healthier option?"
+_BETTER = r"(?:healthy|healthier|healthiest|better|lighter|low calorie|lower calorie|guilt free|nutritious|good)"
+_ALT = r"(?:alternatives?|substitutes?|swaps?|replacements?|options?|versions?|choices?)"
+_SWAP = re.compile(r"\b" + _BETTER + r" " + _ALT + r" (?:to|for|of|than|instead of) (?:eating |having |drinking )?"
+                   r"(?:a |an |the |regular |normal |my |sugary |all the |traditional )?" + _FOOD + r"\b")
+_INSTEAD = re.compile(r"\b(?:instead of|in place of|rather than|substitute for|alternatives? to|replace|replacing) "
+                      r"(?:eating |having |drinking )?(?:a |an |the |my |all the |sugary |regular )?" + _FOOD + r"\b")
+_ASKS_FOR = re.compile(r"\bwhat\b|\bany\b|\bideas?\b|\bsuggest|\brecommend|\boptions?\b|\bswaps?\b")
+_ALT_ONLY = re.compile(r"\b" + _BETTER + r" " + _ALT + r"\b")
+
 
 def _food(m):
     d = m.groupdict()
@@ -121,11 +132,29 @@ def _judged(name):
     return _BY_NAME[name][4]
 
 
+def _has_swap(name):
+    return _BY_NAME[name][0][0] in SWAPS
+
+
+def _swap_food(text, focus):
+    """The food whose healthier alternative the ask wants, or ""."""
+    for rx in (_SWAP, _INSTEAD):
+        m = rx.search(focus)
+        if m and (rx is _SWAP or _ASKS_FOR.search(focus)) and _has_swap(_food(m)):
+            return _food(m)
+    if _ALT_ONLY.search(focus) and not _ANY_FOOD.search(focus):
+        foods = {_food(f) for f in _ANY_FOOD.finditer(text[:len(text) - len(focus)]) if _has_swap(_food(f))}
+        if len({_BY_NAME[f][0][0] for f in foods}) == 1:
+            return foods.pop()
+    return ""
+
+
 class FoodVerdicts(object):
     name = "food_verdicts"
     keywords = frozenset(("healthy", "unhealthy", "healthiest", "nutritious", "fattening", "good", "bad", "benefits",
                           "nutrition", "nutritional", "nutrients", "superfood", "junk", "harmful", "okay", "ok",
-                          "fine"))
+                          "fine", "alternative", "alternatives", "substitute", "substitutes", "swap", "swaps",
+                          "instead", "replace", "replacement", "option", "options", "version", "healthier"))
     priority = 1
 
     def propose(self, turn, ctx):
@@ -133,6 +162,10 @@ class FoodVerdicts(object):
         if _SKIP.search(text):
             return []
         focus = turn.focus or text
+        name = _swap_food(text, focus)
+        if name:
+            key = _BY_NAME[name][0][0]
+            return [Candidate(SWAPS[key], SCORE, note="swap." + key)]
         if _COMPARE.search(focus) or _WHEN.search(focus):
             return []
         reply, score, name = self._reply(text, focus)
@@ -146,10 +179,11 @@ class FoodVerdicts(object):
                 return self._verdict(_food(m), _polarity(m))
         m = _BEST.search(focus)
         if m:
-            # "The healthiest chips" wants a pick within the treat, which a limit-it row does not give.
+            # "The healthiest chips" wants a pick within the treat: its healthier swap, if the row has one.
             row = _BY_NAME[_food(m)]
             if row[1] == "L" and not row[3]:
-                return "", 0, ""
+                swap = SWAPS.get(row[0][0])
+                return (swap, SCORE_OPEN, _food(m)) if swap else ("", 0, "")
             return compose(_food(m), "open", best=True), SCORE_OPEN, _food(m)
         m = _OPEN.search(focus)
         if m:

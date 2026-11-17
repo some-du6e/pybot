@@ -64,6 +64,19 @@ ROUTES = [
     ("Is it bad to drink soda every day?", "verdict.soda"),
     ("Is salmon good for you?", "verdict.fish"),
     ("Is it okay to eat eggs every day?", "verdict.eggs"),
+    # healthier alternatives
+    ("What's a better alternative to potato chips for a snack?", "swap.potato chips"),
+    ("I eat ice cream every night. Is there a lighter option?", "swap.ice cream"),
+    ("What could I snack on instead of candy?", "swap.candy"),
+    ("I'm hooked on energy drinks. What's a healthier replacement?", "swap.energy drinks"),
+    ("Are there healthier substitutes for white bread?", "swap.bread"),
+    # how long a food keeps
+    ("How long is an opened carton of milk good for?", "food.keeps.milk"),
+    ("How long does parmesan keep in the fridge?", "food.keeps.cheese"),
+    ("How long do blueberries stay fresh?", "food.keeps.berries"),
+    ("How long does an opened jar of marinara last?", "food.keeps.salsa"),
+    ("Does ketchup go bad once it's opened?", "food.keeps.condiments"),
+    ("How long does pizza keep in the fridge?", "food.keeps.pizza"),
 ]
 
 # Openers follow the polarity of the ask.
@@ -99,10 +112,16 @@ NEAR_MISSES = [
     "How do I grow organic vegetables in pots?",
     "I'm trying to reduce my plastic waste. Any ideas?",
     "I think I have food poisoning. Should I see a doctor?",
+    "How long should I let the steak rest?",
+    "How long should a red wine breathe?",
+    "I keep buying bread and it goes stale before I finish it.",
+    "What's a healthy alternative to soda?",
+    "Is there a healthier version of mac and cheese?",
+    "How long does cooked chicken last in the fridge?",
 ]
 
 OURS = ("food.grocery.", "food.labels.", "food.portions.", "food.nutrition.", "food.storage.", "food.safety.",
-        "verdict.")
+        "food.keeps.", "verdict.", "swap.")
 
 
 class FoodHealthTest(unittest.TestCase):

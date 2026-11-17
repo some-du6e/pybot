@@ -109,7 +109,7 @@ ENTRIES = [
                                               "freezer", "canning", "pickle", "pickling", "jam", "dehydrate",
                                               "dehydrating", "bananas", "banana", "potatoes", "onions", "avocado",
                                               "avocados", "store bought", "grocery store", "store brand",
-                                              "farmers market", "buy", "cheap"],
+                                              "farmers market", "buy", "cheap", "how long", "how many days"],
      "answers": ["Store most fruit and vegetables in the fridge's crisper drawer, but keep ethylene-givers like apples, "
                  "bananas, avocados and tomatoes away from leafy greens, which they make wilt faster. Wrap greens in "
                  "a dry paper towel inside a container, don't wash berries until you eat them, and keep potatoes and "
