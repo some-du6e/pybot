@@ -385,7 +385,8 @@ def answer_first(text, turn, limit=300):
         if best.kind < first.kind or (best.kind == first.kind and best.words < first.words + SAME_KIND):
             return text
     elif leads and not ask.strict:
-        best = max(leads, key=_order)
+        # On ask words alone, a later sentence may lead, not the opener's own second clause.
+        best = max([u for u in leads if u.sent > 0] or [first], key=_order)
         if best.words < MINIMUM or best.words < first.words + MARGIN:
             return text
     else:

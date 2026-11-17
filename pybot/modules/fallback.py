@@ -62,7 +62,7 @@ _FACT_KINDS = frozenset(("fact", "quantity", "when", "definition", "used_for", "
 
 def _answers_first(turn, topic, slot):
     kind = _kind(turn)
-    if slot == "fact" and kind in _FACT_KINDS:
+    if slot in ("fact", "tip") and kind in _FACT_KINDS:
         return True
     return topic.id.startswith("school.")
 
