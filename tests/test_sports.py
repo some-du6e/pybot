@@ -67,6 +67,44 @@ class SportsTest(unittest.TestCase):
         self.says("What age can kids start playing ice hockey?", "skate")
         self.says("I want to start playing pickleball. How do I begin?", "kitchen")
 
+    def test_teams(self):
+        self.says("My dad is a huge Green Bay Packers fan. What makes them special?", "community-owned")
+        self.says("We're Celtics fans. How many titles do they have?", "18")
+        self.says("I just started following Liverpool FC. Can you tell me about the club?", "Anfield")
+        self.says("I'm a Yankees fan. Who are their greatest players?", "Babe Ruth")
+        self.says("My brother is a Bulls fan. Why were they so good in the 90s?", "Jordan")
+
+    def test_team_near_misses(self):
+        self.not_ours("I'm visiting Barcelona next month. What should I see?")
+        self.not_ours("What should I pack for a trip to Liverpool?")
+        self.not_ours("How do the Lakers look this season?")
+        self.not_ours("When do the Cowboys play next?")
+        self.not_ours("I loved the old cowboys movies. Any westerns you'd recommend?")
+
+    def test_events_and_status(self):
+        self.says("Is golf in the Olympics?", "2016")
+        self.says("Was cricket ever an Olympic sport?", "1900")
+        self.says("What do the Olympic rings mean?", "continents")
+        self.says("Which sports are in the Winter Olympics?", "curling")
+        self.says("Have there been any controversies in figure skating?", "Kerrigan")
+        self.says("Where are the best places to ski in Europe?", "Zermatt")
+
+    def test_comeback_and_learning(self):
+        self.says("I haven't played tennis in years. How should I get back into it?", "Ease back")
+        self.says("Is golf hard to learn?", "break")
+        self.says("How is figure skating scored?", "execution")
+
+    def test_glossary_terms(self):
+        for msg, needle in [("What is a first down in football?", "10 yards"),
+                            ("What does a point guard do?", "offense"),
+                            ("In cricket, what is an over?", "six"),
+                            ("What is VAR in soccer?", "video"),
+                            ("What does deuce mean in tennis?", "40-40"),
+                            ("What is a bogey in golf?", "over par")]:
+            c = self.ask(msg)
+            self.assertEqual(c.module, "glossary", msg)
+            self.assertIn(needle, c.text, msg)
+
     def test_near_misses(self):
         self.not_ours("What's the best sports car under $50,000?")
         self.not_ours("Are sports drinks better than water after a workout?")

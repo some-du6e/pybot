@@ -10,6 +10,11 @@ SPORTS = [
      "overview": "Soccer, called football outside North America, is the world's most popular sport: two teams of 11 try "
                  "to get the ball into the other team's goal using any part of the body except the hands and arms, "
                  "which only the goalkeepers may use in their own penalty area. A match is two 45-minute halves.",
+     "controversy": "Soccer's biggest controversies include Maradona's Hand of God goal in 1986, Italy's 2006 Calciopoli "
+                 "match-fixing scandal, the 2015 FIFA corruption case that brought down Sepp Blatter, and the award of the "
+                 "2022 World Cup to Qatar.",
+     "olympic": "Yes, soccer has been an Olympic sport since 1900 and women's soccer since 1996. Men's Olympic teams are "
+                 "mostly under-23 players, so the World Cup matters far more.",
      "players": "Each soccer team has 11 players on the field: a goalkeeper and 10 outfield players, usually split into "
                 "defenders, midfielders and forwards. Most leagues allow five substitutes a match, and youth games "
                 "often use smaller sides like 7 v 7 or 9 v 9.",
@@ -119,6 +124,11 @@ SPORTS = [
      "overview": "Basketball is played five against five on a court with a hoop 10 feet high at each end: a basket is "
                  "worth 2 points inside the arc, 3 from beyond it and 1 per free throw. Invented in 1891, it's one of "
                  "the world's most popular sports, with the NBA as its top league.",
+     "controversy": "Big NBA controversies include the 2004 Malice at the Palace brawl between Pacers players and Pistons fans, "
+                 "referee Tim Donaghy's 2007 betting scandal, and the 1972 Olympic final, when the US lost to the Soviet Union "
+                 "after the last three seconds were replayed.",
+     "olympic": "Yes, basketball has been an Olympic sport since 1936, and 3x3 basketball was added in 2021. The US men have "
+                 "won 17 golds, including the 1992 Dream Team with Jordan, Magic and Bird.",
      "players": "A basketball team has five players on the court: usually a point guard, a shooting guard, a small "
                 "forward, a power forward and a center. NBA teams carry up to 15 players, and substitutions are "
                 "unlimited whenever play stops.",
@@ -228,6 +238,9 @@ SPORTS = [
      "overview": "American football is played 11 against 11: the offense gets four downs, or plays, to move the ball 10 "
                  "yards by running or passing, and teams score with touchdowns and field goals. The NFL is the top "
                  "league, and its Super Bowl is the biggest TV event in the US every year.",
+     "controversy": "Famous NFL controversies include the Patriots' Spygate (2007) and Deflategate (2015) scandals, the long "
+                 "fight over concussions and CTE that led to a settlement of about $1 billion with former players, and debates "
+                 "over players kneeling during the national anthem.",
      "players": "Each team has 11 players on the field at a time, but NFL teams carry 53-man rosters because they use "
                 "separate offense, defense and special teams units. The offense must have seven players on the line of "
                 "scrimmage, including the five offensive linemen.",
@@ -323,6 +336,11 @@ SPORTS = [
      "overview": "Baseball is played nine against nine: the pitcher throws to batters, who try to hit the ball and run "
                  "around four bases to score runs. A game has nine innings, each team bats until it makes three outs per "
                  "inning, and Major League Baseball's season ends with the World Series.",
+     "controversy": "Baseball's biggest scandals are the 1919 Black Sox, when eight Chicago White Sox players were banned for "
+                 "throwing the World Series, Pete Rose's lifetime ban for betting, the steroid era of the late 1990s and "
+                 "2000s, and the Houston Astros' 2017 sign-stealing scheme.",
+     "olympic": "Baseball has been in and out of the Olympics: a medal sport from 1992 to 2008, back for Tokyo 2020, dropped "
+                 "for Paris 2024, and returning at Los Angeles 2028 alongside softball.",
      "players": "A baseball team has nine players on the field: a pitcher, a catcher, four infielders (first base, "
                 "second base, third base and shortstop) and three outfielders. MLB teams have 26 players on the active "
                 "roster.",
@@ -548,6 +566,8 @@ SPORTS = [
      "overview": "Rugby is played with an oval ball that players carry, kick or pass backward, never forward, and teams "
                  "score by grounding the ball over the other team's try line. Rugby union has 15 players a side and "
                  "rugby league 13, and the Rugby World Cup is one of the biggest events in sport.",
+     "olympic": "Rugby sevens has been an Olympic sport since Rio 2016, with Fiji winning the first two men's golds. "
+                 "Fifteen-a-side rugby was played at four early Olympics, last in 1924.",
      "players": "Rugby union has 15 players a side, eight forwards and seven backs, rugby league has 13, and rugby "
                 "sevens 7. Union teams can use eight substitutes.",
      "format": "A rugby union or league match is two 40-minute halves with a break of up to 15 minutes, so about 1 hour "
@@ -601,6 +621,10 @@ SPORTS = [
      "overview": "Cricket is a bat-and-ball game between two teams of 11: bowlers deliver the ball at a wicket of three "
                  "stumps, and batters defend it and score runs by running between the wickets or hitting boundaries. "
                  "Formats range from five-day Test matches to three-hour T20 games.",
+     "olympic": "Cricket was played at the Olympics only once, in Paris in 1900, but it returns at Los Angeles 2028 in the "
+                 "T20 format, for men and women.",
+     "controversy": "Cricket's biggest scandals include the 2000 match-fixing affair involving South Africa captain Hansie "
+                 "Cronje, Pakistan's 2010 spot-fixing case, and Australia's 2018 ball-tampering scandal with sandpaper.",
      "players": "Each cricket team has 11 players. Two batters from the batting side are on the field at a time, while "
                 "the fielding side has a bowler, a wicketkeeper and nine fielders.",
      "format": "Cricket has three main formats: Test matches last up to five days with two innings per team, one-day "

@@ -16,6 +16,10 @@ there may define SPORTS and ATHLETES lists.
     {"id": "serena_williams", "names": ["serena williams"], "sport": "tennis",
      "bio": "Serena Williams is ..."}
 
+TEAMS lists use the athlete format ("dallas_cowboys", "bio": history, titles, stadium, legends),
+with "weak" names for nicknames that are also ordinary words ("cowboys", "bulls"). A sport may
+name a "parent" whose cells fill its gaps (winter_olympics -> olympics).
+
 Aspect keys are the names in ASPECTS below plus "overview" (a bare "Tell me about lacrosse").
 The aspect must be in the ask clause (turn.focus); a bare ask ("Any tips?") takes it from the
 whole message. GENERIC holds sport-independent answers (nerves before a game, what to eat,
@@ -68,6 +72,15 @@ ASPECTS = [
                r"|dominant|strongest) (\w+ ){0,2}(teams?|clubs?|franchises?|nations?|countries|country)",
                r"(which|what) (team|club|country|nation|franchise) (has|have|won|is the most|holds)",
                r"which (teams|clubs|countries) (have|won)"]),
+    ("olympic", [r"(is|are|was|were) (\w+ ){0,3}(an |in the |part of the )?olympic (sport|sports|event|events)",
+                 r"(is|are|was|were) (\w+ ){0,3}(in|at|part of) the (summer |winter )?olympics",
+                 r"(ever )?been (in|at|part of) the (summer |winter )?olympics"]),
+    ("places", [r"(best|good|top|great|famous|popular|nice) (\w+ )?(places|spots|beaches|destinations|resorts|courses|locations|countries|waves)"
+                r"( in the world)? (to|for|in)", r"where (should|can|could|do) (i|we|people|you) (go|surf|ski|snowboard|climb|play golf)",
+                r"where (is|are) the best"]),
+    ("comeback", [r"(getting|get|coming|come|going|go) back (in|into|to)", r"return(ing)? to (\w+ )?(after|following)",
+                  r"after (a|years|a long|some|many|several|a few) (\w+ )?(break|time off|years off|years away|layoff|hiatus)",
+                  r"(have not|haven't|hasn't|has not) played (in|for) (years|a while|a long time|ages)", r"(rusty|out of practice)"]),
     ("frequency", [r"how often", r"every (how many|few) years", r"how frequently", r"(is|are) (it|they|\w+) (held|played) every"]),
     ("host", [r"host\w*", r"where (are|were|is|was|will) (the )?(\w+ ){0,3}(held|hosted|played|be held|take place|taking place)",
               r"(which|what) (city|cities|country|countries) (will|is|are|has|have|was|were|hosted)",
@@ -77,11 +90,16 @@ ASPECTS = [
                 r"(tournaments?|competitions?|events?|championships?|races|trophies|cups|leagues?|majors|grand slams|games)",
                 r"\bmajors\b", r"grand slams?", r"what (tournaments?|competitions?|championships?)",
                 r"(tournaments?|competitions?|championships?) (are there|should i watch|to watch|to follow)"]),
+    ("sports_list", [r"(what|which) (sports|events|disciplines|games) (are|is|were) (included|in|part of|played|at|contested|held)",
+                     r"(sports|events) (are )?(in|at|included in|part of) the (summer |winter )?(olympics|games|paralympics)",
+                     r"how many (sports|events) (are )?(in|at)"]),
     ("players", [r"how many (players|people|athletes|members|guys|girls|kids|men|women|swimmers|riders|drivers)( are| play| do you need| does it take)?"
                  r"( on| in| per| make up| play| for| to)", r"how many (are|play) (on|in) (a|each|the) (team|side|court|field|ice)",
                  r"(number of|how many) players", r"team size", r"players (per|a|on each|on a) (side|team)", r"how many on (a|each) (team|side)"]),
     ("positions", [r"positions?", r"roles? (on|in) (the|a) (team|field|court)"]),
-    ("learn_time", [r"how long (does|will|would|did|should|could) it (usually |typically |normally )?take (to|for) (\w+ ){0,3}"
+    ("learn_time", [r"(is|are) (it|\w+) (\w+ )?(hard|difficult|easy|tough|tricky) to (learn|pick up|master|get into|get good at|start)",
+                    r"how (hard|difficult|easy|tough) (is|are) (it|\w+)( \w+)? to (learn|pick up|master|get into)",
+                    r"how long (does|will|would|did|should|could) it (usually |typically |normally )?take (to|for) (\w+ ){0,3}"
                     r"(learn|get good|master|get better|become|improve|be good|play well|get decent|pick up)",
                     r"how (quickly|fast|soon) (can|could|will|would) (i|you|one|someone|a beginner) (learn|get good|improve|pick)"]),
     ("dimensions", [r"how (big|large|long|wide|tall|high|heavy|deep|far|thick) (is|are) (a|an|the|each)? ?(\w+ ){0,2}(court|courts|field|fields"
@@ -96,16 +114,17 @@ ASPECTS = [
                 r"(\w+ ){0,2}(game|games|match|matches|round|rounds|race|races|bout|bouts|fight|fights|inning|innings|period|periods"
                 r"|half|halves|quarter|quarters|set|sets|test|tests|event|meet|tournament|grand prix|tour|stage)( last| take| go)?\b",
                 r"how long (does|do|will|would) (it|they|one|a game|a match|games|matches) (usually |typically )?(take|last|go on|run)",
+                r"how long (is|are) (it|they|that|this)( usually| typically)?( last| take)?( \?|$)",
                 r"how many (quarters|periods|innings|halves|sets|rounds|holes|overs|frames|laps|games|ends|downs|outs|stages|minutes|hours)",
                 r"(length|duration) of (a|an|the|each)",
-                r"how (is|are) (a|the) (game|match|tournament|race|season|competition) (structured|organized|organised|set up|divided|played)",
-                r"what is (a|an) (inning|innings|set|over|period|quarter|frame|down)\b"]),
+                r"how (is|are) (a|the) (game|match|tournament|race|season|competition) (structured|organized|organised|set up|divided|played)"]),
     ("scoring", [r"how (do|does|is|are|can|did) (you|they|a team|teams|one|people|players|a player|points|goals|runs)? ?"
                  r"(score|scored|keep score|count|counted|win (a )?points?|get points|earn points|tally)\b",
                  r"scoring", r"keep(ing)? score", r"how many points (is|are|for|does|do|you get|is a|are a)",
                  r"points? (system|work|works)", r"how (are|is) (the )?(points|score|scores|goals) (awarded|counted|given|worked out|calculated)",
                  r"how (do|does|can|is) (you|a team|one|a player|someone|a fighter|a boxer|a match|a game|the match|the game) (win|won|decided)",
-                 r"win (a|the) (game|match|set|point|bout|fight|race)"]),
+                 r"win (a|the) (game|match|set|point|bout|fight|race)",
+                 r"how (is|are) (\w+ ){0,3}(scored|judged|decided|won|counted|graded)"]),
     ("rules", [r"(basic|main|key|simple|important|official|general|major) rules", r"rules", r"how (do|does|can|would) (you|one|people|they|it) play\b",
                r"how is (it|\w+) played", r"how to play", r"how (does|do) (it|the game|a game|the sport|this sport|that sport) work",
                r"(explain|understand) (the )?(game|sport|basics)", r"what (is|are) the (basics|objective|goal|aim|point|object) (of|in)",
@@ -237,6 +256,7 @@ _BARE = frozenset("""? a about all an and any anything are as at be bit can coul
     curious wondering fan big huge love interesting""".split())
 # An ask about a person already named: "What did she win?", "Is he the greatest?"
 _PRONOUN = re.compile(r"(?:^| )(?:he|she|him|her|his|hers|himself|herself)(?= |$|\?)")
+_TEAM_PRONOUN = re.compile(r"(?:^| )(?:they|them|their|theirs|the team|the club|this team|that team)(?= |$|\?)")
 # "I'm interested in learning more about lacrosse." wants the overview.
 _LEARN = re.compile(r"(?:^| )(?:interested in|curious about|want to (?:learn|know)|would like to (?:learn|know)|learning about"
                     r"|learn more about|know more about|tell me about|getting into|new to)(?= |$|\?)")
@@ -267,6 +287,9 @@ GENERIC = {
     "motivation_team": ("After a loss, give everyone a little time, then talk first about what went well and pick just one "
                         "or two things to fix in the next practice. Set goals the players control, like effort, "
                         "communication and hustle, and celebrate progress, not only wins."),
+    "comeback": ("Ease back in: start with shorter, lighter sessions two or three times a week, warm up longer than you "
+                 "used to, and rebuild your fitness before going all out. Expect a few weeks of rust, focus on the basics "
+                 "again, and stop if something hurts sharply instead of playing through it."),
     "bounce_back": ("Losing stings, so give yourself a little time, then look at the game honestly: pick one or two "
                     "things you can work on and one thing you did well. Get back to practice soon, focus on effort and "
                     "improvement rather than the scoreboard, and remember every great player has lost a lot."),
@@ -351,15 +374,15 @@ def _load():
                 if key:
                     names.setdefault(key, ("sport", s["id"], weak))
                     maxn = max(maxn, len(key.split()))
-        for raw in getattr(mod, "ATHLETES", ()):
+        for raw in list(getattr(mod, "ATHLETES", ())) + [dict(t, team=True) for t in getattr(mod, "TEAMS", ())]:
             a = dict(raw)
             a["_kind"] = "athlete"
             a["_not"] = [" " + normalize(p) + " " for p in a.get("not", ())]
             athletes[a["id"]] = a
-            for n in a.get("names", ()):
+            for n, weak in [(n, False) for n in a.get("names", ())] + [(n, True) for n in a.get("weak", ())]:
                 key = normalize(n)
                 if key:
-                    names.setdefault(key, ("athlete", a["id"], False))
+                    names.setdefault(key, ("athlete", a["id"], weak))
                     maxn = max(maxn, len(key.split()))
     by_id = dict(sports)
     by_id.update(athletes)
@@ -469,6 +492,10 @@ class Sports(object):
             if sid in _BY_ID and sid not in [s for _, s, _ in sports]:
                 sports.append((i, sid, ""))
         ranked = self._rank(sports, focus)
+        for sid in list(ranked):
+            parent = _BY_ID[sid].get("parent")
+            if parent in _BY_ID and parent not in ranked:
+                ranked.append(parent)
         skills = []
         for sid in ranked:
             skills.extend(_BY_ID[sid]["_skills"])
@@ -497,6 +524,8 @@ class Sports(object):
         if aspect is not None and aspect != "skill":
             for rank, sid in enumerate(ranked):
                 cell, direct = _cell(_BY_ID[sid], aspect)
+                if cell and cell.startswith("Yes, ") and turn.qtype != "yesno":
+                    cell = cell[5:6].upper() + cell[6:]
                 if cell:
                     score = (SCORE_CELL if direct else SCORE_CELL - 0.04) - 0.03 * min(rank, 1)
                     return [Candidate(cell, score, self.name, "%s.%s" % (sid, aspect))]
@@ -539,12 +568,15 @@ class Sports(object):
             return None
         pad = " " + focus + " "
         named = [aid for _, aid, name in athletes if (" " + name + " ") in pad]
+        first = _BY_ID[named[0] if named else athletes[0][1]]
+        # "How are the Lakers doing this season?", "When do they play next?" want live facts.
+        if first.get("team") and (_NOW.search(focus) or is_live(turn)):
+            return None
         if named:
-            a = _BY_ID[named[0]]
-            return Candidate(a["bio"], SCORE_BIO, self.name, "%s.bio" % a["id"])
-        if bare or (_PRONOUN.search(focus) and not is_live(turn)):
-            a = _BY_ID[athletes[0][1]]
-            return Candidate(a["bio"], SCORE_BIO - 0.04, self.name, "%s.bio" % a["id"])
+            return Candidate(first["bio"], SCORE_BIO, self.name, "%s.bio" % first["id"])
+        pronoun = _TEAM_PRONOUN if first.get("team") else _PRONOUN
+        if bare or (pronoun.search(focus) and not is_live(turn)):
+            return Candidate(first["bio"], SCORE_BIO - 0.04, self.name, "%s.bio" % first["id"])
         return None
 
     def _comparison(self, sports, athletes):

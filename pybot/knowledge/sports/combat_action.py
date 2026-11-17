@@ -8,6 +8,11 @@ SPORTS = [
      "overview": "Boxing is a combat sport in which two fighters punch each other with padded gloves inside a roped ring, "
                  "scoring with clean blows to the head and body. Pro bouts are scheduled for up to 12 three-minute "
                  "rounds and are won by knockout, stoppage or the judges' decision.",
+     "controversy": "Boxing's famous controversies include Mike Tyson biting Evander Holyfield's ear in 1997, Muhammad Ali being "
+                 "stripped of his title for refusing the Vietnam draft, and many disputed judges' decisions. Olympic boxing "
+                 "has also faced judging scandals.",
+     "olympic": "Yes, boxing has been an Olympic sport since 1904 (except 1912), and women's boxing joined in 2012; famous "
+                 "Olympic champions include Muhammad Ali, Joe Frazier and Oleksandr Usyk.",
      "format": "Professional title fights are 12 three-minute rounds with a minute's rest between them, and other pro "
                "bouts are 4 to 10 rounds. Amateur and Olympic bouts are three three-minute rounds.",
      "scoring": "If there's no knockout, three judges score each round, usually 10 points to the winner and 9 to the loser "
@@ -45,6 +50,11 @@ SPORTS = [
                "sparring, always wear headgear and a mouthguard when sparring, and get checked after any head knock. "
                "Fitness boxing and bag work give the benefits with almost none of the risk.",
      "skills": [
+         ([r"weight (classes|divisions|categories)", r"what weight class", r"how many weight"],
+          "Pro boxing has 17 weight classes, from minimumweight (105 lb) up through flyweight, bantamweight, "
+          "featherweight, lightweight, welterweight, middleweight, super middleweight, light heavyweight and "
+          "cruiserweight (200 lb) to heavyweight, with no upper limit. Boxers must make weight at a weigh-in the day "
+          "before the fight."),
          ([r"jabs?"],
           "Throw the jab from your stance by snapping your lead hand straight out and turning your fist palm-down at the "
           "end, while your rear hand stays up by your chin. Bring it back just as fast, and step in with it to close "
@@ -68,6 +78,11 @@ SPORTS = [
      "overview": "Mixed martial arts (MMA) combines striking and grappling: fighters can punch, kick, knee, elbow, take "
                  "down and submit each other in a cage. Fights are won by knockout, submission or the judges' decision, "
                  "and the UFC is the biggest promotion.",
+     "olympic": "No, MMA isn't an Olympic sport, though many of its parts are: wrestling, judo, boxing and taekwondo all have "
+                 "Olympic events.",
+     "safety": "MMA has real injury risk, mostly cuts, broken hands and noses, and concussions, but submissions and referee "
+                 "stoppages end many fights before serious damage. Training is much safer with good coaches, controlled "
+                 "sparring, headgear and a mouthguard.",
      "format": "UFC fights are three five-minute rounds, and title fights and main events are five rounds, with a "
                "minute's rest between rounds. Judges score each round 10-9, as in boxing.",
      "rules": "Fighters wear small open-finger gloves and can strike and grapple standing or on the ground, but "
@@ -105,12 +120,28 @@ SPORTS = [
              "John Cena are among the biggest names.",
     },
 
+    {"id": "sumo",
+     "names": ["sumo", "sumo wrestling", "sumo wrestler", "sumo wrestlers", "rikishi"],
+     "overview": "Sumo is Japan's national sport: two wrestlers, or rikishi, face off in a raised clay ring, and the first "
+                 "to step out of the ring or touch the ground with anything but the soles of the feet loses. Bouts often "
+                 "last just seconds, and the top rank is yokozuna.",
+     "rules": "After a ritual of salt-throwing and stomping, the two wrestlers charge at each other at the tachiai, then "
+              "push, slap, grip the belt and throw. Punching, hair-pulling and kicking are banned, and a wrestler loses "
+              "by stepping out of the ring or touching the ground with any part of the body except the feet.",
+     "origin": "Sumo began in Japan more than 1,500 years ago as a Shinto ritual to entertain the gods and pray for a good "
+               "harvest, and it became a professional sport in the 1600s. Its Shinto rituals, like salt purification, "
+               "are still part of every bout.",
+     "format": "Professional sumo has six 15-day tournaments, or basho, a year, three of them in Tokyo, and each top "
+               "wrestler fights once a day. The wrestler with the best record wins the Emperor's Cup.",
+    },
+
     {"id": "martial_arts",
      "names": ["martial arts", "martial art", "karate", "judo", "taekwondo", "tae kwon do", "jiu jitsu", "jujitsu", "bjj",
                "kung fu", "muay thai", "aikido", "krav maga", "kickboxing", "kick boxing"],
      "overview": "Martial arts are fighting systems trained for sport, self-defense and fitness: striking arts like karate, "
                  "taekwondo, Muay Thai and kickboxing, and grappling arts like judo and Brazilian jiu-jitsu. Most use "
                  "colored belts to mark progress, and judo, taekwondo and karate have been Olympic sports.",
+     "olympic": "Judo (since 1964) and taekwondo (since 2000) are Olympic sports, and karate appeared once, at Tokyo 2020.",
      "beginner": "Visit two or three schools and try a free class: look for patient instructors, students of your level "
                  "and a clean, friendly gym. Go two or three times a week, focus on basics and fitness, and expect your "
                  "first belt in about 3 to 6 months.",
@@ -144,6 +175,9 @@ SPORTS = [
      "overview": "Skiing means gliding over snow on two skis: alpine or downhill skiing at resorts with lifts, "
                  "cross-country skiing on flatter trails, and freestyle and ski jumping as competitive disciplines. It's "
                  "a centerpiece of the Winter Olympics.",
+     "places": "Famous ski resorts include Whistler Blackcomb in Canada, Vail, Aspen and Park City in the US, Zermatt and "
+                 "St. Moritz in Switzerland, Chamonix and Val d'Isere in France, St. Anton in Austria and Niseko in Japan for "
+                 "powder.",
      "beginner": "Take a lesson on your first day: instructors teach the snowplow, or pizza, for slowing and stopping and "
                  "how to turn, and most beginners are linking turns on easy green runs within two or three days. Rent "
                  "skis, boots and a helmet, and dress in layers with waterproof outerwear.",
@@ -184,6 +218,8 @@ SPORTS = [
      "overview": "Snowboarding means riding down a snowy slope standing sideways on a single board, with both feet "
                  "strapped in. It grew out of surfing and skateboarding in the 1960s and 70s and became an Olympic "
                  "sport in 1998, with halfpipe, slopestyle, big air and racing events.",
+     "places": "Great snowboarding resorts include Whistler in Canada, Mammoth Mountain and Jackson Hole in the US, Niseko "
+                 "in Japan, and Laax in Switzerland, with their big terrain parks.",
      "beginner": "Take a lesson on your first day, and expect to fall a lot: wear a helmet, wrist guards and padded "
                  "shorts. You'll learn to stop and side-slip on your heel edge, then your toe edge, and most people are "
                  "linking turns by day two or three.",
@@ -212,6 +248,11 @@ SPORTS = [
      "overview": "Surfing means riding breaking waves standing on a board. It began in Polynesia and Hawaii centuries "
                  "ago, spread worldwide in the 1900s thanks to Duke Kahanamoku, and became an Olympic sport at Tokyo "
                  "2020.",
+     "places": "Famous surf spots include Oahu's North Shore and Pipeline in Hawaii, Bali and the Mentawai Islands in "
+                 "Indonesia, the Gold Coast in Australia, Jeffreys Bay in South Africa, Hossegor in France, Nazare in Portugal "
+                 "for giant waves, and Malibu and Huntington Beach in California.",
+     "olympic": "Yes, surfing became an Olympic sport at Tokyo 2020, and the Paris 2024 contest was held at Teahupo'o in "
+                 "Tahiti.",
      "beginner": "Take a lesson or two at a beach with gentle, sandy-bottom waves, and start on a big soft-top foam board "
                  "of 8 to 9 feet, which is stable and easy to catch waves on. Practice the pop-up on land first, and "
                  "surf in the white water before chasing green waves.",
@@ -236,6 +277,8 @@ SPORTS = [
      "overview": "Skateboarding means riding and doing tricks on a small board with four wheels, in the street or at "
                  "skateparks. It grew out of California surf culture in the 1950s and 60s, and street and park events "
                  "joined the Olympics at Tokyo 2020.",
+     "olympic": "Yes, skateboarding debuted at Tokyo 2020 with street and park events, and Japanese skaters have won many of "
+                 "the golds.",
      "beginner": "Start on smooth, flat ground with a complete board around 8 inches wide, a helmet and wrist guards. "
                  "Learn your stance, pushing, riding and stopping with your back foot first, then turning by leaning, "
                  "before trying an ollie.",
@@ -260,6 +303,8 @@ SPORTS = [
      "overview": "Rock climbing means climbing natural rock or indoor walls, either bouldering on short walls over crash "
                  "pads or roped climbing with a harness and a belayer. It joined the Olympics at Tokyo 2020 and has "
                  "boomed thanks to climbing gyms.",
+     "olympic": "Yes, sport climbing debuted at Tokyo 2020, and from Paris 2024 it has two events: speed, and a combined "
+                 "boulder and lead event.",
      "beginner": "Start at an indoor climbing gym with an intro or belay class: bouldering needs only climbing shoes, "
                  "while roped climbing adds a harness and a belay lesson. Climb with straight arms, push with your legs, "
                  "and start on the easiest grades.",
@@ -278,6 +323,8 @@ SPORTS = [
      "overview": "In ten-pin bowling you roll a heavy ball down a 60-foot lane to knock down ten pins, with two tries per "
                  "frame and ten frames per game. A strike knocks all ten down with the first ball, a spare with two, and "
                  "a perfect game is 300.",
+     "olympic": "No, bowling isn't an Olympic sport, though ten-pin bowling was a demonstration event at the 1988 Seoul "
+                 "Olympics and is played at the Pan American and Asian Games.",
      "scoring": "A game has ten frames with two rolls each. A strike scores 10 plus your next two rolls, a spare 10 plus "
                 "your next roll, and otherwise you score the pins knocked down; a strike in the tenth frame earns bonus "
                 "rolls, and 12 strikes in a row make a perfect 300.",

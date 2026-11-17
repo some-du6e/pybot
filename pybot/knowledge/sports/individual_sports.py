@@ -10,6 +10,13 @@ SPORTS = [
      "overview": "In golf, players hit a small ball into a series of holes, usually 18, in as few strokes as possible. "
                  "Each hole has a par, the number of strokes a good player should need, and the lowest total wins. The "
                  "four men's majors are the Masters, the PGA Championship, the US Open and The Open.",
+     "olympic": "Yes, golf returned to the Olympics in Rio 2016 after a 112-year gap, with men's and women's 72-hole stroke "
+                 "play events. Scottie Scheffler and Lydia Ko won gold at Paris 2024.",
+     "controversy": "Golf's biggest recent controversy is the Saudi-backed LIV Golf league, which lured stars like Phil Mickelson "
+                 "and Jon Rahm with huge contracts from 2022 and split the men's game.",
+     "places": "Famous golf destinations include St Andrews, the home of golf in Scotland, Pebble Beach in California, "
+                 "Pinehurst in North Carolina, Bandon Dunes in Oregon and the links of Ireland. Augusta National, home of the "
+                 "Masters, is private.",
      "players": "Golf is usually played alone or in groups of up to four, called a foursome. Pros compete as "
                 "individuals, while team events like the Ryder Cup pit Europe against the United States.",
      "format": "A full round of golf is 18 holes, usually par 70 to 72, and takes about four to four and a half hours; "
@@ -100,6 +107,9 @@ SPORTS = [
      "overview": "Competitive swimming has four strokes, freestyle, backstroke, breaststroke and butterfly, raced over "
                  "50 to 1,500 m in a pool, plus individual medleys that use all four and open-water races. It's one of "
                  "the biggest Olympic sports.",
+     "controversy": "Swimming's controversies include East Germany's state doping program in the 1970s and 80s, the high-tech "
+                 "polyurethane supersuits banned in 2010 after a flood of world records, and debates over Chinese swimmers' "
+                 "positive tests before Tokyo 2020.",
      "origin": "People have swum for thousands of years, and swimmers appear in Egyptian and Stone Age art, but "
                "competitive swimming took off in England in the 1830s. It has been part of every modern Olympics since "
                "1896, and women's events began in 1912.",
@@ -171,6 +181,8 @@ SPORTS = [
      "overview": "Track and field, called athletics in most of the world, includes running events on a 400 m track, from "
                  "100 m sprints to the 10,000 m, plus hurdles and relays, and field events: the long, triple and high "
                  "jumps, pole vault, shot put, discus, javelin and hammer. It's the centerpiece of the Summer Olympics.",
+     "controversy": "Track's biggest scandals include Ben Johnson's steroid-tainted 100 m win at the 1988 Olympics, Marion Jones "
+                 "losing her five 2000 Olympic medals for doping, and Russia's state-sponsored doping program exposed in 2015.",
      "records": "Usain Bolt holds the men's 100 m and 200 m world records, 9.58 and 19.19 seconds, both set in 2009, and "
                 "Florence Griffith-Joyner's women's records of 10.49 and 21.34 have stood since 1988. Mondo Duplantis "
                 "has raised the pole vault world record more than ten times.",
@@ -313,6 +325,8 @@ SPORTS = [
                  "Women's artistic gymnastics has four events (vault, uneven bars, balance beam and floor) and men's six "
                  "(floor, pommel horse, rings, vault, parallel bars and high bar); rhythmic and trampoline are separate "
                  "disciplines.",
+     "controversy": "Gymnastics' biggest scandal was the abuse by former USA Gymnastics team doctor Larry Nassar, who was "
+                 "sentenced in 2018 after more than 150 women and girls, including Olympians, testified against him.",
      "scoring": "A gymnastics score adds a difficulty score, based on the skills and connections in the routine with no "
                 "upper limit, to an execution score out of 10 that judges cut for errors like bent knees, wobbles and "
                 "falls. This open-ended system replaced the perfect 10 in 2006.",
@@ -360,6 +374,9 @@ SPORTS = [
      "overview": "Figure skating combines jumps, spins and footwork set to music on ice, in singles, pairs and ice "
                  "dance. Skaters are judged on the difficulty and quality of their elements and on program components "
                  "like skating skills and artistry, and it's one of the Winter Olympics' most watched sports.",
+     "controversy": "Figure skating's most famous scandals are the 1994 attack on Nancy Kerrigan arranged by Tonya Harding's "
+                 "ex-husband, the 2002 Olympic judging scandal that led to a new scoring system, and Kamila Valieva's doping "
+                 "case at the 2022 Winter Olympics.",
      "beginner": "Take a learn-to-skate class at a local rink: you'll learn to fall and get up safely, glide, stop and "
                  "skate backward before any jumps. Rent skates at first, and wear warm, flexible clothes and gloves.",
      "goat": "Yuzuru Hanyu of Japan, a two-time Olympic champion, is often called the greatest men's figure skater, and "

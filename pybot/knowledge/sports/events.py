@@ -4,8 +4,7 @@ horse racing, esports and fantasy sports. Format in pybot/modules/sports.py. Ent
 
 SPORTS = [
     {"id": "olympics", "event": True,
-     "names": ["olympics", "olympic games", "olympic", "summer olympics", "winter olympics", "summer games",
-               "winter games", "olympian", "olympians"],
+     "names": ["olympics", "olympic games", "olympic", "summer olympics", "summer games", "olympian", "olympians"],
      "not": ["special olympics", "paralympic", "paralympics", "olympic lifting", "olympic weightlifting lifts",
              "olympic size pool", "olympic sized"],
      "overview": "The Olympic Games are the world's biggest multi-sport event: the Summer Games, with over 10,000 "
@@ -29,6 +28,10 @@ SPORTS = [
      "teams": "The United States has won the most Olympic medals by far, more than 2,500 at the Summer Games alone, and "
               "it topped the Paris 2024 medal table with 126 medals and 40 golds, level with China on golds. Norway "
               "has the most Winter Olympic medals.",
+     "sports_list": "The Summer Olympics have over 30 sports, led by athletics (track and field), swimming and "
+                    "gymnastics, plus team sports like basketball, soccer, volleyball, handball, hockey and rugby sevens, "
+                    "combat sports like boxing, judo, wrestling and taekwondo, and newer events like skateboarding, "
+                    "surfing and sport climbing.",
      "famous": "Famous Olympians include Michael Phelps (23 golds in swimming), Usain Bolt (eight sprint golds), Simone "
                "Biles (the most decorated gymnast), Jesse Owens (four golds at Berlin 1936), Carl Lewis, Nadia "
                "Comaneci, Larisa Latynina and Paavo Nurmi.",
@@ -41,8 +44,39 @@ SPORTS = [
      "watch": "In the US, NBC holds the Olympic rights, showing events on NBC, its cable channels and the Peacock "
               "streaming service, which carries every event live. In other countries, a national broadcaster or a "
               "pay service holds the rights.",
+     "skills": [
+         ([r"rings", r"symbol", r"logo"],
+          "The five interlocking Olympic rings, designed by Pierre de Coubertin in 1913, stand for the five inhabited "
+          "continents joined by the Games. Their colors, blue, yellow, black, green and red on a white background, "
+          "were chosen because every nation's flag at the time had at least one of them."),
+         ([r"torch", r"flame"],
+          "The Olympic flame is lit at Olympia in Greece months before each Games using the sun's rays and a curved "
+          "mirror, then carried by thousands of torchbearers in a relay to the host city, where it lights the cauldron "
+          "at the opening ceremony. The torch relay began at Berlin 1936."),
+         ([r"motto"],
+          "The Olympic motto is 'Citius, Altius, Fortius', Latin for faster, higher, stronger, and in 2021 the IOC added "
+          "'Communiter', together."),
+     ],
      "age": "There's no general minimum age for the Olympics, but each sport sets its own: gymnasts must turn 16 in the "
             "Olympic year, for example. Competitors have ranged from about 10 to over 70 in the Games' history.",
+    },
+
+    {"id": "winter_olympics", "event": True, "parent": "olympics",
+     "names": ["winter olympics", "winter olympic games", "winter games", "winter olympic"],
+     "overview": "The Winter Olympics are held every four years, two years after each Summer Games, with sports on snow and "
+                 "ice: alpine and cross-country skiing, ski jumping, snowboarding, biathlon, figure and speed skating, "
+                 "ice hockey, curling, bobsled, luge and skeleton. The first were held in Chamonix, France, in 1924.",
+     "sports_list": "The Winter Olympics include alpine skiing, cross-country skiing, ski jumping, Nordic combined, "
+                    "freestyle skiing, snowboarding and biathlon on snow, and figure skating, speed skating, short track, "
+                    "ice hockey and curling on ice, plus the sliding sports bobsled, luge and skeleton. Ski mountaineering "
+                    "joined in 2026.",
+     "origin": "The first Winter Olympics were held in Chamonix, France, in 1924, though figure skating and ice hockey "
+               "had already appeared at the Summer Games. Until 1992 they were held in the same year as the Summer "
+               "Games; since 1994 they have alternated, two years apart.",
+     "host": "Milan and Cortina d'Ampezzo in Italy hosted the 2026 Winter Olympics, and next come the French Alps in 2030 "
+             "and Salt Lake City in 2034.",
+     "teams": "Norway has won the most Winter Olympic medals of any country, thanks above all to cross-country skiing and "
+              "biathlon, ahead of the United States and Germany.",
     },
 
     {"id": "paralympics", "event": True,

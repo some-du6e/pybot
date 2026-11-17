@@ -9,6 +9,13 @@ SPORTS = [
      "overview": "Tennis is played on a rectangular court split by a net, as singles or doubles: players hit the ball over "
                  "the net into the other side, and win a point when the opponent can't return it into the court. "
                  "Matches are won in sets, and the four Grand Slams are the sport's biggest events.",
+     "controversy": "Tennis controversies include Maria Sharapova's 2016 doping ban for meldonium, Novak Djokovic's deportation "
+                 "from Australia in 2022 over his COVID-19 vaccine status, and Serena Williams's clash with the umpire in the "
+                 "2018 US Open final.",
+     "olympic": "Yes, tennis was in the first modern Olympics in 1896, dropped after 1924, and returned for good in 1988. "
+                 "Andy Murray is the only player with two Olympic singles golds.",
+     "places": "The bucket-list tennis venues are the four Grand Slams: Wimbledon in London, Roland Garros in Paris, "
+                 "Melbourne Park and the US Open's Flushing Meadows in New York, plus Indian Wells in California.",
      "players": "Tennis is played as singles, one against one, or doubles, two against two, and mixed doubles pairs a "
                 "man and a woman on each side. Doubles uses the wider court, including the alleys.",
      "format": "A tennis match is best of three sets, or best of five in men's Grand Slam singles. A set goes to six "
@@ -100,6 +107,8 @@ SPORTS = [
      "overview": "Table tennis, or ping-pong, is played on a 9 by 5 foot table split by a 6-inch net: players hit a light "
                  "40 mm plastic ball with rubber-covered paddles so it bounces once on the opponent's side. Games go to "
                  "11 points, and China has dominated it for decades.",
+     "olympic": "Yes, table tennis has been an Olympic sport since Seoul 1988, and China has won the large majority of its "
+                 "gold medals.",
      "scoring": "A table tennis game goes to 11 points and must be won by two, and each player serves two points in a "
                 "row before switching (one each at 10-10). Matches are usually best of five or seven games.",
      "rules": "The serve must be tossed at least 16 cm from an open palm and bounce once on each side, and in a rally the "
@@ -135,6 +144,8 @@ SPORTS = [
      "overview": "Badminton is a racket sport where players hit a feathered shuttlecock over a high net, singles or "
                  "doubles, scoring when it lands in the opponent's court. It's the fastest racket sport, with smashes "
                  "over 400 km/h, and it's hugely popular across Asia.",
+     "olympic": "Yes, badminton has been an Olympic sport since Barcelona 1992, with singles, doubles and mixed doubles "
+                 "events, and Asian players, especially from China, have won most of the golds.",
      "scoring": "Badminton uses rally scoring: every rally wins a point, games go to 21 and must be won by two (capped at "
                 "30), and matches are best of three games.",
      "rules": "Serves are hit underhand from below the waist, diagonally into the opposite service court, and the "
@@ -165,6 +176,8 @@ SPORTS = [
      "overview": "Pickleball mixes tennis, badminton and ping-pong: players use solid paddles and a plastic ball with holes "
                  "on a badminton-sized court with a low net, usually in doubles. Serves are underhand and games go to 11, "
                  "and it has been the fastest-growing sport in the US for several years.",
+     "olympic": "No, pickleball isn't an Olympic sport yet, and it isn't on the program for Los Angeles 2028, though its fast "
+                 "growth has fans pushing for it.",
      "scoring": "Pickleball games usually go to 11 and must be won by two, and only the serving side can score. In "
                 "doubles you call three numbers before serving: your score, the opponent's score, and 1 or 2 for which "
                 "server you are.",
