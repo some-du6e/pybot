@@ -144,6 +144,7 @@ CASES = [
     ("I never know what to watch next. How can I find good shows?", "ent.picks.discover_shows"),
     ("Can you recommend a good crime series?", "ent.picks.tv_by_genre"),
     ("What are some funny sitcoms to binge?", "ent.picks.tv_by_genre"),
+    ("I need a new show. What's a good comedy show to watch?", "ent.picks.tv_by_genre"),
     ("What are the best Xbox games to play?", "ent.picks.games_by_platform"),
     ("Any fun phone games for a long flight?", "ent.picks.games_by_platform"),
     # facts
@@ -223,7 +224,30 @@ PREFIX_SENSES = [
 ]
 
 
+# "Popular right now" with a genre gets that genre's trends row (pybot/trends/entertainment.py).
+TREND_CASES = [
+    ("Which horror films have been big lately?", "media.horror_movies"),
+    ("What action movies are trending?", "media.action_movies"),
+    ("Any popular rom-coms lately?", "media.romance_movies"),
+    ("What kids movies are popular right now?", "media.animated_movies"),
+    ("What sitcoms are popular these days?", "media.tv_comedy"),
+    ("Which fantasy series are trending right now?", "media.tv_scifi"),
+    ("What detective shows are popular lately?", "media.tv_crime"),
+    ("What reality shows are trending?", "media.reality_tv"),
+    ("What games are popular for kids lately?", "media.kids_games"),
+    ("What movies are popular right now?", "media.movies"),
+    ("What's a popular show right now?", "media.tv"),
+]
+
+
 class EntertainmentSweep(unittest.TestCase):
+    def test_genre_trends(self):
+        bot = Bot(seed=3)
+        for msg, want in TREND_CASES:
+            bot.reset()
+            got = bot.respond(msg)
+            self.assertEqual((got.module, got.note), ("trends", want), msg)
+
     def test_cases_reach_their_entry(self):
         bot = Bot(seed=3)
         for msg, want in CASES:
