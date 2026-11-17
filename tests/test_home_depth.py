@@ -131,6 +131,33 @@ class HomeDepthHits(unittest.TestCase):
         self.hit("home.space.photo_library", "My phone has 20,000 photos. How do I sort them?")
 
 
+    def test_upkeep(self):
+        self.hit("home.upkeep.seasonal",
+                 "What home maintenance should I do before winter?",
+                 "Is there a spring checklist for taking care of a house?")
+        self.assertIn("furnace", ask("What maintenance does a house need in the autumn?").text)
+        self.hit("home.upkeep.older_house", "Our house is 90 years old. What should we inspect first in an old house?")
+        self.hit("home.upkeep.overlooked", "What house maintenance do people often forget?")
+        self.hit("home.routine.how_often", "How often does a roof need to be inspected?")
+
+    def test_safety_more(self):
+        self.hit("home.hazard.falls", "How can I make the stairs at home safer so nobody falls?")
+        self.hit("home.hazard.common_accidents", "What are the most common injuries at home?")
+        self.hit("home.hazard.drowning_facts", "How fast can a toddler drown in a bucket?")
+        self.hit("home.hazard.co_alarm_sounding", "Our carbon monoxide detector went off. What do we do?")
+        self.hit("home.security.components", "What equipment comes in a home alarm system?")
+        self.hit("home.declutter.methods", "What are the main decluttering methods?")
+
+    def test_glossary_terms(self):
+        for msg, term in [("What is a furnace?", "furnace"), ("What's a strike plate?", "strike plate"),
+                          ("What is a glass break sensor?", "glass break sensor"),
+                          ("What is creosote?", "creosote"), ("What does a heat exchanger do?", "heat exchanger"),
+                          ("What is the four box method?", "four box method")]:
+            c = ask(msg)
+            self.assertEqual(c.module, "glossary", "%r -> %s %s" % (msg, c.module, c.note))
+            self.assertTrue(c.note.endswith(term), "%r -> %s" % (msg, c.note))
+
+
 class HomeDepthNearMisses(unittest.TestCase):
     def miss(self, *msgs):
         for m in msgs:
@@ -162,6 +189,14 @@ class HomeDepthNearMisses(unittest.TestCase):
                   "What are some good books on decluttering?",
                   "What are the best scented candles?",
                   "How often should I wash my makeup sponge?")
+
+    def test_seasons_and_falls(self):
+        self.miss("I can't fall asleep at night. Any tips?",
+                  "Where should we go for spring break?",
+                  "How do I keep my box spring from squeaking?",
+                  "I'm drowning in work. How do I cope?",
+                  "What are good learning tools for kids?",
+                  "Which medications are dangerous to mix?")
 
     def test_home_safety_checklist_is_not_a_safe(self):
         c = ask("I'm doing some home maintenance and want to know what to check for in terms of home safety.")

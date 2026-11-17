@@ -66,6 +66,18 @@ ENTRIES = [
                  "running water. Put a few drops of food coloring in the toilet tank too; color in the bowl after 15 "
                  "minutes means a leaky flapper."]},
 
+    {"id": "home.hazard.drowning_facts",
+     "any": ["drown", "drowning", "drowned", "drowns"],
+     "also": [["how much water", "how little water", "inch", "inches", "shallow", "bucket*", "how deep", "how fast",
+               "how quickly", "how long does it take", "silent*", "quiet*", "seconds", "minute*", "signs",
+               "look like", "happen"]],
+     "not": ["swim lesson*", "beach", "ocean", "lake", "river", "rip current*", "boat*", "dog*", "cat*", "plant*",
+             "overwater*", "sorrows", "drowning in", "work", "paperwork", "debt", "email*", "fish"],
+     "answers": ["A small child can drown in as little as 2.5 cm (1 inch) of water, within a minute and usually "
+                 "silently, with no splashing or shouting. That makes bathtubs, buckets, toilets, paddling pools, "
+                 "coolers of melted ice and even pet water bowls risks for toddlers: empty containers right after "
+                 "use, keep bathroom doors shut and toilet lids latched, and stay within arm's reach at bath time."]},
+
     {"id": "home.hazard.leak_sensor",
      "any": ["leak detector*", "water sensor*", "water leak sensor*", "leak sensor*", "flood sensor*", "water alarm*",
              "leak alarm*", "smart water valve*", "water shut off valve*", "automatic shut off valve*",
@@ -114,6 +126,44 @@ ENTRIES = [
                  "leave the house. If you suspect it, get everyone out into fresh air right away and call 911 or "
                  "your emergency number, and don't go back in until the fire service says it's clear. A CO alarm on "
                  "every floor warns you first."]},
+
+    {"id": "home.hazard.co_alarm_sounding",
+     "any": ["goes off", "went off", "going off", "is going off", "sounding", "sounded", "beeping", "keeps beeping",
+             "triggered", "four beeps", "4 beeps"],
+     "also": [["carbon monoxide", "co alarm*", "co detector*", "co2 alarm*", "co2 detector*"]],
+     "not": ["where", "install*", "how many", "placement", "chirp*", "low battery", "battery", "batteries", "car",
+             "car's"],
+     "weight": 0.05,
+     "answers": ["Treat it as real: get everyone, pets included, outside into fresh air right away and call 911 or the "
+                 "fire department from there, without stopping to open windows or hunt for the source. Stay out until "
+                 "responders say it's safe, even if nobody feels sick, since carbon monoxide has no smell, and have "
+                 "the furnace, water heater and other fuel-burning appliances checked before you use them again."]},
+
+    {"id": "home.hazard.falls",
+     "any": ["falls", "fall", "falling", "slip", "slips", "slipping", "tripping", "trip hazard*"],
+     "also": [["prevent*", "avoid*", "stop", "reduce", "safer", "safe", "hazard*", "risk*"],
+              ["home", "house", "stairs", "staircase", "bathroom", "shower", "tub", "rugs", "floors", "apartment"]],
+     "not": ["trip to", "road trip", "travel*", "vacation", "asleep", "fall in love", "autumn", "fall season",
+             "this fall", "in the fall", "leaves", "fall break", "hair", "fall out", "falling out", "furniture", "tv",
+             "dresser*", "bookcase*", "window*", "baby", "toddler*", "elderly", "senior*", "grandparent*", "parent*",
+             "grandma", "grandpa", "mom", "dad", "ladder*", "roof", "skiing", "bike", "skat*", "climbing", "sports",
+             "dog*", "cat*", "apart", "behind", "rain", "snow", "prices", "stock*"],
+     "answers": ["Most home falls happen on stairs, in the bathroom and over clutter, so keep floors and stairs clear, "
+                 "anchor rugs with non-slip pads or remove them, and fit handrails on both sides of the stairs. Add "
+                 "grab bars and a non-slip mat in the tub and shower, bright lighting on stairs and night lights "
+                 "from the bedroom to the bathroom, and wipe up spills right away."]},
+
+    {"id": "home.hazard.common_accidents",
+     "any": ["common accidents", "accidents at home", "home accidents", "household accidents", "accidents happen",
+             "common injuries", "injuries at home", "home injuries", "household injuries", "most common accident*",
+             "most common injur*", "biggest dangers", "dangers at home", "most dangerous room*", "dangerous rooms"],
+     "not": ["water", "pet*", "dog*", "cat*", "car", "car's", "work", "workplace", "office", "school", "sports",
+             "gym", "running", "kitchen knife", "road"],
+     "answers": ["Falls are the most common home injury, mostly on stairs, in bathrooms and from ladders, followed by "
+                 "poisoning from medicines and cleaners, burns and scalds in the kitchen, cuts, choking in small "
+                 "children, drowning in tubs and pools, and fires. Most are preventable with handrails and grab bars, "
+                 "locked-up medicines and chemicals, working smoke alarms, and close watch on small kids near water "
+                 "and stoves."]},
 
     {"id": "home.hazard.fire_escape_plan",
      "any": ["fire escape plan*", "fire escape", "escape plan*", "fire plan*", "fire drill*", "escape route*",

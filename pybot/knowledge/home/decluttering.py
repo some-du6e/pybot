@@ -18,6 +18,21 @@ ENTRIES = [
                  "you can see them enjoy them, and keep a small box of private items marked to be thrown away. "
                  "Margareta Magnusson's book made it popular."]},
 
+    {"id": "home.declutter.methods",
+     "any": ["organizing methods", "organizing method", "organising methods", "decluttering methods",
+             "decluttering method", "declutter methods", "methods for decluttering", "methods for organizing",
+             "decluttering techniques", "organizing techniques", "organizing systems", "organization methods",
+             "organization systems", "decluttering strategies", "organizing strategies", "decluttering rules",
+             "decluttering systems", "ways to declutter", "approaches to decluttering"],
+     "not": ["digital", "email", "computer", "files", "phone", "work", "office", "school", "study", "notes", "time",
+             "schedule", "calendar", "kid*", "child*", "toy*", "closet", "garage", "kitchen", "clothes", "wardrobe",
+             "paper*", "photos", "books"],
+     "answers": ["The best-known are KonMari (tidy by category, not room, and keep what sparks joy), the four-box "
+                 "method (sort each space into keep, donate, trash and relocate boxes), one in, one out (every new "
+                 "thing replaces an old one), the 20/20 rule (let go of what you could replace for under $20 in under "
+                 "20 minutes) and Swedish death cleaning (paring down gradually so family isn't left with it). Pick "
+                 "one and start with a single drawer or shelf."]},
+
     {"id": "home.declutter.let_go",
      "any": ["decluttered", "declutter*", "stuff i do not need", "stuff i no longer need", "things i no longer need",
              "things i do not need", "stuff i do not use", "things i do not use", "unwanted stuff", "unwanted things",
@@ -64,13 +79,17 @@ ENTRIES = [
              "keep it tidy", "keep it clean", "keep it from getting messy", "keep it clutter free",
              "stay clutter free", "staying clutter free", "keep it that way", "stay tidy", "messy again",
              "cluttered again", "from coming back", "keep the clutter", "stop clutter", "prevent clutter",
-             "keep clutter", "clutter from building", "clutter coming back", "maintain it", "keep things tidy"],
+             "keep clutter", "clutter from building", "clutter coming back", "maintain it", "keep things tidy",
+             "more organized", "more organised", "be organized", "be organised", "get organized", "get organised",
+             "organized at home", "organised at home", "organizing habits", "tidy habits", "clutter free habits"],
      "also": [["house", "home", "apartment", "room", "place", "flat", "closet*", "garage", "kitchen", "declutter*",
                "decluttered", "clutter", "cluttered"]],
      "not": ["desk", "email", "inbox", "files", "computer", "schedule", "calendar", "work*", "job", "office",
              "school*", "homework", "study*", "studies", "class*", "assignment*", "college", "university",
              "student*", "notes", "planner", "garden", "car", "car's", "kid*", "child*", "son", "daughter", "teen*",
-             "roommate*", "dog", "cat", "life", "thoughts", "mind"],
+             "roommate*", "dog", "cat", "life", "thoughts", "mind", "bills", "finances", "money", "budget*", "meal*",
+             "recipe*", "where do i start", "where to start", "where should i start", "how do i start", "start",
+             "begin", "first step*"],
      "answers": ["Give everything a home, and use a one in, one out rule so each new thing replaces an old one. Do a "
                  "10-minute reset each evening to put things back, keep a donation bag in a closet so outgrown "
                  "things go straight in, and stop paper at the door by sorting mail over the recycling bin. A quick "

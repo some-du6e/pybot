@@ -81,6 +81,18 @@ ENTRIES = [
                  "points, and put lamps on timers or smart plugs so the house looks lived in. A visible camera or "
                  "video doorbell at the front door adds a strong deterrent."]},
 
+    {"id": "home.security.components",
+     "any": ["components", "parts", "pieces", "what comes with", "what is included", "equipment", "made up of",
+             "consist of", "consists of", "what do i need for"],
+     "also": [ALARM],
+     "not": ["smoke alarm*", "fire alarm*", "alarm clock*", "car alarm*", "car", "car's", "phone", "computer",
+             "laptop", "software", "network", "replacement part*", "spare part*", "broken"],
+     "answers": ["A typical system has a hub or base station with a siren, a keypad or app to arm it, contact sensors "
+                 "on doors and windows, and motion sensors for hallways and main rooms, often with glass-break, "
+                 "smoke, carbon monoxide and water-leak sensors, cameras and a video doorbell added on. It all "
+                 "connects to an app, and optional professional monitoring calls you and sends help when an alarm "
+                 "trips."]},
+
     {"id": "home.security.renter",
      "any": ["renter*", "renting", "rental", "landlord", "lease", "tenant*", "dorm", "without drilling", "no drilling",
              "can not drill", "not allowed to drill", "without damaging", "no holes"],

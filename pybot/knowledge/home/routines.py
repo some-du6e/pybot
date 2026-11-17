@@ -70,6 +70,10 @@ HOW_OFTEN = [
      "cold water running."),
     (["pet bed*", "dog bed*", "cat bed*", "dog's bed", "cat's bed"],
      "Wash pet beds every week or two on the hottest setting the label allows, and vacuum them in between."),
+    (["roof", "roofs", "shingles"],
+     "Have the roof inspected once a year, in spring or fall, and after any big storm. In between, check from the "
+     "ground for missing or curling shingles and look in the attic for daylight or water stains; asphalt shingles "
+     "usually last 20 to 30 years, metal and tile much longer."),
     (["water filter*", "brita", "filter pitcher*", "pitcher filter*"],
      "Change a pitcher filter like a Brita about every 2 months or 40 gallons (150 liters), and a fridge water "
      "filter about every 6 months."),
@@ -133,7 +137,9 @@ ENTRIES = [
 
     {"id": "home.routine.how_often_house",
      "any": HOW_OFTEN_ASK,
-     "also": [HOW_OFTEN_DO, ["house", "home", "apartment", "flat", "place", "whole house", "entire house"]],
+     "also": [[v + " " + o for v in ("clean", "clean my", "clean the", "clean our", "deep clean", "deep clean my",
+                                      "deep clean the", "deep clean our", "tidy", "tidy my", "tidy the")
+               for o in ("house", "home", "apartment", "flat", "place", "whole house", "entire house")]],
      "not": NOT_HOW_OFTEN,
      "answers": [HOUSE_ROUTINE]},
 
