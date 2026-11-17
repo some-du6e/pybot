@@ -155,11 +155,12 @@ def _from_food(turn, ctx):
 
 ENTRIES = _entries() + [
     {"id": "health.supplements.regulated",
-     "any": ["regulated", "regulate", "regulation*", "fda approved", "approved by the fda", "fda approve",
-             "third party tested", "tested for", "trustworthy", "trust the label", "what is in them",
-             "contain what", "what the label says"],
+     "any": ["regulated", "regulate", "regulation*", "fda", "approve", "approved", "approval", "third party tested",
+             "tested for", "trustworthy", "trust the label", "what is in them", "contain what", "what the label says",
+             "safety tested", "checked for safety", "legit"],
      "also": [["supplement*", "vitamin*", "multivitamin*", "fish oil", "probiotic*", "herbal", "protein powder*"]],
      "not": PETS + ["food", "foods", "kid*", "child*", "blood sugar", "regulate my"],
+     "weight": 0.1,
      "answers": ["Only loosely: in the US the FDA doesn't approve supplements before they're sold, so makers are "
                  "responsible for their own safety and labels, and tests regularly find products with more, less or "
                  "different ingredients than claimed. Look for a USP Verified, NSF Certified or ConsumerLab seal, "
@@ -176,6 +177,30 @@ ENTRIES = _entries() + [
                  "and high-dose fish oil, ginkgo or turmeric affect blood thinners like warfarin; and calcium, iron "
                  "and magnesium block thyroid pills and some antibiotics taken at the same time. Show your pharmacist "
                  "or doctor everything you take, supplements included, before starting something new."],
+     "ask": ""},
+    {"id": "health.supplements.blood_thinners",
+     "any": ["blood thinner", "blood thinners", "warfarin", "coumadin", "eliquis", "xarelto", "apixaban",
+             "rivaroxaban", "anticoagulant*", "clopidogrel", "plavix"],
+     "also": [["supplement*", "vitamin*", "multivitamin*", "fish oil", "omega 3*", "omega*", "turmeric", "ginkgo",
+               "garlic pill*", "garlic supplement*", "herbal", "st john*", "green tea extract", "cod liver oil"]],
+     "not": PETS,
+     "weight": 0.05,
+     "answers": ["It could be, so check with your doctor or pharmacist before your next dose. Vitamin K works against "
+                 "warfarin, so the amount needs to stay steady or stop, and fish oil, vitamin E, turmeric, ginkgo and "
+                 "garlic pills can all raise bleeding risk with any blood thinner. Newer ones like Eliquis or Xarelto "
+                 "aren't affected by vitamin K, but the bleeding risk still applies."],
+     "ask": ""},
+    {"id": "health.vitamins.vegetarian",
+     "any": ["vegetarian", "vegetarians", "vegan", "vegans", "plant based", "do not eat meat", "does not eat meat",
+             "stopped eating meat", "gave up meat", "no meat"],
+     "also": [["supplement*", "vitamin*", "multivitamin*", "deficien*", "nutrient*", "iron", "missing out",
+               "lacking", "enough protein and", "what should i take", "what should she take", "what should he take"]],
+     "not": PETS + ["b12", "b 12", "recipe*", "meal*", "restaurant*", "protein powder*"],
+     "answers": ["The nutrients vegetarians most often run short on are iron, vitamin B12, vitamin D, omega-3s and "
+                 "zinc, and low iron or B12 is a common cause of tiredness, especially in teenage girls. A blood test "
+                 "from the doctor shows what's actually low before you buy anything; B12 is the one most vegetarians "
+                 "end up taking, and iron improves with beans, lentils, tofu and fortified cereal eaten with vitamin "
+                 "C."],
      "ask": ""},
     {"id": "health.supplements.probiotics",
      "any": ["probiotic", "probiotics"],

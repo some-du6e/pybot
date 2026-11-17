@@ -21,6 +21,11 @@ NOT_TALK_THERAPY = PETS + ["physical therap*", "physiotherap*", "speech therap*"
                            "study to be", "therapy dog*", "light therapy", "cold therapy", "heat therapy",
                            "red light", "hormone therapy", "ice bath*"]
 
+# The ask is about talk therapy itself, whatever the wording.
+THERAPY_WORDS = ["therapy", "therapist", "therapists", "therapist's", "counseling", "counselling", "counselor",
+                 "counselors", "counsellor", "counsellors", "psychologist", "psychologists", "psychotherapy",
+                 "talk therapy", "mental health care", "mental health help"]
+
 UK = ("uk", "nhs", "britain", "british", "england", "scotland", "wales", "gp")
 
 
@@ -139,10 +144,9 @@ ENTRIES = [
      "ask": ""},
 
     {"id": "health.help.therapy_cost",
-     "any": ["therapy cost*", "cost of therapy", "therapy expensive", "afford therapy", "therapy is expensive",
-             "pay for therapy", "how much does therapy", "how much is therapy", "how much do therapists",
-             "cheap therapy", "free therapy", "low cost therapy", "affordable therapy", "how much does a therapist",
-             "how much is a therapist", "therapy session cost*", "therapy sessions cost*"],
+     "any": ["cost", "costs", "how much", "price", "prices", "pricey", "expensive", "per session", "pay for",
+             "charge", "charges"],
+     "also": [THERAPY_WORDS],
      "not": NOT_TALK_THERAPY,
      "weight": 0.05,
      "answers": ["In the US, a therapy session usually costs $100 to $200 without insurance, or a $20 to $50 copay "
@@ -151,6 +155,20 @@ ENTRIES = [
                  "covers a few free sessions. In the UK, NHS talking therapies are free."],
      "ask": ""},
 
+    # Cheaper options, for an ask that names money trouble or affordability; it outranks the price
+    # entry above when both match.
+    {"id": "health.help.therapy_affordable",
+     "any": ["afford", "affordable", "cheap", "cheaper", "low cost", "free", "money", "budget", "broke",
+             "sliding scale", "tight", "low income", "on a budget", "can not pay", "without insurance",
+             "no insurance", "uninsured", "lower cost"],
+     "also": [THERAPY_WORDS],
+     "not": NOT_TALK_THERAPY,
+     "weight": 0.1,
+     "answers": ["Yes, several. Many therapists offer sliding-scale fees based on income, Open Path Collective lists "
+                 "sessions for about $30 to $80, and community mental health centers and university training clinics "
+                 "charge far less than private practice. Check whether your employer has a free assistance program or "
+                 "your insurance covers therapy, which can bring it down to a copay."],
+     "ask": ""},
     {"id": "health.help.first_session",
      "any": ["first session", "first therapy session", "first appointment", "first time seeing a therapist",
              "first time in therapy", "first therapy appointment", "first counseling session",

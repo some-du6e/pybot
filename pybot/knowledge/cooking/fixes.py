@@ -56,7 +56,15 @@ def _fish_fresh(turn, ctx):
             "bulging eyes and bright red gills. Cook or freeze it within 1 to 2 days.")
 
 
+# Food that already sat out all night: the ask is whether to eat it, so the answer leads with the verdict.
+_OVERNIGHT = ("overnight", "all night", "last night", "since yesterday", "all day", "since this morning")
+
+
 def _sit_out(turn, ctx):
+    if any((" %s " % w) in turn.padded for w in _OVERNIGHT):
+        return ("It's safest to throw it out. Cooked food left out more than 2 hours, or 1 hour above 90 F (32 C), can "
+                "grow bacteria whose toxins reheating won't destroy, even if it looks and smells fine. Next time, "
+                "refrigerate leftovers within 2 hours; splitting a big pot into shallow containers cools it fast.")
     return ("Cooked food is safe at room temperature for up to 2 hours, or 1 hour when it's above 90 F (32 C), such as "
             "at a picnic; after that, bacteria multiply fast between 40 and 140 F (4 and 60 C). Refrigerate leftovers "
             "within that window, and throw out anything left out overnight.")
@@ -168,10 +176,15 @@ ENTRIES = [
      "weight": 0.1,
      "answers": [_fish_fresh]},
     {"id": "cooking.safety.sit_out",
-     "any": ["sit out", "sitting out", "left out", "leave out", "leave it out", "stay out", "out of the fridge",
-             "at room temperature", "unrefrigerated", "out overnight", "on the counter", "without refrigeration"],
+     "any": ["sit out", "sitting out", "sat out", "left out", "leave out", "leave it out", "left it out", "left them out",
+             "stay out", "out of the fridge", "at room temperature", "unrefrigerated", "out overnight", "out all night",
+             "on the counter", "without refrigeration", "left it on the stove", "left them on the stove",
+             "left on the stove", "on the stove overnight", "on the stove all night", "on the stovetop overnight",
+             "forgot to refrigerate", "forgot to put it in the fridge", "never put it in the fridge"],
      "also": [["food", "cooked", "leftovers", "leftover", "chicken", "rice", "pizza", "meat", "soup", "pasta",
-               "casserole", "turkey", "dish", "dishes", "potato salad", "dinner", "lunch", "how long"]],
+               "casserole", "turkey", "dish", "dishes", "potato salad", "dinner", "lunch", "how long", "chili", "stew",
+               "curry", "sauce", "beans", "pot", "takeout", "take out", "still safe", "safe to eat", "okay to eat",
+               "ok to eat", "eat it"]],
      "not": PETS + ["butter", "bread", "fruit", "bananas", "tomatoes", "eggs", "cake", "cookies", "pie", "dough",
                     "sourdough", "starter", "milk", "breast milk", "formula", "wine", "cheese", "left out of",
                     "feel left out", "feeling left out", "leave out the", "friends", "group"],

@@ -128,7 +128,10 @@ BLOCK = _rx([r"thaw\w*", r"defrost\w*", r"marinat\w*", r"brin(e|es|ed|ing)", r"r
              r"dogs?", r"puppy", r"puppies", r"cats?", r"kittens?", r"pets?", r"parrots?", r"hamsters?", r"rabbits?",
              r"birds?", r"horses?", r"chickens? (lay|coop)", r"backyard chickens", r"hens?",
              r"bab(y|ies)(?! (spinach|carrots?|potatoes|back|bella|kale|arugula|corn|greens|bok choy))", r"toddlers?",
-             r"infants?", r"pregnan\w*", r"breastfeed\w*", r"allerg\w*", r"diabet\w*"])
+             r"infants?", r"pregnan\w*", r"breastfeed\w*", r"allerg\w*", r"diabet\w*",
+             # Cooked food that sat out: the 2-hour rule (cooking.safety.sit_out), not its fridge life.
+             r"left (it |them )?(out|on the (stove|stovetop|counter))", r"sat out", r"out (all night|overnight)",
+             r"(stove|stovetop|counter) (all night|overnight)", r"forgot to (refrigerate|put (it|them) in the fridge)"])
 
 # An ask that only points back at what the message said before it (what went wrong, why, how do I fix
 # it, any tips): the statement carries the aspect, as in a dish that came out mushy, flat or too runny.
