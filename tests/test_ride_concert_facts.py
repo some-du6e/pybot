@@ -1,4 +1,5 @@
-"""How rides, parks and concerts work (pybot/knowledge/entertainment/ride_facts.py, concert_facts.py), asked
+"""How rides, parks and concerts work (pybot/knowledge/entertainment/ride_facts.py, concert_facts.py,
+scene_facts.py, the venues cells), asked
 in words of my own, and near misses that must keep their own answers: trains on tracks, presentation slides,
 the physics of lightning, a city tour, a medical residency, a bike ride while pregnant, a can opener."""
 
@@ -52,6 +53,18 @@ HITS = [
     ("I'm going to a music festival with friends. How do we find each other if we get separated?", "meeting point"),
     ("What are good souvenirs to buy at a theme park?", "trading pins"),
     ("Do concert venues have lockers for bags?", "clear-bag policy"),
+    # Theater roles, board game tournaments, game stories, food festivals, superhero films, kids' music
+    # classes (entertainment/scene_facts.py, music/kids_classes.py).
+    ("My son just joined the drama club. What does a theater director actually do?", "blocking"),
+    ("I'm volunteering backstage at a community theater. What does a stage manager do?", "cue"),
+    ("What kinds of jobs are there behind the scenes at a theater?", "stagehands"),
+    ("Do people really compete in board game tournaments?", "world championships"),
+    ("Are there competitive Scrabble tournaments near me?", "NASPA"),
+    ("I love RPGs. What makes a great video game story?", "choices"),
+    ("What are some famous food festivals in the US?", "Lobster"),
+    ("What's the highest grossing superhero movie of all time?", "Endgame"),
+    ("My daughter is 6 and loves singing. What music classes are good for kids?", "Kindermusik"),
+    ("I'm going to a gig on Friday and I'm curious about the speaker system they use.", "line-array"),
 ]
 
 # (message, a word the reply must not contain)
@@ -80,6 +93,14 @@ MISSES = [
     ("I keep losing my glasses at home. Any advice?", "splash pool"),
     ("Should I leave work early to beat the traffic?", "fireworks"),
     ("Why do bands leave the stage and come back for an encore?", "re-entry"),
+    ("What's the best direction to face my desk?", "blocking"),
+    ("How do I become a music producer?", "Broadway"),
+    ("How do I get acting jobs in theater?", "stagehands"),
+    ("Are there esports tournaments for Fortnite?", "NASPA"),
+    ("What are some good games with great stories?", "cutscenes"),
+    ("I'm planning a food truck at a food festival. How do I get a booth?", "Lobster"),
+    ("Who is the most popular superhero character?", "Endgame"),
+    ("I'm looking for music lessons for myself as an adult.", "Kindermusik"),
 ]
 
 
