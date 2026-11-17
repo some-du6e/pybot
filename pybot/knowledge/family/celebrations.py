@@ -188,7 +188,9 @@ ENTRIES = [
      "any": ["80th", "85th", "90th", "95th", "100th", "eightieth", "ninetieth", "hundredth", "turning 80",
              "turning 85", "turning 90", "turning 95", "turning 100", "be 90", "be 80", "be 100"],
      "also": [["birthday*", "celebrat*", "party", "turning", "be 90", "be 80", "be 100"]],
-     "not": ["anniversar*"],
+     # "It's going to be 90 degrees today", "to be 100 percent sure": a number, not an age.
+     "not": ["anniversar*", "degree*", "percent", "fahrenheit", "celsius", "temperature*", "forecast", "mph",
+             "miles", "pounds", "dollars"],
      "answers": [ELDER_BIRTHDAY]},
     {"id": "family.celebrate.big_birthday",
      "any": ["30th", "40th", "50th", "60th", "70th", "75th", "thirtieth", "fortieth", "fiftieth", "sixtieth",
