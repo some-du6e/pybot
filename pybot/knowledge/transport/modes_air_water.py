@@ -3,6 +3,16 @@ fear of flying are a separate area; these rows cover the mode itself."""
 
 MODES = [
     {"id": "plane",
+     "ears": "To ease ear pain on a plane, swallow, yawn or chew gum during the descent, when it's worst, or pinch your nose "
+             "and gently blow with your mouth closed to pop your ears. Stay awake for landing, and if you're congested, a "
+             "decongestant nasal spray about an hour before landing helps; babies do best feeding or sucking a pacifier.",
+     "food": "Solid food like sandwiches, fruit and snacks can go through security and onto the plane, but drinks and "
+             "other liquids over 100 ml (3.4 oz), including yogurt and soup, can't; bring an empty bottle to fill after "
+             "security. Many airlines sell snacks on board, and long-haul flights include meals.",
+     "productive": "On a long flight, download movies, shows, podcasts and playlists before you board, and bring a book or "
+                   "e-reader, noise-canceling headphones and a charged power bank. Plan a nap around the destination's "
+                   "night, walk the aisle every couple of hours, and save offline work like writing or planning for the "
+                   "middle of the flight.",
      "accessibility": "Airlines must help passengers with disabilities: request wheelchair assistance when you book or at "
                       "least 48 hours ahead, and staff will take you from check-in through security to the gate and onto "
                       "the plane, usually boarding first. Your own wheelchair or mobility device flies free and can be used "
@@ -88,6 +98,15 @@ MODES = [
                    "Hawk, North Carolina: it lasted 12 seconds and covered 120 feet (37 m)."}},
 
     {"id": "ferry",
+     "food": "Most ferries have a cafe or snack bar, and bigger ones have restaurants, so you can eat on board, and you can "
+             "usually bring your own food and drinks too. On a rough crossing, eat lightly before you sail to avoid "
+             "seasickness.",
+     "arrive": "With a car, check in 30 to 60 minutes before departure, and foot passengers should arrive 15 to 30 minutes "
+               "early. Check-in closes before the ferry leaves, so latecomers are often turned away even if the boat is "
+               "still at the dock.",
+     "missed": "Go to the ferry company's desk right away: many operators will move you to the next sailing, sometimes for "
+               "a change fee, if there's space. Foot passengers usually have more flexibility than cars, and flexible "
+               "tickets avoid the fee.",
      "accessibility": "Most modern ferries are accessible, with ramps or lifts, accessible restrooms and priority boarding, "
                       "and many offer assistance if you call ahead. If you're driving on, tell the operator when you book "
                       "so they can park you near an elevator.",

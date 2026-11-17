@@ -36,6 +36,8 @@ except ImportError:  # pragma: no cover - the travel module is optional here
 ASPECTS = [
     ("motion_sickness", r"motion sick\w*|sea ?sick\w*|car ?sick\w*|air ?sick\w*|travel ?sick\w*|nause\w*|queasy"
                         r"|throw(ing)? up|vomit\w*|feel(ing)? sick"),
+    ("ears", r"ears? (hurt|hurts|hurting|pain|pop|popping|popped|block\w*|clog\w*|pressure)|ear (pain|ache|popping|pressure)"
+             r"|pop (my|your|their|his|her) ears|(my|your|their|his|her) ears|[a-z]+'s ears"),
     ("tipping", r"tipping|gratuit(y|ies)|(should|do|must) (i|we|you|people) (also )?tip|how much (should |do |to )?(i |we |you )?tip"
                 r"|tip (the|my|your|a|an|our) (\w+ )?(driver|drivers|cabbie|captain|crew)|tip (taxi|cab|uber|lyft) drivers"
                 r"|expected to tip|do (you|people) tip"),
@@ -48,6 +50,12 @@ ASPECTS = [
                 r"|(bike|bikes|bicycle|bicycles|scooter|scooters) (on|onto|aboard|in) (the|a|an)|bike racks?"),
     ("accessibility", r"wheelchairs?|accessib\w*|disab(led|ility|ilities)|mobility (aid|aids|issue|issues|problem|problems"
                       r"|device|devices)|walkers?|step free|ramps?|elderly|limited mobility|blind|deaf"),
+    ("missed", r"miss(ed|ing)? (my|the|a|our|your) (\w+ )?(train|bus|flight|ferry|connection|stop|coach|tram|subway|metro)"
+               r"|missed (it|the last one)|if i miss"),
+    ("arrive", r"how early|how (long|much time) before|arrive (early|before)|get (to|there) early|in good time"
+               r"|(what time|when) should (i|we) (get|be|arrive|show up)"),
+    ("food", r"eat|eating|bring food|bring snacks|food|snacks?|alcohol|alcoholic|beer|wine|meals?|dining car|cafe car"
+             r"|buffet car|(can|may) (i|we|you) drink|drinking on"),
     ("etiquette", r"etiquette|manners|rude|impolite|polite(ly|ness)?|courte(sy|ous)|considerate|unwritten rules?|dos and do not\w*"
                   r"|(give|offer|giving|offering) (up )?(my|your|a) seat|reclin\w*|armrests?"
                   r"|(is it|it is) (ok|okay|fine|acceptable|alright|weird|bad|rude) to (eat|drink|talk|call|sleep|play|listen|put|take)"),
@@ -76,7 +84,8 @@ ASPECTS = [
     ("security", r"stolen|steal\w*|theft|thie(f|ves)|lock(s|ing)?|locked"),
     ("weather", r"rain(y|ing)?|snow(y|ing)?|winter|cold (weather|days|mornings)|in the cold|freezing|ice|icy|wet|heat ?wave"
                 r"|hot (weather|days)|in the heat|wind(y)?|bad weather|storms?|thunderstorms?|turbulence|weather"),
-    ("gear", r"gear|helmets?|equipment|accessor(y|ies)|protective|(what|which) (\w+ )?(should|do) i (need to )?(wear|buy|get)|what to wear"
+    ("gear", r"gear|helmets?|equipment|accessor(y|ies)|protective|(what|which) (?!time )(\w+ )?(should|do) i (need to )?(wear|buy|get)"
+             r"|what to wear"
              r"|lights|reflective|reflectors?"),
     ("how_it_works", r"how (does|do) (an? |the )?(\w+ ){0,3}(work|fly|stay up|stay in the air|float)|how (it|they|this) works?"
                      r"|what makes (an? |the )?(\w+ ){0,2}(fly|float|go)|why (do|does|can) (an? |the )?(\w+ ){0,2}(fly|float|stay up)"),
@@ -90,7 +99,7 @@ ASPECTS = [
               r"|good investment|is it worth"),
     ("safety", r"safe|safer|safest|safety|safely|unsafe|dangerous|danger|risky|risks?|accidents?|crash(es)?|injur(y|ies)|secure"
                r"|precautions?|pickpocket\w*|scams?|harass\w*|crime|(alone|late) at night|at night (alone|by myself)"
-               r"|travel(l?ing)? alone|by myself|as a woman"),
+               r"|travel(l?ing)? alone|by myself|as a woman|rip(ped)? off|overcharg\w*|legit(imate)?|unlicensed"),
     ("cost", r"costs?|costing|expensive|cheap|cheaper|cheapest|cheaply|inexpensive|affordable|afford|prices?|pricey|pricing"
              r"|how much (?!(time|longer|faster|luggage|weight|stuff|can i (carry|bring|take)))|budget|save money|saving money|spend"),
     ("benefits", r"benefits?|advantages?|pros|perks?|upsides?|good (idea|option|choice|way)|reasons? (to|for|why)"
@@ -98,7 +107,8 @@ ASPECTS = [
     ("health", r"exercise|healthy|healthier|health|fitness|calories|lose weight|weight loss|good for you"),
     ("tickets", r"tickets?|how (do|can|should|would) (i|we|you) pay|pay(ing)? (for|with|by|on)|(bus|train|rail|metro|subway|transit"
                 r"|monthly|weekly|day|travel|commuter) pass(es)?|book(ing)? (\w+ )?(in advance|ahead|early)|in advance|ahead of time"
-                r"|reserv(e|ed|ation|ations)|contactless|tap (in|on|my|your|a)|travel cards?|transit cards?|validat\w*"),
+                r"|reserv(e|ed|ation|ations)|contactless|tap (in|on|my|your|a)|travel cards?|transit cards?|validat\w*"
+                r"|exact change|cash|credit cards?|debit cards?|apple pay|google pay"),
     ("sleep", r"sleep(ing)?|nap|napping|get some rest|comfortable|comfort"),
     ("packing", r"pack|packing|what (should|do) (i|we) (bring|take)|what to (bring|take)|essentials"),
     ("productive", r"productive|productivity|make use of|use (the|my|that) time|pass the time|kill time|bored|boredom"
@@ -106,7 +116,8 @@ ASPECTS = [
     ("first_time", r"first (time|trip|ride|flight|journey)|first ever|never (been on|taken|ridden|used|tried|flown|done|traveled|travelled|rode)"
                    r"|new to|beginners?|newbie|what (should|do) (i|we) (need to )?(know|expect)|what to expect|getting started|get started"
                    r"|how (do|does|can|should|would) (i|we|you|one|someone) (use|ride|take|catch|board|get on|navigate|start|begin|go about)"
-                   r"|how to (use|ride|take|catch|board|navigate)|what is it like"),
+                   r"|how to (use|ride|take|catch|board|navigate)|what is it like|(read|reading|understand) (a|the) (\w+ )?map"
+                   r"|how (do|will|can) (i|we|you) know (when|where|which)|which (direction|platform)"),
     ("tips", r"tips|advice|hacks?|tricks|pointers|anything (i|we) should know|things to know"
              r"|keep in mind|make the most of|best practices"),
 ]
@@ -118,8 +129,8 @@ FALLBACK = {"tips": "first_time", "first_time": "tips", "learn": "first_time", "
 # Generic asks ("any tips?", "what should I know?") take a situational aspect from the context
 # when there is one: "Flying with my dog next week, any advice?" is a pets ask.
 GENERIC = frozenset(("tips", "first_time"))
-SITUATIONAL = ("motion_sickness", "pets", "kids", "luggage", "weather", "safety", "first_time", "security", "eco", "sleep",
-               "packing", "productive")
+SITUATIONAL = ("motion_sickness", "ears", "pets", "kids", "luggage", "weather", "safety", "first_time", "security", "eco",
+               "sleep", "packing", "productive", "food")
 
 # Superlative -> key of a mode's "records" cell. History asks ("the first car") read "oldest".
 RECORD_KEYS = [("fastest", r"fastest|quickest"), ("busiest", r"busiest|most crowded"),
@@ -259,23 +270,22 @@ def _first(text):
     return text if i < 0 else text[:i + 1]
 
 
-def _primary(turn, found, focus_ids, aspect):
-    """The mode the ask is about: not one being dropped ("instead of driving"), one named in the
-    ask clause, one the user means to use ("taking the bus"), then the latest named. For luggage
-    asks, a bike or scooter being carried is the luggage, not the mode."""
+def _ranked(turn, found, focus_ids, aspect):
+    """Modes the ask may be about, best first: not one being dropped ("instead of driving"), one
+    named in the ask clause, one the user means to use ("taking the bus"), then the latest named.
+    Only the first may be a dropped mode or, for luggage asks, a bike or scooter being carried
+    ("my bike on the train" is luggage on the train); the rest are fallbacks when the first has
+    no cell ("the ferry terminal with my car" asks about the ferry)."""
     text = turn.text
-    best, best_key = None, None
-    carried = set()
+    keys = {}
     for start, end, mid in found:
         before = text[max(0, start - 40):start]
-        if aspect == "luggage" and _CARRIED.search(before) and _BY_ID[mid].get("carried"):
-            carried.add(mid)
-    for start, end, mid in found:
-        before = text[max(0, start - 40):start]
-        key = (mid not in carried, not _ALT.search(before), mid in focus_ids, bool(_INTENT.search(before)), start)
-        if best is None or key > best_key:
-            best, best_key = mid, key
-    return best
+        carried = aspect == "luggage" and bool(_CARRIED.search(before)) and bool(_BY_ID[mid].get("carried"))
+        key = (not carried, not _ALT.search(before), mid in focus_ids, bool(_INTENT.search(before)), start)
+        if mid not in keys or key > keys[mid]:
+            keys[mid] = key
+    order = sorted(keys, key=lambda mid: keys[mid], reverse=True)
+    return order[:1] + [mid for mid in order[1:] if keys[mid][0] and keys[mid][1]]
 
 
 class TransportModes(object):
@@ -321,10 +331,13 @@ class TransportModes(object):
         for aspect, direct in order:
             if aspect == "safety" and _HEALTH.search(text):
                 return []
-            mid = _primary(turn, found, focus_ids, aspect)
-            if aspect in GENERIC and mid not in focus_ids and self._trip(turn, found, mid):
-                return []
-            reply, used = _cell(_BY_ID[mid], aspect, focus if from_focus else text)
+            reply = None
+            for mid in _ranked(turn, found, focus_ids, aspect):
+                if aspect in GENERIC and mid not in focus_ids and self._trip(turn, found, mid):
+                    return []
+                reply, used = _cell(_BY_ID[mid], aspect, focus if from_focus else text)
+                if reply is not None:
+                    break
             if reply is None:
                 continue
             borrowed = used != aspect

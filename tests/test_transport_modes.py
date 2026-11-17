@@ -113,6 +113,18 @@ class TransportModesTest(unittest.TestCase):
         self.not_ours("What are some good apps for learning to code?")
         self.not_ours("My shopping trolley wheel is broken. Any tips?")
 
+    def test_onboard_and_timing(self):
+        self.says("Am I allowed to eat on the metro?", "subway.food", "Singapore")
+        self.says("Can I take snacks through airport security for my flight?", "plane.food", "100 ml")
+        self.says("Is it rude to eat a sandwich on the train?", "train.food", "smelly")
+        self.says("My ears always hurt when the plane lands. Any tips?", "plane.ears", "swallow")
+        self.says("How early do I need to be at the station for my train?", "train.arrive", "15 to 20 minutes")
+        self.says("What time should I get to the ferry terminal with my car?", "ferry.arrive", "check in")
+        self.says("What do I do if I miss my train connection?", "train.missed", "next one")
+        self.says("I missed my stop on the subway. Do I have to pay again?", "subway.missed", "gates")
+        self.says("Does the bus take cash or do I need a card?", "bus.tickets", "exact change")
+        self.says("Any ideas to pass the time on a long flight?", "plane.productive", "download")
+
     def test_trip_asks_belong_to_the_destination(self):
         # "Any tips?" with a destination is about the trip, not about flying or trains.
         self.not_ours("I'm flying to Rome next month. Any tips?")

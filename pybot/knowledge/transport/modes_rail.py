@@ -21,6 +21,15 @@ _TRAIN_MOTION = (
 
 MODES = [
     {"id": "train",
+     "food": "You can eat and drink on most trains: bring your own food, or use the cafe or dining car on long-distance "
+             "routes. Keep it neat and not too smelly, take your trash with you, and check the alcohol rules, since some "
+             "commuter lines ban open alcohol while intercity trains usually allow it.",
+     "arrive": "For most trains, getting to the station 15 to 20 minutes early is plenty to find your platform and car; "
+               "allow 30 to 45 minutes at big stations or with lots of luggage. Eurostar is the exception: its "
+               "airport-style checks close 30 minutes before departure, so arrive 60 to 90 minutes early.",
+     "missed": "If you missed it because an earlier train was late, most operators let you take the next one at no extra "
+               "cost. Otherwise, a cheap advance ticket tied to one train usually means buying a new ticket, while flexible "
+               "tickets are valid on later trains, so ask the station staff first; they can often help.",
      "incentives": "Most rail operators offer discounts: in the US, Amtrak gives about 50% off for kids 2 to 12, 15% for "
                    "students, and 10% for seniors 65 and older and the military; in the UK, railcards for ages 16 to 30, "
                    "seniors, families and two people traveling together take a third off most fares. Booking early saves "
@@ -102,6 +111,9 @@ MODES = [
                    "built in 1829, set the pattern for steam locomotives."}},
 
     {"id": "high_speed",
+     "arrive": "Be on the platform about 10 to 15 minutes before a Shinkansen or TGV leaves, since high-speed trains depart "
+               "on time and stop only briefly; allow longer at big stations. Eurostar has airport-style checks that close "
+               "30 minutes before departure, so arrive 60 to 90 minutes early.",
      "tickets": "Book high-speed trains as early as you can: in Europe, advance fares open about three to six months out "
                 "and can cost a fraction of the walk-up price, and most lines require a seat reservation. In Japan you can "
                 "buy Shinkansen tickets on the day, but reserve a seat at busy times like holidays.",
@@ -136,6 +148,11 @@ MODES = [
      "records": {"fastest": _FASTEST_TRAIN, "biggest": _BIGGEST_HSR, "longest": _BIGGEST_HSR}},
 
     {"id": "sleeper",
+     "food": "Most sleeper trains have a dining or cafe car, or an attendant selling drinks and snacks, and many sleeper "
+             "fares include a simple breakfast. Bring your own snacks and water too, since the cafe may close late at "
+             "night.",
+     "arrive": "Arrive about 20 to 30 minutes before a sleeper train leaves: boarding often opens 30 minutes early, and it's "
+               "easier to settle into your berth before the train fills up.",
      "tickets": "Book sleeper trains early, since berths and private cabins sell out, often weeks ahead in summer; most "
                 "open for booking about three to six months in advance. You choose a seat, a bunk in a shared couchette, "
                 "or a private sleeper cabin.",
@@ -165,6 +182,14 @@ MODES = [
      "records": {"longest": _LONGEST_TRAIN}},
 
     {"id": "coach",
+     "food": "Snacks and drinks are fine on most intercity buses, but skip hot or smelly food, and alcohol is usually "
+             "banned. Bring water and snacks, since rest stops can be a couple of hours apart.",
+     "arrive": "Arrive 15 to 30 minutes before an intercity bus leaves, so you can find the stop and load your bag into the "
+               "hold; drivers usually leave on time and won't wait. Stops can be curbside rather than at a station, so "
+               "check the exact spot on your ticket.",
+     "missed": "Most intercity bus companies treat a missed bus as a no-show, so you'll usually need a new ticket. Some, "
+               "like FlixBus, let you change your trip online up to shortly before departure for a small fee, so if "
+               "you're running late, change it before the bus leaves.",
      "tickets": "Book intercity bus tickets online or in the operator's app; prices rise as seats fill, so a week or more "
                 "ahead is cheapest. You'll get an e-ticket with a QR code to show the driver on your phone, so you "
                 "usually don't need to print anything.",

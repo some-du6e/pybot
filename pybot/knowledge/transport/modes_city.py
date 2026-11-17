@@ -56,6 +56,12 @@ MODES = [
                 "and folding bikes at any time."},
 
     {"id": "bus",
+     "food": "On most city buses a drink with a lid or a small snack is fine, but many agencies ban full meals and open "
+             "drinks, and smelly food is frowned on everywhere. On long-distance buses, bring your own snacks and water, "
+             "since stops can be far apart.",
+     "missed": "If you miss your stop, press the button for the next one and walk back or catch a bus going the other way; "
+               "transfers are often free within an hour or two. If you miss the bus itself, check your transit app for the "
+               "next one, since most city routes run every 10 to 30 minutes.",
      "incentives": "Most transit agencies offer reduced bus fares: seniors and riders with disabilities often pay about "
                    "half, students and young people get discounted passes, and many cities have low-income fare programs. "
                    "In the US, employers can also offer pre-tax commuter benefits that cover bus passes.",
@@ -129,6 +135,11 @@ MODES = [
              "often 1 to 2 miles. Private schools and some districts charge for bus service, so ask the school office."},
 
     {"id": "subway",
+     "food": "In most cities a drink or a quick snack on the subway is fine, but full meals and smelly food are frowned on, "
+             "and a few systems ban eating and drinking outright, including Singapore's MRT and Washington's Metro, with "
+             "fines in Singapore. Take your trash with you.",
+     "missed": "If you miss your stop, get off at the next station and take a train back the other way; you usually don't "
+               "pay again as long as you stay inside the gates.",
      "accessibility": "It varies a lot by city: newer metros are fully step-free, while older systems like New York's and "
                       "London's have elevators at only some stations. Check the map for accessible stations and the "
                       "agency's app for live elevator outages before you go, and allow extra time for transfers.",
@@ -164,8 +175,8 @@ MODES = [
              "fare caps make frequent riding much cheaper. Tapping a contactless card or phone often gets you the best "
              "fare automatically.",
      "kids": "Many subways let young kids ride free with a paying adult (in New York, children under 44 inches; in London, "
-             "under-11s), and older kids and students pay less. With a stroller, use the elevators, avoid rush hour, and "
-             "hold small children's hands on the platform, well back from the edge.",
+             "under-11s), and older kids and students pay less. With a stroller, use the elevators and avoid rush hour. "
+             "Many parents let kids ride alone around 11 or 12, once they know the route and what to do if they get lost.",
      "pets": "It depends on the city: London lets dogs ride the Tube (you carry them on escalators), while New York and many "
              "other systems allow pets only in a closed carrier or bag. Service animals can ride everywhere. Avoid rush "
              "hour so your pet isn't squeezed.",
