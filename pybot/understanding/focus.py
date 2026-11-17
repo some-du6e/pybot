@@ -41,6 +41,18 @@ def _stem(w):
     return w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w
 
 
+# Words for dealing with, judging or talking about a situation: an ask whose new words are only
+# these ("How do I handle this?", "Should I be worried?", "Is it my fault?") is about its context.
+_COPING = frozenset(_stem(w) for w in """
+    handle handling deal dealing cope coping manage approach address tackle navigate respond
+    response react reaction fix solve resolve stop prevent calm overcome
+    worry worried worrying concern concerned serious something wrong okay ok fine fault blame
+    problem issue situation phase overreacting normal true
+    punish punishment discipline consequence consequences intervene step let ignore wait
+    talk say tell explain discuss bring raise support reassure comfort happen happening
+""".split())
+
+
 class Ask(object):
     """The ask clause: `seen` is (text, padded) for phrase matchers, `fresh` the stems of its
     content words that the rest of the message does not have."""
@@ -57,6 +69,11 @@ class Ask(object):
         if any(_stem(w) in self.fresh for w in fixed):
             return True
         return star and bool(words) and any(f.startswith(words[-1]) for f in self.fresh)
+
+    def points_back(self):
+        """Whether the ask's new words only ask how to deal with the context ("How should I
+        respond?", "Is it my fault?"), so the context is what it asks about."""
+        return self.fresh <= _COPING
 
 
 def own_subject(turn):

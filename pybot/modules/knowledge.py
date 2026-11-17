@@ -6,6 +6,7 @@ Entry format (see SWARM.md for guidance):
      "any": ["potty train*", "house train*", "housebreak*"],   # at least one must match
      "also": [["dog", "dogs", "puppy", "puppies"]],    # optional; each group needs one match
      "not": ["cat", "cats"],                           # optional; none may match
+     "focus": [["potty", "pee*", "accident*", "train*"]],  # optional; groups the ask must match
      "answers": ["Take your puppy out first thing in the morning...", "..."],  # variants
      "ask": "How old is your puppy?",                  # optional follow-up; "" for none
      "not_qtypes": ["ideas"],                          # optional; kinds of ask it skips
@@ -24,6 +25,17 @@ expanded: write "do not", not "don't"). A trailing * matches any ending of the l
 When the ask names its own subject ("I just started a new job. How do I deal with a difficult
 coworker?"), entries that matched the ask rank above entries that matched only the context
 (understanding/focus.py, docs/calibration.md).
+
+"focus" groups are `also` groups for the ask clause: when the ask names its own subject, each
+group needs a match in Turn.focus, so "We want a greener home. Which plastics go in the blue
+bin?" skips an eco-living primer whose focus is [["green*", "eco", "sustainab*", ...]]. A bare
+ask ("Any tips?", "Where do we start?") or one that only points back ("How should I handle
+it?", focus.Ask.points_back) is about its context, so then the groups test the whole message.
+Give it to an entry whose triggers name a goal or situation people set up
+as context ("keep my house clean", "go green") and whose answer only fits asks about that
+goal; list the words such an ask uses, not "tips" or "ideas". It only ever drops the entry, and
+on val the context's entry is usually the better reply, so opt in where a misfire is measured
+(docs/calibration.md).
 
 Answers to advice asks end with a follow-up question (modules/follow_up.py): the entry's `ask`
 when it has one, else the question of the message's fallback topic, which is often the area
@@ -103,9 +115,18 @@ def _touches(e, hits, ask):
     return False
 
 
+def _asked(e, turn, seen, words, ask):
+    """Whether each of the entry's `focus` groups matches the ask clause, or anywhere in the message
+    when the ask is about its context: it names no subject of its own (`ask` is None: "Any tips?")
+    or only asks how to deal with it ("How should I respond?", focus.Ask.points_back)."""
+    if ask is None or ask.points_back():
+        return all(_matches_any(g, split, turn, seen, words) for g, split in zip(e.focus, e.focus_split))
+    return all(any(p.match(None, ask.seen) for p in g) for g in e.focus)
+
+
 class _Entry(object):
     __slots__ = ("id", "any", "also", "not_", "answers", "ask", "weight", "also_split", "not_split", "qtypes",
-                 "not_qtypes")
+                 "not_qtypes", "focus", "focus_split")
 
     def __init__(self, e, phrase=_Phrase):
         self.id = e.get("id") or e.get("source", "?")
@@ -119,6 +140,8 @@ class _Entry(object):
         self.not_split = _split(self.not_)
         self.qtypes = frozenset(e["qtypes"]) if e.get("qtypes") else None  # None: every kind
         self.not_qtypes = frozenset(e.get("not_qtypes", ()))
+        self.focus = [[phrase(p) for p in group] for group in e.get("focus", ())]
+        self.focus_split = [_split(group) for group in self.focus]
 
     def fits(self, kinds):
         """Whether the entry answers an ask of these kinds (ask_kinds.kinds)."""
@@ -205,6 +228,8 @@ class Knowledge(object):
             if _matches_any(e.not_, e.not_split, turn, None, words):
                 continue
             if not all(_matches_any(g, split, turn, seen, words) for g, split in zip(e.also, e.also_split)):
+                continue
+            if e.focus and not _asked(e, turn, seen, words, ask):
                 continue
             if e.qtypes is not None or e.not_qtypes:
                 if kinds is None:

@@ -30,5 +30,25 @@ usually frame the ask: in "I'm starting at the gym. What basic exercises should 
 gym-beginner answer beats a generic exercise list. Reranking inside knowledge only: val +0.09,
 dev unchanged.
 
+## Opt-in gate: "focus" groups
+
+An entry with `"focus": [[...], ...]` answers only asks about its goal or situation: when the
+ask names its own subject, each group needs a match in `turn.focus`; a bare ask ("Any tips?")
+or one that only points back ("How should I handle it?", "Is it my fault?":
+`focus.Ask.points_back`) tests the whole message. It only ever drops the entry, and entries
+without the key are unchanged (tests/test_focus_gate.py).
+
+Measured on val (2026-11-17) before any entry used it, so opt in only with evidence:
+
+- Dropping every context-only entry whose ask names its own subject: 31 val replies changed,
+  7 better and 22 worse (dev 5 worse). Only factual asks: 8 changed, 3 better, 5 worse.
+  Home and family entries only: 1 changed, worse. The context entry usually beats whatever
+  replaces it, which is often a generic fallback or a list row.
+- Focus groups on 20 situation entries (busy house, go green, sibling fights, bullying,
+  grandparents far away, second dog, vet nerves, can't sleep, overwhelmed at work, ...):
+  0 dev and 0 val replies changed, though invented two-sentence messages show the misfires.
+- Not demoting context entries when the ask points back: 0 val changes. Turning off the
+  ask-over-context ranking: 5 changed, 2 better, 3 worse, so the ranking stays.
+
 `python3 -m tests.test_calibration "message" ...` lists messages whose two best candidates
 (any module) are within 0.05.
