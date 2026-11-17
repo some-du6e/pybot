@@ -94,7 +94,7 @@ ENTRIES = [
      "not": ["pet", "pets", "dog", "dogs", "cat", "cats", "zoo", "documentary", "movie", "film"],
      "answers": ["Climate change makes life harder for many animals because their homes and food change faster than "
                  "they can adapt. Polar bears lose the sea ice they hunt seals from, warmer seas bleach coral reefs "
-                 "that a quarter of ocean fish depend on, and many birds, fish and insects are moving toward the "
+                 "that a quarter of all sea life depends on, and many birds, fish and insects are moving toward the "
                  "poles or up mountains, or arriving out of step with the food they need."]},
     {"id": "school.climate.ice_melting",
      "any": ["ice caps melting", "ice caps melt", "ice cap melting", "polar ice", "glaciers melting",

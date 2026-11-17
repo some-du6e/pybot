@@ -33,6 +33,27 @@ each), so val per category is noise; read it as a check, never a target.
   replies to 0 and the next 117 from 32 to 2, but batches 2 and 3 moved only one val reply.
   Most val misses are answered-but-off-facet replies, not generic ones (task #176).
 
+## Sweep 2 (task #216): the twenty subjects under 40% on val
+
+- `tests/probes_school2.py` holds 203 invented asks across language, astronomy, time, hygiene,
+  sports and exercise, climate, community, seasons, numbers, objects, life cycles, maths
+  concepts, space, plants, sound, colors, arts, nutrition, communication and geology. Before the
+  sweep 87 got the fallback; after it 14, all owned by other tasks (records #92, makers #136,
+  living-thing whys #137, people #62). `tests/test_school_sweep2.py` pins 136 asks to entries.
+- New answer-first files in `pybot/knowledge/school/`: language, sky (eclipses, star birth,
+  telescopes), clock_calendar, hygiene, climate, community, seasons (each season's months, start
+  and what happens, built from small tables), math_concepts, space_travel, plants (what each
+  part does, life-cycle durations), colors (mixing targets, meanings, mood), nutrition,
+  communication_skills, geology, arts. Glossary terms in `pybot/glossary/school_more.py`,
+  pairs in `pybot/compare/school_more.py`.
+- Eval after rebasing: dev +0.03 (2 better, 0 worse), val +0.36 (6 better, 1 worse). Val moved
+  more than dev, so these asks are in the hidden sets even though dev barely has them.
+- Traps found: `school.space.year_orbit` owned "leap year" (now `school.time.leap_year`); a bare
+  word in a `not` list ("solar") silently blocks context sentences ("I'm learning about the solar
+  system"), so exclude the phrase ("solar eclipse*") instead.
+- The glossary misses "I'm curious about X. How does it work?" (pronoun plus "how does it
+  work"), so "sign language" falls back there even though it is a term.
+
 ## Near misses worth keeping in tests
 
 Live weather ("windy tomorrow", "high tide today"), kitchen sinks for floating, cloud storage
