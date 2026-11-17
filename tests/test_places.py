@@ -89,6 +89,24 @@ class PlaceAnswers(unittest.TestCase):
         self.silent("Where did you go on vacation?")
         self.silent("Where were you last night?")
 
+    def test_landmarks_and_cities(self):
+        self.says("Where is the Great Barrier Reef?", "Australia")
+        self.says("whereabouts is the leaning tower of pisa", "Pisa", "Italy")
+        self.says("Which country is Angkor Wat in?", "Cambodia")
+        self.says("Which state is the Grand Canyon in?", "Arizona")
+        self.says("In which country is Mount Kilimanjaro?", "Tanzania")
+        self.says("What continent is the Gobi Desert in?", "Asia")
+        self.says("Where can I see the Mona Lisa?", "Louvre")
+        self.says("Where is Victoria Falls?", "Zambia", "Zimbabwe")
+        self.says("What city is the Space Needle in?", "Seattle")
+        self.says("What state is Chicago in?", "Illinois")
+        self.says("Where's Dubai?", "United Arab Emirates")
+        self.says("Where is Lake Titicaca located?", "Peru", "Bolivia")
+        self.says("Where are the Andes?", "South America")
+        self.silent("Where can I find a good plumber?")
+        self.silent("Where can I find cheap flights?")
+        self.silent("What state is your order in?")
+
     def test_pronoun_takes_the_country_from_the_message(self):
         self.says("My pen pal lives in Bhutan. Where is it?", "Himalayas")
 
