@@ -201,6 +201,94 @@ class HomeKnowledgeTest(unittest.TestCase):
         self.lands("home.bills.dishwasher_vs_hand", ["Is it cheaper to run the dishwasher or wash dishes by hand?"])
         self.lands("home.bills.typical_utilities", ["What's a normal monthly utility bill for an apartment?"])
 
+    # ---- rooms, projects and choosing things ----
+    def test_rooms_and_projects(self):
+        self.lands("home.room.home_office", ["I'm setting up a home office in a spare room. What do I need?"])
+        self.lands("home.room.nursery", ["We're expecting a baby. How should we set up the nursery?"])
+        self.lands("home.room.small_kitchen", ["How can I make my small kitchen more functional?"])
+        self.lands("home.room.kitchen_update", ["I want to make my kitchen look more modern without a full remodel."])
+        self.lands("home.project.paint_cabinets", ["I'm planning to repaint my kitchen cabinets. How do I do it?"])
+        self.lands("home.project.windows", ["I'm thinking of replacing my old windows. Is it worth it?"])
+        self.lands("home.project.foggy_panes", ["My windows are foggy between the panes. What does that mean?"])
+        self.lands("home.project.roof", ["Our roof is about 20 years old. When should we replace it?"])
+        self.lands("home.project.roof_leak", ["How do I fix a leaky roof?"])
+        self.lands("home.project.deck", ["I'm thinking about adding a deck to my backyard. What should I know?"])
+        self.lands("home.project.permits", ["I'm building a shed in my backyard. Do I need a permit?"])
+        self.lands("home.project.contractor", ["How do I choose a good contractor for a renovation?"])
+        self.lands("home.selling.value", ["I'm selling my house soon. How can I increase its value?"])
+        self.lands("home.buying.older_house", ["What should I check before buying an older house?"])
+        self.lands("home.basement.prevent_water", ["Our basement floods every spring. What can we do?"])
+        self.lands("home.basement.flood_cleanup", ["Our basement flooded after the storm. What do I do first?"])
+        self.lands("home.green.eco_friendly", ["I'm trying to make my home more eco-friendly. Where should I start?"])
+
+    def test_choosing(self):
+        self.lands("home.choose.sheets", ["I'm looking for some new bedding. What types of sheets are there?"])
+        self.lands("home.choose.furniture_styles", ["I'm decorating my living room. What are some popular furniture styles?"])
+        self.lands("home.choose.table_materials", ["I'm trying to choose a new dining table. What materials are available?"])
+        self.lands("home.choose.fence", ["I'm planning to build a fence. What are some common fence materials?"])
+        self.lands("home.choose.door_lock", ["I'm thinking about getting a new front door lock. What types are there?"])
+        self.lands("home.choose.rug_material", ["I'm looking for a new rug. What materials are best for high-traffic areas?"])
+        self.lands("home.choose.porch", ["I'm looking for some ideas to decorate my front porch."])
+        self.lands("home.choose.small_yard", ["I'm looking for some ideas for a small backyard."])
+        self.lands("home.choose.guest_room", ["I'm setting up a guest room. What furniture do I need?"])
+        self.lands("home.choose.keep_bugs_out", ["What are some good ways to keep bugs out of my house?"])
+        self.lands("home.choose.garage_sale", ["I'm planning a garage sale. Any tips?"])
+        self.lands("home.choose.fruit_trees", ["I'm interested in growing fruit trees in my yard. Which ones are easy?"])
+        self.lands("home.choose.feel_like_home", ["I want to make my house feel more like a home. Any ideas?"])
+        self.lands("home.decor.feng_shui", ["I'm interested in feng shui for my bedroom. What are the basics?"])
+        self.lands("home.decor.couch_buying", ["I'm thinking of buying a new couch. What should I look for?"])
+        self.lands("home.safety.pet_safe_plants", ["What houseplants are safe for cats?"])
+
+    # ---- appliances, cleaning things, how often ----
+    def test_appliances(self):
+        self.lands("home.appliance.dryer_slow", ["My dryer is taking forever to dry clothes. What's wrong?"])
+        self.lands("home.appliance.dryer_vent", ["How often should I clean my dryer vent?"])
+        self.lands("home.appliance.dishwasher_loading", ["I just got a new dishwasher. How should I load it?"])
+        self.lands("home.appliance.dishwasher_problems", ["My dishwasher is leaving dishes dirty. Why?"])
+        self.lands("home.appliance.fridge_not_cooling", ["My fridge isn't cooling properly. What should I check?"])
+        self.lands("home.appliance.washer_not_draining", ["My washing machine won't drain. What should I do?"])
+        self.lands("home.appliance.oven_not_heating", ["My oven isn't heating up. What could be wrong?"])
+        self.lands("home.appliance.freezer_frost", ["My freezer is frosting up. How do I fix it?"])
+        self.lands("home.appliance.repair_or_replace", ["My microwave stopped working. Is it worth fixing?"])
+        self.lands("home.appliance.clean_washer", ["How do I clean my washing machine?"])
+        self.lands("home.appliance.kettle_descale", ["How do I descale my kettle?"])
+
+    def test_cleaning_things(self):
+        self.lands("home.clean.showerhead", ["How do I clean a shower head?"])
+        self.lands("home.clean.glass_stovetop", ["How do I clean a glass stovetop?"])
+        self.lands("home.clean.gas_burners", ["How do I clean my gas stove burners?"])
+        self.lands("home.clean.sink", ["What's the best way to clean my kitchen sink?"])
+        self.lands("home.clean.baseboards", ["How do I clean baseboards quickly?"])
+        self.lands("home.clean.walls", ["How do I clean painted walls?"])
+        self.lands("home.clean.towels", ["What's the best way to wash towels so they stay fluffy?"])
+        self.lands("home.clean.blinds", ["I'm looking for a good way to clean my blinds."])
+        self.lands("home.clean.weekly_tasks", ["What cleaning tasks should I do every week?"])
+        self.lands("home.clean.move_in", ["What should I clean first when I move into a new apartment?"])
+
+    def test_how_often_picks_the_thing_asked(self):
+        for msg, start in [("How often should I vacuum?", "Vacuum"), ("How often should I mop my floors?", "Mop"),
+                           ("How often should I clean my oven?", "Wipe up spills"),
+                           ("How often should I wash my bed sheets?", "Wash sheets"),
+                           ("How often should I clean my house?", "Most homes")]:
+            c = ask(msg)
+            self.assertEqual(c.note, "home.clean.how_often", msg)
+            self.assertTrue(c.text.startswith(start), "%r -> %s" % (msg, c.text[:60]))
+
+    def test_organizing_spaces(self):
+        self.lands("home.organize.fridge", ["How do I organize my fridge?"])
+        self.lands("home.organize.bathroom", ["How can I organize my bathroom better?"])
+        self.lands("home.organize.desk", ["How do I organize my desk?"])
+        self.lands("home.organize.laundry_room", ["I'm trying to make my laundry room more organized. Any ideas?"])
+        self.lands("home.organize.spices", ["How do I organize my spices?"])
+        self.lands("home.organize.basement", ["How should I organize my basement?"])
+        self.lands("home.organize.bookshelf", ["Can you give me some tips for organizing my bookshelf?"])
+
+    def test_safety_checklist(self):
+        self.lands("home.safety.checklist", [
+            "What should I check to make sure my house is safe?", "Any tips for a home safety check?",
+            "I want to do a safety inspection of my apartment. What should I look for?"])
+        self.lands("home.safety.childproof", ["How can I make my home safer for my toddler?"])
+
     # ---- other senses of the same words ----
     def test_near_misses(self):
         self.avoids("home.", [
@@ -216,7 +304,10 @@ class HomeKnowledgeTest(unittest.TestCase):
             "Can you help me write a first draft of my essay?", "My lips are so dry in the winter. What helps?",
             "How many coats should I bring on a ski trip?", "What's the ideal temperature for a fish tank?",
             "How do I weed out bad job candidates?", "Is Taylor Swift touring this year?",
-            "I need to run to the toilet all the time at night. Is that normal?"])
+            "I need to run to the toilet all the time at night. Is that normal?",
+            "How should I store fresh spices so they stay fresh?", "I keep my cake frosting in the fridge. Is that ok?",
+            "Is my neighborhood safe at night?", "What's the best fencing class for kids?",
+            "I'm trying to reduce my waste at home. What are some common items that can be recycled?"])
 
     def test_touring_a_home_is_not_live(self):
         c = ask("What should I look for when touring an apartment?")

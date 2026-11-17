@@ -48,6 +48,8 @@ ENTRIES = [
      "any": ["baby proof*", "babyproof*", "child proof*", "childproof*", "toddler proof*", "kid proof*",
              "safe for my toddler", "safe for a toddler", "safe for toddlers", "safe for a baby", "safe for my baby",
              "safe for babies", "safe for my kids", "safe for kids", "safe for children", "safe for small children",
+             "safer for my toddler", "safer for a toddler", "safer for toddlers", "safer for my baby", "safer for a baby",
+             "safer for babies", "safer for my kids", "safer for kids", "safer for children", "safer for my children",
              "baby safety", "toddler safety", "crawling", "started crawling", "starting to crawl", "starts to crawl",
              "started walking", "into everything"],
      "also": [["house", "home", "apartment", "flat", "room", "rooms", "kitchen", "stairs", "living room",
@@ -167,4 +169,21 @@ ENTRIES = [
                  "peperomia, African violets, haworthia and herbs like basil and rosemary. Avoid lilies above all, "
                  "which can be deadly to cats, plus pothos, philodendron, snake plants, aloe, monstera, peace lilies, "
                  "sago palms and ZZ plants, which range from mouth irritation to serious poisoning."]},
+    {"id": "home.safety.checklist",
+     "any": ["home safety", "house safety", "safety check*", "safety inspection*", "check for safety",
+             "safety checklist", "safety audit", "safety walk through", "make my home safer", "make my house safer",
+             "make our home safer", "make our house safer", "make the house safer", "make the home safer", "safer home",
+             "home is safe", "house is safe", "home safe", "house safe", "safety issues", "safety problems"],
+     "also": [["check", "checking", "inspect", "inspection", "look for", "maintenance", "checklist", "what should i",
+               "tips", "audit", "walk through", "go over", "go through", "things to", "make sure", "terms of",
+               "basics", "start"]],
+     "not": ["baby*", "toddler*", "child*", "kids", "elderly", "parents", "senior*", "grandparent*", "vacation", "away",
+             "burglar*", "break in*", "security system*", "alarm system*", "camera*", "pool", "pets", "dog", "cat",
+             "water safety", "fire extinguisher", "gas", "food safety", "online", "internet", "car", "covid", "flu",
+             "neighborhood", "neighbourhood", "earthquake", "hurricane", "tornado", "storm"],
+     "answers": ["Start with the alarms: test every smoke and carbon monoxide detector and replace dead batteries and any "
+                 "unit over 10 years old. Then check electrical cords and outlets for fraying, scorch marks or "
+                 "overloaded power strips, make sure the fire extinguisher's gauge is in the green, and look for trip "
+                 "hazards like loose rugs, cluttered stairs or wobbly handrails. Clean the dryer lint trap and vent and "
+                 "change the furnace filter while you're at it."]},
 ]
