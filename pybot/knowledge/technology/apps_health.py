@@ -1,4 +1,5 @@
-"""Apps by purpose for health and habits: period tracking, medication reminders, mental health,
+"""Apps by purpose for health and habits: period tracking, medication reminders, finding a doctor,
+mental health,
 quitting smoking, fasting, drinking more water, sleep sounds, habit trackers and journaling.
 Same three-part match as apps.py: an app word, the purpose and a recommendation ask. Crisis words
 keep every entry out, and fitness, meditation and sleep tracking stay with their own entries."""
@@ -38,6 +39,22 @@ ENTRIES = [
                         "and can let a family member know if you miss one. MyTherapy also logs symptoms and blood "
                         "pressure, and on an iPhone the Health app's Medications section sets reminders without "
                         "another app. Your pharmacy's app can usually send refill reminders too.")]},
+    {"id": "technology.apps.doctor_finder",
+     "any": APP + ["website", "websites", "site", "sites"],
+     "also": [["doctor", "doctors", "dentist", "dentists", "pediatrician", "paediatrician", "specialist",
+               "specialists", "dermatologist", "physician", "physicians", "gp", "family doctor", "primary care"],
+              ["find", "finding", "choose", "choosing", "pick", "book", "booking", "appointment", "appointments",
+               "rate", "ratings", "reviews", "compare", "good", "best", "new"]],
+     "not": APP_TROUBLE + OTHER_SOFTWARE + PETS + _CRISIS + ["online", "video", "virtual", "telehealth",
+                                                            "telemedicine", "see a doctor", "talk to a doctor",
+                                                            "chat with a doctor", "symptom*", "diagnos*",
+                                                            "prescri*", "medication*", "doctor who", "dr who",
+                                                            "become a", "medical school"],
+     "ask": "",
+     "answers": [answer("Zocdoc lets you search for doctors and dentists who take your insurance, read verified "
+                        "patient reviews and book online, and Healthgrades has detailed profiles and ratings. Your "
+                        "insurer's online directory shows who's in network, and asking friends or your current "
+                        "doctor for a referral is still one of the best ways to find someone good.")]},
     {"id": "technology.apps.mental_health",
      "any": APP + ["website", "websites", "online therapy", "therapy app*", "online counseling",
                    "online counselling"],

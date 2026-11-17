@@ -1,5 +1,6 @@
-"""Apps by purpose for media and pastimes: podcasts, streaming films and TV, news, radio, naming a
-song, tuners, printing photos, drawing, chess and fantasy sports. Same three-part match as apps.py:
+"""Apps by purpose for media and pastimes: podcasts, streaming films and TV, movie tickets, finding
+new music, singing and karaoke, news, radio, naming a song, tuners, printing photos, drawing, chess
+and fantasy sports. Same three-part match as apps.py:
 an app word, the purpose and a recommendation ask."""
 
 from .apps import APP, APP_TROUBLE, KIDS, LIST_ASK, OTHER_SOFTWARE, answer
@@ -43,6 +44,51 @@ ENTRIES = [
      "answers": [answer(_STREAMING)]},
     # "news" must come in a phrase about getting the news: "I got good news! Is there an app to plan a
     # party?" is not a news ask.
+    {"id": "technology.apps.movie_tickets",
+     "any": APP + _SITES,
+     "also": [["movie tickets", "movie ticket", "cinema tickets", "cinema ticket", "film tickets", "showtimes",
+               "show times", "movie theater", "movie theaters", "movie theatre", "cinema", "cinemas"],
+              LIST_ASK + ["buy", "buying", "book", "booking", "get", "order", "reserve", "check"]],
+     "not": APP_TROUBLE + OTHER_SOFTWARE + ["concert*", "theatre show*", "broadway", "musical*", "play tickets",
+                                            "sports", "game tickets", "home cinema", "home theater",
+                                            "home theatre", "projector*", "sell", "selling", "work at", "job*"],
+     "ask": "",
+     "answers": [answer("Fandango and Atom Tickets sell tickets for most US cinema chains and let you pick your seats "
+                        "ahead, and the AMC, Regal and Cinemark apps add member rewards and discount Tuesdays. In the "
+                        "UK, the Odeon, Vue and Cineworld apps do the same. Weekday matinees are usually the cheapest "
+                        "shows.")]},
+    {"id": "technology.apps.music_discovery",
+     "any": APP + _SITES + ["service", "services", "platform", "platforms"],
+     "also": [["new music", "new songs", "new artists", "new bands", "discover music", "discovering music",
+               "music discovery", "music recommendations", "song recommendations", "discover new", "discovering new",
+               "find new", "finding new", "similar artists", "similar music", "indie music", "independent artists"],
+              LIST_ASK + ["discover", "discovering", "help me", "explore", "exploring"]],
+     "not": APP_TROUBLE + OTHER_SOFTWARE + _MAKING + KIDS + ["podcast*", "movie*", "film*", "tv", "show*", "book*",
+                                                            "game*", "friends", "people", "recipe*", "job*",
+                                                            "learn", "learning", "play", "playing", "instrument*"],
+     "ask": "What do you usually listen to?",
+     "answers": [answer("Spotify is the best at it, with Discover Weekly, Release Radar and daily mixes built from what "
+                        "you play, and Apple Music and YouTube Music make similar personal mixes. Shazam names a song "
+                        "you hear in a cafe, Last.fm logs your listening for spot-on suggestions, and Bandcamp and "
+                        "SoundCloud are great for finding independent artists.")]},
+    {"id": "technology.apps.singing",
+     "any": APP + _SITES,
+     "also": [["sing", "singing", "singer", "vocal", "vocals", "voice lessons", "karaoke"],
+              LIST_ASK + ["learn", "learning", "improve", "better", "practice", "practise", "train", "training",
+                          "lessons", "help me", "with friends", "party"]],
+     "not": APP_TROUBLE + OTHER_SOFTWARE + KIDS + ["record*", "auto tune", "autotune", "sign language", "machine*",
+                                                  "microphone*", "speaker*", "bar", "bars", "near me", "birds",
+                                                  "voice assistant*", "voice changer*", "voice recorder*"],
+     "ask": "",
+     "answers": [answer("Yousician and Simply Sing give real-time feedback on your pitch as you sing along to popular "
+                        "songs, Singing Carrots and Sing Sharp have pitch-matching exercises and a range test, and "
+                        "Smule is the favorite for karaoke-style singing and duets. Warm up for a few minutes with "
+                        "humming and lip trills first to protect your voice.",
+                        ((("karaoke", "with friends", "party"),
+                          "Smule, StarMaker and Yokee are the most popular karaoke apps, with huge song libraries, "
+                          "lyrics on screen and duets with friends, and YouTube's karaoke versions are free on any "
+                          "smart TV. For a party, KaraFun streams licensed tracks to the TV with your phone as the "
+                          "remote."),))]},
     {"id": "technology.apps.news",
      "any": ["news app", "news apps", "news website", "news websites", "news site", "news sites", "news source",
              "news sources", "news outlet", "news outlets", "news aggregator", "news aggregators", "app for news",
@@ -93,7 +139,8 @@ ENTRIES = [
                "instrument", "instruments", "drums", "drumming", "practice", "practicing", "practise", "music",
                "musician", "band", "piano"]],
      "not": APP_TROUBLE + OTHER_SOFTWARE + ["tune up", "car", "bike", "engine", "fine tune", "tune in", "tv",
-                                            "piano tuner*", "identify", "what song", "name of"],
+                                            "piano tuner*", "identify", "what song", "name of", "sing", "singing",
+                                            "singer", "vocal*", "voice"],
      "ask": "",
      "answers": [answer("GuitarTuna is the most popular free tuner for guitar, ukulele and bass, and Fender Tune and "
                         "the BOSS Tuner app are free and accurate too; for violin, cello or anything else, Pano Tuner "

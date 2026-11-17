@@ -92,6 +92,21 @@ HITS = [
     ("Is there an app that helps me organize my closet?", "outfits"),
     ("Are there any apps that teach beginners how to cook?", "recipes"),
     ("What are some good apps for training my dog?", "pets"),
+    ("Which app is best for booking cinema tickets?", "movie_tickets"),
+    ("Is there an app that helps me find new artists I might like?", "music_discovery"),
+    ("What's a good app to practice singing in tune?", "singing"),
+    ("Which karaoke app is best for a party with friends?", "singing"),
+    ("Are meal kit subscriptions worth it? Which companies are good?", "meal_kits"),
+    ("What's a good website for hiring a plumber?", "home_services"),
+    ("We're moving to Denver. What are the best websites for apartment hunting?", "home_search"),
+    ("My ex and I share custody. Is there an app to help us communicate?", "co_parenting"),
+    ("Are there any websites for meeting new people with similar hobbies?", "making_friends"),
+    ("Is there a car sharing app that rents by the hour?", "car_sharing"),
+    ("Which app is best for tracking tornado warnings?", "weather_alerts"),
+    ("Can you recommend a good fishing app for finding spots?", "fishing"),
+    ("Is there an app that gives golf course distances?", "golf"),
+    ("What app should I use to organize our kids' basketball league?", "team_management"),
+    ("What's a good website for finding a pediatrician?", "doctor_finder"),
 ]
 
 # (message, an entry it must not reach; "" means no technology.apps entry at all)
@@ -128,6 +143,19 @@ MISSES = [
     ("What are some good fantasy books to read?", "technology.apps.fantasy_sports"),
     ("Is there an app to learn the stars of famous movies?", "technology.apps.stargazing"),
     ("What are the best apps for learning to play guitar?", "technology.apps.tuner"),
+    ("What are the best apps for learning to play guitar?", "technology.apps.music_discovery"),
+    ("Is there an app to sell my old concert tickets?", "technology.apps.movie_tickets"),
+    ("Is there an app that can record my singing?", "technology.apps.singing"),
+    ("How do I fix a leaky faucet myself? Any good videos or apps?", "technology.apps.home_services"),
+    ("Is there an app to help me decorate my new apartment?", "technology.apps.home_search"),
+    ("Is there an app where I can see a doctor online?", "technology.apps.doctor_finder"),
+    ("What's a good app for my fish tank's water quality?", "technology.apps.fishing"),
+    ("Where can I play mini golf with my kids? Any apps?", "technology.apps.golf"),
+    ("What's a good app for managing my remote team's projects?", "technology.apps.team_management"),
+    ("Is there an app that lets me watch my son's soccer games live?", "technology.apps.team_management"),
+    ("I'm looking for a good dating app to meet people.", "technology.apps.making_friends"),
+    ("Is there an app for carpooling to work?", "technology.apps.car_sharing"),
+    ("What's a good app for taking photos of lightning storms?", "technology.apps.weather_alerts"),
 ]
 
 

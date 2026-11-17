@@ -12,7 +12,12 @@ Knowledge files in `pybot/knowledge/technology/`, one per sub-topic:
 | `social_media.py` | analytics, platforms, privacy settings, growing an audience, scrolling less (adults), cyberbullying, influencers, hashtags |
 | `howto.py` | screenshots and screen recording, phone or laptop to TV, photos to computer, lost phone, uninstalling, shortcuts, Wi-Fi passwords, cleaning, sleep vs shut down, old devices, organizing files, eye strain, beginners and helping parents, pop-ups and ads, to-do apps, Linux |
 | `ai_crypto.py` | AI and jobs, everyday AI use, AI risks and accuracy, how AI learns, crypto as an investment (definitions stay in the glossary) |
-| `apps.py` | "popular X apps" from any area: fitness, learning or making music, music streaming, kids' learning, online courses (answer follows the subject), languages, meditation, recipes, travel, reading, shops for electronics; each needs the app word, the purpose and a recommendation ask |
+| `apps.py` | "popular X apps" from any area: fitness, learning or making music, music streaming, kids' learning, online courses (answer follows the subject), languages, meditation, recipes and learning to cook, travel, reading, shops for electronics; each needs the app word, the purpose and a recommendation ask. Shared lists and helpers for the files below |
+| `apps_home.py` | pets (care, training, sitters, adoption, lost, GPS), baby trackers, pregnancy, babysitters, family calendars, location sharing, chores, home design and paint colors, plants and gardens, finding a home, handymen, co-parenting, making friends, meal kits, weddings |
+| `apps_media.py` | podcasts, streaming films and TV, movie tickets, finding new music, singing and karaoke, news, radio, naming a song, tuners, photo prints, drawing, chess, fantasy sports |
+| `apps_health.py` | period tracking, medication reminders, finding a doctor, mental health, quitting smoking, fasting, water reminders, sleep sounds, habit trackers, journaling |
+| `apps_out.py` | birds, stars, trails and campsites, parking, public transit, rides, car sharing, severe weather alerts, fishing, golf, sports teams, translation, food delivery, secondhand, outfits |
+| `apps_study.py` | flashcards and studying, homework help, typing, focus and blockers, time tracking |
 | `troubleshooting.py` | video calls (connection, audio), slow computer/phone/internet, Wi-Fi drops, phone signal, battery, overheating, printers, freezes, won't turn on, storage, Bluetooth, passwords and passcodes, charging, water, cracked screens, restarts |
 
 Devices (buying phones, laptops, cameras, wearables, smart home) are covered by the devices module: see "Devices" below.
@@ -35,6 +40,14 @@ Patterns that worked (dev replies went from about 0.05 to 0.85-0.96):
 
 Tests: `tests/test_technology_knowledge.py` loads only the `technology.*` entries and checks
 routing of invented phrasings and near misses, so other modules answering first does not break it.
+Apps by purpose (`apps*.py`): each entry needs an app word (`APP`, or sites and services), a
+purpose group and `LIST_ASK`, and leaves out `APP_TROUBLE` (crashes, cancelling, privacy, making an
+app) and look-alike purposes (a BBQ smoker, a TV remote, "stars" of a movie, "good news" at work).
+Where the topic words are broad (pets, plants), a third group lists the purposes the answers cover,
+so "an app to keep my dog calm in storms" stays with the pet entries; an answer function that
+returns "" would also drop every other knowledge entry for that message. `answer()` opens with
+"Yes," for "is there / are there" asks. On the first eval these entries moved 1 val reply and no
+dev reply: they are for gold-style asks that dev and val barely sample.
 Budgeting apps are left out on purpose: on one val prompt the judge kept answering in prose
 (the reference recommends Mint, which shut down in 2024) instead of a verdict, which fails the
 whole eval. The eval is the end-to-end check: rebase right before `swarm eval`, or a merge landing mid-run

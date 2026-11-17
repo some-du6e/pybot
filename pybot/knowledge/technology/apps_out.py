@@ -1,5 +1,6 @@
 """Apps by purpose for getting out and about: birds, stars, trails and campsites, parking, public
-transit, rides, translation, food delivery, buying and selling secondhand, and planning outfits.
+transit, rides, car sharing, severe weather alerts, fishing, golf, running a sports team,
+translation, food delivery, buying and selling secondhand, and planning outfits.
 Same three-part match as apps.py: an app word, the purpose and a recommendation ask."""
 
 from .apps import APP, APP_TROUBLE, KIDS, LIST_ASK, OTHER_SOFTWARE, PETS, answer
@@ -125,6 +126,77 @@ ENTRIES = [
                         "in Europe Bolt and FREENOW are popular too, Grab covers Southeast Asia and DiDi much of Latin "
                         "America and China. Many cities' taxi companies have their own apps, and comparing two apps "
                         "at busy times often saves money.")]},
+    {"id": "technology.apps.car_sharing",
+     "any": APP + _SITES + ["service", "services", "company", "companies", "program", "programs"],
+     "also": [["car sharing", "car share", "carsharing", "carshare", "car club", "car clubs", "rent a car by the hour",
+               "zipcar", "turo", "peer to peer car", "share my car", "rent out my car"],
+              LIST_ASK + ["options", "help me", "where"]],
+     "not": APP_TROUBLE + OTHER_SOFTWARE + ["carpool*", "rideshare", "ride share", "uber", "lyft", "taxi*",
+                                            "insurance", "buy a car", "sell my car", "selling my car"],
+     "ask": "",
+     "answers": [answer("Zipcar is the best known: cars parked around many cities that you book by the hour and "
+                        "unlock with your phone, with gas and insurance included. Turo lets you rent cars from local "
+                        "owners, often cheaper for a weekend, and in the UK, Zipcar and Enterprise Car Club are the "
+                        "main options. Check the mileage limits before a longer trip.")]},
+    {"id": "technology.apps.weather_alerts",
+     "any": APP,
+     "also": [["severe weather", "storm", "storms", "tornado", "tornadoes", "hurricane", "hurricanes", "lightning",
+               "flood", "floods", "flooding", "wildfire", "wildfires", "weather alert", "weather alerts",
+               "weather warning", "weather warnings", "emergency alert*", "thunderstorm", "thunderstorms"],
+              ["alert", "alerts", "warn", "warns", "warning", "warnings", "notify", "notifies", "notification",
+               "notifications", "track", "tracking", "tracker", "radar", "heads up"],
+              LIST_ASK + ["help me", "keep me", "let me know", "tell me"]],
+     "not": APP_TROUBLE + OTHER_SOFTWARE + PETS + ["photo*", "chasing", "chaser*", "insurance", "game*", "movie*",
+                                                  "brainstorm*", "storm drain*"],
+     "ask": "",
+     "answers": [answer("FEMA's free app and your phone's built-in emergency alerts push official warnings from the "
+                        "National Weather Service, and the Weather Channel, AccuWeather and local TV station apps add "
+                        "radar and lightning alerts for your exact location. RadarScope is the storm-chasers' radar, "
+                        "the Red Cross Emergency app covers hurricanes, floods and wildfires, and in the UK the Met "
+                        "Office app sends official warnings.")]},
+    {"id": "technology.apps.fishing",
+     "any": APP + _SITES,
+     "also": [["fishing", "fish", "angling", "angler", "anglers", "fly fishing", "catch more fish"],
+              LIST_ASK + ["help me", "find", "spots", "where", "forecast", "log", "track"]],
+     "not": APP_TROUBLE + OTHER_SOFTWARE + PETS + ["phishing", "fish tank*", "aquarium*", "goldfish", "betta",
+                                                  "pet fish", "recipe*", "cook*", "cooking", "eat", "eating",
+                                                  "seafood", "fish and chips", "fish oil", "game*"],
+     "ask": "",
+     "answers": [answer("Fishbrain is the most popular fishing app, with a map of catches and hot spots near you and "
+                        "forecasts for when fish are likely to bite, and FishAngler and Fishidy are good free "
+                        "alternatives. Your state's wildlife agency app usually sells fishing licenses and lists the "
+                        "rules, and Navionics charts depth contours if you fish from a boat.")]},
+    {"id": "technology.apps.golf",
+     "any": APP + _SITES,
+     "also": [["golf", "golfing", "golfer", "golfers", "tee time", "tee times", "handicap", "golf course",
+               "golf courses"],
+              LIST_ASK + ["help me", "track", "tracking", "book", "booking", "keep score", "score", "scores",
+                          "distances", "gps", "improve"]],
+     "not": APP_TROUBLE + OTHER_SOFTWARE + ["mini golf", "minigolf", "crazy golf", "putt putt", "golf cart*",
+                                            "game*", "video game*", "volkswagen", "vw", "golf gti", "disability",
+                                            "handicapped", "accessible", "wheelchair*"],
+     "ask": "",
+     "answers": [answer("18Birdies and Golfshot give you free GPS distances to the green, scorekeeping and stats on "
+                        "almost any course, and TheGrint tracks your official handicap. GolfNow is the easiest way "
+                        "to book discounted tee times, and Hole19 is popular outside the US. A lesson or two with a "
+                        "pro still helps more than any app.")]},
+    {"id": "technology.apps.team_management",
+     "any": APP + _SITES + ["tool", "tools", "platform", "platforms"],
+     "also": [["team", "teams", "league", "leagues", "club", "clubs", "squad"],
+              ["manage", "managing", "management", "organize", "organizing", "organise", "coach", "coaching",
+               "schedule", "schedules", "scheduling", "roster", "rosters", "communicate", "communication",
+               "run", "running", "keep track"],
+              ["soccer", "football", "basketball", "baseball", "softball", "hockey", "volleyball", "rugby", "sports",
+               "sport", "youth", "kids", "kid's", "son's", "daughter's", "rec", "recreational", "little league",
+               "netball", "cricket", "lacrosse"]],
+     "not": APP_TROUBLE + OTHER_SOFTWARE + ["fantasy", "work team", "remote team", "my team at work", "employees",
+                                            "project*", "business", "office", "colleagues", "coworkers",
+                                            "watch", "watching", "stream*", "score*", "tickets", "bet*"],
+     "ask": "",
+     "answers": [answer("TeamSnap is the most popular app for youth and rec teams, with schedules, availability, "
+                        "messages and payments in one place, and SportsEngine and Spond are free alternatives used "
+                        "by many clubs. GameChanger adds live scoring and video streaming for baseball, softball "
+                        "and basketball, so family members can follow along.")]},
     {"id": "technology.apps.translation",
      "any": APP + ["translator", "translators", "translation tool*", "translation service*"],
      "also": [["translate", "translating", "translation", "translator", "translators", "interpreter"],

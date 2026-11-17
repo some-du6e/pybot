@@ -1,6 +1,6 @@
 """Apps by purpose for home and family life: pets (care, training, sitters, adoption, lost pets, GPS),
 babies and pregnancy, babysitters, family calendars, location sharing, chores, home design, plants
-and gardens, and weddings. Same three-part match as apps.py: an app word, the purpose and a
+and gardens, finding a home, handymen, co-parenting, making friends, meal kits and weddings. Same three-part match as apps.py: an app word, the purpose and a
 recommendation ask, with app trouble and look-alike purposes kept out."""
 
 from .apps import APP, APP_TROUBLE, KIDS, LIST_ASK, OTHER_SOFTWARE, PETS, answer, by_subject
@@ -248,6 +248,83 @@ ENTRIES = [
          "send flowers", "order flowers", "bouquet*", "florist*", "decision tree", "christmas tree", "tree house"],
      "ask": "",
      "answers": [answer(_PLANT_CARE, _PLANT_TABLE)]},
+    {"id": "technology.apps.home_search",
+     "any": APP + _SITES,
+     "also": [["apartment", "apartments", "rental", "rentals", "place to rent", "house to rent", "home to rent",
+               "flat to rent", "houses for sale", "homes for sale", "house hunting", "home search", "new apartment",
+               "rent a house", "rent an apartment", "buy a house", "buying a house", "buy a home", "buying a home",
+               "first home", "real estate", "property", "properties"],
+              LIST_ASK + ["search", "searching", "look", "looking", "browse", "help me", "where"]],
+     "not": APP_TROUBLE + OTHER_SOFTWARE + PETS + [
+         "decorat*", "design*", "furniture", "clean*", "chore*", "moving company", "movers", "pack*", "budget*",
+         "mortgage*", "insurance", "vacation rental*", "holiday rental*", "airbnb", "car rental*", "rental car*",
+         "property tax*", "manage my", "landlord app*", "tenant screening", "split*", "bills", "smart home",
+         "security"],
+     "ask": "",
+     "answers": [answer("Zillow, Apartments.com and Zumper list most US rentals with photos, floor plans and price "
+                        "filters, and Zillow, Realtor.com and Redfin are the go-to sites for homes for sale. In the "
+                        "UK, Rightmove and Zoopla cover both. Set alerts for your area and price, since good rentals "
+                        "often go within days.",
+                        ((("buy a house", "buying a house", "buy a home", "buying a home", "first home",
+                           "houses for sale", "homes for sale", "house hunting", "real estate"),
+                          "Zillow, Realtor.com and Redfin are the go-to sites for homes for sale, with photos, price "
+                          "history and estimated values, and Redfin and Zillow show open houses and recent sales "
+                          "nearby. In the UK, Rightmove and Zoopla are the big two. Set alerts for your area and "
+                          "budget, and get preapproved for a mortgage before you start touring."),))]},
+    {"id": "technology.apps.home_services",
+     "any": APP + _SITES + ["service", "services"],
+     "also": [["handyman", "handymen", "plumber", "plumbers", "electrician", "electricians", "contractor",
+               "contractors", "repairman", "tradesman", "tradesmen", "painter", "painters", "roofer", "roofers",
+               "someone to fix", "someone to help", "home repair*", "home improvement", "odd jobs",
+               "furniture assembly", "mount my tv", "mount a tv"],
+              LIST_ASK + ["help me", "hire", "hiring", "book", "trusted", "reliable", "where"]],
+     "not": APP_TROUBLE + OTHER_SOFTWARE + PETS + ["become a", "work as", "job", "jobs", "career", "learn",
+                                                   "how to fix", "diy", "tools", "video*", "youtube"],
+     "ask": "",
+     "answers": [answer("Angi and Thumbtack let you describe the job and compare quotes, reviews and prices from local "
+                        "pros, TaskRabbit is great for quick jobs like assembling furniture or mounting a TV, and "
+                        "Nextdoor shows which handymen your neighbors actually use. In the UK, Checkatrade and "
+                        "MyBuilder do the same. Get two or three quotes before you pick one.")]},
+    {"id": "technology.apps.co_parenting",
+     "any": APP + _SITES + ["tool", "tools"],
+     "also": [["co parenting", "coparenting", "co parent", "co parents", "my ex", "ex husband", "ex wife",
+               "custody", "shared custody", "divorced parents", "separated parents", "two homes", "two households"],
+              LIST_ASK + ["help", "help us", "help me", "communicate", "communicating", "schedule", "organize"]],
+     "not": APP_TROUBLE + PETS + ["lawyer*", "attorney*", "court date", "file for", "spy", "secretly",
+                                  "boyfriend", "girlfriend", "dating"],
+     "ask": "",
+     "answers": [answer("OurFamilyWizard and TalkingParents are built for co-parents: a shared custody calendar, "
+                        "expense tracking and a message record that can't be edited, which courts often accept. "
+                        "AppClose is a free alternative, and 2Houses is popular outside the US. Keeping every "
+                        "exchange in one app cuts down on misunderstandings for everyone, kids included.")]},
+    {"id": "technology.apps.making_friends",
+     "any": APP + _SITES,
+     "also": [["make friends", "making friends", "new friends", "meet people", "meeting people", "meet new people",
+               "meeting new people", "find friends", "finding friends", "friendship", "friendships", "social life",
+               "local groups", "like minded"],
+              LIST_ASK + ["help", "help me", "where", "join"]],
+     "not": APP_TROUBLE + PETS + KIDS + ["dating", "date", "romantic", "relationship", "boyfriend", "girlfriend",
+                                         "partner", "game*", "gaming", "online friends", "pen pal*", "language*",
+                                         "safe", "scam*", "teen*", "school"],
+     "ask": "",
+     "answers": [answer("Meetup is the best place to find local groups built around a hobby, from hiking to board "
+                        "games, and Bumble For Friends matches you with people nearby who are also looking for "
+                        "friends. Nextdoor and Eventbrite show events in your area, and a weekly class, club or "
+                        "volunteer shift helps most, because seeing the same faces is how friendships form.")]},
+    {"id": "technology.apps.meal_kits",
+     "any": APP + _SITES + ["service", "services", "company", "companies", "subscription", "subscriptions",
+                            "meal kit", "meal kits"],
+     "also": [["meal kit", "meal kits", "meal box", "meal boxes", "recipe box", "recipe boxes", "meal delivery",
+               "prepared meals", "ready made meals", "ready meals", "hellofresh", "blue apron", "home chef"],
+              LIST_ASK + ["help me", "worth", "options", "cheap", "cheapest", "healthy"]],
+     "not": APP_TROUBLE + OTHER_SOFTWARE + PETS + ["grocer*", "restaurant*", "takeout", "take out", "takeaway",
+                                                   "doordash", "uber eats", "job*", "driver*", "cancel*", "skip"],
+     "ask": "",
+     "answers": [answer("HelloFresh is the biggest meal kit, with the most recipes each week, while Home Chef and "
+                        "EveryPlate are cheaper picks, Green Chef is certified organic with keto and paleo plans, "
+                        "and Factor sends ready-made meals you just heat; in the UK, Gousto and Mindful Chef are "
+                        "popular. Most have big first-box discounts and let you skip weeks, so try two before you "
+                        "commit.")]},
     {"id": "technology.apps.wedding",
      "any": APP + ["website", "websites", "tool", "tools"],
      "also": [["wedding", "weddings", "engaged", "engagement", "bride", "groom", "bride to be"],
