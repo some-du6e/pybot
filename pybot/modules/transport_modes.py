@@ -123,8 +123,11 @@ ASPECTS = [
     ("cost", r"costs?|costing|expensive|cheap|cheaper|cheapest|cheaply|inexpensive|affordable|afford|prices?|pricey|pricing"
              r"|how much (?!(time|longer|faster|luggage|weight|stuff|can i (carry|bring|take)))|budget|save money|saving money|spend"
              r"|split(ting)? (the )?(gas|costs?|fuel|bill|money|fares?|tolls?)|gas money"),
+    # "why do I feel pushed back when the car speeds up?" and "why do I fall asleep on the train?" are about the
+    # rider, not a case for the mode, so a bare "why do i" is not a benefits ask ("why do i need" still is).
     ("benefits", r"benefits?|advantages?|pros|perks?|upsides?|good (idea|option|choice|way)|reasons? (to|for|why)"
-                 r"|why (should|would|do) (i|we|people|you|anyone)|what is (good|great|nice) about|plus side"),
+                 r"|why (should|would) (i|we|people|you|anyone)|why do (we|people|you|anyone)|why do i need"
+                 r"|what is (good|great|nice) about|plus side"),
     ("health", r"exercise|healthy|healthier|health|fitness|calories|lose weight|weight loss|good for you"),
     ("decide", r"^((so|then|and|but) )?should (i|we) (get|buy|take|use|try|ride|rent|book|switch to|consider|start|go with"
                r"|choose|own)|(would|do) you recommend|(is it|it is|is that) (a )?(good|smart|wise|bad|great) (idea|choice|move)"

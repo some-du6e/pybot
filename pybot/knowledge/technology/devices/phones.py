@@ -165,7 +165,9 @@ FACETS = [
      "any": ["screen protector", "screen protectors", "phone case", "phone cases", "case for my phone",
              "protect my phone", "protect my new phone", "protect my screen"],
      "also": [["@smartphone", "phone", "screen"]],
-     "not": ["cracked", "broken", "smashed"],
+     "not": ["cracked", "broken", "smashed",
+             # "will a magnetic phone case ruin my credit cards?" (school.magnets.cards)
+             "credit card", "credit cards", "debit card", "bank card", "magnet", "magnets"],
      "answers": ["A tempered-glass screen protector and a case with raised edges around the screen and camera "
                  "protect against most drops. Brands like OtterBox, Spigen, ZAGG and Apple's own cases are "
                  "reliable; a slim case is enough for everyday use, while a rugged one suits kids, building sites "

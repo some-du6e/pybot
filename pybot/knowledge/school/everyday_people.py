@@ -231,7 +231,7 @@ ENTRIES = [
                "how should i", "tips", "get started", "beginner", "beginners", "advice"]],
      "not": ["how long", "easiest", "hardest", "practice speaking", "my child", "my son", "my daughter", "kids",
              "toddler", "baby", "programming", "coding", "sign language", "asl", "which language",
-             "what language"],
+             "what language", "vocabulary", "grammar"],
      "answers": ["Start with 15 minutes a day on a free app like Duolingo to learn the basics and the most common "
                  "words, and pair it with a beginner course or textbook for the grammar. Listen every day, with "
                  "podcasts for learners or shows with subtitles, and start speaking early with a tutor on italki or "
