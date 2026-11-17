@@ -405,8 +405,9 @@ TERMS = [
             "problem, like designing a school garden, so students learn content and skills such as research and "
             "teamwork along the way."},
     {"term": "flipped classroom",
-     "def": "A flipped classroom swaps the usual order: students watch short lecture videos at home and use class time "
-            "for practice, discussion and projects with the teacher's help."},
+     "def": "A flipped classroom swaps the usual order: students watch short lecture videos or read at home, then use "
+            "class time for practice, projects and discussion with the teacher's help. It frees lessons for active "
+            "learning and one-on-one support, though it only works if students do the prep."},
     {"term": "montessori", "aka": ["montessori school", "montessori method"],
      "def": "Montessori is an education approach created by Maria Montessori in Italy in 1907, where children learn "
             "through hands-on materials, choose their own activities and work at their own pace in mixed-age "
