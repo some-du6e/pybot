@@ -25,7 +25,10 @@ ENTRIES = [
     {"id": "transport.around.new_city",
      "any": ["get around", "getting around", "travel around", "way around", "around the city", "around town"],
      # "get around" is also an idiom ("get around awkward questions", "get around the rules"): needs a
-     # place or a way of traveling too (val -0.083 on one reply without it).
+     # place or a way of traveling too (val -0.083 on one reply without it). The weight keeps it under
+     # travel_destinations (0.80) when a known place is named: "a trip to Paris, how do I get around the
+     # city?" matched two phrases and both groups (0.81) and took dev test-0108 from 0.92 to 0.15.
+     "weight": -0.15,
      "also": [["new city", "a city", "the city", "big city", "visiting", "visit", "trip", "new to", "unfamiliar",
                "tourist", "tourists", "first time", "moved", "moving", "vacation", "holiday"],
               ["city", "cities", "town", "downtown", "transport", "transportation", "transit", "without a car", "car",
