@@ -98,7 +98,7 @@ NEEDS = [
     {"id": "events.tv_game",
      "any": [r"what channel", r"on (?:tv|television)", r"(?:watch|stream) the (?:game|match|race)", r"televised",
              r"broadcast", r"where can i watch"],
-     "also": [[r"game", r"match", r"race", r"super bowl", r"world cup", r"olympics", r"final", r"finals",
+     "also": [[r"games?", r"match(?:es)?", r"races?", r"super bowl", r"world cup", r"olympics", r"final", r"finals",
                r"playoffs?", r"grand prix", r"series"]],
      "not": [r"netflix", r"hulu", r"disney", r"prime video"],
      "answers": [
