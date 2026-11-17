@@ -21,10 +21,10 @@ ENTRIES = [
              "holiday travel", "travel for the holidays", "traveling for the holidays", "travelling for the holidays",
              "christmas market*", "christmas lights", "gift", "gifts", "present", "presents", "flight", "flights",
              "busy", "crowded", "fare", "fares", "price", "prices", "book", "booking", "tickets"],
-     "answers": ["Most transit systems switch to a Sunday or reduced holiday schedule on public holidays, so buses and "
-                 "trains may come less often, start later or skip some routes, and some, like most UK trains, don't "
-                 "run at all on Christmas Day. Check your agency's website or app for the holiday service notice "
-                 "before you head out."],
+     "answers": ["Expect a thinner timetable: on public holidays most buses and trains run a Sunday or holiday "
+                 "schedule, with fewer trips, later first runs and some routes skipped, and in the UK almost nothing "
+                 "runs on Christmas Day. Your transit agency posts the holiday timetable on its site and app a few "
+                 "days ahead."],
      "ask": ""},
     {"id": "transport.transit.platform_safety",
      "any": ["platform edge", "edge of the platform", "yellow line", "safety line", "white line", "tactile strip",
@@ -34,10 +34,10 @@ ENTRIES = [
                "railway", "tracks"]],
      "not": ["model train*", "toy train*", "running track", "race track", "pool", "cliff", "balcony", "stage", "drop",
              "dropped", "car", "road", "crosswalk", "intersection"],
-     "answers": ["Stay behind the yellow or white safety line, usually about 2 to 3 feet (a meter) from the edge, and "
-                 "keep young kids holding your hand, or a stroller's brakes on, until the train has fully stopped and "
-                 "the doors open. Express trains can pass very fast with a strong gust, so step well back when one is "
-                 "announced."],
+     "answers": ["Keep everyone behind the painted or bumpy warning strip, which sits roughly a meter (3 feet) from "
+                 "the edge, and have young children hold your hand, or keep them in a stroller with the brake on, "
+                 "until the train has stopped and its doors are open. Trains that don't stop can rush past with a "
+                 "strong gust, so step well back when one is announced."],
      "ask": ""},
     {"id": "transport.bus.flag_down",
      "any": ["wave", "waving", "wave down", "flag down", "flag the bus", "flag it down", "signal the driver",
@@ -47,9 +47,10 @@ ENTRIES = [
      "also": [["bus", "buses", "bus driver", "the driver"]],
      "not": ["school bus", "taxi", "cab", "uber", "lyft", "goodbye", "hello", "thank", "thanks", "wifi", "wi fi",
              "cell", "reception", "phone signal", "turn signal", "traffic signal", "traffic signals"],
-     "answers": ["Usually, yes: at many stops the bus only pulls over if someone looks ready to board, so stand at the "
-                 "stop and step forward or wave as it approaches, especially at night or where several routes share a "
-                 "stop. To get off, press the stop button or pull the cord about a block before your stop."],
+     "answers": ["Often you do: at a lot of stops the driver only pulls in if someone looks like they want that bus, "
+                 "so stand where the driver can see you and raise a hand as it comes, above all after dark or at a "
+                 "stop shared by several routes. To get off, press the stop button or pull the cord about a block "
+                 "ahead."],
      "ask": "",
      "weight": 0.1},
     {"id": "transport.bus.express_fare",
@@ -60,9 +61,10 @@ ENTRIES = [
               ["bus", "buses", "route", "routes", "service"]],
      "not": ["train", "trains", "amtrak", "acela", "rail", "subway", "metro", "flight", "airport", "shipping",
              "delivery", "mail", "checkout", "lane", "american express", "amex", "passport"],
-     "answers": ["Express buses often cost a bit more than a local ride, typically a dollar or two extra, and commuter "
-                 "express routes into big cities can run about $7. Many systems take your regular pass with a small "
-                 "step-up fare, while others need an express pass, so check your agency's fare page for that route."],
+     "answers": ["Usually a little more: express and commuter routes often charge a dollar or two above the local "
+                 "fare, and premium express buses into big cities can cost around $7. Some systems accept your "
+                 "regular pass plus a small extra charge and others want a dedicated express pass, so look up that "
+                 "route on your agency's fares page."],
      "ask": ""},
     {"id": "transport.transit.student_fares",
      "any": ["student", "students", "student discount", "student discounts", "student fare", "student fares",
@@ -74,10 +76,10 @@ ENTRIES = [
                "concession*", "lower"]],
      "not": ["flight", "flights", "plane", "airline", "airlines", "laptop", "software", "movie", "movies", "museum",
              "gym", "insurance", "amazon", "spotify", "apple", "car", "driving", "lessons", "tuition", "loan", "loans"],
-     "answers": ["Often, yes: many transit agencies offer reduced student fares or discounted semester passes, and lots "
-                 "of colleges build a free or cheap transit pass (often called a U-Pass) into student fees, so check "
-                 "your school's transportation office first. You'll usually need your student ID, and for trains look "
-                 "for youth railcards like the UK's 16-25 Railcard, which takes a third off."],
+     "answers": ["Often, yes: lots of transit agencies sell cheaper fares or term passes to students, and many "
+                 "colleges fold a free or low-cost pass (often called a U-Pass) into their fees, so ask your school's "
+                 "student services first. Bring your student ID; for trains, youth railcards such as the UK's 16-25 "
+                 "Railcard take a third off."],
      "ask": ""},
     {"id": "transport.transit.weekend_work_why",
      "any": ["track work", "trackwork", "maintenance", "repairs", "repair work", "engineering work", "closures",
@@ -87,10 +89,10 @@ ENTRIES = [
               ["why", "how come", "reason"],
               ["subway", "metro", "train", "trains", "line", "station", "tube", "rail", "railway", "transit", "tram",
                "trams", "light rail"]],
-     "answers": ["Because far fewer people ride on weekends and late at night than at weekday rush hours, so closing a "
-                 "line then disrupts the fewest riders while giving crews long, uninterrupted hours to work safely. "
-                 "Jobs like replacing track, switches or signals can't be done in the few minutes between trains, so "
-                 "the line has to be shut."],
+     "answers": ["Ridership is at its lowest on weekends and late at night, so shutting a line then affects far fewer "
+                 "people than on a weekday, and it gives crews a long unbroken stretch instead of a few minutes "
+                 "between trains. Big jobs like swapping out track, switches or signals simply can't be done with "
+                 "trains running."],
      "ask": "",
      "weight": 0.1},
     {"id": "transport.transit.project_timeline",
@@ -101,9 +103,9 @@ ENTRIES = [
                "new stations", "project", "projects", "built", "build", "building", "being built"]],
      "not": ["ride", "trip", "journey", "commute", "get to", "get from", "closed", "closure", "shut", "delay",
              "delays", "detour", "detours", "model", "lego", "toy"],
-     "answers": ["Usually 7 to 15 years from approval to opening day: planning, environmental review and lining up "
-                 "funding take several years, then tunneling and building stations take five or more, and underground "
-                 "lines in dense cities take longest. Above-ground light rail or bus rapid transit can open in 3 to 6 "
-                 "years."],
+     "answers": ["Typically a decade or so, often 7 to 15 years from the go-ahead to the first train: design, "
+                 "environmental studies and securing the money take years before digging starts, then tunnels and "
+                 "stations take another five or more, longest under dense city centers. Street-level light rail or "
+                 "bus rapid transit can be done in 3 to 6 years."],
      "ask": ""},
 ]

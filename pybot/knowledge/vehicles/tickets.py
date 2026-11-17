@@ -10,10 +10,10 @@ def _ticket_rates(turn, ctx):
         return ("No: parking tickets aren't moving violations, so they don't go on your driving record or raise your "
                 "insurance, as long as you pay them. Unpaid ones can still grow with late fees, go to collections or "
                 "block your registration renewal.")
-    return ("Probably, yes: a speeding ticket typically raises car insurance by about 20 to 25%, and a minor one like a "
-            "rolling stop by 10 to 20%, usually for three to five years until it drops off your driving record. Some "
-            "insurers forgive a first minor ticket, and many states let you take traffic school to keep the points "
-            "off, which can protect your rate.")
+    return ("Most likely, yes: insurers typically add around 20 to 25% after a speeding ticket and 10 to 20% for a "
+            "minor violation like a rolling stop, and the surcharge usually lasts three to five years, until the "
+            "violation ages off your driving record. Some insurers overlook a first minor ticket, and in many states "
+            "a defensive driving course clears the points and keeps your rate down.")
 
 
 ENTRIES = [
