@@ -35,6 +35,14 @@ Lessons from the gate:
   nicest?" gets islands. Islands, sights and gifts count as context nouns. A plain "Any tips?"
   still gets the overview.
 - "Planning a safari" is a trip cue, and "which country is best" asks for attractions.
+- Destination list asks ("popular destinations", "vacation spots", "hotspots", "where to go",
+  "which regions/areas/cities") get attractions through `_DEST_STRONG`/`_DEST_WEAK`, but only
+  when the ask names no other aspect ("spots for snorkeling" stays beaches). `_DEST_VETO`
+  keeps off-the-beaten-path, places to avoid, ski/surf/dive/nightlife/shopping asks, "spots for
+  ramen", destination weddings, Wi-Fi hotspots and yes/no verdicts ("Is Italy a good
+  destination?"). Plain nouns (cities, regions) need a trip cue or an appeal word, so "the
+  biggest cities in Japan" stays geography. A sightseeing verb before an ambiguous name ("do in
+  Paris", "stay in Paris") counts as a trip cue. On val these asks were rare: 2 replies moved.
 
 ## Trip kinds, no place named (knowledge/lists/travel_trips.py)
 

@@ -106,6 +106,7 @@ ASPECTS = [
                      r"(places|spots|sites|cities|towns|villages|parks|areas|regions) (to|i should|we should|worth) (visit|see|go|explor\w*|check out)", r"worth (visiting|seeing|a visit)",
                      r"tourist (spots|places|sites)", r"top spots", r"highlights", r"activities",
                      r"(where|which places) (should|can|could) (i|we) (go|visit)", r"what is there to (do|see)",
+                     r"where to (go|visit|head|explore)\b(?! for| to)",
                      r"(which|what) (\w+ )?(cities|city|islands?|places|parks|towns|areas|regions|countries) (should|to|would|can|are worth)",
                      r"(which|what) (\w+ )?(country|countries|city|cities|place|places|park|parks|region|regions"
                      r"|town|towns|area|areas) (is|are) (the )?(best|nicest|most beautiful|worth\w*)",
@@ -113,8 +114,33 @@ ASPECTS = [
                      r"(best|good) way to see"]),
 ]
 
+# Destination list asks that name no aspect of their own: "What are some popular destinations in
+# Italy?", "Any vacation spots you'd recommend?", "What are the tourist hotspots?". They get the
+# attractions cell (a country's cities and regions, a city's sights), but only when the ask names
+# no other aspect, so "good spots for snorkeling" stays a beach ask. The strong nouns mean a trip
+# by themselves; the plain ones need a trip cue or an appeal word ("What are the biggest cities
+# in Italy?" is geography).
+_DEST_STRONG = re.compile(r"\b(?:destinations?(?! wedding)|(?<!wifi )(?<!wi fi )(?<!mobile )(?<!personal )hot ?spots?"
+                          r"|(?:vacation|holiday|tourist|touristy|travel|getaway|sightseeing|visitor) "
+                          r"(?:spots?|places?|areas?|regions?|towns?|cities))\b")
+_DEST_WEAK = re.compile(r"\b(?:spots|places|cities|regions|areas|parts of)\b")
+_DEST_APPEAL = re.compile(r"\b(?:popular|best|top|good|great|famous|must|recommend\w*|nicest|beautiful|prettiest"
+                          r"|interesting|cool|coolest|fun|worth\w*|romantic|scenic|favou?rites?|iconic|charming"
+                          r"|picturesque|amazing|lovely|suggest\w*)\b")
+# What the attractions cell does not answer: the opposite of the classics, places to avoid,
+# activities with no cell of their own, "spots for ramen", and yes/no verdicts ("Is Italy a good
+# destination for kids?").
+_DEST_VETO = re.compile(r"\b(?:avoid\w*|beaten (?:path|track)|hidden gems?|underrated|lesser known|less (?:touristy|crowded"
+                        r"|known|visited)|non touristy|fewer tourists|undiscovered|secret|unusual|quiet\w*|crowd\w*"
+                        r"|shop|shops|shopping|surf\w*|ski|skiing|snowboard\w*|dive|diving|scuba|golf\w*|fishing"
+                        r"|nightlife|party|partying|clubs?|clubbing|bars?|pubs?|wine\w*|vineyards?|retire\w*|live"
+                        r"|living|work|study|park|parking|propos\w*|weddings?|wi ?fi|internet)\b"
+                        r"|\b(?:spots|places|areas) (?:for|to) (?!visit|see|go\b|explor|check|tour|first|famil|coupl"
+                        r"|kids|children|sightsee|honeymoon|travel|visitors)"
+                        r"|^(?:is|are|was|were|would|will|should|does|do) (?!there|you|any)")
+
 # An aspect the place has no cell for borrows this one's.
-FALLBACK = {"crafts": "souvenirs", "etiquette": "culture", "car": "transport", "islands": "attractions", "hotels": "stay"}
+FALLBACK = {"crafts":"souvenirs", "etiquette": "culture", "car": "transport", "islands": "attractions", "hotels": "stay"}
 
 # Asks that only ever mean a trip, so the place may sit anywhere in the message.
 TRIP_ASPECTS = frozenset(("best_time", "stay", "souvenirs", "crafts", "daytrips", "islands", "flight_time"))
@@ -129,7 +155,8 @@ _TRIP_PHRASE = re.compile(r"\b(on (a )?safari|on (a )?cruise|road trip|day trip|
                           r"|(planning|plan|book|booking|take|taking|doing) (a |an |my |our )?safari)\b")
 _TO_PLACE = re.compile(r"(?:^| )(?:to|visit|visiting|visited|around|exploring|explore|touring|tour|am in|are in"
                        r"|thinking about|thinking of|considering|dreaming of|planning|plan"
-                       r"|be in|(?:day|days|night|nights|week|weeks|weekend|time|honeymoon|holiday|vacation) in)"
+                       r"|be in|(?:day|days|night|nights|week|weeks|weekend|time|honeymoon|holiday|vacation) in"
+                       r"|(?:go|see|do|visit|stay|eat|explore|sightsee|spend|places|spots|destinations) in)"
                        r"(?: the)? $")
 
 # "Greek island", "Hawaiian beaches": an adjective before these means the place itself.
@@ -303,6 +330,16 @@ def _cell(pid, aspect):
     return None, 0, False
 
 
+def _dest_ask(focus, trip):
+    """True when `focus` asks for destinations in the place and names nothing the attractions
+    cell does not answer: "what are some popular destinations ?", "any vacation spots ?"."""
+    if _DEST_VETO.search(focus):
+        return False
+    if _DEST_STRONG.search(focus):
+        return True
+    return bool(_DEST_WEAK.search(focus)) and (trip or bool(_DEST_APPEAL.search(focus)))
+
+
 def _bare(text, place_words):
     """True when `text` says nothing beyond the trip itself: "any tips ?", "trip to paris"."""
     return not [w for w in text.split() if w not in GENERIC and w not in place_words and w not in TRIP_WORDS]
@@ -323,7 +360,8 @@ class TravelDestinations(object):
         flight_time = find_aspect(focus) == "flight_time"
         if (_LIVE.search(focus) and not flight_time) or _SKIP_FOCUS.search(focus) or _DEFINE_FOCUS.search(focus):
             return []
-        trip = bool(TRIP_WORDS & turn.wordset) or bool(_TRIP_PHRASE.search(turn.text))
+        trip = bool(TRIP_WORDS & turn.wordset) or bool(_TRIP_PHRASE.search(turn.text)) \
+            or bool(_DEST_STRONG.search(turn.text))
         places = find_places(turn)
         # "I live in London" / "we're moving to Spain": that place is home, not a trip.
         places = [x for x in places if not _HOME.search(" ".join(turn.words[max(0, x[0] - 3):x[0]]))]
@@ -344,6 +382,10 @@ class TravelDestinations(object):
         # "Is street food safe in Thailand?" asks about safety, whatever it names first.
         if turn.qtype == "yesno" and _SAFE.search(focus):
             aspect = "safety"
+        # "What are some popular destinations?" names no aspect but means the place's highlights;
+        # a destination noun is a trip cue of its own.
+        if aspect is None and _dest_ask(focus, trip):
+            aspect, trip = "attractions", True
         # A bare ask ("What are my options?") takes its aspect from the rest of the message, and so
         # does a list ask that points back at an earlier noun ("Which ones are worth it?").
         bare = _bare(focus, place_words)
