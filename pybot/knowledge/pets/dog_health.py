@@ -89,10 +89,14 @@ ENTRIES = [
              "licks paws", "licking his feet", "licks his feet", "licking her feet", "chews his paws",
              "chewing his paws", "chews her paws", "chewing her paws", "paw licking", "licking its paws",
              "itch", "itches", "itchy", "itching", "scratch", "scratches", "scratching", "hot spot*", "rash",
-             "red skin", "dry skin", "flaky skin", "dandruff", "losing hair", "hair loss", "bald spot*"],
+             "red skin", "dry skin", "flaky skin", "dandruff", "losing hair", "hair loss", "bald spot*",
+             "allergies", "allergy symptoms", "seasonal allerg*", "skin allerg*"],
      "also": [DOG],
      "not": NOT_DOG + ["door", "doors", "furniture", "couch", "sofa", "floor", "floors", "carpet", "car",
-                       "scratch me", "scratches me", "scratched me", "cat", "cats", "kitten", "kittens"],
+                       "scratch me", "scratches me", "scratched me", "cat", "cats", "kitten", "kittens",
+                       "i am allergic", "allergic to dogs", "allergic to my dog", "allergic to him", "allergic to her",
+                       "my allergies", "is allergic to", "are allergic to", "food allerg*", "elimination diet",
+                       "hypoallergenic"],
      "answers": ["Constant scratching, licking or chewing at the paws is most often fleas or an allergy to something "
                  "like pollen, grass or an ingredient in the food. Check the coat for fleas or black specks, keep your "
                  "dog on a monthly flea preventive, and wipe their paws after walks. If it lasts more than a week, or "
@@ -153,6 +157,62 @@ ENTRIES = [
                  "like tea tree, are toxic to pets. What does help without chemicals is a fine flea comb every day, "
                  "washing bedding in hot water, and vacuuming daily for a couple of weeks to catch eggs. For an actual "
                  "infestation, a vet-recommended preventive is the safest way to break the cycle."],
+     "ask": ""},
+    {"id": "pets.dogs.heartworm",
+     "any": ["heartworm*", "heart worm*"],
+     "also": [DOG + ["heartworm*", "heart worm*"]],
+     "not": NOT_DOG + ["cat", "cats", "kitten", "kittens"],
+     "answers": ["Heartworm spreads through mosquito bites, so give a vet-prescribed preventive every month all year, "
+                 "such as Heartgard, Interceptor or an all-in-one chew like Simparica Trio, and have your vet do a "
+                 "blood test once a year. Prevention is far easier than treatment, which takes months of injections "
+                 "and strict rest. Coughing, tiring easily on walks or weight loss need a vet check."],
+     "ask": ""},
+    {"id": "pets.dogs.ate_something",
+     "any": ["ate something", "ate a", "ate some", "ate my", "ate the", "swallowed", "got into the", "got into my",
+             "chewed up a", "might have eaten", "may have eaten", "has eaten", "just ate", "ate part of"],
+     "also": [DOG, ["vomit*", "throwing up", "threw up", "throws up", "sick", "lethargic", "not eating",
+                    "diarrh*", "what should i do", "what do i do", "worried", "bad", "toxic", "poison*",
+                    "emergency", "drooling", "shaking"]],
+     "not": NOT_DOG + ["chocolate", "grape*", "raisin*", "xylitol", "onion*", "garlic", "grass", "poop"],
+     "answers": ["If your dog ate something toxic or a non-food object and is vomiting, call your vet or a pet poison "
+                 "line now, such as ASPCA Animal Poison Control (888-426-4435), with what and how much they ate and "
+                 "their weight. Don't make them vomit unless a vet tells you to. Repeated vomiting, a swollen belly, "
+                 "straining, weakness or not keeping water down are emergencies."],
+     "ask": "Do you know what they ate?"},
+    {"id": "pets.dogs.swimming",
+     "any": ["swim", "swims", "swimming", "lake", "lakes", "river", "pond", "beach", "ocean", "pool", "water safety"],
+     "also": [DOG, ["safe", "okay", "ok", "dangerous", "risk*", "tips", "should i", "can my dog", "can dogs",
+                    "worried", "careful", "teach", "learn"]],
+     "not": NOT_DOG + ["life jacket*", "life vest*", "pool party", "car", "drinking water",
+                       "water bowl*"],
+     "weight": 0.15,  # beats the sports module's swimming safety cell (0.8), which is for people
+     "answers": ["Most dogs can swim safely with a few precautions: skip water with green scum or a blue-green algae "
+                 "warning, which can be deadly, avoid strong currents, and use a dog life jacket for boating or "
+                 "weak swimmers. Bring fresh drinking water so they don't gulp lake or sea water, rinse them off "
+                 "afterwards, and dry their ears to prevent infections."],
+     "ask": "Is your dog a confident swimmer?"},
+    {"id": "pets.dogs.depressed",
+     "any": ["depressed", "depression", "sad", "down", "grieving", "mourning", "mopey", "listless", "unhappy",
+             "not himself", "not herself", "lost interest"],
+     "also": [DOG],
+     "not": NOT_DOG + ["died", "passed away", "put down", "put to sleep", "lie down", "lies down", "lay down",
+                       "sit down", "calm down", "settle down", "cool down", "slow down", "slowing down", "down the",
+                       "down stairs", "downstairs", "up and down", "i am sad", "i feel sad", "i am depressed",
+                       "makes me sad", "my depression", "when i leave", "alone", "jump*"],
+     "answers": ["A down dog often sleeps more, loses interest in walks, play or food, hides or gets clingy, usually "
+                 "after a change like a move, a new schedule or losing a companion. Keep the routine steady, add "
+                 "short walks somewhere new, play and puzzle toys, and reward any spark of interest. If it lasts more "
+                 "than a week or two, or comes with not eating, see your vet to rule out pain or illness."],
+     "ask": "Has anything changed at home lately?"},
+    {"id": "pets.dogs.happy_signs",
+     "any": ["happy", "happiness", "content", "enjoying", "loves me", "love me", "likes me", "bonded", "trusts me"],
+     "also": [DOG, ["how do i know", "how can i tell", "how to tell", "how do you know", "signs", "is my dog",
+                    "tell if", "know if"]],
+     "not": NOT_DOG + ["make my dog happy", "keep my dog happy", "make him happy", "make her happy"],
+     "answers": ["A happy dog has a relaxed body and face, soft eyes, a loose, wiggly tail wag and ears in their "
+                 "natural position, and often leans on you, rolls over for belly rubs or brings you toys. Eating "
+                 "well, sleeping soundly and wanting to play are good signs too. Lip licking, yawning, a tucked tail "
+                 "or whale eye, showing the whites, mean they're stressed."],
      "ask": ""},
     {"id": "pets.dogs.vaccines",
      "any": ["vaccin*", "shots", "jabs", "booster*", "rabies", "parvo*", "distemper", "kennel cough", "lepto*",

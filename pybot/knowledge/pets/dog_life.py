@@ -77,6 +77,98 @@ ENTRIES = [
                  "bed as a safe spot, short walks and few visitors, and start reward-based training gently. Ask the "
                  "shelter about their history, and book a vet check in the first week."],
      "ask": "How long have you had them, or are you still deciding?"},
+    {"id": "pets.dogs.owner_allergies",
+     "any": ["i am allergic", "allergic to dogs", "allergic to my dog", "my allergies", "is allergic to dogs",
+             "are allergic to dogs", "allergic to pet*", "pet allerg*", "dog allerg*", "sneeze around dogs",
+             "allergies to dogs"],
+     "also": [DOG + ["allergic to pet*", "pet allerg*"]],
+     "not": NOT_DOG + ["my dog is allergic", "my dog has allergies", "food allerg*"],
+     "answers": ["No dog is fully allergen-free, but low-shedding breeds like poodles, bichons, schnauzers, Portuguese "
+                 "water dogs and their crosses bother many allergic people less. Spend time with the breed before "
+                 "committing, keep the dog out of your bedroom, run a HEPA air purifier, and bathe them every week or "
+                 "two. An allergist can test you and talk about allergy shots."],
+     "ask": "How bad are your allergies usually?"},
+    {"id": "pets.dogs.insurance",
+     "any": ["insurance", "insure", "insured", "insurer*"],
+     "also": [DOG + ["pet insurance"]],
+     "not": NOT_DOG + ["home insurance", "car insurance", "health insurance", "renters insurance", "life insurance",
+                       "cat", "cats", "cat's", "kitten", "kittens"],
+     "answers": ["Pet insurance is worth it if a sudden $2,000 to $5,000 vet bill would be hard to cover. "
+                 "Accident-and-illness plans usually cost about $30 to $70 a month for a dog, more for big or "
+                 "older dogs, and it's best to buy while they're young, since pre-existing conditions aren't covered. "
+                 "Compare deductibles, reimbursement rates and yearly limits, or save the same amount in a pet fund "
+                 "instead."],
+     "ask": "How old is your dog?"},
+    {"id": "pets.dogs.new_baby",
+     "any": ["baby", "newborn", "expecting", "pregnant", "new arrival"],
+     "also": [DOG, ["prepare", "preparing", "ready", "introduc*", "meet", "adjust", "around", "react", "safe",
+                    "jealous", "how do i", "how can i", "tips", "coming", "due", "on the way", "arrive*"]],
+     "not": NOT_DOG + ["my dog is pregnant", "dog is pregnant", "pregnant dog", "puppies", "litter", "fur baby",
+                       "baby teeth", "baby gate*", "baby food", "like a baby"],
+     "answers": ["Start a few months ahead: set up the nursery early, practice new routines and walks with the "
+                 "stroller, and play recordings of baby sounds at low volume while giving treats. Bring home a "
+                 "blanket with the baby's scent before the first meeting, keep that meeting calm and leashed, and "
+                 "give your dog attention when the baby is around, so good things happen then. Never leave them "
+                 "alone together."],
+     "ask": "How does your dog usually do with kids?"},
+    {"id": "pets.dogs.rental",
+     "any": ["dog friendly apartment*", "pet friendly apartment*", "pet friendly rental*", "dog friendly rental*",
+             "pet friendly place*", "dog friendly place to live", "apartment that allows", "landlord*",
+             "renting with", "rent with", "pet deposit", "pet rent", "pet policy", "lease", "apartment hunting",
+             "rentals"],
+     "also": [DOG + ["pet friendly apartment*", "pet friendly rental*", "pet deposit", "pet rent", "pet policy"]],
+     "not": NOT_DOG + ["near me", "in my area", "hotel*", "vacation*", "airbnb"],
+     "answers": ["Filter listings for pet-friendly rentals and ask early about breed or weight limits, pet deposits "
+                 "and monthly pet rent. A short pet resume with vaccination records, a reference from a past landlord "
+                 "and proof of training or renters insurance helps a lot. Private landlords are often more flexible "
+                 "than big complexes, and get the pet clause in writing in your lease."],
+     "ask": "How big is your dog?"},
+    {"id": "pets.dogs.moving",
+     "any": ["moving", "move", "relocat*", "new house", "new home", "new apartment", "new place"],
+     "also": [DOG, ["adjust", "settle", "help him", "help her", "help my dog", "help them", "cope", "stress*",
+                    "worried", "tips", "prepare", "preparing", "how do i", "how can i", "after the move", "anxious"]],
+     "not": NOT_DOG + ["new puppy", "new dog", "just adopted", "brought home", "bring home", "rehom*", "adopt*",
+                       "move around", "moves around", "will not move", "does not move", "can not move",
+                       "move his", "move her", "bowel", "bowels"],
+     "answers": ["Keep your dog's routine as normal as you can while you pack, and on moving day keep them in a quiet "
+                 "room or with a friend so they can't slip out. At the new place, set up their bed, bowls and toys "
+                 "first, walk the new neighborhood together, and stick to the usual meal and walk times. Update the "
+                 "microchip and ID tag with your new address."],
+     "ask": "Is it a big move, or just across town?"},
+    {"id": "pets.dogs.second_dog",
+     "any": ["second dog", "another dog", "two dogs", "a friend for my dog", "a companion for my dog",
+             "a buddy for my dog", "a dog a friend", "get my dog a friend", "a playmate"],
+     "also": [DOG, ["should i", "get", "getting", "adopt", "adopting", "add", "adding", "good idea", "worth",
+                    "thinking", "considering", "want"]],
+     "not": NOT_DOG + ["introduc*", "meet", "fight*", "get along", "walk two dogs", "feeding two"],
+     "answers": ["A second dog can be great company if your first is social, well trained and at least a year or two "
+                 "old, and you have the time and budget for two. Opposite sexes and similar energy levels usually "
+                 "match best. Let them meet on neutral ground before you commit, and plan separate feeding spots and "
+                 "some one-on-one time with each."],
+     "ask": "How does your dog get on with other dogs now?"},
+    {"id": "pets.dogs.family_breeds",
+     "any": ["kids", "kid", "children", "child", "family", "families", "toddler*", "baby"],
+     "also": [DOG, ["breed", "breeds", "kind of dog", "type of dog", "best dog", "good dog", "dog is best",
+                    "dog is good", "dogs are good", "dogs are best", "family dog*"]],
+     "not": NOT_DOG + ["names", "name", "allerg*", "hypoallergenic", "apartment*", "small dog*", "senior*",
+                       "elderly", "trainer*"],
+     "answers": ["Great family dogs include Labrador and golden retrievers, beagles, Cavalier King Charles spaniels, "
+                 "standard poodles, boxers and Bernese mountain dogs, plus calm adult rescues whose temperament is "
+                 "known. Look for a patient, sturdy, people-loving dog, avoid tiny breeds with toddlers, and match "
+                 "the energy level to how active your family is. Always supervise young kids with any dog."],
+     "ask": "How old are your kids?"},
+    {"id": "pets.dogs.puppy_gift",
+     "any": ["christmas", "for a gift", "as a gift", "as a present", "for a present", "surprise", "for his birthday",
+             "for her birthday", "for my son", "for my daughter", "for my kids", "for my wife", "for my husband",
+             "for my girlfriend", "for my boyfriend"],
+     "also": [PUPPY + ["dog", "a dog"], ["get", "getting", "give", "giving", "buy", "buying", "good idea", "should i"]],
+     "not": NOT_DOG + ["toy*", "treat*", "bed", "collar", "leash", "name*", "costume*", "sweater*", "gift for a",
+                       "gift for my dog", "gifts for dog", "for my dog"],
+     "answers": ["A puppy as a gift works only if the whole household wants one and is ready for 10 to 15 years of "
+                 "care. The holidays are hectic for a new puppy, so a popular option is to give a leash, a toy and a "
+                 "'coming soon' card, then pick the puppy together and bring them home in a calmer week. Never "
+                 "surprise someone who hasn't chosen to have a dog."],
+     "ask": "Is everyone in the house on board?"},
     {"id": "pets.dogs.vet_frequency",
      "any": ["how often", "how many times", "once a year", "twice a year", "every year", "regular check*",
              "yearly", "annual"],

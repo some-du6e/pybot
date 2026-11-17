@@ -69,6 +69,15 @@ class DogEntriesTest(unittest.TestCase):
         ("Which sports are good for an energetic australian shepherd?", "pets.dogs.dog_sports"),
         ("Can you recommend a book on puppy training?", "pets.dogs.training_books"),
         ("Our pup's first birthday is Saturday. How should we celebrate?", "pets.dogs.birthday"),
+        ("Do I really need to give my dog heartworm pills in winter?", "pets.dogs.heartworm"),
+        ("My husband is allergic to dogs. Is there any breed we could live with?", "pets.dogs.owner_allergies"),
+        ("Is it safe to let my lab swim in the river?", "pets.dogs.swimming"),
+        ("Is it worth paying for insurance for a new puppy?", "pets.dogs.insurance"),
+        ("We have a baby on the way. How do we get our beagle ready?", "pets.dogs.new_baby"),
+        ("We're relocating across the country with our two dogs. Any tips?", "pets.dogs.moving"),
+        ("Should we adopt a second dog so ours isn't lonely?", "pets.dogs.second_dog"),
+        ("Our dog got into the trash and has been vomiting all morning.", "pets.dogs.ate_something"),
+        ("Is giving a puppy as a Christmas present a good idea?", "pets.dogs.puppy_gift"),
     ]
 
     def test_each_case_reaches_its_entry(self):
@@ -104,6 +113,10 @@ class DogNearMissTest(unittest.TestCase):
         "I'm looking for a good children's book about a dog.",
         "What's the best camera for taking photos of my dog?",
         "My son wants to try a new sport this fall. Any ideas?",
+        "Is pet insurance worth it for my cat?",
+        "I'm moving to a new city for work. Any tips for making friends?",
+        "I'm thinking of getting my wife a necklace for Christmas.",
+        "I'm worried about computer worms. How do I protect my laptop?",
     ]
 
     def test_near_misses_skip_dog_entries(self):

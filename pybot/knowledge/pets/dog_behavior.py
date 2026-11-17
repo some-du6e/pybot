@@ -158,7 +158,9 @@ ENTRIES = [
     {"id": "pets.dogs.aggression",
      "any": ["aggress*", "growl*", "snarl*", "snaps at", "snapping", "bit someone", "bit me", "bit my", "bit a",
              "bitten", "attack*", "reactive", "lunges at", "fights", "fighting", "resource guard*", "guards his",
-             "guards her", "does not like other dogs", "hates other dogs", "barks at other dogs"],
+             "guards her", "does not like other dogs", "hates other dogs", "barks at other dogs",
+             "barking at other dogs", "barks at strangers", "barking at strangers", "barks at people",
+             "barking at people", "lunges and barks", "barks and lunges"],
      "also": [DOG],
      "not": NOT_DOG + ["cat", "cats", "kitten", "kittens"],
      "answers": ["Growling, snapping or lunging is usually fear or guarding, so first spot the trigger, such as other "

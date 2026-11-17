@@ -35,6 +35,16 @@ ENTRIES = [
                  "with a cup or scale, and adjust if they gain or lose. Count treats too and keep them under 10% of "
                  "daily calories."],
      "ask": "How much does your dog weigh?"},
+    {"id": "pets.dogs.senior_food",
+     "any": ["senior dog food", "senior food", "senior formula", "food for my senior", "food for my older",
+             "food for an older", "food for a senior", "food for my old", "older dog food"],
+     "also": [DOG + ["senior dog food", "older dog food"]],
+     "not": NOT_DOG,
+     "answers": ["Look for a complete senior formula with a named meat first, a little less fat and fewer calories if "
+                 "your dog is slowing down, plenty of fiber, and joint support like glucosamine and omega-3s. Hill's "
+                 "Science Diet Adult 7+, Purina Pro Plan Senior and Royal Canin Aging are well-tested picks. Dogs with "
+                 "kidney or dental problems may need a vet diet or softer food, so ask at their senior check-up."],
+     "ask": "How old is your dog, and any health issues?"},
     {"id": "pets.dogs.adult_food_switch",
      "any": ["switch to adult", "switching to adult", "adult food", "adult dog food", "change to adult",
              "move to adult", "stop puppy food", "off puppy food", "puppy food until", "stop feeding puppy food",
