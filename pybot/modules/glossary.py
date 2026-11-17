@@ -69,6 +69,11 @@ _ASKS = (
     ("explain", re.compile(r".*(?:^| )(?:can|could|would) you (?:please )?explain (?P<s>.+?)(?: to me)?$")),
     ("def", re.compile(r".*(?:^| )what (?:exactly |actually |really )?(?:is|are|was|were) (?P<s>.+)$")),
 )
+
+# A pattern that starts with ".*" matches from the start of the sentence whenever it matches
+# at all (sentences hold no newline), so match() finds the same span as search() would. It
+# skips search()'s retry from every position, which made each miss quadratic in its length.
+_FINDERS = tuple((mode, rx.match if rx.pattern.startswith(".*") else rx.search) for mode, rx in _ASKS)
 _SCORE_CAP = {"explain": 0.70}
 
 _LEAD = re.compile(r"^(?:(?:a|an|the|exactly|actually|really|so called|word|term|phrase|expression|concept of|"
@@ -286,8 +291,8 @@ class Glossary(object):
     def _from_sentences(self, sentences, wordset):
         for i in range(len(sentences) - 1, -1, -1):
             s = sentences[i]
-            for mode, rx in _ASKS:
-                m = rx.search(s)
+            for mode, find in _FINDERS:
+                m = find(s)
                 if not m:
                     continue
                 if mode == "it":

@@ -206,11 +206,11 @@ class _Phrase(object):
 class _Row(object):
     __slots__ = ("id", "any", "also", "not_", "answers", "weight", "now", "pick", "vocab", "phrase_words")
 
-    def __init__(self, raw, source):
+    def __init__(self, raw, source, phrase=_Phrase):
         self.id = raw.get("id") or source
-        self.any = [p for p in (_Phrase(t) for t in raw.get("any", ())) if p.text]
-        self.also = [[_Phrase(p) for p in group] for group in raw.get("also", ())]
-        self.not_ = [_Phrase(p) for p in raw.get("not", ())]
+        self.any = [p for p in (phrase(t) for t in raw.get("any", ())) if p.text]
+        self.also = [[phrase(p) for p in group] for group in raw.get("also", ())]
+        self.not_ = [phrase(p) for p in raw.get("not", ())]
         self.answers = list(raw.get("answers", ()))
         self.weight = max(-0.05, min(0.05, float(raw.get("weight", 0.0))))
         self.now = raw.get("now", "")
@@ -240,20 +240,34 @@ def _routing_words(stems, rows):
     vocab = set()
     for row in rows:
         vocab |= row.vocab
+    stems = set(stems)
+    starting = {}  # stem -> the vocab words that begin with it, found in one pass over vocab
+    for w in vocab:
+        for k in range(len(w) + 1):
+            if w[:k] in stems:
+                starting.setdefault(w[:k], []).append(w)
     out = set()
     for stem in stems:
         out.update(stem + e for e in _ENDINGS)
         if stem.endswith(("e", "y")):
             out.update(stem[:-1] + e for e in ("ing", "ies", "ied", "ier", "iest", "ion", "ions"))
-        out.update(w for w in vocab if w.startswith(stem))
+        out.update(starting.get(stem, ()))
     return out
 
 
 def _load():
     rows = []
+    made = {}  # the same trigger lists recur across rows; a phrase never changes once built
+
+    def phrase(raw):
+        p = made.get(raw)
+        if p is None:
+            p = made[raw] = _Phrase(raw)
+        return p
+
     for mod in registry._walk("pybot.knowledge"):
         for raw in getattr(mod, "LISTS", ()):
-            row = _Row(raw, mod.__name__)
+            row = _Row(raw, mod.__name__, phrase)
             if row.any and row.answers:
                 rows.append(row)
     df = {}

@@ -12,7 +12,7 @@ Per reply, 599 dev prompts, measured with each module's `propose()` wrapped in
 | knowledge | 3.4 ms | 1.0 ms |
 | fallback | 2.6 ms | 0.3 ms |
 | examples | 1.4 ms | 0.6 ms |
-| glossary | 0.8 ms | 0.8 ms |
+| glossary | 0.8 ms | 0.1 ms |
 | make_turn | 0.3 ms | 0.3 ms |
 
 Everything else is under 0.2 ms. `fallback.rank()` runs up to three times a turn (fallback
@@ -35,3 +35,21 @@ in your worktree's git-ignored `.swarm/` folder, time each `Bot(seed=i).reply(p)
 - Both only skip what cannot match. `tests/test_speed_index.py` compares them with a full
   scan. If you change how triggers match (`_Phrase.match`, `_fragment`), keep
   `fixed_words` / `_needs` in step, or that test fails.
+
+## Regexes that start with `.*`
+
+`search()` retries such a pattern from every position, so a miss costs time quadratic in the
+message length; glossary's `_ASKS` cost 1 ms a turn that way. When it matches at all it also
+matches from position 0 (no newlines in a normalized sentence), so `glossary._FINDERS` calls
+`match()` on them instead. Do the same for any new `.*` pattern you search with.
+
+## Warm-up
+
+`warm()` was 6.3 s of CPU (the gate's "import" time, paid by every eval and test process):
+examples 3.2 s, knowledge 1.5 s, fallback 0.7 s. Now 3.3 s. Two things did it:
+
+- `examples._routing_words` checked every vocab word against every starred stem (8 million
+  `startswith` calls); it now collects the words for each stem in one pass.
+- knowledge and examples build each distinct trigger string once and share the `_Phrase`
+  (138k knowledge phrases are 34k distinct strings: the same `not` lists recur). Phrases
+  never change after they are built; keep it that way.

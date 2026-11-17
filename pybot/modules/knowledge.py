@@ -78,11 +78,11 @@ def _matches_any(phrases, split, turn, seen, words):
 class _Entry(object):
     __slots__ = ("id", "any", "also", "not_", "answers", "weight", "also_split", "not_split")
 
-    def __init__(self, e):
+    def __init__(self, e, phrase=_Phrase):
         self.id = e.get("id") or e.get("source", "?")
-        self.any = [_Phrase(p) for p in e.get("any", ())]
-        self.also = [[_Phrase(p) for p in group] for group in e.get("also", ())]
-        self.not_ = [_Phrase(p) for p in e.get("not", ())]
+        self.any = [phrase(p) for p in e.get("any", ())]
+        self.also = [[phrase(p) for p in group] for group in e.get("also", ())]
+        self.not_ = [phrase(p) for p in e.get("not", ())]
         self.answers = list(e.get("answers", ()))
         self.weight = max(-0.2, min(0.2, float(e.get("weight", 0.0))))
         self.also_split = [_split(group) for group in self.also]
@@ -107,7 +107,15 @@ class Knowledge(object):
         """Index each trigger phrase under its rarest exact word (or, for a single starred word,
         its prefix), so common words like "how" or "my" do not make every entry a candidate.
         Built in locals and published at the end, so an interrupted load leaves nothing half-built."""
-        entries = [e for e in (_Entry(raw) for raw in registry.knowledge_entries()) if e.any and e.answers]
+        made = {}  # the same `not` lists recur in hundreds of entries; a phrase never changes once built
+
+        def phrase(raw):
+            p = made.get(raw)
+            if p is None:
+                p = made[raw] = _Phrase(raw)
+            return p
+
+        entries = [e for e in (_Entry(raw, phrase) for raw in registry.knowledge_entries()) if e.any and e.answers]
         df = {}
         for e in entries:
             for p in e.any:

@@ -5,7 +5,7 @@ import unittest
 
 from pybot.core.bot import warm
 from pybot.core.types import Context
-from pybot.modules import fallback, knowledge
+from pybot.modules import examples, fallback, glossary, knowledge
 from pybot.understanding.normalize import make_turn
 
 MESSAGES = [
@@ -117,6 +117,30 @@ class SpeedIndexTest(unittest.TestCase):
         turn = make_turn("how do i keep my sourdough starter alive")
         self.assertLess(len(knowledge.MODULE._candidates(turn)), len(knowledge.MODULE._entries) // 4)
         self.assertLess(len(fallback.MODULE._candidates(turn.text)), len(fallback.MODULE._topics) // 4)
+
+    def test_glossary_finders_match_search(self):
+        """match() on a ".*" pattern finds exactly what search() finds, groups included."""
+        sentences = ["i was wondering what is a lever", "what does it mean", "what is it used for",
+                     "have you ever heard of a sundial", "so what is the point of a fuse in a plug",
+                     "can you tell me what a carburetor is", "how does a dishwasher work", "hello there",
+                     "what is what is a kayak", "define photosynthesis", ""]
+        for (mode, rx), (_, find) in zip(glossary._ASKS, glossary._FINDERS):
+            for s in sentences:
+                a, b = rx.search(s), find(s)
+                self.assertEqual(a and (a.span(), a.groupdict()), b and (b.span(), b.groupdict()), (rx.pattern, s))
+
+    def test_routing_words_same_as_scan(self):
+        class Row(object):
+            vocab = frozenset("garden gardens gardening guard tent tenth tents pie piece".split())
+        stems = ["garden", "tent", "pie", "zz"]
+        vocab = Row.vocab
+        scan = set()
+        for stem in stems:
+            scan.update(stem + e for e in examples._ENDINGS)
+            if stem.endswith(("e", "y")):
+                scan.update(stem[:-1] + e for e in ("ing", "ies", "ied", "ier", "iest", "ion", "ions"))
+            scan.update(w for w in vocab if w.startswith(stem))
+        self.assertEqual(examples._routing_words(stems, [Row()]), scan)
 
     def test_tokens_split_question_marks(self):
         self.assertIn("dogs", fallback._tokens("my dogs?"))
