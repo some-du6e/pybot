@@ -1,6 +1,6 @@
 """Family list rows that turn on who the list is for or which occasion it names, where the general
 row gave the wrong audience: kids' and teens' birthday parties (the general row suggests a
-restaurant dinner with friends), teens' summer (not sprinklers and sidewalk chalk), a preschool or
+restaurant dinner with friends; teens have family.teen_birthday in lists_occasions.py), teens' summer (not sprinklers and sidewalk chalk), a preschool or
 kindergarten graduation (not money toward college), New Year's Eve (not the Christmas list),
 costumes for a whole family, questions for parents, and volunteering together.
 See lists.py for how rows rank.
@@ -42,16 +42,6 @@ LISTS = [
                  "Minecraft, a backyard party with a bounce house or water slide, a trampoline park or bowling "
                  "party, a craft or cupcake-decorating party, and a pizza-and-movie sleepover for older kids. Two "
                  "hours is plenty, with games like freeze dance, a treasure hunt and a piñata."]},
-    {"id": "family.teen_birthday_parties",
-     "any": ["birthday party", "birthday parties", "birthday idea*", "party idea*", "party theme*", "theme*",
-             "parties", "party", "birthday*", "ways to celebrate"],
-     "also": [_PARTY, TEENS],
-     "not": _GROWN + ["surprise", "gift*", "present*", "cake*", "food", "foods", "snack*", "graduat*", "prom",
-                      "homecoming"],
-     "answers": ["Teen party favorites are a sleepover with movies, face masks or video games, bowling, laser tag, an "
-                 "escape room or trampoline park, a backyard bonfire with s'mores, a karaoke or dance party, a "
-                 "pool party, or a day trip with a few close friends. Let them plan it with you, since for teens "
-                 "who's invited matters most."]},
     # ---- teens' summer
     {"id": "family.teen_summer",
      "any": ["summer activit*", "summer fun", "summer ideas", "things to do this summer", "things to do in summer",

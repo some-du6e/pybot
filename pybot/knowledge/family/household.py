@@ -71,6 +71,9 @@ ENTRIES = [
     {"id": "family.household.therapy",
      "any": ["family therapy", "family therapist", "family counseling", "family counselor", "family counselling",
              "family counsellor"],
+     # The exact phrase is specific; without this the mental-health verdict (0.60) answered "Would family
+     # counseling help us?" with talk about CBT for anxiety.
+     "weight": 0.15,
      "answers": ["A family therapist helps relatives talk and solve problems together, like conflict, divorce, a "
                  "blended family, grief or a child's behavior, by spotting unhelpful patterns and teaching better "
                  "ways to communicate. Sessions are usually weekly for a few months; look for a licensed marriage "

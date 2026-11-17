@@ -81,9 +81,10 @@ LISTS = [
      "answers": [ELDER_BIRTHDAY]},
     {"id": "family.teen_birthday",
      "any": ["birthday*", "party idea*"],
-     "also": [["sweet 16", "sweet sixteen", "13th", "16th", "18th", "turning 13", "turning 14", "turning 15",
-               "turning 16", "turning 17", "turning 18", "teen", "teens", "teenager", "teenager's", "teen's",
-               "tween", "tweens"]],
+     "also": [["sweet 16", "sweet sixteen", "13th", "14th", "15th", "16th", "17th", "18th", "turning 13", "turning 14",
+               "turning 15", "turning 16", "turning 17", "turning 18", "turns 13", "turns 14", "turns 15", "turns 16",
+               "turns 17", "13 year old", "14 year old", "15 year old", "16 year old", "17 year old", "teen", "teens",
+               "teenager", "teenagers", "teenager's", "teen's", "teenage", "tween", "tweens"]],
      "not": ["gift*", "present*", "cake*", "card"],
      "weight": 0.03,
      "answers": ["Teens usually love a small party with close friends: a pizza and movie night, a sleepover, an "

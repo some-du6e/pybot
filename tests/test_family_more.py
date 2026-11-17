@@ -88,7 +88,7 @@ class FamilyMoreTest(unittest.TestCase):
     def test_lists_by_age_and_occasion(self):
         self.check([
             ("My twins are turning seven. Any ideas for their birthday party?", "family.kids_birthday_parties"),
-            ("My son turns 14 next month. Any party ideas?", "family.teen_birthday_parties"),
+            ("My son turns 14 next month. Any party ideas?", "family.teen_birthday"),
             ("What are some fun summer activities for my teenager?", "family.teen_summer"),
             ("What are some New Year's Eve ideas for families with young kids?", "family.new_years_eve"),
             ("Any ideas for a group costume for our family of four?", "family.family_costumes"),

@@ -84,9 +84,10 @@ ENTRIES = [
      "weight": 0.05,
      "ask": "Are you close with yours?"},
     {"id": "family.cousins.close",
+     # "things to do with my cousins" is a list ask: family.cousin_activities (lists.py) answers it
      "any": ["get to know", "closer", "close to", "bond*", "connect*", "stay close", "keep close", "keep in touch",
-             "stay in touch", "hang out", "spend time", "spend more time", "things to do", "do together",
-             "get together", "see each other more", "see them more", "relationship with"],
+             "stay in touch", "keeping in touch", "staying in touch", "staying close", "hang out", "spend time",
+             "spend more time", "get together", "see each other more", "see them more", "relationship with"],
      "also": [_COUSIN],
      "not": ["marry", "marrying", "married", "dating", "date my", "crush", "related to", "what is a", "second cousin is",
              "once removed", "family tree", "fell out", "falling out", "fight*", "argu*", "estranged", "reconnect*",
