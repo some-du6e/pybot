@@ -145,4 +145,26 @@ ENTRIES = [
                  "neighbor to collect them, and have someone mow or shovel if you're gone long. Lock every door and "
                  "window, set any alarm or cameras, and save the vacation photos for social media until you're back. "
                  "Unplug electronics and turn off the main water valve so a leak can't flood the house."]},
+
+    {"id": "home.safety.camera_placement",
+     "any": ["security camera*", "home camera*", "doorbell camera*", "outdoor camera*", "indoor camera*", "cctv",
+             "surveillance camera*", "home security camera*"],
+     "also": [["where", "place", "placement", "put", "position", "mount", "mounting", "install*", "angle", "height",
+               "high"]],
+     "not": ["car", "dash cam*", "baby monitor", "nanny cam*", "privacy", "hack*", "legal", "neighbor*", "neighbour*"],
+     "answers": ["Cover the front door first, since most break-ins start there, then the back door, the garage and any "
+                 "ground-floor windows hidden from the street. Mount outdoor cameras about 2.5 to 3 meters (8 to 10 feet) "
+                 "high, out of easy reach but low enough to see faces, and inside, point one at the main hallway or "
+                 "stairs. Keep lenses out of direct sun and off your neighbors' windows."]},
+    {"id": "home.safety.pet_safe_plants",
+     "any": ["safe for cats", "safe for dogs", "safe for pets", "safe for my cat", "safe for my dog", "safe for my cats",
+             "safe for my dogs", "pet safe", "pet friendly", "cat safe", "dog safe", "cat friendly", "dog friendly",
+             "non toxic", "nontoxic", "toxic to cats", "toxic to dogs", "toxic to pets", "poisonous to cats",
+             "poisonous to dogs", "poisonous to pets", "bad for cats", "bad for dogs"],
+     "also": [["plant", "plants", "houseplant", "houseplants", "house plants", "flowers", "succulent*", "indoor plants"]],
+     "not": ["food", "fertilizer", "pesticide*", "weed killer", "chocolate"],
+     "answers": ["Safe picks include spider plants, Boston ferns, calatheas and prayer plants, parlor and areca palms, "
+                 "peperomia, African violets, haworthia and herbs like basil and rosemary. Avoid lilies above all, "
+                 "which can be deadly to cats, plus pothos, philodendron, snake plants, aloe, monstera, peace lilies, "
+                 "sago palms and ZZ plants, which range from mouth irritation to serious poisoning."]},
 ]

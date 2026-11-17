@@ -101,4 +101,41 @@ ENTRIES = [
                  "resetting a tripped breaker, re-caulking a tub and swapping a light fixture with the power off. "
                  "A basic kit of screwdrivers, a hammer, pliers, a tape measure, a level and a utility knife covers "
                  "most of them."]},
+
+    {"id": "home.repair.stripped_screw",
+     "any": ["stripped screw*", "screw is stripped", "screw stripped", "stripped the screw", "stripped a screw",
+             "stripped head", "screw head is stripped", "screw will not come out", "screw does not come out",
+             "stuck screw", "remove a screw", "get a screw out", "stripped screw hole*", "screw hole is stripped",
+             "screw keeps spinning", "screw just spins", "screw spins", "rounded screw", "screw head is rounded"],
+     "not": ["car", "laptop", "phone", "glasses", "eyeglasses"],
+     "answers": ["Press a wide rubber band flat between the screwdriver and the screw head for extra grip, then push hard "
+                 "while turning slowly. If that fails, tap a slightly bigger bit into the head, or use a cheap screw "
+                 "extractor bit in a drill set to reverse. For a stripped hole in wood, pack it with wooden toothpicks "
+                 "and glue, snap them flush and drive the screw back in."]},
+    {"id": "home.repair.sticking_door",
+     "any": ["stick", "sticks", "sticking", "stuck", "rubs", "rubbing", "scrapes", "scraping", "drags", "dragging",
+             "hard to close", "hard to open", "will not close", "does not close", "will not latch", "does not latch",
+             "not latching", "will not shut", "does not shut", "swollen", "swells", "jams", "jammed"],
+     "also": [["door", "doors", "front door", "back door", "bedroom door", "bathroom door", "door frame", "doorframe",
+               "interior door"]],
+     "not": ["cabinet door*", "cupboard door*", "car door*", "fridge door", "refrigerator door", "oven door",
+             "dishwasher door", "shower door*", "sliding door*", "garage door*", "sticker*", "lock*", "key", "keys",
+             "kid*", "child*", "toddler", "dog", "cat", "pet*", "locked out"],
+     "answers": ["Tighten the hinge screws first, especially on the top hinge, since a sagging door rubs the frame; if a "
+                 "screw just spins, swap it for a 3-inch screw that bites into the stud. Look for the shiny rub mark to "
+                 "see where it catches. If humidity has swollen the wood, sand or plane that edge a little in drier "
+                 "weather and seal it with paint, and move the strike plate if it won't latch."]},
+    {"id": "home.repair.find_stud",
+     "any": ["find a stud", "find the stud", "find the studs", "finding a stud", "find studs", "locate a stud",
+             "locate studs", "stud finder", "wall stud*", "hang shelves", "hang a shelf", "hanging shelves",
+             "put up shelves", "put up a shelf", "mount shelves", "mount a shelf", "floating shelf", "floating shelves",
+             "install shelves", "install a shelf", "wall anchor*", "drywall anchor*", "hang a tv", "mount a tv",
+             "mount my tv", "mounting a tv", "tv mount", "hang something heavy", "hang heavy", "mount on the wall",
+             "mounting on drywall"],
+     "not": ["earring*", "jewelry", "horse", "football", "tire*", "tyre*", "boots", "studs and"],
+     "answers": ["Studs usually sit 16 inches (40 cm) apart, center to center, so once you find one the rest follow. A "
+                 "stud finder is easiest; without one, knock for a solid sound, look for nail dimples in the "
+                 "baseboard, or slide a strong magnet over the wall to find the drywall screws. Screw shelves and TV "
+                 "mounts into studs where you can, and use toggle bolts or heavy-duty anchors rated for the weight "
+                 "elsewhere."]},
 ]

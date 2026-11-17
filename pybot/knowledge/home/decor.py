@@ -173,7 +173,7 @@ ENTRIES = [
              "picture hanging", "hang wall art", "hanging wall art", "gallery wall*", "hang my pictures",
              "hang my art", "hang a heavy", "hang things on the wall", "how high should art", "how high to hang art",
              "how high should i hang art", "how high should pictures", "how high to hang pictures",
-             "how high should i hang pictures", "hang a tv"],
+             "how high should i hang pictures"],
      "not": ["rental", "renting", "landlord", "deposit", "without nails", "without drilling", "no nails", "curtain*"],
      "answers": ["Hang art with its center about 145 to 150 cm (57 to 60 inches) from the floor, or 20 to 25 cm (8 to "
                  "10 inches) above a sofa or headboard. Mark the spot with painter's tape, check it with a level (most "
@@ -192,4 +192,45 @@ ENTRIES = [
                  "hung high and wide, and lamps with warm bulbs. Shop secondhand on Facebook Marketplace, at thrift "
                  "stores and yard sales, frame prints or postcards yourself, and bring in plants. Rearranging the "
                  "furniture you already have costs nothing and can make a room feel new."]},
+
+    {"id": "home.decor.feng_shui",
+     "any": ["feng shui"],
+     "also": [["tips", "basics", "bedroom", "living room", "home", "house", "apartment", "office", "desk", "room",
+               "how do i", "how can i", "apply", "use", "start", "front door", "entry", "bed"]],
+     "not": ["what is feng shui", "what does feng shui mean", "history", "origin", "chinese new year"],
+     "answers": ["Feng shui is about letting energy, or chi, flow freely, so start by clearing clutter and keeping paths "
+                 "and the entry open. Put your bed and desk in the command position, where you can see the door "
+                 "without being directly in line with it, with a solid wall behind you. Bring in daylight, plants and "
+                 "a balance of materials and soft colors, and fix anything broken or squeaky."]},
+    {"id": "home.decor.minimalist",
+     "any": ["minimalist", "minimalism", "minimal look", "minimal style", "minimal decor", "less is more", "pared back",
+             "scandinavian", "japandi", "clean lines", "clutter free look", "uncluttered look"],
+     "also": [["bedroom", "room", "living room", "home", "house", "apartment", "decor", "decorat*", "design", "space",
+               "flat", "kitchen", "interior"]],
+     "not": ["wardrobe", "clothes", "capsule", "fashion", "makeup", "skincare", "budget", "finance*", "app", "phone",
+             "wallet", "lifestyle", "minimalist living", "food", "recipe*", "logo", "website", "tattoo*", "jewelry"],
+     "answers": ["Start by clearing out: keep only what you use or love, and give everything a closed home so surfaces "
+                 "stay mostly bare. Choose a calm palette of two or three neutrals, like white, warm gray and natural "
+                 "wood, and a few good pieces with clean lines and hidden storage, such as a bed with drawers. Then add "
+                 "texture so it doesn't feel cold: linen bedding, a wool rug and a plant or two."]},
+    {"id": "home.decor.front_door",
+     "any": ["front door", "front doors", "entry door", "door color", "door colour"],
+     "also": [["color*", "colour*", "paint*", "repaint*"]],
+     "not": ["car", "lock*", "camera*", "doorbell", "security"],
+     "answers": ["Black, navy and deep green are classic front-door colors that suit almost any house, red is traditional "
+                 "and welcoming, and teal, mustard or soft sage add personality. Pick a shade that contrasts with the "
+                 "siding and trim and works with the roof and brick, and use exterior paint in a satin or semi-gloss "
+                 "finish, which wipes clean and stands up to weather."]},
+    {"id": "home.decor.couch_buying",
+     "any": ["couch", "couches", "sofa", "sofas", "sectional", "sectionals", "loveseat", "love seat"],
+     "also": [["what should i look for", "what to look for", "look for", "buying a", "buy a", "buying a new",
+               "shopping for", "choose", "choosing", "pick", "picking", "consider", "tips for buying", "how do i choose",
+               "good quality", "quality", "last long", "lasts", "durable", "worth spending", "invest"]],
+     "not": ["clean*", "stain*", "smell*", "cat", "dog", "color*", "colour*", "gray", "grey", "brown", "beige",
+             "leather or", "or leather", "fabric or", "sleep*", "potato", "pillows", "cushions", "throw*", "rug",
+             "where to buy", "store*", "brand*", "types", "kinds", "styles"],
+     "answers": ["Measure the room, doorways and stairs first, then check the frame: kiln-dried hardwood with screwed or "
+                 "doweled joints lasts far longer than particleboard and staples. Sit on it for a few minutes; a seat "
+                 "depth of about 53 to 61 cm (21 to 24 inches) suits most people, and high-resilience foam cushions "
+                 "keep their shape. Choose a tightly woven or performance fabric if you have kids or pets."]},
 ]

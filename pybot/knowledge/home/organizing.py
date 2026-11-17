@@ -171,4 +171,25 @@ ENTRIES = [
                "tidied", "tidying", "cleared out", "clearing out"]],
      "not": ["how do i", "how can i", "how should i", "what should i", "tips", "help me", "?"],
      "answers": [_done]},
+
+    {"id": "home.organize.combine_households",
+     "any": ["combine our stuff", "combining our stuff", "combine our things", "combining our things", "merge our stuff",
+             "merging our stuff", "combine households", "combining households", "merge households", "merging households",
+             "two of everything", "combine our furniture", "combining our furniture", "combine our homes",
+             "combining our homes", "his stuff and my stuff", "her stuff and my stuff", "my stuff and his",
+             "my stuff and her", "both of our stuff", "all of our stuff together"],
+     "not": ["finances", "bank account*", "money", "budget", "taxes", "wedding"],
+     "answers": ["Walk through both places together and list the big pieces, then keep the better of each duplicate, like "
+                 "the comfier sofa or the sharper knives, and sell or donate the rest. Give each of you a few "
+                 "non-negotiable items and a space that's yours, and plan the new place room by room before moving "
+                 "day so boxes go straight where they belong."]},
+    {"id": "home.organize.bookshelf",
+     "any": ["bookshelf", "bookshelves", "bookcase", "bookcases", "book shelf", "book shelves", "my books"],
+     "also": [ORGANIZE + ["style", "styling", "display", "decorate", "decorating", "look nice", "look good"]],
+     "not": ["read", "reading", "recommend*", "kindle", "e reader", "library card", "school", "textbook*",
+             "accounting", "bookkeeping", "books for", "good books", "best books", "build", "assemble", "ikea"],
+     "answers": ["Pick a system you'll keep up: by genre or subject to find things fast, by color for a striking look, or "
+                 "by height for neat rows. Stand most books upright, stack a few on their sides to break up the line, "
+                 "and leave about a third of each shelf for a plant, a framed photo or a small object. Donate books you "
+                 "won't reread, and keep the ones you reach for most at eye level."]},
 ]

@@ -157,4 +157,14 @@ ENTRIES = [
      "answers": ["Turn off the main water shut-off right away, then open the cold taps to drain the pipes and switch "
                  "off the electricity in the wet area if it's safe to reach the breaker. Call an emergency plumber, "
                  "mop up and move belongings out of the water, and take photos for your insurance."]},
+
+    {"id": "home.plumbing.replace_faucet",
+     "any": ["replace", "replacing", "install", "installing", "new", "swap", "swapping", "change", "changing",
+             "put in"],
+     "also": [FAUCET + ["kitchen faucet", "bathroom faucet"]],
+     "not": ["drip*", "leak*", "water heater", "filter*", "washer", "cartridge", "aerator", "water pressure", "pressure"],
+     "answers": ["Turn off the hot and cold valves under the sink and open the faucet to drain it. Disconnect the supply "
+                 "lines, unscrew the mounting nuts from underneath (a basin wrench makes this much easier), lift the "
+                 "old faucet out and clean the sink. Set the new one in with its gasket, tighten the nuts, connect new "
+                 "braided supply lines hand-tight plus a quarter turn, and run the water to check for leaks."]},
 ]

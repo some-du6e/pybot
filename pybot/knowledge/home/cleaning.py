@@ -178,4 +178,32 @@ ENTRIES = [
                  "off. Then vacuum with an upholstery or pet-hair tool, and keep a lint roller handy for touch-ups. "
                  "A washable throw over your pet's favorite spot and brushing them a few times a week cut down how "
                  "much ends up on the furniture."]},
+
+    {"id": "home.clean.towels",
+     "any": ["towel", "towels", "bath towels", "bath towel"],
+     "also": [["fluffy", "soft", "softer", "stiff", "crunchy", "scratchy", "rough", "hard", "absorbent", "smell*",
+               "musty", "mildew*", "stink*", "sour", "wash", "washing", "launder*", "clean"]],
+     "not": ["paper towel*", "towel rack", "towel bar", "towel rail", "guest*", "beach", "pool", "gym", "travel*",
+             "camping", "cooling towel*", "baby", "dog", "cat", "tea towel*", "dish towel*", "kitchen towel*"],
+     "answers": ["Use about half the detergent you think you need and skip fabric softener, which coats the fibers so "
+                 "towels go stiff and absorb less. Every few washes, add half a cup of white vinegar to the rinse to "
+                 "strip buildup, wash in warm water and dry on medium with a few dryer balls, without over-drying. If "
+                 "they smell musty, run a hot wash with a cup of vinegar, then another with half a cup of baking soda."]},
+    {"id": "home.clean.blinds",
+     "any": ["blinds", "venetian blinds", "mini blinds", "wooden blinds", "faux wood blinds", "vertical blinds",
+             "shutters", "plantation shutters", "window blinds"],
+     "also": [["clean", "cleaning", "dust", "dusty", "dusting", "dirty", "wash", "washing", "grime", "grimy", "wipe",
+               "greasy"]],
+     "not": ["buy", "type*", "kinds", "choose", "install*", "camera", "shutter speed", "photography"],
+     "answers": ["Close the blinds flat and dust them top to bottom with a microfiber cloth, or vacuum with the brush "
+                 "attachment, then flip the slats and do the other side. For grime, wipe each slat with a cloth dipped "
+                 "in warm water and a drop of dish soap, or slip an old sock over your hand. Vinyl and metal blinds can "
+                 "soak in a tub of soapy water; wood blinds only get a barely damp cloth."]},
+    {"id": "home.clean.oven_racks",
+     "any": ["oven rack*", "oven shelves", "oven grates", "stove grates", "burner grates", "grill grates", "bbq grates"],
+     "also": [["clean", "cleaning", "dirty", "grime", "grease", "greasy", "burnt", "baked on", "soak", "scrub", "gunk"]],
+     "answers": ["Lay the racks in the bathtub on an old towel so they don't scratch it, cover them with hot water, add "
+                 "half a cup of dish soap or a few dishwasher tablets, and leave them overnight. In the morning, scrub "
+                 "with a stiff brush or steel wool, rinse and dry. For baked-on spots, a paste of baking soda and a "
+                 "little water left on for an hour helps."]},
 ]
