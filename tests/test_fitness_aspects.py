@@ -26,6 +26,23 @@ ROUTES = [
     ("What yoga poses can I do in bed to wind down at night?", "fitness.yoga.bedtime_poses"),
     ("Is there a breathing trick to calm my nerves before a job interview?", "fitness.calm.breathing_before_event"),
     ("How should I visualize my race the night before?", "fitness.mind.visualize_how"),
+    ("Which cardio moves are quiet enough for a second floor apartment?", "fitness.cardio.quiet_no_jump"),
+    ("Can you recommend a workout video with no jumping? My baby naps in the next room.",
+     "fitness.cardio.quiet_no_jump"),
+    ("Is there an app that makes walking feel like a game?", "fitness.apps.game_like"),
+    ("Is HIIT or steady jogging better for losing belly fat?", "fitness.cardio.hiit_vs_steady"),
+    ("How much can I safely increase my weekly mileage before a marathon?", "fitness.running.mileage_increase"),
+    ("Should I stop heel striking when I jog?", "fitness.running.foot_strike"),
+    ("My vertical jump is weak. What exercises help you jump higher?", "fitness.jump.vertical"),
+    ("My sister is way fitter than me but wants to work out together. How do we make it fair?",
+     "fitness.together.different_levels"),
+    ("How do I get my teenage son to exercise with the family?", "fitness.together.teen"),
+    ("My under-10 soccer kids never talk to each other. Any quick games to help them bond at practice?",
+     "fitness.together.team_bonding"),
+    ("I joined a softball league where I don't know anyone. How do I make friends with the team?",
+     "fitness.together.new_teammates"),
+    ("I always lose my temper at the umpire during softball games. How do I stay calm?",
+     "fitness.together.losing_temper"),
 ]
 
 # Same words, other topics: none of these may reach the entries above.
@@ -36,6 +53,13 @@ NEAR_MISSES = [
     "What's the best way to visualize sales data in Excel?",
     "My dog is sore after a long hike. Should he still go for walks?",
     "Which marching band should my son join at school?",
+    "My upstairs neighbors are so noisy at night. How do I ask them to be quiet?",
+    "What's the best board game for a family game night?",
+    "How many miles a week should I drive to keep my car battery healthy?",
+    "How do I fit in a workout when my soccer practice runs late?",
+    "My teen wants a part-time job. How do we help her find one?",
+    "How do I lose weight after losing my job?",
+    "Is James Bond a good team player in the films?",
 ]
 
 ENTRIES = {entry for _, entry in ROUTES}
