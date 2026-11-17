@@ -221,7 +221,8 @@ ENTRIES = [
                  "an extra day, February 29."]},
     {"id": "school.space.earth_spin_speed",
      "any": ["earth spin*", "earth rotate*", "earth turn*", "earth's rotation", "rotation of the earth",
-             "spin of the earth", "earth rotation"],
+             "spin of the earth", "earth rotation", "earth to rotate", "earth to spin", "earth to turn",
+             "earth to make one", "earth to make a full", "earth to complete", "earth's spin", "day on earth"],
      "also": [["how fast", "how long", "speed", "why", "feel", "direction", "which way", "how"]],
      "answers": ["Earth spins once on its axis about every 24 hours, which gives us day and night. At the equator "
                  "the ground moves at about 1,670 km/h (1,040 mph), but we don't feel it because we move along with "

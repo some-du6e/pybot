@@ -1,0 +1,122 @@
+"""Invented earth-science questions for probing the bot (task #15). Never dev prompts.
+
+Earth's layers, plate tectonics, earthquakes and volcanoes, rocks and minerals, fossils, the
+geological time scale, weathering and erosion, landforms, soil, natural resources, the water
+cycle, weather and climate, climate zones, and Earth's spin and orbit, in the shapes the sets
+use: a context sentence first ("I'm learning about X in school."), what is, why, how, which,
+the main types of, and the difference between."""
+
+PROBES = [
+    # ---- Earth's layers ----
+    "I'm learning about the Earth in school. What is the crust?",
+    "What is the mantle made of?",
+    "How hot is the Earth's core?",
+    "I was wondering, is the center of the Earth solid or liquid?",
+    "How thick is the Earth's crust?",
+    "What's the difference between the inner core and the outer core?",
+    "I'm curious, what is the lithosphere?",
+    # ---- plate tectonics ----
+    "I'm learning about plate tectonics. What are tectonic plates?",
+    "How do tectonic plates move?",
+    "What is continental drift?",
+    "I was wondering, what was Pangaea?",
+    "What happens when two tectonic plates collide?",
+    "What is a fault line?",
+    "How many tectonic plates are there?",
+    # ---- earthquakes ----
+    "I'm learning about earthquakes in school. What causes them?",
+    "How do scientists measure earthquakes?",
+    "What is the epicenter of an earthquake?",
+    "What is a seismograph?",
+    "Where do most earthquakes happen?",
+    "What is an aftershock?",
+    "Can scientists predict earthquakes?",
+    "What is the Richter scale?",
+    # ---- volcanoes ----
+    "I'm learning about volcanoes in school. Why do volcanoes erupt?",
+    "What's the difference between magma and lava?",
+    "What are the different types of volcanoes?",
+    "What is the Ring of Fire?",
+    "What's the difference between an active and a dormant volcano?",
+    "What is the biggest volcano in the world?",
+    # ---- rocks and minerals ----
+    "I'm learning about the rock cycle. How does it work?",
+    "How are igneous rocks formed?",
+    "What are some examples of sedimentary rocks?",
+    "What is a metamorphic rock?",
+    "What's the difference between a rock and a mineral?",
+    "I'm learning about minerals in school. What is a mineral?",
+    "How do geologists identify minerals?",
+    "What is the Mohs hardness scale?",
+    "What is the hardest mineral?",
+    "What is granite made of?",
+    "Why does pumice float?",
+    "How is obsidian formed?",
+    # ---- fossils ----
+    "I'm learning about fossils in school. What is a fossil?",
+    "How do scientists know how old a fossil is?",
+    "What are the different types of fossils?",
+    "What does a paleontologist do?",
+    "Where are fossils usually found?",
+    # ---- geological time ----
+    "How old is the Earth?",
+    "What era did the dinosaurs live in?",
+    "What is an ice age?",
+    # ---- weathering, erosion, landforms ----
+    "I'm learning about weathering. What are the types of weathering?",
+    "What is chemical weathering?",
+    "What is deposition?",
+    "What causes erosion?",
+    "How do glaciers change the land?",
+    "How is a river delta formed?",
+    "How are valleys formed?",
+    "How do sand dunes form?",
+    "What is a landform?",
+    "How are islands formed?",
+    # ---- soil ----
+    "I'm learning about soil in school. What is soil made of?",
+    "What are the layers of soil?",
+    "What are the different types of soil?",
+    "Why is soil important?",
+    # ---- natural resources ----
+    "What's the difference between renewable and non-renewable resources?",
+    "How are fossil fuels formed?",
+    "What are some examples of non-renewable resources?",
+    "Why is it important to conserve natural resources?",
+    # ---- water cycle ----
+    "I'm learning about the water cycle in school. What are the stages?",
+    "What is evaporation?",
+    "What is condensation?",
+    "What is precipitation?",
+    "What is groundwater?",
+    "What is an aquifer?",
+    "What drives the water cycle?",
+    "What is infiltration in the water cycle?",
+    "Where does rain come from?",
+    # ---- weather and climate ----
+    "What's the difference between weather and climate?",
+    "I'm learning about climate in school. What affects the climate of a place?",
+    "Why is it colder at the poles?",
+    "What is a Mediterranean climate?",
+    "What is the tundra like?",
+    "What is a microclimate?",
+    "How does the ocean affect climate?",
+    "What is the greenhouse effect?",
+    "I'm worried about climate change. What will happen to coral reefs?",
+    "I'm worried about climate change. Why is the sea level rising?",
+    "How does climate change affect penguins?",
+    # ---- Earth's spin and orbit ----
+    "How long does it take the Earth to go around the Sun?",
+    "Why do we have day and night?",
+    "How fast does the Earth spin?",
+    "Why don't we feel the Earth spinning?",
+    "What is the Earth's axis?",
+    "How many days does it take for the Earth to spin once?",
+    # ---- Earth facts ----
+    "How much of the Earth is covered by water?",
+    "What is the deepest part of the ocean?",
+    "What is the atmosphere made of?",
+    "What are the layers of the atmosphere?",
+    "How big is the Earth?",
+    "What is the tallest mountain on Earth?",
+]
