@@ -29,10 +29,12 @@ _ASKS = (
     ("it", re.compile(r"(?:^| )what (?:exactly |actually |really )?(?:is|are|was|were) (?:it|that|this|they|those|these)"
                       r"(?: exactly| actually| really| again)?$")),
     ("it", re.compile(r"(?:^| )what (?:does|do) (?:it|that|this|they|those) (?:mean|stand for)$")),
-    ("it", re.compile(r"(?:^| )what is the (?:main |real )?(?:purpose|point) of (?:it|that|this|them)$")),
+    # "it_use": the ask is what the thing does or is for, so an entry's `use` text answers it better than its definition.
+    ("it_use", re.compile(r"(?:^| )what is the (?:main |real )?(?:purpose|point) of (?:it|that|this|them)$")),
     ("it", re.compile(r"(?:^| )(?:can|could|would) you (?:please )?(?:tell me|explain) what (?:it|that|this|they) "
                       r"(?:is|are|means|mean)$")),
-    ("it", re.compile(r"(?:^| )what (?:does|do) (?:it|that|this|they|those|these) do$")),
+    ("it_use", re.compile(r"(?:^| )what (?:does|do) (?:it|that|this|they|those|these) (?:do|do exactly|actually do|"
+                          r"do all day|do for a living|do at work|do on the job)$")),
     ("it", re.compile(r"(?:^| )(?:(?:can|could|would) you (?:please )?)?(?:explain|describe) (?:it|that|this|them)"
                       r"(?: to me| more| a bit| a little| further| in more detail| simply)*$")),
     ("it", re.compile(r"(?:^| )(?:(?:can|could|would) you (?:please )?)?tell me (?:a bit |a little |more |something )?"
@@ -289,12 +291,13 @@ class Glossary(object):
                 m = rx.search(s)
                 if not m:
                     continue
-                if mode == "it":
+                if mode in ("it", "it_use"):
                     before = [s[:m.start()].strip()] + sentences[:i][::-1]
                     for c in before:
                         t = self._mentioned(c, wordset) if c else None
                         if t:
-                            return Candidate(t.definition, 0.72, self.name, "glossary.it:" + t.term)
+                            text = (t.use or t.definition) if mode == "it_use" else t.definition
+                            return Candidate(text, 0.72, self.name, "glossary.it:" + t.term)
                     break
                 # "Tell me about X in Y": Y is part of what they want, so a bare definition of X won't do.
                 found, score = self._resolve(m.group("s"), wordset, qualifiers=(mode != "explain"))

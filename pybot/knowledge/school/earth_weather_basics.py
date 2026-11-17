@@ -179,4 +179,17 @@ ENTRIES = [
                  "of the planet leans away from the Sun. Sunlight then hits at a low slant, spreading its heat over a "
                  "bigger area, and the days are shorter, giving the ground less time to warm up; in summer it's the "
                  "opposite."]},
+    {"id": "school.weather.seasons_cause",
+     "any": ["seasons", "season", "seasons change", "seasons happen", "four seasons"],
+     "also": [["why", "what causes", "cause", "causes", "caused", "how come", "reason", "what makes", "how do",
+               "explain", "happen"]],
+     "not": ["sports", "football", "baseball", "basketball", "soccer", "hockey", "nfl", "nba", "tv", "show", "series",
+             "episode*", "flu", "allergy", "allergies", "hurricane", "holiday", "christmas", "rainy season", "dry season",
+             "tourist", "travel*", "visit", "trip", "fashion", "wardrobe", "clothes", "outfit*", "skin", "hair", "mood",
+             "depress*", "sad", "colour", "color", "palette", "vivaldi", "song", "restaurant", "menu", "produce",
+             "fruit*", "vegetable*", "pollen", "cold season", "wedding", "calendar", "plants", "animals", "trees"],
+     "answers": ["We have seasons because Earth's axis is tilted about 23.5 degrees. As Earth orbits the Sun over the "
+                 "year, each hemisphere takes turns leaning toward the Sun, getting more direct sunlight and longer "
+                 "days (summer), and away from it, with low, slanting light and short days (winter). It isn't because "
+                 "Earth gets closer to the Sun: it's actually closest in early January."]},
 ]

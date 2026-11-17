@@ -500,7 +500,10 @@ TERMS = [
             "thousands of human-made satellites circle Earth for GPS, weather forecasts, TV and phone signals."},
     {"term": "astronaut",
      "def": "An astronaut is a person trained to travel and work in space. Yuri Gagarin was the first person in space "
-            "in 1961, and Neil Armstrong was the first to walk on the Moon in 1969."},
+            "in 1961, and Neil Armstrong was the first to walk on the Moon in 1969.",
+     "use": "Astronauts travel to space and work there: they fly and maintain spacecraft, live for months on the "
+            "International Space Station running science experiments, go on spacewalks to fix and build equipment, "
+            "and study how space affects the human body. Twelve of them have walked on the Moon."},
     {"term": "international space station", "aka": ["space station", "iss"],
      "def": "The International Space Station is a large laboratory orbiting about 400 km above Earth, built by the "
             "US, Russia, Europe, Japan and Canada. Astronauts live aboard for months doing experiments, and it circles "

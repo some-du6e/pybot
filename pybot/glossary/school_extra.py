@@ -12,7 +12,7 @@ TERMS = [
      "def": "Infrared light is invisible light with a longer wavelength than red, which we feel as heat, like the "
             "warmth of the Sun or a campfire on your skin. TV remotes, night-vision cameras and thermal cameras all use "
             "infrared."},
-    {"term": "meteor shower", "aka": ["meteor showers", "shooting stars", "shooting star"], "no_plural": True,
+    {"term": "meteor shower", "aka": ["meteor showers"], "no_plural": True,
      "def": "A meteor shower is when many meteors, or shooting stars, streak across the night sky over a few nights. It "
             "happens when Earth passes through the trail of dust left by a comet, and the tiny grains burn up in the "
             "atmosphere; the Perseids in August and the Geminids in December are the best known."},
