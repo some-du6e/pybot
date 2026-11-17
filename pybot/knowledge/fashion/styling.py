@@ -352,6 +352,14 @@ _OWN_STYLE = ["personal style", "own style", "find my style", "finding my style"
               "suits me", "suit me", "my aesthetic", "style personality"]
 
 
+# An ask about accessories or about one piece the user is shopping for ("a new watch to look more put together at
+# work", "What accessories make me look more polished?") belongs to that item's rows and the accessories tip.
+_ACCESSORIES = ["accessory", "accessories", "jewelry", "jewellery", "watch", "watches", "bag", "bags", "handbag",
+                "handbags", "purse", "purses", "scarf", "scarves", "belt", "belts", "sunglasses", "glasses", "hat",
+                "hats", "earrings", "necklace", "necklaces", "bracelet", "bracelets"]
+_SHOPPING_FOR = re.compile(r"\b(?:looking for|shopping for|need|want|buy|buying|get|getting|find|pick)"
+                           r" (?:a |an |some )?(?:new |nice |good )?(?:pair of )?(?:shoes|sneakers|boots|heels|jeans"
+                           r"|coat|jacket|blazer|suit|dress|shirt|sweater|trousers|pants)\b")
 _STYLE_ASK = ["improve my style", "upgrade my style", "step up my style", "elevate my style", "more stylish",
               "more fashionable", "better style", "my style game", "style game"]
 # "I'm trying to dress better for <a situation>": the situation's own advice, checked in order.
@@ -399,7 +407,7 @@ _BETTER_FOR = [
 
 
 def _dress_better(turn, ctx):
-    if has_phrase(turn, _OWN_STYLE):
+    if has_phrase(turn, _OWN_STYLE) or has(turn, _ACCESSORIES) or _SHOPPING_FOR.search(turn.text):
         return ""
     ask = set((turn.focus or turn.text).split())
     if has_phrase(turn, _LOOK_RICH):
