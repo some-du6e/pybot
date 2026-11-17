@@ -558,6 +558,10 @@ _NOT_SPORT = re.compile(r"(?:^| )(?:video games?|board games?|card games?|game n
 # Pets and animals: "my dog loves tennis balls" is not a tennis question.
 _PET = re.compile(r"(?:^| )(?:dog|dogs|puppy|puppies|cat|cats|kitten|kittens|pet|pets|hamster|parrot|bird|birds|horse|horses)(?= |$|\?)")
 _PET_OK = frozenset(["horse_racing", "horse_riding", "polo"])
+# Films and shows about a sport are knowledge/sports/screen.py's: "the best baseball movies ever made"
+# is not a greatest-player ask, nor "a racing film to watch tonight" a live-score one.
+_SCREEN_ASK = re.compile(r"(?:^| )(?:movies?|films?|flicks?|biopics?|documentar(?:y|ies)|docuseries"
+                         r"|tv (?:shows?|series)|netflix (?:shows?|series))(?= |$|\?)")
 
 # Words a sport-only ask may hold besides the sport's name: "Tell me about cricket."
 _BARE = frozenset("""? a about all an and any anything are as at be bit can could do does else explain facts for give
@@ -1086,6 +1090,8 @@ class Sports(object):
         if _PET.search(text) and not any(eid in _PET_OK for _, _, eid, _ in found):
             return []
         focus = " ".join(w[:-2] if w.endswith("'s") else w for w in (turn.focus or turn.text).split())
+        if _SCREEN_ASK.search(focus):
+            return []
         sports = []
         athletes = []
         for i, kind, eid, name in found:

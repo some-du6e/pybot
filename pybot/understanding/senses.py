@@ -787,6 +787,13 @@ SENSES = [
     ("substitute substitutes", ("food.", "cooking."), (
         r"@ (?:teacher|teachers|teaching|teach|para|paraprofessional|nurse|nurses|position|job|jobs|plan|plans)",
     )),
+    # Motor racing and baby milk, not maths: "I'm getting into Formula 1", "switching my baby to a new formula".
+    ("formula formulas", ("edu.math",), (
+        r"@ (?:1|one|e|2|3)",
+        r"(?:baby|babies|infant|infants|newborn|newborns|toddler|toddlers)(?: \w+){0,4} @",
+        r"(?:powdered|liquid|soy|organic|hypoallergenic|bottle of|scoops? of|ounces of|oz of|ml of) @",
+        r"@ (?:fed|feeding|milk|bottle|bottles|brand|brands|for (?:my |a |the |our )?(?:baby|newborn|infant|toddler))",
+    )),
 ]
 
 PREFIX_EXCEPTIONS = {
