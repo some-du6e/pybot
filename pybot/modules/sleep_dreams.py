@@ -10,7 +10,7 @@ pybot/knowledge/sleep/dreams.py. Other senses ("my dream job", "dream of becomin
 animals' or babies' dreams are left alone.
 
 Scores: 0.74 with a theme, above the sleep aspect table (0.72) and the dreams topic fallback;
-0.7 for a dream ask without one.
+0.7 for a dream ask without one, unless its row sets "score" (a dream journal: 0.74).
 """
 
 import re
@@ -54,13 +54,18 @@ class _Theme(object):
 
 
 class _Ask(object):
-    __slots__ = ("id", "rx", "text", "stop")
+    __slots__ = ("id", "rx", "also", "text", "stop", "score")
 
     def __init__(self, row):
         self.id = row["id"]
         self.rx = _rx(row["ask"])
+        self.also = _rx(row["also"]) if row.get("also") else None
         self.text = row["text"]
         self.stop = row.get("stop", "")
+        self.score = row.get("score", SCORE_ASK)
+
+    def matches(self, where):
+        return self.rx.search(where) is not None and (self.also is None or self.also.search(where) is not None)
 
 
 THEMES = [_Theme(r) for r in _data.THEMES]
@@ -107,14 +112,21 @@ class SleepDreams(object):
             elif _RECURRING.search(text) and len(ans) + len(_RECUR_NOTE) <= 380:
                 ans += _RECUR_NOTE
             return [Candidate(ans, SCORE_THEME, self.name, theme.id)]
+        if stop and theme is None:
+            # "I want to start a dream diary. Any tips?" asks how to keep one, not how to stop dreaming:
+            # rows with a score of their own answer before the stop advice.
+            for where in (focus, text):
+                for a in ASKS:
+                    if a.score > SCORE_ASK and a.matches(where):
+                        return [Candidate(a.text, a.score, self.name, a.id)]
         if stop:
             row = _BY_ID["dreams.nightmares"] if _BY_ID["dreams.nightmares"].rx.search(text) else _BY_ID[
                 "dreams.recurring"]
             return [Candidate(row.stop, SCORE_THEME if theme else SCORE_ASK, self.name, row.id + ":stop")]
         for where in (focus, text):
             for a in ASKS:
-                if a.rx.search(where):
-                    return [Candidate(a.text, SCORE_ASK, self.name, a.id)]
+                if a.matches(where):
+                    return [Candidate(a.text, a.score, self.name, a.id)]
         return []
 
 

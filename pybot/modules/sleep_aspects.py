@@ -49,7 +49,10 @@ SLEEP = _rx(r"sleep|sleeps|sleeping|slept|asleep|sleepy|sleepless\w*|sleepiness|
             r"|teeth grinding|racing thoughts|(?:mind|brain|thoughts) (?:keeps |is |are |will not stop )?racing"
             r"|(?:exercis\w*|work(?:ing)? out|workouts?|gym|training)"
             r" (?:at night|late at night|before bed|in the evenings?)"
-            r"|up to (?:pee|use the bathroom|go to the bathroom)|(?:get|getting|got) up (?:in|during) the night")
+            r"|up to (?:pee|use the bathroom|go to the bathroom)|(?:get|getting|got) up (?:in|during) the night"
+            # what wakes you: "What's the least annoying alarm tone?", "Do sunrise alarm clocks work?"
+            r"|alarm (?:clocks?|sounds?|tones?|ringtones?|noises?|songs?|music)|(?:sunrise|vibrating|gentle|loud) alarms?"
+            r"|(?:through|past|hear) (?:my |the )?alarms?|wake ?up (?:lights?|lamps?|alarms?)")
 # Tiredness alone ("I'm so tired after work. Any easy dinners?") is not about sleep: only rows
 # marked "tired" (waking up tired, sleeping too much) answer on it.
 TIRED = _rx(r"tired|tiredness|exhausted|exhaustion|drowsy|fatigued?|worn out|sleepy")
@@ -61,6 +64,8 @@ NOT = _rx(r"bab(?:y|ies)|newborns?|infants?|toddlers?|kids?|child|children|son|d
           r"|sleepers? (?:trains?|cars?|carriages?|cabins?|compartments?|berths?|bus\w*|sofas?|couch\w*|chairs?|agents?"
           r"|cells?|hits?|apps?|seats?)|(?:the|railway|railroad|footed|zip up|fleece) sleepers?"
           r"|sleepovers?|put to sleep|sleep on it|sleep train\w*|camping|tent|hammock|sleeping beauty|hibernat\w*"
+          r"|(?:smoke|fire|car|burglar|security|house|home|door|intruder|carbon monoxide|co) alarms?|alarm systems?"
+          r"|false alarm"
           r"|(?:put|putting|tuck|tucking) (?:my |the |your |our )?(?:garden|vegetable garden|beds|plants|roses) to bed"
           r"|flower beds?|raised beds?|garden beds?|seed beds?"
           r"|tired of|sick and tired|dream (?:job|jobs|vacation|holiday|home|house|car|wedding|trip|team|school|career)"
@@ -105,6 +110,11 @@ _AMOUNT = _rx(r"how (?:long|much|many|often|early|late|soon)|what time|at what (
 _WHY = re.compile(r"^why\b|^how (?:does|do|can|could|would|might|is|are) .*\b(?:affect\w*|impact\w*|influenc\w*"
                   r"|chang\w*|disrupt\w*|interfer\w*|caus\w*|ruin\w*|work|works|help|helps)\b"
                   r"|\b(?:effects?|impact) (?:of|on)\b"
+                  # "What factors affect sleep quality?", "What affects how well you sleep?"
+                  r"|\b(?:factors|things) (?:that |which )?(?:can |could |might |may |often |usually |commonly |most )?"
+                  r"(?:affect\w*|impact\w*|influenc\w*|disrupt\w*|interfer\w*|hurt\w*|ruin\w*|worsen\w*|determin\w*)\b"
+                  r"|^what (?:can |could |might |may |will |would |else )?(?:affects?|impacts?|influences?|disrupts?"
+                  r"|determines?|ruins?|worsens?|interferes?)\b"
                   r"|^what (?:causes|makes|happens)\b|^what (?:could|might|may|would|can|is|are) (?:be )?(?:the )?"
                   r"(?:caus\w*|reasons?|behind)")
 _WHAT = re.compile(r"^(?:what|whats) (?:is|are|does) |^(?:tell me|do you know (?:anything|much)|can you tell me"
@@ -227,7 +237,7 @@ class SleepAspects(object):
             insomnia insomniac bedtime bedtimes bed nap naps napping snore snores snoring snored melatonin jet jetlag
             lag wake wakes waking woke awake tired tiredness exhausted drowsy groggy grogginess nightmare nightmares
             night shift shifts stay staying stayed snooze snoozing bruxism grind grinding racing evening evenings
-            pee clock circadian toss tossing sleeper sleepers""".split())
+            pee clock circadian toss tossing sleeper sleepers alarm alarms""".split())
 
     def warm(self):
         if self._rows is None:

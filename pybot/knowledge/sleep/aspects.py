@@ -33,6 +33,9 @@ Keep each answer under about 300 characters and lead with the direct answer.
 # When to stop or start something before bed: what the timing cells of amount asks answer.
 WHEN = r"when|what time|how (?:late|early|soon)|how long before|how many (?:hours|minutes) before|cut ?off|stop"
 
+# Every kind of ask: the alarm cells on sleep.morning answer "What's the least annoying alarm tone?" too.
+ALARM = ("neg", "pos", "plain", "normal", "affect", "blame", "quit", "why", "tip", "best", "what")
+
 # Product hunts ("I'm looking for a new pillow, any recommendations?") are the shopping modules' asks.
 SHOPPING = r"looking for|shopping for|buy\w*|purchas\w*|brands?|where (?:can|do|should) i (?:get|find)|on sale|price\w*"
 
@@ -311,6 +314,8 @@ ASPECTS = [
      "follow": "Is it traffic, neighbors or someone in the house?"},
 
     {"id": "sleep.light", "kind": "harm",
+     "not": r"sunrise (?:alarms?|clocks?|lamps?|lights?)|(?:wake ?up|alarm) (?:lights?|lamps?)|dawn simulat\w*"
+            r"|light alarms?",  # light alarms are sleep.morning's
      "ask": r"(?:lights?|lighting|lamps?) (?:on|off)|night ?lights?|street ?lights?|blackout|curtains?|blinds"
             r"|eye ?masks?|sleep(?:ing)? masks?|too bright|bright (?:room|light|lights)|(?:dark|darker|darkness)"
             r"|light in (?:my|the) (?:room|bedroom)|morning (?:light|sun)|sunrise|sunlight|daylight|light exposure",
@@ -825,12 +830,30 @@ ASPECTS = [
      "amount_for": r"what time|when|wake|get up",
      "ask": r"wak(?:e|ing) up (?:early|earlier|on time|in the morning)"
             r"|get(?:ting)? up (?:early|earlier|in the morning|on time)|morning person|snooze|alarms?"
+            r"|wake ?up (?:lights?|lamps?)|dawn simulat\w*"
             r"|(?:good|best|right|ideal|healthy) time to wake|time to wake up|time should i wake"
             r"|(?:what time|when) (?:should|do) (?:i|we|you|people) (?:wake|get up)",
      "keyed": [(r"snooze",
                 "It's better not to: snoozing breaks your last bit of sleep into fragments that leave you groggier. "
                 "Set the alarm for the time you actually need to get up, put it across the room, and open the "
-                "curtains as soon as you're up.", ("neg", "pos", "plain", "tip", "quit"))],
+                "curtains as soon as you're up.", ("neg", "pos", "plain", "tip", "quit")),
+               # what to wake up to: sleeping through it, sunrise lights, the sound itself
+               (r"(?:sleep|sleeping|slept) (?:right )?(?:through|past) (?:my |the |an |every )?alarms?"
+                r"|(?:do not|never|can not|did not) (?:even )?hear (?:my |the )?alarms?|heavy sleepers?",
+                "Put the alarm across the room so you have to get up to turn it off, and use a loud, changing tone "
+                "or a vibrating alarm under the pillow. A sunrise light that brightens first helps too, but sleeping "
+                "through alarms usually means you're short on sleep, so an earlier bedtime matters most.", ALARM),
+               (r"sunrise|dawn simulat\w*|wake ?up lights?|light alarms?|(?:alarm|wake ?up) lamps?",
+                "They help many people: a sunrise alarm brightens the room over 20 to 30 minutes before your wake-up "
+                "time, so your body starts waking before the sound goes off and you feel less groggy. They're "
+                "especially useful on dark winter mornings.", ALARM),
+               (r"alarm (?:sounds?|tones?|noises?|ringtones?|songs?|music|tunes?|clocks?)|(?:sounds?|tones?|noises?"
+                r"|ringtones?|songs?|music|tunes?) (?:to wake (?:up )?to|for (?:my |an |the |a )?alarm|as (?:my |an "
+                r"|the |a )?alarm)|(?:gentle|soft|loud|quiet|gradual|natural|vibrating|harsh|annoying|beeping|musical)"
+                r" alarms?|(?:best|good|better|right|kind of|type of|sort of|which|what) alarms?|alarm (?:to use|should)",
+                "Choose a sound that starts soft and gets louder, like birdsong, chimes or a calm song you like: a "
+                "harsh, blaring beep jolts you awake and can leave you groggy and stressed. If you tend to sleep "
+                "through it, put the alarm across the room or add a sunrise light.", ALARM)],
      "amount": "Whatever leaves you 7 to 9 hours after bedtime and that you can keep every day: for a 6:30 a.m. "
                "alarm, aim to be asleep by 10:30 p.m. Getting daylight right after waking makes an early start feel "
                "easier within a week or two.",
@@ -885,6 +908,18 @@ ASPECTS = [
             "you could hurt yourself.",
      "tip": "Get enough sleep on a regular schedule, cut evening alcohol and wind down before bed, since stress and "
             "short sleep set most of these off. See a doctor if it's frequent, violent or leaves you exhausted."},
+
+    # Keeping a sleep diary to find out what's going wrong (dream journals are pybot/modules/sleep_dreams.py's).
+    {"id": "sleep.diary", "kind": "help",
+     "ask": r"sleep (?:diar(?:y|ies)|journals?|logs?)|(?:diar(?:y|ies)|journals?|logs?|record|track) of (?:my |your )?"
+            r"sleep|(?:log|logging|record|recording|write down|writing down|note|noting) (?:my |your |when i |what time i )"
+            r"?(?:sleep|bedtimes?|sleep times|sleep hours)",
+     "yes": "Yes, it's a good idea: note your bedtime, wake-up time, night wakings and how rested you feel each "
+            "morning, plus caffeine, alcohol, exercise and naps. After a week or two patterns usually show up, and "
+            "it's exactly what a doctor will want to see.",
+     "tip": "A sleep diary is a smart move: each morning for two weeks, note when you went to bed, about when you "
+            "fell asleep, any wake-ups, when you got up and how rested you feel, plus caffeine, alcohol, exercise "
+            "and naps the day before. Patterns usually show up within a week or two."},
 
     {"id": "sleep.doctor", "kind": "help",
      "ask": r"doctor|doctors|gp|physician|specialist|sleep study|sleep clinic|sleep test|medical (?:help|advice)"
@@ -949,6 +984,56 @@ ASPECTS = [
             "from 7 to 9 hours a night on a regular schedule."},
 
     # ---- general asks: last, so a named aspect wins
+    # Sleep disorders as a group ("What are some common sleep disorders?", "Could I have a sleep disorder?"):
+    # after every other specific row, so an ask that names apnea, a doctor, weight or memory goes to that row.
+    {"id": "sleep.disorders", "kind": "help",
+     "ask": r"sleep(?:ing)? (?:disorders?|conditions?|illness\w*|diseases?|syndromes?)|disorders? (?:of|that affects?"
+            r"|affecting) (?:your |my |the )?sleep|types of (?:sleep problems|insomnia)"
+            r"|(?:common|main|different|other|serious) sleep problems",
+     "amount_for": r"how many|number of",
+     "keyed": [(r"(?:is|are) (?:insomnia|narcolepsy|sleep ?walking|nightmares|night terrors|sleep paralysis|bruxism"
+                r"|teeth grinding|jet lag|oversleeping|hypersomnia|restless legs?(?: syndrome)?) (?:a |an |considered "
+                r"a |classed as a |counted as a |actually a |really a |real )?sleep(?:ing)? disorders?",
+                "Yes, it's a recognized sleep disorder when it happens regularly and affects your days: for insomnia, "
+                "doctors look for trouble sleeping at least three nights a week for three months or more. A doctor "
+                "can confirm it and suggest treatment, such as CBT-I for insomnia.",
+                ("plain", "pos", "normal", "affect", "blame", "neg", "what", "best")),
+               (r"serious|dangerous|deadly|harmful|health risks?|risks?|bad for (?:you|your health)|kill",
+                "They can be: untreated sleep apnea raises the risk of high blood pressure, heart disease, stroke and "
+                "diabetes, and long-term insomnia is linked to depression and drowsy accidents. Most are very "
+                "treatable, though, so it's worth seeing a doctor if your sleep has been off for weeks.",
+                ("plain", "pos", "neg", "normal", "affect", "blame", "why", "what", "best", "tip")),
+               (r"most common|commonest|most frequent|most likely|number one",
+                "Insomnia is the most common, affecting about 1 in 10 adults long term, followed by sleep apnea, "
+                "where breathing keeps pausing during sleep, often with loud snoring, and restless legs syndrome. "
+                "Narcolepsy, body clock disorders and sleepwalking are rarer.", ("what", "best", "tip", "plain")),
+               (r"signs?|symptoms?|how (?:do|can|would|will|could|should) (?:i|you|we|someone|people) (?:know|tell)"
+                r"|diagnos\w*|tested|test for|find out",
+                "Signs worth raising with a doctor are poor sleep on three or more nights a week for over three "
+                "months, loud snoring with gasping or pauses in breathing, dozing off in the day despite enough "
+                "hours in bed, and a crawling urge to move your legs at night. A sleep study can confirm most of "
+                "them.", ("what", "best", "tip", "plain", "pos", "neg", "normal", "affect", "blame", "why")),
+               (r"treat\w*|cure\w*|therap\w*|get rid of|fix\w*|manag\w*|cope|coping|deal with",
+                "It depends on the disorder: insomnia responds best to CBT-I, a short course of therapy that resets "
+                "sleep habits, sleep apnea is usually treated with a CPAP machine or a mouth guard, and restless "
+                "legs often eases with iron, exercise and less caffeine. A doctor can tell which one you have.",
+                ("what", "best", "tip", "plain", "pos"))],
+     "yes": "It's possible if it has gone on for weeks: insomnia is the most common, and loud snoring with daytime "
+            "sleepiness can point to sleep apnea. If poor sleep happens three or more nights a week or drags down "
+            "your days, see a doctor; a sleep study can tell for sure.",
+     "why": "It depends on the disorder: insomnia is usually driven by stress, irregular hours, caffeine or another "
+            "health problem, sleep apnea by the airway narrowing during sleep, which is more likely with extra "
+            "weight, age and alcohol, and restless legs often by low iron or genes.",
+     "amount": "There are more than 80 recognized sleep disorders, but most fall into a few groups: insomnia, "
+               "breathing problems like sleep apnea, movement disorders like restless legs, narcolepsy and other "
+               "excessive sleepiness, body clock disorders and parasomnias like sleepwalking.",
+     "what": "A sleep disorder is a condition that regularly disrupts how well, how long or when you sleep. The most "
+             "common are insomnia, sleep apnea, where breathing keeps pausing with loud snoring, and restless legs "
+             "syndrome; narcolepsy and sleepwalking are others.",
+     "tip": "The most common are insomnia, trouble falling or staying asleep; sleep apnea, where breathing keeps "
+            "pausing, often with loud snoring; and restless legs syndrome. Others include narcolepsy, body clock "
+            "disorders such as delayed sleep phase, where you can't get to sleep until very late, and sleepwalking."},
+
     {"id": "sleep.sleep_better", "kind": "help", "general": True,
      "ask": r"sleep better|better sleep|improve (?:my |your |the )?(?:sleep|quality of (?:my )?sleep|sleep quality)"
             r"|fall asleep (?:faster|quicker|quickly|easier|more easily|sooner)|get to sleep (?:faster|quicker|quickly)"
@@ -984,7 +1069,11 @@ ASPECTS = [
             r" (?:up|awake|from sleeping)|reasons? (?:why|for) (?:i|my|this|it|insomnia|not sleeping|poor sleep)"
             r"|why (?:do|does|did|am|is|have|has) (?:i|my) (?:\w+ ){0,3}?(?:" + COMPLAINT + r")"
             r"|why (?:is|has) my sleep (?:been )?(?:so |really |very |always |getting )?(?:bad|poor|terrible|awful|light"
-            r"|restless|broken|disrupted|off|worse)",
+            r"|restless|broken|disrupted|off|worse)"
+            # "What factors affect sleep quality?", "What things can disrupt your sleep?"
+            r"|(?:factors|things|what) (?:that |which )?(?:can |could |might |may |often |usually |commonly |most )?"
+            r"(?:affects?|impacts?|influences?|disrupts?|interferes? with|hurts?|ruins?|worsens?|determines?"
+            r"|mess(?:es)? (?:up|with)) (?:\w+ ){0,3}?(?:sleep|sleeping)",
      "why": "Common culprits are stress or a busy mind, an irregular schedule, caffeine or alcohol later in the day, "
             "screens in bed, and a bedroom that's too warm, bright or noisy. Pain, reflux, medicines and conditions "
             "like sleep apnea can play a part too. What's your usual evening like before bed?",

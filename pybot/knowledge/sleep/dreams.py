@@ -13,6 +13,9 @@ matched on the ask clause and then the whole message, first match first.
 
     {"id": "dreams.recall", "ask": r"...", "text": "...", "stop": "..."}   # stop: optional,
                                                                            # for "how do I stop"
+    Optional: "also": a second regex that must match too; "score": overrides 0.7 (0.74 for an
+    ask that is the whole point of the message, above the sleep aspect table's 0.72). Rows with
+    a higher score also answer before the how-to-stop advice ("Any tips?").
 Keep each answer under about 300 characters and lead with the direct answer.
 """
 
@@ -119,6 +122,37 @@ ASKS = [
      "text": "To try lucid dreaming, keep a dream journal, do reality checks during the day, like asking yourself "
              "whether you're dreaming, and tell yourself as you fall asleep that you'll notice when you're "
              "dreaming. Waking after 5 to 6 hours and then going back to sleep helps too."},
+    # "I'm thinking about starting a dream journal", "Should I write down my dreams?": the plan is the
+    # point even when the message also says the user sleeps badly, so it outranks the sleep aspect table.
+    {"id": "dreams.journal", "score": 0.74,
+     "ask": r"dream (?:journals?|diar(?:y|ies)|logs?|notebooks?|notes)|journal\w*|diar(?:y|ies)"
+            r"|(?:write|writing|wrote|jot|jotting|record|recording|log|logging|track|tracking|keep track of|note"
+            r"|noting) (?:down )?(?:all )?(?:of )?(?:my |your |the |their |our )?dreams?",
+     "text": "A dream journal is a great idea: keep a notebook by the bed and write down whatever you remember as "
+             "soon as you wake, before you check your phone. Within a few weeks you'll recall more and start to "
+             "spot recurring themes and feelings, and noting your bedtime and wake time too shows your sleep "
+             "patterns."},
+    {"id": "dreams.cultures",
+     "ask": r"cultures?|cultural\w*|ancient|histor\w*|traditions?|traditional\w*|religions?|religious|egypt\w*"
+            r"|greeks?|greece|romans?|native americans?|indigenous|aborigin\w*|folklore|myths?|mytholog\w*"
+            r"|around the world|other countries|different countries|other societies|spiritual\w*",
+     "also": r"believ\w*|beliefs?|think|thought|view\w*|see|saw|interpret\w*|mean|meant|meaning|say|said|explain\w*"
+             r"|perspectives?|ideas?|differ\w*|different|same|similar|treat\w*|feel|felt|understand\w*|value\w*",
+     "text": "Beliefs about dreams vary a lot between cultures. Many Native American and Aboriginal Australian "
+             "traditions treat them as guidance from ancestors and spirits, while the ancient Egyptians and Greeks "
+             "saw them as signs from the gods that could foretell what was coming. Modern science links them to "
+             "memory and emotion."},
+    {"id": "dreams.theories",
+     "ask": r"freud(?:'s|s|ian)?|jung(?:'s|s)?|jungian|psychoanaly\w*|psychologists?|psychologists'|psychology",
+     "text": "Freud saw dreams as disguised wishes and fears from the unconscious, while Jung saw them as messages "
+             "from the unconscious, full of shared symbols, that help balance the mind. Modern research mostly "
+             "links dreaming to processing memories and emotions rather than hidden codes."},
+    {"id": "dreams.future",
+     "ask": r"predict\w*|the future|premonitions?|prophe\w*|psychic\w*|deja vu|foresee\w*|foretell\w*|omens?"
+            r"|warnings?|happen in real life",
+     "text": "There's no scientific evidence that dreams predict the future. They're built from your memories, "
+             "worries and hopes, so a dream can seem to come true when it reflects something you already expected "
+             "or sensed, and we tend to remember the hits and forget the misses."},
     {"id": "dreams.recall",
      "ask": r"remember|forget|forgot|recall",
      "text": "Most dreams fade within minutes of waking because the brain doesn't store them well, so forgetting them "
