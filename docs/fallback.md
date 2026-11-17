@@ -6,6 +6,8 @@
 
 - Slots: `tip` (advice, statements, opinions), `list` (what are some X), `howto`, `yesno`,
   `fact` (what / why / explain / compare / how much). A missing slot falls back to `tip`.
+- `yesno` is a dict of cells by predicate (`pybot/topics/verdicts/`, docs/yesno.md): a yes/no
+  ask gets the cell for its predicate, verdict first, or the tip when there is none.
   The follow-up `ask` is added except after a `fact`, and only if the reply stays within 300 chars.
 - School primers (`topics/school.py`) use one text for every ask and no follow-up.
 - Ids ending in `.general` are area defaults and lose to any matching subtopic. They are skipped
