@@ -29,9 +29,19 @@ ask with no matching need keeps the fallback's ask-for-details reply.
 - An airport-route need cost about 0.07 on val and was dropped; airport asks fall through.
 - Tightening detection alone helped: tips asks and the "what i read do you have" cross-sentence
   match had been getting the ask-for-details reply (0.05 to 0.15 on dev).
+- "who won" and "what is the score" are live only for games and recent dates: "Who won the
+  Battle of Hastings?" and "the score of a perfect game in bowling" are knowledge questions.
+- A guard that treated "usually", months and seasons as not live cost 0.14 on val: people ask
+  "what time does the store usually close?". Only the bare "Will the weather be nice?" form is
+  live; "...nice in Lisbon in October?" is a climate ask and stays out.
 
 ## Adding needs
 
 Put a need in the table for its area, with regexes for the dozens of ways people ask, a `not`
 list for near misses, and an unseen case in `tests/test_live.py` (the routing test there checks
 that `KEYWORDS` in the module covers it). Never put a time, price, date or local name in an answer.
+
+- Matching tries the ask clause first, then the whole message. Ids ending in `.general` (weather,
+  events, places) are area defaults and lose to any specific need, so a broad pattern like "where
+  can I get" belongs there, not in a specific need where its length would win ties.
+- A pattern must not end in a space: `_rx` adds a word-end lookahead, so it would never match.
