@@ -127,7 +127,8 @@ ENTRIES = [
              "keep everyone happy", "everyone happy", "for all ages", "all ages", "whole family", "for everyone",
              "please everyone", "everyone wants"],
      "also": [["vacation*", "trip*", "holiday", "getaway*", "travel*"]],
-     "not": ["pack*", "budget", "cheap", "afford*", "flight*", "car sick*"],
+     "not": ["pack*", "budget", "cheap", "afford*", "flight*", "car sick*", "dinner", "dinners", "meal", "meals",
+             "feast", "potluck", "menu", "cook*", "food", "party", "parties", "gift*", "present*"],
      "answers": ["Let everyone pick one must-do, then choose a place with something for each age, like a beach town, a "
                  "national park lodge or a resort with a kids' club. Book a rental with a kitchen and separate "
                  "bedrooms, plan one big activity a day with downtime in between, and keep little ones' nap and meal "

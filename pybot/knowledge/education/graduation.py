@@ -74,4 +74,12 @@ ENTRIES = [
                  "school colors, a photo board or slideshow from kindergarten to now, a taco or BBQ bar, and a card "
                  "box plus a table where guests write advice for the graduate. Send invitations three to four weeks "
                  "ahead and check the dates of classmates' parties."]},
+    {"id": "education.graduation.traditions",
+     "any": ["tradition", "traditions", "custom", "customs", "ritual", "rituals"],
+     "also": [_GRAD],
+     "not": ["why", "origin", "history", "where did", "how did", "started", "meaning", "significance"],
+     "answers": ["Common graduation traditions are wearing a cap and gown, walking across the stage for the "
+                 "diploma, moving the tassel from right to left, and tossing caps in the air at the end. Families "
+                 "usually take photos of the graduate in cap and gown, give a card with money or a keepsake gift, "
+                 "and throw a party or open house with a cake for the graduate."]},
 ]

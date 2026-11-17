@@ -17,7 +17,8 @@ TRAITS = ["trait", "traits", "personality", "personalities", "characteristic*", 
           "tend to", "more likely", "smarter", "more successful", "responsible", "bossy", "spoiled", "spoilt",
           "leader*", "pressure", "syndrome", "overlooked", "forgotten", "left out", "ignored", "invisible",
           "peacemaker*", "rebel*", "funny", "charming", "perfectionis*", "high achiev*", "achiever*", "independent",
-          "competitive", "get away with", "babied", "attention"]
+          "competitive", "get away with", "babied", "attention", "responsibility", "responsibilities",
+          "more chores", "second parent", "like a parent", "parentif*"]
 
 _YESNO_WORDS = re.compile(r"\b(?:really|true|real|myth|exist|exists|a thing|actually)\b")
 _YESNO_START = re.compile(r"(?:are|is|do|does|did|can|could|will) ")
@@ -64,6 +65,9 @@ def _middle(turn, ctx):
             "big studies find birth order barely shapes personality.")
 
 
+_LOAD = re.compile(r"\b(?:responsibilit(?:y|ies)|more chores|second parent|like a parent|parentif\w*)\b")
+
+
 def _oldest(turn, ctx):
     t = turn.text
     if re.search(r"\b(?:eldest|oldest) daughters? syndrome\b", t):
@@ -71,6 +75,10 @@ def _oldest(turn, ctx):
                 "helping raise younger siblings, being the family's reliable one, and feeling they must be perfect, "
                 "which can lead to burnout and trouble saying no. Setting limits and letting others share the "
                 "work helps.")
+    if _LOAD.search(t) and not _PARENT_SIDE.search(t):
+        return ("Often, yes: oldest children are usually handed more responsibility, like watching younger siblings, "
+                "helping with chores and setting an example, which is why many grow up reliable and organized. If "
+                "the load feels unfair, it's okay to tell your parents and ask for it to be shared more evenly.")
     if _PARENT_SIDE.search(t):
         return ("Oldest kids often carry extra expectations, like setting an example and helping with younger "
                 "siblings, so give them some privileges that come with being older, time alone with you, and room to "
@@ -120,7 +128,9 @@ ENTRIES = [
      "any": ["firstborn", "firstborns", "first born", "first borns", "oldest child", "oldest children", "oldest kid",
              "oldest kids", "oldest sibling", "oldest siblings", "eldest child", "eldest children", "eldest kid",
              "eldest kids", "eldest sibling", "eldest siblings", "eldest daughter", "eldest daughters",
-             "oldest daughter", "oldest daughters", "eldest son", "oldest son", "eldest daughter syndrome"],
+             "oldest daughter", "oldest daughters", "eldest son", "oldest son", "eldest daughter syndrome",
+             "the oldest of", "the eldest of", "oldest in my family", "eldest in my family", "oldest in the family",
+             "eldest in the family"],
      "also": [TRAITS],
      "not": ["baby", "babies", "newborn", "pregnan*", "expecting"],
      "answers": [_oldest],

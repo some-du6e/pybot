@@ -117,4 +117,16 @@ ENTRIES = [
      "not": ["dog", "dogs", "puppy", "cat", "cats", "kitten", "pet", "pets"],
      "answers": [_birth_family],
      "ask": ""},
+    {"id": "family.babysitting_relative",
+     "any": ["babysit*", "baby sit*", "watching my", "looking after my", "taking care of my", "watch my",
+             "look after my", "take care of my"],
+     "also": [["niece", "nieces", "nephew", "nephews", "niece and nephew", "grandkid", "grandkids", "grandson",
+               "granddaughter", "grandchildren", "little brother", "little sister", "little cousin", "cousins",
+               "godson", "goddaughter"],
+              ["what can we do", "what should we do", "what could we do", "activities", "activity", "things to do",
+               "ideas", "fun", "keep them busy", "keep him busy", "keep her busy", "entertain*", "plans"]],
+     "answers": ["Plan a mix of active and calm: a trip to the park or playground, a simple baking project like "
+                 "cookies or homemade pizza, building a blanket fort, crafts or a board game, and a movie with "
+                 "popcorn to wind down. Check with the parents about bedtime, food rules and allergies first, and "
+                 "keep their number handy."]},
 ]
