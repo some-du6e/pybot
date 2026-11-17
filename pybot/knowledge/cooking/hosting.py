@@ -164,7 +164,8 @@ ENTRIES = [
      "not": NOT_FOOD_FOR + ["cake", "cakes", "cupcakes", "dessert", "desserts", "decorate", "decorating",
                             "decorations", "party ideas", "gift", "gifts", "present", "presents", "restaurant",
                             "restaurants", "reservation", "card", "games", "theme", "venue", "kids party",
-                            "child's", "toddler", "surprise party", "balloons"],
+                            "child's", "toddler", "surprise party", "balloons", "playlist*", "song", "songs",
+                            "music"],
      "weight": 0.12,
      "answers": [_birthday]},
 
