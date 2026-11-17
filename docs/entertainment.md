@@ -71,3 +71,12 @@ The Sports reply was a sports fan's film ask that `ent.movies` answered with its
 sports films from `knowledge/sports/screen.py` (+0.04 val). Rows that name a medium ("movie", "series", "fun")
 also catch sports, health and hobby asks: "Is there a good tennis series?" got `ent.tv`'s drama list, "darts,
 is it fun?" `ent.general`'s what-to-watch tip, "Is ballet a sport?" `ent.theater`'s Broadway picks.
+
+`ent.theater` alone answered 3 val replies about as well as the next reply would (1 better, 2 worse
+without it, no category change), because its Broadway picks also took the other senses and parts of
+"theater": a cinema seat, a home theater system, an acting class or audition, community theater,
+opera surtitles and ballet. Those now have rows of their own in `topics/entertainment.py`
+(`ent.movie_theater`, `tech.home_theater`, `ent.acting`, `ent.opera`, `ent.ballet`), and
+`ent.theater`'s fact leads with where theater began: val +0.11, 2 better and 0 worse, Entertainment
+val 37.8 to 40.5. A row that keeps answering other senses of its trigger is worth splitting even when
+removing it measures neutral.

@@ -37,3 +37,22 @@ Probes: `tests/probes_music.py` (110 invented asks over every facet, plus near m
   signature, sharps and flats, circle of fifths, semitone, soprano, EP, audio interface).
 - "What's a musical scale?" and "What does an orchestra conductor do?" miss the glossary
   because only sport words are dropped as field qualifiers.
+
+## Topic rows and small paths (task #185)
+
+- The fallback `music.*` rows reach almost no val Music prompt: with every ent.* and music.* row
+  skipped by the fallback (knowledge and list answers keep the rows' follow-up questions), Music val
+  moved -0.09 and Technology +0.11 (one reply each); the dev loss was mostly music.instrument_choice,
+  music.discover and music.emotions (5 dev replies).
+- "Recording" alone is not music: `music.production` (fallback) and `music.production_software`
+  (list) took "a screen recording app", "an app to record lectures" and "a voice recorder" and
+  answered with DAWs. Both now need a music word; voice and lecture recorders are
+  `knowledge/technology/recording.py`, screen recording `technology.howto.screen_recording`.
+- Electronic instruments and studio gear (theremin, drum machine, sampler, loop pedal, vocoder,
+  talk box, effects pedal, keytar, electronic drums, digital piano, electric violin, DJ controller,
+  mixing desk) are in `glossary/music_electronic.py`; MIDI, amps and audio interfaces are in
+  `glossary/music_terms.py`. "Can you recommend a good album?" with no genre is `music.albums`
+  (`knowledge/lists/music_albums.py`).
+- The trends module counts "who" as a bare-ask word, so "I'm looking for a new band. Who's popular
+  right now?" takes the music row from the context, like "What's popular right now?" did.
+  None of these moved a dev or val reply.
