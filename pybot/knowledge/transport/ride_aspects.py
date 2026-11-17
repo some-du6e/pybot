@@ -37,6 +37,19 @@ def _wheelchair(turn, ctx):
             "If you can't transfer, or the chair doesn't fold, book a ramp-equipped accessible taxi or Uber WAV ahead.")
 
 
+def _strangers(turn, ctx):
+    if turn.has_any(("is it safe", "is it dangerous", "is it risky", "safe to", "should i worry", "is it okay",
+                     "is it ok", "is it smart", "is it a good idea", "are they safe", "is that safe")):
+        return ("Generally yes, if you go through a service with verified profiles and reviews, like your employer's "
+                "program, your region's ride-match service or BlaBlaCar. Read the driver's ratings, meet somewhere "
+                "public for the first ride, share the trip, name and plate with a friend, and don't get in if "
+                "anything feels off.")
+    return ("Check that the car, plate and driver match the profile, read their ratings and reviews, and meet "
+            "somewhere public for the first ride. Share the trip, the driver's name and the plate with a friend, sit "
+            "where you can get out easily, and skip the ride if anything feels off; services with verified profiles, "
+            "like an employer program or BlaBlaCar, are the safest place to find riders.")
+
+
 ENTRIES = [
     {"id": "transport.taxi.card_payment",
      "any": ["credit card", "credit cards", "debit card", "debit cards", "card", "cards", "apple pay", "google pay",
@@ -91,12 +104,10 @@ ENTRIES = [
               ["stranger", "strangers", "do not know", "never met", "app", "apps", "online", "blablacar",
                "facebook", "craigslist", "ride board"],
               ["safe", "safely", "safety", "dangerous", "danger", "risky", "risk", "risks", "trust", "creepy",
-               "worried", "nervous", "scared", "careful", "precautions", "sketchy"]],
+               "worried", "nervous", "scared", "careful", "precautions", "sketchy", "check before",
+               "before getting in", "before i get in", "look out for", "verify", "red flags"]],
      "not": ["uber eats", "doordash", "insurance", "taxable", "tax", "gas money", "split"],
-     "answers": ["Generally yes, if you go through a service with verified profiles and reviews, like your "
-                 "employer's program, your region's ride-match service or BlaBlaCar. Read the driver's ratings, meet "
-                 "somewhere public for the first ride, share the trip, name and plate with a friend, and don't get "
-                 "in if anything feels off."],
+     "answers": [_strangers],
      "ask": "",
      "weight": 0.1},
     {"id": "transport.traffic_apps",
