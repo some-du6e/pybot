@@ -7,7 +7,7 @@ pybot/topics/__init__.py."""
 
 COLLECTION = ["collection*", "collect", "collects", "collecting", "collected", "collectible*", "collector*",
               "memorabilia", "figurine*", "action figure*", "vintage toys", "model cars", "trading cards",
-              "baseball cards", "pokemon cards", "coins", "stamps", "comics", "comic books", "vinyl"]
+              "baseball cards", "pokemon cards", "coins", "stamps", "comics", "comic books"]
 
 TOPICS = [
     {"id": "hobbies.collection_display",
@@ -17,9 +17,11 @@ TOPICS = [
      "tip": "Display a collection where it's protected but visible, in shadow boxes, glass-front cabinets or floating shelves, grouped by color, theme or era and out of direct sunlight to prevent fading. For valuable pieces, keep a simple inventory with photos.",
      "ask": "What do you collect?"},
     {"id": "hobbies.collection_value",
-     "any": ["sell", "selling", "worth", "value", "valuable", "appraise*", "appraisal", "price", "prices", "insure",
-             "insurance", "duplicates"],
+     "any": ["sell", "selling", "worth anything", "worth much", "worth a lot", "worth money", "worth something",
+             "how much is it worth", "how much are they worth", "what it is worth", "what they are worth", "value",
+             "valuable", "appraise*", "appraisal", "insure", "duplicates"],
      "also": [COLLECTION],
+     "not": ["worth it", "worth the"],
      "tip": "Check recent sold prices, not asking prices, on eBay or in a price guide or app for your hobby, and have valuable pieces graded or appraised first, like PSA for cards or PCGS for coins. Condition and rarity drive the price, so sell duplicates online or at a collectors' show.",
      "ask": "What do you collect?"},
     {"id": "hobbies.read_more",
