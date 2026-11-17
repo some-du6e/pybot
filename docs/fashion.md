@@ -70,6 +70,15 @@ Where fashion answers come from, most specific first:
   mules and clogs, cufflinks, belt bags, tracksuits, sports bras, robes, underwear, work bags and hair
   accessories (their words are in `ITEM_ROWS`). Sports bras still lose "I'm looking for a new sports
   bra" to `sports.new_to_try`.
+  The file also has bow ties, engagement rings and wedding bands, hosiery, umbrellas, boat shoes, swim
+  cover-ups, bras, shapewear, scrubs, weekender bags, lip products, nail polish and makeup brands, plus
+  kids' brands, teen clothes and flower girl dresses. More item words sit on the dress, jacket, hat,
+  tee, jewelry and trouser rows (sundress, windbreaker, beret, graphic tee, anklet, corduroys...).
+- `comfort.py`: comfortable clothes for a hot day, the cold, hiking, a long day on your feet, a long
+  ride or school; home, work, exercise, travel, sleep and pregnancy keep their own entries.
+  `kids.py`: what to buy for a baby and toddler shoes.
+- Dress-code definitions asked before an interview end with whether the code suits one (dev 0.80 ->
+  higher on "What is business attire for men?" after "I'm going to a job interview").
 - The fallback `fashion.fabrics` topic asks "Do you tend to run hot or cold?": its old "Is it for
   lounging, sleeping or going out?" asked what "comfortable clothes to wear at home" already said
   (dev unchanged at equal scores; val Fashion rose with this round).
