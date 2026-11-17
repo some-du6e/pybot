@@ -18,7 +18,7 @@ _AWARDS = [
     (("tonys", "tony awards", "tony award"),
      "Tony winners are voted on by about 800 theater professionals and journalists, after a committee picks the "
      "nominees from the season's Broadway shows.",
-     "The Tony Awards are held every June in New York, usually at Radio City Music Hall, and air live on CBS."),
+     "The Tony Awards are held every June in New York, often at Radio City Music Hall, and air live on CBS."),
     (("baftas", "bafta", "bafta awards"),
      "BAFTA winners are voted on by the British Academy of Film and Television Arts' roughly 7,000 members, who work "
      "in film and TV.",

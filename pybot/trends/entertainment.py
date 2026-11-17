@@ -40,7 +40,7 @@ TRENDS = [
              "romantic film*", "love stor*"],
      "not": ["book*", "novel*", "read*", "series", "show", "shows"],
      "answer": "Romantic films people have loved lately include Anyone But You, Materialists, The Idea of You, "
-               "Challengers and Past Lives, plus the steamy hit It Ends With Us. Anyone But You is the easy, funny "
+               "Challengers and Past Lives, plus the book adaptation It Ends With Us. Anyone But You is the easy, funny "
                "date-night pick, and Past Lives the one that stays with you."},
     {"id": "media.animated_movies", "timely": True, "rank": 3,
      "any": ["animated movie*", "animated film*", "animation movie*", "cartoon movie*", "pixar", "kids movie*",
