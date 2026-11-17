@@ -184,7 +184,8 @@ none. Popular cities get their own duration cell, since a missing one falls back
   cities the tables lack, for time asks only. Paired with a place or another zone name, they get the
   computed answer. US and Canadian pairs name their zones ("New York (Eastern Time) is 3 hours ahead of
   California (Pacific Time)"), the side the message names first leads, and a gap that is the same all year
-  drops "in January".
+  drops "in January". Two names of one place on different clocks pair too ("Toronto and Vancouver"),
+  and "on the same time as" is a time ask. tests/test_travel_sweep.py holds 20 invented pairs (task #331).
 - `places_more.py` had transit cells for nine cities whose table rows already had one. CELLS merge with
   `setdefault`, so the table text always won and these never answered. They are gone, so
   test_travel_practical's collision check passes again.

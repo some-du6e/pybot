@@ -162,6 +162,33 @@ PLANNING_LANDS = [
     ("What's the time difference between Seattle and Tokyo?", 'tokyo.timezone_pair'),
 ]
 
+# Time differences where a side is a state, a coast, a zone or a city the tables lack (task #331), with the
+# words the reply must contain. Arizona skips daylight saving; Sydney's runs October to April.
+TIME_PAIRS = [
+    ("I'm in California and my meeting is in New York. What's the time difference?",
+     "California (Pacific Time) is 3 hours behind New York (Eastern Time)."),
+    ("What's the time difference between Texas and New York?", "Texas (Central Time) is 1 hour behind New York"),
+    ("My brother lives in Arizona and I'm in Chicago. What's the time difference?",
+     "1 hour behind Chicago (Central Time) in January and 2 hours in July"),
+    ("How many hours ahead is the East Coast of the West Coast?", "it's 3 pm on the East Coast"),
+    ("What's the time difference between Denver and London?", "Denver is 7 hours behind London."),
+    ("What's the time difference between Boston and Paris?", "Boston is 6 hours behind Paris."),
+    ("What's the time difference between Toronto and Vancouver?", "Toronto (Eastern Time) is 3 hours ahead of Vancouver"),
+    ("I'm in Florida. What's the time difference with Hawaii?", "5 hours ahead of Hawaii (Hawaii Time) in January"),
+    ("What's the time difference between Seattle and Sydney?", "19 hours behind Sydney in January and 17 hours in July"),
+    ("What's the time difference between Colorado and California?", "Colorado (Mountain Time) is 1 hour ahead"),
+    ("Is Arizona on the same time as California in the summer?", "on the same time as California in July"),
+    ("What's the time difference between Atlanta and Dallas?", "Atlanta (Eastern Time) is 1 hour ahead of Dallas"),
+    ("I live in Ohio and my friend is in Tokyo. What's the time difference?", "Ohio is 14 hours behind Tokyo in January"),
+    ("What's the time difference between Puerto Rico and New York?", "1 hour ahead of New York in January"),
+    ("What's the time difference between Central Time and Eastern Time?", "Central Time is 1 hour behind Eastern Time."),
+    ("What's the time difference between Mountain Time and Pacific Time?", "Mountain Time is 1 hour ahead of Pacific Time."),
+    ("My mom is in Michigan and I'm in California. What's the time difference?", "Michigan (Eastern Time) is 3 hours ahead"),
+    ("What's the time difference between Houston and Mexico City?", "1 hour ahead of Mexico City in July"),
+    ("What's the time difference between Calgary and Toronto?", "Calgary (Mountain Time) is 2 hours behind Toronto"),
+    ("How many hours behind London is Texas?", "London is 6 hours ahead of Texas."),
+]
+
 # Places the tables lack, or a known place with no cell for the ask (modules/travel_unknown_place.py).
 UNKNOWN_LANDS = [
     ("I'm planning a trip to Vienna. What are some popular attractions?", 'unknown_place.attractions'),
@@ -365,6 +392,14 @@ class TravelSweepTest(unittest.TestCase):
         self.assertIn("Vienna", ask(UNKNOWN_LANDS[0][0]).text)
         bad = [m for m in NOT_UNKNOWN if ask(m).module == "travel_unknown_place"]
         self.assertFalse(bad, bad)
+
+    def test_time_pairs_with_states_and_zones(self):
+        bad = []
+        for msg, needle in TIME_PAIRS:
+            c = ask(msg)
+            if not c.note.endswith("timezone_pair") or needle not in c.text:
+                bad.append("%r -> %s: %s" % (msg, c.note, c.text[:120]))
+        self.assertFalse(bad, "\n".join(bad))
 
     def test_time_difference_names_both_zones(self):
         text = ask("I have a meeting with someone in New York, but I'm in California. What's the time difference?").text

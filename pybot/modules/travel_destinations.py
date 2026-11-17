@@ -72,7 +72,7 @@ ASPECTS = [
                r" (so |really |very )?(late|early)", r"late (dinners?|lunch(es)?|eaters?)",
                r"what time (is|are) (dinner|lunch|breakfast|meals?)",
                r"(restaurants?|kitchens?) (usually |typically |normally )?(open|close|start serving)( for dinner)?"]),
-    ("timezone", [r"time ?zones?", r"time difference", r"(how many )?hours? (ahead|behind)(?! (of time|should|do|to|for|i|we)\b)", r"what time is it (in|there)",
+    ("timezone", [r"time ?zones?", r"time difference", r"(on|in) the same time( zone)? as", r"(how many )?hours? (ahead|behind)(?! (of time|should|do|to|for|i|we)\b)", r"what time is it (in|there)",
                   r"how far (ahead|behind)", r"(ahead|behind) (of )?(new york|the us|us|london|california|the east coast"
                   r"|the west coast|home|my time)"]),
     ("tipping", [r"tipping", r"tips? (are |is )?(expected|customary|required|necessary|included|mandatory|appreciated|normal"
@@ -627,6 +627,17 @@ class TravelDestinations(object):
                 return [Candidate(text, 0.8, self.name, "%s.timezone_pair" % roots[0][1])] if text else []
             # One place and a state, coast or zone: "I'm in California. What's the time difference with
             # New York?" compares the two clocks too.
+            if aspect == "timezone" and len(roots) == 1:
+                own = []
+                for _, p, adj, n in places:
+                    if not adj and n not in [x for x, _ in own]:
+                        rule_n = time_zones.NAME_OFFSETS.get(n) or time_zones.ZONES.get(n) or time_zones.OFFSETS.get(p)
+                        if rule_n:
+                            own.append((n, rule_n))
+                if len(own) > 1 and own[0][1] != own[1][1]:
+                    (na, ra), (nb, rb) = own[0], own[1]
+                    text = _pair_text(_display(na), ra, _display(nb), rb, roots[0][1] in _NA_PLACES)
+                    return [Candidate(text, 0.8, self.name, "%s.timezone_pair" % roots[0][1])]
             if aspect == "timezone":
                 zones = _zones(turn, skip=place_words)
                 pid = roots[0][1] if roots else None
@@ -746,19 +757,26 @@ def _zone_label(std, north_american):
     return " (%s)" % _NA_ZONES[std] if north_american and std in _NA_ZONES else ""
 
 
+def _at(name):
+    """'in Texas', 'on the West Coast'."""
+    return ("on " if name.endswith("Coast") else "in ") + name
+
+
 def _difference_text(da, db, jan_a, jan_b, jul_a, jul_b, labels=("", "")):
     jan, jul = jan_a - jan_b, jul_a - jul_b
-    da = da[0].upper() + da[1:]
-    first_a, first_b = da + labels[0], db + labels[1]
+    # A zone's own name needs no label: "Central Time is 1 hour behind Eastern Time".
+    first_a = (da + labels[0]) if not da.endswith(" Time") else da
+    first_b = (db + labels[1]) if not db.endswith(" Time") else db
+    first_a = first_a[0].upper() + first_a[1:]
     if jan == jul == 0:
-        return "%s and %s are on the same time all year." % (da, db)
+        return "%s and %s are on the same time all year." % (first_a, db)
 
     def side(n):
         return "%s %s" % (_hours(n), "ahead of" if n > 0 else "behind")
     if jan == jul:
         first = "%s is %s %s." % (first_a, side(jan), first_b)
         # The same gap all year: no month needed.
-        return first + " When it's noon in %s, it's %s in %s." % (db, _clock(12 + jan), da)
+        return first + " When it's noon %s, it's %s %s." % (_at(db), _clock(12 + jan), _at(da))
     if jan and jul and (jan > 0) == (jul > 0):
         first = "%s is %s %s in January and %s in July, since their daylight saving times differ." % (
             first_a, side(jan), first_b, _hours(jul))
@@ -766,7 +784,7 @@ def _difference_text(da, db, jan_a, jan_b, jul_a, jul_b, labels=("", "")):
         parts = ["%s %s" % (side(n), first_b if i == 0 else db) if n else
                  "on the same time as %s" % (first_b if i == 0 else db) for i, n in enumerate((jan, jul))]
         first = "%s is %s in January and %s in July." % (first_a, parts[0], parts[1])
-    return first + " When it's noon in %s in January, it's %s in %s." % (db, _clock(12 + jan), da)
+    return first + " When it's noon %s in January, it's %s %s." % (_at(db), _clock(12 + jan), _at(da))
 
 
 def _before_is_trip(turn, i):
