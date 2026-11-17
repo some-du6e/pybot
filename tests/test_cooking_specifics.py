@@ -25,6 +25,12 @@ ROUTES = [
     ("I forgot to buy baking powder. What can I use for pancakes?", "cooking.swap.baking_powder"),
     ("We're expecting a baby soon. What meals can I make ahead and freeze before then?",
      "cooking.plan.freezer_meals"),
+    ("My dad makes his chili by feel and never writes it down. How can I get the real amounts?",
+     "cooking.specific.by_feel"),
+    ("I'd love to put our family recipes into a cookbook for my cousins. How do I make one?",
+     "cooking.specific.family_cookbook"),
+    ("Which baking shows are fun to watch with young kids?", "cooking.specific.family_shows"),
+    ("All I have is chicken breasts and a bag of rice. What should I make?", "cooking.specific.chicken_and_rice"),
 ]
 
 # Other senses of the same words: none of these may reach a cooking.specific entry.
@@ -39,6 +45,9 @@ NEAR_MISSES = [
     "How do I refinish a wooden table?",
     "Can I use baking soda to clean my oven?",
     "How long should I boil eggs?",
+    "I learned the piano by ear and never measure my practice. Is that bad?",
+    "What sides go with chicken and rice?",
+    "Can you suggest a good cookbook for beginners?",
 ]
 
 

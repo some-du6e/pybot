@@ -10,7 +10,7 @@ Each entry names its food or tool in `any` and the ask in `also`, and keeps out 
 of its words (car oil, folding laundry, spicing up a relationship, feeding ducks).
 """
 
-from ._shared import NOT_FOOD_FOR
+from ._shared import NOT_FOOD_FOR, is_yesno
 
 _SWAP = ["instead", "substitute", "substituting", "sub", "swap", "replace", "replacement", "alternative",
          "do not have", "did not have", "only have", "out of", "ran out", "run out", "without", "no"]
@@ -42,6 +42,14 @@ def _parchment(turn, ctx):
             "Foil conducts heat well, so cookie bottoms brown a little faster; check them a couple of minutes early. "
             "Skip wax paper in the oven, since its coating melts and smokes. Parchment is the only one that's both "
             "non-stick and oven-safe on its own.")
+
+
+def _pan_swap(turn, ctx):
+    text = ("Any oven-safe dish of about the same size works: a 9 inch round holds about the same as an 8 inch "
+            "square, a 9 by 13 inch recipe fills two 9 inch rounds, and a cast-iron skillet or glass baking dish "
+            "does fine too. Grease it well, fill it only half to two-thirds full, and adjust the time: shallower "
+            "batter bakes faster and deeper batter slower, so start checking with a toothpick 10 minutes early.")
+    return ("Yes, it should work. " + text) if is_yesno(turn) else text
 
 
 ENTRIES = [
@@ -228,10 +236,7 @@ ENTRIES = [
                       "cornbread", "cheesecake", "pie", "work", "in"]],
      "not": NOT_FOOD_FOR + ["muffin", "muffins", "cupcake", "cupcakes", "lasagna", "stick", "sticking", "stuck",
                             "grease", "greasing", "clean", "cleaning"],
-     "answers": ["Any oven-safe dish of about the same size works: a 9 inch round holds about the same as an 8 inch "
-                 "square, a 9 by 13 inch recipe fills two 9 inch rounds, and a cast-iron skillet or glass baking dish "
-                 "does fine too. Grease it well, fill it only half to two-thirds full, and adjust the time: shallower "
-                 "batter bakes faster and deeper batter slower, so start checking with a toothpick 10 minutes early."]},
+     "answers": [_pan_swap]},
 
     {"id": "cooking.basics.soak_beans",
      "any": ["soak", "soaking", "soaked", "presoak", "pre soak", "soak them", "soak it"],

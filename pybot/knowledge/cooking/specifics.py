@@ -124,6 +124,33 @@ def _poached_chicken(turn, ctx):
             "reaches 165 F (74 C). Let it cool in the liquid before slicing so it stays juicy.")
 
 
+def _by_feel(turn, ctx):
+    return ("Cook it together once and measure before anything goes in: hand over each ingredient in a measuring "
+            "cup or spoon, or set the bowl on a kitchen scale and note the weight after each addition. Measure every "
+            "'handful' and 'pinch', jot down pan sizes, heat and timings, then make the dish yourself from your notes "
+            "and adjust until it tastes like the original.")
+
+
+def _family_cookbook(turn, ctx):
+    return ("Start by gathering the recipes: ask relatives for their favorites, scan or photograph handwritten cards "
+            "(the handwriting is part of the charm), and type each one into the same template with amounts, steps "
+            "and a line about who made it and when. Add family photos and stories, then print it as a photo book "
+            "through a service like Shutterfly or Mixbook, or keep a shared online document everyone can add to.")
+
+
+def _family_shows(turn, ctx):
+    return ("MasterChef Junior is the top pick: talented young cooks and kind judges, with no yelling. Nailed It! is "
+            "silly enough to make everyone laugh, The Great British Bake Off is gentle and cozy, and Kids Baking "
+            "Championship on Food Network often inspires kids to bake something themselves afterwards.")
+
+
+def _chicken_rice(turn, ctx):
+    return ("Make a quick fried rice: brown bite-size pieces of chicken in a hot oiled pan, add a couple of handfuls "
+            "of frozen vegetables, then cold cooked rice and a splash of soy sauce, and push it aside to scramble an "
+            "egg in the pan before tossing it all together. For hands-off cooking, bake seasoned chicken on top of "
+            "rice, vegetables and stock in a covered dish at 375 F (190 C) for about 45 minutes.")
+
+
 ENTRIES = [
     {"id": "cooking.specific.dry_burgers",
      "any": ["dry", "dried out", "crumbly", "fall apart", "falls apart", "falling apart", "tough", "rubbery",
@@ -268,4 +295,46 @@ ENTRIES = [
      "not": NOT_FOOD_FOR + ["soup", "broth", "stock", "noodle", "egg", "eggs", "dumplings", "rice", "curry"],
      "weight": 0.1,
      "answers": [_poached_chicken]},
+    {"id": "cooking.specific.by_feel",
+     "any": ["by feel", "by eye", "never measures", "never measured", "does not measure", "did not measure",
+             "never measure", "without measuring", "without measurements", "no measurements", "eyeballs", "eyeball",
+             "eyeballing", "a pinch of this", "never written down", "never wrote"],
+     "also": [["recipe", "recipes", "cook", "cooks", "cooking", "cooked", "bake", "bakes", "baking", "dish", "dishes",
+               "dumplings", "sauce", "soup", "bread", "kitchen", "ingredients", "food", "makes"]],
+     "not": PETS + ["guitar", "piano", "music", "song", "songs", "drawing", "painting", "knitting", "sewing"],
+     "weight": 0.1,
+     "answers": [_by_feel]},
+
+    {"id": "cooking.specific.family_cookbook",
+     "any": ["family cookbook", "family cook book", "family recipe book", "recipe book", "cookbook", "cook book",
+             "recipe cards", "recipe card", "recipe binder", "recipe collection"],
+     "also": [["family", "grandma", "grandmother", "grandma's", "grandmother's", "mom's", "mother's", "nana",
+               "relatives", "our recipes", "handwritten", "old recipes", "family's"],
+              ["make", "making", "create", "creating", "turn", "put together", "compile", "gift", "print",
+               "printing", "digitize", "scan", "preserve", "keep", "save", "start", "organize", "design",
+               "self publish", "into a book"]],
+     "not": PETS + ["recommend", "best cookbook", "best cookbooks", "good cookbook", "buy"],
+     "weight": 0.1,
+     "answers": [_family_cookbook]},
+
+    {"id": "cooking.specific.family_shows",
+     "any": ["cooking show", "cooking shows", "baking show", "baking shows", "cooking competition",
+             "cooking competitions", "baking competition", "baking competitions", "food show", "food shows",
+             "reality cooking", "cooking reality"],
+     "also": [["kids", "kid", "family", "families", "children", "family friendly", "kid friendly", "all ages",
+               "wholesome", "daughter", "son"]],
+     "not": SHOW_LIVE + PETS + ["host a", "hosting a", "enter", "audition", "apply", "teach", "learn", "basics"],
+     "weight": 0.1,
+     "answers": [_family_shows]},
+
+    {"id": "cooking.specific.chicken_and_rice",
+     "any": ["chicken", "chicken thighs", "chicken breast", "chicken breasts"],
+     "also": [["rice"],
+              ["what can i make", "what can i cook", "what should i make", "what should i cook", "throw together",
+               "make with", "cook with", "only have", "all i have", "i have", "what to make", "ideas", "idea",
+               "something", "anything"]],
+     "not": NOT_FOOD_FOR + ["soup", "casserole recipe", "sides", "side dish", "healthy", "calories", "protein",
+                            "diet", "how long", "temperature", "reheat", "fridge", "freeze"],
+     "weight": 0.05,
+     "answers": [_chicken_rice]},
 ]
