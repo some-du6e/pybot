@@ -46,7 +46,9 @@ ENTRIES = [
              "stop asking", "every toy", "everything they see", "everything he sees", "everything she sees",
              "beg", "begs"],
      "also": [KIDS, TRIP],
-     "not": _NOT + ["lost", "safe", "safety"],
+     # A tantrum or meltdown when told no is shopping.kids.meltdown's ask, not the begging itself.
+     "not": _NOT + ["lost", "safe", "safety", "tantrum", "tantrums", "meltdown", "meltdowns", "melts down",
+                    "throws a fit", "throw a fit", "threw a fit"],
      "answers": ["Set the rule before you go: 'Today we're buying food for the week, not toys,' and agree on one small "
                  "treat or a set amount they can spend. When they ask, say 'Let's add it to your wish list' instead of "
                  "a flat no, praise them when they stick to the plan, and stay calm and consistent if they push, "
