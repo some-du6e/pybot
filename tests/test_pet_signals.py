@@ -163,5 +163,20 @@ class FoodTypesAndDogParksTest(unittest.TestCase):
         self.assertEqual(reply("Are there any dog-friendly restaurants near me?").note, "places.pet_friendly")
 
 
+class PopularPetsTest(unittest.TestCase):
+    def test_species_not_breeds(self):
+        for msg in ("Which pets are the most common in American homes?", "What are popular pets to have these days?",
+                    "What pets do people adopt from shelters most often?"):
+            with self.subTest(msg=msg):
+                self.assertEqual(reply(msg).note, "pets.popular_types")
+        self.assertIn("rabbits", reply("What other pets can you adopt from shelters besides dogs?").text)
+
+    def test_breed_name_and_fit_asks_keep_their_answers(self):
+        for msg in ("What are the most popular dog breeds for families?", "What are the most popular pet names?",
+                    "What are some popular pets for an apartment?"):
+            with self.subTest(msg=msg):
+                self.assertNotEqual(reply(msg).note, "pets.popular_types")
+
+
 if __name__ == "__main__":
     unittest.main()
