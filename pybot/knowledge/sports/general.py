@@ -230,6 +230,13 @@ ENTRIES += [
      "answers": ["Sports medicine is the branch of medicine that prevents and treats injuries from sport and exercise, "
                  "from sprains and ACL tears to concussions, and helps athletes recover and perform. Sports doctors, "
                  "physical therapists and athletic trainers all work in it, often with team or school programs."]},
+    {"id": "sports.motorsport_types",
+     "any": ["motorsport*", "motor sport*", "motor racing", "auto racing", "car racing", "types of racing",
+             "kinds of racing", "forms of racing"],
+     "not": ["horse", "horses", "bike", "bikes", "cycling", "running", "boat", "boats"],
+     "answers": ["The main kinds of motorsport are open-wheel racing like Formula 1 and IndyCar, stock cars like NASCAR, "
+                 "sports-car endurance racing like the 24 Hours of Le Mans, rallying on closed roads and dirt, touring "
+                 "cars, drag racing, karting, where most drivers start, and motorcycle racing like MotoGP."]},
     {"id": "sports.why_love",
      "any": ["love sports so much", "like sports so much", "people love sports", "people like sports", "obsessed with sports",
              "why do people watch sports", "why people watch sports", "appeal of sports", "why are sports so popular",

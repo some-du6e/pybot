@@ -80,6 +80,17 @@ class SportsGearTest(unittest.TestCase):
         self.says("Do you know any good jogging routes I could try?", "running.skill", "Strava")
         self.says("I'm shopping for a pair of hockey skates. What should I look for?", "hockey.equipment")
 
+    def test_kinds_within_a_sport(self):
+        self.says("My niece just started gymnastics. What are the main events?", "gymnastics.types", "balance beam")
+        self.says("What are the different events in track and field?", "track.types", "pole vault")
+        self.says("I'm learning about cricket. Which formats are there?", "cricket.types", "Twenty20")
+        self.says("What are the basic shots in tennis?", "tennis.skill", "drop shot")
+        self.says("I want to try climbing. What kinds are there?", "climbing.types")
+        self.says("What are the different events in golf?", "golf.events", "Masters")
+        self.says("What are some good plays for my youth basketball team?", "basketball.skill", "pick and roll")
+        c = self.ask("I've been climbing stairs for exercise. Is that good for me?")
+        self.assertFalse(c.note.startswith("climbing."), c.note)
+
 
 if __name__ == "__main__":
     unittest.main()

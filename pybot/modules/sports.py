@@ -140,7 +140,9 @@ ASPECTS = [
                      r"how many (sports|events) (are )?(in|at)"]),
     ("types", [r"(different |main |basic |various |common |popular )?(types|kinds|styles|forms|disciplines|varieties) of",
                r"what (types|kinds|styles|forms|disciplines|varieties) (are there|exist)",
-               r"(popular|common|main|different|basic|various) (types|kinds|styles|forms|disciplines)( are there)?"]),
+               r"(popular|common|main|different|basic|various) (types|kinds|styles|forms|disciplines)( are there)?",
+               r"(different|main|olympic|competitive|various) (events|disciplines|apparatus|formats|shots|strokes)",
+               r"(what|which) formats?"]),
     ("players", [r"how many (players|people|athletes|members|guys|girls|kids|men|women|swimmers|riders|drivers)( are| play| do you need| does it take)?"
                  r"( on| in| per| make up| play| for| to)", r"how many (are|play) (on|in) (a|each|the) (team|side|court|field|ice)",
                  r"(number of|how many) players", r"team size", r"players (per|a|on each|on a) (side|team)", r"how many on (a|each) (team|side)"]),
@@ -681,6 +683,7 @@ _WOMENS_SPORT = re.compile(r"(?:^| )(?:(?:women's|womens|women|female|ladies|gir
                            r"|wnba|lpga|wta|nwsl)(?= |$|\?)")
 _SPORT_WORD = frozenset(["sport", "sports"])
 _LEARN_ASK = " What would you like to know, the rules, the big events or how to get started?"
+_EVENTS_ASK = re.compile(r"(?:^| )(?:different|main|olympic|competitive|various) events(?= |$|\?)")
 _CHOICE = re.compile(r"(?:^| )(?:or|between|versus|vs|which (?:one|is|would|should|sport|of))(?= |$)")
 _KID_CHOICE = ("Both are great choices, and the best one is the sport your child enjoys and wants to keep playing. Let "
                "them try a season or a few practices of %s and %s, ideally with friends, and see which one they ask to "
@@ -1000,6 +1003,9 @@ class Sports(object):
                 return []   # bulking up and Super Bowl party food are not game-day fuel
             if aspect == "nutrition":
                 aspect = _nutrition_kind(focus, text)
+        if aspect in ("types", "events") and _EVENTS_ASK.search(focus) and ranked and not _BY_ID[ranked[0]].get(aspect):
+            # "The different events in golf" are its tournaments; "the main events" in gymnastics, its apparatus.
+            aspect = "events" if aspect == "types" else "types"
         if aspect in ("goat", "famous") and (_WOMEN.search(focus) or _WOMENS_SPORT.search(text)):
             aspect = "goat_women"   # the greatest-ever cells lead with men
         if aspect in TIMELY and _NOW.search(focus):
