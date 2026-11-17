@@ -81,8 +81,9 @@ _YES_GROUPS = frozenset(("f", "j", "k", "l"))   # yes/no asks: the take opens wi
 
 _MAKE = r"(?:make|knit|crochet|sew|paint|draw|build|carve|stitch|fold|bake|write|sketch|photograph|shoot)"
 
-# Facets of a hobby, tried in order; a row without the first facet that matches tries the next.
-# "What do I need to get started?" is a supplies ask before it is a start ask.
+# Facets of a hobby, tried in order: the first that matches the ask decides, so "What do I need to
+# get started?" is a supplies ask, never a start ask. A row without a class cell answers "Where can
+# I learn pottery?" with its start cell (_FALL).
 _FACETS = (
     ("supplies", re.compile(
         r"\b(?:what|which) (?:\w+ ){0,3}?(?:supplies|materials|tools|equipment|gear|stuff|things|kit|kits|items|"
@@ -159,6 +160,7 @@ _FACETS = (
         r"|\bbeginner (?:tips|advice)\b|\bfirst steps?\b|\bwhat should i know\b|\bbest way to (?:start|begin|learn)\b"
         r"|^(?:do you have )?any (?:tips|advice|pointers)\b|^(?:what are )?some tips\b")),
 )
+_FALL = {"class": "start"}
 _NO_ASK_FACETS = frozenset(("hard", "cost", "phone", "code", "famous", "time"))   # answers, not invitations
 
 # A pick asked for: "What's the best paint for beginners?", "What kind of brushes should I buy?",
@@ -374,18 +376,18 @@ class HobbyTalk(object):
         return Candidate(follow_up.close(turn, ctx, row["text"], ""), SCORE_GEAR, self.name, "hobby.gear.%s" % row["id"])
 
     def _facet(self, turn, ctx, focus, others, hobby):
-        row = None
         for facet, rx in _FACETS:
             if not rx.search(focus):
                 continue
+            row = self._hobby(focus, others, hobby, turn.text)
             if row is None:
-                row = self._hobby(focus, others, hobby, turn.text)
-                if row is None:
-                    return None
-            if row.get(facet):
-                ask = "" if facet in _NO_ASK_FACETS else row.get("ask", "")
-                return Candidate(follow_up.close(turn, ctx, row[facet], ask), SCORE_FACET, self.name,
-                                 "hobby.%s.%s" % (row["id"], facet))
+                return None
+            facet = facet if row.get(facet) else _FALL.get(facet)
+            if facet is None or not row.get(facet):
+                return None   # the first facet asked decides: a supplies ask is not a start ask
+            ask = "" if facet in _NO_ASK_FACETS else row.get("ask", "")
+            return Candidate(follow_up.close(turn, ctx, row[facet], ask), SCORE_FACET, self.name,
+                             "hobby.%s.%s" % (row["id"], facet))
         return None
 
     def _take(self, turn, ctx, focus, others, hobby):
