@@ -20,7 +20,7 @@ LISTS = [
     {"id": "ideas.winter_activities",
      "any": ["activit*", "things to do", "thing to do", "ideas", "fun things"],
      "also": [["winter", "snow", "snowy", "cold days"]],
-     "not": ["fashion", "wear", "outfit*", "clothes", "sport*", "color*", "recipe*", "food*",
+     "not": ["fashion", "wear", "outfit*", "clothes", "sport*", "color*", "decor*", "recipe*", "food*",
              "warm", "warmer", "sunny", "tropical", "destination*", "getaway*", "travel*", "trip*"] + WARDROBE,
      "answers": ["Fun winter activities are sledding, building a snowman, ice skating, skiing or snowshoeing, "
                  "baking cookies, a hot chocolate bar, holiday light tours, board game nights, cozy movie "
@@ -28,7 +28,7 @@ LISTS = [
     {"id": "ideas.summer_activities",
      "any": ["activit*", "things to do", "thing to do", "ideas", "fun things", "bucket list"],
      "also": [["summer", "summertime", "hot day*", "school holidays", "summer break", "summer vacation"]],
-     "not": ["fashion", "wear", "outfit*", "clothes", "color*", "recipe*", "food*", "job*", "camp*",
+     "not": ["fashion", "wear", "outfit*", "clothes", "color*", "decor*", "recipe*", "food*", "job*", "camp*",
              "destination*", "getaway*", "travel*", "abroad", "trip", "trips", "road trip*", "lake vacation*",
              "lake trip*", "lake getaway*", "beach vacation*", "beach trip*"] + WARDROBE,
      "answers": ["Fun summer activities are beach or lake days, picnics in the park, barbecues, swimming, bike "
@@ -37,7 +37,7 @@ LISTS = [
     {"id": "ideas.spring_activities",
      "any": ["activit*", "things to do", "thing to do", "ideas", "fun things"],
      "also": [["spring", "springtime"]],
-     "not": ["fashion", "wear", "outfit*", "clothes", "color*", "clean*", "break",
+     "not": ["fashion", "wear", "outfit*", "clothes", "color*", "decor*", "clean*", "break",
              "destination*", "getaway*", "travel*", "trip*", "vacation*"] + WARDROBE,
      "answers": ["Fun spring activities are planting a garden, visiting a botanical garden or cherry blossoms, "
                  "hiking to see wildflowers, picnics, bike rides, farmers markets, flying a kite, birdwatching "
