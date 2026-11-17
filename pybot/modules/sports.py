@@ -55,6 +55,7 @@ ASPECTS = [
     ("records", [r"records?", r"most (\w+ ){0,3}(gold medals|medals|golds|titles|championships|rings|trophies|wins|victories"
                  r"|goals|points|home runs|touchdowns|grand slams|slams|majors|world cups|super bowls|stanley cups"
                  r"|runs|wickets|centuries|assists|yards|strikeouts|hits|world titles|races|stage wins)",
+                 r"most decorated", r"most successful (\w+ )?(athlete|athletes|olympian|olympians|player|players|swimmer|gymnast|skier|driver|boxer)",
                  r"all time (leading |top |highest )?(scorer|goalscorer|goal scorer|leader|points leader|run scorer)",
                  r"(highest|top|leading) (\w+ )?(scorer|goalscorer|goal scorer|run scorer|wicket taker)",
                  r"(fastest|longest|highest|farthest|furthest|heaviest|quickest) (\w+ ){0,3}(ever|in history|recorded|of all time)",
@@ -121,6 +122,9 @@ ASPECTS = [
     ("sports_list", [r"(what|which) (sports|events|disciplines|games) (are|is|were) (included|in|part of|played|at|contested|held)",
                      r"(sports|events) (are )?(in|at|included in|part of) the (summer |winter )?(olympics|games|paralympics)",
                      r"how many (sports|events) (are )?(in|at)"]),
+    ("types", [r"(different |main |basic |various |common |popular )?(types|kinds|styles|forms|disciplines|varieties) of",
+               r"what (types|kinds|styles|forms|disciplines|varieties) (are there|exist)",
+               r"(popular|common|main|different|basic|various) (types|kinds|styles|forms|disciplines)( are there)?"]),
     ("players", [r"how many (players|people|athletes|members|guys|girls|kids|men|women|swimmers|riders|drivers)( are| play| do you need| does it take)?"
                  r"( on| in| per| make up| play| for| to)", r"how many (are|play) (on|in) (a|each|the) (team|side|court|field|ice)",
                  r"(number of|how many) players", r"team size", r"players (per|a|on each|on a) (side|team)", r"how many on (a|each) (team|side)"]),
@@ -163,6 +167,7 @@ ASPECTS = [
                r"(explain|understand) (the )?(game|sport|basics)", r"what (is|are) the (basics|objective|goal|aim|point|object) (of|in)",
                r"object of the game", r"what are you (supposed|trying) to do", r"\bfouls?\b"]),
     ("origin", [r"who (invented|created|came up with|founded|started|made up|developed)",
+                r"how long (has|have) (it|they|\w+)( \w+)? (been (played|around)|existed)",
                 r"(where|when|how|why) (did|was|were) (\w+ ){0,4}(invented|originate|originated|start|started|begin|began"
                 r"|come from|came from|created|first played|get its name|get their name|develop|developed|first held)",
                 r"history", r"origins?", r"how old is", r"(first|earliest) (ever )?(played|invented|game|games|olympics|olympic|world cup|super bowl"
@@ -190,6 +195,9 @@ ASPECTS = [
     ("made_of", [r"(made|make) (of|from|out of)", r"materials?", r"what (is|are) (\w+ ){0,3}made", r"what (is|is it) inside",
                  r"what (wood|metal)"]),
     ("equipment", [r"equipment", r"\bgear\b",
+                   r"what (\w+ )?(clubs|club|rackets?|racquets?|bats?|balls?|shoes|skates|skis|boards?|gloves?|sticks?|bikes?|helmets?"
+                   r"|paddles?|bows?|darts|wetsuit|goggles|cleats|pads) (should|do|does|will|would) (i|you|we|my \w+|one|a beginner"
+                   r"|beginners|kids) (need|buy|get|use|start with)",
                    r"what (do|will|would|should|does) (i|you|we|my \w+|one|a beginner|beginners|kids) (need|buy|get)"
                    r"(?! to (know|learn|understand|do|be|remember|consider|think|watch|expect|work|practice))\b",
                    r"what (kind|type|sort|size|brand|weight|length) of (\w+ )?(ball|balls|bat|bats|racket|rackets|racquet|racquets|stick|sticks"
@@ -240,7 +248,9 @@ ASPECTS = [
                    r"(sports )?nutrition", r"carb (load|loading)"]),
     ("warmup", [r"warm (up|ups)", r"warmups?", r"stretch(es|ing)? (before|for)", r"cool (down|downs)"]),
     ("recovery", [r"recover(y|ing)? (after|from|between|faster|quickly)", r"(sore|soreness) (after|from)", r"recovery"]),
-    ("training", [r"(exercises|workouts?|training|conditioning|strength training|cardio|gym work|weight training|lifting) (for|to (help|improve|get better at|prepare for))",
+    ("training", [r"how (long|many weeks|many months|much time) (should|do|does|will|would) (i|you|we|it|one|my \w+) (need to |have to )?"
+                  r"(train|prepare|take to (train|prepare|get ready))",
+                  r"(exercises|workouts?|training|conditioning|strength training|cardio|gym work|weight training|lifting) (for|to (help|improve|get better at|prepare for))",
                   r"(get|stay|be) (in shape|fit|fitter|stronger|faster|in better shape) (for|before)",
                   r"(build|improve|increase|boost|work on) (my |your |our )?(stamina|endurance|speed|agility|strength|fitness|conditioning|power|explosiveness|quickness)",
                   r"(prepare|train|get ready) (for|before) (the |a |my |our |next )?(season|tryouts?|game|match|race|marathon|tournament)",
@@ -255,7 +265,7 @@ ASPECTS = [
                    r"(spectator|fan) etiquette", r"etiquette (at|for|when watching)"]),
     ("etiquette", [r"etiquette", r"(unwritten|unspoken) rules", r"(polite|rude|courteous|good manners|bad manners)"
                    r" (\w+ ){0,3}(on|at|in) (the|a) (course|court|lanes?|alley|slopes?|mountain|wall|gym|water|lineup|range)"]),
-    ("coaching", [r"(run|running|plan|planning|lead|leading|organi[sz]e|organi[sz]ing|structure|structuring) (a |my |our |the |better |good |fun )?"
+    ("coaching", [r"(run|running|plan|planning|lead|leading|organi[sz]e|organi[sz]ing|structure|structuring) (a |my |our |the )?(better |good |fun |great |productive )?"
                   r"(practice|practices|training sessions?|sessions)", r"practice plans?", r"coaching (tips|advice|ideas)",
                   r"(drills|activities|games) for (my|our|the) (team|players|kids|squad)", r"team (building|bonding|chemistry)",
                   r"(tips|advice) (for|on) (coaching|being a coach|a new coach|new coaches)"]),
@@ -452,6 +462,7 @@ def _compile(rxs):
 
 
 _ASPECTS = [(name, _compile(rxs)) for name, rxs in ASPECTS if rxs]
+_ASPECT_RX = dict(_ASPECTS)
 
 
 def find_aspect(text, skills=()):
@@ -679,7 +690,10 @@ class Sports(object):
         elif aspect in TRYOUT_ASPECTS and _TRYOUT.search(text):
             aspect = "tryouts"
         if aspect == "popular" and _LIST_POPULAR.search(focus):
-            return []
+            # "What are some popular types?" can still take a types cell; other lists go to examples.
+            if not _ASPECT_RX["types"].search(focus):
+                return []
+            aspect = "types"
         # A named athlete: "Who is Usain Bolt?", "Tell me about her." win over the sport's cells.
         if athletes:
             c = self._athlete(turn, focus, athletes, aspect, bare)

@@ -65,6 +65,18 @@ CASES = [
     ("Who has hit the most home runs ever?", "baseball.records"),
     ("Who is the greatest boxer of all time?", "boxing.goat"),
     ("How long is the Tour de France?", "cycling.dimensions"),
+    # kinds, positions, history, training, gear (the sets' own shape)
+    ("I'm thinking about wrestling. What are the different styles?", "wrestling.types"),
+    ("I'm new to skiing. What kinds of skiing are there?", "skiing.types"),
+    ("I'm interested in running races. What are some popular types?", "track.types"),
+    ("What types of rock climbing are there?", "climbing.types"),
+    ("I'm getting into rugby. What do the different positions do?", "rugby.positions"),
+    ("I'm learning cricket. What are the fielding positions?", "cricket.positions"),
+    ("I'm interested in lacrosse. How long has it been played?", "lacrosse.origin"),
+    ("How many weeks should I train for a marathon?", "marathon.training"),
+    ("I'm interested in the Olympics. Who is the most decorated Olympian?", "olympics.records"),
+    ("I'm thinking about taking up golf. What clubs should a beginner buy?", "golf.equipment"),
+    ("I coach a youth soccer team. Any tips for running a good practice?", "soccer.coaching"),
     # tryouts, injuries
     ("My daughter has volleyball tryouts next week. How can she prepare?", "generic.tryouts"),
     ("I sprained my ankle playing basketball. How long until I can play again?", "generic.injury_time"),
