@@ -51,6 +51,21 @@ LANDS = [
     ("I'm worried about climate change. How does deforestation affect it?", "school.climate.deforestation"),
     ("What happens if the earth gets 2 degrees warmer?", "school.climate.two_degrees"),
     ("What's the difference between 1.5 and 2 degrees of warming?", "school.climate.two_degrees"),
+    ("I'm worried about climate change. Can you recommend some books about it?", "school.climate.books"),
+    ("Are there any good documentaries about global warming?", "school.climate.documentaries"),
+    ("I'm worried about climate change. What organizations can I donate to?", "school.climate.donate"),
+    ("Which charities fight climate change best?", "school.climate.donate"),
+    ("What careers help fight climate change?", "school.climate.careers"),
+    ("I'm worried about climate change. How can I get involved?", "school.climate.get_involved"),
+    ("I want to volunteer for climate action. Where do I start?", "school.climate.get_involved"),
+    ("What can my school do about climate change?", "school.climate.school_action"),
+    ("What are some climate-friendly foods?", "school.climate.foods"),
+    ("Is nuclear power good for the climate?", "school.climate.nuclear"),
+    ("I'm worried about climate change. Is it still okay to have kids?", "school.climate.have_kids"),
+    ("Where is the safest place to live with climate change?", "school.climate.safest_place"),
+    ("What will the world look like in 2050 because of climate change?", "school.climate.future"),
+    ("How can I convince my dad that climate change is real?", "school.climate.convince"),
+    ("What is a climate scientist called?", "school.climate.scientist_name"),
 ]
 
 PLACES = [
@@ -109,6 +124,12 @@ NEAR_MISSES = [
     "Which hotel has the best four seasons view?",
     "Should I set my oven 2 degrees higher?",
     "Which city has the most pollution?",
+    "I'm worried about climate change and might lose my job. What should I do?",
+    "Can you recommend a good book?",
+    "What are the best documentaries on Netflix?",
+    "I want to volunteer at an animal shelter. How do I start?",
+    "What's the best place to live in the US?",
+    "Are there good books about the political climate?",
 ]
 
 

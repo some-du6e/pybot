@@ -9,6 +9,10 @@ climate" is a compare pair."""
 _CHANGE = ["climate change", "global warming", "warming planet", "greenhouse", "emissions", "fossil fuel*",
            "carbon footprint", "worried", "worry", "concerned", "humans", "people", "pollution"]
 _LIVE = ["today", "tomorrow", "tonight", "this week", "this weekend", "next week", "right now", "forecast"]
+_CC = ["climate change", "global warming", "the climate crisis", "climate crisis", "the climate", "climate"]
+# Other senses of "climate" for the everyday asks above ("books about the political climate").
+_CC_NOT = ["political", "politics", "economic", "economy", "business climate", "climate control*", "social climate",
+           "work climate", "school climate", "office climate"]
 _KIND = ["climate", "climates", "climate zone", "climate zones", "biome", "biomes", "kind of climate",
          "type of climate"]
 _EXTREME_NOT = _LIVE + ["city", "cities", "country", "countries", "state", "states", "place on earth",
@@ -183,6 +187,138 @@ ENTRIES = [
                  "more sea level rise by 2100, and twice as many plant and animal species, and three times as many "
                  "insects, lose most of their range."],
      "ask": "", "weight": 0.12},
+    # Everyday asks after "I'm worried about climate change.": the context names the topic, the ask the need.
+    {"id": "school.climate.books",
+     "any": ["book", "books", "something to read", "reading list", "good reads"],
+     "also": [_CC],
+     "not": _CC_NOT + ["kids book*", "children s book*", "picture book*"],
+     "answers": ["Good places to start: 'Not the End of the World' by Hannah Ritchie for a hopeful, data-driven view, "
+                 "'How to Avoid a Climate Disaster' by Bill Gates for the solutions, 'The Uninhabitable Earth' by "
+                 "David Wallace-Wells for the stakes, and Elizabeth Kolbert's 'The Sixth Extinction' on what it means "
+                 "for nature. 'Drawdown', edited by Paul Hawken, ranks the fixes that cut the most carbon."],
+     "ask": "", "weight": 0.1},
+    {"id": "school.climate.documentaries",
+     "any": ["documentary", "documentaries", "films", "movies", "something to watch", "what to watch", "shows"],
+     "also": [_CC],
+     "not": _CC_NOT,
+     "answers": ["Worth watching: 'An Inconvenient Truth' for the basics, 'Chasing Ice' and 'Chasing Coral' for "
+                 "stunning footage of melting glaciers and dying reefs, 'Before the Flood' with Leonardo DiCaprio, and "
+                 "David Attenborough's 'A Life on Our Planet' for the big picture and the fixes. For fiction, "
+                 "'Don't Look Up' is a sharp satire about ignoring the warnings."],
+     "ask": "", "weight": 0.1},
+    {"id": "school.climate.donate",
+     "any": ["donate", "donating", "donation", "donations", "charity", "charities", "organizations", "organisations",
+             "nonprofit*", "non profit*", "give money", "fund", "groups that"],
+     "also": [_CC],
+     "not": _CC_NOT,
+     "answers": ["Charity researchers like Giving Green and Founders Pledge list the climate groups that do the most "
+                 "with each dollar, such as the Clean Air Task Force. Big established groups include the Environmental "
+                 "Defense Fund, the Sierra Club and The Nature Conservancy, and Rainforest Trust buys and protects "
+                 "threatened forests. A regular monthly gift to one or two goes further than many small ones."],
+     "ask": "", "weight": 0.1},
+    {"id": "school.climate.careers",
+     "any": ["career", "careers", "jobs", "job that", "work in", "what to study", "what should i study", "major in",
+             "degree", "profession*", "careers help", "careers that help", "jobs that help", "jobs help",
+             "careers in", "jobs in", "career in", "career that"],
+     "also": [_CC],
+     "not": _CC_NOT + ["my job", "at work", "lose my job"],
+     "answers": ["Lots of fields fight climate change: renewable energy (solar and wind technicians are among the "
+                 "fastest-growing jobs), engineering, electricians and heat-pump installers, climate science and "
+                 "meteorology, city and transport planning, sustainable farming, environmental law and policy, and "
+                 "sustainability roles at companies. Which subjects do you enjoy most?"],
+     "ask": "", "weight": 0.1},
+    {"id": "school.climate.get_involved",
+     "any": ["get involved", "join", "volunteer", "volunteering", "activism", "activist", "protest", "protests",
+             "take action", "make my voice heard", "make a bigger difference", "be part of", "a movement"],
+     "also": [_CC],
+     "not": _CC_NOT,
+     "answers": ["Start local: join a climate or nature group, such as a chapter of Citizens' Climate Lobby, 350.org "
+                 "or the Sierra Club, volunteer for tree planting or cleanups, and go to town meetings when transit, "
+                 "housing or energy plans come up. Voting and writing to your representatives multiply what any one "
+                 "household can do."],
+     "ask": "", "weight": 0.1},
+    {"id": "school.climate.school_action",
+     "any": ["my school", "our school", "school do", "schools do", "at school", "my class", "our class",
+             "classroom", "student council"],
+     "also": [_CC],
+     "not": _CC_NOT + ["project", "homework", "essay", "presentation", "learning about"],
+     "answers": ["Schools can start a green team or eco club, run a waste audit and add recycling and composting, "
+                 "switch to LED lights and turn off screens at night, hold walk- and bike-to-school days, plant trees "
+                 "or a garden, and ask the district about solar panels. A clear plan presented to the principal often "
+                 "gets further than you'd expect."],
+     "ask": "", "weight": 0.1},
+    {"id": "school.climate.foods",
+     "any": ["climate friendly food*", "climate friendly diet", "low carbon food*", "low carbon diet",
+             "sustainable food*", "sustainable diet", "foods are better", "food is better", "foods are good",
+             "best foods", "foods have the", "food choices", "what should i eat", "what to eat", "what foods",
+             "which foods", "greener diet"],
+     "also": [_CC + ["climate friendly", "low carbon", "sustainable", "environment", "planet"]],
+     "not": _CC_NOT + ["meat", "beef", "vegan", "vegetarian"],
+     "answers": ["The lowest-carbon foods are plants: beans, lentils, peas, nuts, grains, and seasonal fruit and "
+                 "vegetables. Beef and lamb have by far the biggest footprint, followed by cheese and farmed shrimp, "
+                 "while chicken, eggs and most fish sit in the middle. Wasting less food helps about as much as what "
+                 "you choose."],
+     "ask": "", "weight": 0.1},
+    {"id": "school.climate.nuclear",
+     "any": ["nuclear", "nuclear power", "nuclear energy", "nuclear plants", "nuclear reactors"],
+     "also": [_CC],
+     "not": _CC_NOT + ["weapon*", "bomb*", "war"],
+     "answers": ["Nuclear power is one of the lowest-carbon ways to make electricity, about as clean as wind, and it "
+                 "runs day and night, which is why many climate scientists back it. The downsides are cost, long "
+                 "build times and radioactive waste that must be stored safely for thousands of years; modern plants "
+                 "are very safe, and accidents like Chernobyl are extremely rare."],
+     "ask": "", "weight": 0.1},
+    {"id": "school.climate.have_kids",
+     "any": ["have kids", "have children", "having kids", "having children", "start a family", "bring a child",
+             "bring kids", "bring children", "have a baby", "having a baby"],
+     "also": [_CC],
+     "not": _CC_NOT,
+     "answers": ["It's a very personal choice, and many people wrestle with it. Kids born today will grow up in a "
+                 "hotter world, but scientists expect it to stay livable, and how hot it gets is still up to us. "
+                 "Plenty of people who care deeply about the climate choose to have children and raise them to be "
+                 "part of the fix."],
+     "ask": "", "weight": 0.1},
+    {"id": "school.climate.safest_place",
+     "any": ["safest place", "safest places", "best place to live", "best places to live", "where should i live",
+             "where should i move", "safe place to live", "safe places to live", "climate haven*",
+             "where to move", "where to live"],
+     "also": [_CC],
+     "not": _CC_NOT,
+     "answers": ["No place is untouched, but the safest bets are cooler, wetter regions with plenty of fresh water and "
+                 "less risk of heat, fire and floods: the Great Lakes area and the Pacific Northwest in the US, much "
+                 "of Canada, Scandinavia, Scotland and New Zealand. Wherever you look, check the local flood maps, "
+                 "wildfire risk and summer heat."],
+     "ask": "", "weight": 0.1},
+    {"id": "school.climate.future",
+     "any": ["2050", "2100", "in the future", "future look like", "world look like", "50 years", "100 years",
+             "coming decades", "next few decades", "next 30 years", "next 50 years", "by the end of the century",
+             "how bad will it get", "how bad is it going to get"],
+     "also": [_CC],
+     "not": _CC_NOT + ["my kids", "my children", "have kids"],
+     "answers": ["It depends on what we do now. If countries keep their current pledges, the world is heading for "
+                 "about 2.5 to 3 °C of warming by 2100: far more heat waves, droughts and floods, sea levels up about "
+                 "half a meter or more, and most coral reefs gone. Faster cuts could hold it nearer 1.5 to 2 °C, and "
+                 "clean energy is growing faster than anyone expected."],
+     "ask": "", "weight": 0.1},
+    {"id": "school.climate.convince",
+     "any": ["convince", "persuade", "skeptic", "skeptics", "skeptical", "denier", "deniers", "does not believe",
+             "do not believe", "doesn t believe", "talk to my dad", "talk to my mom", "talk to my family",
+             "argue with", "change their mind", "change his mind", "change her mind"],
+     "also": [_CC],
+     "not": _CC_NOT,
+     "answers": ["Start from what they care about rather than the science: lower energy bills, cleaner air, local "
+                 "jobs, the fishing or skiing they love, or their grandkids. Ask questions and listen more than you "
+                 "lecture, point to changes they can see, like milder winters or local floods, and share trusted "
+                 "messengers such as farmers, doctors or the military."],
+     "ask": "", "weight": 0.1},
+    {"id": "school.climate.scientist_name",
+     "any": ["climate scientist", "climate scientists", "scientist who studies climate", "scientists who study climate",
+             "studies climate", "study climate", "studies the climate", "study the climate"],
+     "also": [["called", "name", "what is a", "what do you call", "job title"]],
+     "answers": ["A scientist who studies climate is a climatologist, or more broadly a climate scientist. "
+                 "Meteorologists study day-to-day weather and forecasting, while climatologists look at patterns over "
+                 "decades and centuries, using things like ice cores, tree rings and computer models."],
+     "ask": "", "weight": 0.1},
     {"id": "school.climate.co2_why_bad",
      "any": ["carbon dioxide", "co2"],
      "also": [["bad", "harmful", "a problem", "dangerous", "why is", "how does", "warm", "warms", "warming", "heat",
