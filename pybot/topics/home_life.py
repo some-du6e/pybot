@@ -344,7 +344,7 @@ TOPICS = [
      "ask": "Are you thinking vegetables, flowers or both?"},
     {"id": "home.garden_start",
      "any": ["garden*", "grow vegetables", "growing vegetables"],
-     "tip": "Most garden plants need at least 6 hours of sun, soil enriched with compost, and about 2.5 cm (1 inch) of water a week, given as one or two deep morning soakings rather than a daily sprinkle. Mulch to hold moisture and stop weeds, and plant tender crops after your last frost date.",
+     "tip": "Most vegetables and flowers need at least 6 hours of sun, compost-rich soil and a deep watering once or twice a week, about 2.5 cm (1 inch) in all. Mulch to keep weeds down, plant after your last frost, and start with easy growers like lettuce, beans, zucchini, herbs, marigolds and sunflowers.",
      "ask": "Are you thinking vegetables, flowers or both?"},
     {"id": "home.flowers",
      "any": ["flower*"],
