@@ -56,7 +56,20 @@ NEEDS = [
          "shows the exact options and costs for your order.",
      ]},
     {"id": "shop.tickets",
-     "any": [r"tickets?", r"sold out", r"any (?:available|left)", r"(?:get|buy|book) (?:seats?|tickets?)", r"presale"],
+     "any": [r"tickets?", r"sold out", r"(?:get|buy|book) (?:seats?|tickets?)", r"presale"],
+     "not": [r"bus", r"train", r"subway", r"metro", r"tram", r"ferry", r"plane", r"flights?", r"airline\w*", r"speeding",
+             r"parking ticket", r"museum", r"admission", r"amusement", r"theme park", r"zoo", r"aquarium",
+             r"how much", r"price", r"prices", r"cost"],
+     "answers": [
+         "I can't check or sell tickets, but the artist's or venue's official site links to the real seller, usually "
+         "Ticketmaster or AXS, and shows what's left. If it's sold out, use the official resale exchange rather than "
+         "strangers online, since fake tickets are common.",
+     ]},
+    {"id": "shop.tickets_left",
+     # "Are there any available?" is about tickets only when the message is about an event.
+     "any": [r"any (?:available|left)"],
+     "also": [[r"concerts?", r"shows?", r"games?", r"seats?", r"tickets?", r"events?", r"festivals?", r"gigs?", r"match(?:es)?",
+               r"performances?", r"plays?", r"musicals?", r"tours?"]],
      "not": [r"bus", r"train", r"subway", r"metro", r"tram", r"ferry", r"plane", r"flights?", r"airline\w*", r"speeding",
              r"parking ticket", r"museum", r"admission", r"amusement", r"theme park", r"zoo", r"aquarium",
              r"how much", r"price", r"prices", r"cost"],

@@ -179,6 +179,7 @@ _ALWAYS = _rx(
     r"(?: \w+){0,5} (?:right now|now|today|tonight|this morning|this evening|this afternoon|in (?:this|current|today's) traffic"
     r"|at rush hour)"
     r"|(?:is|are) (?:the )?(?:\w+ ){0,2}(?:bridge|tunnel|bridges|tunnels) (?:open|closed)"
+    r"|(?:hotel|motel|hostel) rooms? (?:for )?tonight|(?:a|any) rooms? for tonight"
     r"|(?:hotels?|rooms?|motels?|campsites?|hostels?) (?:are |is )?(?:still )?(?:available|free|vacant|left)(?: \w+){0,4}"
     r" (?:tonight|today|tomorrow|this weekend|right now|now)|(?:hotel )?vacanc(?:y|ies) (?:tonight|this weekend)"
     # outages: power, internet, apps
@@ -197,7 +198,9 @@ _ALWAYS = _rx(
     r"|(?:next|upcoming) (?:full moon|new moon|(?:solar |lunar |total )?eclipse|meteor shower|supermoon|blood moon|blue moon)"
     r"|(?:full moon|new moon|eclipse|meteor shower|supermoon) (?:tonight|today|tomorrow|this (?:week|weekend|month))"
     r"|(?:what|which) (?:phase|moon phase) is (?:the moon|it)|(?:moon phase|phase of the moon) (?:tonight|today)"
-    r"|is (?:there|it) a (?:full|new) moon"
+    r"|(?<!often )is (?:there|it) (?:a )?(?:full|new) moon"
+    r"|(?:has|have|is|are|was|were) (?:the |tonight's |today's |this )?(?:\w+ ){0,2}(?:been |got |gotten )?(?:cancel\w*|postponed"
+    r"|rescheduled|called off|rained out)"
     # school closings and snow days
     r"|(?:is|are) there (?:any )?(?:school|classes) (?:today|tomorrow)|snow day (?:today|tomorrow)"
     r"|(?:will|is) (?:there be |it be |tomorrow be |it going to be )a snow day"
@@ -246,6 +249,10 @@ _BARE_WEATHER = re.compile(r"^(?:so |and |hey |hi )?(?:what is|how is|what will|
 _WEATHER_BE = re.compile(r"^(?:will|is) the weather (?:be|going to be|supposed to be)(?: \w+){0,2} ?\??$")
 # The user telling us the weather is not asking for it: "It's a beautiful sunny day today."
 _STATED = re.compile(r"^(?:it is|it was|it has been|it will be|it looks like|it feels like|it is going to be|we are having|we have)\b")
+# ...nor is a story about what already happened, question or not: "We had a big storm last night
+# and my cat hid all night."
+_PAST_STORY = re.compile(r"^(?:we|i) (?:had|got|have had)\b|^there (?:was|were)\b|^it (?:rained|snowed|stormed|poured|hailed|was|had been)\b"
+                         r"|^(?:last night|yesterday)\b")
 
 # Habitual, seasonal and record asks have a stable answer even when they name a live thing:
 # "Are banks usually open on Saturdays?", "What time does the sun set in the winter?", "What
@@ -348,7 +355,7 @@ def _live(turn, strict):
     asks = "?" in turn.text
     for s in _clauses(turn):
         # "It's snowing today. Any ideas?" asks about the user's day, not for the weather.
-        if asks and "?" not in s and _STATED.match(s):
+        if "?" not in s and ((asks and _STATED.match(s)) or _PAST_STORY.match(s)):
             continue
         if _live_clause(s, turn.text, own, strict):
             return True

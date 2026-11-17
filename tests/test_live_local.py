@@ -256,6 +256,26 @@ class LocalNearMissTest(unittest.TestCase):
         self.assertEqual(need_id("Do you know any good sports bars near me?"), "places.bar")
         self.assertEqual(need_id("Any bars near me showing the game tonight?"), "places.bar_game")
 
+    def test_a_park_near_me_is_not_parking(self):
+        # task #374
+        self.assertEqual(need_id("I'm looking for a dog park near me. Where can I go?"), "places.dog_park")
+        self.assertEqual(need_id("Is there a park near me?"), "places.outdoors")
+        self.assertEqual(need_id("I'm looking for a theme park near me. Any ideas?"), "events.amusement")
+        self.assertEqual(need_id("Where can I park downtown?"), "transit.parking")
+
+    def test_a_weather_story_is_not_a_forecast_ask(self):
+        # task #374: what already happened, with no question about the weather
+        for msg in ["We had a big storm last night and my cat hid all night.", "It snowed a lot yesterday and my dog loved it.",
+                    "There was a huge thunderstorm last night. My dog was shaking the whole time."]:
+            self.assertFalse(is_live(make_turn(msg)), msg)
+        self.assertTrue(is_live(make_turn("We had a storm last night. Is another storm coming tonight?")))
+
+    def test_any_available_is_tickets_only_for_an_event(self):
+        # task #379
+        self.assertEqual(need_id("I'm interested in bike-sharing programs in my city. Are there any available?"), "transit.bike")
+        self.assertEqual(need_id("There's a big concert in my city this weekend. Are there any left?"), "shop.tickets_left")
+        self.assertEqual(need_id("I need a hotel room for tonight. Are there any available?"), "places.hotels")
+
     def test_hours_asks_stay_with_opening_hours(self):
         self.assertEqual(need_id("What time does the bowling alley near me open?"), "shop.hours")
         self.assertEqual(need_id("Is the library near me open on Sunday?"), "shop.hours")
