@@ -85,7 +85,9 @@ _EXTRA_VAGUE = frozenset("""advice tips tip ideas idea suggestions suggestion he
     correct really real accurate case connection link linked related relationship correlation
     bad unhealthy harmful dangerous problem problems serious
     sleep sleeping asleep through supposed still well recover recovery cope manage survive function
-    beginner beginners start starting newbie novice first""".split())  # "Is that bad?", "How can I sleep through it?"
+    beginner beginners start starting newbie novice first
+    actually messing mess messes affecting affect affects hurting hurts ruining ruin ruins harming wrecking
+    interfering disrupting impacting""".split())  # "Is that bad?", "Is that actually messing with my sleep?"
 
 # ---- kinds of ask, read from the ask clause
 _YESNO = re.compile(r"^(?:is|are|was|were|am|do|does|did|can|could|will|would|should|shall|may|might|must|has|have"

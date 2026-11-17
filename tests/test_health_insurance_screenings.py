@@ -80,6 +80,7 @@ ROUTES = [
     ("Every time we eat out at a buffet I stuff myself. How do I eat less?", "food.portions.eating_out"),
     ("My therapist and I just aren't clicking. Is it okay to find a different therapist?",
      "health.help.therapist_fit"),
+    ("I jammed my finger playing volleyball and it's swelling up. Did I break it?", "health.first_aid.broken_bone"),
 ]
 
 NEAR_MISSES = [
@@ -119,6 +120,14 @@ class HealthCoverageTest(unittest.TestCase):
             with self.subTest(msg=msg):
                 note = self.ask(msg).note or ""
                 self.assertFalse(note.startswith(OURS), note)
+
+    def test_broken_bone_mentions_toes_only_for_toes(self):
+        self.assertNotIn("toe", self.ask("I think my son broke his arm at soccer. How can I tell?").text)
+        self.assertIn("toe", self.ask("I stubbed my toe on the stairs and it's purple. Did I break it?").text)
+
+    def test_pointing_back_at_a_sleep_habit(self):
+        note = self.ask("I play video games late every night. Is that actually wrecking my sleep?").note
+        self.assertTrue(note.startswith("sleep.screens:"), note)
 
     def test_overnight_food_gets_the_verdict(self):
         reply = self.ask("I left the chili out overnight. Is it still safe?").text

@@ -119,6 +119,18 @@ def _faint(turn, ctx):
             "breathing normally, got hurt in the fall, or it happened with chest pain or during exercise.")
 
 
+def _broken_bone(turn, ctx):
+    """The taped-toe tip only when the message is about a toe; any other bone gets the ER signs alone."""
+    toe = not {"toe", "toes", "toe's"}.isdisjoint(turn.words)
+    tail = ("A broken toe is often just taped to the next one, but a crooked or open break, numbness or a cold, pale "
+            "limb needs the ER right away.") if toe else (
+            "Go straight to the ER if it looks bent or crooked, the skin is broken, or the hand or foot below it is "
+            "numb, cold or pale.")
+    return ("Signs of a break are sharp pain over one spot, swelling and bruising, a bend or bump that looks wrong, "
+            "and not being able to use it or bear weight. Keep it still and supported, ice it wrapped in a cloth, "
+            "raise it, and take ibuprofen or paracetamol, then get an X-ray at urgent care. " + tail)
+
+
 ENTRIES = [
     {"id": "health.first_aid.burn",
      "any": ["burn", "burns", "burned", "burnt", "scald", "scalded", "scalding"],
@@ -347,18 +359,16 @@ ENTRIES = [
     {"id": "health.first_aid.broken_bone",
      "any": ["broke my", "broke his", "broke her", "broken toe", "broken finger", "broken bone*", "broken arm",
              "broken wrist", "broken foot", "broken nose", "broken rib*", "fractur*", "is it broken", "it is broken",
-             "might be broken", "think it is broken", "could be broken", "if it is broken", "is broken"],
+             "might be broken", "think it is broken", "could be broken", "if it is broken", "is broken",
+             "did i break", "did he break", "did she break", "break it", "broke it", "broken or sprained",
+             "sprained or broken", "is it fractured"],
      "also": [["toe", "toes", "finger", "fingers", "thumb", "wrist", "arm", "leg", "ankle", "foot", "hand", "bone",
                "bones", "nose", "rib", "ribs", "collarbone", "elbow", "knee", "pinky"]],
      "not": PETS + ["phone", "screen", "glass", "heart", "promise", "car", "bike", "laptop", "nail", "nails",
                     "fingernail*", "toenail*", "watch", "chair", "table", "door", "window", "toy", "record",
                     "news", "string", "guitar", "skin", "blister*", "stress fracture*", "glasses", "lamp", "zipper",
                     "heel of my shoe", "shoe", "boots", "bed", "frame"],
-     "answers": ["Signs of a break are sharp pain over one spot, swelling and bruising, a bend or bump that looks "
-                 "wrong, and not being able to use it or bear weight. Keep it still and supported, ice it wrapped in "
-                 "a cloth, raise it, and take ibuprofen or paracetamol, then get an X-ray at urgent care. A broken toe "
-                 "is often just taped to the next one, but a crooked or open break, numbness or a cold, pale limb "
-                 "needs the ER right away."],
+     "answers": [_broken_bone],
      "ask": ""},
     {"id": "health.first_aid.splinter",
      "any": ["splinter", "splinters", "sliver"],
