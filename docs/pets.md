@@ -102,3 +102,9 @@ Notes:
   age is best?" or "What's healthy?" as bare, so the aspect comes from the other sentence (before,
   the opener was the ask and nothing answered). `spay` is its own aspect (cat, rabbit cells; other
   rows fall back to `vet`), and dogs borrow the pet row's `groomer` cell.
+- Bisecting the 43 pets examples lists (6 evals) found `pets.dog_food` ("healthy options": a
+  complete food plus people-food extras) answering a val ask that does better with brands: keeping
+  only health words in its second group sent "best/good dog food" to `pets.food.recommend` (val
+  +0.135, dev unchanged). Letting an adoption context answer process asks for every species
+  ("I want to adopt a cat. Where should I start?" -> adoption process) changed 4 val replies, 3
+  worse: those asks want care advice, so only the generic pet row and fostering take it.

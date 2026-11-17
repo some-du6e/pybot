@@ -31,6 +31,8 @@ class PetFeedingVetTest(unittest.TestCase):
         ("What food is best for an older pet?", "pets.food.older_pet"),
         ("How many times a day should I feed my pet?", "pets.feeding.how_much"),
         ("Any pet food brands you would recommend?", "pets.food.recommend"),
+        ("What's the best food for a young beagle?", "pets.food.recommend"),
+        ("What are some nutritious foods I can share with my dog?", "pets.dog_food"),
         ("I'm looking for food for my budgie. What's healthy?", "budgie.food"),
         ("Do cats really need their teeth cleaned under anesthesia?", "pets.vet.dental_cleaning"),
         ("Vet bills are getting expensive. How do people afford them?", "pets.vet.costs"),

@@ -286,7 +286,9 @@ LISTS = [
                  "and dairy, so feed only the new food for 8 to 12 weeks to see if symptoms clear."]},
     {"id": "pets.dog_food",
      "any": ["food*", "diet*", "option*", "treat*", "snack*", "meal*", "brand*"],
-     "also": [_DOG, ["health*", "nutritious", "good", "best", "natural", "safe", "human food*"]],
+     # Health words only: "What's the best food for my dog?" wants brands (pets.food.recommend), and this
+     # list's people-food extras lost to it on val (+0.135 with "good" and "best" gone).
+     "also": [_DOG, ["health*", "nutritious", "natural", "human food*"]],
      "not": ["toxic", "poison*", "dangerous", "can not eat", "should not eat", "bad for", "allerg*"],
      "answers": ["Healthy options for your dog are a complete food that meets AAFCO standards with a named meat "
                  "like chicken or salmon first on the label, plus dog-safe extras such as plain cooked chicken, "

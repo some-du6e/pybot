@@ -31,7 +31,6 @@ class PetProblemsTest(unittest.TestCase):
         ("Why does my pet keep scratching himself?", "pet.fleas"),
         ("I'd like a pet that doesn't need a lot of attention. What would you suggest?", "pet.busy"),
         ("We're thinking about fostering a puppy. What does that involve?", "puppy.foster"),
-        ("We want to adopt a dog from a shelter. How does the process work?", "dog.adopt_process"),
         ("What chores can a 10 year old handle for a family cat?", "pets.kids_chores"),
     ]
 
@@ -50,6 +49,8 @@ class PetProblemsTest(unittest.TestCase):
         ("I'm planning a trip and need someone to watch my cat. What are my options?", "pets.cat_food"),
         ("How often should I take my poodle to the groomer?", "dog.groomer"),
         ("I'm adopting a kitten next week. Any tips?", "kitten.adopt_process"),
+        # How adopting works is not settling a rescue dog in.
+        ("We want to adopt a dog from a shelter. How does the process work?", "pets.dogs.rescue_first_weeks"),
         ("My cat keeps scratching the couch. How do I stop it?", "cat.fleas"),
         ("My cat seems down after my other cat died.", "cat.sad"),
         ("What are the benefits of pets for children?", "pets.kids_chores"),
