@@ -104,3 +104,16 @@ Playing side (task #45):
   `sports.general` (a how-to-improve tip on any "sport/team/league" message) made 3 val replies worse and none
   better, and no dev prompt used it. It now needs an improvement word. Bisecting fallback rows is a cheap way to
   find where unseen prompts land when no module answers.
+
+Terms and fallback rows (task #287):
+- Glossary files `sports_hockey.py` (shots, rink lines, penalties, special teams, trophies, leagues, other kinds of
+  hockey, referees and captains), `sports_olympics.py` (IOC, symbols, ceremonies, village, records, medal table,
+  ancient Games, sliding and equestrian events, other multi-sport games) and `sports_basketball.py` (stats, moves,
+  plays and defenses, court areas, fouls, league words). Ordinary words (rebound, screen, key, crease, boarding,
+  skeleton) carry a `sense` list; `tests/test_glossary_sports_more.py` pins the near misses.
+- "What is a jump shot in basketball?" and "What is the role of a goalie?" (`_DEFINE_IN`) leave a skill row to the
+  glossary when it has the term; terms it lacks keep the skill answer.
+- Where val's fallback-only Sports prompts are (Nov 17, by changing one row's reply per kind of ask and reading the
+  changed count and category): sports.olympics gets a definition ask (Sports) and a fact ask (sports and exercise),
+  sports.basketball a `fact` ask and an `opinion` ask, sports.hockey a definition or used-for ask. The Olympic
+  terms answered the Sports one (+0.76 on that prompt); the hockey terms did not touch theirs.
