@@ -1,10 +1,8 @@
 """Is my amount enough? Sleep, water and exercise asks that give a number:
 
-    "I go to bed at 11 PM and wake up at 7 AM. Is that enough sleep?"
-    "I only get 5 hours of sleep a night. Is that bad?"
-    "My 10-year-old sleeps 8 hours. Is that enough?"
-    "I drink 4 glasses of water a day. Is that enough?"
-    "I work out 3 times a week for 30 minutes. Is that enough?"   "Is 5,000 steps a day enough?"
+    "Lights out around 12:30, alarm at 7:15, enough?"     "Only 5 hrs most nights. Bad?"
+    "My 9 year old gets 8 hours a night, enough?"         "3 bottles of water daily, enough?"
+    "Gym twice a week, 45 minutes each. Enough?"          "Is 6k steps a day enough?"
 
 The verdict is computed: the amount against the guideline for the person's age group (sleep:
 AASM and CDC ranges; water: about 2 to 3 liters of fluid for adults; exercise: 150 minutes of
@@ -46,7 +44,8 @@ _TIME = r"(\d{1,2})(?:[:.](\d\d))? ?(a\.? ?m\.?|p\.? ?m\.?)?|(midnight|noon)"
 _BED = re.compile(r"\b(?:go(?:es)? to (?:bed|sleep)|going to (?:bed|sleep)|get to (?:bed|sleep)|fall asleep|falls asleep"
                   r"|in bed|bedtime is|to bed|to sleep|sleep|sleeps|asleep|lights out)\b (?:at |around |about |by |from |"
                   r"usually at |at around |at about )?(?:" + _TIME + r")", re.I)
-_WAKE = re.compile(r"\b(?:wake up|wakes up|waking up|woke up|wake|wakes|get up|gets up|getting up|up|until|till|to)\b (?:at |"
+_WAKE = re.compile(r"\b(?:wake up|wakes up|waking up|woke up|wake|wakes|get up|gets up|getting up|up|until|till|to"
+                   r"|alarm(?: goes off| is set for| rings| set for)?)\b (?:at |"
                    r"around |about |by |at around |at about )?(?:" + _TIME + r")", re.I)
 _AGE = [  # (pattern, group name, low, high)
     (re.compile(r"\b(?:newborn|new born|new baby|(?:\d|one|two|three) (?:week|month)s? old)\b", re.I), "newborns", 14, 17),

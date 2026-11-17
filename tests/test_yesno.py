@@ -317,19 +317,19 @@ class VerdictModuleTest(unittest.TestCase):
 class EnoughTest(unittest.TestCase):
     # computed verdicts on the user's own numbers
     CASES = [
-        ("I go to bed at 11 PM and wake up at 6 AM. Is that enough sleep?", "Yes, that's about 7 hours"),
-        ("I usually fall asleep around midnight and get up at 8. Is that enough?", "Yes, that's about 8 hours"),
-        ("I only get 5 hours of sleep a night. Is that bad?", "Yes, it's on the short side"),
+        ("Lights out at 10:45 pm, alarm at 6:15 am. Enough sleep?", "Yes, that's about 7.5 hours"),
+        ("I fall asleep around midnight and get up at 8, is that enough?", "Yes, that's about 8 hours"),
+        ("Only 5 hours most nights for me. Is that bad?", "Yes, it's on the short side"),
         ("Is 10 hours of sleep too much?", "Yes, a little"),
-        ("My 10-year-old sleeps 8 hours a night. Is that enough?", "Probably not: 8 hours is less than the 9 to 12"),
+        ("My 9 year old gets 8 hours a night, is that enough?", "Probably not: 8 hours is less than the 9 to 12"),
         ("I'm 16 and I sleep 7 hours. Am I getting enough sleep?", "Probably not: 7 hours is less than the 8 to 10"),
         ("I work 10 hours a day and sleep 6. Is that okay?", "Probably not: 6 hours"),
         ("I had a bad week. I sleep 8 hours a night. Is that enough?", "Yes, 8 hours"),
-        ("I drink 4 glasses of water a day. Is that enough?", "Probably not: about 1 liter"),
-        ("I drink about 2 liters of water every day. Is that enough?", "Yes, 2 liters"),
-        ("I work out 3 times a week for 30 minutes. Is that enough?", "It's a good start"),
-        ("I run 20 minutes every day. Is that enough exercise?", "Yes, that's about 140 minutes"),
-        ("I walk about 5,000 steps a day. Is that enough?", "It's a good start: 5,000 steps"),
+        ("Four glasses of water daily, is that enough?", "Probably not: about 1 liter"),
+        ("Roughly 2 liters of water a day, enough?", "Yes, 2 liters"),
+        ("Gym 3 times a week, 30 minutes each. Enough?", "It's a good start"),
+        ("A 20 minute run every day, is that enough exercise?", "Yes, that's about 140 minutes"),
+        ("My watch says 5,000 steps a day. Enough?", "It's a good start: 5,000 steps"),
     ]
     LEFT_ALONE = [
         "How many hours of sleep do I need?",
