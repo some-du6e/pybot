@@ -21,7 +21,8 @@ LISTS = [
                  "and Jamaica are the classic all-inclusive spots."]},
     {"id": "travel.beach_destinations",
      "any": ["beach destination*", "beach vacation*", "beach holiday*", "beaches", "beach town*", "beach spot*",
-             "islands", "tropical destination*"],
+             "islands", "tropical destination*", "island getaway*", "island vacation*", "island holiday*",
+             "island destination*", "island hopping", "tropical island*", "tropical getaway*", "tropical vacation*"],
      "not": ["pack*", "wear", "clothes", "read*"],
      "answers": ["Famous beach destinations include Hawaii (Maui and Kauai), Cancun and Tulum in Mexico, the "
                  "Maldives, Bali, the Greek islands, the Amalfi Coast, Phuket in Thailand, and Caribbean "
@@ -97,6 +98,7 @@ LISTS = [
      "any": ["ski resort*", "ski destination*", "places to ski", "ski area*", "ski trip*", "snowboard*",
              "skiing"],
      "also": [["resort*", "destination*", "place*", "where", "trip*", "mountain*", "area*", "spot*"]],
+     "not": ["pack*", "wear", "bring", "clothes", "clothing", "outfit*", "essential*", "layer*", "gear"],
      "answers": ["Famous ski resorts include Whistler Blackcomb in Canada, Vail, Aspen and Park City in the US, "
                  "Zermatt and St. Moritz in Switzerland, Chamonix in France, and Niseko in Japan for its deep "
                  "powder snow. Smaller local hills are cheaper and great for learning."]},

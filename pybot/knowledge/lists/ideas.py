@@ -5,28 +5,32 @@ LISTS = [
     {"id": "ideas.fall_activities",
      "any": ["activit*", "things to do", "thing to do", "ideas", "fun things", "traditions"],
      "also": [["fall", "autumn"]],
-     "not": ["fashion", "wear", "outfit*", "color*", "colour*", "decor*", "recipe*", "food*", "dish*"],
+     "not": ["fashion", "wear", "outfit*", "color*", "colour*", "decor*", "recipe*", "food*", "dish*",
+             "destination*", "getaway*", "travel*", "trip*", "vacation*"],
      "answers": ["Fun fall activities are apple picking, visiting a pumpkin patch and carving jack-o'-lanterns, "
                  "corn mazes and hayrides, leaf-peeping hikes, baking apple pie or pumpkin bread, a bonfire with "
                  "s'mores, a cozy movie night, and fall festivals or football games."]},
     {"id": "ideas.winter_activities",
      "any": ["activit*", "things to do", "thing to do", "ideas", "fun things"],
      "also": [["winter", "snow", "snowy", "cold days"]],
-     "not": ["fashion", "wear", "outfit*", "clothes", "sport*", "color*", "recipe*", "food*"],
+     "not": ["fashion", "wear", "outfit*", "clothes", "sport*", "color*", "recipe*", "food*",
+             "warm", "warmer", "sunny", "tropical", "destination*", "getaway*", "travel*", "trip*"],
      "answers": ["Fun winter activities are sledding, building a snowman, ice skating, skiing or snowshoeing, "
                  "baking cookies, a hot chocolate bar, holiday light tours, board game nights, cozy movie "
                  "marathons and a winter picnic by a fire. Even a short walk in the snow lifts the mood."]},
     {"id": "ideas.summer_activities",
      "any": ["activit*", "things to do", "thing to do", "ideas", "fun things", "bucket list"],
      "also": [["summer", "summertime", "hot day*", "school holidays", "summer break", "summer vacation"]],
-     "not": ["fashion", "wear", "outfit*", "clothes", "color*", "recipe*", "food*", "job*", "camp*"],
+     "not": ["fashion", "wear", "outfit*", "clothes", "color*", "recipe*", "food*", "job*", "camp*",
+             "destination*", "getaway*", "travel*", "abroad"],
      "answers": ["Fun summer activities are beach or lake days, picnics in the park, barbecues, swimming, bike "
                  "rides, camping, outdoor movies and concerts, berry picking, water balloon fights, stargazing and "
                  "homemade ice cream or popsicles. Early mornings and evenings are best for active plans."]},
     {"id": "ideas.spring_activities",
      "any": ["activit*", "things to do", "thing to do", "ideas", "fun things"],
      "also": [["spring", "springtime"]],
-     "not": ["fashion", "wear", "outfit*", "clothes", "color*", "clean*", "break"],
+     "not": ["fashion", "wear", "outfit*", "clothes", "color*", "clean*", "break",
+             "destination*", "getaway*", "travel*", "trip*", "vacation*"],
      "answers": ["Fun spring activities are planting a garden, visiting a botanical garden or cherry blossoms, "
                  "hiking to see wildflowers, picnics, bike rides, farmers markets, flying a kite, birdwatching "
                  "and an Easter egg hunt. Spring cleaning and decluttering feel great too."]},
@@ -42,7 +46,7 @@ LISTS = [
     {"id": "ideas.weekend",
      "any": ["things to do", "thing to do", "activit*", "ideas", "fun things", "plans"],
      "also": [["weekend", "saturday", "sunday", "day off", "free day"]],
-     "not": ["family", "kids", "children", "rain*"],
+     "not": ["family", "kids", "children", "rain*", "weekend away", "destination*", "getaway*", "travel*", "trip*", "vacation*"],
      "answers": ["Fun weekend ideas are a hike or bike ride, a farmers market and brunch, a museum or gallery "
                  "visit, a day trip to a nearby town, trying a new recipe or restaurant, a movie or game night "
                  "with friends, a class like pottery or climbing, or a slow day with a good book."]},
