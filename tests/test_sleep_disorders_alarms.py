@@ -55,6 +55,21 @@ EXPECT = [
     ("How does your circadian rhythm actually work?", "sleep.body_clock:why"),
     ("I keep waking up at odd hours. Is my internal clock messed up?", "sleep.body_clock:keyed"),
     ("How can I reset my internal clock after vacation?", "sleep.schedule:"),
+    # morning routines
+    ("I want a healthier morning routine. What should I do first when I wake up?", "sleep.morning_routine:keyed"),
+    ("How much time should I set aside for a morning routine?", "sleep.morning_routine:amount"),
+    ("Is having a morning routine actually worth it?", "sleep.morning_routine:yes"),
+    # masks, windows, a mind that won't switch off, beginners
+    ("Would an eye mask help me sleep through the early sunrise?", "sleep.light:keyed"),
+    ("Should I sleep with a window cracked open for fresh air?", "sleep.temperature:keyed"),
+    ("I can't sleep because my brain won't switch off at night. Any advice?", "sleep.stress:"),
+    ("I sleep badly so I want to try meditating at night. Any tips for beginners?", "sleep.relaxation:"),
+]
+
+# Tiredness put down to diet or water: health knowledge, not the sleep table.
+FATIGUE = [
+    ("I've been exhausted for weeks. Could my diet be the reason?", "health.fatigue.diet"),
+    ("I'm always tired. Could I be dehydrated?", "health.fatigue.dehydration"),
 ]
 
 DREAMS = [
@@ -80,6 +95,9 @@ NEAR_MISSES = [
     ("Good morning! What should I cook for breakfast?", "sleep_aspects"),
     ("I'm 38 and my biological clock is ticking. Should I freeze my eggs?", "sleep_aspects"),
     ("My kitchen clock stopped working. How do I fix it?", "sleep_aspects"),
+    ("I'm so tired after my shift. Any quick meal ideas for dinner?", "sleep_aspects"),
+    ("How do I make my kids' morning routine less chaotic?", "sleep_aspects"),
+    ("I'm tired of my diet. Any new healthy recipes?", "sleep_aspects"),
 ]
 
 
@@ -98,6 +116,10 @@ class SleepDisordersAlarmsTest(unittest.TestCase):
         for msg, want in DREAMS:
             c = self.reply(msg)
             self.assertEqual(c.note, want, "%s -> %s %s" % (msg, c.module, c.note))
+
+    def test_fatigue_causes(self):
+        for msg, want in FATIGUE:
+            self.assertEqual(self.reply(msg).note, want, msg)
 
     def test_journal_plan_beats_the_sleep_complaint(self):
         c = self.reply("I can't sleep lately, so I'm thinking of keeping a dream journal. Good idea?")

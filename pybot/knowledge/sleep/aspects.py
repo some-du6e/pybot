@@ -322,7 +322,11 @@ ASPECTS = [
      "keyed": [(r"(?:sleep|sleeping|leave|leaving|keep|keeping|with) (?:the |a )?(?:lights?|lamp) on|lights? on",
                 "It's better to sleep in the dark: even dim light can delay melatonin and keep your sleep lighter. "
                 "If you need some light, use a dim, warm night light low down, away from your eyes, rather than "
-                "a lamp or the ceiling light.")],
+                "a lamp or the ceiling light."),
+               (r"(?:eye|sleep|sleeping) masks?|blackout (?:curtains?|blinds|shades)",
+                "Yes, for many people: an eye mask or blackout curtains block streetlights and early sun, so "
+                "melatonin keeps flowing and you wake less, especially in summer or a bright city. Pick a soft, "
+                "contoured mask that doesn't press on your eyes.", ("pos", "plain", "tip", "best", "normal", "affect"))],
      "yes": "It can: even dim light at night can delay melatonin and make sleep lighter, and early morning sun can "
             "wake you too soon. Blackout curtains or an eye mask, covering standby lights, and a dim, warm bulb if "
             "you need a night light make a real difference.",
@@ -338,9 +342,14 @@ ASPECTS = [
      "ask": r"(?:too|so|really|very|it is|it gets|getting) (?:hot|warm)|hot (?:room|bedroom|nights?|weather|summer"
             r"|days?|flat|apartment|house)|warm (?:room|bedroom|nights?|weather|house)|(?:the|summer) heat|heat ?waves?"
             r"|how (?:cold|cool|warm|hot) (?:should|does|do|is|can) (?:a |the |my |your )?(?:bed)?rooms?"
+            r"|windows? (?:open|closed|cracked)|open (?:the |a |my )?windows?|fresh air|ventilat\w*|stuffy (?:bed)?room"
             r"|overheat\w*|temperatures?|too cold|cold (?:room|bedroom|feet|hands|house|nights?|weather)|freezing"
             r"|chilly|sweat\w*|summer|humid\w*|air ?con\w*|ac|thermostat|degrees|stuffy room|socks?",
-     "keyed": [(r"socks?",
+     "keyed": [(r"windows?|fresh air|ventilat\w*|stuffy",
+                "It can help: an open window keeps the room cooler and lets stale air out, and studies link fresher "
+                "bedroom air with deeper sleep. If street noise, light or pollen comes in with it, use earplugs, or a "
+                "fan and an air purifier instead.", ALARM),
+               (r"socks?",
                 "Socks in bed are fine and can even help: warm feet let your body shed heat, which is a cue for "
                 "sleep, so many people fall asleep a little faster in them. Pick loose cotton or wool ones, and "
                 "kick them off if you get too warm in the night."),
@@ -468,6 +477,9 @@ ASPECTS = [
      "ask": r"stress|stressed|stressful|anxiety|anxious|worry|worries|worrying|worried|overthink\w*|racing thoughts"
             r"|(?:mind|thoughts|brain) (?:is |keeps |will not stop |won't stop )?(?:racing|racing thoughts)"
             r"|can not (?:stop|switch off|turn off|shut off) (?:thinking|my (?:mind|brain|thoughts))|busy mind"
+            r"|(?:mind|brain|head|thoughts) (?:just |still |never )?(?:will not|would not|does not|can not|never)"
+            r" (?:shut off|switch off|turn off|shut down|quiet down|slow down|calm down|stop)|(?:overactive|restless)"
+            r" (?:mind|brain)|can not (?:switch|shut|turn) off"
             r"|my mind (?:will not|does not|can not) (?:\w+ )?(?:shut off|switch off|stop|quiet|calm|relax)"
             r"|panic\w*|nervous|(?:work|under|so much) pressure|deadlines?|work problems|burn ?out|overwhelm\w*"
             r"|switch off"
@@ -888,6 +900,28 @@ ASPECTS = [
      "tip": "Shift your wake-up time earlier by 15 minutes every few days, keep it the same on weekends, and get "
             "daylight right away by opening the curtains or stepping outside. Put the alarm across the room, and "
             "move your bedtime earlier too so you still get 7 to 9 hours."},
+
+    # A morning routine: what to do first, how long it should take, is it worth having. Wake-up times and
+    # alarms are sleep.morning's, morning workouts the fitness entries'.
+    {"id": "sleep.morning_routine", "kind": "help",
+     "ask": r"morning routines?|first (?:thing )?(?:to do )?(?:in the morning|when (?:i|you) (?:wake|get up)|after (?:i |you )?"
+            r"(?:wake|waking|get up|getting up))|start (?:my|the|your) (?:day|mornings?)|(?:good|better|productive|healthy|healthier"
+            r"|calm|calmer) mornings?",
+     "amount_for": r"how long|how much time|how many minutes",
+     "keyed": [(r"first",
+                "Get up at the same time each day and drink a glass of water, then get daylight within the first half "
+                "hour by opening the curtains or stepping outside. A few minutes of stretching or a short walk and a "
+                "breakfast with some protein set you up well; leave your phone until you're ready.",
+                ("tip", "best", "what", "plain", "pos"))],
+     "yes": "Yes: doing the same few things each morning, at the same time, steadies your body clock and saves "
+            "decisions, so you feel more awake and less rushed. Keep it short, like water, daylight, a little "
+            "movement and breakfast, so it's easy to stick to.",
+     "amount": "Anywhere from 15 minutes to an hour works: what matters is that it's simple enough to repeat every "
+               "day. Twenty minutes for water, daylight, a little movement and breakfast is plenty, so set your alarm "
+               "to leave that time without rushing.",
+     "tip": "Keep it simple and the same every day: get up at a fixed time, drink a glass of water, get some "
+            "daylight, move for a few minutes and eat a breakfast with protein before you check your phone. Laying "
+            "out clothes and prepping breakfast the night before makes mornings calmer."},
 
     # Sleep stages: how long a cycle lasts, how much deep or REM sleep you need, how to get more. What they
     # are is the glossary's (no "what" cell).

@@ -55,7 +55,7 @@ SLEEP = _rx(r"sleep|sleeps|sleeping|slept|asleep|sleepy|sleepless\w*|sleepiness|
             r"|(?:through|past|hear) (?:my |the )?alarms?|wake ?up (?:lights?|lamps?|alarms?)"
             r"|morning (?:person|people)|night owls?|chronotypes?|early risers?|all ?nighters?|pulled an all"
             r"|(?:up|stayed up) all night|built in clocks?|body's (?:internal |natural |own )?clocks?"
-            r"|(?:inner|biological|natural) (?:body )?clocks?"
+            r"|(?:inner|biological|natural) (?:body )?clocks?|morning routines?"
             r"|(?:temperature|thermostat) (?:\w+ ){0,2}(?:for|in) (?:a |the |my |your )?bedrooms?|bedroom temperature"
             r"|(?:how (?:cold|cool|warm|hot)|what temperature) (?:\w+ ){0,3}bedrooms?")
 # Tiredness alone ("I'm so tired after work. Any easy dinners?") is not about sleep: only rows
@@ -84,7 +84,8 @@ _EXTRA_VAGUE = frozenset("""advice tips tip ideas idea suggestions suggestion he
     do doing done about think know knows tell way ways deal fix solve stop better improve thing things true right
     correct really real accurate case connection link linked related relationship correlation
     bad unhealthy harmful dangerous problem problems serious
-    sleep sleeping asleep through supposed still well recover recovery cope manage survive function""".split())  # "Is that bad?", "How can I sleep through it?"
+    sleep sleeping asleep through supposed still well recover recovery cope manage survive function
+    beginner beginners start starting newbie novice first""".split())  # "Is that bad?", "How can I sleep through it?"
 
 # ---- kinds of ask, read from the ask clause
 _YESNO = re.compile(r"^(?:is|are|was|were|am|do|does|did|can|could|will|would|should|shall|may|might|must|has|have"
