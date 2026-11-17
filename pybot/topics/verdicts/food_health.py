@@ -42,6 +42,43 @@ YESNO = {
             "snacks a lot or trains in the morning. If you do eat, go for protein and fiber.",
         "not": _PETS,
     },
+    "food.storage": {
+        "okay:freez*+rice": "Yes, cooked rice freezes well: cool it quickly, freeze it in flat portions within an hour or "
+                           "two, use it within a month, and reheat it until it's steaming hot.",
+        "okay:freez*+bread|loaf|loaves|bagel*|tortilla*|rolls": "Yes, bread freezes very well for up to 3 months: slice "
+            "it first so you can take out what you need, wrap it tightly, and toast slices straight from frozen.",
+        "okay:freez*+milk": "Yes, milk can be frozen for up to 3 months: leave room in the container for it to expand, "
+                           "thaw it in the fridge and shake it well, since it may separate a little.",
+        "okay:freez*+cheese": "Yes, hard and semi-hard cheeses like cheddar, mozzarella and parmesan freeze well for 3 to "
+                             "6 months, best grated or in small blocks, though they turn crumbly. Soft cheeses like "
+                             "brie don't freeze well.",
+        "okay:freez*+egg|eggs": "Yes, but not in the shell: crack and beat them, or separate the whites and yolks, and "
+                               "freeze them in a container or ice cube tray for up to a year.",
+        "okay:freez*+banana*": "Yes, bananas freeze well: peel them, slice them or leave them whole, and freeze them in "
+                              "a bag for up to 3 months. They're great for smoothies and banana bread.",
+        "okay:freez*+soup*|stew*|chili|curry|curries|sauce*": "Yes, soups, stews, chili and sauces freeze very well for "
+            "2 to 3 months: cool them quickly, freeze them in portions with some space at the top, and reheat until "
+            "steaming. Creamy soups may separate a little.",
+        "okay:freez*+pasta|noodle*|lasagna": "Yes, cooked pasta freezes well for 1 to 2 months, especially in sauce or "
+                                            "baked dishes like lasagna. Cook it slightly al dente so it isn't mushy "
+                                            "after reheating.",
+        "okay:freez*+lettuce|salad*|cucumber*": "Not really: lettuce, cucumber and other watery salad vegetables turn "
+                                               "limp and mushy after freezing, so buy smaller amounts and keep them "
+                                               "in the crisper drawer instead.",
+        "okay:freez*+meat|chicken|beef|pork|fish|turkey|steak*|mince|ground|sausage*|bacon": "Yes, raw meat, chicken "
+            "and fish freeze well: wrap them tightly and freeze them for 3 to 12 months depending on the cut, then "
+            "thaw them in the fridge, never on the counter.",
+        "okay:freez*+cake*|cookie*|muffin*|brownie*|cupcake*|pastr*": "Yes, most baked goods freeze well for up to 3 "
+            "months: wrap cooled cakes, cookies or muffins tightly, freeze cakes before frosting if you can, and thaw "
+            "them at room temperature in their wrapping.",
+        "okay:freez*+berr*|strawberr*|blueberr*|fruit|grapes|mango*": "Yes, most fruit freezes well: spread berries or "
+            "chopped fruit on a tray to freeze, then bag them; they keep 8 to 12 months and are great for smoothies "
+            "and baking.",
+        "safe:expir*|best before|best by|sell by|use by|past the date|out of date": "It depends on the label: 'best "
+            "before' and 'sell by' dates are about quality, so food is often fine a little after if it looks and "
+            "smells right, but stick to 'use by' dates on meat, fish and dairy.",
+        "not": _PETS,
+    },
     "food.rice_cakes": {
         "healthy": "Yes, plain rice cakes are a light, low-fat snack at about 35 calories each, but they have little "
                    "protein or fiber, so top them with peanut butter, hummus, avocado or cottage cheese to make them "
@@ -128,7 +165,7 @@ YESNO = {
         "safe:reheat*|leftover*|left over|day old|next day|overnight": "Yes, if you cool it fast: rice can carry "
             "bacteria that survive cooking, so refrigerate leftovers within an hour or two, eat them within a day, and "
             "reheat them once until steaming hot all the way through.",
-        "can:freez*": "Yes, cooked rice freezes well: cool it quickly, pack it flat in bags or containers within an "
+        "okay:freez*": "Yes, cooked rice freezes well: cool it quickly, pack it flat in bags or containers within an "
                       "hour or two, and use it within a month. Reheat it straight from frozen until it's steaming hot.",
         "healthy": "Yes, rice is a healthy staple: it's low in fat and easy to digest, and brown rice adds fiber, "
                    "magnesium and B vitamins. Keep portions to about a cupped handful and pair it with vegetables "

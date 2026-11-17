@@ -277,6 +277,7 @@ class Cells(object):
 
         {"healthy": "Yes, ...",                 # family -> text or tuple of wordings
          "safe:after eating|ate": "Yes, ...",   # only when one of these triggers is in the message
+         "can:freez*+rice|pasta": "Yes, ...",   # every + group must match
          "not": ["pregnan*", "kids"]}           # no cell at all when one of these is
 
     Keyed cells were written for that exact sub-question, so they win over plain ones. Every
@@ -294,21 +295,22 @@ class Cells(object):
                 self.not_ = compile_triggers(slot[key])
                 continue
             family, _, when = key.partition(":")
-            rx = compile_triggers([w.strip() for w in when.split("|")]) if when else None
+            rx = tuple(compile_triggers([w.strip() for w in g.split("|")]) for g in when.split("+")) if when else None
             self.rows.append((family, rx, slot[key]))
 
     def find(self, pred, text):
-        """(texts, flip) for this ask, or None when no cell answers it."""
+        """(texts, flip, keyed) for this ask, or None when no cell answers it. `keyed` says the
+        cell was written for this exact sub-question."""
         if self.plain is not None:
-            return self.plain, False
+            return self.plain, False, False
         if pred is None or (self.not_ is not None and self.not_.search(text)):
             return None
         chain = CHAIN.get(pred.family, ((pred.family, 0),))
         for keyed in (True, False):
             for family, rev in chain:
                 for fam, rx, texts in self.rows:
-                    if fam == family and (rx is not None) == keyed and (rx is None or rx.search(text)):
-                        return texts, pred.neg != bool(rev)
+                    if fam == family and (rx is not None) == keyed and (rx is None or all(r.search(text) for r in rx)):
+                        return texts, pred.neg != bool(rev), keyed
         return None
 
 

@@ -1,6 +1,7 @@
 import re
 import unittest
 
+from pybot import Bot
 from pybot.core import registry
 from pybot.core.bot import warm
 from pybot.core.types import Context
@@ -247,3 +248,67 @@ class CellTableTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PopularTest(unittest.TestCase):
+    CASES = [
+        ("Is knitting a popular hobby?", "knitting", "Yes"),
+        ("I'm getting into jazz. Is it still popular today?", "jazz", "It still"),
+        ("Are escape rooms popular with teenagers?", "escape_rooms", "Yes"),
+        ("I love sushi. Is it popular outside Japan?", "sushi", "Yes"),
+        ("My son plays Minecraft all day. Is it really that popular?", "minecraft", "Yes"),
+        ("Is chess dying?", "chess", "No"),
+        ("Do you think birdwatching is popular?", "birdwatching", "Yes"),
+        ("Is country music big in Australia?", "country", "Yes"),
+        ("Are e-bikes popular in Europe?", "ebikes", "Yes"),
+        ("I'm thinking about a cruise. Are they popular?", "cruises", "Yes"),
+    ]
+    NOT_POPULAR = [
+        "What are some popular hobbies?",
+        "Who is the most popular K-pop group?",
+        "Is pineapple pizza popular?",
+        "Is roller skating popular?",
+        "Is rock climbing dangerous?",
+        "Is it common to feel nervous at karaoke?",
+        "Is golf a popular sport?",
+    ]
+
+    def setUp(self):
+        warm()
+        self.mod = [m for m in registry.modules() if m.name == "popular"][0]
+
+    def test_answers_verdict_first(self):
+        for msg, rid, start in self.CASES:
+            out = self.mod.propose(make_turn(msg), Context(0, {}, []))
+            self.assertTrue(out, msg)
+            self.assertEqual(out[0].note, rid, msg)
+            self.assertTrue(out[0].text.startswith(start), "%s -> %s" % (msg, out[0].text))
+
+    def test_other_asks_are_left_alone(self):
+        for msg in self.NOT_POPULAR:
+            self.assertEqual(self.mod.propose(make_turn(msg), Context(0, {}, [])), [], msg)
+
+
+class VerdictModuleTest(unittest.TestCase):
+    # (message, module expected to win, start of the reply)
+    CASES = [
+        ("Can I freeze cooked rice?", "Yes, cooked rice"),
+        ("Can you freeze milk?", "Yes, milk"),
+        ("Is it okay to freeze bread?", "Yes, bread"),
+        ("Can I freeze lettuce for later?", "Not really"),
+        ("Is it safe to eat eggs after the expiration date?", "It depends on the label"),
+        ("Should I stretch before running?", "Yes, but keep it dynamic"),
+        ("Is it okay to take a nap in the afternoon?", "Yes, a short nap"),
+        ("I'm thinking about taking up crochet. Is it hard to learn?", "No, knitting and crochet"),
+    ]
+
+    def test_verdict_wins(self):
+        for msg, start in self.CASES:
+            c = Bot(seed=0).respond(msg)
+            self.assertEqual(c.module, "verdicts", "%s -> %s %s" % (msg, c.module, c.text))
+            self.assertTrue(c.text.startswith(start), "%s -> %s" % (msg, c.text))
+
+    def test_context_topic_needs_a_pointing_ask(self):
+        # the ask names its own subject (stream water), so the hiking safety cell must not answer
+        c = Bot(seed=0).respond("I'm going hiking next week. Is it safe to drink water from streams?")
+        self.assertNotEqual(c.module, "verdicts", c.text)
