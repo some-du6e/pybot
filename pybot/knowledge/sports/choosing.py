@@ -6,9 +6,10 @@ stay in pybot/knowledge/lists/sports.py; each entry here needs a sport word, its
 ask word."""
 
 _SPORT = ["sport", "sports"]
-# Exercise-type criteria may also say "activity" ("low impact activities"); the others stay with "sport",
-# since "relaxing activities" or "cheap activities with friends" are not about sport.
-_MOVE = _SPORT + ["activity", "activities", "exercise", "exercises", "workout", "workouts"]
+# Joint-friendly asks may say "activity" ("low impact activities for bad knees"). Everything else needs
+# "sport": "relaxing activities", "cheap activities with friends" and "a full-body workout" are other
+# areas' asks (the fitness files hold workouts).
+_MOVE = _SPORT + ["activity", "activities"]
 _ASK = ["what", "which", "good", "best", "recommend", "suggest", "suggestions", "try", "ideas", "options", "should",
         "pick", "choose", "any"]
 _NOT = ["near me", "nearby", "in my area", "tonight", "this weekend", "tickets", "bar", "bars", "car", "cars",
@@ -33,7 +34,7 @@ ENTRIES = [
                  "cycling, rowing, tai chi and golf. Pickleball and doubles tennis are moderate options if short "
                  "sideways steps feel fine; avoid sports with lots of jumping and sudden cutting."]},
     {"id": "sports.choose.calories",
-     "any": _MOVE,
+     "any": _SPORT,
      "also": [["most calories", "burn calories", "burns calories", "burn the most", "burns the most", "weight loss",
                "lose weight", "losing weight", "burn fat", "burns fat", "slim down"], _ASK],
      "not": _NOT,
@@ -106,7 +107,7 @@ ENTRIES = [
                  "tennis, running, climbing, archery or dance, where you build skills at your own pace. A small class "
                  "with a warm coach, and a friend who joins too, makes starting much easier."]},
     {"id": "sports.choose.overall_fitness",
-     "any": _MOVE,
+     "any": _SPORT,
      "also": [["overall fitness", "full body", "whole body", "all round", "all around fitness", "fittest", "best workout",
                "best exercise", "get in shape", "getting in shape", "stay fit", "most fit"], _ASK],
      "not": _NOT,
