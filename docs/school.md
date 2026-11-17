@@ -144,3 +144,15 @@ tennis" and "the key to happiness" for object terms.
   ("I live near a river"), no "food pyramid" (nutrition), no bare "chain", "link", "level" or
   "consumers" (web pages, games, economics), and producer asks need a food chain context ("Which
   country is the top producer of coffee?").
+- `pybot/knowledge/school/env_aspects.py`: pollution kind (general, air, water, ocean, plastic, soil,
+  noise, light) x aspect (causes, effects, prevent, trend), built by `_cell`; "Can I recycle X?" for
+  about 45 items, built by `_item` (item names in `any`, recycle or dispose words in `also`); and the
+  recycling asks (why, what happens to it, worth it, plastic numbers, rinsing, decomposing, less
+  waste, easy ways to help the environment). Air, water, soil and light causes stay with the
+  fallback primers, which already lead with them. `tests/test_env_aspects.py` pins 70 asks.
+- The one dev row that moved: "Is pollution getting better or worse?" went 0.62 to 0.92 once a
+  trend cell answered it ("It's mixed...") instead of the types-of-pollution primer. Eval dev +0.05,
+  val +0.11, no reply worse.
+- "get rid of" and "throw away" are also for smells, stains, pests, rashes and replacing worn
+  things ("how often should I throw away my toothbrush"), so `_ITEM_NOT` blocks those words, and
+  the dispose group has no bare "go in the" ("Do shoes go in the washing machine?").
