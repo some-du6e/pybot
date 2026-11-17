@@ -59,6 +59,10 @@ HOBBIES = [
               "pants. They use straight seams and quilting cotton, the easiest fabric to handle.",
      "hard": "Not really: you can sew a tote bag or pillow cover in your first weekend. Fitted clothes take longer to "
              "master, but straight seams on cotton are easy, and a beginner class or videos speed things up.",
+     "supplies": "A beginner sewing machine like the Brother CS7000X or Singer Heavy Duty 4423, sharp "
+                 "fabric scissors, pins, a seam ripper, a measuring tape, an iron, cotton fabric and "
+                 "all-purpose polyester thread are all you need. Start with straight-seam projects like "
+                 "pillowcases and tote bags.",
      "ask": "Do you have a sewing machine yet?"},
     {"id": "embroidery",
      "names": ["embroidery", "embroider", "embroidering", "hand embroidery"],
@@ -279,6 +283,10 @@ HOBBIES = [
      "hard": "It's easy to start with simple projects like a cutting board or a box, and the skills build steadily: "
              "measuring accurately, cutting square and finishing well. Fine joinery takes years, and power tool "
              "safety matters from day one.",
+     "supplies": "A tape measure, combination square and pencil, a good handsaw or circular saw, a "
+                 "cordless drill and driver, a few clamps, a set of chisels, sandpaper or a random orbit "
+                 "sander, wood glue, and safety glasses and hearing protection cover most beginner "
+                 "projects. Buy tools as projects need them rather than all at once.",
      "ask": "What would you like to build first?"},
     {"id": "whittling",
      "names": ["whittling", "whittle", "wood carving", "woodcarving", "carving wood", "spoon carving", "carve wood"],

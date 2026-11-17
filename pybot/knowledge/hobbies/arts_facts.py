@@ -28,7 +28,8 @@ ENTRIES = [
              "kind of painting is best", "best type of painting for", "best kind of painting for",
              "type of painting for beginners", "kind of painting for beginners", "easiest to paint with",
              "medium should i start with", "easiest for beginners", "easiest for a beginner"],
-     "also": [["paint", "paints", "painting", "acrylic*", "oil*", "watercolor*", "watercolour*", "gouache", "medium"]],
+     "also": [["paint", "paints", "painting", "painter*", "acrylic*", "oil*", "watercolor*", "watercolour*",
+               "gouache"]],
      "not": _HOUSE,
      "answers": ["Acrylic is the easiest paint for most beginners: it's cheap, cleans up with water, dries in minutes and "
                  "covers mistakes, so you can simply paint over them. Watercolor is cheap and portable but less "

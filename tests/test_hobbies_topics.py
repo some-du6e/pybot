@@ -119,6 +119,34 @@ class HobbyTakeAndCollectionTest(HobbyTopicCase):
         self.lands("hobby.collect.comics.start", ["I'm thinking of starting a comic collection. Any advice?"])
 
 
+class HobbyContextTest(HobbyTopicCase):
+    def test_interested_in_is_a_hobby_context(self):
+        self.lands("hobby.video_games.take", ["I'm interested in gaming. What do you think about it?"])
+        self.lands("hobby.cooking.start", ["I'm interested in cooking. Where should I begin?"])
+        self.lands("hobby.baking.supplies", ["I'm curious about baking. What do I need to buy to start?"])
+        self.lands("hobby.reading.start", ["I'm interested in reading more. How do I get started?"])
+
+    def test_new_cells(self):
+        self.lands("hobby.chess.supplies", ["I'm interested in chess. What do I need to get started?"])
+        self.lands("hobby.board_games.first", ["I want to get into board games. What are some easy games for beginners?"])
+        self.lands("hobby.video_games.improve", ["I'm into video games as a hobby. How can I improve my skills?"])
+        self.lands("hobby.woodworking.supplies", ["I'm interested in woodworking. What tools do I need to start?"])
+        self.lands("hobby.sewing.supplies", ["I'm interested in sewing. What do I need to get started?"])
+        self.lands("hobby.lego.start", ["I'm interested in LEGO as an adult hobby. How do I get started?"])
+
+    def test_a_stated_plan_gets_the_take(self):
+        self.lands("hobby.pottery.take", ["I want a creative outlet. I'm thinking about trying pottery."])
+        self.lands("hobby.calligraphy.take", ["I need a new pastime. I'd like to try calligraphy."])
+        self.avoids("hobby.", ["I'm thinking about trying to fix my leaky sink.",
+                               "I want to try the new Thai restaurant downtown."])
+
+    def test_hobby_terms_are_defined(self):
+        for term in ["geocaching", "amigurumi", "speedrunning", "music production", "permaculture", "kinesiology",
+                     "street photography", "molecular gastronomy"]:
+            self.assertEqual(ask("I'm interested in %s. What is it?" % term).module, "glossary", term)
+        self.avoids("hobbies.cooking", ["What is gold plating?"])
+
+
 class ReadingTest(HobbyTopicCase):
     def test_library(self):
         self.lands("hobbies.reading.library_ebooks", ["Can I read library books on my Kindle for free?"])

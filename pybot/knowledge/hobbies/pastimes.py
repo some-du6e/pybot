@@ -9,6 +9,19 @@ HOBBIES = [
      "take": "Cooking is a great creative hobby: you can play with flavors, plating and whole new cuisines, and you get "
              "to eat the results. Start by mastering a few dishes you love, then try one new recipe or cuisine a week "
              "and put your own twist on it.",
+     "start": "Start with five or six simple dishes you love, like an omelet, a stir-fry, a pasta sauce, "
+              "roast chicken with vegetables and a soup, and make each a few times until you don't need "
+              "the recipe. Learn basic knife skills, keep olive oil, salt, garlic, onions and lemons on "
+              "hand, and try one new recipe a week.",
+     "supplies": "A sharp chef's knife, a big cutting board, a 10 to 12 inch nonstick or cast-iron "
+                 "skillet, a large pot, a sheet pan, measuring cups and spoons, a wooden spoon, a spatula"
+                 " and tongs cover almost every beginner recipe. Add other tools only when a recipe needs"
+                 " them.",
+     "first": "Great first dishes are scrambled eggs or an omelet, pasta with garlic and olive oil, a "
+              "vegetable stir-fry with rice, sheet-pan chicken and vegetables, chili and banana bread: "
+              "each teaches a core skill and is hard to ruin.",
+     "hard": "Not at all: if you can follow a recipe, you can cook. Start with simple dishes, taste as "
+             "you go, and within a few weeks you'll make weeknight dinners with confidence.",
      "ask": "What kind of food do you like to cook?"},
     {"id": "baking",
      "names": ["baking as a hobby", "bread baking", "baking bread", "sourdough baking"],
@@ -18,6 +31,17 @@ HOBBIES = [
      "take": "Baking is a lovely creative hobby: you can experiment with flavors and decorating, and everyone loves "
              "tasting the results. Start with forgiving bakes like banana bread, cookies or muffins, weigh your "
              "ingredients, then move on to bread and layer cakes.",
+     "start": "Start with forgiving bakes like banana bread, chocolate chip cookies, brownies and "
+              "muffins, then move on to a simple loaf of bread and a pie. Measure by weight with a "
+              "kitchen scale if you can, use room-temperature butter and eggs, and preheat the oven "
+              "fully: baking rewards following the recipe exactly.",
+     "supplies": "A kitchen scale, measuring cups and spoons, two mixing bowls, a whisk and spatula, two "
+                 "sheet pans, a 9 by 13 inch pan, a loaf pan, a muffin tin, parchment paper and an oven "
+                 "thermometer cover most recipes. A hand or stand mixer is the first upgrade worth "
+                 "buying.",
+     "first": "Great first bakes are chocolate chip cookies, banana bread, brownies, blueberry muffins "
+              "and a simple no-knead bread: they're forgiving and teach measuring, mixing and judging "
+              "when something is done.",
      "ask": "What would you like to bake first?"},
     {"id": "gardening",
      "names": ["gardening as a hobby"],
@@ -33,6 +57,13 @@ HOBBIES = [
              "reading to kids", "reading to children", "read to my"],
      "take": "Reading is a wonderful hobby: it's cheap, relaxing and takes you anywhere. Your library lends free books, "
              "e-books and audiobooks through the Libby app, and a book club makes it social.",
+     "start": "Pick books you'd genuinely enjoy, not ones you think you should read: a gripping thriller,"
+              " a funny memoir or a book a friend loved. Read 10 to 20 minutes a day at a set time, like "
+              "in bed, keep a book or the Libby app on your phone, and let yourself quit books that bore "
+              "you.",
+     "supplies": "All you need is a library card: libraries lend print books, e-books and audiobooks "
+                 "free, through apps like Libby. An e-reader like a Kindle or Kobo is nice if you read a "
+                 "lot, and Goodreads or StoryGraph help you track books and find the next one.",
      "ask": "What kind of books do you enjoy?"},
     {"id": "hiking",
      "names": ["hiking as a hobby", "hillwalking"],
@@ -83,12 +114,31 @@ HOBBIES = [
      "take": "Chess is a great hobby: it sharpens memory and problem-solving, and there's always more to learn. "
              "Chess.com and Lichess let you play people at your level for free, with lessons and puzzles, and many "
              "towns have chess clubs.",
+     "start": "Learn how each piece moves and the basic rules, like check, checkmate and castling, then "
+              "play lots of games for free on Chess.com or Lichess, which also have beginner lessons and "
+              "puzzles. Three opening principles take you far: control the center, bring out your knights"
+              " and bishops early, and castle.",
+     "supplies": "Nothing at all to start: Chess.com and Lichess are free in a browser or on your phone. "
+                 "If you want a real set, a roll-up vinyl board with plastic tournament-size Staunton "
+                 "pieces costs about $20, and a chess clock is handy later for timed games.",
+     "hard": "The rules take an afternoon to learn, and getting good takes years, which is part of the "
+             "fun. A few tactics puzzles a day is the fastest way to improve.",
      "ask": ""},
     {"id": "board_games",
      "names": ["board games", "board gaming", "tabletop games", "tabletop gaming", "card games"],
      "take": "Board games are a great social hobby: they bring friends and family together and there's a game for "
              "every taste. Try modern classics like Ticket to Ride, Catan or Codenames, or visit a board game cafe to "
              "try lots before you buy.",
+     "start": "Start with easy 'gateway' games that teach in 15 minutes, like Ticket to Ride, "
+              "Carcassonne, Codenames, Sushi Go! or Catan, and play with friends, at a board game cafe or"
+              " at a library game night. Watching a how-to-play video before your first game makes "
+              "learning much easier.",
+     "supplies": "Just a couple of games and some friends: one or two gateway games like Ticket to Ride, "
+                 "Codenames or Carcassonne cost $20 to $50 each. Board game cafes and library game nights"
+                 " let you try lots of games before you buy.",
+     "first": "Great first board games are Ticket to Ride, Carcassonne, Codenames, Sushi Go!, Splendor, "
+              "Azul and Catan: each teaches in about 15 minutes and plays in under an hour. For two "
+              "players, try Patchwork or 7 Wonders Duel.",
      "ask": ""},
     {"id": "video_games",
      "names": ["video games", "video gaming", "playing video games"],
@@ -96,6 +146,21 @@ HOBBIES = [
      "take": "Video games can be a great hobby: they're fun, social online, and many are creative or full of puzzles. "
              "Cozy games like Stardew Valley, building games like Minecraft and puzzle games like Portal are great "
              "picks, and setting a time limit keeps it balanced.",
+     "start": "Pick a platform you already have, like a phone, PC or console, and start with forgiving, "
+              "beginner-friendly games such as Minecraft, Stardew Valley, Mario Kart, Animal Crossing or "
+              "Portal 2. Play on easy mode at first, and ask friends what they play so you can join them "
+              "online.",
+     "supplies": "A Nintendo Switch is the easiest, most family-friendly start, a PlayStation 5 or Xbox "
+                 "Series X|S plugs into your TV for big new games, and a gaming PC with a graphics card "
+                 "like an RTX 4060 or better plays the widest range. Add a controller or headset, and "
+                 "free games like Fortnite let you try before you buy.",
+     "first": "Great games for beginners are Minecraft, Stardew Valley, Animal Crossing: New Horizons, "
+              "Mario Kart 8 Deluxe, Portal 2, It Takes Two and Super Mario Odyssey: they're forgiving, "
+              "easy to control and fun from the first minute.",
+     "improve": "Play a little most days and work on one skill at a time, like aim, movement or map "
+                "awareness. Watch replays of your own games and guides from skilled players on YouTube or"
+                " Twitch, play against people slightly better than you, and tune your settings, like "
+                "sensitivity and button layout.",
      "ask": ""},
     {"id": "puzzles",
      "names": ["jigsaw puzzles", "jigsaws", "crossword puzzles", "crosswords", "sudoku"],
@@ -169,6 +234,12 @@ HOBBIES = [
      "take": "LEGO is a great hobby for adults too: building a set is relaxing and absorbing, and the adult lines like "
              "Icons, Botanicals and Architecture make lovely displays. Start with a mid-size set on a theme you love, "
              "or build your own designs from bulk bricks.",
+     "start": "Start with a set in a theme you love, like Icons, Technic, Star Wars or Botanicals, and "
+              "follow the step-by-step booklet or the free LEGO Builder app; the age on the box shows how"
+              " detailed it is. Then mix bricks from your sets to build your own creations.",
+     "supplies": "Just a set to begin, a few trays or small bins to sort bricks, and a brick separator, "
+                 "which many sets include. For your own designs, BrickLink sells single pieces and its "
+                 "free Studio software lets you plan builds on a computer.",
      "ask": ""},
     {"id": "3d_printing",
      "names": ["3d printing", "3 d printing"],

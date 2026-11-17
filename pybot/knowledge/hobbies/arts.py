@@ -190,6 +190,10 @@ HOBBIES = [
      "hard": "It depends on the instrument: the ukulele and keyboard give quick results, while violin and guitar take "
              "longer to sound good. With 15 to 30 minutes of practice a day, most beginners play simple songs within "
              "a few months.",
+     "supplies": "An instrument, a tuner and a little time each day: a beginner acoustic guitar like the "
+                 "Yamaha FG800, a 61-key keyboard or a ukulele, plus a clip-on tuner, a metronome app and"
+                 " free lessons like JustinGuitar or Simply Piano. Rent band instruments like violin, "
+                 "flute or trumpet before buying one.",
      "ask": "Is there an instrument you've always wanted to play?"},
     {"id": "singing",
      "loose": ["singing", "to sing"],
@@ -228,6 +232,9 @@ HOBBIES = [
               "memory. Finishing small pieces teaches more than starting a novel you never end.",
      "hard": "Anyone can start writing, and you improve quickly by writing regularly and reading widely. Writing well "
              "takes practice, so finish short pieces and get feedback from a writing group.",
+     "supplies": "Just a notebook or a laptop: Google Docs is free, and Scrivener is a favorite for long "
+                 "projects. A book on craft like Stephen King's On Writing, weekly prompts from a site "
+                 "like Reedsy, and a writing group or class for feedback round it out.",
      "ask": "What kind of stories do you like?"},
     {"id": "poetry",
      "names": ["poetry", "writing poetry", "write poetry", "writing poems", "write poems", "haiku"],

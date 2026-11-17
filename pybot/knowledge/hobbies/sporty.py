@@ -111,7 +111,8 @@ ENTRIES = [
              "perform under pressure", "handle pressure", "deal with pressure", "cope with pressure"],
      "also": [_ATHLETE],
      "not": ["blood pressure", "tire pressure", "tyre pressure", "water pressure", "hazard", "heimlich", "first aid",
-             "food", "eating", "baby", "toddler", "dog", "cat", "peer pressure", "work", "boss", "exam*", "test*"],
+             "food", "eating", "baby", "toddler", "dog", "cat", "peer pressure", "work", "boss", "exam*", "test*",
+             "interview*", "presentation*", "public speaking", "speech", "job"],
      "answers": ["Choking happens when pressure makes you overthink skills that are normally automatic. Practice under "
                  "pressure so it feels familiar, stick to the same pre-performance routine, slow your breathing (in for "
                  "four, out for six), and focus on one simple cue, like your target, instead of the outcome or the "

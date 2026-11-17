@@ -43,7 +43,7 @@ SCORE_COLLECT = 0.66  # keeping, valuing or finding a collection, over the displ
 # The message is about taking up a hobby: a loose name counts only with one of these.
 _HOBBY = re.compile(r"\b(?:hobby|hobbies|pastimes?|creative|creatively|crafts?|crafty|crafting|free time|"
                     r"spare time|downtime|something new|new activity|new skill|take up|taking up|took up|"
-                    r"get into|getting into|pick up|picking up|for fun|as a beginner|beginners?)\b")
+                    r"get into|getting into|pick up|picking up|for fun|as a beginner|beginners?|interested in|curious about)\b")
 _CREATIVE = re.compile(r"\b(?:creative|creatively|artistic|artsy|crafty|crafts?|crafting)\b")
 # Work, school and money contexts: a take on the hobby would miss the point.
 _NOT_HOBBY = re.compile(r"\b(?:career|careers|job|jobs|degree|major|business|for a living|professional\w*|"
@@ -77,8 +77,13 @@ _TAKE = re.compile(
     r"|" + _LEAD + r"(?:is|would) (?P<k>[a-z0-9 ]+?) (?:be )?(?:worth (?:it|trying|learning|doing|a try|a shot|"
     r"getting into|picking up|taking up)|right for me|for me|a good fit)\b"
     r"|^(?:do you think|would you say) (?:that )?(?P<l>[a-z0-9 ]+?) (?:is|would be|could be|will be|are|might be) "
-    r"(?:a |an )?" + _ADJ + _FIT + r" ?\?? ?$")
-_TAKE_GROUPS = ("a", "a2", "b", "c", "c2", "d", "e", "f", "g", "h", "i", "j", "k", "l")
+    r"(?:a |an )?" + _ADJ + _FIT + r" ?\?? ?$"
+    # A stated plan is an ask for the take too: "I'm thinking about trying pottery."
+    r"|^(?:so |and |but )?(?:i am |i have been |i was )?(?:thinking|considering) (?:about |of )?(?:trying|taking up|"
+    r"starting|learning|getting into|picking up|doing) (?P<m>[a-z0-9 ]+?) ?$"
+    r"|^(?:so |and |but )?i (?:want|would like|would love|might|plan|am planning) to (?:try|take up|start|learn|get into|"
+    r"pick up) (?P<n>[a-z0-9 ]+?) ?$")
+_TAKE_GROUPS = ("a", "a2", "b", "c", "c2", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n")
 _YES_GROUPS = frozenset(("f", "j", "k", "l"))   # yes/no asks: the take opens with "Yes,"
 
 _MAKE = r"(?:make|knit|crochet|sew|paint|draw|build|carve|stitch|fold|bake|write|sketch|photograph|shoot)"
@@ -118,7 +123,7 @@ _FACETS = (
         r"teacher|course))\b")),
     ("first", re.compile(
         r"\b(?:first|beginner|beginners|easy|easiest|simple|starter|good|fun|quick) (?:\w+ )?(?:projects?|patterns?|"
-        r"models?|pieces?|designs?)\b"
+        r"models?|pieces?|designs?|games?)\b"
         r"|\b(?:projects?|patterns?|things) (?:for|to try as) (?:a |an )?(?:beginners?|novices?|newbies?)\b"
         r"|\bwhat (?:should|can|could) (?:i|a beginner) (?:" + _MAKE[3:-1] + r"|try making)"
         r"(?: first| as a beginner| to start| to begin)?\b"
@@ -422,6 +427,15 @@ class HobbyTalk(object):
 
     def _take(self, turn, ctx, focus, others, hobby):
         m = _TAKE.search(focus)
+        if m is None and len(turn.sentences) > 1:
+            # "I'm looking for a new hobby. I'm thinking about trying pottery.": the parser's focus is the
+            # stated need, and the plan that names the hobby comes last.
+            last = " ".join(turn.sentences[-1].replace("?", " ?").split())
+            m = _TAKE.search(last)
+            if m is not None and m.group("m") is None and m.group("n") is None:
+                m = None
+            elif m is not None:
+                focus = last
         if m is None or _NOT_HOBBY.search(turn.text) or _CHOICE.search(focus):
             return None
         group = next(g for g in _TAKE_GROUPS if m.group(g) is not None)

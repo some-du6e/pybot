@@ -159,7 +159,7 @@ TERMS = [
     {"term": "model building", "aka": ["scale models", "model kits", "model making"],
      "def": "Model building is assembling detailed small-scale replicas of planes, cars, ships, trains or buildings "
             "from kits, then painting them. It builds patience and fine motor skills."},
-    {"term": "larp", "aka": ["live action role playing", "live action role play"],
+    {"term": "larp", "aka": ["live action role playing", "live action role play", "larping"],
      "def": "LARP (live-action role-playing) is a game where players physically act out their characters in costume, "
             "often in fantasy or sci-fi stories, over hours or whole weekends."},
     {"term": "tabletop games", "aka": ["tabletop gaming", "tabletop game"], "no_plural": True,

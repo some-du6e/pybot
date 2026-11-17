@@ -2,8 +2,9 @@
 look good on the plate, developing your own recipes, and the core techniques worth learning first.
 Dish-by-dish cooking asks stay with pybot/knowledge/cooking/."""
 
-_FOOD = ["food", "dish", "dishes", "meal", "meals", "plate", "plates", "plating", "cooking", "cook", "dinner",
-         "dinners", "recipe*", "presentation", "garnish*", "dessert*", "appetizer*", "cake*", "salad*"]
+# Food words; the trigger words themselves ("plating", "presentation") do not count.
+_FOOD = ["food", "dish", "dishes", "meal", "meals", "cooking", "cook", "dinner", "dinners", "recipe*", "dessert*",
+         "appetizer*", "cake*", "salad*", "chef*", "restaurant"]
 
 ENTRIES = [
     {"id": "hobbies.cooking.presentation",
@@ -17,7 +18,8 @@ ENTRIES = [
      "not": ["work presentation", "presentation at work", "powerpoint", "slides", "slide deck", "public speaking",
              "speech", "interview", "school", "class project", "photo*", "picture*", "instagram", "camera", "dog", "cat",
              "makeup", "skin", "hair", "outfit", "clothes", "room", "house", "garden", "resume", "website", "business",
-             "restaurant menu", "plate tectonic*", "license plate*"],
+             "restaurant menu", "plate tectonic*", "license plate*", "gold", "silver", "chrome", "nickel", "metal",
+             "jewelry", "electroplat*", "plated", "car", "bumper"],
      "answers": ["Plate on a plain white dish so the colors stand out, and leave some empty space instead of filling "
                  "it edge to edge. Build a little height in the middle, use odd numbers of items, add contrast with a "
                  "bright garnish like fresh herbs, a lemon wedge or a swirl of sauce, and wipe the rim clean before "
@@ -44,7 +46,7 @@ ENTRIES = [
              "techniques i should learn", "skills should i learn", "skills i should learn", "cooking methods",
              "methods of cooking", "essential techniques", "basic skills", "fundamental techniques",
              "fundamentals of cooking"],
-     "also": [["cook", "cooking", "cooks", "kitchen", "chef*", "culinary", "food", "recipes", "techniques"]],
+     "also": [["cook", "cooking", "cooks", "kitchen", "chef*", "culinary", "food", "recipes"]],
      "not": ["kids", "children", "toddler*", "camp*", "grill*", "bbq", "baking", "bake", "pastry", "knife sharpening",
              "job", "career", "culinary school", "resume", "photography", "painting", "drawing", "knitting"],
      "answers": ["Start with knife skills, since a sharp chef's knife and a steady dice and slice speed up everything. "
