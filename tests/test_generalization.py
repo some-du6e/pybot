@@ -4,8 +4,8 @@
    entry that matched on two signals, or on one long phrase, answers more specifically and wins.
 2. A bare ask after a problem with the user's own thing ("My shoes smell bad. Any ideas?") wants
    a fix, not kinds of the thing; a cue that it needs replacing still gets the list.
-3. A list ends with the topic's follow-up question, unless it already invites a reply or the
-   question offers a choice the user already made.
+3. A list, or a knowledge answer to an advice ask, ends with the topic's follow-up question,
+   unless it already invites a reply or the question offers a choice the user already made.
 """
 
 import unittest
@@ -13,7 +13,7 @@ import unittest
 from pybot import Bot
 from pybot.core import bot as core_bot
 from pybot.core.types import Context
-from pybot.modules import examples
+from pybot.modules import follow_up, knowledge
 from pybot.modules.examples import MODULE, SCORE_CONTEXT, SCORE_FOCUS
 from pybot.understanding.normalize import make_turn
 
@@ -97,16 +97,25 @@ class FollowUpTest(unittest.TestCase):
         self.assertNotIn("?", c.text)
 
     def test_choice_options(self):
-        found = lambda ask: {a or b for a, b in examples._OPTION.findall(ask.lower())} - examples.GENERIC
-        self.assertEqual(found("Do you want something creative, active or relaxing?"),
+        self.assertEqual(follow_up.options("Do you want something creative, active or relaxing?"),
                          {"creative", "active", "relaxing"})
-        self.assertNotIn("pet", found("How old is your pet, and any tummy trouble or allergies?"))
+        self.assertEqual(follow_up.options("Is it for commuting or fun?"), {"commuting", "fun"})
+        self.assertNotIn("pet", follow_up.options("How old is your pet, and any tummy trouble or allergies?"))
 
     def test_follow_up_respects_length_limit(self):
         turn = make_turn("What are some popular dog breeds?")
-        long_answer = "x" * (examples.FOLLOW_UP_LIMIT - 10)
-        self.assertEqual(examples._follow_up(turn, Context(1, {}, []), MODULE.match(turn)[0], long_answer),
-                         long_answer)
+        long_answer = "x" * (follow_up.LIMIT - 10)
+        self.assertEqual(follow_up.close(turn, Context(1, {}, []), long_answer), long_answer)
+
+    def test_knowledge_advice_answer_gets_question_but_fact_does_not(self):
+        c = self.respond("What are some good stretches for lower back pain?")
+        self.assertEqual(c.module, "knowledge")
+        self.assertTrue(c.text.endswith("?"))
+        turn = make_turn("How many hours of sleep does an adult need?")
+        self.assertIn(turn.qtype, knowledge.FACT_ASKS)
+        c = self.respond("How many hours of sleep does an adult need?")
+        if c.module == "knowledge":
+            self.assertNotIn("?", c.text)
 
 
 class OwnProblemTest(unittest.TestCase):

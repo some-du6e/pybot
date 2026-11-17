@@ -22,6 +22,10 @@ from ..core import registry
 from ..core.types import Candidate
 from ..understanding import senses
 from ..understanding.normalize import normalize
+from . import follow_up
+
+# Kinds of ask (Turn.qtype) that want a fact, so the answer gets no follow-up question.
+FACT_ASKS = frozenset(("definition", "used_for", "explain", "fact", "why", "comparison", "quantity", "when"))
 
 
 class _Phrase(object):
@@ -151,6 +155,10 @@ class Knowledge(object):
         ans = pick(ctx.rng, e.answers)
         if callable(ans):
             ans = ans(turn, ctx)
+        if turn.qtype not in FACT_ASKS:
+            # Advice and list answers close with the topic's follow-up question, as fallback tips
+            # do; facts don't: val +0.12, dev +0.06 (docs/generalization.md).
+            ans = follow_up.close(turn, ctx, ans)
         return [Candidate(ans, score, self.name, e.id)]
 
 
