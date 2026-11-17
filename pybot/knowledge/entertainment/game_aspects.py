@@ -227,4 +227,16 @@ ENTRIES = [
                  "the moves around age 5 or 6, and free apps like ChessKid or Lichess add puzzles to keep it fun."],
      "ask": "How old are they?",
      "weight": 0.1},
+    {"id": "ent.game_aspects.monopoly_strategy",
+     "any": ["monopoly"],
+     "also": [["strategy", "strategies", "win", "winning", "beat", "tactic*", "trick*", "best properties",
+               "which properties", "best property", "which property", "best set", "best color*", "good at",
+               "better at", "always win", "secret"]],
+     "not": ["monopoly money", "antitrust", "company", "companies", "business*", "market*", "economics"],
+     "answers": ["Grab the orange set, St. James Place, Tennessee and New York Avenues: it's landed on more than "
+                 "almost any other because players leaving jail roll straight into it. Build to three houses on a "
+                 "set as fast as you can, since the third house brings the biggest jump in rent, trade hard to "
+                 "complete sets, and late in the game sit in jail to avoid paying rent."],
+     "ask": "",
+     "weight": 0.2},
 ]

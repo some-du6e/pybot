@@ -10,6 +10,13 @@ _MEANING = ["what is", "what are", "what does", "what makes", "what exactly", "m
             "definition", "define", "count as", "counts as", "considered", "difference", "different",
             "explain", "fit that genre", "actually", "exactly"]
 
+# What a genre-label ask says besides the label, so the entry counts as matching the ask.
+_ASK_WORDS = ["genre", "genres", "style", "styles", "mean", "means", "meaning", "what is", "what are", "what makes",
+              "makes", "define*", "definition", "explain*", "film", "films", "movie", "movies", "show", "shows",
+              "watch*", "recommend*", "best", "good", "start", "example*", "like", "classic*", "difference",
+              "different", "count", "counts", "fit", "fits", "label", "term", "called", "call", "calling", "sitcom",
+              "sitcoms", "comedy", "comedies", "series", "why", "how"]
+
 ENTRIES = [
     {"id": "ent.film_tv.film_festival_tips",
      "any": _FILM_FEST,
@@ -21,7 +28,7 @@ ENTRIES = [
                  "screenings 30 to 45 minutes early, and stay for the Q&A, where the director and cast often "
                  "share the best stories. Pack snacks, water and a charger for long days of back-to-back films."],
      "ask": "Which festival are you going to?",
-     "weight": 0.1},
+     "weight": 0.2},
     {"id": "ent.film_tv.film_festival_tickets",
      "any": _FILM_FEST + ["cannes"],
      "also": [["ticket", "tickets", "pass", "passes", "badge", "badges", "get in", "attend", "public", "anyone",
@@ -73,6 +80,7 @@ ENTRIES = [
     {"id": "ent.film_tv.noir",
      "any": ["noir", "neo noir", "film noir", "noirs"],
      "not": ["pinot", "wine*", "grape*"],
+     "also": [_ASK_WORDS],
      "answers": ["Film noir is the shadowy 1940s and 50s crime style of movies like The Maltese Falcon and "
                  "Double Indemnity: cynical detectives, femmes fatales, corruption and stark high-contrast "
                  "lighting. Neo-noir carries that into later films, often in color, with morally gray antiheroes, "
@@ -82,6 +90,7 @@ ENTRIES = [
      "weight": 0.2},
     {"id": "ent.film_tv.mockumentary",
      "any": ["mockumentary", "mockumentaries", "mock documentary", "mock documentaries", "mockumentary style"],
+     "also": [_ASK_WORDS],
      "answers": ["A mockumentary is a scripted comedy filmed as if it were a real documentary: shaky handheld cameras,"
                  " characters giving talking-head interviews and sneaking awkward looks at the lens. The Office, Parks"
                  " and Recreation, Modern Family and What We Do in the Shadows all use it, and This Is Spinal Tap made"
@@ -291,4 +300,27 @@ ENTRIES = [
                  "and Barnes & Noble's twice-yearly half-price sale is the classic time to buy the discs."],
      "ask": "",
      "weight": 0.1},
+    # Starting or judging a particular series
+    {"id": "ent.film_tv.doctor_who_start",
+     "any": ["doctor who"],
+     "also": [["start", "starting", "begin", "beginning", "where", "first", "new to", "get into", "getting into",
+               "watch", "watching", "order", "jump in", "which series", "which season", "newcomer*", "beginner*"]],
+     "answers": ["Start with the 2005 revival, Series 1 with Christopher Eccleston, which was made for newcomers and "
+                 "explains everything you need. If you'd rather jump in later, Matt Smith's first episode, 'The "
+                 "Eleventh Hour' (2010), is a fresh start too, and the standalone 'Blink' from Series 3 is a great "
+                 "taster. The classic 1963 to 1989 episodes can wait until you're hooked."],
+     "ask": "",
+     "weight": 0.2},
+    {"id": "ent.film_tv.got_final_season",
+     "any": ["game of thrones"],
+     "also": [["season 8", "eighth season", "final season", "last season", "ending", "finale", "the end"],
+              ["hate*", "hated", "disappoint*", "bad", "ruin*", "worst", "why", "so much", "upset", "angry", "mad",
+               "criticized", "backlash"]],
+     "not": ["house of the dragon"],
+     "answers": ["Fans felt the final season rushed everything: it had only six episodes to wrap up stories that "
+                 "needed far more time, after the show had run past George R. R. Martin's books. Big turns, like "
+                 "Daenerys burning King's Landing and Bran becoming king, felt unearned without the slow build "
+                 "earlier seasons gave, and a fan petition to remake the season got over a million signatures."],
+     "ask": "",
+     "weight": 0.2},
 ]

@@ -74,6 +74,7 @@ ENTRIES = [
      "also": [["concert*", "gig", "gigs", "live show*", "live music", "on stage", "festival*", "performance*"]],
      # Whether filming is rude or a camera is allowed in is the venue's photos cell (venues/live_music.py).
      "not": ["ticket*", "allowed to bring", "how much", "price*", "sell", "selling", "photo booth*", "wedding*",
+             "film festival*", "film fest*", "film screening*",
              "rude", "annoying", "etiquette", "polite", "allowed", "permitted", "banned", "policy", "bring",
              "whole concert", "whole show", "entire concert", "entire show"],
      "weight": 0.15,

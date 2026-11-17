@@ -213,4 +213,42 @@ ENTRIES = [
                  "before you claim your spot."],
      "ask": "",
      "weight": 0.2},
+    # Stage door, presales and concert sound
+    {"id": "ent.outing_aspects.stage_door",
+     "any": ["stage door", "stagedoor", "stage dooring", "stage doors", "autograph*", "signed playbill*",
+             "meet the cast", "meet the actors"],
+     "also": [["stage door", "stagedoor", "stage doors", "broadway", "west end", "theater", "theatre", "musical",
+               "musicals", "play", "cast", "actor*", "actress*", "performer*", "playbill*", "curtain"]],
+     "not": ["baseball", "football", "basketball", "hockey", "soccer", "nba", "nfl", "mlb", "card*", "authentic*",
+             "worth", "value", "sell", "selling", "frame*"],
+     "answers": ["After most Broadway and West End shows, some of the cast come out of the stage door, a side or "
+                 "back entrance, about 10 to 20 minutes after the curtain to sign Playbills and pose for photos. Ask "
+                 "an usher where it is, wait behind the barriers with your Playbill and a Sharpie ready, and be "
+                 "patient: stars don't have to come out, and many skip it on two-show days or when unwell."],
+     "ask": "",
+     "weight": 0.2},
+    {"id": "ent.outing_aspects.presale",
+     "any": ["presale", "pre sale", "presales", "pre sales", "verified fan", "presale code*"],
+     "also": [["ticket*", "concert*", "tour", "show", "shows", "ticketmaster", "live nation", "axs", "code", "codes",
+               "how", "work", "works", "what is", "get", "access", "sign up"]],
+     "not": ["house*", "home*", "condo*", "car", "cars", "phone*", "presale inspection"],
+     "answers": ["A presale opens tickets a day or two before the general sale to a smaller group: fans who signed "
+                 "up for the artist's Verified Fan registration or mailing list, fan club members, cardholders like "
+                 "Amex or Citi, and venue or Live Nation members. You get a code or a link by text or email, so log "
+                 "in early, save your payment details and join the queue a few minutes before it opens."],
+     "ask": "",
+     "weight": 0.2},
+    {"id": "ent.outing_aspects.concert_sound",
+     "any": ["sound", "sounds", "audio", "acoustic*", "muddy", "echo", "echoes", "echoey", "mix"],
+     "also": [["concert*", "gig*", "arena*", "stadium*", "venue*", "live show*"],
+              ["back", "far", "muddy", "bad", "terrible", "awful", "echo*", "best place", "best spot", "where to stand",
+               "where should i stand", "best seats", "clearest", "worse", "better"]],
+     "not": ["sound check*", "soundcheck*", "machine*", "noise complaint*", "neighbor*", "neighbour*", "ear*",
+             "hearing", "deaf*", "headphone*", "speaker for home", "car"],
+     "answers": ["The sound is mixed at the desk in the middle of the floor, so standing near it, or in line with it "
+                 "a little to either side, gets you the clearest, most balanced sound. Further back, especially in "
+                 "arenas and stadiums built for sport, echoes off the roof and walls blur the bass and vocals, and "
+                 "the delay speakers can only partly fix it; seats facing the stage beat side views."],
+     "ask": "",
+     "weight": 0.15},
 ]

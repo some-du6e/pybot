@@ -57,6 +57,18 @@ class AspectRoutingTest(unittest.TestCase):
             ("What's the difference between indie and alternative music?",
              "ent.music_aspects.indie_vs_alternative"),
             ("How much do pro gamers make?", "ent.game_aspects.esports_pay"),
+            ("I'm going to my first film festival in the fall and I'm a bit anxious. How do I make the most of it?",
+             "ent.film_tv.film_festival_tips"),
+            ("My coworker keeps calling movies film noir. What makes something noir?", "ent.film_tv.noir"),
+            ("My cousin says Parks and Rec is a mockumentary. What does that genre mean?",
+             "ent.film_tv.mockumentary"),
+            ("How do I start watching Doctor Who?", "ent.film_tv.doctor_who_start"),
+            ("Why is Game of Thrones season 8 so hated?", "ent.film_tv.got_final_season"),
+            ("What is the order of the Harry Potter movies?", "ent.watch_order.series"),
+            ("How do I get an autograph at the stage door?", "ent.outing_aspects.stage_door"),
+            ("What's the best strategy in Monopoly?", "ent.game_aspects.monopoly_strategy"),
+            ("How does Ticketmaster presale work?", "ent.outing_aspects.presale"),
+            ("Why do concerts sound so muddy from the back of the arena?", "ent.outing_aspects.concert_sound"),
         ]:
             with self.subTest(msg=msg):
                 self.assertEqual(note(msg), "knowledge:" + want)
@@ -77,6 +89,10 @@ class AspectRoutingTest(unittest.TestCase):
             ("What's the best time to post a letter?", "ent.social_aspects.best_time_to_post"),
             ("My photos of my kids at the park keep coming out blurry. What setting should I use?",
              "ent.social_aspects.kids_photos_online"),
+            ("How do I get a baseball autograph from my favorite player?", "ent.outing_aspects.stage_door"),
+            ("Is Order of the Phoenix the best Harry Potter movie?", "ent.watch_order.series"),
+            ("She got so upset about the ending of her favorite show.", "ent.film_tv.got_final_season"),
+            ("What should I wear to a film festival?", "music.concert.photography"),
         ]:
             with self.subTest(msg=msg):
                 self.assertNotEqual(note(msg), "knowledge:" + avoid)

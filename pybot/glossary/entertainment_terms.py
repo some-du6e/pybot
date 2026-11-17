@@ -258,6 +258,15 @@ TERMS = [
             "the heroes meet, set the challenges and apply the rules, while each player controls one hero. Other "
             "tabletop RPGs call the role game master."},
 
+    # music lessons
+    {"term": "suzuki method", "aka": ["suzuki", "suzuki lessons", "suzuki violin", "suzuki piano"],
+     "sense": ["method", "music", "lesson", "lessons", "violin", "piano", "cello", "teach", "teaching", "kid",
+               "kids", "child", "children", "instrument"], "no_plural": True,
+     "def": "The Suzuki method is a way of teaching music to young children, created by Japanese violinist Shinichi "
+            "Suzuki, that starts with listening and playing by ear, the way kids learn to talk, before reading "
+            "notes. Parents join the lessons and practice at home, and children often start at 3 or 4 on violin, "
+            "cello or piano."},
+
     # theater
     {"term": "jukebox musical", "aka": ["jukebox musicals"],
      "def": "A jukebox musical is a stage show built around existing pop songs instead of an original score, "
