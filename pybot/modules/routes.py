@@ -20,6 +20,10 @@ from ..core import registry
 from ..core.types import Candidate
 
 _FLY = frozenset(("flight", "flights", "fly", "flying", "flew", "plane", "nonstop", "airline", "airlines"))
+# Someone taking the train or the bus wants that trip's time, not the drive (knowledge/transport/rail_times.py).
+_RAIL = frozenset(("train", "trains", "rail", "railway", "railroad", "amtrak", "acela", "eurostar", "shinkansen", "tgv",
+                   "ktx"))
+_BUS = frozenset(("bus", "buses", "coach", "greyhound", "flixbus", "megabus"))
 _DRIVE = frozenset(("drive", "driving", "drove", "road", "roads", "route", "routes", "highway", "highways",
                     "interstate", "interstates", "freeway", "freeways", "car", "trip"))
 _ROUTE_ASK = re.compile(r"\b(roads?|routes?|highways?|interstates?|freeways?|which way|what way|best way|directions"
@@ -60,12 +64,14 @@ def _load():
     if _data is not None:
         return _data
     mods = [m for m in registry.data_modules("pybot.knowledge.transport") if hasattr(m, "CORRIDORS")]
-    cities, aliases, corridors, states = {}, {}, [], {}
+    cities, aliases, corridors, states, rail = {}, {}, [], {}, {}
     for m in mods:
         cities.update(m.CITIES)
         aliases.update(m.ALIASES)
         corridors.extend(m.CORRIDORS)
         states.update(getattr(m, "STATES", {}))
+        for a, b, text in getattr(m, "RAIL", ()):
+            rail[frozenset((a, b))] = text
     names = dict((k, k) for k in cities)
     names.update(aliases)
     longest = max(len(n.split()) for n in names)
@@ -77,7 +83,7 @@ def _load():
             graph.setdefault(a, []).append((b, rid, d, d * slow))
             graph.setdefault(b, []).append((a, rid, d, d * slow))
     _data = {"cities": cities, "names": names, "longest": longest, "graph": graph, "corridors": corridors,
-             "states": states}
+             "states": states, "rail": rail}
     return _data
 
 
@@ -279,6 +285,40 @@ def drive(origin, dest):
     return route + ".", dist, [data["corridors"][leg[0]][0] for leg in legs], (a, b)
 
 
+def rail(origin, dest):
+    """The train time between two cities, or None when the pair isn't in the rail table."""
+    data = _load()
+    cities = data["cities"]
+    a, b = cities[origin][0], cities[dest][0]
+    text = data["rail"].get(frozenset((origin, dest)))
+    if text:
+        return text.format(a=a, b=b)
+    km = _km(cities[origin][1:3], cities[dest][1:3])
+    if km < 150:
+        return None
+    # Better an honest pointer than another module's answer about getting around one of the two cities.
+    return ("I don't have the timetable for trains between %s and %s, but the rail operator's site or app (Amtrak in the "
+            "US, VIA Rail in Canada, Trainline in Europe) shows the routes and trip times. As the crow flies, the two "
+            "are about %s apart." % (a, b, _miles_text(km)))
+
+
+def bus(origin, dest):
+    """A bus-time sentence for a US pair the corridors cover: the drive plus stops."""
+    found = drive(origin, dest)
+    if not found:
+        return None
+    data = _load()
+    cities = data["cities"]
+    miles = _km(cities[origin][1:3], cities[dest][1:3]) * 0.621
+    if miles < 60:
+        return None
+    a, b = found[3]
+    drive_time = found[1].split(", or ")[1].split(" of driving")[0]
+    return ("By bus, %s to %s takes a little longer than driving, which is %s, because buses stop along the way and "
+            "crawl through city traffic. Greyhound and FlixBus serve most routes like this, and booking online ahead "
+            "is cheapest." % (a, b, drive_time))
+
+
 def fly(origin, dest):
     """Flight-time sentences between two cities."""
     cities = _load()["cities"]
@@ -332,6 +372,16 @@ class Routes(object):
         if not asked and ("?" in text or _OTHER_ASK.search(focus)):
             return []
         words = turn.wordset
+        if words & _RAIL and not words & _FLY:
+            if not time_ask:
+                return []
+            answer = rail(*pair)
+            return [Candidate(answer, SCORE_TIME, self.name, "rail_time")] if answer else []
+        if words & _BUS and not words & _FLY:
+            if not time_ask:
+                return []
+            answer = bus(*pair)
+            return [Candidate(answer, SCORE_TIME, self.name, "bus_time")] if answer else []
         if words & _FLY:
             if not time_ask:
                 return []
