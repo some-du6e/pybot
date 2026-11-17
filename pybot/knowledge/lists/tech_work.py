@@ -1,7 +1,9 @@
 """Technology, work and education: software, languages, platforms, workplaces and school life."""
 
-_NUM = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "one", "two", "three", "four", "five",
-        "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
+from ...maths.numbers import TEENS, UNITS
+
+# Ages 1 to 12 as digits and words.
+_NUM = [str(n) for n in range(1, 13)] + [w for w, n in list(UNITS.items()) + list(TEENS.items()) if 1 <= n <= 12]
 # A child's age in a gift ask ("my niece is turning 5", "my son turns seven", "she is 8 years old"): the
 # gift goes to the kids' row, not to the rows for grown women and men.
 _KID_AGE = ([w + " " + n for w in ("turning", "turns") for n in _NUM]
