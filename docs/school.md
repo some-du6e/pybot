@@ -1,0 +1,39 @@
+# School
+
+About a fifth of every set is grade-school questions, filed under ~45 small categories (3 per set
+each), so val per category is noise; read it as a check, never a target.
+
+## Where answers come from
+
+- `pybot/glossary/` answers "what is X", "what is X used for" (`use` text), "what does X do" and
+  "<context>. What do they do?" (the `use` text again). `everyday_objects.py` and
+  `everyday_objects_more.py` hold ~200 household, kitchen, school, clothing and outdoor objects;
+  `community_helpers.py` holds jobs; `school_extra.py` holds UV and infrared light, meteor
+  showers, kinds of community, city council and a plain `mineral`.
+- `pybot/knowledge/school/*_basics.py` answer the why, how, when, which and how-many asks a
+  definition can't: sound and light, heat, electricity and magnets, forces, planets, the Moon,
+  the Sun and stars, earth and weather, history events, civics, health and hygiene, how things
+  work, time and measurement, body language.
+- `pybot/modules/units.py` computes "how many X in a Y" for time, length, mass and volume, with
+  special wording for months, leap years and days in a named month.
+- `pybot/topics/school.py` primers are the fallback: right topic, but often not the fact asked.
+
+## What the evals showed (task #140)
+
+- Dev school rows are saturated; the sets' school asks are mostly definitions after a context
+  sentence ("I'm learning about X in school. What is Y?"), types, differences, functions and
+  practical asks filed under school names ("health and hygiene" holds "ways to relax").
+- An entry that leads with the fact beats a primer that holds it later: "why do we have
+  seasons" went from 0.23 to 0.96, "astronauts, what do they do" from 0.30 to 0.90.
+- Dense trivia can lose to a plain reference: "Jupiter is biggest, 2.5 times the mass of all
+  other planets..." scored 0.11 on one ask; the plainer wording scored well on both.
+- Invented probes (`tests/probes_school.py`, 276 messages) went from 50 generic replies to 2,
+  but batches 2 and 3 moved only one val reply: most val failures are answered-but-off-facet
+  replies, not generic ones.
+
+## Near misses worth keeping in tests
+
+Live weather ("windy tomorrow", "high tide today"), kitchen sinks for floating, cloud storage
+for clouds, party balloons for static, thunder-scared pets, tax filing for why-taxes, Titanic
+the movie, "how many hours a week should I study" for the units module, "what is a match in
+tennis" and "the key to happiness" for object terms.
