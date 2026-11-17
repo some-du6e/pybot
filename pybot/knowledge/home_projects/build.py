@@ -73,7 +73,9 @@ PROJECTS = [
     {"id": "deck_stain",
      "names": [r"(stain|staining|stained|restain|restaining|seal|sealing|sealed|reseal|resealing|refinish|refinishing"
                r"|treat|treating|oil|oiling|paint|painting|power wash|power washing|pressure wash|pressure washing"
-               r"|restore|restoring|sand|sanding) ~(deck|decks|decking|porch floor)", r"deck (stain|sealer|sealant)\w*"],
+               r"|restore|restoring|sand|sanding) ~(deck|decks|decking|porch floor)", r"deck (stain|sealer|sealant)\w*",
+               r"(deck|decks|decking) (\w+ ){0,3}(stained|staining|sealed|sealing|resealed|resealing|restained|restaining"
+               r"|refinished|refinishing|treated|oiled|painted)"],
      "not": NOT_DECK,
      "words": "deck decks decking boards wood stain sealer",
      "how": "Clean the deck with a deck cleaner or oxygen bleach and a stiff brush, or a pressure washer on a low "

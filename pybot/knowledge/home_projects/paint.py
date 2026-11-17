@@ -9,6 +9,7 @@ ART = [r"canvas\w*", r"easel", r"watercolou?rs?", r"acrylics", r"oil paints?", r
        r"(a|an|this|that) paintings?", r"paintings", r"still life", r"paint night", r"sip and paint", r"painting class\w*",
        r"pictures?"]
 WORDS = "paint painting primer coat coats "
+FOR = r"paint (should|would|do|can|to) (i|we|you) (use|buy|get|choose|pick) (on|for|in) ~"  # "What paint should I use on..."
 FURNITURE = (r"(furniture|dresser|dressers|nightstand|nightstands|night stand|side table|coffee table|end table|dining table"
              r"|kitchen table|table|tables|chair|chairs|desk|bookcase|bookshelf|sideboard|buffet|chest of drawers|bed frame"
              r"|headboard|armoire|wardrobe|hutch|crib)")
@@ -16,7 +17,7 @@ FURNITURE = (r"(furniture|dresser|dressers|nightstand|nightstands|night stand|si
 PROJECTS = [
     {"id": "paint_cabinets",
      "names": [PAINT + r" ~(kitchen |bathroom )?(cabinets|cabinet doors|cupboards|cupboard doors|kitchen units|vanity"
-               r"|vanities)", r"(cabinets|cupboards|vanity) (\w+ ){0,2}(re)?paint(ed|ing)?", r"cabinet paint\w*"],
+               r"|vanities)", FOR + r"(cabinets|cupboards|vanity|vanities)", r"(cabinets|cupboards|vanity) (\w+ ){0,2}(re)?paint(ed|ing)?", r"cabinet paint\w*"],
      "not": ART,
      "words": WORDS + "cabinet cabinets cupboards doors kitchen",
      "which": "Use a hard-curing cabinet enamel rather than wall paint: a waterborne alkyd or urethane enamel such as "
@@ -43,7 +44,7 @@ PROJECTS = [
             "can't give up your kitchen for a week; it usually costs a few thousand dollars."},
 
     {"id": "paint_furniture",
-     "names": [PAINT + " ~" + FURNITURE, FURNITURE + r" (\w+ ){0,4}" + PAINT, r"(chalk|milk|furniture) paint\w*",
+     "names": [PAINT + " ~" + FURNITURE, FURNITURE + r" (\w+ ){0,4}" + PAINT, FOR + FURNITURE, r"(chalk|milk|furniture) paint\w*",
                r"painted furniture"],
      "not": ART,
      "words": WORDS + "furniture wood wooden piece drawers",
@@ -72,7 +73,7 @@ PROJECTS = [
     {"id": "refinish_furniture",
      "names": [r"(refinish|refinishing|refinished|restore|restoring|strip|stripping|restain|restaining|re stain|stain"
                r"|staining|sand|sanding|redo|redoing) ~" + FURNITURE],
-     "not": ART + [r"floors?", r"deck"],
+     "not": ART + [r"floors?", r"deck", r"paint\w*"],
      "words": WORDS + "furniture wood wooden piece drawers finish stain varnish",
      "tools": "A screwdriver for the hardware, a chemical stripper with a plastic scraper or a random-orbit sander with "
               "80, 120 and 220-grit discs, steel wool for curved parts, a tack cloth, gloves and a mask. Then stain if "
@@ -119,7 +120,8 @@ PROJECTS = [
               "use a bonding primer first."},
 
     {"id": "paint_door",
-     "names": [PAINT + r" ~(front door|front doors|doors|door|garage door|back door|entry door|interior doors)"],
+     "names": [PAINT + r" ~(front door|front doors|doors|door|garage door|back door|entry door|interior doors)",
+               FOR + r"(front door|doors|door|garage door|back door|entry door|interior doors)"],
      "not": ART,
      "words": WORDS + "door doors",
      "how": "Take the door off its hinges and lay it flat if you can, and remove the handle and lock. Clean it, sand "

@@ -6,10 +6,11 @@ ROOMS = [
     {"id": "home_office",
      "names": [r"home offices?", r"office (at|in) (my |our |the )?(home|house|apartment|flat)", r"work ?spaces?",
                r"(wfh|work from home|working from home|remote work) (space|setup|set up|corner|area|desk|office)",
-               r"study room", r"(my|our|a|the) study(?! (for|habits?|tips|schedule|plan|abroad|group|session|guide))",
+               r"study room", r"(my|our) study(?! (for|habits?|tips|schedule|plan|abroad|group|session|guide|buddy"
+               r"|partner|skills|time|routine|space at school))",
                r"desk (area|nook|corner)", r"cloffice"],
      "not": [r"coworkers?", r"boss", r"colleagues?", r"office politics", r"meetings?", r"commute"],
-     "words": "office desk workspace work",
+     "words": "office desk workspace work video calls call meetings zoom focus",
      "quiet": "Soft surfaces do the most: a thick rug with a felt pad, heavy curtains, a fabric pinboard or a few "
               "acoustic panels on the wall behind your screen, and a full bookcase against a shared wall. Seal the "
               "door with a sweep and weatherstripping, run a white-noise machine for outside sound, and use a headset "
@@ -140,6 +141,8 @@ ROOMS = [
 
     {"id": "shared_room",
      "names": [r"shar(e|es|ed|ing) (a |one |the |their |this |his |her |my |our )?(bed ?)?room"],
+     "not": [r"fight\w*", r"argu\w*", r"bicker\w*", r"jealous\w*", r"privacy from", r"roommates?", r"hotel", r"hostel",
+             r"cruise", r"airbnb"],
      "words": "kids children siblings brothers sisters bed beds",
      "shared": "Give each child their own zone: bunk or loft beds free floor space, or two twin beds on opposite walls "
                "with a nightstand between. Split the storage so everyone has their own drawer, shelf, hooks and bin, "

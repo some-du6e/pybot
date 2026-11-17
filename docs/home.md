@@ -94,6 +94,34 @@ topic-fallback texts are the `home.*` topics in `pybot/topics/home_life.py`; fam
 grandparents) are `family.visit.*`. `tests/probes_home.py` holds 127 invented probes and
 `tests/test_home_knowledge.py` holds the entries' tests and near misses.
 
+## Projects and rooms by aspect (task #109)
+
+`pybot/modules/home_projects.py` answers a named job or room by what the ask wants, from tables in
+`pybot/knowledge/home_projects/`:
+
+- `paint.py`, `walls.py`, `floors.py`, `kitchen_bath.py`, `build.py`: PROJECTS rows (painting rooms, cabinets,
+  furniture, ceilings, trim, doors, brick, over wallpaper; shelves, mirrors, gallery walls, art, curtains,
+  blinds, wallpaper, drywall, crown molding, board and batten, baseboards; vinyl plank, tile, refinishing,
+  new flooring; backsplashes, recaulking, regrouting, faucets, light fixtures, kitchen, bathroom and basement
+  remodels; flat-pack, bookshelves, raised beds, decks and deck stain, DIY project ideas). One cell per aspect:
+  how, start, prep, plan, tools, which, time, cost, budget, mistakes, diy, nodrill, worth, often, ideas, yesno.
+- `rooms.py`, `rooms_more.py`: ROOMS rows with one cell per goal: renter, calm, cozy, bigger, brighter, shared,
+  storage, organize, quiet, kids, pets, shade, update, functional, private, decorate, budget, small.
+
+Scores: 0.80 for a named aspect (above compare's general DIY-or-pro reply at 0.78), 0.70 for steps, 0.74 for
+a room goal. A missing cell, or an empty one (`"cost": ""`), keeps the module out, so the knowledge entries
+that already answer that ask keep it: cabinet and shelf steps, remodel cost and where-to-start, paint for
+wet or dry rooms, raised-bed steps, renting in general. Probes and near misses: `tests/test_home_project_cells.py`.
+
+- dev and val rarely ask these: the module changes 1 of 1198 replies. It is breadth for gold.
+- Organizing asks lose when answered with storage products: answers to "organize my closet" start with
+  clearing out (keep, donate, toss), as home/organizing.py does. Room `storage` cells answer "more storage"
+  asks only; `organize` asks stay with organizing.py (a closet storage cell cost val -0.012 until split).
+- The module stays out when the ask names a word that no matched span, the context or the row's `words`
+  covers ("How long should I wait between coats?" after "I'm painting my bedroom"). Most probe misses were
+  that check catching a harmless word (inside, around, something, a color, "for video calls"): add the word
+  to `_FILLER` or the row's `words` rather than a new trigger.
+
 ## What we learned
 
 - Dev was saturated (86%) while val sat at 24%: on unseen asks the topic fallback gave one paragraph
@@ -141,7 +169,7 @@ grandparents) are `family.visit.*`. `tests/probes_home.py` holds 127 invented pr
 ## Open
 
 - Depth tasks own their areas: #70 kitchen cleaning, #80 appliances, #97 stains, laundry and pests,
-  #109 room and DIY projects, #118 plant care. The entries here are breadth: one per problem.
+  #118 plant care. Room and DIY projects (#109) are the home_projects tables above. The entries here are breadth: one per problem.
 - Paint finish "for a bathroom" now gets `home.improve.paint_wet_rooms`.
 - Written for task #49 but not merged (no dev or val reply changed), worth redoing alongside a change that
   moves val: wash temperature, delicates and fabric softener; moving first steps, packing a kitchen, moving

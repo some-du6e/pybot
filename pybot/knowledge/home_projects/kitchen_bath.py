@@ -58,8 +58,8 @@ PROJECTS = [
               "counter."},
 
     {"id": "recaulk",
-     "names": [r"re ?caulk\w*", r"caulk(ing)? ~(tub|bathtub|bath|shower|sink|toilet|counter|countertop|window|windows"
-               r"|backsplash)", r"(replace|replacing|redo|redoing|remove|removing|fix|fixing|take out|taking out) "
+     "names": [r"re ?caulk\w*", r"caulk\w* (\w+ ){0,6}(tub|bathtub|bath|shower|sink|toilet|counter|countertop|window"
+               r"|windows|backsplash)", r"(tub|bathtub|bath|shower|sink) (\w+ ){0,3}caulk\w*", r"(replace|replacing|redo|redoing|remove|removing|fix|fixing|take out|taking out) "
                r"~(caulk|caulking|sealant|silicone)"],
      "not": [r"clean\w* (\w+ ){0,2}caulk\w*"],
      "words": "caulk caulking tub bathtub shower sink silicone sealant joint bead mold mould",

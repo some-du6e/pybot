@@ -4,10 +4,12 @@ kind of paint should I use on kitchen cabinets?", "Should I lay vinyl plank myse
 
 Tables live in pybot/knowledge/home_projects/ (layout in docs/home.md):
 - PROJECTS rows name a job (`names`: regexes on the normalized text, `~` is a gap of up to four
-  words; `not`: other senses) and hold one reply per aspect: how, prep, plan, tools, which, time,
-  cost, budget, mistakes, diy, worth, often, ideas, yesno.
-- ROOMS rows name a room or space and hold one reply per goal: renter, cozy, bigger, brighter,
-  storage, quiet, kids, pets, shared, update, functional, private, calm, decorate, budget, small.
+  words; `not`: other senses; `words`: words an ask about the job may use freely) and hold one
+  reply per aspect: how, start, prep, plan, tools, which, time, cost, budget, mistakes, diy,
+  nodrill, worth, often, ideas, yesno. No row answers "lifespan" ("How long does vinyl plank last?").
+- ROOMS rows name a room or space and hold one reply per goal: renter, calm, cozy, bigger,
+  brighter, shared, storage, organize, quiet, kids, pets, shade, update, functional, private,
+  decorate, budget, small.
 
 The project or room is looked for in the ask clause first, then in the whole message; the aspect
 or goal comes from the ask clause, or from the whole message when the ask is bare ("Any tips?").
@@ -43,13 +45,16 @@ KEYWORDS = frozenset("""
     basement basements ikea flatpack pack assemble assembling assembled assembly
     raised bed beds deck decks decking patio patios balcony balconies porch terrace veranda
     bedroom bedrooms living lounge den kitchen kitchens bathroom bathrooms ensuite powder office study
-    workspace nursery playroom kids kid's kids' children's son's daughter's guest spare entryway entry
+    workspace nursery playroom kids kid's children's son's daughter's guest spare entryway entry
     entrance foyer hallway hall mudroom closet closets garage apartment studio flat condo dining laundry attic
     share shares shared sharing dorm cellar lanai rooftop wallpapers home house diy projects project refinish
     refinishing restore restoring strip stripping restain stain staining sand sanding
 """.split())
 
 _ASPECTS = [
+    # How long a floor or a coat of paint lasts is not how long the job takes; no row answers it.
+    ("lifespan", [r"how long (\w+ ){0,5}(last|lasts|stay|stays|hold up|holds up|survive|survives)", r"lifespan",
+                  r"life expectancy", r"how many years"]),
     ("time", [r"how long", r"how much time", r"how many (hours|days|weeks|months)", r"how (quickly|fast|soon)",
               r"(do|finish|done|complete|paint|install|lay|build|tile) (it |this |that |them |everything )?in (a|one|an) "
               r"(single )?(day|weekend|afternoon|evening)", r"timeline", r"time frame", r"take (long|forever)"]),
@@ -62,7 +67,8 @@ _ASPECTS = [
     ("tools", [r"what (tools|supplies|materials|equipment|stuff|things|gear|items)", r"(tools|supplies|materials|equipment)",
                r"what (do|will|would|should|must) (i|we|you) (need|buy|get|have)(?! to (know|consider|do|keep|think|watch"
                r"|look|be|avoid|plan))", r"what is needed", r"shopping list", r"need to (buy|get|have)(?! (it|this) done)"]),
-    ("which", [r"what (kind|kinds|type|types|sort|sorts|brand|brands) of", r"which (\w+ )?(paint|caulk|wood|primer|anchors?"
+    ("which", [r"what (kind|kinds|type|types|sort|sorts|brand|brands) of", r"what (kind|type|sort) (should|would|do|can) "
+               r"(i|we|you) (use|buy|get|choose|pick|go with)", r"which (\w+ )?(paint|caulk|wood|primer|anchors?"
                r"|screws?|tiles?|grout|adhesive|glue|stain|finish|brush|brushes|roller|rollers|lumber|plywood|materials?"
                r"|products?|one|kind|type|brand|sealant|filler|underlayment|bulbs?)",
                r"(best|right|good|ideal|recommended) (\w+ )?(paint|caulk|wood|primer|anchors?|screws?|tiles?|grout|adhesive"
@@ -80,7 +86,8 @@ _ASPECTS = [
              r"|feasible|realistic|beginner friendly)", r"(hard|difficult|easy|tricky|complicated|doable|realistic) (to do"
              r"|for (a |an )?(beginner|novice|amateur|first timer)|diy|job|project|to diy)",
              r"(can|could) (i|we|a beginner|a novice|an amateur|anyone|someone|a homeowner) (really |actually )?(do|tackle"
-             r"|handle|manage|pull off|attempt) (it|this|that)", r"diy friendly",
+             r"|handle|manage|pull off|attempt) (it|this|that)", r"diy friendly", r"(good|easy|simple|suitable) (diy|beginner"
+             r"|first) (job|project|task)", r"diy (job|project|task) for (a |an )?(beginner|novice|first timer)",
              r"(need|require\w*) (a |an )?(pro|professional|electrician|plumber|contractor)"]),
     ("nodrill", [r"without (drilling|nails|holes|making holes|damag\w*|a drill|screws|putting holes|marking)",
                  r"no (drill|drilling|nails|holes|damage)", r"(renter|rental|landlord) (friendly|safe|approved)",
@@ -98,7 +105,7 @@ _ASPECTS = [
               r"consider\w*", r"keep in mind", r"(know|think about) before", r"factors"]),
     ("ideas", [r"ideas", r"options", r"inspiration", r"styles", r"designs", r"(popular|trendy|common) (choices|ones|looks"
                r"|materials|kinds|types)", r"what (is|are) (popular|trendy|in style)",
-               r"what (are|is|would be) (some|a few|the|good) (good|easy|simple|fun|quick|best|beginner|cheap|small)"]),
+               r"what (are|would be) (some|a few|good) (good|easy|simple|fun|quick|beginner|cheap|small)"]),
     ("how", [r"how (do|can|should|would|could|will|might|does) (i|we|you|one|someone|a beginner|people)", r"how to",
              r"how (is|are) (it|this|that|they) done", r"(best|easiest|right|proper|correct|simplest|quickest|fastest|safest"
              r"|cleanest|neatest|smartest|good) (way|ways|method|methods|approach|technique)",
@@ -117,17 +124,22 @@ ASPECT_FALLBACK = {"start": ("how",), "prep": ("how",), "plan": ("how",), "budge
 # Goals, in the order they win when an ask has several: renter changes every answer in a rental, and
 # budget and small are constraints on another goal ("make my small bathroom look bigger on a budget").
 _GOALS = [
-    ("renter", [r"rent", r"renting", r"rental", r"renters?", r"landlord", r"lease", r"(security )?deposit",
+    ("renter", [r"rent", r"renting", r"rental", r"renters?", r"(without (upsetting|annoying|angering|bothering) "
+                r"(my |the |our )?)?landlords?", r"lease", r"(security )?deposit",
                 r"without (drilling|damag\w*|nails|holes|painting|making holes)", r"no (drilling|holes|nails)",
                 r"(not|never) allowed to (paint|drill)", r"removable", r"temporary"]),
+    ("calm", [r"calm\w*", r"relax\w*", r"peaceful", r"serene", r"tranquil", r"zen", r"spa like", r"spa", r"restful",
+              r"soothing"]),
     ("cozy", [r"cozier", r"cosier", r"cozy", r"cosy", r"inviting", r"welcoming", r"homey", r"homier", r"homely", r"hygge",
               r"snug", r"comfier", r"comfy", r"warm(er)? and (inviting|cozy|cosy|welcoming|homey)", r"comfortable",
               r"lived in", r"retreat", r"oasis", r"sanctuary", r"haven", r"escape", r"getaway"]),
     ("bigger", [r"bigger", r"larger", r"more spacious", r"spacious", r"roomier", r"open (it |the space |things )?up",
                 r"less (cramped|small|tiny|claustrophobic)", r"make the most of", r"maximi[sz]e (the |my )?(space|room)",
                 r"more space", r"(feel|feels|look|looks) (so )?(cramped|small|tiny|claustrophobic)"]),
-    ("brighter", [r"brighter", r"lighter", r"more (natural )?light", r"dark", r"darker", r"gloomy", r"dim", r"dingy",
-                  r"no windows?", r"windowless", r"brighten\w*", r"like a cave", r"cave like"]),
+    ("brighter", [r"brighter", r"lighter", r"more (natural )?light", r"(so|really|very|too|quite|pretty|kind of|always"
+                  r"|super) dark", r"dark (and|room|rooms|apartment|hallway|basement|space|corner|kitchen|bathroom|bedroom"
+                  r"|living room)", r"(feels|looks|is|seems) dark", r"gloomy", r"dingy", r"no windows?", r"windowless",
+                  r"brighten\w*", r"like a cave", r"cave like", r"not enough light", r"(little|no) (natural )?light"]),
     ("shared", [r"shar(e|es|ed|ing) (a |one |the |their |this )?(bed)?room", r"(two|both|three) (kids|boys"
                 r"|girls|children|siblings|sisters|brothers) (in|sharing|share|to share)", r"bunk beds?"]),
     ("storage", [r"storage", r"store", r"storing", r"(fit|put|keep) (all )?(my |our )?(stuff|things|clothes|shoes|toys"
@@ -138,20 +150,20 @@ _GOALS = [
                   r"neater"]),
     ("quiet", [r"quiet\w*", r"soundproof\w*", r"sound proof\w*", r"noise\w*", r"noisy", r"loud", r"echo\w*", r"muffle\w*",
                r"(absorb|dampen|block|reduce) (the )?(sound|noise)", r"acoustic\w*"]),
-    ("kids", [r"kid (friendly|proof)", r"kid friendly", r"kidproof", r"child (proof|friendly|safe)", r"childproof\w*",
+    ("kids", [r"kid (friendly|proof)", r"kidproof", r"child (proof|friendly|safe)", r"childproof\w*",
               r"baby ?proof\w*", r"toddler ?proof\w*", r"safe for (my |our |the |a |young )?(kids|toddler|toddlers|baby"
               r"|babies|children|little ones|grandkids)", r"safer for (kids|children|toddlers|a baby)"]),
     ("pets", [r"pet (friendly|proof)", r"petproof", r"dog (friendly|proof)", r"cat (friendly|proof)",
               r"with (a |my |our |two |the )?(dog|dogs|cat|cats|puppy|kitten|pets)", r"safe for (my |our )?(pets|dog|cat)"]),
-    ("shade", [r"shade", r"shady", r"(too )?sunny", r"too hot", r"block (the )?sun", r"sun protection"]),
+    ("shade", [r"(more |some |add |adding |get |for )shade", r"shade (it|from)", r"too (sunny|hot|bright)",
+               r"block (the |out the )?sun", r"sun protection", r"(cover|shelter) from the sun"]),
     ("update", [r"moderni[sz]\w*", r"modern", r"updat\w*", r"dated", r"outdated", r"old fashioned", r"refresh\w*",
                 r"makeover", r"facelift", r"spruce (it |this |things )?up", r"look (new|newer|nicer|better|fresh)",
                 r"nicer", r"revamp\w*", r"transform\w*"]),
     ("functional", [r"functional", r"function better", r"more efficient", r"practical", r"work better", r"workflow",
                     r"usable", r"more useful", r"ergonomic\w*", r"productive"]),
-    ("private", [r"privacy", r"private", r"neighbou?rs (can )?see", r"block (the )?(view|neighbou?rs)", r"screen\w* off"]),
-    ("calm", [r"calm\w*", r"relax\w*", r"peaceful", r"serene", r"tranquil", r"zen", r"spa like", r"spa", r"restful",
-              r"soothing"]),
+    ("private", [r"privacy", r"private( from (the |my |our |nosy )?neighbou?rs)?", r"neighbou?rs (can )?see",
+                 r"block (the )?(view|neighbou?rs)", r"screen\w* off"]),
     ("decorate", [r"decorat\w*", r"redecorat\w*", r"styl(e|ing)", r"design\w*", r"look (nice|good|pretty|great|stylish)",
                   r"aesthetic", r"theme\w*", r"decor"]),
     ("budget", [r"(on|with|within|under) (a|my|our) (\w+ )?budget", r"budget", r"cheap\w*", r"inexpensive\w*",
@@ -175,7 +187,9 @@ _FILLER = frozenset("""
     without mess messy streaks drips properly correctly safely quickly easily myself diy less more very too so quite
     pretty rather extra install installing installed hang hanging hung mount mounting put putting assemble assembling
     build building lay laying fix fixing replace replacing remove removing apply applying do doing finish finishing
-    redo redoing use using set setting up ideas figure night nights morning evening weekends
+    redo redoing use using set setting up ideas figure night nights morning evening weekends add adding get getting
+    give giving create creating keep keeping bring bringing something anything everything white black gray grey
+    navy blue green red yellow beige cream brown pink colored coloured around inside outside
 """.split())
 
 
@@ -260,6 +274,11 @@ def _leftover(ask, spans, context, row):
             if w.isalpha() and w not in _STOP and _stem(w) not in _STOP and _stem(w) not in known]
 
 
+def _room_spans(ask):
+    """Matches of room names in the ask: "in my living room" adds nothing to a shelf-hanging ask."""
+    return [x for r in _load()[1] for x in r["_names"].finditer(ask)]
+
+
 def _bare(ask):
     """True when the ask names nothing of its own: "Any ideas for setting it up?", "Where do I start?"."""
     return all(not w.isalpha() or w in _STOP or _stem(w) in _STOP for w in ask.split())
@@ -306,21 +325,25 @@ class HomeProjects(object):
             if row is None:
                 return None  # named in the context only: nothing of the ask is covered by the name
         aspects = _found(_ASPECT_RX, ask)
-        spans = [x for a in aspects for x in a[2]] + ([m] if m else [])
+        spans = [x for a in aspects for x in a[2]] + ([m] if m else []) + _room_spans(ask)
         if _leftover(ask, spans, context, row):
             return None
         named = [a for a in aspects if a[0] != "how"]
-        if not named and _bare(ask):
-            named = [a for a in _found(_ASPECT_RX, turn.text) if a[0] != "how"]  # "on a budget. Any tips?"
+        if m is None and _bare(ask):
+            # "Any tips?" or "Any ideas?" after "I want to redo my kitchen on a budget": the context names the
+            # aspect, and "ideas" only counts for a row with design ideas to give.
+            named = [a for a in _found(_ASPECT_RX, turn.text) if a[0] not in ("how", "ideas")]
+            if not named and row.get("ideas"):
+                named = [a for a in aspects if a[0] == "ideas"]
         if named:
-            # A named aspect, earliest first, beats "how": "What's the best way to prep the walls?" asks
-            # about prep. When the row has no cell for it, stay out rather than answer something else.
+            # The aspect named first (on a tie, the longer phrase) decides, and beats "how": "What's the
+            # best way to prep the walls?" asks about prep. When the row has no cell for it, stay out
+            # rather than answer something else.
             named.sort(key=lambda a: (a[1].start(), a[1].start() - a[1].end()))
-            for name, _, _ in named:
-                cell, used = _cell(row, name, ASPECT_FALLBACK)
-                if cell:
-                    return cell, SCORE_HOW if used == "how" else SCORE_ASPECT, "%s.%s" % (row["id"], used)
-            return None
+            cell, used = _cell(row, named[0][0], ASPECT_FALLBACK)
+            if not cell:
+                return None
+            return cell, SCORE_HOW if used == "how" else SCORE_ASPECT, "%s.%s" % (row["id"], used)
         if aspects:
             return (row["how"], SCORE_HOW, "%s.how" % row["id"]) if row.get("how") else None
         if m is None:

@@ -7,6 +7,7 @@ home.renting.decorate). More rooms in rooms_more.py."""
 ROOMS = [
     {"id": "living_room",
      "names": [r"living rooms?", r"lounge", r"family rooms?", r"sitting rooms?", r"front room"],
+     "not": [r"(airport|hotel|vip|cocktail|executive|first class|business class|members) lounges?", r"lounge (access|music)"],
      "words": "sofa couch furniture",
      "pets": "Choose a durable, washable sofa in performance fabric, microfiber or leather, with a throw over your "
              "pet's favorite spot, and a low-pile or washable rug. Tuck cords into covers, keep toxic plants like "
@@ -121,7 +122,9 @@ ROOMS = [
     {"id": "apartment",
      "names": [r"studio apartments?", r"studio flats?", r"(my|our|a|the|this|new|first|small|tiny|little) studio",
                r"apartments?", r"condos?", r"dorm ?rooms?", r"dorms?", r"(my|our|a|the|new|first|small|tiny|rented) flat"],
-     "not": [r"(art|yoga|recording|dance|photo|pilates|tattoo|film|music|pottery) studio", r"apartment (hunting|search"
+     "not": [r"(art|yoga|recording|dance|photo|pilates|tattoo|film|music|pottery) studio", r"flat (tires?|tyres?|stomach"
+             r"|belly|iron|irons|screen|feet|foot|bread|rate|fee|white|earth|top|pack|packs|shoes|abs|tummy)",
+             r"apartment (hunting|search"
              r"\w*|listings?)", r"(look|looking|search|searching|hunt|hunting) for (a|an) (new )?apartment",
              r"(find|finding|rent|renting) (a|an) (new )?apartment"],
      "words": "apartment studio place",
@@ -194,7 +197,7 @@ ROOMS = [
                r"backyard seating area", r"outdoor (space|area|living space)"],
      "not": [r"cruise", r"ship", r"theat(er|re)", r"stadium", r"hotel", r"cards?", r"tarot", r"pokemon", r"skateboards?",
              r"presentation", r"powerpoint"],
-     "words": "outdoor outside plants furniture",
+     "words": "outdoor outside neighbors neighbours neighbor street view",
      "cozy": "Start with a small outdoor rug and comfortable seating, like a bistro set, a loveseat or floor cushions, "
              "with weatherproof pillows and a throw. Add warm string lights or solar lanterns, plants in a few sizes, "
              "including trailing ones on the railing, and a little side table for drinks. A fire pit or outdoor heater "

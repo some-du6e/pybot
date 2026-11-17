@@ -8,7 +8,7 @@ HANG = (r"(hang|hangs|hanging|hung|put up|putting up|install|installing|installe
 PROJECTS = [
     {"id": "hang_mirror",
      "names": [HANG + r" ~(mirror|mirrors)"],
-     "words": "mirror mirrors heavy wall walls plaster drywall",
+     "words": "mirror mirrors heavy wall walls plaster drywall holes hole drill drilling nails screws",
      "how": "Never trust one nail with a heavy mirror: screw into a stud, or use two heavy-duty anchors such as "
             "snap-toggle bolts rated for at least twice its weight, which is usually printed on the back. A French "
             "cleat or two D-rings on two hooks keeps it level. Hang it with its center about 145 to 150 cm (57 to 60 "
@@ -37,7 +37,7 @@ PROJECTS = [
                r"|posters?|paintings?|canvas|canvases|wall art|wall decor|tapestry|tapestries)"],
      "not": [r"christmas", r"lights"],
      "words": "art artwork picture pictures photo photos frame frames poster posters print prints painting paintings "
-              "wall walls",
+              "wall walls holes hole drill drilling nails screws",
      "tools": "A hammer and picture hooks or nails cover most frames; use a drill and wall anchors, or a stud, for "
               "anything over about 9 kg (20 lb). Add a level, a tape measure, a pencil and painter's tape to mark the "
               "spot. D-rings and picture wire on the back make hanging easier.",
@@ -50,7 +50,8 @@ PROJECTS = [
      "names": [HANG + r" ~(curtains?|curtain rods?|drapes|drapery|draperies|curtain tracks?|curtain poles?)",
                r"curtain (rod|rods|pole|poles|track|tracks|brackets?)"],
      "not": [r"shower curtains?", r"stage", r"theat(er|re)"],
-     "words": "curtain curtains rod rods drapes window windows bracket brackets panels",
+     "words": "curtain curtains rod rods drapes window windows bracket brackets panels holes hole drill drilling "
+              "screws wall walls",
      "how": "Mount the rod 10 to 15 cm (4 to 6 inches) above the window frame, or halfway to the ceiling, and 10 to "
             "25 cm (4 to 10 inches) past each side so open panels don't block the glass. Screw the brackets into "
             "studs or wall anchors, add a center bracket on rods longer than about 150 cm (60 inches), and choose "
@@ -73,7 +74,7 @@ PROJECTS = [
      "names": [r"(hang|hanging|hung|put up|putting up|install|installing|mount|mounting|fit|fitting|measure|measuring) "
                r"~(blinds|shades|roller blinds?|roman shades?|cellular shades?|honeycomb shades?|shutters|venetian blinds?)"],
      "not": [r"sun ?shades?", r"sunglasses", r"car", r"lamp ?shades?"],
-     "words": "blinds blind shades shade window windows bracket brackets frame",
+     "words": "blinds blind shades shade window windows bracket brackets frame inside outside",
      "how": "Choose an inside mount, inside the window frame, which needs enough depth (usually 4 to 5 cm, about 1.5 "
             "to 2 inches), or an outside mount on the wall that overlaps the frame by 5 to 8 cm (2 to 3 inches) each "
             "side. Measure the width at the top, middle and bottom and use the narrowest for an inside mount. Mark "
@@ -82,7 +83,7 @@ PROJECTS = [
               "the brackets and screws that come with the blinds. Add wall anchors if you mount outside the frame "
               "into drywall rather than wood.",
      "time": "Usually 15 to 30 minutes per window once you've done the first one, which takes longer while you work "
-             "out the brackets.",
+             "out the brackets and the spacing.",
      "diy": "Blinds are an easy DIY job: if you can measure carefully and use a drill, you can hang them. Big-box "
             "stores cut stock blinds to your width, and made-to-measure ones come with brackets and instructions. "
             "Pro installation is mostly worth it for motorized shades, very tall windows or a whole house of "
@@ -131,7 +132,7 @@ PROJECTS = [
                r"drywall (repair|patch\w*)"],
      "not": [r"golf", r"donuts?", r"ozone", r"black holes?", r"plot holes?", r"socks?", r"jeans", r"shirt", r"sweater",
              r"tires?", r"tyres?", r"boat", r"pool", r"roof"],
-     "words": "hole holes wall walls drywall plaster crack cracks dent dents patch spackle",
+     "words": "hole holes wall walls drywall plaster crack cracks dent dents patch spackle moving move leaving deposit",
      "how": "For nail and screw holes, press in lightweight spackle with a putty knife, let it dry, sand it flush and "
             "touch up the paint. For holes up to about 10 cm (4 inches), cover them with a self-adhesive mesh patch "
             "and spread two or three thin coats of joint compound, feathering each past the edges. Bigger holes need "
@@ -179,8 +180,8 @@ PROJECTS = [
      "tools": "Primed MDF or pine boards, a miter saw (or the store's cutting service), a brad nailer, construction "
               "adhesive, a level, a tape measure, a stud finder, a spacer block, wood filler, caulk and a caulk gun, "
               "sandpaper, and paint in satin or semi-gloss.",
-     "time": "An accent wall usually takes a weekend: a day to plan, cut and fix the boards, and a day to fill, caulk "
-             "and paint.",
+     "time": "An accent wall usually takes a weekend: a day to plan, cut and fix the boards, and a day to fill the nail "
+             "holes, caulk the seams and paint.",
      "cost": "A DIY accent wall usually costs $100 to $300 in MDF boards, adhesive, filler, caulk and paint for an "
              "average 3 to 4 m (10 to 12 foot) wall. A carpenter typically charges roughly $500 to $1,500 for the "
              "same wall."},
