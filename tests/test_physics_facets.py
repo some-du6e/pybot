@@ -50,8 +50,6 @@ LANDS = [
     ("What makes some sounds higher than others?", "school.sound.pitch_cause"),
     ("Why does a short string make a higher note than a long one?", "school.sound.pitch_cause"),
     ("Why do big drums make low sounds?", "school.sound.pitch_cause"),
-    ("How do bats use echoes to find food?", "school.sound.bats_echoes"),
-    ("Why do bats make clicking sounds to find their way in the dark?", "school.sound.bats_echoes"),
     ("Why can you hear someone talking around a corner?", "school.sound.around_corners"),
     ("How does sound travel?", "school.sound.how_it_travels"),
     ("How do sound waves move through the air?", "school.sound.how_it_travels"),

@@ -1,5 +1,5 @@
 """Sound asks the basics miss: what happens when sound hits a wall, what absorbs it, why empty
-rooms echo, what sets pitch, how bats use echoes, hearing around corners, how sound travels, can
+rooms echo, what sets pitch, hearing around corners, how sound travels, can
 it go through water, and solids vs liquids vs gases. sound_light_basics.py has hearing, speed,
 loudness, space and instruments; the glossary defines echo, pitch, frequency and echolocation."""
 
@@ -55,15 +55,6 @@ ENTRIES = [
      "answers": ["Pitch depends on how fast something vibrates: fast vibrations make high sounds and slow ones make "
                  "low sounds. Small, short, thin or tight things vibrate faster, so a tiny bell or a short, tight "
                  "string sounds high, while a big drum, a long thick string or a tuba sounds low."]},
-    {"id": "school.sound.bats_echoes",
-     "any": ["bat", "bats", "dolphin", "dolphins", "whale", "whales"],
-     "also": [["echo", "echoes", "echolocat*", "sound waves", "squeak*", "clicks", "in the dark", "see in the dark",
-               "sonar"]],
-     "not": ["baseball", "cricket", "softball", "swing", "vampire*", "mitzvah", "whale watching", "tour", "trip"],
-     "answers": ["Bats use echolocation: they send out high-pitched squeaks, mostly too high for us to hear, and "
-                 "listen for the echoes that bounce back off insects, trees and walls. How long each echo takes "
-                 "tells them where things are, even in total darkness. Dolphins and some whales do the same with "
-                 "clicks underwater."]},
     {"id": "school.sound.around_corners",
      "any": ["around a corner", "around corners", "round a corner", "round corners", "around the corner",
              "around walls", "around obstacles", "bend around", "bends around", "through a doorway",
