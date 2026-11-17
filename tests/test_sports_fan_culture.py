@@ -36,7 +36,7 @@ class SportsFanCultureTest(unittest.TestCase):
         self.says("What's a signed LeBron James jersey worth?", "sports.memorabilia_value", "authentication")
         self.says("We're tailgating before the game on Saturday. What should we bring?", "sports.tailgating", "canopy")
         self.says("Is betting on sports legal in the US?", "sports.betting", "2018")
-        self.says("Where does the word soccer come from?", "sports.soccer_name", "association football")
+        self.says("Why do some people say soccer and others say football?", "sports.soccer_name", "association football")
         self.says("How much do professional athletes make?", "generic.paid", "endorsements")
 
     def test_near_misses(self):
