@@ -359,6 +359,23 @@ LANDS = [
     ("I'm curious about language. How many words are in the English language?",
      "school.language.english_word_count"),
     ("I'm interested in languages. Why do people have accents?", "school.language.accents_why"),
+    # tables: wild and farm animal lifespans, nutrient foods, named plant life cycles
+    ("I was wondering, how long do frogs live?", "school.animals.lifespan"),
+    ("How long do honey bees live?", "school.animals.lifespan"),
+    ("What's the lifespan of an elephant?", "school.animals.lifespan"),
+    ("How old can great white sharks get?", "school.animals.lifespan"),
+    ("How long does a house fly live?", "school.animals.lifespan"),
+    ("What foods are high in vitamin D?", "school.nutrition.nutrient_foods"),
+    ("I'm curious about food. What foods have a lot of vitamin C?", "school.nutrition.nutrient_foods"),
+    ("Which foods have potassium?", "school.nutrition.nutrient_foods"),
+    ("What foods are rich in omega-3?", "school.nutrition.nutrient_foods"),
+    ("I'm curious about plants. What is the life cycle of a sunflower?", "school.life.plant_cycle_named"),
+    ("What is the life cycle of a bean plant?", "school.life.plant_cycle_named"),
+    ("I'm learning about the Earth. What is the Earth's core made of?", "school.earth.core"),
+    ("I was wondering, why can't we breathe in space?", "school.space.breathe_in_space"),
+    ("I'm interested in nutrition. Why is breakfast important?", "school.nutrition.breakfast_why"),
+    ("I was wondering, why is listening important in communication?", "school.communication.listening_why"),
+    ("I love art. Who is a famous sculptor?", "school.arts.famous_sculptors"),
 ]
 
 NEAR_MISSES = [
@@ -473,6 +490,14 @@ NEAR_MISSES = [
     "How do I paint an accent wall?",
     "How do I fix a cavity?",
     "How do I protect my lawn during a drought?",
+    "How long do dogs live?",
+    "How long can a shark go without eating?",
+    "How long do chicken eggs last?",
+    "How much vitamin D should I take?",
+    "Is fish oil good for you?",
+    "What is the life cycle of a plant?",
+    "What is the life cycle of a star?",
+    "What are some quick breakfast ideas?",
 ]
 
 # Entry ids this sweep added (events.general is the live module's, reached by a fix).
@@ -499,6 +524,11 @@ class SchoolSweep3Test(unittest.TestCase):
     def test_noise_worry_is_not_an_event_ask(self):
         c = ask("I'm worried about the noise pollution near my house. What can I do?")
         self.assertNotEqual(c.note, "events.general", c.text[:80])
+
+    def test_health_good_for_is_not_storage(self):
+        for msg in ("Is fish good for your brain?", "Is steak good for building muscle?"):
+            self.assertNotEqual(ask(msg).note, "cooking.tips.fridge_life", msg)
+        self.assertEqual(ask("How long is cooked chicken good for?").note, "cooking.tips.fridge_life")
 
     def test_probes_fall_back_less(self):
         # 116 of the 430 probes got the bare ask-for-details reply before this sweep, 88 after batch 1,

@@ -231,7 +231,12 @@ ENTRIES = [
                     "cooking time", "on the stove", "slow cooker", "crock pot", "instant pot", "air fryer",
                     "microwave",
                     # "is eating less meat good for the climate?" is about the planet, not storage
-                    "climate", "planet", "environment", "emissions", "carbon", "global warming"],
+                    "climate", "planet", "environment", "emissions", "carbon", "global warming",
+                    # "is fish good for your brain?" asks about health, not how long it keeps
+                    "good for you", "good for your", "good for my", "good for me", "good for building",
+                    "good for losing", "good for weight", "good for muscle", "good for health", "good for the heart",
+                    "good for the brain", "good for skin", "good for kids", "good for children", "good for babies",
+                    "good for pregnancy", "good for diabetics"],
      "weight": 0.1,
      "answers": [_fridge_life]},
     {"id": "cooking.tips.cake_sticking",
