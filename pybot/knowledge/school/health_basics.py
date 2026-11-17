@@ -134,7 +134,9 @@ ENTRIES = [
                  "helps control your temperature; the liver is the largest organ inside the body."]},
     {"id": "school.health.why_protein",
      "any": ["protein", "proteins"],
-     "also": [["why", "important", "importance", "what does", "what do", "need", "good for", "purpose", "role"]],
+     "also": [["why", "important", "importance", "what does", "what do", "need", "needs", "needed", "good for",
+               "purpose", "role", "used for", "use", "function", "functions", "job", "help", "helps", "do for",
+               "do in"]],
      "not": ["powder*", "shake*", "bar", "bars", "how much", "how many grams", "too much", "vegan", "vegetarian",
              "muscle gain", "bulk*", "workout", "gym", "dog", "cat", "pet", "plant based", "breakfast", "snack*"],
      "answers": ["Protein is your body's building material: it builds and repairs muscles, bones, skin and hair, makes "
