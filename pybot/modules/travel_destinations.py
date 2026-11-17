@@ -171,9 +171,9 @@ GENERIC = frozenset((
     "?", "which", "who", "why", "tell", "give", "share", "let", "think", "hear", "say", "us", "please",
     "problem", "issue", "okay", "ok", "fine", "hard", "difficult", "easy", "possible", "worth"))
 
-# A list ask that points back at a noun in an earlier clause: "I want to buy some souvenirs.
-# What are some popular ones?", "...visit some islands. Which are the best?". These words do not
-# name an aspect, so such an ask takes its aspect from the rest of the message.
+# A list ask that points back at a noun in an earlier clause: "We'd like to bring gifts home for
+# the family. Which ones do people like?", "...see the temples. Which are the best?". These words
+# do not name an aspect, so such an ask takes its aspect from the rest of the message.
 _LIST_WORDS = frozenset((
     "ones", "one", "popular", "famous", "recommended", "top", "favorite", "favourite", "favorites", "favourites",
     "nice", "nicest", "cool", "coolest", "fun", "must", "choices", "choice", "kinds", "kind", "types", "type",
@@ -342,7 +342,7 @@ class TravelDestinations(object):
         if turn.qtype == "yesno" and _SAFE.search(focus):
             aspect = "safety"
         # A bare ask ("What are my options?") takes its aspect from the rest of the message, and so
-        # does a list ask that points back at an earlier noun ("What are some popular ones?").
+        # does a list ask that points back at an earlier noun ("Which ones are worth it?").
         bare = _bare(focus, place_words)
         if aspect is None:
             list_bare = bool(_LIST_CUE.search(focus)) and _bare(focus, place_words | _LIST_WORDS)

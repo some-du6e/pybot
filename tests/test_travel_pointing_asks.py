@@ -1,6 +1,6 @@
-"""Destinations module: a list ask that points back at a noun in an earlier clause ("I want to buy
-some souvenirs. What are some popular ones?") takes its aspect from that clause. Every message
-here is invented for the test."""
+"""Destinations module: a list ask that points back at a noun in an earlier clause ("We want to see
+a few temples. Which are the nicest?") takes its aspect from that clause. Every message here is
+invented for the test."""
 
 import unittest
 
@@ -32,7 +32,7 @@ CASES = [
 
 # Asks that must keep their current answers.
 KEEP = [
-    ("I'm going to Japan and I love anime. What are some popular ones?", "examples"),  # not an aspect noun
+    ("We're flying to Japan and my son is obsessed with anime. Which ones are popular?", "examples"),  # not an aspect noun
     ("I'm going to the Greek islands next month. Any tips?", "travel_destinations"),     # still the overview
 ]
 
