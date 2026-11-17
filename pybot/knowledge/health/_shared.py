@@ -31,6 +31,14 @@ def is_yesno(turn):
     return turn.qtype == "yesno"
 
 
+def is_verdict_ask(turn):
+    """A yes/no ask, or "do you think X would help?", which parses as an opinion but wants a verdict."""
+    if turn.qtype == "yesno":
+        return True
+    return (turn.qtype == "opinion" and " do you think " in turn.padded
+            and not turn.wordset & {"what", "which", "how", "why", "where", "who"})
+
+
 def has(turn, *phrases):
     """True when any phrase is in the normalized message as whole words."""
     return any((" " + p + " ") in turn.padded for p in phrases)

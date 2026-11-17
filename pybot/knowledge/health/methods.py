@@ -1,24 +1,37 @@
 """Health: one way to de-stress at a time, for a stressed user who names a method to try:
 gardening, a warm bath, gratitude, a pet, acupuncture, books about stress, stress toys, art and
-crafts, and reading. Each entry needs a stress or relaxation word (`also`), so
+crafts, reading, a vacation, a spa day, a cold shower, laughter, volunteering, a sauna
+and gentle stretching. Each entry needs a stress or relaxation word (`also`), so
 gardening or reading on its own stays with its own area; a yes/no ask ("would a pet help?") gets
 the verdict first.
 
-Yoga, exercise, tai chi, meditation, music, calming teas and relaxing hobbies in general have
+Yoga, exercise, tai chi, dancing, meditation, music, calming teas and relaxing hobbies in general have
 entries or list rows of their own (fitness.*, sports, health.meditation.*, music.relaxing,
 food.drinks.tea_for, hobby.relaxing)."""
 
-from ._shared import KIDS, OTHER_SENSE, PETS, STRESSED, is_yesno
+from ._shared import KIDS, OTHER_SENSE, PETS, STRESSED, has, is_verdict_ask
 
 CALM = STRESSED + ["relax*", "calm*", "unwind*", "destress", "de stress", "soothing", "stress relief",
                    "mental health", "self care", "wind down"]
 
 
 def _verdict(yes, how):
-    """An answer that opens with the verdict for a yes/no ask and with the how-to otherwise."""
+    """An answer that opens with the verdict for a yes/no ask ("would a pet help?", "do you think a
+    vacation would help?") and with the how-to otherwise."""
     def answer(turn, ctx):
-        return yes if is_yesno(turn) else how
+        return yes if is_verdict_ask(turn) else how
     return answer
+
+
+def _cold(turn, ctx):
+    # senses.py blanks "cold" before shower, plunge and water for health topics (there it means the
+    # illness), so the entry matches "shower" or "plunge" and checks the plain text here.
+    if not has(turn, "cold shower", "cold showers", "cold plunge", "cold plunges", "ice bath", "ice baths",
+               "cold exposure", "cold water"):
+        return ""
+    return ("It can: a short cold shower sets off a burst of adrenaline followed by a calm, alert feeling, and some "
+            "studies link regular cold exposure to lower stress and better mood. Start with 30 seconds of cold at the "
+            "end of a warm shower and build up to 2 minutes, and skip it if you have a heart condition.")
 
 
 ENTRIES = [
@@ -153,5 +166,89 @@ ENTRIES = [
          "Pick a gripping novel rather than news or work, put your phone in another room, and read for 20 minutes, "
          "ideally before bed. Getting absorbed in a story pulls your mind off your worries and slows your breathing "
          "within minutes.")],
+     "ask": ""},
+
+    {"id": "health.method.vacation",
+     "any": ["vacation", "a vacation", "holiday", "a holiday", "a trip", "getaway", "a getaway", "staycation",
+             "go away for", "travel*"],
+     "also": [CALM],
+     "not": PETS + KIDS + ["the holidays", "holiday season", "christmas", "thanksgiving", "packing", "pack",
+                           "budget", "where should i go", "destination*", "flight*", "flying", "plane", "airport",
+                           "jet lag", "after my vacation", "after vacation", "back from", "back to work",
+                           "time off", "day off", "mental health day", "travel insurance", "visa*", "passport*",
+                           "solo"],
+     "answers": [_verdict(
+         "Yes, a real break helps: studies find stress drops during a vacation and the benefit lasts a few weeks "
+         "afterward, longer if you fully switch off from work email. Even a long weekend somewhere quiet or a "
+         "staycation with no chores counts; plan it so the trip itself isn't stressful, and keep your first day back "
+         "light.",
+         "Pick somewhere easy to reach and slow-paced, like a beach, a lake or a cabin, so the trip itself isn't "
+         "stressful, and switch off work email while you're away. Even a long weekend or a staycation with no chores "
+         "helps, and the calm lasts a few weeks after you're back.")],
+     "ask": ""},
+
+    {"id": "health.method.spa",
+     "any": ["spa", "spa day", "spa treatment*", "facial", "facials", "day spa"],
+     "also": [CALM + ["treat myself", "pamper*"]],
+     "not": PETS + KIDS + ["near me", "nearby", "price*", "cost*", "how much", "gift card*", "pool", "hot tub*"],
+     "answers": ["A spa day is a lovely reset: most places offer a massage, facial or body treatment plus time in a "
+                 "sauna, steam room or pool, so arrive 30 to 60 minutes early to use the facilities. For stress, book "
+                 "a 60-minute Swedish or aromatherapy massage, leave your phone in the locker and drink plenty of "
+                 "water."],
+     "ask": ""},
+
+    {"id": "health.method.cold_shower",
+     "any": ["shower", "showers", "plunge", "plunges", "ice bath*", "cold exposure"],
+     "also": [CALM + ["help", "helps", "good", "benefit*"]],
+     "not": PETS + KIDS + ["pipe*", "heater", "water heater", "no hot water", "plumb*", "injur*", "sore muscle*",
+                           "after a workout", "after workouts", "drink*"],
+     "weight": 0.05,
+     "answers": [_cold],
+     "ask": ""},
+
+    {"id": "health.method.laughter",
+     "any": ["laugh", "laughing", "laughter", "comedy", "comedies", "funny", "humor", "humour"],
+     "also": [CALM],
+     "not": PETS + KIDS + ["tell me a joke", "tell a joke", "know any jokes", "joke", "jokes", "speech", "toast",
+                           "wedding", "laughing at me", "laugh at me", "laughed at"],
+     "answers": ["Yes, laughter really helps: a good laugh lowers stress hormones, relaxes your muscles and lifts your "
+                 "mood for a while afterward. Put on a comedy you love, watch some stand-up, or call the friend who "
+                 "always makes you laugh; even a few minutes works."],
+     "ask": ""},
+
+    {"id": "health.method.volunteering",
+     "any": ["volunteer", "volunteering", "volunteer work", "help others", "helping others"],
+     "also": [CALM + ["happier", "purpose", "lonely", "depress*", "feeling down"]],
+     "not": PETS + KIDS + ["resume", "abroad", "college application*", "school", "court ordered"],
+     "answers": ["Yes, volunteering is good for your mental health: helping others lowers stress, lifts your mood and "
+                 "brings purpose and new friends, and studies link it to less depression. Start with a couple of "
+                 "hours a week at something you care about, like a food bank, an animal shelter or a library; "
+                 "VolunteerMatch lists openings near you."],
+     "ask": ""},
+
+    {"id": "health.method.sauna",
+     "any": ["sauna", "saunas", "steam room*", "hot tub", "hot tubs", "jacuzzi"],
+     "also": [CALM + ["help", "helps", "good", "benefit*"]],
+     "not": PETS + KIDS + ["buy", "install*", "clean*", "price*", "cost*", "chemical*", "chlorine", "pregnan*"],
+     "weight": 0.05,
+     "answers": ["Yes, a sauna is deeply relaxing: the heat loosens tight muscles, and afterward most people feel calm "
+                 "and sleep better. Keep sessions to 10 to 20 minutes, drink water before and after, cool off in "
+                 "between, and skip it if you've been drinking, are pregnant or have heart problems."],
+     "ask": ""},
+
+    {"id": "health.method.stretching",
+     "any": ["stretch", "stretches", "stretching", "tight shoulders", "shoulders are tight", "neck is tight",
+             "tight neck", "neck tension", "shoulder tension", "tense shoulders", "stiff neck", "knots in my shoulders",
+             "knot in my shoulder"],
+     "also": [CALM + ["release tension", "relieve tension", "tension", "before bed", "bedtime"]],
+     "not": PETS + KIDS + ["after a workout", "before a workout", "after my workout", "before my workout",
+                           "before running", "after running", "warm up", "cool down", "hamstring*", "splits",
+                           "flexib*", "injur*", "pain", "pregnan*", "stretch marks", "surface tension",
+                           "stretched too thin", "stretched thin"],
+     "weight": 0.05,
+     "answers": ["Try these slow, gentle stretches, holding each for 30 seconds and breathing out long: ear-to-shoulder "
+                 "neck tilts, shoulder rolls, a doorway chest stretch, child's pose, a seated forward fold and legs up "
+                 "the wall. Ten minutes in the evening releases the neck and shoulder tension stress builds up, and "
+                 "helps you sleep."],
      "ask": ""},
 ]

@@ -1,5 +1,5 @@
 """Health: low mood, loneliness, getting help, what stress does to the body, and ways to de-stress
-(pybot/knowledge/health/mood.py, support.py, stress_effects.py, methods.py).
+(pybot/knowledge/health/mood.py, support.py, stress_effects.py, methods.py, overwhelm.py).
 
 Every message is invented, mostly in the pool's "I'm feeling stressed and ... ?" shape. ROUTES
 must reach the named entry; NEAR_MISSES share a trigger word but are about grief, a pet, a child,
@@ -10,7 +10,7 @@ import unittest
 
 from pybot import Bot
 
-OURS = ("health.mood.", "health.help.", "health.stress.", "health.method.")
+OURS = ("health.mood.", "health.help.", "health.stress.", "health.method.", "health.overwhelm.")
 
 ROUTES = [
     # low mood and loneliness
@@ -54,6 +54,19 @@ ROUTES = [
     ("Do stress balls actually work?", "health.method.toys"),
     ("Does coloring help with stress?", "health.method.art"),
     ("Is reading good for stress relief?", "health.method.reading"),
+    ("Would a weekend getaway help me de-stress?", "health.method.vacation"),
+    ("I'm anxious and thinking of a spa day. What's it like?", "health.method.spa"),
+    ("Do cold plunges help with stress?", "health.method.cold_shower"),
+    ("Does watching comedy really reduce stress?", "health.method.laughter"),
+    ("Can volunteering help when you're feeling down?", "health.method.volunteering"),
+    ("Is a sauna good for anxiety?", "health.method.sauna"),
+    ("My neck is tight from stress. Any stretches?", "health.method.stretching"),
+    ("Does coffee make anxiety worse?", "health.stress.caffeine"),
+    ("I'm so stressed I keep forgetting appointments. Is that normal?", "health.stress.memory"),
+    ("I've lost my appetite since I've been stressed. What should I do?", "health.stress.appetite"),
+    # overwhelm
+    ("I have too much on my plate and feel overwhelmed. Where do I start?", "health.overwhelm.start"),
+    ("I'm a people pleaser and I'm exhausted. How do I say no?", "health.overwhelm.say_no"),
 ]
 
 NEAR_MISSES = [
@@ -73,6 +86,15 @@ NEAR_MISSES = [
     "What's the Suicide Squad movie about?",
     "Should I see a doctor about this rash?",
     "What's the best tea for anxiety?",
+    "My shower has no hot water. What should I check?",
+    "I'm planning a vacation to Italy. What should I pack?",
+    "How do I clean a hot tub?",
+    "I'm nervous about the first dance at my wedding.",
+    "I keep forgetting my passwords. Any tips?",
+    "How much caffeine is in a cup of coffee?",
+    "My toddler isn't eating much. Should I worry?",
+    "How do I say no to my boss without sounding rude?",
+    "I'm overwhelmed with homework. Where do I start?",
 ]
 
 

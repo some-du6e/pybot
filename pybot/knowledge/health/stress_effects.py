@@ -1,6 +1,6 @@
 """Health: what stress does to the body, and eating and drinking under stress. Whether stress
-harms your health, stress headaches, a stress-upset stomach, stress eating, foods that help, and
-a drink to unwind.
+harms your health, stress headaches, a stress-upset stomach, stress eating, foods that help, a
+drink to unwind, caffeine and anxiety, forgetfulness and focus, and appetite loss.
 
 Each entry needs a stress word (`also`), so a headache or stomach ache alone stays with the
 symptom entries. Stress and sleep belong to the sleep entries (docs/health.md)."""
@@ -41,6 +41,30 @@ def _alcohol(turn, ctx):
             "leave you more anxious the next day, and drinking to cope easily becomes a habit. A walk, a warm bath, "
             "herbal tea or a call with a friend work better, so keep alcohol to the occasional glass.")
     return lead + body if lead else body[0].upper() + body[1:]
+
+
+def _caffeine(turn, ctx):
+    if has(turn, "cut back", "cut down", "cutting back", "cutting down", "quit", "quitting", "give up", "giving up",
+           "less caffeine", "less coffee", "drink less", "reduce", "wean"):
+        return ("Cut back gradually to avoid headaches: swap one coffee a day for decaf or tea each week, keep "
+                "caffeine to the morning, and watch hidden sources like energy drinks, cola and some pain relievers. "
+                "Most adults are fine with up to 400 mg a day, about 4 cups of coffee, but anxious people often feel "
+                "better on much less.")
+    lead = "It might: caffeine" if is_yesno(turn) else "Caffeine"
+    return (lead + " sets off the same jittery, racing-heart feeling as anxiety, and more than about 400 mg a day, "
+            "roughly 4 cups of coffee, makes anxiety worse for many people. Try cutting back gradually over a couple "
+            "of weeks and switching to decaf or tea after noon, and notice whether you feel calmer.")
+
+
+def _memory(turn, ctx):
+    if has(turn, "focus", "focusing", "concentrate", "concentrating", "concentration"):
+        return ("Stress keeps pulling your attention back to whatever is worrying you, so focus slips. Write the "
+                "worries down first so they stop circling, then work on one task at a time in 25-minute blocks with "
+                "your phone in another room, and take a short walk between blocks.")
+    lead = "Yes, that's very common: stress" if is_yesno(turn) else "Stress"
+    return (lead + " hormones and a busy, worried mind crowd out your short-term memory, so keys, names and tasks "
+            "slip away. Keep one list or app for everything, do one thing at a time and protect your sleep; it "
+            "improves as the stress eases. See a doctor if memory problems come on suddenly or keep getting worse.")
 
 
 ENTRIES = [
@@ -126,5 +150,42 @@ ENTRIES = [
                            "party", "wedding", "pregnan*", "driving", "drive", "medication", "rubbing alcohol"],
      "weight": 0.05,
      "answers": [_alcohol],
+     "ask": ""},
+
+    {"id": "health.stress.caffeine",
+     "any": ["caffeine", "coffee", "energy drink*", "espresso"],
+     "also": [["anxious", "anxiety", "jittery", "jitters", "nervous", "on edge", "stress", "stressed", "panic*",
+               "heart rac*", "racing heart"]],
+     "not": PETS + KIDS + ["pregnan*", "coffee shop*", "coffee maker*", "coffee machine*", "beans", "brew*",
+                           "recipe*", "latte art", "barista", "decaf process", "grind*", "exam*", "test",
+                           "study*", "interview*"],
+     "weight": 0.05,
+     "answers": [_caffeine],
+     "ask": ""},
+
+    {"id": "health.stress.memory",
+     "any": ["forget*", "forgetful", "memory", "brain fog", "foggy", "can not concentrate", "can not focus",
+             "trouble concentrating", "trouble focusing", "hard to concentrate", "hard to focus", "scatterbrained",
+             "having trouble focusing", "having trouble concentrating"],
+     "also": [STRESS],
+     "not": PETS + KIDS + OTHER_SENSE + ["exam*", "test", "tests", "study*", "studying", "homework", "lecture*",
+                                         "meditat*", "memory foam", "memory card*", "ram", "phone", "computer",
+                                         "forget to eat", "forgot to eat", "at work", "my job", "workday",
+                                         "work tasks", "dementia", "alzheimer*", "grandma", "grandpa"],
+     "weight": 0.05,
+     "answers": [_memory],
+     "ask": ""},
+
+    {"id": "health.stress.appetite",
+     "any": ["not eating", "not been eating", "have not been eating", "lost my appetite", "no appetite",
+             "loss of appetite", "can not eat", "skip meals", "skipping meals", "forget to eat", "forgot to eat",
+             "not hungry", "barely eating", "hardly eating", "eating much"],
+     "also": [STRESS + ["feeling down", "sad", "depress*"]],
+     "not": PETS + KIDS + ["picky", "toddler", "my dog", "my cat", "diet", "fasting", "lose weight", "pregnan*"],
+     "weight": 0.05,
+     "answers": ["Stress often switches off your appetite, but going without food makes the stress and low energy "
+                 "worse. Eat small, simple things every few hours, like toast with peanut butter, yogurt, a banana, "
+                 "soup or a smoothie, and set reminders if you forget. If you're losing weight without trying or it "
+                 "lasts more than a couple of weeks, see your doctor."],
      "ask": ""},
 ]

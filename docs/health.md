@@ -13,8 +13,9 @@ Tests: `tests/test_health_stress.py`, `tests/test_health_support.py`.
 | journaling.py | how to start journaling, prompts, whether it helps |
 | mood.py | feeling down, sad or low (with winter and rainy-day variants), loneliness (and after a move) |
 | support.py | finding a therapist (insurance, UK), seeing a doctor, someone to talk to, crisis lines, online therapy, support groups, cost, first session, needing therapy, EAPs |
-| stress_effects.py | stress and your health, headaches, stomach, stress eating, foods, alcohol |
-| methods.py | a method a stressed user wants to try: gardening, a bath, gratitude, a pet, acupuncture, books, stress toys, art, reading |
+| stress_effects.py | stress and your health, headaches, stomach, stress eating, foods, alcohol, caffeine, forgetfulness and focus, appetite |
+| methods.py | a method a stressed user wants to try: gardening, a bath, gratitude, a pet, acupuncture, books, stress toys, art, reading, a vacation, a spa day, a cold shower, laughter, volunteering, a sauna, stretching |
+| overwhelm.py | where to start when everything piles up, saying no |
 
 Left to other owners, on purpose:
 
@@ -26,7 +27,8 @@ Left to other owners, on purpose:
 - The stress and sleep link belongs to the sleep entries.
 - Stress at work, burnout, work-life balance: `knowledge/work/stress.py`, `balance.py`.
 - Exam nerves: `education.exams.test_anxiety`. Interview nerves: `work.interview.nerves`.
-  Yoga and exercise for stress: `fitness.yoga.stress`, `fitness.cardio.stress`. Calming teas:
+  Yoga and exercise for stress: `fitness.yoga.stress`, `fitness.cardio.stress`; dancing and tai chi: the
+  sports module. Calming teas:
   `food.drinks.tea_for`. Definitions (box breathing, panic attack, CBT, SAD): the glossary.
 
 ## What we learned
@@ -38,5 +40,7 @@ Left to other owners, on purpose:
   talk to) are the ones that reach val.
 - Single-phrase entries score 0.49, just under a topic verdict (0.50) that answers "does X help?"
   with a generic stress cell. Specific technique entries carry `weight: 0.05` for that reason.
+- senses.py blanks "cold" before shower, plunge and water for health topics (there it means the
+  illness), so `health.method.cold_shower` matches "shower" and checks the plain text in its answer.
 - `understanding/senses.py` blanks stress in "which syllable is stressed", "stress test", "stress
   on a beam" and "stress the importance" for health, work, family, fitness and sleep topics.
