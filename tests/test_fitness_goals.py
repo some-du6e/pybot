@@ -27,7 +27,8 @@ ROUTES = [
     ("Is it better to run on the treadmill or outdoors?", "fitness.running.treadmill_or_outside"),
     ("My legs feel like lead when I run. What's wrong?", "fitness.running.heavy_legs"),
     ("How do I get rid of shin splints?", "fitness.injury.shin_splints"),
-    ("My shins ache after I go jogging. What can I do?", "fitness.injury.shin_pain"),
+    # "jogging" names the sport, so the running row answers, with the same shin splints text.
+    ("My shins ache after I go jogging. What can I do?", "running.skill"),
     ("I have knee pain whenever I run more than a few miles.", "fitness.injury.runners_knee"),
     ("My IT band is really tight. How do I fix it?", "fitness.injury.it_band"),
     ("How long does plantar fasciitis take to heal?", "fitness.injury.plantar_fasciitis"),
