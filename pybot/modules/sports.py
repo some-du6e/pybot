@@ -69,7 +69,9 @@ ASPECTS = [
               r"best (\w+ ){0,2}(of all time|ever)", r"who is (the )?best", r"number one (\w+ )?(player|of all time)"]),
     ("famous", [r"famous (\w+ ){0,2}(players?|athletes?|names|stars?|people|legends?|olympians?|\w+ers)",
                 r"(well known|notable|best known|biggest|top|iconic|legendary|popular) (\w+ ){0,2}(players|stars|athletes|names|legends|olympians)",
-                r"legends", r"who (are|were) (some|the) (\w+ )?(best|greatest|top|famous|biggest)"]),
+                r"legends", r"who (are|were) (some|the) (\w+ )?(best|greatest|top|famous|biggest)(?! (teams?|clubs?|franchises?|nations?|countries|country|places|spots|courses|stadiums|leagues|events|races))",
+                r"who (are|were) (some|a few|any) (of )?(the )?(\w+ )?(best|greatest|top|most famous|famous|biggest|well known"
+                r"|notable|legendary|most successful|great)(?! (teams?|clubs?|franchises?|nations?|countries|country|places|spots|courses|stadiums|leagues|events|races))"]),
     ("teams", [r"how many teams", r"(best|most successful|greatest|biggest|top|most popular|famous|winningest|most decorated"
                r"|dominant|strongest) (\w+ ){0,2}(teams?|clubs?|franchises?|nations?|countries|country)",
                r"(which|what) (team|club|country|nation|franchise) (has|have|won|is the most|holds)",
