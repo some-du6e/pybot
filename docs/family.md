@@ -8,8 +8,11 @@ Answers live in `pybot/knowledge/family/`, one file per sub-topic:
   engagements, weddings, holiday hosting, Mother's/Father's/Grandparents Day, big birthdays, reunions.
 - `heritage.py`: genealogy, family trees, old photos, heirlooms, recording stories, culture, values.
 - `household.py`: family calendar, meetings, quality time, game night, photo-shoot ideas, emergency plan.
-- `lists.py`: `LISTS` rows for the examples module (indoor/outdoor/summer activities, reunion
-  activities, Thanksgiving and birthday traditions, game night, dinner questions, grandparent gifts).
+- `lists.py`, `lists_occasions.py`, `lists_life.py`: `LISTS` rows for the examples module
+  (activities by season and setting, games, books, questions; traditions, celebrations, parties
+  and gifts; family roles, rules, grandparent names, parenting).
+- `pybot/glossary/family.py`: relatives (aunt, niece, great-aunt, cousin once removed), heraldry
+  (coat of arms, family crest, motto), family dynamics, twins, leave types, family therapy.
 - `words.py`: shared trigger groups (KIDS, PARENTS, GRAND, SIB, STEP, INLAW, RELATIVES, FAMILY).
   `normalize()` keeps possessives attached ("grandma's"), so the groups include the "'s" forms.
 
@@ -24,6 +27,15 @@ Answers live in `pybot/knowledge/family/`, one file per sub-topic:
   `family.siblings.fighting` picks its text from the wording (parent side, causes, jealousy,
   "is it normal", or how to get along), and `family.new_baby_sibling` answers the older child
   while `family.parenting.new_sibling` answers the parent.
+- Kid-centric lists lose when the asker may be an adult: a "things to do with my sister" row
+  (forts, LEGO) made a val reply worse than `family.siblings.bond` (lunches, trips, a class), so
+  sibling activity asks stay with the knowledge entry.
+- `tradition*` also matches "traditional"; write `tradition`, `traditions` when foods are a risk.
+- A broad row on "celebrations" or "holidays" hijacked "ideas for family celebrations" (a surprise
+  party) and "family traditions around the holidays"; such rows need the exact phrase and `not`s.
+- To find which row moves a hidden val reply, filter rows out with a temporary
+  `LISTS = [r for r in LISTS if r["id"] not in _OFF]` and re-run `swarm eval` (judgments are
+  cached, so each run takes about a minute).
 - Outfit asks for family photos belong to `fashion.occasion.photos`; pets in a family belong to Pets.
 - Shared news with no question ("My sister just had a baby!", "I have a lot of cousins") still
   gets the general family fallback; it needs a reply that reacts first and asks a follow-up.

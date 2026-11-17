@@ -183,7 +183,7 @@ class FamilyKnowledgeTest(unittest.TestCase):
             ("Any ideas for a family fun night? What are some things to do at home?", "family.family_night"),
             ("What are some good day trip ideas for families?", "family.day_out"),
             ("What are some fun Easter games for the kids?", "family.easter_activities"),
-            ("What are some fun things to do with my brother?", "family.sibling_activities"),
+            ("What are some fun things to do with my brother?", "family.siblings.bond"),
             ("What are some cute names for grandparents?", "family.grandparent_names"),
             ("What are some fun things to do with my cousins this summer?", "family.cousin_activities"),
             ("What are some ideas for my son's 1st birthday?", "family.first_birthday"),

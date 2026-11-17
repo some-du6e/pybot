@@ -5,7 +5,7 @@ gifts are in lists_occasions.py, family-life lists in lists_life.py."""
 
 from .celebrations import REUNION_ACTIVITIES
 from .household import GAME_NIGHT
-from .words import GRAND, GRANDKIDS, KIDS, SIB
+from .words import GRAND, GRANDKIDS, KIDS
 
 _FAMILY_KIDS = KIDS + ["family", "families", "together"]
 _NOT_SCHOOL_REUNION = ["school reunion", "class reunion", "high school", "college", "classmates"]
@@ -89,13 +89,6 @@ LISTS = [
                  "while they tell the stories, card and board games, gardening, fishing, an easy nature walk, and a "
                  "puzzle or craft. Asking them to teach a skill from their childhood, like knitting or a card game, "
                  "makes them feel valued."]},
-    {"id": "family.sibling_activities",
-     "any": ["activit*", "things to do", "fun things", "games"],
-     "also": [SIB],
-     "weight": 0.03,
-     "answers": ["Fun things for siblings to do together are building a fort or a LEGO city, baking or cooking a "
-                 "meal, board and card games, co-op video games, a bike ride or hike, putting on a show or making a "
-                 "movie, a backyard camp-out, and a shared project like a puzzle or a garden."]},
     {"id": "family.cousin_activities",
      "any": ["activit*", "things to do", "fun things", "games"],
      "also": [["cousin", "cousins", "cousin's"]],
@@ -130,7 +123,7 @@ LISTS = [
      "not": ["video game*", "xbox", "playstation", "nintendo", "console", "party", "parties", "birthday*",
              "outdoor", "outside", "car", "road trip", "drinking", "educational", "learning", "online", "app", "apps",
              "reunion*", "lawn", "yard", "pool", "beach", "baby shower*", "wedding*", "easter", "camping",
-             "cousin*"] + SIB,
+             "cousin*"],
      "answers": [GAME_NIGHT]},
     {"id": "family.read_aloud_books",
      "any": ["books", "book", "read aloud*", "chapter books", "stories"],
