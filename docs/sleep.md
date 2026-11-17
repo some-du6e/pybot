@@ -21,7 +21,7 @@ normal schedule, the optimal bedtime, bedroom tips, naps, dreams, wake-up time.
 - Elsewhere: glossary terms (insomnia, melatonin, REM, sleep apnea, restless legs), compare rows
   (`pybot/compare/health_fitness.py`), topic rows `sleep.*` in `pybot/topics/` (dreams,
   snoring, naps, screens, melatonin, morning routine), `modules/enough.py` (user's own hours).
-- Probes: `tests/probes_sleep.py`; tests: `tests/test_sleep_aspects.py`.
+- Probes: `tests/probes_sleep.py`; tests: `tests/test_sleep_aspects.py`, `tests/test_sleep_dreams.py`.
 
 ## What the evals showed (task #184)
 
