@@ -312,7 +312,7 @@ def answer(turn):
         return None
     rid = row["id"]
     m = _WHICH.match(focus)
-    if m:
+    if m and not (row.get("strict") and not implied and not _STRICT_CUE.search(text)):
         return _which(row, m.group("x"))
     m = _BECOME.search(focus)
     if m and not focus.startswith(("how", "why")):

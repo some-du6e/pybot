@@ -95,7 +95,7 @@ class StagesTest(unittest.TestCase):
             "How do I stop condensation on my windows after a shower?", "What happens after I eat chicken eggs?",
             "What's the first step to helping a grieving friend?", "I'm in the final stage of my job search, any advice?",
             "What is the first stage of a star's career?", "What happens during the pupa stage?",
-            "I'm at the last stage of a video game and stuck. Any tips?"])
+            "I'm at the last stage of a video game and stuck. Any tips?", "What phase is the flower in?"])
 
     def test_primer_keeps_business_life_cycles_out(self):
         c = ask("I'm learning about the product life cycle in business. What is the first stage?")
