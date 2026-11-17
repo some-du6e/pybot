@@ -246,7 +246,8 @@ ENTRIES = [
     {"id": "ent.screen.with_teens",
      "any": ["teen", "teens", "teenager*", "teenage", "13 year old", "14 year old", "15 year old", "16 year old",
              "high schooler*", "tween*"],
-     "also": [["show", "shows", "series", "tv", "movie", "movies", "film", "films", "watch"],
+     "also": [["tv show*", "shows", "series", "tv", "movie", "movies", "film", "films", "to watch", "watch together",
+               "watch with"],
               ["good", "recommend*", "suggest*", "what should", "something", "ideas", "enjoy", "best", "fun"]],
      "not": ["screen time", "too much", "addict*", "limit*", "social media", "phone*", "game*", "talk to", "rules",
              "ban", "allowed", "let my", "should i let"],
@@ -264,7 +265,7 @@ ENTRIES = [
      "any": ["rainy", "rainy day", "rainy afternoon", "rainy night", "rainy weekend", "cozy night", "cosy night",
              "cozy evening", "lazy sunday", "lazy day", "snow day", "snowed in", "sick day", "stay in tonight",
              "night in"],
-     "also": [["watch", "movie", "movies", "film", "films", "show", "shows", "binge", "series"]],
+     "also": [["to watch", "movie", "movies", "film", "films", "tv show*", "shows", "binge", "series", "netflix"]],
      "not": ["kids", "children", "toddler*", "date"],
      "answers": ["Go for something cozy and long: a comfort series like Harry Potter or The Lord of the Rings, a "
                  "feel-good pick like Paddington 2 or The Princess Bride, or a twisty whodunit like Knives Out. For "
@@ -308,7 +309,7 @@ ENTRIES = [
      "any": ["date night", "first date", "date", "romantic evening", "romantic night", "valentine*", "anniversary",
              "with my boyfriend", "with my girlfriend", "with my partner", "with my wife", "with my husband",
              "for a couple", "couples"],
-     "also": [["movie", "movies", "film", "films", "watch", "something to watch"]],
+     "also": [["movie", "movies", "film", "films", "to watch", "something to watch", "watch together"]],
      "not": ["sleepover*", "kids", "release date", "come out", "came out", "what date", "up to date", "date of",
              "dates", "dated", "cook*", "dinner", "recipe*"],
      "answers": ["For a date night in, pick something fun that's easy to talk about after: About Time, Crazy, Stupid, "

@@ -36,7 +36,7 @@ ENTRIES = [
              "show to watch with my kids", "shows to watch with my kids", "show with my kids", "tv show with my kids",
              "show the whole family", "shows the whole family", "show for kids and adults", "family friendly show*",
              "family friendly series", "tv with my kids", "watch with my kids"],
-     "also": [["show", "shows", "series", "tv", "watch"]],
+     "also": [["show", "shows", "series", "tv", "to watch", "watch with"]],
      "not": ["movie", "movies", "film", "films", "game show*"],
      "answers": ["Shows the whole family enjoys include Bluey (parents love it too), Avatar: The Last Airbender, "
                  "Gravity Falls, The Mandalorian, Planet Earth and The Great British Bake Off, and Malcolm in the "
@@ -79,7 +79,7 @@ ENTRIES = [
     {"id": "ent.picks.discover_shows",
      "any": ["discover new", "find new", "find good", "discover good", "keep track of", "find something to watch",
              "find shows", "find movies", "decide what to watch", "never know what to watch", "what to watch next"],
-     "also": [["show", "shows", "series", "tv", "movie", "movies", "film", "films", "watch"]],
+     "also": [["tv show*", "shows", "series", "tv", "movie", "movies", "film", "films", "to watch"]],
      "answers": ["Use JustWatch or Reelgood to see what's new across all your streaming services, check the Top 10 "
                  "rows in Netflix and other apps, and browse critics' picks on Rotten Tomatoes. Letterboxd for films "
                  "and Serializd for TV show what friends are watching and rating."]},

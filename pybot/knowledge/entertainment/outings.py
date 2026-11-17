@@ -388,8 +388,8 @@ ENTRIES = [
     # ---- Las Vegas shows ----
     {"id": "ent.outings.vegas_shows",
      "any": ["vegas", "las vegas"],
-     "also": [["show", "shows", "entertainment", "residenc*", "performance*", "cirque", "magic", "concert*",
-               "see"]],
+     "also": [["shows", "a show", "show to see", "show tickets", "entertainment", "residenc*", "performance*", "cirque",
+               "magic", "concert*"]],
      "not": ["weather", "hotel*", "flight*", "wedding*", "gambl*", "casino*"],
      "answers": ["Vegas classics are Cirque du Soleil's \"O\" at the Bellagio and Mystère at Treasure Island, "
                  "Absinthe at Caesars Palace, and Blue Man Group at the Luxor. Check which singers have a "
