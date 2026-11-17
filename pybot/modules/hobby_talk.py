@@ -73,6 +73,7 @@ _TAKE = re.compile(
     r"|" + _LEAD + r"(?:do|would) you (?:recommend|suggest) (?P<g>.*)"
     r"|" + _LEAD + r"do you (?:like|enjoy|love) (?P<h>.*)"
     r"|\bwhat (?:are|is) (?:the |some )?(?:benefits?|advantages?|pros|good things|appeal) (?:of|about|to) (?P<i>.*)"
+    r"|^(?:and |so )?what (?:are|is) (?:the |some )?(?:benefits?|advantages?|pros|good things|appeal) ?\?? ?$(?P<i2>)"
     r"|" + _LEAD + r"(?:is|would|could|will) (?P<j>[a-z0-9 ]+?) (?:be )?(?:a |an )?" + _ADJ + _FIT + r" ?\?? ?$"
     r"|" + _LEAD + r"(?:is|would) (?P<k>[a-z0-9 ]+?) (?:be )?(?:worth (?:it|trying|learning|doing|a try|a shot|"
     r"getting into|picking up|taking up)|right for me|for me|a good fit)\b"
@@ -83,7 +84,7 @@ _TAKE = re.compile(
     r"starting|learning|getting into|picking up|doing) (?P<m>[a-z0-9 ]+?) ?$"
     r"|^(?:so |and |but )?i (?:have )?(?:always |really |long |been )?(?:want|wanted|wanting|would like|would love|might|"
     r"plan|am planning) to (?:try|take up|start|learn|get into|pick up)(?: how to)? (?P<n>[a-z0-9 ]+?) ?$")
-_TAKE_GROUPS = ("a", "a2", "b", "c", "c2", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n")
+_TAKE_GROUPS = ("a", "a2", "b", "c", "c2", "d", "e", "f", "g", "h", "i", "i2", "j", "k", "l", "m", "n")
 _YES_GROUPS = frozenset(("f", "j", "k", "l"))   # yes/no asks: the take opens with "Yes,"
 
 _MAKE = r"(?:make|knit|crochet|sew|paint|draw|build|carve|stitch|fold|bake|write|sketch|photograph|shoot)"

@@ -27,6 +27,13 @@ HOBBIES = [
      "time": "With 15 to 30 minutes of practice most days, you can play simple songs in one to three months, strum "
              "confidently in six months to a year, and feel at home on the instrument in a couple of years.",
      "class": _LESSONS, "practice": _PRACTICE,
+     "cost": "A good beginner acoustic like the Yamaha FG800 costs about $200, and an electric starter "
+             "pack with a small amp, like a Squier or Yamaha Pacifica kit, about $200 to $300. Add a "
+             "tuner, picks and a capo for $20, and learn free with JustinGuitar on YouTube.",
+     "improve": "Practice 15 to 30 minutes a day: warm up with chord changes, work on one new skill at a "
+                "time, like barre chords or a strumming pattern, and play along with songs and a "
+                "metronome. Learn the major scale and some theory, record yourself, and play with others;"
+                " JustinGuitar's courses give a clear path.",
      "ask": "Do you have an acoustic or an electric?"},
     {"id": "piano",
      "names": ["piano", "pianos", "the piano", "pianist", "digital piano"],
@@ -42,6 +49,13 @@ HOBBIES = [
      "time": "With daily practice, most beginners play simple pieces with both hands in three to six months and "
              "intermediate pieces after about two years.",
      "class": _LESSONS, "practice": _PRACTICE,
+     "cost": "A 61-key keyboard costs about $100 to $200, and a digital piano with 88 weighted keys, like"
+             " the Yamaha P-145 or Roland FP-10, about $400 to $600. Apps like Simply Piano or Flowkey "
+             "cost about $10 to $20 a month, and private lessons usually run $30 to $60 per half hour.",
+     "improve": "Practice a little every day, hands separately first and then together, slowly with a "
+                "metronome. Learn scales and chords in a few keys, sight-read a simple piece daily, "
+                "record yourself, and pick pieces just above your level; a teacher, even once a month, "
+                "keeps your technique on track.",
      "ask": "Do you have a piano or keyboard at home?"},
     {"id": "ukulele",
      "names": ["ukulele", "ukuleles", "uke", "the ukulele"],

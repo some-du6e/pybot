@@ -22,6 +22,16 @@ HOBBIES = [
               "each teaches a core skill and is hard to ruin.",
      "hard": "Not at all: if you can follow a recipe, you can cook. Start with simple dishes, taste as "
              "you go, and within a few weeks you'll make weeknight dinners with confidence.",
+     "cost": "Cooking at home is cheaper than eating out from day one. A basic kit of a chef's knife, "
+             "cutting board, skillet, pot and sheet pan costs about $100, or less from thrift stores, and"
+             " pantry staples like rice, beans, pasta, eggs and spices keep everyday meals cheap.",
+     "time": "You can cook simple, tasty dinners within a few weeks: an omelet, pasta sauce or stir-fry "
+             "takes one or two tries. Most people feel confident improvising after six months to a year "
+             "of cooking a few times a week.",
+     "improve": "Cook often and repeat dishes until you can make them without a recipe, then change one "
+                "thing at a time. Learn knife skills and how to season with salt and acid, taste as you "
+                "go, watch technique videos from cooks like J. Kenji Lopez-Alt or Pro Home Cooks, and try"
+                " one new cuisine or skill each month.",
      "ask": "What kind of food do you like to cook?"},
     {"id": "baking",
      "names": ["baking as a hobby", "bread baking", "baking bread", "sourdough baking"],
@@ -42,6 +52,16 @@ HOBBIES = [
      "first": "Great first bakes are chocolate chip cookies, banana bread, brownies, blueberry muffins "
               "and a simple no-knead bread: they're forgiving and teach measuring, mixing and judging "
               "when something is done.",
+     "hard": "It's easy to start and takes practice to master: cookies, brownies, muffins and banana "
+             "bread turn out well on the first try if you follow the recipe exactly. Bread, pastry and "
+             "macarons are harder, so build up to them once you're comfortable measuring and judging "
+             "doneness.",
+     "cost": "Baking is affordable: flour, sugar, butter and eggs are cheap, and a basic set of bowls, "
+             "measuring cups, sheet pans, a loaf pan and a kitchen scale costs about $60 to $100. A stand"
+             " mixer is a nice upgrade later but not essential.",
+     "time": "Simple bakes like cookies, muffins and quick breads come out well within a few tries, and "
+             "most people get comfortable with yeast bread after a few weeks of weekend baking. Pastry, "
+             "laminated dough and decorated cakes take months of practice.",
      "ask": "What would you like to bake first?"},
     {"id": "gardening",
      "names": ["gardening as a hobby"],
@@ -161,6 +181,12 @@ HOBBIES = [
                 "awareness. Watch replays of your own games and guides from skilled players on YouTube or"
                 " Twitch, play against people slightly better than you, and tune your settings, like "
                 "sensitivity and button layout.",
+     "cost": "Gaming can be cheap or pricey: free-to-play games like Fortnite, Rocket League and Genshin "
+             "Impact cost nothing, a console costs about $300 to $500, and new games $20 to $70. Steam "
+             "and console sales, and subscriptions like Xbox Game Pass, make it much cheaper.",
+     "hard": "Not at all: many games are made for beginners, with easy modes, tutorials and forgiving "
+             "controls, like Minecraft, Stardew Valley, Animal Crossing and Mario Kart. Competitive "
+             "shooters and fighting games take more practice, so start relaxed and work up.",
      "ask": ""},
     {"id": "puzzles",
      "names": ["jigsaw puzzles", "jigsaws", "crossword puzzles", "crosswords", "sudoku"],

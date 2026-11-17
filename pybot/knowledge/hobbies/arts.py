@@ -39,6 +39,10 @@ HOBBIES = [
                "Vermeer (Girl with a Pearl Earring) and Georgia O'Keeffe (her flower paintings).",
      "time": "Even 30 minutes two or three times a week is enough to improve steadily, and short regular sessions beat "
              "one long one. Most beginners see clear progress within a month or two.",
+     "cost": "It can be cheap: a student set of acrylics, three brushes and a pad of canvas paper cost "
+             "about $25 to $40, and watercolors even less. Artist-grade paints, big canvases and oils "
+             "cost more, so start with student paints like Liquitex Basics or Winsor & Newton Cotman and "
+             "upgrade the colors you use most.",
      "ask": "What would you like to paint?"},
     {"id": "watercolor",
      "names": ["watercolor", "watercolors", "watercolour", "watercolours", "watercolor painting",
@@ -82,6 +86,16 @@ HOBBIES = [
      "techniques": "Key beginner techniques are breaking objects into simple shapes, measuring proportions with your "
                    "pencil, contour drawing, hatching and cross-hatching for shading, and blending with a tissue or "
                    "stump. Quick 30 to 60 second gesture drawings loosen you up.",
+     "cost": "Drawing is one of the cheapest hobbies: a sketchbook, a couple of graphite pencils like an "
+             "HB and a 2B, an eraser and a sharpener cost under $20. Colored pencils, markers or an iPad "
+             "with Procreate are optional upgrades later.",
+     "time": "With 15 to 30 minutes of practice most days, you'll see clear progress in shapes, "
+             "proportions and shading within a month or two, and drawing from life feels comfortable in "
+             "six months to a year. Realistic portraits take a few years of steady practice.",
+     "improve": "Draw a little every day, mostly from life, and warm up with quick gesture sketches. "
+                "Study one fundamental at a time, like perspective, proportions or light and shadow, copy"
+                " drawings by artists you admire, and use free courses like Proko or Drawabox to "
+                "structure your practice.",
      "ask": "What would you like to draw?"},
     {"id": "digital_art",
      "names": ["digital art", "digital painting", "digital drawing", "digital illustration", "procreate",
@@ -194,6 +208,14 @@ HOBBIES = [
                  "Yamaha FG800, a 61-key keyboard or a ukulele, plus a clip-on tuner, a metronome app and"
                  " free lessons like JustinGuitar or Simply Piano. Rent band instruments like violin, "
                  "flute or trumpet before buying one.",
+     "cost": "Starting can be affordable: a beginner guitar or ukulele costs about $50 to $200, a 61-key "
+             "keyboard about $100 to $200, and many band instruments rent for $20 to $50 a month. Free "
+             "apps and YouTube lessons cover the basics, and private lessons usually run $30 to $60 per "
+             "half hour.",
+     "improve": "Practice 15 to 30 minutes most days with a plan: warm up, work slowly on one hard "
+                "passage or technique with a metronome, then play songs you enjoy. Record yourself to "
+                "hear what to fix, learn some music theory, play with other people, and take a few "
+                "lessons to catch bad habits early.",
      "ask": "Is there an instrument you've always wanted to play?"},
     {"id": "singing",
      "loose": ["singing", "to sing"],
@@ -235,6 +257,13 @@ HOBBIES = [
      "supplies": "Just a notebook or a laptop: Google Docs is free, and Scrivener is a favorite for long "
                  "projects. A book on craft like Stephen King's On Writing, weekly prompts from a site "
                  "like Reedsy, and a writing group or class for feedback round it out.",
+     "time": "A short story or poem takes an evening or a weekend, and with regular practice most people "
+             "see a big improvement within a few months. A first novel usually takes a year or more at a "
+             "few hundred words most days.",
+     "improve": "Write regularly, even 15 minutes a day, and read widely in the genre you love. Finish "
+                "drafts before polishing, revise with fresh eyes, join a writing group or workshop for "
+                "honest feedback, and study craft books like Stephen King's On Writing or Anne Lamott's "
+                "Bird by Bird.",
      "ask": "What kind of stories do you like?"},
     {"id": "poetry",
      "names": ["poetry", "writing poetry", "write poetry", "writing poems", "write poems", "haiku"],
@@ -321,5 +350,17 @@ HOBBIES = [
      "first": "Fun creative DIY projects are a macrame plant hanger, homemade candles, painted plant pots, a tie-dye "
               "T-shirt, a hand-lettered sign, string art, a photo collage wall and upcycled jar lanterns. Each takes "
               "an afternoon and costs little.",
+     "cost": "Many creative hobbies cost very little to start: drawing, writing, journaling, phone "
+             "photography and crochet need under $20, and libraries lend books and sometimes craft kits. "
+             "Pottery, sewing, woodworking and canvas painting cost more, so try a beginner kit or a "
+             "single class before buying gear.",
+     "hard": "Not at all: most creative hobbies are easy to start and rewarding fast, especially crochet,"
+             " watercolor, paint-by-numbers, origami and phone photography. Skill comes from regular "
+             "practice rather than talent, so expect wobbly first projects and enjoy how quickly they "
+             "improve.",
+     "improve": "Practice a little and often, say 20 minutes most days, and work on one skill at a time. "
+                "Copy work you admire to see how it's done, take a class or a structured online course, "
+                "share your work in a group for feedback, and keep old projects to see how far you've "
+                "come.",
      "ask": ""},
 ]

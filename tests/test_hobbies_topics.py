@@ -256,5 +256,17 @@ class FirstQuestionTest(HobbyTopicCase):
         self.avoids("hobbies.music", ["I'm interested in tennis. How do I find people to play with?"])
 
 
+class FollowUpFacetTest(HobbyTopicCase):
+    def test_cost_hard_time_improve_and_benefits(self):
+        self.lands("hobby.creative.cost", ["I want to start a creative hobby, but is it expensive?"])
+        self.lands("hobby.instrument.cost", ["I'm interested in learning an instrument. How much does it cost?"])
+        self.lands("hobby.cooking.time", ["I'm curious about cooking. How long does it take to learn?"])
+        self.lands("hobby.video_games.hard", ["I'm interested in gaming as a hobby. Is it hard to get into?"])
+        self.lands("hobby.drawing.improve", ["I've started drawing for fun. How can I get better?"])
+        self.lands("hobby.baking.cost", ["I'm interested in baking as a hobby. Is it expensive?"])
+        self.lands("hobby.cooking.take", ["I'm interested in cooking as a hobby. What are the benefits?"])
+        self.avoids("hobby.", ["My doctor wants me on statins. What are the benefits?"])
+
+
 if __name__ == "__main__":
     unittest.main()

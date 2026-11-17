@@ -63,6 +63,12 @@ HOBBIES = [
                  "fabric scissors, pins, a seam ripper, a measuring tape, an iron, cotton fabric and "
                  "all-purpose polyester thread are all you need. Start with straight-seam projects like "
                  "pillowcases and tote bags.",
+     "cost": "A beginner sewing machine like the Brother CS7000X or Singer Heavy Duty 4423 costs about "
+             "$150 to $250, plus about $30 for scissors, pins, a seam ripper and thread. Cotton fabric "
+             "costs $5 to $15 a yard, and thrifted sheets and clothes are cheap practice material.",
+     "time": "You can sew a simple pillowcase or tote bag in your first afternoon, and most beginners "
+             "make a basic skirt or pajama pants within a month. Fitted garments like collared shirts "
+             "take several months of practice.",
      "ask": "Do you have a sewing machine yet?"},
     {"id": "embroidery",
      "names": ["embroidery", "embroider", "embroidering", "hand embroidery"],
@@ -287,6 +293,13 @@ HOBBIES = [
                  "cordless drill and driver, a few clamps, a set of chisels, sandpaper or a random orbit "
                  "sander, wood glue, and safety glasses and hearing protection cover most beginner "
                  "projects. Buy tools as projects need them rather than all at once.",
+     "cost": "You can start for about $200 to $300 with hand tools, a cordless drill, a few clamps and "
+             "sandpaper, and pine boards are cheap for practice. A table saw, router and dust collection "
+             "cost much more, so many beginners use the big tools at a makerspace or community workshop "
+             "first.",
+     "time": "A simple first project like a cutting board or a box takes a weekend, and most beginners "
+             "can build a small shelf or side table within a few months. Fine joinery like dovetails "
+             "takes a year or more of practice.",
      "ask": "What would you like to build first?"},
     {"id": "whittling",
      "names": ["whittling", "whittle", "wood carving", "woodcarving", "carving wood", "spoon carving", "carve wood"],
