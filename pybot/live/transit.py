@@ -55,9 +55,9 @@ NEEDS = [
              r"(?:get|getting) to (?:the )?(?:city cent(?:er|re)|town cent(?:er|re)|downtown)"],
      "not": [r"options", r"airport", r"around", r"abroad", r"flights?", r"fly", r"plane"],
      "answers": [
-         "It depends on where you're starting, so put your start and destination into Google Maps or your transit "
-         "app, which compares driving, transit, cycling and walking times for right now. At rush hour, the train or "
-         "metro is often faster into a city center than driving, since you skip traffic and parking.",
+         "I can't see where you're starting from, but if you enter both addresses, Google Maps or your transit app "
+         "compares driving, transit, cycling and walking times for right now. At rush hour, a train or metro is "
+         "usually quicker into a city center than driving, since you skip traffic and parking.",
      ]},
     {"id": "transit.flights",
      "any": [r"airlines?", r"flights?", r"airfares?", r"plane tickets?", r"fly (?:from|to|out of)", r"direct flights?",

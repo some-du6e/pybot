@@ -127,6 +127,8 @@ class NearMissTest(unittest.TestCase):
         "What's a popular show right now?",
         "What are the most famous music festivals?",
         "How does the stock market work?",
+        "How do airlines decide ticket prices?",
+        "Why do concert ticket prices change so much?",
         "How do I get a refund for a cancelled flight?",
         "How do I open a bank account?",
         "How do I keep my dog calm during storms?",

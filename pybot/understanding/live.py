@@ -40,7 +40,7 @@ _LOCAL = _rx(r"near me|nearby|nearest|closest|close to me|around me|around here|
 _LOCAL_WORD = _rx(r"local")
 _TRAVEL = _rx(r"trip|travel\w*|visit\w*|vacation|holiday|abroad|souvenirs?|tourists?|japan|italy|france|spain|mexico|china|india")
 
-# Facts that change by the hour or are only known to a business.
+# Facts that change by the hour, or are only known to a business or to the user's own accounts.
 _ALWAYS = _rx(
     # weather data
     r"forecast\w*|current weather|current temperature|temperature (?:outside|today|tonight|tomorrow|right now)"
@@ -63,10 +63,11 @@ _ALWAYS = _rx(
     r"|bus fare|train fare|fares?|admission|ticket prices?|tickets? cost|price of (?:the )?tickets?"
     r"|how much (?:are|is|do|does)(?: the)? (?:tickets?|admission|entry|entrance)"
     r"|showtimes?|opening hours|opening times?|closing time|business hours|store hours|hours of operation|open today|still open"
-    r"|open late|still available|(?:open|close)s? on (?:sundays?|saturdays?|holidays|weekends)"
-    r"|what time does (?:the )?(?!sun )\w+(?: \w+){0,3} (?:leave|arrive|depart|start)"
-    r"|open (?:on )?(?:sundays?|saturdays?|holidays?|christmas|thanksgiving|new year's day|labor day|memorial day|right now|late tonight)"
-    r"|what time does (?:the )?(?!sun )\w+(?: \w+){0,3} (?:open|close)|when does (?:the )?(?!sun )\w+(?: \w+){0,3} (?:open|close)"
+    r"|open late|still available|closes? on (?:sundays?|saturdays?|holidays?|weekends)"
+    r"|open (?:on )?(?:sundays?|saturdays?|holidays?|weekends|christmas|thanksgiving|new year's day|labor day|memorial day"
+    r"|right now|late tonight)"
+    r"|what time does (?:the )?(?!sun )\w+(?: \w+){0,3} (?:open|close|leave|arrive|depart|start)"
+    r"|when does (?:the )?(?!sun )\w+(?: \w+){0,3} (?:open|close)"
     r"|next (?:bus|train|game|match|show|flight|tram|ferry|episode|subway|metro|home game)|when is the next|when does the next"
     r"|last (?:bus|train|tram|ferry|subway|metro)|(?:bus|train|tram|ferry|subway|metro) (?:schedule|timetable|times)"
     r"|(?:bus|train|tram|ferry|subway|metro|flight|plane)s? (?:running (?:late|on time)|delayed|late|on time|cancel\w*)"
@@ -123,7 +124,8 @@ _STATED = re.compile(r"^(?:it is|it was|it has been|it will be|it looks like|it 
 
 # Asks about how a thing works or what it is: "How do weather forecasts work?", "What is an
 # exchange rate?", "Why does it rain?".
-_CONCEPT = re.compile(r"^(?:how (?:do|does|is|are|can|could) (?:\w+ ){0,5}(?:work|made|measured|calculated|predicted|determined|formed|form)\b"
+_CONCEPT = re.compile(r"^(?:how (?:do|does|is|are|can|could) (?:\w+ ){0,5}(?:work|made|measured|calculated|predicted|determined|formed|form"
+                      r"|decide|set|price|chosen|named|change|vary)\b"
                       r"|why (?:do|does|is|are|did|do we|does it) |what (?:causes|determines|affects|makes) "
                       r"|what (?:does|do) (?:\w+ ){1,4}mean\b|what (?:is|are) (?:a|an) \w+(?: \w+)? \??$)")
 
