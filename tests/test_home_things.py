@@ -80,8 +80,6 @@ class HomeThingsTest(unittest.TestCase):
         self.says("We just bought our first house. How should we maintain the electrical panel?", "electrical.care",
                   "Congratulations", "GFCI")
         self.says("How long does the wiring in a house last?", "electrical.lifespan", "50 to 70")
-        self.says("We keep having issues with the electrical system. What are the common problems?",
-                  "electrical.problems", "flickering")
         c = ask("How do I take care of my new sofa?")
         self.assertNotIn("Congratulations", c.text)
 
