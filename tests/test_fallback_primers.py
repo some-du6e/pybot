@@ -4,6 +4,7 @@ invented, never dev prompts."""
 
 import unittest
 
+from pybot import Bot
 from tests.test_fallback import propose, topic_id
 
 # (old one-question text, asks that used to get it and must not any more)
@@ -37,6 +38,14 @@ OLD_SPECIFICS = [
         "What's the longest-running show on Broadway?",
         "How can we get cheaper tickets to a Broadway musical?",
         "We love musicals. What should we see in London's West End?"]),
+    ("Small habits keep a home in good shape", [
+        "I want to make my home feel more welcoming. Any ideas?",
+        "What plants are safe to keep in the house with cats?",
+        "We're hosting a big family dinner at our house on Sunday. What should I cook?"]),
+    ("The biggest upgrades for home cooking", [
+        "What should I keep in my kitchen for emergencies?",
+        "My kitchen is tiny. How can I cook more efficiently?",
+        "We eat dinner really late most nights. Is that bad?"]),
     ("Keep your system and apps updated", [
         "Can I take snacks through airport security?",
         "How long are the security lines at airports usually?",
@@ -85,6 +94,9 @@ ROUTES = [
     ("We're starting a book club at work. Any tips?", "hobbies.book_club"),
     ("The hem on my skirt came loose. How do I fix it?", "hobbies.sewing_repair"),
     ("My niece wants to write a poem for her mom. Where should she start?", "hobbies.poetry"),
+    ("Any tips for making my meals taste better?", "cooking.improve"),
+    ("I want to be a better cook for my family. What matters most?", "cooking.improve"),
+    ("My home-cooked food always comes out bland. Any advice?", "cooking.improve"),
     ("Which film has made the most money at the box office?", "ent.movie_records"),
     ("What's the best-selling video game ever?", "ent.game_records"),
     ("What's the longest-running TV series?", "ent.tv_records"),
@@ -97,6 +109,8 @@ ROUTES = [
 NOT_ROUTES = [
     ("My neighbor plays loud music every night. What can I do?", "music.hearing"),
     ("Is cooking easier than baking?", "music.instrument_choice"),
+    ("How can I make my coffee taste better?", "cooking.improve"),
+    ("How can I make tap water taste better?", "cooking.improve"),
     ("How do I tune up my bike for spring?", "music.tuning"),
     ("I'm sending my son to summer camp. What should he pack?", "travel.camping_gear"),
     ("How do I pay off my credit card debt?", "travel.money"),
@@ -125,6 +139,14 @@ class PrimerTest(unittest.TestCase):
     def test_near_misses_stay_out(self):
         for msg, wrong in NOT_ROUTES:
             self.assertNotEqual(topic_id(msg), wrong, msg)
+
+    def test_room_words_lend_no_home_follow_up(self):
+        # a room word alone ("bedroom", "kitchen") picked the old home default, whose question
+        # then closed sleep, cooking and parenting answers
+        for msg in ("I'm having trouble sleeping. How can I make my bedroom better for sleep?",
+                    "My toddler won't stay in her bedroom at night. What can I do?",
+                    "I'm cooking in a small kitchen for a big family. Any tips?"):
+            self.assertNotIn("Which room or project", Bot(seed=0).respond(msg).text, msg)
 
     def test_lists_of_picks_do_not_answer_other_asks(self):
         # a fact ask a list can't answer gets the honest reply, not a list of films or shows

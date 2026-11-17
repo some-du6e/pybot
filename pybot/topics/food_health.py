@@ -134,8 +134,12 @@ TOPICS = [
      "ask": "Do you prefer sweet or savory toppings?"},
 
     # ---- Cooking ----
-    {"id": "cooking.general",
-     "any": ["cook", "cooking", "recipe*", "bake", "baking", "kitchen", "chef*", "dinner", "meal*"],
+    # No cooking.general: its tip only answered "how do I cook better", so it lives in cooking.improve.
+    {"id": "cooking.improve",
+     "any": ["better cook", "good cook", "great cook", "better at cooking", "improve my cooking", "improve at cooking",
+             "cooking skill*", "cook better", "level up my cooking", "cooking tips", "tips for cooking", "home cook*",
+             "bland", "more flavor*", "more flavour*", "tastes better", "taste better", "tastier"],
+     "also": [["cook", "cooking", "cooked", "food", "meal", "meals", "dish", "dishes", "recipe", "recipes", "cooks"]],
      "tip": "The biggest upgrades for home cooking are seasoning properly with salt and a little acid like lemon or vinegar, preheating the pan, not overcrowding it, and tasting as you go. A sharp knife and a trusted recipe site like Serious Eats or BBC Good Food help a lot.",
      "ask": "What are you planning to cook?"},
     {"id": "cooking.beginner",

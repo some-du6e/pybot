@@ -10,7 +10,7 @@ home.plumbing keeps "running toilet". `not` lists still see the plain text.
 
 SENSES rows are (forms, areas, contexts):
   forms     the word's forms, space separated
-  areas     topic-id prefixes that use the usual sense ("fitness.", "home.general"); () = all
+  areas     topic-id prefixes that use the usual sense ("fitness.", "travel.mountains"); () = all
   contexts  regex fragments on the normalized message (lowercase, "do not" for "don't",
             "-" as a space) in which "@" stands for one of the forms; whole words only
 
@@ -395,21 +395,6 @@ SENSES = [
         r"@ (?:shed|sheds|party|parties|furniture|wedding|weddings|gnome|gnomes|state|salad|salads|hose"
         r"|hoses|ornament|ornaments|bench|benches|decor|lights|tour|tours|centre|center|centres|centers"
         r"|snake|snakes|variety)",
-    )),
-
-    # Home as the place you are ("at home", "work from home", "home remedies"): the Home
-    # area's general upkeep tip does not answer these.
-    ("home homes", ("home.general",), (
-        r"(?:at|from|back|get|got|getting|come|came|coming|go|went|going|head|heading|drive|driving|drove"
-        r"|walk|walking|ride|riding|bring|brought|bringing|take|took|taking|send|sent|stay|stayed|stays"
-        r"|staying|left|leave|leaving|arrive|arrived|arriving|fly|flying|flew|move back|moved back|way|feel at"
-        r"|nursing|care|retirement|funeral|foster|group|away from|far from|close to|leave the|leaving the"
-        r"|out of the) @",
-        r"@ (?:remedy|remedies|workout|workouts|gym|gyms|exercise|exercises|school|schooling|schooled"
-        r"|schooler|schoolers|run|runs|team|game|games|page|pages|screen|screens|button|country|countries"
-        r"|town|towns|cooked|cooking|cook|made|alone|sick|depot|goods|base|video|videos|movie|movies"
-        r"|theater|theatre|cinema|studio|recording|brewing|brew|birth|births|visit|visits|care|health|nurse"
-        r"|nurses|test|tests|kit|kits|economics|assistant|automation)",
     )),
 
     # Working out a plan or a problem, things working out: not exercise.

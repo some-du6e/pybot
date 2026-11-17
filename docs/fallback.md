@@ -95,6 +95,11 @@ the opening word). `tests/test_fallback_primers.py` lists asks that must not get
 - A fact slot on a tip topic also takes its when / how many / why asks: a theme-park fact slot
   turned "best time to visit" into visitor records (1 val reply worse), and a concert-length
   slot cost 2. Add one only when its facts answer those asks too.
+- An area default (`.general`) is a parent too, and its question closes knowledge answers that
+  have none. home.general (a room word alone also turns up in sleep, cooking and pet asks) and
+  cooking.general (its tip only answered "how do I cook better", now `cooking.improve`) were
+  removed: val 5 better, 0 worse. Metered one at a time, the health, family, shop, fitness and
+  work defaults help (removing each made 1 to 4 val replies worse), so keep those.
 - Keep the parent's follow-up on a subtopic unless the new one is clearly better: knowledge and
   examples answers close with the topic's `ask`, and terse new asks made 3 val replies worse.
 - Find where val traffic is before rewriting: filter an area out of TOPICS at the end of its

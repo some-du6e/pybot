@@ -217,10 +217,8 @@ TOPICS = [
      "ask": "How many people are coming?"},
 
     # ---- Home ----
-    {"id": "home.general",
-     "any": ["home", "house", "apartment", "living room", "bedroom", "bathroom", "kitchen", "furniture", "garage", "backyard", "yard", "household"],
-     "tip": "Small habits keep a home in good shape: a 15-minute daily tidy, a weekly clean of the kitchen and bathroom, and a seasonal check of filters, smoke alarms and gutters. For bigger projects, set a budget and get two or three quotes.",
-     "ask": "Which room or project are you working on?"},
+    # No home.general: a room word alone ("bedroom", "kitchen") also turns up in sleep, cooking and
+    # pet asks, and the area's upkeep tip answered none of them; val did better without it (docs/fallback.md).
     {"id": "home.cleaning_schedule",
      "any": ["cleaning schedule", "cleaning routine", "clean my house", "clean the house", "house cleaning", "chores", "cleaning tips", "keep my house clean", "keep the house clean"],
      "tip": "Split it into daily jobs (dishes, wipe counters, a 10-minute tidy), weekly ones (bathrooms, vacuum and mop, change sheets, dust) and monthly ones (fridge, oven, windows, baseboards). Giving each room its own day keeps any single day from feeling overwhelming.",
