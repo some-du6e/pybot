@@ -26,6 +26,83 @@ NOT_GIFT = ["for myself", "treat myself", "myself", "my dog", "my cat", "my pupp
 _ASK_ROWS = ("shopping.gift.teacher", "shopping.gift.boss", "shopping.gift.card_ideas")
 
 
+def _recipient(turn):
+    """"kid", "office" or "" for whoever the gift is for, so a time or money row still fits them."""
+    if turn.has_any(KID_RECIPIENT):
+        return "kid"
+    if turn.has_any(("coworker", "coworkers", "co worker", "colleague", "colleagues", "boss", "secret santa",
+                     "white elephant", "gift exchange", "office", "teacher")):
+        return "office"
+    return ""
+
+
+def _last_minute(turn, ctx):
+    who = _recipient(turn)
+    if who == "kid":
+        return ("For a child's gift in a hurry, one Target or toy-store run covers it: a LEGO set, a craft or slime "
+                "kit, a board game like Uno or Spot It!, or a book plus a small toy, with a gift bag and card from "
+                "the same aisle. Order online for pickup and it's often ready within an hour or two.")
+    if who == "office":
+        return ("Quick office gifts that still feel thoughtful: a coffee shop or lunch e-gift card, good chocolates, a "
+                "small plant, or a nice mug with tea or coffee, all easy to grab on the way in. An e-gift card can be "
+                "sent in minutes if you're out of time completely.")
+    return ("When time's short, go digital or local: an e-gift card to a favorite store or restaurant, a subscription "
+            "like Spotify, Audible or MasterClass, or tickets or a voucher for an experience can all be sent in "
+            "minutes. For something to unwrap, use Amazon same-day delivery or order online for pickup at Target, or "
+            "grab flowers, good chocolates and a candle, and add a heartfelt card.")
+
+
+def _amount(turn):
+    for w in turn.words:
+        if w.isdigit() and 3 <= int(w) <= 1000:
+            return int(w)
+    return None
+
+
+def _budget(turn, ctx):
+    who, n = _recipient(turn), _amount(turn)
+    if who == "kid":
+        return ("Kids are easy to please on a budget: a small LEGO or craft kit, a chapter book or graphic novel like "
+                "Dog Man, play-dough or slime, a card game like Uno or Spot It!, bubbles and sidewalk chalk, or a "
+                "stuffed animal, most for $10 to $20. Add a homemade card they can keep.")
+    if who == "office":
+        return ("Office-friendly gifts under $20 or so: a nice mug with good coffee or tea, a small succulent, gourmet "
+                "chocolates, a cafe gift card, a candle or a quality notebook and pen. For a gift exchange, stick to "
+                "the group's limit.")
+    if n is not None and n <= 25:
+        return ("Lovely gifts for $%d or less: a framed photo of you two, a box of favorite snacks or candy, cozy socks "
+                "with hot cocoa, a small plant or succulent, a paperback by an author they love, a scented candle, or "
+                "a homemade coupon book. A handwritten card makes any of them feel bigger." % n)
+    if n is not None and n <= 60:
+        return ("Good gifts for up to $%d: a nice candle or skincare set, a book plus a bookstore gift card, a cozy "
+                "throw blanket, a plant in a pretty pot, an insulated tumbler like a Stanley or Hydro Flask, a photo "
+                "book, or a class or movie-night voucher. A handwritten card matters more than the price." % n)
+    if n is not None:
+        return ("With up to $%d you can get something special: wireless earbuds, a cashmere-blend scarf, a quality "
+                "skincare set, an everyday piece of jewelry, a cooking or pottery class, or concert tickets. One gift "
+                "tied to what they love beats several small ones." % n)
+    return ("Thoughtful gifts don't have to cost much: a framed photo or small photo book, favorite snacks in a "
+            "homemade gift box, a plant, a paperback by an author they love, cozy socks with hot cocoa, a playlist "
+            "with a handwritten letter, or a coupon book of things you'll do together. Homemade baked treats are "
+            "always welcome.")
+
+
+def _send(turn, ctx):
+    body = ("at checkout, enter their address for shipping and tick 'this is a gift'. Amazon, Target and most big "
+            "stores then add your gift message, leave the price off the packing slip and can include a gift receipt "
+            "or gift wrap. Order a few days early and track it; Etsy sellers and local florists or bakeries can "
+            "deliver something with a handwritten note too.")
+    if turn.qtype == "yesno":
+        return "Yes: " + body
+    return body[0].upper() + body[1:]
+
+
+_WRAP = ("Cut paper that reaches about two-thirds up each side of the box, fold the long edge under for a clean line, "
+         "and tape the seam along the bottom. Fold the ends in like a triangle and use double-sided tape so none "
+         "shows. A ribbon tied both ways and a sprig of greenery make it look polished; for odd shapes, use a gift "
+         "bag with tissue.")
+
+
 def _interest(id_, phrases, answer, extra_not=(), ask="What's your budget?"):
     return {"id": "shopping.gift." + id_, "any": phrases, "also": [GIFT], "not": NOT_GIFT + list(extra_not),
             "weight": 0.1, "answers": [answer], "ask": ask}
@@ -401,10 +478,7 @@ ENTRIES = [
              "wrapping a gift", "wrapping a present", "wrapping gifts", "wrapping presents", "gift wrap",
              "gift wrapping", "wrap it nicely", "wrap something"],
      "not": ["wrapping paper on sale", "cheapest", "where can i buy"],
-     "answers": ["Cut paper that reaches about two-thirds up each side of the box, fold the long edge under for a "
-                 "clean line, and tape the seam along the bottom. Fold the ends in like a triangle and use double-sided "
-                 "tape so none shows. A ribbon tied both ways and a sprig of greenery make it look polished; for odd "
-                 "shapes, use a gift bag with tissue."],
+     "answers": [_WRAP],
      "ask": ""},
     {"id": "shopping.gift.regift",
      "any": ["regift", "regifting", "regifted", "re gift", "re gifting", "pass on a gift", "give away a gift",
@@ -430,7 +504,9 @@ ENTRIES = [
      "any": ["gift card or", "gift card instead", "a gift card or", "or a gift card", "or just a gift card",
              "gift cards impersonal", "gift card impersonal", "gift card tacky", "gift cards tacky", "is a gift card",
              "are gift cards", "giving a gift card", "give a gift card", "get a gift card", "just get a gift card"],
-     "also": [["or", "instead", "impersonal", "tacky", "lazy", "okay", "ok", "rude", "better", "should i"]],
+     "also": [["or", "instead", "impersonal", "tacky", "lazy", "okay", "ok", "rude", "better", "should i",
+               "good idea", "bad idea", "good gift", "a good choice", "thoughtful", "personal enough", "appropriate",
+               "acceptable", "too impersonal", "enough"]],
      "not": ["expire", "expires", "expiration", "balance", "scam", "scams", "lost"],
      "answers": ["A physical gift feels more personal when you know what they love; a gift card is better when you're "
                  "unsure, or they're saving for something specific. A nice middle ground is a gift card to a favorite "
@@ -457,6 +533,104 @@ ENTRIES = [
                  "bought or last loaded, and inactivity fees are limited, though some states protect you even more. "
                  "Treat them like cash: register them if the store lets you, keep the receipt, and use them while "
                  "the store is still around."],
+     "ask": ""},
+
+    # How to get or give a gift rather than what it is: time, money, homemade, baskets, wrapping, sending, the card.
+    {"id": "shopping.gift.last_minute",
+     "any": ["last minute", "forgot", "forgotten", "tomorrow", "today", "tonight", "in a hurry", "running out of time",
+             "no time", "short on time", "short notice", "quick gift", "quick gifts", "quick ideas", "same day",
+             "in a rush"],
+     "also": [GIFT],
+     "not": NOT_GIFT + ["wedding", "registry", "card balance"],
+     "weight": 0.1,
+     "answers": [_last_minute],
+     "ask": ""},
+    {"id": "shopping.gift.budget",
+     "any": ["tight budget", "on a budget", "small budget", "low budget", "limited budget", "budget friendly",
+             "cheap", "inexpensive", "affordable", "not much money", "do not have much money", "not a lot of money",
+             "broke", "low cost", "without spending much", "without spending a lot", "without breaking the bank",
+             "for under", "dollars or less", "or less"]
+            + ["under %d" % n for n in (5, 10, 15, 20, 25, 30, 40, 50, 75, 100)]
+            + ["less than %d" % n for n in (5, 10, 15, 20, 25, 30, 40, 50, 75, 100)],
+     "also": [GIFT],
+     "not": NOT_GIFT + ["wedding", "registry", "how much should i spend", "how much to spend"],
+     "weight": 0.1,
+     "answers": [_budget],
+     "ask": ""},
+    {"id": "shopping.gift.homemade",
+     "any": ["diy", "do it yourself", "homemade", "home made", "handmade", "hand made", "make myself",
+             "make it myself", "make her something", "make him something", "make them something", "make something",
+             "make a gift", "make my own", "what can i make", "what should i make", "something i can make",
+             "something to make", "things i can make", "crafty", "handcrafted"],
+     "also": [GIFT + ["birthday", "christmas", "mother's day", "father's day", "valentine's", "anniversary"]],
+     "not": NOT_GIFT + ["dinner", "lunch", "breakfast", "brunch", "cake", "dessert", "recipe", "recipes", "cook",
+                        "party", "decorations", "card", "cards", "money", "make money", "make friends"],
+     "weight": 0.1,
+     "answers": ["Homemade gifts that feel special: a photo book or a jar of notes about favorite memories, baked "
+                 "treats or jam in a pretty jar, a hand-poured candle or bath salts, a knitted scarf, a framed print "
+                 "of a place that matters to you both, or a coupon book of things you'll do together. Tie it to a "
+                 "shared memory or inside joke; personal beats perfect."],
+     "ask": "What are they into these days?"},
+    {"id": "shopping.gift.basket",
+     "any": ["gift basket", "gift baskets", "gift box", "gift boxes", "gift hamper", "gift hampers", "hamper",
+             "hampers", "care package", "care packages", "pamper box", "self care box", "self care basket",
+             "spa basket", "basket of"],
+     "also": [GIFT + ["make", "put in", "fill", "build", "assemble", "ideas", "theme"]],
+     "not": NOT_GIFT + ["picnic", "laundry", "basketball", "easter egg hunt"],
+     "weight": 0.1,
+     "answers": ["Pick a theme they love, like a spa night, movie night, coffee break or baking day, then build it "
+                 "around one main gift (a cozy blanket, a nice mug or a candle) with four to six smaller treats, "
+                 "padded with tissue or crinkle paper. Wrap it in cellophane with a ribbon and a handwritten tag: a "
+                 "movie-night basket might hold popcorn, candy, fuzzy socks and a streaming gift card."],
+     "ask": ""},
+    {"id": "shopping.gift.wrap_it",
+     "any": ["wrap it", "wrap this", "wrap them", "how to wrap", "how do i wrap", "how should i wrap",
+             "best way to wrap", "way to wrap", "wrapping ideas", "creative wrapping", "wrap it nicely",
+             "wrap it up nicely", "wrapping paper", "present it nicely"],
+     "also": [GIFT + ["birthday", "christmas"]],
+     "not": ["ankle", "wrist", "knee", "bandage", "sprain", "hair", "hands", "burrito", "sandwich", "food",
+             "leftovers", "meeting", "presentation", "speech", "essay", "where can i buy", "on sale", "cheapest"],
+     "answers": [_WRAP],
+     "ask": ""},
+    {"id": "shopping.gift.special",
+     "any": ["make it special", "make it more special", "make the gift special", "make it extra special",
+             "make it memorable", "make it meaningful", "make it more meaningful", "more meaningful", "more personal",
+             "make it personal", "make it feel special", "personal touch", "thoughtful touch", "special touch",
+             "stand out", "unforgettable", "how should i give it", "how should i give", "how to give it",
+             "best way to give", "present it"],
+     "also": [GIFT],
+     "not": NOT_GIFT + ["wedding", "registry"],
+     "answers": ["Make it personal: wrap it with care, add a handwritten card about a favorite memory or what they mean "
+                 "to you, and give it in person, maybe over their favorite meal or with a small surprise like flowers "
+                 "or a cupcake. Tying the gift to an inside joke, or pairing it with something you'll do together, is "
+                 "what people remember."],
+     "ask": ""},
+    {"id": "shopping.gift.send",
+     "any": ["delivered to her", "delivered to him", "delivered to them", "deliver it to her", "deliver it to him",
+             "deliver it to them", "send it to her", "send it to him", "send it to them", "ship it to her",
+             "ship it to him", "ship it to them", "ship it directly", "send it directly", "have it delivered",
+             "have it shipped", "get it delivered", "send a gift", "send gifts", "mail a gift", "ship a gift",
+             "ship gifts", "send her a gift", "send him a gift", "send them a gift", "send a present", "mail it",
+             "gift message", "gift note", "gift receipt", "include a note", "add a note", "add a message",
+             "hide the price", "a different address", "another address", "her address", "his address"],
+     "also": [GIFT],
+     "not": NOT_GIFT + ["return", "returning", "exchange", "refund", "card balance"],
+     "answers": [_send],
+     "ask": ""},
+    {"id": "shopping.gift.card_message",
+     "any": ["what should i write", "what to write", "what do i write", "what can i write", "what should i say in",
+             "what to say in", "write in the card", "write in her card", "write in his card", "write in their card",
+             "write in a card", "write in a birthday card", "write in the birthday card", "write on the card",
+             "card message", "birthday message", "message for the card", "message in the card", "note to go with",
+             "sign the card"],
+     "also": [["card", "cards", "note", "gift", "gifts", "present", "presents", "birthday"]],
+     "not": ["cover letter", "essay", "resume", "email", "speech", "eulogy", "toast", "sympathy", "condolence",
+             "condolences", "funeral", "thank you card", "thank you note", "thank you notes", "business card",
+             "report card", "credit card", "postcard", "wedding", "graduation", "bio", "profile", "dating"],
+     "answers": ["Keep it short and personal: a warm wish, one specific memory or thing you love about them, and a hope "
+                 "for the year ahead. For example: 'Happy birthday! I still laugh about our disastrous camping trip, "
+                 "and I'm so lucky to have you. Here's to your best year yet.' Two or three lines in your own words "
+                 "mean more than a long poem."],
      "ask": ""},
 ]
 
