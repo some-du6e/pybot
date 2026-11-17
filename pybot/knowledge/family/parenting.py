@@ -292,7 +292,8 @@ ENTRIES = [
              "adoption work", "how to adopt", "how do i adopt", "how do we adopt", "foster to adopt",
              "adopt from foster care", "adopting from foster care", "international adoption", "adopting a kid",
              "adopt a kid", "thinking about adoption", "thinking about adopting"],
-     "not": ["dog", "dogs", "puppy", "cat", "cats", "kitten", "pet", "pets", "rescue", "shelter", "animal*"],
+     "not": ["dog", "dogs", "puppy", "puppies", "cat", "cats", "kitten*", "kitty", "pet", "pets", "rescue", "shelter",
+             "animal*", "rabbit*", "bunny", "bunnies", "hamster*", "guinea pig*", "bird*", "horse*"],
      "answers": ["There are three main routes: adopting from foster care, which costs little or nothing and has many "
                  "older kids waiting, domestic infant adoption through an agency or attorney, and international "
                  "adoption. Each involves an application, a home study with background checks, training, a match "

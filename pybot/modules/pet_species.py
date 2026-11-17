@@ -52,10 +52,22 @@ _FOODS = (r"(fruits?|vegetables?|veggies?|apples?|bananas?|carrots?|lettuce|grap
           r"|mealworms|worms|insects|bugs|hay|grass|straw|apple seeds)")
 _FILL = (r"((a|an|some|any|the|little|bit|of|few|piece|pieces|small|amount|tiny|slice|slices|bite|bites|raw|cooked"
          r"|plain|fresh|frozen|dried|canned|boiled|baked|unseasoned|human|my|our) ){0,5}")
+# Things a "what kind of ..." ask can be about that are not a breed or species.
+_NOT_BREED = (r"(?! of (toys?|foods?|treats?|cages?|bedding|litter|tanks?|hay|pellets?|seeds?|substrate|lights?|lamps?|filters?"
+              r"|bowls?|beds?|brush\w*|shampoo\w*|leash\w*|collars?|harness\w*|carriers?|crates?|hutch\w*|enclosures?|perch\w*"
+              r"|wheels?|chews?|vets?|insurance|supplies|accessories|things|stuff|games?|activities|exercises?|plants?"
+              r"|vegetables?|veggies|fruits?|diets?|kibble|wet food|dry food|care|grooming|training|clothes|houses?|music"
+              r"|scratch\w*|posts?|trees?|habitats?|homes?|setups?|heat\w*|water|nutrition|supplements?|vitamins?|exercise)\b)")
 ASPECTS = [
     ("rental", [r"pet friendly (apartments?|rentals?|housing|homes?|places?|buildings?|hotels?|condos?|flats?|cities)",
                 r"landlords?", r"\blease\b", r"\brent(al|als|ing)?\b", r"(apartments?|rentals?|buildings?|places?) (that|which)"
                 r" allow", r"allow (pets|dogs|cats)"]),
+    # Before "choosing", which also matches "cheapest pet": the pet row answers which pets cost least.
+    ("budget", [r"(cheap|cheapest|cheaper|affordable|inexpensive|low cost|budget friendly) (\w+ )?(pets?|animals?|options?)\b"
+                r"(?! (food|insurance|toys?|supplies|beds?|carriers?|sitters?))",
+                r"(tight|small|limited|low|student) budget", r"on a budget",
+                r"(cheap|cheapest|cheaper|inexpensive|affordable) to (own|keep|have|care for|look after|feed|maintain)",
+                r"(do not|can not) (have|spend|afford) (a lot of|much|lots of) money"]),
     ("choosing", [r"(what|which) (kind |type |sort |breed )?(of )?(pets?|animals?)\b(?! (food|insurance|sitter|toys?))",
                   r"\bbest pets?\b", r"(good|great|right|ideal|perfect|best) pets? for (me|us|someone|a|my|our|people)",
                   r"(cheap|cheapest|affordable|inexpensive|low cost) (\w+ )?(pets?|animals?|options?)",
@@ -68,6 +80,31 @@ ASPECTS = [
                     r"|good|best|right|reputable|trust\w*) (\w+ ){0,2}(vets?|veterinarians?|animal (hospital|clinic)s?)\b"]),
     ("groomer", [r"groomers?\b", r"grooming (salon|service|appointment)s?", r"(professional|mobile) groom\w*"]),
     ("foster", [r"\bfoster\w*"]),
+    # Adoption asks the pet row answers one by one; the catch-all "adopt" below has a "" cell.
+    ("adopt_fee", [r"adoption (fees?|costs?|prices?)", r"(fees?|costs?|price) (of|for|to) adopt\w*",
+                   r"how much (\w+ ){0,3}(to adopt|adopting|adoption)", r"(adopt\w*|adoption) (\w+ ){0,3}(cost|costs|expensive|free)\b",
+                   r"what (does|do) (the |an |a )?(adoption )?fees? (cover|include|pay for)"]),
+    ("adopt_where", [r"where (can|do|should|could|would) (i|we) (find|get|look for|go to|look) (a |an |some |the )?(\w+ )?"
+                     r"(pets?|dogs?|cats?|puppy|puppies|kittens?|rabbits?|bunny|bunnies|animals?|rescues?|shelters?)\b"
+                     r"(?! (food|toys?|supplies|friendly|insurance|sitters?|groom\w*|vets?|beds?|treats?|clothes|products?"
+                     r"|stores?|shops?|parks?|trainers?|walkers?))",
+                     r"where (can|do|should|could|would) (i|we) adopt", r"where to (adopt|find (a |an )?(pet|rescue|shelter))",
+                     r"(pets?|animals?|dogs?|cats?|puppies|kittens|rabbits?) (that are )?(up )?for adoption",
+                     r"adoption (websites?|sites?|centers?|centres?|agenc\w+)",
+                     r"(find|finding) (a |the |good |local )?(animal )?(shelters?|rescues?|rescue groups?)"]),
+    ("adopt_questions", [r"questions? (should |to |do |can |would |must |might )?(i |we )?(ask|be asking|bring up)"
+                         r"(?! (\w+ ){0,3}(vets?|veterinarians?|groomers?|sitters?|trainers?|walkers?|breeders?|doctor))",
+                         r"what (should|do|can|would) (i|we) ask (the |a |an )?(shelter|rescue|staff|foster|adoption)"]),
+    ("adopt_process", [r"how (do|can|would|should|could) (i|we) (go about )?adopt\w*",
+                       r"adoption process", r"process (of|for|to) adopt\w*", r"(steps|requirements?) (of|for|to) adopt\w*",
+                       r"adoption (applications?|requirements?|steps)", r"how (does|do|would|will) (the )?(adoption|adopting)"
+                       r"( process)? work", r"(what|how) (is|does) (the )?adoption (like|work|involve)",
+                       r"what (does|do|is) adopt\w* (\w+ ){0,3}(involve|like)", r"(apply|application) (to|for) adopt\w*",
+                       r"home (visits?|checks?|inspections?)"]),
+    ("ready", [r"(am|are) (i|we) ready", r"(know|tell) (if|whether|when) (i am|we are|i will be|we will be) ready",
+               r"ready (for|to (get|adopt|have|own|take care of|care for)) (a |an |my first |our first )?(\w+ )?(pets?|dogs?|cats?"
+               r"|puppy|kitten|animal)", r"(right|good) time to (get|adopt)",
+               r"responsib\w+ (enough )?(for|to (have|own|get|take care of)) (a |an )?(pet|dog|cat|puppy|kitten)"]),
     ("adopt", [r"(where|how) (can|do|should|would|could) (i|we) (go to )?adopt", r"adoption (process|fees?|application\w*"
                r"|requirements?|websites?|sites?|agenc\w+|centers?|centres?)", r"adopt\w* (from|at|through) (a |the |an )?"
                r"(shelter|rescue|humane society|spca|website|site)", r"(adopt or buy|buy or adopt|adopting or buying|buying or"
@@ -186,6 +223,12 @@ ASPECTS = [
     ("left_alone", [r"(leave|leaving|left) (\w+ ){0,3}(alone|home alone|on (his|her|its|their) own|by (him|her|it|them)sel\w*)",
                     r"while (i am|we are) (at work|working|gone|out)", r"(work|working) (long hours|full time|all day)",
                     r"how long can (\w+ ){0,3}(be|stay) (alone|by)", r"home alone", r"alone (all day|during the day|while)"]),
+    # Who has little time for a pet; mostly a refinement of "which pet?" (see _REFINE).
+    ("busy", [r"(work|working) (long hours|full time|all day|late|nights|double shifts)", r"long (work |working )?hours",
+              r"busy (schedule|life|lifestyle|person|people|professional|family|job|week|days)",
+              r"(i am|we are) (very |really |pretty |always |quite )?busy", r"travel (a lot|often|frequently|for work|constantly)",
+              r"(away|gone|out) (a lot|all day|most of the day|often|for work)", r"not (home|around) (much|a lot|often)",
+              r"(little|not much|no) (free )?time"]),
     ("moving", [r"\bmov(e|ing|ed) (to|into|house|home|homes|apartment|apartments|out|across|states?|countries|cities|"
                 r"to a new)", r"new (house|home|apartment|place)", r"relocat\w*"]),
     ("travel", [r"car (ride|rides|trip|trips|travel|journey)s?", r"road trips?", r"\bfly\w* with", r"on (a|the) plane",
@@ -200,6 +243,9 @@ ASPECTS = [
                        r"in pairs?", r"\bpairs?\b", r"together", r"same (cage|tank|hutch|enclosure|pen)", r"tank ?mates?",
                        r"cage ?mates?", r"companions?", r"companionship", r"\bsocial\b", r"get along", r"bonded",
                        r"\bherd\b", r"\bflock\b", r"how many (should|can|do) (i|we) (get|have|keep)",
+                       r"(get|getting|adopt|adopting|have|having|keep|keeping) (two|2|a pair|both)(?= ?\?|$| (of them|instead"
+                       r"|or (just )?one|together|at once|at the same time|kittens|cats|puppies|rabbits|bunnies|guinea pigs"
+                       r"|rats|gerbils|mice|budgies|birds|ferrets)\b)", r"(one|1) or (two|2)\b",
                        r"(by|on) (him|her|it|them)(self|selves)? ?(own)?"]),
     ("sleep", [r"sleep\w*", r"nocturnal", r"(awake|active|up|noisy|loud) (at|all) night", r"at night", r"hibernat\w*",
                r"brumat\w*", r"\bnaps?\b|napping"]),
@@ -232,10 +278,16 @@ ASPECTS = [
                   r"essentials", r"shopping list", r"check ?list", r"equipment", r"\bgear\b", r"starter kit"]),
     ("naming", [r"\bnames?\b", r"\bnaming\b", r"what (should|can|do) (i|we) call"]),
     ("eggs", [r"\beggs?\b", r"\blay(s|ing)?\b", r"\blaid\b"]),
-    ("breeds", [r"breeds?\b", r"(types|kinds|species|varieties|sorts) of", r"(which|what) (type|kind|species|breed|variety|sort)"]),
+    # "What kind of cage/toys/food" names a product, not a breed: the lookahead leaves it to that aspect.
+    ("breeds", [r"breeds?\b", r"(types|kinds|species|varieties|sorts) of" + _NOT_BREED,
+                r"(which|what) (type|kind|species|breed|variety|sort)" + _NOT_BREED,
+                r"(which|what) (fish|birds?|reptiles?|lizards?|snakes?|turtles?|rodents?|small pets?) (are|is|would|make"
+                r"|makes|do|should|can)\b"]),
     ("kids", [r"(for|with|around|to) (my |our |a |the |young |small |little |your )?(kids?|children|child|toddlers?|son|daughter"
               r"|grandkids?|grandchildren|grandson|granddaughter|family|families|\d+ year olds?|teenagers?|teens?)\b",
-              r"(kids?|children|child|toddlers?|family) (friendly|safe|pets?)\b", r"first pet", r"good (family )?pets? for"]),
+              r"(kids?|children|child|toddlers?|family) (friendly|safe|pets?)\b",
+              r"(a|an|my|our) (one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+) (year|yr) olds?"
+              r"(?= ?\?|$| (son|daughter|kid|child|boy|girl|twins)\b)"]),
     ("seniors", [r"(for|with|to) (a |an |my |our |the )?(senior|seniors|elderly|older|aging|retired|old) (person|people|adults?"
                  r"|owners?|citizens?|folks|mom|mother|dad|father|parents?|relatives?|neighbou?rs?|man|woman|lady|couple)\b",
                  r"(for|with) (the )?(elderly|seniors|retirees)\b", r"\bretire(d|es|ment)\b", r"grandm\w*|grandp\w*",
@@ -251,6 +303,14 @@ ASPECTS = [
                   r"beginners?|first time owners?|novice", r"worth (it|getting|owning)", r"should (i|we) get",
                   r"pros and cons|downsides?|drawbacks?|disadvantages?|advantages", r"how much (work|care|time|effort|attention)",
                   r"(a lot of|much) (work|care|attention|time|effort)", r"(good|bad|great|smart|wise) idea"]),
+    # After good_pet, which keeps "good pet for beginners" and refines it to this (see _REFINE).
+    ("first_time", [r"first (pet|time (pet )?owners?)", r"(my|our|a) first (\w+ )?(pet|dog|cat|animal)\b",
+                    r"(never|not) (had|owned|kept|have had|have owned) (a |any )?(pets?|animals?)", r"beginners?",
+                    r"\bnovice", r"new to (owning |having )?pets"]),
+    # "What should I consider?": the pet row's checklist; any other aspect in the ask wins (see propose).
+    ("consider", [r"(what|which) (things |factors )?(should|do|must|would|could|can) (i|we) (consider|think about|keep in mind"
+                  r"|know|be aware of)\b", r"(things|factors|what) to (consider|think about|keep in mind)",
+                  r"\bconsiderations?\b", r"before (adopting|getting|buying|bringing home|taking on|(i|we) (adopt|get|buy))\b"]),
 ]
 
 _FOOD_RX = re.compile(r"\b" + _FOODS + r"(?![a-z])")
@@ -300,11 +360,14 @@ FALLBACK = {"choosing": "good_pet", "vacation": "left_alone", "sitter": "vacatio
             "temperature": "housing", "cleaning": "housing", "supplies": "housing", "nails": "grooming",
             "bathing": "grooming", "chewing": "toys", "toys": "exercise", "exercise": "toys", "litter": "training",
             "kids": "good_pet", "seniors": "good_pet", "apartment": "good_pet", "vet_visit": "vet",
-            "indoor_outdoor": "housing", "noise": "training", "scratching": "fleas"}
+            "indoor_outdoor": "housing", "noise": "training", "scratching": "fleas", "budget": "cost",
+            "busy": "left_alone", "first_time": "good_pet", "ready": "good_pet", "consider": "overview"}
 
 # Asks any pet shares: for every species but dogs (whose entries cover them), a row without its
-# own cell borrows the generic pet row's.
-ANY_PET = frozenset(("vet_choose", "sitter", "microchip", "insurance", "adopt", "foster", "proofing", "groomer", "moving"))
+# own cell borrows the generic pet row's. No dog entry covers the ADOPTION asks, so dogs borrow those.
+ADOPTION = frozenset(("adopt_fee", "adopt_where", "adopt_questions", "adopt_process"))
+ANY_PET = frozenset(("vet_choose", "sitter", "microchip", "insurance", "adopt", "foster", "proofing", "groomer",
+                     "moving")) | ADOPTION
 # Asks that count only in the ask clause: "I'm adopting a kitten next week. Any tips?" wants
 # kitten care, not how to adopt.
 _ASK_ONLY = frozenset(("adopt", "foster"))
@@ -380,8 +443,21 @@ _NATURE = re.compile(r"\b(in the wild|in nature|wild (animals?|ones|populations?
                      r"|^how (do|does|can|did) (?!i |we |you |my |our |your )(\w+ ){1,2}(store|breathe|see|hear|communicate"
                      r"|survive|find|know|change|swim|fly|climb|jump|move|hunt|catch|digest|make|produce|use|carry|build"
                      r"|purr|meow|bark|sense|navigate|mate|reproduce|regrow|grow back|camouflage|smell things)\b")
-# good_pet asks that name who the pet is for: "Are hamsters good pets for kids?"
-_REFINE = ("kids", "seniors", "apartment", "companionship")
+# Which-pet asks that name who the pet is for: "Are hamsters good pets for kids?", "I work long
+# hours. What pet should I get?". A constraint in the ask wins, then one anywhere in the message,
+# in this order ("a good first pet for a child" is about the child).
+_REFINABLE = frozenset(("good_pet", "choosing", "consider", "ready"))
+_REFINE = ("allergies", "kids", "seniors", "apartment", "busy", "budget", "first_time", "companionship")
+_REFINE_CONTEXT = _REFINE[:-1]
+# "We're getting our daughter a pet. Which animal?": a child anywhere makes a which-pet ask about kids
+# (only there: "My daughter's hamster stopped eating" is not a kids ask).
+_FAMILY = re.compile(r"\b(my|our) (kids?|children|child|sons?|daughters?|toddlers?|grandkids?|grandchildren|grandsons?"
+                     r"|granddaughters?|little ones)\b")
+# "What should I consider when choosing a vet?": any other aspect in the ask is its subject.
+_BEYOND_CONSIDER = tuple(name for name, _ in ASPECTS if name not in ("consider", "adopt"))
+# A shelter question needs an adoption in the message; "What should I ask the breeder?" is not one.
+_ADOPTING = re.compile(r"\b(adopt\w*|shelters?|rescues?|rescued|humane society|spca|foster\w*)\b")
+_WHERE = re.compile(r"\bwhere (do|should|can|would|could) (i|we) (go|look|find)\b")
 
 # Keeping cues for names that also mean food, a pest, a wild animal or a gadget: one of these in
 # the three words before the name ("my fish", "keeping chickens"), or a strong one anywhere.
@@ -502,7 +578,8 @@ def cell(sid, aspect):
     a, tried = aspect, set()
     while a and a not in tried:
         tried.add(a)
-        rows = chain + ["pet"] if a in ANY_PET and chain and chain[-1] not in ("dog", "pet") else chain
+        borrow = chain and chain[-1] != "pet" and (chain[-1] != "dog" or a in ADOPTION)
+        rows = chain + ["pet"] if a in ANY_PET and borrow else chain
         for depth, rid in enumerate(rows):
             row = by_id[rid]
             if a in row:
@@ -526,6 +603,18 @@ def _ok(row, padded, idx, words):
     if cue == "strong":
         return bool(before & {"pet", "pets", "fancy"}) or bool(strong - {"owner", "owners"})
     return bool(before & _KEEP_WORDS) or bool(strong)
+
+
+def _refine(sid, focus, flat):
+    """The first _REFINE constraint the ask names, else the first the message names, else kids when
+    the message mentions the user's children, that this row (or its parents and fallbacks) has a cell for."""
+    for text, names in ((focus, _REFINE), (flat, _REFINE_CONTEXT)):
+        for name in names:
+            if find_aspect(text, (name,)) and cell(sid, name)[0]:
+                return name
+    if _FAMILY.search(flat) and cell(sid, "kids")[0]:
+        return "kids"
+    return None
 
 
 def _bare(focus, species_words):
@@ -593,8 +682,16 @@ class PetSpecies(object):
                 aspect = "gear_brand"  # "What brand of crate?": no row answers it
         if (_FACT.search(focus) and aspect != "lifespan") or _NATURE.search(focus):
             return []
-        if aspect == "good_pet":
-            aspect = find_aspect(focus, _REFINE) or find_aspect(flat, _REFINE[:3]) or aspect
+        if aspect == "adopt" and _PROCESS.search(focus):
+            aspect = "adopt_where" if _WHERE.search(focus) else "adopt_process"
+        if aspect == "cost" and re.search(r"\badopt\w*", focus):
+            aspect = "adopt_fee"  # "How much does adoption cost?" is the fee, not a year of care
+        if aspect == "adopt_questions" and not _ADOPTING.search(flat):
+            return []
+        if aspect == "consider":
+            aspect = find_aspect(focus, _BEYOND_CONSIDER) or aspect
+        if aspect in _REFINABLE:
+            aspect = _refine(sid, focus, flat) or aspect
         aspect = food_aspect(sid, focus, aspect, turn.qtype == "yesno")
         if aspect is None:
             if not (_NEWS.search(text) or (_CARE.search(text) and _bare(focus, species_words | {"care", "know"}))):

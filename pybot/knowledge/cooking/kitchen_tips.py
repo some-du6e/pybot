@@ -217,7 +217,9 @@ ENTRIES = [
                "goes bad", "still good", "still safe", "safe to eat", "good for"],
               ["leftovers", "leftover", "cooked", "raw", "boiled eggs", "soup", "stew", "chili", "chicken", "meat", "rice",
                "pasta", "fish", "food", "casserole", "turkey", "ham", "steak", "pork", "beef", "shrimp", "salmon"]],
-     "not": PETS + ["food poisoning", "power outage*", "power cut*", "blackout", "power goes out", "power went out",
+     # Pet fish: "What fish are good for beginners?" is about a tank, not leftovers.
+     "not": PETS + ["tank", "tanks", "aquarium*", "goldfish", "betta*", "guppies", "tetra*",
+                    "food poisoning", "power outage*", "power cut*", "blackout", "power goes out", "power went out",
                     "lost power",
                     "breast milk", "formula", "baby", "medicine", "insulin", "battery", "fridge last",
                     "refrigerator last", "fridge work", "cake", "cookies", "bread", "butter", "milk", "cheese",

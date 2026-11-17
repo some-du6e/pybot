@@ -69,7 +69,43 @@ SPECIES = [
      "exercise": ("Most dogs need 30 minutes to 2 hours of activity a day depending on breed and age, and cats about 20 "
                   "to 30 minutes of active play. Indoors, try fetch down a hallway, tug-of-war, hide-and-seek with treats "
                   "and puzzle feeders, or wand toys and a cat tree for cats."),
-     "benefits": "", "kids": "", "seniors": "", "breeds": "", "toys": "", "food": "", "feeding": "", "grooming": "",
+     # Which pet, for whom: the module refines "What pet should I get?" by who it is for.
+     "kids": ("Guinea pigs are one of the best first pets for kids: gentle, chatty, awake in the day and rarely bite. "
+              "A betta fish suits little ones, and a calm adult cat or a patient dog like a Labrador or golden "
+              "retriever suits families ready for more care. Under about age 8, an adult should do most of the care."),
+     "seniors": ("Good pets for older people are adult cats, small calm dogs like a Cavalier King Charles Spaniel or Shih "
+                 "Tzu, older shelter dogs, budgies or canaries, and fish. A grown animal is usually best, since it's "
+                 "calmer, already trained and its personality is known, and it needs far less exercise than a puppy."),
+     "busy": ("With long days or lots of travel, a cat is the classic choice: independent, litter-trained and fine alone "
+              "through a workday, and two cats keep each other company. Fish, leopard geckos and other reptiles need "
+              "even less daily attention. A dog can work too, but plan on a midday walker or doggy daycare."),
+     "budget": ("Fish like a betta are the cheapest pets to keep: after a $50 to $100 tank setup, food costs a few dollars "
+                "a month. Hamsters, gerbils, rats and budgies run a few hundred dollars a year, guinea pigs and rabbits "
+                "more because of hay, fresh veggies and vet care, and cats and dogs about $1,000 to $3,000 a year."),
+     "first_time": ("Good first pets are guinea pigs, budgies, a betta fish or an adult cat: they forgive beginner "
+                    "mistakes and need no training. If you want a dog, an adult rescue with a calm, known temperament or "
+                    "an easygoing breed like a Cavalier King Charles Spaniel is much easier than a puppy."),
+     "consider": ("Think about time, space and money first: dogs need walks, training and company every day, cats are "
+                  "more independent, and a pet costs about $1,000 to $3,000 a year plus emergencies. Check that your "
+                  "lease allows pets and nobody at home is allergic, and remember cats and dogs live 10 to 20 years."),
+     "ready": ("You're likely ready if you have time every day for feeding, play and, for a dog, walks; room in your "
+               "budget for $1,000 to $3,000 a year plus emergencies; a home and landlord that allow pets; and a plan "
+               "for trips. Pets live 10 to 20 years, so picture where you'll be by then. Fostering first is a great test."),
+     # Adoption asks, one cell each; "adopt" (any other adoption ask) stays "".
+     "adopt_fee": ("Shelter adoption fees usually run about $50 to $150 for a cat and $100 to $300 for a dog, more for "
+                   "puppies, kittens and breed rescues, and senior pets are often discounted. The fee normally covers "
+                   "spaying or neutering, first vaccines, a microchip and a vet check, worth several hundred dollars."),
+     "adopt_where": ("Start with your local animal shelter, humane society or SPCA, and try breed-specific rescues if you "
+                     "want a particular breed. Petfinder and Adopt-a-Pet list adoptable animals from shelters and rescues "
+                     "near you, and many pet stores like PetSmart and Petco host adoption events with local rescues."),
+     "adopt_questions": ("Ask about the animal's history and why it was given up, how it does with kids, other pets and "
+                         "strangers, its energy level and any health or behavior issues. Also ask what vet care and "
+                         "vaccines it has had, what the fee includes, whether your family or dog can meet it first, and "
+                         "what the return policy is."),
+     "adopt_process": ("Most shelters have you fill out an application and meet the animal, often with your family or "
+                       "current dog, and some check references or do a home visit. Once you're approved, you pay the fee, "
+                       "which usually covers spaying or neutering, vaccines and a microchip, and take your pet home."),
+     "benefits": "", "breeds": "", "toys": "", "food": "", "feeding": "", "grooming": "",
      "good_pet": "", "illness": "", "health": "", "vet_visit": "", "introduce": "", "naming": "", "travel": "",
      "training": "", "weight": "", "supplies": "", "temperature": "", "cleaning": "", "nails": "", "bathing": "",
      "teeth": "", "fleas": "", "toxic": "", "not_eating": "", "vomiting": "", "litter": "", "scratching": "",

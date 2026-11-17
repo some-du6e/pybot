@@ -68,6 +68,12 @@ class PetSpeciesTest(unittest.TestCase):
         ("Which dog food brands do vets recommend?", "dog.brand"),
         ("I'm looking for a good dog food brand. Any suggestions?", "dog.brand"),
         ("I'm thinking about getting a rabbit for my daughter. Any advice?", "rabbit.kids"),
+        ("Are cats good pets for seniors?", "cat.seniors"),
+        ("Is it better to adopt two kittens instead of one?", "kitten.companionship"),
+        # "What kind of X" names a product, not a breed.
+        ("What kind of toys does a budgie like?", "budgie.toys"),
+        ("What kind of bedding should I use for my guinea pigs?", "guinea_pig.housing"),
+        ("Which fish are best for a beginner's tank?", "fish.breeds"),
     ]
 
     # The generic pet row: "pet" with no species named, and asks any pet shares.
@@ -84,6 +90,25 @@ class PetSpeciesTest(unittest.TestCase):
         ("My allergies are bad but my kids want a pet. What could we get?", "pet.allergies"),
         ("I'm looking for a pet sitter for my rabbit while we travel.", "rabbit.sitter"),
         ("My cat is getting old and slowing down. How can I help her?", "cat.aging"),
+        # Which pet, refined by who it is for (in the ask first, then anywhere in the message).
+        ("What kind of pet is best for an older person?", "pet.seniors"),
+        ("What's the best pet for a retired couple?", "pet.seniors"),
+        ("We're thinking of getting our daughter a pet. Which animal would suit a seven year old?", "pet.kids"),
+        ("I work long hours. What kind of pet should I get?", "pet.busy"),
+        ("I travel for work most weeks. Which pet would be easiest?", "pet.busy"),
+        ("Money is tight right now. What's an inexpensive pet to start with?", "pet.budget"),
+        ("I've never owned an animal before. Which pet is easiest for a beginner?", "pet.first_time"),
+        ("My partner is allergic to fur. What pet could we have?", "pet.allergies"),
+        ("I'm thinking about getting my son his first pet. What's a good pet for a child?", "pet.kids"),
+        # Adoption, one cell per ask; dogs borrow these too.
+        ("We'd like to adopt a pet from a shelter. How does it work?", "pet.adopt_process"),
+        ("How does the pet adoption process usually work?", "pet.adopt_process"),
+        ("How much does it usually cost to adopt a pet from a shelter?", "pet.adopt_fee"),
+        ("Where's the best place to find a rescue cat?", "cat.adopt_where"),
+        ("We want to adopt a dog. What should we ask the rescue before we sign anything?", "dog.adopt_questions"),
+        ("How can I tell if I'm ready for a pet?", "pet.ready"),
+        ("I'm thinking about adopting a pet. What should I consider first?", "pet.consider"),
+        ("What should I think about before getting a pet?", "pet.consider"),
     ]
 
     def test_pet_cases(self):
@@ -145,17 +170,27 @@ class PetSpeciesTest(unittest.TestCase):
         "My dog and my cat don't get along. What can I do?",
         "I'm looking for a pet sitter for my dog this weekend.",
         "What are the benefits of having a pet for kids?",
-        "What kind of pet is best for an older person?",
         "I'm looking for some new toys for my pet. What do you recommend?",
         "What are some popular pet names?",
         "I'm looking for eco-friendly pet grooming products.",
-        "We'd like to adopt a pet from a shelter. How does it work?",
-        "I'm thinking about adopting a pet. What should I consider first?",
-        "I work long hours. What kind of pet should I get?",
         "What's a good litter brand for my kitten?",
         "What brand of crate is best for my puppy?",
         "Should I board my dog or get a sitter while I travel?",
+        "I'm thinking about getting a pet, but I'm not sure what kind to get.",
     ]
+
+    # Adoption cells need an adoption, and a shelter question is not a vet or breeder question.
+    NOT_ADOPTION = [
+        "What questions should I ask my vet at my cat's check-up?",
+        "I'm buying a kitten from a breeder. What questions should I ask?",
+        "Where can I find pet-friendly hotels for our road trip?",
+        "How much does it cost to keep a pet rabbit each year?",
+    ]
+
+    def test_not_adoption(self):
+        for msg in self.NOT_ADOPTION:
+            c = reply(msg)
+            self.assertFalse(c.module == "pet_species" and ".adopt" in c.note, (msg, c.note))
 
     def test_left_alone(self):
         for msg in self.LEFT_ALONE:
