@@ -128,3 +128,19 @@ tennis" and "the key to happiness" for object terms.
 - Records that other files already answer are left out (planets, the largest organ, hottest and
   coldest places, foods, films, sports, transport, the longest and shortest days in
   `modules/daylight.py`); add a row only after checking what main says for the ask.
+
+## Life science aspects (task #12)
+
+- `pybot/knowledge/school/life_aspects.py` answers the asks a definition can't: how plants feed,
+  drink, breathe and grow, why leaves change color, photosynthesis where/needs/products/equation/night,
+  soil, what lives in each habitat and how it survives there (desert, tundra, rainforest, ocean,
+  forest, grassland, pond: a `_habitat` row makes three cells), food chains by habitat, and food
+  chain asks (top, bottom, example, energy source, 10% rule, arrows, a removed link, humans).
+  Probes in `tests/probes_env.py`; `tests/test_life_aspects.py` pins 75 asks and 45 near misses.
+- Before: 37 of the 84 life probes got the bare or primer fallback, and several got a wrong
+  topic ("Why do plants wilt?" got Wilt Chamberlain, "plants that eat insects" got garden pests,
+  "why are coral reefs important" got the bleaching answer). Eval: dev +0.00, val +0.14 (2 better).
+- The first draft lost 3 val replies to broad triggers. What fixed it: no bare "live" for habitats
+  ("I live near a river"), no "food pyramid" (nutrition), no bare "chain", "link", "level" or
+  "consumers" (web pages, games, economics), and producer asks need a food chain context ("Which
+  country is the top producer of coffee?").

@@ -194,4 +194,25 @@ CLIMATE = [
     "I'm learning about climate zones. What is a continental climate?",
 ]
 
-PROBES = PLANTS + ECOSYSTEMS + FOOD_CHAINS + POLLUTION + RECYCLING + CLIMATE
+# The subject in the context sentence, a pronoun in the ask.
+CONTEXT = [
+    "I'm learning about photosynthesis in school. Why is it important?",
+    "I'm learning about photosynthesis in school. Where does it happen?",
+    "I'm learning about photosynthesis. What do plants need for it?",
+    "I'm learning about pollination in school. Why is it important?",
+    "I'm learning about decomposers in school. What do they do?",
+    "I'm learning about the rainforest in school. What animals live there?",
+    "I'm learning about deserts in school. How do animals survive there?",
+    "I'm learning about recycling in school. Why is it important?",
+    "I'm learning about pollution in school. What are its effects?",
+    "I'm learning about the greenhouse effect in school. How does it work?",
+    "I'm learning about climate change in school. What are its effects?",
+    "I'm learning about biomes in school. How many are there?",
+    "I'm learning about coral reefs. Why are they important?",
+    "I'm learning about wetlands in school. Why are they important?",
+    "I'm learning about trees in school. How do they help the environment?",
+    "I'm learning about soil in school. What is it made of?",
+    "I'm learning about composting in school. How does it work?",
+]
+
+PROBES = PLANTS + ECOSYSTEMS + FOOD_CHAINS + POLLUTION + RECYCLING + CLIMATE + CONTEXT
