@@ -233,8 +233,12 @@ LISTS = [
      "any": ["shoe", "shoes", "footwear", "shoe style*", "types of shoe*"],
      "not": ["athletic", "running", "gym", "sport*", "dress shoe*", "formal", "hiking", "basketball",
              "tennis shoe*", "work shoe*", "horse*", "brand*",
-             # "What shoes are best for driving?" is about pedals and grip, not styles
-             "driving", "drive", "pedal*", "flight attendant*", "cycling", "biking", "flat feet", "plantar*"],
+             # "What shoes are best for driving?" is about pedals and grip, not styles: shoes for a purpose
+             # get the comfort, occasion and gear entries, and this row keeps "what styles are popular?"
+             "driving", "drive", "drivers", "pedal*", "flight attendant*", "cycling", "biking", "flat feet",
+             "plantar*", "best for", "good for", "best shoes", "good shoes", "suitable", "safest", "safe",
+             "most comfortable", "for walking", "for travel", "for traveling", "for travelling", "airport",
+             "security", "skateboard*", "longboard*", "scooter*", "truck*", "delivery", "pilot*", "uber"],
      "answers": [_by_gender(
          "Popular shoe styles include white sneakers, loafers, ankle boots, Chelsea boots, ballet flats, sandals, "
          "mules and classic pumps. A pair of white leather sneakers and some ankle boots cover most casual outfits.",

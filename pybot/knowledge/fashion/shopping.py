@@ -264,7 +264,8 @@ ENTRIES = [
              # commuting on foot: "What shoes should I wear for walking to work?"
              "walking to work", "walk to work", "walking around", "walk around", "lots of walking",
              "a lot of walking", "walking shoes", "shoes for walking", "standing", "stand all day", "commute",
-             "commuting", "on the subway", "on the train"],
+             "commuting", "on the subway", "on the train", "for travel", "for traveling", "for travelling",
+             "travel shoes", "long walk", "long walks", "for walking", "sightseeing"],
      "also": [["shoes", "shoe", "sneakers", "flats", "heels", "boots", "loafers", "footwear", "clogs", "pumps"]],
      "not": ["running", "hiking", "gym", "workout", "kids", "child", "son", "daughter", "dog", "plantar", "doctor",
              "pain", "bunion*", "clean*", "wash*", "smell*"],
