@@ -77,8 +77,9 @@ def _membership(turn, ctx):
 
 ENTRIES = [
     {"id": "shopping.order.grocery_substitutions",
-     "any": ["substitute", "substitutes", "substitution", "substitutions", "substituted", "swapped", "swap",
-             "swaps", "replacement", "replacements", "replaced", "wrong brand", "different brand"],
+     "any": ["substitute", "substitutes", "substitution", "substitutions", "substituted", "swapped",
+             "replaced my", "replaced the", "replacement item", "replacement items", "do not replace", "wrong brand",
+             "different brand"],
      "also": [GROCERY_APP],
      "not": ["recipe", "recipes", "baking", "bake", "cooking", "teacher", "player", "players", "coach"],
      "answers": ["Before you check out, set a preferred backup for each item, or choose 'don't replace', and keep the "
@@ -88,7 +89,8 @@ ENTRIES = [
      "ask": ""},
     {"id": "shopping.order.grocery_missing",
      "any": ["missing", "left out", "never got", "did not get", "did not come", "was not in", "were not in",
-             "not in the bag", "not in my order", "damaged", "crushed", "broken", "spoiled", "rotten", "melted",
+             "not in the bag", "not in my order", "damaged", "crushed", "broken eggs", "arrived broken",
+             "came broken", "was broken", "were broken", "spoiled", "rotten", "melted",
              "leaking", "leaked", "expired", "wrong items", "wrong item", "someone else's"],
      "also": [GROCERY_APP],
      "not": ["recipe", "recipes", "tip", "tipping", "substitute", "substitution", "substitutions", "substituted"],
@@ -105,7 +107,9 @@ ENTRIES = [
               ["worth", "worth it", "pay for itself", "pays for itself", "pay off", "save money", "saves money",
                "cheaper", "should i get", "should i sign up", "should i pay", "good deal", "a deal", "benefits",
                "what do i get"]],
-     "not": ["costco", "sam's club", "bj's", "gym", "netflix", "spotify", "streaming"],
+     "not": ["costco", "sam's club", "bj's", "gym", "netflix", "spotify", "streaming", "prime", "amazon prime",
+             "meal kit", "meal kits", "hellofresh", "hello fresh", "blue apron", "home chef", "factor",
+             "subscription box", "subscription boxes", "wine", "newspaper", "magazine"],
      "answers": [_membership],
      "ask": "How often do you order?"},
 

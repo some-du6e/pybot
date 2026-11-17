@@ -93,7 +93,7 @@ ENTRIES = [
              "go on sale", "goes on sale", "going on sale", "biggest sales", "best sales", "wait for a sale",
              "wait to buy", "should i wait to buy", "get cheaper", "gets cheaper", "drop in price", "drops in price",
              "prices drop", "prices go down", "go on clearance", "goes on clearance", "hit clearance",
-             "on clearance", "get marked down", "gets marked down", "marked down", "clearance sale",
+             "get marked down", "gets marked down", "clearance sale",
              "clearance sales", "end of season sale", "end of season sales", "end of season clearance"],
      "also": [["buy", "buying", "purchase", "purchasing", "shop for", "shopping for", "get a new", "on sale",
                "sale", "sales", "deal", "deals", "discount", "discounts", "discounted", "cheap", "cheaper",
