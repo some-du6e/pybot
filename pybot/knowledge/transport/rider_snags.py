@@ -45,7 +45,7 @@ def _night_walk(turn, ctx):
     tips = ("stick to busy, well-lit main streets even if it takes a few minutes longer, keep your phone put away "
             "and one ear free, and walk like you know where you're going. Share your live location with a friend, "
             "and if a block feels wrong, step into an open shop and call a ride.")
-    if turn.text.lower().startswith(_YES_NO_START):
+    if (turn.focus or turn.text).lower().startswith(_YES_NO_START):
         return "It depends on the area, but you can make it a lot safer: " + tips
     return tips[0].upper() + tips[1:]
 

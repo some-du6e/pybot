@@ -58,7 +58,7 @@ NEEDS = [
     {"id": "shop.tickets",
      "any": [r"tickets?", r"sold out", r"(?:get|buy|book) (?:seats?|tickets?)", r"presale"],
      "not": [r"bus", r"train", r"subway", r"metro", r"tram", r"ferry", r"plane", r"flights?", r"airline\w*", r"speeding",
-             r"parking ticket", r"museum", r"admission", r"amusement", r"theme park", r"zoo", r"aquarium",
+             r"parking tickets?", r"museum", r"admission", r"amusement", r"theme park", r"zoo", r"aquarium",
              r"how much", r"price", r"prices", r"cost"],
      "answers": [
          "I can't check or sell tickets, but the artist's or venue's official site links to the real seller, usually "
@@ -71,7 +71,7 @@ NEEDS = [
      "also": [[r"concerts?", r"shows?", r"games?", r"seats?", r"tickets?", r"events?", r"festivals?", r"gigs?", r"match(?:es)?",
                r"performances?", r"plays?", r"musicals?", r"tours?"]],
      "not": [r"bus", r"train", r"subway", r"metro", r"tram", r"ferry", r"plane", r"flights?", r"airline\w*", r"speeding",
-             r"parking ticket", r"museum", r"admission", r"amusement", r"theme park", r"zoo", r"aquarium",
+             r"parking tickets?", r"museum", r"admission", r"amusement", r"theme park", r"zoo", r"aquarium",
              r"how much", r"price", r"prices", r"cost"],
      "answers": [
          "I can't check or sell tickets, but the artist's or venue's official site links to the real seller, usually "

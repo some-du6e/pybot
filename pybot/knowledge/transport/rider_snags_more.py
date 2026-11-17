@@ -16,7 +16,7 @@ def _facing_traffic(turn, ctx):
            "that drive on the left), so you see cars coming and can step aside. Go single file, stay on the shoulder "
            "or grass, and wear something bright or reflective at dusk; the one exception is a blind bend, where the "
            "outside of the curve is safer.")
-    if turn.text.lower().startswith(_YES_NO_START):
+    if (turn.focus or turn.text).lower().startswith(_YES_NO_START):
         return "Yes: " + tip
     return tip[0].upper() + tip[1:]
 

@@ -92,8 +92,9 @@ NEEDS = [
     {"id": "transit.parking",
      "any": [r"parking", r"park (?:my car|the car|downtown|near)", r"car park", r"parking lots?", r"parking garages?",
              r"where (?:can|should|do) i park"],
-     # "a dog park near me" is a park, not parking.
-     "not": [r"(?:dog|skate|theme|national|state|water|amusement|trampoline|ball|bark) ?parks?", r"(?:a|any) parks? near"],
+     # "a dog park near me" is a park, not parking; a parking ticket or a tow is not a hunt for a spot.
+     "not": [r"(?:dog|skate|theme|national|state|water|amusement|trampoline|ball|bark) ?parks?", r"(?:a|any) parks? near",
+             r"parking (?:tickets?|fines?|citations?|violations?)", r"ticketed", r"towed"],
      "answers": [
          "Apps like SpotHero or ParkWhiz, or your city's parking app, show garages and lots near where you're going "
          "with current prices, and booking ahead is often cheaper than driving up. Lots closest to the entrance "
