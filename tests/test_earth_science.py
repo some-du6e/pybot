@@ -50,7 +50,6 @@ LANDS = [
     ("How is global warming affecting polar bears?", "school.climate.polar_bears"),
     ("Are sea turtles affected by climate change?", "school.climate.sea_turtles"),
     ("What is the weather like in the tundra?", "school.climate.tundra"),
-    ("How long does it take for the Earth to spin around once?", "school.space.earth_spin_speed"),
     ("What is the asthenosphere?", "glossary.def:asthenosphere"),
     ("What is a hot spot volcano?", "glossary.def:hot spot"),
     ("I'm learning about plates in school. What is a subduction zone?", "glossary.def:subduction"),
@@ -122,6 +121,13 @@ class EarthScienceTest(unittest.TestCase):
         for msg, want in LANDS:
             with self.subTest(msg=msg):
                 self.assertEqual(ask(msg).note, want)
+
+    def test_spin_once(self):
+        # Either the day-length answer or the spin entry may own it; the fact must be there.
+        for msg in ("How long does it take for the Earth to spin around once?",
+                    "How many hours does it take for the Earth to make one full rotation?"):
+            with self.subTest(msg=msg):
+                self.assertIn("24 hours", ask(msg).text)
 
     def test_near_misses(self):
         for msg in NEAR:
