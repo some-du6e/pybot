@@ -166,7 +166,7 @@ ENTRIES = [
                  "like Regal and Cinemark run cheap kids' movie series. Eat before you go or share one large "
                  "popcorn with free refills, since the snack counter is where the bill climbs."],
      "ask": "",
-     "weight": 0.1},
+     "weight": 0.18},
 
     # Specific shows
     {"id": "ent.film_tv.better_call_saul",
@@ -191,7 +191,8 @@ ENTRIES = [
      "any": ["merch", "merchandise", "fan gift*", "superfan", "super fan", "huge fan of the show",
              "obsessed with the show"],
      "also": [["gift", "gifts", "present", "presents", "birthday", "christmas"],
-              ["show", "series", "movie", "film", "franchise", "sitcom", "anime", "obsessed", "fan"]],
+              ["show", "series", "movie", "film", "franchise", "sitcom", "anime", "obsessed", "fan", "fans", "loves",
+               "love", "into", "favorite", "favourite"]],
      "not": ["band", "singer", "concert*", "team", "club"],
      "answers": ["Fans love gifts that nod to the show's in-jokes: a mug, T-shirt or poster with a famous quote, "
                  "the official LEGO set or Funko Pop if there is one, a trivia game or cookbook based on it, or "

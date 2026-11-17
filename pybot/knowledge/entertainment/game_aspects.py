@@ -7,7 +7,9 @@ _OWN_GAME = ["own board game", "own card game", "own tabletop game", "board game
              "design a board game", "designing a board game", "design my board game", "make a board game",
              "making a board game", "create a board game", "creating a board game", "invent a board game",
              "inventing a board game", "invented a board game", "made a board game", "my board game prototype",
-             "playtest*", "design a card game", "make a card game", "making a card game", "designed a board game"]
+             "playtest*", "design a card game", "make a card game", "making a card game", "designed a board game",
+             "homemade board game", "homemade card game", "homemade game", "home made board game",
+             "game i made", "game i am making", "game i invented", "game i designed", "game i am designing"]
 _GENRE_ASK = ["what is", "what are", "what does", "what makes", "what exactly", "mean", "means", "meaning",
               "definition", "define", "count as", "counts as", "considered", "difference", "explain", "no idea",
               "what kind", "actually", "exactly"]

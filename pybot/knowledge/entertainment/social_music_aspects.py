@@ -29,6 +29,8 @@ ENTRIES = [
     {"id": "ent.social_aspects.untag_photo",
      "any": ["untag*", "take it down", "take down", "taken down", "remove the photo", "delete the photo",
              "take the photo down", "remove the picture", "delete the picture", "unflattering", "tagged me",
+             "delete a photo", "remove a photo", "delete a picture", "remove a picture", "delete a pic", "delete that photo",
+             "remove that photo", "delete that picture", "take a photo down", "take that photo down",
              "tag me", "look awful", "look terrible", "look bad"],
      "also": [["photo", "photos", "picture", "pictures", "pic", "pics", "post", "posted", "instagram", "facebook",
                "tagged", "group shot"],

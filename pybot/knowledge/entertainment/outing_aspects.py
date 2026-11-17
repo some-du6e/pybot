@@ -111,7 +111,8 @@ ENTRIES = [
      "any": ["halloween", "fright fest", "horror nights", "scary farm", "haunt", "haunts", "haunted", "scream",
              "spooky"],
      "also": [["park", "parks", "theme park*", "amusement park*", "disney*", "universal", "six flags",
-               "busch gardens", "knott*", "seaworld", "cedar point"],
+               "busch gardens", "knott*", "seaworld", "cedar point", "horror nights", "fright fest", "scary farm",
+               "howl o scream", "not so scary", "boo bash", "oogie boogie"],
               _KIDS + ["too scary", "scary", "age", "ages", "young"]],
      "answers": ["Daytime Halloween events are made for kids: Mickey's Not-So-Scary Halloween Party at Disney "
                  "World, Disneyland's Oogie Boogie Bash and daytime trick-or-treating at many parks suit "
