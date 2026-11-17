@@ -101,5 +101,24 @@ class MostPopularTest(unittest.TestCase):
                 self.assertNotIn(":ent.most.", note(msg))
 
 
+class CultureTest(unittest.TestCase):
+    def test_culture_asks(self):
+        for msg, want in [
+            ("Who came up with memes in the first place?", "ent.culture.meme_origins"),
+            ("My clip got 2 million views overnight. What does going viral actually mean?", "ent.culture.going_viral"),
+            ("Why are we so fascinated by celebrities?", "ent.culture.celebrity_obsession"),
+            ("How do stand-up comics come up with jokes?", "ent.culture.comedians_writing"),
+            ("My son is 10. Is he old enough for TikTok?", "ent.culture.kids_social_media_age"),
+            ("Should I quit Instagram? Is it worth it?", "ent.culture.quit_social_media"),
+        ]:
+            with self.subTest(msg=msg):
+                self.assertEqual(note(msg), "knowledge:" + want)
+
+    def test_near_misses(self):
+        for msg in ["I have a viral infection. How long does it last?", "What's a good YouTube channel for learning guitar?"]:
+            with self.subTest(msg=msg):
+                self.assertNotIn(":ent.culture.", note(msg))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -123,3 +123,14 @@ Task #58, second pass (2026-11-17):
 - Still open: "How many theaters are on Broadway?" and "What is general admission?" are taken by the live
   module (`on broadway`, tickets); "local theater" makes any ask local, so "getting involved in local
   theater" gets the ask-for-details reply.
+
+Task #481 (2026-11-17): `knowledge/entertainment/craft.py` answers "what makes a good X" (game stories, films,
+horror, TV, board games, podcasts, villains, musicals, books, songs), `glossary/entertainment_jobs.py` defines 40
+film, theater, music and game jobs (stage manager, dramaturg, gaffer, foley artist, showrunner...), `events.py`
+answers whether tournaments (chess, video games, trading cards, poker) and festivals (beer, wine, comedy, fringe,
+renaissance faires, balloons) exist, opening with "Yes" only for yes/no asks, `most_popular.py` names the one on
+top of a kind ("most popular anime / Pixar film / sitcom / musical / podcast"), and `culture.py` takes memes,
+going viral, selfies, celebrity culture, joke writing, influencer marketing, kids' social media age and quitting
+social media. Only craft.py and the jobs glossary moved dev (2 prompts); the rest changed no dev or val reply, so
+they are for unseen prompts. #445's `scene_facts.py` and `concert_facts.py` hold the theater roles, board game
+tournaments, food festivals, top superhero film and concert production; extend those rather than adding twins.

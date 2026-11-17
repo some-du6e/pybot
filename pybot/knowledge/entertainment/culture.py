@@ -11,7 +11,8 @@ ENTRIES = [
     {"id": "ent.culture.meme_origins",
      "any": ["meme", "memes"],
      "also": [["where do", "come from", "comes from", "origin", "origins", "history", "who invented", "who made",
-               "first meme", "how did", "started", "begin", "began", "invented", "coined"]],
+               "first meme", "how did", "started", "begin", "began", "invented", "coined", "came up with",
+               "come up with", "who started", "who created", "in the first place"]],
      "not": ["make a meme", "make memes", "meme generator*", "app", "apps", "stock*", "coin*", "crypto*"],
      "weight": 0.1,
      "answers": ["The word 'meme' was coined by biologist Richard Dawkins in his 1976 book The Selfish Gene, for an "
