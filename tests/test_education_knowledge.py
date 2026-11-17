@@ -234,6 +234,45 @@ class EducationKnowledgeTest(unittest.TestCase):
             "I'm interested in learning Spanish.",
         ], "education.")
 
+    def test_classroom_and_parent_asks(self):
+        self.check([
+            ("When do you move your tassel at graduation?", "education.graduation.tassel"),
+            ("I teach second grade. Do you know a good class reward system?", "education.teach.rewards"),
+            ("How can I get my students excited about reading?", "education.teach.encourage_reading"),
+            ("I spend every weekend grading essays. How can I grade papers faster?", "education.teach.grading"),
+            ("My students never participate in class discussions. How can I change that?",
+             "education.teach.participation"),
+            ("What's a fun way to teach fractions to my third grade class?", "education.teach.fractions"),
+            ("My daughter is struggling with her multiplication facts. Any tricks to learn them?",
+             "education.teach.times_tables"),
+            ("I want to set up a reading corner in my classroom on a budget. Any tips?",
+             "education.teach.class_library"),
+            ("I'm too shy to ask questions in class. How do I get more confident?", "education.class.raise_hand"),
+            ("I was sick all week. How do I ask my professor for more time on my paper?",
+             "education.class.extension"),
+            ("What's the right way to email my professor about a grade?", "education.class.email_professor"),
+            ("I bombed my chemistry test. How do I recover?", "education.class.failed_test"),
+            ("Where can I find free or cheaper textbooks for college?", "education.class.textbooks"),
+            ("Which foreign language should I take in high school?", "education.class.which_language"),
+            ("Where can I find reliable sources for my history paper?", "education.write.sources"),
+            ("How do I end my essay with a strong conclusion?", "education.write.conclusion"),
+            ("I can't start my essay, it's due tomorrow and I have writer's block!", "education.write.writers_block"),
+            ("My son has ADHD and homework takes hours. What can I do?", "education.parents.adhd"),
+            ("My daughter is bored in school because the work is too easy. What should we do?",
+             "education.parents.gifted"),
+            ("What's the best way to talk to the teacher about a problem my son is having?",
+             "education.parents.talk_to_teacher"),
+            ("At what age do kids usually learn to read? My son is 4.", "education.parents.learn_to_read"),
+        ])
+        self.check_not_prefix([
+            "I need to catch up on work after my vacation. Any tips?",
+            "My son wants to add a class at school. How does that work?",
+            "I want to buy hair extensions. Any tips?",
+            "How do I make a tassel keychain?",
+            "I'm planning a trip to Latin America. Any tips?",
+            "My boss gives rewards to the best employees. Is that fair?",
+        ], "education.")
+
     def test_glossary_terms(self):
         self.check([
             ("I'm a teacher. Can you explain what Bloom's taxonomy is?", "glossary.def:bloom's taxonomy"),

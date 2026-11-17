@@ -22,6 +22,15 @@ ENTRIES = [
                  "many of them clergy, wore long robes and hoods to stay warm in cold stone buildings. Today the "
                  "outfit marks academic achievement, and since everyone wears the same thing, it puts every graduate "
                  "on equal footing."]},
+    {"id": "education.graduation.tassel",
+     "any": ["tassel", "tassels", "turning the tassel", "turn the tassel", "move the tassel", "moving the tassel",
+             "flip the tassel", "flipping the tassel", "switch the tassel", "move my tassel", "turn my tassel"],
+     "not": ["earring*", "loafer*", "corn", "curtain*", "pillow*", "bag", "purse", "keychain", "diy", "make a tassel",
+             "making tassels", "yarn", "decorat*"],
+     "answers": ["Moving the tassel marks the moment you officially become a graduate: you start with it on the right "
+                 "side of the cap and switch it to the left, usually all together once the degrees or diplomas are "
+                 "conferred. Graduates who already hold a degree, like master's students, often wear it on the left "
+                 "from the start."]},
     {"id": "education.graduation.throw_caps",
      "any": ["throw their caps", "throw caps", "throwing caps", "throw their hats", "throw hats", "toss their caps",
              "toss caps", "tossing caps", "caps in the air", "hats in the air", "cap toss", "cap in the air"],

@@ -46,6 +46,49 @@ ENTRIES = [
                  "reasons, so someone could disagree with it. Compare 'Social media affects teens' with 'Social media "
                  "harms teens' sleep, focus and self-esteem, so schools should teach healthy habits.' Put it at the "
                  "end of your introduction and make every paragraph support it."]},
+    {"id": "education.write.sources",
+     "any": ["credible sources", "reliable sources", "good sources", "trustworthy sources", "find sources",
+             "finding sources", "credible source", "reliable source", "academic sources", "scholarly sources",
+             "is a source reliable", "source is credible", "source is reliable"],
+     "also": [["research", "paper", "essay", "project", "report", "school", "class", "assignment", "find", "finding",
+               "how", "where"]],
+     "answers": ["Start with your library's databases, like JSTOR or EBSCO, and Google Scholar, then government (.gov) "
+                 "and university (.edu) sites and established news outlets. Check each source with the CRAAP test: "
+                 "currency, relevance, authority of the author, accuracy of the evidence, and purpose, and skip pages "
+                 "with no author or date."]},
+    {"id": "education.write.conclusion",
+     "any": ["conclusion", "conclusions", "concluding paragraph", "end my essay", "ending my essay", "end an essay"],
+     "also": [["essay", "essays", "paper", "report", "write", "writing", "speech", "research"]],
+     "not": ["jump to conclusion*", "draw a conclusion", "lab report", "lab reports"],
+     "answers": ["Restate your thesis in fresh words, sum up your main points in a sentence or two, and end with why it "
+                 "matters: a final thought, a call to action or a link to the bigger picture. Don't bring in new "
+                 "evidence, and skip 'in conclusion'; your last line should feel like a natural close."]},
+    {"id": "education.write.introduction",
+     "any": ["introduction", "introductions", "intro paragraph", "opening paragraph", "start my essay",
+             "begin my essay", "start an essay", "begin an essay", "first paragraph", "hook"],
+     "also": [["essay", "essays", "paper", "report", "write", "writing", "research"]],
+     "not": ["introduce myself", "introduction to", "dating", "date"],
+     "answers": ["Open with a hook, like a striking fact, a question or a very short story, give a sentence or two of "
+                 "background, and end the paragraph with your thesis. Many writers draft the introduction last, once "
+                 "they know exactly what the essay argues."]},
+    {"id": "education.write.writers_block",
+     "any": ["writer's block", "writers block", "writer block", "stuck on my essay", "stuck writing",
+             "can not start writing", "can not start my essay", "do not know how to start my essay",
+             "staring at a blank page", "blank page"],
+     "not": ["novel", "book", "my book", "screenplay", "song", "songs", "lyrics", "blog"],
+     "answers": ["Lower the bar: freewrite for ten minutes without stopping or fixing anything, start with the easiest "
+                 "section instead of the introduction, or talk your ideas into a voice memo and type them up. A quick "
+                 "bullet outline, a short walk or a change of place usually gets the words moving."]},
+    {"id": "education.write.second_language",
+     "any": ["second language", "not my first language", "english learner", "esl student", "non native",
+             "non-native", "learning english"],
+     "also": [["writing", "write", "essay", "essays", "grammar", "improve", "better"]],
+     "not": ["spanish", "french", "japanese", "german", "chinese", "korean", "italian", "learn a second language",
+             "learning a second language", "benefits"],
+     "answers": ["Read a lot in English and copy useful sentence patterns into a notebook, then write a little every day, "
+                 "even a short journal entry. Run drafts through Grammarly or LanguageTool to see which mistakes you "
+                 "repeat, and take essays to your school's writing center or a tutor; short, clear sentences beat "
+                 "complicated ones."]},
     {"id": "education.write.book_report",
      "any": ["book report", "book reports", "book review for school", "book review for class",
              "reading report"],

@@ -6,7 +6,9 @@ from .words import HOWTO, TEST
 _PREP = HOWTO + ["study", "studying", "prepare", "preparing", "prep", "get ready", "revise", "revising", "review",
                  "reviewing", "pass", "ace", "do well", "do better", "score", "practice"]
 _NERVES = ["nervous", "anxious", "anxiety", "scared", "panic", "panicking", "stressed", "stress", "freak out",
-           "worried", "nerves", "dread"]
+           "worried", "nerves", "dread",
+           # a test already failed is education.class.failed_test
+           "failed", "bombed", "flunked", "got an f", "did badly", "did poorly", "did terribly"]
 
 
 def _by_words(table, default):

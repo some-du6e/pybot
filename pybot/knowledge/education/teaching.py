@@ -57,6 +57,76 @@ ENTRIES = [
                  "rather' with students moving to either side of the room, a name game with an alliterative "
                  "adjective, and an 'all about me' bag with three objects. Keep them low-pressure, since some "
                  "students dread speaking to a new class."]},
+    {"id": "education.teach.rewards",
+     "any": ["reward system", "reward systems", "rewards", "incentive*", "behavior chart", "sticker chart",
+             "point system", "points system", "prize box", "treasure box", "class reward*", "classroom reward*"],
+     "also": [TEACHER + ["classroom", "teacher", "students", "pupils"]],
+     "not": MY_KID + ["employee*", "my team", "credit card", "loyalty"],
+     "answers": ["Popular systems are a class marble jar that fills toward a shared reward like extra recess or a "
+                 "pajama day, table points, ClassDojo points, and 'caught being good' tickets drawn weekly for a "
+                 "small prize. Reward specific behaviors and effort, not just results, and mix in free perks like "
+                 "choosing a seat, being line leader or lunch with the teacher."]},
+    {"id": "education.teach.encourage_reading",
+     "any": ["encourage reading", "love of reading", "love reading", "reluctant readers", "get my students to read",
+             "students to read more", "students reading", "independent reading", "silent reading", "reading culture",
+             "excited about reading", "interested in reading"],
+     "also": [TEACHER + ["classroom", "teacher", "students", "class"]],
+     "not": MY_KID,
+     "answers": ["Give them choice and time: a classroom library with graphic novels, series and nonfiction, 10 to 20 "
+                 "minutes of free reading every day, and a chapter book you read aloud with all the voices. Short book "
+                 "talks, a reading bingo or challenge, and letting students recommend books to each other build the "
+                 "habit."]},
+    {"id": "education.teach.grading",
+     "any": ["grading", "grade papers", "grading papers", "grade faster", "grade essays", "grading essays",
+             "marking", "mark papers", "marking papers", "feedback faster", "give feedback", "giving feedback"],
+     "also": [TEACHER + ["teacher", "students", "essays", "papers", "assignments", "tests", "quizzes"]],
+     "not": MY_KID + ["my boss", "employee*", "coworker*", "performance review", "manager"],
+     "answers": ["Grade with a short rubric of three or four criteria, mark one question across the whole stack at a "
+                 "time, and comment on the one or two things that matter most rather than every error. Keep a bank of "
+                 "comments to paste, let self-grading quizzes in Google Forms handle the practice work, and set a "
+                 "timer for each batch."]},
+    {"id": "education.teach.participation",
+     "any": ["participation", "participate", "participating", "class discussion*", "raise their hands",
+             "speak up in class", "quiet students", "shy students", "students to talk", "students to speak"],
+     "also": [TEACHER + ["teacher", "students", "classroom"]],
+     "not": MY_KID + ["meeting", "meetings", "my team", "employee*"],
+     "answers": ["Give everyone a way in: wait five seconds after a question, use think-pair-share before calling on "
+                 "anyone, and let students answer on mini whiteboards or a quick poll in Kahoot or Mentimeter. Draw "
+                 "names from a cup so everyone expects a turn, keep it low-stakes, and praise good attempts, not just "
+                 "right answers."]},
+    {"id": "education.teach.fractions",
+     "any": ["fractions", "fraction"],
+     "also": [["teach", "teaching", "explain", "explaining", "my students", "my class", "lesson", "lessons",
+               "understand", "help my"]],
+     "not": ["what is a fraction", "what are fractions", "simplify", "convert", "1/2", "calculate", "add"],
+     "answers": ["Start concrete, then pictures, then numbers: cut pizzas, chocolate bars or paper strips into equal "
+                 "parts, fold paper to show that 2/4 equals 1/2, and place fractions on a number line. Once that "
+                 "clicks, move to symbols, and use recipes and measuring cups for real practice with adding and "
+                 "comparing."]},
+    {"id": "education.teach.times_tables",
+     "any": ["times tables", "times table", "multiplication tables", "multiplication table", "multiplication facts"],
+     "also": [["teach", "teaching", "learn", "learning", "memorize", "memorise", "remember", "practice", "help",
+               "tips", "tricks", "how", "struggling"]],
+     "answers": ["Learn them in order of difficulty: 2s, 5s and 10s first, then 3s, 4s and 9s, and save 6s, 7s and 8s "
+                 "for last. Patterns help, like the 9s trick where the digits add to 9, and the commutative rule "
+                 "halves the work (7 x 8 is 8 x 7). Practice a few minutes a day with flashcards, skip-counting songs "
+                 "or a game like Times Tables Rock Stars."]},
+    {"id": "education.teach.inclusive",
+     "any": ["inclusive", "inclusion", "belong", "belonging", "welcoming", "diverse classroom", "diversity"],
+     "also": [TEACHER + ["classroom", "teacher", "students", "class"]],
+     "not": MY_KID + ["workplace", "my team", "office", "company", "hiring"],
+     "answers": ["Learn every student's name and how to say it, stock your shelves with books whose characters reflect "
+                 "many backgrounds and abilities, and give several ways to show learning. Clear routines and visual "
+                 "schedules help students who need predictability, and a firm, calm response to every put-down shows "
+                 "the room is safe for everyone."]},
+    {"id": "education.teach.class_library",
+     "any": ["classroom library", "class library", "book corner", "reading corner", "reading nook"],
+     "also": [HOWTO + ["start", "starting", "build", "building", "set up", "setting up", "organize", "organizing",
+                       "books", "free", "cheap"]],
+     "answers": ["Collect books cheaply from library sales, thrift stores, Scholastic book club points and parent "
+                 "donations, or post a DonorsChoose project. Sort them into labeled bins by genre or series with "
+                 "covers facing out, let students vote on new additions, and use a simple sign-out sheet; a cozy "
+                 "corner with cushions makes it the place they want to be."]},
     {"id": "education.teach.homeschool",
      "any": ["homeschool", "homeschooling", "homeschooled", "home school", "home schooling", "home educate",
              "home educating", "home education"],
