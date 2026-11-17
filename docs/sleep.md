@@ -10,6 +10,11 @@ normal schedule, the optimal bedtime, bedroom tips, naps, dreams, wake-up time.
   (yes/no by direction, how much / how long / when, why, what is, how to) and answers from
   `pybot/knowledge/sleep/aspects.py` (format in its docstring). 0.72 when the ask names the
   aspect, 0.62 when it comes from the context and the ask is vague ("Any advice?").
+- `pybot/modules/sleep_dreams.py`: dream themes (falling, chased, teeth, naked, late, death,
+  cheating, an ex...) read from the sentence that tells the dream, so "I'm flying to Rome. I
+  dreamt I was chased" is a chase dream; "is it common" opens "Yes, ...", "how do I stop" gets
+  advice. Theme-less asks (why we dream, forgetting dreams, nightmares, vivid, recurring, lucid)
+  from `pybot/knowledge/sleep/dreams.py`. References read dreams symbolically, so the texts do.
 - `pybot/knowledge/sleep/basics.py`: nap length, hours needed, bedroom, and the catch-all
   `sleep.fall_asleep_faster` (0.39) for "I'm having trouble sleeping. Any tips?". Keep the
   catch-all: switching it off cost val 0.72 (docs/generalization.md).
