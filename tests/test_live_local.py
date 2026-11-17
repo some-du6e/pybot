@@ -124,6 +124,18 @@ class LocalNeedsTest(unittest.TestCase):
         ("Is school closed tomorrow because of the snow?", "outage.school"),
         ("Will tomorrow be a snow day?", "outage.school"),
         ("Are there any school delays this morning?", "outage.school"),
+        ("I'm worried about the snow tomorrow. Will schools be closed?", "outage.school"),
+        ("The power just went out. When will it come back on?", "outage.power"),
+        ("Our lights keep going out tonight. Is there an outage nearby?", "outage.power"),
+        # the dataset's shape: some context, then the ask
+        ("I'm planning a road trip tomorrow. How are the roads looking?", "transit.roads"),
+        ("I'm new to the city and I want to explore. What's the best way to get around downtown?", "transit.around_town"),
+        ("I want to take my kids somewhere fun this weekend. Any ideas near me?", "events.general"),
+        ("I'm thinking about getting a puppy. Are there any dog shelters in my area?", "places.shelter"),
+        ("I'm planning to see a movie tonight. What's playing at the theater?", "events.movies"),
+        ("I'm a big tennis fan. When is the next big tournament on TV?", "events.tv_game"),
+        ("My phone screen cracked. Where can I get it fixed today?", "places.repair_tech"),
+        ("My laptop just died. Is there anywhere near me that can fix it?", "places.repair_tech"),
     ]
 
     def test_live_asks_get_their_need(self):
@@ -181,6 +193,10 @@ class LocalNearMissTest(unittest.TestCase):
         "Why are school closures bad for kids?",
         "I'm going camping this weekend. What should I bring?",
         "What is the high jump?",
+        "Why does the power go out during storms?",
+        "What's the best way to get around Paris?",
+        "I'm going to Rome next month. What's the best way of getting around?",
+        "Why does my wifi keep cutting out?",
     ]
 
     def test_not_live(self):

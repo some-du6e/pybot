@@ -51,7 +51,8 @@ NEEDS = [
     {"id": "transit.roads",
      "any": [r"road closures?", r"road conditions?",
              r"(?:roads?|highways?|streets?) (?:be |going to be )?(?:icy|slippery|clear|closed|flooded|open|bad|safe|snowy)",
-             r"icy roads?", r"icy", r"black ice", r"snowplow\w*", r"closed roads?", r"detours?",
+             r"how (?:are|is) the (?:roads?|highways?|freeways?|streets?|driving conditions?)(?: looking)?",
+             r"driving conditions?", r"icy roads?", r"icy", r"black ice", r"snowplow\w*", r"closed roads?", r"detours?",
              r"construction on (?:the |my )?(?:highway|road|roads|freeway|interstate|bridge|route|way)", r"road ?works?",
              r"(?:bridges?|tunnels?) (?:be |going to be )?(?:open|closed|icy|clear|flooded)"],
      "answers": [

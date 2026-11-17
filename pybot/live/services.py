@@ -70,9 +70,12 @@ NEEDS = [
          "emergency clinic they work with.",
      ]},
     {"id": "places.shelter",
-     "any": [r"animal shelters?", r"(?:dog|cat|pet|animal) rescues?", r"humane society", r"spca", r"shelters? (?:to adopt|with)",
+     "any": [r"(?:animal|dog|cat|pet|puppy|kitten) shelters?", r"(?:dog|cat|pet|animal) rescues?", r"humane society", r"spca",
+             r"shelters?", r"rescues?",
              r"(?:adopt|adopting) (?:a |an )?(?:dog|cat|puppy|kitten|pet)(?: \w+){0,3} (?:near|in|around|from)"],
-     "not": _ADVICE + [r"homeless", r"shelters? for (?:people|families|women|men)", r"storm shelters?", r"tornado shelters?"],
+     "not": _ADVICE + [r"homeless", r"shelters? for (?:people|families|women|men)", r"storm shelters?", r"tornado shelters?",
+                       r"bus shelters?", r"fallout shelters?", r"bomb shelters?", r"tax shelters?", r"mountain rescue",
+                       r"rescue (?:team|teams|services?|breathing|inhaler|remedy)", r"lifeguards?", r"coast guard"],
      "answers": [
          "Petfinder and Adopt-a-Pet list adoptable pets from shelters and rescues near you, and your local shelter's "
          "website shows who's there now. Meet a pet more than once if you can, and ask the staff about its energy "
@@ -120,7 +123,8 @@ NEEDS = [
      "any": [r"(?:phone|iphone|android|samsung|screen|cell phone|laptop|computer|pc|mac|macbook|tablet|ipad|console|tv)"
              r" (?:repairs?|repair shops?|repair places?|fixed|fix|replacement|replaced)",
              r"(?:fix|repair|replace) (?:my|a|the) (?:cracked |broken )?(?:phone|iphone|screen|laptop|computer|tablet|ipad|console|tv)(?: screen)?",
-             r"cracked screen", r"broken screen", r"genius bar", r"geek squad"],
+             r"cracked screen", r"broken screen", r"genius bar", r"geek squad",
+             r"(?:phone|iphone|screen|laptop|computer|tablet|ipad|tv)(?: screen)? (?:is |just |got )?(?:cracked|broken|smashed|shattered|died|stopped working)"],
      "not": _ADVICE + [r"myself", r"diy", r"how (?:do|can) i (?:fix|repair)", r"at home"],
      "answers": [
          "The maker's own repair service, like Apple or Samsung, or an authorized shop such as uBreakiFix uses "

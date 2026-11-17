@@ -5,7 +5,9 @@ posted and gives one thing to do meanwhile."""
 NEEDS = [
     {"id": "outage.power",
      "any": [r"power (?:outages?|cuts?|failures?|is out|out|went out|going out)", r"blackouts?", r"electricity (?:is )?(?:out|down|cut)",
-             r"(?:no|lost) (?:power|electricity)", r"outages?", r"(?:is|are) (?:the )?(?:power|electricity|lights) (?:out|down)"],
+             r"(?:no|lost) (?:power|electricity)", r"outages?", r"(?:is|are) (?:the )?(?:power|electricity|lights) (?:out|down)",
+             r"(?:power|electricity|lights) (?:just |has |have |keeps? |kept )?(?:went|gone|go|going|goes|is|are|cut|cuts|cutting) (?:out|off)",
+             r"(?:come|be|came) back on", r"(?:power|electricity) (?:be |come )?(?:back|restored)"],
      "not": [r"internet", r"wifi", r"wi fi", r"cell", r"phone service", r"network", r"website", r"app", r"server", r"down detector"]
             + [r"youtube", r"netflix", r"instagram", r"facebook", r"discord", r"gmail", r"google", r"spotify", r"verizon",
                r"at t", r"t mobile", r"comcast", r"xfinity", r"spectrum"],
@@ -16,6 +18,7 @@ NEEDS = [
      ]},
     {"id": "outage.service",
      "any": [r"(?:internet|wifi|wi fi|cable|cell service|phone service|network|signal|broadband) (?:outages?|down|out|not working|is down|is out)",
+             r"(?:internet|wifi|wi fi|cable|signal|service) (?:just |has |keeps? |kept )?(?:went|gone|go|going|goes|cut|cuts|cutting|dropping|drops) (?:out|off|down)",
              r"(?:is|are) (?:the )?\w+(?: \w+)? (?:down|out|not working)(?= \?|$| right now| today| for| again)", r"outages?", r"down detector",
              r"(?:website|site|app|server|servers|service) (?:is )?(?:down|crashed|not working)"],
      "not": [r"power", r"electricity", r"blackouts?", r"prices?", r"market", r"stocks?", r"(?:my|the) (?:mood|knee|back|dog|cat)",

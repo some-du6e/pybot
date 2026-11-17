@@ -185,6 +185,14 @@ _ALWAYS = _rx(
     r"|(?:is|are) there (?:a |an |any )?(?:power |internet |cable |phone |cell |network |service |electricity )?outages?"
     r"|(?:is|are) (?:the )?(?:power|electricity|internet|wifi|wi fi|cable|cell service|phone service|network) (?:out|down)"
     r"|(?:is|are) (?:" + _SERVICES + r") down"
+    # roads, listings, closures, power coming back, repairs today
+    r"|how (?:are|is) the (?:roads?|highways?|freeways?|streets?|driving conditions?)(?: looking| today| right now| now| this morning)?(?= \?|$)"
+    r"|what is (?:playing|showing|on) (?:at|in) (?:the |my |our )?(?:local )?(?:theat(?:er|re)s?|cinemas?|movies|multiplex)"
+    r"|(?:will|are|is) (?:the )?schools? (?:be |going to be )?(?:closed|closing|cancel\w*|delayed|shut)"
+    r"|(?:power|electricity|lights|internet|wifi|wi fi) (?:just |has |have |keeps? |kept )?(?:went|gone|go|going|goes|cut|cuts"
+    r"|cutting) (?:out|off|down)"
+    r"|when will (?:the |my |our )?(?:power|electricity|lights|internet|wifi|wi fi|service|it) (?:be |come )?(?:back|restored|fixed)"
+    r"|(?:get|have) (?:it|them|this|my \w+(?: \w+)?) (?:fixed|repaired|serviced) (?:today|tonight|tomorrow|right now|now|this week)"
     # school closings and snow days
     r"|(?:is|are) there (?:any )?(?:school|classes) (?:today|tomorrow)|snow day (?:today|tomorrow)"
     r"|(?:will|is) (?:there be |it be |tomorrow be |it going to be )a snow day"

@@ -9,6 +9,8 @@ _FAMOUS = [r"popular ones", r"famous ones", r"best ones", r"big ones", r"biggest
 NEEDS = [
     {"id": "events.general",
      "any": [r"events?", r"festivals?", r"things to do", r"what is (?:going on|happening|on)", r"anything (?:fun|going on|happening)",
+             r"somewhere (?:fun|to go|nice to go)", r"(?:fun|family|kid|kids|child) (?:friendly )?(?:places?|things|activities|outings?|ideas)",
+             r"(?:take|bring) (?:the |my |our )?(?:kids|children|family|son|daughter|toddler|grandkids)",
              # bare "what can i do" also ends worries ("noise near my house. What can I do?"), so it needs a when or where
              r"(?:fun|something) to do", r"what can i do (?:this|today|tonight|tomorrow|in|around|near|nearby|for fun)",
              r"happening", r"activities"],
@@ -99,7 +101,8 @@ NEEDS = [
      "any": [r"what channel", r"on (?:tv|television)", r"(?:watch|stream) the (?:game|match|race)", r"televised",
              r"broadcast", r"where can i watch"],
      "also": [[r"games?", r"match(?:es)?", r"races?", r"super bowl", r"world cup", r"olympics", r"final", r"finals",
-               r"playoffs?", r"grand prix", r"series"]],
+               r"playoffs?", r"grand prix", r"series", r"tournaments?", r"championships?", r"grand slams?", r"majors?",
+               r"wimbledon", r"us open", r"french open", r"australian open", r"masters", r"fights?", r"bouts?", r"meets?"]],
      "not": [r"netflix", r"hulu", r"disney", r"prime video"],
      "answers": [
          "TV rights vary by country and season, so the league's or event's official website lists the channel and "

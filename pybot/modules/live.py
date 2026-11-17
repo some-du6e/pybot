@@ -83,6 +83,10 @@ KEYWORDS = frozenset("""
 """.split())
 
 
+# An ask clause that names its subject only by pronoun: "get it fixed", "any good ones".
+_POINTS_BACK = re.compile(r"(?:^| )(?:it|them|one|ones|this|that|these|those)(?= |$|\?)")
+
+
 def _rx(patterns):
     if not patterns:
         return None
@@ -147,11 +151,15 @@ class Live(object):
         # wants bars, not where the game is on); the rest of the message only fills in an ask
         # that names no need ("I want to see a play. What's showing at the local theater?").
         focus = turn.focus or turn.text
-        for ask in ((focus, turn.text) if turn.text != focus else (focus,)):
-            best = self._best(ask, turn.text)
-            if best is not None:
-                return best
-        return None
+        best = self._best(focus, turn.text)
+        if turn.text == focus or (best is not None and not (best.general and _POINTS_BACK.search(focus))):
+            return best
+        # An ask that points back ("My phone screen cracked. Where can I get it fixed today?") takes
+        # its need from the context when the ask alone only matches an area default.
+        context = self._best(turn.text, turn.text)
+        if best is None or (context is not None and not context.general):
+            return context or best
+        return best
 
     def _best(self, ask, text):
         best, best_key = None, None

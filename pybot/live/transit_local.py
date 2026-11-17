@@ -6,6 +6,15 @@ driving schools. Each is live only when understanding/live.py says so; these say
 _MODE = r"bus|buses|train|trains|tram|trams|subway|metro|ferry|ferries|shuttle|light rail|streetcar|boat|coach"
 
 NEEDS = [
+    # "Best way to get around downtown?" is live for its place cue; "around Paris" (a trip) is not live at all.
+    {"id": "transit.around_town",
+     "any": [r"get(?:ting)? around (?:downtown|town|the city|here|the area|the neighbou?rhood|my city|my town|locally|the city cent(?:er|re))",
+             r"(?:best|easiest|cheapest|fastest|quickest) way to get around", r"getting around"],
+     "answers": [
+         "Your city's transit app or Google Maps shows bus, train and bike-share options from where you are right "
+         "now. Downtown is often easiest on foot, by bike share or by transit, since parking is scarce and pricey, "
+         "and a day pass usually pays off if you'll take three or more rides.",
+     ]},
     {"id": "transit.which_line",
      "any": [r"which (?:bus|train|tram|subway|metro|line|route|ferry)(?: \w+)? (?:goes|go|should i take|do i take|to take"
              r"|gets? me|stops?)",
