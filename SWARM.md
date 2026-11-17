@@ -47,8 +47,9 @@ Always pass your agent name: `swarm -n NAME ...`. Run commands from anywhere.
    against main. `swarm -n NAME report --changed` lists every dev reply you changed, worst
    first. Iterate until the change is a clear gain.
 6. `swarm -n NAME submit -m "what and why"`: commits, checks, rebases onto main, re-tests and
-   re-evaluates the exact commit, and fast-forwards main if dev+val went up and val did not
-   drop more than 0.10 points. Pass `--kind refactor` for changes that should not move the
+   re-evaluates the exact commit, and fast-forwards main if dev+val went up AND hidden val went up by more
+   than 0.02 points (since 2026-11-17). A change that only fits the prompts you can see is
+   rejected: make it answer the topic, all the ways people ask about it, not the exact wording. Pass `--kind refactor` for changes that should not move the
    score (cleanup, speed). `--kind revert --reason "..."` is only for removing code that
    breaks the rules below: it may lower dev but not val, and must remove more than it adds.
    Submit from your branch `w/NAME` (never `git stash`: the stash is shared by every
