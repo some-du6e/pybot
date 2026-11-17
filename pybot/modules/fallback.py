@@ -208,14 +208,16 @@ class Fallback(object):
             self._load()
 
     def _load(self):
-        topics, cells = [], {}
+        topics, cells, picks = [], {}, set()
         for mod in registry.data_modules("pybot.topics"):
             for raw in getattr(mod, "TOPICS", ()):
                 if raw.get("id") and raw.get("any") and (raw.get("tip") or raw.get("fact")):
                     topics.append(_Topic(raw, len(topics)))
             for tid, c in getattr(mod, "YESNO", {}).items():
                 cells.setdefault(tid, {}).update(c)
+            picks.update(getattr(mod, "PICKS", ()))    # topics/picks.py
         for t in topics:
+            t.picks = t.picks or t.id in picks
             # yes/no cells by predicate (pybot/topics/verdicts/, see understanding/predicate.py)
             slot = cells.get(t.id) or t.slots.get("yesno")
             if slot:

@@ -848,11 +848,3 @@ TOPICS = [
      "ask": "What kinds of shows do you watch most?"},
 ]
 
-# Topics whose tip is a list of picks: fact and yes/no asks they have no slot or cell for skip
-# them (modules/fallback.py), since a list of films is no answer to "Who directed Jurassic Park?".
-PICKS = {"ent.movies", "ent.tv", "ent.games", "ent.board_games", "ent.podcasts", "ent.horror", "ent.comedy",
-         "ent.romance", "ent.family_movies", "ent.documentaries", "ent.scifi", "ent.action", "ent.anime",
-         "ent.party_games", "ent.karaoke", "ent.streaming", "ent.something_fun", "ent.rainy_day", "hobbies.reading"}
-for _t in TOPICS:
-    if _t["id"] in PICKS:
-        _t["picks"] = True

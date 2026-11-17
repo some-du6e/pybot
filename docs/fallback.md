@@ -89,7 +89,7 @@ and keep a name after the first word of a sentence that answers a who-ask (its n
 the opening word). `tests/test_fallback_primers.py` lists asks that must not get the old text.
 
 - Lists of picks (films, shows, games, books) don't answer fact or yes/no asks: mark such
-  topics `"picks": True` (leisure.py sets PICKS) and rank() skips them for a fact ask without
+  topics `"picks": True` or list them in `topics/picks.py`, and rank() skips them for a fact ask without
   a fact slot, unless the ask wants a pick ("the best / most popular / funniest X"), and for a
   yes/no ask its cells don't cover. Removing all ent.* topics had made 11 val replies better.
 - A fact slot on a tip topic also takes its when / how many / why asks: a theme-park fact slot

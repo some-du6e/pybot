@@ -16,7 +16,8 @@ follow-up question. Any .py file in this folder (subfolders too) may define TOPI
      "ask": "How old is your dog?",                # short follow-up question
      "picks": True}                                # optional: the tip is a list of picks (films,
                                                    # games), so fact and yes/no asks it has no
-                                                   # slot or cell for skip the topic
+                                                   # slot or cell for skip the topic; or list the
+                                                   # id in topics/picks.py
 
 Matching is on whole words of the normalized message ("do not", not "don't"), with "'s"
 dropped. A single word also matches its plural ("dog" matches "dogs"); a trailing * matches
