@@ -10,6 +10,7 @@ _BUY_FIX = ["buy", "buying", "best", "brand*", "recommend*", "cost", "price", "c
 
 ENTRIES = [
     {"id": "school.objects.fridge",
+     "weight": 0.05,
      "any": ["refrigerator", "refrigerators", "fridge", "fridges", "freezer", "freezers"],
      "also": [["how", "why"], ["work", "works", "keep", "keeps", "stay", "cold", "cool", "colder", "cools", "freeze"]],
      "not": _BUY_FIX + ["how long", "leftover*", "food last", "last in", "safe", "store", "storing", "organize*",
@@ -19,6 +20,7 @@ ENTRIES = [
                  "a compressor then squeezes it, and it releases that heat through the coils on the back, which is "
                  "why the back of a fridge feels warm."]},
     {"id": "school.objects.microwave",
+     "weight": 0.05,
      "any": ["microwave", "microwaves", "microwave oven"],
      "also": [["how", "why"], ["work", "works", "heat", "heats", "cook", "cooks", "hot", "warm"]],
      "not": _BUY_FIX + ["popcorn", "how long", "minutes", "safe", "metal", "container*", "plastic", "egg", "eggs",

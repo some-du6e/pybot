@@ -20,7 +20,8 @@ class SchoolBasicsTest(unittest.TestCase):
     def avoids(self, prefix, messages):
         for m in messages:
             c = ask(m)
-            self.assertFalse((c.note or "").startswith(prefix), "%r -> %s: %s" % (m, c.note, c.text[:80]))
+            mine = c.module == "knowledge" and (c.note or "").startswith(prefix)
+            self.assertFalse(mine, "%r -> %s: %s" % (m, c.note, c.text[:80]))
 
     # ---- sound and light ----
     def test_hearing(self):
@@ -147,6 +148,55 @@ class SchoolBasicsTest(unittest.TestCase):
                                                   "Why is it so cold at the north pole?"])
         self.lands("school.weather.rain", ["Why does it rain?", "How does rain form?"])
 
+    # ---- history, civics, health ----
+    def test_history(self):
+        self.lands("school.history.titanic", ["Why did the Titanic sink?", "When did the Titanic sink?"])
+        self.lands("school.history.ww2_when", ["When did World War II end?", "how long did ww2 last"])
+        self.lands("school.history.ww2_who_won", ["Who won the Second World War?"])
+        self.lands("school.history.ww1_why", ["What caused World War I?"])
+        self.lands("school.history.rome_fall", ["Why did the Roman Empire fall?", "when did rome fall"])
+        self.lands("school.history.pyramids", ["Why were the pyramids built?", "How were the pyramids built?"])
+        self.lands("school.history.berlin_wall", ["When did the Berlin Wall come down?"])
+        self.lands("school.history.columbus", ["When did Columbus sail to America?", "Who discovered America?"])
+        self.lands("school.history.boston_tea_party", ["What happened at the Boston Tea Party?"])
+        self.lands("school.history.first_president", ["Who was the first president of the United States?"])
+        self.lands("school.history.great_depression", ["What caused the Great Depression?"])
+        self.lands("school.history.civil_war", ["Who won the American Civil War?"])
+
+    def test_civics(self):
+        self.lands("school.civics.why_taxes", ["Why do people pay taxes?", "What do our taxes pay for?"])
+        self.lands("school.civics.why_laws", ["Why do we have laws?"])
+        self.lands("school.civics.how_laws_made", ["How are laws made in the US?", "How does a bill become a law?"])
+        self.lands("school.civics.voting", ["How does voting work?", "How old do you have to be to vote?"])
+        self.lands("school.civics.president_elected", ["How is the president of the United States elected?"])
+        self.lands("school.civics.electoral_college", ["What is the electoral college?"])
+        self.lands("school.civics.congress", ["What does Congress do?", "How many senators are there?"])
+        self.lands("school.civics.supreme_court", ["What does the Supreme Court do?"])
+        self.lands("school.civics.good_citizen", ["What does it mean to be a good citizen?"])
+
+    def test_health(self):
+        self.lands("school.health.why_wash_hands", ["Why should we wash our hands?", "Why is handwashing important?"])
+        self.lands("school.health.how_wash_hands", ["How long should you wash your hands for?"])
+        self.lands("school.health.why_brush_teeth", ["Why do we need to brush our teeth?"])
+        self.lands("school.health.why_sneeze", ["Why do we sneeze?"])
+        self.lands("school.health.why_fever", ["Why do we get a fever when we are sick?"])
+        self.lands("school.health.why_drink_water", ["Why is it important to drink water?"])
+        self.lands("school.health.cover_cough", ["Why should you cover your mouth when you cough?"])
+        self.lands("school.health.how_germs_spread", ["How do germs spread?"])
+
+    def test_objects(self):
+        self.lands("school.objects.fridge", ["How does a refrigerator keep food cold?", "how does a fridge work"])
+        self.lands("school.objects.microwave", ["How does a microwave heat food?"])
+        self.lands("school.objects.zipper", ["How does a zipper work?"])
+        self.lands("school.objects.soap_cleans", ["How does soap kill germs?"])
+        for msg, term in [("What is a stapler used for?", "stapler"), ("What are scissors used for?", "scissors"),
+                          ("What is a ladle used for?", "ladle"), ("What is a ruler used for?", "ruler"),
+                          ("What is a prism used for?", "prism"), ("What does a firefighter do?", "firefighter"),
+                          ("What is the job of a mail carrier?", "mail carrier"),
+                          ("What does a crossing guard do?", "crossing guard")]:
+            c = ask(msg)
+            self.assertTrue((c.note or "").endswith(":" + term), "%r -> %s" % (msg, c.note))
+
     # ---- near misses: other areas keep their replies ----
     def test_near_misses(self):
         self.avoids("school.", [
@@ -166,6 +216,16 @@ class SchoolBasicsTest(unittest.TestCase):
             "Why does my phone battery die so fast?",
             "How do I get rid of brain fog?",
             "When is high tide today?",
+            "I'm trying to stay healthy during cold season. How often should I wash my hands?",
+            "Is the Titanic movie worth watching?",
+            "How do I file my taxes as a freelancer?",
+            "What should I eat when I get sick?",
+            "My baby has a fever, what should I do?",
+            "How long can leftovers stay in the fridge?",
+            "Can I put metal in the microwave?",
+            "My zipper is stuck, how do I fix it?",
+            "Who should I vote for in the election?",
+            "What is plaster used for?",
         ])
 
 

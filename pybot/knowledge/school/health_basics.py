@@ -14,9 +14,8 @@ _CARE_NOT = ["baby", "babies", "infant*", "newborn*", "toddler*", "dog", "dogs",
 ENTRIES = [
     {"id": "school.health.why_wash_hands",
      "any": _HANDS,
-     "also": [["why", "important", "importance", "reason", "reasons", "need to", "should we", "should you",
-               "should i", "should people", "germs", "when"]],
-     "not": ["how long", "seconds", "dry skin", "eczema", "cracked", "lotion", "soap brand*", "raw chicken",
+     "also": [["why", "important", "importance", "reason", "reasons", "germs"]],
+     "not": ["how long", "how often", "how many times", "when should", "seconds", "dry skin", "eczema", "cracked", "lotion", "soap brand*", "raw chicken",
              "raw meat", "sweater", "laundry", "delicates", "clothes"],
      "answers": ["Washing your hands with soap is one of the best ways to stop germs spreading. Your hands pick up "
                  "bacteria and viruses from everything you touch, and those germs get into your body when you touch "
