@@ -22,6 +22,15 @@ ENTRIES = [
                  "biggest group), woodwinds (flutes, oboes, clarinets and bassoons), brass (trumpets, French horns, "
                  "trombones and tuba) and percussion (timpani, drums and cymbals), often with a harp and piano. A full "
                  "orchestra has about 70 to 100 players."]},
+    {"id": "music.concert.orchestra_size",
+     "any": ["how many musicians", "how many players", "how many people", "how many members", "how big is",
+             "how large is", "how big are", "size of", "number of musicians", "number of players"],
+     "also": [["orchestra", "orchestras", "symphony", "symphony orchestra", "philharmonic"]],
+     "not": ["seat*", "hall", "audience", "ticket*", "attend*", "watch*", "come to", "go to", "venue"],
+     "ask": "",
+     "answers": ["A full symphony orchestra has about 70 to 100 musicians: roughly 60 strings, plus woodwinds, brass "
+                 "and percussion, all led by a conductor. Chamber orchestras are smaller, around 15 to 40 players, "
+                 "and big works by Mahler or Strauss can call for more than 100."]},
     {"id": "music.concert.jazz_club",
      "any": ["jazz club*", "jazz bar*", "jazz lounge*", "jazz night", "jazz show"],
      "also": [["expect", "first time", "etiquette", "tips", "like", "going to", "never been", "how does",
