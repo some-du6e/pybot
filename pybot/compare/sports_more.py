@@ -3,6 +3,17 @@ races, cue sports, leagues and formats, Olympic Games, and common gear choices. 
 are in leisure.py. Format in pybot/modules/compare.py."""
 
 PAIRS = [
+    # ---- Kinds of sport ----
+    {"id": "sport.team_individual",
+     "sides": [["team sports", "team sport", "team"], ["individual sports", "individual sport", "individual", "solo sports",
+                                                       "solo sport", "solo"]],
+     "also": [["sport", "sports", "athlete", "athletes", "play", "playing"]],
+     # choosing for a child is general.py's sports.team_vs_individual
+     "not": ["son", "daughter", "kid", "kids", "child", "children", "toddler", "teen", "teenager", "boy", "girl"],
+     "answer": "In team sports, like soccer, basketball and volleyball, players work together against another team, so "
+               "they teach cooperation, communication and handling wins and losses together. In individual sports, "
+               "like tennis, swimming, running or gymnastics, you compete alone, which builds self-reliance and "
+               "focus. Both are great exercise, and many people enjoy one of each."},
     # ---- Skating ----
     {"id": "skating.figure_ice",
      "sides": [["figure skating", "figure skater"], ["ice skating", "recreational skating", "public skating"]],

@@ -176,3 +176,44 @@ class SportsFansTest(unittest.TestCase):
         self.not_entry("What are some fun facts about cats?")
         self.not_entry("My partner isn't into hiking. How can I get them interested?")
         self.not_entry("I want to join a local team to play on. Any tips?")
+
+
+class SportsCompetitionsTest(unittest.TestCase):
+    def note(self, msg):
+        c = Bot(seed=3).respond(msg)
+        return c.module, c.note
+
+    def test_competitions_for_thin_sports(self):
+        self.assertEqual(self.note("My daughter loves gymnastics. What are the biggest competitions to watch?"),
+                         ("sports", "gymnastics.events"))
+        self.assertEqual(self.note("Are there any table tennis tournaments I can watch?"),
+                         ("sports", "table_tennis.events"))
+        self.assertEqual(self.note("What are some popular surfing contests?"), ("sports", "surfing.events"))
+        self.assertEqual(self.note("I just got into darts. What are the major competitions?"), ("sports", "darts.events"))
+
+    def test_disciplines_keep_the_kinds_cell(self):
+        self.assertEqual(self.note("I'm watching gymnastics. What are the main events?"), ("sports", "gymnastics.types"))
+        self.assertEqual(self.note("What are the different events in swimming?"), ("sports", "swimming.types"))
+        self.assertEqual(self.note("What are the different events in golf?"), ("sports", "golf.events"))
+        self.assertEqual(self.note("Who has won the most world championships in gymnastics?"),
+                         ("sports", "gymnastics.records"))
+
+
+class SportsTeamKindsTest(unittest.TestCase):
+    def reply(self, msg):
+        c = Bot(seed=3).respond(msg)
+        return c.module, c.note
+
+    def test_team_and_individual_sports(self):
+        self.assertEqual(self.reply("In PE we're learning about sports. What is a team sport?"),
+                         ("glossary", "glossary.def:team sport"))
+        self.assertEqual(self.reply("How are team sports different from individual sports?"),
+                         ("compare", "sport.team_individual"))
+        self.assertEqual(self.reply("Is a team sport or an individual sport better for staying healthy?")[0], "compare")
+        self.assertEqual(self.reply("Can playing team sports help me make new friends?"),
+                         ("knowledge", "sports.team.friends"))
+        self.assertEqual(self.reply("Which is the oldest team sport in history?"), ("knowledge", "sports.team.oldest"))
+
+    def test_better_is_not_betting(self):
+        self.assertNotEqual(self.reply("Are team sports better than solo sports for adults?")[1], "sports.betting")
+        self.assertEqual(self.reply("Is sports betting legal where I live?")[1], "sports.betting")

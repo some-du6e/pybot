@@ -171,3 +171,14 @@ Bare asks, popular lists, thin sports, comparisons (task #45, L0b-w4):
   involved, meeting other fans, the best sport to watch, home or stadium, athlete pay, the bot's favorite sport).
   Two val Sports prompts were "sports fan" asks with no sport named that got the ask-for-details reply (+1.1 wins
   once answered). Entries over the examples popular-sports list need `weight` 0.1 to 0.15.
+- Competitions: `events` cells for ~25 sports that had none (thin_sports.py), and `events` also matches "some/any
+  ... competitions/meets/contests". Sports marked `events_are_kinds` (gymnastics, figure skating, swimming, track,
+  skiing, snowboarding, fencing, horse riding, climbing, archery, wrestling) call their disciplines events, so
+  "the main/popular events" there stay `types` unless the ask names competitions or "biggest/major" events
+  (`_kinds_or_events`). Gymnastics `facts` rows answer a named discipline (rhythmic, trampoline, acrobatic,
+  aerobic), and a bare list or definition ask now checks `facts` against the context sentence too. These
+  changed no dev or val reply.
+- Team vs individual sports: glossary terms, a compare pair (choosing for a child stays with general.py's
+  entry), and entries for team sports and health, friends, the oldest team sport and players per team. One
+  "sports and exercise" val prompt about team sports had only the fallback's join-a-league row (+0.78 wins).
+  `sports.betting` no longer matches "sports better".

@@ -30,6 +30,15 @@ TERMS = [
      "def": "Ice dance is the figure skating discipline for couples that focuses on rhythm, footwork and close "
             "partnering, like ballroom dancing on ice: there are no big jumps or overhead lifts. It has been an "
             "Olympic event since 1976."},
+    # ---- Kinds of sport ----
+    {"term": "team sport", "aka": ["team sports"],
+     "def": "A team sport is one where players work together on the same side against another team, like soccer, "
+            "basketball, volleyball, baseball and hockey, so passing, communication and set positions matter. In "
+            "individual sports, like tennis singles, golf, swimming or running, each athlete competes alone."},
+    {"term": "individual sport", "aka": ["individual sports", "solo sport", "solo sports"],
+     "def": "An individual sport is one where each athlete competes for themselves, like tennis singles, golf, "
+            "swimming, running, gymnastics or boxing, so the result is all down to you. In team sports, like soccer "
+            "or basketball, players work together against another team."},
     # ---- Golf ----
     {"term": "handicap", "aka": ["golf handicap", "handicap index"], "sense": _GOLF,
      "def": "A golf handicap measures a player's ability as roughly how many strokes over par they usually shoot, so "

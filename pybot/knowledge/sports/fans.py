@@ -178,6 +178,31 @@ ENTRIES = [
                  "need to be an expert. You can also join an adult rec league, help a booster club or fundraiser, or "
                  "simply go to local high school and college games, which teams really appreciate."],
      "ask": "Would you rather play, coach or help behind the scenes?"},
+    {"id": "sports.team.health",
+     "any": ["team sport*", "playing on a team", "being on a team"],
+     "also": [["health", "healthy", "fitness", "fit", "heart", "body", "physical", "weight", "bones"]],
+     "not": ["work", "office", "job", "injur*"],
+     "answers": ["Team sports give you a mix of running, jumping and quick changes of direction that builds heart and "
+                 "lung fitness, strong bones and muscles, and coordination, and the fun of the game keeps people "
+                 "exercising longer. They also lift mood and lower stress, partly through the friendships they bring."]},
+    {"id": "sports.team.friends",
+     "any": ["team sport*", "playing on a team", "being on a team", "joining a team"],
+     "also": [["friend", "friends", "friendship*", "social", "socialize", "lonely", "belong", "belonging"]],
+     "not": ["work", "office", "job", "coworker*"],
+     "answers": ["Team sports put you with the same people every week, working toward a shared goal, so friendships "
+                 "grow naturally through practices, wins, losses and the chat afterward. Adult rec leagues are one of "
+                 "the easiest ways to meet people in a new town, and many have social events too."]},
+    {"id": "sports.team.oldest",
+     "any": ["oldest team sport*", "first team sport*", "most ancient team sport*"],
+     "answers": ["Hurling in Ireland, said to be over 3,000 years old, the Mesoamerican ballgame, played from about "
+                 "1600 BC, and polo, first played in ancient Persia, are among the oldest team sports, and Native "
+                 "American peoples played lacrosse for centuries before Europeans arrived."]},
+    {"id": "sports.team.sizes",
+     "any": ["how many players"],
+     "also": [["team sports", "different sports", "each sport", "different team", "various sports", "most sports"]],
+     "answers": ["On the field at once: soccer, cricket, field hockey and American football have 11 a side, rugby union "
+                 "15, rugby league 13, baseball 9, water polo and netball 7, ice hockey and volleyball 6, and "
+                 "basketball 5, while Australian rules football has 18."]},
     {"id": "sports.fans.bot_favorite",
      "any": ["your favorite sport*", "you have a favorite sport", "sport do you like", "sports do you like",
              "sport do you enjoy", "sports do you enjoy", "do you like sports", "you a sports fan", "do you follow sports",

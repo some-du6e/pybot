@@ -108,7 +108,7 @@ ENTRIES = [
                  "grill with easy food like burgers, brats and wings. Add games like cornhole, team colors and a speaker, "
                  "check the stadium's rules on grills and glass, and pack trash bags so you leave your spot clean."]},
     {"id": "sports.betting",
-     "any": ["sports betting", "sports bet*", "betting on sports", "bet on sports", "sportsbook*", "betting on games",
+     "any": ["sports betting", "sports bet", "sports bets", "sports bettor*", "betting on sports", "bet on sports", "sportsbook*", "betting on games",
              "bet on games", "betting on football", "bet on football", "betting on the super bowl", "bet on the super bowl",
              "betting odds", "point spread", "moneyline"],
      "answers": ["Sports betting is legal in many places but not everywhere: in the US each state decides since a 2018 "

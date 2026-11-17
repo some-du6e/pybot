@@ -143,9 +143,11 @@ ASPECTS = [
               r"next (olympics|olympic games|summer olympics|winter olympics|summer games|winter games|world cup|tournament|edition|games)",
               r"(when|where) (is|are|will) (the )?next", r"upcoming"]),
     ("events", [r"(biggest|major|main|famous|important|top|best known|prestigious|popular|big|well known) (\w+ ){0,2}"
-                r"(tournaments?|competitions?|events?|championships?|races|trophies|cups|leagues?|majors|grand slams|games)",
+                r"(tournaments?|competitions?|events?|championships?|races|trophies|cups|leagues?|majors|grand slams|games"
+                r"|contests?|meets?)",
                 r"\bmajors\b", r"grand slams?", r"what (tournaments?|competitions?|championships?)",
-                r"(tournaments?|competitions?|championships?) (are there|should i watch|to watch|to follow)"]),
+                r"(tournaments?|competitions?|championships?) (are there|should i watch|to watch|to follow)",
+                r"(some|any) (\w+ ){0,2}(competitions|championships|tournaments|meets|contests)"]),
     ("sports_list", [r"(what|which) (sports|events|disciplines|games) (are|is|were) (included|in|part of|played|at|contested|held)",
                      r"(sports|events) (are )?(in|at|included in|part of) the (summer |winter )?(olympics|games|paralympics)",
                      r"how many (sports|events) (are )?(in|at)"]),
@@ -778,6 +780,8 @@ _WOMENS_SPORT = re.compile(r"(?:^| )(?:(?:women's|womens|women|female|ladies|gir
                            r"|wnba|lpga|wta|nwsl)(?= |$|\?)")
 _SPORT_WORD = frozenset(["sport", "sports"])
 _LEARN_ASK = " What would you like to know, the rules, the big events or how to get started?"
+_COMPETITION = re.compile(r"(?:^| )(?:competitions?|championships?|tournaments?|meets?|contests?|biggest|major|famous"
+                          r"|prestigious|important|top|best known|well known|big)(?= |$|\?)")
 _EVENTS_ASK = re.compile(r"(?:^| )(?:different|main|olympic|competitive|various) events(?= |$|\?)")
 _LIVE_SPORTS = re.compile(r"(?:^| )(?:scores?|results?|standings|who is playing|who plays|playing tonight|schedule|fixtures?"
                           r"|(?:who|which (?:teams?|players?|countries)) (?:is|are|will be) (?:playing|in)"
@@ -1015,6 +1019,18 @@ def _situation(text):
     return None
 
 
+def _kinds_or_events(aspect, sport, focus):
+    """"The different events in golf" are its tournaments; "the main events" in gymnastics, its apparatus:
+    sports marked `events_are_kinds` call their disciplines events unless the ask names competitions."""
+    if aspect not in ("types", "events"):
+        return aspect
+    if sport.get("events_are_kinds") and sport.get("types") and not _COMPETITION.search(focus):
+        return "types"
+    if _EVENTS_ASK.search(focus) and not sport.get(aspect):
+        return "events" if aspect == "types" else "types"
+    return aspect
+
+
 def _first_concern(text):
     """The worry the message states, earliest first: fear, can't swim, height, fitness, age."""
     best = None
@@ -1102,10 +1118,16 @@ class Sports(object):
         if not athletes and not _NOW.search(focus):
             # "Who is the tallest NBA player ever?", "Who has the most rebounds in NBA history?": one narrow
             # fact the broad cells (records, origin, teams) would miss or bury.
-            for sid in ranked:
-                for rx, answer in _BY_ID[sid]["_facts"]:
-                    if rx.search(focus):
-                        return [Candidate(answer, SCORE_SKILL, self.name, "%s.fact" % sid)]
+            # A bare list or definition ask takes its fact from the context: "I'm into rhythmic gymnastics.
+            # What are the events?"
+            texts = [focus]
+            if turn.qtype in ("list", "definition", "explain") and _bare(focus, name_words):
+                texts.append(text)
+            for where in texts:
+                for sid in ranked:
+                    for rx, answer in _BY_ID[sid]["_facts"]:
+                        if rx.search(where):
+                            return [Candidate(answer, SCORE_SKILL, self.name, "%s.fact" % sid)]
         skills = []
         for sid in ranked:
             skills.extend(_BY_ID[sid]["_skills"])
@@ -1142,9 +1164,8 @@ class Sports(object):
                 return []   # bulking up and Super Bowl party food are not game-day fuel
             if aspect == "nutrition":
                 aspect = _nutrition_kind(focus, text)
-        if aspect in ("types", "events") and _EVENTS_ASK.search(focus) and ranked and not _BY_ID[ranked[0]].get(aspect):
-            # "The different events in golf" are its tournaments; "the main events" in gymnastics, its apparatus.
-            aspect = "events" if aspect == "types" else "types"
+        if aspect in ("types", "events") and ranked:
+            aspect = _kinds_or_events(aspect, _BY_ID[ranked[0]], focus)
         if aspect in ("goat", "famous") and _COACH_ASK.search(focus):
             return []   # the greatest coaches are a knowledge entry; the cells are about players
         if aspect in (None, "popular", "famous", "goat", "records", "teams", "events") and _TRIVIA_ASK.search(focus):
@@ -1180,7 +1201,7 @@ class Sports(object):
             listed = find_aspect(focus[at:], skills)[0] if at >= 0 else None
             if listed not in LIST_ASPECTS:
                 return []
-            aspect = listed
+            aspect = _kinds_or_events(listed, _BY_ID[ranked[0]], focus) if ranked else listed
         # A named athlete: "Who is Usain Bolt?", "Tell me about her." win over the sport's cells.
         if athletes:
             c = self._athlete(turn, focus, athletes, aspect, bare)
