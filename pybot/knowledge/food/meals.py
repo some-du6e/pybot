@@ -237,6 +237,12 @@ INGREDIENTS = [
      "later."),
 ]
 INGREDIENT_WORDS = sorted({w for words, _ in INGREDIENTS for w in words})
+WITH_INGREDIENT_NOT = (["how long", "how much", "how many", "temperature", "substitute", "instead of", "store",
+                        "storing", "freeze", "freezing", "reheat", "go bad", "safe", "expire", "expired", "allergy",
+                        "allergic", "calories", "why", "wash", "washing", "dishwasher", "dish soap", "satellite dish",
+                        "petri dish", "egg allergy", "chicken pox", "chickens", "hens", "coop", "garden", "grow",
+                        "growing", "plant", "planting", "seeds"]
+                       + NOT_FOOD_FOR + NOT_HEALTH)
 
 
 def _ingredient(turn, ctx):
@@ -377,18 +383,20 @@ ENTRIES = [
                                                                   "sweet potato", "sweet potatoes"],
      "weight": 0.16,
      "answers": [lambda turn, ctx: first(turn, _BREAKFAST_VARIANTS, _BREAKFAST_DEFAULT)]},
+    # An ask to make something from the ingredient outranks that ingredient's recipe or technique entry.
     {"id": "food.meals.with_ingredient",
      "any": ["what can i make with", "what can i cook with", "what to make with", "what to cook with",
              "what should i make with", "what should i cook with", "what can i do with", "what to do with",
-             "what should i do with", "what else can i make with", "recipes with", "recipe ideas", "dishes with",
-             "meals with", "dinner with", "ways to use", "ways to cook", "use up", "using up", "leftover", "leftovers",
-             "dinner ideas", "meal ideas", "lunch ideas", "dishes", "meals", "recipes", "dish"],
+             "what should i do with", "what else can i make with", "ways to use", "use up", "using up"],
      "also": [INGREDIENT_WORDS],
-     "not": ["how long", "how much", "how many", "temperature", "substitute", "instead of", "store", "storing",
-             "freeze", "freezing", "reheat", "go bad", "safe", "expire", "expired", "allergy", "allergic", "calories",
-             "why", "wash", "washing", "dishwasher", "dish soap", "satellite dish", "petri dish", "egg allergy",
-             "chicken pox", "chickens", "hens", "coop", "garden", "grow", "growing", "plant", "planting", "seeds"]
-            + NOT_FOOD_FOR + NOT_HEALTH,
+     "not": WITH_INGREDIENT_NOT,
+     "answers": [_ingredient]},
+    # General dish and meal words stay below the examples lists, which answer plain list asks.
+    {"id": "food.meals.with_ingredient_dishes",
+     "any": ["recipes with", "recipe ideas", "dishes with", "meals with", "dinner with", "ways to cook", "leftover",
+             "leftovers", "dinner ideas", "meal ideas", "lunch ideas", "dishes", "meals", "recipes", "dish"],
+     "also": [INGREDIENT_WORDS],
+     "not": WITH_INGREDIENT_NOT,
      "weight": -0.1,
      "answers": [_ingredient]},
     {"id": "food.meals.vegetarian",
