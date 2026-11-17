@@ -257,7 +257,7 @@ TERMS = [
      "def": "Remote work means doing your job from outside the office, usually from home, using tools like video calls, "
             "Slack and shared documents. It saves commuting time; a dedicated workspace and set hours help keep work "
             "and home separate."},
-    {"term": "hybrid work", "aka": ["hybrid working", "hybrid schedule", "hybrid job"],
+    {"term": "hybrid work", "aka": ["hybrid working", "hybrid schedule", "hybrid job", "hybrid work schedule"],
      "def": "Hybrid work splits the week between the office and working remotely, often two or three office days. It "
             "mixes face-to-face collaboration with the flexibility of working from home."},
     {"term": "full time job", "aka": ["full time", "full-time", "full time work"],
