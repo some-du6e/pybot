@@ -595,7 +595,7 @@ TOPICS = [
      "fact": "Most vivid dreams happen during REM sleep, and common themes like being chased, falling, teeth falling out or being late often reflect stress or anxiety in waking life. Everyone dreams several times a night, but we forget most dreams within minutes of waking.",
      "ask": "Do you remember much about it?"},
     {"id": "sleep.snoring",
-     "any": ["snor*", "sleep apnea", "sleep apnoea"],
+     "any": ["snore", "snores", "snoring", "snored", "snorer", "snorers", "sleep apnea", "sleep apnoea"],
      "tip": "Sleeping on your side, losing extra weight, avoiding alcohol before bed and treating a stuffy nose often reduce snoring. Loud snoring with gasping or daytime sleepiness can be sleep apnea, which is worth checking with a doctor.",
      "ask": "Is it you or a partner who snores?"},
 

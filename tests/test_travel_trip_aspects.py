@@ -47,6 +47,27 @@ LANDS = [
     ("Why do my underwater pictures from the reef look so green?", "travel.photo.underwater_color"),
     ("I'm 21 and renting a car in Florida next month. Is there an underage fee?", "transport.car_buying.rent_under_25"),
     ("Four of us are renting a villa in Tuscany. How do we split shared costs fairly?", "travel.group.split_costs"),
+    # batch 2, knowledge/travel/trip_logistics.py
+    ("Our flight lands at 8am but check-in isn't until 3pm. Can we drop our bags at the hotel?",
+     "travel.hotel.early_checkin"),
+    ("The airline lost my suitcase on the way to Rome. What do I do now?", "travel.luggage.lost"),
+    ("Can I pick up a rental car in Seattle and drop it off in San Francisco?", "travel.car.one_way"),
+    ("Is it better to fly into JFK or Newark if we're staying in Midtown?", "travel.airport.nyc_which"),
+    ("What's the cheapest way from Heathrow to central London?", "travel.airport.to_city"),
+    ("Is the Paris museum pass worth it for four days?", "travel.passes.city_pass"),
+    ("What are the rules for bathing at an onsen?", "travel.japan.onsen"),
+    ("I bought a chef knife in Kyoto. Can I bring it home on the plane?", "travel.souvenir.knife_home"),
+    ("We're hiking near Cusco next month. How do we avoid altitude sickness?", "travel.health.altitude"),
+    ("How expensive is a safari in Kenya?", "travel.safari.cost"),
+    ("Is it a good idea to take a 5 year old on safari?", "travel.safari.kids"),
+    ("Any tips for visiting the Louvre without the crowds?", "travel.paris.louvre"),
+    ("Is it okay to take pictures of locals at markets in Morocco?", "travel.photo.people_etiquette"),
+    ("I'm three weeks into a solo backpacking trip and feeling lonely. Any advice?", "travel.solo.lonely"),
+    ("Is skydiving safe for a first timer on vacation?", "travel.adventure.safety"),
+    ("Are drinks included at an all inclusive or do they cost extra?", "travel.resort.all_inclusive_extras"),
+    ("Is the North Rim worth the longer drive?", "travel.grand_canyon.rims"),
+    ("Are there jellyfish in Greece in August? We want to swim a lot.", "travel.sea.jellyfish"),
+    ("I'm snorkeling in Mexico next week. Any advice?", "travel.snorkeling"),
 ]
 
 NEAR_MISSES = [
@@ -60,6 +81,10 @@ NEAR_MISSES = [
     "I'm going to a retreat for my first anniversary. Any ideas?",
     "How do I edit my resume after a trip abroad?",
     "Can you recommend a good recipe for oysters?",
+    "My Safari browser keeps crashing on my iPhone. How do I fix it?",
+    "I feel lonely since I moved to a new city. How do I make friends?",
+    "Why does water boil at a lower temperature at high altitude?",
+    "My knife is dull. How do I sharpen it at home?",
 ]
 
 
@@ -75,8 +100,13 @@ class TripAspectsTest(unittest.TestCase):
                 note = ask(msg).note or ""
                 self.assertFalse(note.startswith(("travel.hotel.", "travel.rental.", "travel.kids.", "travel.retreat.",
                                                   "travel.tour_or_drive", "travel.wildlife.", "travel.video.",
-                                                  "travel.photo.", "travel.london.", "transport.car_buying.rent")),
+                                                  "travel.photo.", "travel.london.", "transport.car_buying.rent",
+                                                  "travel.safari.", "travel.solo.", "travel.health.altitude",
+                                                  "travel.souvenir.knife")),
                                  note)
+
+    def test_snoring_is_not_snorkeling(self):
+        self.assertNotEqual(ask("We're going snorkeling in Belize. Is the water calm in March?").note, "sleep.snoring")
 
     def test_layover_reads_the_time(self):
         self.assertIn("40 minutes", ask("I have a 40 minute layover in Atlanta. Is that enough?").text)

@@ -417,7 +417,10 @@ _CONTEXT_NOUNS = [
 
 # Comparisons and asks we should not answer from the table.
 # Duty-free prices and rental cleaning fees have their own answers (knowledge/travel/trip_aspects.py).
-_SKIP_FOCUS = re.compile(r"\b(visa|visas|passport|vaccin\w*|insurance|jet lag|jetlag|duty free|cleaning fees?)\b")
+_AIRPORTS = r"(jfk|laguardia|lga|newark|ewr|charles de gaulle|cdg|orly|heathrow|gatwick|stansted|luton)"
+_SKIP_FOCUS = re.compile(r"\b(visa|visas|passport|vaccin\w*|insurance|jet lag|jetlag|duty free|cleaning fees?)\b"
+                         # getting in from a named airport (knowledge/travel/trip_logistics.py)
+                         r"|\b(from|leave|leaving|out of) (the )?" + _AIRPORTS + r"\b|\b" + _AIRPORTS + r" (airport )?(to|into)\b")
 # "What is a ryokan?", "What's the significance of cherry blossoms?", "What do cherry blossoms
 # symbolize?", "Why are cows sacred in India?", "What's the story behind the Trevi Fountain?" ask
 # what a thing is or means: the glossary's ask, not a trip cell.
