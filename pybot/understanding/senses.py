@@ -262,8 +262,9 @@ SENSES = [
     )),
 
     # Falling asleep, falling behind, a fall at home, prices falling, waterfalls: not autumn.
+    # Only school.seasons uses "fall" for autumn; forces, daylight saving and rain need the verb.
     ("fall falls falling fell fallen",
-     ("fashion.", "ideas.", "travel.", "weather.", "school.", "home.garden", "ent.", "hobbies."), (
+     ("fashion.", "ideas.", "travel.", "weather.", "school.seasons", "home.garden", "ent.", "hobbies."), (
         r"@ (?:asleep|apart|behind|off|down|over|for|out|in love|ill|sick|short|through|back|into|prey"
         r"|victim|silent|flat|pregnant|in line|into place|under|outside|within|to pieces|to bits"
         r"|in the shower|in the bathroom|on the ice|on ice|on the stairs)",

@@ -154,6 +154,9 @@ LANDS = [
     ('Which part of a plant absorbs water?', 'school.plants.roots_job'),
     ('What is the purpose of leaves?', 'school.plants.leaves_job'),
     ('How can I improve my listening skills?', 'school.communication.better_listener'),
+    # "fall" as a verb in school entries (senses row now blanks it only for school.seasons)
+    ('When do the clocks fall back?', 'school.time.daylight_saving'),
+    ('Why does a ball fall down when you drop it?', 'school.forces.things_fall'),
     # batch 2
     ('How can I improve my vocabulary?', 'education.write.vocabulary'),
     ('Which language is the easiest for English speakers to learn?', 'school.language.easiest_to_learn'),

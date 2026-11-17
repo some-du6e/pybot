@@ -215,7 +215,8 @@ class SchoolBasicsTest(unittest.TestCase):
         self.lands("school.colors.make_purple", ["How do you make purple paint?"])
         self.lands("school.health.largest_organ", ["What is the largest organ in the body?"])
         self.lands("school.health.why_protein", ["Why is protein important?"])
-        self.lands("school.health.fiber_foods", ["What foods are high in fiber?"])
+        # The Food area's fiber table answers this one with amounts per serving.
+        self.lands("food.nutrition.fiber", ["What foods are high in fiber?"])
         self.lands("school.health.why_exercise", ["Why is exercise good for you?"])
         self.lands("school.community.why_volunteer", ["Why is volunteering important?"])
 
