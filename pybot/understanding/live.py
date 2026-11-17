@@ -101,6 +101,18 @@ _ALWAYS = _rx(
     r"|traffic (?:be|going to be) (?:bad|heavy|light)"
     r"|is there (?:a|an|any) (?:bus|train|shuttle|tram|subway|ferry|metro)(?:es|s)? (?:that goes|that runs|going)"
     r"|(?:is|are) (?:it|the (?:bus|buses|train|trains|subway|metro|tram|ferry|line|lines)) (?:still )?running"
+    # statement order ("wondering if the trains are running on time"), closing times, a stop near a
+    # place, transit or a bike path to it, and what the user's city has
+    r"|(?:bus|buses|train|trains|subway|metro|tram|trams|ferry|ferries) (?:is|are) (?:still )?(?:running|operating)"
+    r"(?: late| on time| behind| today| tonight| tomorrow| now| right now| this \w+| on (?:sundays?|saturdays?|weekends|holidays))"
+    r"|(?:what time|when) does (?:the )?(?:last )?(?:bus|train|subway|metro|tram|ferry|light rail|tube|underground)"
+    r"(?: \w+){0,2} (?:stop|stops|finish|end)(?: running)?|how late (?:does|do) (?:the )?(?:bus|buses|train|trains|subway|metro|tram|ferry) run"
+    r"|is there (?:a|an|any) (?:\w+ )?(?:bus|train|shuttle|tram|subway|ferry|metro|light rail)(?:es|s)?"
+    r" (?:that (?:goes|runs|stops|will take)|stopping|near|to (?:the|my|our)|from (?:the|my|our))"
+    r"|(?:is|are) there (?:any )?(?:public transport\w*|public transit|transit)(?: options)? (?:to|from|that goes|near|around)"
+    r"|(?:does|do) (?:my|this|the|our) (?:city|town|area|neighbou?rhood|airport) have (?:a|an|any) (?:\w+ )?(?:train|subway|metro"
+    r"|bus|tram|light rail|shuttle|bike share|bike sharing|ferry)"
+    r"|is there (?:a|an|any) (?:bike|cycle|bicycle|cycling) (?:path|lane|trail|route)s? (?:that goes|that runs|going|to|from|near|in)"
     r"|construction on (?:the |my )?(?:highway|road|roads|freeway|interstate|bridge|route|way)"
     r"|road closures?|is the (?:road|highway|bridge|airport|station) (?:closed|open)"
     r"|(?:are|is) the (?:roads?|highways?|streets?) (?:going to be )?(?:icy|slippery|clear|closed|flooded|open|bad|safe|snowy)"

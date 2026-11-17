@@ -16,6 +16,7 @@ NEEDS = [
      ]},
     {"id": "transit.delays",
      "any": [_VEHICLE + r" (?:running late|running on time|delayed|late|on time|cancel\w*)", r"delays?", r"delayed",
+             _VEHICLE + r" (?:is|are) (?:still )?(?:running late|running on time|running behind|delayed|late|on time|cancel\w*)",
              r"service (?:changes|alerts|disruptions?)", r"(?:is|are) (?:the |my |our )?(?:line|lines) (?:running|closed|down)"],
      "not": [r"flight", r"flights", r"plane", r"airline", r"construction", r"package", r"parcel", r"order"],
      "answers": [

@@ -19,8 +19,11 @@ NEEDS = [
      "any": [r"which (?:bus|train|tram|subway|metro|line|route|ferry)(?: \w+)? (?:goes|go|should i take|do i take|to take"
              r"|gets? me|stops?)",
              r"what (?:bus|train|tram|line|route|ferry)(?: \w+)? (?:goes|go|should i take|do i take|to take|gets? me)",
-             r"is there (?:a|an|any) (?:bus|train|shuttle|tram|subway|ferry|metro|light rail)(?:es|s)? (?:that goes|that runs"
-             r"|going|to|from)",
+             r"is there (?:a|an|any) (?:\w+ )?(?:bus|train|shuttle|tram|subway|ferry|metro|light rail)(?:es|s)? (?:that goes"
+             r"|that runs|that stops|that will take|stopping|going|near|to|from)",
+             r"(?:is|are) there (?:any )?(?:public transport\w*|public transit|transit)(?: options)? (?:to|from|that goes|near|around)",
+             r"(?:have|has) (?:a|an|any) (?:\w+ )?(?:train|bus|shuttle|tram|subway|metro|light rail|ferry)(?:es|s)?"
+             r" (?:to|from|that goes|going|stop|station|line)",
              r"(?:closest|nearest) (?:subway|metro|train|bus|tram|light rail|underground|tube) (?:station|stop)s?",
              r"(?:closest|nearest) (?:station|stop|bus stop)s?",
              r"(?:get|go) to (?:the )?\w+(?: \w+)? (?:by|on|using) (?:bus|train|transit|public transport\w*|subway|metro)"],
@@ -31,6 +34,18 @@ NEEDS = [
      ],
      # Below a place's own transport cell (travel_destinations, 0.80): "I'm in Rome. Is there a bus that goes
      # to the Vatican?" is answered there.
+     "score": 0.78},
+    # "Does my city have a train to the airport?", "Is there a shuttle bus from the airport?"
+    {"id": "transit.airport_link",
+     "any": [r"(?:train|trains|bus|buses|shuttle|shuttles|subway|metro|rail|light rail|tram|express)(?: \w+){0,2} (?:to|from|for)"
+             r" (?:the )?airport",
+             r"airport (?:shuttles?|trains?|bus|buses|express|link|rail|transfers?)"],
+     "not": [r"flights?", r"fly", r"plane", r"luggage", r"security"],
+     "answers": [
+         "Your airport's website has a ground transportation or 'getting here' page with its train, express bus and "
+         "shuttle options, times and fares, and Google Maps shows them from your address too. Where there's a rail link "
+         "or airport express bus, it's usually far cheaper than a taxi and quicker at rush hour.",
+     ],
      "score": 0.78},
     {"id": "transit.departure_time",
      "any": [r"what time does (?:it|the \w+) (?:leave|depart|go|come|arrive|get in|run)",
@@ -46,8 +61,10 @@ NEEDS = [
     {"id": "transit.service_hours",
      "any": [r"(?:weekend|holiday|sunday|saturday|night|late night|overnight) (?:schedule|schedules|service|hours|timetable)",
              r"(?:is|are) (?:it|they|the (?:" + _MODE + r"|line|lines)) (?:still )?running(?! late| on time| behind| slow)",
+             r"(?:" + _MODE + r") (?:is|are) (?:still )?(?:running|operating)(?! late| on time| behind| slow)",
              r"(?:run|runs|running|operate|operates) (?:all night|late|on (?:weekends|sundays|holidays))",
-             r"what time does (?:the )?(?:" + _MODE + r") (?:stop|start)(?: running)?"],
+             r"(?:what time|when) does (?:the )?(?:last )?(?:" + _MODE + r")(?: \w+){0,2} (?:stop|start|finish|end)(?: running)?",
+             r"how late (?:does|do) (?:the )?(?:" + _MODE + r") run"],
      "not": [r"flights?", r"plane", r"marathon", r"race"],
      "answers": [
          "I can't see your city's timetable, but your transit agency's app or website lists weekend, holiday and "
