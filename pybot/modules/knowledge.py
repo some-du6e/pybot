@@ -25,7 +25,7 @@ import re
 from ..compose.text import pick
 from ..core import registry
 from ..core.types import Candidate
-from ..understanding import senses
+from ..understanding import focus, senses
 from ..understanding.common_words import COMMON
 from ..understanding.normalize import normalize
 from . import follow_up
@@ -33,9 +33,14 @@ from . import follow_up
 # Kinds of ask (Turn.qtype) that want a fact, so the answer gets no follow-up question.
 FACT_ASKS = frozenset(("definition", "used_for", "explain", "fact", "why", "comparison", "quantity", "when"))
 
+# Highest score of an entry that matched only the context when the ask names its own subject
+# ("I'm starting a job in a lab. Any tips for my communication skills?"): below every entry
+# that matched the ask, and below an examples row matched in the ask (0.52).
+CONTEXT_ONLY = 0.46
+
 
 class _Phrase(object):
-    __slots__ = ("text", "star", "nwords", "word", "_rx")
+    __slots__ = ("text", "star", "nwords", "word", "vague", "_rx")
 
     def __init__(self, raw):
         raw = raw.strip()
@@ -44,6 +49,7 @@ class _Phrase(object):
         self.nwords = len(self.text.split())
         # One word and no star: it matches exactly when it is one of the message's words.
         self.word = self.text if self.nwords == 1 and not self.star else None
+        self.vague = focus.vague(self.text.split())  # "tips", "how do i": names no subject
         self._rx = None
         if self.star and self.text:
             head, _, last = self.text.rpartition(" ")
@@ -79,6 +85,17 @@ def _matches_any(phrases, split, turn, seen, words):
         return any(p.match(turn, seen) for p in phrases)
     single, rest = split
     return not single.isdisjoint(words) or any(p.match(turn) for p in rest)
+
+
+def _touches(e, hits, ask):
+    """Whether one of the entry's matched triggers, or a phrase of its `also` groups, is in the
+    ask clause and names a word the ask adds to the context (`ask` from focus.own_subject):
+    "tips" or a "dog" the context also has does not tie an entry to the ask."""
+    for group in [hits] + e.also:
+        for p in group:
+            if not p.vague and p.match(None, ask.seen) and ask.names(p.text.split(), p.star):
+                return True
+    return False
 
 
 class _Entry(object):
@@ -165,6 +182,7 @@ class Knowledge(object):
         best = None
         view = senses.View(turn.text)  # words used in another sense can not pick or gate an entry
         words = frozenset(turn.text.split(" "))  # what a whole-word test on turn.padded sees
+        ask = focus.own_subject(turn)
         for idx, positions in sorted(self._candidates(turn, words).items()):
             e = self._entries[idx]
             seen = view.pair_for(e.id)
@@ -179,13 +197,17 @@ class Knowledge(object):
             longest = max(p.nwords for p in hits)
             score = 0.45 + min(0.2, 0.1 * (len(hits) - 1)) + min(0.2, 0.1 * groups) + min(0.1, 0.02 * longest) + e.weight
             score = max(0.3, min(0.92, score))
-            # Ties go to the more specific entry (more matched words and groups, fewer triggers), then id.
-            key = (round(score, 6), sum(p.nwords for p in hits) + groups, -len(e.any), e.id)
+            in_ask = ask is None or _touches(e, hits, ask)
+            if not in_ask:
+                score = min(score, CONTEXT_ONLY)
+            # Entries that matched the ask first; ties go to the more specific entry (more matched
+            # words and groups, fewer triggers), then id.
+            key = (in_ask, round(score, 6), sum(p.nwords for p in hits) + groups, -len(e.any), e.id)
             if best is None or key > best[0]:
                 best = (key, e)
         if best is None:
             return []
-        score, e = best[0][0], best[1]
+        score, e = best[0][1], best[1]
         ans = pick(ctx.rng, e.answers)
         if callable(ans):
             ans = ans(turn, ctx)
