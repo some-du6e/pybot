@@ -33,6 +33,8 @@ VENUES = [
              r"(make|making|shoot|shooting|direct|directing|edit|editing) (a |my |short )?(movie|film)s?",
              r"movie (script|scripts|night snacks)"],
      "keywords": ["movie", "movies", "film", "films", "flick", "flicks"],
+     # What it costs to make one: pybot/knowledge/entertainment/screen.py
+     "defer": {"cost": r"to make|making|made|budgets?|produce|production|studios?|to film|to shoot"},
      "cells": {
          "why_popular": "Movies are popular because they tell a whole story in about two hours, with big-screen "
                         "spectacle, stars and music that pull you in, and they're easy to share with friends and family. "

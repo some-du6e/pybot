@@ -31,6 +31,7 @@ from ..core.types import Candidate
 # Aspect detectors, in priority order: when the ask names several, the first listed wins ("can I
 # bring my kids" is a kids ask, "can I bring food" a food ask). Whole words on normalized text.
 ASPECTS = [
+    ("motion_sick", r"motion sick\w*|get sick on|gets? (dizzy|nauseous|queasy)|nause\w*|queasy|throw(ing)? up|dizz(y|iness)"),
     ("height", r"(?<!of )height(?! of)|how tall|tall enough|too short|inches tall|cm tall"),
     ("access", r"wheelchairs?|disabilit(y|ies)|disabled|accessib(le|ility)|mobility (scooters?|issues|aids?|problems)"
                r"|autis\w*|sensory|special needs|das pass|limited mobility"),
@@ -40,9 +41,19 @@ ASPECTS = [
     # Asked about one kind of ride, a pass, VIP or meeting the band: knowledge entries answer these.
     ("defer", r"express pass\w*|fast ?pass\w*|lightning lanes?|flash pass\w*|genie|skip the line (pass|passes|tickets?)"
               r"|vip|meet and greets?|meet (the|my|their|our) (\w+ )?(band|artist|artists|singer|idol|idols)|backstage"
-              r"|tallest|fastest|longest|steepest|highest|loops?|g forces?|how fast|how high"
-              r"|(best|top|good|popular|fun|must do|favorite|recommended|coolest|gentle|calm|easy|mild) (\w+ )?"
-              r"(rides?|attractions?|coasters?)|(which|what) (rides?|attractions?|coasters?)|rides? (for|that|to)"),
+              r"|tallest|fastest|longest|steepest|highest|loops?|g forces?|how fast|how high"),
+    # Which rides to do and in what order (theme parks); rides for kids stay with the outings entries ("defer").
+    ("rides", r"(best|top|good|popular|fun|must do|must ride|favorite|recommended|coolest|gentle|calm|easy|mild|great)"
+              r" (\w+ )?(rides?|attractions?|coasters?|roller coasters?)|(which|what) (\w+ )?(rides?|attractions?|coasters?"
+              r"|roller coasters?)|rides? (for|that|to)|order (to do|of|for) the rides|ride first|rides first"
+              r"|go on first|do first"),
+    ("shows", r"(best|good|popular|fun|must see|great) (\w+ )?(shows|parades?|fireworks|nighttime shows?|entertainment)"
+              r"|parades?|fireworks|nighttime (show|spectacular)s?|character (meet|breakfast|dining)\w*"),
+    ("getting_there", r"how (do|can|should|would) (i|we) get (there|to the park|to it)|parking|park (my|our|the) car|shuttles?"
+                      r"|public transport\w*|by (train|bus|subway)|drive there|getting there"),
+    ("lockers", r"lockers?|store (my|our) (bags?|stuff|things|belongings)|bag (storage|check)|where (to|can i|do i) (leave"
+                r"|keep|store) (my|our)"),
+    ("reentry", r"leave and come back|re ?enter|re ?entry|come back (later|in)|leave the park|hand stamps?"),
     ("food", r"(bring|take|carry|pack|sneak) (in |along )?(my |our |your |some |any )?(own )?(food|snacks?|drinks?|lunch"
              r"|lunches|water|water bottles?|a water bottle|bottled water|coolers?|a cooler|picnic|alcohol|beer|wine"
              r"|candy|sandwiches)|outside (food|drinks?|snacks?)|own (food|snacks?|drinks?)|(food|snacks?|drinks?"
@@ -159,6 +170,8 @@ _PRONOUN = re.compile(r"(?<![a-z])(?:it|they|them|this|that|these|those|one|ones
 
 # Facts about the kind of venue: "which film festival is the oldest?" is not asking to pick one.
 FACT_ASPECTS = frozenset(("history", "records", "awards", "submit"))
+# Picks inside a venue: "which roller coasters should I try?" asks for rides, not for parks.
+PICK_ASPECTS = frozenset(("rides", "thrill", "shows"))
 
 # Named in the ask with no cell, these end the search: another module or entry has the answer
 # (fashion entries for what to wear, outings entries for rides, passes and VIP).
@@ -295,7 +308,7 @@ class Venues(object):
         named = find_venues(focus)
         focus_aspects = find_aspects(focus)
         if (any(_LIST_LEAD.search(focus[:start]) for start, _, _ in named)
-                and not (FACT_ASPECTS | KIND_ASPECTS).intersection(focus_aspects)):
+                and not (FACT_ASPECTS | KIND_ASPECTS | PICK_ASPECTS).intersection(focus_aspects)):
             return []
         in_focus = set(v["id"] for _, _, v in named)
         if focus_aspects and all(a in GENERIC for a in focus_aspects):

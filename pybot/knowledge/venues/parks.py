@@ -13,10 +13,12 @@ VENUES = [
                   "busch", "seaworld", "knott's", "dollywood", "kings", "europa", "portaventura", "port", "alton",
                   "thorpe", "roller", "rollercoaster", "rollercoasters", "coaster", "coasters", "thrill", "funfair",
                   "funfairs", "fun", "magic"],
-     "elsewhere": ["food", "dress"],
-     # Roller coaster heights and Disney trip lengths have their own entries.
+     "elsewhere": ["dress"],
+     # Roller coaster heights, Disney trip lengths, rides for kids and bringing your own food have their own entries.
      "defer": {"height": r"roller ?coasters?|coasters?|rollercoasters?",
-               "length": r"disney\w*|universal orlando|how many (days|nights)"},
+               "length": r"disney\w*|universal orlando|how many (days|nights)",
+               "rides": r"kids?|children|child|toddlers?|little ones|my (son|daughter)|\d+ year old|scared|afraid|nervous",
+               "food": r"bring|own (food|snacks|drinks)|outside (food|drinks)|pack\w*|coolers?|picnic"},
      "cells": {
          "bring": "Pack light: sunscreen, a refillable water bottle (counter-service spots give free ice water), a "
                   "portable charger, since the park app drains your battery, a poncho, and snacks if the park allows "
@@ -80,6 +82,25 @@ VENUES = [
                  "food ordering, and paper maps are free at the entrance. Arrive before opening and ride the biggest attractions first, work through one area "
                  "at a time instead of zigzagging, eat at off-peak times like 11 a.m. or 2:30 p.m., and take a midday "
                  "break.",
+         "rides": "Ride the park's headliners first, right at opening: its biggest coaster, the main water ride and the "
+                  "newest attraction, since their lines grow fastest. Mix in shows and dark rides at midday, save a second "
+                  "headliner for the last hour, and check the app's wait times to slot rides in when lines dip.",
+         "shows": "Don't miss the park's nighttime spectacular, like the fireworks over Cinderella Castle at Magic Kingdom, "
+                  "plus its parades and character meet-and-greets. Check showtimes in the app and claim a spot 30 to 45 "
+                  "minutes early for the big ones.",
+         "getting_there": "Big parks have huge paid parking lots, about $30 to $35 a day at Disney World and Universal "
+                          "Orlando and less at regional parks, so arrive early to park closer, or use your hotel's free "
+                          "shuttle, a rideshare drop-off or public transit where it runs. Snap a photo of your parking row.",
+         "lockers": "Most parks rent lockers near the entrance and next to the big coasters, which are often free for the "
+                    "length of the ride or $10 to $25 for the day. Many coasters ban loose items, so a small zip bag helps.",
+         "reentry": "Yes, most parks allow same-day re-entry: keep your ticket and get your hand stamped or rescan it at "
+                    "the gate. A break back at the hotel in the hot midday hours is a popular way to recharge.",
+         "motion_sick": "If you get motion sick, stick to rides that go mostly forward, like most big coasters, and skip "
+                        "spinning rides like the teacups and motion simulators. Sit near the front, keep your eyes on the "
+                        "horizon, eat lightly beforehand, and try ginger or a pill like Dramamine 30 to 60 minutes before.",
+         "food": "Park meals run about $15 to $25 each, so eat at off-peak times like 11 a.m. or 2:30 p.m., order ahead in "
+                 "the park's app, and save room for its signature treats, like Dole Whip at Disney or Butterbeer at "
+                 "Universal. Most parks also let you bring snacks and a refillable water bottle.",
          "history": "The oldest amusement park still running is Bakken, north of Copenhagen, open since 1583, and "
                     "Tivoli Gardens followed in 1843. Disneyland, opened in California in 1955, was the first modern "
                     "theme park built around themed lands.",

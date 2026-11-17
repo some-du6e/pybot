@@ -53,6 +53,14 @@ CASES = [
     ("Are escape rooms scary?", "escape_room.thrill", "horror"),
     ("Are virtual concerts free to watch?", "virtual_concert.cost", "free"),
     ("What do I need to watch an online concert?", "virtual_concert.bring", "internet"),
+    ("Going to Six Flags tomorrow. Which rides should we do first?", "theme_park.rides", "headliners"),
+    ("What's the best order to do the rides at an amusement park?", "theme_park.rides", "opening"),
+    ("Are the parades and fireworks at Disney World worth staying for?", "theme_park.shows", "fireworks"),
+    ("How do we get to the theme park, and is parking expensive?", "theme_park.getting_there", "parking"),
+    ("Do amusement parks have lockers for our bags?", "theme_park.lockers", "lockers"),
+    ("Can you leave a theme park and come back in later?", "theme_park.reentry", "re-entry"),
+    ("I get motion sick easily. Can I still enjoy an amusement park?", "theme_park.motion_sick", "spinning"),
+    ("What's the food like at Universal Studios?", "theme_park.food", "Butterbeer"),
     # the kind as a whole, named in the ask or pointed back to
     ("We're thinking about Coachella next year. Is it worth it?", "music_festival.worth", "lineup"),
     ("Why do so many people love going to concerts?", "concert.why_popular", "live"),
@@ -99,6 +107,9 @@ NOT_VENUES = [
     "I'm looking for a new movie to watch. Do you have any recommendations?",
     "Are there any good movies for kids?",
     "Is it worth buying a gaming chair?",
+    "Can we bring our own food into Six Flags?",
+    "We're going to Legoland with our 4 year old. Which rides are good for little kids?",
+    "Why do movies cost so much to make?",
 ]
 
 
