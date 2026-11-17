@@ -41,7 +41,8 @@ ENTRIES = [
 
     {"id": "weather.storms.lightning_distance",
      "any": ["how far away", "how far off", "how close", "count the seconds", "counting the seconds",
-             "count seconds", "counting seconds", "seconds between", "distance"],
+             "count seconds", "counting seconds", "seconds between", "distance", "close enough", "too close",
+             "how near", "dangerously close", "striking distance", "getting closer", "coming closer"],
      "also": [["lightning", "thunder", "thunderstorm*", "the storm", "a storm", "storm is"]],
      "not": ["hurricane*", "tornado*", "inland", "drive", "driving", "evacuat*", "travel*"],
      "answers": ["Count the seconds between the flash and the thunder, then divide by 5 for miles or by 3 for "
