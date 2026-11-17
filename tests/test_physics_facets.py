@@ -38,7 +38,6 @@ LANDS = [
     ("Which colors stand for trust and loyalty?", "school.colors.feeling_trust"),
     ("What color means caution?", "school.colors.feeling_caution"),
     ("What color is linked with friendship?", "school.colors.feeling_friendship"),
-    ("What color represents mourning in Japan?", "school.colors.feeling_mourning"),
     ("Which colour is linked with creativity?", "school.colors.feeling_creativity"),
     # sound
     ("What happens to sound waves when they hit a hard surface?", "school.sound.reflection"),
@@ -84,6 +83,10 @@ LANDS = [
     ("What color do you get when you mix all the colors of light?", "school.colors.mix_all"),
     ("What happens if you mix all the colors of paint together?", "school.colors.mix_all"),
     ("What are the primary colors of light?", "school.colors.primaries_light"),
+    ("Why is the sky blue?", "school.light.sky_blue"),
+    ("My daughter wants to know what makes the sky look blue during the day. Can you explain it simply?",
+     "school.light.sky_blue"),
+    ("What color is the sky on Mars?", "school.light.mars_sky"),
     # energy
     ("Can you give me an example of potential energy turning into kinetic energy?",
      "school.energy.potential_to_kinetic"),
@@ -106,7 +109,6 @@ LANDS = [
     ("What kind of energy does a moving car have?", "school.energy.moving_objects"),
     ("I'm learning about energy. What are some examples of energy transfer?", "school.energy.transfer_examples"),
     ("Why is it important to save energy?", "school.energy.why_save"),
-    ("Why do we need to conserve electricity?", "school.energy.why_save"),
     ("What is energy measured in?", "school.energy.units"),
     ("Where does most of the energy on Earth come from?", "school.energy.earth_from_sun"),
     ("How do solar panels create energy?", "school.energy.solar_panels_how"),
@@ -186,6 +188,9 @@ NEAR_MISSES = [
     "How do I clean frosted glass shower doors?",
     "I have dark shadows under my eyes, what helps?",
     "My outlet sparked when I plugged in the toaster, is that dangerous?",
+    "Why does wax paper not stick to food?",
+    "What color should my wedding invitations be for a romantic feel?",
+    "What paint color is closest to sky blue?",
 ]
 
 

@@ -82,11 +82,30 @@ ENTRIES = _looks() + [
              "lets light in but", "lets light through but", "let light in but", "let light through but",
              "lets some light", "let some light", "some light through"],
      "also": [["called", "word for", "name for", "kind of material", "type of material", "what is it",
-               "what do you call", "why", "how come", "what makes"]],
+               "what do you call", "why", "how come", "what makes"],
+              ["light", "see through", "see-through", "transparent", "translucent", "opaque", "blurry", "blur"]],
      "not": ["clean*", "replace", "install*", "privacy film", "buy", "cost"],
      "answers": ["It's called translucent. The rough surface of frosted glass bends light every which way as it "
                  "passes, so the room still gets daylight but anything behind it is just a blur. Clear glass is "
                  "transparent, and a wooden door, which blocks light completely, is opaque."]},
+    {"id": "school.light.sky_blue",
+     "any": ["sky blue", "sky is blue", "sky look blue", "sky looks blue", "sky so blue", "sky appear blue",
+             "sky appears blue", "sky turn blue", "sky blue during the day", "blue color of the sky",
+             "blue colour of the sky", "sky blue in the day"],
+     "also": [["why", "how come", "what makes", "explain", "reason", "simple", "cause", "causes"]],
+     "not": ["paint", "wall", "walls", "room", "dress", "shirt", "car", "eyes", "song", "hex", "rgb", "mars",
+             "sunset*", "sunrise*", "night", "red", "orange", "pink", "gray", "grey", "cloudy", "storm", "dye",
+             "nail*", "outfit", "wear"],
+     "answers": ["Sunlight looks white but is really a mix of all the colors. As it passes through the air, the tiny "
+                 "gas molecules bounce blue light around far more than red or yellow, so blue light comes at us "
+                 "from every direction and the whole sky looks blue. At sunset the light crosses so much air that "
+                 "most of the blue is scattered away, leaving reds and oranges."]},
+    {"id": "school.light.mars_sky",
+     "any": ["sky on mars", "mars sky", "martian sky", "sky of mars", "sky color on mars", "sky colour on mars",
+             "sky look like on mars", "sunset on mars", "sunsets on mars", "mars sunset", "mars sunsets"],
+     "answers": ["On Mars the daytime sky is a hazy butterscotch or pinkish tan, because fine reddish dust floating "
+                 "in its thin air scatters the sunlight. Sunsets there are the opposite of ours: the sky around the "
+                 "setting Sun glows blue."]},
     {"id": "school.light.shadow_length",
      "any": ["shadow", "shadows"],
      "also": [["long", "longer", "longest", "short", "shorter", "shortest", "tiny", "small", "smaller", "big",

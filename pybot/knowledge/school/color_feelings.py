@@ -19,7 +19,8 @@ _NOT = ["wear", "wearing", "outfit", "clothes", "shirt", "dress", "pants", "jean
         "website", "dream*", "aura*", "chakra*", "mood ring", "ring", "light", "lights", "lamp*", "bulb*", "led",
         "screen*", "wire", "wires", "wiring", "button", "cord", "cable*", "plug", "plugs", "outlet*", "charger",
         "battery", "power ranger*", "favorite", "favourite", "inside out", "sky", "ocean",
-        "sea", "lake", "zodiac", "horoscope", "birthday", "my lucky"]
+        "sea", "lake", "zodiac", "horoscope", "birthday", "my lucky", "should my", "should our", "should the",
+        "invitation*", "wedding", "cake", "balloons", "decorations"]
 
 _ROWS = [
     ("happiness", ["happiness", "happy", "happiest", "joy", "joyful", "joyous", "cheerful", "cheerfulness",
