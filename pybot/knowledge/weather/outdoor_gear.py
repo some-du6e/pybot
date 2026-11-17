@@ -10,7 +10,8 @@ ENTRIES = [
              "soft shell*"],
      "also": [["fabric*", "material*", "best", "which", "what", "fleece", "wool", "nylon", "polyester", "cotton",
                "jacket*", "layer*", "worth it", "need", "difference"]],
-     "not": ["window*", "door*", "house", "tent", "fence", "garden", "plants", "candle*", "lighter", "hair", "dog*"],
+     "not": ["window*", "door*", "house", "tent", "fence", "garden", "plants", "candle*", "lighter", "hair", "dog*",
+             "brand", "brands", "buy", "cheap", "price", "cost", "recommend*", "wash*", "clean*", "dry clean*"],
      "answers": ["Tightly woven synthetics block wind best: a nylon or polyester shell, like a windbreaker or a "
                  "softshell, stops most of it, and membrane jackets such as Gore-Tex or Windstopper stop all of it. "
                  "Fleece and knit wool let wind straight through, so wear them under a shell; for a breezy hike a "

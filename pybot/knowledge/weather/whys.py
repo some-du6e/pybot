@@ -215,8 +215,10 @@ ENTRIES = [
      "any": ["photosynthesi*", "plants grow", "plants still grow", "plant grow", "plants get enough light",
              "plants need sun", "plants need sunlight", "get enough sun"],
      "also": [["cloudy", "clouds", "overcast", "no sun", "no direct sun", "without sun", "without direct sun",
-               "gray days", "grey days", "dull", "shade", "shady", "rainy days"]],
-     "not": ["indoor plant*", "houseplant*", "grow light*", "aquarium", "fish tank"],
+               "without sunlight", "gray days", "grey days", "gray skies", "grey skies", "rainy days", "cloudy days",
+               "cloudy weather"]],
+     "not": ["indoor plant*", "houseplant*", "grow light*", "aquarium", "fish tank", "shade", "shady", "in shade",
+             "which plants", "what plants", "best plants"],
      "answers": ["Yes, just more slowly: clouds scatter sunlight rather than stopping it, so plants still get plenty of "
                  "diffuse light to photosynthesize, often 20 to 50% of a sunny day's. A gray week alone rarely makes "
                  "plants droop; soggy soil from rain or overwatering, or a cold snap, is the likelier cause, so let "

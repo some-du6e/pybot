@@ -80,6 +80,8 @@ class WeatherTwinsTest(unittest.TestCase):
         self.lands("weather.why.indoor_skydiving", ["How does an indoor skydiving tunnel keep you floating?"])
         self.lands("weather.why.cloudy_photosynthesis", ["Do plants still photosynthesize when it's overcast?"])
         self.avoids("weather.seasons.dark_days_mood", ["Do my hens lay fewer eggs because of the short days?"])
+        self.avoids("weather.why.cloudy_photosynthesis", ["What plants grow well in the shade?"])
+        self.avoids("weather.gear.windproof_fabric", ["What's the best windproof jacket brand to buy?"])
 
 if __name__ == "__main__":
     unittest.main()
