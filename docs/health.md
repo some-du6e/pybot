@@ -2,7 +2,7 @@
 
 Knowledge entries in `pybot/knowledge/health/`, one file per sub-topic. Shared word lists
 (`STRESSED`, `MEDITATE`, `SLEEP`, `PETS`, `KIDS`, `OTHER_SENSE`) are in `_shared.py`.
-Tests: `tests/test_health_stress.py`, `tests/test_health_support.py`.
+Tests: `tests/test_health_stress.py`, `tests/test_health_support.py`, `tests/test_health_first_aid.py`.
 
 | file | covers |
 |---|---|
@@ -16,6 +16,9 @@ Tests: `tests/test_health_stress.py`, `tests/test_health_support.py`.
 | stress_effects.py | stress and your health, headaches, stomach, stress eating, foods, alcohol, caffeine, forgetfulness and focus, appetite |
 | methods.py | a method a stressed user wants to try: gardening, a bath, gratitude, a pet, acupuncture, books, stress toys, art, reading, a vacation, a spa day, a cold shower, laughter, volunteering, a sauna, stretching |
 | overwhelm.py | where to start when everything piles up, saying no |
+| hydration.py | whether coffee, tea, milk or juice count ("does coffee dehydrate you?" gets a no), remembering to drink, how to tell you drink enough, too much water, water-rich foods, why you're thirsty (heat or not), rehydrating, sparkling water |
+| doctor_visits.py | what to bring, bringing someone, how early to arrive, nerves before a visit, questions to ask, what a check-up involves, how often, fasting before blood work, when results come back, prescription coverage, video visits |
+| first_aid.py | burns (child variant), kitchen and serious cuts (stitches), nosebleeds (first aid or causes), stings, bug bites, ticks, sunburn, ice or heat, choking, CPR, heart attack and stroke signs, swallowed batteries or magnets and household products (Poison Control), splinters, fainting, first aid basics and courses |
 
 Left to other owners, on purpose:
 
