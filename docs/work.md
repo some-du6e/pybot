@@ -43,18 +43,18 @@ How the entries are built:
 | file             | covers                                                                          |
 |------------------|---------------------------------------------------------------------------------|
 | _people.py       | shared gates: COWORKER, BOSS, TEAM, WORK; FAMILY, FRIENDS, SCHOOL, SPORT `not` lists; IMPROVE asks |
-| relationships.py | vendors missing deadlines, vendor relations, difficult clients, scope changes, client trust, customer service skills, team / coworker / manager communication, work friendships, professional email, speaking up in meetings |
+| relationships.py | vendors missing deadlines, vendor relations, difficult clients, scope changes, client trust, customer service skills, team / coworker / manager communication, a new boss, work friendships, professional email, email overload, speaking up in meetings, professionalism, a business partner, a mentor, former colleagues, teams across time zones |
 | conflict.py      | arguments, mediating two employees, rude or undermining coworkers, slackers, credit-taking, gossip, office politics, disagreeing with the boss, micromanagers, bad bosses, interrupting, chatty coworkers |
 | feedback.py      | giving feedback (SBI), taking criticism, asking for feedback, a manager with an underperformer |
-| teams.py         | teamwork and trust, morale, team-building ideas, new managers, motivating a team, one-on-ones (both sides), recognition, feeling unappreciated, delegating, meetings |
-| soft_skills.py   | getting better at leadership (and what makes a good leader), problem solving, critical thinking, adaptability, teamwork, creativity, decisions, emotional intelligence, work ethic, attention to detail, organization, technical skills, motivation, confidence, SMART goals |
+| teams.py         | teamwork and trust, morale, team-building ideas, new managers, being a better manager, motivating a team, one-on-ones (both sides), recognition, feeling unappreciated, delegating, meetings |
+| soft_skills.py   | getting better at leadership (and what makes a good leader), negotiation, project management, writing, problem solving, critical thinking, adaptability, teamwork, creativity, decisions, emotional intelligence, work ethic, attention to detail, organization, technical skills, motivation, confidence, SMART goals |
 | productivity.py  | time management, focus, procrastination, your own deadlines, prioritizing (Eisenhower), multitasking |
 | stress.py        | work stress, burnout (recovery and prevention), overwhelming workload, dreading work, a mistake at work, mindfulness at work, unwinding after work |
 | balance.py       | boundaries, family time, balance in general, email after hours, saying no, taking time off, exercise, hobbies and self-care around a job |
 | breaks.py        | how long and how often, relaxing, meditating, creative ideas, games with coworkers, short walks |
-| commute.py       | making a commute enjoyable or productive, less stressful, cheaper; why cycle to work (modes in depth are transport's) |
+| commute.py       | making a commute enjoyable or productive, less stressful, cheaper; why cycle or walk to work (modes in depth are transport's) |
 | environments.py  | what it's like to work in a restaurant, hospital, factory or warehouse, store, construction, call center, lab, startup; first day in each (built on new_job.py's triggers plus a setting group); what makes a good workplace; a comfortable or personal desk |
-| performance.py   | improving job performance in general, quality of work, feeling stuck in a job or career |
+| performance.py   | improving job performance in general, quality of work, feeling stuck, job satisfaction, asking for training |
 | career_growth.py | personal brand, career coaches, networking at events, going back to school while working, internship tips, overtime, seasonal jobs, part-time pros/cons and benefits, four-day weeks, a freelancer's hours |
 
 - Every entry needs a person or setting at work (`also`) and carries `not` lists for family, school
@@ -76,7 +76,10 @@ How the entries are built:
   better / 2 worse on val; keeping "benefits" asks out of part-time pros/cons, "deal with a toxic
   workplace" out of what-to-look-for, "presenting at a conference" out of networking and defining
   what a career coach does made it 1 better / 0 worse. Loose `also` words like "benefits" and
-  "how do I" are where these entries go wrong.
+  "how do I" are where these entries go wrong. Fifth round (negotiation, project management,
+  writing, satisfaction, training, partners, mentors, time zones, email overload) changed no dev or
+  val reply; it merged with the walking-to-work entry, which outranks the compare row
+  commute.bike_walk_drive (0.70) on "walking instead of driving... benefits?" (train leaf 0.35 -> 0.85).
 
 What the gate showed: the first round (the dev Work asks plus their obvious variants) gained +1.17
 total; later rounds of broader phrasings each changed only one hidden val reply (+0.05 to +0.06), so
