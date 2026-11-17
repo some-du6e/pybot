@@ -42,3 +42,8 @@ Answers live in `pybot/knowledge/family/`, one file per sub-topic:
   point and a follow-up question, with the relative echoed from the user's words ("your sister ...
   her"). It stays quiet on asks, stated needs ("...and I need a dress"), worries ("dreading it")
   and pets, so knowledge entries answer those.
+- `pybot/modules/family_relations.py` (0.9) works out birth order from the siblings the user lists
+  ("an older brother and a younger sister") and names a relative from a chain ("my mother's
+  sister's son", "the daughter of my great-uncle") by counting generations up to the shared
+  ancestor and down again; spouses at either end give in-laws. A parent's child may be the user's
+  own parent or the user, and the reply says so.

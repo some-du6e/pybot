@@ -135,6 +135,17 @@ ENTRIES = [
                  "cook, and let them own the results, including small natural consequences when they forget. A "
                  "simple routine chart, an allowance tied to bigger tasks, and praise for effort teach more than "
                  "reminders or lectures."]},
+    {"id": "family.parenting.role_model",
+     "any": ["role model", "role models", "good example", "set an example", "lead by example", "set a good example",
+             "be an example"],
+     "also": [["parent", "parents", "parenting", "mom", "dad", "mother", "father", "my kids", "my children",
+               "our kids", "my son", "my daughter", "children", "kids"]],
+     "not": ["siblings", "my brother", "my sister", "younger brother", "younger sister", "little brother",
+             "little sister", "coach", "teacher", "athlete*", "celebrit*", "work", "team"],
+     "answers": ["Kids copy what you do far more than what you say, so live the values you want them to learn: be "
+                 "kind and honest, handle stress and mistakes calmly, apologize when you're wrong, and keep your "
+                 "promises. Treating others, including your partner, with respect and letting them see you work "
+                 "hard, read and look after your health teaches the most."]},
     {"id": "family.parenting.good_parent",
      "any": ["good parent", "better parent", "great parent", "best parent", "good mom", "good dad", "better mom",
              "better dad", "good mother", "good father", "better mother", "better father", "good mum",
