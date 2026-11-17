@@ -1,0 +1,101 @@
+"""Stage asks (pybot/modules/stages.py over pybot/knowledge/stages/): one position in a life cycle
+or process, the stage after or before a named one, the count, and what a young stage turns into.
+Near misses from other areas must stay out. Messages are invented."""
+
+import unittest
+
+from pybot import Bot
+
+
+def ask(msg):
+    return Bot(seed=1).respond(msg)
+
+
+class StagesTest(unittest.TestCase):
+    def lands(self, note, messages, start=None):
+        for m in messages:
+            c = ask(m)
+            self.assertEqual((c.module, c.note), ("stages", note), "%r -> %s %s: %s" % (m, c.module, c.note,
+                                                                                     c.text[:80]))
+            if start:
+                self.assertTrue(c.text.startswith(start), "%r -> %s" % (m, c.text[:80]))
+
+    def avoids(self, messages):
+        for m in messages:
+            c = ask(m)
+            self.assertNotEqual(c.module, "stages", "%r -> %s: %s" % (m, c.note, c.text[:80]))
+
+    def test_positions(self):
+        self.lands("frog.pos1", [
+            "We're studying frogs in science. What is the first stage of their life cycle?",
+            "What's the 1st stage in a toad's life cycle?", "How does a frog's life begin?"],
+            start="The first stage of a frog's life cycle is the egg.")
+        self.lands("butterfly.pos2", ["My class is learning about the life cycle of monarch butterflies. "
+                                      "What's the second stage?"],
+                   start="The second stage of a butterfly's life cycle is the larva, or caterpillar.")
+        self.lands("butterfly.pos-1", ["What is the final stage in the life cycle of a butterfly?"])
+        self.lands("ladybug.pos1", ["What's the first stage of a ladybird's life cycle?"])
+        self.lands("sea turtle.pos1", ["I'm reading about the life cycle of a sea turtle. What comes first?"])
+        self.lands("star.pos1", ["I'm learning about stars. What is the first stage in the life of a star?"],
+                   start="The first stage of a star's life cycle is a nebula.")
+        self.lands("plant.pos1", ["What is the first stage in the life cycle of a sunflower?"])
+        self.lands("human.pos1", ["What's the first stage of the human life cycle?"])
+        self.lands("water cycle.pos1", ["Which stage of the water cycle comes first?",
+                                        "What is the first step in the water cycle?"])
+        self.lands("scientific method.pos1", ["What's the first step of the scientific method?"])
+        self.lands("grief.pos2", ["What is the second stage of grief?"])
+        self.lands("labor.pos1", ["My sister is pregnant. What happens in the first stage of labor?"])
+
+    def test_count_next_before(self):
+        self.lands("grasshopper.count", ["How many stages does a grasshopper's life cycle have?"],
+                   start="A grasshopper's life cycle has three stages")
+        self.lands("mosquito.count", ["How many stages are there in the life cycle of a mosquito?"])
+        self.lands("butterfly.next", ["What comes after the caterpillar stage?"],
+                   start="After the caterpillar stage comes the pupa")
+        self.lands("butterfly.next", ["In a butterfly's life cycle, what happens after the larva stage?"],
+                   start="After the larva stage comes the pupa, or chrysalis")
+        self.lands("frog.next", ["What stage comes after the tadpole?"], start="After the tadpole stage comes")
+        self.lands("water cycle.next", ["What happens after evaporation?", "What comes after precipitation?"])
+        self.lands("butterfly.prev", ["What stage comes before the adult butterfly?"],
+                   start="The stage before the adult butterfly is the pupa")
+        self.lands("scientific method.next", ["In the scientific method, what step comes after the hypothesis?"])
+        self.lands("hurricane.next", ["What comes after a tropical depression?"])
+
+    def test_become_and_which(self):
+        self.lands("frog.become", ["What do tadpoles turn into?", "What does a tadpole become?"],
+                   start="A tadpole turns into an adult frog")
+        self.lands("butterfly.become", ["What does a caterpillar turn into?"],
+                   start="A caterpillar turns into an adult butterfly")
+        self.lands("fly.become", ["What do maggots turn into?"])
+        self.lands("star.become", ["What does a red giant turn into?"], start="A red giant turns into a white dwarf")
+        self.lands("tree.become", ["What does a sapling grow into?"], start="A sapling grows into a mature tree")
+        self.lands("butterfly.which", ["What stage is a chrysalis?"])
+        self.lands("star.now", ["What stage of life is the sun in?"], start="The Sun is a main sequence star")
+
+    def test_generic_first_stage(self):
+        self.lands("generic.first", ["I'm learning about life cycles in science class. What is the first stage?"])
+
+    def test_near_misses(self):
+        self.avoids([
+            "What's the first step to starting a business?", "What are the next steps after my interview?",
+            "It's my first time skiing, any tips?", "What's the first stage of cooking chicken?",
+            "My tomato plants are flowering, what's the next stage?", "My seedlings are leggy, what should I do next?",
+            "What should I do with my seedlings after they sprout?", "What comes after the chorus in a song?",
+            "What's the final stage of the Tour de France?", "How many stages are there in the Tour de France?",
+            "What phase is the moon in tonight?", "What stage of pregnancy does the baby start kicking?",
+            "I'm learning about the product life cycle in business. What is the first stage?",
+            "What's the first stage of the software development life cycle?",
+            "How do caterpillars turn into butterflies?", "Why do caterpillars turn into butterflies?",
+            "How long does it take a tadpole to become a frog?", "What does a caterpillar eat?",
+            "How do I stop condensation on my windows after a shower?", "What happens after I eat chicken eggs?",
+            "What's the first step to helping a grieving friend?", "I'm in the final stage of my job search, any advice?",
+            "What is the first stage of a star's career?", "What happens during the pupa stage?",
+            "I'm at the last stage of a video game and stuck. Any tips?"])
+
+    def test_primer_keeps_business_life_cycles_out(self):
+        c = ask("I'm learning about the product life cycle in business. What is the first stage?")
+        self.assertNotIn("egg", c.text)
+
+
+if __name__ == "__main__":
+    unittest.main()
