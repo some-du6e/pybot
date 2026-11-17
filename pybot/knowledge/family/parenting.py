@@ -131,6 +131,9 @@ ENTRIES = [
      "any": ["responsib*", "independen*", "self reliant", "accountab*"],
      "also": [["teach", "teaching", "raise", "raising", "encourage", "help my", "get my", "learn", "build",
                "instill", "more"], KIDS],
+     # "Are oldest children more responsible?" asks about birth order (birth_order.py).
+     "not": ["birth order", "firstborns", "first borns", "oldest children", "eldest children", "oldest kids",
+             "eldest kids", "youngest children", "youngest kids", "middle children", "middle kids"],
      "answers": ["Give them real jobs that match their age, like feeding a pet, packing their school bag or helping "
                  "cook, and let them own the results, including small natural consequences when they forget. A "
                  "simple routine chart, an allowance tied to bigger tasks, and praise for effort teach more than "

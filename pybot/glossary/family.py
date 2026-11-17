@@ -5,10 +5,16 @@ TERMS = [
     # relatives
     {"term": "aunt", "aka": ["auntie", "aunty"],
      "def": "An aunt is the sister of your mother or father, or the wife of your uncle. Her children are your first "
-            "cousins, and you are her niece or nephew."},
+            "cousins, and you are her niece or nephew.",
+     "use": "An aunt is often a child's first close grown-up friend outside the parents: she shares family stories, "
+            "plans fun outings, listens without the pressure of a parent, and steps in with babysitting, advice or "
+            "support when times are hard. Close aunts often become lifelong mentors."},
     {"term": "uncle",
      "def": "An uncle is the brother of your mother or father, or the husband of your aunt. His children are your "
-            "first cousins, and you are his niece or nephew."},
+            "first cousins, and you are his niece or nephew.",
+     "use": "An uncle is often a child's first close grown-up friend outside the parents: he shares family stories, "
+            "teaches skills, plans fun outings, gives advice without the pressure of a parent, and steps in to help "
+            "when times are hard. Close uncles often become lifelong mentors."},
     {"term": "niece",
      "def": "A niece is the daughter of your brother or sister, or of your spouse's sibling. You are her aunt or "
             "uncle, and her children would be your great-nieces and great-nephews."},

@@ -309,9 +309,13 @@ ENTRIES = [
     {"id": "family.grandparents.stay_in_touch",
      "any": ["stay in touch", "keep in touch", "stay connected", "keep connected", "communicat*", "contact",
              "live far", "lives far", "far away", "long distance", "smartphone*", "the internet",
-             "technology", "tech savvy", "video call*", "video chat*", "call them", "talk to them"],
+             "technology", "tech savvy", "video call*", "video chat*", "call them", "talk to them",
+             "stay close", "keep close", "stay close to them", "another state", "different state", "another country",
+             "different country", "across the country", "overseas", "abroad", "far from", "miles away"],
      "also": [GRAND],
-     "not": ["dementia", "alzheimer*", "rights", "custody", "visitation", "gift*", "present*"],
+     # spoiling and house rules are family.grandparents.boundaries ("How can I talk to them about it?")
+     "not": ["dementia", "alzheimer*", "rights", "custody", "visitation", "gift*", "present*", "spoil*",
+             "boundar*", "rules", "overstep*", "undermin*", "interfer*", "lives alone", "living alone"],
      "answers": ["A regular phone call at a set time, like Sunday afternoons, plus letters, cards and printed "
                  "photos in between keeps grandparents close; they treasure kids' drawings and school news. If "
                  "they'd try one gadget, a digital photo frame you fill remotely or a simple video device like an "
@@ -319,8 +323,10 @@ ENTRIES = [
                  "look forward to."]},
     {"id": "family.grandparents.childcare",
      "any": ["childcare", "child care", "babysit*", "watch my", "watch the kids", "look after my", "help with my",
-             "help with the kids", "help out with", "care for my", "pick up", "school run*", "help with childcare"],
+             "help with the kids", "help out with", "care for my", "pick up", "school run*", "help with childcare",
+             "help out more", "help more with", "ways they can help", "how they can help", "they can help"],
      "also": [GRAND, KIDS + GRANDKIDS],
+     "not": ["spoil*", "boundar*", "rules", "overstep*", "undermin*", "interfer*"],
      "answers": ["Grandparents can take a regular day or two of care, do school or daycare pickups, cover sick days "
                  "and school holidays, or babysit for a date night. Agree upfront on naps, meals, screen time and "
                  "discipline, leave a simple notes sheet, and make sure it doesn't wear them out. Thanking them "
