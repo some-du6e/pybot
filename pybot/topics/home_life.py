@@ -336,7 +336,7 @@ TOPICS = [
      "tip": "Mix 'greens' (fruit and veg scraps, coffee grounds, grass clippings) with about twice as much 'browns' (dry leaves, cardboard, shredded paper), keep it as damp as a wrung-out sponge, and turn it every week or two. Skip meat, dairy and oils; it's ready in 2 to 6 months when dark and crumbly.",
      "ask": "Do you have a garden bin, or are you composting on a balcony?"},
     {"id": "home.garden_first",
-     "any": ["start a garden", "starting a garden", "start gardening", "start my garden", "where to start", "where do i start", "where should i start", "get started", "getting started",
+     "any": ["start a garden", "starting a garden", "start gardening", "start my garden", "start a vegetable garden",
              "plan a garden", "planning a garden", "create a garden", "creating a garden", "make a garden", "build a garden",
              "raised bed*", "grow my own", "vegetable patch", "garden plan*"],
      "also": [["garden", "gardens", "gardening", "grow", "growing", "plant", "planting", "vegetables", "backyard", "yard"]],
