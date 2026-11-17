@@ -1,25 +1,11 @@
-"""Picks with a reason: film classics, superheroes, famous comedians and magicians, family TV, what to
+"""Picks with a reason: superheroes, famous comedians and magicians, family TV, what to
 read after Harry Potter, which service has the most films, IMAX, cheap cinema days, finding shows."""
 
 ENTRIES = [
-    {"id": "ent.picks.classic_movies",
-     "any": ["classic movie*", "classic film*", "old movie*", "old film*", "black and white movie*",
-             "black and white film*", "golden age of hollywood", "must see classic*", "must see movie*",
-             "must watch movie*", "best movies of all time", "best films of all time", "greatest movies",
-             "greatest films", "movies everyone should see", "movies everyone should watch", "all time classics",
-             "old hollywood"],
-     "not": ["kids", "children", "family", "christmas", "horror", "disney", "streaming service*", "digitiz*",
-             "convert*", "develop*", "transfer*", "camera*", "vhs", "tape", "tapes", "home movie*", "roll", "rolls",
-             "negative*", "scan*", "projector*", "restore"],
-     "weight": 0.1,
-     "answers": ["Must-see classics include Casablanca, The Godfather, Citizen Kane, Singin' in the Rain, Psycho, 12 "
-                 "Angry Men, Lawrence of Arabia, Some Like It Hot and It's a Wonderful Life. If you only watch two, "
-                 "start with Casablanca and The Godfather."],
-     "ask": "Do you like dramas, comedies or thrillers best?"},
     {"id": "ent.picks.superheroes",
      "any": ["superhero", "superheroes", "super hero*", "comic book hero*", "marvel hero*", "dc hero*"],
-     "also": [["popular", "famous", "best", "favorite", "favourite", "greatest", "strongest", "top", "who are",
-               "most loved", "well known"]],
+     "also": [["popular", "famous", "best", "favorite", "favourite", "greatest", "top", "who are", "most loved",
+               "well known"]],
      "not": ["movie*", "film*", "costume*", "party", "show*", "series"],
      "answers": ["The most popular superheroes are Spider-Man, Batman and Superman, followed by Iron Man, Wonder Woman, "
                  "Captain America, the Hulk and Wolverine. Spider-Man is Marvel's biggest hero and Batman is DC's, and "
@@ -31,6 +17,8 @@ ENTRIES = [
                "recommend*", "good", "suggest*", "watch"]],
      "not": ["front row", "pick on", "heckl*", "how long", "become a comedian", "how do i become", "expect",
              "first time", "alone", "by myself"],
+     # pybot/knowledge/lists/entertainment.py ent.comedians answers list asks; this row fills the asks it skips.
+     "weight": -0.1,
      "answers": ["Famous stand-up comedians include Dave Chappelle, Jerry Seinfeld, Chris Rock, Ali Wong, John Mulaney, "
                  "Kevin Hart, Nate Bargatze and Bill Burr, plus legends like Richard Pryor, George Carlin and Robin "
                  "Williams. Most have specials on Netflix, so it's easy to sample a few."],
@@ -57,7 +45,7 @@ ENTRIES = [
     {"id": "ent.picks.after_harry_potter",
      "any": ["harry potter"],
      "also": [["read next", "what to read", "books like", "similar", "what should i read", "read after",
-               "next book", "other books", "more books", "fan of", "fans", "loved", "love"]],
+               "next book", "other books", "more books"]],
      "not": ["movie*", "film*", "watch", "theme park", "universal", "wizarding world", "studio tour"],
      "answers": ["If you loved Harry Potter, try Percy Jackson for magic-school fun with Greek gods, Nevermoor by "
                  "Jessica Townsend, Philip Pullman's His Dark Materials, The Chronicles of Narnia, or Six of Crows "
