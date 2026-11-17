@@ -216,3 +216,19 @@ lifespan, clean, leak and buy cells, filled only where knowledge entries left th
   `meals.dinner_ideas` takes "dinnerware", `food.meals.special_dinner` takes "make my home welcoming for
   guests". `home.climate.hvac_filter` misses "I'm changing my air filter. How often should I do it?",
   `home.project.paint_cabinets` loses to a list row, `home.choose.guest_room` misses "prepare the guest room".
+
+## Pests, choosing facets and safety gaps (task #97)
+
+- `home/pests.py`: one entry per household pest. Each needs the pest plus a control word or a household
+  place (`PEST_ASK`), so science asks ("How do ants communicate?") and other senses (computer mouse, spider
+  plant, cricket) stay off. Fleas at home are `pets.care.fleas_home`; garden pests `hobbies.garden.pests`.
+- `home/choices_more.py`: material, style and type asks the examples module misses because the ask names a
+  facet it does not treat as bare ("What are some popular materials?", "What styles are popular?"):
+  countertops, kitchen sinks, cabinets, coffee tables, towels, shower curtains, comforters, toppers, carpet,
+  driveways, patios, pergolas, faucets, space heaters, bulbs, hot tubs, blackout coverings, pet-proof floors.
+  Keep material names out of `also` groups: "I bought a quartz countertop, where does quartz come from?"
+  took the countertop answer when "quartz" was a choosing word.
+- `home/safety_more.py`: CO prevention, warm or buzzing outlets, GFCI tripping, cleaners out of kids' reach.
+  `home/safety.py` is flagged by `swarm check` (its PASS passage matches a dev reference), so edits there
+  fail until that answer is reworded (#587).
+- Context that hijacks: "just moved into" must not pick `home.moving.first_days`; "won't sink" is a verb.
