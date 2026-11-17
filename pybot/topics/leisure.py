@@ -551,6 +551,9 @@ TOPICS = [
     # ---- Fashion ----
     {"id": "fashion.general",
      "any": ["fashion*", "clothes", "clothing", "outfit*", "wardrobe*", "wear", "dress", "shoes", "jeans", "shirt*", "jacket*", "style"],
+     # "my own style as a painter", "a writing style": style in another craft
+     "not": ["artist", "artists", "painter", "painters", "painting", "drawing", "illustrator", "sculptor", "poet",
+             "author", "writing", "writer", "musician", "singer", "songwriter", "handwriting"],
      "tip": "Build around well-fitting basics in neutral colors, like dark jeans, plain tees, a white shirt, a knit sweater, a good jacket and clean sneakers or boots, then add personality with one bold color, pattern or accessory. Fit matters more than brand, so a tailor is worth it.",
      "ask": "What's the occasion or style you're going for?"},
     # "What should I wear on a long train ride?": dress for the situation, not wardrobe basics. An area
@@ -585,7 +588,8 @@ TOPICS = [
     {"id": "fashion.personal_style",
      "any": ["personal style", "my style", "find my style", "own style", "style inspiration", "fashion inspiration", "inspiration", "my look"],
      "also": [WEAR + ["style", "fashion"]],  # "inspiration for my essay" is not about clothes
-     "not": ["artist", "artists", "art", "artwork", "painting", "paint", "drawing", "draw", "writing", "writer",
+     "not": ["artist", "artists", "art", "artwork", "painter", "painters", "painting", "paint", "drawing", "draw",
+             "illustrator", "sculptor", "poet", "author", "writing", "writer",
              "music", "musician", "band", "singing", "singer", "dance", "dancing", "photography", "teaching",
              "teacher", "parenting", "leadership", "management", "learning style", "communication", "cooking",
              "decor", "decorating", "interior", "garden", "handwriting"],

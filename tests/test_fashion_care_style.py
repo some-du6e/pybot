@@ -1,0 +1,120 @@
+"""Item care, accessories for an outfit, vintage clothing, style inspiration and seasonal wardrobe ideas
+(pybot/knowledge/fashion/care_items.py, accessories.py, vintage.py, inspiration.py), plus the follow-up
+questions of occasion answers and the near-miss guards that keep fashion answers off other topics. Every
+message here is invented for the test."""
+
+import re
+import unittest
+
+from pybot import Bot
+from pybot.knowledge.fashion import care_items
+
+# (message, entry or topic id, a word the answer must contain)
+ROUTES = [
+    # Care for the item named, the ask clause first.
+    ("My husband got a nice automatic watch for his birthday. How should he look after it?",
+     "fashion.care.item", "service"),
+    ("Any tips on maintaining a backpack I use every day?", "fashion.care.item", "zipper"),
+    ("I'm looking for tips on how to take care of my leather belt.", "fashion.care.item", "buckle"),
+    ("What's the best way to take care of a swimsuit after the pool?", "fashion.care.item", "chlorine"),
+    ("What's the right way to wash a rain jacket?", "fashion.care.item", "fabric softener"),
+    ("How do I clean my felt hat?", "fashion.care.item", "brim"),
+    ("I just got a wool overcoat. How do I wash it?", "fashion.care.item", "dry clean"),
+    ("How do I take care of silk ties so they last?", "fashion.care.item", "knot"),
+    # Care.py keeps the jobs it knows in more detail.
+    ("How do I wash my cashmere cardigan?", "fashion.care.knits", "hand-wash"),
+    ("What's the best way to wash a puffer coat?", "fashion.care.down_jacket", "tennis"),
+    # Buying guides step aside for styling asks.
+    ("I'm looking for tips on how to wear a silk scarf.", "fashion.style.scarf", "loop"),
+    # Accessories for an outfit, not only its matching colors.
+    ("What jewelry goes with a strapless dress?", "fashion.accessory.for_outfit", "earrings"),
+    ("I need accessories to go with my black jumpsuit for a party.", "fashion.accessory.for_outfit", "focal"),
+    ("What accessories pair well with a gray suit?", "fashion.accessory.for_outfit", "pocket square"),
+    # Vintage clothing.
+    ("I found an old dress at a flea market. How can I tell if it's actually vintage clothing?",
+     "fashion.vintage.authentic", "label"),
+    ("I love vintage clothes, but how do I wear them so I don't look like I'm in a costume?",
+     "fashion.vintage.style", "modern"),
+    ("My vintage jacket smells musty. How do I clean it?", "fashion.vintage.care", "vinegar"),
+    ("Is there a difference between retro and vintage clothing?", "fashion.vintage.define", "20 years"),
+    ("Which vintage clothing brands are worth looking for at thrift stores?", "fashion.vintage.brands", "levi"),
+    ("Which decades are most popular for vintage fashion?", "fashion.vintage.era", "1970s"),
+    ("Why is vintage clothing so expensive? Is it worth buying?", "fashion.vintage.worth", "landfill"),
+    # Style inspiration.
+    ("I want to work on my personal style. Where can I get inspiration?", "fashion.inspiration.sources",
+     "pinterest"),
+    ("My wardrobe feels so boring lately. How can I make my style stand out?", "fashion.inspiration.unique",
+     "signature"),
+    ("Is there a quiz that can tell me my fashion style?", "fashion.inspiration.quiz", "closet"),
+    ("I need some outfit ideas for autumn.", "fashion.inspiration.season", "boots"),
+    ("Looking for some style inspiration for spring, any ideas?", "fashion.inspiration.season", "trench"),
+    ("I'm looking for some inspiration for my winter wardrobe. What pieces should I have?",
+     "fashion.inspiration.season", "coat"),
+    # Trend asks about a fit, with the item only in the context.
+    ("I'm shopping for jeans. What fits are popular right now?", "fashion.jeans", "straight"),
+    # The weekend activities list steps aside for outfits.
+    ("I'm looking for some outfit ideas for the weekend. What do you suggest?", "fashion.style.casual_outfits",
+     "jeans"),
+    # What to wear for a situation with no weather words: the situational default, not wardrobe basics.
+    ("What should I wear on a long bus ride?", "fashion.wear.general", "layer"),
+    ("It's really muggy out today, what should I wear?", "weather.what_to_wear", "linen"),
+]
+
+# (message, the follow-up the occasion answer ends with, or "" for none)
+OCCASION_ASKS = [
+    ("I'm attending a funeral on Saturday. What should I wear?", ""),
+    ("I'm going to a baby shower next week. What should I wear?", "Do you know how dressy it is?"),
+    ("I'm going out to a club with friends tonight. What should I wear?", "Where are you headed?"),
+    ("I'm going on a first date this Friday. What should I wear?", "Where are you going on the date?"),
+    ("What should I wear to my cousin's graduation ceremony?", "Is the ceremony indoors or outdoors?"),
+]
+
+# Same words, other things: none of these may reach the new entries.
+NEAR_MISSES = [
+    ("I need to watch my kids and take care of the house this week.", "fashion."),
+    ("How do I take care of my dog's coat in winter?", "fashion."),
+    ("How do I clean my sleeping bag after camping?", "fashion.care.item"),
+    ("I love retro video games. Any recommendations?", "fashion.vintage"),
+    ("How do I clean a vintage wooden dresser?", "fashion.vintage"),
+    ("I'm trying to find my own style as a painter.", "fashion."),
+    ("What are some popular art trends right now?", "fashion."),
+    ("I'm looking for some fun summer activities for my kids.", "fashion."),
+    ("What's a good gift for my boss? Something unique.", "fashion.inspiration"),
+    ("What should I wear when biking to work?", "fashion."),
+    # The dev-tested answers for these keep their topics.
+    ("I'm trying to find my personal style, but I'm not sure where to start.", "fashion.inspiration"),
+    ("I'm looking for information about vintage clothing. What's the most popular type?", "fashion.vintage."),
+]
+
+
+class FashionCareStyleTest(unittest.TestCase):
+
+    def test_routes(self):
+        for msg, entry, word in ROUTES:
+            with self.subTest(msg=msg):
+                c = Bot(seed=1).respond(msg)
+                self.assertEqual(c.note, entry)
+                self.assertIn(word, c.text.lower())
+
+    def test_occasion_follow_ups(self):
+        for msg, ask in OCCASION_ASKS:
+            with self.subTest(msg=msg):
+                c = Bot(seed=1).respond(msg)
+                self.assertTrue(c.note.startswith("fashion.occasion."), c.note)
+                end = re.findall(r"[^.!?]*\?$", c.text)
+                self.assertEqual(end[0].strip() if end else "", ask)
+
+    def test_near_misses(self):
+        for msg, prefix in NEAR_MISSES:
+            with self.subTest(msg=msg):
+                note = Bot(seed=1).respond(msg).note or ""
+                self.assertFalse(note.startswith(prefix), note)
+
+    def test_care_table_covers_its_items(self):
+        self.assertEqual(set(care_items.CARE), {key for key, _ in care_items.ITEMS})
+        for key, text in care_items.CARE.items():
+            self.assertLessEqual(len(text), 420, key)
+
+
+if __name__ == "__main__":
+    unittest.main()

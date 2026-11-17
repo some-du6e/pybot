@@ -137,8 +137,10 @@ ENTRIES = [
     # outfit, not only which colors match it (fashion.style.colors_with).
     {"id": "fashion.accessory.for_outfit",
      "any": ["accessories", "accessory", "jewelry", "jewellery"],
-     "also": [["go with", "goes with", "go well with", "goes well with", "pair with", "pairs with", "wear with",
-               "to wear with", "match", "matches", "to match", "complement*", "finish off"],
+     "also": [["go with", "goes with", "go well with", "goes well with", "go best with", "goes best with",
+               "pair with", "pairs with", "pair well with", "pairs well with", "look good with", "looks good with",
+               "work with", "works with", "wear with", "to wear with", "match", "matches", "to match", "complement*",
+               "finish off"],
               ["dress", "dresses", "gown", "gowns", "lbd", "outfit", "outfits", "suit", "suits", "tuxedo",
                "jumpsuit", "jeans", "top", "blouse", "skirt", "neckline", "v neck", "strapless"]],
      "not": NOT_GADGETS + ["hair accessor*", "bathroom", "dog", "cat"],

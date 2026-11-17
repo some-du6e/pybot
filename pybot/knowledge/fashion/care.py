@@ -296,7 +296,7 @@ ENTRIES = [
      "also": [["wash*", "clean*", "care", "caring", "iron*", "stain*", "dry it", "drying", "hand wash*", "launder*",
                "look after", "take care"]],
      "not": ["pillowcase*", "sheets", "silk road", "silkworm*", "spider*", "corn", "tofu", "flower*", "plant*",
-             "paint*"],
+             "paint*", "tie", "ties", "necktie*"],  # a silk tie is steamed and spot-cleaned, not washed (care_items.py)
      "answers": ["Hand-wash silk in cool water with a little silk or gentle detergent, swish it for a couple of "
                  "minutes, and rinse with a splash of white vinegar to restore its shine. Roll it in a towel and hang "
                  "or lay it flat to dry out of the sun, iron it inside out on low while slightly damp, and dry-clean "

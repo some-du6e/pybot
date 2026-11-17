@@ -239,7 +239,8 @@ ENTRIES = [
      "any": ["vintage", "vintage clothes", "vintage clothing", "retro clothes", "secondhand designer"],
      "also": [["where", "buy", "buying", "shop", "shopping", "find", "store*", "online", "sites", "websites"]],
      "not": ["near me", "nearby", "car", "cars", "wine", "furniture", "decor*", "guitar*", "watch*", "camera*",
-             "toys", "records", "vinyl", "jewelry", "sell*", "selling", "comics", "games", "consoles"],
+             "toys", "records", "vinyl", "jewelry", "sell*", "selling", "comics", "games", "consoles",
+             "brand*", "label*"],  # "which vintage brands are worth looking for": fashion.vintage.brands
      "answers": ["Good places for vintage are local vintage and thrift shops, flea markets and estate sales, and online "
                  "Etsy, eBay, Depop and Vinted, plus curated sellers like Beyond Retro. Know your measurements, since "
                  "vintage sizes run small, check the seams, zips and underarms, and ask about returns before you "

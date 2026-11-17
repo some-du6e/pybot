@@ -10,7 +10,8 @@ from ._shared import has
 
 STYLE = ["style", "styles", "fashion", "outfit*", "wardrobe", "clothes", "clothing", "dress", "dressing", "look",
          "looks", "personal style"]
-NOT = ["art", "artist*", "painting*", "drawing*", "writing", "writer*", "music*", "song*", "band*", "singing",
+NOT = ["art", "artist*", "painter*", "painting*", "drawing*", "illustrat*", "sculpt*", "poet*", "writing",
+       "writer*", "author*", "music*", "song*", "band*", "singing",
        "dance", "dancing", "photograph*", "cooking", "recipe*", "baking", "decor*", "interior*", "home", "room*",
        "garden*", "hair*", "haircut*", "makeup", "nail*", "tattoo*", "wedding theme", "party theme", "teaching",
        "parenting", "leadership", "logo", "website", "instagram feed", "handwriting"]
@@ -59,7 +60,7 @@ ENTRIES = [
 
     {"id": "fashion.inspiration.unique",
      "any": ["unique", "stand out", "more interesting", "signature look", "signature style", "signature", "more original",
-             "original", "less boring", "boring", "in a rut", "more personality", "my own"],
+             "original", "less boring", "boring", "in a rut", "more personality"],
      "also": [STYLE],
      "not": NOT + ["wedding", "gift*", "present*", "name*", "business", "brand*", "costume*", "party"],
      "answers": ["Give your style a signature: one thing you repeat, like a favorite color, a kind of jewelry, a great "
