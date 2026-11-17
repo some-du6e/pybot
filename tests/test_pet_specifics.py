@@ -24,7 +24,7 @@ class PetSpecificsTest(unittest.TestCase):
         ("Do joint supplements really work for a senior dog?", "pets.senior.joint_supplements"),
         ("Has anyone tried acupuncture for their cat's arthritis?", "pets.senior.acupuncture"),
         ("My senior cat doesn't want to play anymore, what toys would she like?", "pets.senior.cat_play"),
-        ("My grandma is 82, should she get a kitten or an adult cat?", "pets.senior.older_pet_for_elderly"),
+        ("My mom is in her 80s. Would a calm older dog suit her better than a puppy?", "pets.senior.older_pet_for_elderly"),
         ("My cat's long fur has matted clumps on her belly, how do I remove them?", "pets.grooming.mats"),
         ("What brush should I use for my husky's shedding?", "pets.grooming.undercoat_brush"),
         ("Are there plastic free shampoo bars for cats?", "pets.grooming.eco_shampoo"),

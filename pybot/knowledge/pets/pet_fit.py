@@ -1,9 +1,10 @@
 """Choosing and qualifying a pet: whether a cat suits a busy owner in a small home, getting a dog
-certified as a therapy dog, and finding a breed-specific rescue that is legit. The dog side of the
-busy owner is pets.dogs.working_full_time (dog_life.py); what therapy animals are is
-pets.people.therapy_animals (pet_people.py)."""
+certified as a therapy dog, questions for a shelter, meet-and-greets, adoption fees, pets and stress,
+and kids with pets. The dog side of the busy owner is pets.dogs.working_full_time (dog_life.py); what
+therapy animals are is pets.people.therapy_animals (pet_people.py); breed-specific rescues are
+pets.adopt.breed_rescue (breed_rescue.py)."""
 
-from .words import CAT, CAT_MORE, DOG, NOT_DOG, OTHER_PETS, PET
+from .words import CAT, CAT_MORE, NOT_DOG, OTHER_PETS, PET
 
 CATS = CAT + CAT_MORE
 PETS = PET + CAT_MORE
@@ -43,24 +44,6 @@ ENTRIES = [
                  "Once registered, you can sign up for visits to hospitals, schools and nursing homes."],
      "ask": "",
      "weight": 0.1},
-    {"id": "pets.adopt.breed_rescue",
-     "any": ["breed specific rescue*", "breed rescue*", "breed specific", "purebred rescue*", "purebred*",
-             "pure bred*", "specific breed", "particular breed", "certain breed", "a specific breed",
-             "breed club*"],
-     "also": [["rescue", "rescues", "rescue group*", "rescue organi*", "shelter", "shelters", "adopt", "adopting",
-               "adoption"],
-              ["find", "finding", "locate", "search*", "look for", "looking for", "legit*", "reputable", "real",
-               "scam*", "trust*", "good one", "near me", "where", "how do i", "how can i", "are there",
-               "is there", "any"]],
-     "not": NOT_DOG + OTHER_PETS,
-     "answers": ["Most breeds have a national club with its own rescue network, and the AKC Rescue Network lists "
-                 "breed rescue groups state by state; Petfinder and Adopt-a-Pet also let you filter adoptable dogs "
-                 "by breed and distance. A legit rescue is a registered nonprofit that keeps dogs in foster homes, "
-                 "shares vet records, asks for an application and home visit, charges a fixed fee and will always "
-                 "take the dog back. Walk away from any group that ships dogs unseen or wants cash only."],
-     "ask": "",
-     "weight": 0.1},
-
     {"id": "pets.adopt.questions_to_ask",
      "any": ["questions to ask", "questions should i ask", "what to ask", "what should i ask", "should i ask",
              "what do i ask", "what questions", "ask the shelter", "ask the rescue", "ask the foster", "ask about"],
