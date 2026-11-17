@@ -255,6 +255,36 @@ LANDS = [
     ('What is a gemstone?', 'glossary.def:gemstone'),
     ('How was the Grand Canyon formed?', 'school.earth.canyons'),
     ('What is sand made of?', 'school.earth.sand'),
+    # batch 3: everyday asks
+    ("I'm learning English. Can you help me practice?", 'school.language.practice_english'),
+    ('Can you help me with my grammar?', 'school.language.check_grammar'),
+    ('I want to learn sign language. Where should I start?', 'school.language.learn_sign_language'),
+    ("I'm interested in astronomy. What's the best way to get started?", 'school.space.start_astronomy'),
+    ('I want to go stargazing. Any tips?', 'school.space.start_astronomy'),
+    ('Can you see planets without a telescope?', 'school.space.planets_naked_eye'),
+    ('How long does it take light from the Sun to reach Earth?', 'school.space.sunlight_travel_time'),
+    ("I'm always running late. How can I be more punctual?", 'school.time.punctual'),
+    ('I have trouble waking up on time. Any tips?', 'school.time.wake_up_on_time'),
+    ('How can I keep my skin healthy?', 'school.health.skincare_routine'),
+    ("What's a good skincare routine for beginners?", 'school.health.skincare_routine'),
+    ('How do I take care of a small cut?', 'school.health.small_cut'),
+    ('Is it bad to share towels?', 'school.health.share_towels'),
+    ('I sweat a lot. How can I stop body odor?', 'school.health.body_odor'),
+    ('My hands get dry from washing them so much. What can I do?', 'school.health.dry_hands'),
+    ('I just moved to a new town. How can I get involved in the community?', 'school.community.get_involved'),
+    ('How can I find out about events in my community?', 'school.community.find_events'),
+    ('What services does a public library offer?', 'school.community.library_services'),
+    ('How do I report a pothole on my street?', 'school.community.report_problem'),
+    ('How can I organize a neighborhood clean-up?', 'school.community.cleanup'),
+    ('How can I make my neighborhood safer?', 'school.community.safer_neighborhood'),
+    ('Why do I feel more tired in winter?', 'school.seasons.tired_in_winter'),
+    ('Could you check my grammar in this sentence?', 'school.language.check_grammar'),
+    ('I want to start learning ASL. Any advice?', 'school.language.learn_sign_language'),
+    ('Which planets can you see at night without a telescope?', 'school.space.planets_naked_eye'),
+    ('How do I clean a scraped knee?', 'school.health.small_cut'),
+    ('How do I get rid of smelly armpits?', 'school.health.body_odor'),
+    ("I'm new in town and want to meet people. Any ideas?", 'school.community.get_involved'),
+    ('Why do I get the winter blues?', 'school.seasons.tired_in_winter'),
 ]
 
 NEAR_MISSES = [
@@ -358,6 +388,23 @@ NEAR_MISSES = [
     "What's the hottest month in Florida?",
     'Why is the sky dark at night?',
     'How do I clean my diamond ring?',
+    # batch 3
+    "I'm new in town. Where can I find a good restaurant?",
+    'My fridge smells bad. How do I fix it?',
+    'How do I scrape paint off a wall?',
+    'My shoes smell bad. What can I do?',
+    'How do I cut my own hair?',
+    'How can I cut my grocery budget?',
+    'How do I dry my hands without paper towels?',
+    'How do I plan a community event?',
+    'Can you help me practice for my job interview?',
+    'How can I wake my toddler up earlier?',
+    'My bus is always late. What can I do?',
+    "What's a good skincare routine for acne?",
+    'How do I clean up after a party?',
+    'How do I make my house safer for a baby?',
+    'Why does my dog get tired in winter?',
+    "I'm moving to a new city. How do I pack?",
 ]
 
 # Entry ids (and glossary or compare notes) this sweep added.
@@ -382,7 +429,7 @@ class SchoolSweep2Test(unittest.TestCase):
         self.assertFalse(bad, "\n".join(bad))
 
     def test_probes_rarely_fall_back(self):
-        # 190 of these 371 got the fallback before the sweep (87 of the first 203, 103 of the next
+        # 190 of the first 371 got the fallback before the sweep (87 of the first 203, 103 of the next
         # 168); the rest belong to other tasks (records #92, makers #136, living things #137, people #62).
         generic = [m for m in PROBES if ask(m).module == "fallback"]
         self.assertLessEqual(len(generic), 30, generic)
