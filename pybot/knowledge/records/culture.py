@@ -202,9 +202,9 @@ RECORDS = [
     # ---- arts, music and things people buy ----
     {"id": "arts.popular_instrument", "dims": ("popular", "common"), "noun": "instrument",
      "holder": ("piano", "guitar"),
-     "text": "The piano and the guitar are the most popular instruments in the world, played by tens of "
-             "millions of people, because both let you play melody and chords together. The ukulele and "
-             "drums are favorites too."},
+     "text": "The piano and the guitar are the most popular instruments to play and to learn, with tens of "
+             "millions of players, because both let you play melody and chords and teach music theory along "
+             "the way. For the quickest start, the ukulele is small, cheap and easy on the fingers."},
     {"id": "arts.biggest_instrument", "dims": ("big", "heavy", "loud"), "noun": "instrument",
      "holder": ("pipe organ", "organ"),
      "text": "The pipe organ is the biggest musical instrument: the largest, in Boardwalk Hall in Atlantic "
