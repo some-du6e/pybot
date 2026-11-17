@@ -162,7 +162,7 @@ class FamilyKnowledgeTest(unittest.TestCase):
     def test_family_terms(self):
         self.check([
             ("What is a great aunt?", "glossary.def:great aunt"),
-            ("What does cousin once removed mean?", "glossary.def:cousin once removed"),
+            ("What does cousin once removed mean?", "glossary.def:first cousin once removed"),
             ("What is a coat of arms?", "glossary.def:coat of arms"),
             ("What is next of kin?", "glossary.def:next of kin"),
             ("What are fraternal twins?", "glossary.def:fraternal twins"),
