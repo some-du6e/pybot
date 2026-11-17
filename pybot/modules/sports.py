@@ -149,7 +149,10 @@ ASPECTS = [
                 r"\bmajors\b", r"grand slams?", r"what (tournaments?|competitions?|championships?)",
                 r"(tournaments?|competitions?|championships?) (are there|should i watch|to watch|to follow)",
                 r"(some|any) (\w+ ){0,2}(competitions|championships|tournaments|meets|contests)"]),
-    ("sports_list", [r"(what|which) (sports|events|disciplines|games) (are|is|were) (included|in|part of|played|at|contested|held)",
+    ("sports_list", [r"(what|which) (sports|events|disciplines|games) (are|is|were) (included|in|part of|played|at|contested|held"
+                     r"|featured|on the (program|programme|schedule)|offered|competed)",
+                     # "Which sports feature in the Olympic Games?"
+                     r"(what|which) (sports|events|disciplines) (feature|featured|are featured|appear) (in|at)",
                      r"(sports|events) (are )?(in|at|included in|part of) the (summer |winter )?(olympics|games|paralympics)",
                      r"how many (sports|events) (are )?(in|at)"]),
     ("types", [r"(different |main |basic |various |common |popular )?(types|kinds|styles|forms|disciplines|varieties) of",
