@@ -680,6 +680,7 @@ _WOMENS_SPORT = re.compile(r"(?:^| )(?:(?:women's|womens|women|female|ladies|gir
                            r"|golf|hockey|cricket|rugby|volleyball|softball|sports?|league|leagues|world cup|national team)"
                            r"|wnba|lpga|wta|nwsl)(?= |$|\?)")
 _SPORT_WORD = frozenset(["sport", "sports"])
+_LEARN_ASK = " What would you like to know, the rules, the big events or how to get started?"
 _CHOICE = re.compile(r"(?:^| )(?:or|between|versus|vs|which (?:one|is|would|should|sport|of))(?= |$)")
 _KID_CHOICE = ("Both are great choices, and the best one is the sport your child enjoys and wants to keep playing. Let "
                "them try a season or a few practices of %s and %s, ideally with friends, and see which one they ask to "
@@ -1084,6 +1085,9 @@ class Sports(object):
             fav = _FAN_OF.get(ranked[0], "player")
             return [Candidate("Nice, that's a great one to follow! %s Do you have a favorite %s?" % (cell, fav),
                               SCORE_STATEMENT + 0.1, self.name, "%s.fan" % ranked[0])]
+        if turn.qtype in ("statement", "advice") and "?" not in cell:
+            # "I'm looking for information about cricket.": the overview, then what they'd like to know.
+            cell += " What would you like to know about it?" if events else _LEARN_ASK
         return [Candidate(cell, score, self.name, note)]
 
     def _rank(self, sports, focus):
@@ -1113,6 +1117,12 @@ class Sports(object):
         # "How are the Lakers doing this season?", "When do they play next?" want live facts.
         if first.get("team") and (_NOW.search(focus) or is_live(turn)):
             return None
+        if named and turn.qtype == "statement" and _FAN.search(turn.text):
+            # "I'm a big fan of the Lakers.": react, give the bio, ask about their favorite.
+            who = "team" if first.get("team") else "player"
+            ask = "Who's your favorite player?" if first.get("team") else "Do you have a favorite match or moment?"
+            return Candidate("Great %s to follow! %s %s" % (who, first["bio"], ask), SCORE_BIO, self.name,
+                             "%s.fan" % first["id"])
         if named:
             return Candidate(first["bio"], SCORE_BIO, self.name, "%s.bio" % first["id"])
         pronoun = _TEAM_PRONOUN if first.get("team") else _PRONOUN

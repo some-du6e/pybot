@@ -58,7 +58,7 @@ class SportsGeneralTest(unittest.TestCase):
         self.says("Why do so many people love watching sports?", "sports.why_love", "drama")
         self.says("Which sporting event has the biggest audience in the world?", "sports.most_watched_world",
                   "World Cup")
-        self.says("Do ice baths actually help after a game?", "sports.ice_baths", "soreness")
+        self.says("Why do so many athletes take ice baths after games?", "sports.ice_baths", "soreness")
         self.says("How can I teach my kids good sportsmanship?", "sports.sportsmanship", "shake hands")
         self.says("What's a good GPS watch for marathon training?", "sports.sports_watch", "Forerunner")
         self.says("Which sport is best for building muscle?", "sports.build_muscle", "Rowing")
