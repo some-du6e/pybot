@@ -122,7 +122,8 @@ class HomeProjectCellsTest(unittest.TestCase):
                       "What home improvements make a house more energy efficient?",
                       "Where is the nearest home improvement store?",
                       "Can I deduct home improvements on my taxes?",
-                      "What are your favorite home renovation TV shows?")
+                      "What are your favorite home renovation TV shows?",
+                      "We're remodeling the house. Which rooms are worth doing first?")
 
     def test_rooms(self):
         self.says("How can I make our guest bedroom feel more welcoming?", "guest_room.cozy", "Wi-Fi")

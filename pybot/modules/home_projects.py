@@ -210,7 +210,7 @@ MODIFIERS = ("renter", "budget", "small")  # constraints on another goal; they a
 
 # Words an ask can carry without naming a subject of its own ("make it feel cozier", "for a weekend").
 _FILLER = frozenset("""
-    feel feels feeling look looks looking seem seems turn turning make makes making made room rooms space spaces
+    feel feels feeling look looks looking seem seems turn turning make makes making made room space spaces
     place area areas myself ourselves yourself own home house apartment flat bit lot lots little really actually also
     even just still usually typically generally roughly approximately probably whole entire overall basically
     want wanted wanting trying try plan planning thinking hoping wondering going able possible new old small big
@@ -236,7 +236,8 @@ def _stem(w):
     return w
 
 
-_STOP = frozenset(_stem(w) for w in COMMON | _focus._VAGUE | _FILLER) | COMMON | _focus._VAGUE | _FILLER
+_STOP = (frozenset(_stem(w) for w in COMMON | _focus._VAGUE | _FILLER) | COMMON | _focus._VAGUE | _FILLER) - {"rooms"}
+# "the room" adds nothing to an ask, but "which rooms" is the subject ("What rooms should I remodel first?").
 
 
 def _rx(patterns):
@@ -309,7 +310,7 @@ def _leftover(ask, spans, context, row):
             chars[i] = " "
     known = context | row["_words"]
     return [w for w in "".join(chars).split()
-            if w.isalpha() and w not in _STOP and _stem(w) not in _STOP and _stem(w) not in known]
+            if w.isalpha() and w not in _STOP and (w == "rooms" or _stem(w) not in _STOP) and _stem(w) not in known]
 
 
 def _room_spans(ask):
@@ -319,7 +320,7 @@ def _room_spans(ask):
 
 def _bare(ask):
     """True when the ask names nothing of its own: "Any ideas for setting it up?", "Where do I start?"."""
-    return all(not w.isalpha() or w in _STOP or _stem(w) in _STOP for w in ask.split())
+    return all(not w.isalpha() or w in _STOP or (w != "rooms" and _stem(w) in _STOP) for w in ask.split())
 
 
 def _context_words(turn):
