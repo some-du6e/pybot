@@ -37,6 +37,9 @@ ENTRIES = [
      "also": [_AGE + ["should my", "should i get my", "should i give my", "get my", "give my", "buy my"], KIDS],
      "not": ["samsung", "pixel", "android", "which phone", "which smartphone", "best phone", "best smartphone",
              "vs", "versus", "case", "plan", "carrier"],
+     # Beats the devices module's phone list (0.74) on "When should I get my kid a phone?": the entry needs
+     # both an age cue and a child, so model and shopping asks never reach it.
+     "weight": 0.08,
      "answers": ["Many experts suggest waiting until about 12 to 14 for a smartphone, and the 'Wait Until 8th' "
                  "pledge asks parents to hold off until 8th grade. A basic phone or a kids' smartwatch covers calls "
                  "and texts earlier if they walk to school alone. When they get one, start with parental controls "

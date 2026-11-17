@@ -83,6 +83,25 @@ def anniversary_gift(turn, ctx):
     return text + " Adding something personal, like a photo book of %s years together, makes it extra special." % whose
 
 
+_LITTLE_GRAD = re.compile(r"\b(?:kindergarten|preschool|pre k|pre school|prek|nursery|daycare|5th grade|fifth grade"
+                          r"|8th grade|eighth grade|elementary|middle school)\b")
+
+
+def _graduation_party(turn, ctx):
+    # "What are some ways to celebrate?" is a list ask: the examples row family.graduation answers it.
+    if turn.qtype == "list":
+        return ""
+    if _LITTLE_GRAD.search(turn.text):
+        return ("Congratulations to your little graduate! Keep it simple and fun: a special breakfast or dinner at "
+                "their favorite restaurant, cap-and-gown photos, a small party or picnic with classmates and a cake, "
+                "or a trip to the zoo or ice cream shop. A keepsake like a book signed by their teacher makes the day "
+                "feel big.")
+    return ("Congratulations to your graduate! Popular ways to celebrate are a party or open house with family and "
+            "friends, dinner at their favorite restaurant, a cap-and-gown photo shoot, a trip together, and a memory "
+            "book of notes and advice from loved ones. Cash or money toward college or a first apartment is the "
+            "most common gift.")
+
+
 ENTRIES = [
     {"id": "family.celebrate.anniversary_gift",
      "any": ["gift*", "present*", "traditional", "theme", "symbol*", "what do you get", "what to get",
@@ -210,6 +229,13 @@ ENTRIES = [
                  "welcome. Thoughtful extras are a quality backpack or laptop bag, dorm or first-apartment "
                  "essentials, a personalized keepsake with their school and year, a nice watch, or an experience "
                  "like concert tickets, with a card full of advice."]},
+    {"id": "family.celebrate.graduation_party",
+     "any": ["celebrat*", "a party", "throw a party", "throw him a party", "throw her a party", "open house",
+             "mark the occasion", "do something special", "make it special", "make the day special"],
+     "also": [["graduat*", "commencement", "grad party", "grad parties"]],
+     "not": ["gift*", "present*", "speech*", "toast", "card*", "wear", "outfit*", "dress", "cap and gown", "tassel",
+             "invitation*", "budget", "how much"],
+     "answers": [_graduation_party]},
     {"id": "family.celebrate.wedding_gift",
      "any": ["gift*", "present*", "what to get", "what should i get", "what can i get", "how much money",
              "how much should i give", "how much to give", "how much to spend"],

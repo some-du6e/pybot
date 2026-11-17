@@ -85,6 +85,37 @@ class FamilyMoreTest(unittest.TestCase):
             ("What's a second cousin?", "family.cousins.close"),
         ])
 
+    def test_lists_by_age_and_occasion(self):
+        self.check([
+            ("My twins are turning seven. Any ideas for their birthday party?", "family.kids_birthday_parties"),
+            ("My son turns 14 next month. Any party ideas?", "family.teen_birthday_parties"),
+            ("What are some fun summer activities for my teenager?", "family.teen_summer"),
+            ("What are some New Year's Eve ideas for families with young kids?", "family.new_years_eve"),
+            ("Any ideas for a group costume for our family of four?", "family.family_costumes"),
+            ("What are some good questions to ask my dad about his life?", "family.parent_questions"),
+            ("What are some volunteer ideas we can do with our kids?", "family.volunteering"),
+            ("What are some fun ideas for my daughter's preschool graduation?", "family.little_graduation"),
+        ])
+        self.check_not([
+            ("My son is turning 40. Any party ideas?", "family.kids_birthday_parties"),
+            ("What are some fun party games for kids?", "family.kids_birthday_parties"),
+        ])
+
+    def test_routing_fixes(self):
+        self.check([
+            ("At what age should my daughter get her own phone?", "family.parenting.first_phone"),
+            ("My daughter is graduating from college in May. How should we celebrate?",
+             "family.celebrate.graduation_party"),
+            ("What should I cook for Easter dinner?", "cooking.host.holiday_dinner"),
+        ])
+        self.check_not([
+            ("We're hosting Christmas this year. What are some fun activities for the family?",
+             "cooking.host.holiday_dinner"),
+            ("Which phone is best for a teenager?", "family.parenting.first_phone"),
+            ("I'm planning a Father's Day surprise for my dad. Any ideas?", "family.surprise_party"),
+        ])
+        self.assertIn("little graduate", reply("My son is graduating from kindergarten. How can we celebrate?").text)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -50,6 +50,7 @@ LISTS = [
              "fun things to do at home", "at home activit*", "activit* at home", "weekend at home",
              "family weekend", "night in", "night at home"],
      "also": [_FAMILY_KIDS],
+     "not": ["getaway*", "trip*", "vacation*", "road trip*"],  # "a family weekend getaway" is a trip
      "weight": 0.03,
      "answers": ["Fun family night ideas are a themed movie night with homemade popcorn, a board game or card "
                  "tournament, build-your-own pizza or taco night, a living-room camp-out in a blanket fort, karaoke "

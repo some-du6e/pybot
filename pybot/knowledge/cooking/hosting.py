@@ -182,7 +182,8 @@ ENTRIES = [
                             "restaurants", "open on", "reservation", "egg hunt", "eggs dye", "dye eggs",
                             "drink", "drinks", "cocktail", "cocktails", "party games", "card", "cards",
                             "breakfast", "morning", "brunch", "cookbook", "cook book", "recipe book", "family recipes",
-                            "scrapbook", "photo book"],
+                            "scrapbook", "photo book", "activities", "activity", "games", "things to do",
+                            "fun things"],  # "hosting Easter, any fun activities?" is not about the menu
      "weight": 0.1,
      "answers": [_holiday]},
 

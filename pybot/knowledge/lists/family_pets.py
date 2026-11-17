@@ -95,6 +95,8 @@ LISTS = [
     {"id": "family.surprise_party",
      "any": ["party*", "celebration*", "idea*", "surprise*", "ways"],
      "also": [["surprise"]],
+     # a Father's Day surprise is the day itself (family.celebrate.fathers_day), not a party
+     "not": ["mother's day", "mothers day", "father's day", "fathers day", "mom's day", "dad's day"],
      "answers": ["Great surprise party ideas: gather close friends and family at a favorite restaurant or a "
                  "backyard dinner, decorate with photos from through the years, collect a video of messages from "
                  "people who can't come, pick a theme they love (a decade, a movie, a garden tea party), and have "
