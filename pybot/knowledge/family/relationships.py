@@ -61,6 +61,23 @@ def _aunt_uncle(turn, ctx):
     return text
 
 
+# Grandparents who avoid phones and the internet get calls, post and one simple gadget; the rest get video calls.
+_NO_TECH = re.compile(r"\b(?:smartphones?|the internet|internet|technology|tech|tech savvy|computers?|online|"
+                      r"email|social media|apps?|gadgets?|not good with|do not use|does not use|can not use)\b")
+
+
+def _grandparents_in_touch(turn, ctx):
+    if _NO_TECH.search(turn.text):
+        return ("A regular phone call at a set time, like Sunday afternoons, plus letters, cards and printed photos "
+                "in between keeps grandparents close; they treasure kids' drawings and school news. If they'd try one "
+                "gadget, a digital photo frame you fill remotely or a simple video device like an Echo Show needs no "
+                "smartphone skills, and planning the next visit gives everyone something to look forward to.")
+    return ("Regular video calls are the next best thing to a visit: pick a set time, like Sunday afternoons, on "
+            "FaceTime, WhatsApp or Zoom. In between, share photos and news in a family group chat, and mail cards, "
+            "letters or kids' drawings, which grandparents treasure. Planning the next visit gives everyone something "
+            "to look forward to.")
+
+
 ENTRIES = [
     # ---- siblings
     {"id": "family.siblings.fighting",
@@ -323,11 +340,8 @@ ENTRIES = [
      # spoiling and house rules are family.grandparents.boundaries ("How can I talk to them about it?")
      "not": ["dementia", "alzheimer*", "rights", "custody", "visitation", "gift*", "present*", "spoil*",
              "boundar*", "rules", "overstep*", "undermin*", "interfer*", "lives alone", "living alone"],
-     "answers": ["A regular phone call at a set time, like Sunday afternoons, plus letters, cards and printed "
-                 "photos in between keeps grandparents close; they treasure kids' drawings and school news. If "
-                 "they'd try one gadget, a digital photo frame you fill remotely or a simple video device like an "
-                 "Echo Show needs no smartphone skills, and planning the next visit gives everyone something to "
-                 "look forward to."]},
+     "answers": [_grandparents_in_touch],
+     "ask": "How often do you get to see them?"},  # the topic's "Do they live far away?" repeats the user
     {"id": "family.grandparents.childcare",
      "any": ["childcare", "child care", "babysit*", "watch my", "watch the kids", "look after my", "help with my",
              "help with the kids", "help out with", "care for my", "pick up", "school run*", "help with childcare",

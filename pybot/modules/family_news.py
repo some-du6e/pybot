@@ -196,9 +196,12 @@ def _reply(kind, text):
         if re.search(r"\bonly child\b", text):
             return ("Being an only child has its upsides, like plenty of one-on-one time with your parents, and close "
                     "friends and cousins often feel like siblings. Did you enjoy growing up that way?")
-        if re.search(r"\b(?:aunts|uncles)\b", text):
-            return ("How lovely to have so many relatives! A big extended family usually means lively holidays and "
-                    "plenty of people in your corner. Are you close with any of them in particular?")
+        aunts, uncles = re.search(r"\baunts\b", text), re.search(r"\buncles\b", text)
+        if aunts or uncles:
+            named = "aunts and uncles" if aunts and uncles else "aunts" if aunts else "uncles"
+            return ("How lovely to have so many %s! They can be a wonderful source of support, fun and family "
+                    "stories, and a big extended family usually means lively holidays. Is there one you're especially "
+                    "close to?" % named)
         if re.search(r"\bcousins\b", text):
             return ("How fun to have so many cousins! They often turn into lifelong friends, and big families make "
                     "for lively get-togethers. Do you all see each other often?")
