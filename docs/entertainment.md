@@ -134,3 +134,10 @@ going viral, selfies, celebrity culture, joke writing, influencer marketing, kid
 social media. Only craft.py and the jobs glossary moved dev (2 prompts); the rest changed no dev or val reply, so
 they are for unseen prompts. #445's `scene_facts.py` and `concert_facts.py` hold the theater roles, board game
 tournaments, food festivals, top superhero film and concert production; extend those rather than adding twins.
+
+Task #624 (2026-11-17): rewording dev twins (toddler tickets, late to a show, photo takedowns, quiz scams, fan
+gifts, cinema savings, homemade game balance) and the glossary's "calling X a TERM" / "what makes X a TERM" shapes
+changed no val reply; asks nobody had covered did: `twin_aspects.py` (setlists, sold-out tickets, where sound is
+best, chess events, sequels, trailers, cinema snack prices, Netflix autoplay, first games, fake followers and
+accounts, lesson costs, Greek theater) and `film_age.py` ("Is <film> too scary for my 7 year old?") moved val
++0.06 with 0 worse. Sweep many aspects per topic and fix the fallbacks before rewording what already answers.

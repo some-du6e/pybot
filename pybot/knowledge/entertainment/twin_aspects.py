@@ -228,6 +228,8 @@ ENTRIES = [
     {"id": "ent.twin.buying_followers",
      "any": ["buying followers", "buy followers", "bought followers", "paid followers", "fake followers",
              "buy likes", "buying likes", "bought likes"],
+     "also": [["work", "works", "worth", "good idea", "bad idea", "should i", "safe", "ok", "okay", "legit", "help",
+               "does it", "is it", "grow", "ban*", "penal*", "what happens", "happen*", "why", "risk*", "can"]],
      "answers": ["No: bought followers are mostly bots or inactive accounts, so they never like, comment or buy, your "
                  "engagement rate drops, and the algorithm shows your posts to fewer real people. Instagram and "
                  "TikTok also purge fake accounts and can penalize you; slow growth from posts your audience "

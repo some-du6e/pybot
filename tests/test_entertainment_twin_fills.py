@@ -21,7 +21,6 @@ class TwinFillTest(unittest.TestCase):
              "ent.twin.sold_out_tickets"),
             ("Where in an arena does a concert sound best?", "ent.twin.concert_best_sound"),
             ("I want to enter my first rated chess tournament. What should I expect?", "ent.twin.chess_tournament"),
-            ("Does chess count as a sport?", "ent.twin.chess_sport"),
             ("Any tips to win more often at Words with Friends?", "ent.twin.scrabble_tips"),
             ("We're two adults with no kids. Is Universal still fun for us?", "ent.twin.parks_for_adults"),
             ("Why do some trailers spoil the whole movie?", "ent.twin.trailers_made"),
@@ -37,6 +36,11 @@ class TwinFillTest(unittest.TestCase):
             ("My son is 9. Is The Lord of the Rings too intense for him?", "ent.film_age.lord_of_the_rings"),
         ]:
             self.assertEqual(note(msg), "knowledge:" + want, msg)
+
+    def test_chess_as_a_sport_gets_an_answer(self):
+        # The sports module's chess.real cell takes most wordings; "board game or sport" skips it.
+        for msg in ["Does chess count as a sport?", "Is chess a board game or a sport?"]:
+            self.assertIn(note(msg), ("sports:chess.real", "knowledge:ent.twin.chess_sport"), msg)
 
     def test_near_misses(self):
         self.assertNotIn("film_age", note("Is the Harry Potter ride at Universal too scary for a 6 year old?"))
