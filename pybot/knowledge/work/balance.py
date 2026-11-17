@@ -37,7 +37,7 @@ ENTRIES = [
      "weight": 0.1,
      "answers": ["Block family time in your calendar like a meeting and protect it: a firm end to the workday, phones "
                  "away at dinner and one weekend day kept work-free. Planning the week on Sunday helps, and if school "
-                 "runs or pickups clash with work, ask about flexible hours or a remote day. How old are your kids?"]},
+                 "runs or pickups clash with work, ask about flexible hours or a remote day. What eats into your family time most?"]},
     {"id": "work.balance.general",
      "any": ["work life balance", "life balance", "balance work and life", "balance between work",
              "better balance", "find a balance", "finding a balance", "find balance", "finding balance",
