@@ -159,3 +159,13 @@ Notes:
   gets `home.moving.empty_place`; "How do I teach my dog his name?" gets the education lesson-plan
   entry; "My cat brings dead mice inside" gets `home.pests`; and the split phrasings "put my dog to
   sleep" and "put our cat down" match no `pets.loss` trigger.
+- Body language and quirks (task #408) are in `pybot/knowledge/pets/pet_signals.py`: head tilts (and the
+  tilt with stumbling or ear scratching that needs a vet; rabbits always), tails, ears, belly, licking,
+  staring, following, zoomies, circling, kicking grass, rolling, kneading, purring, slow blinks, prey
+  gifts, boxes, petting bites, hiding, happy and upset signs. `_say` words each answer for the species and
+  answers "Is it normal...?" with a direct yes (or "Not usually." for vet signs). Cat entries weigh in at
+  0.72, just over pet_species' 0.70 cells. They moved 0 dev and 0 val replies (no such asks in either set).
+- Fallback rows with bare trigger words steal other areas' asks: `pets.vet_visit` took people's "check-up,
+  what vaccinations do I need?" (dev 0.02) until it needed a pet word, and the seasons primer took every
+  "tilt" until `school.earth_tilt` needed an Earth word. `popular_pets.py` answers "popular types of pets"
+  and "pets people adopt from shelters" with species; breed lists lost those (0.75, 0.80).
