@@ -27,6 +27,8 @@ ENTRIES = [
              "study in the morning", "studying in the morning", "study late", "studying late", "when should i study",
              "early morning or"],
      "also": [["study", "studying", "revise", "revising", "homework", "learn", "learning"]],
+     "not": ["vitamin*", "multivitamin*", "supplement*", "medicine*", "medication*", "pill", "pills", "take them",
+             "take it", "workout*", "exercise", "run", "water my", "post", "posting"],
      "answers": ["There's no single best time: study when you're most alert, which for many people is late morning, "
                  "though night owls often focus better in the evening. Consistency matters more, so pick a regular "
                  "time, save the hardest subject for your sharpest hours, and stop an hour before bed so you sleep "

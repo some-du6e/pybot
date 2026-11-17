@@ -136,7 +136,8 @@ ENTRIES = [
              "red eye", "redeye", "layover", "overnight flight", "long flight", "airport outfit*",
              "plane outfit*", "flight outfit*"],
      "also": [GATE],
-     "not": NOT_CARE + ["pilot*", "flight attendant*", "cabin crew", "uniform*", "fly fishing", "kite*", "drone*",
+     "not": NOT_CARE + ["mask", "masks", "face mask*", "pilot*", "flight attendant*", "cabin crew", "uniform*",
+                        "fly fishing", "kite*", "drone*",
                         "destination", "when i land", "when i arrive", "trip to", "visiting", "in paris",
                         "in london", "in italy", "in japan", "weather",
                         # socks for a flight have their own answer (gear_wear.py)
