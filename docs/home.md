@@ -32,6 +32,17 @@ Answers live in `pybot/knowledge/home/`, one file per kind of household ask (tas
   getting the yard or the house ready for winter.
 - `bills.py`: electricity, heating and water bills, standby power, household costs, typical utility
   bills, maintenance budgets, dishwasher or hand washing.
+- `rooms.py`: home office and nursery setups, small and dated kitchens, painting cabinets, replacing
+  windows, fog between panes, roofs and roof leaks, decks, permits, contractors, selling (value, curb
+  appeal), buying an older house, wet basements (prevention and cleanup).
+- `appliances.py`: slow dryers and dryer vents, loading and fixing dishwashers, robot vacuums, mattress
+  lifespan, installing a ceiling fan, fridge not cooling and fridge temperature, washer not draining or
+  shaking, oven not heating, freezer frost, ice makers, repair or replace, and cleaning the dishwasher,
+  washer, fridge, coffee maker, kettle and range hood.
+- `choices.py`: choosing things when no list row exists: sheets, furniture and kitchen styles, table,
+  fence and rug materials, door locks, sofa size for a small room, porch and small-yard ideas, a guest
+  room, a winter-cozy home, keeping bugs out, garage sales, attracting birds, fruit trees, saving water in
+  the garden, making a place feel like home. Each needs a choosing word (types, materials, ideas, best).
 - `words.py`: shared trigger groups (PLACE, TOILET, FAUCET, SINK, AC, HVAC, BROKEN, SMELL, CLEAN,
   ORGANIZE). ORGANIZE leaves out "store", "neat" and "where do I start" on purpose: "how should I store
   herbs in the kitchen" is not an organizing ask.
@@ -52,6 +63,15 @@ grandparents) are `family.visit.*`. `tests/probes_home.py` holds 127 invented pr
   "smell gas" got air-freshener tips, "touring an apartment" got concert listings at 0.85 (fixed in
   `understanding/live.py`), "how many coats should I bring" would have got paint coats.
 - Urgent asks (gas smell, grease fire, burst pipe, overflowing toilet) say what to do first.
+- `home.clean.how_often` answers "how often should I clean/vacuum/mop/wash X" from one table
+  (`_HOW_OFTEN` in cleaning.py): the first thing named in the ask picks the line. Add a row there
+  rather than a new entry.
+- In context-first prompts the opening sentence names the topic and the second the ask: "I'm trying
+  to reduce my waste at home. What can be recycled?" must not get eco tips. Key entries on the ask
+  words, and add the specific ask nouns (recycl*, products, supplies) to `not`.
+- After the first merge, about 150 more entries (batches of invented problems, cleaning, appliances,
+  choosing things) changed no dev or val reply at all: no false positives on 1198 unseen prompts, but
+  also no val Home prompt about those asks. Breadth here is for gold; val Home is mostly other asks.
 - Run `swarm eval` only after `git rebase main`: on a stale branch the deltas count main's newer wins
   as your losses.
 
