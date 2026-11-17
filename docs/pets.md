@@ -45,3 +45,14 @@ Notes:
   `tests/test_pet_species.py` when adding names.
 - "Can my rabbit eat X?" picks the toxic cell when it names X and the treats cell does not
   recommend it, so name the main foods to avoid in both cells.
+- The `pet` row (`species_pets.py`) answers "pet" with no species named: costs, vacations and
+  sitters, vet frequency and choosing a vet, microchips, insurance, fostering, pet-proofing, older
+  pets, treats, allergies, apartments, signs of a happy pet, exercise. For every species but dogs,
+  the ANY_PET asks borrow it ("a sitter for my rabbit"). Its "" cells keep the dev shapes on their
+  lists (benefits, kids, seniors, breeds, toys, food, grooming products, which pet to choose). An
+  adoption-process cell made a val reply worse, so how to adopt is left to the lists too.
+- Bisecting the pet row on val (blank half the cells, eval, repeat) took four evals and found
+  the one cell that lost; most cells fire on no val prompt and are there for unseen chat.
+- When the ask defers ("Any tips?"), the aspect comes from the last context clause that names one,
+  read earliest-first: "We just moved and need a vet" -> choosing a vet, "how often to clean his
+  cage" -> cleaning. Taking the last-matching aspect instead ("cage") lost a val reply.

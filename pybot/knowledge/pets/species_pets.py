@@ -2,9 +2,10 @@
 knowledge module skips this file): "pet" with no species named ("How often should I take my pet
 to the vet?"). It answers only when no other species is in the message, and for any species but
 dogs it also answers the asks in the module's ANY_PET set (choosing a vet, sitters, microchips,
-insurance, adopting, fostering, pet-proofing, groomers, moving). A "" cell leaves the ask to the
-lists in pybot/knowledge/lists/family_pets.py and the fallback rows, which answer the common
-dev shapes well (benefits, pets for kids or seniors, breeds, toys, food, grooming products)."""
+insurance, fostering, pet-proofing, groomers, moving). A "" cell leaves the ask to the lists in
+pybot/knowledge/lists/family_pets.py and the fallback rows, which answer the common dev shapes
+well (benefits, pets for kids or seniors, breeds, toys, food, grooming products). How to adopt
+is one of them: an adoption-process cell lost on val (2026-11-17)."""
 
 SPECIES = [
     {"id": "pet",
@@ -43,10 +44,6 @@ SPECIES = [
                    "Accident-and-illness plans from companies like Trupanion, Healthy Paws, Lemonade or Nationwide "
                    "usually cost about $15 to $40 a month for cats and $30 to $70 for dogs, and enrolling young keeps "
                    "more conditions covered."),
-     "adopt": ("Start with local shelters and rescues, or search Petfinder and Adopt-a-Pet by age, size and temperament, "
-               "and ask staff to match you with a pet's energy and history. Expect an application, a meet-and-greet and "
-               "an adoption fee of about $50 to $300, which usually covers vaccines, spaying or neutering and a "
-               "microchip."),
      "foster": ("Fostering means caring for a shelter or rescue animal in your home until it's adopted, usually for a few "
                 "weeks to a few months. The rescue typically covers food, vet care and supplies, while you provide a safe "
                 "space, basic training and updates, and it's a great way to see if a pet fits your life."),
@@ -77,5 +74,5 @@ SPECIES = [
      "training": "", "weight": "", "supplies": "", "temperature": "", "cleaning": "", "nails": "", "bathing": "",
      "teeth": "", "fleas": "", "toxic": "", "not_eating": "", "vomiting": "", "litter": "", "scratching": "",
      "sleep": "", "noise": "", "chewing": "", "companionship": "", "lifespan": "", "milk": "", "rental": "",
-     "keep_happy": "", "choosing": ""},
+     "keep_happy": "", "choosing": "", "adopt": ""},
 ]

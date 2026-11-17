@@ -72,7 +72,6 @@ class PetSpeciesTest(unittest.TestCase):
         ("We just moved to town and need to find a good vet for our pets. Any advice?", "pet.vet_choose"),
         ("Is microchipping my pet a good idea?", "pet.microchip"),
         ("Is pet insurance worth paying for?", "pet.insurance"),
-        ("We'd like to adopt a pet from a shelter. How does it work?", "pet.adopt"),
         ("I'm curious about fostering pets. How does that work?", "pet.foster"),
         ("How do I pet-proof my house before the new pet arrives?", "pet.proofing"),
         ("My allergies are bad but my kids want a pet. What could we get?", "pet.allergies"),
@@ -144,6 +143,9 @@ class PetSpeciesTest(unittest.TestCase):
         "I'm looking for some new toys for my pet. What do you recommend?",
         "What are some popular pet names?",
         "I'm looking for eco-friendly pet grooming products.",
+        "We'd like to adopt a pet from a shelter. How does it work?",
+        "I'm thinking about adopting a pet. What should I consider first?",
+        "I work long hours. What kind of pet should I get?",
     ]
 
     def test_left_alone(self):
