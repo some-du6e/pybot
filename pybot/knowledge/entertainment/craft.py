@@ -94,9 +94,10 @@ ENTRIES = [
                  "Parasite, leave you thinking about them afterwards."],
      "ask": ""},
     {"id": "ent.craft.classic_movie",
-     "any": ["classic", "classics", "cult classic*", "timeless", "masterpiece*", "stand the test of time"],
+     "any": ["classic", "classics", "timeless", "masterpiece*", "stand the test of time"],
      "also": [["movie", "movies", "film", "films", "cinema"], _CRAFT + ["stand the test of time", "considered a"]],
-     "not": _NOT_CRAFT + ["car", "cars", "book*", "novel*", "song*", "album*", "rock", "game*"],
+     # A cult classic is a different thing (glossary/entertainment_terms.py, film_tv_aspects.cult_classic).
+     "not": _NOT_CRAFT + ["cult", "car", "cars", "book*", "novel*", "song*", "album*", "rock", "game*"],
      "weight": 0.05,
      "answers": ["A film becomes a classic when it still works decades later: a story and characters that speak "
                  "to something timeless, and something new in how it was made that later films copied. Casablanca, "

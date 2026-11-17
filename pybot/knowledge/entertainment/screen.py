@@ -215,8 +215,10 @@ ENTRIES = [
      "any": ["producer", "producers", "film producer*", "movie producer*", "music producer*", "executive producer*",
              "record producer*"],
      "also": [["movie*", "film*", "tv", "show*", "hollywood", "music", "record*", "album*", "song*", "studio*",
-               "broadway", "theater", "director*", "series"]],
-     "not": ["food chain*", "food web*", "consumer*", "photosynthe*", "ecosystem*", "decomposer*"],
+               "director*", "series"]],
+     # A stage producer is scene_facts.theater_producer's.
+     "not": ["food chain*", "food web*", "consumer*", "photosynthe*", "ecosystem*", "decomposer*", "theater*",
+             "theatre*", "broadway", "west end", "a musical", "the musical", "musicals", "stage show*", "play", "plays"],
      "weight": 0.2,
      "answers": [_producer]},
     # ---- what to watch for a mood or a person ----

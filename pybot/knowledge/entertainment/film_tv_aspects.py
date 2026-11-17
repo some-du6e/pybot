@@ -190,6 +190,10 @@ ENTRIES = [
      "any": ["friends merchandise", "friends merch", "friends themed", "friends fan", "friends fans",
              "central perk", "obsessed with friends", "loves friends", "love friends", "friends lover",
              "friends gift*"],
+     # A fan named in the context ("my teen is obsessed with Friends") is not a gift ask by itself.
+     "also": [["gift*", "present", "presents", "birthday", "christmas", "holiday*", "stocking*", "secret santa",
+               "merch*", "buy", "buying", "get her", "get him", "get them", "surprise", "souvenir*", "collectible*",
+               "anniversary", "valentine*", "themed"]],
      "answers": ["A Central Perk mug, the LEGO Ideas Central Perk set, the Friends trivia or Monopoly board game, or a"
                  " T-shirt with a famous line like 'We were on a break!' or 'Pivot!' are sure hits with fans. The "
                  "official Friends cookbook is fun too, and if you live near one, tickets to The Friends Experience "
@@ -323,4 +327,37 @@ ENTRIES = [
                  "earlier seasons gave, and a fan petition to remake the season got over a million signatures."],
      "ask": "",
      "weight": 0.2},
+    # Labels and staying power
+    {"id": "ent.film_tv.cult_classic",
+     "any": ["cult classic*", "cult film*", "cult movie*", "cult following", "cult hit*", "cult favorite*",
+             "cult favourite*", "cult show*", "cult tv"],
+     "also": [_ASK_WORDS + ["become", "becomes", "became", "turn into", "turns into", "get", "gets", "end up"]],
+     "answers": ["A cult classic is a film or show that often flopped or was ignored at first but won a small, "
+                 "devoted following that rewatches, quotes and celebrates it for years, sometimes because it's so "
+                 "strange, or so bad, that it's fun. The Rocky Horror Picture Show, The Big Lebowski, Donnie Darko "
+                 "and The Room are famous examples, kept alive by midnight screenings and fan events."],
+     "ask": "",
+     "weight": 0.15},
+    {"id": "ent.film_tv.sitcom_staying_power",
+     "any": ["is friends", "friends still", "friends so", "obsessed with friends", "love friends", "loves friends",
+             "watch friends", "watching friends", "watches friends", "watched friends", "rewatch friends",
+             "rewatching friends", "rewatches friends", "binge friends", "binges friends", "binging friends",
+             "bingeing friends", "into friends", "fan of friends", "the show friends", "friends reruns",
+             "friends episode*", "friends was", "friends has", "the office", "seinfeld", "the simpsons", "parks and rec*", "brooklyn nine nine",
+             "how i met your mother", "big bang theory", "gilmore girls", "sitcom", "sitcoms", "old show*",
+             "old sitcom*", "comfort show*", "comfort tv", "comfort watch*"],
+     "also": [["still popular", "so popular", "still so popular", "so loved", "still loved", "still love",
+               "still watch*", "rewatch*", "re watch*", "over and over", "again and again", "never get old",
+               "never gets old", "hold up", "holds up", "aged well", "still relevant", "stand the test of time",
+               "decades later", "years later", "comfort", "why do people love", "why does everyone love",
+               "why is everyone obsessed", "why are people obsessed", "so obsessed"]],
+     "not": ["recommend*", "suggest*", "like the office", "like friends", "similar", "shows like", "cast",
+             "where can i", "where to", "stream*", "netflix", "max", "peacock", "office chair*", "office space*",
+             "work", "job", "coworker*", "boss"],
+     "answers": ["Shows like Friends and The Office stay popular because they're comfort TV: likable characters "
+                 "you feel you know, quick jokes and short, low-stakes episodes you can drop into anywhere, even "
+                 "half-watching. Streaming put every episode in front of a new generation, and their themes, like "
+                 "finding your people in your twenties or getting through a dull job with friends, haven't aged."],
+     "ask": "",
+     "weight": 0.15},
 ]
