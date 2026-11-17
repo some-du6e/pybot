@@ -20,9 +20,25 @@
 
 Whole words on the normalized message with "'s" dropped; a bare word also matches its plural;
 `word*` is a prefix (check it: `broth*` matched "brother", `exam*` matched "example", `raisin*`
-matched "raising"). Score = words covered by `any` matches (words in the ask clause count twice)
-+ 1 per `also` group; ties go to the topic that has the slot the ask wants, then to more
-characters matched, then file order. Keep `also` words out of `any`, or the topic gates itself.
+matched "raising"); after a preposition inside a trigger a determiner may follow ("driving in
+snow" matches "driving in the snow"). Score = words covered by `any` matches (words in the ask
+clause count twice) + 1 per `also` group. Keep `also` words out of `any`, or the topic gates itself.
+
+## Ranking
+
+`Fallback.rank(turn)` returns every matching topic with its key; `tests/test_fallback_rank.py`
+has `top3(msg)` to print it. The signals live in `modules/fallback_rank.py`:
+
+- Subject: "my puppy / laptop / car / lawn" (or a body part with an ailment word) puts topics
+  about that kind of thing above topics matched only by context words. A topic the ask clause
+  itself names keeps its place ("My dog and I love hiking. Any good trails?" stays hiking).
+- In the ask clause, a match inside a longer match in its head ("party" in "party games") and
+  a person after "for" ("a gift for a new mom") count as context.
+- Ties: the slot the ask wants, then more `also` gates (anniversary x celebrate beats celebrate),
+  then matches in the head of the ask (up to its first preposition), then characters, then order.
+- Dropped after val went down: points for topic-name or `also` words in the head of the ask
+  (generic aspect topics like `travel.packing` beat entity topics like `travel.ski`), and
+  counting "storm" and "storms" as one trigger (the tables were tuned with forms counted apart).
 
 ## The judge-order gate
 
