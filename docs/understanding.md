@@ -67,3 +67,19 @@ sense are blanked for the topic areas of their usual sense ("~deal" in "deal wit
 `shop.` topics). The fallback, examples and knowledge matchers use it; any matcher that picks
 a topic from trigger words can. Rows are (forms, areas, regex contexts with "@" for the word).
 `prefix_exceptions(stem)` lists words a `stem*` trigger must not match ("tent*" not "tenth").
+
+## Ask kinds (ask_kinds.py)
+
+`ask_kinds.kinds(turn)` is the ask's qtype plus derived kinds that cut across qtypes. Knowledge
+entries filter on them with `"qtypes": [...]` (answer only these) and `"not_qtypes": [...]`
+(skip these); entries without the keys answer every kind (modules/knowledge.py).
+
+- `ideas`: the ask wants options, not a method: ideas, suggestions, kinds or types, popular
+  ones, sides, what to serve with or what goes with something. The parser labels these advice,
+  list, fact or yesno. Not ideas: howto, quantity, why, when and definition asks, "ideas on how
+  to", "a good idea to", "side effects", or kinds the user already has ("two kinds of").
+- The words are read in the ask clause (`turn.focus`), so a side dish mentioned in the context
+  does not make a how-long ask an ideas ask. A bare ask (any suggestions, what do you think)
+  reads the rest of the message instead, and its own "suggestions" counts for nothing.
+- Use `not_qtypes: ["ideas"]` on entries whose answer is a method, and `qtypes` or `not_qtypes`
+  on list answers that must not take how-long asks (`meals.sides.for_main` skips quantity).

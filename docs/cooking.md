@@ -35,11 +35,15 @@ Conventions:
   entries exclude the other methods in `not`, so "fry chicken wings" never gets the oven answer.
 - Definition asks ("what is a Dutch oven?") belong to the glossary (`pybot/glossary/food_cooking.py`),
   which wins them at 0.78. The equipment entries here answer how-to, buying and care questions.
-- Technique answers stay off idea asks ("any ideas for cooking with spinach?", "muffin flavor
-  suggestions?", "what sides go with chili?"): add `IDEA_ASKS` from `_shared.py` to the `not`
-  list of any entry whose answer is a method. Without it, round 2 changed 12 val replies (9 slightly
-  worse); with it, none. "Making pasta tonight" means a dish, so only dough phrases ("fresh pasta",
-  "pasta dough") reach the fresh-pasta entry.
+- Technique answers stay off idea asks (cooking ideas for an ingredient, flavor suggestions, sides
+  for a dish): give any entry whose answer is a method `"not_qtypes": ["ideas"]` (understanding/
+  ask_kinds.py, docs/understanding.md). Without such a guard, round 2 changed 12 val replies (9
+  slightly worse). It replaced the `IDEA_ASKS` word list, which sat in `not` and so also blocked
+  method asks that only mention a side or ask for suggestions on how to do something; the swap
+  changed no dev or val reply. "Making pasta tonight" means a dish, so only dough phrases ("fresh
+  pasta", "pasta dough") reach the fresh-pasta entry.
+- `meals.sides.for_main` skips quantity and when asks, so how long or how hot to cook a side goes
+  to that food's own entry.
 - Healthy-cooking entries stay off list asks ("what are some healthy dinner ideas?"): the examples
   rows answer those. They answer "where do I start", "how do I make X healthier" and one-meal asks.
   Specific entries (less sugar, oven-fry, less oil, one ingredient) beat the general ones through
