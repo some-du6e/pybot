@@ -1,7 +1,25 @@
-"""Entertainment asks that the dev-shaped entries miss when people word them another way: getting a photo or
-video of yourself taken down (social_music_aspects.untag_photo answers "is it rude to ask?"), what theaters were
-like in Shakespeare's day (outing_aspects.globe_theatre answers the building's history), and why mockumentary
-characters look at the camera (film_tv_aspects.mockumentary answers what the genre is)."""
+"""Entertainment asks the dev-shaped entries missed (task #624): taking down a photo of yourself (untag_photo
+answers "is it rude to ask?"), Shakespeare-era and Greek theater, mockumentary camera looks, setlists, sold-out
+tickets, where a concert sounds best, bag policies, chess events, Scrabble, coaster parks, parks for adults, in
+winter and on season passes, sequels, trailers, cinema snack prices, Netflix autoplay, first video games, bought
+followers, fake accounts, teens' private accounts, lesson costs, jazz instruments and musicals like Wicked."""
+
+
+def _musicals_like(turn, ctx):
+    """Picks for a fan of Wicked or Hamilton, about whoever the message names."""
+    w = turn.wordset
+    who = ("he" if w & {"son", "he", "him", "boy", "nephew", "grandson", "brother", "husband", "boyfriend"} else
+           "she" if w & {"daughter", "she", "her", "girl", "niece", "granddaughter", "sister", "wife", "girlfriend"}
+           else "you")
+    if "hamilton" in w:
+        return ("If %s loves Hamilton, try In the Heights, Lin-Manuel Miranda's first Broadway show, plus Six, "
+                "Hadestown, Come From Away and Dear Evan Hansen, which share its modern scores and big emotions. The "
+                "film of tick, tick... BOOM!, which Miranda directed, is a great pick at home." % who).replace(
+                    "If you loves", "If you love")
+    return ("If %s loves Wicked, try Frozen, Mean Girls, Six, Matilda and Into the Woods for big songs and strong "
+            "heroines, and Les Miserables or Hadestown for something darker. The Wizard of Oz and the Wicked films "
+            "make a fun double feature at home." % who).replace("If you loves", "If you love")
+
 
 ENTRIES = [
     {"id": "ent.twin.photo_takedown",
@@ -290,6 +308,75 @@ ENTRIES = [
                  "Athens, as part of religious festivals and competitions. All the actors were men wearing large "
                  "masks, which showed the character and let one actor play several roles, and a chorus sang and "
                  "danced between scenes in tragedies like Oedipus Rex and comedies like The Frogs."],
+     "ask": "",
+     "weight": 0.15},
+    # Park passes and seasons
+    {"id": "ent.twin.season_pass",
+     "any": ["season pass*", "annual pass*", "year pass*", "yearly pass*", "park membership*", "six flags membership*",
+             "season ticket*"],
+     "also": [["theme park*", "amusement park*", "park", "parks", "disney*", "universal", "six flags", "cedar point",
+               "seaworld", "busch gardens", "legoland", "kings island", "knott's", "dollywood", "water park*"],
+              ["worth", "pay off", "pays off", "pay for itself", "pays for itself", "good deal", "value", "should i",
+               "should we", "get one", "buy one", "how many visits", "how many times"]],
+     "not": ["football", "nfl", "baseball", "hockey", "basketball", "soccer", "ski*", "theater", "theatre", "opera"],
+     "answers": ["Usually yes if you'll go at least two or three times: at regional parks like Six Flags or Cedar "
+                 "Point a season pass often costs about the same as two day tickets, and it adds perks like parking "
+                 "and food discounts. Disney and Universal annual passes cost far more, so they pay off around four "
+                 "or more visits a year; check the blackout dates on the cheaper tiers."],
+     "ask": "",
+     "weight": 0.15},
+    {"id": "ent.twin.parks_in_winter",
+     "any": ["winter", "in december", "in january", "in february", "off season", "open all year", "open year round",
+             "year round", "all year round", "cold months", "over christmas", "christmas break"],
+     "also": [["theme park*", "amusement park*", "disney*", "universal", "six flags", "cedar point", "seaworld",
+               "busch gardens", "kings island", "dollywood", "legoland", "roller coaster*", "water park*"],
+              ["open", "opened", "closed", "close", "closes", "shut", "operate", "running", "any", "which"]],
+     "not": ["crowd*", "busy", "weather in", "what to wear", "pack"],
+     "answers": ["Yes: Disney World, Disneyland, Universal's parks, SeaWorld Orlando and Busch Gardens Tampa are open "
+                 "all year, and Florida and Southern California stay mild in winter. Most northern parks, like Cedar "
+                 "Point and Six Flags Great Adventure, close from about November to April apart from Halloween and "
+                 "holiday-lights events, so check the park's calendar before you plan."],
+     "ask": "",
+     "weight": 0.15},
+    # Theater picks
+    {"id": "ent.twin.musicals_like",
+     "any": ["wicked", "hamilton"],
+     "also": [["musicals like", "shows like", "other musicals", "other shows", "similar", "next", "what else",
+               "if she likes", "if he likes", "if you like", "if they like", "loves wicked", "love wicked",
+               "liked wicked", "loves hamilton", "love hamilton", "liked hamilton", "would she like", "would he like",
+               "would they like", "would i like", "recommend*", "suggest*"]],
+     "not": ["witch", "halloween", "costume*", "the movie", "the film", "tickets", "seats", "how long", "wicked good",
+             "alexander hamilton", "founding", "treasury", "ontario", "new zealand", "lewis hamilton", "formula"],
+     "answers": [_musicals_like],
+     "ask": "",
+     "weight": 0.15},
+    # Concert rules
+    {"id": "ent.twin.concert_bag_policy",
+     "any": ["bag", "bags", "backpack*", "purse", "purses", "clutch", "clear bag*", "bag policy", "fanny pack*",
+             "belt bag*", "handbag*", "tote*"],
+     "also": [["concert*", "gig", "gigs", "arena*", "stadium*", "venue", "show", "tour", "amphitheater*"],
+              ["can i", "can we", "allowed", "bring", "policy", "size", "rules", "permitted", "take", "carry"]],
+     "not": ["festival*", "camping", "airport", "flight*", "plane", "carry on", "theme park*", "disney*", "school",
+             "gym", "pack for", "packing list"],
+     "answers": ["Usually only a small one: most arenas and stadiums now allow a clear bag up to about 12 x 6 x 12 "
+                 "inches or a small clutch about the size of your hand, and they turn away backpacks. Smaller clubs "
+                 "and theaters are often more relaxed, so check the venue's bag policy on its website before you "
+                 "go."],
+     "ask": "",
+     "weight": 0.15},
+    # Teens online
+    {"id": "ent.twin.teen_private_account",
+     "any": ["private account", "account private", "account be private", "make it private", "private profile",
+             "profile private", "public or private", "private or public", "keep it private", "set it to private",
+             "go private"],
+     "also": [["instagram", "tiktok", "snapchat", "social media", "account", "profile", "youtube", "facebook"],
+              ["teen*", "daughter", "son", "kid", "kids", "child", "children", "tween*", "12 year old", "13 year old",
+               "14 year old", "15 year old", "16 year old", "grade"]],
+     "not": ["how do i make", "how to make", "how can i make", "steps", "settings menu", "business account"],
+     "answers": ["Yes, keep it private, at least at first: then only followers she approves can see her posts, "
+                 "stories and followers list. Instagram now makes accounts for under-16s private by default as Teen "
+                 "Accounts, with messages limited to people they follow, so check the settings together, turn off "
+                 "location tags and talk about who she accepts."],
      "ask": "",
      "weight": 0.15},
 ]

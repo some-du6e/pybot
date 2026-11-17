@@ -36,6 +36,11 @@ class TwinFillTest(unittest.TestCase):
             ("Is Coraline too creepy for my 6 year old?", "ent.film_age.coraline"),
             ("Would Star Wars be okay for a 5 year old?", "ent.film_age.star_wars"),
             ("My son is 9. Is The Lord of the Rings too intense for him?", "ent.film_age.lord_of_the_rings"),
+            ("Does Knott's Berry Farm have a season pass that's worth it?", "ent.twin.season_pass"),
+            ("Is Kings Island open during the winter?", "ent.twin.parks_in_winter"),
+            ("My nephew saw Hamilton twice. Any other musicals he'd like?", "ent.twin.musicals_like"),
+            ("Will they let me bring my backpack into the arena for the concert?", "ent.twin.concert_bag_policy"),
+            ("My 13 year old wants TikTok. Should her profile be private or public?", "ent.twin.teen_private_account"),
         ]:
             self.assertEqual(note(msg), "knowledge:" + want, msg)
 
@@ -52,6 +57,9 @@ class TwinFillTest(unittest.TestCase):
         self.assertNotIn("sold_out", note("These tickets for a sold-out show are on StubHub. Are they fake?"))
         self.assertNotIn("first_game", note("What was the very first video game ever made?"))
         self.assertNotIn("trailers_made", note("How do I back up a boat trailer?"))
+        self.assertNotIn("musicals_like", note("Who was Alexander Hamilton?"))
+        self.assertNotIn("concert_bag_policy", note("What should I pack in my bag for a music festival?"))
+        self.assertNotIn("season_pass", note("Are NFL season tickets worth it?"))
 
 
 class RewordingTest(unittest.TestCase):
