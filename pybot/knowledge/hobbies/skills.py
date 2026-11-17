@@ -139,6 +139,12 @@ SKILLS = [
      "text": "The long-tail cast-on is the go-to for beginners: leave a tail about three times your project's width, "
              "make a slip knot on the needle, then loop the yarn over your thumb and index finger to scoop stitches "
              "on. If that feels fiddly, the knitted cast-on, made like knit stitches, is easier to learn first."},
+    {"id": "knitting.tension", "hobby": ["knitting", "crochet"], "alone": False,
+     "names": ["too tight", "too tightly", "tight stitches", "stitches are tight", "so tight", "really tight",
+               "tension", "too loose", "loose stitches", "uneven stitches", "stitches are uneven"],
+     "text": "Tight stitches usually come from tugging the yarn after each stitch or working on the needle tips: "
+             "form each stitch on the thick part of the needle or hook and let the yarn run loosely through your "
+             "fingers. Going up a needle or hook size helps right away, and your tension evens out with practice."},
     {"id": "knitting.mistakes", "hobby": ["knitting"], "alone": False,
      "names": ["dropped stitch", "dropped a stitch", "drop a stitch", "fix a mistake", "fix mistakes", "made a mistake",
                "fix my mistakes"],

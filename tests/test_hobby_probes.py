@@ -36,6 +36,15 @@ EXPECT = [
     ("What's a good first knitting project for a beginner?", "hobby.knitting.first"),
     ("I want to start collecting stamps. How do I get started?", "hobby.collect.stamps.start"),
     ("I'm having trouble learning the rules of chess.", "chess.rules"),
+    ("I've been knitting for a few months and my stitches are always too tight. How do I fix that?",
+     "hobby.skill.knitting.tension"),
+    ("I've been doing photography for a while and want to take it more seriously. What's next?",
+     "hobby.photography.improve"),
+    ("Are Pokemon cards a good investment?", "hobbies.collect.investment"),
+    ("I'm thinking of starting a book club. How do I get started?", "hobby.book_club.start"),
+    ("What are some good books for a book club to discuss?", "hobbies.book_club.picks"),
+    ("What should I bring on my first kayaking trip?", "hobbies.paddling.what_to_bring"),
+    ("I make candles as a hobby. How can I start selling them?", "hobbies.life.sell_crafts"),
 ]
 
 # Unseen phrasings of the same asks, and near misses that belong to other areas.
@@ -47,6 +56,11 @@ MORE = [
     ("What's the fastest way to get better at sudoku?", "hobby.sudoku.improve"),
     ("How does the knight move in chess?", "hobbies.chess.piece_moves"),
     ("Is there any way to fire clay without a kiln?", "hobbies.pottery.no_kiln"),
+    ("I've been drawing every day for months but I've hit a plateau. Any tips?", "hobby.drawing.improve"),
+    ("My crochet stitches are really tight. How can I loosen them?", "hobby.skill.knitting.tension"),
+    ("Is it smart to invest in baseball cards?", "hobbies.collect.investment"),
+    ("My friends and I started a reading group. What should we read first?", "hobbies.book_club.picks"),
+    ("I knit hats as a hobby. Could I sell them at a craft fair?", "hobbies.life.sell_crafts"),
 ]
 NOT = [
     ("How do I install homebrew on my Mac?", "hobby.homebrewing."),

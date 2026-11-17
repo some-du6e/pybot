@@ -119,7 +119,8 @@ _FACETS = (
         r"|\b(?:lessons|classes|class|a teacher|a tutor|an instructor)\b.*\bor\b.*\b(?:teach myself|self taught|"
         r"on my own|online|youtube|by myself)\b|\bteach myself\b|\bself taught\b"
         r"|\bonline (?:classes|courses|lessons|tutorials|resources)\b|\b(?:classes|courses|lessons|tutorials) online\b"
-        r"|\b(?:youtube channels|tutorials|online resources|resources|courses|books|websites) (?:for|to (?:learn|help))\b"
+        r"|\b(?:youtube channels|tutorials|online resources|resources|courses|books|websites) "
+        r"(?:for(?! (?:a |an |the |my |our )?book (?:club|group))|to (?:learn|help))\b"
         r"|\bwhere (?:can|do|should) i (?:learn|take lessons|find (?:a |good )?(?:class|classes|lessons|tutorials|"
         r"teacher|course))\b")),
     ("first", re.compile(
@@ -147,7 +148,10 @@ _FACETS = (
     ("improve", re.compile(
         r"\bhow (?:can|do|could|should|would) i (?:get better|improve|become better|become a better|level up|"
         r"progress|grow|keep improving)\b|\bimprov(?:e|ing) my\b|\bget better at\b|\bbecome (?:a )?better\b"
-        r"|\bnext level\b|\bimprove (?:at|in|faster|quickly)\b")),
+        r"|\bnext level\b|\bimprove (?:at|in|faster|quickly)\b"
+        r"|\bnot (?:improving|getting (?:any )?better|progressing|making (?:any )?progress)\b|\bplateau\w*"
+        r"|\bstopped (?:improving|getting better|progressing)\b|\b(?:in|stuck in) a rut\b"
+        r"|\btake (?:it|this|my \w+) (?:more )?seriously\b|\bmore serious about\b")),
     ("techniques", re.compile(
         r"\btechniques?\b|\b(?:basic|beginner|essential|main) (?:\w+ )?(?:skills|strokes|stitches|methods)\b"
         r"|\bwhat (?:stitches|strokes|knots|methods) should i (?:learn|know)\b")),
@@ -180,6 +184,9 @@ _FACETS = (
         r"|\bhow much (?:does|do|will|would|did) (?:it|that|this|[a-z]+(?: [a-z]+){0,2}) (?:usually |typically )?cost\b"
         r"|\bhow much (?:money )?(?:do|would|will|should) i (?:need|spend|have to spend|expect to spend)\b"
         r"|\b(?:an )?expensive hobby\b|\bon a budget\b|\bstartup cost\w*|\bcost to (?:start|get started|begin)\b")),
+    # Selling what you make: no row has this cell, so "How can I start selling them?" is left to the
+    # selling entries (knowledge/hobbies/hobby_life.py) instead of getting the start cell.
+    ("sell", re.compile(r"\b(?:sell|selling|resell|reselling)\b")),
     ("start", re.compile(
         r"\bhow (?:do|can|should|would|could|does) (?:i|you|one|a beginner|beginners?|someone) (?:even )?"
         r"(?:get started|start|begin|learn|get into|pick up|take up|try|get going)\b"
@@ -193,6 +200,12 @@ _FACETS = (
 )
 _FALL = {"class": "start"}
 _SOFT = frozenset(("solve",))   # facets a row may lack without ending the search
+# A bare ask after a context that names the facet: "I've been painting for years but I'm not improving.
+# What should I do?" is an improve ask.
+_BARE_ASK = re.compile(r"^(?:so |and |but |ok |okay )?(?:what (?:should|can|could|do) i do(?: about it| now| next)?|"
+                       r"what is next|what next|what now|where do i go from here|what do you (?:suggest|recommend)|"
+                       r"(?:do you have |got )?any (?:tips|advice|ideas|suggestions|pointers))(?: for me)? ?\?? ?$")
+_CONTEXT_FACETS = frozenset(("improve",))
 # A bare "Any tips?" after a problem ("my hands hurt after knitting") asks about the problem, not how to start.
 _BARE_TIPS = re.compile(r"^(?:do you have |got )?(?:any|some) (?:tips|advice|pointers|suggestions|ideas)\b|^(?:what are )?some tips\b")
 _TROUBLE = re.compile(r"\b(?:hurts?|hurting|pain|painful|sore|aches?|aching|trouble|struggl\w*|problems?|issues?|keeps?|"
@@ -424,11 +437,15 @@ class HobbyTalk(object):
 
     def _facet(self, turn, ctx, focus, others, hobby):
         for facet, rx in _FACETS:
-            if not rx.search(focus):
+            borrowed = not rx.search(focus)
+            if borrowed and not (facet in _CONTEXT_FACETS and others and _BARE_ASK.search(focus)
+                                 and rx.search(others)):
                 continue
             row = self._hobby(focus, others, hobby, turn.text)
             if row is None:
                 return None
+            if borrowed and not row.get(facet):
+                continue   # a facet read from the context answers only where the row has it
             if facet == "start" and _BARE_TIPS.search(focus) and _TROUBLE.search(others):
                 return None
             if facet in _SOFT and not row.get(facet):

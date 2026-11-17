@@ -4,6 +4,34 @@ identifying birds, and pottery without a kiln (ENTRIES, read by the knowledge mo
 _CHESS_PIECES = ["chess", "chess pieces", "knight", "knights", "bishop", "bishops", "rook", "rooks", "pawn", "pawns"]
 
 ENTRIES = [
+    {"id": "hobbies.collect.investment",
+     "any": ["investment", "investments", "invest in", "investing in", "worth investing", "go up in value",
+             "gain value", "increase in value", "appreciate in value", "goes up in value"],
+     "also": [["pokemon", "trading cards", "baseball cards", "sports cards", "football cards", "basketball cards",
+               "comic books", "comics", "stamps", "stamp collection", "coin collection", "vinyl", "lego sets",
+               "funko pops", "sneakers", "collectibles", "collectables", "collection", "collecting", "magic cards"]],
+     "not": ["gold", "silver", "bullion", "bitcoin", "crypto*", "stocks", "index fund*", "real estate"],
+     "answers": ["Usually not: most cards and collectibles never rise in value, and prices swing with hype, so buy "
+                 "what you enjoy owning. The pieces that do gain value are rare, in mint condition and often "
+                 "professionally graded (a PSA 9 or 10 for cards), so if value matters, buy graded or sealed items "
+                 "from reputable sellers and never spend more than you'd be happy to keep."],
+     "ask": ""},
+    {"id": "hobbies.paddling.what_to_bring",
+     "any": ["bring", "pack", "packing", "wear", "take with me"],
+     "also": [["kayak*", "canoe*", "paddleboard*", "paddle board*", "paddling"]],
+     "not": ["roof", "roof rack", "car", "truck", "store a kayak", "storing"],
+     "answers": ["Wear a life jacket (PFD) the whole time, plus quick-dry synthetic clothes, not cotton, dressed for "
+                 "the water temperature rather than the air. Bring plenty of water, sunscreen, a hat, sunglasses with "
+                 "a strap, snacks, a whistle, and a dry bag for your phone, keys and a spare layer."],
+     "ask": ""},
+    {"id": "hobbies.book_club.picks",
+     "any": ["book club", "book clubs", "reading group", "book group"],
+     "also": [["good books", "books to", "books for", "what books", "which books", "book suggestions", "book ideas",
+               "recommend*", "suggest*", "titles", "novels", "what to read", "what should we read", "picks"]],
+     "answers": ["Good book club picks give people something to debate, like The Midnight Library, Where the Crawdads "
+                 "Sing, Educated, Lessons in Chemistry, The Kite Runner, Little Fires Everywhere or Project Hail Mary. "
+                 "Keep them under about 400 pages so everyone finishes, and mix in a memoir or a classic now and then."],
+     "ask": ""},
     {"id": "hobbies.crafts.storage",
      "any": ["storage", "storing", "store my", "store all", "store them", "store it", "store the", "store your",
              "store craft*", "organiz*", "organis*", "declutter*"],

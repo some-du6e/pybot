@@ -71,7 +71,7 @@ HOBBIES = [
              "lettuce, cherry tomatoes or marigolds.",
      "ask": "Do you have a yard or a balcony?"},
     {"id": "reading",
-     "names": ["reading as a hobby", "book club", "book clubs"],
+     "names": ["reading as a hobby"],   # book clubs are their own row below
      "loose": ["reading", "to read", "books"],
      "not": ["reading glasses", "meter reading", "reading comprehension", "reading level", "reading to my",
              "reading to kids", "reading to children", "read to my"],
@@ -195,6 +195,16 @@ HOBBIES = [
              "screen-free break. A 500-piece jigsaw is a nice start, and many newspapers and free apps have a daily "
              "crossword.",
      "ask": ""},
+    {"id": "book_club",
+     "names": ["book club", "book clubs", "reading group", "reading groups", "book group", "book groups",
+               "reading club"],
+     "take": "A book club is a lovely hobby: it keeps you reading, gives you a regular evening with friends, and "
+             "you end up reading books you'd never pick yourself. Keep it small, about five to ten people, and "
+             "meet once a month.",
+     "start": "Invite five to ten people, friends, coworkers or neighbors, or post in a local Facebook group or on "
+              "Meetup, and agree on a monthly date and place, like rotating homes, a cafe or the library. Pick the "
+              "first book yourself, then take turns choosing, and bring three or four discussion questions.",
+     "ask": "What kind of books do you want to read together?"},
     {"id": "birdwatching",
      "names": ["birdwatching", "bird watching", "birding"],
      "take": "Birdwatching is a lovely, relaxing hobby: it gets you outdoors, it's cheap, and you can start in your "
