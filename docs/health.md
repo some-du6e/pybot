@@ -2,7 +2,7 @@
 
 Knowledge entries in `pybot/knowledge/health/`, one file per sub-topic. Shared word lists
 (`STRESSED`, `MEDITATE`, `SLEEP`, `PETS`, `KIDS`, `OTHER_SENSE`) are in `_shared.py`.
-Tests: `tests/test_health_stress.py`, `tests/test_health_support.py`, `tests/test_health_first_aid.py`.
+Tests: `tests/test_health_stress.py`, `tests/test_health_support.py`, `tests/test_health_first_aid.py`, `tests/test_health_illness.py`.
 
 | file | covers |
 |---|---|
@@ -19,6 +19,8 @@ Tests: `tests/test_health_stress.py`, `tests/test_health_support.py`, `tests/tes
 | hydration.py | whether coffee, tea, milk or juice count ("does coffee dehydrate you?" gets a no), remembering to drink, how to tell you drink enough, too much water, water-rich foods, why you're thirsty (heat or not), rehydrating, sparkling water |
 | doctor_visits.py | what to bring, bringing someone, how early to arrive, nerves before a visit, questions to ask, what a check-up involves, how often, fasting before blood work, when results come back, prescription coverage, video visits |
 | first_aid.py | burns (child variant), kitchen and serious cuts (stitches), nosebleeds (first aid or causes), stings, bug bites, ticks, sunburn, ice or heat, choking, CPR, heart attack and stroke signs, swallowed batteries or magnets and household products (Poison Control), splinters, fainting, first aid basics and courses |
+| colds_flu.py | treating a cold (child variant), avoiding colds (steps aside when the ask names another subject), sore throats, coughs, the flu, the flu shot (whether, when, side effects, where, why yearly), staying home from work or school, feeling under the weather, how long you're contagious, antibiotics, fevers (what counts, when to call) |
+| stomach.py | nausea, food poisoning, heartburn and reflux, stomach aches (child variant), stomach bugs and vomiting (child variant), diarrhea, constipation, bloating |
 
 Left to other owners, on purpose:
 
