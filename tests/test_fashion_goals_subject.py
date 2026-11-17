@@ -54,6 +54,16 @@ LANDS = [
     ("Which boyfriend jeans are in style right now?", "fashion.jeans"),
     ("Which dress pants are in style right now?", "fashion.pants"),
     ("Are maxi skirts trending right now?", "fashion.skirts"),
+    # categories with trend rows of their own
+    ("What's trending in streetwear these days?", "fashion.streetwear"),
+    ("What's in style for formal wear this year?", "fashion.formal_wear"),
+    ("What vintage clothing is trending right now?", "fashion.vintage_trends"),
+    ("What office wear is in style right now?", "fashion.office_wear"),
+    ("What spring jackets are trending this year?", "fashion.light_jackets"),
+    ("Which sandals are popular this summer?", "fashion.sandal_trends"),
+    ("I need a date night outfit. What's trending right now?", "fashion.date_night"),
+    ("What graduation dresses are trending this year?", "fashion.graduation_outfits"),
+    ("What's trending in kids' clothing lately?", "fashion.kids"),
 ]
 
 # (message, note prefix that must not answer it)
@@ -78,6 +88,8 @@ NEAR_MISSES = [
     ("What phone accessories are popular right now?", "fashion.accessories"),
     ("Who's winning the NBA game right now?", "fashion."),
     ("What e-bikes are popular right now?", "fashion."),
+    ("What are some fun date night ideas right now?", "fashion."),
+    ("What are the trending graduation party ideas this year?", "fashion."),
 ]
 
 

@@ -26,8 +26,9 @@ LOOK_GOAL = [w + " " + g for w in _WHO for g in _GOALS] + ["dress well", "dress 
 # "my college wardrobe", "a wedding guest wardrobe": a wardrobe for the occasion is what to wear to it.
 # "I'm going to a graduation as a guest. Is a sundress okay?": a garment named alone asks what to wear too.
 # Whole names only: "polo" is also the sport, "maxi*" would match "maximize" and a bare "tie" a tied game.
+# No polo shirts: "Planning to get a polo shirt for golf. Any tips?" is a buying ask (fashion.buy.guide_polo).
 GARMENTS = ["sundress*", "dresses", "jumpsuit*", "romper*", "sandals", "flip flops", "chinos", "khakis", "pants",
-            "trousers", "slacks", "button down*", "blouse*", "polo shirt*", "t shirt*", "need a tie", "wear a tie",
+            "trousers", "slacks", "button down*", "blouse*", "t shirt*", "need a tie", "wear a tie",
             "with a tie", "without a tie", "necktie*", "bow tie*", "boots", "loafers", "leggings", "hoodie*",
             "sweater*", "cardigan*", "maxi dress*", "maxi skirt*", "midi dress*", "midi skirt*", "miniskirt*",
             "mini skirt*", "tank top*", "crop top*"]
@@ -228,7 +229,8 @@ NOT_CARE = ["stain*", "spill*", "spilled", "wash*", "clean*", "iron*", "wrinkl*"
             "keep my dress", "keep the dress", "keep my outfit", "keep my suit", "dress looking", "outfit looking",
             "suit looking",
             # "What are the current trends for resort wear?" asks what is in (pybot/trends), not the dress code
-            "trend", "trends", "trending"]
+            "trend", "trends", "trending", "in style", "in fashion", "in vogue", "on trend", "latest styles",
+            "current styles"]
 
 _BUSINESS = {
     ("formal", "men"): "For men, business attire means a matching suit in navy, charcoal or gray, a white or light "
