@@ -92,22 +92,6 @@ ENTRIES = [
                  "the kitchen, don't overload outlets or run cords under rugs, and keep space heaters and candles 1 "
                  "meter (3 feet) from anything that can burn. Clean the dryer lint screen every load, and plan two "
                  "ways out of each room."]},
-    # The one thing to have or do leads with smoke alarms; the prevention list above buried it mid-paragraph.
-    {"id": "home.safety.fire_most_important",
-     "any": ["most important", "most important thing", "most important item", "single most important",
-             "number one thing", "the one thing", "first thing", "must have", "must haves", "top priority",
-             "need most", "most essential", "most crucial", "best thing to have", "most important tip",
-             "most important rule"],
-     "also": [["fire safety", "fire safe", "house fire*", "home fire*", "fires at home", "fire at home",
-               "fire in my home", "fire in the house", "fire prevention", "fire hazard*", "fire protection",
-               "a fire", "fires"]],
-     "not": ["cause", "causes", "caused", "start", "starts", "started", "leading", "forest", "wildfire*", "camp*",
-             "fire pit*", "firepit*", "bonfire*", "fireworks", "school", "office", "work", "insurance", "document*",
-             "fireplace*", "escape", "evacuat*", "grab", "save first", "take with"],
-     "weight": 0.05,
-     "answers": ["A working smoke alarm is the most important thing to have: put one on every floor, inside each "
-                 "bedroom and outside sleeping areas, test them monthly and replace them every 10 years. Next, keep "
-                 "a fire extinguisher in the kitchen and plan two ways out of every room."]},
     {"id": "home.safety.fire_what_to_grab",
      "any": ["grab", "take with me", "take with you", "bring with me", "save first", "what to take", "what should i take",
              "what do i take", "go bag", "grab and go"],
