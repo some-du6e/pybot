@@ -170,7 +170,13 @@ def sentences(text):
     return [s for s in out if s]
 
 
+_PERSONAL = frozenset(("i", "we", "you", "they", "he", "she", "it", "people"))
+
+
 def _finite(words):
+    """A finite verb in `words`, or a personal pronoun opening them ("we forget ...")."""
+    if words and words[0].lower() in _PERSONAL:
+        return True
     return any(w.lower() in _FINITE or (len(w) > 4 and w.lower().endswith("ed")) for w in words)
 
 
@@ -300,6 +306,7 @@ class _Ask(object):
         self.tests = []
         if ranks:
             self.tests.append(lambda u: bool(u.stems & ranks))
+        self.why = bool(_WHY.search(focus))
         for pattern, fact in ((_QUANTITY, _NUMBER), (_WHEN, _YEAR), (_WHY, _CAUSE)):
             if pattern.search(focus):
                 self.tests.append(lambda u, fact=fact: bool(fact.search(u.lead or u.text)))
@@ -370,7 +377,9 @@ def answer_first(text, turn, limit=300):
     _score(units, ask, _stems(subject) if subject else set())
     first = units[0]
     leads = [u for u in units if u.lead is not None and u.raw > 0]
-    kinded = [u for u in leads if u.kind > 0]
+    # A cause often names the topic another way ("The distance comes from ..."), so for why
+    # asks a unit that gives one may lead without an ask word.
+    kinded = [u for u in units if u.kind > 0 and u.lead is not None and (u.raw > 0 or ask.why)]
     if kinded:
         best = max(kinded, key=_order)
         if best.kind < first.kind or (best.kind == first.kind and best.words < first.words + SAME_KIND):

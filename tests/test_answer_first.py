@@ -67,6 +67,11 @@ GLACIERS = ("Glaciers are huge, slow rivers of ice that form where snow piles up
 FLUIDS = ("Most adults need about 2 liters of fluids a day, more in hot weather or when "
           "exercising. Health guidelines put total water at about 2.7 liters for women and 3.7 "
           "for men.")
+MILES = ("A marathon is 42.195 km, or 26.2 miles, and a half marathon is half that. The distance "
+         "comes from the 1908 London Olympics, where the course was stretched to finish by the "
+         "royal box.")
+NAPS = ("Most toddlers nap once a day until about age three, usually after lunch. Without one, "
+        "we see more meltdowns, and toddlers get cranky because they are overtired.")
 STORMS = ("Hurricanes are giant spinning storms that form over warm ocean water. Each season the "
           "World Meteorological Organization names them from a list in alphabetical order.")
 
@@ -128,6 +133,8 @@ class LeadsWithTheAnswerTest(unittest.TestCase):
         (VESSELS, "What's the difference between arteries and veins?", "Arteries carry blood away"),
         (STORMS, "How do hurricanes get their names?", "Each season the World Meteorological Organization"),
         (STORMS, "Who names hurricanes?", "Each season the World Meteorological Organization"),
+        (MILES, "Why is a marathon 26.2 miles?", "The distance comes from the 1908 London Olympics"),
+        (NAPS, "Why do toddlers get cranky without a nap?", "Toddlers get cranky because"),
     ]
 
     def test_answer_leads(self):
