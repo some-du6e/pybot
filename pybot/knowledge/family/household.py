@@ -1,11 +1,25 @@
 """Family life at home: calendars, meetings, quality time, game nights, photos, emergency plans, trips."""
 
+import re
+
 from .words import FAMILY, GRAND, KIDS
 
 _TOGETHER = FAMILY + KIDS + ["together"]
 GAME_NIGHT = ("Great family game night picks are Uno, Ticket to Ride, Sushi Go!, Codenames, Dixit, Exploding Kittens "
               "and Jenga, plus classics like charades or Pictionary that need no box. Choose games that play in under "
               "45 minutes so younger kids stay in, add snacks, and let the winner pick next week's game.")
+
+_TONIGHT = re.compile(r"\b(?:tonight|this evening|today|this weekend|tomorrow)\b")
+
+
+def _dinner_fun(turn, ctx):
+    theme = ("Give tonight a theme, like breakfast for dinner, build-your-own tacos or a picnic on the living-room "
+             "floor" if _TONIGHT.search(turn.text) else
+             "Try a weekly theme night, like taco Tuesday, breakfast for dinner or a picnic on the living-room floor")
+    return (theme + ", and let the kids help cook or pick the menu. At the table, play 'rose and thorn' (everyone "
+            "shares a high and a low of their day), Would You Rather or 20 Questions, or pull a card from a jar of "
+            "conversation starters. Phones in a basket keep everyone present.")
+
 
 ENTRIES = [
     {"id": "family.household.calendar",
@@ -85,9 +99,6 @@ ENTRIES = [
                "mealtime", "mealtimes", "meal time", "meal times", "dinner table", "family supper", "family suppers"]],
      "not": ["recipe*", "cook", "cooking", "make for", "what to make", "what should i make", "dish*", "menu",
              "topics", "questions", "conversation starter*", "restaurant*", "game night"],
-     "answers": ["Try a weekly theme night, like taco Tuesday, breakfast for dinner or a picnic on the living-room "
-                 "floor, and let the kids help cook or pick the menu. At the table, play 'rose and thorn' (everyone "
-                 "shares a high and a low of their day), Would You Rather or 20 Questions, or pull a card from a jar "
-                 "of conversation starters. Phones in a basket keep everyone present."],
+     "answers": [_dinner_fun],
      "ask": "How old are your kids?"},
 ]
