@@ -6,7 +6,7 @@ SPORTS = [
      "names": ["golf", "golfer", "golfers", "golfing", "pga", "lpga", "pga tour", "ryder cup", "golf course",
                "the masters"],
      "not": ["mini golf", "miniature golf", "putt putt", "disc golf", "frisbee golf", "volkswagen golf", "vw golf",
-             "golf gti", "golf cart rental"],
+             "golf gti", "golf cart rental", "golf cart", "golf carts", "golf umbrella"],
      "overview": "In golf, players hit a small ball into a series of holes, usually 18, in as few strokes as possible. "
                  "Each hole has a par, the number of strokes a good player should need, and the lowest total wins. The "
                  "four men's majors are the Masters, the PGA Championship, the US Open and The Open.",
@@ -109,7 +109,8 @@ SPORTS = [
     {"id": "swimming",
      "names": ["swimming", "swimmer", "swimmers", "swim team", "swim meet", "competitive swimming", "swim", "swims"],
      "not": ["swimsuit", "swimsuits", "swimwear", "swim trunks", "swimming pool cleaning", "pool cleaning", "dog swim",
-             "swim diaper", "swim diapers"],
+             "swim diaper", "swim diapers", "swimming in debt", "swimming in work", "swimming in paperwork",
+             "swimming in emails", "swimming in bills", "sink or swim"],
      "overview": "Competitive swimming has four strokes, freestyle, backstroke, breaststroke and butterfly, raced over "
                  "50 to 1,500 m in a pool, plus individual medleys that use all four and open-water races. It's one of "
                  "the biggest Olympic sports.",

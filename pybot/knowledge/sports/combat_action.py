@@ -158,6 +158,9 @@ SPORTS = [
      "benefits": "Martial arts build strength, flexibility, cardio fitness and coordination, and they teach discipline, "
                  "focus and confidence, which is why they're popular for kids. Many people also find training a great "
                  "stress reliever.",
+     "equipment": "For the first few classes you only need comfortable workout clothes. After that you'll want a uniform "
+                  "(a gi for karate, judo and jiu-jitsu, a dobok for taekwondo), and for striking styles like "
+                  "kickboxing and Muay Thai, hand wraps, 12 to 16 oz gloves, shin guards and a mouthguard.",
      "age": "Many schools take kids from about 4 to 6 in short, playful classes, and children usually get more from "
             "structured training around 6 or 7. Adults can start at any age.",
      "safety": "Martial arts are generally safe with good coaching: most injuries are sprains and bruises, and the risk "

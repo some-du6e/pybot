@@ -1,0 +1,106 @@
+"""Invented activity questions for probing the bot (task #77). Never dev prompts.
+
+Exercise and less covered sports asked in the shapes the sets use: a context sentence, then
+is it popular, what are the benefits, how do I start, what gear do I need, what injuries are
+common, what is the key technique, what are the rules, who is famous, what does it cost."""
+
+PROBES = [
+    # ---- running and walking ----
+    "I just started running. How should I breathe while I run?",
+    "I'm a new runner. What kind of shoes should I get?",
+    "I want to start jogging. How far should I run at first?",
+    "I'm thinking about taking up running. What are the benefits?",
+    "I run three times a week. What are the most common running injuries?",
+    "What's a good pace for a beginner runner?",
+    "I'm trying to walk more. How many steps a day should I aim for?",
+    "Is walking good exercise for losing weight?",
+    "I'm interested in trail running. How is it different from road running?",
+    # ---- hiking ----
+    "I'm going on my first hike next weekend. What should I bring?",
+    "I'm getting into hiking. What are some tips for beginners?",
+    "What are the benefits of hiking?",
+    "I want to try hiking. What kind of boots should I buy?",
+    "What are some of the most famous hiking trails in the world?",
+    # ---- mind-body ----
+    "I'm curious about tai chi. What are the benefits?",
+    "I'd like to try tai chi. How do I get started?",
+    "I'm thinking about doing pilates. What's the difference between mat and reformer pilates?",
+    "Is pilates good for back pain?",
+    "I'm new to yoga. What style should I try first?",
+    "What's the difference between hot yoga and regular yoga?",
+    # ---- gym and strength ----
+    "I want to get into weightlifting. How should I start?",
+    "Is CrossFit good for beginners?",
+    "I'm interested in powerlifting. What are the three main lifts?",
+    "What is calisthenics and how do I start?",
+    "I've been thinking about trying a spin class. What are the benefits?",
+    "Is Zumba a good workout?",
+    "I want to start boxing for fitness. What do I need?",
+    # ---- martial arts ----
+    "I'm thinking about signing my son up for karate. What age is good to start?",
+    "I want to learn self-defense. Which martial art is best?",
+    "I'm interested in judo. Is it a good sport for kids?",
+    "What are the belt colors in karate?",
+    "I'm curious about Brazilian jiu-jitsu. How long does it take to get a black belt?",
+    "I'm thinking about trying Muay Thai. Is it good exercise?",
+    "What's the difference between karate and taekwondo?",
+    "I just started kickboxing. What gear do I need?",
+    # ---- dance ----
+    "I'm 35 and want to start ballet. Is it too late?",
+    "I'm interested in salsa dancing. How do I get started?",
+    "Is dancing good exercise?",
+    "I'd like to take ballroom dancing lessons with my wife. Which dance should we learn first?",
+    "My daughter wants to try hip hop dance. What should she wear to class?",
+    "I'm interested in tap dancing. What shoes do I need?",
+    # ---- water ----
+    "I'm thinking about trying kayaking. What gear do I need?",
+    "I'm going kayaking for the first time. Any tips?",
+    "What's the difference between a canoe and a kayak?",
+    "I want to try stand up paddleboarding. Is it hard to learn?",
+    "I'm interested in sailing. How do I learn to sail?",
+    "I'm interested in scuba diving. How do I get certified?",
+    "Is snorkeling safe for kids?",
+    "I'm going water skiing for the first time. Any tips?",
+    "I want to get into open water swimming. Is it safe?",
+    "I'm interested in rowing. What are the benefits?",
+    "What muscles does rowing work?",
+    # ---- winter ----
+    "I'm curious about curling. How does it work?",
+    "I want to try cross-country skiing. Is it a good workout?",
+    "I'm going ice skating with friends this weekend. Any tips for a beginner?",
+    "What is snowshoeing and is it hard?",
+    # ---- target and precision ----
+    "I'm thinking about taking up archery. What equipment do I need?",
+    "Is archery a good sport for kids?",
+    "I'm interested in fencing. What are the three weapons?",
+    "I'm curious about fencing. Is it a popular sport?",
+    "How do you score in darts?",
+    "I'm interested in billiards. What are the basic rules of pool?",
+    # ---- team and outdoor ----
+    "I'm interested in handball. What are the basic rules?",
+    "How many players are on a netball team?",
+    "I'm curious about netball. Where is it popular?",
+    "I just joined an ultimate frisbee team. How does scoring work?",
+    "I'm interested in disc golf. What discs should I get?",
+    "My kids want to play dodgeball. What are the rules?",
+    "I'm curious about water polo. Is it hard?",
+    "I'm interested in polo. How is it played?",
+    "What is Gaelic football?",
+    "I'm interested in Australian rules football. How does scoring work?",
+    # ---- riding and wheels ----
+    "I want to learn horseback riding. What should I wear?",
+    "I'm interested in horse riding. Is it expensive?",
+    "I'm thinking about trying mountain biking. What kind of bike do I need?",
+    "I want to start roller skating. Any tips?",
+    "My son wants to try BMX. Is it dangerous?",
+    "I'm interested in parkour. How do I start safely?",
+    "Is trampolining good exercise?",
+    # ---- near misses (must not answer as a sport) ----
+    "I'm running a business from home. How do I stay productive?",
+    "I'm swimming in debt. Where do I start?",
+    "We need to rent a golf cart for the wedding. Any tips?",
+    "I'm boxing up my things for a move. Any packing tips?",
+    "How do I stop my dog from running away?",
+    "My laptop keeps running slow. What can I do?",
+    "I'm skating on thin ice with my boss. What should I do?",
+]
