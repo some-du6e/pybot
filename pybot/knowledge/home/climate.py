@@ -21,7 +21,10 @@ ENTRIES = [
              "no air conditioning", "no air conditioner", "too hot", "so hot", "really hot", "very hot",
              "boiling hot", "stifling", "heat wave", "heatwave", "cooler"],
      "also": [PLACE + ["indoors", "inside", "upstairs", "ac", "air conditioning", "air conditioner"]],
-     "not": _NOT_PETS + ["upstairs is hotter", "hotter upstairs", "hotter than", "warmer than", "not blowing cold",
+     "not": _NOT_PETS + ["types of air conditioner*", "kinds of air conditioner*", "type of air conditioner",
+                         "kind of air conditioner", "which air conditioner", "what air conditioner", "new air conditioner",
+                         "buy an air conditioner", "air conditioners can i buy",
+                         "upstairs is hotter", "hotter upstairs", "hotter than", "warmer than", "not blowing cold",
                          "not cooling", "blowing warm", "blowing hot", "sleep", "sleeping", "night sweats",
                          "laptop", "phone", "computer", "fridge", "cooler bag", "water cooler", "wine cooler"],
      "answers": ["Keep blinds and curtains shut on sunny windows during the day, then open windows at night and early "

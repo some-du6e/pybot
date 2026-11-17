@@ -156,7 +156,8 @@ ENTRIES = [
              "furnishing a", "furnishing the"],
      "also": [["apartment", "house", "home", "place", "flat", "room", "living room", "new place", "condo", "studio",
                "bedroom"]],
-     "not": ["nest", "kids moved out", "children moved out", "lonely", "loneliness", "miss", "missing", "divorce",
+     "not": ["types of", "kinds of", "what type of", "what kind of",
+             "nest", "kids moved out", "children moved out", "lonely", "loneliness", "miss", "missing", "divorce",
              "passed away", "died"],
      "answers": ["Congrats on the new place! Furnish it a piece at a time instead of all at once: start with what you use "
                  "every day, like a good bed, a sofa or comfy chair and a table, then add a rug, lamps and curtains, "

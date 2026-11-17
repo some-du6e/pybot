@@ -270,7 +270,8 @@ ENTRIES = [
              "electricity went out", "electricity is out"],
      "also": [["prepare", "prep", "ready", "do", "safe", "safety", "food", "fridge", "freezer", "tips", "what should",
                "how long", "generator*", "keep", "supplies", "need"]],
-     "not": ["blackout curtain*", "blackout blind*", "blackout shade*", "car", "car's", "laptop", "phone battery",
+     "not": ["types of generator*", "kinds of generator*", "which generator", "what generator", "generator should i",
+             "blackout curtain*", "blackout blind*", "blackout shade*", "car", "car's", "laptop", "phone battery",
              "computer"],
      "answers": ["Keep flashlights, spare batteries, a charged power bank and a few days of water and shelf-stable "
                  "food on hand. When the power goes out, keep the fridge and freezer shut: food stays cold about 4 "

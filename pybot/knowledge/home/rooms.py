@@ -10,7 +10,8 @@ ENTRIES = [
      "also": [["set up", "setting up", "need", "essentials", "design", "designing", "create", "creating", "make",
                "spare room", "corner", "tips", "ideas", "what should i", "start", "build", "turn", "convert*",
                "small", "furnish*"]],
-     "not": ["digital files", "files", "tax*", "deduct*", "insurance", "productive", "productivity", "lonely", "boss",
+     "not": ["kinds of desk*", "types of desk*", "kind of desk", "type of desk", "which desk", "what desk",
+             "digital files", "files", "tax*", "deduct*", "insurance", "productive", "productivity", "lonely", "boss",
              "meeting*", "zoom", "organiz*", "organis*", "declutter*", "paperwork", "remote job*", "monitor*",
              "laptop", "computer", "printer", "router"],
      "answers": ["Put the desk near a window for daylight, but side-on so the screen doesn't glare. The essentials are a "

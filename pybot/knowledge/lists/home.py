@@ -215,6 +215,7 @@ LISTS = [
     {"id": "home.window_treatments",
      "any": ["window treatment*", "curtain*", "blind", "blinds", "drape*", "window covering*", "shades"],
      "also": [["window*", "room", "home", "house", "curtain*", "blind*", "bedroom", "living room"]],
+     "not": ["shower curtain*", "bath curtain*", "shower liner*"],
      "answers": ["Common window treatments are curtains and drapes, roller blinds, Roman shades, wooden or faux "
                  "wood blinds, cellular (honeycomb) shades for insulation, shutters and sheer panels. Blackout "
                  "curtains or cellular shades are best for bedrooms."]},

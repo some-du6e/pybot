@@ -14,7 +14,8 @@ ENTRIES = [
              "earthy smell", "damp", "dampness", "humid basement", "basement is humid", "wet basement"],
      "also": [["basement", "cellar", "closet", "closets", "wardrobe", "room", "house", "home", "apartment", "flat",
                "bedroom", "attic", "crawl space", "cabin", "cupboard", "garage", "bathroom", "walls", "carpet"]],
-     "not": _DAMP_NOT + ["mold on", "mould on", "black mold", "black mould", "condensation", "leak*", "damp cloth",
+     "not": _DAMP_NOT + ["kinds of dehumidifier*", "types of dehumidifier*", "which dehumidifier", "what dehumidifier",
+                        "mold on", "mould on", "black mold", "black mould", "condensation", "leak*", "damp cloth",
                          "damp rag", "damp towel", "damp sponge", "damp mop"],
      "answers": ["A musty smell means damp air, so deal with the moisture first: run a dehumidifier to keep humidity "
                  "under 50%, fix any leaks, point downspouts away from the house and air the room when it's dry "
