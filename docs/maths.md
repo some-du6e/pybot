@@ -13,7 +13,16 @@
 - `explain.py`: the answer first, then one line of working (count on, make a ten, jump by place
   value, split a factor, remainder, 10% steps, common denominator).
 - `sequences.py`: counting (to N, from A to B, by Ns, backwards, evens/odds, 1-10 or 1-20 in eight
-  languages), what comes before/after/between, and next or missing terms of patterns.
+  languages), what comes before/after/between, and next or missing terms of patterns (constant
+  gap, ratio, squares, cubes, triangular, Fibonacci-style, growing gaps, primes, two patterns
+  taking turns). Arithmetic patterns name their family ("These are the even numbers").
+- `stories.py` (score 0.9): sums told as a story. Tips (a percent, or the 15-20% range on a
+  bill), discounts, sales tax, splitting a bill, N items at a price each, percent change between
+  two amounts, pay and spending rates (2,080 working hours a year for pay; 365/52/12 for
+  spending and saving), weeks to reach a savings goal, and trips (time, distance, average speed,
+  fuel and fuel cost, running pace). Each detector needs exactly one of each quantity it uses and
+  an explicit ask ("how much", "how long", "how far"), so advice asks that mention numbers stay
+  silent; the near misses are in `test_stories_with_numbers_but_no_sum_stay_silent`.
 
 ## The one rule that keeps it safe
 
@@ -30,14 +39,19 @@ Normalization drops symbols ("12 + 8" -> "12 8"), so keywords are the digit stri
 round hundreds and thousands up to a million, "NxM" up to 20x20, number words and operator words.
 A sum written only with symbols and numbers above 10,000 ("123456+654321") is not routed.
 
-## Scores seen (first eval)
+## Scores seen
 
-The three dev asks went from 0.01 to 0.55-0.60: a correct short answer with one line of working is
-about a tie with the plain reference. Val moved one reply. These asks are rare in every set, so
-the value is breadth on gold, not dev.
+Only 11 of the 599 dev prompts contain a digit, and 3 are maths asks. Those went from 0.01 to
+0.55-0.60: a correct short answer with one line of working is about a tie with the plain
+reference. Naming the pattern family ("These are the even numbers") lifted the pattern ask from
+0.55 to 0.65. Val moved one reply (+0.14). No dev or val prompt is a story sum, so `stories.py`
+is breadth for gold only. Before widening any filler or cue list, run all dev prompts through
+the bot and check that the module still wins only those 3.
 
 ## Left to do
 
 Task #23 keeps primes, factors and multiples, rounding, place value, Roman numerals and number
-words ("how do you write 45 in words"). Word problems ("I have 5 apples and eat 2") stay silent
-on purpose; times-table teaching lives in `education.teach.times_tables`.
+words ("how do you write 45 in words"). Task #20 owns temperature conversion in `units.py`.
+School word problems ("I have 5 apples and eat 2, how many are left?") stay silent on purpose;
+times-table teaching lives in `education.teach.times_tables`. Not routed: a sum written only in
+symbols with every number above 10,000.
