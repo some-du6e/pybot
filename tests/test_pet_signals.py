@@ -145,5 +145,23 @@ class VetRowGateTest(unittest.TestCase):
                 self.assertNotEqual(reply(msg).note, "health.vaccines.adults_need")
 
 
+class FoodTypesAndDogParksTest(unittest.TestCase):
+    def test_food_types(self):
+        for msg in ("What are the different kinds of dog food?", "Which types of cat food can I buy?",
+                    "What forms of pet food are sold in stores?"):
+            with self.subTest(msg=msg):
+                self.assertEqual(reply(msg).note, "pets.food.types")
+        for msg in ("What types of human food are toxic to dogs?", "What are the best dog food brands?"):
+            with self.subTest(msg=msg):
+                self.assertNotEqual(reply(msg).note, "pets.food.types")
+
+    def test_dog_friendly_trails_are_dog_parks(self):
+        for msg in ("Where are some dog friendly hiking trails near me?",
+                    "Are there any pet-friendly parks around here?"):
+            with self.subTest(msg=msg):
+                self.assertEqual(reply(msg).note, "places.dog_park")
+        self.assertEqual(reply("Are there any dog-friendly restaurants near me?").note, "places.pet_friendly")
+
+
 if __name__ == "__main__":
     unittest.main()

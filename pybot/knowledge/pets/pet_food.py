@@ -57,6 +57,28 @@ _DIETS = ["raw", "grain free", "grainfree", "homemade", "home made", "home cooke
           "plant based", "picky", "fussy", "finicky"]
 
 ENTRIES = [
+    # "What types of dog food are there?" wants the forms of food, not brands (the pets.food row).
+    {"id": "pets.food.types",
+     "any": ["types of", "kinds of", "different types", "different kinds", "forms of", "varieties of", "sorts of",
+             "categories of", "food types", "food kinds"],
+     "also": [EATERS, ["food", "foods", "diet", "diets"]],
+     "not": NOT_EATERS + ["human food*", "people food*", "toxic", "poisonous", "dangerous", "avoid", "allerg*",
+                          "treat", "treats", "toys", "bowl*", "brand*", "best", "how much", "how often"],
+     "answers": [by_species(
+         cat="The main types of commercial cat food are dry kibble, wet food in cans or pouches, semi-moist food, "
+             "and fresh, freeze-dried or raw diets, plus special formulas like grain-free, limited-ingredient, "
+             "hairball, urinary and prescription vet diets. Wet food helps cats get enough water, dry is cheaper and "
+             "easier to leave out, and either way look for a 'complete and balanced' AAFCO statement.",
+         dog="The main types of commercial dog food are dry kibble, wet or canned food, semi-moist food, and fresh, "
+             "freeze-dried or raw diets, plus special formulas like grain-free, limited-ingredient, weight-control "
+             "and prescription vet diets. Dry is the cheapest and easiest to store, wet has more moisture and "
+             "flavor, and whichever you choose, look for a 'complete and balanced' AAFCO statement.",
+         pet="The main types of commercial pet food are dry kibble, wet or canned food, semi-moist food, and fresh, "
+             "freeze-dried or raw diets, plus special formulas like grain-free, limited-ingredient, weight-control "
+             "and prescription vet diets. Dry is cheapest and keeps longest, wet adds moisture and flavor, and "
+             "whichever you pick, look for a 'complete and balanced' AAFCO statement.")],
+     "ask": "",
+     "weight": 0.05},
     {"id": "pets.food.grain_free",
      "any": ["grain free", "grainfree", "no grain", "no grains", "without grain*", "grain inclusive", "with grains",
              "grains"],

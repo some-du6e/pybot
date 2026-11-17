@@ -18,14 +18,21 @@ _ADVICE = [r"what should (?:i|we) (?:ask|bring|expect|consider|know|look for|wea
 
 NEEDS = [
     # pets
+    # Dog-friendly parks and trails are outdoor spots for the dog, so they beat places.pet_friendly's
+    # cafes and hotels (a longer match wins).
     {"id": "places.dog_park",
      "any": [r"dog parks?", r"off ?leash (?:areas?|parks?|beaches?|trails?|spots?|places?)", r"dog beach(?:es)?",
-             r"dog runs?", r"places? to (?:take|walk|run|exercise) (?:my|our|the) (?:dog|puppy|dogs)"],
+             r"dog runs?", r"places? to (?:take|walk|run|exercise) (?:my|our|the) (?:dog|puppy|dogs)",
+             r"(?:dog|pet|puppy) friendly (?:parks?|trails?|hikes?|hiking(?: trails?| spots?)?|beach(?:es)?|walks?"
+             r"|walking (?:trails?|paths?|routes?))(?: and (?:parks?|trails?|hikes?|beach(?:es)?|walks?))?",
+             r"(?:parks?|trails?|hikes?|hiking trails?|walks?) (?:for|with) (?:my |our |a |the )?(?:dogs?|puppy"
+             r"|puppies|pets?)\b"],
      "not": _ADVICE + _HOURS,
      "answers": [
-         "Google Maps and the BringFido app show dog parks near you with reviews, and your city's parks department "
-         "lists its off-leash areas and rules. Most ask for current vaccinations, and a separate small-dog area is "
-         "worth looking for if your dog is little or shy.",
+         "Google Maps and the BringFido app show dog parks and dog-friendly trails near you with reviews, AllTrails "
+         "lets you filter hikes by 'dog friendly', and your city's parks department lists its off-leash areas and "
+         "leash rules. Most dog parks ask for current vaccinations, and a separate small-dog area is worth looking "
+         "for if your dog is little or shy.",
      ]},
     {"id": "places.pet_friendly",
      "any": [r"(?:dog|pet|puppy) friendly(?: \w+)?", r"(?:allow|allows|welcome|accept) (?:dogs|pets)",
