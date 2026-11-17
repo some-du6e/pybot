@@ -12,6 +12,8 @@ Knowledge files in `pybot/knowledge/cooking/`, one per sub-topic:
 | `equipment.py` | pan materials compared, which pan or brand, non-stick safety, cast iron and wok care, induction, grills compared, small tools, blenders, mixers, chef's knife vs santoku, slow and pressure cookers, knives, sharpening, starter kits |
 | `grilling.py` | grilling tips, steak, burgers, chicken, vegetables, lighting charcoal or gas, smoking, ribs, marinating |
 | `techniques.py` | how to cook each common vegetable, juicy chicken, onions, garlic, thickening, too salty or spicy, butter vs oil, resting meat, eggs, pancakes, dried beans, tofu, fresh pasta, soup, stew, chili, herbs and spices, stock, gravy, vinaigrette |
+| `healthy.py` | where to start cooking healthier, one balanced meal or plate, less sugar and natural sweeteners in baking, healthier baking, oven-frying instead of deep-frying, less oil, less salt, nutrient-friendly methods, the healthiest oil, frozen vegetables, sneaking in vegetables, general healthy swaps, lighter versions of a named dish |
+| `swaps.py` | single-ingredient swaps with ratios: sour cream, mayo, heavy cream, oil in baking (applesauce), rice, pasta, breadcrumbs, wine, milk, whole-wheat flour, brown and powdered sugar, cornstarch |
 
 `_shared.py` holds `NOT_FOOD_FOR` (pets, babies, pregnancy: "can dogs eat boiled eggs?" is not
 a cooking question) and `is_yesno(turn)`, used by answers that open with "Yes," only for yes/no asks.
@@ -28,8 +30,12 @@ Conventions:
   list of any entry whose answer is a method. Without it, round 2 changed 12 val replies (9 slightly
   worse); with it, none. "Making pasta tonight" means a dish, so only dough phrases ("fresh pasta",
   "pasta dough") reach the fresh-pasta entry.
-- Meal ideas, healthy cooking, cooking shows and family recipes are task #37, not here. Those
-  entries are where idea asks should land.
+- Healthy-cooking entries stay off list asks ("what are some healthy dinner ideas?"): the examples
+  rows answer those. They answer "where do I start", "how do I make X healthier" and one-meal asks.
+  Specific entries (less sugar, oven-fry, less oil, one ingredient) beat the general ones through
+  `not` lists on the general entries, not through weight.
+- Comments and docstrings must not quote example prompts: the gate flagged invented ones that
+  matched eval text. Describe the intent instead.
 
 Near misses worth keeping in tests: grilling someone with questions, cooking up a plan, car oil,
 essential oils, Turkey the country, browser cookies, icing an injury, quitting smoking, cast iron
