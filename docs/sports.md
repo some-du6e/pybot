@@ -60,3 +60,20 @@ Races: `5k` (with parkrun, fun runs, couch to 5k), `10k`, `half_marathon` and `m
 `individual_sports.py`, so a first-5K plan is not a 16-week marathon plan; their `format` cells also say how long
 getting ready takes, since "how long will it take" can mean either. Motivation and bounce-back asks from a coach or
 captain ("motivate my teammates", "team morale") get `motivation_team` and `bounce_back_team`.
+
+Playing side (task #45):
+- `pybot/modules/sports_injuries.py` answers named injuries from `INJURIES` in `knowledge/sports/injuries.py`
+  (tennis and golfer's elbow, jammed finger, ankle sprain, ACL, MCL, meniscus, hamstring, groin, calf, concussion,
+  turf toe, stress fracture, jumper's knee, Osgood-Schlatter, Sever's...) at 0.84, by the ask: what, treat, prevent,
+  time, play. Body part + sport + pain word infers one ("my elbow hurts after tennis", 0.80). Abbreviations are
+  `weak` and need a context word ("UCL" is also the Champions League). Running injuries stay in fitness.
+- Game-day food: `nutrition` splits by when (`_nutrition_kind`: before, breakfast, night before, between games,
+  after, team snacks, everyday diet); `hydration` covers water and sports drinks, also as "sports drinks or water?".
+  Bulking, party food and spectators stand down. On dev, a short before-plus-refuel answer beat a longer one.
+- `formations` cells (soccer, basketball, football, volleyball, hockey) and soccer `formation_codes` ("What is a
+  4-2-3-1?") live in `knowledge/sports/playing.py`. Codes are weak names: "4 + 4 / 2" normalizes to "4 4 2".
+- Positions name their sport (point guard, libero, goaltender, wicketkeeper...), so "I'm a point guard. How do I
+  dribble better?" gets basketball's skill row.
+- An event named before "How does it work?" (Ryder Cup, Super Bowl, Stanley Cup) answers with its glossary entry,
+  not the parent sport's rules.
+- First eval: dev -0.02, val +0.14; 3 of 1198 replies changed. Most playing-side asks are not in dev or val.

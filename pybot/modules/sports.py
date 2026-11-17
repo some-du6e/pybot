@@ -586,10 +586,10 @@ GENERIC = {
                    "recreational league, build fitness gradually with two or three sessions a week, warm up well, and "
                    "judge your progress against yourself, not against people who started as kids."),
     # What to eat and drink, by when (_nutrition_kind picks the key): before is the default.
-    "nutrition": ("Eat a familiar meal that's mostly carbs with some lean protein two to four hours before you play, "
-                  "like pasta with chicken, a turkey sandwich, or oatmeal with a banana. If you're hungry closer to "
-                  "the start, have a small snack 30 to 60 minutes before, like a banana, a granola bar or crackers, "
-                  "save fatty, high-fiber and spicy food for afterwards, and sip water through the day."),
+    "nutrition": ("Have a carb-rich meal with a little lean protein two to four hours before, like pasta with "
+                  "chicken, a turkey sandwich or oatmeal with a banana, then a light snack such as a banana or a "
+                  "granola bar about an hour before if you're hungry. Sip water through the day, and refuel with "
+                  "carbs and protein within an hour of finishing."),
     "nutrition_breakfast": ("Have breakfast two to three hours before the start: oatmeal with a banana and honey, toast "
                             "or a bagel with peanut butter, or eggs on toast with fruit, plus a glass of water. For an "
                             "early start, a lighter snack like a banana or yogurt an hour before beats a big meal, and "
