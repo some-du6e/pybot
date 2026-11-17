@@ -665,6 +665,15 @@ ENTRIES = [
                  "the Beast, You've Got a Friend in Me, Let It Go, How Far I'll Go, Remember Me and We Don't Talk About "
                  "Bruno, the biggest Disney hit in decades."],
      "ask": "Is this for a sing-along or a party playlist?"},
+    {"id": "ent.qualified.ballets",
+     "any": ["ballet", "ballets"],
+     "also": [_LISTY + ["for beginners", "first ballet", "start with", "to see"]],
+     "not": ["lesson*", "class*", "learn*", "dancing", "dancer*", "shoes", "how to", "barre", "flats", "workout*",
+             "expect", "wear", "etiquette", "how long"],
+     "answers": ["The Nutcracker is the classic first ballet, with Tchaikovsky's famous music, and Swan Lake, Sleeping "
+                 "Beauty, Giselle, Romeo and Juliet and Don Quixote are the other great starters: story ballets with "
+                 "music you already know are the easiest way in."],
+     "ask": "Is there a company performing near you?"},
     {"id": "ent.qualified.musicals",
      "any": _rows(_MUSICALS),
      "also": [["musical", "musicals", "broadway show*", "west end show*", "broadway"], _LISTY],

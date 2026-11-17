@@ -46,6 +46,12 @@ VENUES = [
          "records": "The biggest concert crowd on record is Rod Stewart's free New Year's Eve show on Copacabana Beach in "
                     "Rio in 1994, with about 3.5 million people, and Madonna drew about 1.6 million to the same beach in "
                     "2024. Taylor Swift's Eras Tour is the highest-grossing tour ever, at over $2 billion.",
+         "leave_early": "Leaving during the encore or the last song is the classic way to beat the crowds and traffic, and "
+                        "nobody minds if you slip out quietly. Big shows usually end on the biggest hit, so a look at the "
+                        "tour's setlist on setlist.fm tells you when you're near the end.",
+         "sing_along": "Yes, singing along is half the fun at a concert, and artists often hold the mic out to the crowd "
+                       "for the big chorus. Just keep it to the songs everyone knows, rather than shouting over the quiet "
+                       "moments.",
          "worth": "For most people a concert is worth it: hearing an artist you love live, with the whole crowd singing "
                   "along, is something streaming can't match. Pick seats with a clear view, get there for the headliner, "
                   "and go with friends who love the music too.",

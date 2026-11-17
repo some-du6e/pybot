@@ -80,6 +80,11 @@ ASPECTS = [
                r"|your|a|the) phones?|phones? (allowed|out|on|off|during)"),
     ("hearing", r"ear ?plugs?|ear defenders?|ear protection|protect (my|your|their) (ears|hearing)|hearing|too loud"
                 r"|how loud|loud|decibels?|tinnitus|ears (ring|ringing|hurt)"),
+    ("leave_early", r"leave (\w+ ){0,2}(at|during|before) (the )?(intermission|interval|end|encore|curtain call)|leav(e|ing) early"
+                    r"|walk(ing)? out|leave (in|during) the middle|step out"),
+    ("sing_along", r"sing(ing)? along|sing with (the )?(cast|band|crowd|singers?)|join in (the )?singing"),
+    ("language", r"(understand|speak|know) (italian|german|french|russian|the language)|surtitles|supertitles|subtitles"
+                 r"|in english|translat\w*"),
     ("applause", r"clap|claps|clapping|applaud\w*|applause|standing ovations?|curtain calls?|when (to|do (i|you|we|people)"
                  r"|should (i|we)) (cheer|clap)|bravo"),
     ("submit", r"submit\w*|submission\w*|(get|getting) (my|a|our) (\w+ )?(film|movie|short|documentary)s? (in|into|accepted"
@@ -129,14 +134,14 @@ ASPECTS = [
                 r"|pre sale|resale|sold out|ticketmaster|scalpers?|fake tickets?|tickets?"),
     ("length", r"how long|how many hours|how many days (should|do|does|will|would|is|are)|running time|run time|runtime|duration|what time (does|do|will) (it|the show"
                r"|the concert|they|\w+) (end|finish|get out|let out)|how late"),
+    ("etiquette", r"etiquette|rules|polite|rude|manners|unwritten|dos and donts|do s and don ts|what not to do"
+                  r"|(allowed|ok|okay|acceptable|appropriate) to|not allowed|frowned upon|talk(ing)? during"
+                  r"|leave (early|during)|get up during|kick(ing)? (my|the) seat"),
     ("intermission", r"intermissions?|interval|(a |the )?break (in|during) the (show|middle|performance)|halfway break"),
     ("group", r"how many (people|players|of us|friends|persons)|group size|(big|large|small) groups?|team size"
               r"|minimum (players|people)|players"),
     ("dress", r"dress code|dress up|dressed up|formal|black tie|tuxedo|gown|(what|how) (should|do|to|can|would|must)"
               r" (i |we |you )?(wear|dress)|what to wear|wear|outfits?|attire|clothes|clothing"),
-    ("etiquette", r"etiquette|rules|polite|rude|manners|unwritten|dos and donts|do s and don ts|what not to do"
-                  r"|(allowed|ok|okay|acceptable|appropriate) to|not allowed|frowned upon|talk(ing)? during"
-                  r"|leave (early|during)|get up during|kick(ing)? (my|the) seat"),
     ("how_it_works", r"how (does|do|did|would|will) (it|they|this|that|an? [a-z ]{1,25}|the [a-z ]{1,25}|[a-z]+ [a-z]+)"
                      r" work|how (are|is) (\w+ ){0,3}(designed|built|engineered|tested)|how (it|they|this) works?"
                      r"|what (happens|goes on|do you do|do they do|will i do) (at|in"
@@ -165,7 +170,7 @@ ASPECTS = [
     ("bring", r"bring|pack|packing|take with|what to take|(what|anything) (should|do|must) (i|we) take|essentials"
               r"|checklist|what do (i|we) need|what (will|would) (i|we) need|need to (bring|have|take)"),
     ("first_time", r"first (time|ever|visit|trip|concert|festival|show|musical|play|gig|opera|ballet)|never been"
-                   r"|never (gone|went|attended|seen|visited|done)|beginners?|newbie|new to|(i|we) have not been"),
+                   r"|never (gone|went|attended|seen|visited|done)|newbie|new to|(i|we) have not been"),
     ("tips", r"tips|tip|advice|hacks?|tricks|pointers|anything (i|we) should know|what (should|do|must) (i|we) (know"
              r"|keep in mind|do)|things to (know|keep in mind)|help me (navigate|plan|prepare|get ready|out)"
              r"|navigat\w*|make the most of|get the most out of|prepar\w*|plan (my|our|the) (day|visit|trip)"

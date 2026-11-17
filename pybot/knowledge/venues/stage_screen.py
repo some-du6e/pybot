@@ -45,10 +45,27 @@ VENUES = [
                       r"(a|the) play (date|dates|area|room|kitchen|mat|pen|yard|ground|time|group|structure|set|station)"],
      "keywords": ["theater", "theaters", "theatre", "theatres", "broadway", "west", "musicals", "musical", "stage",
                   "play", "plays", "opera", "operas", "ballet", "playhouse"],
-     "elsewhere": ["etiquette", "length", "tickets", "food", "dress"],
-     # Cheap and discount tickets: pybot/knowledge/entertainment/stage.py
-     "defer": {"cost": r"cheap\w*|discount\w*|save money|saving money|lotter(y|ies)|rush tickets?|tkts|deals?"},
+     "elsewhere": ["etiquette", "length", "tickets", "dress"],
+     # Cheap and discount tickets and bringing snacks in: pybot/knowledge/entertainment/stage.py
+     "defer": {"cost": r"cheap\w*|discount\w*|save money|saving money|lotter(y|ies)|rush tickets?|tkts|deals?",
+               "food": r"bring|own (food|snacks|drinks)|outside (food|drinks)|snacks? (in|into)|sneak|allowed",
+               # first visits to the ballet, opera and symphony: pybot/knowledge/entertainment/outings.py, stage.py
+               "first_time": r"ballets?|operas?|symphon\w*|orchestras?|philharmonic"},
      "cells": {
+         "food": "Book a pre-theater dinner about two and a half hours before curtain: most theaters sit in dining "
+                 "districts, and many nearby restaurants have quick pre-theater menus. Eat on the lighter side for a long "
+                 "show, and the theater bar sells drinks and snacks for intermission.",
+         "history": "Broadway grew up around New York's Times Square in the late 1800s, and its golden age of musicals came "
+                    "in the 1940s and 1950s with Oklahoma!, South Pacific and West Side Story. Today its 41 theaters sell "
+                    "about 12 million tickets a season.",
+         "leave_early": "It's fine to slip out at intermission if you need to, though staying is kinder to the cast. Avoid "
+                        "leaving mid-scene; if you must, wait for applause or a scene change and go quietly by the nearest "
+                        "aisle.",
+         "sing_along": "Save it for the car: singing along during the show distracts the people around you and drowns out "
+                       "the cast, though some shows invite the audience in at the curtain call. Clapping and cheering after "
+                       "songs is always welcome.",
+         "language": "No need: opera houses show translated surtitles above the stage or on seat-back screens, so you can "
+                     "follow every line in English. Reading a short synopsis beforehand makes it even easier.",
          "cost": "Broadway tickets usually cost about $80 to $200, and premium seats for hits like Hamilton can top "
                  "$300, while touring shows and regional theaters are often $40 to $100 and community theater $15 to "
                  "$30. Rush tickets, lotteries and the TKTS booth cut prices a lot.",

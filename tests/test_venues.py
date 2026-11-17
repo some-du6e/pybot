@@ -73,6 +73,13 @@ CASES = [
     ("My mom doesn't like rides. What else is there to do at a theme park?", "theme_park.besides_rides", "shows"),
     ("How do roller coasters work without an engine?", "theme_park.how_it_works", "gravity"),
     ("Why do roller coasters give you butterflies in your stomach?", "theme_park.stomach", "weightless"),
+    ("Is it rude to leave a play at intermission?", "theater.leave_early", "intermission"),
+    ("Where should we eat before a Broadway show?", "theater.food", "pre-theater"),
+    ("Can I sing along at a musical?", "theater.sing_along", "cast"),
+    ("Do I need to speak Italian to enjoy the opera?", "theater.language", "surtitles"),
+    ("How did Broadway get started?", "theater.history", "Times Square"),
+    ("Is it okay to sing along at a concert?", "concert.sing_along", "chorus"),
+    ("Can I leave a concert early to beat the traffic?", "concert.leave_early", "encore"),
     # a time word alone does not make it a live ask
     ("How early should I get to the amusement park this weekend?", "theme_park.arrive", "opening"),
     ("What should I bring to a water park this weekend?", "water_park.bring", "swimsuit"),
@@ -134,6 +141,9 @@ NOT_VENUES = [
     "Is Disneyland busy right now?",
     "Who won the Palme d'Or this year?",
     "What are the dates for Glastonbury this year?",
+    "What should I expect at the ballet?",
+    "I'm going to the opera for the first time. Any tips?",
+    "Can I bring snacks into the theater?",
 ]
 
 

@@ -145,6 +145,13 @@ TERMS = [
      "def": "The Phantom of the Opera is Andrew Lloyd Webber's musical about a masked genius haunting the Paris Opera "
             "House who falls for the singer Christine. It's Broadway's longest-running show, from 1988 to 2023, and "
             "still plays in London."},
+    {"term": "intermission", "aka": ["intermissions"],
+     "def": "An intermission is a break of about 15 to 20 minutes between the acts of a play, musical, opera or ballet, "
+            "usually around the halfway point, when you can stretch, use the restroom or grab a drink."},
+    {"term": "tony awards", "aka": ["tonys", "the tonys", "tony award", "the tony awards"],
+     "def": "The Tony Awards are Broadway's top honors, given every June since 1947 for the season's best plays, "
+            "musicals, actors, directors and designers. The Producers holds the record with 12 wins, and Hamilton earned "
+            "a record 16 nominations."},
     # people
     {"term": "steven spielberg", "aka": ["spielberg"],
      "def": "Steven Spielberg is one of the most successful film directors ever, behind Jaws, E.T., the Indiana Jones "
