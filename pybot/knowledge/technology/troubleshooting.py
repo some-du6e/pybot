@@ -221,7 +221,7 @@ ENTRIES = [
      "not": ["closet*", "garage", "kitchen", "room", "house", "home", "apartment", "car", "suitcase", "luggage",
              "basement", "attic", "shed", "unit", "furniture", "food", "fridge", "freezer", "toys", "clothes",
              "buy", "buying", "how much storage", "which phone", "enough", "64gb", "128gb", "256gb", "512gb",
-             "1tb"],
+             "1tb", "storage device*", "type* of", "kind* of", "sort* of"],
      "answers": ["Check what's using the space in Settings > General > iPhone Storage, or Settings > Storage on "
                  "Android; it's usually photos, videos and message attachments. Back up photos to Google Photos "
                  "or iCloud and remove the local copies, delete apps you don't use (or let the phone offload "
