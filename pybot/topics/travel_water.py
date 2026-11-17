@@ -1,5 +1,5 @@
 """Fallback topics for water trips (task #563): snorkeling and its sea life, when no module has a real answer.
-Before, "snorkeling" fell into the snoring topic through its "snor*" stem."""
+Before, "snorkeling" fell into the snoring topic through its "snor*" stem (now a senses.PREFIX_EXCEPTIONS row)."""
 
 TOPICS = [
     {"id": "travel.snorkeling",

@@ -842,6 +842,7 @@ PREFIX_EXCEPTIONS = {
     "scam": "scampi scamper scampered",
     "sketch": "sketchy",
     "skip": "skipper skippers",
+    "snor": "snorkel snorkels snorkeling snorkelling snorkeled snorkelled snorkeler snorkelers",
     "spoil": "spoiler spoilers",
     "stain": "stainless",
     "taxi": "taxing taxidermy taxidermist taxidermists",
