@@ -82,5 +82,35 @@ class SportsOpinions(unittest.TestCase):
             self.assertNotIn(".take", ask(msg).note or "", msg)
 
 
+class NationsAndTeams(unittest.TestCase):
+    def test_nations(self):
+        for msg, note in (("Which country is best at table tennis?", "table_tennis.nations"),
+                          ("I'm taking up judo. Which country is the best at Olympic judo?", "martial_arts.nations"),
+                          ("Which nation dominates archery?", "archery.nations"),
+                          ("I'm a big hockey fan. Which country is the best at hockey?", "hockey.nations"),
+                          ("I'm a basketball fan. Which NBA team is the best?", "basketball.teams")):
+            r = ask(msg)
+            self.assertEqual((r.module, r.note), ("sports", note), "%s -> %s" % (msg, r.text[:80]))
+
+    def test_host_still_host(self):
+        for msg in ("Which country will host the next World Cup?", "Which city hosted the 2012 Olympics?"):
+            self.assertTrue(ask(msg).note.endswith(".host"), msg)
+
+
+class MoreFacts(unittest.TestCase):
+    def test_swimming_and_games(self):
+        for msg, note, needle in (
+                ("I want to start swimming laps. What is the fastest swimming stroke?", "swimming.fact", "freestyle"),
+                ("Which swimming stroke is the hardest to learn?", "swimming.fact", "butterfly"),
+                ("I'm getting into archery. What is the Olympic archery distance?", "archery.fact", "70 meters"),
+                ("How high is the highest Olympic diving board?", "olympics.fact", "10 m")):
+            r = ask(msg)
+            self.assertEqual((r.module, r.note), ("sports", note), "%s -> %s" % (msg, r.text[:80]))
+            self.assertIn(needle.lower(), r.text.lower(), msg)
+
+    def test_basketball_rules_say_the_object(self):
+        self.assertIn("hoop", ask("My niece wants to learn basketball. How do you play it?").text)
+
+
 if __name__ == "__main__":
     unittest.main()

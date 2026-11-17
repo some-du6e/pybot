@@ -153,3 +153,15 @@ Bare asks, popular lists, thin sports, comparisons (task #45, L0b-w4):
 - One val Sports prompt is an advice-typed learn statement about basketball (no question mark) answered by
   the overview plus "What would you like to know...", and it scores about 0.4 below the plain ask-for-details
   reply. Not changed (one prompt); worth a look if more evidence turns up.
+- `nations` aspect ("Which country is best at table tennis?", "Which nation dominates archery?") with cells in
+  `top_nations.py`; sports without one fall back to `teams`. The `host` regex used to take "which country is best
+  at X" ("which country is" matched); it now skips best/strongest/most. "Which NBA team is the best?" is `teams`.
+- Glossary: a sport word before a term ("a hockey goalie", "a basketball rebound") resolves the term when its entry
+  is about that sport (`_SPORT_WORD` in modules/glossary.py), so "a hockey period" can't get a punctuation entry.
+  `sports_hockey.py` also has slang (dangle, snipe, bar down, chirp, celly), gear with `use` texts (neck guard, shin
+  guards, breezers, cage), trophies, junior and pro leagues, field hockey terms and hockey's cousins.
+- Switching off the module's cells by aspect, then by sport (Nov 17): `baseball.rules` helps two val Sports prompts,
+  and `basketball.rules` hurt a val Hobbies prompt because it never said what the game is. Leading the rules cell
+  with the object of the game (two teams of five, shoot through the hoop, 2 or 3 points) moved it +0.40. Other
+  sports' rules cells may lack the object too.
+- The val hockey prompt is a `definition` ask; 230 hockey terms and rows did not reach it.

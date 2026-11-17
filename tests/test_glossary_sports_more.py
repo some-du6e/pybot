@@ -50,6 +50,16 @@ class SportsGlossaryMore(unittest.TestCase):
         ("What is the paint in basketball?", "three seconds"),
         ("What's a flagrant foul?", "excessive"),
         ("I play pickup basketball at the park. What's a charge?", "offensive foul"),
+        # a sport word in front of the term, slang, gear, trophies
+        ("What does a hockey goalie do?", "goalie"),
+        ("What is a hockey period?", "20 minutes"),
+        ("What is a basketball rebound?", "missed shot"),
+        ("My son just started hockey. What does bar down mean?", "crossbar"),
+        ("I'm new to hockey. What is a neck guard used for?", "throat"),
+        ("What are hockey breezers?", "padded shorts"),
+        ("What is the Hart Trophy?", "MVP"),
+        ("I'm getting into field hockey. What is a penalty corner?", "backline"),
+        ("What is the PWHL?", "Women's"),
     ]
 
     def test_definitions(self):
@@ -64,7 +74,7 @@ class SportsGlossaryMore(unittest.TestCase):
                     "What is a block in Minecraft?", "What does steal mean in poker?", "What is a pick?",
                     "What is an apple turnover?", "What is a charge on my credit card?",
                     "What is interference in physics?", "What is a floater in my eye?", "What's a bonus at work?",
-                    "What is a skeleton made of?"):
+                    "What is a skeleton made of?", "What is a period in grammar?", "What is a curve in math?"):
             r = ask(msg)
             self.assertFalse(r.module == "glossary" and any(w in r.text.lower() for w in (
                 "hockey", "basketball", "olympic", "nba")), (msg, r.text))

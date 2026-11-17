@@ -148,17 +148,18 @@ SPORTS = [
      ]},
     {"id": "swimming",
      "facts": [
-         ([r"fastest (\w+ ){0,3}(stroke|strokes|style|swim)"],
+         ([r"fastest (\w+ ){0,3}(stroke|strokes|style|swim)", r"(stroke|strokes|style) (is|are) (the )?fastest"],
           "Freestyle, or front crawl, is the fastest stroke, which is why swimmers choose it in freestyle races, with "
           "butterfly second, backstroke third and breaststroke the slowest. Front crawl is also the most efficient "
           "for fitness laps."),
-         ([r"slowest (\w+ ){0,3}(stroke|strokes|style)"],
+         ([r"slowest (\w+ ){0,3}(stroke|strokes|style)", r"(stroke|strokes|style) (is|are) (the )?slowest"],
           "Breaststroke is the slowest of the four racing strokes, since the arms and legs recover underwater, but "
           "it's the easiest to learn and lets you keep your head up to look around."),
-         ([r"(hardest|most difficult|toughest) (\w+ ){0,3}(stroke|strokes|style)"],
+         ([r"(hardest|most difficult|toughest) (\w+ ){0,3}(stroke|strokes|style)",
+           r"(stroke|strokes|style) (is|are) (the )?(hardest|most difficult|toughest)"],
           "Butterfly is usually called the hardest stroke: it takes strong shoulders, a two-beat dolphin kick and "
           "precise timing to keep the body rolling forward, so most swimmers learn it last."),
-         ([r"(easiest|simplest) (\w+ ){0,3}(stroke|strokes|style)"],
+         ([r"(easiest|simplest) (\w+ ){0,3}(stroke|strokes|style)", r"(stroke|strokes|style) (is|are) (the )?(easiest|simplest)"],
           "Breaststroke is usually the easiest stroke for beginners, since you can keep your head above water, with "
           "backstroke a close second because breathing is never a problem. Freestyle comes next, once you can "
           "breathe to the side."),
