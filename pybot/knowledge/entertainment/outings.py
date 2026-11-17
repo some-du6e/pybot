@@ -172,6 +172,67 @@ ENTRIES = [
                  "Dumbo, Peter Pan's Flight, It's a Small World and Winnie the Pooh are classics. Check height "
                  "limits before you go, use rider switch so adults can take turns on the big rides, and plan the "
                  "day around naps."]},
+    {"id": "ent.outings.theme_park_food",
+     "any": ["own food", "outside food", "bring food", "bring snacks", "bring our own", "bring my own", "pack a lunch",
+             "packed lunch", "bring a cooler", "bring lunch", "picnic"],
+     "also": [["theme park*", "amusement park*", "disney*", "universal", "six flags", "water park*", "legoland",
+               "cedar point", "the park", "parks"]],
+     "not": ["dog park*", "national park*", "state park*", "car park*"],
+     "answers": ["Most theme parks let you bring snacks and sealed water, and Disney's parks allow your own food and "
+                 "non-alcoholic drinks, even a small soft cooler, as long as there's no glass. Some parks allow only "
+                 "baby food and medical needs, so check the park's website; packing lunch saves a lot, since park "
+                 "meals cost $15 to $25 each."]},
+    {"id": "ent.outings.zoo_with_kids",
+     "any": ["zoo", "zoos", "aquarium", "safari park", "wildlife park"],
+     "also": [["tips", "kids", "children", "toddler*", "family", "first time", "plan*", "bring", "visit", "expect"]],
+     "not": ["job", "work at", "volunteer*", "ethic*", "cruel", "animal rights", "keeper", "zookeeper", "pet"],
+     "answers": ["Go early, when the animals are most active and it's cooler, grab a map to plan around feeding times "
+                 "and keeper talks, and let the kids pick a few must-see animals. Pack water, snacks, sunscreen and a "
+                 "stroller for little ones, and plan a break at the playground or splash area."],
+     "ask": "How old are the kids?"},
+    {"id": "ent.outings.symphony",
+     "any": ["symphony", "orchestra", "classical concert*", "classical music concert*", "philharmonic",
+             "chamber music concert*"],
+     "also": [["first time", "etiquette", "expect", "tips", "rules", "clap", "applaud", "wear", "know", "never been"]],
+     "answers": ["Arrive 15 minutes early, silence your phone, and hold your applause until the whole piece ends: most "
+                 "works have several movements with pauses between them, and the program lists them. Smart casual "
+                 "is fine, and if you're unsure when to clap, wait until the conductor lowers their arms and turns "
+                 "around."]},
+    {"id": "ent.outings.ballet",
+     "any": ["ballet", "ballets"],
+     "also": [["first time", "expect", "tips", "etiquette", "know", "never been", "good for", "which", "recommend*",
+               "start"]],
+     "not": ["class", "classes", "lesson*", "dancer", "dancing", "shoes", "flats", "barre", "workout"],
+     "answers": ["A ballet tells its story through dance and music alone, so read the synopsis in the program first. "
+                 "Arrive early, silence your phone, applaud after big solos and at the curtain call, and wear smart "
+                 "casual clothes. The Nutcracker, Swan Lake and Giselle are wonderful first ballets."]},
+    {"id": "ent.outings.group_activity",
+     "any": ["group of friends", "group activit*", "big group", "with friends", "friends group", "group outing*",
+             "group of us", "bunch of friends"],
+     "also": [["activity", "activities", "something fun", "things to do", "fun ideas", "outing", "what can we do",
+               "what should we do", "day out"]],
+     "not": ["game", "games", "trip", "vacation", "travel", "kids", "children", "work", "coworkers", "team building"],
+     "answers": ["Great group activities are an escape room, bowling or mini golf, a trivia or karaoke night, a cooking "
+                 "class, axe throwing, go-karts, a hike and picnic, or a game night at home with Codenames and "
+                 "Jackbox."],
+     "ask": "How many of you are there, and what's the budget?"},
+    {"id": "ent.outings.karaoke_gear",
+     "any": ["karaoke"],
+     "also": [["equipment", "machine", "speaker*", "microphone*", "mic", "mics", "set up", "setup", "app", "apps",
+               "at home", "need"]],
+     "not": ["bar", "bars", "song", "songs", "sing"],
+     "answers": ["You need a screen, the tracks and microphones: karaoke videos on YouTube or an app like KaraFun on a "
+                 "smart TV, plus a Bluetooth karaoke speaker with two wireless mics, covers it for under $100. A "
+                 "console sing-along game works too, and print a song list so nobody hogs the remote."]},
+    {"id": "ent.outings.vinyl_collecting",
+     "any": ["vinyl", "vinyl records", "record collection", "collecting records", "record player*", "turntable*",
+             "lp", "lps"],
+     "also": [["start", "starting", "begin*", "collect*", "where", "first", "tips", "get into", "new to"]],
+     "answers": ["Start with a decent turntable that has a built-in preamp, like the Audio-Technica AT-LP120X, and "
+                 "powered speakers, then buy records you'll actually play: albums you love new, and classics from used "
+                 "record shops and thrift stores. Store them upright away from heat, and clean them with a "
+                 "carbon-fiber brush."],
+     "ask": "What kind of music do you want to collect?"},
     # ---- concerts and festivals ----
     {"id": "ent.outings.concert_bring",
      "any": _CONCERT + ["first concert"],

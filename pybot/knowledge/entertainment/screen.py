@@ -330,6 +330,15 @@ ENTRIES = [
      "answers": ["Twitch is a live-streaming site, owned by Amazon since 2014, where people broadcast themselves "
                  "playing video games, chatting, making music or art while viewers watch and talk in a live chat. "
                  "It's free to watch, and streamers earn from subscriptions, Bits (tips) and ads."]},
+    {"id": "ent.screen.fake_news",
+     "any": ["fake news", "misinformation", "disinformation", "fake stories", "fake posts", "hoax*", "false news",
+             "fake articles", "fake headlines"],
+     "also": [["spot", "tell", "check", "know if", "recognize", "identify", "avoid", "deal with", "how can i", "how do i",
+               "what can i do", "fact check*"]],
+     "answers": ["Check who posted it and whether trusted outlets like Reuters, AP or the BBC report the same story, "
+                 "read past the headline to the date and source, and be wary of posts built to make you angry. "
+                 "Reverse-search suspicious photos with Google Lens, and look claims up on Snopes or PolitiFact before "
+                 "you share."]},
     {"id": "ent.screen.cut_back_scrolling",
      "any": ["tiktok", "instagram", "social media", "scrolling", "doomscroll*", "reels", "youtube shorts", "youtube",
              "twitter", "facebook", "snapchat", "reddit"],
