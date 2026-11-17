@@ -93,7 +93,8 @@ CASES = [
     # statements: "I'm looking for information about X.", "I'm a big fan of X."
     ("I'm looking for information about soccer cleats.", "soccer.equipment"),
     ("I'm looking for some info on tennis rackets for kids.", "tennis.equipment"),
-    ("I'm interested in learning more about sumo wrestling.", "sumo.overview"),
+    # "I'm interested in learning more about sumo wrestling." is the glossary's "about" ask now.
+    ("How do you win a sumo match?", "sumo.scoring"),
     ("I'm looking for information about the Winter Olympics.", "winter_olympics.overview"),
     ("I'm a big fan of Formula 1 racing.", "formula1.fan"),
     ("I'm looking for information about youth soccer leagues.", "soccer.join_league"),

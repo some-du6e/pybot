@@ -368,7 +368,8 @@ FALLBACK = {"famous": "goat", "goat": "famous", "learn_time": "beginner", "impro
             "frequency_train": "training", "dimensions": "format", "etiquette": "spectator",
             "speed": "records", "wear": "equipment", "equipment": "wear",
             "muscles": "benefits", "first_time": "beginner", "nutrition_breakfast": "nutrition",
-            "nutrition_night": "nutrition", "nutrition_during": "nutrition", "hydration": "nutrition"}
+            "nutrition_night": "nutrition", "nutrition_during": "nutrition", "hydration": "nutrition",
+            "scoring": "rules"}
 
 # Worries a bare follow-up ("Is that okay?", "Can I still be good?") is about, ahead of "I want to start".
 CONCERNS = ("fear", "swim_skill", "height", "fitness_level", "late_start")
