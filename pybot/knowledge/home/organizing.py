@@ -192,4 +192,74 @@ ENTRIES = [
                  "by height for neat rows. Stand most books upright, stack a few on their sides to break up the line, "
                  "and leave about a third of each shelf for a plant, a framed photo or a small object. Donate books you "
                  "won't reread, and keep the ones you reach for most at eye level."]},
+
+    {"id": "home.organize.fridge",
+     "any": ["fridge", "refrigerator", "freezer", "chest freezer", "fridges"],
+     "also": [ORGANIZE + ["storage", "store things", "where should i put", "what goes where", "which shelf"]],
+     "not": ["clean*", "smell*", "stink*", "temperature", "how long", "leftovers last", "safe", "breast milk",
+             "mini fridge", "dorm", "car"],
+     "answers": ["Keep leftovers, drinks and ready-to-eat food on the upper shelves, raw meat and fish on the bottom shelf "
+                 "in a container so nothing drips, and fruit and vegetables in separate drawers. The door is the "
+                 "warmest spot, so use it for condiments rather than milk. Clear bins group small things, and moving "
+                 "older food to the front cuts waste."]},
+    {"id": "home.organize.bathroom",
+     "any": ["bathroom", "bathrooms", "small bathroom"],
+     "also": [ORGANIZE + ["storage", "store", "shelves", "shelving", "more space", "countertop", "counter"]],
+     "not": ["clean*", "mold", "mould", "mildew", "remodel*", "renovat*", "paint*", "under the sink", "under my sink",
+             "under the bathroom sink", "under my bathroom sink", "vanity", "decor*", "toddler", "potty", "bathroom break",
+             "public", "work", "office", "school", "guest bathroom*", "look bigger", "look nicer"],
+     "answers": ["Clear the counter down to daily essentials, then give everything else a place: drawer dividers for "
+                 "makeup and grooming tools, clear bins under the sink, and an over-the-toilet shelf or floating "
+                 "shelves for towels. Add hooks on the back of the door and a shower caddy for bottles, and toss "
+                 "expired products and medicines every six months."]},
+    {"id": "home.organize.desk",
+     "any": ["desk", "desks", "desk drawer*", "workspace", "work space", "study desk"],
+     "also": [ORGANIZE + ["clear off", "clean up", "messy desk", "piles"]],
+     "not": ["office chair", "standing desk", "help desk", "front desk", "reception", "digital", "desktop", "files",
+             "email*", "inbox", "calendar", "schedule", "time", "tasks", "to do", "week", "day", "workflow", "team",
+             "code"],
+     "answers": ["Clear everything off, then put back only what you use daily: the computer, a lamp, a notebook and a cup "
+                 "of pens. Give the rest a home in drawer organizers or a small set of drawers, use a monitor riser or "
+                 "wall shelf to free up surface space, and tame cables with clips or a tray under the desk. A "
+                 "two-minute clear-off at the end of each day keeps it that way."]},
+    {"id": "home.organize.laundry_room",
+     "any": ["laundry room", "laundry area", "laundry closet", "utility room", "laundry space", "laundry nook"],
+     "also": [ORGANIZE + ["storage", "store", "ideas", "shelves", "shelving", "make it", "better", "functional",
+                          "small"]],
+     "not": ["tell me about", "what is a laundry room", "what is a utility room", "smell*", "musty", "mold", "mould",
+             "remodel*", "paint*", "flood*", "leak*"],
+     "answers": ["Get everything off the floor: a shelf or cabinet above the machines for detergent and supplies, a slim "
+                 "rolling cart for the gap between the washer and dryer, and a fold-down or wall-mounted drying rack. "
+                 "Add a tension rod or hooks for hanging clothes, separate hampers for lights, darks and delicates, "
+                 "and a small bin for lint and a jar for whatever turns up in pockets."]},
+    {"id": "home.organize.spices",
+     "any": ["spice*", "spice rack*", "spice drawer*", "spice cabinet*", "spice jars", "seasonings"],
+     "also": [ORGANIZE + ["storage", "store them", "where to keep", "where should i keep", "rack", "drawer"]],
+     "not": ["cook*", "recipe*", "which spices", "what spices", "essential spices", "basic spices", "expire*",
+             "how long", "fresh", "taste", "flavor*", "spicy", "spice up", "spice girls", "pumpkin spice", "blend*",
+             "substitute*", "relationship", "love life", "routine", "life"],
+     "answers": ["Keep them in one spot near the stove but not right above it, since heat and steam fade spices. A drawer "
+                 "insert that lays jars on their sides, a tiered riser or lazy Susan in a cabinet, or a rack on the "
+                 "inside of a door all let you see every label. Label the lids if they live in a drawer, sort them "
+                 "alphabetically or by cuisine, and replace ground spices every year or two."]},
+    {"id": "home.organize.shoes",
+     "any": ["shoes", "shoe", "sneakers", "boots", "shoe collection", "footwear"],
+     "also": [ORGANIZE + ["storage", "store", "rack", "pile", "piles", "everywhere", "too many", "by the door"]],
+     "not": ["buy", "wear", "outfit", "running shoes", "clean*", "smell*", "stink*", "size", "fit", "break in",
+             "polish*", "waterproof*", "travel*", "suitcase", "pack", "packing", "trip", "donate my"],
+     "answers": ["Keep the pairs you wear most on a rack or in a cubby by the door, with a tray under it for wet boots, and "
+                 "store the rest on closet shelves, an over-the-door organizer or clear stackable boxes with the toes "
+                 "facing out. Put off-season shoes up high or under the bed, and donate any pair you haven't worn in a "
+                 "year."]},
+    {"id": "home.organize.basement",
+     "any": ["basement", "attic", "crawl space", "storage room", "loft", "storage unit"],
+     "also": [ORGANIZE + ["storage", "store", "stuff", "junk", "boxes", "where do i start", "where to start",
+                          "shelving", "shelves", "full of"]],
+     "not": ["flood*", "water", "leak*", "damp", "musty", "smell*", "mold", "mould", "finish*", "remodel*", "convert*",
+             "renovat*", "insulat*", "heat*", "cool*", "loft bed", "loft conversion", "apartment", "new york",
+             "pest*", "mice", "rats", "bugs", "spiders", "rent a storage unit", "cost"],
+     "answers": ["Sort it in zones, keep, donate, sell and toss, starting with whatever is easiest to decide. Get what's "
+                 "left off the floor onto sturdy metal shelving, in clear, labeled plastic bins rather than cardboard, "
+                 "which draws damp and pests. Group things by category, like holiday, camping, tools, keepsakes and "
+                 "pantry overflow, keep a clear path to every shelf and put what you need most near the stairs."]},
 ]

@@ -2,7 +2,80 @@
 stainless steel, carpets and rugs, wood floors, the microwave, ceiling fans, dust, mattresses, sofas and
 keeping a busy house clean. Kitchen-cleaning depth (ovens, pans, stovetops) is task #70's."""
 
+import re
+
 from .words import CLEAN
+
+# "How often should I clean X?": the first thing named in the ask picks the answer.
+_HOW_OFTEN = (
+    (("vacuum", "vacuuming", "hoover", "hoovering"),
+     "Vacuum busy areas and rooms with pets about twice a week and the rest of the house once a week. Rooms that "
+     "see little use can go every week or two, and get under the furniture and along the baseboards about once a "
+     "month."),
+    (("mop", "mopping"),
+     "Mop kitchen and bathroom floors about once a week, and other hard floors every week or two, or whenever "
+     "spills and footprints show. Always vacuum or sweep first so you're not pushing grit around."),
+    (("bathroom", "bathrooms", "toilet", "toilets", "shower", "tub", "bathtub"),
+     "Give the bathroom a full clean (toilet, sink, shower or tub, mirror and floor) once a week. Wipe the sink and "
+     "counter every day or two, swap the hand towel every few days, and deep clean the grout, shower curtain and "
+     "fan once a month."),
+    (("kitchen",),
+     "Wipe the counters, stovetop and sink and do the dishes every day. Each week, clean the microwave and the "
+     "outside of the appliances and mop the floor; each month, clear out the fridge and wipe the cabinet fronts; "
+     "and every few months, do the oven and the range hood filter."),
+    (("oven",),
+     "Wipe up spills once the oven has cooled, and give it a full clean every 3 to 6 months, or monthly if you "
+     "roast and bake a lot. If it smokes when you preheat, it's overdue."),
+    (("fridge", "refrigerator"),
+     "Wipe up spills right away and clear out old leftovers each week before you shop. Give the fridge a full "
+     "clean, shelves and drawers included, every 3 to 4 months, and vacuum the condenser coils once or twice a "
+     "year."),
+    (("microwave",),
+     "Wipe the microwave out once a week and clean splatters as they happen, before they bake on. A bowl of "
+     "water with lemon or vinegar heated for 3 minutes makes it easy."),
+    (("sheets", "bedding", "bed sheets", "pillowcases", "bed linen"),
+     "Wash sheets and pillowcases once a week, or every two weeks at most, in warm water. Wash pillows and duvets "
+     "every 3 to 6 months and the mattress protector every month or two."),
+    (("towels", "towel", "bath towels"),
+     "Wash bath towels after about three uses, and hand and kitchen towels every day or two. Hang them to dry "
+     "fully between uses, since damp towels grow mildew and smell."),
+    (("dust", "dusting"),
+     "Dust most rooms once a week, or twice a week if you have allergies or pets. High spots like ceiling fans, "
+     "light fixtures and the tops of cabinets can be done monthly."),
+    (("windows", "window"),
+     "Clean the inside of the windows every month or two and the outside two to four times a year, more often "
+     "near a busy road or the sea. Wipe the sills and tracks while you're at it."),
+    (("carpet", "carpets", "rugs", "rug"),
+     "Vacuum carpets once or twice a week and deep clean them every 12 to 18 months, or every 6 to 12 months with "
+     "kids or pets."),
+    (("dishwasher",),
+     "Clean the dishwasher filter every month or so, more often if you don't scrape plates, and run an empty hot "
+     "cycle with a cup of vinegar on the top rack monthly."),
+    (("washing machine", "washer"),
+     "Run an empty hot cleaning cycle once a month, wipe the door seal weekly on a front-loader, and clean the "
+     "detergent drawer every month or two."),
+    (("curtains", "drapes", "blinds"),
+     "Dust or vacuum curtains and blinds every month or two, and wash or deep clean them every 6 to 12 months, "
+     "more often in a kitchen."),
+    (("pillows", "pillow"),
+     "Wash pillows every 3 to 6 months and replace them every 1 to 2 years, or when they stay flat after you "
+     "fluff them."),
+    (("baseboards", "skirting boards"),
+     "Dust the baseboards every couple of weeks when you vacuum, and wipe them with soapy water every month or "
+     "two."),
+    (("house", "home", "apartment", "flat", "place", "condo"),
+     "Most homes stay in good shape with a quick daily tidy (dishes, counters, clutter), a weekly clean of the "
+     "bathrooms, floors, dusting and sheets, and one bigger job a month, like the fridge, oven or windows. A deep "
+     "clean of the whole place once or twice a year covers the rest."),
+)
+_HOW_OFTEN_RX = re.compile(r"(?:^| )(" + "|".join(sorted((re.escape(w) for keys, _ in _HOW_OFTEN for w in keys),
+                                                         key=len, reverse=True)) + r")(?= |$|\?)")
+_HOW_OFTEN_TEXT = dict((w, text) for keys, text in _HOW_OFTEN for w in keys)
+
+
+def _how_often(turn, ctx):
+    m = _HOW_OFTEN_RX.search(turn.focus or turn.text) or _HOW_OFTEN_RX.search(turn.text)
+    return _HOW_OFTEN_TEXT[m.group(1)] if m else _HOW_OFTEN[-1][1]
 
 ENTRIES = [
     {"id": "home.clean.spring_cleaning",
@@ -207,4 +280,109 @@ ENTRIES = [
                  "half a cup of dish soap or a few dishwasher tablets, and leave them overnight. In the morning, scrub "
                  "with a stiff brush or steel wool, rinse and dry. For baked-on spots, a paste of baking soda and a "
                  "little water left on for an hour helps."]},
+    {"id": "home.clean.how_often",
+     "any": ["how often", "how frequently", "how many times a week", "how many times a month", "how regularly"],
+     "also": [["clean", "cleaning", "clean out", "wash", "washing", "vacuum", "vacuuming", "hoover", "mop", "mopping",
+               "dust", "dusting", "deep clean", "scrub", "change my sheets", "change the sheets", "wipe"],
+              [w for keys, _ in _HOW_OFTEN for w in keys]],
+     "not": ["filter*", "gutter*", "dryer vent*", "smoke*", "hvac", "furnace", "car", "teeth", "hair", "face", "dog",
+             "cat", "litter", "fish tank", "aquarium", "hands", "bottle*", "pump*", "baby", "jeans", "bra", "bras",
+             "clothes", "jacket*", "coat*", "sweater*", "makeup", "brushes", "retainer", "contact*", "piercing",
+             "replace", "replacing", "flip", "rotate"],
+     "answers": [_how_often]},
+    {"id": "home.clean.showerhead",
+     "any": ["shower head", "showerhead", "shower heads", "showerheads"],
+     "also": [["clean", "cleaning", "descale", "descaling", "clogged", "clog", "limescale", "lime scale", "buildup",
+               "build up", "mineral*", "white stuff", "spraying sideways", "blocked", "crusty", "gunk"]],
+     "not": ["buy", "best", "replace", "install*", "filter*", "rain shower"],
+     "answers": ["Fill a plastic bag with white vinegar, slip it over the showerhead so the nozzles sit in it, fasten it "
+                 "with a rubber band or zip tie and leave it a few hours or overnight. Then take the bag off, run hot "
+                 "water for a minute and rub the rubber nozzles with your thumb or an old toothbrush to clear the last "
+                 "of the scale. On brass or nickel finishes, use a gentle limescale remover instead."]},
+    {"id": "home.clean.glass_stovetop",
+     "any": ["glass stovetop*", "glass stove top*", "glass cooktop*", "ceramic cooktop*", "ceramic hob*",
+             "induction hob*", "induction cooktop*", "smooth top", "glass top stove*", "glass top", "flat top stove*",
+             "stovetop", "stove top", "cooktop", "hob", "electric stove"],
+     "also": [["clean", "cleaning", "burnt", "burned", "burnt on", "stains", "stain", "stained", "residue", "grime",
+               "grease", "greasy", "rings", "marks", "dirty", "spills", "spilled", "boil over", "boiled over"]],
+     "not": ["oven", "pan", "pans", "pot", "pots", "cast iron", "kettle", "recipe*", "gas burner*", "burner grates",
+             "gas stove", "gas hob", "scratch*", "crack*"],
+     "answers": ["Let it cool, spray it with white vinegar, sprinkle baking soda over the top and lay a hot, damp towel on "
+                 "it for 15 minutes. Wipe it all off with the towel, scrape any burnt-on spots with a razor scraper held "
+                 "almost flat, and finish with a cooktop cream like Weiman or Cerama Bryte and a microfiber cloth. Skip "
+                 "steel wool and gritty powders, which scratch the glass."]},
+    {"id": "home.clean.gas_burners",
+     "any": ["gas burner*", "stove burner*", "burner cap*", "burner head*", "gas hob*", "gas stove*", "gas stovetop*",
+             "gas cooktop*", "burners", "burner"],
+     "also": [["clean", "cleaning", "dirty", "clogged", "grease", "greasy", "burnt", "grime", "uneven flame",
+               "yellow flame", "orange flame", "not lighting", "will not light", "does not light", "clicking",
+               "keeps clicking"]],
+     "not": ["camping", "camp stove", "bunsen", "grill", "bbq", "fat burner*", "calorie*", "phone", "burner phone"],
+     "answers": ["With the stove off and cool, lift off the grates, burner caps and heads and soak them in hot soapy water "
+                 "for 20 minutes, then scrub with a non-scratch brush and a baking soda paste. Clear clogged burner "
+                 "holes with a straightened paper clip or a needle, not a toothpick that can snap off, and dry "
+                 "everything fully before putting it back, since a wet or crooked cap is why a burner clicks without "
+                 "lighting."]},
+    {"id": "home.clean.sink",
+     "any": ["kitchen sink", "sink", "sinks", "stainless steel sink", "porcelain sink", "farmhouse sink"],
+     "also": [["clean", "cleaning", "shine", "shiny", "stains", "stained", "dirty", "grime", "disinfect*", "sanitiz*",
+               "scrub", "sparkl*", "germs", "gross"]],
+     "not": ["drain", "drains", "clog*", "smell*", "stink*", "odor*", "odour*", "dish", "dishes", "pile", "leak*",
+             "faucet*", "tap", "taps", "under the sink", "under my sink", "under the kitchen sink", "disposal",
+             "unclog*", "slow"],
+     "answers": ["Rinse it, sprinkle baking soda over the whole basin and scrub with a damp sponge, going with the grain "
+                 "on stainless steel. Spray with white vinegar to rinse away the paste, then wipe the faucet and drain "
+                 "area, which hold the most germs, and dry it with a cloth; a few drops of olive oil buffed in add "
+                 "shine. For a white porcelain sink, a paste of baking soda and hydrogen peroxide lifts stains."]},
+    {"id": "home.clean.baseboards",
+     "any": ["baseboard*", "skirting board*", "skirting boards", "skirtings"],
+     "also": [["clean", "cleaning", "dust", "dusty", "dusting", "dirty", "wipe", "wiping", "grime", "scuff*", "quick*",
+               "fast", "easy", "easiest"]],
+     "not": ["paint*", "install*", "cut", "caulk*", "nail*", "heater*", "heating"],
+     "answers": ["Vacuum along them first with the brush attachment, then wipe with a microfiber cloth dipped in warm water "
+                 "and a few drops of dish soap; a melamine sponge (Magic Eraser) takes off scuffs. A flat mop on a long "
+                 "handle saves your knees, and a dryer sheet wiped over them afterward helps keep dust off."]},
+    {"id": "home.clean.walls",
+     "any": ["walls", "painted walls", "wall"],
+     "also": [["clean", "cleaning", "wash", "washing", "dirty", "grime", "grimy", "marks", "scuff*", "fingerprints",
+               "crayon", "marker", "grease", "greasy", "smudge*", "stains", "stained", "wipe", "wipe down"]],
+     "not": ["mold", "mould", "mildew", "paint the", "painting", "before painting", "prep*", "patch*", "hole*", "smoke",
+             "cigarette*", "shower", "tile*", "grout", "brick", "stone", "climbing", "fence", "garden", "great wall",
+             "wall street", "facebook", "drawing on the walls", "draws on the walls", "draw on the walls"],
+     "answers": ["Dust the walls first with a microfiber mop or cloth, then wash with warm water and a few drops of dish "
+                 "soap on a well-wrung soft sponge, working from the bottom up so drips don't streak. Rinse with a clean "
+                 "damp cloth and dry. For scuffs and crayon, a melamine sponge works on most paint, but test a hidden "
+                 "spot first on flat or matte finishes."]},
+    {"id": "home.clean.weekly_tasks",
+     "any": ["every week", "each week", "weekly", "every day", "daily", "each day", "every month", "monthly"],
+     "also": [["cleaning tasks", "cleaning jobs", "chores", "cleaning routine", "cleaning list", "cleaning checklist",
+               "housework", "house work", "what should i clean", "what to clean", "things to clean",
+               "household tasks"]],
+     "not": ["kids", "child*", "chore chart", "allowance", "pay", "roommate*", "partner", "husband", "wife", "split",
+             "share", "dog", "cat", "pet", "office", "work", "school", "skin*", "face"],
+     "answers": ["Every day: dishes, a wipe of the counters and stovetop, and a 10-minute tidy. Every week: clean the "
+                 "bathrooms, vacuum and mop the floors, dust, change the sheets, wipe the microwave and appliance "
+                 "fronts, empty all the trash cans and clear out the fridge before you shop. Every month: the oven, "
+                 "windows, baseboards and a closet or drawer."]},
+    {"id": "home.clean.while_cooking",
+     "any": ["while cooking", "while i cook", "as i cook", "as you cook", "clean as you go", "while i am cooking",
+             "when i cook", "mess when cooking", "mess while cooking", "mess when i cook", "after cooking",
+             "after i cook", "cooking mess"],
+     "also": [["clean", "cleaning", "tidy", "mess", "messy", "kitchen", "clean up", "cleanup", "dishes"]],
+     "not": ["smoke alarm*", "smell*", "fire", "grease fire", "burn*", "recipe*", "kids"],
+     "answers": ["Clean as you go: start with an empty dishwasher and sink, keep a bowl on the counter for scraps and a "
+                 "damp cloth nearby, and put ingredients away as soon as you've used them. Wash or load bowls and "
+                 "tools while things simmer or bake, wipe spills before they set, and leave pans to soak in hot soapy "
+                 "water while you eat."]},
+    {"id": "home.clean.move_in",
+     "any": ["clean first", "clean before", "cleaning before", "move in clean*", "clean a new", "clean my new",
+             "clean the new", "clean before unpacking", "clean before moving in", "clean before we move in",
+             "deep clean before", "clean when i move", "clean when we move", "cleaning a new", "move out clean*",
+             "clean when moving out", "clean before moving out", "clean before i move out"],
+     "also": [["new apartment", "new house", "new home", "new place", "new flat", "move in", "moving in", "moved in",
+               "move into", "moving into", "move out", "moving out", "apartment", "house"]],
+     "answers": ["Start with the kitchen and bathrooms, which matter most for hygiene: wipe inside every cabinet and "
+                 "drawer, the fridge, oven and microwave, then scrub the toilet, tub and sink. Then work top to bottom "
+                 "through each room, light fixtures, vents, windows and sills, baseboards and doors, and finish with "
+                 "the floors, ideally before the boxes come in."]},
 ]
