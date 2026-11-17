@@ -133,7 +133,9 @@ ENTRIES = [
              "energy through"],
      "also": [WORK + ["by friday", "workweek", "work week"]],
      # Break asks ("tired at work, what are good break activities?") belong to breaks.py.
-     "not": ["break", "breaks", "newborn", "pregnan*", "anemi*", "thyroid", "covid", "toddler", "baby", "workout", "gym", "run",
+     # Recovering after a shift, and night shifts, belong to the sleep areas.
+     "not": ["break", "breaks", "after my shift", "after my shifts", "after shifts", "after a shift", "after work",
+             "night shift", "night shifts", "newborn", "pregnan*", "anemi*", "thyroid", "covid", "toddler", "baby", "workout", "gym", "run",
              "running", "training for", "marathon"] + FAMILY,
      "answers": ["Protect your sleep first: the same bedtime and wake time all week, Friday included, and 7 to 9 "
                  "hours a night. Eat a breakfast and lunch with protein and fiber instead of sugary snacks, drink "

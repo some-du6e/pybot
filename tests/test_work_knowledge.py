@@ -72,7 +72,7 @@ class WorkKnowledgeTest(unittest.TestCase):
             ("How can I negotiate a higher salary in my job offer?", "work.offer.negotiate"),
             ("What's the best way to ask for a pay raise?", "work.pay.raise"),
             ("How do I get promoted at work?", "work.pay.promotion"),
-            ("How much notice should I give when I resign?", "work.leave.resign"),
+            ("How much notice should I give when I resign?", "work.rights.notice"),
         ])
 
     def test_careers_and_certifications(self):
