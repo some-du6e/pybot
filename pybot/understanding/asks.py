@@ -238,7 +238,9 @@ _COMPARE = [re.compile(p) for p in (
     r"\b(?:the|a|any|main|key|big|biggest|real|major) (?:difference|differences)(?: (?:between"
     r"|among) (?:them|the two|both|these|those|the 2|the two of them))?$",
 )]
-_BARE_OR = re.compile(r"^(?P<a>(?:[a-z0-9']+ ?){1,3}) or (?P<b>(?:[a-z0-9']+ ?){1,3})$")
+# One to three words on each side. Spelled without an optional space inside the repeat, which
+# let one long word split three ways and took cubic time ("a" * 3000 ran for minutes).
+_BARE_OR = re.compile(r"^(?P<a>[a-z0-9']+(?: [a-z0-9']+){0,2}) or (?P<b>[a-z0-9']+(?: [a-z0-9']+){0,2} ?)$")
 
 # "I was wondering ...", "do you know ...", "can you tell me ...": strip the frame and parse
 # what follows (an embedded question, or "about X").
