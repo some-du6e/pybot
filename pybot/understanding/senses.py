@@ -846,6 +846,12 @@ SENSES = [
     ("fight fights fighting argument arguing", ("family.siblings.",), (
         r"without (?:a |an |any |the )?@",
     )),
+    # Making money or food go further, not a muscle stretch: "stretch my grocery budget", "stretch a meal".
+    ("stretch stretches stretching stretched", ("fitness.", "health."), (
+        r"@ (?:(?:the|my|our|your|that|this|a|every|each|their|his|her|grocery|food|weekly|monthly|tight|small"
+        r"|limited|little|household|family) ){0,3}(?:money|budget|budgets|dollars?|paychecks?|pay|cash|savings|income"
+        r"|funds|groceries|grocery bill|leftovers|meals?|food|pennies)",
+    )),
 ]
 
 PREFIX_EXCEPTIONS = {

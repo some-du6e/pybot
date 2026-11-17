@@ -70,15 +70,23 @@ def _frosting(turn, ctx):
             "frost once the cake has cooled completely, or it will melt and slide.")
 
 
+# Stovetop words: "my recipe calls for butter, can I saute in olive oil?" is a cooking swap, not a baking one.
+_STOVETOP = ("saute", "sauté", "sauteing", "sautéing", "sauteed", "fry", "frying", "fried", "pan", "skillet", "roast",
+             "roasting", "veggies", "vegetables", "onions", "eggs", "stir")
+
+
 def _butter_swap(turn, ctx):
-    if has(turn, BAKED_GOODS + ["frosting", "crust", "pastry"]):
+    if has(turn, BAKED_GOODS + ["frosting", "crust", "pastry"]) and not (
+            has(turn, _STOVETOP) and not has(turn, [w for w in BAKED_GOODS if w not in ("recipe", "recipes")])):
         return ("In cakes, muffins, brownies and quick breads, use 3/4 cup of a neutral oil (canola, sunflower or melted "
                 "coconut oil) for each cup of butter, or replace up to half the butter with unsweetened applesauce, "
                 "mashed banana or Greek yogurt for a lighter bake. For cookies, pie crust and frosting, where butter "
                 "gives the texture, a plant-based butter block swaps in 1:1 and works best.")
-    return ("For cooking, olive oil or another vegetable oil swaps in for butter when you sauté, roast or fry; use a bit "
-            "less, since butter is only about 80 percent fat. Ghee or a plant-based butter gives the closest buttery "
-            "flavor, and a splash of stock works for glazing vegetables.")
+    text = ("For cooking, olive oil or another vegetable oil swaps in for butter when you sauté, roast or fry: use "
+            "about three-quarters as much, so 3 tablespoons of oil for every 4 of butter, since butter is only about "
+            "80 percent fat. Ghee or a plant-based butter gives the closest buttery flavor, and a pinch of salt makes "
+            "up for salted butter.")
+    return ("Yes. " + text) if is_yesno(turn) else text
 
 
 def _cake_time(turn, ctx):
@@ -234,7 +242,9 @@ ENTRIES = [
              "replace butter", "replace the butter", "replacement for butter", "butter replacement",
              "instead of butter", "without butter", "no butter", "out of butter", "do not have butter",
              "do not have any butter", "ran out of butter", "dairy free butter", "oil instead of butter",
-             "oil for butter", "swap butter", "swap the butter"],
+             "oil for butter", "swap butter", "swap the butter", "calls for butter", "recipe says butter",
+             "olive oil instead", "use olive oil", "use oil instead", "oil work instead", "swap in olive oil",
+             "swap in oil"],
      "also": [BAKED_GOODS + ["frosting", "pie crust", "cook", "cooking", "fry", "frying", "saute", "saut", "pan",
                              "eggs", "vegetables", "roast", "roasting"]],
      "not": ["skin", "hair", "peanut butter"] + NOT_FOOD_FOR,

@@ -26,6 +26,7 @@ Knowledge files in `pybot/knowledge/cooking/`, one per sub-topic:
 | `swaps.py` | single-ingredient swaps with ratios: sour cream, mayo, heavy cream, oil in baking (applesauce), rice, pasta, breadcrumbs, wine, milk, whole-wheat flour, brown and powdered sugar, cornstarch |
 | `diets.py` | cooking for someone with a nut, egg, dairy or shellfish allergy, celiac disease, keto, diabetes, kosher, halal or pescatarian diet, mixed dietary needs at one table, and gluten-free baking (any baked good). Each needs a cooking or hosting word (`COOKING`), so symptom, diet and swap asks keep their own entries |
 | `basics.py` | telling when frying oil is ready, homemade breadcrumbs, adding heat, creaming butter and sugar, folding, blanching (moved off the steaming entry), glass dishes in the oven, common cooking and baking mistakes, first bakes for a beginner, kinds of sugar and salt (and table for kosher salt), starting meal prep, foil or wax paper for parchment, baking without the right pan, soaking beans, healthy chicken, burgers, cooking for one, vegetable stock (the stock entry hands it over). Written for unseen asks: on the first eval they changed no dev or val reply |
+| `specifics.py` | problem and goal asks that broader entries answered with a neighbor: dry burgers, dense gluten-free bread, silicone mats, wooden board care, sneaking vegetables past picky eaters, how much sugar a recipe can lose, cooking shows that teach technique, judging a bake-off or cook-off at home, a vegan or vegetarian holiday main, variety in meal prep, staples on a tight grocery budget, poached chicken that turns out dry. Each names the food or tool in `any` and the problem or goal in `also` |
 
 `items_proteins.py`, `items_dishes.py` and `items_produce.py` hold ITEMS rows for `modules/cook_items.py`: one
 row per food (chicken cuts, steak, salmon, eggs, rice, pasta, potatoes, avocado, lasagna, chili, cookies,
@@ -81,6 +82,9 @@ Conventions:
   bundle such batches with a change that fixes real dev failures.
 - Comments and docstrings must not quote example prompts: the gate flagged invented ones that
   matched eval text. Describe the intent instead.
+
+Money and food senses of "stretch" (stretch my budget, stretch a meal) are blanked for fitness and
+health entries in `understanding/senses.py`, so a grocery budget ask no longer gets a stretching routine.
 
 Near misses worth keeping in tests: grilling someone with questions, cooking up a plan, car oil,
 essential oils, Turkey the country, browser cookies, icing an injury, quitting smoking, cast iron

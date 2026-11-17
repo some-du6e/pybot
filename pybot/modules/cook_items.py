@@ -59,7 +59,8 @@ ASPECTS = [
     # "Keep it from sticking or burning" asks for a texture, not storage.
     ("store", [r"stor(e|es|ing|ed|age)",
                r"keep ~(fresh|fresher|crisp|longer|from(?! (stick\w*|burn\w*|spread\w*|sink\w*|crack\w*|clump\w*|"
-               r"fall\w* apart|break\w* apart|curdl\w*|overcook\w*|boil\w* over)))",
+               r"fall\w* apart|break\w* apart|curdl\w*|overcook\w*|boil\w* over|dry\w*|(?:turn|get|go|becom)\w* "
+               r"(?:dry|tough|rubbery|soggy|mushy|hard|chewy|stringy|gummy))))",
                r"last longer", r"stay fresh\w*",
                r"refrigerat\w*", r"(in|on) the (fridge|refrigerator|counter|pantry)", r"leave ~out",
                r"room temperature", r"turn\w* brown", r"(from|stop\w*|prevent\w*) ~brown\w*", r"wilt\w*"]),

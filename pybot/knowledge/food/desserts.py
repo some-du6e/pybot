@@ -94,6 +94,11 @@ CAKE_VARIANTS = [
      "For a birthday, chocolate cake with chocolate buttercream is the safest crowd-pleaser, followed by vanilla "
      "funfetti, red velvet with cream cheese frosting, an ice cream cake, or a cookies and cream cake. For kids, a "
      "sprinkle-covered vanilla sheet cake is easy to cut and serve."),
+    (("anniversary", "anniversaries", "retirement", "graduation", "engagement", "mother's day", "father's day",
+      "valentine's", "valentines", "special occasion"),
+     "For a celebration that feels special without fancy skills, bake a two-layer vanilla or chocolate cake filled "
+     "with whipped cream and fresh berries, a Victoria sponge with jam and cream, or a rich flourless chocolate cake "
+     "dusted with cocoa. Finish it with fresh flowers, berries or their initials piped in melted chocolate."),
     (("easy", "easiest", "simple", "beginner", "beginners", "first time", "quick"),
      "Easy cakes to start with: a one-bowl chocolate cake, a simple vanilla sheet cake, banana bread, a lemon "
      "drizzle loaf, carrot cake, or a classic pound cake. Loaf and sheet cakes need no layering or fancy decorating."),

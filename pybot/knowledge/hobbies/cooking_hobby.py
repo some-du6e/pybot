@@ -4,13 +4,29 @@ Dish-by-dish cooking asks stay with pybot/knowledge/cooking/."""
 
 # Food words; the trigger words themselves ("plating", "presentation") do not count.
 _FOOD = ["food", "dish", "dishes", "meal", "meals", "cooking", "cook", "dinner", "dinners", "recipe*", "dessert*",
-         "appetizer*", "cake*", "salad*", "chef*", "restaurant"]
+         "appetizer*", "cake*", "salad*", "chef*", "restaurant", "lunch", "brunch", "breakfast", "chicken", "roast",
+         "steak", "salmon", "fish", "pasta", "turkey", "lamb", "soup", "curry"]
+
+_ROASTS = ("roast", "roasted", "whole chicken", "turkey", "ham", "leg of lamb", "pork loin", "brisket", "prime rib")
+
+
+def _presentation(turn, ctx):
+    if turn.has_any(_ROASTS):
+        return ("Carve it in the kitchen rather than at the table, then fan the slices on a warm platter over the "
+                "roasted vegetables, with the legs and wings tucked at the ends. Spoon a little of the pan juices "
+                "over the top, add lemon halves and a few sprigs of rosemary or thyme, and serve the rest of the "
+                "gravy in a small jug.")
+    return ("Plate on a plain white dish so the colors stand out, and leave some empty space instead of filling "
+            "it edge to edge. Build a little height in the middle, use odd numbers of items, add contrast with a "
+            "bright garnish like fresh herbs, a lemon wedge or a swirl of sauce, and wipe the rim clean before "
+            "you serve.")
+
 
 ENTRIES = [
     {"id": "hobbies.cooking.presentation",
      "any": ["food look*", "dish look*", "dishes look*", "plate look*", "meal look*", "meals look*", "dinner look*",
              "look more appealing", "look appealing", "look appetizing", "look more appetizing", "look prettier",
-             "look fancy", "look fancier", "look professional", "look like a restaurant", "restaurant quality",
+             "look fancy", "look fancier", "look impressive", "look elegant", "look festive", "look professional", "look like a restaurant", "restaurant quality",
              "presentation", "present my food", "present food", "present dishes", "present a dish", "plating",
              "plate my food", "plate food", "plate a dish", "plate dishes", "plate like", "garnish*", "food styling",
              "make food pretty", "make my food pretty", "make my dishes pretty", "presentable"],
@@ -20,10 +36,8 @@ ENTRIES = [
              "makeup", "skin", "hair", "outfit", "clothes", "room", "house", "garden", "resume", "website", "business",
              "restaurant menu", "plate tectonic*", "license plate*", "gold", "silver", "chrome", "nickel", "metal",
              "jewelry", "electroplat*", "plated", "car", "bumper"],
-     "answers": ["Plate on a plain white dish so the colors stand out, and leave some empty space instead of filling "
-                 "it edge to edge. Build a little height in the middle, use odd numbers of items, add contrast with a "
-                 "bright garnish like fresh herbs, a lemon wedge or a swirl of sauce, and wipe the rim clean before "
-                 "you serve."]},
+     "weight": 0.1,
+     "answers": [_presentation]},
     {"id": "hobbies.cooking.recipe_development",
      "any": ["my own recipe*", "own recipes", "create recipes", "create a recipe", "creating recipes", "create my own",
              "invent recipes", "invent a recipe", "make up recipes", "make up my own", "develop recipes",

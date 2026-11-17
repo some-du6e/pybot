@@ -123,6 +123,13 @@ def _cornstarch(turn, ctx):
             "or tapioca starch swap in one for one and stay glossy, which suits fruit pies and stir-fry sauces.")
 
 
+def _baking_powder(turn, ctx):
+    return _yes(turn, "For each teaspoon of baking powder, mix 1/4 teaspoon of baking soda with 1/2 teaspoon of cream "
+                      "of tartar. No cream of tartar? Use the same 1/4 teaspoon of soda and swap 1/2 cup (120 ml) of "
+                      "the milk for buttermilk or plain yogurt, or add a teaspoon of lemon juice or vinegar to the wet "
+                      "ingredients, then bake right away so the bubbles don't fade.")
+
+
 ENTRIES = [
     {"id": "cooking.swap.sour_cream",
      "any": ["sour cream"],
@@ -232,4 +239,15 @@ ENTRIES = [
      "not": NOT_FOOD_FOR + ["baby powder", "skin", "slime", "oobleck"],
      "weight": 0.05,
      "answers": [_cornstarch]},
+    # Out of baking powder: the swap first. Powder in place of soda is the other way round (baking.py).
+    {"id": "cooking.swap.baking_powder",
+     "any": ["baking powder"],
+     "also": [SUB + ["use", "make my own", "make baking powder", "homemade baking powder", "forgot", "no baking powder"]],
+     "not": NOT_FOOD_FOR + ["instead of baking soda", "instead of soda", "for baking soda", "replace baking soda",
+                            "replacing baking soda", "out of baking soda", "no baking soda", "without baking soda",
+                            "do not have baking soda", "substitute for baking soda", "substitute baking soda",
+                            "difference", "different", "versus", "vs", "clean", "cleaning", "teeth", "skin",
+                            "aluminum", "expired", "expire", "still good", "go bad", "test"],
+     "weight": 0.1,
+     "answers": [_baking_powder]},
 ]

@@ -158,8 +158,12 @@ ENTRIES = [
              "food to freeze", "foods to freeze", "meals that freeze", "dishes that freeze", "foods that freeze",
              "freeze for later", "freeze ahead", "make ahead and freeze", "meals i can freeze",
              "things i can freeze", "freezer cooking", "stock my freezer", "fill my freezer", "fill the freezer",
-             "stock the freezer", "freezer stash", "freeze well", "freezes well", "freeze best"],
-     "not": NOT_FOOD_FOR + ["breast milk", "how long", "thaw", "defrost", "freezer burn", "ice cream", "ice cubes"],
+             "stock the freezer", "freezer stash", "freeze well", "freezes well", "freeze best",
+             "in advance and freeze", "ahead and freeze", "freeze before"],
+     # Stocking the freezer before or after a baby arrives is a freezer-meal ask, so only baby food words stay out.
+     "not": [w for w in NOT_FOOD_FOR if w not in ("my baby", "a baby", "babies", "pregnant", "pregnancy")] + [
+         "breast milk", "how long", "thaw", "defrost", "freezer burn", "ice cream", "ice cubes", "for my baby",
+         "for the baby", "puree", "purees"],
      "weight": 0.1,
      "answers": [_freezer]},
     {"id": "cooking.plan.containers",
