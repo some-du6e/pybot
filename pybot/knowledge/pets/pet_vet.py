@@ -57,7 +57,8 @@ ENTRIES = [
     {"id": "pets.vet.questions",
      "any": ["questions should i ask", "questions to ask", "questions i should ask", "what should i ask",
              "what to ask", "what do i ask", "things to ask", "what questions"],
-     "also": [_VET + ["check up", "checkup", "check ups", "annual exam", "appointment"]],
+     # a pet or a vet must be named: "a doctor's appointment" alone is the user's own check-up
+     "also": [_VET + ["check up", "checkup", "check ups", "annual exam", "appointment"], EATERS + _VET],
      "not": NOT_EATERS + _NOT_OWNER + ["shelter", "rescue", "breeder*", "adopt*", "foster*", "groomer*", "sitter*", "trainer*",
                           "walker*", "new vet", "choosing a vet", "choose a vet", "find a vet", "finding a vet"],
      "answers": ["Good questions at a check-up are: Is my pet at a healthy weight, and how much should they eat? Which "
