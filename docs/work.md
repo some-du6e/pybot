@@ -84,3 +84,17 @@ How the entries are built:
 What the gate showed: the first round (the dev Work asks plus their obvious variants) gained +1.17
 total; later rounds of broader phrasings each changed only one hidden val reply (+0.05 to +0.06), so
 most remaining Work losses are the task #38 topics above.
+
+## Work sweep (task #551)
+
+| file | covers |
+|---|---|
+| glossary/work_terms.py | 70 workplace terms: pay and benefits (W-2, 1099, COBRA, HSA, vesting), hiring and leaving (background check, notice period, furlough, layoff), unions and rights (at-will, union, strike), meetings and goals (stand-up, 360 review, OKRs), kinds of employment (contractor, temp-to-hire, white/blue collar). Schedule terms are in work_schedules.py |
+| knowledge/work/situations.py | mid-job situations: adapting to a new system or reorg, time-off guilt, learning Excel, asking to stay remote, noise while focusing, kids on calls, ending a mentorship, 4/10 downsides, workweek energy, paid lunch breaks, PMP hours, supplier price rises, healthcare jobs without blood, a restaurant rush, angry callers |
+| knowledge/work/rights.py | notice before quitting, might be fired, fired for a reason, harassment and discrimination, planning parental leave, employer health insurance, workplace safety and injuries, benefits to ask about |
+
+- One-word glossary names with other meanings (union, strike, bonus, commission, cobra, contractor, cola) carry
+  `sense` words; multi-word names need none.
+- Knowledge scoring rewards several matched `any` phrases (+0.1 each) and `also` groups (+0.1 each), and an entry
+  touching the ask beats a context-only one. A situation entry with one trigger word loses to the broad first-day
+  or workload entries, so give it overlapping phrases ("excel", "learn excel", "excel fast").

@@ -68,7 +68,10 @@ ENTRIES = [
      "any": ["keeps changing", "keep changing", "changes their mind", "changing their mind", "change their mind",
              "changed their mind", "scope creep", "keeps adding", "keep adding", "extra requests", "more revisions",
              "endless revisions", "too many revisions", "changing requirements", "changes the requirements",
-             "changing the requirements", "changes the brief", "free work", "out of scope", "outside the scope"],
+             "changing the requirements", "changes the brief", "free work", "out of scope", "outside the scope",
+             "extra work", "additional work", "outside the agreement", "beyond the agreement", "outside our agreement",
+             "not in the contract", "not in our contract", "beyond what we agreed", "more than we agreed",
+             "not what we agreed", "unpaid extras"],
      "also": [CLIENT],
      "answers": ["Agree the scope, price and deadline in writing before you start, then treat every change as a "
                  "new request: 'Happy to add that; it adds two days and $300, shall I go ahead?' Capping the "
@@ -163,7 +166,9 @@ ENTRIES = [
              "writing an email", "write a good email", "write better emails", "write emails", "writing emails",
              "business email*", "formal email*", "email to my coworker*", "email to a coworker", "email to a colleague",
              "emails at work", "work email etiquette", "sign off an email", "end an email", "start an email",
-             "begin an email", "subject line*"],
+             "begin an email", "subject line*", "emails clearer", "emails shorter",
+             "shorter emails", "clearer emails", "concise emails", "emails more concise", "emails are too long",
+             "emails too long", "long emails", "wordy emails", "emails are confusing", "emails to the point"],
      "not": NOT_PERSONAL + ["keep up with", "keeping up with", "overload", "overwhelm*", "hundreds of", "flood*",
                             "at night", "after hours", "weekend*", "vacation", "evening*", "checking", "too many emails",
                             "inbox", "spam", "hacked", "password", "cover letter*", "thank you email", "resign*",
