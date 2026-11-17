@@ -27,3 +27,19 @@ PET = DOG + CAT + ["pet", "pets", "pet's"]
 NOT_DOG = ["hot dog", "hot dogs", "hotdog*", "corn dog", "corn dogs", "chili dog", "chili dogs",
            "dog tired", "sick as a dog", "dog days", "dog eat dog", "puppy love", "puppy fat",
            "raining cats and dogs", "dog eared", "dog ear"]
+
+# Cat words beyond CAT: breeds and other names ("my Maine Coon", "feline"). Not bare "persian",
+# "siamese" or "bengal", which also mean a rug, twins or a bay.
+CAT_MORE = ["maine coon*", "ragdoll*", "siamese cat*", "persian cat*", "bengal cat*", "sphynx*", "british shorthair*",
+            "scottish fold*", "russian blue*", "norwegian forest cat*", "abyssinian cat*", "tabby", "tabbies",
+            "tomcat*", "feline", "felines", "moggy", "moggie*"]
+
+# Kept animals other than cats and dogs, for entries that answer only cats and dogs (or "my pet"):
+# "pet food for my hamster" is not dog food. Not bare "rabbit", "fish", "chicken" or "duck", which
+# are also ingredients ("duck and potato dog food", "rabbit cat food").
+OTHER_PETS = ["hamster*", "guinea pig*", "gerbil*", "ferret*", "chinchilla*", "hedgehog*", "bird", "birds", "bird's",
+              "parrot*", "budgie*", "parakeet*", "cockatiel*", "canary", "canaries", "finch", "finches", "lovebird*",
+              "goldfish", "betta*", "aquarium*", "fish tank*", "my fish", "pet fish", "turtle*", "tortoise*", "lizard*",
+              "gecko*", "bearded dragon*", "iguana*", "snake*", "horse*", "pony", "ponies", "bunny", "bunnies",
+              "rabbits", "rabbit's", "my rabbit", "our rabbit", "pet rabbit", "my chickens", "our chickens",
+              "backyard chickens", "hens", "axolotl*", "rats", "pet rat*", "my rat", "mice", "pet mouse"]

@@ -47,7 +47,7 @@ class DogEntriesTest(unittest.TestCase):
         ("Is it better to board my beagle or hire a dog sitter while we're on holiday?",
          "pets.dogs.boarding_or_sitter"),
         ("How many times a year does a healthy dog need a vet exam?", "pets.dogs.vet_frequency"),
-        ("Is grain free kibble actually better for dogs?", "pets.dogs.grain_free"),
+        ("Is grain free kibble actually better for dogs?", "pets.food.grain_free"),
         ("How often should a shih tzu go to the groomer?", "pets.dogs.professional_grooming"),
         ("Our dog keeps dragging her butt across the rug.", "pets.dogs.scooting"),
         ("My female dog is in heat for the first time, what do I do?", "pets.dogs.heat_cycle"),

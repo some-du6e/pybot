@@ -222,15 +222,6 @@ ENTRIES = [
                  "boarding kennel is fine for social, confident dogs and adds round-the-clock staff. Either way, book "
                  "a trial night, check reviews and vaccine requirements, and leave food, meds and your vet's number."],
      "ask": "How long will you be away?"},
-    {"id": "pets.dogs.grain_free",
-     "any": ["grain free", "grainfree", "no grain", "without grain*", "grains"],
-     "also": [DOG],
-     "not": NOT_DOG,
-     "answers": ["Grain-free isn't better for most dogs: true grain allergies are rare, and the FDA has been looking "
-                 "into a possible link between some grain-free diets, heavy in peas and lentils, and a heart disease "
-                 "called DCM. Unless your vet suggests otherwise, a complete food with grains from a well-known brand "
-                 "that employs veterinary nutritionists is the safer pick."],
-     "ask": ""},
     {"id": "pets.dogs.exercise_needs",
      "any": ["exercise", "exercising", "walk", "walks", "walked", "walking", "activity", "active", "energy",
              "run", "running"],
