@@ -11,7 +11,12 @@
 | facet | "What do I need to start candle making?", "Is pottery hard?", "Should I take a class?" | HOBBIES cells | 0.68 |
 | likes | "I want a creative pastime, and I adore fashion." | INTERESTS | 0.66 |
 | take | "What do you think about pottery?", "Is woodworking a good hobby?" | HOBBIES `take` | 0.72 |
-| kinds | "I want a creative hobby. Something relaxing / cheap / at home?" | KINDS | 0.66 |
+| kinds | "I want a creative hobby. Something relaxing / cheap / at home?", "a hobby that keeps me active" | KINDS | 0.66 |
+
+Tables by file: crafts.py (needlework, clay, candles, soap, jewelry, paper, wood, leather, models),
+arts.py (painting, drawing, photography, music making, writing, game dev, the catch-all creative
+row), instruments.py (guitar to trumpet, DJing, music theory), pastimes.py and sports_takes.py
+(takes only, names loose), gear.py, skills.py, interests.py, kinds.py, collections.py.
 
 Notes for the next agent:
 
@@ -28,4 +33,9 @@ Notes for the next agent:
 - Camera and lens asks belong to devices (0.74 to 0.82); skills beat its general photo tips only
   when the subject is named (portraits, night, pets).
 - First round (takes, likes, crafts, stamps) moved 6 dev replies and no val reply. Adding gear,
-  techniques and facets inside the painting, photography, music and game dev subtopics moved val.
+  techniques and facets inside the painting, photography, music and game dev subtopics moved val
+  (+0.10 to +0.21). Sport takes and the sporty, challenging and family needs moved one more val
+  reply (+0.09). Instrument rows and takes on 20 more crafts moved nothing on dev or val: dev Music
+  is mostly listening, concerts and streaming, so learning asks there are rare.
+- A loose sport name is a take only in a hobby context, so the sports module keeps rules, players
+  and injuries. The sports module reads "spare time" as a bowling spare (bowling.skill, 0.82).
