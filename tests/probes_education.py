@@ -1,8 +1,12 @@
-"""Invented Education asks for probing the bot (task #52). Never dev prompts.
+"""Invented Education asks for probing the bot (tasks #52 and #202). Never dev prompts.
 
-Platforms, kids' apps, teaching methods, fundraisers, school holidays, graduation, senior
+#52: platforms, kids' apps, teaching methods, fundraisers, school holidays, graduation, senior
 photos, subjects for a career, college applications, study skills, school writing terms and
-school life, in the sets' shape: a context sentence ("I'm a teacher...") and then the ask."""
+school life. #202: studying and exams, focus and procrastination, notes and memorizing, homework
+for parents, learning a language, online courses, certificates and degrees, majors and colleges,
+essays, financial aid, tests, grades, returning students, trade school, tutors and teachers,
+school life, homeschooling, reading and writing. All in the sets' shape: a context sentence
+("I'm a teacher...") and then the ask."""
 
 PROBES = [
     # ---- online platforms ----
@@ -194,4 +198,149 @@ PROBES = [
     "How do I become a substitute teacher?",
     "What degree do I need to become a teacher?",
     "I'm a teacher. How can I avoid burnout?",
+    # ---- #202: studying and exam prep ----
+    "I have a big biology exam next week. What's the best way to study for it?",
+    "I'm a student and I always cram the night before tests. How can I stop doing that?",
+    "What is spaced repetition and does it actually work?",
+    "I'm studying for my finals. How many hours a day should I study?",
+    "Is it better to study in the morning or at night?",
+    "I get really nervous during exams and my mind goes blank. What can I do?",
+    "I'm a student and I'm looking for a good way to study for a multiple choice test.",
+    "Does listening to music help you study?",
+    "I have three exams on the same day. How should I prepare?",
+    "What's the best way to study for an open book exam?",
+    "I'm having trouble studying for my history test. There are so many dates to remember.",
+    # ---- #202: focus and procrastination ----
+    "I'm a student and I keep procrastinating on my assignments. How can I stop?",
+    "I can't focus when I study because my phone keeps distracting me. Any advice?",
+    "How do I stay motivated to study when I'm tired all the time?",
+    "I'm having trouble concentrating in class. What can I do?",
+    "What is the Pomodoro technique and how do I use it for studying?",
+    "I'm a college student and I'm struggling to manage my time. Any tips?",
+    "How can I study for long hours without getting bored?",
+    # ---- #202: notes and memorizing ----
+    "Is it better to take notes by hand or on a laptop?",
+    "I'm a student and my notes are always messy. How can I take better notes?",
+    "What is the Cornell note-taking method?",
+    "I have to memorize a poem for English class. Any tips?",
+    "How can I memorize vocabulary words faster?",
+    "What's a good way to memorize the periodic table?",
+    "I need to memorize a speech for school. How do I do it?",
+    "What is a mind map and how do I make one?",
+    # ---- #202: homework, for parents ----
+    "My son refuses to do his homework. What should I do?",
+    "I'm a parent and I'm having trouble helping my daughter with her math homework. It's so different from how I learned.",
+    "How much homework should a 4th grader have?",
+    "My kid takes hours to finish homework every night. How can I help?",
+    "What's a good homework routine for elementary school kids?",
+    "My child gets frustrated and cries over homework. How can I help her?",
+    "Should I check my teenager's homework every night?",
+    # ---- #202: learning a language ----
+    "I'm learning Spanish. How long will it take to become fluent?",
+    "What's the fastest way to learn a new language?",
+    "I'm learning Japanese. What's the best way to learn kanji?",
+    "Is Duolingo enough to become fluent?",
+    "I'm learning German but I'm too shy to speak. How can I practice conversation?",
+    "Can you learn a language just by watching TV shows?",
+    "I'm moving to France next year. How can I learn French quickly?",
+    "What are the hardest languages to learn for English speakers?",
+    "How can I find a language exchange partner?",
+    "I'm learning Italian. How many words do I need to know to have a conversation?",
+    "Is it too late to learn a new language at 50?",
+    # ---- #202: online courses ----
+    "I'm taking an online course but I keep falling behind. How do I stay motivated?",
+    "Are online degrees respected by employers?",
+    "What are some good free online courses?",
+    "I'm looking for an online course to learn graphic design. Any recommendations?",
+    "How do I know if an online course is legit?",
+    "Can I get a job with just an online certificate?",
+    # ---- #202: certificates and degrees ----
+    "Is a Google career certificate worth it?",
+    "How much does a master's degree cost?",
+    "Should I get a certificate or a degree?",
+    "How long does it take to get an associate degree?",
+    "Is a community college degree respected?",
+    "I'm thinking about getting an MBA. Is it worth it?",
+    "What's the difference between a certificate and a diploma?",
+    # ---- #202: majors and colleges ----
+    "I'm a high school senior and I don't know what to major in. How do I choose?",
+    "What are the most useful college majors?",
+    "Should I go to a big university or a small college?",
+    "I'm trying to decide between two colleges. What should I consider?",
+    "Is it okay to start college undecided?",
+    "Can I change my major later?",
+    "I'm thinking about majoring in psychology. What jobs can I get?",
+    # ---- #202: applications and essays ----
+    "I'm applying to college. How do I write a good personal statement?",
+    "What should I write my college essay about?",
+    "When should I start applying to colleges?",
+    "How long should a college essay be?",
+    "I'm applying to college and I need a letter of recommendation. Who should I ask?",
+    "I'm filling out the Common App. What do I need to have ready?",
+    # ---- #202: financial aid, scholarships and loans ----
+    "I'm a high school junior. Where can I find scholarships that I can actually win?",
+    "What is the FAFSA and when should I fill it out?",
+    "I'm a student and I'm worried about student loans. How can I avoid too much debt?",
+    "What's the difference between a grant and a loan?",
+    "How do I write a scholarship essay?",
+    "Are there scholarships for adults going back to school?",
+    "Should I take out private student loans?",
+    "What is work-study?",
+    # ---- #202: standardized tests ----
+    "Should I take the SAT or the ACT?",
+    "How can I improve my SAT score?",
+    "How long should I study for the GRE?",
+    "I'm taking the TOEFL next month. Any tips?",
+    "What is the LSAT?",
+    "How many times can you take the SAT?",
+    "I'm studying for the MCAT. How long should I prepare?",
+    # ---- #202: GPA and grades ----
+    "How do I calculate my GPA?",
+    "Is a 3.0 GPA good?",
+    "I failed a class this semester. What should I do?",
+    "How can I raise my GPA in one semester?",
+    "My grades are slipping. How can I get back on track?",
+    "What is a weighted GPA?",
+    "Should I ask my teacher for extra credit?",
+    # ---- #202: adult and returning students ----
+    "I'm thinking about going back to school as an adult. Any advice?",
+    "I'm 35 and want to go back to college. Is it too late?",
+    "How do I balance a full-time job and school?",
+    "I'm a mom and I want to finish my degree. How can I manage it with kids?",
+    "I dropped out of college years ago. Can I go back?",
+    "Can I go to college online while working full time?",
+    # ---- #202: trade school ----
+    "I'm thinking about trade school instead of college. Is it a good idea?",
+    "What are the best trades to learn?",
+    "How long does it take to become an electrician?",
+    "How much does trade school cost?",
+    "How do I become a plumber?",
+    # ---- #202: tutors, teachers and conferences ----
+    "I have a parent-teacher conference next week. What questions should I ask?",
+    "My child is struggling in school. Should I get a tutor?",
+    "How much does a tutor cost?",
+    "How do I find a good tutor for my son?",
+    "I want to become a tutor. How do I get started?",
+    "How do I talk to my child's teacher about a problem?",
+    # ---- #202: school life ----
+    "My daughter is nervous about her first day of high school. How can I help?",
+    "I'm starting at a new school and I don't know anyone. Any tips?",
+    "My son is being picked on at school. What should I do?",
+    "What clubs should I join in high school?",
+    "How can I be more confident when speaking in class?",
+    "I'm starting college next month and I'm nervous. Any tips?",
+    # ---- #202: homeschooling ----
+    "I'm thinking about homeschooling my kids. Where do I start?",
+    "What are the pros and cons of homeschooling?",
+    "Is homeschooling legal everywhere?",
+    "How do homeschooled kids make friends?",
+    "What curriculum is best for homeschooling?",
+    # ---- #202: reading and writing ----
+    "How can I improve my writing skills?",
+    "I want to read more books but I never have time. Any tips?",
+    "How can I get my teenager to read more?",
+    "How do I write a good thesis statement?",
+    "I'm a slow reader. How can I read faster?",
+    "How can I improve my vocabulary?",
+    "I'm having trouble with my English homework. How do I write a good essay introduction?",
 ]

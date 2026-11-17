@@ -794,6 +794,11 @@ SENSES = [
         r"(?:powdered|liquid|soy|organic|hypoallergenic|bottle of|scoops? of|ounces of|oz of|ml of) @",
         r"@ (?:fed|feeding|milk|bottle|bottles|brand|brands|for (?:my |a |the |our )?(?:baby|newborn|infant|toddler))",
     )),
+    # Body language, a love language, swearing or code is not a language someone is learning to speak.
+    ("language languages", ("education.languages.", "school.language.how_long", "edu.languages"), (
+        r"(?:body|love|sign|programming|coding|computer|bad|foul|strong|offensive|crude|vulgar|legal|query"
+        r"|markup|scripting) @",
+    )),
 ]
 
 PREFIX_EXCEPTIONS = {

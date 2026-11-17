@@ -19,6 +19,24 @@ def _by_kid(kid, me):
     return answer
 
 
+_AGE_KIDS = ("Earlier is better for accent: children who start before about age 10 most often end up sounding "
+             "native, and babies can learn two languages at once without getting confused. But it's never too "
+             "late, since teens and adults learn grammar and vocabulary faster at first, so start whenever you "
+             "can practice regularly.")
+_AGE_ADULT = ("No, it's never too late: adults often learn grammar and vocabulary faster than children at first, "
+              "and plenty of people reach fluency starting in their 40s, 50s or later. You may keep a slight accent, "
+              "which matters far less than steady practice: 15 to 30 minutes a day, plus shows, music and "
+              "conversation, adds up quickly.")
+
+
+def _language_age(turn, ctx):
+    """A "too old / too late" ask about the user gets the verdict first; "the best age" for a child keeps the
+    earlier-is-better answer."""
+    if any(turn.has(w) for w in ("too old", "too late", "at my age", "as an adult", "as an older")):
+        return _AGE_ADULT
+    return _AGE_KIDS
+
+
 _STYLE_VISUAL = ("Turn notes into pictures: mind maps, diagrams, timelines, flowcharts and color-coded notes, and "
                  "watch a short video like Khan Academy or Crash Course before you read. Everyone remembers more with "
                  "words plus pictures, but still test yourself with flashcards or practice questions, since that's "
@@ -194,10 +212,7 @@ ENTRIES = [
      "also": [["language", "languages", "second language", "bilingual", "spanish", "french", "foreign language",
                "mandarin", "chinese", "german", "japanese"],
               ["learn", "learning", "start", "begin", "teach", "introduce", "speak", "pick up"]],
-     "answers": ["Earlier is better for accent: children who start before about age 10 most often end up sounding "
-                 "native, and babies can learn two languages at once without getting confused. But it's never too "
-                 "late, since teens and adults learn grammar and vocabulary faster at first, so start whenever you "
-                 "can practice regularly."],
+     "answers": [_language_age],
      "ask": ""},
     {"id": "education.student.adult_learner",
      "any": ["back to school", "going back to school", "go back to school", "return to school", "returning to school",

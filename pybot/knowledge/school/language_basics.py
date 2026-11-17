@@ -100,16 +100,6 @@ ENTRIES = [
                  "When a word is new, guess its meaning from context, check it in a dictionary, and use it in a "
                  "sentence of your own within a day or two. A small notebook or flashcard app reviewed for a few "
                  "minutes daily makes new words stick."]},
-    {"id": "school.language.how_long_to_learn",
-     "any": ["how long does it take to learn", "how long to learn", "how long will it take to learn",
-             "how many years to learn", "how long does it take to become fluent", "how long to become fluent",
-             "how long would it take to learn", "how long does it take to get fluent", "how long until i am fluent"],
-     "also": [["language", "languages", "spanish", "french", "german", "italian", "japanese", "chinese", "mandarin", "korean", "portuguese", "arabic", "russian", "english", "hindi", "dutch", "greek", "turkish", "fluent"]],
-     "not": ["guitar", "piano", "code", "coding", "programming", "python", "drive", "swim", "sign language"],
-     "answers": ["For an English speaker, a close language like Spanish, French or Italian takes about 600 to 750 hours "
-                 "of study to reach good working fluency, a year or two at an hour a day, by the US Foreign Service "
-                 "Institute's estimates. German takes about 900 hours, and Arabic, Mandarin, Japanese and Korean about "
-                 "2,200. Simple conversations come after a few months of daily practice."]},
     {"id": "school.language.easiest_to_learn",
      "any": ["easiest language", "easiest languages", "language is the easiest", "languages are the easiest",
              "language is easiest", "easiest foreign language", "easy language to learn", "easier languages",
