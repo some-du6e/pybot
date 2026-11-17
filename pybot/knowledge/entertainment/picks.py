@@ -187,3 +187,4 @@ ENTRIES += [
      "answers": [_platform],
      "ask": "What kinds of games do you usually enjoy?"},
 ]
+ENTRIES = [e for e in ENTRIES if e["id"] not in {"ent.picks.family_tv"}]  # ABLATION
