@@ -14,7 +14,9 @@ ENTRIES = [
      "any": ["refrigerator", "refrigerators", "fridge", "fridges", "freezer", "freezers"],
      "also": [["how", "why"], ["work", "works", "keep", "keeps", "stay", "cold", "cool", "colder", "cools", "freeze"]],
      "not": _BUY_FIX + ["how long", "leftover*", "food last", "last in", "safe", "store", "storing", "organize*",
-                        "magnet*", "should i", "can i", "put", "keep my"],
+                        "magnet*", "should i", "can i", "put", "keep my", "icing", "iced up", "frost*", "leak*",
+                        "noise*", "noisy", "smell*", "how do i stop", "how can i stop", "how to stop", "not cold",
+                        "not cooling", "not working", "stopped working"],
      "answers": ["A refrigerator keeps food cold by moving heat out of it rather than making cold. A special liquid, "
                  "the refrigerant, flows through pipes inside the fridge walls, where it evaporates and soaks up heat; "
                  "a compressor then squeezes it, and it releases that heat through the coils on the back, which is "

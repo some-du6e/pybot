@@ -271,11 +271,13 @@ TOPICS = [
     # ---- Entertainment ----
     {"id": "ent.general",
      "any": ["movie*", "film*", "tv", "shows", "series", "netflix", "entertainment", "fun", "bored", "theater", "theatre", "concert*"],
+     "not": ["cloudy film", "white film", "soapy film", "greasy film", "gritty film", "sticky film", "oily film", "thin film", "plastic film", "cling film", "window film", "privacy film", "leaves a film", "leaving a film", "left a film", "film on everything", "filmy"],  # film as a coating: "my dishwasher leaves a cloudy film"
      "tip": "If you're not sure what to watch or do, pick a mood first (laugh, think, relax, thrill), then check what friends recommend or what's highly rated on Rotten Tomatoes, Letterboxd or Goodreads. Trying one new thing a month, like a comedy night or a museum, keeps things fresh.",
      "ask": "What kind of things do you usually enjoy?"},
     {"id": "ent.movies",
      "any": ["movie*", "film", "films", "cinema", "something to watch", "watch tonight"],
-     "not": ["horror*", "scary", "comed*", "funny", "rom com*", "romcom*", "romantic", "romance", "family movie*", "kids movie*", "movies for kids", "animated", "disney", "pixar", "documentar*", "sci fi*", "science fiction", "superhero*", "marvel", "action movie*", "action film*", "thriller*", "spy", "anime*"],
+     "not": ["horror*", "scary", "comed*", "funny", "rom com*", "romcom*", "romantic", "romance", "family movie*", "kids movie*", "movies for kids", "animated", "disney", "pixar", "documentar*", "sci fi*", "science fiction", "superhero*", "marvel", "action movie*", "action film*", "thriller*", "spy", "anime*",
+             "cloudy film", "white film", "soapy film", "greasy film", "gritty film", "sticky film", "oily film", "thin film", "plastic film", "cling film", "window film", "privacy film", "leaves a film", "leaving a film", "left a film", "film on everything", "filmy"],
      "tip": "Crowd-pleasers worth watching include The Shawshank Redemption, Inception, Spirited Away, Parasite, The Dark Knight, Toy Story, Knives Out and Everything Everywhere All at Once.",
      "list": "Films people love across every mood include The Shawshank Redemption, Inception, Spirited Away, "
              "Parasite, Toy Story, Knives Out and Everything Everywhere All at Once; Letterboxd and Rotten Tomatoes "

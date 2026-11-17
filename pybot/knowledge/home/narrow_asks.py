@@ -48,6 +48,7 @@ ENTRIES = [
                "double the space", "overstuffed", "stuffed", "make room", "room for"]],
      "not": _CLOSET_NOT,
      "weight": 0.05,
+     "ask": "Is it a reach-in closet or a walk-in?",
      "answers": ["Double your hanging space first: add a second rod below the first (a hook-on one needs no tools) for "
                  "shirts and folded trousers, and switch to slim velvet hangers, which take about half the room. Give "
                  "each person one side, stack shelf dividers or hanging cubbies for folded things, put shoes on an "
@@ -59,6 +60,7 @@ ENTRIES = [
      "also": [["clothes", "clothing", "outfits", "shirts", "jeans", "sweaters", "garments", "laundry"]],
      "not": ["car", "office", "dirty laundry", "wash*", "fold laundry", "folding laundry", "outfit idea*"],
      "weight": 0.2,
+     "ask": "",
      "answers": ["A slim rolling garment rack gives you a closet anywhere, and a fabric cover keeps the dust off. Put "
                  "folded and off-season clothes in under-bed bins or get a bed with drawers, hang jackets and bags on an "
                  "over-the-door rack or a row of wall hooks, and fold T-shirts and jeans upright in bins or cubbies so "
@@ -149,12 +151,14 @@ ENTRIES = [
                "running cost*"]],
      "not": ["repair", "repairs", "fix", "fixing", "broken", "broke", "stopped working", "not working", "phone", "car",
              "laptop", "computer"],
+     "ask": "",
      "answers": [_replace_for_energy]},
     {"id": "home.improve.tile_diy_cost",
      "any": ["cheaper", "save money", "saves money", "save", "worth it", "cost", "costs", "money", "budget"],
      "also": [["diy", "myself", "do it myself", "do it yourself", "ourselves", "on my own", "by myself"],
               ["tile", "tiles", "tiling", "retile", "retiling", "backsplash"]],
      "not": ["car", "roof", "electrical", "wiring"],
+     "ask": "",
      "answers": ["Usually yes, if the floor underneath is solid: labor is often half or more of a pro's price, so even "
                  "after renting a wet saw (about $50 to $60 a day), buying thinset, spacers and a notched trowel, and "
                  "ordering 10 to 15% extra tile for cuts and mistakes, you'll save a few hundred dollars on a small "

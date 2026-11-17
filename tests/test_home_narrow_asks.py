@@ -83,6 +83,31 @@ class HomeNarrowAsksTest(unittest.TestCase):
         self.lands("home.improve.tile_diy_cost", [
             "Would I really save money tiling the kitchen backsplash myself?"])
 
+    def test_more_aspects(self):
+        for entry, msg in [
+                ("home.furniture.outdoor_materials_weather", "We live near the coast. Does wicker or aluminum patio furniture last longer?"),
+                ("home.furniture.rusty_metal", "Our wrought iron garden bench has rust spots. How do I fix it?"),
+                ("home.decor.art_size", "How big should a painting be over a queen bed?"),
+                ("home.paint.cutting_in", "How do I get clean lines painting along the ceiling without tape?"),
+                ("home.improve.leave_to_a_pro", "What jobs around the house should I leave to a pro?"),
+                ("home.window.privacy", "Our living room faces the street. What window shades give privacy but let light in?"),
+                ("home.appliance.fridge_styles", "Should we get a side by side or a top freezer refrigerator?"),
+                ("home.appliance.fridge_size", "How many cubic feet should a fridge be for two people?"),
+                ("home.appliance.dishwasher_film", "Why are my wine glasses coming out of the dishwasher cloudy?"),
+                ("home.hazard.lead_water", "Our house is from 1950. Could there be lead in the pipes?"),
+                ("home.electrical.flickering_lights", "The bulbs in our hallway keep flickering. What causes that?"),
+                ("home.mattress.back_pain", "Which mattress should I buy for my bad back?"),
+                ("home.clean.granite", "How do I take care of my granite countertops?"),
+                ("home.garden.long_blooming", "Which perennials keep blooming the longest?"),
+                ("home.clean.paper_towel_swap", "I want to stop buying paper towels. What should I use?")]:
+            self.lands(entry, [msg])
+        c = ask("My dishwasher leaves a cloudy film on the plates.")
+        self.assertNotIn("enjoy", c.text)
+        self.avoids("home.hazard.lead_water", ["Can not drinking enough water lead to headaches?"])
+        self.avoids("home.appliance.dishwasher_film", ["My glasses keep getting foggy when I wear a mask."])
+        self.avoids("home.furniture.outdoor_materials_weather", ["Which is better for a kitchen table, wood or metal?"])
+        self.avoids("home.mattress.back_pain", ["My lower back hurts when I get out of bed. What stretches help?"])
+
     def test_context_fixes(self):
         self.lands("home.garden.shade", ["Our yard only gets two or three hours of sunlight. What can I grow?"])
         self.avoids("home.garden.shade", ["My garden gets 8 hours of sun. What should I plant?"])
