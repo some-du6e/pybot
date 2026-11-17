@@ -1,0 +1,74 @@
+import unittest
+
+from pybot import Bot
+
+# Invented messages (none taken from eval data) asking one narrow aspect of a fitness topic:
+# machine setup, spotting, sets and reps, rest between sessions, soreness, progress off the scale,
+# home gear (kettlebell, bands, ball, foam roller, adjustable dumbbells, yoga props) and calm-down
+# techniques (bedtime poses, breathing before an event, visualization).
+ROUTES = [
+    ("How high should the seat be on the leg press machine?", "fitness.lift.machine_setup"),
+    ("What's the right seat height for the shoulder press machine?", "fitness.lift.machine_setup"),
+    ("My wife is going to spot me on squats. What should she do?", "fitness.lift.spotting"),
+    ("How do I spot someone on the bench press without getting in the way?", "fitness.lift.spotting"),
+    ("How many sets and reps should I do to build bigger legs?", "fitness.muscle.sets_reps_growth"),
+    ("How often should I do a full body workout as a beginner?", "fitness.lift.full_body_often"),
+    ("How many rest days do I need between leg workouts?", "fitness.recovery.same_muscle"),
+    ("My arms are sore from yesterday. Should I still work out today?", "fitness.recovery.sore_train_or_rest"),
+    ("I started lifting six weeks ago and the scale is stuck. How else can I track progress?",
+     "fitness.progress.beyond_scale"),
+    ("What weight kettlebell should a beginner man buy?", "fitness.gear.kettlebell_weight"),
+    ("Which resistance band color should I start with for glute bridges?", "fitness.gear.band_level"),
+    ("How much air should I put in my stability ball?", "fitness.gear.ball_inflation"),
+    ("How long should I foam roll my calves after a run?", "fitness.gear.foam_roller"),
+    ("Are adjustable dumbbells worth the money or should I buy fixed ones?", "fitness.gear.adjustable_dumbbells"),
+    ("Do I really need a yoga strap and blocks as a beginner?", "fitness.yoga.props"),
+    ("What yoga poses can I do in bed to wind down at night?", "fitness.yoga.bedtime_poses"),
+    ("Is there a breathing trick to calm my nerves before a job interview?", "fitness.calm.breathing_before_event"),
+    ("How should I visualize my race the night before?", "fitness.mind.visualize_how"),
+]
+
+# Same words, other topics: none of these may reach the entries above.
+NEAR_MISSES = [
+    "How do I adjust the seat height on my office chair?",
+    "My rubber bands keep snapping. Which color is the strongest?",
+    "I noticed some spotting between periods. Is that normal?",
+    "What's the best way to visualize sales data in Excel?",
+    "My dog is sore after a long hike. Should he still go for walks?",
+    "Which marching band should my son join at school?",
+]
+
+ENTRIES = {entry for _, entry in ROUTES}
+
+
+class FitnessAspectsTest(unittest.TestCase):
+    def ask(self, msg):
+        return Bot(seed=3).respond(msg)
+
+    def test_routes(self):
+        for msg, entry in ROUTES:
+            with self.subTest(msg=msg):
+                self.assertEqual(self.ask(msg).note, entry)
+
+    def test_near_misses(self):
+        for msg in NEAR_MISSES:
+            with self.subTest(msg=msg):
+                self.assertNotIn(self.ask(msg).note, ENTRIES)
+
+    def test_machine_setup_names_the_machine(self):
+        self.assertIn("knees", self.ask("Where should the seat be on the leg press machine?").text)
+
+    def test_stuck_scale_reassures_and_checks_food(self):
+        reply = self.ask("I've been dieting and working out for six weeks and the scale won't budge. "
+                         "Am I doing something wrong?")
+        self.assertEqual(reply.note, "fitness.progress.beyond_scale")
+        self.assertTrue(reply.text.startswith("Probably not."))
+        self.assertIn("log your food", reply.text)
+
+    def test_kettlebell_weight_follows_who_asks(self):
+        self.assertIn("16 kg", self.ask("What kettlebell weight should my husband start with?").text)
+        self.assertIn("8 kg", self.ask("What kettlebell weight should a woman start with?").text)
+
+
+if __name__ == "__main__":
+    unittest.main()
