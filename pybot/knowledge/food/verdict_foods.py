@@ -195,6 +195,11 @@ FOODS = [
      "can push a big restaurant salad past 1,000 calories. Build yours on leafy greens and plenty of vegetables "
      "with a lean protein like chicken, beans or eggs, and use a vinaigrette.",
      None, True),
+    (("spicy food", "spicy foods", "chili peppers", "hot peppers", "spicy"), "U",
+     "spicy food is fine, even good, for most people: capsaicin, the compound that makes chili peppers hot, is "
+     "linked to less inflammation and a slightly faster metabolism. It can set off heartburn or an upset stomach in "
+     "some people, so let how you feel be your guide.",
+     None, True),
     (("sushi",), "U",
      "sushi is one of the lighter takeout options: fish gives you protein and omega-3s, seaweed adds minerals, and "
      "a typical roll has about 250 to 350 calories. Go easy on tempura, cream cheese and spicy-mayo rolls and on "

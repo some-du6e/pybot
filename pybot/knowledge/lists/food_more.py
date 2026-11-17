@@ -138,6 +138,38 @@ LISTS = [
                  "and jalapeno. The best-known brands are Lay's, Doritos (Nacho Cheese and Cool Ranch), Pringles, "
                  "Ruffles, Kettle Brand, Cheetos and Tostitos for tortilla chips."]},
 
+    # "I'm craving something spicy. What do you recommend?": ideas that fit the craving, not tips to resist it.
+    {"id": "food.craving_spicy",
+     "any": ["something spicy", "spicy food", "spicy foods", "spicy dish", "spicy dishes", "spicy snack",
+             "spicy snacks", "spicy meal", "spicy meals", "spicy"],
+     "not": _FOOD_PETS + ["less spicy", "too spicy", "not spicy", "make it", "bad for", "healthy", "stomach",
+                          "heartburn", "reflux", "do you like", "tolerance", "handle", "why", "sauce", "sauces",
+                          "pepper", "peppers", "mild"],
+     "answers": ["For real heat, try Thai green curry or som tam, Sichuan mapo tofu or dan dan noodles, Indian vindaloo, "
+                 "Korean tteokbokki or spicy ramen, Nashville hot chicken or buffalo wings, and anything with "
+                 "jalapenos, chipotle or a good hot sauce. Keep milk or yogurt handy to cool things down."]},
+    {"id": "food.craving_savory",
+     "any": ["something savory", "something savoury", "savory snack", "savory snacks", "savoury snacks",
+             "savory food", "savory foods", "savory dish", "savory dishes", "something salty and savory"],
+     "not": _FOOD_PETS + ["breakfast", "pancakes", "crepes", "muffins", "pie", "recipe"],
+     "answers": ["Savory cravings love salt and umami: a grilled cheese or quesadilla, ramen with a soft egg, a bowl of "
+                 "chili, garlic bread, nachos, popcorn with Parmesan, cheese and crackers, roasted nuts, or hummus with "
+                 "pita. For something lighter, try miso soup, edamame or olives."]},
+    {"id": "food.craving_cheesy",
+     "any": ["something cheesy", "cheesy food", "cheesy foods", "cheesy dish", "cheesy dishes", "cheesy snack",
+             "cheesy snacks", "cheesy"],
+     "not": _FOOD_PETS + ["joke", "jokes", "pickup line", "pickup lines", "movie", "movies", "song", "songs",
+                          "romantic", "line", "lines"],
+     "answers": ["Cheesy comfort picks: mac and cheese, a grilled cheese sandwich, pizza, nachos with queso, "
+                 "quesadillas, cheesy garlic bread, lasagna, fondue, French onion soup or a baked brie. For a quick "
+                 "fix, melt cheddar on toast or have cheese and crackers."]},
+    {"id": "food.craving_sour",
+     "any": ["something sour", "sour candy", "sour candies", "sour snack", "sour snacks", "sour food", "sour foods"],
+     "not": _FOOD_PETS + ["milk", "smell", "smells", "stomach", "taste in my mouth", "mouth"],
+     "answers": ["Sour fixes: sour candy like Sour Patch Kids or Warheads, pickles, green apples, grapefruit, lemon "
+                 "water, sour cherries, tamarind candy, kimchi or sauerkraut, plain yogurt, and salt and vinegar "
+                 "chips."]},
+
     {"id": "food.crunchy_snacks",
      "any": ["something crunchy", "crunchy snack", "crunchy snacks", "crunchy food", "crunchy foods", "crunchy",
              "something with crunch"],

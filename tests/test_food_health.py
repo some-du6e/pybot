@@ -97,6 +97,12 @@ ROUTES = [
     ("What are some popular apple varieties?", "food.apple_varieties"),
     ("What are some popular candy bars?", "food.candy"),
     ("What are the most popular chip flavors?", "food.chip_flavors"),
+    ("I really want something spicy tonight. Any suggestions?", "food.craving_spicy"),
+    ("I'm in the mood for something savory. What do you suggest?", "food.craving_savory"),
+    # drinks with a food
+    ("What's the best drink to have with sushi?", "food.pairing.drinks"),
+    ("Which drinks go well with barbecue ribs?", "food.pairing.drinks"),
+    ("Is spicy food actually good for you?", "verdict.spicy food"),
 ]
 
 # Openers follow the polarity of the ask.
@@ -182,6 +188,8 @@ class FoodHealthTest(unittest.TestCase):
         self.assertNotEqual(self.ask("Which pop songs are popular right now?").note, "food.soft_drinks")
         self.assertNotEqual(self.ask("How do I make sushi rice at home?").note, "food.sushi_rolls")
         self.assertNotEqual(self.ask("What dips should I bring to a party?").note, "food.sauces")
+        self.assertNotEqual(self.ask("What goes well with spaghetti?").note, "food.pairing.drinks")
+        self.assertNotEqual(self.ask("How do I make my curry less spicy?").note, "food.craving_spicy")
 
     def test_pronoun_needs_one_food(self):
         self.assertEqual(self.ask("I love pasta, but is it bad for you?").note, "verdict.pasta")
