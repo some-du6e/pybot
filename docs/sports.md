@@ -165,3 +165,9 @@ Bare asks, popular lists, thin sports, comparisons (task #45, L0b-w4):
   with the object of the game (two teams of five, shoot through the hoop, 2 or 3 points) moved it +0.40. Other
   sports' rules cells may lack the object too.
 - The val hockey prompt is a `definition` ask; 230 hockey terms and rows did not reach it.
+- `knowledge/sports/fans.py`: sport-in-general fan asks with no sport named (backing local and school teams,
+  choosing or finding a local team, going to more games, keeping up with scores, a partner who isn't into
+  sports, the most passionate fans, the greatest athlete, careers, watch and themed parties, trivia, getting
+  involved, meeting other fans, the best sport to watch, home or stadium, athlete pay, the bot's favorite sport).
+  Two val Sports prompts were "sports fan" asks with no sport named that got the ask-for-details reply (+1.1 wins
+  once answered). Entries over the examples popular-sports list need `weight` 0.1 to 0.15.

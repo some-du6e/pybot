@@ -95,7 +95,8 @@ ENTRIES = [
                  "picks up local broadcasts of big games for free."]},
     {"id": "sports.score_apps",
      "any": ["app", "apps"],
-     "also": [["score", "scores", "standings", "sports news", "follow sports", "sports updates", "live scores", "game scores"]],
+     "also": [["score", "scores", "standings", "sports news", "follow sports", "sports updates", "live scores", "game scores",
+               "sports app", "sports apps"]],
      "not": ["test", "tests", "credit", "exam", "exams", "sat", "act", "gre", "school", "grades", "blood", "lab", "golf"],
      "answers": ["ESPN and theScore are the most popular all-round sports apps, with live scores, alerts and news, and "
                  "Yahoo Sports and CBS Sports are good too. For soccer, FotMob and OneFootball are favorites, and each "
@@ -247,7 +248,9 @@ ENTRIES += [
                  "friendship and the fun of competing."]},
     {"id": "sports.most_watched_world",
      "any": ["most watched sporting event*", "most watched sports event*", "most watched event*", "most viewed sporting event*",
-             "biggest audience", "most watched sport*", "most viewed sport*", "largest audience"],
+             "biggest audience", "most watched sport*", "most viewed sport*", "largest audience",
+             "biggest sporting event*", "biggest sports event*", "largest sporting event*",
+             "biggest event in sports", "biggest sporting competition*"],
      "answers": ["The FIFA World Cup final is the most-watched sporting event, with about 1.5 billion people tuning in to "
                  "the 2022 final, and the Summer Olympics draw the biggest total audience across their two weeks. In the "
                  "US, the Super Bowl is the biggest single broadcast every year, with well over 100 million viewers."]},

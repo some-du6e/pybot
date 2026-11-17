@@ -141,3 +141,38 @@ class SportsCompareTest(unittest.TestCase):
         self.pair("What's the difference between tennis and badminton?", "sport.racket_sports")
         c = Bot(seed=3).respond("Should I get an indoor or outdoor cat?")
         self.assertNotEqual(c.note, "gear.indoor_outdoor_basketball")
+
+
+class SportsFansTest(unittest.TestCase):
+    def entry(self, msg, eid):
+        c = Bot(seed=3).respond(msg)
+        self.assertEqual((c.module, c.note), ("knowledge", eid), "%s -> %s %s" % (msg, c.note, c.text[:80]))
+
+    def not_entry(self, msg, prefix="sports.fans."):
+        c = Bot(seed=3).respond(msg)
+        self.assertFalse((c.note or "").startswith(prefix), "%s -> %s %s" % (msg, c.note, c.text[:80]))
+
+    def test_fan_life(self):
+        self.entry("We just moved to a new city. How do we pick a team to root for?", "sports.fans.pick_team")
+        self.entry("I'm a big fan of our town's high school teams. How can I show my support?", "sports.fans.support_local")
+        self.entry("I want to go to more games in person this year. Any tips?", "sports.fans.attend_games")
+        self.entry("What's the easiest way to keep up with my teams' scores?", "sports.fans.keep_up")
+        self.entry("My husband loves sports but I'm not a sports fan. How can I get into it?",
+                   "sports.fans.partner_interest")
+        self.entry("Which sports have the most passionate fans in the world?", "sports.fans.passionate")
+        self.entry("Who do you think is the greatest athlete of all time?", "sports.fans.greatest_athlete")
+        self.entry("I love sports. How do I start a career in sports marketing?", "sports.fans.career")
+        self.entry("I'm hosting a Super Bowl party. Any ideas?", "sports.fans.watch_party")
+        self.entry("My son wants a sports themed birthday party. Any ideas?", "sports.fans.themed_party")
+        self.entry("Tell me some fun sports trivia.", "sports.fans.trivia")
+        self.entry("I love sports. How can I get involved in youth sports as a volunteer?", "sports.fans.community")
+        self.entry("Do you like sports? What's your favorite sport to watch?", "sports.fans.bot_favorite")
+
+    def test_near_misses(self):
+        self.not_entry("How can I support my local small businesses?")
+        self.not_entry("I'm a manager. How do I pick a team for my next project?")
+        self.not_entry("How can I keep up with my homework?")
+        self.not_entry("I'm planning a movie watch party for my friends. Any ideas?")
+        self.not_entry("What are some fun facts about cats?")
+        self.not_entry("My partner isn't into hiking. How can I get them interested?")
+        self.not_entry("I want to join a local team to play on. Any tips?")
