@@ -479,7 +479,7 @@ TERMS = [
     {"term": "preppy style", "aka": ["preppy"],
      "def": "Preppy style is a classic, polished look inspired by elite American schools: polo shirts, oxford "
             "button-downs, chinos, cable-knit sweaters, blazers and loafers."},
-    {"term": "quiet luxury", "aka": ["old money aesthetic", "old money style", "stealth wealth"],
+    {"term": "quiet luxury", "aka": ["stealth wealth"],
      "def": "Quiet luxury is a style of understated, high-quality clothing without visible logos: well-cut basics in "
             "neutral colors and fine fabrics like cashmere and silk."},
     {"term": "cottagecore",
