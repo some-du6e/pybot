@@ -30,7 +30,7 @@ _SETUP = {
     "lat pulldown": ("Set the thigh pad so it holds your legs snugly with your feet flat on the floor, then grip the "
                      "bar a little wider than your shoulders and pull it to your upper chest, leaning back only "
                      "slightly."),
-    "shoulder press": ("Set the seat so the handles start at about shoulder height, with your elbows just below "
+    "shoulder press": ("Adjust the seat until the handles start at about shoulder height, with your elbows just below "
                        "your shoulders. Keep your back against the pad and press up without locking your elbows."),
     "seated row": ("Set the seat or chest pad so the handles are level with your lower chest when your arms are "
                    "straight. Sit tall, pull your elbows back past your ribs and squeeze your shoulder blades "
@@ -48,7 +48,7 @@ def _machine_setup(turn, ctx):
         if name in text:
             return _SETUP[key]
     return ("Most machines follow one rule: line up the joint that moves with the machine's pivot point, often "
-            "marked with a colored dot, then set the seat so the handles or pads meet you at mid-range, like chest "
+            "marked with a colored dot, then raise or lower the seat until the handles or pads meet you at mid-range, like chest "
             "height for a press. There's usually a diagram on the machine, and staff are happy to show you.")
 
 
@@ -134,7 +134,7 @@ ENTRIES = [
               EXERCISE + ["routine", "routines", "session", "sessions", "circuit", "circuits", "lifting"]],
      "not": ["massage", "scan", "lotion", "moisturi*", "wash", "sunscreen", "swimsuit", "costume", "photo",
              "pillow", "shave", "waxing", "check up", "checkup", "mri"],
-     "answers": ["Two or three full-body sessions a week is plenty, on non-consecutive days like Monday, Wednesday and "
+     "answers": ["Two or three full-body workouts a week is plenty, on non-consecutive days like Monday, Wednesday and "
                  "Friday, so each muscle gets about two days to recover. In 20 to 30 minutes, do 2 or 3 rounds of 4 "
                  "or 5 compound moves such as squats, push-ups, rows, lunges and a plank, and make it a little harder "
                  "each week."],

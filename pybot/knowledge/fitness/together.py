@@ -104,8 +104,8 @@ ENTRIES = [
              "fortnite", "online", "gaming", "console", "weight", "lose weight", "lost weight", "bet", "betting",
              "money", "lottery", "election", "court case", "lawsuit", "job"],
      "answers": ["Have a reset ready before your next game: when a call or a loss stings, take two slow breaths, turn "
-                 "away from the ref and say a cue word like 'next play'. At the final whistle, shake hands with the "
-                 "other team and thank the officials, and save any complaint for your captain or coach once you've "
+                 "away from the ref and say a cue word like 'next play'. At the final whistle, go through the handshake "
+                 "line and thank the officials, and save any complaint for your captain or coach once you've "
                  "cooled off. Reading up on the rule you thought was wrong helps too."],
      "ask": ""},
 ]

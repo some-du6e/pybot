@@ -93,10 +93,10 @@ ENTRIES = [
              "run on my toes", "running on my toes", "on the balls of my feet"],
      "also": [["run", "running", "runner", "runs", "jog", "jogging", "stride", "land", "landing"]],
      "not": ["high heels", "dance", "dancing", "ballet", "jump rope", "skipping rope"],
-     "answers": ["You don't need to switch: studies don't show forefoot striking prevents injuries, and forcing it "
-                 "often moves the strain to your calves and Achilles. What matters more is landing with your foot "
-                 "under your hips rather than out in front, so shorten your stride and take slightly quicker "
-                 "steps, about 5 to 10% more per minute than now."],
+     "answers": ["You don't need to switch: studies haven't shown that landing on your forefoot prevents injuries, and "
+                 "forcing it tends to shift strain to your calves and Achilles. The bigger fix is overstriding: "
+                 "shorten your stride and take slightly quicker steps, about 5 to 10% more per minute, so each foot "
+                 "comes down beneath your body instead of reaching ahead of it."],
      "ask": ""},
 
     {"id": "fitness.jump.vertical",
