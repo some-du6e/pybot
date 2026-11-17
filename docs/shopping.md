@@ -11,7 +11,8 @@ Knowledge files in `pybot/knowledge/shopping/`, one per sub-topic (task #48):
 | `orders.py` | damaged or missing deliveries, no receipt, extended warranties, store memberships |
 | `returns.py` | return asks answered by what is asked (window, receipt, refund, shipping, sizes, worn items, labels) |
 | `money.py`, `debt.py` | emergency fund, rent share, saving for a goal from the user's own numbers, budget apps and categories; debt and budget asks by what is asked |
-| `gifts.py`, `registry.py` | gift ideas by interest and recipient, how much to spend, wrapping, regifting, returns, gift cards; registries |
+| `gifts.py`, `registry.py` | gift ideas by interest and recipient, how much to spend, wrapping, regifting, returns, gift cards; last-minute and budget gifts (recipient-aware: kids, office), homemade gifts, gift baskets, making it special, sending a gift to someone, the card message; registries |
+| `online.py` | online orders by ask: delivery time, shipping cost, express/overnight/same-day, cancelling or changing an order, paying (PayPal, buy now pay later), whether clothes will fit, promo codes, trusting reviews, benefits of online shopping; grocery delivery apps (how they work, fees) |
 | `where.py` | where to buy, by item |
 | `lists.py` | how to make and use a shopping list; "can you help me make a list?" |
 

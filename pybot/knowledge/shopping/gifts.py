@@ -28,7 +28,7 @@ _ASK_ROWS = ("shopping.gift.teacher", "shopping.gift.boss", "shopping.gift.card_
 
 def _recipient(turn):
     """"kid", "office" or "" for whoever the gift is for, so a time or money row still fits them."""
-    if turn.has_any(KID_RECIPIENT):
+    if turn.has_any(KID_RECIPIENT) or " year old" in turn.text:  # "a 5 year old's party"
         return "kid"
     if turn.has_any(("coworker", "coworkers", "co worker", "colleague", "colleagues", "boss", "secret santa",
                      "white elephant", "gift exchange", "office", "teacher")):
@@ -588,8 +588,12 @@ ENTRIES = [
              "best way to wrap", "way to wrap", "wrapping ideas", "creative wrapping", "wrap it nicely",
              "wrap it up nicely", "wrapping paper", "present it nicely"],
      "also": [GIFT + ["birthday", "christmas"]],
+     # Phrases that name the gift itself are shopping.gift.wrapping's, which needs no `also` group.
      "not": ["ankle", "wrist", "knee", "bandage", "sprain", "hair", "hands", "burrito", "sandwich", "food",
-             "leftovers", "meeting", "presentation", "speech", "essay", "where can i buy", "on sale", "cheapest"],
+             "leftovers", "meeting", "presentation", "speech", "essay", "where can i buy", "on sale", "cheapest",
+             "wrap a gift", "wrap a present", "wrap gifts", "wrap presents", "wrap the gift", "wrap the present",
+             "wrapping a gift", "wrapping a present", "wrapping gifts", "wrapping presents", "gift wrap",
+             "gift wrapping"],
      "answers": [_WRAP],
      "ask": ""},
     {"id": "shopping.gift.special",
@@ -612,7 +616,9 @@ ENTRIES = [
              "have it shipped", "get it delivered", "send a gift", "send gifts", "mail a gift", "ship a gift",
              "ship gifts", "send her a gift", "send him a gift", "send them a gift", "send a present", "mail it",
              "gift message", "gift note", "gift receipt", "include a note", "add a note", "add a message",
-             "hide the price", "a different address", "another address", "her address", "his address"],
+             "hide the price", "a different address", "another address", "her address", "his address",
+             "straight to", "directly to", "ship a birthday", "send a birthday", "mail a birthday",
+             "ship a christmas", "send a christmas", "mail a christmas", "send it", "ship it", "mail it to"],
      "also": [GIFT],
      "not": NOT_GIFT + ["return", "returning", "exchange", "refund", "card balance"],
      "answers": [_send],
