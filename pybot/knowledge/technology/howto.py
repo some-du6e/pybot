@@ -193,7 +193,8 @@ ENTRIES = [
      "not": ["programming", "coding", "scam*", "fraud", "hack*", "phishing", "lost", "stolen", "gift", "gifts",
              "buy", "buying", "present", "which phone", "best phone", "live with", "moving in", "nursing home",
              "dementia", "doctor", "health", "medication*", "cook*", "recipe*", "garden*", "communicat*",
-             "stay in touch"],
+             "stay in touch", "i am a mom", "i am a busy mom", "i am a mother", "i am a dad", "i am a father",
+             "as a mom", "as a mother", "as a dad", "i am a parent", "single mom", "working mom", "new mom"],
      "answers": ["Go slowly with one or two goals they care about, like video calls with the grandkids or reading "
                  "email, and let them hold the device while you talk them through it. Write the steps down in "
                  "their own words, turn up the text size, and put shortcuts on the home screen. Free help exists "

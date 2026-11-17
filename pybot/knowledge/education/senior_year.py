@@ -1,7 +1,7 @@
 """Senior year and the graduation ceremony: what happens at the ceremony and rehearsal, what to wear
 under the gown, what gown, hood and cord colors mean, why it's called commencement, senior
-traditions, yearbook messages and senior quotes, senior photo locations, decorating the cap and
-graduation announcements. Caps and gowns, the tassel, throwing caps, hoods, the march, speeches and
+traditions, yearbook messages and senior quotes, what to wear for senior portraits and where to take
+them, decorating the cap and graduation announcements. Caps and gowns, the tassel, throwing caps, hoods, the march, speeches and
 parties are in graduation.py; outfits for photos and for guests are fashion entries."""
 
 from .words import HOWTO
@@ -98,6 +98,21 @@ ENTRIES = [
                  "Seuss's 'Today is your day! You're off to great places!' Check your school's length limit, and skip "
                  "anything you'd cringe at in ten years."],
      "ask": "Do you want something funny or meaningful?"},
+    {"id": "education.graduation.senior_photo_attire",
+     # "senior photos/pictures" outfits are mostly fashion.occasion.photos (0.77+); this takes the class and
+     # yearbook portrait shapes it misses ("our senior class photos... what's the usual attire?").
+     "any": ["senior photo*", "senior picture*", "senior portrait*", "senior pics", "class photo*", "class picture*",
+             "class portrait*", "yearbook portrait*", "senior session", "senior photoshoot", "senior photo shoot"],
+     "also": [["wear", "wearing", "attire", "outfit", "outfits", "dress", "dressed", "clothes", "clothing",
+               "dress code", "put on"],
+              ["senior", "seniors", "senior year", "graduating", "graduation", "12th grade", "twelfth grade",
+               "cap and gown"]],
+     "not": ["where", "location", "locations", "spot", "spots", "poses", "makeup", "hair"],
+     "answers": ["The formal senior portrait is usually taken in a cap and gown or in the photographer's drape, a "
+                 "velvet wrap for girls and a tux top for boys, so wear a plain top underneath that won't peek out. "
+                 "For extra shots, bring two or three outfits in solid colors: one casual that feels like you and "
+                 "one dressier."],
+     "ask": ""},
     {"id": "education.graduation.senior_photo_places",
      "any": ["senior photo*", "senior picture*", "senior portrait*", "senior pics", "senior photoshoot",
              "senior photo shoot", "senior session", "graduation photo*", "graduation picture*", "grad photo*",

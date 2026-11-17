@@ -265,7 +265,7 @@ TOPICS = [
     {"id": "edu.teaching",
      "any": ["as a teacher", "i am a teacher", "my students", "my lessons", "lesson plan*", "classroom", "teaching method*", "flipped classroom", "engage students", "engaging lessons", "more engaging"],
      "tip": "Open lessons with a question or short puzzle, switch activities every 10 to 15 minutes with pair work, quick polls and hands-on tasks, and connect topics to students' lives. Tools like Kahoot, Quizizz and Padlet make review and participation more fun.",
-     "fact": "In a flipped classroom, students watch short video lessons or read at home, then use class time for practice, projects and discussion with the teacher's help. It frees class time for active learning, though it relies on students doing the prep.",
+     "fact": "Common teaching approaches include direct instruction, inquiry- and project-based learning, cooperative learning, the flipped classroom and differentiated instruction, and good lessons usually mix several, with quick checks for understanding along the way.",
      "ask": "What age and subject do you teach?"},
     {"id": "edu.choosing",
      "any": ["major", "what to study", "which subject*", "subjects to focus", "subjects i should", "career path", "choose a college", "choosing a college", "my future"],

@@ -33,7 +33,8 @@ ENTRIES = [
     {"id": "education.school.first_day",
      "any": ["first day of school", "first day of high school", "first day of middle school", "first day of college",
              "first day at a new school", "first day at my new school", "first day of class", "first day of classes",
-             "first week of school", "first day of freshman year", "starting high school", "starting middle school",
+             "first week of school", "first day of freshman year", "first college class", "first college classes", "first class in college",
+             "first classes in college", "first lecture", "first college lecture", "starting high school", "starting middle school",
              "start high school", "start middle school", "new school", "transferring schools", "changing schools"],
      "also": [["tips", "advice", "prepare", "expect", "nervous", "anxious", "scared", "worried", "how", "what should",
                "should i", "ready", "survive", "make friends", "fit in"]],
@@ -89,7 +90,8 @@ ENTRIES = [
      "any": ["field trip", "field trips", "school trip", "school trips", "class trip", "class trips",
              "class outing", "school outing"],
      "also": [_IDEAS + ["where", "places", "place", "destination*", "go"]],
-     "not": ["near me", "chaperon*", "permission slip", "pack", "packing", "lunch", "bring on"],
+     "not": ["near me", "chaperon*", "permission slip", "pack", "packing", "lunch", "bring on",
+             "bring", "wear", "what to take"],
      "answers": ["Great field trips include a science museum or planetarium, a zoo or aquarium, a farm or orchard, a "
                  "nature center, a historic site, an art museum, a fire station and a live theater show. Pick one "
                  "tied to what the class is studying, visit or call ahead, and give students a short scavenger hunt "

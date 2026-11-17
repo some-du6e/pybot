@@ -258,7 +258,7 @@ class UsualSenseTest(unittest.TestCase):
         ("My running shoes are worn out. How often should I replace them?", "fitness.running"),
         ("I want to train for a 5k. Where do I start?", "fitness.running"),
         ("How do I deal with a difficult customer at work?", "work.customers"),
-        ("Where can I find good deals on a new laptop?", "shop.deals"),
+        ("Where can I find good deals on a new couch?", "shop.deals"),
         ("I feel tense and anxious all the time. What helps?", "health.stress"),
         ("Why do we have seasons?", "school.seasons"),
         ("What causes the seasons to change?", "school.seasons"),

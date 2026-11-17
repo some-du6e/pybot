@@ -9,6 +9,12 @@ PAIRS = [
                "speech at graduation; the salutatorian is second and traditionally gives the opening speech, or "
                "'salutation'. Schools usually decide by GPA, and some now honor several top students instead of "
                "naming just one."},
+    {"id": "edu.iep_504",
+     "sides": [["iep", "ieps", "individualized education program"], ["504 plan", "504 plans", "504"]],
+     "answer": "Both are free US public-school plans for students with disabilities. An IEP, under the IDEA law, "
+               "adds specialized instruction and services, like reading intervention or speech therapy, with "
+               "yearly goals. A 504 plan gives accommodations only, like extra test time, preferred seating or "
+               "breaks, for students who can learn in a regular class with that support."},
     {"id": "edu.duolingo_babbel",
      "sides": [["duolingo"], ["babbel"]],
      "answer": "Duolingo is free and game-like, great for building a daily habit and vocabulary in 40-plus "

@@ -413,7 +413,7 @@ TERMS = [
      "def": "Montessori is an education approach created by Maria Montessori in Italy in 1907, where children learn "
             "through hands-on materials, choose their own activities and work at their own pace in mixed-age "
             "classrooms."},
-    {"term": "iep", "aka": ["individualized education program", "individualised education plan", "504 plan"],
+    {"term": "iep", "aka": ["individualized education program", "individualised education plan"],
      "def": "An IEP (Individualized Education Program) is a legal plan in US public schools for a student with a "
             "disability, setting out their goals and the special services and accommodations they'll get. A 504 plan "
             "gives accommodations, like extra test time, without specialized instruction."},

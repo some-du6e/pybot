@@ -54,6 +54,10 @@ TERMS = [
      "def": "The National Merit Scholarship Program picks its contestants from the PSAT taken in 11th grade: the top "
             "scorers in each state, about 16,000 Semifinalists, can go on to become Finalists and compete for "
             "scholarships from the program, companies and colleges."},
+    {"term": "504 plan", "aka": ["504 plans", "section 504 plan", "a 504"],
+     "def": "A 504 plan is a US school plan, under Section 504 of the Rehabilitation Act, that gives a student with a "
+            "disability or health condition, like ADHD, diabetes or anxiety, accommodations such as extra test "
+            "time, preferred seating or breaks. Unlike an IEP, it doesn't add specialized instruction."},
     # ---- Graduation ----
     {"term": "diploma", "aka": ["high school diploma"],
      "def": "A diploma is the official certificate a school or college gives you when you finish a course of study, "
@@ -62,6 +66,9 @@ TERMS = [
     {"term": "mortarboard", "aka": ["mortar board", "graduation cap", "grad cap", "mortarboards"],
      "def": "A mortarboard is the flat, square graduation cap with a tassel, named after the square board bricklayers "
             "use to hold mortar. It comes from the caps worn by scholars at medieval universities."},
+    {"term": "pep rally", "aka": ["pep rallies", "pep assembly", "pep assemblies"],
+     "def": "A pep rally is a school assembly, often in the gym before a big game or homecoming, where the band, "
+            "cheerleaders and students cheer on the teams with chants, games and school colors to build spirit."},
     # ---- Fundraisers ----
     {"term": "read a thon", "aka": ["read-a-thon", "readathon", "read a thons"],
      "def": "A read-a-thon is a school fundraiser and reading challenge where students collect pledges from family "
