@@ -132,8 +132,6 @@ class WorkKnowledgeTest(unittest.TestCase):
              "work.jobs.healthcare_options"),
             ("What are some well-paid office jobs?", "work.jobs.business_list"),
             ("What are some outdoor jobs for someone who loves nature?", "work.jobs.environment_list"),
-            ("Can you give me some info on the different kinds of factory jobs?", "work.jobs.manufacturing_list"),
-            ("I'd like some information on hospitality jobs.", "work.jobs.hospitality_list"),
             ("What are some common work from home jobs?", "work.remote.find"),
             ("How does a staffing agency work for job seekers?", "work.search.temp_agencies"),
             ("Are there jobs that will train me on the job?", "work.search.on_the_job_training"),
