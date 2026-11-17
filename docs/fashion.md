@@ -12,8 +12,18 @@ Where fashion answers come from, most specific first:
     suit or shirt, shoes for a suit, chinos, jeans or dress, belts, socks, colors that go with a
     color, two-color yes/no pairs; plus tie and bow-tie knots, scarves, patterns, metals, skin
     tone, adding trends to your own style, a sustainable wardrobe, dressing better.
+  - `care.py`: cleaning and caring for shoes, leather, suede, knits, silk, down; shrinking, pilling,
+    storage and moths, wrinkles, ironing, stains, fading, whites, lint, zips, waterproofing.
+  - `fit.py`: how suits, shirts, tees, trousers and shoes should fit; bra size, measuring, sizing
+    up or down, body shapes (answer picked by the shape named), looking taller or slimmer, tall and
+    plus-size brands, tailoring.
+  - `shopping.py`: what to look for (leather jacket, winter coat, first suit), quality brands per
+    garment, budget, thrifting, selling, streetwear, judging quality, decluttering, wardrobe
+    essentials (men, women, general), comfortable shoes.
 - `pybot/knowledge/lists/fashion.py` (examples module, 0.62 to 0.72): "popular X" lists of
-  styles, brands and colors.
+  styles, brands and colors. The general and seasonal trend rows step aside when a message names
+  an item that has its own row (`ITEM_ROWS`), so "a new backpack, any stylish options?" never gets
+  a list of trending trousers.
 - Glossary and compare tables: dress-code definitions, blazer vs suit.
 - `pybot/topics/leisure.py` fashion topics (fallback, 0.05): last-resort tips.
 
