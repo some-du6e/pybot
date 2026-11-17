@@ -27,6 +27,32 @@ ENTRIES = [
                  "afternoon. If you're still worn out after a few weeks, ask your doctor to check your iron, thyroid "
                  "and vitamin D."],
      "ask": ""},
+    {"id": "health.habits.tired_coffee",
+     "any": ["coffee", "caffeine", "espresso", "energy drink", "energy drinks"],
+     "also": [["tired", "sleepy", "exhausted", "drowsy", "wake me up", "stay awake", "keep me awake", "groggy",
+               "worn out"]],
+     "not": PETS + ["kid*", "child*", "teen*", "baby", "babies", "pregnan*", "before bed", "at night", "sleep*",
+                    "insomnia", "dog", "cat", "shop", "cafe*", "barista*", "maker", "machine", "grinder", "beans",
+                    "recipe*", "how to make", "brew*", "after lunch", "afternoon slump", "decaf"],
+     "answers": ["A cup of coffee is fine if it's before about 2 pm, since caffeine stays in your system for six "
+                 "hours or more and can cost you tonight's sleep. Drink a glass of water first, as tiredness is often "
+                 "mild dehydration, and a 10-minute walk outside works surprisingly well too. If you can, a 20-minute "
+                 "nap right after the coffee leaves you sharper than either alone."],
+     "ask": ""},
+    {"id": "health.habits.tired_workout",
+     "any": ["work out", "working out", "workout", "exercise", "exercising", "go to the gym", "hit the gym",
+             "the gym", "go for a run", "go running", "train", "training"],
+     "also": [["tired", "exhausted", "sleepy", "low energy", "drained", "worn out", "no energy", "fatigued"]],
+     "not": PETS + ["after work", "after a long day", "tired after", "too tired after", "after my workout",
+                    "after a workout", "after exercise", "after exercising", "after running", "after the gym",
+                    "sick", "cold", "flu", "fever", "sore", "injur*", "kid*", "child*", "dog", "cat", "pregnan*",
+                    "why am i", "why do i", "always tired", "tired all the time", "sleep*", "nap*", "insomnia",
+                    "tired of", "sick of", "bored", "boring", "motivat*"],
+     "answers": ["If you're just a bit sluggish, a light or moderate workout usually leaves you with more energy, so "
+                 "start with a 10-minute warm-up and see how you feel. Rest instead if you've slept badly for a few "
+                 "nights, feel run down or ill, are sore all over, or your resting heart rate is higher than usual, "
+                 "since pushing hard then raises your injury risk. A walk or gentle yoga is a good middle ground."],
+     "ask": ""},
     {"id": "health.habits.drink_less",
      "any": ["drink less", "drinking less", "cut back on alcohol", "cut down on alcohol", "cut back on drinking",
              "cut down on drinking", "reduce my drinking", "stop drinking", "quit drinking", "less alcohol",

@@ -2,7 +2,7 @@
 
 Knowledge entries in `pybot/knowledge/health/`, one file per sub-topic. Shared word lists
 (`STRESSED`, `MEDITATE`, `SLEEP`, `PETS`, `KIDS`, `OTHER_SENSE`) are in `_shared.py`.
-Tests: `tests/test_health_stress.py`, `tests/test_health_support.py`, `tests/test_health_first_aid.py`, `tests/test_health_illness.py`.
+Tests: `tests/test_health_stress.py`, `tests/test_health_support.py`, `tests/test_health_first_aid.py`, `tests/test_health_illness.py`, `tests/test_health_body.py`.
 
 | file | covers |
 |---|---|
@@ -21,6 +21,13 @@ Tests: `tests/test_health_stress.py`, `tests/test_health_support.py`, `tests/tes
 | first_aid.py | burns (child variant), kitchen and serious cuts (stitches), nosebleeds (first aid or causes), stings, bug bites, ticks, sunburn, ice or heat, choking, CPR, heart attack and stroke signs, swallowed batteries or magnets and household products (Poison Control), splinters, fainting, first aid basics and courses |
 | colds_flu.py | treating a cold (child variant), avoiding colds (steps aside when the ask names another subject), sore throats, coughs, the flu, the flu shot (whether, when, side effects, where, why yearly), staying home from work or school, feeling under the weather, how long you're contagious, antibiotics, fevers (what counts, when to call) |
 | stomach.py | nausea, food poisoning, heartburn and reflux, stomach aches (child variant), stomach bugs and vomiting (child variant), diarrhea, constipation, bloating |
+| nutrients.py | a NUTRIENTS table: signs you're low in each vitamin or mineral, and food sources for B12, iron and calcium (the others are `school.nutrition.nutrient_foods`); when to take vitamins, choosing a multivitamin, gummies, getting everything from food, B12 for vegans |
+| aches.py | neck pain (desk or slept wrong), toothache, sensitive teeth, dizziness, why headaches keep coming (screen and water variants) |
+| heart.py | lowering cholesterol and what its levels mean, normal blood pressure and measuring it at home, a healthy BMI |
+| habits.py | low energy, coffee when tired, working out when tired, drinking less alcohol, masks in flu season |
+| aging.py | "I'm getting older": screenings, keeping your mind sharp, exercise at your age |
+| eyes_ears.py | earaches and ear infections (child variant), pink eye |
+| hygiene.py | hand sanitizer versus soap |
 
 Left to other owners, on purpose:
 

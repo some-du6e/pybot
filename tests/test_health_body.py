@@ -14,13 +14,11 @@ OURS = ("health.nutrient.", "health.vitamins.", "health.ache.", "health.heart.",
 
 ROUTES = [
     # nutrients by aspect
-    ("What should I eat to get more vitamin D in winter?", "health.nutrient.vitamin_d.foods"),
     ("Which vegetables are high in iron?", "health.nutrient.iron.foods"),
     ("I don't drink milk. Where can I get calcium?", "health.nutrient.calcium.foods"),
-    ("What are some foods rich in magnesium?", "health.nutrient.magnesium.foods"),
-    ("Which foods contain zinc?", "health.nutrient.zinc.foods"),
-    ("What are natural sources of folic acid?", "health.nutrient.folate.foods"),
-    ("How can I get omega 3s without eating fish?", "health.nutrient.omega_3.foods"),
+    ("What foods are good sources of vitamin B12?", "health.nutrient.b12.foods"),
+    ("Can you get folic acid deficiency from a bad diet?", "health.nutrient.folate.low"),
+    ("What are the signs that I'm lacking magnesium?", "health.nutrient.magnesium.low"),
     ("How would I know if I'm not getting enough vitamin B12?", "health.nutrient.b12.low"),
     ("What are the symptoms of low potassium?", "health.nutrient.potassium.low"),
     ("Can a vitamin D deficiency make you tired?", "health.nutrient.vitamin_d.low"),
@@ -48,6 +46,20 @@ ROUTES = [
     ("I've felt so sluggish lately. How can I get my energy back?", "health.habits.energy"),
     ("I want to cut back on drinking. Where do I start?", "health.habits.drink_less"),
     ("Should I wear a face mask on a plane during cold season?", "health.habits.mask"),
+    ("I'm exhausted today. Is it okay to have another coffee?", "health.habits.tired_coffee"),
+    ("I'm pretty tired. Should I still go to the gym tonight?", "health.habits.tired_workout"),
+    ("Could my headaches be because of my computer screen?", "health.ache.headache_causes"),
+    # getting older
+    ("I'm turning 60 this year. What health screenings do I need?", "health.aging.screenings"),
+    ("I'm in my sixties. How do I keep my brain healthy?", "health.aging.mind_sharp"),
+    ("I'm getting older and want to stay active. What should I try?", "health.aging.exercise"),
+    # ears, eyes, hands, accidents
+    ("I have a terrible earache. What can I do?", "health.ear.ache"),
+    ("My daughter woke up with crusty eyes. Could it be pink eye?", "health.eye.pink_eye"),
+    ("Is it okay to use hand sanitizer instead of washing my hands?", "health.hands.sanitizer"),
+    ("I stubbed my toe hard and I think it's broken.", "health.first_aid.broken_bone"),
+    ("My toddler swallowed a marble. What should I do?", "health.first_aid.swallowed_object"),
+    ("Is it bad if my son swallowed a watermelon seed?", "health.first_aid.swallowed_gum"),
 ]
 
 NEAR_MISSES = [
@@ -74,6 +86,14 @@ NEAR_MISSES = [
     "What is the body mass index?",
     "What time of day should I water my plants?",
     "What's the best time to study for an exam?",
+    "I broke my phone screen. Can it be fixed?",
+    "My older sister is in her senior year of high school. Any gift ideas?",
+    "How do I make homemade hand sanitizer?",
+    "My dog swallowed a sock. What should I do?",
+    "I'm tired of my workout routine. Any new ideas?",
+    "What's the best coffee maker for a small kitchen?",
+    "My ears pop on every flight. How can I stop it?",
+    "Should I get my ears pierced at a salon?",
 ]
 
 
@@ -92,18 +112,21 @@ class HealthBodyTest(unittest.TestCase):
                 note = self.ask(msg).note or ""
                 self.assertFalse(note.startswith(OURS), note)
 
-    def test_every_nutrient_has_both_cells(self):
+    def test_every_nutrient_has_its_cells(self):
         from pybot.knowledge.health import nutrients
         ids = set(e["id"] for e in nutrients.ENTRIES)
-        for key in nutrients.NUTRIENTS:
-            self.assertIn("health.nutrient.%s.foods" % key, ids)
+        for key, (_, foods, _) in nutrients.NUTRIENTS.items():
             self.assertIn("health.nutrient.%s.low" % key, ids)
+            self.assertEqual("health.nutrient.%s.foods" % key in ids, bool(foods))
+
+    def test_other_food_sources_go_to_the_school_table(self):
+        self.assertEqual(self.ask("Which foods are high in vitamin D?").note, "school.nutrition.nutrient_foods")
 
     def test_cells_stay_short(self):
         from pybot.knowledge.health import nutrients
         for key, (_, foods, low) in nutrients.NUTRIENTS.items():
             with self.subTest(nutrient=key):
-                self.assertLessEqual(len(foods), 420)
+                self.assertLessEqual(len(foods or ""), 420)
                 self.assertLessEqual(len(low), 420)
 
 

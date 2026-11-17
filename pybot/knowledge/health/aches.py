@@ -27,6 +27,23 @@ def _neck(turn, ctx):
             "it lasts more than a few weeks or comes with numbness, tingling or weakness in your arms.")
 
 
+def _headache_causes(turn, ctx):
+    if turn.has_any(("screen", "screens", "computer", "laptop", "phone", "monitor", "staring")):
+        return ("Very possibly: long stretches at a screen cause eye strain and neck tension, two of the most common "
+                "headache triggers. Every 20 minutes look at something 20 feet away for 20 seconds, match the "
+                "brightness to the room, keep the screen at eye level an arm's length away, and get up every hour. "
+                "If they keep coming, get an eye test, since uncorrected vision is a frequent cause.")
+    if turn.has_any(("water", "dehydrat", "dehydrated", "dehydration", "not drinking")):
+        return ("Quite possibly: even mild dehydration can bring on a headache, especially in heat or after exercise. "
+                "Drink a big glass of water now and keep sipping through the day until your urine is pale yellow; "
+                "if the headaches continue once you're drinking enough, look at sleep, skipped meals, caffeine and "
+                "screen time, and see a doctor if they're frequent or severe.")
+    return ("Frequent headaches usually come from everyday triggers: not drinking enough water, skipped meals, too "
+            "little sleep, caffeine wearing off, long stretches at a screen, or tension in the neck and shoulders. "
+            "Afternoon ones are often dehydration, eye strain or a late lunch. Keep a short diary of when they hit, "
+            "and see a doctor if they're getting worse, wake you up, or come with vision changes or a stiff neck.")
+
+
 ENTRIES = [
     {"id": "health.ache.neck",
      "any": ["neck pain", "neck hurts", "neck is hurting", "stiff neck", "sore neck", "neck ache", "neck is stiff",
@@ -76,16 +93,14 @@ ENTRIES = [
      "any": ["headache", "headaches", "migraine", "migraines"],
      "also": [["why", "cause", "causes", "causing", "keep getting", "always get", "always have", "every day",
                "every afternoon", "every morning", "every evening", "so many", "frequent*", "often", "a lot of",
-               "reason*", "trigger*", "what could"]],
-     "not": PETS + WORKOUT + STRESS_WORDS + ["tension headache*", "hangover*", "alcohol", "wine", "drink*", "kid*",
+               "reason*", "trigger*", "what could", "could it be", "because of", "is it because", "from staring",
+               "from screens", "from my screen", "from the computer", "from looking at"]],
+     "not": PETS + WORKOUT + STRESS_WORDS + ["tension headache*", "hangover*", "alcohol", "wine", "beer", "after drinking",
+                                            "drinking last night", "drinks last night", "kid*",
                                             "child*", "son", "daughter", "toddler*", "baby", "pregnan*", "period",
                                             "menstrua*", "sinus*", "allerg*", "pain in the neck", "remed*",
                                             "get rid of", "relief", "relieve", "what helps", "what can i take",
                                             "what should i take", "medicine*", "medication*"],
-     "answers": ["Frequent headaches usually come from everyday triggers: not drinking enough water, skipped meals, "
-                 "too little sleep, caffeine wearing off, long stretches at a screen, or tension in the neck and "
-                 "shoulders. Afternoon ones are often dehydration, eye strain or a late lunch. Keep a short diary of "
-                 "when they hit, and see a doctor if they're getting worse, wake you up, or come with vision changes "
-                 "or a stiff neck."],
+     "answers": [_headache_causes],
      "ask": ""},
 ]

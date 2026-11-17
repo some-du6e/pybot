@@ -278,6 +278,43 @@ ENTRIES = [
                  "the mouth and give a small sip of water, and call 911 straight away if they have trouble "
                  "breathing, collapse, become very drowsy or have a seizure."],
      "ask": "How are they doing right now?"},
+    {"id": "health.first_aid.swallowed_object",
+     "any": ["swallowed", "swallow", "swallowing"],
+     "also": [["coin", "coins", "penny", "quarter", "dime", "nickel", "marble", "marbles", "bead", "beads", "lego*",
+               "small toy", "a toy", "piece of a toy", "button", "earring*", "pin", "safety pin", "tack", "screw",
+               "nail", "paper clip", "bottle cap", "rock", "pebble", "jewelry", "ring"]],
+     "not": PETS + ["battery", "batteries", "magnet*", "hard to swallow", "trouble swallowing", "pill*",
+                    "tablet*", "medicine*"],
+     "answers": ["Most small, smooth objects like coins pass on their own within a few days, but call your doctor "
+                 "today, since they may want an X-ray to see where it is. Go to the ER right away if they're "
+                 "choking, drooling, can't swallow, are vomiting, or have chest or belly pain, or if it could be a "
+                 "button battery, magnets or something sharp."],
+     "ask": "How are they doing right now?"},
+    {"id": "health.first_aid.swallowed_gum",
+     "any": ["swallowed", "swallow", "swallowing"],
+     "also": [["gum", "chewing gum", "bubble gum", "seed", "seeds", "watermelon seed*", "apple seed*", "cherry pit*",
+               "pit", "pits", "grape seed*", "fruit seed*"]],
+     "not": PETS + ["battery", "batteries", "magnet*", "trouble swallowing", "hard to swallow", "gums", "my gums"],
+     "answers": ["Don't worry: swallowed gum, fruit seeds and small pits pass through your digestive system and come "
+                 "out within a few days; gum doesn't stay in your stomach for years. Only swallowing a lot of gum at "
+                 "once, especially for a small child, can cause a blockage."],
+     "ask": ""},
+    {"id": "health.first_aid.broken_bone",
+     "any": ["broke my", "broke his", "broke her", "broken toe", "broken finger", "broken bone*", "broken arm",
+             "broken wrist", "broken foot", "broken nose", "broken rib*", "fractur*", "is it broken", "it is broken",
+             "might be broken", "think it is broken", "could be broken", "if it is broken", "is broken"],
+     "also": [["toe", "toes", "finger", "fingers", "thumb", "wrist", "arm", "leg", "ankle", "foot", "hand", "bone",
+               "bones", "nose", "rib", "ribs", "collarbone", "elbow", "knee", "pinky"]],
+     "not": PETS + ["phone", "screen", "glass", "heart", "promise", "car", "bike", "laptop", "nail", "nails",
+                    "fingernail*", "toenail*", "watch", "chair", "table", "door", "window", "toy", "record",
+                    "news", "string", "guitar", "skin", "blister*", "stress fracture*", "glasses", "lamp", "zipper",
+                    "heel of my shoe", "shoe", "boots", "bed", "frame"],
+     "answers": ["Signs of a break are sharp pain over one spot, swelling and bruising, a bend or bump that looks "
+                 "wrong, and not being able to use it or bear weight. Keep it still and supported, ice it wrapped in "
+                 "a cloth, raise it, and take ibuprofen or paracetamol, then get an X-ray at urgent care. A broken toe "
+                 "is often just taped to the next one, but a crooked or open break, numbness or a cold, pale limb "
+                 "needs the ER right away."],
+     "ask": ""},
     {"id": "health.first_aid.splinter",
      "any": ["splinter", "splinters", "sliver"],
      "not": PETS + ["splinter cell", "game", "deck", "sand*", "furniture", "chair", "table", "board", "plank*",
