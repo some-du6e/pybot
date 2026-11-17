@@ -97,16 +97,12 @@ ENTRIES = [
     {"id": "ent.social_aspects.kids_photos_online",
      "any": ["sharenting", "post photos", "post pictures", "post pics", "posting photos", "posting pictures",
              "posting pics", "share photos", "sharing photos", "share pictures", "sharing pictures", "post a photo",
-             "post a picture", "upload photos", "uploading photos", "photos of my kids", "pictures of my kids",
-             "photos of my children", "pictures of my children", "photos of my son", "photos of my daughter",
-             "photos of my baby", "pictures of my baby", "pics of my kids", "pictures of my son",
-             "pictures of my daughter"],
+             "post a picture", "upload photos", "uploading photos", "put photos", "putting photos", "put pictures",
+             "putting pictures", "post their photos", "post their pictures", "post my kids", "posting my kids"],
      "also": [["kid", "kids", "child", "children", "son", "daughter", "baby", "babies", "toddler*", "newborn",
-               "grandkid*", "grandchild*", "grandson", "granddaughter"],
-              ["online", "social media", "instagram", "facebook", "tiktok", "post", "posting", "share", "sharing",
-               "safe", "should i", "okay", "ok", "public", "internet"]],
-     "not": ["print*", "frame*", "album", "camera", "lighting", "take better", "edit*", "photo book", "school photo*",
-             "passport"],
+               "grandkid*", "grandchild*", "grandson", "granddaughter"]],
+     "not": ["print*", "frame*", "album", "camera*", "lighting", "take better", "edit*", "photo book", "school photo*",
+             "passport", "shutter", "blurry", "blur*", "lens*", "focus*", "settings", "resolution", "quality"],
      "answers": ["It's fine to share some, but keep them to people you know: set your account to private or use a "
                  "shared family album, and leave out their full name, school, uniform, birthday and location tags. "
                  "Skip bath, potty and embarrassing photos, and once kids are old enough, ask before you post, since "
