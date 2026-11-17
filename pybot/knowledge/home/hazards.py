@@ -168,7 +168,7 @@ ENTRIES = [
     {"id": "home.hazard.fire_escape_plan",
      "any": ["fire escape plan*", "fire escape", "escape plan*", "fire plan*", "fire drill*", "escape route*",
              "get out in a fire", "fire evacuation", "house fire plan*", "if there is a fire"],
-     "not": ["school", "office", "work", "game", "escape room*"],
+     "not": ["school", "office", "work", "game", "escape room*", "extinguisher*"],
      "weight": 0.1,
      "answers": ["Draw a floor plan and mark two ways out of every room, usually the door and a window, and pick a "
                  "meeting spot out front, like a mailbox or a neighbor's tree. Practice twice a year, once at night, "

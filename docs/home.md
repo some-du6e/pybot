@@ -232,3 +232,8 @@ lifespan, clean, leak and buy cells, filled only where knowledge entries left th
   `home/safety.py` is flagged by `swarm check` (its PASS passage matches a dev reference), so edits there
   fail until that answer is reworded (#587).
 - Context that hijacks: "just moved into" must not pick `home.moving.first_days`; "won't sink" is a verb.
+
+- `narrow_asks.py` (task #588): asks inside a topic that the topic's general entry or a home_projects room goal
+  (0.74) took: small or shared closets, clothes with no closet or dresser, art height, roller lap marks, outdoor
+  cushions in rain, checking a water heater, steamy bathrooms, Christmas in a tiny place, replacing a working
+  appliance to save energy (answer by appliance), DIY tiling cost. Three carry weight to beat the room goals.

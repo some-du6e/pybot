@@ -147,8 +147,10 @@ ENTRIES = [
              "patio set*", "patio chair*", "patio table*", "outdoor cushion*", "patio cushion*", "teak furniture",
              "wicker furniture", "garden chair*", "outdoor chair*", "outdoor table*"],
      "also": [["clean*", "care", "maintain*", "protect*", "winter*", "store", "storing", "storage", "cover*", "mold*",
-               "mildew*", "rust*", "weather*", "last longer", "dirty", "wash*", "fade*", "fading"]],
-     "not": ["buy", "buying", "material*", "which", "types", "best"],
+               "mildew*", "rust*", "weather*", "last longer", "dirty", "wash*", "fade*", "fading", "rain*",
+               "wet", "soaked", "soggy", "waterproof*"]],
+     "not": ["buy", "buying", "material*", "which", "types", "best outdoor", "best patio", "best garden",
+             "best furniture", "best brand*", "best kind"],
      "answers": ["Wash it a few times a season with warm water and a little dish soap, using a soft brush on wicker "
                  "and plastic and a 1-to-1 vinegar and water spray on mildew spots. Treat rust on metal with a wire "
                  "brush and rust-resistant paint, oil teak once a year if you want to keep its honey color, and "

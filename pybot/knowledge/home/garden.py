@@ -13,6 +13,10 @@ _NOT_GARDEN = ["houseplant*", "house plant*", "indoor*", "succulent*", "cactus*"
                "snake plant*", "fiddle leaf", "power plant*", "plant based", "plant cell*", "photosynthesis",
                "school project"]
 
+# "only gets about four hours of sun a day": part shade; six or more hours is full sun
+_FEW_HOURS = ("one", "two", "three", "four", "1", "2", "3", "4", "a few", "a couple", "a couple of", "only a few",
+              "two or three", "three or four", "2 or 3", "3 or 4", "2 to 3", "3 to 4")
+
 ENTRIES = [
     {"id": "home.garden.watering",
      "any": ["how often should i water", "how often do i water", "how often to water", "how often i should water",
@@ -125,7 +129,9 @@ ENTRIES = [
                  "them in full sun, 6 to 8 hours a day, in soil with plenty of compost."]},
     {"id": "home.garden.shade",
      "any": ["shade", "shady", "shaded", "not much sun", "little sun", "no sun", "little sunlight",
-             "not much sunlight", "north facing", "full shade", "partial shade", "part shade"],
+             "not much sunlight", "north facing", "full shade", "partial shade", "part shade", "partial sun",
+             "part sun", "not a lot of sun", "barely any sun", "limited sun", "limited sunlight", "dappled"]
+            + [n + " hours of " + s for n in _FEW_HOURS for s in ("sun", "sunlight", "direct sun", "direct sunlight")],
      "also": [["plant", "plants", "grow", "growing", "flowers", "vegetable*", "veggie*", "garden", "gardens",
                "gardening", "backyard", "yard", "shrubs", "perennials", "ground cover"]],
      "not": _NOT_GARDEN + ["shade tree*", "plant a tree", "lamp shade*", "lampshade*", "sunglasses", "sunscreen",

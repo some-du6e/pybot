@@ -160,7 +160,8 @@ ASPECTS = [
     ("sad", [r"(seems?|is|looks?|been|acting|feels?|getting) (so |really |very |a bit |a little |kind of )?(sad|unhappy"
              r"|depressed|down|mopey|blue|withdrawn)\b", r"\bmoping\b", r"cheer (\w+ ){0,2}up\b"]),
     ("fleas", [r"(keeps?|always|constantly|will not stop|won't stop|cannot stop) (\w+ )?scratch\w*(?! (\w+ )?(the|my|our|at the"
-               r"|on the) (furniture|couch|sofa|doors?|carpet|rug|chairs?|post|walls?|bed))", r"fleas?\b", r"\bticks?\b", r"\bmites?\b", r"\blice\b", r"parasites?", r"(has|got|have|had) worms",
+               r"|on the) (\w+ ){0,4}(furniture|couch|sofa|doors?|carpet|rug|chairs?|armchairs?|ottoman|post|walls?|bed"
+               r"|mattress|upholstery|recliner|curtains?))", r"fleas?\b", r"\bticks?\b", r"\bmites?\b", r"\blice\b", r"parasites?", r"(has|got|have|had) worms",
                r"de ?worm\w*", r"(tape|round|heart|hook)worms?", r"itch\w*", r"scratch\w* (\w+ ){0,2}(a lot|constantly"
                r"|non ?stop|himself|herself|itself|themselves|at (his|her|its|their)|ears?|skin)",
                r"bald (spots?|patches?)|(losing|lost|losing his|losing her) (fur|hair)|hair loss|fur loss|scabs?\b"]),

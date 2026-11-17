@@ -413,7 +413,10 @@ ENTRIES = [
              "costs nothing"],
      "also": [["fun", "things to do", "something to do", "weekend", "activities", "activity", "entertain*",
                "bored", "night out", "date"]],
-     "not": ["app", "apps", "software", "game*", "flight*", "hotel*", "trip*", "vacation*", "travel*"],
+     "not": ["app", "apps", "software", "game*", "flight*", "hotel*", "trip*", "vacation*", "travel*",
+             "spending a whole weekend", "spending the whole weekend", "spending all weekend", "spending a whole day",
+             "spending the whole day", "spending all day", "spending hours", "spending days", "spending forever",
+             "spending ages", "spending a weekend"],
      "answers": ["Plenty is free or nearly free: a hike or picnic in a park, a museum's free day, your library "
                  "(books, films, games and events), a farmers' market, an outdoor concert or movie night, a game "
                  "night or potluck at home, or a bike ride through a part of town you've never explored."],
