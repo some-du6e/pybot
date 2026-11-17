@@ -51,15 +51,17 @@ def _help(turn, ctx):
             "and snacks. Group it by store section so you shop in one pass.")
 
 
+_HELP_ASKS = ["help me make a shopping list", "help me make a grocery list", "help me make a list",
+              "help me with a shopping list", "help me with a grocery list", "help me with my shopping list",
+              "help me with my grocery list", "help me write a shopping list", "help me write a grocery list",
+              "help me make my shopping list", "help me make my grocery list", "help me put together a list",
+              "help me put together a shopping list", "make me a shopping list", "make me a grocery list",
+              "write me a shopping list", "write me a grocery list", "help me plan my shopping",
+              "help me plan my grocery"]
+
 ENTRIES = [
     {"id": "shopping.list.help",
-     "any": ["help me make a shopping list", "help me make a grocery list", "help me make a list",
-             "help me with a shopping list", "help me with a grocery list", "help me with my shopping list",
-             "help me with my grocery list", "help me write a shopping list", "help me write a grocery list",
-             "help me make my shopping list", "help me make my grocery list", "help me put together a list",
-             "help me put together a shopping list", "make me a shopping list", "make me a grocery list",
-             "write me a shopping list", "write me a grocery list", "help me plan my shopping",
-             "help me plan my grocery"],
+     "any": _HELP_ASKS,
      "not": ["packing list", "to do list", "guest list", "playlist", "bucket list", "wish list", "christmas list",
              "camping", "trip", "travel", "baby", "college", "dorm", "wedding", "party"],
      "answers": [_help],
@@ -72,7 +74,8 @@ ENTRIES = [
               ["shopping", "store", "grocery", "groceries", "supermarket"]],
      "not": ["packing list", "to do list", "guest list", "playlist", "bucket list", "wish list", "christmas list",
              "pros and cons", "reading list", "camping", "trip", "travel", "baby", "college", "dorm", "wedding",
-             "party", "staples", "essentials", "organize", "organise", "app", "apps", "stick to", "budget app"],
+             "party", "staples", "essentials", "organize", "organise", "app", "apps", "stick to", "budget app"]
+            + _HELP_ASKS,
      "answers": [_help],
      "ask": "What meals are you planning this week?"},
     {"id": "shopping.list.healthy",
