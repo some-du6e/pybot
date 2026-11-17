@@ -43,6 +43,22 @@ class DogEntriesTest(unittest.TestCase):
         ("Our dog throws up every time we go for a drive.", "pets.dogs.car_sickness"),
         ("My old dog is so stiff when he gets up in the morning.", "pets.dogs.joints"),
         ("How do I puppy-proof my apartment before she comes home?", "pets.dogs.dog_proofing"),
+        ("We both work long hours. Could we still get a puppy?", "pets.dogs.working_full_time"),
+        ("Is it better to board my beagle or hire a dog sitter while we're on holiday?",
+         "pets.dogs.boarding_or_sitter"),
+        ("How many times a year does a healthy dog need a vet exam?", "pets.dogs.vet_frequency"),
+        ("Is grain free kibble actually better for dogs?", "pets.dogs.grain_free"),
+        ("How often should a shih tzu go to the groomer?", "pets.dogs.professional_grooming"),
+        ("Our dog keeps dragging her butt across the rug.", "pets.dogs.scooting"),
+        ("My female dog is in heat for the first time, what do I do?", "pets.dogs.heat_cycle"),
+        ("Can I leave my dog in the car while I run into the store?", "pets.dogs.hot_car"),
+        ("How much exercise does a border collie need each day?", "pets.dogs.exercise_needs"),
+        ("Our vet says our lab is obese. How do we get the weight off?", "pets.dogs.weight_loss"),
+        ("Should we get a boy or girl puppy?", "pets.dogs.male_or_female"),
+        ("How do we keep our dog from getting fleas and ticks this summer?", "pets.dogs.flea_prevention"),
+        ("We found fleas all over our dog's bed. How do we get rid of them?", "pets.dogs.flea_treatment"),
+        # "I live with my dog" is context, not a lifespan ask
+        ("I live with my dog in a small flat. How long should our walks be?", "pets.dogs.exercise_needs"),
     ]
 
     def test_each_case_reaches_its_entry(self):
@@ -68,11 +84,12 @@ class DogNearMissTest(unittest.TestCase):
         "My cat keeps biting my hand when I pet her.",
         "How often should I feed my kitten?",
         "My toddler bites other kids at daycare, what do I do?",
-        "I live with my dog in a small flat. How long should our walks be?",
         "My daughter wants to become a dog trainer. What does that job involve?",
         "I have a dog and a vegetable garden. How do I keep the garden looking nice?",
         "Is dark chocolate good for you?",
         "My chocolate lab loves swimming. Any good lakes?",
+        "I'm trying to lose weight. Would walking my dog every day help?",
+        "My son's daycare is closed next week. Any ideas to keep him busy?",
     ]
 
     def test_near_misses_skip_dog_entries(self):

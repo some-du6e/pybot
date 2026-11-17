@@ -105,6 +105,31 @@ ENTRIES = [
                  "the toes for redness, splinters or yeasty smell, and keep up a monthly flea preventive. If it lasts "
                  "more than a week or the skin looks red or broken, see your vet."],
      "ask": "Is it all year round, or worse in certain seasons?"},
+    {"id": "pets.dogs.flea_prevention",
+     "any": ["prevent*", "protect*", "keep away", "keep fleas away", "keep ticks away", "keep them off",
+             "avoid", "stop him getting", "stop her getting", "getting fleas", "getting ticks", "get fleas",
+             "get ticks", "best flea", "best tick", "flea and tick medicine",
+             "flea medicine", "tick medicine", "flea treatment*", "tick treatment*", "flea collar*", "tick collar*",
+             "worried about fleas", "worried about ticks", "worried about fleas and ticks"],
+     "also": [DOG, ["flea", "fleas", "tick", "ticks"]],
+     "not": NOT_DOG + ["natural", "naturally", "home remed*", "essential oil*", "remove", "pull", "found a",
+                       "has fleas", "have fleas", "got fleas", "infest*", "get rid"],
+     "answers": ["The most reliable protection is a vet-recommended preventive used all year: a monthly chew like "
+                 "NexGard or Simparica, a spot-on like Frontline, or a Seresto collar that lasts about 8 months. Check "
+                 "your dog's coat and between the toes after walks in long grass or woods, and wash their bedding "
+                 "regularly. Never use dog flea products on cats, since some are toxic to them."],
+     "ask": "Does your dog spend much time in woods or long grass?"},
+    {"id": "pets.dogs.flea_treatment",
+     "any": ["get rid of fleas", "get rid of the fleas", "get rid of them", "has fleas", "have fleas", "got fleas",
+             "flea infestation", "infested", "infestation", "flea problem", "covered in fleas", "kill fleas",
+             "fleas in the house", "fleas in my house", "fleas everywhere", "found fleas", "full of fleas"],
+     "also": [DOG, ["flea", "fleas"]],
+     "not": NOT_DOG + ["natural", "naturally", "home remed*", "essential oil*", "without chemicals"],
+     "answers": ["Start with a fast-acting vet-recommended product, like a NexGard, Simparica or Bravecto chew, which "
+                 "kill fleas within hours, and treat every pet in the home. Wash all bedding in hot water and vacuum "
+                 "daily for two weeks, emptying the vacuum outside, since eggs keep hatching. Keep up the treatment "
+                 "for at least three months to break the life cycle."],
+     "ask": ""},
     {"id": "pets.dogs.tick_removal",
      "any": ["remove a tick", "remove the tick", "remove ticks", "get a tick off", "get the tick off",
              "pull a tick", "pull the tick", "tick off", "found a tick", "a tick on", "tick bite*", "tick removal",

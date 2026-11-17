@@ -5,8 +5,10 @@ and what happens to the heart during exercise.
 Hand washing, brushing, sneezing, fevers and how germs spread are in health_basics.py; the
 glossary defines germs, bacteria, viruses and hygiene."""
 
-_PETS = ["dog", "dogs", "puppy", "puppies", "cat", "cats", "kitten", "kittens", "pet", "pets", "bird", "rabbit",
-         "hamster", "guinea pig", "horse"]
+from ..pets.words import PET
+
+# Pet words with plurals, possessives and dog breeds ("give my poodle a bath"), from the pets folder.
+_PETS = PET + ["bird", "rabbit", "hamster", "guinea pig", "horse"]
 _YOUNG = ["baby", "babies", "newborn", "infant", "toddler", "my son", "my daughter", "my kid", "my child"]
 
 ENTRIES = [

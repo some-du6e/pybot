@@ -721,10 +721,11 @@ SENSES = [
         r"@ on (?:my|a|the|your) (?:browser|computer|phone|website|site|laptop)",
     )),
 
-    # Idioms and food: "I'm dog tired", "sick as a dog", "grilling hot dogs". Not a pet.
+    # Idioms and food: "I'm dog tired", "sick as a dog", "grilling hot dogs". Not a pet. Not
+    # "my dogs tired" (the pets are tired) or "top dog food brands".
     ("dog dogs", ("pets.",), (
-        r"@ tired", r"sick as a @", r"(?:hot|corn|chili|chilli) @", r"top @", r"@ eat @", r"@ days of summer",
-        r"raining cats and @", r"@ eared",
+        r"(?<!my )(?<!our )(?<!the )(?<!your )(?<!his )(?<!her )(?<!a )@(?<!dogs) tired", r"sick as a @",
+        r"(?:hot|corn|chili|chilli) @", r"@ eat dog", r"@ days of summer", r"raining cats and @", r"@ eared",
     )),
 ]
 

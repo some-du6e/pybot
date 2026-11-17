@@ -51,7 +51,9 @@ ENTRIES = [
                  "chews less."],
      "ask": "Does it happen mostly when they're left alone?"},
     {"id": "pets.dogs.leash_pulling",
-     "any": ["pull", "pulls", "pulling", "pulled", "lunge*", "lunging", "drags me", "dragging me", "yanks"],
+     "any": ["pull", "pulls", "pulling", "pulled", "lunge*", "lunging", "drags me", "dragging me", "yanks",
+             "walk nicely", "walks nicely", "loose leash", "walk on a leash", "walk on leash", "walk on the leash",
+             "leash train*", "leash manners", "heel", "walk by my side", "walk beside me"],
      "also": [DOG, ["leash", "leashes", "lead", "walk", "walks", "walking", "walkies", "harness", "collar"]],
      "not": NOT_DOG + ["tick", "ticks", "pull out", "pulling out"],
      "answers": ["Stop walking the moment the leash goes tight and only move on once it's slack, and reward your dog "

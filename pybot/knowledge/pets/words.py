@@ -25,5 +25,5 @@ PET = DOG + CAT + ["pet", "pets", "pet's"]
 
 # Phrases where a dog word means something else: food, tiredness, idioms.
 NOT_DOG = ["hot dog", "hot dogs", "hotdog*", "corn dog", "corn dogs", "chili dog", "chili dogs",
-           "dog tired", "sick as a dog", "dog days", "top dog", "dog eat dog", "puppy love", "puppy fat",
+           "dog tired", "sick as a dog", "dog days", "dog eat dog", "puppy love", "puppy fat",
            "raining cats and dogs", "dog eared", "dog ear"]

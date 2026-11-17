@@ -244,6 +244,7 @@ class UsualSenseTest(unittest.TestCase):
     # the usual sense of a guarded word still reaches its topic
     CASES = [
         ("I want to start running. How do I build up to a 5k?", "fitness.running"),
+        ("Why are my dogs tired after only a short walk?", "pets.dog_exercise"),
         ("I go running every morning but I'm not getting faster.", "fitness.running"),
         ("I'm going running in the rain. What should I wear?", "fitness.running"),
         ("My running shoes are worn out. How often should I replace them?", "fitness.running"),
