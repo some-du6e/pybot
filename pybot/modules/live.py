@@ -50,6 +50,8 @@ KEYWORDS = frozenset("""
     restaurants bar bars pub cafe cafes coffee pizza food hike hiking trail trails gym gyms class
     classes yoga groups group club clubs volunteer volunteering doctor doctors dentist vet
     recycling plumber electrician amusement theme lines projects
+    station stations stop stops shuttle shuttles rent rental rentals hire bikes scooter scooters driving
+    highway highways freeway interstate construction
     today tonight tomorrow weekend week now currently soon yesterday night
 """.split())
 

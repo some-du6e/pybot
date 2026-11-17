@@ -49,8 +49,10 @@ NEEDS = [
          "rush hour.",
      ]},
     {"id": "transit.roads",
-     "any": [r"road closures?", r"road conditions?", r"(?:roads?|highways?|streets?) (?:icy|slippery|clear|closed|flooded|open|bad|safe|snowy)",
-             r"icy roads?", r"snowplow\w*", r"closed roads?", r"detours?"],
+     "any": [r"road closures?", r"road conditions?",
+             r"(?:roads?|highways?|streets?) (?:be |going to be )?(?:icy|slippery|clear|closed|flooded|open|bad|safe|snowy)",
+             r"icy roads?", r"snowplow\w*", r"closed roads?", r"detours?",
+             r"construction on (?:the |my )?(?:highway|road|roads|freeway|interstate|bridge|route|way)", r"road ?works?"],
      "answers": [
          "I can't see the roads where you are, but your state's 511 site or transportation department map shows "
          "closures, ice and plowing in real time, and Waze flags hazards other drivers report. If ice is likely, slow "
