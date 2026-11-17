@@ -1,5 +1,5 @@
 """Adoption asks: what to bring and how long it takes (pybot/knowledge/pets/adoption_day.py),
-breed rescues (breed_rescue.py) and a pet for an older owner (older_owner.py), with the asks each
+rescues for a named breed (breed_rescue.py) and a pet for an older owner (older_owner.py), with the asks each
 must leave alone. All messages are invented."""
 
 import unittest
@@ -62,9 +62,11 @@ class EntryCasesTest(unittest.TestCase):
         ("How long will the adoption take if we apply to a dog rescue this week?", "pets.adopt.how_long"),
         ("What should I expect at my first adoption fair?", "pets.adopt.how_long"),
         ("How long does adoption take at the humane society?", "pets.adopt.how_long"),
-        ("Are there rescues that specialize in beagles?", "pets.adopt.breed_rescue"),
-        ("Where can I find a husky to adopt instead of buying one?", "pets.adopt.breed_rescue"),
-        ("Do purebred cats ever end up in shelters?", "pets.adopt.breed_rescue"),
+        ("Are there rescues that specialize in beagles?", "pets.adopt.named_breed_rescue"),
+        ("Where can I find a husky to adopt instead of buying one?", "pets.adopt.named_breed_rescue"),
+        ("Where can I adopt a Ragdoll cat?", "pets.adopt.named_breed_rescue"),
+        # breed-rescue words: pet_fit.py's entry
+        ("How can I find a breed-specific rescue for labradors?", "pets.adopt.breed_rescue"),
         ("My grandmother is 84. Is a kitten a good idea for her?", "pets.adopt.older_owner"),
         ("What kind of dog suits retired people who still like walking?", "pets.adopt.older_owner"),
         ("My father turned 72. What kind of dog would be a good fit for him?", "pets.adopt.older_owner"),
@@ -74,8 +76,8 @@ class EntryCasesTest(unittest.TestCase):
         ("How long does it take a rescue cat to settle in?", "pets.adopt.how_long"),
         ("How long can families stay at a homeless shelter?", "pets.adopt.how_long"),
         ("What happens at the shelter to cats that never get adopted?", "pets.adopt.how_long"),
-        ("Where can I adopt a cat near me?", "pets.adopt.breed_rescue"),
-        ("Should we get a mixed breed or a purebred from the shelter?", "pets.adopt.breed_rescue"),
+        ("Where can I adopt a cat near me?", "pets.adopt.named_breed_rescue"),
+        ("Should we get a mixed breed or a purebred from the shelter?", "pets.adopt.named_breed_rescue"),
         ("My grandpa's old dog is limping. What could it be?", "pets.adopt.older_owner"),
         ("Is a retired racing greyhound good with cats?", "pets.adopt.older_owner"),
         ("My lab is 70 pounds. Should he lose weight?", "pets.adopt.older_owner"),

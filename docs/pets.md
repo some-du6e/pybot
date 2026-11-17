@@ -88,8 +88,10 @@ Notes:
 - Knowledge entries take four adoption asks the cells missed (task #598, eval dev +0.15, val +0.06):
   what to bring and which papers (`adoption_day.py`, "what" asks only, so "Should I bring my dog to
   meet him?" passes), how long adopting takes or whether the pet goes home that day (same file),
-  breed rescues and purebreds at shelters (`breed_rescue.py`, needs a breed name, so "Where can I
-  adopt a dog?" stays with adopt_where), and a grown pet for an older owner (`older_owner.py`, needs
+  rescues for a named breed (`breed_rescue.py`, needs a breed name, so "Where can I adopt a dog?"
+  stays with adopt_where; asks in breed-rescue words like "breed-specific" or "purebred" go to
+  `pets.adopt.breed_rescue` in `pet_fit.py`, which scored higher on dev), and a grown pet for an
+  older owner (`older_owner.py`, needs
   a choosing phrase, so health asks about grandma's old dog pass; the older-pet-or-puppy choice is
   `pets.senior.older_pet_for_elderly` in `pet_senior.py`).
 - "What kind of toys/cage/food" is not a breeds ask (`_NOT_BREED`), and "What fish are good for

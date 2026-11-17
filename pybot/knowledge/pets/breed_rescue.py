@@ -1,8 +1,10 @@
-"""Adopting a particular breed: breed-specific rescues and purebreds at shelters. Without this,
-"Is there a rescue group just for corgis?" and "Can you find purebred dogs at shelters?" got the
-pets.choosing fallback row, and "a breed-specific rescue near me" got the live module's general
-shelter answer. Asks that name no breed ("Where can I adopt a dog?") stay with pet_species'
-adopt_where cell, and which breeds are common at shelters with pets.adoption_breeds."""
+"""Adopting a named breed: rescues for one breed and purebreds at shelters. Without this, "Is there
+a rescue group just for corgis?" and "I'd rather rescue a German shepherd, where do I look?" got the
+pets.choosing fallback row. Asks in breed-rescue words
+("breed-specific", "purebred", "breed club") belong to pets.adopt.breed_rescue (pet_fit.py), which
+won a dev reply this entry took, so they veto this one. Asks that name no breed ("Where can I adopt
+a dog?") stay with pet_species' adopt_where cell, and which breeds are common at shelters with
+pets.adoption_breeds."""
 
 from .pet_food import species
 from .words import CAT_MORE, DOG, NOT_DOG, PUPPY
@@ -11,6 +13,10 @@ from .words import CAT_MORE, DOG, NOT_DOG, PUPPY
 _GENERIC = set(PUPPY) | {"dog", "dogs", "dog's", "doggy", "doggie", "doggo", "pooch", "mutt", "canine", "tabby",
                          "tabbies", "tomcat*", "feline", "felines", "moggy", "moggie*"}
 _BREEDS = [w for w in DOG + CAT_MORE if w not in _GENERIC]
+
+# Breed-rescue words: pets.adopt.breed_rescue (pet_fit.py) answers these asks.
+_BREED_WORDS = ["breed specific", "breed rescue*", "specific breed", "particular breed", "certain breed", "purebred*",
+                "pure bred*", "pure breed*", "breed club*"]
 
 _TEXTS = {
     "dog": "Start with the AKC Rescue Network or the breed's national club, which keep state-by-state lists of breed "
@@ -33,18 +39,16 @@ def _answer(turn, ctx):
 
 
 ENTRIES = [
-    {"id": "pets.adopt.breed_rescue",
-     "any": ["breed specific", "breed specific rescue*", "breed rescue*", "specific breed", "particular breed",
-             "certain breed", "purebred*", "pure bred*", "pure breed*", "specializ*", "specialis*", "rescue group for",
+    {"id": "pets.adopt.named_breed_rescue",
+     "any": ["specializ*", "specialis*", "rescue group for",
              "rescue groups for", "rescues for", "rescue for", "just for", "only for", "find a rescue", "find rescues",
              "rescue near me", "rescues near me", "rescue one", "adopt one", "where do i look", "where should i look",
              "where to look", "where can i find", "where do i find", "where to find", "where can i adopt",
              "where do i adopt", "where to adopt", "instead of a breeder", "instead of buying", "not from a breeder",
              "than a breeder", "rather rescue", "rather adopt", "do not want to buy"],
      "also": [["adopt*", "shelter*", "rescue*", "humane society", "spca", "the pound"],
-              _BREEDS + ["purebred*", "pure bred*", "pure breed*", "breed specific", "specific breed",
-                         "particular breed", "certain breed"]],
-     "not": NOT_DOG + ["adopt a child", "adopting a child", "adoption agency", "foster care", "vs", "versus",
+              _BREEDS],
+     "not": NOT_DOG + _BREED_WORDS + ["adopt a child", "adopting a child", "adoption agency", "foster care", "vs", "versus",
                        "better to adopt", "pros and cons", "or adopt", "or buy", "or a breeder", "or rescue",
                        "mixed breed*", "mix", "mixes", "mutt*", "popular", "common", "most adopted", "name", "names",
                        "vet", "vets", "trainer*", "training", "groomer*"],
