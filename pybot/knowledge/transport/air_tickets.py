@@ -12,6 +12,19 @@ NOT_OTHER = ["train", "trains", "hotel", "hotels", "concert", "concerts", "bus",
              "rental car", "car rental", "movie", "game"]
 
 ENTRIES = [
+    # A bare statement ("I'm looking for information about airline tickets.") gets the essentials and a question
+    # about what they need; any question goes to the entries below or other modules ("?" is a token).
+    {"id": "transport.air_tickets.overview",
+     "any": ["airline ticket", "airline tickets", "plane ticket", "plane tickets", "flight tickets", "air tickets",
+             "airfare", "airfares", "air fare", "air fares", "booking flights", "booking a flight", "flight booking",
+             "buying plane tickets", "buying a plane ticket"],
+     "also": [["information", "info", "details", "know about", "learn about", "learning about", "help with",
+               "questions about", "looking for", "interested in"]],
+     "not": ["?"] + NOT_OTHER,
+     "answers": ["Fares are usually lowest when you compare dates on Google Flights or Skyscanner, fly midweek, and book "
+                 "about 1 to 3 months ahead for domestic trips or 2 to 6 months for international ones. Check what the "
+                 "fare includes, since bags and seat choice often cost extra on basic and budget fares."],
+     "ask": "What would you like to know: prices, baggage or changing a ticket?"},
     {"id": "transport.air_tickets.cheapest_day",
      "any": ["cheapest day", "cheapest days", "cheaper on tuesday", "cheaper on tuesdays", "tuesday", "tuesdays",
              "cheapest time to fly", "cheaper to fly on", "cheapest day of the week", "best day to book",
