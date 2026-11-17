@@ -88,4 +88,89 @@ LISTS = [
      "answers": ["Popular hair accessories lately are claw clips, big bows and ribbons, silk scrunchies, padded and "
                  "knotted headbands, pearl barrettes and pins, and silk scarves tied in the hair. A tortoiseshell "
                  "claw clip is the easiest everyday pick, and silk scrunchies are gentlest on your hair."]},
+    {"id": "fashion.bow_ties",
+     "any": ["bow tie*", "bowtie*"],
+     "not": ["how to tie", "how do i tie", "tie a bow", "tying"],
+     "answers": ["Popular bow ties are classic black silk self-tie bow ties for black tie, pre-tied ones for ease, "
+                 "velvet bow ties for winter events, and patterned or knit styles in navy, burgundy or polka dots "
+                 "for weddings and parties. A self-tie silk bow tie looks the most polished."]},
+    {"id": "fashion.engagement_rings",
+     "any": ["engagement ring*", "wedding ring*", "wedding band*", "promise ring*", "eternity ring*", "eternity band*"],
+     "not": ["music", "song*", "musician*", "live band*", "dj", "hire", "hiring", "book", "booking", "reception",
+             "play", "playing", "perform*", "entertainment"],
+     "answers": ["Popular engagement rings are the classic round solitaire, oval and pear cuts, emerald cuts, halo "
+                 "and hidden-halo settings and three-stone rings, often on a thin band, with lab-grown diamonds "
+                 "costing far less. For wedding bands, plain gold or platinum, eternity bands and curved bands that "
+                 "nest with the engagement ring are favorites."]},
+    {"id": "fashion.hosiery",
+     "any": ["tights", "pantyhose", "stockings", "hosiery", "leg warmer*", "thigh highs", "knee highs", "fishnet*"],
+     "not": ["christmas stocking*", "stocking stuffer*", "stocking up", "fish", "fishing"],
+     "answers": ["Popular tights are sheer nude and black tights for work and evenings, opaque black ones in 40 to 80 "
+                 "denier for fall and winter, fleece-lined tights for real cold, and patterned or fishnet tights for "
+                 "a bolder look; Wolford, Falke, Commando and run-resistant Sheertex are well-known brands."]},
+    {"id": "fashion.umbrellas",
+     "any": ["umbrella*", "brolly"],
+     "not": ["umbrella insurance", "umbrella policy", "umbrella term*", "umbrella company", "umbrella organi*",
+             "cocktail umbrella*", "beach umbrella*", "patio umbrella*", "umbrella stroller*"],
+     "answers": ["Popular umbrellas are compact travel ones from Totes, Repel and Samsonite, windproof umbrellas like "
+                 "Blunt and Senz that won't flip inside out, classic wooden-handled stick umbrellas from London "
+                 "Undercover or Fulton, and clear bubble umbrellas. An auto-open compact with a vented canopy fits "
+                 "a bag and handles wind best."]},
+    {"id": "fashion.boat_shoes",
+     "any": ["boat shoe*", "deck shoe*", "top siders", "topsiders", "sperrys", "sperry"],
+     "answers": ["Popular boat shoes are the classic Sperry Authentic Original in brown leather, Sebago Docksides, "
+                 "and versions from Timberland, Quoddy and Polo Ralph Lauren in tan, navy or brown suede. Wear them "
+                 "sockless or with no-show socks, with chinos, shorts or jeans."]},
+    {"id": "fashion.swim_coverups",
+     "any": ["swim cover*", "beach cover*", "cover up dress*", "pool cover up*", "sarong*", "kaftan*", "caftan*",
+             "rash guard*", "rashguard*", "beach dress*"],
+     "answers": ["Popular swim cover-ups are linen or cotton shirts worn open, crochet and mesh dresses, flowy "
+                 "kaftans, sarongs you can tie as a skirt or dress, and terry shorts sets, while rash guards are "
+                 "the pick for sun protection in the water. A light, quick-drying cover-up packs easily for the "
+                 "beach."]},
+    {"id": "fashion.bras",
+     "any": ["bra", "bras", "nursing bra*", "maternity bra*", "push up bra*", "strapless bra*", "wireless bra*",
+             "t shirt bra*", "plunge bra*", "minimizer bra*"],
+     "not": ["sports bra*", "sport bra*", "running bra*", "bra size*", "measure*", "car bra*"],
+     "answers": ["Popular bras are smooth T-shirt bras, wireless and soft-cup bras for comfort, bralettes, push-up "
+                 "and plunge styles, strapless and convertible bras for special outfits, and nursing bras with "
+                 "clip-down cups; ThirdLove, Wacoal, Natori, Aerie and Skims are well-known brands. A proper fitting "
+                 "makes the biggest difference."]},
+    {"id": "fashion.shapewear",
+     "any": ["shapewear", "shape wear", "spanx", "body shaper*", "waist trainer*", "control top*"],
+     "answers": ["Popular shapewear comes from Spanx, Skims, Honeylove and Shapermint: smoothing shorts and slips for "
+                 "under dresses, bodysuits, high-waisted briefs and control-top tights. Pick light or medium control "
+                 "for all-day comfort and your usual size, since going smaller just digs in."]},
+    {"id": "fashion.scrubs",
+     "any": ["scrubs", "scrub top*", "scrub pants", "medical scrub*", "nursing scrub*"],
+     "not": ["body scrub*", "face scrub*", "facial scrub*", "sugar scrub*", "salt scrub*", "exfoliat*", "scrub brush*",
+             "scrubbing", "scrub the", "scrub my", "lip scrub*"],
+     "answers": ["Popular scrubs come from FIGS, Jaanuu, Cherokee, Healing Hands, Carhartt and Grey's Anatomy by Barco, "
+                 "with jogger-style pants, four-way stretch fabric and plenty of pockets now the norm. Pick "
+                 "wrinkle-resistant, quick-drying fabric that still breathes on long shifts."]},
+    {"id": "fashion.travel_bags",
+     "any": ["duffel*", "duffle*", "weekender*", "overnight bag*", "travel bag*"],
+     "not": ["sleeping bag*", "duffel coat*", "duffle coat*"],
+     "answers": ["Popular weekender and duffel bags are the Patagonia Black Hole Duffel, Herschel Novel, Beis "
+                 "Weekender, Calpak and Dagne Dover's Landon carryall, plus leather styles from Cuyana and Filson. "
+                 "Look for a shoe compartment, a trolley sleeve and about 35 to 45 liters for a weekend away."]},
+    {"id": "beauty.lip_products",
+     "any": ["lipstick*", "lip gloss*", "lip balm*", "lip liner*", "lip oil*", "lip tint*", "lip stain*"],
+     "answers": ["Popular lip products are Fenty Beauty's Gloss Bomb, Charlotte Tilbury's Pillow Talk lipstick, MAC's "
+                 "Ruby Woo red, Maybelline SuperStay Matte Ink, NYX Butter Gloss, Laneige's Lip Sleeping Mask and "
+                 "Glossier Balm Dotcom, with Dior's Lip Glow Oil a favorite tint. A rosy nude or sheer berry suits "
+                 "almost everyone."]},
+    {"id": "beauty.nail_polish",
+     "any": ["nail polish*", "nail varnish*", "gel polish*", "press on nails", "press ons"],
+     "not": ["remove*", "remover*", "take off", "stain*", "spill*", "carpet", "couch"],
+     "answers": ["Popular nail polishes are OPI, Essie, Sally Hansen Miracle Gel, Zoya, Olive & June and Orly, with "
+                 "OPI's Big Apple Red and Essie's Ballet Slippers as classic shades. For longer wear, use a base and "
+                 "top coat, or a gel-like formula that sets without a lamp."]},
+    {"id": "beauty.makeup_brands",
+     "any": ["makeup", "make up", "cosmetics", "makeup brand*", "beauty brand*", "cosmetics brand*"],
+     "not": ["make up for", "make up my mind", "make up with", "make up a", "make up an", "make up the",
+             "makeup exam*", "makeup test*", "makeup class*", "artist*", "remove*", "remover*", "stain*"],
+     "answers": ["Popular makeup brands are Fenty Beauty, Rare Beauty, Charlotte Tilbury, MAC, NARS and Dior at the "
+                 "higher end, Maybelline, L'Oreal, e.l.f., NYX and Milani at drugstore prices, and Glossier and Ilia "
+                 "for a natural look."]},
 ]

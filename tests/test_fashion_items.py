@@ -20,6 +20,15 @@ ROWS = [
     ("What are some good brands of boxer briefs?", "fashion.underwear"),
     ("I need a briefcase for my new job. What are some good options?", "fashion.work_bags"),
     ("What hair accessories are popular these days?", "fashion.hair_accessories"),
+    ("Any recommendations for a good umbrella that won't flip in the wind?", "fashion.umbrellas"),
+    ("What are some popular engagement ring styles?", "fashion.engagement_rings"),
+    ("I need opaque tights for winter. Any recommendations?", "fashion.hosiery"),
+    ("What are some good brands of nursing bras?", "fashion.bras"),
+    ("What are some popular scrubs for nurses?", "fashion.scrubs"),
+    ("Can you recommend a good weekender bag?", "fashion.travel_bags"),
+    ("What are some popular lip glosses?", "beauty.lip_products"),
+    ("What are some popular nail polish brands?", "beauty.nail_polish"),
+    ("What are some popular boat shoe brands?", "fashion.boat_shoes"),
 ]
 NOT_ROWS = [
     "My kitchen sink is clogged. What should I do?",
@@ -27,6 +36,11 @@ NOT_ROWS = [
     "What are some popular fish for a tank?",
     "I need to write a legal brief. Any tips?",
     "What should I wear to my graduation? Do I need a robe?",
+    "We need a wedding band for our reception. Any recommendations?",
+    "What are some good stocking stuffers for kids?",
+    "Do I need umbrella insurance? What are some good options?",
+    "What are some popular body scrubs for dry skin?",
+    "I need to make up my mind about colleges. Any tips?",
 ]
 ROUTES = [
     ("I have fair skin and freckles. What colors look good on me?", "fashion.style.skin_tone"),

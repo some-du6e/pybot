@@ -12,7 +12,11 @@ ITEM_ROWS = ["backpack*", "bag", "bags", "handbag*", "purse*", "wallet*", "watch
              "camisole*", "crop top*", "mules", "clogs", "cufflink*", "belt bag*", "fanny pack*", "bum bag*",
              "tracksuit*", "sweatsuit*", "sports bra*", "robe", "robes", "bathrobe*", "underwear", "boxers",
              "boxer brief*", "briefcase*", "work bag*", "laptop bag*", "messenger bag*", "headband*",
-             "claw clip*", "scrunchie*", "hair accessor*"]
+             "claw clip*", "scrunchie*", "hair accessor*", "bow tie*", "engagement ring*", "wedding band*",
+             "wedding ring*", "tights", "stockings", "pantyhose", "umbrella*", "boat shoe*", "sarong*", "kaftan*",
+             "swim cover*", "rash guard*", "bra", "bras", "shapewear", "spanx", "scrubs", "duffel*", "weekender*",
+             "travel bag*", "lipstick*", "lip gloss*", "nail polish*", "makeup", "sundress*", "windbreaker*",
+             "shacket*", "beret*", "anklet*", "pendant*", "corduroy*", "graphic tee*"]
 
 # Brands for one kind of item: (item words, answer). The brand row below picks the first item the
 # message names, so "What are some popular handbag brands?" gets brands, not handbag styles.
@@ -215,7 +219,7 @@ LISTS = [
                  "structured handbag. One statement piece, like bold earrings or a bright bag, can lift a "
                  "simple outfit."]},
     {"id": "fashion.dresses",
-     "any": ["dress", "dresses", "dress style*"],
+     "any": ["dress", "dresses", "dress style*", "sundress*", "sun dress*", "cocktail dress*", "maxi dress*", "midi dress*", "slip dress*"],
      "not": ["dress shoe*", "dress code*", "how to dress", "wedding dress*", "dress up"],
      "answers": ["Popular dress styles include the wrap dress, A-line, shift, slip dress, maxi, midi, sheath, "
                  "fit-and-flare and the little black dress. A wrap or A-line dress flatters most body shapes "
@@ -226,13 +230,13 @@ LISTS = [
                  "mermaid, trumpet, sheath, tea-length and boho styles with lace. Strapless, V-neck and "
                  "off-the-shoulder necklines are the most requested."]},
     {"id": "fashion.jackets",
-     "any": ["jacket*", "coat", "coats", "outerwear", "parka*"],
+     "any": ["jacket*", "coat", "coats", "outerwear", "parka*", "windbreaker*", "shacket*", "bomber*", "anorak*", "fleece jacket*"],
      "not": ["life jacket*", "paint", "coat of paint", "sugar coat*"],
      "answers": ["Popular jackets and coats include the denim jacket, leather jacket, trench coat, puffer, "
                  "wool overcoat, bomber, blazer and parka. A trench or wool coat dresses up an outfit, while "
                  "a denim or leather jacket goes with almost anything casual."]},
     {"id": "fashion.hats",
-     "any": ["hat", "hats", "cap", "caps", "beanie*"],
+     "any": ["hat", "hats", "cap", "caps", "beanie*", "beret*", "bucket hat*", "sun hat*", "straw hat*", "panama hat*", "trucker hat*", "cowboy hat*"],
      "not": ["hard hat*", "ice cap*", "bottle cap*", "salary cap*", "knee cap*"],
      "answers": ["Popular hat styles are baseball caps, beanies, bucket hats, fedoras, wide-brim sun hats, "
                  "berets, Panama hats and cowboy hats. A neutral beanie for winter and a wide-brim or bucket "
@@ -252,7 +256,7 @@ LISTS = [
                  "Chacos, cork footbed sandals like Birkenstocks, espadrilles, and block-heel or wedge sandals for "
                  "dressier looks. Birkenstock Arizonas and Teva Hurricanes are comfortable all-day favorites."]},
     {"id": "fashion.t_shirts",
-     "any": ["t shirt*", "tshirt*", "tees", "tee shirt*", "basic tee*", "plain tee*", "white tee*"],
+     "any": ["t shirt*", "tshirt*", "tees", "tee shirt*", "basic tee*", "plain tee*", "white tee*", "graphic tee*", "band tee*", "graphic t shirt*", "vintage tee*"],
      "not": ["golf", "design*", "print*", "custom*", "slogan*", "make my own"],
      "answers": ["Great T-shirts come from Uniqlo (Supima and U tees, very affordable), Hanes Beefy-T and Comfort "
                  "Colors (tough and cheap), J.Crew, Everlane and Buck Mason in the mid-range, and Sunspel or James "
@@ -293,7 +297,7 @@ LISTS = [
                  "the three-piece with a waistcoat, slim and relaxed modern fits, and the tuxedo for black tie. Navy "
                  "and charcoal suit almost every occasion, while tan or light blue linen suits summer weddings."]},
     {"id": "fashion.trousers",
-     "any": ["pants", "trousers", "slacks", "pant style*", "trouser style*"],
+     "any": ["pants", "trousers", "slacks", "pant style*", "trouser style*", "corduroy*", "cargo pants", "cargos", "linen pants", "linen trousers", "wide leg pants", "wide leg trousers", "palazzo pants"],
      "not": ["yoga pants", "sweatpants", "leggings", "jeans", "ski pants", "snow pants", "hiking", "potty",
              "diaper*", "pajama*", "rain pants"],
      "answers": ["Popular trouser styles are wide-leg and straight-leg trousers, slim cigarette pants, pleated "
@@ -338,7 +342,7 @@ LISTS = [
                  "sporty wraparounds. Ray-Ban, Oakley, Persol and Warby Parker are well-known brands; whatever "
                  "you pick, look for 100% UV protection (UV400)."]},
     {"id": "fashion.jewelry",
-     "any": ["jewelry", "jewellery", "jewel*", "necklace*", "earring*", "bracelet*"],
+     "any": ["jewelry", "jewellery", "jewel*", "necklace*", "earring*", "bracelet*", "anklet*", "pendant*", "charm bracelet*", "brooch*", "locket*", "choker*"],
      "not": ["tone*", "heist"],
      "answers": ["Popular jewelry pieces are dainty gold necklaces for layering, small hoop and stud earrings, "
                  "tennis bracelets, signet and stacking rings, pearl earrings and charm bracelets. Gold-tone "
