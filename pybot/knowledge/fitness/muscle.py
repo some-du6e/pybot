@@ -143,7 +143,9 @@ ENTRIES = [
                  "time is what matters most."]},
 
     {"id": "fitness.muscle.eat_after",
-     "any": ["eat", "eating", "food", "foods", "snack", "snacks", "meal", "meals", "drink", "shake", "refuel"],
+     "any": ["eat", "eating", "food", "foods", "snack", "snacks", "meal", "meals", "drink", "shake", "refuel",
+             "post workout meal*", "post workout snack*", "post workout food*", "post gym meal*", "post gym snack*",
+             "meal after the gym", "meal after a workout", "snack after a workout", "snack after the gym"],
      "also": [["after a workout", "after my workout", "after workouts", "after working out", "after i work out",
                "after the gym", "after gym", "after exercise", "after exercising", "after i exercise", "after lifting",
                "after weight training", "after strength training", "after training", "post workout",
@@ -156,7 +158,10 @@ ENTRIES = [
                  "replaces what you sweated out."]},
 
     {"id": "fitness.muscle.eat_before",
-     "any": ["eat", "eating", "food", "foods", "snack", "snacks", "meal", "meals", "breakfast", "fuel"],
+     "any": ["eat", "eating", "food", "foods", "snack", "snacks", "meal", "meals", "breakfast", "fuel",
+             "pre workout meal*", "pre workout snack*", "pre workout food*", "pre workout breakfast", "pre gym meal*",
+             "pre gym snack*", "meal before the gym", "meal before a workout", "snack before a workout",
+             "snack before the gym"],
      "also": [["before a workout", "before my workout", "before workouts", "before working out", "before i work out",
                "before the gym", "before gym", "before exercise", "before exercising", "before i exercise",
                "before lifting", "before weight training", "before strength training", "before training",
@@ -202,4 +207,16 @@ ENTRIES = [
                  "cycling, brisk walking or swimming, keeps your heart healthy and helps recovery without eating into "
                  "muscle gains. Do it after lifting or on separate days, keep most of it easy, and eat a little more to "
                  "cover the extra calories."]},
+
+    {"id": "fitness.muscle.protein_sources",
+     "any": ["protein sources", "sources of protein", "source of protein", "high protein foods", "high protein food",
+             "protein rich foods", "foods with protein", "foods high in protein", "food high in protein",
+             "get more protein", "eat more protein", "add more protein", "increase my protein", "more protein in my diet",
+             "good protein", "best protein foods", "where can i get protein", "where do i get protein"],
+     "not": _NOT_PEOPLE + ["kid", "kids", "child", "children", "teen*", "vegan", "vegetarian", "plant based",
+                           "powder", "shake", "shakes", "supplement*", "kidney*", "dog food", "cat food"],
+     "answers": ["Easy protein sources: eggs (about 6 g each), Greek yogurt (15 to 20 g a cup), cottage cheese, chicken "
+                 "breast (about 30 g in a palm-sized piece), tuna, salmon, lean beef, lentils and beans (about 15 g a "
+                 "cooked cup), tofu, edamame and milk. Add one at every meal and snack, like eggs at breakfast, a tuna "
+                 "or chicken wrap at lunch and yogurt in the afternoon."]},
 ]

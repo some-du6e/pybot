@@ -14,7 +14,8 @@ RUN = ["run", "runs", "running", "runner", "runners", "jog", "jogs", "jogging", 
        "go running", "couch to 5k", "c25k", "parkrun"]
 
 # Body trouble belongs to injuries.py or a doctor, not to a technique answer.
-_HURT = PAIN + ["ache", "aches", "aching", "sore", "shin splint*", "blister*", "knee", "knees", "heel", "achilles"]
+_HURT = PAIN + ["ache", "aches", "aching", "sore", "shin splint*", "blister*", "knee", "knees", "heel", "achilles",
+                "pregnan*", "postpartum", "after giving birth"]
 
 ENTRIES = [
     {"id": "fitness.running.form",
@@ -209,7 +210,7 @@ ENTRIES = [
              "out of gas", "getting tired", "keep getting tired", "tired after", "so tired", "exhausted",
              "stamina for running", "endurance when running", "stamina when running", "get tired", "tired quickly", "tire quickly", "tire easily", "gas out",
              "run longer", "run further", "run farther", "run without stopping", "run nonstop", "run non stop",
-             "keep running", "longer distances", "heavy legs", "legs feel heavy", "legs feel like lead"],
+             "longer distances", "heavy legs", "legs feel heavy", "legs feel like lead"],
      "also": [RUN],
      "not": _HURT + ["marathon", "5k", "10k", "game", "match", "soccer", "basketball", "football", "hockey",
                      "tennis", "swim*", "bike", "cycling"],

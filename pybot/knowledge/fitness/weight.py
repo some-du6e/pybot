@@ -320,4 +320,32 @@ ENTRIES = [
                  "plenty of calories, and two or three strength sessions a week keep your metabolism up. Pick whatever "
                  "you enjoy enough to do three to five times a week, and let a modest calorie deficit do most of the "
                  "work."]},
+
+    {"id": "fitness.weight.weigh_in",
+     "any": ["weigh myself", "weigh in", "weigh ins", "weighing myself", "step on the scale", "use the scale",
+             "get on the scale", "scale every day", "daily weigh*", "weekly weigh*"],
+     "not": _NOT_PEOPLE + ["luggage", "suitcase", "bag", "package", "parcel", "ingredients", "flour", "baking",
+                           "boxing", "wrestling", "fight"],
+     "answers": ["Once a week, at the same time, is plenty: first thing in the morning after the bathroom and before "
+                 "eating. Weighing daily works too if you watch the weekly average, since water alone can swing your "
+                 "weight by 1 to 2 kg (2 to 4 pounds) from one day to the next, and your waist measurement and how "
+                 "your clothes fit tell you as much as the scale."]},
+
+    {"id": "fitness.weight.apps",
+     "any": ["app", "apps", "application", "tracker app*", "calorie app*"],
+     "also": [WL + ["calorie*", "food diary", "food tracking", "track my food", "count calories"]],
+     "not": _NOT_PEOPLE + ["dating", "budget", "bank", "money", "pet"],
+     "answers": ["MyFitnessPal and Lose It! are the most popular for logging food and calories with a barcode scanner, "
+                 "Noom adds coaching on habits, and Cronometer tracks nutrients in detail. Pair one with the step "
+                 "counter on your phone or watch, like Apple Health, Google Fit or Fitbit, and most have free "
+                 "versions that are plenty to start with."]},
+
+    {"id": "fitness.weight.gym",
+     "any": ["join a gym", "gym membership", "need a gym", "need to join a gym", "need to go to the gym", "sign up for a gym",
+             "worth joining a gym", "go to a gym", "have to go to the gym"],
+     "also": [WL],
+     "not": _NOT_PEOPLE + ["which gym", "best gym", "cheap gym", "near me", "cancel"],
+     "answers": ["You don't need one: walking, home workouts and a modest calorie deficit are enough to lose weight. A "
+                 "gym helps if you'll actually go, since it adds equipment, classes and a routine, so pick one close to "
+                 "home or work, try a free trial or day pass first, and book a session with a trainer to learn a plan."]},
 ]

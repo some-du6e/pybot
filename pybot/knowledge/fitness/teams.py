@@ -50,7 +50,7 @@ ENTRIES = [
     {"id": "fitness.teams.beginner_sports",
      "any": ["for beginners", "good for beginners", "beginner friendly", "easy to learn", "easiest", "not very athletic",
              "not athletic", "unathletic", "not sporty", "not very sporty", "not good at sports", "bad at sports",
-             "never played", "never played sports", "out of shape", "for adults", "to start with", "to try"],
+             "never played", "never played sports", "out of shape"],
      "also": [["team sport", "team sports", "sports team", "sports teams", "league", "leagues", "team to join",
                "teams to join"],
               ["what", "which", "any", "good", "suggest*", "recommend*", "ideas", "options"]],

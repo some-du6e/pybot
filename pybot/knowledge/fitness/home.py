@@ -107,7 +107,9 @@ ENTRIES = [
              "short on time", "do not have time", "do not have much time", "do not have a lot of time",
              "find time", "make time", "time crunch", "fit in a workout", "fit in workouts", "fit in exercise",
              "fit exercise in", "fit workouts in", "squeeze in", "lunch break", "5 minute*", "7 minute*", "10 minute*", "15 minute*",
-             "20 minute*", "minutes a day", "while the kids nap", "while my kids nap", "while the baby naps"],
+             "20 minute*", "minutes a day", "while the kids nap", "while my kids nap", "while the baby naps",
+             "30 minute workout*", "in 10 minutes", "in 15 minutes", "in 20 minutes", "in 30 minutes",
+             "workout i can do in"],
      "also": [["workout", "workouts", "work out", "working out", "exercise", "exercises", "exercising", "fitness",
                "gym", "in shape", "get fit", "stay fit", "keep fit", "stay active"]],
      "not": ["motivated", "motivation", "plank", "planks", "yoga", "stretch", "stretches", "stretching", "run",
@@ -143,4 +145,17 @@ ENTRIES = [
                  "in your room: squats, push-ups, lunges, band rows, glute bridges and planks, 3 rounds. Explore "
                  "on foot or by rental bike, take the stairs, and use the hotel gym or a free YouTube workout when "
                  "you can. Even three short sessions a week keeps your fitness from slipping."]},
+
+    {"id": "fitness.home.work_from_home",
+     "any": ["working from home", "work from home", "wfh", "remote work", "work remotely", "working remotely",
+             "home office", "sitting all day", "sit all day", "desk all day", "at a desk all day", "desk job"],
+     "also": [["stay active", "staying active", "be more active", "get more active", "keep active", "move more",
+               "moving more", "get moving", "exercise", "exercising", "workout", "workouts", "work out", "fit",
+               "in shape", "steps", "activity"]],
+     "not": ["stretch*", "back pain", "neck pain", "posture", "job", "jobs", "hire", "hiring", "salary", "employer",
+             "productive", "productivity", "focus", "kid", "kids", "dog", "dogs", "eat", "eating", "snack*"],
+     "answers": ["Build movement into your day: a 10-minute walk before you start and another at lunch, standing or "
+                 "pacing on calls, and a reminder every 30 to 60 minutes to get up for squats, stairs or a glass of "
+                 "water. A standing desk or a cheap under-desk pedal helps, and a short workout at the time you used to "
+                 "commute makes an easy habit."]},
 ]

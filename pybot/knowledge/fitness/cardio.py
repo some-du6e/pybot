@@ -160,4 +160,20 @@ ENTRIES = [
                  "or boot camp for cardio, Zumba and dance for fun cardio, barre for toning, and strength or "
                  "BodyPump classes with weights. If you're new, a beginner yoga, Pilates or low-impact class is an "
                  "easy start; try a few and keep the one you look forward to."]},
+
+    {"id": "fitness.cardio.stress",
+     "any": ["stress", "stressed", "stressful", "anxiety", "anxious", "low mood", "my mood", "mood", "depressed",
+             "depression", "mental health", "clear my head", "unwind", "overwhelmed", "burnout", "burned out"],
+     "also": [["exercise", "exercises", "exercising", "workout", "workouts", "work out", "working out", "physical activity",
+               "kind of activity", "fitness", "gym", "sport", "sports", "move more"],
+              ["help", "helps", "good for", "best", "reduce", "relieve", "ease", "calm", "beat", "fight", "deal with",
+               "cope", "manage", "kind of", "type of", "sort of", "what exercise", "which exercise", "does exercise",
+               "can exercise", "improve"]],
+     "not": ["yoga", "pilates", "tai chi", "meditat*", "gym anxiety", "nervous about the gym", "intimidat*",
+             "self conscious", "before a game", "before the game", "before a race", "kid", "kids", "child", "children",
+             "dog", "dogs", "work stress", "at work", "my job", "exam*", "test"] + PAIN,
+     "answers": ["Almost any movement helps, but the best stress-busters are rhythmic cardio you enjoy, like a brisk 20 "
+                 "to 30-minute walk, a run, a bike ride or a swim, which lowers stress hormones and lifts your mood "
+                 "within minutes. Yoga and tai chi add slow breathing that calms your nervous system, and exercising "
+                 "outdoors, in daylight or with a friend, boosts the effect."]},
 ]

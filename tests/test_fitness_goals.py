@@ -86,7 +86,16 @@ ROUTES = [
     ("How can I avoid injuries during HIIT classes?", "fitness.injury.prevent_general"),
     ("Why am I so exhausted after the gym?", "fitness.recovery.tired_after_workout"),
     ("Which team sports are easiest for adults who've never played?", "fitness.teams.beginner_sports"),
-    ("How soon can I exercise after giving birth?", "fitness.motivation.after_baby"),
+    ("How soon can I exercise after giving birth?", "fitness.pregnancy.after_baby"),
+    ("Is it safe to keep running while I'm pregnant?", "fitness.pregnancy.exercise"),
+    ("How do I convince my partner to work out with me?", "fitness.motivation.partner"),
+    ("Does exercise actually help with anxiety?", "fitness.cardio.stress"),
+    ("Where can I get more protein in my diet?", "fitness.muscle.protein_sources"),
+    ("Should I weigh myself every morning?", "fitness.weight.weigh_in"),
+    ("Which app is best for counting calories to lose weight?", "fitness.weight.apps"),
+    ("Do I need a gym membership to lose weight?", "fitness.weight.gym"),
+    ("I sit at a desk all day. How can I stay active?", "fitness.home.work_from_home"),
+    ("What's a good post-workout meal?", "fitness.muscle.eat_after"),
     ("I'm 35 and want to join a rec league for volleyball. Where do I look?", "fitness.teams.join_adult"),
     ("I'm the new player on my basketball team. How do I fit in with my teammates?", "fitness.teams.teammate"),
 ]
@@ -117,6 +126,10 @@ NEAR_MISSES = [
     "What's a good morning routine for being productive?",
     "I'm looking for gear for my first camping trip.",
     "My sister is a new mom. What gift should I get her?",
+    "My wife is pregnant. What gift should I get her?",
+    "I'm stressed at work. How do I cope?",
+    "I work from home. How do I stay productive?",
+    "How much does a bag of flour weigh?",
     "I don't want to bulk up my budget this month. How do I cut spending?",
 ]
 
