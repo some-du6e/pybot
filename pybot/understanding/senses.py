@@ -25,6 +25,14 @@ import re
 
 _NOUN_STOP = r"(?! (?:weather|day|days|night|nights|morning|mornings|snap|front|spell|wind|air|climate|temperature|temperatures))"
 
+# Devices that run fast or slow, and the software on them ("make the app run faster").
+_GADGET = (r"(?:computers?|laptops?|pcs?|macs?|macbooks?|imacs?|desktops?|chromebooks?|tablets?|ipads?"
+           r"|phones?|iphones?|smartphones?|cellphones?|cell phones?|androids?|samsung|pixel|dell|hp|lenovo"
+           r"|asus|acer|thinkpad|surface|windows|linux|ubuntu|macos|mac os|operating system|browsers?|chrome"
+           r"|firefox|safari|routers?|xbox|playstation|ps4|ps5|consoles?|devices?)"
+           r"(?: (?:pro|air|mini|max|plus|ultra|one|series [xs]|\d+))?")
+_SOFTWARE = r"(?:apps?|programs?|software|games?|code|scripts?|websites?|excel|spreadsheets?|emulators?)"
+
 SENSES = [
     # Coping, not shopping: "deal with stress", "a big deal", "what's the deal with".
     ("deal deals dealing dealt", ("shop.",), (
@@ -40,8 +48,8 @@ SENSES = [
     # A machine left on, being late, a supply ending, a long series, an election, a fever,
     # a business: not the sport.
     ("running run runs ran", ("fitness.", "sports.", "fashion.", "music.", "pets."), (
-        r"@ (?:late|behind|out|low|short|errands|away|amok|wild|rampant|smoothly|smooth|hot|warm|slow"
-        r"|slowly|rough|loud|loudly|noisy|lean|dry|empty|into|across|over budget|over time|overtime"
+        r"@ (?:late|behind|out|low|short|errands|away|amok|wild|rampant|smoothly|smooth|hot|warm"
+        r"|rough|loud|loudly|noisy|lean|dry|empty|into|across|over budget|over time|overtime"
         r"|a (?:high )?(?:fever|temperature)|a fever of|for (?:office|president|mayor|governor|congress"
         r"|senate|the senate|city council|council|student council|class president|school board|reelection"
         r"|re election|election|a seat)|in (?:the|my|our|his|her|their) family|in families"
@@ -73,6 +81,24 @@ SENSES = [
         r"|battle|argument|dispute|franchise|sitcom|soap|musical|play|game|games)",
         r"(?:test|trial|dry|chicken|school|milk|bank|supply|beer|grocery|ski|print|production) @",
         r"(?:feel|feeling|felt|am|is|are|look|looking|looks|so|very|really|a bit|a little|all) @ down",
+        # "it's running slow" is a machine, but "I run slowly" and "is it OK to run slow" are the sport.
+        r"(?<!^ )(?<! i )(?<! you )(?<! we )(?<! they )(?<! he )(?<! she )(?<! am )(?<! to )(?<! of )"
+        r"(?<! do )(?<! does )@ (?:slow|slowly)",
+    )),
+    # A device or its software running fast or slow: "my iPad runs so slow", "how do I make
+    # Windows 10 run faster?", "get my Xbox to run smoother", "my laptop is slow, how can I make it
+    # run faster?". "I want to run faster" and "run faster in a 5k" stay the sport.
+    ("running run runs ran", ("fitness.", "sports.", "fashion.", "music.", "pets."), (
+        _GADGET + r"(?:'s)?(?: is| are| was| were| keeps| kept| still| always| has been| have been| is still"
+        r"| is not| are not| will not| does not| do not| started| starts| seems to be)? @",
+        r"(?:make|makes|making|made|get|gets|getting|got|help|helps|helping|keep|keeps|keeping|let) "
+        r"(?:(?:my|our|your|his|her|their|the|this|that|these|those|an?|all) )?(?:\w+ ){0,2}?"
+        r"(?:" + _GADGET + "|" + _SOFTWARE + r")(?:'s)?(?: to)? @",
+        _GADGET + r" (?:.*? )?(?:make|get|keep|help) (?:it|them|this|this thing|things|everything)(?: to)? @",
+        r"(?:make|get|keep|help) (?:it|them|this|this thing|things|everything)(?: to)? @ (?:.*? )?" + _GADGET,
+        r"(?:it|everything|things|stuff|apps|programs|games) @ (?:so |really |very |super |way |much |a lot |a bit )?"
+        r"(?:slow|slowly|slower|faster|quicker|smoother|smoothly|laggy)(?: \w+){0,3}? (?:on|in) "
+        r"(?:my|our|the|this|an?|his|her|their) (?:\w+ )?" + _GADGET,
     )),
     ("runner runners", ("fitness.", "sports.", "fashion.", "music.", "pets."), (
         r"@ ups?", r"(?:front|table|blade|rug|carpet|hall|hallway|stair|drawer|scarlet) @",

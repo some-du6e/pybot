@@ -30,17 +30,49 @@ def options(ask):
     return {normalize(a or b) for a, b in _OPTION.findall(ask.lower())} - _NOT_OPTIONS
 
 
-def close(turn, ctx, text, ask=None):
+# Topic-id heads that share follow-up questions. An answer from one area does not close with
+# another area's question: a phone dropped in the sink is not asked "What kind of rice are you
+# cooking?", and a cat scratching the sofa is not asked where you are traveling.
+_FAMILY = {"technology": "tech", "cooking": "food", "meals": "food", "education": "edu", "school": "edu",
+           "geo": "edu", "shopping": "shop", "money": "shop", "entertainment": "ent", "leisure": "ent",
+           "transport": "travel", "vehicles": "travel", "hygiene": "health", "sleep": "health",
+           "dreams": "health", "sports": "fitness", "hobbies": "home", "hobby": "home"}
+
+
+def family(topic_id):
+    """The area a topic or entry id belongs to, for matching follow-up questions."""
+    head = topic_id.split(".", 1)[0]
+    return _FAMILY.get(head, head)
+
+
+def _words(topic_id):
+    return {w[:-1] if w.endswith("s") else w for part in topic_id.split(".")[1:] for w in part.split("_")}
+
+
+def same_area(answer_id, topic_id):
+    """Whether the topic's question suits an answer: the same area, or an answer that names the
+    topic's area or subject ("technology.apps.fitness" takes fitness questions, "hobbies.photo.
+    print_home" takes those of travel.photos)."""
+    want = family(topic_id)
+    if any(family(part.split("_")[0]) == want for part in answer_id.split(".")):
+        return True
+    return bool((_words(answer_id) & _words(topic_id)) - {"general"})
+
+
+def close(turn, ctx, text, ask=None, area=None):
     """`text` plus the topic's follow-up question, or `text` unchanged. An empty answer stays
     empty: answer functions return "" to step aside, and the arbiter skips empty candidates, so
     a question alone must never become the reply. `ask` (a wording or a tuple of them) replaces
     the topic's question, and "" means no question: a knowledge entry knows the right question
-    for its own answer better than the area default does."""
+    for its own answer better than the area default does. `area` (the answer's id) keeps the
+    topic's question off an answer from another area."""
     if not text.strip() or _ASKS_ALREADY.search(text):
         return text
     if ask is None:
         topic = _FALLBACK.topic(turn)
         if topic is None or not topic.ask:
+            return text
+        if area is not None and not same_area(area, topic.id):
             return text
         ask = topic.ask
     if not ask:

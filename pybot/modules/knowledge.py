@@ -39,7 +39,8 @@ on val the context's entry is usually the better reply, so opt in where a misfir
 
 Answers to advice asks end with a follow-up question (modules/follow_up.py): the entry's `ask`
 when it has one, else the question of the message's fallback topic, which is often the area
-default ("What kind of pet do you have?" after "my dog..."). Answers to factual asks get none.
+default ("What kind of pet do you have?" after "my dog..."), when that topic is in the entry's
+own area (follow_up.family). Answers to factual asks get none.
 """
 
 from ..compose.text import pick
@@ -278,7 +279,7 @@ class Knowledge(object):
         if turn.qtype not in FACT_ASKS:
             # Advice and list answers close with the topic's follow-up question, as fallback tips
             # do; facts don't: val +0.12, dev +0.06 (docs/generalization.md).
-            ans = follow_up.close(turn, ctx, ans, e.ask)
+            ans = follow_up.close(turn, ctx, ans, e.ask, e.id)
         return [Candidate(ans, score, self.name, e.id)]
 
 
