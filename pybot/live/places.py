@@ -77,6 +77,22 @@ NEEDS = [
          "Google Maps or Apple Maps shows the nearest ones with today's hours, ratings and directions, and many store "
          "apps tell you whether an item is in stock at your local branch before you make the trip.",
      ]},
+    {"id": "places.busy_park",
+     "any": [r"how busy", r"wait", r"waits", r"lines?", r"queues?", r"crowded", r"crowds"],
+     "also": [[r"rides?", r"disney\w*", r"universal", r"theme parks?", r"amusement parks?", r"roller coasters?",
+               r"space mountain", r"six flags"]],
+     "answers": [
+         "The park's official app shows live wait times for every ride, updated through the day. Lines are usually "
+         "shortest right at opening, during parades and in the last hour before closing.",
+     ]},
+    {"id": "places.busy",
+     "any": [r"how busy", r"how long is the (?:wait|line|queue)", r"wait times?", r"how long (?:are|is) the (?:lines?|waits?|queues?)",
+             r"crowded", r"busy right now"],
+     "not": [r"passport", r"visa", r"processing", r"shipping", r"delivery"],
+     "answers": [
+         "Wait times change through the day, so check the place's website or app, and Google Maps shows 'popular "
+         "times' with a live busyness estimate for most places. Early mornings and midweek are usually the quietest.",
+     ]},
     {"id": "places.recycling",
      "any": [r"recycl\w*", r"trash (?:pickup|collection|day)", r"garbage (?:pickup|collection|day)", r"bin (?:day|collection)",
              r"compost\w*", r"hazardous waste", r"dispose of", r"get rid of old"],

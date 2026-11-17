@@ -35,11 +35,14 @@ KEYWORDS = frozenset("""
     small large return returns refund exchange policy shipping ship delivery deliver offer sell
     carry accept provide admission price prices cost costs book booking reservation sold available
     rate stocks bitcoin crypto news
+    won winning score scores results standings release released season out lineup headlining performing
+    track tracking order package parcel refund hotel hotels reserve reservation appointment schedule
+    busy wait waits line queue crowded closed visiting
     near nearby nearest closest around local town city area neighborhood neighbourhood restaurant
     restaurants bar bars pub cafe cafes coffee pizza food hike hiking trail trails gym gyms class
     classes yoga groups group club clubs volunteer volunteering doctor doctors dentist vet
     recycling plumber electrician amusement theme lines projects
-    today tonight tomorrow weekend week now currently soon
+    today tonight tomorrow weekend week now currently soon yesterday night
 """.split())
 
 

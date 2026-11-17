@@ -36,7 +36,8 @@ NEEDS = [
      "any": [r"movies?", r"films?", r"showtimes?", r"cinema", r"(?:in|at the) theat(?:er|re)s?", r"what is (?:playing|showing)"],
      # "What popular movies are in theaters?" wants a few names: the trends module has them.
      "not": _FAMOUS + [r"popular", r"trending", r"best", r"top", r"hits?", r"good", r"recommend\w*",
-                       r"netflix", r"hulu", r"disney", r"prime video", r"streaming", r"stream", r"on tv", r"festivals?"],
+                       r"netflix", r"hulu", r"disney", r"prime video", r"streaming", r"stream", r"on tv", r"festivals?",
+                       r"radio", r"come out", r"coming out", r"release date", r"out yet"],
      "answers": [
          "I can't see today's listings, but your cinema's website or app, Fandango, or a 'movies near me' search shows "
          "what's playing and the showtimes. Matinees and discount days are usually the cheapest way to see a new "
@@ -80,6 +81,37 @@ NEEDS = [
          "TV rights vary by country and season, so the league's or event's official website lists the channel and "
          "streaming service, and searching the game on Google usually shows where it's on. Without cable, the "
          "broadcaster's app or a sports bar is often the easiest way to watch.",
+     ]},
+    {"id": "events.scores",
+     "any": [r"who (?:won|is winning)", r"final score", r"scores?", r"results?", r"standings", r"league table",
+             r"how (?:did|are) the \w+(?: \w+)? (?:do|doing)", r"(?:play|playing) next"],
+     "not": [r"credit score", r"test", r"exam", r"sat", r"blood", r"election", r"radio"],
+     "answers": [
+         "I can't see live scores, but ESPN, BBC Sport or the league's own app has live scores, results and "
+         "standings, and searching the team's name on Google shows the latest result at the top. Turn on alerts "
+         "in the app to get your team's scores as they happen.",
+     ]},
+    {"id": "events.release",
+     "any": [r"come out", r"comes out", r"coming out", r"release date", r"released", r"out yet", r"next season",
+             r"new season", r"when (?:is|does) (?:the )?(?:new|next) \w+(?: \w+){0,3} (?:come|coming|out|release|premiere\w*)"],
+     "answers": [
+         "Release dates often shift, so the studio's, publisher's or artist's official site and social media are the "
+         "most reliable source, and Google shows the latest date at the top of a search. For shows and films, the "
+         "'Remind Me' button in your streaming app tells you the day it arrives.",
+     ]},
+    {"id": "events.lineup",
+     "any": [r"lineup", r"line up", r"who is (?:performing|playing|headlining)", r"headlin\w+", r"set times?"],
+     "answers": [
+         "The festival's or venue's official website and app post the lineup and, closer to the date, the set times, "
+         "and Songkick or Bandsintown show where each artist is playing. Following the festival on social media gets "
+         "you changes and late additions first.",
+     ]},
+    {"id": "events.tv_listings",
+     "any": [r"what is on (?:tv|television)", r"on (?:tv|television) tonight", r"tv (?:guide|listings?|schedule)",
+             r"what is on tonight"],
+     "answers": [
+         "Your TV provider's guide, the TV Guide app or a quick 'what's on TV tonight' search shows tonight's "
+         "listings for your channels, and JustWatch shows what's new on each streaming service.",
      ]},
     {"id": "events.streaming",
      "any": [r"(?:on|streaming on) (?:netflix|hulu|disney plus|disney|prime video|amazon prime|max|hbo max|hbo|peacock|paramount plus|apple tv)",

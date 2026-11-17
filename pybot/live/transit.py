@@ -6,7 +6,7 @@ _VEHICLE = r"(?:bus|buses|train|trains|tram|trams|subway|metro|ferry|ferries|shu
 NEEDS = [
     {"id": "transit.next",
      "any": [r"next " + _VEHICLE, r"last " + _VEHICLE, _VEHICLE + r" (?:schedule|schedules|timetable|times)",
-             r"when (?:is|does) the next", r"what time (?:is|does) the (?:next |last )?" + _VEHICLE,
+             r"when (?:is|does) the next " + _VEHICLE, r"what time (?:is|does) the (?:next |last )?" + _VEHICLE,
              r"how often (?:does|do) the " + _VEHICLE, _VEHICLE + r" (?:running|come|comes|arrive|arrives|leave|leaves)"],
      "not": [r"fly", r"flight", r"plane"],
      "answers": [

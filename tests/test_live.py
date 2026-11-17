@@ -86,6 +86,23 @@ class NeedsTest(unittest.TestCase):
         ("When is trash pickup in my neighborhood?", "places.recycling"),
         ("Can you recommend an electrician in my area?", "places.trades"),
         ("Are there any youth soccer leagues in our area?", "places.school_teams"),
+        ("Who won the Celtics game last night?", "events.scores"),
+        ("How did the Packers do yesterday?", "events.scores"),
+        ("When does the new season of The Bear come out?", "events.release"),
+        ("Is the new Kendrick Lamar album out yet?", "events.release"),
+        ("Who is headlining the festival this weekend?", "events.lineup"),
+        ("What's on TV tonight?", "events.tv_listings"),
+        ("Where is my package? It was due yesterday.", "shop.order"),
+        ("How long is the wait for rides at Disneyland today?", "places.busy_park"),
+        ("How busy is the post office right now?", "places.busy"),
+        ("Can you book me a hotel room in Denver for Friday?", "book.hotel"),
+        ("Could you reserve a table for four tonight?", "book.restaurant"),
+        ("Can you book me a flight to Austin?", "book.flight"),
+        ("Can you schedule a haircut appointment for me?", "book.appointment"),
+        ("Can you order me some flowers?", "book.general"),
+        ("Is the bank open on Mondays?", "shop.hours"),
+        ("What are the visiting hours at the nursing home?", "shop.hours"),
+        ("Where can I watch the Champions League final?", "events.tv_game"),
     ]
 
     def test_live_asks_get_their_need(self):
@@ -132,6 +149,12 @@ class NearMissTest(unittest.TestCase):
         "How do I get a refund for a cancelled flight?",
         "How do I open a bank account?",
         "How do I keep my dog calm during storms?",
+        "Who won the Battle of Gettysburg?",
+        "Who won the World Cup in 2014?",
+        "Who won the first Nobel Peace Prize?",
+        "What's the score of a perfect game in bowling?",
+        "When did the first Star Wars movie come out?",
+        "What is a good credit score?",
     ]
 
     def test_not_live(self):
@@ -160,6 +183,14 @@ class TableTest(unittest.TestCase):
                     self.assertGreaterEqual(len(a), 120, n["id"])
                     for word in ("2023", "2024", "2025", "2026", "this year"):
                         self.assertNotIn(word, a, n["id"])
+
+    def test_no_pattern_ends_in_a_space(self):
+        # Patterns are followed by a word-end lookahead, so a trailing space never matches.
+        for mod in (events, places, shopping, transit, weather):
+            for n in mod.NEEDS:
+                groups = [n["any"], n.get("not", ())] + list(n.get("also", ()))
+                for p in (p for g in groups for p in g):
+                    self.assertFalse(p.endswith(" "), (n["id"], p))
 
     def test_ids_are_unique(self):
         ids = [n["id"] for mod in (events, places, shopping, transit, weather) for n in mod.NEEDS]

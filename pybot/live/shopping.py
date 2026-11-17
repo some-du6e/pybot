@@ -16,12 +16,13 @@ NEEDS = [
     {"id": "shop.hours",
      "any": [r"open", r"opening hours", r"closing time", r"business hours", r"store hours", r"hours of operation",
              r"what time does (?:the )?\w+(?: \w+){0,3} (?:open|close)", r"when does (?:the )?\w+(?: \w+){0,3} (?:open|close)",
-             r"still open", r"open late"],
+             r"still open", r"open late", r"closed", r"visiting hours",
+             r"open (?:on )?(?:mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?|holidays?|weekends)"],
      "not": [r"open (?:a|an|my|the) (?:account|business|jar|bottle|file|door|window|app|bank account)",
              r"open to", r"open minded", r"open up", r"open floor", r"open relationship", r"opening a",
              r"open source"],
      "answers": [
-         "Hours vary by location and change on holidays, so the store's website or its Google Maps listing shows "
+         "Hours vary by location and change on holidays, so the place's own website or its Google Maps listing shows "
          "today's opening hours. If it matters, a quick call confirms it, since online hours aren't always updated "
          "for holidays.",
      ]},
@@ -81,6 +82,50 @@ NEEDS = [
          "I'm not a store, so I can't say what a particular shop offers, but its FAQ or help page, usually linked at the "
          "bottom of its website, or its customer service chat will have the answer. Calling is quickest if you need to "
          "know before you go.",
+     ]},
+    {"id": "shop.order",
+     "any": [r"where is my (?:order|package|parcel|delivery|refund)", r"track my", r"tracking", r"status of my",
+             r"when will my (?:order|package|parcel|delivery|refund)", r"my (?:order|package|parcel|delivery|refund)"],
+     "answers": [
+         "I can't see your order, but the confirmation email or your account on the store's website has a tracking "
+         "link with the latest status. If it shows delivered but isn't there, check around your door and with "
+         "neighbors, then contact the seller, since they handle replacements and refunds.",
+     ]},
+    {"id": "book.hotel",
+     "any": [r"book", r"reserve", r"reservation", r"booking"],
+     "also": [[r"hotels?", r"rooms?", r"airbnb", r"stay", r"motel", r"hostel"]],
+     "answers": [
+         "I can't make bookings, but Booking.com, Expedia or the hotel's own website let you compare rooms and book "
+         "in a few minutes. Booking direct with the hotel sometimes gets you a better rate or free cancellation.",
+     ]},
+    {"id": "book.restaurant",
+     "any": [r"book", r"reserve", r"reservation", r"booking"],
+     "also": [[r"tables?", r"restaurants?", r"dinner", r"lunch", r"brunch",
+               r"for (?:two|three|four|five|six|eight|ten|\d+)(?: people)?"]],
+     "answers": [
+         "I can't make reservations, but OpenTable, Resy or the restaurant's own website let you book a table, and "
+         "calling directly often turns up a spot the apps don't show, especially for large groups.",
+     ]},
+    {"id": "book.flight",
+     "any": [r"book", r"reserve", r"booking", r"buy"],
+     "also": [[r"flights?", r"plane tickets?", r"airline", r"fly"]],
+     "answers": [
+         "I can't book flights, but Google Flights or Skyscanner compare fares across airlines for your dates. "
+         "Booking on the airline's own site makes changes and refunds easier if your plans shift.",
+     ]},
+    {"id": "book.appointment",
+     "any": [r"book", r"make (?:a |me a )?appointment", r"schedule (?:a|an|me a|my)", r"booking"],
+     "also": [[r"appointments?", r"doctor", r"dentist", r"haircut", r"vet", r"checkup", r"check up", r"salon"]],
+     "answers": [
+         "I can't book appointments, but most clinics and salons take bookings on their website, through an app like "
+         "Zocdoc, or by phone. Early-morning and midweek slots are usually the easiest to get.",
+     ]},
+    {"id": "book.general",
+     "any": [r"(?:can|could|would|will) you (?:please )?(?:help me )?(?:book|reserve|order|buy)",
+             r"make (?:a |me a )?(?:reservation|booking)"],
+     "answers": [
+         "I can't make bookings or place orders myself, but the business's own website or app, or a quick phone "
+         "call, is the fastest way to do it, and they can confirm prices and availability on the spot.",
      ]},
     {"id": "money.exchange",
      "any": [r"exchange rates?", r"conversion rate", r"(?:dollars?|euros?|pounds?|yen|pesos?) (?:to|into|in) (?:dollars?|euros?|pounds?|yen|pesos?)"],
