@@ -151,6 +151,10 @@ ROUTES = [
     ("I need new boots for fall. Any good brands?", "fashion.item_brands"),
     ("Can you recommend some swimsuit brands for swimming laps?", "fashion.item_brands"),
     ("What are some good brands for cozy pajamas?", "fashion.item_brands"),
+    # dress codes for men or women
+    ("What does business casual look like for a woman?", "fashion.occasion.business_gendered"),
+    ("What is business professional attire for men?", "fashion.occasion.business_gendered"),
+    ("What should my husband wear to a cocktail party?", "fashion.occasion.cocktail"),
 ]
 
 MINE = ("fashion.occasion.", "fashion.style.", "fashion.care.", "fashion.fit.", "fashion.shop.")
@@ -261,6 +265,11 @@ class FashionKnowledgeTest(unittest.TestCase):
         self.assertTrue(self.ask("Can I wear jeans to a funeral?").text.startswith("Usually not"))
         self.assertTrue(self.ask("Is it okay to wear navy to a funeral?").text.startswith("Yes"))
         self.assertTrue(self.ask("Can I wear black to a wedding?").text.startswith("Yes"))
+
+    def test_dress_codes_answer_for_the_gender_asked(self):
+        self.assertTrue(self.ask("What is smart casual for women?").text.startswith("For women"))
+        self.assertTrue(self.ask("What should men wear to a black tie gala?").text.startswith("For men"))
+        self.assertIn("men should wear", self.ask("What should guys wear to a formal event?").text)
 
     def test_answers_stay_short(self):
         for msg, _ in ROUTES:

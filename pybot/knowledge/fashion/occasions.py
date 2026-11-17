@@ -37,9 +37,21 @@ def _casual_item(turn):
     return ""
 
 
-def _occasion(default, casual, bright=None, muted=None, items=None):
+def _gender(turn):
+    """"men" or "women" when the message is about one of them (not both), else ""."""
+    m = has(turn, MEN) or has_phrase(turn, ["men's", "mens"])
+    w = has(turn, WOMEN) or has_phrase(turn, ["women's", "womens"])
+    if m and not w:
+        return "men"
+    if w and not m:
+        return "women"
+    return ""
+
+
+def _occasion(default, casual, bright=None, muted=None, items=None, men=None, women=None):
     """An answer that opens with yes or no for yes/no asks about casual pieces or colors. `casual`
-    answers asks about the pieces in `items` (all of CASUAL when None, for a no)."""
+    answers asks about the pieces in `items` (all of CASUAL when None, for a no). `men` and `women`
+    answer asks about one of them ("what should men wear to ...")."""
     def answer(turn, ctx):
         item = _casual_item(turn)
         if item and casual and (items is None or item in items):
@@ -50,6 +62,11 @@ def _occasion(default, casual, bright=None, muted=None, items=None):
                 return bright.replace("{color}", c)
             if c in MUTED and muted:
                 return muted.replace("{color}", c)
+        g = _gender(turn)
+        if g == "men" and men:
+            return men
+        if g == "women" and women:
+            return women
         return default
     return answer
 
@@ -81,6 +98,15 @@ def _black_tie(turn, ctx):
         return ("Only if the invitation says 'black tie optional' or 'formal'. True black tie means a tuxedo with a "
                 "white formal shirt, a black bow tie and polished black shoes; if you can't rent one, a well-fitted "
                 "black or midnight-navy suit with a white shirt and a dark tie is the closest substitute.")
+    g = _gender(turn)
+    if g == "men":
+        return ("For men, black tie means a tuxedo: a black or midnight-navy dinner jacket with satin lapels and "
+                "matching trousers, a white formal shirt, a black bow tie, a cummerbund or waistcoat if you like, and "
+                "polished or patent black shoes with black socks.")
+    if g == "women":
+        return ("For women, black tie means a floor-length evening gown, or an elegant cocktail dress or dressy "
+                "separates in a rich fabric, with heels, an evening bag and fine jewelry. Cotton day dresses and flat "
+                "sandals are too casual.")
     return ("Black tie means a tuxedo for men: a black or midnight-navy dinner jacket and trousers, a white formal "
             "shirt, a black bow tie and polished black shoes. Women wear a floor-length evening gown, or an elegant "
             "cocktail dress or dressy separates, with heels and fine jewelry. 'Black tie optional' allows a dark suit "
@@ -91,6 +117,40 @@ def _black_tie(turn, ctx):
 NOT_CARE = ["stain*", "spill*", "spilled", "wash*", "clean*", "iron*", "wrinkle*", "shrink*", "shrunk", "smell*",
             "repair*", "sew*", "mend*", "alter*", "tailor*", "where to buy", "where can i buy", "where can i find",
             "where do i buy", "cost*", "price*", "how much", "afford*", "pack my", "packing"]
+
+_BUSINESS = {
+    ("formal", "men"): "For men, business attire means a matching suit in navy, charcoal or gray, a white or light "
+                       "blue dress shirt, a conservative silk tie, a leather belt and polished dark dress shoes like "
+                       "oxfords, with dark socks that match the trousers.",
+    ("formal", "women"): "For women, business attire means a tailored pantsuit or skirt suit, or a sheath dress with a "
+                         "blazer, in navy, black, gray or another neutral, with a simple blouse, closed-toe pumps or "
+                         "smart flats and minimal jewelry. Skirts should reach about the knee.",
+    ("casual", "men"): "For men, business casual means chinos or dress trousers with a collared shirt or polo, an "
+                       "optional blazer or sweater, and loafers, derbies or clean leather shoes, with no tie needed. "
+                       "Skip jeans, T-shirts and sneakers unless your office allows them.",
+    ("casual", "women"): "For women, business casual means tailored trousers, a knee-length skirt or a simple dress "
+                         "with a blouse, a fine knit or a cardigan, and flats, loafers or low heels. A blazer smartens "
+                         "it up, while leggings and flip-flops are usually out.",
+    ("smart", "men"): "For men, smart casual means dark jeans or chinos with an oxford shirt, a polo or a fine knit, an "
+                      "optional blazer, and loafers, desert boots or clean leather sneakers.",
+    ("smart", "women"): "For women, smart casual means dark jeans or tailored trousers with a blouse or a fine knit, or "
+                        "a midi skirt or casual dress, maybe a blazer, and loafers, ankle boots, ballet flats or clean "
+                        "sneakers.",
+}
+
+
+def _business(turn, ctx):
+    g = _gender(turn)
+    if has_phrase(turn, ["smart casual"]):
+        code = "smart"
+    elif has_phrase(turn, ["business casual"]):
+        code = "casual"
+    else:
+        code = "formal"
+    if g:
+        return _BUSINESS[(code, g)]
+    return ""
+
 
 NOT_WEDDING = ["wedding dress*", "wedding gown*", "bride", "brides", "bridal", "bridesmaid*", "groom", "grooms",
                "groomsmen", "my wedding", "our wedding", "my own wedding", "plan* a wedding", "plan* my wedding",
@@ -143,7 +203,13 @@ ENTRIES = [
          "gown, an elegant cocktail dress or a tailored dressy jumpsuit with heels. Keep accessories refined and "
          "everything pressed.",
          "No, {item} are too casual for a formal event. Go for a dark suit with a dress shirt and tie, or an elegant "
-         "dress or dressy jumpsuit, with polished shoes.")]},
+         "dress or dressy jumpsuit, with polished shoes.",
+         men="For a formal event, men should wear a dark suit in navy, charcoal or black with a crisp white shirt, a "
+             "silk tie, a leather belt and polished oxfords, or a tuxedo if the invitation says black tie. Make sure "
+             "the suit fits well and is pressed.",
+         women="For a formal event, women can wear a floor-length gown, an elegant cocktail dress or a tailored dressy "
+               "jumpsuit, with heels or dressy flats, an evening bag and refined jewelry. Floor-length is safest if the "
+               "invitation says black tie.")]},
 
     {"id": "fashion.occasion.cocktail",
      "any": ["cocktail party", "cocktail parties", "cocktail attire", "cocktail event*", "cocktail hour",
@@ -158,7 +224,11 @@ ENTRIES = [
          "collared shirt and leather shoes for men, with the tie optional. It's a step up from business casual but "
          "less formal than black tie.",
          "Usually not: {item} are too casual for cocktail or semi-formal dress. Tailored trousers or a skirt with a "
-         "smart top, or a blazer and collared shirt, keep it relaxed but dressy.")]},
+         "smart top, or a blazer and collared shirt, keep it relaxed but dressy.",
+         men="For cocktail or semi-formal attire, men should wear a dark suit, or a blazer with dress trousers, a "
+             "collared dress shirt and leather shoes; a tie is optional, and a pocket square adds polish.",
+         women="For cocktail or semi-formal attire, women can wear a knee-length or midi dress, a dressy jumpsuit, or a "
+               "skirt or tailored trousers with a silky top, with heels or dressy flats and statement jewelry.")]},
 
     {"id": "fashion.occasion.holiday_party",
      "any": ["holiday party", "holiday parties", "christmas party", "christmas parties", "office party",
@@ -452,4 +522,12 @@ ENTRIES = [
                  "a casual dress, plus clean shoes. When meeting a partner's parents, go one notch neater than usual "
                  "and skip anything ripped, revealing or loud; for a holiday dinner, a cozy knit or a festive color "
                  "suits the mood."]},
+
+    {"id": "fashion.occasion.business_gendered",
+     "any": ["business attire", "business professional", "business formal", "professional attire", "office attire",
+             "work attire", "corporate attire", "business casual", "smart casual", "business dress", "office wear",
+             "professional dress"],
+     "also": [MEN + WOMEN + ["men's", "women's", "mens", "womens"]],
+     "weight": 0.2,
+     "answers": [_business]},
 ]
