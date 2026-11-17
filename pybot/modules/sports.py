@@ -392,7 +392,8 @@ _BARE = frozenset("""? a about all an and any anything are as at be bit can coul
     advice suggestions pointers recommendations recommend suggest basics basic overview introduction intro
     curious wondering fan big huge love interesting
     okay ok fine problem normal possible still do be good deal handle overcome over past through comfortable worried
-    worry concern issue racing looking""".split())
+    worry concern issue racing looking women's womens men's mens college pro professional youth high school olympic
+    international competitive recreational amateur girls boys watching following women men tv television""".split())
 # An ask about a person already named: "What did she win?", "Is he the greatest?"
 _PRONOUN = re.compile(r"(?:^| )(?:he|she|him|her|his|hers|himself|herself)(?= |$|\?)")
 _TEAM_PRONOUN = re.compile(r"(?:^| )(?:they|them|their|theirs|the team|the club|this team|that team)(?= |$|\?)")
@@ -401,6 +402,15 @@ _LEARN = re.compile(r"(?:^| )(?:interested in|curious about|want to (?:learn|kno
                     r"|learn more about|know more about|tell me about|getting into|new to|looking for (?:some )?(?:information|info)"
                     r"|(?:information|info) (?:about|on)|reading (?:up )?(?:about|on)|researching|(?:big|huge|massive) fan of"
                     r"|(?:love|enjoy|like) (?:watching|following|playing)|really into)(?= |$|\?)")
+# A fan sharing what they love: "I'm a big fan of rugby.", "I love watching tennis."
+_FAN = re.compile(r"(?:^| )(?:(?:big|huge|massive) fan of|(?:love|enjoy) (?:watching|following)|really into)(?= |$)")
+_FAN_OF = dict([(sid, "team") for sid in ("soccer", "basketball", "american_football", "baseball", "hockey", "volleyball",
+                                          "rugby", "cricket", "lacrosse", "water_polo", "field_hockey", "softball",
+                                          "world_cup", "womens_world_cup")]
+               + [("formula1", "driver"), ("nascar", "driver"), ("karting", "driver"), ("cycling", "rider"),
+                  ("boxing", "fighter"), ("mma", "fighter"), ("wrestling", "wrestler"), ("sumo", "wrestler"),
+                  ("horse_racing", "horse"), ("olympics", "event"), ("winter_olympics", "event"),
+                  ("paralympics", "event"), ("figure_skating", "skater"), ("gymnastics", "gymnast")])
 # Names in the ask that are an event, league or trophy, not the sport itself ("What is the Ryder Cup?").
 _EVENTISH = re.compile(r"(?:^| )(?:cup|open|masters|series|bowl|championships?|league|tour|games|olympics?|derby|classic"
                        r"|grand prix|grands prix|madness|final four|playoffs|draft|nba|wnba|nfl|mlb|nhl|pga|lpga|wwe|aew|ufc|mls"
@@ -758,6 +768,8 @@ class Sports(object):
             return []
         if aspect in HOWTO_ASPECTS and _WHY_ASK.search(focus):
             return []
+        if aspect == "watch" and turn.qtype == "statement" and _FAN.search(text):
+            aspect = None   # "I love watching golf on TV." shares a love, it doesn't ask for a channel
         if aspect in COACH_ASPECTS and _COACH.search(text):
             aspect = "coaching"
         if aspect in SPECTATE_ASPECTS and _WATCHING.search(text) and not _PLAYING.search(text):
@@ -814,6 +826,11 @@ class Sports(object):
         if turn.qtype in ("statement", "advice") and not _LEARN.search(text):
             return []
         score = SCORE_OVERVIEW if turn.qtype in ("explain", "definition") else SCORE_STATEMENT
+        if turn.qtype == "statement" and _FAN.search(text):
+            # "I'm a big fan of rugby.": react, give the overview, ask about their favorite.
+            fav = _FAN_OF.get(ranked[0], "player")
+            return [Candidate("Nice, that's a great one to follow! %s Do you have a favorite %s?" % (cell, fav),
+                              SCORE_STATEMENT + 0.1, self.name, "%s.fan" % ranked[0])]
         return [Candidate(cell, score, self.name, "%s.overview" % ranked[0])]
 
     def _rank(self, sports, focus):
