@@ -39,8 +39,11 @@ SLOTS = {
 }
 LIMIT = 300
 
+# Sharing news earns a warm opener that names the news: "I have a new puppy at home, and..." ->
+# "Congratulations on the new puppy!" (the references react this way before the advice).
 _NEWS = re.compile(r"(?:^| )(?:i|we) (?:just |finally )?(?:got|adopted|bought|brought home|welcomed) (?:a |an |my |our )?(?:new |little )?"
-                   r"(?:puppy|kitten|dog|cat|pet|baby|car|house|home|apartment|bike)(?= |$)"
+                   r"(?P<thing>puppy|kitten|dog|cat|pet|baby|car|house|home|apartment|bike)(?= |$)(?! scan)"
+                   r"|(?:^| )(?:i|we) (?:have|got) (?:a |an )(?:new|brand new) (?P<pet>puppy|kitten|dog|cat|pet|baby)(?= |$)(?! scan)"
                    r"|(?:^| )(?:i|we) (?:just )?(?:got engaged|got married|got promoted|got the job|got a new job|graduated)(?= |$)")
 _POSSESSIVE = re.compile(r"'s(?= |$)")
 # "I'm interested in learning more about X." parses as a statement but wants an explanation.
@@ -312,8 +315,10 @@ class Fallback(object):
             core = pick(ctx.rng, topic.slots[slot])
             if _answers_first(turn, topic, slot):
                 core = answer_first(core, turn, LIMIT)
-        if _NEWS.search(turn.sentences[0] if turn.sentences else turn.text):
-            core = "Congratulations! " + core
+        news = _NEWS.search(turn.sentences[0] if turn.sentences else turn.text)
+        if news:
+            thing = news.group("thing") or news.group("pet")
+            core = ("Congratulations on the new %s! " % thing if thing else "Congratulations! ") + core
         ask = pick(ctx.rng, topic.ask) if topic.ask else ""
         if ask and slot != "fact" and len(core) + 1 + len(ask) <= LIMIT:
             core = core + " " + ask

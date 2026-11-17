@@ -198,7 +198,10 @@ class NearMissTest(unittest.TestCase):
         self.assertNotIn("second chance", propose("What are some common health issues in senior cats?").text)
 
     def test_good_news_gets_congratulations(self):
-        self.assertTrue(propose("We just adopted a puppy! Any tips for the first week?").text.startswith("Congratulations!"))
+        self.assertTrue(propose("We just adopted a puppy! Any tips for the first week?").text.startswith(
+            "Congratulations on the new puppy!"))
+        self.assertTrue(propose("I have a new kitten at home and she keeps hiding.").text.startswith(
+            "Congratulations on the new kitten!"))
 
 
 class TableTest(unittest.TestCase):
