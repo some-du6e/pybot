@@ -87,7 +87,9 @@ _NEW_IN = re.compile(r"\b(?:(?:what is|what are|anything|something) (?:new|hot|p
                      r" (?:in|for|on)|the latest (?:in|for|on))\b")
 # "What's playing in theaters?": recent hits and where this week's lineup is listed.
 _THEATERS = re.compile(r"\b(?:in theaters|in theatres|in cinemas|at the cinema|at the movies|on the big screen"
-                       r"|now playing|currently playing|now showing|showing in|playing in|out in)\b")
+                       r"|now playing|currently playing|now showing|showing in|playing in"
+                       # "out in" only before a cinema: "work out in the morning" is not a trend ask
+                       r"|out in (?:the |a )?(?:cinemas?|theaters?|theatres?|movie theaters?))\b")
 # Rows marked "timely" (festivals, space news) answer any ask with a time cue: "any music
 # festivals this summer?". Not "what should I bring to a festival this summer?".
 _NOT_TIMELY = re.compile(r"\b(?:bring|pack|wear|how|tips?|prepare|budget|afford|first time|limit|stop|too much"
