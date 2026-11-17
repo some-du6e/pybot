@@ -420,7 +420,7 @@ _GENERIC = frozenset("""
     choices option options idea keep keeping make help involve involves mean entail require expect like ask
     people usually typically normally generally others owners work works happen happens process
     having issue issues problem problems trouble troubles question questions concern concerns little bit
-    age time
+    age time healthy healthier healthiest nutritious ideal important
 """.split())
 
 # A care ask with no aspect: "What should I know?", "How do I take care of a rabbit?"

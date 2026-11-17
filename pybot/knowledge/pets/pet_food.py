@@ -144,7 +144,8 @@ ENTRIES = [
      "weight": 0.05},
     {"id": "pets.food.label",
      "any": ["label*", "ingredient list*", "ingredients list*", "read the ingredients", "guaranteed analysis", "aafco",
-             "what to look for", "what should i look for", "look for in"],
+             "what to look for", "what should i look for", "look for in", "good quality", "high quality",
+             "quality"],
      "also": [EATERS, FOOD],
      "not": NOT_EATERS + _DIETS + ["avoid", "bad", "harmful", "worst", "toy*", "litter*", "bowl*", "treat*", "senior"],
      "answers": [by_species(
