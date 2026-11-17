@@ -80,3 +80,14 @@ Answers live in `pybot/knowledge/family/`, one file per sub-topic:
   "I'm looking for ways to X. Do you have any suggestions?" found the gaps that moved replies
   (stepmom and potty training got "I see. What would you like to know about it?").
 - Triggers are whole phrases: "get along" does not match "getting along", so list the -ing forms.
+- `parent_asks.py`: teen curfews, a parent who yells, showing you're listening, a grandparent minding
+  the kids who skips your rules, kin verdicts (older twin, an aunt's new husband, a parent's baby with a
+  stepparent). `home_asks.py`: indoor days with the kids, real apologies, teen chores, grandparent
+  childcare setup, a newly retired parent, opening up in a family that doesn't talk about feelings.
+- The twins ("My X does Y. How do I Z?") lose when the ask clause names its own subject and an entry
+  matches only the context: "without a fight" in a picky-eater ask gave sibling fighting, "keep the
+  conversation friendly" at Christmas dinner gave the dinner menu. Give the right entry ask-side triggers.
+- "cheap" and similar modifiers are vague, so they never tie an entry to the ask; a budget entry also
+  needs a non-vague ask word ("date ideas", "meaningful") to beat a general cheap-outings entry.
+- Tests that build a full Bot take over 120 s under swarm load and fail the gate; call the knowledge
+  module directly (tests/test_family_parent_asks.py).

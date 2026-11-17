@@ -111,7 +111,9 @@ ENTRIES = [
                  "they remember instead of only correcting slip-ups."]},
     {"id": "family.parenting.disagree",
      "any": ["disagree*", "different parenting", "same page", "argue about", "fight about", "different ideas",
-             "different views", "clash", "clashing", "undermin*"],
+             "different views", "clash", "clashing", "undermin*", "can not agree", "cannot agree", "do not agree",
+             "never agree", "how strict", "too strict", "stricter", "more strict", "too soft", "too lenient",
+             "more lenient", "good cop", "bad cop"],
      "also": [["parenting", "discipline", "raising", "the kids", "our kids", "our children", "our son",
                "our daughter", "rules", "screen time", "bedtime"], PARTNER + ["co parent", "ex"]],
      "answers": ["That's very common. Talk it through privately, never in front of the kids, and start with what you "
