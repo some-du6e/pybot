@@ -17,7 +17,9 @@ Knowledge files in `pybot/knowledge/food/`, one per sub-topic:
 | `portions.py` | hand guide and plate method, pasta and rice per person, meat per person, fruit and veg a day, protein a day |
 | `nutrition.py` | eating healthier: where to start, eat more / less of, clean eating, healthy fats, whole grains, fiber, protein sources, less meat, organic, meals a day, counting calories, staying full, pantry staples, healthiest fruits and vegetables |
 | `storage.py` | fridge or counter, keeping produce fresh, potatoes and onions, bananas, freezer times and freezer burn, past the date, what freezes, canned food, mold, food waste, the four food safety steps |
-| `verdict_foods.py` | rows for `pybot/modules/food_verdicts.py` (no ENTRIES) |
+| `keeping.py` | how long about 30 foods keep (milk, cheese, butter, berries, greens, bread, salsa, dips, wine, condiments, tofu, fruit and veg, nuts, flour, pizza, cake), one entry per `KEEPS` row; leftovers and raw meat stay with `cooking/kitchen_tips.py` |
+| `verdict_foods.py` | rows for `pybot/modules/food_verdicts.py` (no ENTRIES), plus `SWAPS`, healthier alternatives to chips, ice cream, candy, chocolate, donuts, bacon, sugary cereal, white bread, energy drinks, instant noodles and pizza |
+| `nutrient_amounts.py` | calories, protein, carbs, sugar, fiber, fat (and caffeine, sodium, vitamin C) per serving for about 60 foods, for the same module |
 
 Definitions ("what is a bistro / moussaka / pavlova / horchata?") are in `pybot/glossary/food_world.py`:
 about 200 eateries, dining terms, world dishes, desserts and drinks. Names with a common second meaning
@@ -67,4 +69,12 @@ quiet on comparisons (compare module), timing asks ("at night", "before a workou
 babies, pregnancy and medical conditions. A row with `yesno` False (bread) leaves yes/no asks to its
 verdict cell in `pybot/topics/verdicts/food_health.py`.
 
-First eval (2026-11-16): dev +0.01 (2 changed, both better), val +0.31 (5 changed, 3 better, 1 worse).
+The same module answers healthier alternatives ("What's a healthier alternative to chips?", "I love ice
+cream. Is there a lighter option?", the food taken from the rest of the message) from `SWAPS`, and nutrient
+amounts ("How much protein is in an egg?", "Do bananas have a lot of sugar?") from `nutrient_amounts.py`,
+leading with the nutrient asked. Modifiers before a food are matched lazily so "diet soda" never reads as
+"diet" + soda.
+
+Evals (2026-11-16): the first batch moved dev +0.01 and val +0.31 (5 val replies changed). Swaps, keeping
+times and nutrient amounts changed no val reply and only one dev reply (pizza, +0.05): they are for unseen
+phrasings, and the gate needs a dev or val gain to take them, so bundle such tables with a real fix.
