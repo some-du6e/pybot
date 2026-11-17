@@ -82,6 +82,8 @@ class FacetTest(unittest.TestCase):
             ("I'd like to try resin art. How do I begin?", "hobby.resin_art.start"),
             ("I'm new to knitting. What are some easy projects for beginners?", "hobby.knitting.first"),
             ("I want to try watercolor. What do I need to buy?", "hobby.watercolor.supplies"),
+            ("I just started crocheting. What are some easy first projects?", "hobby.crochet.first"),
+            ("What are good beginner woodworking projects?", "hobby.woodworking.first"),
         ]:
             with self.subTest(msg=msg):
                 self.assertEqual(note(msg), want)
@@ -247,6 +249,9 @@ class NearMissTest(unittest.TestCase):
             "Should we hire a DJ for the office party?",
             "I love photography. My dog keeps barking at night. Any advice?",
             "How do I get more bass out of my car speakers?",
+            # list asks for games belong to examples, not the first-project facet
+            "Recommend some fun tabletop games for four players",
+            "Can you suggest a few good card games to play with friends?",
         ]:
             with self.subTest(msg=msg):
                 self.assertNotEqual(reply(msg).module, "hobby_talk", msg)

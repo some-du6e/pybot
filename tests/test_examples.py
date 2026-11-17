@@ -86,7 +86,8 @@ class ExamplesModuleTest(unittest.TestCase):
                 self.assertEqual(found[0].id, row_id)
 
     def test_bot_uses_list_reply(self):
-        for msg in ("What are the main types of motorcycles?", "Name a few good tabletop games for game night"):
+        for msg in ("What are the main types of motorcycles?", "Name a few good tabletop games for game night",
+                    "Recommend some fun tabletop games for four players"):
             with self.subTest(msg=msg):
                 self.assertEqual(self.respond(msg).module, "examples")
 
