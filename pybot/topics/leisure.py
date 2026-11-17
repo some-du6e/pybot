@@ -566,7 +566,9 @@ TOPICS = [
              "seat belt", "seat belts", "helmet", "helmets", "life jacket", "life jackets", "life vest", "life vests",
              "safety glasses", "goggles", "face mask", "mask", "masks", "hard hat", "high vis", "hi vis",
              "reflective", "knee pads", "mouthguard", "shin guards", "harness"],
-     "tip": "Build around well-fitting basics in neutral colors, like dark jeans, plain tees, a white shirt, a knit sweater, a good jacket and clean sneakers or boots, then add personality with one bold color, pattern or accessory. Fit matters more than brand, so a tailor is worth it.",
+     # The area default: messages with a clothes word and no better answer, often about a situation ("should I
+     # wear boots?") rather than a wardrobe, so it starts from dressing for the day, then the basics.
+     "tip": "Dress for where you're going and the conditions: comfortable, well-fitting layers you can add or take off, shoes you can walk in, and one notch smarter if you'll be around people. For everyday, a few neutral basics, like dark jeans, plain tees, a white shirt, a knit sweater and a good jacket, go with almost everything, and fit matters more than brand.",
      "ask": "What's the occasion or style you're going for?"},
     # "What should I wear on a long train ride?": dress for the situation, not wardrobe basics. An area
     # default like fashion.general (".general"), so every specific topic ranks above it ("biking to work"
