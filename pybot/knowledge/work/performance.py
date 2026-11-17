@@ -36,4 +36,14 @@ ENTRIES = [
                  "Then ask your manager about a stretch project or a path to the next role, learn one in-demand skill "
                  "with a short course, and have coffee chats with people in jobs you'd like; if nothing can change "
                  "where you are, that's your signal to start looking. What feels most stuck right now?"]},
+    {"id": "work.performance.quality",
+     "any": ["quality of my work", "work quality", "quality work", "higher quality work", "better quality work",
+             "do better work", "improve my work", "produce better work", "standard of my work", "more thorough"],
+     "also": [HELP],
+     "not": FAMILY + SCHOOL + SPORT + ["artwork", "homework", "workout*", "essay*"],
+     "weight": 0.05,
+     "answers": ["Find out what 'good' looks like: ask your manager for an example of great work and the standard they "
+                 "expect, then build a habit of checking your work before you send it, ideally after a short break. "
+                 "Ask a skilled colleague to review one piece and give feedback, and pick one skill to sharpen each "
+                 "month. What kind of work do you do?"]},
 ]

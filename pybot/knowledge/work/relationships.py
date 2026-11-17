@@ -126,7 +126,8 @@ ENTRIES = [
                  "anything sensitive, and confirm decisions in writing. "
                  "Is it one coworker or the team in general?"]},
     {"id": "work.manager.communication",
-     "any": COMMUNICATE + ["relationship with my", "get along with my", "work with my", "working with my",
+     "any": COMMUNICATE + ["relationship with my", "get along with my", "getting along with my", "get along with",
+                           "getting along with", "work with my", "working with my",
                            "work better with", "manage up", "managing up", "keep my boss", "keep my manager",
                            "unclear instructions", "vague instructions", "clear instructions", "expectations"],
      "also": [BOSS],
@@ -134,7 +135,8 @@ ENTRIES = [
                             "raise", "salary", "pay", "promotion", "day off", "time off", "vacation", "quit",
                             "resign*", "notice", "property manager", "landlord", "store manager", "hotel",
                             "restaurant", "customer*", "client*", "i am a manager", "i am a new manager",
-                            "as a manager", "new manager", "my employees", "my staff", "my team"],
+                            "as a manager", "new manager", "new boss", "new supervisor", "boss is new", "manager is new",
+                            "my employees", "my staff", "my team"],
      "answers": ["Ask your manager how they like updates, whether quick messages, email or a weekly one-on-one, "
                  "and send a short weekly summary: what's done, what's next and where you need help. When "
                  "instructions are vague, repeat them back with the deadline and priority, and bring problems "
@@ -185,4 +187,29 @@ ENTRIES = [
                  "you wait, the harder it gets. Building on someone else's idea ('To add to Sam's point...') is an "
                  "easy way in, and if you get talked over, a calm 'I'd like to finish my thought' works. "
                  "Are these big meetings or small team ones?"]},
+    {"id": "work.manager.new_boss",
+     "any": ["new boss", "new manager", "new supervisor", "new team lead*", "boss is new", "manager is new",
+             "changed managers", "different manager now", "got a new boss", "got a new manager"],
+     "also": [["get along", "getting along", "relationship", "adjust*", "work with", "working with", "impress",
+               "good impression", "trouble", "different", "style", "clash*", "expectations", "tips", "advice", "how do i",
+               "how can i", "what should i do", "first meeting", "introduce myself"]],
+     "not": NOT_PERSONAL + ["i am a new manager", "i am the new manager", "as a new manager", "i am a new supervisor",
+                            "i am the new boss", "promoted", "my team", "my employees", "my staff", "my reports",
+                            "first time manager", "new manager tips"],
+     "weight": 0.1,
+     "answers": ["Ask for a short one-on-one early to learn how they like to work: their top priorities, how often they "
+                 "want updates and what success looks like in your role. Adapt to their style for a few weeks, deliver "
+                 "a couple of quick wins, and raise differences calmly with a suggested fix; most new-boss friction is "
+                 "mismatched expectations. What feels hardest so far?"]},
+    {"id": "work.communication.professionalism",
+     "any": ["professional at work", "stay professional", "staying professional", "be professional", "being professional",
+             "more professional", "professionalism", "professional behavior", "professional behaviour",
+             "workplace etiquette", "office etiquette", "work etiquette", "etiquette at work", "etiquette in the office"],
+     "not": NOT_PERSONAL + ["email*", "dress*", "wear", "attire", "outfit*", "clothes", "headshot*", "photo*",
+                            "linkedin", "resume*", "profile", "cleaning", "organizer", "open office", "open plan"],
+     "weight": 0.05,
+     "answers": ["Professionalism mostly means being reliable and respectful: arrive on time, meet deadlines, dress for "
+                 "your workplace and keep messages clear and polite. Stay calm in disagreements, keep gossip and "
+                 "personal drama out of the office, and own your mistakes quickly. Is there a particular situation "
+                 "you're thinking about?"]},
 ]

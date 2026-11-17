@@ -24,7 +24,8 @@ ASK = ASK_STRONG + ["jobs in", "careers in", "roles in", "positions in", "what r
                     "good career", "job ideas", "career ideas", "other jobs", "other careers", "jobs are in",
                     "careers are in", "jobs exist", "careers exist", "roles exist", "job roles", "jobs does",
                     "jobs do", "job involve", "jobs involve", "job entail", "work involve", "options besides",
-                    "options other than", "jobs besides", "careers besides"]
+                    "options other than", "jobs besides", "careers besides", "common roles", "main roles",
+                    "typical roles", "roles are common"]
 # "What are some options?" is everywhere ("...a hotel in Rome. What are some options?"), so option asks
 # also need a job noun, and list asks ("what are some...") need the field named with "jobs" ("office jobs").
 OPTION_ASK = ["what are some options", "what are my options", "what options", "other options", "some options",
@@ -236,6 +237,11 @@ FIELDS = [
      "babysitter, camp counselor, pediatric nurse, child psychologist, school counselor, speech therapist, "
      "children's librarian and youth coach. Most childcare jobs need a background check and CPR and first aid "
      "training."),
+    ("nonprofit", ["nonprofit", "nonprofits", "non profit", "non profits", "charity", "charities", "ngo", "ngos"],
+     "Nonprofits hire for program roles (program coordinator, case manager, outreach worker), fundraising and "
+     "development (grant writer, development officer, events), communications and marketing, operations and "
+     "finance, and volunteer coordination. Idealist.org and LinkedIn list many openings, and volunteering first is "
+     "a common way in."),
     ("hr", ["human resources", "hr"],
      "HR jobs include HR assistant or coordinator, recruiter or talent acquisition specialist, HR generalist, "
      "benefits and payroll specialist, training and development specialist, HR business partner and HR manager. "

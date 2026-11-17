@@ -13,7 +13,8 @@ from .new_job import FIRST as FIRST_JOB, JOB, NOT_FIRST
 WORK_CTX = ["work in", "working in", "work at", "working at", "job in", "job at", "jobs in", "jobs at", "new job",
             "first job", "hired", "employee", "staff", "career in", "starting a job", "start a job", "started a job",
             "starting work", "start working", "my shift", "shifts", "on the job", "position at", "position in",
-            "role at", "role in", "working as", "work as", "job as", "job offer"]
+            "role at", "role in", "working as", "work as", "job as", "job offer", "offer from", "work there",
+            "working there", "work for", "working for", "employer"]
 EXPECT = ["what is it like", "what it is like", "work environment", "working environment", "what should i expect",
           "what to expect", "what can i expect", "what do i expect", "day to day",
           "typical day", "a day in the life", "atmosphere", "is it hard", "is it stressful", "pros and cons",
@@ -70,6 +71,11 @@ SETTINGS = [
      "Expect classroom-style training for the first days or weeks: the phone system, scripts, the customer database and "
      "common issues, then listening in on live calls before you take your own. Bring a notebook; accuracy and a calm, "
      "friendly tone matter more than speed at first. Is it customer service or sales?"),
+    ("startup", ["startup", "startups", "start up company", "tech startup", "early stage company"],
+     "Startups are fast-moving and informal: small teams, broad roles where you wear many hats, quick decisions and "
+     "frequent change, often with long hours. You can learn a lot fast and have real impact, but job security and "
+     "benefits can be thinner than at a big company. What role will you have there?",
+     None),
     ("lab", ["laboratory", "a lab", "the lab", "research lab", "lab job", "lab technician"],
      "Lab work is careful and methodical: running experiments or tests, recording results in detail and following "
      "strict safety rules with a lab coat, gloves and goggles. Hours are usually regular weekdays, though some "
@@ -91,3 +97,40 @@ def _entries():
 
 
 ENTRIES = _entries()
+ENTRIES += [
+    {"id": "work.environment.good_workplace",
+     "any": ["good work environment", "healthy work environment", "positive work environment", "good workplace",
+             "healthy workplace", "good company culture", "healthy company culture", "great place to work",
+             "good company to work for", "good employer", "toxic workplace", "toxic work environment",
+             "bad work environment", "good working environment", "best workplace*"],
+     "also": [["look for", "signs", "sign of", "tell if", "know if", "find", "what makes", "qualities", "red flags",
+               "spot", "recognize", "what does", "how do i", "how can i", "should i"]],
+     "not": FAMILY + SCHOOL + ["create", "creating", "build a", "building a", "as a manager", "my team", "my employees",
+                               "my staff", "remote"],
+     "weight": 0.1,
+     "answers": ["Look for clear expectations, a manager who gives regular feedback, reasonable hours, and people who "
+                 "seem to like each other and stay for years. Red flags are high turnover, vague job descriptions, "
+                 "constant overtime and staff who won't talk openly; ask in interviews how success is measured and why "
+                 "the last person left, and check Glassdoor reviews. What kind of role are you looking for?"]},
+    {"id": "work.environment.comfortable_desk",
+     "any": ["workspace", "work space", "desk", "workstation", "work station", "cubicle", "office chair",
+             "desk setup", "desk set up"],
+     "also": [["comfortable", "comfort", "cozy", "cosy", "ergonomic*", "set up", "setup", "posture", "back pain",
+               "neck pain", "nicer", "better to work at", "pleasant"]],
+     "not": FAMILY + SCHOOL + ["personaliz*", "personalis*", "decorat*", "stretch*", "exercise*", "buy", "standing desk",
+                               "help desk", "front desk", "desk job"],
+     "weight": 0.1,
+     "answers": ["Start with the setup: screen at eye level about an arm's length away, a chair that supports your lower "
+                 "back with your feet flat on the floor, and elbows at about 90 degrees at the keyboard. Then add "
+                 "comfort: good light, ideally near a window, a plant, and water within reach, and stand up every "
+                 "half hour or so. Is it an office desk or a home setup?"]},
+    {"id": "work.environment.personalize_desk",
+     "any": ["personaliz*", "personalis*", "decorat*", "make it feel like mine", "make it my own", "brighten up",
+             "spruce up", "make it nicer", "add personality"],
+     "also": [["desk", "cubicle", "workspace", "work space", "office", "workstation"]],
+     "not": FAMILY + SCHOOL + ["home office", "christmas", "halloween", "holiday", "party", "birthday", "baby shower"],
+     "weight": 0.1,
+     "answers": ["Keep it simple and work-friendly: a plant, one or two framed photos, a nice mug or pen holder, a small "
+                 "desk lamp, and a print or calendar you like. Check any company rules first, and keep most of the "
+                 "surface clear so it still works as a workspace. Do you have your own desk or a shared one?"]},
+]

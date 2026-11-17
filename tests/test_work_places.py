@@ -49,6 +49,33 @@ class WorkPlacesTest(unittest.TestCase):
             ("I feel like I'm in a dead-end job. What should I do?", "work.performance.stuck"),
         ])
 
+    def test_career_growth_and_hours(self):
+        self.check([
+            ("How do I become better known in my industry? I want to build my reputation.", "work.career.personal_brand"),
+            ("Would a career counselor help me figure out my next move?", "work.career.coach"),
+            ("I'm going to my first networking event. How do I approach people?", "work.career.networking_events"),
+            ("I work full time. Can I study for an MBA while working?", "work.career.continuing_education"),
+            ("My internship starts Monday. How can I turn it into a job offer?", "work.career.internship_tips"),
+            ("My boss wants me to do extra shifts every week. Should I?", "work.schedule.overtime_worth"),
+            ("Where can I find a holiday job this winter?", "work.jobs.seasonal"),
+            ("I'm considering going part-time. What are the downsides?", "work.schedule.part_time_pros_cons"),
+            ("How does a compressed work week work?", "work.schedule.four_day_week"),
+            ("I just became self-employed. How do I structure my day?", "work.schedule.freelance_hours"),
+            ("What kinds of jobs are there at a charity?", "work.jobs.nonprofit"),
+        ])
+
+    def test_workplace_and_boss(self):
+        self.check([
+            ("I got an offer from a tech startup. What is it like to work there?", "work.environment.startup"),
+            ("What are the red flags of a toxic workplace?", "work.environment.good_workplace"),
+            ("My cubicle setup gives me neck pain. How do I make it more ergonomic?",
+             "work.environment.comfortable_desk"),
+            ("How can I decorate my cubicle without going overboard?", "work.environment.personalize_desk"),
+            ("How can I improve the quality of my work so my manager notices?", "work.performance.quality"),
+            ("We got a new manager and her style is very different. How do I adjust?", "work.manager.new_boss"),
+            ("What are the basic rules of office etiquette?", "work.communication.professionalism"),
+        ])
+
     def test_near_misses(self):
         self.avoid([
             "I'm going to a nice restaurant for my anniversary. What should I expect?",
@@ -57,6 +84,10 @@ class WorkPlacesTest(unittest.TestCase):
             "My car is stuck in the snow. What should I do?",
             "How can I improve my performance in basketball?",
             "What are some key factors that affect job performance?",
+            "I'm going back to school shopping for my kids. Any tips?",
+            "I'm going to a tech conference next week. What should I pack?",
+            "I'm looking for a part-time job as a student. Any ideas?",
+            "How do I decorate my home office for Christmas?",
         ])
 
 
