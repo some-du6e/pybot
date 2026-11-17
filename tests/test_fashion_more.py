@@ -120,6 +120,12 @@ ROUTES = [
     ("Shopping for a cardigan this weekend. Any advice?", "fashion.buy.guide_sweater"),
     ("Buying my first pair of oxfords. What should I know?", "fashion.buy.guide_dress_shoes"),
     ("I'm getting a new suit for my promotion. Any tips?", "fashion.shop.suit"),
+    # news.py: statements only
+    ("Finally bought myself a tailored navy suit!", "fashion.news.suit"),
+    ("My mom gave me a beautiful vintage watch for my birthday.", "fashion.news.watch"),
+    ("Just picked up the cutest pair of ankle boots on sale!", "fashion.news.boots"),
+    ("I splurged on a cashmere coat this weekend.", "fashion.news.coat"),
+    ("I'm learning how to sew and made my first skirt!", "fashion.news.sewing"),
     # lists/fashion.py rows
     ("I'm shopping for a new belt. Any suggestions?", "fashion.belts"),
     ("What are some popular kinds of neckties?", "fashion.ties"),
@@ -161,7 +167,7 @@ MINE = ("fashion.accessory.", "fashion.wardrobe.", "fashion.interview.", "fashio
         "fashion.occasion.wedding_shoes", "fashion.style.casual_outfits", "fashion.style.mix_and_match",
         "fashion.style.exercise_clothes", "fashion.style.travel_clothes", "fashion.style.work_dresses",
         "fashion.etiquette.", "fashion.culture.designer_prices", "fashion.care.smell_fresh",
-        "fashion.wardrobe.shoe_count", "fashion.buy.")
+        "fashion.wardrobe.shoe_count", "fashion.buy.", "fashion.news.")
 NEAR_MISSES = [
     "How long does it take to earn a black belt in judo?",
     "What's the best way to replace a timing belt on my car?",
@@ -205,6 +211,10 @@ NEAR_MISSES = [
     "What color should I paint my front door?",
     "How much should I budget for a trip to Paris?",
     "What material is best for a kitchen countertop?",
+    "I just got a new ring light for my videos.",
+    "I just got a new puppy and he chewed my shoes.",
+    "I just got a new coat of paint on my fence.",
+    "I just bought a new bag of dog food.",
     "What should I avoid saying in a job interview?",
 ]
 

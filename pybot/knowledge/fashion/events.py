@@ -34,11 +34,11 @@ def _conference(turn, ctx):
         return ("Dress one notch above your audience: a suit or blazer with trousers, or a tailored dress, in solid "
                 "colors like navy, blue, gray or burgundy, which look sharp on stage and on camera. Avoid busy "
                 "patterns, noisy jewelry and anything you tug at, wear shoes you can stand in for an hour, and pick a "
-                "waistband or lapel that can hold a clip-on mic.")
+                "waistband or lapel that can hold a clip-on mic. How formal is the event?")
     return ("Business casual is the safe default for most conferences: chinos or tailored trousers, a collared shirt, "
             "blouse or fine knit, and a blazer or cardigan you can take off, since meeting rooms swing between hot "
             "and cold. Wear broken-in, comfortable shoes for long days on your feet, and dress a notch up for "
-            "evening receptions.")
+            "evening receptions. Is it a corporate crowd or a more casual one?")
 
 
 def _western(turn, ctx):
@@ -63,14 +63,14 @@ def _outdoor_party(turn, ctx):
     if has(turn, ["pool", "beach", "boat", "lake", "resort"]):
         return ("Wear your swimsuit with an easy cover-up, like a linen shirt, a kaftan, a sundress, or shorts and a "
                 "tee, plus sandals or slides, sunglasses and a hat. Bring a dry outfit and a light layer for later, "
-                "and pick a swimsuit you can move and sit comfortably in.")
+                "and pick a swimsuit you can move and sit comfortably in. Will you be swimming or mostly lounging?")
     if has_phrase(turn, ["fourth of july", "4th of july", "july 4th", "july fourth", "independence day"]):
         return ("Go casual and cool: shorts or a sundress, a linen shirt or tee, and sandals or sneakers, and work in "
                 "red, white and blue if you like, like a navy top with white shorts or a striped shirt. Bring a hat, "
-                "sunglasses and a light layer for the fireworks after dark.")
+                "sunglasses and a light layer for the fireworks after dark. Is it at a park or someone's backyard?")
     return ("Keep it casual and cool: shorts or a sundress, a linen shirt, polo or tee, and sandals or sneakers you "
             "can walk on grass in. Bring sunglasses, a hat and a light layer for the evening, and skip white or "
-            "anything delicate around the grill and the barbecue sauce.")
+            "anything delicate around the grill and the barbecue sauce. Is it a daytime or evening party?")
 
 
 def _pre_wedding(turn, ctx):
@@ -78,11 +78,11 @@ def _pre_wedding(turn, ctx):
         return ("Follow the organizer's theme first, since bachelorette weekends often have matching tees or a color "
                 "for the group, with white usually saved for the bride. Otherwise pack one going-out outfit, like a "
                 "dress or a nice top with jeans, comfortable shoes for walking between bars, and something casual "
-                "for daytime activities.")
+                "for daytime activities. Is it a weekend away or one night out?")
     return ("Rehearsal dinners and engagement parties are usually cocktail or smart casual, a step below the "
             "wedding: a cocktail dress, jumpsuit or skirt and blouse for women, and a blazer with chinos or dress "
             "trousers, or a suit, for men. Avoid white unless you're the bride, and check the venue, since a "
-            "backyard party is more relaxed than a restaurant.")
+            "backyard party is more relaxed than a restaurant. Where is it being held?")
 
 
 BLACK_TIE_OPTIONAL = ["black tie optional", "black tie preferred", "black tie invited", "optional black tie",
@@ -90,7 +90,7 @@ BLACK_TIE_OPTIONAL = ["black tie optional", "black tie preferred", "black tie in
 _BLACK_TIE_OPTIONAL = ("Black tie optional means a tuxedo is welcome but not required: men can wear a tux or a dark, "
                        "well-cut suit in navy, charcoal or black with a tie and polished shoes, and women a "
                        "floor-length gown, an elegant cocktail dress or dressy separates. Lean toward the formal end, "
-                       "since many guests will be in black tie.")
+                       "since many guests will be in black tie. Is it an evening event?")
 
 
 ENTRIES = [
@@ -116,7 +116,7 @@ ENTRIES = [
      "answers": ["Aim for business casual, one notch above the industry's everyday wear: tailored trousers or chinos, "
                  "a button-down shirt or blouse, an optional blazer and polished shoes. In finance, law or sales, wear "
                  "a suit; at a tech or creative meetup, dark jeans with a neat shirt or knit is fine. Choose shoes "
-                 "you can stand in for hours and a jacket with a pocket for business cards."]},
+                 "you can stand in for hours and a jacket with a pocket for business cards. What industry is the event in?"]},
 
     {"id": "fashion.occasion.conference",
      "any": ["conference", "conferences", "convention", "conventions", "trade show*", "tradeshow*", "expo",
@@ -142,7 +142,7 @@ ENTRIES = [
      "answers": ["Wear soft, breathable layers: joggers or stretchy trousers, a cotton or merino tee, and a sweater, "
                  "hoodie or big scarf for the chilly cabin, plus slip-on shoes for security and compression socks on "
                  "long flights. Skip tight jeans, belts and heavy jewelry, and keep a jacket handy as a pillow or "
-                 "blanket."]},
+                 "blanket. How long is the flight?"]},
 
     {"id": "fashion.occasion.western",
      "any": ["rodeo", "rodeos", "country concert*", "country music concert*", "country festival*",
@@ -186,7 +186,7 @@ ENTRIES = [
      "answers": ["Go smart casual in breathable layers: a sundress or flowy midi, or chinos with a linen shirt or "
                  "polo, plus flat sandals, loafers or clean sneakers, since you'll walk on grass and gravel. Skip "
                  "white if you're tasting red wine, bring a light jacket for cool cellars, and leave strong perfume "
-                 "at home, since it gets in the way of the tasting."]},
+                 "at home, since it gets in the way of the tasting. Will you be outdoors for most of it?"]},
 
     {"id": "fashion.occasion.casino",
      "any": ["casino", "casinos", "vegas", "las vegas", "atlantic city", "monte carlo"],
@@ -196,7 +196,7 @@ ENTRIES = [
      "answers": ["Most casinos are casual, so jeans and a nice top or polo are fine during the day, but dress up for "
                  "evening shows, upscale restaurants and clubs: dark jeans or trousers with a collared shirt and "
                  "leather shoes for men, and a dress or dressy top for women. Clubs often turn away sneakers, "
-                 "athletic wear and shorts, and bring a layer for the chilly air conditioning."]},
+                 "athletic wear and shorts, and bring a layer for the chilly air conditioning. Are you planning a show too?"]},
 
     {"id": "fashion.occasion.outdoor_party",
      "any": ["bbq", "barbecue*", "barbeque*", "cookout*", "pool party", "pool parties", "backyard party",
@@ -235,7 +235,7 @@ ENTRIES = [
          "Go for comfortable, easy pieces you can layer: jeans, wide-leg trousers or a casual skirt with a fitted "
          "tee, a hoodie, cardigan or oversized flannel for chilly classrooms, and clean sneakers. For a first day, "
          "add one favorite piece, like a cool jacket or new shoes, so you feel confident, and check your school's "
-         "dress code before you buy.",
+         "dress code before you buy. Is it for high school or college?",
          "Usually yes: {item} are fine at most schools and colleges, as long as your dress code allows them. Keep "
          "them clean and pair them with a layer for chilly classrooms.")]},
 

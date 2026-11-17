@@ -557,7 +557,7 @@ LISTS = [
      "answers": ["Popular eyeglass frames are thin metal and wire frames, oversized round and square acetate frames, "
                  "clear and tortoiseshell frames, cat-eye frames and classic rectangles. Warby Parker, Ray-Ban and "
                  "Zenni are popular for good value; pick frames about as wide as your face, with the top line near "
-                 "your brows."]},
+                 "your brows. What shape is your face?"]},
     {"id": "fashion.leggings",
      "any": ["leggings", "legging", "yoga pants"],
      "not": ["dog", "horse*", "riding"],
@@ -588,7 +588,7 @@ LISTS = [
      "answers": ["Common necklines are the crew neck (round and close to the neck), V-neck, scoop, boat or bateau (a "
                  "wide line across the collarbones), square, sweetheart (shaped like the top of a heart), halter, "
                  "off-the-shoulder, cowl, turtleneck and mock neck. A V-neck lengthens the neck and torso, while boat "
-                 "and square necks balance narrow shoulders."]},
+                 "and square necks balance narrow shoulders. Which neckline are you considering?"]},
     {"id": "fashion.icons",
      "any": ["fashion icon*", "style icon*", "best dressed", "fashion legend*", "most stylish", "stylish celebrit*",
              "fashionable celebrit*", "celebrity style*", "best dressed celebrit*"],

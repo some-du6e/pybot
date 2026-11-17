@@ -12,15 +12,17 @@ def _tuck(turn, ctx):
     if has_phrase(turn, ["french tuck", "half tuck", "front tuck"]):
         return ("For a French tuck, tuck just the front of your shirt or sweater into your waistband, a little off "
                 "center, and leave the back and sides loose. It shows off a belt or high-waisted trousers and keeps a "
-                "relaxed shape.")
+                "relaxed shape. What are you wearing it with?")
     if has(turn, ["stay", "stays", "staying", "keep", "untucked", "coming"]) or has_phrase(turn, ["how do i tuck",
                                                                                                  "how to tuck"]):
         return ("Use the military tuck: put the shirt on and tuck it in, then pinch the extra fabric at each side seam, "
                 "fold it back flat toward your back and hold it while you fasten your trousers. A belt at the right "
-                "notch, a shirt with long tails, or shirt stays clipped to your socks keep it in place all day.")
+                "notch, a shirt with long tails, or shirt stays clipped to your socks keep it in place all day. Do you wear "
+                "a belt with it?")
     return ("Tuck in shirts with long, curved tails, like dress shirts and most button-downs, and anything you wear "
             "with a suit, a blazer or tailored trousers. Polos, tees and shirts with a short, straight hem can stay "
-            "untucked if they end around the middle of your fly; longer than that, tuck them in.")
+            "untucked if they end around the middle of your fly; longer than that, tuck them in. Is it a dress shirt "
+            "or a casual one?")
 
 
 ENTRIES = [
@@ -34,7 +36,7 @@ ENTRIES = [
      "answers": ["Yes, clean, minimal leather sneakers in white or black can look sharp with a slim, casual suit in "
                  "cotton, linen or a light wool, for smart casual events, creative offices or a relaxed party. Skip "
                  "them for business, formal or black tie events, and wear no-show socks with a slightly cropped "
-                 "trouser."]},
+                 "trouser. What color is the suit?"]},
 
     {"id": "fashion.etiquette.hat_indoors",
      "any": ["hat", "hats", "cap", "caps", "beanie*", "baseball cap*"],
@@ -77,7 +79,7 @@ ENTRIES = [
      "weight": 0.1,
      "answers": ["Absolutely: pink and lavender are classic menswear colors, from a pale pink oxford shirt with a navy "
                  "or gray suit to a soft pink polo or salmon chinos in summer. Light shades suit most skin tones, and "
-                 "they look sharpest with navy, gray, white, tan or denim."]},
+                 "they look sharpest with navy, gray, white, tan or denim. Is it for work or the weekend?"]},
 
     {"id": "fashion.etiquette.tuck",
      "any": ["tuck in", "tuck my shirt", "tuck your shirt", "tucked in", "tuck a shirt", "tuck shirts", "untucked",
@@ -96,7 +98,7 @@ ENTRIES = [
      "answers": ["Unbutton the cuff and the small sleeve button, fold the cuff back once to its own width, then keep "
                  "folding at that width two or three times so it ends just below the elbow. For the neater master "
                  "roll, fold the sleeve inside out to just above the elbow, then fold the bottom up so only the edge "
-                 "of the cuff shows."]},
+                 "of the cuff shows. Is it a dress shirt or a casual one?"]},
 
     {"id": "fashion.etiquette.shirt_cuff",
      "any": ["shirt cuff*", "cuff show", "cuffs show", "show my cuff*", "show cuff", "show the cuff*", "cuff should show",

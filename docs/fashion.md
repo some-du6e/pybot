@@ -54,6 +54,9 @@ Where fashion answers come from, most specific first:
     sneakers, sweaters, dresses, dress shoes, belts, tees, heels, sandals and eyeglasses. `etiquette.py`:
     sneakers with a suit, hats and sunglasses indoors, matching shoes and bags, men in pink, tucking,
     rolling sleeves, shirt cuffs. `fit.py` also has coat and jacket fit.
+  - `news.py`: shared news ("I just got my first suit!", "My new sneakers arrived today!") gets a warm
+    reaction, one care or styling tip and a question; statements only (a "?" or an ask phrase in the
+    message steps aside for the buying, care and styling entries).
   - `culture.py` also answers "who are some famous designers / style icons" (the examples module
     does not treat "who are some X" as a list ask), the priciest brands and a designer's job.
 - `fashion.item_brands` (lists): "what are some popular X brands" for 19 kinds of items gets
@@ -91,6 +94,10 @@ Lessons:
   that already route to a decent entry. A broad new entry can take a val prompt from a better
   one: `fashion.style.what_suits_me` cost a val reply until it stepped aside for personal style.
   Bisect with an `_OFF` set of entry ids and an eval per half; unchanged replies are cached.
+- The knowledge module appends the message topic's follow-up question unless the answer already asks
+  one, and the topic can be far off ("How do you usually take your coffee?" after coffee-stain advice,
+  "Is it for lounging, sleeping or going out?" after workout clothes). End an answer with its own short
+  question when the topic's would not fit: the exercise reply rose from 0.70 on dev.
 - Recommendation asks ("can you recommend some sandals?") want named options, so buying guides leave
   them to the list rows: a guide answering one cost a val reply. Prompts often say "I need to know
   ...", so "know" in an `also` group fires far too often (it cost a val reply on `shop.suit`).

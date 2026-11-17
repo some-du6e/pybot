@@ -50,7 +50,7 @@ ENTRIES = [
      "answers": ["Choose fabrics that wick and breathe: merino wool and moisture-wicking polyester or nylon blends pull "
                  "sweat away and dry fast, while loose linen and lightweight cotton breathe well for everyday wear. "
                  "Dark colors, white and busy prints hide damp patches better than gray or light blue, and a thin "
-                 "undershirt protects your shirts."]},
+                 "undershirt protects your shirts. Is it mostly for work or everyday wear?"]},
 
     {"id": "fashion.fabric.sleepwear",
      "any": FABRIC,
@@ -61,7 +61,7 @@ ENTRIES = [
      "answers": ["Breathable natural fibers sleep best: cotton jersey or crisp poplin is the all-round pick, bamboo and "
                  "modal feel silky and wick moisture if you run hot, silk is smooth and temperature-regulating, and "
                  "linen is coolest in summer. In winter, brushed cotton flannel is cozy; skip polyester and fleece if "
-                 "you overheat at night."]},
+                 "you overheat at night. Do you prefer shorts sets or long pajamas?"]},
 
     {"id": "fashion.fabric.summer_suit",
      "any": ["suit", "suits", "blazer", "blazers", "sport coat*", "sports coat*", "tuxedo*"],

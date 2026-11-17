@@ -89,7 +89,7 @@ ENTRIES = [
      "answers": ["Wash less and more gently: wear jeans, sweaters and jackets several times between washes, turn "
                  "clothes inside out, use cold water and a mesh bag for delicates, and air-dry instead of tumble "
                  "drying, since heat wears out fibers and elastic. Hang shirts and tailoring on shaped hangers, fold "
-                 "knits, and fix loose buttons, small holes and pilling early."]},
+                 "knits, and fix loose buttons, small holes and pilling early. Which pieces wear out fastest for you?"]},
 
     {"id": "fashion.wardrobe.more_color",
      "any": ["more color", "more colors", "more colour", "more colours", "more colorful", "more colourful",
@@ -133,7 +133,7 @@ ENTRIES = [
      "answers": ["Build around tailored basics in neutral colors: well-fitting trousers or a knee-length skirt, "
                  "button-down shirts or blouses, fine knit sweaters, a blazer and polished leather shoes or loafers. "
                  "Keep everything pressed and well fitted, match the dressiest people in your office rather than the "
-                 "most casual, and stick to simple jewelry or a good watch."]},
+                 "most casual, and stick to simple jewelry or a good watch. What does your office usually wear?"]},
 
     {"id": "fashion.wardrobe.casual_friday",
      "any": ["casual friday*", "casual fridays", "dress down day*", "dress down friday*", "jeans day*",
@@ -183,7 +183,8 @@ ENTRIES = [
      "weight": 0.1,
      "answers": ["Yes, denim on denim is back in style, and it's easy to get right: contrast the washes, like a light "
                  "denim shirt or jacket with dark jeans, or match one wash head to toe on purpose. Break it up with a "
-                 "white or gray tee and brown leather boots or a belt, and avoid three slightly different blues."]},
+                 "white or gray tee and brown leather boots or a belt, and avoid three slightly different blues. "
+                 "Which washes do you have?"]},
 
     {"id": "fashion.wardrobe.upcycle",
      "any": ["upcycl*", "repurpos*", "refashion*", "diy clothes", "diy clothing", "old t shirts", "old shirts",
@@ -195,7 +196,7 @@ ENTRIES = [
      "answers": ["Upcycling turns clothes you no longer wear into something new: crop old jeans into shorts or sew "
                  "them into a tote, turn T-shirts into tank tops, rags or a quilt, swap the buttons on a jacket, "
                  "patch or embroider over holes and stains, or dye a faded piece a darker color. Anything too worn "
-                 "to save can go in a textile recycling bin."]},
+                 "to save can go in a textile recycling bin. Do you sew, or would you rather skip the needle?"]},
 
     {"id": "fashion.wardrobe.hem_no_sew",
      "any": ["hem", "hems", "hemming", "hem tape", "hemming tape", "shorten*"],
@@ -208,7 +209,7 @@ ENTRIES = [
      "answers": ["Use iron-on hemming tape (fusible web): fold the hem up to the length you want and press a crease, "
                  "slip the tape inside the fold, then press with a hot iron through a damp cloth for about 10 "
                  "seconds per section and let it cool. For a quick temporary fix, double-sided fashion tape, fabric "
-                 "glue or a few safety pins on the inside work too."]},
+                 "glue or a few safety pins on the inside work too. How much do you need to take up?"]},
 
     {"id": "fashion.wardrobe.fold",
      "any": ["fold*"],
@@ -221,7 +222,7 @@ ENTRIES = [
      "answers": ["Use the file fold: fold each piece into a small rectangle that stands up on its own, then line them "
                  "up on edge in the drawer like files, so you can see everything and nothing gets buried. Roll "
                  "T-shirts, leggings and knits for shallow drawers, hang anything that wrinkles, and add drawer "
-                 "dividers or small boxes to keep the rows upright."]},
+                 "dividers or small boxes to keep the rows upright. Are you working with drawers or shelves?"]},
 
     {"id": "fashion.wardrobe.moth_holes",
      "any": ["moth hole*", "holes from moths", "moth damage*", "moth eaten", "moths ate", "eaten by moths",
@@ -252,7 +253,7 @@ ENTRIES = [
      "not": ["suit", "suits", "tux", "tuxedo"],
      "answers": ["Hang it in a breathable garment bag, steam out creases the day before (or hang it in a steamy "
                  "bathroom), and get dressed last so it stays clean. On the day, carry a stain pen, safety pins and "
-                 "fashion tape, sit carefully, and blot any spill right away instead of rubbing."]},
+                 "fashion tape, sit carefully, and blot any spill right away instead of rubbing. What's the dress made of?"]},
 
     {"id": "fashion.wardrobe.how_often_buy",
      "any": ["how often should i buy", "how often should you buy", "how often do people buy", "how often to buy",

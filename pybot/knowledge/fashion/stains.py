@@ -19,9 +19,13 @@ NOT_SURFACES = ["carpet*", "rug*", "couch*", "sofa*", "upholster*", "mattress*",
                 "cars", "jar", "jars", "windshield", "dashboard", "recipe*"]
 
 
+# Closes every stain answer, so no unrelated topic question ("How do you take your coffee?") is added.
+QUESTION = "Is the stain fresh, or has it been through the dryer?"
+
+
 def _stain(key, words, answer, extra_not=()):
     return {"id": "fashion.stain." + key, "any": words, "also": [ASK, CLOTHES],
-            "not": NOT_SURFACES + list(extra_not), "answers": [answer]}
+            "not": NOT_SURFACES + list(extra_not), "answers": [answer + " " + QUESTION]}
 
 
 ENTRIES = [
@@ -89,5 +93,5 @@ ENTRIES = [
      "answers": ["Act fast: blot the stain without rubbing, rinse it from the back with cold water, then work in a "
                  "little liquid detergent or dish soap and let it sit 10 to 15 minutes before washing in the "
                  "warmest water the label allows. Use an enzyme remover for food, sweat and blood, and air-dry until "
-                 "it's gone, since dryer heat sets stains."]},
+                 "it's gone, since dryer heat sets stains. " + QUESTION]},
 ]

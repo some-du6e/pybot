@@ -49,18 +49,20 @@ def _casual(turn, ctx):
     if has(turn, WARM):
         return ("For warm days: a linen shirt with chino or denim shorts and sandals, a sundress or midi skirt with a "
                 "tank and sneakers, or wide-leg linen trousers with a fitted tee. Light colors, breathable cotton and "
-                "linen, sunglasses and a straw bag or cap finish the look.")
+                "linen, sunglasses and a straw bag or cap finish the look. Is it for the city or the beach?")
     if has(turn, COOL):
         return ("For cooler days: jeans with a chunky knit and ankle boots, a flannel or overshirt over a tee with "
                 "chinos, or a turtleneck with wide-leg trousers and loafers, topped with a wool coat, puffer or "
-                "leather jacket and a scarf.")
+                "leather jacket and a scarf. How cold does it get where you are?")
     if men and not women:
         return ("Easy casual looks for men: dark jeans with a white tee, an overshirt or bomber and white sneakers; "
                 "chinos with an oxford shirt and loafers or desert boots; or a crewneck over a collared shirt with "
-                "jeans and boots. Keep the fit trim but not tight, and match your belt to your shoes.")
+                "jeans and boots. Keep the fit trim but not tight, and match your belt to your shoes. Do you lean classic or "
+                "streetwear?")
     return ("Easy casual outfits: straight jeans with a white tee, a denim or utility jacket and white sneakers; "
             "chinos with a striped shirt and loafers; a slip skirt or wide-leg trousers with a fine knit and flats; or "
-            "a sweatshirt over a collared shirt with jeans and boots. Mix one relaxed piece with one polished one.")
+            "a sweatshirt over a collared shirt with jeans and boots. Mix one relaxed piece with one polished one. Do you lean "
+            "classic, sporty or boho?")
 
 
 def _by_age(turn, ctx):
@@ -104,7 +106,8 @@ def _exercise(turn, ctx):
                 "it's cool.")
     return ("Activewear made from breathable, moisture-wicking fabrics is the most comfortable: tops and leggings, "
             "joggers or shorts in polyester, nylon or merino with some stretch, plus a supportive sports bra and proper "
-            "athletic shoes. Skip cotton, which soaks up sweat and stays heavy and damp.")
+            "athletic shoes. Skip cotton, which soaks up sweat and stays heavy and damp. What kind of workouts do you do "
+            "most?")
 
 
 _JEANS = [
@@ -189,7 +192,7 @@ ENTRIES = [
      "answers": ["Build around a base of neutrals, like navy, black, white, gray, camel and denim, so most tops go with "
                  "most bottoms, then add one or two accent colors. Pair one fitted piece with one relaxed one, repeat a "
                  "color between your top and shoes or accessories, and change the look with layers, a belt or "
-                 "different shoes."]},
+                 "different shoes. What colors make up most of your wardrobe?"]},
 
     {"id": "fashion.style.casual_outfits",
      "any": ["casual outfit*", "outfit ideas", "outfit idea", "outfit inspiration", "weekend outfit*",
@@ -223,7 +226,7 @@ ENTRIES = [
      "answers": ["Try on a few different shapes and notice which make you look and feel best: most people look good "
                  "in pieces that fit at the shoulders and waist, end at a flattering point, like the hip or just "
                  "below the knee, and come in colors that suit their undertone. Photograph outfits you love, find what "
-                 "they share, and build around those cuts and colors."]},
+                 "they share, and build around those cuts and colors. Which pieces do you feel best in now?"]},
 
     {"id": "fashion.style.update_wardrobe",
      "any": ["update my wardrobe", "updating my wardrobe", "refresh my wardrobe", "refreshing my wardrobe",
@@ -248,7 +251,7 @@ ENTRIES = [
      "answers": ["Look for polished pieces with some stretch: ponte or knit trousers that look tailored, stretch chinos, "
                  "a soft knit blazer instead of a structured one, merino or cotton knits, and wrinkle-resistant shirts "
                  "or blouses. Pair them with loafers, flats or leather sneakers if your office allows, and keep a "
-                 "cardigan at your desk for chilly air conditioning."]},
+                 "cardigan at your desk for chilly air conditioning. Is your office more corporate or casual?"]},
 
     {"id": "fashion.style.exercise_clothes",
      "any": ["comfortable clothes", "comfy clothes", "comfortable clothing", "comfortable outfit*",
@@ -277,7 +280,7 @@ ENTRIES = [
      "answers": ["Go for stretchy, wrinkle-resistant pieces you can layer: joggers or stretch chinos, dark jeans with a "
                  "little stretch, merino or cotton tees (merino resists odor for days), a zip-up or cardigan, a light "
                  "packable jacket and broken-in sneakers or slip-ons. Stick to a few colors that mix, so every top "
-                 "goes with every bottom."]},
+                 "goes with every bottom. Where are you headed?"]},
 
     {"id": "fashion.style.work_dresses",
      "any": ["dress", "dresses"],
