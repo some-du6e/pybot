@@ -1,0 +1,80 @@
+"""The generic pet row for the pet species table (pybot/modules/pet_species.py; no ENTRIES, so the
+knowledge module skips this file): "pet" with no species named ("How often should I take my pet
+to the vet?"). It answers only when no other species is in the message, and for any species but
+dogs it also answers the asks in the module's ANY_PET set (choosing a vet, sitters, microchips,
+insurance, adopting, fostering, pet-proofing, groomers, moving). A "" cell leaves the ask to the
+lists in pybot/knowledge/lists/family_pets.py and the fallback rows, which answer the common
+dev shapes well (benefits, pets for kids or seniors, breeds, toys, food, grooming products)."""
+
+SPECIES = [
+    {"id": "pet",
+     "names": ["pet", "pets", "furry friend", "furry friends", "fur baby", "fur babies", "furbaby", "animal companion",
+               "family pet"],
+     "not": ["teacher's pet", "pet rock", "pet rocks"],
+     "cost": ("A cat costs roughly $1,000 to $1,500 a year and a dog about $1,500 to $3,000 or more depending on size, "
+              "covering food, routine vet care and vaccines, flea and worm prevention, toys and grooming. The first year "
+              "costs more with adoption fees, spaying or neutering, a microchip and supplies."),
+     "vacation": ("The main options are a pet sitter who visits or stays in your home (the least stressful for cats and "
+                  "anxious pets), a trusted friend, or a boarding kennel or vet clinic. Book early for holidays, check "
+                  "reviews, and leave food, medications, the vet's number and a written routine."),
+     "left_alone": ("Most adult cats handle a workday alone fine, but dogs shouldn't go more than about 4 to 6 hours "
+                    "without a walk or a midday visit. Leave fresh water, a puzzle feeder or a few rotated toys and a "
+                    "comfy spot with a view, and use a dog walker or daycare for long days."),
+     "sitter": ("Look for a sitter with good reviews or references, pet first-aid training and insurance, and do a "
+                "meet-and-greet first to see how they handle your pet. Agree on visit times and costs, and leave a "
+                "written routine with feeding amounts, medications, the vet's number and an emergency contact."),
+     "moving": ("Keep your pet's routine as steady as you can: pack their things last, unpack them first, and keep them "
+                "in a quiet room or with a friend on moving day so they can't slip out. Update the microchip and ID tag "
+                "with your new address, and let them explore the new home a room at a time."),
+     "vet": ("Most adult dogs and cats need a check-up once a year, and seniors (about 7 for dogs and 10 for cats) "
+             "every six months. Puppies and kittens visit every 3 to 4 weeks for vaccines until about 16 weeks; the "
+             "core vaccines are rabies plus a combination shot (DHPP for dogs, FVRCP for cats)."),
+     "vet_choose": ("Ask friends, neighbors or local pet groups for recommendations, then check reviews and visit: a good "
+                    "clinic is clean, explains things without rushing, gives clear prices and has after-hours emergency "
+                    "cover. AAHA accreditation or a Fear Free certified vet is a plus, and exotic pets need a vet who "
+                    "treats their species."),
+     "groomer": ("Look for a groomer with strong reviews who will show you the grooming area, asks about your pet's "
+                 "health and temperament, and never sedates or leaves pets unattended under a dryer. Ask what's included "
+                 "(bath, haircut, nails, ears), the price, and how long your pet will be there."),
+     "microchip": ("Yes, a microchip is worth it: a rice-sized chip goes under the skin in a quick, inexpensive procedure "
+                   "(about $25 to $75) and lasts for life. Vets and shelters scan lost pets for it, so register the chip "
+                   "and keep your contact details up to date; it isn't a GPS tracker."),
+     "insurance": ("Pet insurance is worth it if a surprise $2,000 to $5,000 vet bill would be hard to cover. "
+                   "Accident-and-illness plans from companies like Trupanion, Healthy Paws, Lemonade or Nationwide "
+                   "usually cost about $15 to $40 a month for cats and $30 to $70 for dogs, and enrolling young keeps "
+                   "more conditions covered."),
+     "adopt": ("Start with local shelters and rescues, or search Petfinder and Adopt-a-Pet by age, size and temperament, "
+               "and ask staff to match you with a pet's energy and history. Expect an application, a meet-and-greet and "
+               "an adoption fee of about $50 to $300, which usually covers vaccines, spaying or neutering and a "
+               "microchip."),
+     "foster": ("Fostering means caring for a shelter or rescue animal in your home until it's adopted, usually for a few "
+                "weeks to a few months. The rescue typically covers food, vet care and supplies, while you provide a safe "
+                "space, basic training and updates, and it's a great way to see if a pet fits your life."),
+     "proofing": ("Before a new pet comes home, tuck away cords, cleaning products, medicines and small objects, secure "
+                  "trash cans, and check your houseplants, since lilies, sago palms and pothos are toxic. Set up a quiet "
+                  "room with a bed, water, food and a litter box or potty spot, and block gaps behind appliances."),
+     "aging": ("Older pets do best with shorter, gentler exercise, a soft orthopedic bed, ramps or steps to favorite "
+               "spots, and food made for seniors. Book vet checks every six months with blood work, since arthritis, "
+               "kidney disease and dental problems are common and easier to manage when caught early."),
+     "treats": ("Healthy treats for dogs include carrot sticks, green beans, apple slices without seeds, blueberries and "
+                "plain cooked chicken, and cats love freeze-dried chicken or fish. Keep treats under 10% of daily "
+                "calories, and never give grapes, raisins, onions, chocolate or anything with xylitol."),
+     "apartment": ("Cats are one of the best apartment pets, along with small or calm dogs like Cavaliers, Shih Tzus, "
+                   "French Bulldogs or retired greyhounds, and small pets like rabbits, guinea pigs, budgies or fish. "
+                   "Check your lease for pet rules first, and pick an adult animal whose energy level you know."),
+     "allergies": ("If you have allergies, consider low-shedding dogs like poodles, bichons and schnauzers, cats like the "
+                   "Siberian or Devon Rex, or pets without fur or dander, such as fish, turtles or lizards. No pet is "
+                   "truly hypoallergenic, so spend time with the animal first, and use a HEPA filter and keep pets out "
+                   "of the bedroom."),
+     "happy": ("A happy pet eats and plays normally, has a relaxed body and seeks you out: in dogs, a loose, wagging tail "
+               "and soft eyes; in cats, slow blinks, purring, kneading and a tail held high. New hiding, changes in "
+               "appetite or destructive habits can mean stress or pain, so check with your vet."),
+     "exercise": ("Indoors, try fetch down a hallway, tug-of-war, hide-and-seek with treats, puzzle feeders and a mini "
+                  "agility course of cushions and boxes for dogs; for cats, wand toys, cat trees and a laser pointer that "
+                  "ends on a toy they can catch. Short training sessions tire pets out as much as running does."),
+     "benefits": "", "kids": "", "seniors": "", "breeds": "", "toys": "", "food": "", "feeding": "", "grooming": "",
+     "good_pet": "", "illness": "", "health": "", "vet_visit": "", "introduce": "", "naming": "", "travel": "",
+     "training": "", "weight": "", "supplies": "", "temperature": "", "cleaning": "", "nails": "", "bathing": "",
+     "teeth": "", "fleas": "", "toxic": "", "not_eating": "", "vomiting": "", "litter": "", "scratching": "",
+     "sleep": "", "noise": "", "chewing": "", "companionship": "", "lifespan": "", "milk": ""},
+]

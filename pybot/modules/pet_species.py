@@ -31,11 +31,11 @@ import re
 from ..core.types import Candidate
 from ..compose.text import pick
 from ..knowledge.pets import (species_birds, species_cats, species_fish, species_horses,
-                              species_reptiles, species_small)
+                              species_pets, species_reptiles, species_small)
 from ..understanding import senses
 from ..understanding.normalize import normalize
 
-TABLES = (species_cats, species_small, species_birds, species_fish, species_reptiles, species_horses)
+TABLES = (species_cats, species_small, species_birds, species_fish, species_reptiles, species_horses, species_pets)
 
 # Aspect detectors, run on the normalized ask clause, then on the whole message when the ask
 # defers to its context ("My hamster won't eat. Should I be worried?"). The aspect whose match
@@ -53,6 +53,29 @@ _FOODS = (r"(fruits?|vegetables?|veggies?|apples?|bananas?|carrots?|lettuce|grap
 _FILL = (r"((a|an|some|any|the|little|bit|of|few|piece|pieces|small|amount|tiny|slice|slices|bite|bites|raw|cooked"
          r"|plain|fresh|frozen|dried|canned|boiled|baked|unseasoned|human|my|our) ){0,5}")
 ASPECTS = [
+    ("benefits", [r"benefits?\b", r"advantages?\b", r"\bpros\b", r"good things about",
+                  r"why (should|would) (i|we|you|someone|people) (get|adopt|have|own)"]),
+    ("insurance", [r"insur\w*"]),
+    ("microchip", [r"micro ?chip\w*"]),
+    ("vet_choose", [r"(choose|choosing|find|finding|pick|picking|look\w* for|search\w* for|switch\w*|change|changing|new"
+                    r"|good|best|right|reputable|trust\w*) (\w+ ){0,2}(vets?|veterinarians?|animal (hospital|clinic)s?)\b"]),
+    ("groomer", [r"groomers?\b", r"grooming (salon|service|appointment)s?", r"(professional|mobile) groom\w*"]),
+    ("foster", [r"\bfoster\w*"]),
+    ("adopt", [r"\badopt\w*", r"\bshelters?\b", r"\brescues?\b(?! (dog|cat|puppy|kitten))", r"humane society|spca"]),
+    ("proofing", [r"(pet|puppy|kitten|cat|dog|bunny|rabbit|ferret|bird|baby) ?proof\w*", r"(make|making|keep|keeping|get"
+                  r"|getting) (my |our |the )?(home|house|apartment|place|yard|garden) (safe|ready|pet friendly)",
+                  r"prepare (my |our |the )?(home|house|apartment|place)", r"(home|house|apartment) (safe|ready) for",
+                  r"dangers? (in|around) the (home|house)"]),
+    ("aging", [r"getting (old|older)", r"old age", r"\baging\b", r"(senior|older|elderly|old) (pet|pets|animal|animals)\b",
+               r"slowing down", r"(golden|twilight) years"]),
+    ("allergies", [r"(i|we|my (husband|wife|son|daughter|kid|kids|child|partner|boyfriend|girlfriend|family|mom|dad|roommate))"
+                   r" (am|are|is|have|has|get|gets) (\w+ )?(allergic|allergies)", r"\ballergic to (cats?|dogs?|pets?|animals?"
+                   r"|fur|dander|pet hair)", r"(pet|cat|dog|animal|fur|dander) allerg\w*",
+                   r"hypoallergenic (cats?|dogs?|pets?|breeds?|animals?)\b", r"allergy friendly", r"\bmy allergies\b",
+                   r"\ballergies (are|is|act up|flare)",
+                   r"(cats?|dogs?|pets?|breeds?) (that are |which are )?hypoallergenic"]),
+    ("happy", [r"(is|are) (\w+ ){0,2}happy\b", r"signs? (of|that) (a |my |your )?(\w+ )?(is |are )?(happy|content)",
+               r"tell if (\w+ ){1,3}(is|are) happy", r"make (\w+ ){0,2}happy", r"happier", r"keep (\w+ ){0,2}happy"]),
     ("lifespan", [r"how long (do|does|will|can|would|could|did|should|might) (\w+ ){0,4}(live|last|survive)\w*",
                   r"life ?spans?", r"life expectancy", r"how old (do|does|can|will|could|would) (\w+ ){0,3}(get|live|grow)",
                   r"(average|typical|normal|usual) (age|life)\b", r"how many years (do|does|will|can|would|could)",
@@ -72,7 +95,8 @@ ASPECTS = [
     ("vet_visit", [r"(expect|prepare|prep|ready|nervous|anxious|scared|stress\w*|calm) (\w+ ){0,4}(vet|veterinar\w*"
                    r"|check ?up|appointment|visit)", r"what (happens|will happen|do they do|will they do) (at|during)",
                    r"(vet|veterinar\w*|check ?up) (visit|appointment|trip)s? (\w+ ){0,3}(expect|prepare|nervous|stress\w*)",
-                   r"(upcoming|first|next) (vet|check ?up)", r"carriers?\b"]),
+                   r"(upcoming|first|next) (vet|check ?up)", r"carriers?\b",
+                   r"(vet|veterinar\w*) (visit|appointment|trip|exam)s?\b"]),
     ("vomiting", [r"vomit\w*", r"throw\w* up", r"cough\w* up", r"threw up", r"puk\w*", r"hair ?balls?", r"regurgitat\w*",
                   r"being sick", r"sick (on|all over|everywhere)"]),
     ("not_eating", [r"(not|stopped|stop|quit|refus\w*|will not|does not|do not|did not|has not|have not|had not"
@@ -102,8 +126,8 @@ ASPECTS = [
     ("health", [r"health (problems?|issues?|concerns?|risks?|conditions?)", r"(medical|common) (problems?|issues?|conditions?)",
                 r"diseases?", r"prone to", r"(keep|stay) (\w+ ){0,2}healthy", r"\bhealth\b"]),
     ("teeth", [r"\bteeth\b", r"\btooth\b", r"dental", r"(brush\w*|clean\w*) (\w+ ){0,3}teeth", r"bad breath", r"\bgums?\b"]),
-    ("vet", [r"\bvets?\b", r"veterinar\w*", r"check ?ups?", r"vaccin\w*", r"\bshots?\b", r"\bjabs?\b", r"boosters?",
-             r"spay\w*", r"neuter\w*", r"castrat\w*", r"\bfixed\b", r"microchip\w*"]),
+    ("vet", [r"how often (\w+ ){0,5}(vets?|veterinar\w*|check ?ups?)\b", r"\bvets?\b", r"veterinar\w*", r"check ?ups?", r"vaccin\w*", r"\bshots?\b", r"\bjabs?\b", r"boosters?",
+             r"spay\w*", r"neuter\w*", r"castrat\w*", r"\bfixed\b"]),
     ("weight", [r"over ?weight", r"\bobes\w*", r"\bfat\b", r"chubby", r"(gain\w*|put on|putting on|lose|losing|lost) (\w+ )?weight",
                 r"weight (loss|gain|problems?|issues?)", r"too (heavy|thin|skinny)", r"\bskinny\b", r"underweight",
                 r"(ideal|healthy|right|normal) weight", r"how much should (he|she|it|my \w+) weigh"]),
@@ -139,11 +163,15 @@ ASPECTS = [
                      r"heatwave"]),
     ("litter", [r"litter\w*"]),
     ("scratching", [r"scratch\w*"]),
-    ("left_alone", [r"(leave|leaving|left) (\w+ ){0,3}(alone|home alone|on (his|her|its|their) own|for (a|the|\w+) (weekend|week"
-                    r"|few days|day|days|night|nights|vacation|holiday|trip))", r"(go|going|went) (on (a )?(vacation|holiday|trip)"
-                    r"|away|out of town)", r"\bvacation\b|\bholiday\b", r"pet ?sitt\w*|sitter|boarding|\bboard (him|her|it|them)",
-                    r"while (i am|we are|i am at|we are at) (away|gone|at work|on vacation|traveling)",
-                    r"how long can (\w+ ){0,3}(be|stay) (alone|by)"]),
+    ("sitter", [r"pet ?sitt\w*", r"\bsitters?\b", r"kennels?\b", r"\bboarding\b", r"\bboard (him|her|it|them|my|our)\b",
+                r"daycare", r"(dog|pet) walkers?"]),
+    ("vacation", [r"(go|going|went|be|being|am|are|is) (on (a |an )?(vacation|holiday|trip|business trip|cruise)|away|out of town"
+                  r"|abroad)", r"\bvacation\w*", r"\bholidays?\b", r"while (i am|we are|i will be|we will be) (away|gone"
+                  r"|traveling|travelling|on vacation|on holiday)", r"(leave|leaving|left) (\w+ ){0,3}for (a|the|\w+) "
+                  r"(weekend|week|few days|days|nights|vacation|holiday|trip)"]),
+    ("left_alone", [r"(leave|leaving|left) (\w+ ){0,3}(alone|home alone|on (his|her|its|their) own|by (him|her|it|them)sel\w*)",
+                    r"while (i am|we are) (at work|working|gone|out)", r"(work|working) (long hours|full time|all day)",
+                    r"how long can (\w+ ){0,3}(be|stay) (alone|by)", r"home alone", r"alone (all day|during the day|while)"]),
     ("moving", [r"\bmov(e|ing|ed) (to|into|house|home|homes|apartment|apartments|out|across|states?|countries|cities|"
                 r"to a new)", r"new (house|home|apartment|place)", r"relocat\w*"]),
     ("travel", [r"car (ride|rides|trip|trips|travel|journey)s?", r"road trips?", r"\bfly\w* with", r"on (a|the) plane",
@@ -162,13 +190,14 @@ ASPECTS = [
     ("chewing", [r"\bchew\w*", r"gnaw\w*"]),
     ("noise", [r"\bnois\w*", r"\bloud\w*", r"scream\w*", r"squawk\w*", r"\bsing\w*", r"chirp\w*", r"meow\w*"]),
     ("training", [r"\btrain\w*", r"\btame\w*|\btaming", r"handl\w*", r"\bhold\w*", r"pick\w* (\w+ ){0,2}up|lift\w* (\w+ ){0,2}up",
-                  r"\bbit(e|es|ing|ten)\b", r"\bnip\w*", r"\bbond\w*", r"\btrust\w*", r"tricks?\b", r"\bteach\w*",
+                  r"\bbit(e|es|ing|ten)\b", r"\bnip\w*", r"\bbond(ing)? with", r"\bbonding\b",
+                  r"\btrusts? (me|us|people|humans|my)\b", r"(gain|earn|build\w*|win) (\w+ ){0,2}trust", r"tricks?\b", r"\bteach\w*",
                   r"commands?", r"potty|house ?train\w*|toilet train\w*", r"\btalk\w*|\bspeak\w*|mimic\w*|\bwords\b|whistl\w*",
                   r"friendl\w*|sociali[sz]\w*|cuddl\w*|affection\w*|\bpet (him|her|it|them)\b|\bpetting\b",
                   r"(scared|afraid|frightened|terrified|nervous|skittish|shy) (of|around) (me|us|people|humans|my hand|being held)",
                   r"runs? (away )?from (me|us)|hides from (me|us)", r"aggress\w*|attack\w*|hiss\w*|lunges?|growl\w*|charg(e|es|ing) at",
                   r"respond to (his|her|its|their) name|learn (his|her|its|their) name|come when called"]),
-    ("toys", [r"toys?\b", r"enrich\w*", r"\bbored\w*", r"boredom", r"entertain\w*", r"keep (\w+ ){0,3}(busy|occupied|happy"
+    ("toys", [r"toys?\b", r"enrich\w*", r"\bbored\w*", r"boredom", r"entertain\w*", r"keep (\w+ ){0,3}(busy|occupied"
               r"|stimulated|entertained|amused)", r"(things|ways|stuff) to (do|play) with", r"play with", r"\bplay\b",
               r"games?\b", r"stimulat\w*", r"puzzles?", r"forag\w*", r"(swing|ladder|mirror|bell)s?\b"]),
     ("exercise", [r"exercis\w*", r"\bwalk\w*", r"\bruns?\b|\brunning\b", r"wheels?\b", r"out of (the |its |his |her |their )?"
@@ -197,7 +226,9 @@ ASPECTS = [
                  r"nursing home|assisted living"]),
     ("apartment", [r"apartments?\b", r"\bflat\b", r"small (space|home|house|place|room)", r"condo\w*", r"\bstudio\b",
                    r"no (yard|garden)", r"without a (yard|garden)", r"\bdorm\w*", r"live in a (small|tiny)"]),
-    ("good_pet", [r"(good|great|ideal|easy|hard|difficult|best|right|bad|nice|starter|beginner) (\w+ ){0,2}pets?\b",
+    ("good_pet", [r"(good|great|ideal|easy|hard|difficult|best|right|bad|nice|starter|beginner) (\w+ ){0,2}pets?\b"
+                  r"(?! (groomers?|sitters?|sitting|food|insurance|stores?|shops?|supplies|products?|toys?|beds?|carriers?"
+                  r"|friendly|owners?|hair|care|names?|doors?|gates?|cameras?|fountains?|parents?|vets?|trainers?|treats?))",
                   r"(make|makes) (a )?(good|great|nice|bad|decent) (pets?|companions?)", r"low maintenance|high maintenance",
                   r"(easy|hard|difficult|easier|harder) to (care for|take care of|look after|keep|own|raise|handle)",
                   r"beginners?|first time owners?|novice", r"worth (it|getting|owning)", r"should (i|we) get",
@@ -247,12 +278,19 @@ def food_aspect(sid, focus, aspect, yesno=False):
 
 
 # An aspect no row in the parent chain has a cell for borrows this one's.
-FALLBACK = {"feeding": "food", "treats": "food", "milk": "treats", "toxic": "treats", "not_eating": "illness",
+FALLBACK = {"vacation": "left_alone", "sitter": "vacation", "happy": "toys", "benefits": "good_pet", "feeding": "food", "treats": "food", "milk": "treats", "toxic": "treats", "not_eating": "illness",
             "vomiting": "illness", "health": "illness", "fleas": "health", "teeth": "health", "weight": "feeding",
             "temperature": "housing", "cleaning": "housing", "supplies": "housing", "nails": "grooming",
             "bathing": "grooming", "chewing": "toys", "toys": "exercise", "exercise": "toys", "litter": "training",
             "kids": "good_pet", "seniors": "good_pet", "apartment": "good_pet", "vet_visit": "vet",
             "indoor_outdoor": "housing", "noise": "training", "scratching": "fleas"}
+
+# Asks any pet shares: for every species but dogs (whose entries cover them), a row without its
+# own cell borrows the generic pet row's.
+ANY_PET = frozenset(("vet_choose", "sitter", "microchip", "insurance", "adopt", "foster", "proofing", "groomer", "moving"))
+# Asks that count only in the ask clause: "I'm adopting a kitten next week. Any tips?" wants
+# kitten care, not how to adopt.
+_ASK_ONLY = frozenset(("adopt", "foster"))
 
 # Asks that defer to their context: "My rabbit stopped eating. Should I be worried?", "What should
 # I do?". They take the context's aspect even when they name one of their own (a vet visit).
@@ -263,6 +301,7 @@ _DEFER = re.compile(r"\b(should (i|we) (be )?(worried|concerned|panic\w*)|is (th
                     r"|(should|do|must) (i|we) (need to )?(take|bring|call) (\w+ ){0,2}(to )?(the|a) vet"
                     r"|(does|do) (he|she|it|they) need (a|to see a|the) vet|is there anything (i|we) can do"
                     r"|what does (that|this|it) mean|any idea why|(make|get) (him|her|it|them|this) (to )?stop"
+                    r"|(is|would) (it|that|this) (be )?worth (it|the money|the cost)"
                     r"|(stop|prevent) (this|that|it)( \?|$))")
 
 # What a bare ask is made of ("Any tips?", "What should I do?"): it takes its aspect from the
@@ -276,7 +315,9 @@ _GENERIC = frozenset("""
     think this tips to up us vet was we well were what whats when where which who why will with worried
     concerned wondering worry would you your yet any else first time tip way ways best right
     adjust adjusting settle settling cope coping handle prepare ready comfortable calm safe happy easier
-    transition used stop fix deal sure
+    transition used stop fix deal sure choose choosing pick find finding one ones select search choice
+    choices option options idea keep keeping make help involve involves mean entail require expect like ask
+    people usually typically normally generally others owners work works happen happens process
 """.split())
 
 # A care ask with no aspect: "What should I know?", "How do I take care of a rabbit?"
@@ -344,17 +385,27 @@ def _load():
     return _CACHE
 
 
-def find_aspect(text, only=None):
-    """The aspect whose first match starts earliest in `text` (among `only`, if given), or None."""
-    best = None
+def find_aspect(text, only=None, last=False):
+    """The aspect whose first match starts earliest in `text` (among `only`, if given), or None.
+    With last=True, the aspect named last: context sentences give the background first and the
+    problem last ("We just moved and need to find a good vet")."""
+    first = {}
     for order, (name, rxs) in enumerate(_load()["aspects"]):
         if only is not None and name not in only:
             continue
         for rx in rxs:
             m = rx.search(text)
-            if m and (best is None or (m.start(), -(m.end() - m.start()), order) < best[0]):
-                best = ((m.start(), -(m.end() - m.start()), order), name)
-    return best[1] if best else None
+            if m and (name not in first or (m.start(), -(m.end() - m.start())) < first[name][:2]):
+                first[name] = (m.start(), -(m.end() - m.start()), order)
+    if not first:
+        return None
+    if last:
+        # An aspect matched inside a longer match of another ("vet" in "find a good vet") yields.
+        span = dict((n, (v[0], v[0] - v[1])) for n, v in first.items())
+        outer = [n for n in first if not any(o != n and span[o][0] <= span[n][0] and span[n][1] <= span[o][1]
+                                             and span[o][1] - span[o][0] > span[n][1] - span[n][0] for o in first)]
+        return max(outer, key=lambda n: (first[n][0], -first[n][1], -first[n][2]))
+    return min(first, key=lambda n: first[n])
 
 
 def _strip(word):
@@ -405,7 +456,8 @@ def cell(sid, aspect):
     a, tried = aspect, set()
     while a and a not in tried:
         tried.add(a)
-        for depth, rid in enumerate(chain):
+        rows = chain + ["pet"] if a in ANY_PET and chain and chain[-1] not in ("dog", "pet") else chain
+        for depth, rid in enumerate(rows):
             row = by_id[rid]
             if a in row:
                 if not row[a]:
@@ -455,6 +507,8 @@ class PetSpecies(object):
         words = [_strip(w) for w in text.split()]
         by_id = _load()["by_id"]
         hits = [(i, sid, name) for i, sid, name in find_species(text) if _ok(by_id[sid], padded, i, words)]
+        if any(sid != "pet" for _, sid, _ in hits):
+            hits = [h for h in hits if h[1] != "pet"]
         if not hits or turn.qtype == "definition" or _LOSS.search(text):
             return []
         focus = turn.focus or turn.text
@@ -470,12 +524,14 @@ class PetSpecies(object):
         # Aspects match with possessives dropped, so "trim my cat's nails" reads "trim my cat nails".
         focus = " ".join(_strip(w) for w in focus.split())
         flat = " ".join(words)
-        aspect, from_focus = find_aspect(focus), True
+        aspect = find_aspect(focus)
         defer = bool(_DEFER.search(focus))
         if (aspect is None and _bare(focus, species_words)) or defer:
-            found = find_aspect(flat.replace(focus, " ") if focus in flat else "")
+            found = find_aspect(flat.replace(focus, " ") if focus in flat else "", last=True)
+            if found in _ASK_ONLY and sid != "pet":
+                found = None
             if found is not None:
-                aspect, from_focus = found, False
+                aspect = found
         if (_FACT.search(focus) and aspect != "lifespan") or _NATURE.search(focus):
             return []
         if aspect == "good_pet":
@@ -492,7 +548,7 @@ class PetSpecies(object):
         if aspect == "overview":
             score = 0.5 if turn.qtype == "statement" else 0.58
         else:
-            score = 0.65 - (0.0 if from_focus else 0.03) - (0.0 if direct else 0.03) + _BONUS.get(aspect, 0.0)
+            score = 0.65 - (0.0 if direct else 0.03) + _BONUS.get(aspect, 0.0)
             # The ask itself names the pet ("How often should my chinchilla have a dust bath?"): a
             # human or household entry that matched "how often" and "dust" is the wrong topic.
             if any((" " + name + " ") in (" " + focus + " ") for _, _, name in hits):

@@ -63,6 +63,28 @@ class PetSpeciesTest(unittest.TestCase):
         ("I'm thinking about getting a rabbit for my daughter. Any advice?", "rabbit.kids"),
     ]
 
+    # The generic pet row: "pet" with no species named, and asks any pet shares.
+    PET_CASES = [
+        ("Roughly what does it cost per year to keep a pet?", "pet.cost"),
+        ("We're away for two weeks in August. What do people usually do with their pets?", "pet.vacation"),
+        ("How do I pick a trustworthy pet sitter?", "pet.sitter"),
+        ("Do pets really need a check-up every year?", "pet.vet"),
+        ("We just moved to town and need to find a good vet for our pets. Any advice?", "pet.vet_choose"),
+        ("Is microchipping my pet a good idea?", "pet.microchip"),
+        ("Is pet insurance worth paying for?", "pet.insurance"),
+        ("We'd like to adopt a pet from a shelter. How does it work?", "pet.adopt"),
+        ("I'm curious about fostering pets. How does that work?", "pet.foster"),
+        ("How do I pet-proof my house before the new pet arrives?", "pet.proofing"),
+        ("My allergies are bad but my kids want a pet. What could we get?", "pet.allergies"),
+        ("I'm looking for a pet sitter for my rabbit while we travel.", "rabbit.sitter"),
+        ("My cat is getting old and slowing down. How can I help her?", "cat.aging"),
+    ]
+
+    def test_pet_cases(self):
+        for msg, cell in self.PET_CASES:
+            c = reply(msg)
+            self.assertEqual((c.module, c.note), ("pet_species", cell), msg)
+
     def test_cases(self):
         for msg, cell in self.CASES:
             c = reply(msg)
@@ -116,6 +138,12 @@ class PetSpeciesTest(unittest.TestCase):
         "I'm worried about my cat's vet visit next week. What will happen?",
         "How do I introduce my new kitten to my older cat?",
         "My dog and my cat don't get along. What can I do?",
+        "I'm looking for a pet sitter for my dog this weekend.",
+        "What are the benefits of having a pet for kids?",
+        "What kind of pet is best for an older person?",
+        "I'm looking for some new toys for my pet. What do you recommend?",
+        "What are some popular pet names?",
+        "I'm looking for eco-friendly pet grooming products.",
     ]
 
     def test_left_alone(self):
