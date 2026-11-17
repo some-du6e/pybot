@@ -79,7 +79,7 @@ ASPECTS = [
     ("incentives", r"incentives?|subsid(y|ies|ized|ised)|rebates?|tax (credit|credits|break|breaks|benefit|benefits|deduction)"
                    r"|(commuter|employer|transit) benefits?|programs?|schemes?|discounts?|reduced fares?|concessions?"),
     ("insurance", r"insurance|insured|insure|coverage|collision damage|damage waiver|cdw"),
-    ("rules", r"licen[cs]es?|licen[cs]ed|legal(ly)?|illegal|laws?|rules?|regulations?|allowed to ride|permit(s|ted)?"
+    ("rules", r"licen[cs]es?|licen[cs]ed|legal(ly)?|illegal|laws?|rules?|regulations?|allowed to ride|allowed (in|on)|permit(s|ted)?"
               r"|register (it|my|a|an)|registration|age (limit|requirement|restriction)s?|minimum age"
               r"|how old (do|does|must|should) (you|i|my \w+|kids|a child|someone|one) (be|have to be)"
               r"|sidewalks?|pavements?|speed limits?"),
@@ -115,7 +115,7 @@ ASPECTS = [
     ("alternatives", r"alternatives?|instead of (a |my |the )?(car|driving|flying|plane)|other than (driving|flying)"
                      r"|besides (driving|flying)|without a car|car ?free|(give|giving) up (my|the|a) car"),
     ("downsides", r"downsides?|disadvantages?|cons|drawbacks?|negatives?|bad (thing|things|side)|problems? with|worst (thing|part)s?"),
-    ("worth", r"worth (it|buying|getting|the money|the cost|the price|the investment|the extra|taking|trying|considering|owning|having)"
+    ("worth", r"(is|are) (it|they|that|this|(\w+ ){0,2}\w+) (really |actually )?(practical|realistic|viable|sensible)|worth (it|buying|getting|the money|the cost|the price|the investment|the extra|taking|trying|considering|owning|having)"
               r"|good investment|is it worth"),
     ("safety", r"safe|safer|safest|safety|safely|unsafe|dangerous|danger|risky|risks?|accidents?|crash(es)?|injur(y|ies)|secure"
                r"|precautions?|pickpocket\w*|scams?|harass\w*|crime|(alone|late) at night|at night (alone|by myself)"
@@ -148,7 +148,7 @@ ASPECTS = [
                    r"|(is it|it is) (hard|difficult|easy|tricky|scary) to (drive|ride|use|learn|get used to|handle|park)"
                    r"|how (hard|difficult|easy) is it to (drive|ride|use|learn|handle|park)"
                    r"|find(ing)? (people|someone|others|riders|coworkers|colleagues|neighbors|neighbours|partners?|a partner"
-                   r"|buddies|a buddy|a group)"),
+                   r"|buddies|a buddy|a group|a (carpool|car pool|vanpool|ride ?share))"),
     ("tips", r"tips|advice|hacks?|tricks|pointers|anything (i|we) should know|things to know"
              r"|keep in mind|make the most of|best practices"),
 ]
@@ -165,9 +165,10 @@ GENERIC = frozenset(("tips", "first_time"))
 SITUATIONAL = ("motion_sickness", "ears", "pets", "kids", "luggage", "weather", "safety", "first_time", "security", "eco",
                "sleep", "packing", "productive", "food")
 
-# Aspects read only from the ask clause, never from the context. "Walking more instead of driving.
-# How many steps a day?" has already chosen; it is not asking for alternatives to driving.
-ASK_ONLY = frozenset(("decide", "opinion", "alternatives"))
+# Aspects read only from the ask clause, never from the context. Not "alternatives": "I'm looking
+# for an alternative to driving. What options do I have?" asks for them in the context (val -0.005
+# when it was read from the ask alone).
+ASK_ONLY = frozenset(("decide", "opinion"))
 
 # Asks other modules answer when no mode has a cell: named in the ask clause with no cell, these
 # end the search instead of falling through to a later aspect. "What size bike does my son need?"
@@ -184,8 +185,9 @@ RECORD_KEYS = [("fastest", r"fastest|quickest"), ("busiest", r"busiest|most crow
 _HEALTH = re.compile(r"\b(pregnan\w*|surgery|blood clots?|ear infection|covid|flu|a cold|heart condition|medical condition)\b")
 # A mode right after these is the one the user is moving away from: "instead of driving".
 _ALT = re.compile(r"\b(instead of|rather than|than|compared (to|with)|versus|vs|switch(ing)? from|moving from|no longer|not"
-                  r"|stop(ped)?|quit|without)( (just|taking|using|driving|riding|owning|having|buying|getting|renting|a|an|the"
-                  r"|my|our))*\s*$")
+                  r"|stop(ped)?|quit|without|over)( (just|taking|using|driving"
+                  r"|riding|owning|having|buying|getting|renting|a|an|the|my|our|regular|normal|conventional|traditional|gas"
+                  r"|standard|ordinary))*\s*$")
 # Facts only a live feed knows: fares, timetables, delays, which line goes where.
 _LIVE = re.compile(r"\b(fares?|timetables?|schedules?|(next|last) (bus|train|tram|ferry|flight|subway|metro|shuttle)"
                    r"|what time (does|is|do)|when (does|is|do) the (next|last|first)|running (late|on time|today|now)|on time"

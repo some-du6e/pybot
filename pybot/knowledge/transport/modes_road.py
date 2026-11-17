@@ -41,12 +41,17 @@ MODES = [
              r"warrant(y|ies)|service contracts?", r"premium (gas|fuel|gasoline|unleaded)|octane|regular (gas|unleaded)",
              r"gas mileage|fuel (economy|efficient|efficiency|consumption)|mpg|miles per gallon|good on gas"
              r"|(save|saving) (\w+ )?(on )?(gas|fuel)|use less (gas|fuel)",
-             r"sell(s|ing)? (my|our|the|this|his|her|a|an) (\w+ )?(car|cars|vehicle|truck|suv)|trade ?ins?"
-             r"|trading (it |my car |our car )?in|trade it in|private sale",
              r"how much (should|can|do|would) (i|we) (spend|afford|pay|budget|put down)|(my|a|her|his|their|our) first car"
              r"|how much car (can|should|could|do) (i|we)|afford (a|my|the|our|this) (\w+ )?car|down payment",
+             r"airport parking|park(ing)? (my car )?at the (airport|station|mall|stadium)|parking (lots?|garages?|fees?|rates?"
+             r"|costs?|spots?|spaces?)",
              r"(get|getting|got) (a|my|your|their|his|her) (\w+ )?licen[cs]e|learner s permit|learners permit|learner permit"
              r"|driving age|old enough to drive"],
+     # Selling a car is not owning one (car_buying.py), unless the seller is going car-free.
+     "unless": [r"sell(s|ing)? (my|our|the|this|his|her|a|an) (\w+ )?(car|cars|vehicle|truck|suv)|trade ?ins?"
+                r"|trading (it |my car |our car )?in|trade it in|private sale"],
+     "unless_ok": [r"public (transport|transportation|transit)|transit|car ?free|without a car|rely(ing)? on|give up"
+                   r"|giving up|instead|bikes?|bus|train|subway"],
      "carried": False,
      "cost": "Owning a car costs far more than the gas: in the US the average is around $12,000 a year (about $1,000 a "
              "month) once you add depreciation, insurance, fuel, maintenance, registration and loan interest. A used, "
@@ -136,6 +141,10 @@ MODES = [
                     "the two biggest electric carmakers."}},
 
     {"id": "hybrid",
+     "benefits": "A hybrid uses about 20 to 50% less fuel than a similar gas car, most of all in stop-and-go city "
+                 "driving, because the electric motor handles low speeds and braking recharges the battery. You never "
+                 "plug it in, it keeps the full range of a gas car, and models like the Toyota Prius get about 50 to "
+                 "57 mpg.",
      "battery": "Hybrid batteries usually last 10 to 15 years or 150,000 to 200,000 miles, and makers typically warranty "
                 "them for 8 years or 100,000 miles (10 years in some states). If one does fail, a new or rebuilt pack "
                 "costs roughly $2,000 to $8,000.",

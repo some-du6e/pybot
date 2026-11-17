@@ -17,10 +17,10 @@ ENTRIES = [
                "getting from", "getting to", "transfer", "transfers", "shuttle", "shuttles", "ground transport*"]],
      "not": ["taxi", "taxis", "cab", "cabs", "uber", "lyft", "how early", "arrive", "arrival", "parking", "park",
              "pick up", "pick me up", "pickup", "drop off", "dog", "pet", "kids", "toddler", "baby", "luggage", "bags"],
-     "answers": ["The cheapest way is usually the airport train, subway or express bus, often a few dollars and as "
-                 "fast as a car at rush hour. Shared shuttle vans come next, then rideshare or a taxi, which many "
-                 "airports run at a flat fare to downtown. The airport's website has a ground transportation page "
-                 "listing each option, its price and where to catch it."],
+     "answers": ["An airport train or express bus is usually the cheapest way, often a few dollars, and the quickest "
+                 "at rush hour, while a taxi or rideshare is fastest door to door when the roads are clear; many "
+                 "airports have a flat taxi fare to downtown. The airport's ground transportation page lists every "
+                 "option, its price and where to catch it."],
      "ask": "Which airport is it?"},
     {"id": "transport.around.new_city",
      "any": ["get around", "getting around", "travel around", "way around", "around the city", "around town"],
@@ -131,4 +131,25 @@ ENTRIES = [
                  "just under each ear, and the buckled chin strap leaves room for only one finger underneath. It "
                  "shouldn't shift when you shake your head or push it side to side. Replace it after any crash, or "
                  "every five years or so."]},
+    # weight: the high-speed row's speed cell (0.68) does not say what is being built in the US
+    {"id": "transport.around.us_high_speed_rail",
+     "any": ["high speed rail", "high speed train", "high speed trains", "bullet train", "bullet trains"],
+     "also": [["in the us", "the us", "u s", "usa", "united states", "america", "american", "california", "texas",
+               "las vegas", "projects", "project", "plans", "planned", "being built", "under construction"]],
+     "not": ["japan", "china", "france", "spain", "europe", "germany", "italy", "korea", "uk", "britain"],
+     "weight": 0.1,
+     "answers": ["The US has one near-high-speed line, Amtrak's Acela between Boston, New York and Washington, which "
+                 "reaches 150 mph, with new trains rated for 160. True high-speed lines are being built: California "
+                 "High-Speed Rail, starting in the Central Valley and eventually linking San Francisco and Los Angeles, "
+                 "and Brightline West between Las Vegas and Southern California, aimed at the late 2020s."]},
+    {"id": "transport.around.travel_footprint",
+     "any": ["carbon footprint", "emissions", "eco friendly", "greener", "more sustainably", "sustainable travel",
+             "environmentally friendly", "green travel", "climate friendly", "lower carbon", "low carbon"],
+     "also": [["travel", "traveling", "travelling", "trip", "trips", "vacation", "vacations", "commute", "commuting",
+               "flying", "get around", "getting around", "transportation", "transport"]],
+     "not": ["home", "house", "diet", "food", "fashion", "clothes", "clothing", "laundry", "garden", "school"],
+     "answers": ["Flying is usually the biggest piece, so take the train or bus for trips under about 500 miles, and when "
+                 "you do fly, go economy and nonstop. For everyday trips, walking, cycling, transit and carpooling cut "
+                 "emissions the most, an EV or hybrid helps if you drive, and packing light helps too."],
+     "ask": ""},
 ]

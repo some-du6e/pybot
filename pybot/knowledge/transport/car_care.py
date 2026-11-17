@@ -107,11 +107,23 @@ ENTRIES = [
     {"id": "transport.car_care.winter_prep",
      "any": ["ready for winter", "car for winter", "winterize", "winterizing", "winter prep*", "before winter",
              "prepare my car", "get my car ready", "getting my car ready"],
-     "also": [CAR + ["winter", "cold", "snow"]],
+     "also": [CAR + ["winter", "cold", "snow"], ["winter", "cold", "snow", "freezing", "icy", "ice"]],
      "not": ["house", "home", "garden", "yard", "pipes", "pool", "boat", "rv", "camper"] + NOT_CAR,
      "answers": ["Before winter, have the battery tested, since cold kills weak ones, check the antifreeze and switch "
                  "to winter washer fluid, replace streaky wipers, and check tire tread and pressure, or fit winter "
                  "tires if you get regular snow. Keep an ice scraper, a blanket, a phone charger and a small shovel "
                  "in the car."],
      "ask": "Do you get much snow where you live?"},
+    {"id": "transport.car_care.road_trip_check",
+     "any": ["prepare my car", "prep my car", "get my car ready", "getting my car ready", "car ready", "check my car",
+             "check on my car", "car checked", "inspect my car", "car inspected", "car inspection", "check before",
+             "what should i check"],
+     "also": [["road trip", "road trips", "long drive", "trip", "drive across", "mountains", "mountain", "cross country",
+               "vacation", "holiday"], CAR + ["tires", "oil", "brakes"]],
+     "not": ["winter", "snow", "freezing", "used car", "buying", "buy", "rental", "rent", "flight", "plane", "luggage"],
+     "answers": ["Before a long drive, check the tire pressure and tread, including the spare, the oil and coolant levels, "
+                 "the brakes, wipers and washer fluid, and all the lights. Mountain roads are hardest on brakes and "
+                 "cooling, so have those looked at if they're due, and pack jumper cables, water, a flashlight and a "
+                 "first-aid kit."],
+     "ask": "Where are you headed?"},
 ]

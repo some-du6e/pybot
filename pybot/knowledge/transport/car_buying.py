@@ -56,7 +56,9 @@ ENTRIES = [
              "sell the car", "selling the car", "sell our car", "trade in", "trade it in", "trading in", "private sale",
              "what is my car worth", "how much is my car worth", "value of my car"],
      "also": [CAR + ["kelley blue book", "kbb", "carvana", "carmax"]],
-     "not": ["electric", "ev", "insurance"],
+     "not": ["electric", "ev", "insurance", "public transport", "public transportation", "public transit", "transit",
+             "car free", "without a car", "relying", "rely on", "give up", "giving up", "instead", "bike", "bus", "train",
+             "subway"],
      "answers": ["Selling privately usually gets you 10 to 20% more than a dealer trade-in. Look up the value on Kelley "
                  "Blue Book or Edmunds, clean it inside and out, fix small things like bulbs and wipers, gather the "
                  "service records and the title, and take bright photos for the listing. An instant online offer from "
@@ -113,4 +115,14 @@ ENTRIES = [
                  "minivans like the Honda Odyssey or Toyota Sienna easiest with small kids, while a three-row SUV like "
                  "the Kia Telluride or Toyota Highlander suits bigger families."],
      "ask": "How many kids do you have?"},
+    {"id": "transport.car_buying.reliable",
+     "any": ["reliable", "most reliable", "reliability", "dependable", "most dependable", "last the longest",
+             "lasts the longest", "long lasting", "longest lasting", "hold up", "holds up"],
+     "also": [CAR + ["brand", "brands", "make", "makes", "model", "models", "used car", "used cars"]],
+     "not": ["insurance", "insurer", "mechanic", "mechanics", "electric", "ev", "evs", "tires", "battery", "batteries",
+             "rental", "taxi", "uber", "shop"],
+     "answers": ["Toyota and its luxury brand Lexus top most reliability rankings, with Honda, Mazda and Subaru close behind, "
+                 "and Hyundai and Kia have improved a lot. For a used car, models like the Toyota Corolla and Camry, Honda "
+                 "Civic and CR-V, and Mazda3 commonly run well past 150,000 miles with basic maintenance."],
+     "ask": "What's your budget?"},
 ]

@@ -172,6 +172,13 @@ PLACES = [
                     "Hilo."},
 
     {"id": "las_vegas", "names": ["las vegas", "vegas"],
+     "transport": "The Strip is best on foot, with walkways and free trams linking some casinos, plus the Las Vegas "
+                  "Monorail behind the east side and the 24-hour Deuce bus between the Strip and downtown. Rideshares "
+                  "have pickup zones at every casino, and you only need a rental car for trips out to Red Rock, the "
+                  "Hoover Dam or the Grand Canyon.",
+     "transit": "Las Vegas has no subway: there's the Las Vegas Monorail, which runs about 4 miles behind the east "
+                "side of the Strip with seven stations, RTC buses like the 24-hour Deuce, and the Vegas Loop, a "
+                "tunnel under the convention center where Teslas carry riders between stops.",
      "overview": "Las Vegas is a blast. Stay on the Strip for the big shows and fountains, budget for resort "
                  "fees, see a Cirque du Soleil show or a residency, and spend a night on Fremont Street. "
                  "Spring and fall have the best weather, and the Hoover Dam, Red Rock Canyon and the Grand "
@@ -239,6 +246,13 @@ PLACES = [
                   "around traffic and avoid driving at rush hour."},
 
     {"id": "washington_dc", "names": ["washington dc", "washington d c", "dc"],
+     "transport": "Washington's Metro is the easiest way around: six color-coded lines reach the National Mall, Capitol "
+                  "Hill, Arlington and both main airports (Reagan National directly, Dulles on the Silver Line), and "
+                  "you pay by tapping a SmarTrip card or your phone. The Mall itself is best on foot or by Capital "
+                  "Bikeshare, and Metrobus covers spots like Georgetown that have no station.",
+     "transit": "Washington's subway is the Metrorail, usually just called the Metro, run by WMATA: six color-coded "
+                "lines and 98 stations across DC, Maryland and Virginia, opened in 1976. You pay with a SmarTrip card "
+                "or by tapping a phone or contactless bank card, and fares depend on distance and time of day.",
      "overview": "Washington, DC is great for a first visit: walk the National Mall from the Capitol to the "
                  "Lincoln Memorial, spend time in the free Smithsonian museums, and book a Capitol tour ahead."
                  " Get around by Metro, and visit in spring for the cherry blossoms or in fall for mild "
@@ -252,6 +266,14 @@ PLACES = [
                     "Tidal Basin in late March or early April."},
 
     {"id": "chicago", "names": ["chicago"],
+     "transport": "Chicago's 'L' trains and CTA buses cover the city: the Blue Line runs 24 hours to O'Hare and the "
+                  "Orange Line to Midway, and you pay with a Ventra card, the Ventra app or a contactless bank card. "
+                  "Downtown, the Loop and the lakefront are easy on foot or by Divvy bike share, and Metra trains reach "
+                  "the suburbs.",
+     "transit": "Chicago's train system is the 'L', short for elevated, run by the CTA: eight color-coded lines and "
+                "about 145 stations, many on tracks above the streets, including the elevated loop that circles "
+                "downtown. It opened in 1892, one of the oldest rapid-transit systems in the US, and Metra commuter "
+                "rail serves the suburbs.",
      "food": "In Chicago, try deep-dish pizza (Lou Malnati's or Giordano's), an Italian beef sandwich, a "
              "Chicago-style hot dog with all the toppings (no ketchup), Garrett's caramel and cheese popcorn, "
              "and tavern-style thin-crust pizza, the local favourite.",
@@ -262,6 +284,12 @@ PLACES = [
                   "in full swing; June to August is warmest and busiest. Winters are very cold and windy."},
 
     {"id": "new_orleans", "names": ["new orleans", "nola"],
+     "transport": "New Orleans' streetcars are the classic way around: the St. Charles line rolls past the Garden "
+                  "District's mansions, and the Canal and Riverfront lines serve the French Quarter. A Jazzy Pass "
+                  "covers streetcars and buses, the Quarter itself is best on foot, and rideshare is easy at night.",
+     "transit": "New Orleans has no subway, but its streetcars are famous: the St. Charles line, in service since "
+                "1835, is the oldest continuously operating street railway in the world, and the Canal, Riverfront "
+                "and Rampart lines link the French Quarter with Mid-City.",
      "food": "In New Orleans, try beignets at Café du Monde, gumbo, jambalaya, a po'boy sandwich, crawfish "
              "étouffée, red beans and rice, chargrilled oysters and a muffuletta. Finish with bananas Foster "
              "or a Sazerac.",
@@ -307,6 +335,13 @@ PLACES = [
                   "around Fairbanks."},
 
     {"id": "miami", "names": ["miami", "florida keys", "key west"],
+     "transport": "Miami is spread out, so most visitors use Uber, Lyft or a rental car, but Metrorail links the "
+                  "airport with downtown and the free Metromover loops around downtown and Brickell. Miami Beach has "
+                  "free trolleys and an easy beachfront walk, and the Brightline train runs up the coast to Fort "
+                  "Lauderdale, West Palm Beach and Orlando.",
+     "transit": "Miami's train system is Metrorail, an elevated line with two overlapping routes and 23 stations from "
+                "the airport and Hialeah through downtown to Dadeland. The free, driverless Metromover circles "
+                "downtown and Brickell, and Tri-Rail commuter trains run up to Palm Beach County.",
      "attractions": "Miami's highlights are South Beach and the Art Deco Historic District, the Wynwood Walls "
                     "street art, Little Havana's Calle Ocho, Vizcaya Museum and Gardens, an airboat ride in the "
                     "Everglades, and a drive down to Key West.",
@@ -370,6 +405,13 @@ PLACES = [
                   "(sargassum) can wash up on the beaches from about May to September."},
 
     {"id": "mexico_city", "names": ["mexico city", "cdmx"], "parent": "mexico",
+     "transport": "Mexico City's Metro is cheap and covers most of the city, with 12 lines and a flat fare of a few "
+                  "pesos, though it gets very crowded at rush hour; the Metrobus rapid buses run along big avenues like "
+                  "Insurgentes and Reforma. Use Uber, DiDi or an authorized sitio taxi rather than hailing one, and "
+                  "explore Roma, Condesa and the Centro on foot.",
+     "transit": "Mexico City's subway is the Metro, opened in 1969: 12 lines and 195 stations carry over 4 million "
+                "riders a day, one of the busiest systems in the world. Every station has its own picture icon so "
+                "riders can find their way without reading, and a ride costs a flat 5 pesos.",
      "overview": "Mexico City is a fantastic food and culture trip. Stay in Roma or Condesa, see the Zócalo "
                  "and the Anthropology Museum, book Frida Kahlo's Blue House ahead, take a day trip to "
                  "Teotihuacán, and eat tacos at every chance. Use Uber, drink bottled water, and pack layers "

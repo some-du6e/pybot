@@ -518,8 +518,10 @@ SENSES = [
         r"@ (?:breaker|breakers|training|workout|workouts|class|classes|board|boards)",
         r"(?:racing|race|f1|comedy|lecture|speaking|festival|tour|tourist|gym|weights|weight|exercise) @",
     )),
-    # Tripping a breaker, tripping over: not a trip.
+    # Tripping a breaker, tripping over: not a trip. "a road trip and ..." is still a trip.
     ("trip trips tripped tripping", ("travel.", "transport."), (
+        r"(?<!road )(?<!day )(?<!field )(?<!business )(?<!camping )(?<!fishing )(?<!school )(?<!ski )(?<!weekend )"
+        r"(?<!family )(?<!class )(?<!work )(?<!a )(?<!my )(?<!our )(?<!the )(?<!this )(?<!that )(?<!your )"
         r"@ (?:and|over|on|up)(?! (?:to|for|from|with|at|in|abroad|planning|plans|plan|ideas|itinerary"
         r"|budget|the coast|the beach|the mountains|the lake|a road|my|our|your|his|her|their|a|an|the))",
         r"(?:breaker|breakers|circuit|circuits|gfci|fuse|outlet) (?:keeps |kept |that keeps |is |has )?@",

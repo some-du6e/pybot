@@ -43,4 +43,21 @@ ENTRIES = [
                  "for check-in. You usually can't stay on the car deck during the crossing, so take what you need "
                  "upstairs with you."],
      "ask": ""},
+    {"id": "transport.riding.cruise_destinations",
+     "any": ["destination", "destinations", "where to go", "where should i go", "best places", "places to go",
+             "itinerary", "itineraries", "routes", "where do cruises go"],
+     "also": [["cruise", "cruises", "cruising"]],
+     "not": ["river cruise*", "line", "lines", "kids", "family", "families", "cheap", "cheapest", "budget"],
+     "answers": ["The most popular cruise destinations are the Caribbean and the Bahamas, sailed year-round, then the "
+                 "Mediterranean, Alaska's Inside Passage from May to September, Mexico's Pacific coast, Northern Europe "
+                 "and the Norwegian fjords, and Hawaii. The Caribbean makes the easiest first cruise, while Alaska and the "
+                 "fjords are the most scenic."],
+     "ask": "Have you cruised before?"},
+    {"id": "transport.riding.sailing_upwind",
+     "any": ["against the wind", "into the wind", "upwind", "sail upwind", "tacking", "tack"],
+     "also": [["sail", "sails", "sailing", "sailboat", "sailboats", "boat", "boats", "yacht", "yachts"]],
+     "answers": ["A sailboat can't sail straight into the wind, but it can sail at about 45 degrees to it: the curved sail "
+                 "works like an airplane wing, so air flowing around it creates a force that pulls the boat forward and "
+                 "sideways, and the keel underneath resists the sideways push. To reach a point upwind, sailors zigzag "
+                 "back and forth, which is called tacking."]},
 ]

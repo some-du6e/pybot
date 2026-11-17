@@ -125,6 +125,13 @@ PLACES = [
              "try a shojin ryori Buddhist vegetarian lunch at a temple in Arashiyama."},
 
     {"id": "osaka", "names": ["osaka"], "parent": "japan",
+     "transport": "Osaka is easy by train: the Osaka Metro's Midosuji Line runs through Umeda, Shinsaibashi and Namba, "
+                  "and the JR Osaka Loop Line circles the center, with the JR Pass covering JR lines. Tap an ICOCA or "
+                  "other IC card, or your phone, at the gates, and Kyoto, Nara and Kobe are all under an hour away by "
+                  "train.",
+     "transit": "Osaka's subway is the Osaka Metro: eight subway lines plus the New Tram, the busiest being the "
+                "Midosuji Line through Umeda, Shinsaibashi and Namba, while JR West's Osaka Loop Line circles the "
+                "center above ground. Pay with an ICOCA or any Japanese IC card.",
      "overview": "Osaka is fun and food-obsessed: base yourself around Namba or Umeda, eat takoyaki and "
                  "okonomiyaki in Dotonbori, see Osaka Castle, and use it as a hub for day trips to Kyoto, Nara "
                  "and Himeji.",
@@ -341,6 +348,12 @@ PLACES = [
                   "and rainy, and winter is cold but good for skiing."},
 
     {"id": "singapore", "names": ["singapore"],
+     "transport": "Singapore's MRT trains are clean, cheap and reach almost everywhere, including Changi Airport, and "
+                  "you just tap a contactless bank card or phone at the gates, the same as on the buses. Grab and taxis "
+                  "are reasonably priced, and Marina Bay, Chinatown and Gardens by the Bay are easy to walk between.",
+     "transit": "Singapore's train system is the MRT (Mass Rapid Transit), opened in 1987: six lines and over 140 "
+                "stations, several of them fully driverless, with LRT lines feeding some suburbs. Fares depend on "
+                "distance, and you pay by tapping a contactless card or phone.",
      "attractions": "Singapore's highlights are Gardens by the Bay and its Supertree light show, Marina Bay "
                     "Sands, hawker centres like Maxwell and Lau Pa Sat, Sentosa Island, the Singapore Zoo and "
                     "Night Safari, Chinatown and Little India, and the indoor waterfall at Jewel Changi Airport.",
@@ -348,6 +361,13 @@ PLACES = [
              "teow, satay and kaya toast for breakfast. Maxwell, Lau Pa Sat and Newton are great places to start."},
 
     {"id": "dubai", "names": ["dubai", "abu dhabi"],
+     "transport": "The Dubai Metro's Red Line is the cheapest way around, running from the airport past Downtown and "
+                  "the Burj Khalifa to Dubai Marina, with a women-and-children carriage and a Gold Class car; pay with "
+                  "a Nol card. Taxis, Careem and Uber are affordable for everything else, since summer heat makes "
+                  "walking hard.",
+     "transit": "Dubai's subway is the Dubai Metro, opened in 2009: its driverless Red and Green lines run mostly on "
+                "elevated tracks, and the Red Line is one of the longest driverless metro lines in the world. Riders "
+                "pay with a Nol card, and a tram serves the Dubai Marina area.",
      "overview": "Dubai is a great winter getaway. Book the Burj Khalifa at sunset, do a desert safari, "
                  "explore the old souks by abra, and spend a day at the beach or a waterpark. Visit between "
                  "November and March, and dress modestly in malls and the old town.",

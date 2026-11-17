@@ -297,4 +297,47 @@ ENTRIES = [
                  "the spare tire and jack, and add jumper cables, plus an ice scraper in winter. A small trash bag and "
                  "wet wipes keep the car livable."],
      "ask": "Where are you headed?"},
+    {"id": "transport.driving.airport_parking",
+     "any": ["airport parking", "park at the airport", "parking at the airport", "park my car at the airport",
+             "leave my car at the airport", "airport parking lot*", "airport garage*", "long term parking"],
+     "answers": ["Airport parking usually costs about $10 to $25 a day in economy or long-term lots and $30 to $50 or more "
+                 "in garages next to the terminal at big airports. Booking online ahead, or using an off-site lot with a "
+                 "free shuttle, saves the most, and for a long trip a rideshare or train both ways can cost less."],
+     "ask": "How long will you be away?"},
+    {"id": "transport.driving.road_trip_breaks",
+     "any": ["how often should i stop", "how often should we stop", "how often to stop", "stop to rest", "take breaks",
+             "take a break", "rest stop", "rest stops", "how often should i take a break", "how many breaks",
+             "stop and rest", "breaks on a road trip", "breaks while driving"],
+     "also": [["road trip", "road trips", "long drive", "driving", "drive", "behind the wheel"]],
+     "not": ["work", "studying", "study", "computer", "screen", "gym", "workout", "kids", "baby", "toddler", "dog", "pet"],
+     "answers": ["Stop every 2 hours or about 100 to 150 miles for at least 15 minutes, to stretch, use the restroom and "
+                 "refocus, and take a longer break for meals. Swap drivers at stops if you can, and pull over right away "
+                 "if you're yawning, your eyelids feel heavy or you drift in your lane."],
+     "ask": ""},
+    # weight: weekend-getaway lists (0.60) answer "a scenic drive for a weekend trip" with places, not drives
+    {"id": "transport.driving.scenic_drives",
+     "any": ["scenic drive", "scenic drives", "scenic road", "scenic roads", "scenic route", "scenic routes",
+             "beautiful drive*", "prettiest drive*", "most beautiful road*", "best drives", "scenic road trip*",
+             "pretty drive*", "beautiful road trip*"],
+     "not": ["train", "trains", "rail", "railway", "bike", "bikes", "cycling", "walk", "walking", "hike", "hiking",
+             "near me", "nearby"],
+     "weight": 0.15,
+     "answers": ["Famous scenic drives include California's Pacific Coast Highway from San Francisco to Big Sur, the Blue "
+                 "Ridge Parkway through Virginia and North Carolina, Going-to-the-Sun Road in Glacier National Park and "
+                 "the Overseas Highway across the Florida Keys. Abroad, try Australia's Great Ocean Road, Iceland's Ring "
+                 "Road or Italy's Amalfi Coast."],
+     "ask": "Which part of the country are you in?"},
+    {"id": "transport.driving.city_parking",
+     "any": ["parking", "park my car", "parking spot", "parking spots", "parking space", "parking spaces", "place to park",
+             "where to park", "find parking", "find a spot", "spot to park", "park downtown", "park in the city"],
+     "also": [["downtown", "city center", "city centre", "in the city", "in town", "midtown", "the city", "busy city",
+               "concert", "game", "stadium", "event"]],
+     "not": ["airport", "mall", "hill", "parallel", "tight", "back into", "ticket", "fine", "tickets", "fines", "hospital",
+             "apartment", "garage door", "rental", "disabled", "handicap*", "bike", "bikes", "park and ride",
+             "amusement park", "theme park", "national park", "dog park"],
+     "answers": ["In a busy downtown, book a garage ahead in an app like SpotHero or ParkWhiz, which is often cheaper than "
+                 "the drive-up rate, or use the city's parking app to find and pay for street meters. Arriving before "
+                 "9 a.m. or after the evening rush makes it far easier, and parking a few blocks out, or at a park and "
+                 "ride, and walking in saves money."],
+     "ask": ""},
 ]

@@ -47,4 +47,18 @@ ENTRIES = [
      "answers": ["Most cars are most efficient at about 45 to 60 mph (70 to 95 km/h) in top gear. Above that, drag rises "
                  "fast: each 5 mph over 50 costs roughly 7% in fuel, so cruising at 65 instead of 75 saves around 10 to "
                  "15%. Steady speeds help too, so use cruise control on flat highways."]},
+    # weight: the ev row's charging cell (0.68 to 0.72) explains charger levels, not where to find one
+    {"id": "transport.fuel.find_chargers",
+     "any": ["charging station", "charging stations", "charger", "chargers", "places to charge", "where to charge",
+             "where can i charge", "find a charger", "public charging", "fast charger", "fast chargers", "supercharger",
+             "superchargers"],
+     "also": [["find", "where", "locate", "near me", "nearby", "app", "apps", "map", "maps", "on the road", "road trip",
+               "available"]],
+     "not": ["phone", "phones", "laptop", "battery pack", "power bank", "scooter", "bike", "e bike", "wireless", "usb",
+             "watch", "install", "installing", "at home", "home charger", "cost", "costs", "how much"],
+     "weight": 0.1,
+     "answers": ["Apps like PlugShare, ChargePoint and Google Maps show nearby chargers with their plug types, prices and "
+                 "live availability, and most EVs' built-in navigation plans fast-charging stops on long trips. Most "
+                 "charging happens at home overnight, though, and many workplaces, grocery stores, malls and hotels have "
+                 "Level 2 chargers too."]},
 ]

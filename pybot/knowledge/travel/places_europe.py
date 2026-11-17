@@ -345,6 +345,10 @@ PLACES = [
                   "the traghetto gondola ferries cross the Grand Canal for a couple of euros."},
 
     {"id": "florence", "names": ["florence", "tuscany"], "parent": "italy", "ambiguous": True,
+     "transport": "Florence's historic center is compact and mostly car-free, so walk: the Duomo, the Uffizi and the "
+                  "Ponte Vecchio are 10 to 15 minutes apart. A tram links Santa Maria Novella station with the airport, "
+                  "trains reach Pisa and Rome easily, and don't drive into the center, where camera-enforced ZTL zones "
+                  "fine visitors' cars.",
      "not": ["florence nightingale", "florence and the machine"],
      "overview": "Florence is a gem. Book the Uffizi, the Accademia and the Duomo climb ahead, stay in the "
                  "walkable centre, and save an evening for sunset at Piazzale Michelangelo. It's a great base for "
@@ -411,6 +415,13 @@ PLACES = [
                "bag in front, and never leave things unattended on the sand."},
 
     {"id": "madrid", "names": ["madrid"], "parent": "spain", "not": ["real madrid", "atletico madrid"],
+     "transport": "Madrid's Metro is fast and cheap, with 12 lines plus a short shuttle, and Line 8 runs to every "
+                  "airport terminal; a 10-trip ticket or a tourist pass on a reloadable card saves money. The center, "
+                  "from the Puerta del Sol to the Prado and Retiro Park, is very walkable, and taxis are reasonably "
+                  "priced.",
+     "transit": "Madrid's subway is the Metro de Madrid, opened in 1919: 12 lines plus a short shuttle and about 300 "
+                "stations make it one of the largest metro networks in Europe, and Cercanias commuter trains add "
+                "another layer.",
      "overview": "Madrid is a great pick: see the Prado and Retiro Park, eat churros at San Ginés and tapas in "
                  "La Latina, and stay near Sol or Huertas to walk everywhere. Toledo and Segovia make excellent "
                  "day trips by train.",
@@ -506,6 +517,12 @@ PLACES = [
                   "mountain railways; for fewer trips, a Half Fare Card often saves more."},
 
     {"id": "prague", "names": ["prague", "czech republic", "czechia"],
+     "transport": "Prague's metro, trams and buses share one ticket system, and a 24- or 72-hour pass is cheap; buy it "
+                  "in the PID Litacka app or at machines, and validate paper tickets before boarding. The old town is "
+                  "best on foot, tram 22 is a scenic ride up to the castle, and buses link the airport to the metro.",
+     "transit": "Prague's subway is the Prague Metro, opened in 1974, with three lines, A (green), B (yellow) and C "
+                "(red), and 61 stations. It shares tickets with the city's tram network, one of the largest in the "
+                "world.",
      "attractions": "Prague's highlights are the Charles Bridge (go early to beat the crowds), Prague Castle and "
                     "St. Vitus Cathedral, Old Town Square and its astronomical clock, the Jewish Quarter, and the "
                     "view from Petřín Hill. It's compact, walkable and good value.",
@@ -616,6 +633,14 @@ PLACES = [
                  "10 to 14 days."},
 
     {"id": "istanbul", "names": ["istanbul", "cappadocia"],
+     "transport": "Get an Istanbulkart, a refillable card for the metro, trams, buses, the Marmaray trains under the "
+                  "Bosphorus and the ferries between the European and Asian sides, which double as a cheap scenic "
+                  "cruise. The T1 tram links Sultanahmet with the Grand Bazaar and Kabatas, and traffic is heavy, so "
+                  "rail beats taxis at rush hour.",
+     "transit": "Istanbul's rail system combines the Istanbul Metro, about a dozen lines on both sides of the city, "
+                "with the Marmaray line, which crosses under the Bosphorus in an undersea tunnel, plus trams, "
+                "funiculars and ferries. Its Tunel, opened in 1875, is the world's second-oldest underground railway "
+                "after London's.",
      "attractions": "Istanbul's highlights are the Hagia Sophia, the Blue Mosque, Topkapı Palace, the Basilica "
                     "Cistern, the Grand Bazaar and the Spice Bazaar, and a ferry ride on the Bosphorus between "
                     "Europe and Asia. Elsewhere in Turkey, Cappadocia's hot-air balloons and the ruins of Ephesus "
