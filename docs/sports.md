@@ -117,3 +117,16 @@ Terms and fallback rows (task #287):
   changed count and category): sports.olympics gets a definition ask (Sports) and a fact ask (sports and exercise),
   sports.basketball a `fact` ask and an `opinion` ask, sports.hockey a definition or used-for ask. The Olympic
   terms answered the Sports one (+0.76 on that prompt); the hockey terms did not touch theirs.
+- `facts` rows (`knowledge/sports/facts_basketball.py`, `facts_hockey.py`, `facts_olympics.py`): (regexes, answer)
+  for one narrow fact (tallest, most rebounds, first champion, playoff format, overtime, octopus, longest Olympic
+  race, first women, why every four years). They match the ask clause and win before the aspect cells, which buried
+  or missed these ("most rebounds in NBA history" got the origin cell). Skipped when an athlete or team is named, or
+  for live asks. None of them changed a dev or val reply: they are for gold.
+- "What's the most important thing to focus on?", "What's the first step?" are `beginner`; "What's the hardest
+  part?" is `learn_time` (its cells say what takes longest). `beginner_more.py` adds beginner cells for ten sports
+  that had none (badminton, softball, lacrosse, field hockey, netball, handball, water polo, cheerleading,
+  trampolining, olympics). No dev or val change either.
+- Opinion asks (`knowledge/sports/opinions.py`): `fav_player`, `fav_team`, `take` ("What do you think of cricket?",
+  only when the object is the sport itself) and olympics' `fav_event`; a pick with one reason and the question back.
+  Sports without a cell get their goat or teams cell after "Hard to pick just one, but". This moved the val
+  basketball opinion prompt from about 0.5 to about 0.8.
