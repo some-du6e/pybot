@@ -143,6 +143,9 @@ _CONTEXT_TRAIL = re.compile(r"(?:\s+(?:in school|at school|in class|in my class|
 _SUBJECT_TRAIL = re.compile(r" (?:in|for) (?:my |our )?(?:science|biology|chemistry|physics|math|maths|algebra|geometry|"
                             r"calculus|statistics|graphing|history|geography|english|grammar|literature|art|music|"
                             r"economics|spanish|french|computer science)(?: class| lessons?| homework)?$")
+# A sport word in front of one of its terms: "a hockey goalie", "a basketball rebound", "an nba referee".
+_SPORT_WORD = frozenset("hockey nhl basketball nba wnba soccer football nfl baseball mlb softball tennis golf cricket "
+                        "rugby volleyball lacrosse boxing".split())
 # Generic last words dropped when the whole phrase is not a name: "park and ride options", "hiit workouts".
 _HEAD_NOUN = re.compile(r" (?:options?|services?|programs?|programmes?|apps?|methods?|techniques?|systems?|"
                         r"platforms?|classes|class|lessons?|workouts?|exercises?|sessions?|things?|stuff|concept|"
@@ -250,6 +253,13 @@ class Glossary(object):
         t = self._pick(s, wordset)
         if t:
             return t, 0.78
+        sport, _, rest = s.partition(" ")
+        if sport in _SPORT_WORD and rest:
+            # "What does a hockey goalie do?": the sport word qualifies a term of that sport, so only an
+            # entry about that sport answers ("a hockey period" must not get the punctuation mark).
+            t = self._pick(rest, wordset)
+            if t and (sport in t.sense or sport in normalize(t.definition).split()):
+                return t, 0.74
         m = _QUALIFIER.search(" " + s + " ") if qualifiers else None
         if m and m.start() > 0:
             head = _TRAIL.sub("", s[:m.start() - 1].strip())

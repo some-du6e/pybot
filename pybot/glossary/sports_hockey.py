@@ -83,7 +83,29 @@ TERMS = [
             "scored. The high slot is farther out, near the top of the circles."},
     {"term": "puck", "aka": ["hockey puck"],
      "def": "A hockey puck is a hard disc of vulcanized rubber, 3 inches across, 1 inch thick and about 6 ounces. "
-            "Pucks are frozen before NHL games so they slide faster and bounce less."},
+            "Pucks are frozen before NHL games so they slide faster and bounce less.",
+     "use": "The puck is what hockey players pass and shoot instead of a ball: the hard rubber disc slides fast on "
+            "the ice, and getting it into the other team's net scores a goal."},
+    {"term": "hockey stick", "aka": ["hockey sticks"],
+     "def": "A hockey stick is a long shaft with a flat, angled blade used to carry, pass and shoot the puck. Most "
+            "are carbon composite now, and players choose a left or right curve and a flex to suit them.",
+     "use": "A hockey stick is used to carry, pass and shoot the puck, and to block passes and poke the puck away "
+            "on defense."},
+    {"term": "hockey skates", "aka": ["hockey skate", "ice hockey skates"],
+     "def": "Hockey skates have a stiff, protective boot and a short, curved steel blade that lets players turn, stop "
+            "and speed up quickly, unlike figure skates, which have longer blades with toe picks."},
+    {"term": "penalty", "aka": ["penalties"], "sense": _HOCKEY,
+     "def": "In hockey a penalty sends a player to the penalty box, usually for two minutes for a minor like tripping "
+            "or hooking, or five for a major like fighting, and the other team gets a power play while they're "
+            "short-handed."},
+    {"term": "goal", "aka": ["goals"], "sense": ["hockey", "nhl", "puck", "pucks", "rink"],
+     "def": "In hockey a goal counts when the whole puck crosses the goal line between the posts and under the "
+            "crossbar. Each goal is worth one, and a player who scores three in a game has a hat trick."},
+    {"term": "iihf world championship", "aka": ["world championship", "world championships", "hockey worlds",
+                                                "ice hockey world championship"],
+     "sense": _HOCKEY,
+     "def": "The IIHF World Championship is the top yearly international men's hockey tournament, played each May by "
+            "16 nations while the NHL playoffs go on. Canada has won it the most."},
     {"term": "zamboni", "aka": ["ice resurfacer", "ice resurfacing machine"],
      "def": "A Zamboni is the machine that resurfaces the ice between periods: it shaves off the rough top layer, "
             "collects the snow and spreads a thin film of warm water that freezes smooth. Frank Zamboni invented it "
@@ -312,4 +334,48 @@ TERMS = [
                                            "4 nations"],
      "def": "The 4 Nations Face-Off was a February 2025 NHL tournament between Canada, the United States, Sweden and "
             "Finland. Canada beat the US 3-2 in overtime in the final in Boston."},
+    # ---- Levels, leagues and the clock ----
+    {"term": "period", "aka": ["periods"], "sense": _HOCKEY,
+     "def": "A hockey game has three periods of 20 minutes of playing time each, and since the clock stops whenever "
+            "play does, a period takes about 35 to 40 minutes in real time. Teams switch ends after each one."},
+    {"term": "intermission", "aka": ["intermissions"], "sense": _HOCKEY,
+     "def": "An intermission is the break between hockey periods, about 17 minutes in the NHL, when the ice is "
+            "resurfaced and the teams rest in the locker room."},
+    {"term": "pwhl", "aka": ["professional women's hockey league", "professional womens hockey league"],
+     "def": "The PWHL, the Professional Women's Hockey League, began in January 2024 with six teams in Canada and "
+            "the US and grew to eight in 2025. Its champion wins the Walter Cup, which the Minnesota Frost won in "
+            "each of the first two seasons."},
+    {"term": "junior hockey", "aka": ["major junior hockey", "major junior"],
+     "def": "Junior hockey is for players aged about 16 to 20 and the main road to the NHL: the OHL, WHL and QMJHL in "
+            "Canada and the USHL in the US are the top levels, and Canada's major junior champion wins the Memorial "
+            "Cup."},
+    {"term": "chl", "aka": ["canadian hockey league"],
+     "def": "The CHL, the Canadian Hockey League, groups Canada's three major junior leagues, the OHL, WHL and QMJHL, "
+            "where many future NHL stars play from about 16 to 20. Its champion wins the Memorial Cup."},
+    {"term": "ohl", "aka": ["ontario hockey league"],
+     "def": "The OHL, the Ontario Hockey League, is one of Canada's three major junior leagues, for players about 16 "
+            "to 20, and a top source of NHL players, like Connor McDavid."},
+    {"term": "memorial cup",
+     "def": "The Memorial Cup is the championship of Canadian major junior hockey, played each spring between the "
+            "OHL, WHL and QMJHL champions and a host team."},
+    {"term": "echl",
+     "def": "The ECHL is the professional hockey league a level below the AHL in North America, where NHL teams send "
+            "some prospects to develop."},
+    {"term": "pond hockey",
+     "def": "Pond hockey is informal outdoor hockey on a frozen pond or lake, usually with small nets, no goalies, no "
+            "checking and no slap shots. Many towns hold pond hockey tournaments in winter."},
+    {"term": "beer league", "aka": ["beer league hockey", "beer leagues"], "sense": _HOCKEY + ["adult", "league"],
+     "def": "Beer league is the nickname for adult recreational hockey, where friends play for fun, often late at "
+            "night, with no checking and a drink in the locker room afterward."},
+    {"term": "stick and puck", "aka": ["stick and puck session", "stick and pucks", "stick n puck"],
+     "def": "Stick and puck is a rink session where players skate with sticks and pucks to practice on their own, "
+            "with no games or coaches. Rinks charge a small fee and usually require a helmet."},
+    {"term": "travel hockey", "aka": ["aaa hockey", "rep hockey", "travel team hockey", "aa hockey"],
+     "def": "Travel hockey is competitive youth hockey: players try out for a team that plays other towns and "
+            "tournaments, at levels from A up to AAA, the highest. It costs more and takes more time than house "
+            "league."},
+    {"term": "house league", "aka": ["house league hockey", "rec hockey", "recreational hockey"],
+     "sense": _HOCKEY + ["league", "youth", "kids"],
+     "def": "House league is local recreational youth hockey where every player gets a spot and teams play within the "
+            "same rink or town, with the focus on fun and development rather than travel."},
 ]

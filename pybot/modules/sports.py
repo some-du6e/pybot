@@ -198,7 +198,7 @@ ASPECTS = [
                  r"(perfect|maximum|highest possible|best possible|max) (score|game|break|round|mark)"]),
     ("rules", [r"(basic|main|key|simple|important|official|general|major) rules", r"rules", r"how (do|does|can|would) (you|one|people|they|it) play\b",
                r"how is (it|\w+) played", r"how to play", r"how (does|do) (it|the game|a game|the sport|this sport|that sport) work",
-               r"(explain|understand) (the )?(game|sport|basics)", r"what (is|are) the (basics|objective|goal|aim|point|object) (of|in)",
+               r"(explain|understand) (the )?(game|sport|basics)", r"what (is|are) the (basics|objective|goal|aim|point|object|purpose) (of|in)",
                r"object of the game", r"what are you (supposed|trying) to do", r"\bfouls?\b", r"(most )?important rule"]),
     ("origin", [r"who (invented|created|came up with|founded|started|made up|developed)",
                 r"how long (has|have) (it|they|\w+)( \w+)? (been (played|around)|existed)",
