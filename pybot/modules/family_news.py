@@ -71,14 +71,16 @@ _KINDS = [
     ("visit", re.compile(r"\b(?:visiting|coming to visit|coming to stay|coming over|in town|staying with us|"
                          r"staying with me|coming home)\b|\bcoming (?:over )?for (?:thanksgiving|christmas|easter|"
                          r"the holidays|dinner|the weekend|a visit|a week)\b")),
-    ("moving", re.compile(r"\b(?:moving to|are moving|is moving|moving away|moved to|moved away|relocating)\b")),
-    ("big_family", re.compile(r"\b(?:big family|large family|huge family|big extended family|(?:lots|a lot|tons) of "
+    ("moving", re.compile(r"\b(?:moving to|are moving(?! in with)|is moving(?! in with)|moving away|moved to|"
+                         r"moved away|relocating)\b")),
+    ("big_family", re.compile(r"\b(?:big family|large family|huge family|big extended family|(?:lots|a lot|tons|a ton|loads) of "
                               r"(?:cousins|aunts|uncles|siblings|relatives|brothers|sisters|nieces|nephews)|"
                               r"(?:many|so many) (?:cousins|aunts|uncles|siblings|relatives)|"
                               r"\d+ (?:siblings|cousins|brothers|sisters|aunts|uncles)|"
                               r"(?:two|three|four|five|six|seven|eight|nine|ten) (?:older |younger |little |big )?"
                               r"(?:siblings|brothers|sisters|cousins)|"
-                              r"(?:youngest|oldest|eldest|middle) (?:of|child|kid|sibling|one)|only child)\b")),
+                              r"(?:youngest|oldest|eldest|middle) (?:of|child|kid|sibling|one)|only child|"
+                              r"(?:my|our) family is (?:really |very |pretty |quite |so |super )?(?:big|large|huge))\b")),
 ]
 # The user is one of the couple ("my wife and I just got married", "we got engaged").
 _US = re.compile(r"\b(?:and i|we|i) (?:just |finally |recently )?(?:got|are|am|were|have|is) ?(?:getting )?"
@@ -90,6 +92,8 @@ _OPENER = re.compile(r"^(?:guess what|you know what|big news|great news|good new
                      r" ?[?!.,]? ?")
 # "My grandma is teaching me how to knit" shares news; its "how" is no question.
 _TAUGHT_HOW = re.compile(r"\b(?:teaching|taught|teaches|showing|showed|shows) me how to\b")
+_PET_FAMILY = re.compile(r"\b(?:is|are) (?:also |really |definitely )?(?:part of|a member of|members of|one of) (?:the|our|"
+                         r"my) family\b|\b(?:is|are) (?:like )?family (?:too|to us|to me)\b")
 _THINKING = re.compile(r"\b(?:thinking about|been thinking about|thinking of|miss|missing) (?:my|our) family\b")
 
 
@@ -202,6 +206,9 @@ def _reply(kind, text):
             return ("How lovely to have so many %s! They can be a wonderful source of support, fun and family "
                     "stories, and a big extended family usually means lively holidays. Is there one you're especially "
                     "close to?" % named)
+        if re.search(r"\b(?:nieces|nephews)\b", text):
+            return ("How fun to have so many nieces and nephews! You get all the fun of kids with fewer of the rules, "
+                    "and the time you spend with them is something they'll remember. Do you see them often?")
         if re.search(r"\bcousins\b", text):
             return ("How fun to have so many cousins! They often turn into lifelong friends, and big families make "
                     "for lively get-togethers. Do you all see each other often?")
@@ -220,7 +227,9 @@ class FamilyNews(object):
         aunts uncles relatives youngest oldest eldest middle grandchild grandbaby grandson granddaughter steps
         tooth eloped laws coming stay staying visit child only twin twins adopted adopting adopt stepdad stepmom
         stepfather stepmother stepbrother stepsister stepbrothers stepsisters stepsiblings stepparent anniversary
-        reunion gave welcomed""".split())
+        reunion gave welcomed nieces nephews grandkids grandchildren sons daughters kid mama papa
+        mom's mum's mother's dad's father's sister's brother's grandma's grandpa's grandmother's grandfather's
+        aunt's uncle's cousin's son's daughter's husband's wife's partner's family's niece's nephew's""".split())
     priority = 2
 
     def propose(self, turn, ctx):
@@ -229,7 +238,15 @@ class FamilyNews(object):
             return []
         if "?" in text:
             return []
-        if _NEED.search(_TAUGHT_HOW.sub(" ", text)) or (_PET.search(text) and not _WHO.search(text)):
+        if _NEED.search(_TAUGHT_HOW.sub(" ", text)):
+            return []
+        if _PET.search(text) and (_PET_FAMILY.search(text) or not _WHO.search(text)):
+            if _PET_FAMILY.search(text) and not _WORRY.search(text):
+                pet = _PET.search(text).group(0)
+                ask = ("What are their names?" if pet.endswith("s") and pet not in ("fish", "guinea pig")
+                       else "What's your %s's name?" % pet)
+                return [Candidate("Pets really are family! They're there for every high and low, and they love you no "
+                                  "matter what. %s" % ask, 0.8, self.name, "family_news.pet_family")]
             return []
         for kind, rx in _KINDS:
             if rx.search(text):
