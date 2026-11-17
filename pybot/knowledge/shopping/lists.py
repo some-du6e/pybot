@@ -35,7 +35,25 @@ def _method(turn, ctx):
             "moment you run out. Check the fridge and pantry before you go so you only buy what's missing.")
 
 
+def _help(turn, ctx):
+    return ("Sure! Start with the meals you're planning this week and anything you've run out of, then add the "
+            "staples: milk, eggs, bread, fruit and vegetables, a protein like chicken, fish or beans, rice or pasta, "
+            "and snacks. Group it by store section so you shop in one pass.")
+
+
 ENTRIES = [
+    {"id": "shopping.list.help",
+     "any": ["help me make a shopping list", "help me make a grocery list", "help me make a list",
+             "help me with a shopping list", "help me with a grocery list", "help me with my shopping list",
+             "help me with my grocery list", "help me write a shopping list", "help me write a grocery list",
+             "help me make my shopping list", "help me make my grocery list", "help me put together a list",
+             "help me put together a shopping list", "make me a shopping list", "make me a grocery list",
+             "write me a shopping list", "write me a grocery list", "help me plan my shopping",
+             "help me plan my grocery"],
+     "not": ["packing list", "to do list", "guest list", "playlist", "bucket list", "wish list", "christmas list",
+             "camping", "trip", "travel", "baby", "college", "dorm", "wedding", "party"],
+     "answers": [_help],
+     "ask": "What meals are you planning this week?"},
     {"id": "shopping.list.method",
      "any": _METHOD,
      "also": [LIST + ["shopping", "grocery shopping", "groceries"]],

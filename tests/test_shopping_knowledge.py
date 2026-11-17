@@ -77,6 +77,13 @@ ROUTES = [
     ("Who pays the shipping when I return a dress I ordered?", "shopping.returns.ask"),
     ("Can I return jeans I already washed?", "shopping.returns.ask"),
     ("Can I take an online order back to the store in person for a refund?", "shopping.returns.ask"),
+    # sale events, comparing prices, list help
+    ("Do stores have good deals on couches over Labor Day weekend? Any good sales?", "shopping.buy.sale_event"),
+    ("Are Boxing Day sales any good for winter coats?", "shopping.buy.sale_event"),
+    ("Thinking of getting a TV soon and want to compare prices across stores. Any advice?",
+     "shopping.buy.compare_prices"),
+    ("How do I find the lowest price on a phone before I buy it?", "shopping.buy.compare_prices"),
+    ("Heading to the supermarket later. Could you help me make a shopping list?", "shopping.list.help"),
     # registries
     ("Where can I find my brother's wedding registry?", "shopping.gift.find_registry"),
     ("We're expecting our first child. What are the must haves for a baby registry?", "shopping.gift.baby_registry"),
@@ -167,6 +174,10 @@ NEAR_MISSES = [
     "How do I file my tax return?",
     "When I return from my trip, how do I get over jet lag?",
     "I need to return my library books. How long can I keep them?",
+    "When is Cyber Monday this year?",
+    "How do I compare prices for flights to Rome?",
+    "What's the best price for a used car?",
+    "Can you help me make a packing list for a beach trip?",
 ]
 
 
@@ -198,6 +209,12 @@ class ShoppingKnowledgeTest(unittest.TestCase):
     def test_registry_answer_names_the_right_person(self):
         self.assertIn("Ask him", self.ask("How do I find my dad's birthday wish list on Amazon?").text)
         self.assertIn("Ask the couple", self.ask("How can I look up a couple's wedding registry?").text)
+
+    def test_sale_event_follows_event_and_kind(self):
+        text = self.ask("Are there any good Memorial Day sales on mattresses?").text
+        self.assertTrue(text.startswith("Yes, Memorial Day weekend"), text)
+        self.assertIn("mattress", text)
+        self.assertIn("Black Friday", self.ask("What kind of Black Friday deals do TVs get?").text)
 
     def test_verdict_leads_yes_no_asks(self):
         self.assertTrue(self.ask("Are outlet malls really cheaper?").text.startswith("Often, but not always"))

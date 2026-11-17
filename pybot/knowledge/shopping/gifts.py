@@ -22,6 +22,10 @@ NOT_GIFT = ["for myself", "treat myself", "myself", "my dog", "my cat", "my pupp
             "for a cat", "grocery", "groceries"]
 
 
+# Rows whose `any` lists the ask ("what should I get") rather than an interest or a kind of person.
+_ASK_ROWS = ("shopping.gift.teacher", "shopping.gift.boss", "shopping.gift.card_ideas")
+
+
 def _interest(id_, phrases, answer, extra_not=(), ask="What's your budget?"):
     return {"id": "shopping.gift." + id_, "any": phrases, "also": [GIFT], "not": NOT_GIFT + list(extra_not),
             "weight": 0.1, "answers": [answer], "ask": ask}
@@ -455,3 +459,13 @@ ENTRIES = [
                  "the store is still around."],
      "ask": ""},
 ]
+
+
+# An interest or recipient row ("loves to read", "teenager", "off to college") is more specific than the rows by
+# relation, coworkers or kids, but the knowledge module ranks entries that touch the ask clause first, so "What can I
+# get my brother? He's obsessed with video games." would pick the brother row. Keep those rows out instead.
+_SPECIFIC = [p for e in ENTRIES if e.get("weight", 0) > 0 and e["id"] not in _ASK_ROWS for p in e["any"]]
+for _e in ENTRIES:
+    if _e["id"] in ("shopping.gift.for_person", "shopping.gift.kids", "shopping.gift.coworker"):
+        _e["not"] = _e["not"] + [p for p in _SPECIFIC if p not in _e["not"]]
+
