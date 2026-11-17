@@ -88,7 +88,8 @@ ENTRIES = [
                "cauliflower", "asparagus", "spinach", "peas", "brussels sprouts", "cabbage", "kale", "zucchini"]],
      "not": ["potato", "potatoes", "egg", "eggs", "pasta", "rice", "soup", "stock", "broth", "roast", "roasted",
              "roasting", "grill", "grilled", "grilling", "garden", "grow", "growing", "plant", "planting",
-             "water bath", "canning", "steam cleaner", "steam clean", "iron", "facial"] + NOT_FOOD_FOR,
+             "water bath", "canning", "steam cleaner", "steam clean", "iron", "facial", "nutrient", "nutrients",
+             "vitamin", "vitamins", "nutrition", "nutritional", "healthy", "healthier", "healthiest"] + NOT_FOOD_FOR,
      "answers": ["Steam green vegetables over simmering water with the lid on for about 3 to 8 minutes: asparagus "
                  "and peas 3 to 4, broccoli and green beans about 5, carrot slices and cauliflower 6 to 8. Boiled "
                  "in well-salted water they cook a minute or two faster. Take them off while they're bright and "
