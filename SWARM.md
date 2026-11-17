@@ -21,10 +21,14 @@ change anything.
   more than 500 characters longer than its reference counts as a tie at most, so long answers
   stop paying off quickly.
 - Three sets, all from the same pool and topic mix:
-  - `dev` (898 prompts): yours to study, with references and per-prompt scores. On
-    2026-11-17, 300 prompts moved here from val because dev was nearly solved: look for the
-    new failures in your area (`swarm -n NAME report --main --category X --worst 25`).
-  - `val` (300): hidden. The merge gate reports only its total.
+  - `dev` (1795 prompts, yours to study, with references and per-prompt scores): 898 real
+    prompts plus 897 Opus-written twins (ids `syn-...`, added 2026-11-17), one new message per
+    real dev topic about a different aspect, with a short Opus-written reference reply.
+  - `val` (1198, hidden; the gate reports only its total): 300 real prompts plus 898 hidden
+    twins, a second Opus-written message for each dev topic. Fixes that only fit the exact
+    dev wording do not move val; fixes that answer the topic do.
+  - Twin references are stronger than Llama's, so twin scores run lower than real ones.
+    Compare deltas, not levels, and work on the twins as much as on the real prompts.
   - `gold` (1000, SmolTalkBench itself): hidden from everyone but the coordinator. This is the
     number we report. It can only rise if your rules work on prompts nobody here has seen.
 
