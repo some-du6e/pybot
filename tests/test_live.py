@@ -96,9 +96,10 @@ class NeedsTest(unittest.TestCase):
         ("Where is my package? It was due yesterday.", "shop.order"),
         ("How long is the wait for rides at Disneyland today?", "places.busy_park"),
         ("How busy is the post office right now?", "places.busy"),
-        ("Can you book me a hotel room in Denver for Friday?", "book.hotel"),
+        # "Can you book me a hotel/flight..." goes to modules/trip_booking.py (offers help, asks for dates)
+        ("Can you make a reservation for a hotel room in Denver on Friday?", "book.hotel"),
         ("Could you reserve a table for four tonight?", "book.restaurant"),
-        ("Can you book me a flight to Austin?", "book.flight"),
+        ("Could you make a booking for a flight to Austin?", "book.flight"),
         ("Can you schedule a haircut appointment for me?", "book.appointment"),
         ("Can you order me some flowers?", "book.general"),
         ("Is the bank still open?", "shop.hours"),
