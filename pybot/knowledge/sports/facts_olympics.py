@@ -138,9 +138,47 @@ SPORTS = [
            r"summer games|winter games)( last| go on| run| take)?"],
           "The Summer Olympics run for about 16 to 17 days from the opening to the closing ceremony, and the Winter "
           "Olympics about the same; the Paralympics follow about two weeks later and last around 12 days."),
+         ([r"(highest|how high|how tall) (\w+ ){0,3}(diving board|diving boards|platform|platforms|dive)", r"diving boards?"],
+          "Olympic divers compete from a 10 m platform and a 3 m springboard; the 10 m platform is the highest, about "
+          "as tall as a three-story building, and divers hit the water at around 35 mph."),
          ([r"(how (big|long|deep|large|wide)|size of|dimensions of) (\w+ ){0,2}(olympic )?(size |sized )?(swimming )?"
            r"pools?"],
           "An Olympic-size pool is 50 m long and 25 m wide, with ten lanes and a depth of at least 2 m, and holds "
           "about 2.5 million liters, or 660,000 gallons, of water."),
+     ]},
+    {"id": "swimming",
+     "facts": [
+         ([r"fastest (\w+ ){0,3}(stroke|strokes|style|swim)"],
+          "Freestyle, or front crawl, is the fastest stroke, which is why swimmers choose it in freestyle races, with "
+          "butterfly second, backstroke third and breaststroke the slowest. Front crawl is also the most efficient "
+          "for fitness laps."),
+         ([r"slowest (\w+ ){0,3}(stroke|strokes|style)"],
+          "Breaststroke is the slowest of the four racing strokes, since the arms and legs recover underwater, but "
+          "it's the easiest to learn and lets you keep your head up to look around."),
+         ([r"(hardest|most difficult|toughest) (\w+ ){0,3}(stroke|strokes|style)"],
+          "Butterfly is usually called the hardest stroke: it takes strong shoulders, a two-beat dolphin kick and "
+          "precise timing to keep the body rolling forward, so most swimmers learn it last."),
+         ([r"(easiest|simplest) (\w+ ){0,3}(stroke|strokes|style)"],
+          "Breaststroke is usually the easiest stroke for beginners, since you can keep your head above water, with "
+          "backstroke a close second because breathing is never a problem. Freestyle comes next, once you can "
+          "breathe to the side."),
+         ([r"longest (\w+ ){0,3}(race|races|event|events|distance)"],
+          "The longest Olympic pool race is the 1500 m freestyle, 30 lengths of a 50 m pool, and the 10 km marathon "
+          "swim in open water is the longest swim of all."),
+         ([r"shortest (\w+ ){0,3}(race|races|event|events|distance)"],
+          "The 50 m freestyle, a single length of an Olympic pool, is the shortest swimming race, over in about 21 "
+          "seconds for the best men."),
+     ]},
+    {"id": "archery",
+     "facts": [
+         ([r"(what|how) (is )?(the )?(\w+ ){0,2}(distance|far)", r"how far (away )?(is|are) the targets?"],
+          "Olympic archers shoot recurve bows at targets 70 meters away; the target face is 122 cm across, and its "
+          "12.2 cm gold center scores 10 points."),
+     ]},
+    {"id": "track",
+     "facts": [
+         ([r"race ?walk\w*", r"racewalk\w*"],
+          "Olympic race walking is 20 km for men and women, after the 50 km race was dropped, and Paris 2024 added a "
+          "mixed marathon relay. Walkers must keep one foot on the ground and the front leg straight."),
      ]},
 ]

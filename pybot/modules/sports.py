@@ -73,6 +73,12 @@ ASPECTS = [
                 r"legends", r"who (are|were) (some|the) (\w+ )?(best|greatest|top|famous|biggest)(?! (teams?|clubs?|franchises?|nations?|countries|country|places|spots|courses|stadiums|leagues|events|races))",
                 r"who (are|were) (some|a few|any) (of )?(the )?(\w+ )?(best|greatest|top|most famous|famous|biggest|well known"
                 r"|notable|legendary|most successful|great)(?! (teams?|clubs?|franchises?|nations?|countries|country|places|spots|courses|stadiums|leagues|events|races))"]),
+    # "Which country is best at table tennis?", "Which nation dominates Olympic archery?"
+    ("nations", [r"(which|what) (country|countries|nation|nations) (is|are) (the )?(best|strongest|most successful|most "
+                 r"dominant|dominant|top|greatest)", r"(which|what) (country|countries|nation|nations) (dominates?|rules?|"
+                 r"leads?|wins? the most|won the most|has won the most|have won the most|has the most|have the most)",
+                 r"(best|strongest|top|dominant|leading|greatest|most successful) (\w+ )?(country|countries|nation|nations)"
+                 r"(?= at(?= )|$| \?)"]),
     ("teams", [r"how many teams", r"(best|most successful|greatest|biggest|top|most popular|popular|famous|winningest|most decorated"
                r"|dominant|strongest) (\w+ ){0,2}(teams?|clubs?|franchises?|nations?|countries|country)",
                r"(which|what) (team|club|country|nation|franchise) (has|have|won|is the most|holds)",
@@ -130,7 +136,8 @@ ASPECTS = [
                      r"(how long|how many miles|how many hours) (do|does|will|should|can|would) (\w+ ){0,3}(shoes|sneakers|rackets?|racquets?|strings|grips?|clubs|chains?|bikes?|bicycles?|skates|skis|boards?|snowboards?|surfboards?|wetsuits?|gloves?|pads|helmets?|balls?|cleats|boots|goggles|bats?|mitts?|sticks?|tires|tyres|gear|equipment|ropes?|harness|swimsuits?|uniforms?|jerseys?) last"]),
     ("frequency", [r"how often", r"every (how many|few) years", r"how frequently", r"(is|are) (it|they|\w+) (held|played) every"]),
     ("host", [r"host\w*", r"where (are|were|is|was|will) (the )?(\w+ ){0,3}(held|hosted|played|be held|take place|taking place)",
-              r"(which|what) (city|cities|country|countries) (will|is|are|has|have|was|were|hosted)",
+              r"(which|what) (city|cities|country|countries) (will|is|are|has|have|was|were|hosted)(?! (the )?(best|strongest|most"
+              r"|top|dominant|better|good|great|known|famous|won|winning|leading)(?= ))",
               r"next (olympics|olympic games|summer olympics|winter olympics|summer games|winter games|world cup|tournament|edition|games)",
               r"(when|where) (is|are|will) (the )?next", r"upcoming"]),
     ("events", [r"(biggest|major|main|famous|important|top|best known|prestigious|popular|big|well known) (\w+ ){0,2}"
@@ -404,7 +411,7 @@ _NOW = re.compile(r"(?:^| )(?:right now|currently|current|this (?:season|year|we
                   r"|yesterday|latest|these days|at the moment|this past|last (?:season|year|week|weekend|game|match))(?= |$|\?)")
 
 # Missing aspects fall back along this map: "famous players" can take the greatest-of-all-time cell.
-FALLBACK = {"famous": "goat", "goat": "famous", "learn_time": "beginner", "improve": "beginner",
+FALLBACK = {"nations": "teams", "famous": "goat", "goat": "famous", "learn_time": "beginner", "improve": "beginner",
             "training": "improve", "teams": "records", "frequency": "format", "size": "equipment",
             "frequency_train": "training", "dimensions": "format", "etiquette": "spectator",
             "speed": "records", "wear": "equipment", "equipment": "wear",
@@ -417,7 +424,7 @@ CONCERNS = ("fear", "swim_skill", "height", "fitness_level", "late_start")
 
 # Questions of fact that a technique word earlier in the ask does not turn into a skill ask:
 # "Who has hit the most home runs?" wants the record, not batting tips.
-FACTS = frozenset(["records", "goat", "famous", "teams", "origin", "olympic", "host", "events", "speed",
+FACTS = frozenset(["records", "goat", "famous", "teams", "nations", "origin", "olympic", "host", "events", "speed",
                    "popular", "frequency"])
 
 # "I'm going to my first baseball game. What should I know?": the user will watch, not play.

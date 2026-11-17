@@ -218,4 +218,10 @@ TERMS = [
     {"term": "deaflympics", "aka": ["deaf olympics", "deaflympic games"],
      "def": "The Deaflympics are the Olympic-style Games for deaf athletes, held every four years since 1924, which "
             "makes them the oldest multi-sport event after the Olympics."},
+    {"term": "fosbury flop", "aka": ["the fosbury flop", "flop"], "sense": ["high jump", "jump", "jumping", "jumper",
+                                                                            "fosbury", "bar", "track", "olympics"],
+     "def": "The Fosbury flop is the high jump style where you run in on a curve, take off from one foot and go over "
+            "the bar head first and backward, arching your back. Dick Fosbury won Olympic gold with it in 1968, and "
+            "almost every high jumper uses it now."},
 ]
+
