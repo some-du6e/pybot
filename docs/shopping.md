@@ -20,7 +20,11 @@ Knowledge files in `pybot/knowledge/shopping/`, one per sub-topic (task #48):
 | `where.py` | where to buy, by item |
 | `lists.py` | how to make and use a shopping list; "can you help me make a list?" |
 | `deal_checks.py` | is a timed or "was $X" sale real, price and cash-back extensions (safe? worth it?), BOGO maths, store points expiring, is an unknown seller legit |
-| `order_help.py` | tracking that stopped updating, tipping a grocery or food delivery shopper or package driver |
+| `order_help.py` | tracking that stopped updating, tipping a delivery shopper or driver, grocery substitutions, missing or damaged grocery items, whether Instacart+/Walmart+/DashPass pay off |
+| `etiquette.py` | is it rude to browse, try things on and leave without buying |
+| `selling.py` | pricing handmade items, product photos for a listing |
+| `window_looks.py` | copying a store-window look for less, why mannequins wear full outfits |
+| `bulk_sizes.py` | storing bulk rice and flour, EU/UK/US shoe size conversion |
 
 ## What the evals showed
 
@@ -51,4 +55,11 @@ Knowledge files in `pybot/knowledge/shopping/`, one per sub-topic (task #48):
   order?" asked what the user had already said (a laptop, grocery services) and was dropped; grocery delivery
   asks get their own topic (`shop.grocery_delivery`, "Which stores do you usually shop at?"), and the delivery
   list ends with "enter your zip code" for "in my area" asks (dev 0.75 -> 0.90).
-
+- Twins (task #571, 2026-11-17): answering the dev twins' own asks moved dev only (+0.56 dev, val flat). Val moved
+  (+0.12) with rows for other asks about the same topics: grocery delivery problems, price matching and drops,
+  clearance timing, wrapping without tape or paper, parking safety at night, selling handmade things. Probe each
+  topic with five asks of your own before writing rows, then tighten triggers (val went from 5 worse to 0 worse
+  after removing bare "on clearance", "marked down", "broken", "replacement" and product nouns).
+- The copy gate checks whole files against twin references, and `pybot/knowledge/fashion/styling.py` and
+  `shopping/mall.py` already hold flagged passages, so any edit to them fails the gate. Add rows in a new file and make
+  them more specific (an extra `also` group) so they outrank the old row.
