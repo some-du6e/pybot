@@ -54,11 +54,11 @@ LISTS = [
 
     # ---- celebrations and parties
     {"id": "family.family_celebrations",
-     "any": ["family celebrations", "family holidays", "celebrations", "occasions", "holidays"],
-     "also": [["family", "families"]],
-     "not": ["vacation*", "trip*", "travel*", "destination*", "where to go", "places", "make the", "make holidays",
-             "special", "stress*", "tips", "survive", "cope", "gift*"],
-     "weight": 0.03,
+     "any": ["family celebrations", "family holidays", "holidays do families", "holidays families celebrate",
+             "celebrations do families", "occasions families celebrate"],
+     "not": ["surprise", "party", "parties", "idea*", "tradition*", "plan*", "ways to", "how to", "gift*",
+             "vacation*", "trip*", "travel*", "destination*", "where to go", "places", "make the", "special",
+             "stress*", "tips", "survive", "cope"],
      "answers": ["Common family celebrations in the US are birthdays, Thanksgiving, Christmas or Hanukkah, Easter, the "
                  "Fourth of July with barbecues and fireworks, Mother's and Father's Day, graduations, weddings, "
                  "anniversaries and baby showers, plus family reunions. Many families also mark religious milestones "
