@@ -20,6 +20,7 @@ LANDS = [
     ("The battery light on my dashboard just lit up. Is that serious?", "transport.car_owner.battery_light"),
     ("How many miles can I go once the gas light comes on?", "transport.car_owner.low_fuel_light"),
     ("My truck keeps stalling at red lights. Any idea why?", "transport.car_owner.stalling"),
+    ("My car just ran out of gas on a country road. Who do I call?", "transport.car_owner.out_of_gas"),
     ("The air conditioning in my car is blowing hot air. How do I fix it?", "transport.car_owner.ac_warm"),
     ("Why does the inside of my windshield keep steaming up when it rains?", "transport.car_owner.windshield_fog"),
     ("My car's interior smells musty. How do I get rid of it?", "transport.car_owner.car_odor"),
@@ -78,6 +79,7 @@ NEAR_MISSES = [
     "Who wrote The Hitchhiker's Guide to the Galaxy?",
     "What does a traffic light camera do?",
     "How often should I replace my windshield wipers?",
+    "I always run out of energy by 3 pm at work. Any tips?",
     "How do helicopters fly?",
     "What time does the farmers market fill up on Saturdays?",
 ]

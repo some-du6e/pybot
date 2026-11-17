@@ -90,6 +90,19 @@ ENTRIES = [
                  "about a quarter tank, especially in winter or on long trips."],
      "ask": "",
      "weight": 0.1},
+    {"id": "transport.car_owner.out_of_gas",
+     "any": ["ran out of gas", "run out of gas", "runs out of gas", "running out of gas", "out of gas", "ran out of fuel",
+             "run out of fuel", "runs out of fuel", "running out of fuel", "out of fuel", "ran out of petrol",
+             "run out of petrol", "out of petrol", "empty tank"],
+     "also": [CAR + ["car's", "highway", "freeway", "motorway", "road", "gas station", "tank", "driving", "drive"]],
+     "not": NOT_CAR + ["energy", "tired", "motivation", "steam", "ideas", "phone", "battery", "propane", "grill",
+                       "generator", "lawnmower"],
+     "answers": ["Turn on your hazards and coast as far onto the shoulder as you can, then call roadside assistance "
+                 "(your insurer, AAA or the carmaker's service), which can bring a few gallons. If a gas station is "
+                 "close and it's safe to walk, buy a small approved gas can there, but never walk along a highway in "
+                 "the dark. Most cars still have 30 to 50 miles left when the fuel light comes on, so fill up then."],
+     "ask": "",
+     "weight": 0.1},
     {"id": "transport.car_owner.stalling",
      "any": ["stall", "stalls", "stalled", "stalling", "cuts out", "cutting out", "keeps cutting out", "shuts off",
              "shutting off", "keeps shutting off", "shuts down while", "turns off while", "dies while driving",
