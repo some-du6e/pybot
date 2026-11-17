@@ -4,7 +4,7 @@ creaming butter and sugar, folding, blanching, glass dishes in the oven, common 
 mistakes, first bakes for a beginner, kinds of sugar and salt (and swapping table for kosher salt),
 starting to meal prep, foil or wax paper in place of parchment, baking without the right pan,
 soaking dried beans, the healthiest way to cook chicken, the secret to a good burger, cooking for
-one and homemade vegetable stock.
+one, how much a pinch or a dash is, and homemade vegetable stock.
 
 Each entry names its food or tool in `any` and the ask in `also`, and keeps out the other senses
 of its words (car oil, folding laundry, spicing up a relationship, feeding ducks).
@@ -288,6 +288,20 @@ ENTRIES = [
                  "pasta bake, and freeze single portions for nights you don't feel like cooking. Halve recipes for "
                  "things that don't keep, like fish or stir-fries, buy loose produce and bulk-bin grains so you get "
                  "just what you need, and keep eggs and frozen vegetables on hand for quick meals."]},
+
+    {"id": "cooking.basics.pinch_dash",
+     "any": ["pinch", "pinches", "dash", "dashes", "smidgen"],
+     "also": [["how much", "how many", "what is", "mean", "means", "measure", "measurement", "measurements",
+               "amount", "equal", "equals", "teaspoon", "teaspoons", "tsp"],
+              ["recipe", "recipes", "salt", "pepper", "spice", "spices", "cooking", "baking", "cook", "bake",
+               "teaspoon", "teaspoons", "tsp", "hot sauce", "vanilla", "seasoning", "sugar", "cinnamon", "nutmeg",
+               "cayenne", "bitters"]],
+     "not": NOT_FOOD_FOR + ["pinched", "pinching", "pinch me", "in a pinch", "nerve", "dash cam", "dashboard",
+                            "doordash", "meter", "metre", "sprint", "em dash", "en dash", "hyphen", "punctuation",
+                            "morse", "difference", "vs", "versus"],
+     "answers": ["A pinch is about 1/16 teaspoon (roughly 0.3 ml), the amount you can hold between your thumb and "
+                 "forefinger, and a dash is a little more, about 1/8 teaspoon, often a quick shake of a liquid like hot "
+                 "sauce or bitters. Both just mean a little: add it, taste and adjust. A smidgen is half a pinch."]},
 
     {"id": "cooking.basics.vegetable_stock",
      "any": ["vegetable stock", "veggie stock", "vegetable broth", "veggie broth", "veg stock"],

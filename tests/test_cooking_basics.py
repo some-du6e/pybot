@@ -27,6 +27,7 @@ ROUTES = [
     ("How do I make the perfect burger at home?", "cooking.basics.burger_secret"),
     ("I live alone now. Any tips for cooking for one?", "cooking.basics.cooking_for_one"),
     ("Can I make vegetable broth from kitchen scraps?", "cooking.basics.vegetable_stock"),
+    ("The recipe says a dash of cayenne. How much is that?", "cooking.basics.pinch_dash"),
 ]
 
 # Other senses of the same words: none of these may reach a cooking.basics entry.
@@ -45,6 +46,8 @@ NEAR_MISSES = [
     "How do I clean the glass on my oven door?",
     "How do I raise healthy backyard chickens?",
     "Where does pasta come from?",
+    "I pinched a nerve in my neck. How long will it hurt?",
+    "Is a dash cam worth buying?",
 ]
 
 
