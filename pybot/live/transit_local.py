@@ -64,6 +64,30 @@ NEEDS = [
          "or for when you plan to leave if you set a departure time. Add a buffer of 15 to 30 minutes at rush hour, "
          "and more for the airport.",
      ]},
+    {"id": "transit.car_rental",
+     "any": [r"(?:rent|hire|renting|hiring) (?:a |an )?(?:car|van|truck|suv|minivan|moving truck)", r"car (?:rentals?|hire)",
+             r"rental cars?", r"(?:enterprise|hertz|avis|budget|alamo|sixt|zipcar|turo|u haul)"],
+     "answers": [
+         "Kayak, Expedia or the rental companies' own sites compare prices at branches near you, and neighborhood "
+         "branches are often cheaper than airport counters. Book with free cancellation so you can rebook if the "
+         "price drops, and check what your credit card already covers.",
+     ]},
+    # One "also" group, so it beats transit.ride_price ("taxi") for an accessible ride.
+    {"id": "transit.accessible_ride",
+     "any": [r"taxis?", r"cabs?", r"uber", r"lyft", r"rides?", r"rideshares?", r"vans?", r"transport\w*", r"paratransit"],
+     "also": [[r"wheelchairs?", r"accessible", r"accessibility", r"disab\w*", r"mobility", r"paratransit", r"walker"]],
+     "answers": [
+         "Uber WAV and Lyft Access offer wheelchair-accessible rides in many cities, and local taxi companies often "
+         "have accessible vans you can book by phone. Your transit agency's paratransit service also gives "
+         "door-to-door rides for riders who qualify, usually booked a day ahead.",
+     ]},
+    {"id": "transit.park_and_ride",
+     "any": [r"park (?:and|n) rides?", r"park ride", r"commuter (?:lots?|parking)"],
+     "answers": [
+         "Your transit agency's website or app lists its park-and-ride lots, most free or cheap with a transit fare, "
+         "and Google Maps shows them too. Lots by express routes fill up early on weekdays, so get there before "
+         "about 8 am.",
+     ]},
     {"id": "transit.bike_rental",
      "any": [r"rent (?:a |an )?(?:bikes?|bicycles?|e ?bikes?|scooters?|e scooters?)", r"(?:bike|bicycle|e ?bike|scooter) rentals?",
              r"hire (?:a )?bikes?", r"bike hire"],

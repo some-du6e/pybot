@@ -192,7 +192,7 @@ class NearMissTest(unittest.TestCase):
 
     def test_live_without_a_need_stays_silent(self):
         # Live, but no table says where to check: the fallback's ask-for-details reply answers.
-        msg = "Are there any tattoo parlors in my city that take walk-ins?"
+        msg = "What's the crime rate in my area?"
         self.assertTrue(is_live(make_turn(msg)))
         self.assertNotEqual(Bot(0).respond(msg).module, "live")
 

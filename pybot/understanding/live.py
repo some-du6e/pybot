@@ -268,6 +268,11 @@ def general(s):
     return bool(_GENERAL.search(s)) and not (_NOW.search(s) or _HERE.search(s) or _STILL.search(s))
 
 
+def near_user(s):
+    """A place cue tied to where the user is: near me, nearby, in my city, local, downtown."""
+    return bool(_HERE.search(s))
+
+
 def here_and_now(s):
     """A time cue that ties the ask to one moment: today, tonight, right now, this weekend,
     still, yet, next Monday. Place cues (near me, local) do not count."""

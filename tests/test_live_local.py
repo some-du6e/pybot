@@ -136,7 +136,43 @@ class LocalNeedsTest(unittest.TestCase):
         ("I'm a big tennis fan. When is the next big tournament on TV?", "events.tv_game"),
         ("My phone screen cracked. Where can I get it fixed today?", "places.repair_tech"),
         ("My laptop just died. Is there anywhere near me that can fix it?", "places.repair_tech"),
+        # more places and services near the user
+        ("I'm looking for a cozy place for dinner. Are there any good bistros near me?", "places.food"),
+        ("Are there any casual dining spots in my area?", "places.food"),
+        ("I want to get in shape. Are there any personal trainers in my area?", "places.trainer"),
+        ("My house is a mess. Are there any professional organizers near me?", "places.trades"),
+        ("I need my lawn mowed. Is there a lawn care service in my area?", "places.trades"),
+        ("I've been feeling down lately. Are there any mental health resources in my area?", "places.mental_health"),
+        ("I recently lost my mom. Are there any grief support groups near me?", "places.mental_health"),
+        ("I need a car for the weekend. Where can I rent a car near me?", "transit.car_rental"),
+        ("My grandmother uses a wheelchair. Are there any accessible taxis in my city?", "transit.accessible_ride"),
+        ("I want to drive less. Is there a park and ride near me?", "transit.park_and_ride"),
+        ("I'm visiting downtown this weekend. Are there any walking tours in my city?", "events.tours"),
+        ("I love being on the water. Where can I go kayaking near me?", "places.water"),
+        ("I want to try fishing. Are there any good fishing spots nearby?", "places.fishing"),
+        ("I'm looking for a scenic place for a picnic. Any good spots near me?", "places.outdoors"),
+        ("I'm looking for a new place to live. Are there any apartments for rent in my area?", "places.housing"),
+        ("I'm thinking of buying a house. What are home prices like in my area right now?", "places.home_prices"),
+        ("I'm looking for a church to attend. Are there any churches near me?", "places.worship"),
+        ("I'm looking for a quiet place to read. Is there a bookstore nearby?", "places.general"),
+        ("I want to donate blood. Where can I donate near me?", "places.blood"),
+        ("Is there a laundromat near me?", "places.laundry"),
+        ("Are there any good barbers in my area?", "places.beauty"),
+        ("Are there any good schools in my area?", "places.schools"),
+        ("Where's the nearest food bank? I need help with groceries.", "places.community_help"),
+        ("Are there any programs for seniors in my area?", "places.community_help"),
+        ("What's the best way to meet people in my city?", "places.groups"),
     ]
+
+    def test_a_place_search_no_table_names_still_gets_a_pointer(self):
+        for msg in ["Is there a Costco near me?", "Are there any tattoo parlors in my city that take walk-ins?",
+                    "Is there a self storage facility near me?", "Is there a notary nearby?"]:
+            c = Bot(0).respond(msg)
+            self.assertEqual((c.module, c.note), ("live", "places.nearby.general"), msg)
+
+    def test_a_place_cue_alone_is_not_a_place_search(self):
+        for msg in ["What's the crime rate in my area?", "What's the population of my city?"]:
+            self.assertNotEqual(Bot(0).respond(msg).note, "places.nearby.general", msg)
 
     def test_live_asks_get_their_need(self):
         for msg, want in self.CASES:

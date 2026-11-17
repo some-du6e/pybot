@@ -16,7 +16,17 @@ NEEDS = [
              r"pizzerias?", r"diners?", r"cafes?", r"coffee shops?", r"bakery", r"bakeries", r"food trucks?",
              r"takeout", r"take away", r"takeaway", r"somewhere to eat", r"where to eat", r"good food",
              r"(?:get|grab|have|eat|find) (?:some |a good |good )?(?:brunch|breakfast|lunch|dinner|food|a bite|something to eat)",
-             r"brunch"],
+             r"brunch", r"bistros?", r"steakhouses?", r"buffets?", r"food courts?", r"delis?", r"delicatessens?", r"gastropubs?",
+             r"tapas(?: bars?| places?)?", r"noodle (?:shops?|bars?|places?)", r"sushi bars?", r"food halls?", r"tea ?houses?", r"tea rooms?",
+             r"juice bars?", r"smoothie (?:shops?|bars?|places?)", r"ice cream (?:shops?|parlou?rs?|places?)", r"gelato(?: shops?)?",
+             r"dessert (?:places?|shops?|spots?|bars?)", r"(?:donut|doughnut|bagel|crepe|dumpling|taco|noodle|ramen|pho|curry|kebab|falafel"
+             r"|bbq|barbecue|seafood|wing|chicken|fish and chip|soul food) (?:shops?|places?|spots?|joints?|houses?|stands?|trucks?)",
+             r"creperies?", r"patisseries?", r"taquerias?", r"trattorias?", r"brasseries?", r"eateries", r"eatery",
+             r"(?:casual|fine|family|outdoor|al fresco) dining(?: spots?| places?| restaurants?| options?)?", r"fast food(?: places?)?",
+             r"drive ?thrus?", r"places? (?:for|to get) (?:dinner|lunch|breakfast|brunch|dessert|coffee|a drink|date night)",
+             r"(?:vegan|vegetarian|gluten free|halal|kosher|thai|indian|chinese|mexican|italian|japanese|korean|vietnamese|greek|french"
+             r"|mediterranean|middle eastern|lebanese|turkish|spanish|ethiopian|caribbean|cuban|peruvian|brazilian|german|cajun) "
+             r"(?:food|places?|spots?|options?|cuisine|joints?)"],
      "not": _HOURS,
      "answers": [
          "I can't see where you are, but Google Maps or Yelp will show places near you sorted by rating, with menus, "
@@ -36,8 +46,13 @@ NEEDS = [
      "answers": _BAR},
     {"id": "places.outdoors",
      "any": [r"parks?", r"hik\w*", r"trails?", r"walking routes?", r"nature reserves?", r"campgrounds?", r"camping spots?",
-             r"beaches", r"beach", r"lakes?", r"playgrounds?"],
-     "not": _HOURS + [r"amusement", r"theme parks?", r"water parks?", r"parking", r"park (?:my|the) car", r"car park"],
+             r"beaches", r"beach", r"lakes?", r"playgrounds?", r"picnic (?:spots?|areas?|places?|sites?|tables?|grounds?)",
+             r"scenic (?:spots?|places?|views?|drives?|overlooks?|routes?|walks?)", r"waterfalls?", r"botanical gardens?",
+             r"viewpoints?", r"lookouts?", r"nature (?:walks?|trails?|cent(?:er|re)s?|spots?|areas?)", r"bird ?watching(?: spots?)?",
+             r"(?:places?|spots?|somewhere) to (?:go for a walk|walk|hike|bike|run|picnic|relax|see nature|watch the sunset)"],
+     "not": _HOURS + [r"amusement", r"theme parks?", r"water parks?", r"parking", r"park (?:my|the) car", r"car park",
+                      r"park (?:and|n) rides?", r"park ride", r"rain(?:ing|y)?", r"weather", r"forecast\w*",
+                      r"will it (?:rain|snow|be)"],
      "answers": [
          "AllTrails and your local or state park websites list parks and trails near you, with distance, difficulty "
          "and recent reviews from hikers. For a first outing, pick a well-rated loop under about 5 miles, and check "
@@ -79,8 +94,9 @@ NEEDS = [
      ]},
     {"id": "places.groups",
      "any": [r"groups?", r"clubs?", r"meetups?", r"(?:running|walking|hiking|book|chess|knitting|cycling) (?:groups?|clubs?)",
-             r"people to (?:play|run|walk|hike) with", r"leagues?"],
-     "not": _HOURS + [r"support group", r"group chat", r"blood group", r"age group", r"food group"],
+             r"people to (?:play|run|walk|hike) with", r"leagues?", r"meet (?:new )?(?:people|friends|locals|others)",
+             r"make (?:new )?friends"],
+     "not": _HOURS + [r"support groups?", r"group chats?", r"blood groups?", r"age groups?", r"food groups?"],
      "answers": [
          "Meetup, local Facebook groups, your library and the community center are the best places to find groups "
          "near you, and most are free and welcome newcomers. If nothing fits, a post on Nextdoor often turns up "
@@ -110,6 +126,7 @@ NEEDS = [
      ]},
     {"id": "places.general",
      "any": [r"(?:grocery|hardware|pet|book|thrift|furniture|clothing|shoe|toy|craft|bike|music|electronics|liquor) (?:stores?|shops?)",
+             r"bookstores?", r"bookshops?", r"florists?", r"flower shops?", r"garden cent(?:er|re)s?", r"plant nurser(?:y|ies)",
              r"supermarkets?", r"pharmac(?:y|ies)", r"drugstores?", r"malls?", r"shopping (?:centers?|districts?|malls?)",
              r"where (?:can|could) i (?:buy|find|get)", r"stores?", r"shops?"],
      # "Where can I find local events?" wants events.general, not the nearest shops.
@@ -149,7 +166,13 @@ NEEDS = [
      ]},
     {"id": "places.trades",
      "any": [r"plumbers?", r"electricians?", r"handym(?:a|e)n", r"contractors?", r"roofers?", r"mechanics?",
-             r"cleaners", r"cleaning services?", r"movers", r"moving compan(?:y|ies)", r"locksmiths?", r"landscapers?"],
+             r"cleaners", r"cleaning services?", r"movers", r"moving compan(?:y|ies)", r"locksmiths?", r"landscapers?",
+             r"professional organi[sz]ers?", r"organi[sz]ing services?", r"house ?cleaners?", r"maids?", r"maid services?",
+             r"pest control", r"exterminators?", r"painters?", r"carpet cleaners?", r"window cleaners?", r"gutter (?:cleaners?|cleaning)",
+             r"pool (?:cleaners?|cleaning|service)", r"lawn (?:care|services?|mowing|mowers?)", r"landscaping(?: services?| compan(?:y|ies))?",
+             r"gardeners?", r"tree (?:services?|trimm\w*|removal|surgeons?)", r"hvac(?: techs?| technicians?| compan(?:y|ies)| services?| repair)?",
+             r"appliance repair\w*", r"junk removal", r"home inspectors?", r"interior designers?", r"snow (?:removal|plowing)",
+             r"chimney sweeps?", r"roofing compan(?:y|ies)", r"handyman services?"],
      "answers": [
          "Ask neighbors or Nextdoor for recommendations, then get two or three quotes, check reviews on Google or Angi, "
          "and make sure whoever you pick is licensed and insured.",

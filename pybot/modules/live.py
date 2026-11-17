@@ -14,7 +14,7 @@ import re
 from ..compose.text import pick
 from ..core import registry
 from ..core.types import Candidate
-from ..understanding.live import is_live, live_shape
+from ..understanding.live import is_live, live_shape, near_user
 
 SCORE = 0.85
 # A general ask with a live shape ("Are banks usually open on Saturdays?", "What channel is the
@@ -80,8 +80,40 @@ KEYWORDS = frozenset("""
     youtube instagram facebook whatsapp discord gmail google tiktok snapchat spotify twitter reddit amazon steam
     roblox chatgpt outlook zoom slack icloud verizon comcast xfinity spectrum starlink paypal venmo lyft doordash
     site website app server servers
+    bistro bistros steakhouse steakhouses buffet buffets deli delis gastropub tapas noodle sushi tea juice smoothie ice
+    cream gelato dessert donut doughnut bagel crepe dumpling taco ramen pho curry kebab falafel bbq barbecue seafood
+    wing wings chicken creperie patisserie taqueria trattoria brasserie eateries eatery dining fast drive thru vegan
+    vegetarian halal kosher thai indian chinese mexican italian japanese korean vietnamese greek french mediterranean
+    organizer organizers organiser maid maids pest exterminator painter painters lawn landscaping gardener gardeners
+    tree hvac appliance junk inspector designer plowing chimney roofing handyman
+    picnic scenic waterfall waterfalls botanical viewpoint lookout nature bird birdwatching bookstore bookstores
+    bookshop florist florists flower rent hire car van truck enterprise hertz avis zipcar turo haul wheelchair
+    accessible accessibility paratransit mobility commuter
+    salon salons barber barbers barbershop hairdresser stylist nail nails spa spas massage waxing lash brow haircut
+    manicure pedicure facial laundromat laundromats laundry wash detailing blood plasma donate church churches mosque
+    synagogue temple temples worship mass parish congregation gurdwara district community social senior housing legal
+    financial pantry bills utilities apartment apartments homes houses condo flat townhouse roommate live home house
+    property real estate coach coaches counselor counselors counseling therapist therapists support grief aa na crisis
+    psychiatrist psychologist mental kayak kayaking canoe canoeing paddleboard paddleboarding paddle rafting jet ski
+    snorkel snorkeling scuba fishing fish guide guides sightseeing walking
 """.split())
 
+
+# A live place search that no table names ("Is there a laundromat near me?", "Any good bistros in my
+# area?") still gets a where-to-look pointer rather than the fallback's ask for details; a place cue
+# alone ("What's the crime rate in my area?") is not a place search.
+NEARBY_SCORE = 0.8
+NEARBY_ID = "places.nearby.general"
+NEARBY = [
+    "I can't see where you are, but a quick Google Maps search shows the ones near you with reviews, hours and "
+    "directions, and your city's website or local Facebook and Nextdoor groups are good for anything run by the "
+    "community. A quick call confirms the details before you go.",
+]
+_PLACE_ASK = re.compile(r"(?:^| )(?:(?:is|are) there (?:a|an|any|some)|where (?:is|are|can (?:i|we) (?:find|get|go|buy|take)"
+                        r"|should (?:i|we) go)|nearest|closest|do you know (?:of )?(?:a|an|any|some)"
+                        r"|(?:can|could) you (?:recommend|suggest) (?:a|an|any|some)|recommend (?:a|an|any|some)"
+                        r"|any (?:good |nice |decent |cheap |great |affordable )?\w+(?: \w+)? (?:near|nearby|around|close|in)"
+                        r"|looking for (?:a|an|some) (?:good )?\w+(?: \w+)? (?:near|nearby|around|close|in))(?= |$|\?)")
 
 # An ask clause that names its subject only by pronoun: "get it fixed", "any good ones".
 _POINTS_BACK = re.compile(r"(?:^| )(?:it|them|one|ones|this|that|these|those)(?= |$|\?)")
@@ -176,9 +208,17 @@ class Live(object):
         live = is_live(turn)
         n = self._need(turn) if live or live_shape(turn) else None
         if n is None:
+            if live and self._nearby(turn):
+                return [Candidate(pick(ctx.rng, NEARBY), NEARBY_SCORE, self.name, NEARBY_ID)]
             return []
         score = n.score if live else min(n.score, GENERAL_SCORE)
         return [Candidate(pick(ctx.rng, n.answers), score, self.name, n.id)]
+
+    @staticmethod
+    def _nearby(turn):
+        """A search for a place near the user, in the ask clause."""
+        focus = turn.focus or turn.text
+        return near_user(focus) and bool(_PLACE_ASK.search(focus))
 
 
 MODULE = Live()
