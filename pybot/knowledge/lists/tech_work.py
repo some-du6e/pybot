@@ -1,5 +1,13 @@
 """Technology, work and education: software, languages, platforms, workplaces and school life."""
 
+_NUM = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "one", "two", "three", "four", "five",
+        "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
+# A child's age in a gift ask ("my niece is turning 5", "my son turns seven", "she is 8 years old"): the
+# gift goes to the kids' row, not to the rows for grown women and men.
+_KID_AGE = ([w + " " + n for w in ("turning", "turns") for n in _NUM]
+            + [n + " " + w for w in ("year old", "years old", "yo") for n in _NUM]
+            + ["little girl", "little boy", "kindergarten*", "preschool*"])
+
 LISTS = [
     # ---- technology
     {"id": "tech.programming_languages",
@@ -344,7 +352,7 @@ LISTS = [
      "also": [["sister", "mom", "mother", "mum", "wife", "girlfriend", "grandma", "grandmother", "aunt", "her",
                "woman", "women", "niece", "daughter", "best friend"]],
      "not": ["personalized", "personalised", "custom", "baby", "graduat*", "wedding", "new mom", "new mother",
-             "newborn"],
+             "newborn"] + _KID_AGE,
      "answers": ["Gift ideas she'll love are a cozy cashmere or knit scarf, a nice candle, a skincare or spa "
                  "set, dainty jewelry, a good book or Kindle, a framed photo or photo book, a class or "
                  "experience like pottery or a concert, and her favorite treats in a gift basket."]},
@@ -352,13 +360,13 @@ LISTS = [
      "any": ["gift*", "present*"],
      "also": [["brother", "dad", "father", "husband", "boyfriend", "grandpa", "grandfather", "uncle", "him",
                "man", "men", "nephew", "son", "guy"]],
-     "not": ["personalized", "personalised", "custom", "baby", "graduat*", "wedding"],
+     "not": ["personalized", "personalised", "custom", "baby", "graduat*", "wedding"] + _KID_AGE,
      "answers": ["Gift ideas he'll enjoy are a quality wallet or watch, wireless earbuds, a grilling or "
                  "coffee gadget, a nice whiskey or craft beer sampler, a book or vinyl record, tickets to a "
                  "game or concert, a cozy hoodie, or gear for his hobby, like golf balls or fishing tackle."]},
     {"id": "shop.gifts_kids",
      "any": ["gift*", "present*", "toy*"],
-     "also": [["kid", "kids", "child", "children", "toddler*", "boy", "girl", "year old"]],
+     "also": [["kid", "kids", "child", "children", "toddler*", "boy", "girl", "year old"] + _KID_AGE],
      "not": ["dog*", "cat*", "pet*"],
      "answers": ["Popular gifts for kids are LEGO sets, art and craft kits, board games like Ticket to Ride "
                  "First Journey or Outfoxed, science kits, picture books or a chapter-book series, outdoor toys "
