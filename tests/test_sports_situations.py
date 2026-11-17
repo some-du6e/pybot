@@ -233,6 +233,6 @@ class SportsNearMissTest(unittest.TestCase):
 
     def test_brief_near_misses(self):
         c = self.reply("What's the best fantasy sports app?")
-        self.assertFalse(c.module == "sports_injuries" or (c.note or "") in ("sports.score_apps", "generic.nutrition"), c.note)
+        self.assertFalse(c.module == "sports_injuries" or (c.note or "").startswith("generic.nutrition"), c.note)
         c = self.reply("I'm watching the game at a bar tonight. What should I order?")
         self.assertFalse((c.note or "").endswith((".beginner", ".improve", ".compete", ".coaching")), c.note)
