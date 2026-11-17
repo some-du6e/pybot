@@ -199,6 +199,7 @@ HITS = [
     ("What apps are useful for planning a road trip?", "technology.apps.travel"),
     ("What's a good app for audiobooks?", "technology.apps.reading"),
     ("What are the best websites to buy a gaming PC?", "technology.apps.electronics_shops"),
+    ("What app can I use to identify a song?", "technology.apps.song_id"),
 ]
 
 # Plain definition asks: in the full bot the glossary module usually answers these first.
@@ -261,7 +262,6 @@ MISSES = [
     "What's a good travel blog to read about Japan?",
     "My neighbors are so loud at night.",
     "How do I write a professional email to my boss?",
-    "What app can I use to identify a song?",
     "Is there a good app to keep my dog calm during storms?",
     "What's a good app to read PDFs on my phone?",
     "Are there online resources for caregivers?",

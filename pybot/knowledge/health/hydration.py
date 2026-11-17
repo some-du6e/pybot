@@ -161,7 +161,7 @@ ENTRIES = [
                             "alcohol", "beer", "wine", "soda", "know if", "tell if", "signs", "sign of", "workout*",
                             "working out", "work out", "exercis*", "run", "running", "gym", "training",
                             "count", "counts", "skin", "acne", "complexion", "wrinkles"] + list(CAFFEINE)
-            + ["milk", "juice"],
+            + ["milk", "juice", "app", "apps"],  # app asks get the picks in technology/apps_health.py
      "answers": ["Keep a refillable bottle with you and refill it at set points, like each meal and every time you "
                  "sit back down at your desk; a 1-liter bottle drunk twice covers most of what you need. Start the "
                  "day with a glass, have one with every meal, and use phone reminders, an app like WaterMinder or a "

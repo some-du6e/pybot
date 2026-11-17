@@ -3,7 +3,10 @@ fitness, learning or making music, music streaming, kids' learning, online cours
 meditation, recipes and meal planning, travel, reading, and shops for electronics.
 Each entry needs the app word, the purpose and a recommendation ask, so "my running app keeps
 crashing" stays with troubleshooting. Software-specific lists (office, notes, editing, video
-calls) live in software.py."""
+calls) live in software.py. More purposes, sharing the lists and helpers below, are in
+apps_home.py, apps_media.py, apps_health.py, apps_out.py and apps_study.py."""
+
+import re
 
 APP = ["app", "apps", "app's", "application", "applications"]
 SOFTWARE = APP + ["software", "program", "programs", "tool", "tools", "platform", "platforms", "service",
@@ -19,13 +22,35 @@ OTHER_SOFTWARE = ["edit", "editing", "editor", "video call*", "video chat*", "fa
                   "screenshot*", "backup", "back up", "cloud storage", "spreadsheet*"]
 KIDS = ["kid", "kids", "kid's", "child", "children", "child's", "toddler", "toddlers", "preschooler*",
         "son", "daughter", "grandkids"]
+PETS = ["pet", "pets", "pet's", "dog", "dogs", "dog's", "puppy", "puppies", "puppy's", "pup", "cat", "cats",
+        "cat's", "kitten", "kittens", "kitty", "rabbit", "rabbits", "hamster", "hamsters", "guinea pig*"]
+# Trouble with an app, worries about one, or making one: troubleshooting, security and programming
+# entries answer those, not a list of picks.
+APP_TROUBLE = ["crash*", "freez*", "not working", "stopped working", "will not open", "glitch*", "error*",
+               "uninstall*", "cancel*", "unsubscrib*", "refund*", "hacked", "privacy", "is it safe", "are they safe",
+               "safe to use", "app develop*", "developer*", "develop an app", "make an app", "create an app",
+               "build an app", "making an app", "building an app", "creating an app", "my app", "our app",
+               "addict*", "screen time", "too much time"]
+# "Is there an app that...?" asks whether one exists, and people answer those with a yes.
+_EXISTS = re.compile(r"(?:^| )(?:is there|are there|if there is|if there are|do you know of|do you know any"
+                     r"|know of any)(?= |$)")
 
 
-def _subject(turn, table, default):
+def by_subject(turn, table, default):
+    """The text of the first (words, text) row with one of its words in the message, else `default`."""
     for words, text in table:
         if any(turn.has(w) for w in words):
             return text
     return default
+
+
+def answer(default, table=()):
+    """An answer function: `by_subject` over `table`, opening with "Yes," when the ask is whether such
+    an app exists. Answers start with an app name, so "Yes, Merlin Bird ID..." reads naturally."""
+    def reply(turn, ctx):
+        text = by_subject(turn, table, default)
+        return "Yes, " + text if _EXISTS.search(turn.focus) else text
+    return reply
 
 
 _COURSES = (
@@ -54,7 +79,7 @@ _COURSES_DEFAULT = ("Coursera and edX have courses from universities like Stanfo
 
 
 def courses_answer(turn, ctx):
-    return _subject(turn, _COURSES, _COURSES_DEFAULT)
+    return by_subject(turn, _COURSES, _COURSES_DEFAULT)
 
 
 _MUSIC = (
@@ -72,7 +97,25 @@ _MUSIC_DEFAULT = ("GarageBand (free on Mac, iPhone and iPad) is the friendliest 
 
 
 def music_answer(turn, ctx):
-    return _subject(turn, _MUSIC, _MUSIC_DEFAULT)
+    return by_subject(turn, _MUSIC, _MUSIC_DEFAULT)
+
+
+_RECIPES = (
+    (("learn", "learning", "beginner", "beginners", "teach", "teaches", "lessons", "classes", "class", "course",
+      "courses", "how to cook", "skills", "techniques"),
+     "Kitchen Stories and Tasty have short step-by-step videos for beginner recipes, SideChef talks you through "
+     "each step hands-free, and NYT Cooking's guides teach the core techniques. For full courses, MasterClass and "
+     "Rouxbe go deeper, and YouTube is free and excellent: Basics with Babish and Joshua Weissman are great "
+     "places to start."),
+)
+_RECIPES_DEFAULT = ("Mealime builds simple weekly meal plans with a ready-made grocery list, Paprika saves recipes "
+                    "from any website and scales them, and NYT Cooking and Allrecipes have huge, well-tested recipe "
+                    "libraries. For families, AnyList or Plan to Eat let you share the week's plan and shopping "
+                    "list, and Supercook suggests recipes from what's already in your fridge.")
+
+
+def recipes_answer(turn, ctx):
+    return by_subject(turn, _RECIPES, _RECIPES_DEFAULT)
 
 
 ENTRIES = [
@@ -82,8 +125,10 @@ ENTRIES = [
                "yoga", "training", "work out", "working out", "strength", "weightlifting", "lifting", "cycling",
                "steps", "pilates", "hiit", "stay active", "stay fit", "get fit", "motivated"],
               LIST_ASK],
-     "not": KIDS + ["crash*", "freez*", "not working", "delete", "cancel", "subscription", "smartwatch", "watch", "tracker", "headphones", "earbuds", "privacy", "safe",
-                    "data", "develop*", "build", "make an app", "create an app", "business"] + OTHER_SOFTWARE,
+     "not": KIDS + PETS + ["crash*", "freez*", "not working", "delete", "cancel", "subscription", "smartwatch",
+                           "watch", "tracker", "headphones", "earbuds", "privacy", "safe", "data", "develop*", "build",
+                           "make an app", "create an app", "business", "brain training", "potty training",
+                           "toilet training", "sleep training", "habit*", "fasting", "fantasy"] + OTHER_SOFTWARE,
      "answers": ["Popular picks: Strava for running and cycling, with route tracking and a social feed that keeps you "
                  "motivated, Nike Training Club for free guided workouts at home or the gym, MyFitnessPal for "
                  "logging food and calories, Peloton for live and on-demand classes even without the bike, and "
@@ -100,7 +145,8 @@ ENTRIES = [
      "not": ["streaming", "stream", "listen", "listening", "spotify", "playlist*", "podcast*", "apple music",
              "youtube music", "pandora", "radio", "concert*", "tickets", "festival*", "lessons near",
              "teacher near", "kid", "kids", "child", "children", "identify", "shazam", "what song",
-             "name of a song", "lyrics", "ringtone*"] + OTHER_SOFTWARE,
+             "name of a song", "lyrics", "ringtone*", "tune", "tuning", "tuner", "tuners", "metronome",
+             "radio", "white noise", "sleep sounds"] + OTHER_SOFTWARE,
      "answers": [music_answer]},
     {"id": "technology.apps.music_streaming",
      "any": ["music streaming", "streaming service", "streaming services", "streaming app", "streaming apps",
@@ -166,29 +212,29 @@ ENTRIES = [
               LIST_ASK + ["help me", "help with", "learn"]],
      "not": ["kid", "kids", "child", "children", "sleep", "sleeping", "insomnia", "music", "workout*", "fitness",
              "therapy", "therapist", "doctor", "crisis", "dog", "dogs", "cat", "cats", "pet", "pets", "puppy",
-             "baby"] + OTHER_SOFTWARE,
+             "baby", "white noise", "brown noise", "sleep sounds", "mental health", "depression", "depressed", "mood",
+             "journal*", "habit*", "pregnan*", "smoking", "vaping"] + OTHER_SOFTWARE,
      "answers": ["Headspace and Calm are the two big names, with guided meditations from three minutes up, courses "
                  "for stress and anxiety, and free trials. Insight Timer has the largest free library of guided "
                  "sessions, Medito is completely free, and Ten Percent Happier is great for skeptics. Five to ten "
                  "minutes at the same time each day builds the habit fastest."]},
     {"id": "technology.apps.recipes",
      "any": APP + ["websites", "sites", "website"],
-     "also": [["recipe", "recipes", "meal plan", "meal plans", "meal planning", "meal prep", "cooking",
+     "also": [["recipe", "recipes", "meal plan", "meal plans", "meal planning", "meal prep", "cooking", "cook",
                "grocery list*", "shopping list*", "dinner ideas", "what to cook", "meals"],
               LIST_ASK + ["help me", "plan", "planning", "organize", "organizing", "save", "saving"]],
      "not": ["delivery", "deliver", "order food", "takeout", "take out", "restaurant*", "doordash", "uber eats",
              "kid", "kids", "calorie*", "fitness", "workout*", "budget*"] + OTHER_SOFTWARE,
-     "answers": ["Mealime builds simple weekly meal plans with a ready-made grocery list, Paprika saves recipes from "
-                 "any website and scales them, and NYT Cooking and Allrecipes have huge, well-tested recipe "
-                 "libraries. For families, AnyList or Plan to Eat let you share the week's plan and shopping list, "
-                 "and Supercook suggests recipes from what's already in your fridge."]},
+     "answers": [recipes_answer]},
     {"id": "technology.apps.travel",
      "any": APP,
      "also": [["travel", "traveling", "travelling", "trip", "trips", "vacation", "vacations", "flights", "flight",
                "hotel", "hotels", "abroad", "itinerary", "road trip", "backpacking"],
               LIST_ASK + ["help me", "plan", "planning", "organize"]],
      "not": ["fitness", "workout*", "language", "languages", "budget*", "kid", "kids", "safe", "safety",
-             "public wifi", "wifi", "wi fi", "vpn", "roaming", "data plan", "esim", "sim card"] + OTHER_SOFTWARE,
+             "public wifi", "wifi", "wi fi", "vpn", "roaming", "data plan", "esim", "sim card", "translat*",
+             "camping", "campsite*", "campground*", "hiking", "hike", "hikes", "trail", "trails", "parking",
+             "public transport*", "public transit"] + OTHER_SOFTWARE,
      "answers": ["Google Maps (download offline maps before you go), TripIt to pull every booking into one "
                  "itinerary, Google Flights, Skyscanner or Hopper for cheap fares, and Booking.com or Airbnb for "
                  "places to stay. Google Translate's camera mode reads menus and signs, and Citymapper is excellent "

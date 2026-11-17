@@ -211,7 +211,8 @@ ENTRIES = [
     {"id": "pets.dogs.walker",
      "any": ["dog walker", "dog walkers", "dog walking service*", "walker", "walkers"],
      "also": [DOG + ["dog walker", "dog walkers"]],
-     "not": NOT_DOG + ["near me", "how much", "cost*", "price*", "become a", "job", "jobs", "career"],
+     "not": NOT_DOG + ["near me", "how much", "cost*", "price*", "become a", "job", "jobs", "career", "app", "apps",
+                       "website", "websites"],
      "answers": ["Ask a dog walker whether they're insured and bonded, how many dogs they walk at once (one to four is "
                  "best), how long each walk really lasts, and what they do in an emergency or bad weather. Do a meet "
                  "and greet first to see how they handle your dog, and ask for references or check reviews on apps "
@@ -233,7 +234,7 @@ ENTRIES = [
      "also": [DOG, ["vacation", "holiday", "trip", "away", "travel", "traveling", "travelling", "week", "weekend",
                     "out of town", "going away", "leave", "leaving", "or", "should i"]],
      "not": NOT_DOG + ["near me", "how much", "cost*", "price*", "board game*", "chalkboard", "skateboard*",
-                       "on board", "flight", "fly", "plane", "airline*"],
+                       "on board", "flight", "fly", "plane", "airline*", "app", "apps", "website", "websites"],
      "answers": ["A sitter who comes to your home, or has your dog stay with them, suits most dogs best, since they "
                  "keep their routine and get one-on-one attention, which matters for seniors and anxious dogs. A good "
                  "boarding kennel is fine for social, confident dogs and adds round-the-clock staff. Either way, book "
