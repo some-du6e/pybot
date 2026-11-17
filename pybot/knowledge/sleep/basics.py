@@ -6,6 +6,8 @@ ENTRIES = [
                  "doesn't push back your bedtime."]},
     {"id": "sleep.hours_needed",
      "any": ["how many hours", "how much sleep", "enough sleep", "hours of sleep"],
+     "also": [["sleep*", "slept", "asleep", "bed", "bedtime", "nap*"]],  # "how many hours" alone is study or gym time
+     "weight": -0.1,  # the group is a gate, not extra evidence: keeps the score it had without one
      "answers": ["Most adults need 7 to 9 hours of sleep a night. Teens need 8 to 10 and school-age children "
                  "9 to 12. If you regularly need an alarm to drag you out of bed or feel tired by mid-morning, "
                  "you are probably not getting enough."]},

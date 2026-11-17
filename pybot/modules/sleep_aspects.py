@@ -1,0 +1,245 @@
+"""Sleep asks x aspects: "I'm having trouble sleeping. Do you think stress is affecting it?",
+"Is it bad to use my phone in bed?", "How long should a nap be?", "Why do I keep waking up at 3am?"
+
+Most sleep messages open with the same context sentence ("I'm having trouble sleeping lately.")
+and put the real question after it, so a catch-all answer (knowledge sleep.fall_asleep_faster)
+fits the context and misses the ask. This module finds the aspect the ask clause names (stress,
+age, seasons, caffeine, screens, naps, bedtime, waking at night...) and the kind of ask, then
+answers from the aspect x ask table in pybot/knowledge/sleep/aspects.py (format there).
+
+Kinds of ask, read from the ask clause: yes/no asks by direction ("is it bad", "could it be the
+cause", "does it help", "is it normal", "should I stop"), how much / how long / what time, why,
+what is, and how-to (tips, what can I do). A row answers only the kinds it has a cell for: no
+cell, no answer, so the glossary, compare and knowledge modules keep the asks they own.
+
+An aspect named only in the context ("I can't sleep because of my noisy neighbors. Any advice?")
+answers when the ask itself names nothing ("any advice?", "why does that happen?"), at a lower
+score. Babies, kids and pets, and other senses of sleep (sleeping bags, sleep mode), are left to
+their own modules. Scores: 0.72 for an aspect in the ask clause, above topical knowledge entries
+(0.39 to 0.69) and the verdicts module (0.5 to 0.6); 0.62 for one from the context.
+"""
+
+import re
+
+from ..compose.text import pick
+from ..core import registry
+from ..core.types import Candidate
+from ..understanding.common_words import COMMON
+from ..understanding.live import is_live
+from . import follow_up
+
+SCORE_ASK = 0.72
+SCORE_CONTEXT = 0.62
+
+
+def _rx(body):
+    """Whole-word regex on normalized text (lowercase words separated by single spaces)."""
+    return re.compile(r"(?:^| )(?:" + body + r")(?= |$)")
+
+
+# The message is about the user's own sleep: one of these somewhere in it.
+SLEEP = _rx(r"sleep|sleeps|sleeping|slept|asleep|sleepy|sleepless\w*|sleepiness|insomnia\w*|bedtimes?|bed time"
+            r"|(?:in|to|before|from|out of|my|go to|get to|going to) bed|naps?|napping|snor\w*|melatonin|jet ?lag\w*"
+            r"|wake|wakes|waking|woke|awake|groggy|grogginess|nightmares?"
+            r"|night shifts?|stay up|staying up|stayed up|snooz\w*|bruxism|grind(?:ing)? (?:my |his |her |their )?teeth"
+            r"|body clock|internal clock|circadian\w*"
+            r"|teeth grinding|racing thoughts|(?:mind|brain|thoughts) (?:keeps |is |are |will not stop )?racing"
+            r"|(?:exercis\w*|work(?:ing)? out|workouts?|gym|training)"
+            r" (?:at night|late at night|before bed|in the evenings?)"
+            r"|up to (?:pee|use the bathroom|go to the bathroom)|(?:get|getting|got) up (?:in|during) the night")
+# Tiredness alone ("I'm so tired after work. Any easy dinners?") is not about sleep: only rows
+# marked "tired" (waking up tired, sleeping too much) answer on it.
+TIRED = _rx(r"tired|tiredness|exhausted|exhaustion|drowsy|fatigued?|worn out|sleepy")
+# Someone else's sleep, or another sense of the word: never this module's.
+NOT = _rx(r"bab(?:y|ies)|newborns?|infants?|toddlers?|kids?|child|children|son|daughter|sons|daughters|teens?"
+          r"|teenagers?|preschoolers?|grandchild\w*|grand(?:son|daughter)s?|dogs?|pupp(?:y|ies)|cats?|kittens?"
+          r"|pets?|hamsters?|rabbits?|parrots?|my (?:bird|fish|horse|guinea pig)s?|sleeping bags?|sleep mode|sleepers?"
+          r"|sleepovers?|put to sleep|sleep on it|sleep train\w*|camping|tent|hammock|sleeping beauty|hibernat\w*"
+          r"|tired of|sick and tired|dream (?:job|jobs|vacation|holiday|home|house|car|wedding|trip|team|school|career)"
+          r"|dream of (?:becoming|being|owning|opening|starting)|bedtime stor(?:y|ies)|stories")
+
+# Ask clauses that name nothing of their own: the aspect may come from the context.
+_EXTRA_VAGUE = frozenset("""advice tips tip ideas idea suggestions suggestion help helps recommend recommendations
+    suggest happen happens happening reason reasons cause causes causing normal okay ok fine anything something else
+    do doing done about think know knows tell way ways deal fix solve stop better improve thing things true right
+    correct really real accurate case connection link linked related relationship correlation""".split())
+
+# ---- kinds of ask, read from the ask clause
+_YESNO = re.compile(r"^(?:is|are|was|were|am|do|does|did|can|could|will|would|should|shall|may|might|must|has|have"
+                    r"|had)\b")
+_REQUEST = re.compile(r"^(?:can|could|would|will) you (?:please )?(?:recommend|suggest|help|tell|give|share|explain"
+                      r"|describe|list|name|provide|offer)\b|^(?:do|does|did|would) (?:you|anyone|anybody) (?:have"
+                      r"|know|recommend|suggest|got)\b|^(?:is|are) there (?:any|some|a|an)\b(?! (?:connection|link"
+                      r"|relationship|correlation)\b)|^any\b")
+_THINK = re.compile(r"^(?:do|would|did) you (?:think|say|reckon|believe)(?: that)? "
+                    r"|^(?:i )?wonder(?:ing)? (?:if|whether) ")
+_NORMAL = _rx(r"normal|common|usual|typical|natural|weird|strange|odd|unusual")
+_QUIT = _rx(r"stop|quit|cut (?:out|back|down)|give (?:it )?up|avoid|skip|limit|reduce|less|cut")
+_NEG = _rx(r"bad|harm\w*|unhealthy|dangerous|wrong|hurt\w*|damag\w*|ruin\w*|worse|problem|problems|negative\w*"
+           r"|disrupt\w*|interfer\w*|mess\w*")
+_CAUSE = _rx(r"affect\w*|caus\w*|because|to do with|reason|reasons|blame|impact\w*|behind|responsible|why|keep\w* me"
+             r"|keeps? (?:me )?(?:up|awake)|stop\w* me|make\w* (?:it )?(?:hard\w*|difficult|worse)|the culprit|linked"
+             r"|connection|connected|link|related|relationship|correlation")
+_POS = _rx(r"help\w*|good|better|improve\w*|benefi\w*|okay|ok|fine|alright|all right|safe|healthy|work|works"
+           r"|worth|recommend\w*|try|a good idea|effective|useful")
+_PERMIT = re.compile(r"^(?:can|could|may|should) (?:i|we|you|people) ")
+_AMOUNT = _rx(r"how (?:long|much|many|often|early|late|soon)|what time|at what (?:time|age|temperature)"
+              r"|when (?:should|do|is|can|to|would|does|will|are)|what (?:is|are) (?:a |an |the )?(?:best|ideal|optimal"
+              r"|right|recommended|good|normal|healthy|perfect|proper|average) (?:\w+ )?(?:time|times|bedtime|amount"
+              r"|temperature|length|dose|number|age|hour|hours|duration)|how many hours")
+_WHY = re.compile(r"^why\b|^how (?:does|do|can|could|would|might|is|are) .*\b(?:affect\w*|impact\w*|influenc\w*"
+                  r"|chang\w*|disrupt\w*|interfer\w*|caus\w*|ruin\w*|work|works|help|helps)\b"
+                  r"|\b(?:effects?|impact) (?:of|on)\b"
+                  r"|^what (?:causes|makes|happens)\b|^what (?:could|might|may|would|can|is|are) (?:be )?(?:the )?"
+                  r"(?:caus\w*|reasons?|behind)")
+_WHAT = re.compile(r"^(?:what|whats) (?:is|are|does) |^(?:tell me|do you know (?:anything|much)|can you tell me"
+                   r"|what do you know) (?:about|of) |^(?:can you )?explain ")
+_BEST = _rx(r"best|good|ideal|optimal|right|recommended|normal|healthy|healthiest|perfect|proper|regular|typical"
+            r"|average|better|good amount")
+
+# Which cells answer each kind of ask, in order; a yes/no ask reads the row's kind ("harm":
+# the row's main question is whether it hurts sleep; "help": whether it helps).
+_CHAINS = {
+    "normal": ("normal", "yes", "why"),
+    "quit": ("quit", "tip"),
+    "neg": {"harm": ("bad", "yes", "why"), "help": ("no", "why")},
+    "cause": ("yes", "why"),
+    "pos": {"harm": ("no", "why"), "help": ("yes", "tip")},
+    "plain": ("yes", "why"),
+    "amount": ("amount", "tip"),
+    "why": ("why", "yes"),
+    "what": ("what",),
+    "best": ("what", "amount", "tip"),
+    "tip": ("tip",),
+}
+_NOT_WHAT = frozenset(k for k in _CHAINS if k != "what")
+_YESNO_ASKS = frozenset(("normal", "quit", "neg", "cause", "pos", "plain"))
+_CHOICE = re.compile(r" or (?!not(?: |$)|no(?: |$)|so(?: |$))| than ")
+
+
+class _Row(object):
+    __slots__ = ("id", "kind", "rx", "not_", "cells", "keyed", "follow", "general", "tired")
+
+    def __init__(self, row):
+        self.id = row["id"]
+        self.kind = row.get("kind", "harm")
+        self.rx = _rx(row["ask"])
+        self.not_ = _rx(row["not"]) if row.get("not") else None
+        self.cells = dict((k, row[k]) for k in ("yes", "no", "bad", "quit", "normal", "why", "amount", "what", "tip")
+                          if row.get(k))
+        # A keyed cell answers every kind of ask but a bare "what is X" unless it lists its kinds.
+        self.keyed = [(_rx(k[0]), k[1], frozenset(k[2]) if len(k) > 2 else _NOT_WHAT) for k in row.get("keyed", ())]
+        self.follow = row.get("follow", "")
+        self.general = bool(row.get("general"))  # names no aspect: a specific one in the context wins
+        self.tired = bool(row.get("tired"))      # answers when tiredness is the only sleep word
+
+    def cell(self, intent, text):
+        """(cell name, wordings) for this kind of ask, or None when the row has no cell for it."""
+        if self.not_ is not None and self.not_.search(text):
+            return None
+        chain = _CHAINS[intent]
+        if isinstance(chain, dict):
+            chain = chain[self.kind]
+        for rx, texts, kinds in self.keyed:
+            if intent in kinds and rx.search(text):
+                return "keyed", texts
+        for name in chain:
+            if name in self.cells:
+                return name, self.cells[name]
+        return None
+
+
+def _vague(focus):
+    return all(w in COMMON or w in _EXTRA_VAGUE or not w.isalpha() for w in focus.split())
+
+
+def intent(turn, focus):
+    """The kind of ask in the ask clause: one of the _CHAINS keys."""
+    f = focus.replace(" ?", "").strip()
+    m = _THINK.match(f)
+    core = f[m.end():] if m else f
+    yesno = turn.qtype in ("yesno", "opinion") or (_YESNO.match(f) is not None and not _REQUEST.match(f))
+    if yesno and not _REQUEST.match(f) and not _AMOUNT.search(f):
+        if _NORMAL.search(core):
+            return "normal"
+        if _QUIT.search(core) and (_PERMIT.match(core) or core.startswith(("do i need", "do i have"))):
+            return "quit"
+        if _NEG.search(core):
+            return "neg"
+        if _CAUSE.search(core):
+            return "cause"
+        if _POS.search(core) or _PERMIT.match(core):
+            return "pos"
+        return "plain"
+    if _AMOUNT.search(f):
+        return "amount"
+    if turn.qtype == "why" or _WHY.search(f):
+        return "why"
+    if turn.qtype in ("definition", "used_for", "explain", "fact") and _WHAT.match(f):
+        return "best" if _BEST.search(f) else "what"
+    return "tip"
+
+
+class SleepAspects(object):
+    name = "sleep_aspects"
+    priority = 0
+
+    def __init__(self):
+        self._rows = None
+        self.keywords = frozenset("""sleep sleeps sleeping slept asleep sleepy sleepless sleeplessness sleepiness
+            insomnia insomniac bedtime bedtimes bed nap naps napping snore snores snoring snored melatonin jet jetlag
+            lag wake wakes waking woke awake tired tiredness exhausted drowsy groggy grogginess nightmare nightmares
+            night shift shifts stay staying stayed snooze snoozing bruxism grind grinding racing evening evenings
+            pee clock circadian""".split())
+
+    def warm(self):
+        if self._rows is None:
+            rows = []
+            for mod in registry.data_modules("pybot.knowledge.sleep"):
+                rows.extend(_Row(r) for r in getattr(mod, "ASPECTS", ()))
+            self._rows = rows
+
+    def find(self, turn):
+        """(row, cell name, wordings, in ask clause) for this turn, or None."""
+        self.warm()
+        text = turn.text
+        strong = SLEEP.search(text) is not None
+        if not (strong or TIRED.search(text)) or NOT.search(text) or turn.qtype == "comparison" or is_live(turn):
+            return None
+        focus = turn.focus or text
+        kind = intent(turn, focus)
+        if kind in _YESNO_ASKS and _CHOICE.search(focus):
+            return None  # "Should I nap or go to bed early?" is a choice, not a verdict
+        rest = text.replace(focus, " ") if focus != text else ""
+        vague = bool(rest) and _vague(focus)
+        rows = [r for r in self._rows if strong or r.tired]
+        specific = [r for r in rows if not r.general]
+        general = [r for r in rows if r.general]
+        # A specific aspect in the ask; then one from the context when the ask names nothing or only
+        # asks generally ("I keep waking up exhausted. What could be the reason?"); then a general row.
+        passes = [(specific, focus, True)]
+        if rest and (vague or any(r.rx.search(focus) for r in general)):
+            passes.append((specific, rest, False))
+        passes.append((general, focus, True))
+        if vague:
+            passes.append((general, rest, False))
+        for group, where, in_ask in passes:
+            for row in group:
+                if row.rx.search(where):
+                    found = row.cell(kind, text)
+                    if found:
+                        return row, found[0], found[1], in_ask
+        return None
+
+    def propose(self, turn, ctx):
+        found = self.find(turn)
+        if found is None:
+            return []
+        row, name, texts, in_ask = found
+        ans = pick(ctx.rng, texts)
+        if name == "tip" and row.follow:
+            ans = follow_up.close(turn, ctx, ans, row.follow)
+        return [Candidate(ans, SCORE_ASK if in_ask else SCORE_CONTEXT, self.name, row.id + ":" + name)]
+
+
+MODULE = SleepAspects()

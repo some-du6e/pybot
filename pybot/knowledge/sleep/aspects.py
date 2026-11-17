@@ -1,0 +1,833 @@
+"""Sleep aspect x ask table for pybot/modules/sleep_aspects.py: things that help or hurt sleep.
+
+Each row (first match wins, so specific rows come before general ones):
+
+    {"id": "sleep.caffeine",
+     "kind": "harm",          # "harm": a yes/no ask is about whether it hurts sleep; "help": helps
+     "ask": r"caffein\\w*|coffee",   # regex on the normalized ask clause, whole words
+     "not": r"...",           # optional: the row stays silent when this is anywhere in the message
+     "yes": "...",            # verdict first, the row's main direction ("Could X be the cause?")
+     "bad": "...",            # "Is it bad to X?" on a harm row (falls back to yes)
+     "no": "...",             # the other direction ("Does alcohol help me sleep?" on a harm row)
+     "quit": "...",           # "Should I stop X?" (falls back to tip)
+     "normal": "...",         # "Is it normal to X?" (falls back to yes)
+     "why": "...",            # why, how does X affect sleep
+     "amount": "...",         # how long, how much, what time, when
+     "what": "...",           # what is X; most definitions are the glossary's
+     "tip": "...",            # how to, tips, what can I do
+     "keyed": [(r"regex on the whole message", "text", ("pos", "tip"))],  # sub-asks, checked first;
+                              # the optional tuple limits them to those kinds of ask
+     "follow": "..."}         # optional follow-up question after a tip
+
+Keep each answer under about 300 characters and lead with the direct answer.
+"""
+
+ASPECTS = [
+    # ---- things people take or drink
+    {"id": "sleep.melatonin", "kind": "help",
+     "ask": r"melatonin",
+     "keyed": [(r"safe|side effects?|addict\w*|habit forming|dependen\w*|every night|each night|nightly|long term"
+                r"|too much|overdose|bad|harm\w*|dangerous|risks?",
+                "For most adults it's safe short term: melatonin isn't habit-forming, and side effects are usually "
+                "mild, like grogginess, headaches or vivid dreams. Stick to 0.5 to 3 mg, and check with a doctor "
+                "before taking it for months, while pregnant or alongside other medicines.",
+                ("neg", "pos", "plain", "cause", "normal", "why", "tip"))],
+     "yes": "It can, mainly when your body clock is off, as with jet lag, night shifts or a late sleep schedule: "
+            "take 0.5 to 3 mg about an hour before bed. It does less for everyday insomnia, where a fixed wake-up "
+            "time and a screen-free wind-down help more.",
+     "amount": "Less than most people think: 0.5 to 3 mg is enough for most adults, taken 30 to 60 minutes before "
+               "bed. Bigger doses don't work better and are more likely to leave you groggy the next morning.",
+     "tip": "Take a small dose, 0.5 to 3 mg, about an hour before your target bedtime, with the lights dimmed and "
+            "screens off. It works best for resetting your body clock after jet lag or a late schedule, and is "
+            "meant for short-term use."},
+
+    {"id": "sleep.pills", "kind": "harm",
+     "ask": r"sleeping pills?|sleep(?:ing)? (?:tablets?|medications?|meds|pills?|aids?)|ambien|zolpidem|benadryl"
+            r"|antihistamines?|nyquil|zzzquil|unisom|diphenhydramine|doxylamine",
+     "yes": "They're fine for a night or two, but not as a long-term fix: over-the-counter antihistamine pills "
+            "often leave you groggy the next day, and prescription ones can become habit-forming. For ongoing "
+            "insomnia, CBT-I, a short course of sleep therapy, works better and lasts longer.",
+     "no": "For an occasional bad night they're okay, but not as a regular fix: antihistamine sleep aids often "
+           "leave you groggy, and prescription pills can become habit-forming. If you need them most nights, ask "
+           "a doctor about CBT-I, which treats insomnia without pills."},
+
+    {"id": "sleep.caffeine", "kind": "harm",
+     "ask": r"caffein\w*|coffee|coffees|espresso|lattes?|cappuccinos?|energy drinks?|colas?|sodas?|soft drinks?|decaf"
+            r"|green tea|black tea|iced tea|matcha|pre workout",
+     "yes": "Quite possibly: caffeine blocks the chemical that makes you feel sleepy, and about half of it is still "
+            "in your body 5 to 6 hours after a cup, so an afternoon coffee can delay sleep and make it lighter. "
+            "Try stopping by noon or 2 p.m. for a week and see if it helps.",
+     "bad": "Late in the day, yes: about half the caffeine from a cup is still in your body 5 to 6 hours later, so "
+            "coffee after about 2 p.m. can delay sleep and make it lighter even if you do drop off. A morning cup "
+            "is fine.",
+     "no": "Not too late in the day: about half the caffeine from a cup is still in your body 5 to 6 hours later, "
+           "so a morning coffee is fine but one after about 2 p.m. can delay sleep and make it lighter. Decaf or "
+           "herbal tea is a safer afternoon drink.",
+     "why": "Caffeine blocks adenosine, the chemical that builds up during the day and makes you sleepy, and your "
+            "body takes 5 to 6 hours to clear half of it. So an afternoon coffee can delay sleep, cut your deep "
+            "sleep and make you wake more often.",
+     "amount": "Stop caffeine at least 8 hours before bed, so by about 2 p.m. if you go to bed at 10 or 11. Tea, "
+               "cola, energy drinks and dark chocolate count too.",
+     "tip": "Have your last coffee by early afternoon, about 8 hours before bed, and switch to decaf or herbal tea "
+            "after that. Tea, cola, energy drinks and dark chocolate carry caffeine too, and cutting back slowly "
+            "avoids withdrawal headaches.",
+     "follow": "When do you usually have your last coffee?"},
+
+    {"id": "sleep.alcohol", "kind": "harm",
+     "ask": r"alcohol\w*|wine|beers?|nightcaps?|whiske?y|vodka|cocktails?|booze|hangovers?|(?:a|my|few|couple of)"
+            r" drinks|drink(?:ing)? (?:at night|in the evening|before bed)",
+     "yes": "It could be: alcohol helps you nod off, but as your body breaks it down a few hours later it breaks up "
+            "your sleep, cuts REM sleep and makes you wake more, often around 3 a.m. Try finishing drinks at least "
+            "3 hours before bed, or skip them for a week and compare.",
+     "bad": "For sleep, yes: alcohol makes you drowsy at first, but a few hours later it breaks up your sleep, cuts "
+            "REM sleep and causes early waking, so you wake less rested. If you drink, keep it to one or two and "
+            "finish at least 3 hours before bed.",
+     "no": "Not really: alcohol makes you drowsy at first, but a few hours later it breaks up your sleep, cuts REM "
+           "sleep and causes early waking, so you wake less rested. If you drink, finish at least 3 hours before "
+           "bed.",
+     "why": "Alcohol is a sedative, so it helps you fall asleep, but as your body processes it, it disrupts the "
+            "second half of the night: less REM sleep, more waking, more bathroom trips and heavier snoring.",
+     "amount": "Finish your last drink at least 3 to 4 hours before bed, and keep it to one or two. Alternating with "
+               "water helps, and a week without alcohol is a quick test of how much it's costing your sleep.",
+     "tip": "Finish your last drink at least 3 to 4 hours before bed, keep it to one or two, and alternate with "
+            "water. A week without alcohol is a quick test of how much it's costing your sleep."},
+
+    {"id": "sleep.natural_remedies", "kind": "help",
+     "ask": r"chamomile|valerian|herbal teas?|(?:warm |hot |glass of )?milk|tart cherr\w*|cherry juice|magnesium"
+            r"|lavender|essential oils?"
+            r"|cbd|ashwagandha|passionflower|teas? (?:before|at|for) (?:bed|bedtime|night|sleep)"
+            r"|(?:drink|drinks|beverages?) (?:before|at|for) (?:bed|bedtime|night|sleep|sleeping)|bedtime drinks?"
+            r"|what (?:should|can|could) i drink|natural (?:remed\w*|sleep aids?|supplements?|ways|cures?)"
+            r"|supplements?|home remed\w*",
+     "keyed": [(r"lavender|essential oils?",
+                "Lavender has some evidence behind it: a few drops on your pillow or in a diffuser seems to help "
+                "people relax and sleep a little better. It's gentle and cheap, so it's worth trying alongside a "
+                "regular bedtime and a dark, cool room.", ("pos", "plain", "cause", "tip", "why", "best")),
+               (r"magnesium",
+                "It may help a little, especially if you're low on it: magnesium glycinate, 200 to 400 mg in the "
+                "evening, is the form most often used for sleep and is gentle on the stomach. Check with a doctor "
+                "if you take other medicines or have kidney problems.", ("pos", "plain", "cause", "tip", "amount"))],
+     "yes": "It can help a little: chamomile tea, warm milk and tart cherry juice are calming, caffeine-free "
+            "bedtime drinks, and the ritual of a warm drink helps you wind down. Keep it to a small cup about an "
+            "hour before bed so you're not up in the night for the bathroom.",
+     "tip": "Good bedtime drinks are chamomile or valerian tea, warm milk, tart cherry juice and plain water, about "
+            "an hour before bed. Magnesium in the evening and a little lavender oil on your pillow help some "
+            "people too. Skip caffeine after early afternoon and go easy on alcohol."},
+
+    {"id": "sleep.nicotine", "kind": "harm",
+     "ask": r"smok\w*|nicotine|vap(?:e|es|ing)|cigarettes?|cigars?",
+     "yes": "It could be: nicotine is a stimulant, so smoking or vaping in the evening makes it harder to fall "
+            "asleep, and cravings can wake you in the night. Smokers also get less deep sleep. Avoid nicotine for "
+            "a few hours before bed, and quitting usually improves sleep within weeks.",
+     "tip": "Keep nicotine out of the last few hours before bed, since it's a stimulant that delays sleep and can "
+            "wake you with cravings. If you're quitting, sleep may be rough for a week or two, so lean on a "
+            "steady bedtime and skip caffeine late in the day."},
+
+    {"id": "sleep.food", "kind": "harm",
+     "ask": r"eat|eating|ate|foods?|meals?|dinner|supper|snacks?|snacking|sugar|sugary|sweets|spicy|diet|hungry"
+            r"|hunger|chocolate|heartburn|acid reflux|reflux|indigestion|carbs?|protein|bananas?|kiwis?",
+     "keyed": [(r"heartburn|acid reflux|reflux|indigestion|gerd",
+                "Reflux is worse lying flat, so finish dinner 3 hours before bed, keep it light and skip spicy, "
+                "fatty or acidic foods, coffee and alcohol in the evening. Raising the head of your bed by 15 to "
+                "20 cm or sleeping on your left side also helps keep acid down."),
+               (r"(?:what|which|good|best|any|some) (?:\w+ )?(?:foods?|snacks?|things to eat)"
+                r"|(?:foods?|snacks?) (?:that|to|which) (?:help|make|promote|improve)|what (?:should|can|could) i eat",
+                "Foods that can help include tart cherries, kiwis, bananas, oats, almonds and walnuts, yogurt or "
+                "warm milk, and fatty fish like salmon. Keep evening snacks small and finish big meals 2 to 3 "
+                "hours before bed.", ("tip", "best", "pos", "plain"))],
+     "yes": "It can: a big, rich or spicy meal within 2 to 3 hours of bed keeps your digestion busy and can cause "
+            "heartburn, while going to bed hungry can wake you too. Finish dinner 2 to 3 hours before bed, and if "
+            "you need a snack, keep it small, like a banana, yogurt or a few nuts.",
+     "bad": "A big meal is: eating a large, rich or spicy meal within 2 to 3 hours of bed can cause heartburn and "
+            "lighter, more restless sleep. A small snack is fine, though, like a banana, yogurt, oatmeal or a few "
+            "almonds.",
+     "no": "A light snack is fine and can even help if you're hungry: try a banana, yogurt, oatmeal, a few almonds "
+           "or whole-grain toast. Save big, spicy, fatty or sugary meals for at least 2 to 3 hours before bed.",
+     "amount": "Finish your last big meal 2 to 3 hours before bed so your digestion has settled. A small snack "
+               "closer to bedtime, like a banana or some yogurt, is fine if you're hungry.",
+     "tip": "Eat dinner 2 to 3 hours before bed, keep it moderate rather than heavy, spicy or very sugary, and have "
+            "a small snack like a banana, yogurt or a few almonds if you're hungry later. Foods like tart cherries, "
+            "kiwis and oats may help a little too."},
+
+    {"id": "sleep.bathroom", "kind": "harm",
+     "ask": r"pee|peeing|bathroom|toilet|urinat\w*|bladder|drink(?:ing)? (?:a lot of )?(?:water|fluids)"
+            r"|water before bed",
+     "yes": "Very likely, if you're up to pee: drinking a lot in the evening, alcohol and caffeine all fill your "
+            "bladder at night, and it gets more common with age. Drink most of your fluids earlier in the day, "
+            "cut back in the 2 hours before bed and go just before lights out.",
+     "tip": "Drink most of your fluids earlier in the day, cut back in the 2 hours before bed, go just before "
+            "lights out, and go easy on evening alcohol and caffeine, which make you produce more urine. If it's "
+            "two or more times a night, mention it to a doctor."},
+
+    # ---- screens, reading and sound
+    {"id": "sleep.screens", "kind": "harm",
+     "ask": r"phones?|phone's|smartphones?|screens?|screen time|tv|tvs|television|tablets?|ipads?|laptops?"
+            r"|computers?|social media|scrolling|scroll|blue light|netflix|youtube|tiktok|instagram|video games?"
+            r"|gaming|devices?|electronics",
+     "keyed": [(r"(?:with|leave|leaving|keep|keeping|have|having) (?:the |my )?(?:tv|television) on"
+                r"|(?:tv|television) (?:is )?on (?:at night|all night|while)|fall(?:ing)? asleep (?:to|with|in front"
+                r" of) (?:the )?(?:tv|television)",
+                "It's not ideal: the light and changing sounds from a TV can pull you out of deep sleep even if you "
+                "don't fully wake. If you like the background noise, set a sleep timer, or switch to a fan, white "
+                "noise or a podcast with the screen off.")],
+     "yes": "Very likely: screens keep your brain engaged, and their light delays melatonin, the hormone that makes "
+            "you sleepy, so you fall asleep later and sleep more lightly. Put the phone away 30 to 60 minutes "
+            "before bed and charge it outside the bedroom.",
+     "bad": "For sleep, yes: screens keep your brain engaged and their light delays melatonin, the hormone that "
+            "makes you sleepy, so you fall asleep later and sleep more lightly. Put them away 30 to 60 minutes "
+            "before bed and charge your phone outside the bedroom.",
+     "no": "Not right before bed: screens keep your brain alert and their light delays melatonin, so you tend to "
+           "fall asleep later and sleep more lightly. If you do use them, turn on night mode, dim the brightness "
+           "and stop 30 to 60 minutes before bed.",
+     "why": "Screens affect sleep two ways: their bright, bluish light tells your brain it's still daytime and "
+            "delays melatonin, and scrolling, messages or shows keep your mind busy when it should be winding "
+            "down.",
+     "amount": "Stop screens 30 to 60 minutes before bed. That gives your brain time to wind down and melatonin "
+               "time to rise, and charging your phone outside the bedroom makes the habit stick.",
+     "tip": "Set a screens-off time 30 to 60 minutes before bed, charge your phone outside the bedroom and use a "
+            "real alarm clock. Fill the gap with a book, a podcast or a bath, and turn on night mode if you must "
+            "use a screen.",
+     "follow": "What do you usually do in the hour before bed?"},
+
+    {"id": "sleep.reading", "kind": "help",
+     "ask": r"read|reading|books?|novels?|kindle|e ?readers?",
+     "keyed": [(r"kindle|e ?readers?|e ?books?",
+                "A basic e-ink reader is fine, especially with the light turned low and warm: it gives off far less "
+                "light than a phone or tablet and has no notifications. Tablets and phones are brighter and easier "
+                "to get pulled into, so they're the ones to avoid.")],
+     "yes": "Yes, reading a paper book in warm, dim light is one of the best ways to wind down: it takes your mind "
+            "off the day without a screen's bright light. Pick something calm rather than a page-turner, and stop "
+            "when your eyes get heavy.",
+     "no": "No, reading is one of the best ways to wind down, as long as it's a paper book or a dim e-ink reader "
+           "in soft light. Pick something calm rather than a page-turner, and put it down when your eyes get "
+           "heavy.",
+     "tip": "Read a paper book or a dim e-ink reader for 15 to 30 minutes in warm, low light, and pick something "
+            "calm rather than a thriller. If you can, read in a chair first and get into bed when you feel "
+            "sleepy."},
+
+    {"id": "sleep.sound_aids", "kind": "help",
+     "ask": r"white noise|pink noise|brown noise|(?:sound|noise) machines?|music|songs?|podcasts?|audiobooks?|asmr"
+            r"|rain sounds|nature sounds|sleep sounds|sleep stories|fan on|with a fan|headphones|earbuds",
+     "keyed": [(r"music|songs?|playlists?|podcasts?|audiobooks?|sleep stories",
+                "Yes, calm music or a quiet podcast can help you drift off: slow, lyric-free tracks around 60 beats "
+                "per minute lower your heart rate and quiet a busy mind. Keep the volume low and set a timer for 30 "
+                "to 45 minutes so it doesn't disturb your sleep later.", ("pos", "plain", "cause"))],
+     "yes": "Yes, for many people: steady white, pink or brown noise masks sudden sounds like traffic or a snoring "
+            "partner, so you wake less. Calm music or a podcast at low volume works too; use a timer if you'd "
+            "rather not have it on all night.",
+     "no": "No, low, steady sound is fine for most people and can help mask other noises. Keep the volume low and "
+           "use a sleep timer so lyrics or changing tracks don't pull you out of deep sleep later in the night.",
+     "tip": "Slow, calm music around 60 beats per minute works best: ambient, classical, lo-fi or soft acoustic, "
+            "without lyrics. Rain sounds, white or brown noise and sleep stories are good too; set a timer for 30 "
+            "to 45 minutes and keep the volume low."},
+
+    # ---- the bedroom
+    {"id": "sleep.noise", "kind": "harm",
+     "ask": r"nois\w*|loud|neighbou?rs?|neighbou?r's|traffic|sounds?|earplugs?|ear plugs?|quiet|barking|sirens?",
+     "keyed": [(r"earplugs?|ear plugs?",
+                "Yes, soft foam earplugs are one of the cheapest fixes for a noisy room: they cut noise by roughly 30 "
+                "decibels, enough to soften traffic and snoring. Roll them thin, push them in fully, and replace them "
+                "every couple of weeks.", ("pos", "plain", "cause", "tip", "normal"))],
+     "yes": "It could be: noise can pull you out of deep sleep even when you don't fully wake up, so you feel less "
+            "rested. Foam earplugs, a white-noise machine or a fan to cover sudden sounds, and heavy curtains or a "
+            "rug to soften them all help.",
+     "tip": "Try soft foam earplugs and a white-noise machine or fan to mask sudden sounds, and hang heavy curtains, "
+            "add a rug or move the bed away from the noisy wall. If it's the neighbors, a friendly word about quiet "
+            "hours often works better than you'd expect.",
+     "follow": "Is it traffic, neighbors or someone in the house?"},
+
+    {"id": "sleep.light", "kind": "harm",
+     "ask": r"(?:lights?|lighting|lamps?) (?:on|off)|night ?lights?|street ?lights?|blackout|curtains?|blinds"
+            r"|eye ?masks?|sleep(?:ing)? masks?|too bright|bright (?:room|light|lights)|(?:dark|darker|darkness)"
+            r"|light in (?:my|the) (?:room|bedroom)|morning (?:light|sun)|sunrise|sunlight|daylight|light exposure",
+     "keyed": [(r"(?:sleep|sleeping|leave|leaving|keep|keeping|with) (?:the |a )?(?:lights?|lamp) on|lights? on",
+                "It's better to sleep in the dark: even dim light can delay melatonin and keep your sleep lighter. "
+                "If you need some light, use a dim, warm night light low down, away from your eyes, rather than "
+                "a lamp or the ceiling light.")],
+     "yes": "It can: even dim light at night can delay melatonin and make sleep lighter, and early morning sun can "
+            "wake you too soon. Blackout curtains or an eye mask, covering standby lights, and a dim, warm bulb if "
+            "you need a night light make a real difference.",
+     "why": "Light is your body clock's main signal: bright light in the evening delays melatonin, the hormone that "
+            "makes you sleepy, while bright light in the morning sets your clock so you feel sleepy earlier at "
+            "night. That's why dark nights and bright mornings help most.",
+     "tip": "Make the room as dark as you can: blackout curtains or an eye mask, tape over standby lights, and a "
+            "dim, warm night light only if you need one. Then get bright daylight soon after waking, which sets "
+            "your body clock so you feel sleepy earlier at night."},
+
+    {"id": "sleep.temperature", "kind": "harm",
+     "ask": r"hot|heat|heatwaves?|warm|warmer|temperatures?|too cold|cold (?:room|bedroom|feet|hands|house|nights?"
+            r"|weather)|freezing|chilly|sweat\w*|summer|humid\w*|air ?con\w*|ac|thermostat|degrees|stuffy room",
+     "keyed": [(r"too cold|cold (?:room|bedroom|feet|hands|house|nights?|weather)|freezing|chilly|winter",
+                "Warm the bed rather than the room: flannel sheets, a heavier duvet, socks for cold feet and a warm "
+                "shower before bed all help. The room itself can stay around 16 to 19 C (60 to 67 F), since a hot "
+                "room disturbs sleep too.", ("tip", "pos", "plain", "cause", "neg")),
+               (r"sweat\w*",
+                "Night sweats are usually a warm room or heavy bedding: aim for 16 to 19 C (60 to 67 F), use "
+                "breathable cotton or linen and skip alcohol and spicy food late. If they soak your sheets often "
+                "for no clear reason, or come with fever or weight loss, see a doctor.")],
+     "yes": "Quite likely: your body needs to cool down slightly to fall and stay asleep, so a warm room, above "
+            "about 22 C (72 F), makes sleep lighter and more broken. Aim for 16 to 19 C (60 to 67 F), with "
+            "breathable cotton or linen bedding and a fan if it's hot.",
+     "amount": "Around 16 to 19 C (60 to 67 F) suits most people: your body temperature drops as you fall asleep, "
+               "and a cool room helps it along. Use lighter or heavier bedding rather than turning the heat up.",
+     "what": "Around 16 to 19 C (60 to 67 F) suits most people: your body temperature drops as you fall asleep, and "
+             "a cool room helps it along. Use lighter or heavier bedding rather than turning the heat up.",
+     "tip": "Keep blinds closed during the day, run a fan or the AC before bed, and use light cotton or linen "
+            "sheets. A lukewarm shower before bed and a cool, damp cloth or chilled pillowcase help on hot nights; "
+            "aim for a room around 16 to 19 C (60 to 67 F)."},
+
+    {"id": "sleep.bath", "kind": "help",
+     "ask": r"baths?|showers?|hot tub|sauna|bathing",
+     "yes": "Yes, a warm bath or shower 1 to 2 hours before bed helps: it warms you up, and the drop in body "
+            "temperature afterwards tells your body it's time to sleep. Studies find it helps people fall asleep "
+            "about 10 minutes faster.",
+     "amount": "About 1 to 2 hours before bed works best, for 10 to 20 minutes in warm, not scalding, water. The "
+               "cool-down afterwards is what makes you sleepy.",
+     "tip": "Take a warm bath or shower 1 to 2 hours before bed, for 10 to 20 minutes, with the lights low. The "
+            "drop in body temperature afterwards is what makes you sleepy, so don't jump straight into bed hot."},
+
+    {"id": "sleep.weighted_blanket", "kind": "help",
+     "ask": r"weighted blankets?",
+     "yes": "They help some people, especially with anxiety or restlessness: the steady pressure feels calming, a "
+            "bit like a hug. Pick one about 10% of your body weight, and skip it for young children or if you have "
+            "breathing or circulation problems.",
+     "tip": "Pick a weighted blanket about 10% of your body weight, in a breathable cotton or bamboo cover if you "
+            "run hot. Give it a week or two to get used to, and skip it if you have breathing or circulation "
+            "problems."},
+
+    {"id": "sleep.bedroom", "kind": "harm",
+     "ask": r"bedrooms?|(?:my|the|your) room|sleep(?:ing)? (?:environment|space|area|setup|set up)|environment"
+            r"|surroundings",
+     "yes": "It could be: a bedroom that's too warm, bright or noisy, or full of screens and clutter, keeps sleep "
+            "light and broken. Aim for cool (around 16 to 19 C or 60 to 67 F), dark and quiet, and keep work and "
+            "screens out so your brain links the room with rest.",
+     "tip": "Keep the bedroom cool (around 16 to 19 C or 60 to 67 F), dark and quiet: blackout curtains or an eye "
+            "mask, earplugs or a white-noise machine, and a comfortable mattress and pillow. Keep screens, work "
+            "and clutter out so your brain links the room with rest."},
+
+    {"id": "sleep.mattress", "kind": "harm",
+     "ask": r"mattress\w*|pillows?|duvets?|comforters?|blankets?|sheets|bedding|bed frame|new bed|uncomfortable bed"
+            r"|my bed",
+     "yes": "It could be: a mattress that sags, has lumps or is more than 7 to 10 years old, or one too firm or soft "
+            "for how you sleep, causes aches and tossing and turning. If you sleep better in hotels or wake up "
+            "stiff, it's probably time for a new one.",
+     "amount": "Replace a mattress every 7 to 10 years and pillows every 1 to 2 years, sooner if they sag, go lumpy "
+               "or you wake up sore. A pillow that stays folded in half instead of springing back is worn out.",
+     "tip": "Pick firmness by how you sleep: side sleepers usually do best on medium-soft with a thicker pillow, "
+            "back sleepers on medium-firm, and stomach sleepers on firm with a thin pillow. Look for a trial "
+            "period, since it takes a few weeks to know."},
+
+    {"id": "sleep.position", "kind": "help",
+     "ask": r"(?:sleep|sleeping) positions?|positions? (?:to|for) sleep\w*|best position|(?:sleep|sleeping|lie|lying)"
+            r" on (?:my|your|the) (?:back|side|stomach|front|left|right|belly)|(?:side|back|stomach) sleep\w*",
+     "keyed": [(r"stomach|front|belly",
+                "It's the hardest position on your body: lying on your stomach twists your neck and flattens your "
+                "lower back's curve, which can cause aches. If you can't switch, use a very thin pillow or none, and "
+                "a flat pillow under your hips."),
+               (r"(?:on|sleep\w*) (?:my|your|the) back|back sleep\w*",
+                "For most people it's fine and good for the neck and spine, but it makes snoring and sleep apnea "
+                "worse and can aggravate reflux. A pillow under your knees eases your lower back; if you snore, try "
+                "your side instead.")],
+     "yes": "Side sleeping suits most people: it eases snoring and acid reflux, and a pillow between your knees keeps "
+            "your spine straight. Back sleeping is good for the neck and back but can worsen snoring, and stomach "
+            "sleeping is the hardest on your neck.",
+     "tip": "Side sleeping suits most people: it eases snoring and acid reflux, and a pillow between your knees keeps "
+            "your spine straight. Back sleeping is good for the neck and back but can worsen snoring, and stomach "
+            "sleeping is the hardest on your neck."},
+
+    # ---- other people and the body
+    {"id": "sleep.snoring", "kind": "harm",
+     "ask": r"snor\w*|sleep apnoea|sleep apnea|apnea|apnoea|stop(?:s|ped)? breathing|gasp\w*|chok\w*|cpap",
+     "keyed": [(r"partner|husband|wife|boyfriend|girlfriend|spouse|fianc\w*|roommate|he snores|she snores"
+                r"|they snore",
+                "Earplugs and a white-noise machine help you sleep through it, and going to bed first gives you a "
+                "head start. They can try sleeping on their side, nasal strips and no alcohol in the evening; loud "
+                "snoring with pauses or gasps is worth a doctor's check for sleep apnea.",
+                ("tip", "pos", "plain", "quit"))],
+     "yes": "It can be: loud, regular snoring, especially with pauses, gasping or daytime sleepiness, can be a sign "
+            "of sleep apnea, which breaks up your sleep many times an hour. Light, occasional snoring is common and "
+            "harmless, but the loud kind is worth a doctor's check.",
+     "why": "Snoring happens when your airway narrows during sleep and the relaxed tissue in your throat vibrates as "
+            "you breathe. Sleeping on your back, extra weight, alcohol, a blocked nose and age all make it more "
+            "likely.",
+     "tip": "Sleeping on your side, losing a little weight, skipping alcohol in the evening and treating a stuffy "
+            "nose with saline spray or nasal strips all reduce snoring. Loud snoring with gasping or pauses in "
+            "breathing can be sleep apnea, which a doctor can test for.",
+     "follow": "Is it you or a partner who snores?"},
+
+    {"id": "sleep.partner", "kind": "harm",
+     "ask": r"partner|partner's|husband|wife|boyfriend|girlfriend|spouse|roommate|share (?:a|the|my) bed"
+            r"|sharing (?:a|the|my) bed|separate beds|sleep divorce",
+     "yes": "It may well be: a partner's snoring, tossing, different bedtimes or a stolen duvet are common sleep "
+            "disruptors. Two separate duvets, a bigger bed, earplugs and an eye mask help, and plenty of couples "
+            "sleep better in separate beds on bad nights.",
+     "tip": "Try two separate duvets so you don't wake each other, a bigger mattress, and earplugs and an eye mask "
+            "if your bedtimes differ. If snoring is the problem, side sleeping and nasal strips help them, and "
+            "separate rooms on bad nights is perfectly normal."},
+
+    {"id": "sleep.stress", "kind": "harm",
+     "ask": r"stress|stressed|stressful|anxiety|anxious|worry|worries|worrying|worried|overthink\w*|racing thoughts"
+            r"|(?:mind|thoughts|brain) (?:is |keeps |will not stop |won't stop )?(?:racing|racing thoughts)"
+            r"|can not (?:stop|switch off|turn off|shut off) (?:thinking|my (?:mind|brain|thoughts))|busy mind"
+            r"|my mind (?:will not|does not|can not) (?:\w+ )?(?:shut off|switch off|stop|quiet|calm|relax)"
+            r"|panic\w*|nervous|tension|pressure|deadlines?|work problems|burn ?out|overwhelm\w*|switch off"
+            r"|(?:turn|shut) (?:off )?(?:my )?(?:brain|mind)(?: off)?|quiet (?:my )?(?:mind|brain|thoughts)|unwind",
+     "yes": "Very likely: stress keeps your body on alert, raising cortisol and leaving your mind racing at bedtime, "
+            "so it's harder to fall asleep and you wake more often. Try writing down your worries and tomorrow's "
+            "to-dos an hour before bed, then slow breathing (in for 4, out for 6) once you're in bed.",
+     "bad": "Very likely: stress keeps your body on alert, raising cortisol and leaving your mind racing at bedtime, "
+            "so it's harder to fall asleep and you wake more often. Writing your worries down before bed and slow "
+            "breathing in bed both help.",
+     "why": "Stress triggers cortisol and adrenaline, which keep your heart rate up and your mind alert when it "
+            "should be winding down, so you take longer to fall asleep, sleep more lightly and wake more often, "
+            "often in the early hours.",
+     "tip": "Give yourself a wind-down hour: write your worries and tomorrow's to-do list on paper, dim the lights "
+            "and stay off work email. In bed, try slow breathing or relaxing each muscle group in turn, and if "
+            "you're still awake after 20 minutes, get up and read something calm.",
+     "follow": "Is it mostly work, or something else on your mind?"},
+
+    {"id": "sleep.mood", "kind": "harm",
+     "ask": r"depress\w*|low mood|feeling down|sad|sadness|grief|griev\w*|mental health|lonely|loneliness|mood",
+     "yes": "It could be: sleep and mood are closely linked, so depression and low mood commonly cause trouble "
+            "falling asleep, early waking or sleeping too much, and poor sleep makes mood worse in turn. If low "
+            "mood has lasted more than a couple of weeks, talk to a doctor, since treating one helps the other.",
+     "tip": "Keep a steady wake-up time, get outside in daylight every morning and move a little each day, which "
+            "helps both mood and sleep. If low mood or poor sleep has lasted more than a couple of weeks, talk to "
+            "a doctor; treating one usually helps the other."},
+
+    {"id": "sleep.pain", "kind": "harm",
+     "ask": r"pain|painful|aches?|aching|sore|arthritis|back hurts|neck hurts|hips? hurts?|cramps?|cramping"
+            r"|restless legs?",
+     "keyed": [(r"cramps?|cramping",
+                "Night leg cramps are common, especially with age: stretch your calves before bed, drink enough "
+                "water during the day, and when one hits, flex your foot up toward your knee and walk around. If "
+                "they happen most nights, a doctor can check your medicines and minerals.")],
+     "yes": "It could well be: pain is one of the most common reasons for broken sleep, and poor sleep in turn "
+            "makes pain feel worse. A supportive mattress and pillow, a pillow between or under your knees, and a "
+            "warm bath before bed help; if pain wakes you most nights, see a doctor.",
+     "tip": "Find a position that takes the strain off: a pillow between your knees for side sleeping or under them "
+            "on your back. A warm bath or heat pad before bed and gentle stretching help, and if pain wakes you "
+            "most nights, ask a doctor about the timing of pain relief."},
+
+    {"id": "sleep.allergies", "kind": "harm",
+     "ask": r"allerg\w*|stuffy nose|blocked nose|runny nose|congest\w*|hay fever|sinus\w*|dust mites?|asthma"
+            r"|cough\w*|a cold|the flu|flu",
+     "yes": "It could: a stuffy nose and itchy eyes make it harder to breathe and stay asleep, and dust mites in "
+            "bedding are a common trigger. Wash bedding weekly in hot water, use allergy-proof pillow covers and "
+            "try a saline rinse or a non-drowsy antihistamine.",
+     "tip": "Wash your bedding weekly in hot water, use allergy-proof covers on the pillows and mattress, keep "
+            "windows shut on high-pollen nights and shower before bed to rinse off pollen. A saline rinse or "
+            "nasal strips help you breathe, and a pharmacist can suggest an antihistamine."},
+
+    {"id": "sleep.medication", "kind": "harm",
+     "ask": r"medications?|medicines?|meds|pills|prescriptions?|antidepressants?|steroids?|decongestants?"
+            r"|beta blockers?|side effects?",
+     "yes": "It could: some common medicines disrupt sleep, including decongestants, steroids, some antidepressants "
+            "and blood pressure pills, and anything with caffeine. Don't stop a prescription on your own, but ask "
+            "your doctor or pharmacist whether the timing or the medicine could be changed.",
+     "tip": "Ask your doctor or pharmacist whether any of your medicines can disrupt sleep and whether you could "
+            "take them earlier in the day; decongestants, steroids and some antidepressants are common culprits. "
+            "Don't stop a prescription on your own."},
+
+    {"id": "sleep.hormones", "kind": "harm",
+     "ask": r"menopaus\w*|perimenopaus\w*|hot flash\w*|hot flush\w*|hormon\w*|periods?|pms|pregnan\w*|thyroid",
+     "keyed": [(r"pregnan\w*",
+                "Very common, especially later on: sleep on your side, ideally the left, with a pillow between your "
+                "knees and one under your bump, keep dinners light and early to avoid heartburn, and drink more "
+                "earlier in the day so you're up less at night.")],
+     "yes": "It could be: hormone changes around periods, pregnancy and menopause often disturb sleep, with hot "
+            "flashes, night sweats and more waking at night. A cool room, light layers, less evening alcohol and "
+            "caffeine, and a regular schedule help, and a doctor can discuss treatment if it persists.",
+     "tip": "Keep the bedroom cool, wear light layers and keep a glass of cold water by the bed for hot flashes, and "
+            "cut evening alcohol, caffeine and spicy food. If it's affecting most nights, a doctor can talk you "
+            "through treatments, including hormone therapy."},
+
+    {"id": "sleep.age", "kind": "harm",
+     "ask": r"my age|age|ages|older|getting old|old age|ageing|aging|elderly|seniors?|retire\w*|over (?:40|50|60|65|70)"
+            r"|in (?:my|your|their) (?:40s|50s|60s|70s|80s|forties|fifties|sixties|seventies|eighties)"
+            r"|(?:4|5|6|7|8)\d years? old|i am (?:4|5|6|7|8)\d",
+     "yes": "It could well be: from middle age on, most people get less deep sleep, wake more often in the night and "
+            "find their body clock shifting earlier, so they get sleepy early and wake before dawn. Morning "
+            "daylight, staying active and less caffeine and alcohol help.",
+     "normal": "Yes, it's normal for sleep to get lighter and more broken with age, and for your body clock to shift "
+               "earlier. Your need for sleep doesn't drop much, though: most older adults still do best with 7 to 8 "
+               "hours.",
+     "amount": "Adults over 65 still need about 7 to 8 hours a night: the need doesn't drop much with age, but sleep "
+               "gets lighter and more broken, so a short early-afternoon nap can help make up the difference.",
+     "tip": "Get bright light in the morning and some in the late afternoon to steady your body clock, stay active "
+            "during the day, keep naps short and early, and cut caffeine after noon. If you snore or wake gasping, "
+            "ask a doctor about sleep apnea, which gets more common with age."},
+
+    {"id": "sleep.seasons", "kind": "harm",
+     "ask": r"seasons?|seasonal|winter|autumn|spring|daylight saving\w*|clocks? (?:go|went|change\w*|going|going)"
+            r"|time change|shorter days|longer days|dark (?:mornings|evenings)|light (?:mornings|evenings)"
+            r"|weather|full moon|moon",
+     "keyed": [(r"full moon|moon",
+                "Possibly a little: a few studies found people sleep about 20 minutes less, and more lightly, around "
+                "the full moon, though the effect is small and not found in every study. Blackout curtains take "
+                "care of the extra light."),
+               (r"daylight saving\w*|clocks? (?:go|went|change\w*|going)|time change",
+                "The clock change throws your body clock off by an hour, which can take a few days to a week to "
+                "settle. Shift your bedtime by 15 minutes a day in the days before, and get bright morning light "
+                "after the change.")],
+     "yes": "Yes, that's possible: seasonal changes shift daylight and temperature, and your body clock runs on "
+            "light, so long summer evenings can delay sleep while dark winter mornings make it harder to wake. Get "
+            "outside in the morning light, and keep the bedroom dark and cool.",
+     "tip": "Get daylight early in the day, ideally a 15 to 30 minute walk outside in the morning, keep your bedroom "
+            "dark and cool, and stick to the same bedtime and wake-up time. In winter, a light box in the morning "
+            "can help if you feel low and sluggish."},
+
+    {"id": "sleep.travel", "kind": "harm",
+     "ask": r"jet ?lag\w*|time ?zones?|long flights?|red ?eye|hotels?|new place|unfamiliar|away from home"
+            r"|first night|travel\w*",
+     "keyed": [(r"hotels?|new place|unfamiliar|away from home|first night",
+                "That's common, and it has a name, the first-night effect: part of your brain stays more alert in "
+                "a new place. Bring something familiar, like your pillow, use earplugs and an eye mask, and keep "
+                "your usual bedtime routine."),
+               (r"how long",
+                "Roughly a day per time zone crossed, and flying east is usually harder than flying west. Morning "
+                "daylight at your destination and a normal local bedtime speed it up.", ("amount",))],
+     "yes": "Very likely, if you've crossed time zones: your body clock takes about a day per time zone to catch up. "
+            "Get morning daylight, eat and sleep on local time, and keep any nap under 30 minutes.",
+     "tip": "Switch to local time as soon as you land: get morning daylight, stay up until a normal local bedtime "
+            "(a nap under 30 minutes is fine), and drink water rather than alcohol on the flight. A small dose of "
+            "melatonin at local bedtime helps after flying east.",
+     "follow": "How many time zones are you crossing?"},
+
+    {"id": "sleep.shift_work", "kind": "harm",
+     "ask": r"night shifts?|shift work\w*|shifts|work(?:ing)? nights|night work|graveyard shift|rotating shifts?"
+            r"|sleep(?:ing)? during the day|day sleep\w*|sleep in the day",
+     "yes": "Very likely: night shifts work against your body clock, which wants you awake in daylight, so day sleep "
+            "is usually shorter and lighter. Blackout curtains, earplugs, sunglasses on the way home and the same "
+            "sleep times on days off help most.",
+     "tip": "Sleep in one main block as soon as you get home, in a dark, cool room with blackout curtains and "
+            "earplugs, and wear sunglasses on the way home so morning light doesn't wake your brain up. Keep "
+            "caffeine to the first half of your shift.",
+     "follow": "Are your shifts fixed nights or rotating?"},
+
+    # ---- habits and schedules
+    {"id": "sleep.naps", "kind": "help",
+     "ask": r"naps?|napping|power nap\w*|siestas?|doz(?:e|ing) off",
+     "keyed": [(r"at work|work|office|lunch break|my break|job|shift",
+                "Yes, a 10 to 20 minute nap on your break can sharpen your focus for the afternoon, as long as your "
+                "workplace is fine with it. Set an alarm so you don't slip into deep sleep, and if you can't nap, a "
+                "short walk outside works well too.", ("pos", "plain", "neg", "tip", "normal")),
+               (r"athletes?|performance|sports?|training|recovery|workouts?",
+                "Yes, naps help athletes: a 20 to 30 minute nap improves alertness, reaction time and recovery, "
+                "especially after a short night or before an evening session. Keep it before mid-afternoon so it "
+                "doesn't cut into night sleep, which matters most.", ("pos", "plain", "cause", "tip", "why")),
+               (r"every day|daily|each day|a lot|so much|all the time|long naps?|too long|hours?",
+                "A short daily nap is fine and can boost alertness: keep it to 10 to 20 minutes and before about "
+                "3 p.m. Needing long naps every day usually means you're short on night sleep, so look at your "
+                "bedtime first.", ("neg", "pos", "plain", "normal", "cause"))],
+     "yes": "Yes, a short nap is fine and can boost your alertness and mood: keep it to 10 to 20 minutes, and nap "
+            "before about 3 p.m. so it doesn't keep you up at night.",
+     "no": "No, a short nap is fine and can boost your alertness and mood. Keep it to 10 to 20 minutes and before "
+           "about 3 p.m.; long or late naps are the ones that leave you groggy and keep you up at night.",
+     "why": "Grogginess after a nap is sleep inertia: if you sleep longer than about 30 minutes you drift into deep "
+            "sleep, and waking from it leaves you foggy for a while. Keep naps to 10 to 20 minutes, or a full "
+            "90-minute cycle, to avoid it.",
+     "amount": "A nap of 10 to 20 minutes is the sweet spot: you wake before deep sleep, so you feel refreshed "
+               "instead of groggy. Early afternoon, around 1 to 3 p.m., is the best time, and if you have longer, "
+               "90 minutes gives you a full sleep cycle.",
+     "tip": "Keep naps to 10 to 20 minutes, set an alarm, and nap in early afternoon, around 1 to 3 p.m., so it "
+            "doesn't cut into your night sleep. A coffee just before a short nap kicks in as you wake, if you need "
+            "to be sharp afterwards."},
+
+    {"id": "sleep.routine", "kind": "help",
+     "ask": r"(?:bedtime|night|nightly|nighttime|night time|evening|sleep|pre sleep|before bed|wind down) "
+            r"(?:routines?|rituals?|habits?)|routines? (?:before|for) (?:bed|sleep)|wind(?:ing)? down"
+            r"|relax\w* before bed|sleep hygiene|before bed",
+     "yes": "Yes: doing the same calm steps in the same order each night, like dimming the lights, a warm shower and "
+            "reading, cues your brain to wind down, so you fall asleep faster. Give it a week or two to work.",
+     "tip": "Start a 30 to 60 minute wind-down at the same time each night: dim the lights, put screens away, take "
+            "a warm shower, then read a paper book, stretch gently or listen to calm music. Doing the same steps in "
+            "the same order teaches your brain that sleep is next.",
+     "follow": "What does your evening usually look like?"},
+
+    {"id": "sleep.relaxation", "kind": "help",
+     "ask": r"meditat\w*|mindful\w*|breath\w*|relaxation|relax|relaxing|calm (?:down|my mind|myself)|body scan"
+            r"|yoga nidra|counting sheep|count sheep|visuali[sz]\w*|progressive muscle|techniques?|apps?",
+     "keyed": [(r"apps?",
+                "Popular picks are Calm and Headspace for guided meditations and sleep stories, Insight Timer for a "
+                "big free library, and BetterSleep for soundscapes. Set them to stop on a timer and keep the screen "
+                "dark so the phone itself doesn't keep you up.")],
+     "yes": "Yes, it can: meditation and slow breathing calm your heart rate and quiet a racing mind, and studies "
+            "find they help people fall asleep faster and sleep better. Ten minutes of a guided body scan or 4-7-8 "
+            "breathing in bed is an easy place to start.",
+     "tip": "Try 4-7-8 breathing: breathe in through your nose for 4 seconds, hold for 7, and breathe out slowly "
+            "through your mouth for 8, four times over. Relaxing each muscle group from your toes up and a guided "
+            "body-scan meditation work well too."},
+
+    {"id": "sleep.exercise", "kind": "help",
+     "ask": r"exercis\w*|work(?:ing)? out|workouts?|gym|running|runs?|jog\w*|yoga|stretch\w*|walk\w*|physical activity"
+            r"|active|sports?|training|lifting weights|cardio|swimming",
+     "keyed": [(r"(?:exercis\w*|work(?:ing)? out|workouts?|gym|running|run|jog\w*|training|cardio|lifting) (?:late"
+                r"|at night|in the evening|in the evenings|before bed|before bedtime|after dinner|close to bed\w*)"
+                r"|(?:evening|night|late|nighttime|night time|late night) (?:workouts?|exercise|runs?|gym|training)",
+                "For most people it's fine: moderate exercise in the evening doesn't hurt sleep, as long as you "
+                "finish hard workouts about an hour or two before bed so your heart rate and body temperature can "
+                "settle. Gentle stretching right before bed can even help."),
+               (r"yoga|stretch\w*",
+                "Yes, gentle yoga or stretching before bed can help: slow movement and deep breathing calm your "
+                "nervous system, and regular yoga improves sleep quality in studies. Try 10 minutes of easy poses "
+                "like child's pose, legs up the wall and a reclined twist.",
+                ("pos", "plain", "cause", "tip", "why"))],
+     "yes": "Yes, regular exercise is one of the best natural sleep aids: 30 minutes of moderate activity most days "
+            "helps you fall asleep faster and get more deep sleep. Morning or afternoon workouts work best, and "
+            "daylight outdoors helps set your body clock.",
+     "tip": "Aim for 30 minutes of moderate activity most days, like brisk walking, cycling or swimming, ideally in "
+            "the morning or afternoon and outdoors for the daylight. In the evening, stick to gentle yoga or "
+            "stretching, and finish hard workouts an hour or two before bed."},
+
+    {"id": "sleep.get_up", "kind": "help",
+     "ask": r"get(?:ting)? (?:out of|up from) bed|get up (?:and|if|when)|stay(?:ing)? in bed|lie (?:in bed|there|awake)"
+            r"|lying (?:in bed|there|awake)|toss\w* and turn\w*|watch\w* the clock|clock watching|check\w* the time",
+     "yes": "Yes: if you've been awake for about 20 minutes, get up and do something calm in dim light, like reading "
+            "or folding laundry, then go back when you feel sleepy. Lying there frustrated teaches your brain that "
+            "bed is for worrying.",
+     "tip": "If you're awake for about 20 minutes, get up, go to another room and do something calm in dim light, "
+            "like reading a dull book, then go back when you're sleepy. Turn the clock away from you, since "
+            "checking the time winds you up."},
+
+    {"id": "sleep.schedule", "kind": "help",
+     "ask": r"(?:sleep|sleeping) schedules?|schedule|same time|consisten\w*|regular (?:bedtime|hours|times|schedule)"
+            r"|weekends?|sleep in|sleeping in|lie ins?|body clock|internal clock|sleep pattern\w*|sleep routine"
+            r"|night owl|early bird|stay(?:ing)? up late|irregular|fix my sleep|reset my sleep|sleep debt"
+            r"|catch(?:ing)? up on sleep",
+     "keyed": [(r"sleep(?:ing)? in|slept in|lie ins?",
+                "Sleeping in shifts your body clock later, a kind of social jet lag, so you feel off the rest of the "
+                "day, and a long lie-in can wake you out of deep sleep, which leaves you groggy. Keeping your wake-up "
+                "time within about an hour of usual avoids both.", ("why",)),
+               (r"weekends?|sleep in|sleeping in|lie ins?|catch(?:ing)? up on sleep|sleep debt",
+                "Try to keep your wake-up time within about an hour on weekends: sleeping in much longer shifts "
+                "your body clock and makes Monday mornings harder. If you're short on sleep, an earlier bedtime or "
+                "a short early-afternoon nap helps more than a long lie-in."),
+               (r"(?:normal|good|healthy|ideal|best|regular|typical|optimal|recommended|right|proper|consistent)"
+                r" (?:\w+ )?(?:sleep )?schedules?|schedules? (?:is|should be) (?:normal|best|good|healthy|ideal)",
+                "A healthy sleep schedule gives you 7 to 9 hours and keeps the same bedtime and wake-up time every "
+                "day, weekends included, for example 10:30 p.m. to 6:30 a.m. Keeping it consistent matters more "
+                "than the exact hours, because it keeps your body clock steady.",
+                ("what", "best", "amount", "tip", "plain", "pos", "normal")),
+               (r"night owl|stay(?:ing)? up late|later",
+                "Night owls can shift earlier, slowly: move your wake-up time 15 minutes earlier every few days, get "
+                "bright light right after waking, and dim the lights and put screens away in the evening. Keep the "
+                "new times on weekends too, or the clock slides back.", ("tip", "pos", "plain", "cause"))],
+     "yes": "Yes, a regular schedule is one of the most effective sleep fixes: going to bed and getting up at the "
+            "same time every day, weekends included, keeps your body clock steady, so you get sleepy and wake up "
+            "more easily.",
+     "tip": "Pick a fixed wake-up time and keep it every day, even after a bad night, then move your bedtime earlier "
+            "by 15 to 30 minutes every few days until you get 7 to 9 hours. Get daylight soon after waking, and "
+            "keep caffeine and screens out of the evening.",
+     "follow": "What time do you usually go to bed and get up?"},
+
+    {"id": "sleep.bedtime", "kind": "help",
+     "ask": r"bedtimes?|bed time|go(?:ing)? to bed|go to sleep|going to sleep|time to (?:go to )?(?:bed|sleep)"
+            r"|turn in|(?:when|what time) (?:should|do|must) (?:i|we|you|adults|people) (?:go to )?sleep",
+     "keyed": [(r"midnight|after (?:11|12|1|2)|(?:1|2|3|12) ?(?:am|a m)|so late|too late|late bedtimes?"
+                r"|(?:go|going|went) to bed late",
+                "It's not the late hour itself that hurts but the short or irregular sleep it often brings: sleeping "
+                "1 a.m. to 9 a.m. every day is fine. Trouble starts when late nights meet early alarms, so aim for "
+                "7 to 9 hours and the same times every day.", ("neg", "pos", "plain", "normal", "cause"))],
+     "yes": "It's a good fit if it gives you 7 to 9 hours before your alarm and you can keep it every night. Most "
+            "adults do well going to bed between about 10 and 11 p.m. for a 6 to 7 a.m. wake-up.",
+     "amount": "Count back 7 to 9 hours from when you need to get up: for a 7 a.m. alarm, that's a bedtime between "
+               "10 and 11 p.m., which suits most adults' body clocks. Going to bed at the same time every night "
+               "matters more than the exact hour.",
+     "what": "Count back 7 to 9 hours from when you need to get up: for a 7 a.m. alarm, that's a bedtime between 10 "
+             "and 11 p.m., which suits most adults' body clocks. Going to bed at the same time every night matters "
+             "more than the exact hour.",
+     "tip": "Count back 7 to 9 hours from when you need to get up and make that your bedtime, then keep it every "
+            "night, weekends too. Start winding down 30 to 60 minutes before, with dim lights and no screens."},
+
+    # ---- waking up
+    {"id": "sleep.early_waking", "kind": "harm",
+     "ask": r"wak(?:e|es|ing) up (?:too|really|very|so) early|wak(?:e|es|ing) (?:too|really|very|so) early"
+            r"|wak(?:e|es|ing) up before (?:my|the) alarm|earlier than (?:i want|i need|my alarm|i would like)"
+            r"|early morning wak\w*",
+     "why": "Waking too early is often stress or a body clock that has drifted earlier, which is common with age, "
+            "and bright early light, noise or alcohol the night before can trigger it too. Blackout curtains, a "
+            "little more evening light and less evening alcohol usually help.",
+     "yes": "It could be: waking too early is often stress or a body clock that has drifted earlier, which is "
+            "common with age, and early light, noise or alcohol the night before can trigger it. Blackout curtains "
+            "and a little more evening light usually help.",
+     "tip": "Hang blackout curtains or wear an eye mask so dawn light doesn't wake you, get some bright light in the "
+            "late afternoon and evening, and skip alcohol in the evening. If you wake and can't drift off, get up "
+            "rather than lying there, and keep your wake-up time steady."},
+
+    {"id": "sleep.night_waking", "kind": "harm",
+     "ask": r"wak(?:e|es|ing) up (?:in the middle of the night|at night|during the night|every night|several times"
+            r"|a lot|multiple times|often|so often|at (?:\d+|three|four|two)|around (?:\d+|three|four|two)|frequently)"
+            r"|wak(?:e|es|ing) (?:in the night|during the night|at (?:\d+|three|four|two) ?(?:am|a m)?|several times)"
+            r"|woke up (?:at|in the middle|during)|(?:2|3|4) ?am|(?:2|3|4) a m|stay(?:ing)? asleep|keep waking"
+            r"|wak(?:e|es|ing) up (?:a few|a couple of|two|three|four|several|many|multiple|\d+) times"
+            r"|times (?:a|per|each|every) night"
+            r"|middle of the night|(?:can not|unable to|hard to|trouble) (?:get(?:ting)?|go(?:ing)?|fall(?:ing)?)"
+            r" back (?:to sleep|asleep)|fall back asleep|go back to sleep|get back to sleep",
+     "normal": "Yes, brief waking is normal: everyone surfaces a few times a night between sleep cycles, about every "
+               "90 minutes, and usually forgets. It's only worth looking into if you're awake for long stretches or "
+               "tired during the day.",
+     "yes": "It could be: waking in the early hours is often stress, since cortisol starts rising toward morning, "
+            "and alcohol wearing off, a warm room, needing the bathroom and reflux are other common causes. Cutting "
+            "evening alcohol and keeping the room cool and dark often helps.",
+     "why": "Waking in the early hours is often stress: cortisol starts rising toward morning and a busy mind takes "
+            "over. Alcohol wearing off, a warm room, needing the bathroom, reflux and sleep apnea are other common "
+            "causes, so cut evening alcohol and keep the room cool and dark.",
+     "tip": "Keep the room cool, dark and quiet, cut alcohol and big drinks in the evening, and don't check the "
+            "time, which winds you up. If you're awake for more than 20 minutes, get up and read something calm in "
+            "dim light until you feel sleepy, then go back to bed.",
+     "follow": "Do you usually wake at the same time each night?"},
+
+    {"id": "sleep.morning", "kind": "help",
+     "ask": r"morning routines?|start (?:the|my) day|wak(?:e|ing) up (?:early|earlier|on time|in the morning)"
+            r"|get(?:ting)? up (?:early|earlier|in the morning|on time)|morning person|snooze|alarms?"
+            r"|(?:good|best|right|ideal|healthy) time to wake|time to wake up|time should i wake"
+            r"|(?:what time|when) (?:should|do) (?:i|we|you|people) (?:wake|get up)",
+     "keyed": [(r"morning routines?|start (?:the|my) day",
+                "A good morning routine: get up at the same time every day, open the curtains or step outside for "
+                "daylight, drink a glass of water, move for 5 to 10 minutes, then eat a breakfast with some "
+                "protein. Leave your phone until after that.", ("tip", "best", "what", "plain", "pos")),
+               (r"snooze",
+                "It's better not to: snoozing breaks your last bit of sleep into fragments that leave you groggier. "
+                "Set the alarm for the time you actually need to get up, put it across the room, and open the "
+                "curtains as soon as you're up.", ("neg", "pos", "plain", "tip", "quit"))],
+     "amount": "Most adults do well waking between 6 and 8 a.m., but the best time is the one that gives you 7 to 9 "
+               "hours after your usual bedtime and that you can keep every day, weekends included.",
+     "what": "Most adults do well waking between 6 and 8 a.m., but the best time is the one that gives you 7 to 9 "
+             "hours after your usual bedtime and that you can keep every day, weekends included.",
+     "tip": "Shift your wake-up time earlier by 15 minutes every few days, keep it the same on weekends, and get "
+            "daylight right away by opening the curtains or stepping outside. Put the alarm across the room, and "
+            "move your bedtime earlier too so you still get 7 to 9 hours."},
+
+    {"id": "sleep.waking_tired", "kind": "harm", "tired": True,
+     "ask": r"wak(?:e|es|ing) up (?:tired|exhausted|groggy|feeling tired|still tired)|still tired|tired (?:all the time"
+            r"|even after|after sleeping|in the morning|every morning|during the day|all day)|always tired|groggy"
+            r"|grogginess|not (?:feel(?:ing)? )?rested|unrefreshed|feel(?:ing)? rested|refreshed|daytime sleepiness",
+     "why": "Usually it's sleep quality rather than quantity: alcohol, a warm or noisy room, a late heavy meal or an "
+            "irregular schedule keep sleep shallow, and waking mid-cycle makes you groggy. If you snore loudly or "
+            "feel worn out every day, ask a doctor about sleep apnea, anemia or thyroid problems.",
+     "yes": "It could be sleep quality rather than quantity: alcohol, a warm or noisy room, a late heavy meal or an "
+            "irregular schedule keep sleep shallow. If you snore loudly or feel worn out every day, ask a doctor "
+            "about sleep apnea, anemia or thyroid problems.",
+     "tip": "Keep the same wake-up time every day, get daylight right away, and cut alcohol and late caffeine. Try "
+            "going to bed 15 minutes earlier, and if you're tired every day despite 7 to 9 hours, see a doctor to "
+            "rule out sleep apnea, anemia or thyroid problems."},
+
+    {"id": "sleep.oversleeping", "kind": "harm", "tired": True,
+     "ask": r"sleep(?:ing)? too much|oversleep\w*|overslept|too much sleep|sleep(?:ing)? (?:for )?(?:10|11|12|13|14"
+            r"|ten|eleven|twelve) hours|sleep(?:ing)? all day|sleeping a lot|sleep so much",
+     "yes": "Now and then it's fine, especially if you're catching up, but regularly needing more than 9 to 10 hours "
+            "can point to poor-quality sleep, low mood or a health issue like thyroid problems or sleep apnea. If "
+            "it's every day and you still feel tired, see a doctor.",
+     "why": "Regularly sleeping long is often a sign your sleep isn't restful, from sleep apnea, low mood, "
+            "medication or an irregular schedule, rather than a need for more. Long sleep can also leave you "
+            "groggy, since you wake from deeper sleep.",
+     "tip": "Set a fixed wake-up time and keep it, even on weekends, get daylight straight away and stay active "
+            "during the day. If you still need 10 hours or more to function, see a doctor to check for sleep "
+            "apnea, thyroid problems or low mood."},
+
+    # ---- odd things at night
+    {"id": "sleep.parasomnia", "kind": "harm",
+     "ask": r"sleep ?talk\w*|talk\w* in (?:my|his|her|their|your) sleep|sleep ?walk\w*|grind\w* (?:my |his |her )?teeth"
+            r"|teeth grinding|clench\w*|bruxism|twitch\w*|jerk\w*|hypnic|jolt\w* awake",
+     "keyed": [(r"grind\w*|clench\w*|bruxism",
+                "Grinding at night is common and often linked to stress, alcohol, caffeine or sleep apnea. A dentist "
+                "can fit a night guard to protect your teeth, and winding down before bed and cutting evening "
+                "caffeine and alcohol help."),
+               (r"twitch\w*|jerk\w*|hypnic|jolt\w*",
+                "Yes, that's normal: hypnic jerks, the sudden jolt or falling feeling as you drift off, happen to "
+                "most people. They're more common when you're tired, stressed or had caffeine late, so a calmer "
+                "evening makes them less frequent.")],
+     "normal": "Yes, it's common and usually harmless, especially when you're stressed or short on sleep. A regular "
+               "schedule, enough sleep and less evening alcohol make it less likely; see a doctor if it's frequent "
+               "or you could hurt yourself.",
+     "yes": "It's common and usually harmless, especially when you're stressed or short on sleep. A regular "
+            "schedule, enough sleep and less evening alcohol make it less likely; see a doctor if it's frequent or "
+            "you could hurt yourself.",
+     "tip": "Get enough sleep on a regular schedule, cut evening alcohol and wind down before bed, since stress and "
+            "short sleep set most of these off. See a doctor if it's frequent, violent or leaves you exhausted."},
+
+    {"id": "sleep.doctor", "kind": "help",
+     "ask": r"doctor|doctors|gp|physician|specialist|sleep study|sleep clinic|sleep test|medical (?:help|advice)"
+            r"|professional help|therapist|cbt ?i|cbt|therapy|treat\w* (?:for )?insomnia|cure (?:for )?insomnia",
+     "yes": "It's worth seeing a doctor if poor sleep lasts more than a few weeks, affects your days, or comes with "
+            "loud snoring, gasping, leg twitching or low mood. They can check for sleep apnea or thyroid problems "
+            "and refer you for CBT-I, the most effective treatment for insomnia.",
+     "tip": "See a doctor if poor sleep lasts more than a few weeks or affects your days, and keep a two-week sleep "
+            "diary to bring along. They can check for sleep apnea or thyroid problems and refer you for CBT-I, the "
+            "most effective treatment for insomnia."},
+
+    # ---- what sleep does
+    {"id": "sleep.weight", "kind": "harm",
+     "ask": r"weight|weight loss|lose weight|gain weight|weight gain|metabolism|appetite",
+     "yes": "Yes: short sleep raises ghrelin, the hunger hormone, and lowers leptin, which tells you you're full, so "
+            "you crave more snacks and sugary food. People who sleep under 7 hours tend to gain more weight, so "
+            "7 to 9 hours supports any weight-loss plan."},
+
+    {"id": "sleep.learning", "kind": "help",
+     "ask": r"memory|memories|learning|studying|exams?|grades|brain|focus|concentrat\w*|productiv\w*|creativity",
+     "yes": "Yes, a lot: during deep and REM sleep your brain replays and stores what you learned that day, so sleep "
+            "after studying helps you remember it, and even one short night hurts focus and recall. An all-nighter "
+            "before an exam usually costs more than it gains.",
+     "why": "During deep and REM sleep your brain replays and stores what you learned that day and clears out waste, "
+            "so sleep after studying helps you remember it, and even one short night hurts focus and recall."},
+
+    {"id": "sleep.importance", "kind": "help",
+     "ask": r"why (?:is|are) (?:good |enough |quality )?(?:sleep|sleeping|getting enough sleep|rest)"
+            r"|why do (?:we|people|humans|you|i|our bodies|animals) (?:even |really |actually )?"
+            r"(?:need (?:to )?)?"
+            r"sleep|(?:importance|benefits?|purpose|point) of (?:good |enough |quality )?sleep|how important is sleep"
+            r"|is sleep (?:so |really |that )?important|what does sleep do|sleep deprivation|lack of sleep"
+            r"|not (?:getting|get) enough sleep|sleep deprived|(?:if|when) (?:you|we|i|people|someone)"
+            r" (?:do not|does not|did not|can not|never|stop) (?:get (?:enough )?)?sleep|all nighters?",
+     "keyed": [(r"deprivation|deprived|lack of sleep|not (?:getting|get) enough|(?:do not|does not|did not|can not"
+                r"|never|stop) (?:get (?:enough )?)?sleep|all nighters?",
+                "Even one short night dulls focus, memory, reaction time and mood. Over weeks, too little sleep "
+                "weakens your immune system and raises the risk of weight gain, diabetes, high blood pressure and "
+                "depression, which is why adults need 7 to 9 hours a night.",
+                ("why", "what", "best", "plain", "neg", "cause", "pos", "amount"))],
+     "why": "Sleep is when your brain and body do their maintenance: it stores memories, clears waste from the "
+            "brain, repairs muscles and supports your immune system, and it keeps the hormones behind appetite and "
+            "mood in balance. Adults need 7 to 9 hours a night.",
+     "yes": "Very: sleep is when your brain stores memories and clears out waste, your body repairs muscles and your "
+            "immune system recharges. Adults need 7 to 9 hours, and regularly getting less raises the risk of heart "
+            "disease, weight gain and low mood.",
+     "what": "Sleep is when your brain and body do their maintenance: it stores memories, clears waste from the "
+             "brain, repairs muscles and supports your immune system, and it keeps the hormones behind appetite and "
+             "mood in balance. Adults need 7 to 9 hours a night.",
+     "tip": "Good sleep helps your memory and focus, your mood, your immune system and your heart, and it keeps "
+            "the hormones that control appetite in balance, which helps with weight. Adults get those benefits "
+            "from 7 to 9 hours a night on a regular schedule."},
+
+    # ---- general asks: last, so a named aspect wins
+    {"id": "sleep.sleep_better", "kind": "help", "general": True,
+     "ask": r"sleep better|better sleep|improve (?:my |your |the )?(?:sleep|quality of (?:my )?sleep|sleep quality)"
+            r"|fall asleep (?:faster|quicker|quickly|easier|more easily|sooner)|get to sleep (?:faster|quicker|quickly)"
+            r"|help (?:me )?(?:fall )?(?:asleep|sleep)|things (?:that|to|which) (?:can )?help (?:me )?(?:fall )?"
+            r"(?:asleep|sleep)|ways to (?:fall asleep|sleep)|good night s sleep|deeper sleep|sleep (?:more )?deeply"
+            r"|quality of (?:my )?sleep|sleep quality|restful sleep|more sleep",
+     "keyed": [(r"faster|quicker|quickly|easier|more easily|sooner",
+                "Try 4-7-8 breathing once you're in bed (in for 4, hold for 7, out for 8), keep the room cool and "
+                "dark with an eye mask or earplugs if needed, and play white noise or calm music on a timer. A fixed "
+                "bedtime and a screen-free last hour make the biggest difference over time.", ("tip", "best"))],
+     "tip": "Keep the same bedtime and wake-up time every day, stop caffeine by early afternoon and give yourself a "
+            "screen-free hour to wind down. Keep the bedroom cool, dark and quiet, and if you're still awake after "
+            "20 minutes, get up and do something calm in dim light until you're sleepy.",
+     "follow": "Is it falling asleep or staying asleep that's harder for you?"},
+
+    {"id": "sleep.causes", "kind": "harm", "general": True,
+     "ask": r"what (?:could|might|may|would|can|is|are) (?:be )?(?:causing|the cause|the causes|the reason"
+            r"|the reasons|behind)|(?:common |main |usual |possible |typical )?causes? (?:of|for) (?:it|this|that|my"
+            r"|insomnia|poor sleep|bad sleep|sleepless\w*|sleep problems?|trouble sleeping|not sleeping)"
+            r"|what causes|why (?:can i not|can not i|am i not able to|do i (?:have|struggle|find it)|am i having"
+            r"|is it (?:so )?hard (?:for me )?to) (?:\w+ )?(?:sleep|fall asleep|stay asleep|get to sleep)"
+            r"|why (?:can not|do not|could not) i (?:sleep|fall asleep|stay asleep|get to sleep)"
+            r"|caus(?:e|ing) (?:it|this|that|my (?:insomnia|sleep\w*|trouble|problem))|(?:keeping|stopping) me"
+            r" (?:up|awake|from sleeping)|reasons? (?:why|for) (?:i|my|this|it|insomnia|not sleeping|poor sleep)",
+     "why": "Common culprits are stress or a busy mind, an irregular schedule, caffeine or alcohol later in the day, "
+            "screens in bed, and a bedroom that's too warm, bright or noisy. Pain, reflux, medicines and conditions "
+            "like sleep apnea can play a part too. What's your usual evening like before bed?",
+     "yes": "It could be several things: common culprits are stress, an irregular schedule, caffeine or alcohol "
+            "later in the day, screens in bed, and a bedroom that's too warm, bright or noisy. What's your usual "
+            "evening like before bed?"},
+]
