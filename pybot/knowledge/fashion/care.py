@@ -170,9 +170,11 @@ ENTRIES = [
                  "around the buttons. Hang it straight away, buttoned at the top, so it doesn't crease again."]},
 
     {"id": "fashion.care.jeans",
-     "any": ["wash my jeans", "wash jeans", "washing jeans", "washing my jeans", "wash denim", "washing denim",
-             "wash raw denim", "wash your jeans", "jeans in the wash", "clean my jeans", "clean jeans",
-             "washing machine with jeans"],
+     "any": ["jeans", "denim"],
+     "also": [["wash", "washes", "washing", "washed", "launder*", "clean", "cleaning", "in the wash", "between washes"]],
+     "not": ["shrink*", "stain*", "fade*", "fading", "bleed*", "grease", "ink", "blood", "oil", "dye", "dyed",
+             "stretch*", "hem", "smaller", "tighter", "looser", "dry clean*", "dog", "dogs", "cat", "cats", "pet",
+             "pets", "boots", "shoes", "sneakers", "jacket"],
      "answers": ["Every 5 to 10 wears is plenty for most jeans, unless they're stained or smell. Turn them inside out, "
                  "wash in cold water with similar colors, and hang them to dry, which keeps the color and fit; raw "
                  "denim is often left 3 to 6 months before its first wash. In between, air them out or spot-clean."]},

@@ -225,6 +225,18 @@ ENTRIES = _entries() + [
                  "nausea, weakness, thirst, frequent peeing and eventually kidney stones, so stick to the label dose "
                  "unless your doctor prescribes more."],
      "ask": ""},
+    {"id": "health.nutrient.calcium.no_dairy",
+     "any": ["lactose intolerant", "lactose intolerance", "lactose", "no dairy", "dairy free", "without dairy",
+             "without milk", "avoid dairy", "can not have dairy", "can not drink milk", "do not drink milk",
+             "milk allergy", "allergic to milk", "allergic to dairy"],
+     "also": [["calcium"]],
+     "not": PETS + ["kid*", "child*", "toddler*", "baby", "babies", "infant*", "vegan", "vegans", "plant based"],
+     "weight": 0.1,
+     "answers": ["Lactose-free milk has just as much calcium as regular milk, and aged cheeses like cheddar or Parmesan "
+                 "and yogurt are naturally low in lactose, so many people handle them fine. Beyond dairy, fortified soy "
+                 "or almond milk and orange juice, tofu made with calcium sulfate, sardines or salmon canned with their "
+                 "soft bones, kale, bok choy and almonds all count toward the 1,000 mg most adults need."],
+     "ask": ""},
     {"id": "health.supplements.probiotics",
      "any": ["probiotic", "probiotics"],
      "not": PETS + ["what are probiotics", "what is a probiotic", "what are probiotic", "foods", "food", "yogurt",

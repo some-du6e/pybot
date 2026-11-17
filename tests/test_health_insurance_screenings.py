@@ -16,7 +16,9 @@ OURS = ("health.insurance.", "health.screening.", "health.shaving.", "health.han
         "health.supplements.blood_thinners", "health.vitamins.vegetarian", "health.help.therapy_affordable",
         "health.vaccine.", "health.first_aid.fumes", "health.first_aid.epipen_use", "health.help.hotline",
         "health.help.free_apps", "health.caffeine.limit", "health.vitamins.vitamin_d", "health.doctor.telehealth_",
-        "weather.cold.hydration", "health.hydration.enhancers", "health.heart.exercise_intensity")
+        "weather.cold.hydration", "health.hydration.enhancers", "health.heart.exercise_intensity",
+        "health.relax.guided_imagery", "health.routine.", "health.nutrient.calcium.no_dairy",
+        "health.help.therapist_fit")
 
 ROUTES = [
     ("The hospital says I haven't hit my deductible yet. Does that mean I pay the whole thing?",
@@ -71,6 +73,13 @@ ROUTES = [
     ("Are those water enhancer squirts bad for you?", "health.hydration.enhancers"),
     ("How do I know if I'm pushing hard enough on my bike rides to help my heart?",
      "health.heart.exercise_intensity"),
+    ("I wore these jeans three times already. Should I throw them in the wash?", "fashion.care.jeans"),
+    ("My counselor told me to try visualization when I panic. How does that work?", "health.relax.guided_imagery"),
+    ("My journaling habit never lasts more than a few days. How do I stay consistent?", "health.routine.stick"),
+    ("I can't have dairy. What else gives me calcium?", "health.nutrient.calcium.no_dairy"),
+    ("Every time we eat out at a buffet I stuff myself. How do I eat less?", "food.portions.eating_out"),
+    ("My therapist and I just aren't clicking. Is it okay to find a different therapist?",
+     "health.help.therapist_fit"),
 ]
 
 NEAR_MISSES = [
@@ -90,6 +99,9 @@ NEAR_MISSES = [
     "How hard should I push myself when lifting weights?",
     "How do I keep my pipes from freezing this winter?",
     "How much coffee should I use for a French press?",
+    "How do I visualize data in Python?",
+    "How do I stick to my workout routine?",
+    "I'm vegan. Which foods have the most calcium?",
 ]
 
 

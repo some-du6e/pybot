@@ -191,6 +191,19 @@ ENTRIES = [
                  "or a university clinic where supervised trainees see clients cheaply. Your employer's assistance "
                  "program may cover a few free sessions, and insurance can cut it to a copay."],
      "ask": ""},
+    {"id": "health.help.therapist_fit",
+     "any": ["good fit", "right fit", "a fit", "switch", "switching", "change therapist*", "changing therapist*",
+             "new therapist", "different therapist", "another therapist", "not clicking", "do not click",
+             "not helping", "is it working", "not working", "not getting better", "do not like my", "fire my",
+             "break up with my"],
+     "also": [THERAPY_WORDS],
+     "not": NOT_TALK_THERAPY + ["insurance", "cost*", "afford*"],
+     "weight": 0.05,
+     "answers": ["Give it three or four sessions, since the first few are mostly getting to know each other, but if you "
+                 "still don't feel heard, safe being honest or like you're getting anywhere, it's fine to switch. Tell "
+                 "your therapist what isn't working first; they hear it often, may change their approach, and can "
+                 "refer you to someone who suits you better."],
+     "ask": ""},
     {"id": "health.help.first_session",
      "any": ["first session", "first therapy session", "first appointment", "first time seeing a therapist",
              "first time in therapy", "first therapy appointment", "first counseling session",
