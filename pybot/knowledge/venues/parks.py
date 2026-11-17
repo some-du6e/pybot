@@ -37,6 +37,17 @@ VENUES = [
                       "Sunday is usually less crowded than Saturday. Mid-January to early March, late April to May and "
                       "September to early November beat summer, while the weeks around Christmas, Easter and "
                       "Thanksgiving are the busiest.",
+         "speed": "Most big roller coasters reach 50 to 80 mph, family coasters run about 20 to 35 mph, and the fastest "
+                  "launch coasters top 120 mph; Formula Rossa at Ferrari World in Abu Dhabi holds the record at 149 mph.",
+         "business": "Parks make most of their money from tickets and season passes, then from food, drinks and souvenirs, "
+                     "which can be close to half of what guests spend, plus parking, paid skip-the-line passes, hotels and "
+                     "sponsors. Disney's parks and resorts earn more profit than its film studios.",
+         "hours": "Most theme parks open at 9 or 10 a.m. and close between 6 p.m. and midnight, staying open later in "
+                  "summer and on holidays, and Disney and Universal hotel guests often get early entry. Hours change by "
+                  "date, so check the park's calendar for yours.",
+         "events": "Most big parks run seasonal events: Halloween nights like Universal's Halloween Horror Nights and Six "
+                   "Flags Fright Fest, Christmas events with lights and shows, and food festivals like EPCOT's. The park's "
+                   "website or app calendar lists this year's dates.",
          "hopper": "A Park Hopper ticket lets you visit more than one park on the same day. It's worth it on longer "
                    "trips or if you want, say, dinner at EPCOT after a day at Magic Kingdom, but on a short trip most "
                    "families find one park a day is plenty.",
@@ -154,6 +165,15 @@ VENUES = [
          "crowds": "Go on a weekday right at opening, early or late in the season, when lines for the big slides are "
                    "shortest; summer weekend afternoons are the busiest. Ride the most popular slides first, and save "
                    "the lazy river and wave pool for the crowded middle of the day.",
+         "rides": "The most-loved water park rides are the big family raft rides, the lazy river, the wave pool, speed "
+                  "slides with near-vertical drops and water coasters that push you uphill. Ride the biggest slides first "
+                  "thing, since their lines grow fastest by midday.",
+         "records": "Chimelong Water Park in Guangzhou, China, is the most visited water park in the world, and Disney's "
+                    "Typhoon Lagoon and Blizzard Beach, Universal's Volcano Bay and Aquaventure at Atlantis Dubai are among "
+                    "the biggest and best known.",
+         "cost": "A day at a water park usually costs about $30 to $90 a person: local and regional parks are often $30 to "
+                 "$50, while Disney's and Universal's water parks run about $70 to $90, and online deals or season passes "
+                 "cut the price.",
          "food": "Most water parks don't allow outside food or coolers beyond baby food and medical needs, though some "
                  "have a picnic area outside the gate and a few allow coolers, so check the park's website. An empty "
                  "refillable water bottle is usually fine.",

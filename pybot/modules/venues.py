@@ -31,6 +31,12 @@ from ..core.types import Candidate
 # Aspect detectors, in priority order: when the ask names several, the first listed wins ("can I
 # bring my kids" is a kids ask, "can I bring food" a food ask). Whole words on normalized text.
 ASPECTS = [
+    ("speed", r"how fast|top speeds?|what speed|how many (mph|miles per hour)|miles per hour"),
+    ("business", r"make (their |its )?money|making money|earn (their |its )?money|profits?|profitable|business model|revenue"),
+    ("hours", r"what time (do|does|will) (\w+ ){0,3}(open|close)|opening (hours|times?)|closing times?|how late (are|is|do|does)"
+              r" (\w+ ){0,3}(open|stay open)|open until|open late|what are (the|their) hours"),
+    ("events", r"special events?|seasonal events?|halloween( nights| events?)?|christmas events?|holiday events?|fright"
+               r" (fest|nights?)|horror nights|food (and wine )?festivals? at"),
     ("hopper", r"park hopper\w*|hop(ping)? between (the )?parks|(two|2|both|multiple) parks in (a|one|the same) day"),
     ("lost_items", r"(lose|lost|drop|dropped|dropping) (my|our|a|the) (phone|glasses|sunglasses|keys|wallet|hat|bag|camera)"
                    r"|lost and found|(phone|glasses|keys|hat|wallet) (falls?|fell|flies|flew) (out|off)"),
@@ -48,11 +54,11 @@ ASPECTS = [
     # Asked about one kind of ride, a pass, VIP or meeting the band: knowledge entries answer these.
     ("defer", r"express pass\w*|fast ?pass\w*|lightning lanes?|flash pass\w*|genie|skip the line (pass|passes|tickets?)"
               r"|vip|meet and greets?|meet (the|my|their|our) (\w+ )?(band|artist|artists|singer|idol|idols)|backstage"
-              r"|tallest|fastest|longest|steepest|highest|loops?|g forces?|how fast|how high"),
+              r"|tallest|fastest|longest|steepest|highest|loops?|g forces?|how high"),
     # Which rides to do and in what order (theme parks); rides for kids stay with the outings entries ("defer").
     ("rides", r"(best|top|good|popular|fun|must do|must ride|favorite|recommended|coolest|gentle|calm|easy|mild|great)"
-              r" (\w+ )?(rides?|attractions?|coasters?|roller coasters?)|(which|what) (\w+ )?(rides?|attractions?|coasters?"
-              r"|roller coasters?)|rides? (for|that|to)|order (to do|of|for) the rides|ride first|rides first"
+              r" (\w+ )?(rides?|attractions?|coasters?|roller coasters?|slides?)|(which|what) (\w+ )?(rides?|attractions?"
+              r"|coasters?|roller coasters?|slides?)|rides? (for|that|to)|order (to do|of|for) the rides|ride first|rides first"
               r"|go on first|do first"),
     ("shows", r"(best|good|popular|fun|must see|great) (\w+ )?(shows|parades?|fireworks|nighttime shows?|entertainment)"
               r"|parades?|fireworks|nighttime (show|spectacular)s?|character (meet|breakfast|dining)\w*"),
@@ -66,7 +72,8 @@ ASPECTS = [
              r"|candy|sandwiches)|outside (food|drinks?|snacks?)|own (food|snacks?|drinks?)|(food|snacks?|drinks?"
              r"|water bottles?|coolers?|alcohol) (allowed|permitted|inside|in there)|(allowed|allow|permitted) to (eat"
              r"|drink)|can (i|we|you) (eat|drink)|where (to|can i|can we|should i|should we) eat|what (to|should i"
-             r"|should we) eat|food (options|prices|rules|policy)|is the food|eat (there|inside|in the)|picnics?"),
+             r"|should we) eat|food (options|prices|rules|policy)|is the food|eat (there|inside|in the)|picnics?"
+             r"|(must try|best|good|signature|famous|popular) (\w+ )?(foods?|snacks?|treats?|eats|dishes)"),
     ("camping", r"camp|camping|campsites?|campgrounds?|tents?|glamping|sleeping bags?|sleep (there|on site|onsite)"),
     ("photos", r"photos?|pictures?|pics|take (pics|pictures|photos|videos?|a video)|filming|film (it|the show|the concert)"
                r"|record (it|the show|the concert|videos?|a video)|recording|selfies?|cameras?|(use|using|check|on) (my"
@@ -131,7 +138,8 @@ ASPECTS = [
                   r"|(allowed|ok|okay|acceptable|appropriate) to|not allowed|frowned upon|talk(ing)? during"
                   r"|leave (early|during)|get up during|kick(ing)? (my|the) seat"),
     ("how_it_works", r"how (does|do|did|would|will) (it|they|this|that|an? [a-z ]{1,25}|the [a-z ]{1,25}|[a-z]+ [a-z]+)"
-                     r" work|how (it|they|this) works?|what (happens|goes on|do you do|do they do|will i do) (at|in"
+                     r" work|how (are|is) (\w+ ){0,3}(designed|built|engineered|tested)|how (it|they|this) works?"
+                     r"|what (happens|goes on|do you do|do they do|will i do) (at|in"
                      r"|during|inside)|what (is|are) (it|they) like|what is involved|what to expect|what (should|can|do"
                      r"|will) (i|we) expect|expect"),
     # Asks about the kind itself ("I'm planning to attend a music festival. Is it worth it?"): the kind must be
