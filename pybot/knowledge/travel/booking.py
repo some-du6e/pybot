@@ -53,6 +53,19 @@ def _which_airlines(turn, ctx):
             "domestic ones. Which city are you flying from?" % route)
 
 
+_SITES_FLY = ("For flights, Google Flights, Skyscanner and Kayak compare every airline and show the cheapest dates; "
+              "then book with the airline itself, which makes changes easier.")
+_SITES_STAY = ("For hotels, compare on Google Hotels, Booking.com or Expedia and check the hotel's own site, which "
+               "often matches the price with perks like free cancellation.")
+
+
+def _best_sites(turn, ctx):
+    """Hotel asks hear about hotel sites first; flight and mixed asks hear about flights first."""
+    if turn.wordset & set(STAY) and not turn.wordset & set(FLY):
+        return _SITES_STAY + " Airbnb and Vrbo are the main sites for whole apartments and houses."
+    return _SITES_FLY + " " + _SITES_STAY
+
+
 ENTRIES = [
     {"id": "travel.booking.find_flight",
      "any": ["find a flight", "find flights", "find me a flight", "find a cheap flight", "find cheap flights",
@@ -113,15 +126,14 @@ ENTRIES = [
              "check a flight", "check flight status", "flight status", "track my flight", "track a flight",
              "track flights", "flight tracker*", "know if my flight", "find out if my flight", "tell if my flight",
              "see if my flight", "is my flight on time", "is my flight delayed", "flight is on time",
-             "flight on time", "my flight delayed", "flight has been delayed", "find out about delays",
-             "flight is delayed", "flight delayed", "flight might be delayed", "flight may be delayed",
-             "flight could be delayed", "flight will be delayed", "flight is late", "flight is running late",
-             "flight got delayed", "flight delays", "flight cancellations", "flight was cancelled",
-             "flight is cancelled", "flight is canceled"],
+             "flight on time", "find out about delays", "flight might be delayed", "flight may be delayed",
+             "flight could be delayed", "flight will be delayed"],
      "also": [["check*", "know", "find out", "tell", "see", "track*", "status", "on time", "look up", "app",
                "alert*", "notif*", "updates", "monitor*", "how do i", "how can i"]],
-     "not": ["compensation", "refund*", "rights", "owed", "entitled", "missed", "what should i do",
-             "what do i do", "what happens"],
+     # After a delay or cancellation the ask is what to do next (transport.flight_day.*), not the status.
+     "not": ["compensation", "refund*", "rights", "owed", "entitled", "miss", "missed", "missing", "rebook*",
+             "options", "voucher*", "hotel", "what should i do", "what do i do", "what happens", "what now",
+             "was cancelled", "was canceled", "got cancelled", "got canceled"],
      "answers": ["Check the airline's app or website with your flight number: it shows delays, cancellations "
                  "and gate changes first, and you can turn on push or text alerts. FlightAware, Flighty or simply "
                  "typing the flight number into Google also show live status, including whether the plane "
@@ -131,9 +143,11 @@ ENTRIES = [
      "any": ["book directly", "book direct", "booking directly", "booking direct", "directly with the hotel",
              "directly with the airline", "directly from the hotel", "directly from the airline",
              "direct with the hotel", "direct with the airline", "through the hotel", "with the hotel directly",
-             "the hotel website", "hotel website", "the airline website", "airline website", "booking site*",
-             "booking website*", "travel site*", "travel website*", "third party site*", "third party website*",
-             "online travel agenc*", "through expedia", "on expedia", "through booking com", "on booking com"],
+             "book my hotel directly", "book the hotel directly", "book it directly", "directly or through",
+             "or directly", "through a booking site", "through a travel site", "through a website",
+             "through a site", "through a third party", "third party site*", "third party website*",
+             "through an online travel agenc*", "through expedia", "through booking com", "or expedia",
+             "or booking com"],
      "also": [STAY + FLY + ["trip", "travel*", "vacation*", "airbnb", "booking*", "expedia", "priceline"]],
      "not": ["restaurant*", "table*", "appointment*", "doctor*", "salon*", "concert*", "tour guide*"],
      "answers": ["Prices are usually the same, since many hotels match booking-site rates, but booking direct "
@@ -141,6 +155,19 @@ ENTRIES = [
                  "easier fix if something goes wrong. Compare on Google Hotels or Booking.com, then check the "
                  "hotel's own site or call. For flights, booking with the airline makes changes and refunds "
                  "much simpler."],
+     "ask": ""},
+    {"id": "travel.booking.best_sites",
+     "any": ["best travel website*", "best travel site*", "best booking site*", "best booking website*",
+             "best website* for booking", "best website* to book", "best site* to book", "best site* for booking",
+             "best website* for cheap", "best site* for cheap", "good travel website*", "good travel site*",
+             "good booking site*", "good website* to book", "good site* to book", "travel websites",
+             "booking websites", "booking sites", "websites for booking", "sites for booking", "websites to book",
+             "sites to book", "best app* for booking", "best app* to book", "where should i book",
+             "where is the best place to book", "best place to book"],
+     "also": [STAY + FLY + ["trip*", "travel*", "vacation*", "holiday*", "airbnb", "rental*", "stays"]],
+     "not": ["restaurant*", "table*", "appointment*", "concert*", "show tickets", "theater", "theatre",
+             "doctor*", "salon*"],
+     "answers": [_best_sites],
      "ask": ""},
     {"id": "travel.booking.room_upgrade",
      "any": ["room upgrade*", "free upgrade*", "get an upgrade", "get upgraded", "upgrade my room",

@@ -158,6 +158,10 @@ LANDS = [
     ("Is there wifi on planes these days?", 'travel.flying.devices_on_board'),
     ("I'm pregnant. Is it safe to travel?", 'travel.health.pregnancy'),
     ("I'm 30 weeks pregnant. Can I still fly?", 'travel.health.pregnancy'),
+    ("I'm planning a trip and looking for cheap flights. What's the best travel website?", 'travel.booking.best_sites'),
+    ("What are the best websites for booking hotels?", 'travel.booking.best_sites'),
+    ("I'm planning a trip to Italy. Should I book my hotel directly or through a site like Expedia?",
+     'travel.booking.direct_or_site'),
 ]
 
 # Other areas and other senses of the same words: none may land on this sweep's entries.
@@ -219,6 +223,9 @@ NEAR_MISSES = [
     "I always get motion sick on planes. What helps?",
     "I'm afraid of flying. Can I use my phone during takeoff to distract myself?",
     "I'm going on a trip and want to stay fit. How can I work out while traveling?",
+    # after a delay or cancellation the ask is what to do next, not the flight's status
+    "My flight was cancelled. How do I find out my options?",
+    "My flight is delayed and I'm going to miss my connection. How can I rebook?",
 ]
 
 
