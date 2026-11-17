@@ -31,8 +31,7 @@ NEEDS = [
      "answers": [
          "Google Maps and the BringFido app show dog parks and dog-friendly trails near you with reviews, AllTrails "
          "lets you filter hikes by 'dog friendly', and your city's parks department lists its off-leash areas and "
-         "leash rules. Most dog parks ask for current vaccinations, and a separate small-dog area is worth looking "
-         "for if your dog is little or shy.",
+         "leash rules. Most dog parks ask for current vaccinations; look for a small-dog area if yours is little.",
      ]},
     {"id": "places.pet_friendly",
      "any": [r"(?:dog|pet|puppy) friendly(?: \w+)?", r"(?:allow|allows|welcome|accept) (?:dogs|pets)",
