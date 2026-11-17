@@ -356,4 +356,12 @@ TERMS = [
      "def": "A sound engineer runs the audio: at a concert they mix every microphone and instrument at the desk in "
             "the crowd so the room hears a balanced sound, while a monitor engineer sets what the band hears on "
             "stage. In a studio, they record, mix and master the tracks."},
+    {"term": "one hit wonder", "aka": ["one hit wonders"],
+     "def": "A one-hit wonder is an artist remembered for a single big hit and little else, like Macarena by Los del "
+            "Rio, Ice Ice Baby by Vanilla Ice, Mickey by Toni Basil, Come On Eileen by Dexys Midnight Runners and "
+            "Somebody That I Used to Know by Gotye."},
+    {"term": "diss track", "aka": ["diss song", "diss record"],
+     "def": "A diss track is a song written to insult another artist, a staple of rap feuds: Tupac's Hit 'Em Up "
+            "went after Biggie, Jay-Z's Takeover and Nas's Ether traded shots in 2001, and Kendrick Lamar's Not Like "
+            "Us, aimed at Drake, won five Grammys in 2025."},
 ]

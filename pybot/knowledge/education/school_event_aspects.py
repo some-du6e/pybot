@@ -210,7 +210,10 @@ ENTRIES = [
                "performance", "school show", "assembly", "talent show", "christmas show", "spring show"],
               ["allowed", "can i", "okay", "ok", "rules", "permitted", "legal", "should i", "is it", "may i", "policy",
                "banned", "forbidden", "not allowed", "post", "posting", "share", "sharing"]],
-     "not": ["camera settings", "best camera", "which camera", "lens", "editing", "edit"],
+     # Fixing the sound of a clip is music.concert.video_audio, not whether filming is allowed.
+     "not": ["camera settings", "best camera", "which camera", "lens", "editing", "edit", "distort*", "crackl*",
+             "muffled", "audio quality", "sound quality", "sounds terrible", "sounds bad", "better audio",
+             "blown out", "clipping"],
      "answers": ["It depends on the school, so check the program or ask the office. Many allow photos and video for "
                  "family use but ask you not to post them, and licensed musicals often ban recording outright under "
                  "the rights agreement; some schools sell an official video instead. If you do film, stay seated, "

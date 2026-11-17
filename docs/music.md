@@ -92,3 +92,16 @@ Probes: `tests/probes_music.py` (110 invented asks over every facet, plus near m
   `music.concert.photography` (weight 0.15) now steps aside on rude/allowed/bring asks.
 - "stadium show" and "arena shows" count as concerts in `ent.outings` (`_CONCERT`), and the
   famous-stadiums list row skips show, concert and packing asks.
+- `knowledge/music/streaming.py`: Premium worth it, fixing repetitive recommendations, lossless,
+  family and student plans, moving playlists, pay per stream. `genre_facts.py`: what "world music"
+  covers, K-pop vs Western pop, idol training, BTS, the 1990s coastal rap feud, why hits sound alike.
+- `knowledge/music/artist_songs.py`: 75 artists' best-known songs, built from a table. Triggers are
+  the name, its possessive ("queen's": the bare word misses it) and "X songs" / "songs by X", which
+  count as a second hit so a named artist outranks an occasion list (birthday songs, 0.72).
+- `knowledge/music/song_meanings.py`: what 26 famous songs are about. Titles that are everyday words
+  or films (Imagine, Yesterday, Creep, Africa, American Pie) need the artist or a song word.
+- `knowledge/music/aspects_more.py`: Tidal, collaborative playlists, piano and drum tuning,
+  drumstick sizes, a first instrument for a young child, ABBA Voyage, concert-video audio, Indian
+  classical instruments, guitar smashing, why singers use Auto-Tune, one-hit wonder lists.
+- Val note: after batches 1 and 2, Music val (21 prompts) stayed at 19.86% while dev Music went
+  49% -> 77%: the val twins ask other aspects than the dev twins, so cover the topic, not the ask.

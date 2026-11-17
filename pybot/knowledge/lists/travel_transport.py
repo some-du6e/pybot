@@ -131,7 +131,7 @@ LISTS = [
                  "Rome2Rio for getting between places, and XE for exchange rates."]},
     {"id": "travel.wonders",
      "any": ["wonders of the world", "seven wonders", "7 wonders", "new seven wonders", "new 7 wonders", "wonders"],
-     "not": ["ancient", "natural wonder*"],
+     "not": ["ancient", "natural wonder*", "hit wonder*"],  # one-hit wonders are music.one_hit_wonders
      "answers": ["The New Seven Wonders of the World are the Great Wall of China, Petra in Jordan, Christ the "
                  "Redeemer in Brazil, Machu Picchu in Peru, Chichen Itza in Mexico, the Colosseum in Rome and "
                  "the Taj Mahal in India. The Great Pyramid of Giza is the only ancient wonder still "

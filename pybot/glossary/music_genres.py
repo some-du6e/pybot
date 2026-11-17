@@ -200,4 +200,8 @@ TERMS = [
      "def": "Highlife is guitar and horn dance music from Ghana and Nigeria, born in the early 1900s, mixing West "
             "African rhythms with jazz, brass bands and hymns. E.T. Mensah and Victor Olaiya were its big stars, and "
             "it fed into Fela Kuti's Afrobeat and today's Afrobeats."},
+    {"term": "mumble rap",
+     "def": "Mumble rap is a nickname, often a put-down, for 2010s hip-hop that puts melody, flow and mood ahead of "
+            "clear, wordy bars, with slurred or half-sung vocals over trap beats. Future, Young Thug, Lil Uzi Vert "
+            "and Lil Yachty are the names most linked to it."},
 ]

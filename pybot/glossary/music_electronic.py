@@ -68,4 +68,8 @@ TERMS = [
      "def": "A mixing desk combines many audio signals, like microphones and instruments, and lets you set each one's "
             "volume, tone and effects before the blend goes to the speakers or a recording. Sound engineers run one "
             "at every concert."},
+    {"term": "modular synth", "aka": ["modular synthesizer", "modular synthesiser", "eurorack", "modular synthesizers"],
+     "def": "A modular synth is a synthesizer split into separate modules, like oscillators, filters, envelopes and "
+            "sequencers, that you wire together with patch cables to build your own sounds. Moog and Buchla "
+            "pioneered them in the 1960s, and today most people collect Eurorack modules one at a time."},
 ]
