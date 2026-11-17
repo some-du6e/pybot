@@ -117,3 +117,12 @@ the opening word). `tests/test_fallback_primers.py` lists asks that must not get
 - Find where val traffic is before rewriting: filter an area out of TOPICS at the end of its
   file, eval, and read the changed-reply counts. Measured on main in November: entertainment
   21 val replies (11 better without them), hobbies 8 (5 better), weather 5 (4 worse).
+- Food and cooking rows on val (November, #314), counted as replies changed when the group is
+  dropped (better / worse without it): food.general 7 (2 / 4), food.snacks to food.cuisines 16
+  (4 / 4), food.italian to food.rice_cakes 6 (1 / 5), cooking.improve to cooking.pot_roast 10
+  (3 / 2, the gains in less_sugar, meal_planning and budget; baking and cake_basics move none),
+  cooking.slow_cooking to cooking.substitutes 8 (3 / 4). Most of it is the follow-up ask on
+  knowledge answers, not the fallback text, and each better reply is worth about 0.01 pp, so a
+  single row's rewrite will not show on val. Everyday-word triggers (take out, instead of,
+  shake, oil, herbs, eggs, coffee table, "how long does ... take to cook") were gated
+  (`tests/test_food_topic_triggers.py`) and moved no dev or val reply.
