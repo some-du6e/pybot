@@ -166,7 +166,7 @@ ENTRIES = [
      "any": ["on a budget", "budget", "cheap", "cheaply", "affordable", "affordably", "without spending",
              "spend less", "save money", "for less", "low cost", "tight budget", "broke", "inexpensive",
              "frugal", "without breaking the bank", "not a lot of money", "little money",
-             # "I'm trying to update my wardrobe, but I don't have a lot of money."
+             # "My closet needs a refresh, but I don't have a lot of money."
              "have a lot of money", "have much money", "not much money", "without much money", "limited budget",
              "low budget", "student budget", "want to spend a lot", "want to spend much", "spending a fortune",
              "spend a fortune", "costs a fortune", "cost a fortune"],
@@ -220,7 +220,7 @@ ENTRIES = [
              "poorly made", "badly made", "tell if clothes", "tell if clothing", "signs of quality",
              "quality of clothes", "quality of clothing", "quality garment*", "last longer", "clothes that last",
              "clothing that lasts", "quality pieces", "quality fabric*",
-             # "I'm trying to update my wardrobe, but I want pieces that will last."
+             # "Refreshing my closet with pieces that will last."
              "pieces that last", "pieces that will last", "clothes that will last", "items that will last",
              "things that will last", "built to last", "last for years", "long lasting", "durable clothes",
              "durable clothing", "durable pieces"],

@@ -1,6 +1,6 @@
-"""More fashion item rows: comfy clothes for home and shorts. "I'm looking for comfortable clothes to wear at
-home. What's popular right now?" gets lounge sets, not the runway looks of fashion.overall, and "I'm looking for a
-new pair of shorts. What's in style?" gets shorts."""
+"""More fashion item rows: comfy clothes for home and shorts. "Comfy clothes to lounge in at home: what's
+trending?" gets lounge sets, not the runway looks of fashion.overall, and "Which shorts are in style this summer?"
+gets shorts."""
 
 TRENDS = [
     {"id": "fashion.loungewear", "rank": 2,

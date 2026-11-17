@@ -120,7 +120,7 @@ _STYLE_BRANDS = [
      "with Old Navy, Madewell and J.Crew offering extended sizes in their regular styles."),
 ]
 _ITEM_BRANDS += _STYLE_BRANDS
-# "I'm looking for some new fashion brands for men. Any suggestions?"
+# "Which clothing brands would you suggest for my husband?"
 _BRAND_MEN = ("Brands worth checking out for men are Uniqlo and J.Crew for basics, Buck Mason and Todd Snyder for "
               "elevated classics, Taylor Stitch and Faherty for casual shirts, Bonobos for chinos and suits, COS and "
               "Arket for minimal pieces, and Carhartt WIP and Stussy for streetwear.")
@@ -154,7 +154,7 @@ def _fashion_brands(turn, ctx):
 _LOUNGE = ("Popular loungewear includes joggers or sweatpants, hoodies and sweatshirts, soft cotton T-shirts, leggings, "
            "matching knit lounge sets, pajama sets and cozy cardigans. Look for soft, breathable fabrics like cotton, "
            "modal or fleece.")
-# "I'm looking for comfortable clothes to wear at home. What are some good brands?"
+# "Comfy clothes to lounge in at home: which brands are good?"
 _LOUNGE_BRANDS = ("For comfy clothes at home, popular brands are Skims and Barefoot Dreams for ultra-soft sets, "
                   "Lululemon, Vuori and Alo for joggers and hoodies, Eberjey for pajamas, and Uniqlo, Aerie, Gap and "
                   "Old Navy for affordable basics in cotton, modal or fleece.")
@@ -170,7 +170,7 @@ def _loungewear(turn, ctx):
 _TRENDS = ("Styles that keep coming back are wide-leg trousers, oversized blazers, straight-leg jeans, white sneakers, "
            "trench coats, slip skirts and quiet-luxury basics in neutral tones, with pops of color like burgundy or "
            "cobalt. Adding one trendy piece to classic basics is the easiest way to look current.")
-# "I'm looking for information about the latest fashion trends for men. What's popular?"
+# "Tell me about trends in menswear. What's popular?"
 _TRENDS_MEN = ("Men's styles that keep coming back are straight and relaxed jeans, pleated trousers, overshirts and "
                "chore jackets, knit polos and quarter-zips, white leather or retro sneakers, and loafers, in earthy "
                "browns, olive, navy and cream. A good overshirt over a plain tee is an easy upgrade.")
