@@ -7,6 +7,8 @@ and platform verdicts in platform_verdicts.py."""
 
 import re
 
+from .words import TEACHER
+
 # A language, or a word that only comes up when learning one. Not "english": English homework is a
 # school subject, and the entries that need English learners name them.
 LANGS = ["language", "languages", "spanish", "french", "german", "italian", "japanese", "chinese", "mandarin",
@@ -300,9 +302,9 @@ ENTRIES = [
               ["learn", "learning", "memoriz*", "memoris*", "remember", "remembering", "forget", "forgetting",
                "study", "studying", "retain", "stick", "build", "expand", "improve", "fast", "faster", "quickly",
                "best way", "tips", "how"]],
-     "not": ["how many words", "spell*", "my son", "my daughter", "my child", "my kid", "toddler", "baby",
-             "programming", "coding", "essay", "sat", "gre", "vocabulary test", "vocab test", "vocabulary quiz",
-             "vocab quiz"],
+     "not": TEACHER + ["how many words", "spell*", "my son", "my daughter", "my child", "my kid", "toddler",
+                       "baby", "programming", "coding", "essay", "sat", "gre", "vocabulary test", "vocab test",
+                       "vocabulary quiz", "vocab quiz", "teacher", "teachers", "tutor"],
      "answers": ["Start with the most common words from a frequency list, learned in short phrases rather than "
                  "alone, and review them for 10 to 15 minutes a day in a spaced-repetition app like Anki or "
                  "Memrise. Say each one out loud, use new words in a sentence about your own life, and label things "
@@ -317,9 +319,10 @@ ENTRIES = [
               ["learn", "learning", "memoriz*", "memoris*", "remember", "understand", "understanding", "study",
                "studying", "master", "practice", "struggling", "trouble", "hard", "confusing", "confused",
                "best way", "tips", "how"]],
-     "not": ["check my grammar", "check grammar", "grammar checker", "grammarly", "my son", "my daughter",
-             "my child", "my kid", "programming", "coding", "essay", "court cases", "phone cases", "pillow cases",
-             "suitcases", "brief cases", "in some cases", "in most cases", "test cases"],
+     "not": TEACHER + ["teacher", "teachers", "tutor", "check my grammar", "check grammar", "grammar checker",
+                       "grammarly", "my son", "my daughter", "my child", "my kid", "programming", "coding", "essay",
+                       "court cases", "phone cases", "pillow cases", "suitcases", "brief cases", "in some cases",
+                       "in most cases", "test cases"],
      "answers": ["Learn grammar in small pieces as you need it: one tense or pattern at a time from a course or "
                  "textbook, then use it straight away in a few sentences about your own life. Drill the most common "
                  "verbs, like to be, to have and to go, in all their forms with flashcards, and notice the pattern "
