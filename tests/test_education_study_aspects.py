@@ -30,10 +30,10 @@ def route(msg):
 
 HITS = [
     ("What exactly happens in the recite part of SQ3R?", "education.aspect.sq3r_steps", "Recite"),
-    ("Is SQ3R too slow to use for every chapter?", "education.aspect.sq3r_steps", "saves time"),
+    ("Is SQ3R too slow to use for every chapter?", "education.aspect.sq3r_steps", "save time"),
     ("Can you walk me through how to use SQ3R?", "education.aspect.sq3r_steps", "Survey"),
     ("What am I supposed to put in the cue column of my Cornell notes?", "education.aspect.cornell_parts", "cue"),
-    ("How long should the summary at the bottom of Cornell notes be?", "education.aspect.cornell_parts", "summary"),
+    ("How long should the summary at the bottom of Cornell notes be?", "education.aspect.cornell_parts", "wrap-up"),
     ("Why is elaborative rehearsal better than rote memorizing?", "education.aspect.elaborative_rehearsal", None),
     ("I highlight way too much of my chemistry textbook. How do I pick what to mark?",
      "education.aspect.highlighting", None),
@@ -48,7 +48,7 @@ HITS = [
     ("Our apartment is tiny and I share a room with my brother. Where can I study?",
      "education.aspect.study_spot", None),
     ("How do I make a text-to-world connection for my book report?", "education.aspect.text_connections",
-     "real world"),
+     "news story"),
     ("I keep forgetting my Spanish vocab words before the test. How do I remember them?",
      "education.aspect.vocab_quiz", None),
     ("How do I fix a comma splice in my essay?", "education.aspect.run_on", None),

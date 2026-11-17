@@ -1,8 +1,8 @@
-"""Study skills asked from a new angle: one step of a named method (the Survey step of SQ3R, the
-cue column of Cornell notes), how elaborative rehearsal differs from rote memorizing, what to
-highlight, skimming, summaries that run too long, study breaks that turn into scrolling, putting
-off essays, memorizing long lists, handwriting versus typing notes, a study spot without a desk,
-text-to-text connections, language vocab that fades before a quiz, and run-on sentences.
+"""Study skills asked from a new angle: one step of a named method (a step of SQ3R, the cue column
+of Cornell notes), how elaborative rehearsal differs from rote memorizing, what to highlight,
+skimming, summaries that run too long, study breaks that turn into scrolling, putting off essays,
+memorizing long lists, handwriting versus typing notes, a study spot without a desk, reading
+connections, language vocab that fades before a quiz, and run-on sentences.
 
 The glossary defines the named methods ("what is SQ3R?"); these rows answer the asks about using
 them, so each needs the method name plus an aspect word."""
@@ -15,81 +15,84 @@ _READING = ["textbook", "textbooks", "book", "books", "reading", "readings", "ch
             "articles", "page", "pages", "notes", "text", "texts", "passage", "passages", "assigned reading",
             "pdf", "pdfs", "novel"]
 
+
+def _has(turn, phrases):
+    padded = " %s " % turn.text
+    return any(" %s " % p in padded for p in phrases)
+
+
 _SQ3R_STEPS = (
     (("survey", "surveying", "skim step", "preview step"),
-     "In the Survey step you skim the chapter before reading it closely: spend two to five minutes on the "
-     "title, headings, bold words, pictures and captions, and the summary or end-of-chapter questions. You're "
-     "not trying to learn it yet, just to see what's coming and how it's organized."),
+     "Survey is a quick flip through the whole chapter first, about two to five minutes: the title, every "
+     "heading, anything in bold, the pictures and captions, and the review questions at the end. You aren't "
+     "learning it yet, just building a rough map so the details have somewhere to land when you read properly."),
     (("question step", "questions step", "questioning", "the q step", "the question part"),
-     "In the Question step you turn each heading into a question before reading that section, so a heading "
-     "like 'Causes of the Great Depression' becomes 'What caused the Great Depression?' Then you read looking "
-     "for the answer instead of just letting the words go by."),
+     "For Question, rewrite each heading as something you want answered before starting that section, so "
+     "'The Water Cycle' becomes 'What are the stages of the water cycle?' Reading to find an answer keeps you "
+     "alert instead of drifting down the page."),
     (("recite", "reciting", "recitation", "recall step"),
-     "In the Recite step you look away after each section and answer your question out loud or in a few "
-     "jotted words, in your own words. If you can't, reread just that part. It's the step that does most of "
-     "the remembering, so don't skip it."),
+     "Recite means stopping after each section, looking away from the page and answering your question aloud "
+     "or in a few scribbled words. If nothing comes out, go back over that section only. It's the step that "
+     "turns reading into remembering, so keep it even when you're short on time."),
     (("review step", "reviewing step", "the review", "last step", "final step"),
-     "In the Review step you go back over the whole chapter once you finish it: cover your notes and answer "
-     "each of your questions from memory, then repeat that quick quiz a day later and again before the test."),
+     "Review comes after the last section: cover everything and answer all of your questions from memory, "
+     "then repeat that five-minute self-quiz the next day and again before the test."),
 )
 
 
 def _sq3r(turn, ctx):
-    padded = " %s " % turn.text
     for names, text in _SQ3R_STEPS:
-        if any(" %s " % n in padded for n in names):
+        if _has(turn, names):
             return text
-    if any(" %s " % w in padded for w in ("worth", "slow", "too long", "time", "effective", "work", "works")):
-        return ("It takes longer than one read-through at first, but it usually saves time overall, since you "
-                "need far less rereading before the test. Use it for dense textbook chapters you'll be tested "
-                "on: skim for a few minutes, turn headings into questions, read to answer them, recite, then "
-                "review. For light reading or math problem sets, a quick skim and practice problems do more.")
-    return ("SQ3R is five steps for one chapter. Survey: skim the headings, bold words, pictures and summary "
-            "for a few minutes. Question: turn each heading into a question. Read: read one section to answer "
-            "it. Recite: look away and say the answer in your own words. Review: quiz yourself on all your "
-            "questions at the end, and again a day later.")
+    if _has(turn, ("worth", "slow", "too long", "time", "effective", "work", "works")):
+        return ("It feels slower than a single read-through, but most students save time overall because they "
+                "barely need to reread before the exam. It pays off on dense textbook chapters you'll be tested "
+                "on; for light reading or problem-based subjects like math, a fast preview plus practice "
+                "problems does more.")
+    return ("Five steps per chapter: Survey (a few minutes flipping through headings, bold terms and pictures), "
+            "Question (turn each heading into a question), Read (one section at a time, hunting for the "
+            "answer), Recite (look away and answer in your own words) and Review (quiz yourself on every "
+            "question at the end, and again the next day).")
 
 
 def _cornell(turn, ctx):
-    padded = " %s " % turn.text
-    if any(" %s " % w in padded for w in ("cue", "cues", "left", "keywords", "key words", "questions")):
-        return ("The cue column is for what you add after class, not during it: beside each chunk of notes, "
-                "write a short question, key term or prompt, like 'Three causes of WWI?' To study, cover the "
-                "right side and answer the cues out loud; that self-quizzing is where the method pays off.")
-    if any(" %s " % w in padded for w in ("summary", "summaries", "summarize", "bottom")):
-        return ("The summary goes in the space at the bottom of each page, written after class: two or three "
-                "sentences in your own words on that page's main ideas, as if explaining them to a friend who "
-                "missed the lesson. If you can't write it, that's the part to review.")
-    return ("Draw a line about 2.5 inches from the left edge and leave about 2 inches at the bottom. Take notes "
-            "in the big right column during class, add questions and key words in the left cue column after "
-            "class, and write a two or three sentence summary at the bottom. To study, cover the right side and "
-            "answer the cues from memory.")
+    if _has(turn, ("cue", "cues", "left", "keywords", "key words", "questions")):
+        return ("Fill the cue column after class, not during it. Next to each block of notes, jot the prompt "
+                "that block answers: a question like 'Why did Rome split in two?', a key term or a formula name. "
+                "When you study, fold the page so only the cues show and answer each one aloud before you peek.")
+    if _has(turn, ("summary", "summaries", "summarize", "bottom")):
+        return ("The bottom strip holds a short wrap-up you write after class: two to four sentences on what the "
+                "whole page was about, in plain language. Doing it the same day takes a few minutes, and the "
+                "summaries double as a quick review sheet before tests.")
+    return ("Rule a vertical line about a third of the way in from the left and leave a strip at the bottom. "
+            "During class, write notes in the wide right section; afterward, add matching questions or key "
+            "words on the left and a few sentences of summary at the bottom. Study by folding the page and "
+            "answering the left-side prompts.")
 
 
 _CONNECTIONS = (
     (("text to self",),
-     "A text-to-self connection links what you read to your own life: 'This reminds me of when I ___.' Then "
-     "say how that experience helps you understand the character's feelings or choices, since that second "
-     "part is what your teacher is looking for."),
+     "It's when the reading reminds you of your own life, like a character's first day at a new school "
+     "echoing yours. Write down what happened to you, then how it helps you understand the character's "
+     "feelings or choices; teachers are looking for that second part, not just the memory."),
     (("text to world",),
-     "A text-to-world connection links what you read to something in the real world, like the news, history "
-     "or how people live: 'This makes me think of ___ because ___.' Then explain what the link shows about "
-     "the story's message."),
+     "It's when the reading reminds you of something in the wider world, like a news story, a period of "
+     "history or a problem real people face. Name the event, then explain what it adds to your understanding "
+     "of the story's message."),
     (("text to text",),
-     "A text-to-text connection links what you're reading to another book, article, movie or show you know: "
-     "a similar character, theme, problem or setting. Ask yourself 'Where have I seen this before?', write "
-     "'This reminds me of ___ because ___', then say how the two are alike or different."),
+     "It's when something in your reading reminds you of another work you know, such as a novel, poem, film "
+     "or article, because the characters face a similar struggle or the two share a theme. Name the other "
+     "work, say what's alike ('Both main characters...'), then add what the comparison helps you notice."),
 )
 
 
 def _connections(turn, ctx):
-    padded = " %s " % turn.text
     for names, text in _CONNECTIONS:
-        if any(" %s " % n in padded for n in names):
+        if _has(turn, names):
             return text
-    return ("Making connections means linking the reading to something you already know: to your own life "
-            "(text-to-self), to another book or movie (text-to-text), or to the real world (text-to-world). "
-            "Write 'This reminds me of ___ because ___', then explain how it helps you understand the story.")
+    return ("Teachers mean three kinds: text-to-self (it reminds you of your own life), text-to-text (of another "
+            "book or film) and text-to-world (of real events). Name the connection, then explain how it helps "
+            "you understand the reading, since that explanation is what earns the credit.")
 
 
 ENTRIES = [
@@ -120,10 +123,11 @@ ENTRIES = [
      "also": [["memoriz*", "memoris*", "rereading", "re reading", "reread*", "repeat*", "rote", "different",
                "difference", "vs", "versus", "instead of", "how do i", "how to", "how do you", "example",
                "examples", "use it", "work", "better", "practice", "study", "studying"]],
-     "answers": ["Plain memorizing repeats a fact as it is, like rereading a definition five times, and it fades "
-                 "within days. Elaborative rehearsal links the fact to what you already know: ask why it's true, "
-                 "put it in your own words, and tie it to an example or picture, like imagining mitochondria as "
-                 "the cell's power plant. Those extra links give your memory more hooks, so it lasts much longer."],
+     "answers": ["Rote memorizing is pure repetition: you go over the fact until it seems to stay, which works for "
+                 "a phone number but fades fast for ideas. Elaborative rehearsal has you work with the fact: "
+                 "explain why it's true, tie it to something you already understand, or invent an example. "
+                 "Comparing photosynthesis to a solar panel turning sunlight into power, say, gives your brain "
+                 "several routes back to it, so it lasts."],
      "ask": "",
      "weight": 0.1},
     {"id": "education.aspect.highlighting",
@@ -132,10 +136,10 @@ ENTRIES = [
      "not": ["hair", "highlight reel", "highlights of", "game highlights", "match highlights", "trip", "travel",
              "resume", "makeup", "contour*", "cheekbone*", "sports", "photo", "photos", "video", "videos",
              "text message", "text messages", "excel", "spreadsheet", "cells", "word document"],
-     "answers": ["Highlighting alone does little for memory, so make it selective: read a whole paragraph before "
-                 "marking anything, then highlight only the main idea and maybe one key term, about a sentence per "
-                 "paragraph. A few words in the margin saying why it matters work even better, and turning your "
-                 "highlights into questions later is what makes them stick."],
+     "answers": ["A page full of yellow tells you nothing, so hold the pen until you've finished a paragraph, then "
+                 "mark only the sentence that carries its point, plus a name or number you'll need. Even better, "
+                 "write a two or three word note beside it, like 'cause #2', because putting it in your own words "
+                 "is what helps you remember. Highlighting on its own does surprisingly little."],
      "ask": ""},
     {"id": "education.aspect.skimming",
      "any": ["skim", "skims", "skimming", "skimmed"],
@@ -143,10 +147,10 @@ ENTRIES = [
                           "assignments", "save time"]],
      "not": ["milk", "pool", "fat", "cream", "stone", "stones", "rock", "rocks", "skimboard*", "card", "cards",
              "skimmer*", "fees", "money", "soup", "stock", "broth", "foam", "scum", "atm"],
-     "answers": ["Skimming works as a preview, not a replacement for reading. Skim first for the headings, bold "
-                 "terms and summary, then read the key sections closely, and stop after each one to jot two or "
-                 "three main points from memory. Those few minutes of recall are what make the reading stick by "
-                 "class."],
+     "answers": ["Skimming is fine for a first pass, but on its own it leaves little behind. Use it to spot the "
+                 "headings and key terms, then slow down on the sections your class will discuss, and after each "
+                 "one close the book and tell yourself in a sentence or two what it said. That quick recall is "
+                 "what turns a skim into something you can talk about in class."],
      "ask": ""},
     {"id": "education.aspect.study_breaks",
      "any": ["study break", "study breaks", "break from studying", "breaks from studying", "break while studying",
@@ -158,10 +162,10 @@ ENTRIES = [
      "not": ["work", "job", "shift", "shifts", "office", "boss", "spring break", "winter break", "summer break",
              "fall break", "relationship", "boyfriend", "girlfriend", "break up", "lunch break", "gap year",
              "abroad", "travel", "trip", "vacation"],
-     "answers": ["Keep breaks off screens so they actually recharge you: stand up and stretch, walk around the "
-                 "block, refill your water, grab a snack or tidy your desk. Set a timer for 5 to 10 minutes before "
-                 "you start (one break per 25 to 50 minutes of work), and leave your phone in another room so a "
-                 "quick check doesn't turn into an hour of scrolling."],
+     "answers": ["Pick a break that rests your eyes and gets you moving: a lap around the house, a few stretches, "
+                 "a glass of water and a piece of fruit, or one song you dance to. Decide how long it lasts before "
+                 "you stop, 5 to 10 minutes after each 25 to 50 minute block, set a timer, and leave the phone "
+                 "charging in another room so scrolling isn't the easy option."],
      "ask": "",
      "weight": 0.1},
     {"id": "education.aspect.summarizing",
@@ -174,18 +178,18 @@ ENTRIES = [
      "not": ["summary of", "give me a summary", "can you summarize", "summarize this", "summarise this", "plot",
              "summarize the", "summer", "executive summary", "resume", "cover letter", "linkedin", "meeting",
              "cornell", "sq3r"],
-     "answers": ["Read one section, close the book, and write its main idea in one or two sentences in your own "
-                 "words; if you can't, reread just that part. Aim for about a quarter of the original length or "
-                 "less: keep the main claims and conclusions, and cut examples, details and repeated points. The "
-                 "headings and topic sentences give you the skeleton."],
+     "answers": ["Find the main points first from the headings and each paragraph's opening line, then write with "
+                 "the book shut, so you can't copy and have to use your own words. Give each section a line at "
+                 "most: what the author claims and why it matters, dropping the examples, numbers and side "
+                 "stories. A point you can't put down without looking is the one to go back and reread."],
      "ask": "",
      "weight": 0.05},
     {"id": "education.aspect.start_early",
      "any": ["procrastinat*", "put it off", "putting it off", "put off", "putting off", "keep delaying",
              "night before", "last minute", "start earlier", "starting earlier", "start early", "start sooner",
-             "begin earlier", "make myself begin", "make myself start", "get myself to start", "wait until",
-             "leave it until", "leave everything until", "smaller steps", "small steps", "split it", "break it up",
-             "break it down", "chunk it"],
+             "begin earlier", "make myself start", "get myself to start", "wait until", "leave it until",
+             "leave everything until", "smaller steps", "small steps", "split it", "break it up", "break it down",
+             "chunk it"],
      "also": [["essay", "essays", "paper", "papers", "research paper", "assignment", "assignments", "project",
                "projects", "report", "reports", "coursework", "thesis", "dissertation", "lab report",
                "book report"]],
@@ -193,10 +197,11 @@ ENTRIES = [
              "tax*", "bills", "workout", "exercise", "chores", "cleaning",
              "laundry", "dentist", "doctor", "client*", "manager", "coworker*", "toilet paper", "paper towel*",
              "wallpaper", "paper plane*", "my son", "my daughter", "my child", "my kid", "my kids"],
-     "answers": ["Make the deadline feel close by splitting the work into small steps with their own fake "
-                 "deadlines: for a paper due in three weeks, choose the topic and gather sources in week one, "
-                 "outline and draft in week two, then revise and cite in week three. Commit to just 15 minutes on "
-                 "the first step today, since starting is the hardest part and momentum carries you from there."],
+     "answers": ["Turn one far-off deadline into several close ones: put each step on a calendar with its own "
+                 "date, like topic chosen, sources found, outline done, rough draft done and final edit. Then make "
+                 "the first step small enough to finish tonight, such as finding three sources, since getting "
+                 "going is where most people stall. Telling a friend your mini-deadlines makes them harder to "
+                 "skip."],
      "ask": "",
      "weight": 0.1},
     {"id": "education.aspect.memorize_list",
@@ -209,10 +214,10 @@ ENTRIES = [
      "not": ["grocery", "shopping list", "to do list", "todo list", "password*", "birthday*", "names of people",
              "faces", "dream*", "lines", "script", "speech", "song", "songs", "lyrics", "poem", "periodic table",
              "bucket list", "packing list", "visited", "travel", "trip"],
-     "answers": ["Break the list into chunks of four or five, for example by region, and make a silly sentence "
-                 "or acronym from the first letters. For a long list, try a memory palace: picture walking through "
-                 "your home and leaving one item in each room, then retrace the walk. Practice by recalling it on "
-                 "a blank page (or a blank map) a few minutes a day instead of rereading."],
+     "answers": ["Group the list into chunks of four to six, by region or first letter say, and learn one chunk "
+                 "at a time. A silly sentence made from the first letters helps, and so does a memory palace: "
+                 "park each item at a spot along a route you know well, like your walk to school, then replay "
+                 "the route in your head. Each day, write the whole list out from memory instead of rereading it."],
      "ask": "",
      "weight": 0.1},
     {"id": "education.aspect.handwrite_or_type",
@@ -223,10 +228,10 @@ ENTRIES = [
                "digital", "google docs", "onenote"]],
      "not": ["messy", "neater", "neatly", "cursive", "penmanship", "illegible", "letter", "letters", "card",
              "cards", "thank you", "signature"],
-     "answers": ["Often, yes: handwriting is slower, so you can't copy every word and have to sum things up in "
-                 "your own words, which is what makes them stick. Studies find students who write by hand "
-                 "remember concepts better than those who type. If you keep the laptop, paraphrase instead of "
-                 "transcribing, and review your notes within a day."],
+     "answers": ["Probably, yes. Writing by hand is too slow to catch every word, so you end up choosing what "
+                 "matters and rephrasing it, and that extra thinking is what builds memory; studies comparing the "
+                 "two find handwriters understand lectures better. If you stay with the laptop, type short "
+                 "summaries instead of transcripts, and look over your notes the same evening."],
      "ask": "",
      "weight": 0.1},
     {"id": "education.aspect.study_spot",
@@ -238,10 +243,10 @@ ENTRIES = [
                "bedroom", "apartment", "dorm", "studio", "sister", "brother", "roommate", "sibling", "siblings"],
               ["study", "studying", "homework", "school", "schoolwork", "college", "class", "exam", "exams"]],
      "not": ["work from home", "office", "job", "remote work", "coworker*", "toddler", "baby", "nursery"],
-     "answers": ["You don't need a full desk: a lap desk or a fold-down wall desk gives you a flat surface, and a "
-                 "small rolling cart or caddy keeps your supplies together so you can wheel them out and back. "
-                 "Add a clip-on lamp and noise-canceling headphones to carve out your own space, agree on quiet "
-                 "hours with whoever you share with, and use the kitchen table or a library for long sessions."],
+     "answers": ["You can make one without a desk. A bed tray or lap desk gives you a firm surface, an over-the-door "
+                 "organizer or a bin under the bed keeps books and pens in one place so setting up takes seconds, "
+                 "and a clip-on lamp plus headphones make your corner feel like your own. Agree on quiet times "
+                 "with the person you share with, and use the library or kitchen table for long sessions."],
      "ask": "",
      "weight": 0.1},
     {"id": "education.aspect.text_connections",
@@ -261,10 +266,10 @@ ENTRIES = [
               ["forget", "forgetting", "forgot", "stick", "remember", "remembering", "retain", "memoriz*",
                "memoris*", "learn", "learning", "study", "studying", "how", "tips", "best way"]],
      "not": ["my son", "my daughter", "my child", "my kid", "my students", "i teach", "sat", "gre", "spelling"],
-     "answers": ["Forgetting new words a day later is normal; the fix is reviewing them right before they fade. "
-                 "Use spaced repetition in Anki or Quizlet: go over them the day you learn them, the next day, then "
-                 "a few days later. Say each word out loud in a short sentence about your own life, and test "
-                 "yourself from English to the new language, not just the other way."],
+     "answers": ["That next-day drop is just how memory works, so time your reviews to catch words right before "
+                 "they slip: once on the day you learn them, again the next day, then two or three days later. "
+                 "Anki or Quizlet will schedule that for you. Quiz yourself from English into the language, not "
+                 "only the other way, and use each word in a sentence you invent about your own week."],
      "ask": "",
      "weight": 0.1},
     {"id": "education.aspect.run_on",
@@ -273,9 +278,9 @@ ENTRIES = [
      "also": [["sentence", "sentences", "essay", "essays", "writing", "grammar", "teacher", "paper", "papers",
                "comma", "commas", "punctuation", "english"]],
      "not": ["battery", "gas", "fuel", "car", "engine", "generator", "solar", "electricity", "treadmill"],
-     "answers": ["A run-on joins two complete sentences without the right punctuation, like 'I was tired I went "
-                 "to bed.' To spot one, check whether each part could stand alone with its own subject and verb; "
-                 "if both can, split them with a period or a semicolon, or join them with a comma plus and, but or "
-                 "so. A comma alone, a comma splice, still counts as a run-on."],
+     "answers": ["A run-on is two full sentences jammed together with no punctuation, or only a comma, between "
+                 "them: 'The bus was late we missed the start.' Test it by asking whether each half could stand "
+                 "alone as a sentence. If both can, use a period, a semicolon, or a comma plus a joining word like "
+                 "because, but or so; a comma on its own there is called a comma splice."],
      "ask": ""},
 ]
