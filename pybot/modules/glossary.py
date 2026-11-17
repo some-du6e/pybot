@@ -28,6 +28,11 @@ _NOT_KNOW = (r"(?:i (?:do not|did not|never) (?:really |quite |fully |exactly |e
              r"|get|got)|i have (?:never )?(?:really )?(?:no idea|no clue|understood|known)|no idea|not (?:really |quite "
              r"|exactly |entirely |totally |too |so )?sure|i (?:still )?wonder|wondering|i can not remember|i do not remember"
              r"|i forgot|i forget|(?:i am )?trying to (?:understand|figure out|work out))")
+# Every frame that embeds "what it is" or "what the purpose of it is": "can you tell me", "do you know", "I'd like to
+# know", "I'm curious", and the not-knowing frames above.
+_ASK_FRAME = (r"(?:(?:can|could|would) you (?:please )?(?:tell me|explain(?: to me)?|describe)|(?:do|does) (?:you|anyone)"
+              r" know|tell me|explain(?: to me)?|i would (?:like|love) to know|i (?:want|need) to know|(?:i am )?curious"
+              r"|asked me|asked us|asked|" + _NOT_KNOW + r")")
 # "Explain X like I'm five", "in plain language": the user wants it simple, which a definition is.
 _SIMPLY = (r"(?:(?:like|as if) i (?:am|was|were) (?:a |an )?(?:five|5|six|6|ten|10|kid|little kid|child|toddler|beginner"
            r"|complete beginner|total beginner|(?:five|5|six|6|ten|10) year old)|(?:to|for) (?:a |an )?(?:five|5|six|6|ten"
@@ -46,12 +51,14 @@ _ASKS = (
                       r"(?: exactly| actually| really| again)?$")),
     ("it", re.compile(r"(?:^| )what (?:does|do) (?:it|that|this|they|those) (?:mean|stand for)$")),
     # "it_does" and "it_for" answer with the entry's use text: "My son wants to be a pilot. What do they do?"
-    ("it_does", re.compile(r"(?:^| )what is the (?:main |real |actual |primary |basic )?(?:purpose|point|use|function|"
-                           r"job|role) of (?:it|that|this|them|those|these)$")),
-    ("it_does", re.compile(r"(?:^| )what is (?:its|their) (?:main |real |actual |primary |basic )?(?:purpose|point|use|"
-                           r"function|job|role)$")),
-    ("it", re.compile(r"(?:^| )(?:(?:can|could|would) you (?:please )?(?:tell me|explain)|(?:do|does) (?:you|anyone) know"
-                      r"|" + _NOT_KNOW + r") what (?:it|that|this|they) (?:is|are|means|mean|was|were)"
+    ("it_does", re.compile(r"(?:^| )what (?:exactly |actually |really )?is the (?:main |real |actual |primary |basic )?"
+                           r"(?:purpose|point|use|function|job|role) of (?:it|that|this|them|those|these)$")),
+    ("it_does", re.compile(r"(?:^| )what (?:exactly |actually |really )?is (?:its|their) (?:main |real |actual |primary "
+                           r"|basic )?(?:purpose|point|use|function|job|role)$")),
+    ("it_does", re.compile(r"(?:^| )" + _ASK_FRAME + r" what (?:the (?:main |real |actual |primary |basic )?(?:purpose|point"
+                           r"|use|function|job|role) of (?:it|that|this|them|those|these)|(?:its|their) (?:main |real "
+                           r"|actual |primary |basic )?(?:purpose|point|use|function|job|role)) (?:is|are)$")),
+    ("it", re.compile(r"(?:^| )" + _ASK_FRAME + r" what (?:it|that|this|they) (?:is|are|means|mean|was|were)"
                       r"(?: exactly| actually)?$")),
     # "I'm confused about X. Can you help me understand it?", "... Can you give me a simple definition?"
     ("it", re.compile(r"(?:^| )(?:(?:can|could|would) you (?:please )?)?help me (?:to )?(?:understand|make sense of)"
@@ -75,10 +82,11 @@ _ASKS = (
                       r"(?: to me| more| a bit| a little| further| in more detail| simply| please|" + _SIMPLY + r")*$")),
     ("it", re.compile(r"(?:^| )(?:(?:can|could|would) you (?:please )?)?tell me (?:a bit |a little |more |something )?"
                       r"about (?:it|that|this|them)$")),
-    ("use", re.compile(r".*(?:^| )what (?:is|are) (?P<s>.+?) (?:used for|used in|good for|for)$")),
+    ("use", re.compile(r".*(?:^| )what (?:exactly |actually |really |usually |mainly )?(?:is|are) (?P<s>.+?) (?:used for"
+                       r"|used in|good for|for)$")),
     ("use", re.compile(r".*(?:^| )what (?:do|does|can|would) (?:you|people|we|i|someone|one) use (?P<s>.+?) for$")),
-    ("does", re.compile(r".*(?:^| )what is the (?:main |real |actual |primary |basic )?(?:purpose|point|use|function|"
-                        r"job|role) of (?P<s>.+)$")),
+    ("does", re.compile(r".*(?:^| )what (?:exactly |actually |really )?is the (?:main |real |actual |primary |basic )?"
+                        r"(?:purpose|point|use|function|job|role) of (?P<s>.+)$")),
     ("does", re.compile(r".*(?:^| )what (?:the )?(?:main |real |actual |primary |basic )?(?:purpose|point|use|function|"
                         r"job|role) of (?P<s>.+?) (?:is|are)$")),
     ("does", re.compile(r".*(?:^| )(?:i was wondering|i wonder|wondering|do you know|can you tell me|i want to know|"
@@ -100,7 +108,9 @@ _ASKS = (
                        r"i would like to know|i want to know|i need to know|curious|asked me|asked us|asked|"
                        r"explain(?: to me)?|" + _NOT_KNOW + r")"
                        r" what (?P<s>.+?) (?:is|are|means|mean|was|were)(?: and .+)?$")),
-    ("def", re.compile(r".*(?:^| )what is the (?:significance|symbolism|importance|origin) of (?P<s>.+)$")),
+    ("def", re.compile(r".*(?:^| )what (?:exactly |actually |really )?is the (?:significance|symbolism|importance|origin)"
+                       r" of (?P<s>.+)$")),
+    ("def", re.compile(r".*(?:^| )what the (?:significance|symbolism|importance|origin) of (?P<s>.+?) (?:is|was)$")),
     # "What do cherry blossoms symbolize in Japan?", "Why are cows sacred in India?": answered only by a
     # definition that says what the thing stands for (_SAYS_MEANING), and only for the whole name.
     ("symbol", re.compile(r".*(?:^| )what (?:does|do|did) (?P<s>.+?) (?:symboli[sz]e|represent|signify)"

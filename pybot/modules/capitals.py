@@ -16,10 +16,11 @@ from ..understanding.normalize import normalize
 _CAP = r"(?:capital|capitol)s?(?: cit(?:y|ies))?"
 # Asks for a place's capital, run on one normalized sentence without "?". Group x is the place.
 _FORWARD = [re.compile(p) for p in (
-    r"(?:^| )(?:what|which) (?:is|was|are|were) (?:the )?" + _CAP + r" of (?P<x>.+)$",
+    r"(?:^| )(?:what|which) (?:exactly |actually )?(?:is|was|are|were) (?:the )?" + _CAP + r" of (?P<x>.+)$",
     r"(?:^| )(?:what|which) (?:city|town|cities) (?:is|are) (?:the )?" + _CAP + r" of (?P<x>.+)$",
     r"(?:^| )(?:what|which) is (?P<x>.+?)'s? " + _CAP + r"$",
-    r"(?:^| )(?:know|tell me|tell us|name|need|wondering|wonder|curious|remember|forgot|find out|guess)"
+    r"(?:^| )(?:know|tell me|tell us|name|need|wondering|wonder|curious|remember|forgot|find out|guess|sure|idea"
+    r"|clue|explain|confirm|check)"
     r"(?: what| which city)?(?: is| was)? (?:the )?" + _CAP + r" of (?P<x>.+?)(?: is| was)?$",
     r"(?:^| )where is (?:the )?" + _CAP + r" of (?P<x>.+)$",
     r"^(?:and |so |ok |okay |hey |quick question )?(?:the )?" + _CAP + r" of (?P<x>.+)$",

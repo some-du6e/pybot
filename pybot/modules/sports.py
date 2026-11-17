@@ -380,8 +380,8 @@ ASPECTS = [
     ("improve", [r"(how|ways) (can|do|could|should|would|to) (i|we|my \w+|you|one|someone)? ?(get better|improve|become better|be better|play better|step up"
                  r"|level up|get good|up my game|take my game|become a better)",
                  r"(tips|advice|drills|exercises|ways) (to|for|on) (improv\w*|get better|getting better|play better|playing better|up my|my game)",
-                 r"improve (my|our|your|his|her|their) (\w+ )?(game|skills?|technique|play|performance|form|level)", r"get better at",
-                 r"(drills|practice ideas|training tips|practice tips)", r"improve at", r"better (player|golfer|swimmer|runner|skier|boxer)"]),
+                 r"improve (my|our|your|his|her|their) (\w+ )?(game|skills?|technique|play|performance|form|level)", r"get(ting)? better at",
+                 r"(drills|practice ideas|training tips|practice tips)", r"improv(e|ing) at", r"better (player|golfer|swimmer|runner|skier|boxer)"]),
     ("lessons", [r"(need|take|taking|get|getting|book|booking|have) (\w+ ){0,2}lessons?", r"lessons? (worth|necessary|needed|required"
                  r"|a good idea)", r"(do|should|would|will|must) (i|we|you|my \w+|he|she|beginners) (need|take|get|have) (a |an |some |any )?"
                  r"(lesson|lessons|instructor|coach|class|classes)", r"(teach myself|learn on my own|self taught|without lessons"

@@ -139,7 +139,7 @@ PLACES = [
                 "Whitsundays is the famous white-sand stop."},
 
     {"id": "australia", "names": ["australia", "sydney", "melbourne", "uluru", "great ocean road"],
-     "adj": ["australian"], "ambiguous": True,
+     "adj": ["australian"], "ambiguous": ["sydney", "melbourne"],
      "not": ["australian shepherd", "australian cattle dog"],
      "flight_time": "Nonstop flights from Los Angeles or San Francisco to Sydney or Melbourne take about 14 to"
                     " 15.5 hours, and from Dallas about 17. From the East Coast, add a connection, for 20 "

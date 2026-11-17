@@ -269,7 +269,7 @@ ASPECTS = [
     ("training", [r"\btrain\w*", r"\btame\w*|\btaming", r"handl\w*(?! (being )?(alone|left alone|home alone|on (his|her|its|their) own))",
                   r"\bhold\w*", r"pick\w* (\w+ ){0,2}up|lift\w* (\w+ ){0,2}up",
                   r"\bbit(e|es|ing|ten)\b", r"\bnip\w*", r"\bbond(ing)? with", r"\bbonding\b",
-                  r"\btrusts? (me|us|people|humans|my)\b", r"(gain|earn|build\w*|win) (\w+ ){0,2}trust", r"tricks?\b", r"\bteach\w*",
+                  r"\btrusts? (me|us|people|humans|my)\b", r"(gain|earn|build\w*|win) (\w+ ){0,2}trust", r"(?<!the )tricks?\b(?! (to|for|of) )", r"\bteach\w*",
                   r"commands?", r"potty|house ?train\w*|toilet train\w*", r"\btalk\w*|\bspeak\w*|mimic\w*|\bwords\b|whistl\w*",
                   r"friendl\w*|sociali[sz]\w*|cuddl\w*|affection\w*|\bpet (him|her|it|them)\b|\bpetting\b",
                   r"(scared|afraid|frightened|terrified|nervous|skittish|shy) (of|around) (me|us|people|humans|my hand|being held)",
@@ -320,7 +320,12 @@ ASPECTS = [
                   r"pros and cons|downsides?|drawbacks?|disadvantages?|advantages", r"how much (work|care|time|effort|attention)",
                   r"(a lot of|much) (work|care|attention|time|effort)",
                   # Not "Is it a good idea to get my rabbit neutered?", which is about the pet the user has.
-                  r"(good|bad|great|smart|wise) idea(?! to (get|have|take) (my|our|him|her|them|it)\b)"]),
+                  r"(good|bad|great|smart|wise) idea(?! to (get|have|take) (my|our|him|her|them|it)\b)",
+                  # "Does it make sense to get a cat?", "Is it wise to get a rabbit?", "Would you recommend that I get one?"
+                  r"(make|makes) sense to (get|have|own|adopt)(?! (my|our|him|her|them|it)\b)",
+                  r"(smart|wise|sensible) to (get|have|own|adopt)(?! (my|our|him|her|them|it)\b)",
+                  r"(recommend|suggest) (that )?(i|we) (get|adopt|own)(?! (my|our|him|her|them|it)\b)",
+                  r"think (that )?(i|we) should (get|adopt)(?! (my|our|him|her|them|it|his|their)\b)"]),
     # After good_pet, which keeps "good pet for beginners" and refines it to this (see _REFINE).
     ("first_time", [r"first (pet|time (pet )?owners?)", r"(my|our|a) first (\w+ )?(pet|dog|cat|animal)\b",
                     r"(never|not) (had|owned|kept|have had|have owned) (a |any )?(pets?|animals?)", r"beginners?",

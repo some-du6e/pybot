@@ -65,7 +65,8 @@ _PHRASES = [
     ("late", False, r"too (?:late|old)"),
     ("idea", True, r"(?:a )?(?:bad|terrible|dumb|stupid|silly|poor) (?:idea|move|choice|decision|plan)|a mistake|unwise"),
     ("idea", False, r"(?:a )?(?:good|great|smart|wise|sensible|clever) (?:idea|move|choice|decision|plan|thing to do)"
-                    r"|advisable|recommended"),
+                    r"|advisable|recommended|(?:smart|wise|sensible|prudent)(?= (?:to|for) )|makes? sense"
+                    r"|(?:a good|the right) (?:call|move|choice|decision)|the way to go"),
     ("worth", True, r"a (?:waste of|rip off|ripoff)(?: (?:money|time|effort))?|overrated|overpriced|over hyped|overhyped"),
     ("worth", False, r"worth (?:it|the|a|an|my|your|our|doing|\w+ing)|worthwhile|good value|value for money"
                      r"|a good investment|(?:a )?good deal"),
@@ -119,6 +120,7 @@ _FRAME = re.compile(r"^(?:(?:i|we) (?:was|am|were|are) (?:just )?(?:wondering|cu
                     r"|(?:do|does) (?:you|anyone|anybody) know|(?:can|could) you tell (?:me|us)|any idea|tell me"
                     r") (?:if|whether) ")
 _THINK = re.compile(r"^(?:do|would|did) you (?:think|say|reckon|believe)(?: that)? ")
+_RECOMMEND_I = re.compile(r"^(?:would|do|can|could) you (?:recommend|suggest|advise) (?:that )?(?=(?:i|we) )")
 _DECL = re.compile(r"^(?P<np>it|that|this|they|there|i|we|you|[a-z0-9]+(?: [a-z0-9]+){0,3}?) (?P<aux>is|are|was|can|could"
                    r"|should|would|will|does|do|needs|need|has to|have to) (?P<rest>.+)")
 # Requests shaped like yes/no asks: "Can you recommend...", "Do you have any tips?"
@@ -156,7 +158,7 @@ _WORKS = re.compile(r"^(?:does|do|will|would|can|could) (?P<s>.+?) (?:really |ac
                     r"(?:work|help|make a difference)(?: .*)?$")
 _ENOUGH = re.compile(r"^(?:is|are|am|will|would) (?P<s>.+?) enough(?: |$)|^(?:am|are) (?:i|we) (?:getting|eating|drinking"
                      r"|doing) enough (?P<s2>.+)|^(?:can|could|will) (?:i|we|you) (?:get|have) enough (?P<s3>.+)")
-_IT_TO = re.compile(r"^(?:is|was|would|will|are) (?:it|that|this) (?:\w+ ){0,4}?(?:to|for (?:\w+ ){1,3}to|if (?:i|you|we"
+_IT_TO = re.compile(r"^(?:is|was|would|will|are|does|do) (?:it|that|this) (?:\w+ ){0,4}?(?:to|for (?:\w+ ){1,3}to|if (?:i|you|we"
                     r"|my \w+)|when (?:i|you|we)) (?P<s>.+)")
 
 
@@ -192,6 +194,9 @@ def _clause(turn):
     m = _FRAME.match(f) or _THINK.match(f)
     if m:
         f = _declarative(f[m.end():])
+    m = _RECOMMEND_I.match(f)
+    if m:
+        f = "should " + f[m.end():]
     return f
 
 

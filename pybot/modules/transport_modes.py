@@ -130,8 +130,9 @@ ASPECTS = [
                  r"|what is (good|great|nice) about|plus side"),
     ("health", r"exercise|healthy|healthier|health|fitness|calories|lose weight|weight loss|good for you"),
     ("decide", r"^((so|then|and|but) )?should (i|we) (get|buy|take|use|try|ride|rent|book|switch to|consider|start|go with"
-               r"|choose|own)|(would|do) you recommend|(is it|it is|is that) (a )?(good|smart|wise|bad|great) (idea|choice|move)"
-               r"|do you think (i|we) should"),
+               r"|choose|own)|(would|do) you recommend|(is it|it is|is that|would it be|would that be|will it be) (a )?(good"
+               r"|smart|wise|bad|great|sensible) (idea|choice|move|decision)|(is it|it is|would it be) (smart|wise|sensible) to"
+               r"|(does|would|do) (it|that) (really )?make sense|do you think (i|we) should"),
     ("opinion", r"what do you think (of|about)|your (opinion|thoughts|take|view) on|how do you feel about|thoughts on"),
     # A parking or speeding ticket is a fine, not a fare (pybot/knowledge/transport/driving.py).
     ("tickets", r"(?<!parking )(?<!speeding )(?<!traffic )(?<!camera )tickets?|how (do|can|should|would) (i|we|you) pay"

@@ -52,6 +52,15 @@ from ..understanding.common_words import COMMON
 from ..understanding.normalize import normalize
 from . import follow_up
 
+# An `also` group that holds a how-to phrase ("how do i", "best way") or a method noun ("tips") gates on
+# the kind of ask, and any message using that phrase passes it, whatever it asks about. Other wordings
+# of the same ask pass it too: a how-to ask the parser read in any form ("Is there a way to clean my
+# oven?", "What's the trick to it?"), or another method noun ("any advice on cleaning the oven?").
+_HOW_PHRASES = frozenset(("how", "how do i", "how can i", "how to", "how do you", "how should i", "how would i",
+                          "how could i", "how do we", "how can we", "best way", "best way to", "easiest way",
+                          "quickest way", "fastest way", "right way", "proper way", "way to", "ways to"))
+_METHOD_NOUNS = frozenset(("tips", "tip", "advice", "pointers", "hints", "hint", "tricks", "trick", "hacks", "hack"))
+
 # Kinds of ask (Turn.qtype) that want a fact, so the answer gets no follow-up question.
 FACT_ASKS = frozenset(("definition", "used_for", "explain", "fact", "why", "comparison", "quantity", "when"))
 
@@ -126,7 +135,7 @@ def _asked(e, turn, seen, words, ask):
 
 class _Entry(object):
     __slots__ = ("id", "any", "also", "not_", "answers", "ask", "weight", "also_split", "not_split", "qtypes",
-                 "not_qtypes", "focus", "focus_split")
+                 "not_qtypes", "focus", "focus_split", "also_kind")
 
     def __init__(self, e, phrase=_Phrase):
         self.id = e.get("id") or e.get("source", "?")
@@ -137,6 +146,9 @@ class _Entry(object):
         self.ask = e.get("ask")  # None: the fallback topic's question
         self.weight = max(-0.2, min(0.2, float(e.get("weight", 0.0))))
         self.also_split = [_split(group) for group in self.also]
+        # Per group: 2 when it holds a how-to phrase, 1 for a method noun only, 0 otherwise (see _HOW_PHRASES).
+        self.also_kind = [2 if any(p.text in _HOW_PHRASES for p in g) else
+                          1 if any(p.text in _METHOD_NOUNS for p in g) else 0 for g in self.also]
         self.not_split = _split(self.not_)
         self.qtypes = frozenset(e["qtypes"]) if e.get("qtypes") else None  # None: every kind
         self.not_qtypes = frozenset(e.get("not_qtypes", ()))
@@ -218,6 +230,8 @@ class Knowledge(object):
         view = senses.View(turn.text)  # words used in another sense can not pick or gate an entry
         words = frozenset(turn.text.split(" "))  # what a whole-word test on turn.padded sees
         ask = focus.own_subject(turn)
+        howto = turn.qtype == "howto"
+        method = not _METHOD_NOUNS.isdisjoint(words)
         kinds = None  # the ask's kinds, worked out for the first entry that declares qtypes
         for idx, positions in sorted(self._candidates(turn, words).items()):
             e = self._entries[idx]
@@ -227,7 +241,8 @@ class Knowledge(object):
                 continue
             if _matches_any(e.not_, e.not_split, turn, None, words):
                 continue
-            if not all(_matches_any(g, split, turn, seen, words) for g, split in zip(e.also, e.also_split)):
+            if not all(_matches_any(g, split, turn, seen, words) or (kind and (howto or (kind == 1 and method)))
+                       for g, split, kind in zip(e.also, e.also_split, e.also_kind)):
                 continue
             if e.focus and not _asked(e, turn, seen, words, ask):
                 continue

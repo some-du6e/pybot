@@ -85,7 +85,9 @@ _LEAD = re.compile(
     r"^(?:(?:so|and|but|also|or|well|ok|okay|oh|um|uh|hey|hi|hello|please|then|plus|anyway"
     r"|anyways|just|by the way|quick question|honestly|basically|actually|yeah|yes|alright"
     r"|hmm|now|lastly|finally|besides|additionally|in that case|if so|otherwise|again|first"
-    r"|second|next) )+")
+    r"|second|next"
+    # "Got any tips?" is "any tips?" with the "have you" dropped.
+    r"|got(?= any )) )+")
 _TRAIL = re.compile(
     r"(?: (?:please|thanks|thank you|for me|for us|then|anyway|anyways|though|exactly|too"
     r"|as well|right now|now|these days|nowadays|today|tonight|tomorrow|this weekend"
@@ -328,6 +330,9 @@ _rules("what", [
                 r"|do|listen to|watch|read|play)\b ?(?P<s>.*)"),
     ("list", r"what " + _KIND_OF + r"(?P<s>.+?) (?:do|does) (?:you|they|the store|the shop) (?:have"
              r"|offer|sell|carry|stock)\b(?P<s2>.*)"),
+    # "What are your recommendations?" asks for suggestions, like "any recommendations?"
+    ("advice", r"what (?:is|are) your (?:(?:top|best|main|go to|personal) )?(?:tips?|suggestions?"
+               r"|recommendations?|ideas?|advice|pointers)\b(?: (?:for|on|about|regarding) )? ?(?P<s>.*)"),
     ("opinion", r"what (?:is|are) your (?P<s>.+)"),
     ("used_for", r"what (?:(?:is|are|was|were) )?(?:the )?(?:main |primary |basic |key |real "
                  r"|actual |exact |most important )?(?:purpose|purposes|function|functions|role"
@@ -377,7 +382,7 @@ _rules("what", [
               r"effective|cheapest|good|easy|great|quick|simple|fast|effective|efficient|healthy"
               r"|healthiest|better|natural|smart|ideal|recommended|main|basic|first|other) )?"
               r"(?:ways?|methods?|steps?|techniques?|approach|approaches|process|procedure"
-              r"|strategy|strategies|secrets?|keys?) (?:to|for|of|i can|i should|on how to|in"
+              r"|strategy|strategies|secrets?|keys?|tricks?) (?:to|for|of|i can|i should|on how to|in"
               r" order to|to go about)\b ?(?P<s>.*)"),
     ("howto", r"what (?:steps|do i need to do|should i do|can i do|could i do|do i do|must i do"
               r"|can we do|should we do)(?: (?:should i|can i|do i) take)? (?:to|in order to"
@@ -539,6 +544,8 @@ _rules("at by in on from until till to for with of", [
 ])
 
 _AUX_RULES = [
+    # "Would you recommend that I buy a used car?" wants a verdict, like "should I buy a used car?"
+    ("yesno", r"(?:would|do|can|could) you (?:recommend|suggest|advise) (?:that )?(?:i|we) (?P<s>.+)"),
     ("advice", r"(?:can|could|would|will) (?:you|someone|anyone) " + _POLITE + r"(?:recommend"
                r"|suggest|advise|propose)\b ?(?:(?:me|us) )?(?P<s>.*)"),
     ("advice", r"(?:can|could|would|will) (?:you|someone|anyone) " + _POLITE + r"(?:give|share"
@@ -631,6 +638,23 @@ _IMPERATIVE = [
 _rules("define definition meaning the tell teach give explain describe clarify summarize break"
        " walk outline elaborate go talk name list share show think recommend suggest advise help"
        " send write any some got have a", _IMPERATIVE)
+
+# Requests for suggestions without an advice noun: "Any board games you'd recommend?", "Any podcasts
+# worth listening to?", "Know any good houseplants?", and a one-word "Suggestions?" after a context.
+_rules("any got know", [
+    ("advice", r"(?:got |know )?any (?:(?:good|great|fun|nice|decent|cool|interesting|new|other) )?(?P<s>.+?)"
+               r" (?:that )?(?:you|you would|you could|you can|you might|anyone|someone|people)(?: would| could"
+               r"| can| might)? (?:personally )?(?:recommend|suggest|advise)(?: (?:for|to) (?:me|us|a beginner"
+               r"|beginners))?$"),
+    ("list", r"(?:got |know )?any (?:(?:good|great|fun|nice|decent|cool|interesting|new|other) )?(?P<s>.+?)"
+             r" (?:that are |which are )?worth (?:trying|reading|watching|visiting|seeing|checking out"
+             r"|listening to|playing|buying|getting|a try|a look|a listen|a visit|it)$"),
+    ("advice", r"know (?:of )?(?:any|some|a few|a couple of) (?:(?:good|great|fun|nice|decent) )?(?P<s>.+)"),
+])
+_rules("suggestions suggestion ideas recommendations recommendation tips advice pointers", [
+    ("advice", r"(?:suggestions?|ideas|recommendations?|tips|advice|pointers)(?: (?:for|on|about|regarding)"
+               r" (?P<s>.+))?$"),
+])
 
 # Searched anywhere, after the first-word rules: "tips for X?", "your favorite X?"
 _ANYWHERE = [(q, re.compile(p)) for q, p in (

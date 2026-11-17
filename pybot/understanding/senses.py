@@ -33,6 +33,9 @@ SENSES = [
         r"big @", r"@ breakers?", r"(?:great|good) @ of", r"@ (?:out )?(?:the )?cards",
     )),
     ("dealbreaker dealbreakers", ("shop.",), (r"@",)),
+    # A method, not a pet trick: "the trick to potty training", "what's the best trick for falling asleep".
+    # "Any tricks for my dog?" keeps the pet sense.
+    ("trick tricks", ("pets.",), (r"(?:the|a|one|best|secret|main|real|only|biggest) @ (?:to|for|is|of)",)),
 
     # A machine left on, being late, a supply ending, a long series, an election, a fever,
     # a business: not the sport.

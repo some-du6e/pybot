@@ -11,7 +11,8 @@ as PLACES lists, imported in TABLES below (data only; add a place or a cell ther
     names      aliases, matched as whole words after normalize() (accents become spaces)
     adj        adjectives ("japanese"): count only when the message has a trip word
     parent     place whose cells answer the aspects this place lacks (kyoto -> japan)
-    ambiguous  True for names that are also people or things (Paris, Sydney, Safari):
+    ambiguous  True for names that are also people or things (Paris, Sydney, Safari), or a list of the names
+               that are (Australia's "sydney" and "melbourne", not "australia"):
                they need a trip cue such as "trip", "visit" or "to paris"
     not        phrases that mean it is not the place ("new york times", "paris hilton")
 
@@ -210,6 +211,7 @@ ASPECTS = [
                    r"\bweather\b", r"\bclimate\b", r"avoid (the )?crowds"]),
     ("attractions", [r"attractions?", r"\bsights?\b", r"sightseeing", r"landmarks?", r"must (see|do|visit)",
                      r"things to (do|see)", r"what to (do|see)", r"to (do|see) (there|while)", r"see and do",
+                     r"(recommend|suggest)(ed)? (doing|seeing|visiting|exploring|checking out)\b",
                      r"what (should|can|could|would|do) (i|we|you) (do|see|visit)\b(?! about| with| if)",
                      r"(places|spots|sites|cities|towns|villages|parks|areas|regions) (to|i should|we should|worth) (visit|see|go|explor\w*|check out)", r"worth (visiting|seeing|a visit)",
                      r"tourist (spots|places|sites)", r"top spots", r"highlights", r"activities",
@@ -232,6 +234,8 @@ _DEST_STRONG = re.compile(r"\b(?:destinations?(?! wedding)|(?<!wifi )(?<!wi fi )
                           r"|(?:vacation|holiday|tourist|touristy|travel|getaway|sightseeing|visitor) "
                           r"(?:spots?|places?|areas?|regions?|towns?|cities))\b")
 _DEST_WEAK = re.compile(r"\b(?:spots|places|cities|regions|areas|parts of)\b")
+_ADVICE_FOR = re.compile(r"\b(?:tips?|advice|recommendations?|suggestions?|ideas|recommend|suggest)\b(?: \w+){0,3}?"
+                         r" (?:for|in|about|on|regarding|around|when visiting) ")
 _DEST_APPEAL = re.compile(r"\b(?:popular|best|top|good|great|famous|must|recommend\w*|nicest|beautiful|prettiest"
                           r"|interesting|cool|coolest|fun|worth\w*|romantic|scenic|favou?rites?|iconic|charming"
                           r"|picturesque|amazing|lovely|suggest\w*)\b")
@@ -491,7 +495,8 @@ def _place_ok(turn, idx, pid, adj, name, trip, practical=False):
     if adj:
         after = turn.words[idx + len(name.split()):idx + len(name.split()) + 1]
         return trip or bool(after and after[0] in _PLACE_NOUNS)
-    if p.get("ambiguous"):
+    amb = p.get("ambiguous")
+    if amb is True or (amb and name in amb):
         return trip or bool(_TO_PLACE.search(" " + before + " ")) or (practical and bool(_IN_PLACE.search(before)))
     return True
 
@@ -659,6 +664,8 @@ class TravelDestinations(object):
                     score = 0.8 - 0.06 * depth - (0.0 if direct else 0.04) - 0.04 * min(rank, 1)
                     return [Candidate(text, score, self.name, "%s.%s" % (pid, aspect))]
             return []
+        # "Any recommendations for Japan?": a request for suggestions that names the place is a trip ask.
+        trip = trip or (in_focus and bool(_ADVICE_FOR.search(focus)))
         if not trip or not bare or not _bare(turn.subject, place_words):
             return []
         for pid in ranked:
