@@ -348,7 +348,7 @@ TRIP_WORDS = frozenset((
 _TRIP_PHRASE = re.compile(r"\b(on (a )?safari|on (a )?cruise|road trip|day trip|going away|time off"
                           r"|(planning|plan|book|booking|take|taking|doing) (a |an |my |our )?safari"
                           r"|city (break|breaks|trip|trips|getaway|getaways|vacation|holiday|weekend|escape))\b")
-_TO_PLACE = re.compile(r"(?:^| )(?:to|visit|visiting|visited|around|exploring|explore|touring|tour|am in|are in"
+_TO_PLACE = re.compile(r"(?:^| )(?:to|visit|visiting|visited|around|exploring|explore|touring|tour|see|seeing|am in|are in"
                        r"|thinking about|thinking of|considering|dreaming of|planning|plan"
                        r"|be in|(?:day|days|night|nights|week|weeks|weekend|time|honeymoon|holiday|vacation) in"
                        r"|(?:go|see|do|visit|stay|eat|explore|sightsee|spend|places|spots|destinations) in)"

@@ -121,6 +121,9 @@ NEEDS = [
     {"id": "book.hotel",
      "any": [r"book", r"reserve", r"reservation", r"booking"],
      "also": [[r"hotels?", r"rooms?", r"airbnb", r"stay", r"motel", r"hostel"]],
+     # "Should we book a hotel or an Airbnb?" asks which to pick, not for a booking.
+     "not": [r"(?:hotels?|airbnbs?|hostels?|motels?|apartments?|rentals?|resorts?) or (?:an? |the )?(?:hotels?|airbnbs?"
+             r"|hostels?|motels?|apartments?|vacation rentals?|holiday rentals?|rentals?|resorts?|vrbo)"],
      "answers": [
          "I can't make bookings, but Booking.com, Expedia or the hotel's own website let you compare rooms and book "
          "in a few minutes. Booking direct with the hotel sometimes gets you a better rate or free cancellation.",
