@@ -160,6 +160,80 @@ class EducationKnowledgeTest(unittest.TestCase):
         self.assertIn("calculus", Bot(seed=3).respond(
             "I want to be an engineer. What subjects should I focus on?").text)
 
+    def test_graduation_memorizing_planning_reading(self):
+        self.check([
+            ("Where does the tradition of wearing caps and gowns at graduation come from?",
+             "education.graduation.cap_and_gown"),
+            ("How did the tradition of tossing caps at graduation start?", "education.graduation.throw_caps"),
+            ("I'm finishing my PhD. What does the hood mean at commencement?", "education.graduation.hood"),
+            ("Why is Pomp and Circumstance always played at graduations?", "education.graduation.pomp"),
+            ("I was chosen to give the commencement speech. How do I write a good one?",
+             "education.graduation.speech"),
+            ("We're hosting a graduation party for our son in June. Any fun ideas?", "education.graduation.party"),
+            ("I got a lead role in the musical and can't remember my lines. Help!", "education.memorize.lines"),
+            ("How do I memorize a five-minute presentation for class?", "education.memorize.speech"),
+            ("Any tricks for learning the elements of the periodic table?", "education.memorize.periodic_table"),
+            ("I have to recite a poem in front of the class. How do I learn it by heart?",
+             "education.memorize.poem"),
+            ("Finals week is coming and I have four exams. How should I plan my studying?",
+             "education.plan.study_plan"),
+            ("My history research project is due next month. How do I plan it out?", "education.plan.project_steps"),
+            ("My locker is always a mess of papers. How do I keep it organized for school?",
+             "education.plan.backpack"),
+            ("We're reading Macbeth in English class and I don't understand it. Any tips?",
+             "education.reading.shakespeare"),
+            ("Our summer reading list has three long novels and I can't finish them. Any advice?",
+             "education.reading.long_novel"),
+            ("How do I analyze a poem for my English homework?", "education.reading.poetry"),
+            ("I always get stuck on story problems in math. How do I solve them?",
+             "education.reading.word_problems"),
+            ("My professor goes so fast that I can't keep up with taking notes. What should I do?",
+             "education.reading.fast_lectures"),
+            ("I'm a slow reader and it takes me forever to finish my assignments. How can I read faster?",
+             "education.reading.speed"),
+        ])
+
+    def test_student_life_and_events(self):
+        self.check([
+            ("I want to start a chess club at my high school. Where do I begin?", "education.student.start_club"),
+            ("I'm running for class president. Do you have any campaign ideas?",
+             "education.student.student_council"),
+            ("Some kids at school keep making fun of me. What should I do?", "education.student.bullied"),
+            ("I'm thinking about doing a semester abroad in Japan. How do I plan it?",
+             "education.student.study_abroad"),
+            ("What are some good summer programs for high school students interested in science?",
+             "education.student.summer_programs"),
+            ("Can you recommend a good STEM kit for a 9-year-old?", "education.student.science_kits"),
+            ("What's a nice gift for my daughter's teacher at the end of the year?",
+             "education.school.teacher_appreciation"),
+            ("We're planning prom. Do you have any theme ideas?", "education.school.dance_theme"),
+            ("Our PTA is running a school carnival. What booths should we have?", "education.school.carnival"),
+            ("How can my class celebrate the 100th day of school?", "education.school.hundredth_day"),
+            ("What fun things can I do with my class on the last day of school?", "education.school.last_day"),
+        ])
+
+    def test_statement_asks_get_a_definition(self):
+        self.check([
+            ("I'm a teacher and I'm interested in learning more about universal design for learning.",
+             "glossary.about:universal design for learning"),
+            ("I'm curious about the Socratic method.", "glossary.about:socratic method"),
+        ])
+        # A statement followed by its own question is answered as that question.
+        self.assertNotEqual(note("I'm interested in learning more about the Socratic method. Where can I take a "
+                                 "course on it?"), "glossary.about:socratic method")
+
+    def test_more_near_misses(self):
+        self.check_not_prefix([
+            "I can't remember anything my doctor said at my appointment. Any tips?",
+            "We're going to Carnival in Rio next year. Any tips?",
+            "I'm writing a poem for my wife's birthday. Any ideas?",
+            "My work project is way behind schedule. How do I break it into smaller tasks?",
+            "What are some good books about Shakespeare's life?",
+            "How do I organize the files on my laptop?",
+            "My boss is mean to me. What should I do?",
+            "I'm interested in learning Spanish.",
+        ], "education.")
+
     def test_glossary_terms(self):
         self.check([
             ("I'm a teacher. Can you explain what Bloom's taxonomy is?", "glossary.def:bloom's taxonomy"),

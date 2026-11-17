@@ -191,6 +191,18 @@ TERMS = [
      "def": "The Leitner system is a flashcard method with several boxes: cards you get right move up a box and come "
             "back less often, and cards you miss go back to box one for daily review, so your time goes to what you "
             "don't know yet."},
+    {"term": "pq4r", "aka": ["pq4r method", "pq4r technique"],
+     "def": "PQ4R is a six-step reading method: Preview the chapter, turn headings into Questions, Read to answer "
+            "them, Reflect by linking it to what you already know, Recite the main points aloud, and Review it all at "
+            "the end."},
+    {"term": "sq4r", "aka": ["sq4r method"],
+     "def": "SQ4R is a study-reading method: Survey the chapter, write Questions from the headings, Read to answer "
+            "them, Recite the answers, Relate them to what you know, and Review. It adds the 'relate' step to "
+            "SQ3R."},
+    {"term": "smart", "sense": ["goal", "goals", "objective", "objectives", "acronym", "stand", "target", "targets"],
+     "def": "SMART is a checklist for setting goals: Specific, Measurable, Achievable, Relevant and Time-bound. So "
+            "'get better at math' becomes 'raise my math grade from a C to a B by the end of term with 20 practice "
+            "problems a week.'"},
     {"term": "dual coding", "aka": ["dual coding theory"],
      "def": "Dual coding means pairing words with visuals when you study, like diagrams, timelines, comic strips or "
             "labeled sketches, so an idea is stored two ways and is easier to recall."},

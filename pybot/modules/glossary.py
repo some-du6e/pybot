@@ -71,20 +71,26 @@ _ASKS = (
                            r"(?: (?P<q>(?:in|on|at|during|within|inside) .+))?$")),
     ("explain", re.compile(r".*(?:^| )(?:can|could|would) you (?:please )?explain (?P<s>.+?)(?: to me)?$")),
     ("def", re.compile(r".*(?:^| )what (?:exactly |actually |really )?(?:is|are|was|were) (?P<s>.+)$")),
+    # A closing statement: "I'm a teacher and I'm interested in learning more about blended learning."
+    ("about", re.compile(r".*(?:^| )(?:interested in|want to learn|wanted to learn|would like to learn|"
+                         r"wanting to learn|hoping to learn|keen to learn|curious to learn)(?: learning)?"
+                         r"(?: more| a bit| a little| something)? about (?P<s>.+)$")),
+    ("about", re.compile(r".*(?:^| )curious about (?P<s>.+)$")),
 )
 
 # A pattern that starts with ".*" matches from the start of the sentence whenever it matches
 # at all (sentences hold no newline), so match() finds the same span as search() would. It
 # skips search()'s retry from every position, which made each miss quadratic in its length.
 _FINDERS = tuple((mode, rx.match if rx.pattern.startswith(".*") else rx.search) for mode, rx in _ASKS)
-_SCORE_CAP = {"explain": 0.70}
+_SCORE_CAP = {"explain": 0.70, "about": 0.70}
 
 _LEAD = re.compile(r"^(?:(?:a|an|the|exactly|actually|really|so called|word|term|phrase|expression|concept of|"
                    r"idea of|notion of|process of|topic of|basics of)\s+)+")
 _TRAIL = re.compile(r"(?:\s+(?:exactly|actually|really|again|anyway|though|then|please|for me|briefly|in short|"
                     r"in simple terms|in simple words|in plain english|in a nutshell|in layman's terms|in general|"
                     r"for kids|for a kid|for children|for a child|for beginners|for a beginner|to me|to a kid|"
-                    r"to a child|to a beginner|all about|anyways))+$")
+                    r"to a child|to a beginner|all about|anyways|in the classroom|in my classroom|in classrooms|"
+                    r"in education|in schools|in teaching|for my students|for my classroom|in my class))+$")
 # Where a qualifier starts after the name: "producers in a food chain", "magnetism and how does it work".
 _QUALIFIER = re.compile(r" (?:in|on|at|during|within|when|while|inside|among|for|according to|"
                         r"and (?:how|why|what|where|when|who|which|is|are|can|could|does|do|should|would|will)) ")
@@ -156,7 +162,7 @@ class Glossary(object):
     # Every ask pattern contains one of these words.
     keywords = frozenset(("what", "heard", "hear", "hearing", "read", "reading", "seen", "define", "definition",
                           "meaning", "know", "familiar", "explain", "describe", "tell", "teach", "how", "does",
-                          "purpose", "function"))
+                          "purpose", "function", "interested", "learn", "curious"))
     priority = 3
 
     def __init__(self):
@@ -311,8 +317,10 @@ class Glossary(object):
                         if t:
                             return Candidate(t.definition, 0.72, self.name, "glossary.it:" + t.term)
                     break
+                if mode == "about" and i != len(sentences) - 1:
+                    continue  # a statement followed by a real question: answer the question
                 # "Tell me about X in Y": Y is part of what they want, so a bare definition of X won't do.
-                found, score = self._resolve(m.group("s"), wordset, qualifiers=(mode != "explain"))
+                found, score = self._resolve(m.group("s"), wordset, qualifiers=(mode not in ("explain", "about")))
                 if not found:
                     continue
                 # "What does a point guard do in basketball?": a trailing "in Y" may only name X's own field.

@@ -44,7 +44,8 @@ ENTRIES = [
                  "and writing for your attention. For memorizing or hard problems, silence or white noise usually "
                  "works best. What do you usually put on?"]},
     {"id": "education.study.focus",
-     "any": ["focus", "focused", "concentrate", "concentrating", "concentration", "distracted", "distraction",
+     "any": ["focus", "focused", "focusing", "concentrate", "concentrating", "concentration", "distracted",
+             "distraction",
              "distractions", "get distracted", "attention span", "stay on task"],
      "also": [_STUDYING + ["student", "students"]],
      "not": _WORK + KIDS + ["focus on", "subjects", "which subject*", "meditat*", "adhd", "medication", "workout",

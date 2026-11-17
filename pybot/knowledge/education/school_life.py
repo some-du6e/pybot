@@ -104,6 +104,55 @@ ENTRIES = [
                  "with small groups, chaperoning field trips, helping at book fairs and class parties, running a "
                  "fundraiser, prepping materials at home if you work days, and helping with clubs or teams. Most "
                  "schools need a background check first. Are you hoping to help during the school day or after hours?"]},
+    {"id": "education.school.teacher_appreciation",
+     "any": ["teacher appreciation", "teacher appreciation week", "thank my teacher", "thank my child's teacher",
+             "thank my son's teacher", "thank my daughter's teacher", "thank the teachers", "thank our teachers",
+             "appreciate my teacher", "gift for a teacher", "gift for my teacher", "gift for my child's teacher",
+             "gift for my son's teacher", "gift for my daughter's teacher", "teacher gift", "teacher gifts",
+             "gifts for teachers", "gift for teachers", "end of year teacher gift"],
+     "answers": ["Teachers most treasure a handwritten note from the student about something specific they did, plus "
+                 "a card from the class. Popular gifts are a coffee or bookstore gift card, items from the classroom "
+                 "wish list, a plant, or a group gift from several families. For the whole staff, a breakfast or "
+                 "snack table in the staff room goes over well; in the US, Teacher Appreciation Week is the first "
+                 "full week of May."]},
+    {"id": "education.school.dance_theme",
+     "any": ["dance theme", "dance themes", "prom theme", "prom themes", "homecoming theme", "homecoming themes",
+             "theme for prom", "theme for the dance", "theme for our dance", "theme for homecoming", "formal theme",
+             "school dance", "school dances", "winter formal", "spring formal", "sadie hawkins", "semi formal",
+             "prom", "homecoming dance"],
+     "also": [["theme", "themes", "idea", "ideas", "decorations", "decorate", "decorating", "plan", "planning",
+               "organize", "organizing", "suggest", "suggestions"]],
+     "not": ["wear", "outfit", "dress", "suit", "tux", "date", "ask someone", "nervous", "dance moves"],
+     "answers": ["Popular school dance themes are a masquerade ball, Hollywood red carpet, under the sea, a neon or "
+                 "glow party, a decade night like the Roaring '20s or the '80s, a winter wonderland, a night in "
+                 "Paris, an enchanted forest and a starry night. Pick one that's easy to decorate with lights, "
+                 "balloons and a photo backdrop, which is what people remember most."]},
+    {"id": "education.school.carnival",
+     "any": ["school carnival", "school fair", "fun fair", "funfair", "carnival", "school festival", "fall festival",
+             "spring fling", "family fun night"],
+     "also": [_IDEAS + ["booths", "booth", "stalls", "stall"]],
+     "not": ["near me", "tickets", "rides near", "costume", "brazil", "rio", "mardi gras", "cruise"],
+     "answers": ["Crowd-pleasing carnival games are a ring toss, duck pond, bean bag toss, cake walk, plinko board, "
+                 "a 'guess how many jelly beans' jar, a fishing game for little kids and a dunk tank or pie-a-teacher "
+                 "booth. Add face painting, a photo booth and a bake sale, and sell tickets in bundles so lines move "
+                 "quickly."]},
+    {"id": "education.school.hundredth_day",
+     "any": ["100th day of school", "100th day", "hundredth day", "100 days of school", "hundred days of school"],
+     "answers": ["Fun 100th-day ideas are having each child bring 100 small things, like buttons or cereal, to sort "
+                 "into groups of ten, writing 'when I'm 100' stories with aged-up photos, doing a 100-exercise "
+                 "challenge (ten each of ten moves), building with 100 cups and making 100th-day crowns. A trail mix "
+                 "with ten pieces each of ten snacks is an easy treat."]},
+    {"id": "education.school.last_day",
+     "any": ["last day of school", "last week of school", "end of the school year", "end of year", "end-of-year",
+             "end of the year party", "end of year party", "last day before summer", "last day before break",
+             "last day of class", "last day of the semester"],
+     "also": [_IDEAS + ["celebrate", "celebration", "party", "do with my class", "activities", "things to do"]],
+     "not": ["teacher gift*", "gift for", "gifts for", "thank", "graduation", "work", "office", "fiscal",
+             "taxes", "tax"],
+     "answers": ["Good end-of-year ideas are a memory book where students write and draw their favorite moments, "
+                 "silly class awards, letters of advice for next year's class, a yearbook-signing party, an outdoor "
+                 "picnic or ice cream party and a slideshow of photos from the year. Ending with a game the class "
+                 "loved all year makes a nice send-off."]},
     {"id": "education.school.uniforms",
      "any": ["school uniform", "school uniforms", "uniform policy", "wear uniforms", "wear a uniform",
              "wearing uniforms", "uniforms in school", "uniforms at school"],

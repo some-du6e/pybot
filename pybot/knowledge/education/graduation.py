@@ -1,0 +1,68 @@
+"""Graduation: why caps and gowns, throwing caps, the hood, Pomp and Circumstance, the speech
+and the party. What to wear to a graduation is a fashion entry; gifts are a family entry; the
+tassel is the fallback topic edu.graduation."""
+
+from .words import HOWTO
+
+_WHY = ["why", "significance", "meaning", "mean", "means", "symbol*", "tradition", "origin", "purpose", "history",
+        "where did", "how did", "started", "start", "point of", "reason"]
+_GRAD = ["graduation", "graduations", "graduate", "graduates", "graduating", "commencement", "grads"]
+
+ENTRIES = [
+    {"id": "education.graduation.cap_and_gown",
+     "any": ["cap and gown", "caps and gowns", "graduation gown", "graduation gowns", "graduation robe",
+             "graduation robes", "mortarboard", "academic dress", "academic regalia", "regalia",
+             "wearing caps and gowns", "wear caps and gowns", "wearing a cap and gown", "wear a cap and gown",
+             "tradition of wearing"],
+     "also": [_WHY],
+     "weight": 0.1,  # a why-ask about the gown, which the what-to-wear entry also matches
+     "not": ["throw", "throwing", "toss", "tossing", "under", "wear under", "decorate", "decorating", "buy", "rent",
+             "where can i", "cost"],
+     "answers": ["Caps and gowns go back to medieval European universities in the 1100s and 1200s, where scholars, "
+                 "many of them clergy, wore long robes and hoods to stay warm in cold stone buildings. Today the "
+                 "outfit marks academic achievement, and since everyone wears the same thing, it puts every graduate "
+                 "on equal footing."]},
+    {"id": "education.graduation.throw_caps",
+     "any": ["throw their caps", "throw caps", "throwing caps", "throw their hats", "throw hats", "toss their caps",
+             "toss caps", "tossing caps", "caps in the air", "hats in the air", "cap toss", "cap in the air"],
+     "answers": ["The tradition is usually traced to the US Naval Academy in 1912: at graduation the midshipmen became "
+                 "officers and were issued new officers' hats, so they no longer needed their old caps and threw them "
+                 "in the air. Other schools copied it as a joyful way to celebrate finishing."]},
+    {"id": "education.graduation.hood",
+     "any": ["hood", "hoods", "hooding", "hooding ceremony", "graduation hood", "academic hood"],
+     "also": [_GRAD + ["master's", "masters", "doctorate", "phd", "doctoral", "degree", "gown"]],
+     "not": ["car", "engine", "jacket", "hoodie", "neighborhood", "kitchen", "range hood", "stove"],
+     "answers": ["The hood shows your degree and field: master's and doctoral graduates wear one, and faculty often "
+                 "place it over your head during a hooding ceremony. The velvet trim's color names the field, like "
+                 "light blue for education, golden yellow for science and drab for business, and the satin lining "
+                 "shows your university's colors."]},
+    {"id": "education.graduation.pomp",
+     "any": ["pomp and circumstance", "graduation song", "graduation music", "graduation march"],
+     "answers": ["The usual march is Pomp and Circumstance March No. 1 by the English composer Edward Elgar, written in "
+                 "1901. It became the US graduation tune after Yale played it in 1905 when Elgar received an honorary "
+                 "degree there, and other schools soon followed."]},
+    {"id": "education.graduation.speech",
+     "any": ["graduation speech", "commencement speech", "commencement address", "valedictorian speech",
+             "graduation address", "speech at graduation", "speech at my graduation", "speak at graduation",
+             "salutatorian speech", "tips for a graduation speech", "tips for my graduation speech",
+             "give a graduation speech", "giving a graduation speech", "write a graduation speech",
+             "writing a graduation speech", "writing my graduation speech", "my graduation speech"],
+     "also": [HOWTO + ["write", "writing", "give", "giving", "start", "begin", "good", "great", "nervous", "ideas",
+                       "about", "what to say", "say"]],
+     "answers": ["Keep it to about five minutes and build it around one idea, like a lesson your class learned "
+                 "together. Open with a short story or memory everyone shares, thank the teachers and families "
+                 "briefly, add a light joke or two, and end with a hopeful send-off. Practice it out loud until you "
+                 "only need a glance at your notes."]},
+    {"id": "education.graduation.party",
+     "any": ["graduation party", "graduation parties", "grad party", "grad parties", "graduation open house",
+             "graduation celebration", "graduation party ideas", "grad party ideas", "planning a graduation party",
+             "plan a graduation party", "throw a graduation party", "throwing a graduation party",
+             "host a graduation party", "hosting a graduation party", "graduation party for my"],
+     "also": [HOWTO + ["ideas", "idea", "plan", "planning", "throw", "throwing", "host", "hosting", "theme",
+                       "themes", "food", "decorations", "decor", "fun"]],
+     "not": ["gift", "gifts", "present", "bring", "wear", "outfit", "dress"],
+     "answers": ["Popular graduation party ideas are an open house in the backyard or a park, decorations in the "
+                 "school colors, a photo board or slideshow from kindergarten to now, a taco or BBQ bar, and a card "
+                 "box plus a table where guests write advice for the graduate. Send invitations three to four weeks "
+                 "ahead and check the dates of classmates' parties."]},
+]
