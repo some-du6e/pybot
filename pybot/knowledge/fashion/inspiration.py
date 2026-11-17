@@ -154,8 +154,9 @@ ENTRIES = [
                  "a Pinterest board of saved looks works as a visual quiz too."]},
 
     {"id": "fashion.inspiration.season",
+     # "Refresh / update my wardrobe for fall" stays with fashion.style.update_wardrobe.
      "any": ["inspiration", "inspire*", "ideas", "idea", "outfit ideas", "what to wear", "what should i wear", "pieces",
-             "staples", "essentials", "update", "refresh"],
+             "staples", "essentials"],
      "also": [SEASON_WORDS, ["wardrobe", "outfit*", "style", "fashion", "clothes", "clothing", "wear", "look",
                              "looks"]],
      "not": NOT + ["weather", "today", "tomorrow", "tonight", "rain*", "snow*", "hot", "cold", "heat", "freezing",
