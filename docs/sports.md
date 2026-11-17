@@ -94,3 +94,13 @@ Playing side (task #45):
 - Evals for this batch: gear care, lessons, women's greatest, leagues, event statements and famous-player asks
   changed no dev or val reply. general.py changed two val replies; bisecting showed "sports day" took a school
   prompt from Education, so that entry now needs a work word.
+- Batch 3: live asks with a sport named ("score of last night's Lakers game", "Who's playing in the NBA Finals?")
+  get `generic.live` at 0.80, under the live module (0.85) and over trends' TV and video-game lists, which took
+  them; `watch` (TV), `watch_place` and `tickets` have GENERIC answers at 0.80. "The different events" picks a
+  sport's `types` or `events` cell, whichever it has (`kinds.py`). Fan culture and trivia (rivalries, upsets,
+  superstitions, trophies, halls of fame, coaches, jerseys, memorabilia value, betting) are knowledge entries in
+  `fan_culture.py`; the module stands down for them and for "greatest coach" asks. None of these moved dev or val.
+- How val was found: switching the fallback's `sports.*` topic rows off changed 11 val replies; bisecting showed
+  `sports.general` (a how-to-improve tip on any "sport/team/league" message) made 3 val replies worse and none
+  better, and no dev prompt used it. It now needs an improvement word. Bisecting fallback rows is a cheap way to
+  find where unseen prompts land when no module answers.
