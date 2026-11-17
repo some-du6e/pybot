@@ -64,6 +64,17 @@ _ASKS = (
                        r"i would like to know|i want to know|i need to know|i am curious|asked me|asked us|asked)"
                        r" what (?P<s>.+?) (?:is|are|means|mean|was|were)(?: and .+)?$")),
     ("def", re.compile(r".*(?:^| )what is the (?:significance|symbolism|importance|origin) of (?P<s>.+)$")),
+    # "What do cherry blossoms symbolize in Japan?", "Why are cows sacred in India?": answered only by a
+    # definition that says what the thing stands for (_SAYS_MEANING), and only for the whole name.
+    ("symbol", re.compile(r".*(?:^| )what (?:does|do|did) (?P<s>.+?) (?:symboli[sz]e|represent|signify)"
+                          r"(?: (?:in|to|for|at|during|among) .+)?$")),
+    ("symbol", re.compile(r".*(?:^| )(?:do you know|not sure|i wonder|wondering|want to know|curious|asked me|asked us|"
+                          r"asked) what (?P<s>.+?) (?:symboli[sz]es?|represents?|signif(?:y|ies))"
+                          r"(?: (?:in|to|for|at|during|among) .+)?$")),
+    ("symbol", re.compile(r".*(?:^| )what (?:is|are) (?P<s>.+?) (?:a )?symbols? of(?: (?:in|to|for|among) .+)?$")),
+    ("symbol", re.compile(r".*(?:^| )why (?:is|are|was|were) (?P<s>.+?) (?:so |such |really |very |considered |seen as )?"
+                          r"(?:important|significant|special|sacred|symbolic|meaningful|revered|celebrated)"
+                          r"(?: (?:in|to|among) .+)?$")),
     ("explain", re.compile(r".*(?:^| )(?:(?:can|could|would) you (?:please )?)?(?:tell me|teach me) (?:a bit |a little |"
                            r"something |more |all )?about (?P<s>.+)$")),
     ("explain", re.compile(r".*(?:^| )(?:do|did) you know (?:anything|much|something|a lot) about (?P<s>.+)$")),
@@ -82,7 +93,7 @@ _ASKS = (
 # at all (sentences hold no newline), so match() finds the same span as search() would. It
 # skips search()'s retry from every position, which made each miss quadratic in its length.
 _FINDERS = tuple((mode, rx.match if rx.pattern.startswith(".*") else rx.search) for mode, rx in _ASKS)
-_SCORE_CAP = {"explain": 0.70, "about": 0.70}
+_SCORE_CAP = {"explain": 0.70, "about": 0.70, "symbol": 0.74}
 
 _LEAD = re.compile(r"^(?:(?:a|an|the|exactly|actually|really|so called|word|term|phrase|expression|concept of|"
                    r"idea of|notion of|process of|topic of|basics of)\s+)+")
@@ -131,6 +142,10 @@ _COMPARE = re.compile(r" (?:difference|differences|between|versus|vs|compared|co
 # A definition that already says what the thing is for can answer "what is X used for?".
 _SAYS_USE = re.compile(r"\b(?:used|use|uses|tool|device|instrument|machine|appliance|app|helps|lets|for|track|"
                        r"tracks|measures|stores|protects|keeps|makes|carries|controls|shows)\b")
+# A definition that says what a thing means to people can answer "what does X symbolize?".
+_SAYS_MEANING = re.compile(r"\b(?:symbol\w*|represent\w*|stands? for|sacred|holy|honou?r\w*|celebrat\w*|tradition\w*|"
+                           r"spiritual|luck|lucky|fortune|blessings?|remember\w*|heritage|national|signif\w*|pride|"
+                           r"worship\w*|ritual\w*|mark|marks|marking)\b", re.I)
 
 
 def _plurals(phrase):
@@ -162,7 +177,7 @@ class Glossary(object):
     # Every ask pattern contains one of these words.
     keywords = frozenset(("what", "heard", "hear", "hearing", "read", "reading", "seen", "define", "definition",
                           "meaning", "know", "familiar", "explain", "describe", "tell", "teach", "how", "does",
-                          "purpose", "function", "interested", "learn", "curious"))
+                          "purpose", "function", "interested", "learn", "curious", "why"))
     priority = 3
 
     def __init__(self):
@@ -300,6 +315,8 @@ class Glossary(object):
             if mode == "use" and not _SAYS_USE.search(t.definition):
                 return None
             return Candidate(t.definition, score - 0.04, self.name, "glossary." + mode + ":" + t.term)
+        if mode == "symbol" and not _SAYS_MEANING.search(t.definition):
+            return None
         text = "Yes! " + t.definition if mode == "heard" else t.definition
         return Candidate(text, score, self.name, "glossary." + mode + ":" + t.term)
 
@@ -320,8 +337,9 @@ class Glossary(object):
                 if mode == "about" and i != len(sentences) - 1:
                     continue  # a statement followed by a real question: answer the question
                 # "Tell me about X in Y": Y is part of what they want, so a bare definition of X won't do.
-                found, score = self._resolve(m.group("s"), wordset, qualifiers=(mode not in ("explain", "about")))
-                if not found:
+                found, score = self._resolve(m.group("s"), wordset,
+                                             qualifiers=(mode not in ("explain", "about", "symbol")))
+                if not found or (mode == "symbol" and isinstance(found, tuple)):
                     continue
                 # "What does a point guard do in basketball?": a trailing "in Y" may only name X's own field.
                 q = m.groupdict().get("q")

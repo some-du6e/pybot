@@ -219,9 +219,23 @@ _CONTEXT_NOUNS = [
 
 # Comparisons and asks we should not answer from the table.
 _SKIP_FOCUS = re.compile(r"\b(visa|visas|passport|vaccin\w*|insurance|jet lag|jetlag)\b")
-# "What is a ryokan?", "What's the significance of cherry blossoms?" define a term: the glossary's ask.
+# "What is a ryokan?", "What's the significance of cherry blossoms?", "What do cherry blossoms
+# symbolize?", "Why are cows sacred in India?", "What's the story behind the Trevi Fountain?" ask
+# what a thing is or means: the glossary's ask, not a trip cell.
 _DEFINE_FOCUS = re.compile(r"^what (?:is|are) (?:a|an) (?:\w+ ){0,2}\w+(?: \?)?$"
-                           r"|^what is the (?:significance|meaning|symbolism|origin) of ")
+                           r"|^what (?:is|are) the (?:significance|meaning|symbolism|importance|origins?|history|story)"
+                           r" (?:of|behind) "
+                           r"|^what (?:does|do|did) .+ (?:symboli[sz]e|represent|signify)\b"
+                           r"|^what (?:is|are) .+ (?:a )?symbols? of\b"
+                           r"|^why (?:is|are|was|were) (?!it |that |this )(?:\w+ ){1,5}?(?:so |such |really |very "
+                           r"|considered |seen as )?(?:important|significant|special|sacred|symbolic|meaningful"
+                           r"|revered|celebrated)\b")
+# "Why is the weather in London so rainy?", "How does climate change affect Venice?": the best-time
+# cell says when to go, not why the weather is what it is. A "why" that names the trip itself
+# ("Why is spring the best time to visit Japan?") is still a best-time ask.
+_CAUSE_FOCUS = re.compile(r"^(?:why|how come)\b|\bwhat causes?\b|\bcaus(?:e|es|ed|ing)\b|\b(?:affect|affects|affected"
+                          r"|affecting|impact|impacts|impacted)\b|\bclimate change\b|\bglobal warming\b")
+_TRIP_IN_ASK = re.compile(r"\b(?:visit\w*|go|going|travel\w*|trip|trips|vacation|holiday|tourists?|book)\b")
 
 _PLACES = None
 _BY_ID = None
@@ -397,6 +411,8 @@ class TravelDestinations(object):
                 aspect = next((name for name, rx in _CONTEXT_NOUNS if rx.search(turn.text)), None)
         if aspect is not None:
             if not (trip or in_focus or aspect in TRIP_ASPECTS):
+                return []
+            if aspect == "best_time" and _CAUSE_FOCUS.search(focus) and not _TRIP_IN_ASK.search(focus):
                 return []
             # Flight times are written for flights from the US: "from London" means another origin.
             if aspect == "flight_time" and any(" ".join(turn.words[max(0, i - 1):i]) == "from" for i, _, _, _ in places):

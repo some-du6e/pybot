@@ -87,6 +87,17 @@ class TravelDestinationsTest(unittest.TestCase):
         self.not_ours("My cousin in Sydney just had a baby! What gift should I send?")
         self.not_ours("I'm making a New York cheesecake. What's the best time to add the eggs?")
 
+    def test_meaning_and_cause_asks_step_back(self):
+        # What a thing stands for, or why the weather is what it is: no trip cell says that.
+        self.not_ours("We're visiting Kyoto in the spring. What do the cherry blossoms represent?")
+        self.not_ours("Why are cherry blossoms so special in Japan?")
+        self.not_ours("What is the story behind the festivals in Spain?")
+        self.not_ours("Why is the climate in Scotland so wet?")
+        self.not_ours("How is climate change affecting the weather in Iceland?")
+        # A why that names the trip is still a best-time ask, and so is a weather-like ask.
+        self.says("Why is autumn a good time to visit Kyoto?", "November")
+        self.says("What's the weather like in Bali for a holiday in July?", "dry season")
+
     def test_live_comparison_and_off_topic_asks(self):
         self.not_ours("I'm planning a trip to Paris. Can you help me find a flight?")
         self.not_ours("Should I visit Tokyo or Kyoto?")

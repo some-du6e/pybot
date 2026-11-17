@@ -101,6 +101,19 @@ class GlossaryAnswers(unittest.TestCase):
         self.assertIn("oxygen", ask("What is the main function of the lungs?").text)
         self.assertIn("short", ask("What's the significance of cherry blossoms in Japan?").text)
 
+    def test_symbolism_asks(self):
+        for msg in ("What do cherry blossoms represent in Japanese culture?",
+                    "Why is the cherry blossom so significant to the Japanese?",
+                    "My daughter asked what sakura symbolize. Do you know?"):
+            r = ask(msg)
+            self.assertEqual(r.module, "glossary", msg)
+            self.assertIn("symbol", r.text, msg)
+        # A definition that says nothing about meaning does not answer what a thing stands for, and
+        # the whole phrase must be a name: "the stripes on a zebra" is not "stripes".
+        for msg in ("What does a hammer symbolize?", "What do the stripes on a zebra represent?",
+                    "Why is a hammer so important?"):
+            self.assertNotEqual(ask(msg).module, "glossary", msg)
+
     def test_qualifier_after_the_name(self):
         self.assertIn("food chain", ask("What are consumers in a food chain?").text)
         self.assertIn("work", ask("What does adaptability mean at work?").text)
