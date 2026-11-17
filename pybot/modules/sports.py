@@ -325,8 +325,15 @@ ASPECTS = [
                   r"(tips|advice|suggestions|pointers) (for|to) (a |an |complete |absolute |total )?(beginner|beginners|newbie|newbies|new player|new players"
                   r"|first timer|first timers|getting started|start|starting|begin|beginning|learn|learning|novice|novices)",
                   r"how to (start|get started|begin|learn|get into|pick up|take up)", r"(beginner|beginners|novice|newbie|starter) (tips|advice|mistakes|guide|drills|lessons)",
-                  r"what should (i|a beginner|beginners) (know|learn|focus on|start with|practice)( first)?", r"just (starting|started|beginning) (out)?",
-                  r"getting started", r"(new to|start|starting|begin|beginning) (playing|learning)"]),
+                  r"what should (i|a beginner|beginners) (know|learn|focus on|start with|practice)( first)?", r"just (starting|started|beginning)( out)?",
+                  r"getting started", r"(new to|start|starting|begin|beginning) (playing|learning)",
+                  # The context names the plan: "I want to start running. Any tips?", "I'm thinking of taking up golf."
+                  r"(want|wants|wanted|would like|planning|plan|plans|thinking|decided|hoping|looking|trying|keen|eager|ready|excited"
+                  r"|meaning|considering|aiming|dying) "
+                  r"(to |of |about |on )?(start|begin|take up|get into|try|learn|pick up|taking up|getting into|starting|trying"
+                  r"|learning|picking up|beginning)",
+                  r"(just|recently|finally) (started|began|took up|picked up|got into|signed up for)",
+                  r"(i am|i'm|im) (\w+ )?new to", r"(i am|i'm|im) a (complete |total |absolute )?(beginner|novice|newbie)"]),
 ]
 
 # Aspects whose answer is about the past or all time: a "right now" ask wants live facts.
@@ -410,7 +417,7 @@ _NOT_SPORT = re.compile(r"(?:^| )(?:video games?|board games?|card games?|game n
                         r"|sports bras?|sports coats?|sports jackets?|sports betting|sports illustrated|sports utility)(?= |$|\?)")
 # Pets and animals: "my dog loves tennis balls" is not a tennis question.
 _PET = re.compile(r"(?:^| )(?:dog|dogs|puppy|puppies|cat|cats|kitten|kittens|pet|pets|hamster|parrot|bird|birds|horse|horses)(?= |$|\?)")
-_PET_OK = frozenset(["horse_racing"])
+_PET_OK = frozenset(["horse_racing", "horse_riding", "polo"])
 
 # Words a sport-only ask may hold besides the sport's name: "Tell me about cricket."
 _BARE = frozenset("""? a about all an and any anything are as at be bit can could do does else explain facts for give

@@ -8,6 +8,7 @@ Exercise, dance, water and winter activities are rows in the sports tables, answ
 | `pybot/knowledge/sports/exercise.py` | running, hiking, tai chi, Pilates, powerlifting, Zumba |
 | `pybot/knowledge/sports/dance.py` | dancing in general, ballet, salsa, hip-hop, ballroom, tap |
 | `pybot/knowledge/sports/water_winter.py` | kayaking, canoeing, paddleboarding, sailing, scuba, snorkeling, water skiing, curling, snowshoeing |
+| `pybot/knowledge/sports/more_activities.py` | handball, netball, ultimate, dodgeball, kickball, polo, Gaelic football, hurling, Australian rules, horse riding, mountain biking, BMX, roller skating, parkour, trampolining, pool, disc golf |
 | `pybot/knowledge/sports/cells_everyday.py` | extension entries (no `names`): wear and muscles cells for rows defined in other files (tennis, golf, soccer...) |
 | `pybot/compare/activities.py` | canoe vs kayak, kayak vs paddleboard, snorkel vs scuba, trail vs road and treadmill vs outdoor running, mat vs reformer, tai chi vs yoga |
 
@@ -36,8 +37,13 @@ Exercise, dance, water and winter activities are rows in the sports tables, answ
 - Late starters ("Am I too old to start tennis?") are the sports sweep's `late_start` aspect and
   `late_start.py`; rows here hold their own `late_start` cells, and a child in the message ("my son
   is 11") makes it the `age` ask, since most `age` cells are about kids.
+- Mountain biking and BMX are rows of their own now (taken out of cycling's names), and polo and
+  horse riding pass the pet veto (`_PET_OK`).
 - `wear` comes before `equipment` in `ASPECTS`, so a row's wear cell answers first; a bare "What
   should I wear?" keeps `wear` even when the context says it's a first time.
+- `beginner` also takes a plan in the context, so a bare "Any tips?" after "I want to start
+  running", "I'm thinking of taking up tennis", "I just got into kayaking" or "I'm new to golf"
+  gets the beginner cell instead of falling through (it used to need "start playing").
 - `learn_time` also takes "Is it hard?", "How hard is X?" and "How long until I can...".
 - `format` no longer takes "how long does it take to get a black belt" (a skill or learn time).
 - `age` takes "how old do you have to be"; `safety` takes "stay safe"; `benefits` takes "would it

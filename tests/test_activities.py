@@ -89,6 +89,25 @@ class ActivitiesTest(unittest.TestCase):
         self.says("We're going snowshoeing for the first time. Do we need special boots?", "boots")
         self.says("Our canoe keeps turning in circles. What are we doing wrong?", "J-stroke")
 
+    def test_team_and_outdoor(self):
+        self.says("My cousin plays team handball in Germany. How long is a match?", "30-minute halves")
+        self.says("I'm joining a netball club. What positions are there?", "Goal Shooter")
+        self.says("We play ultimate frisbee at lunch. How do you score?", "end zone")
+        self.says("I want to play polo. Why is it so expensive?", "ponies")
+        self.says("My dad loves Aussie rules. How does the scoring work?", "behind")
+        self.says("What is hurling?", "sliotar")
+        self.says("I'm booking riding lessons. What should I wear?", "helmet")
+        self.says("My kids want a trampoline. Is it safe?", "one jumper")
+        self.says("I want to try disc golf. What discs do I need?", "putter")
+        self.says("How do you play eight ball?", "solids")
+
+    def test_plans_in_the_context(self):
+        # A bare "Any tips?" after a plan to start takes the beginner cell.
+        self.says("I've been meaning to take up tennis. Any tips?", "lessons")
+        self.says("I just signed up for kayaking lessons. Any advice?", "calm")
+        self.says("I'm a complete beginner at golf. Any tips?", "lesson")
+        self.says("I recently got into roller skating. Any suggestions?", "knees")
+
     def test_comparisons(self):
         c = self.ask("What's the difference between a canoe and a kayak?")
         self.assertEqual(c.note, "activity.canoe_kayak")
@@ -100,6 +119,10 @@ class ActivitiesTest(unittest.TestCase):
     def test_near_misses(self):
         self.not_ours("My curling iron keeps burning my hair. What should I do?")
         self.not_ours("We're sailing on a cruise ship next month. What should I pack?")
+        self.not_ours("I bought a new polo shirt. How do I wash it?")
+        self.not_ours("We just got a swimming pool installed. How often should I clean it?")
+        self.not_ours("My horse keeps biting me. What should I do?")
+        self.not_ours("I'm thinking of taking up knitting. Any advice?")
         self.not_ours("I'm running a business from home. How do I stay productive?")
         self.not_ours("I'm swimming in debt. Where do I start?")
         self.not_ours("We need to rent a golf cart for the wedding. Any tips?")

@@ -275,7 +275,7 @@ SPORTS = [
     {"id": "cycling",
      "names": ["cycling", "cyclist", "cyclists", "tour de france", "giro d'italia", "giro d italia", "vuelta", "bike race",
                "bike races", "bike racing", "bicycle race", "bicycle racing", "road cycling", "track cycling",
-               "velodrome", "peloton", "cycling race", "cycling races", "mountain biking", "bmx", "cyclocross",
+               "velodrome", "peloton", "cycling race", "cycling races", "cyclocross",
                "criterium", "criteriums"],
      "not": ["peloton bike", "peloton app", "peloton class", "peloton classes", "spin class", "stationary bike",
              "cycling class", "indoor cycling"],
