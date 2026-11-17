@@ -99,6 +99,11 @@ _WHY = re.compile(r"^why\b|^how (?:does|do|can|could|would|might|is|are) .*\b(?:
                   r"(?:caus\w*|reasons?|behind)")
 _WHAT = re.compile(r"^(?:what|whats) (?:is|are|does) |^(?:tell me|do you know (?:anything|much)|can you tell me"
                    r"|what do you know) (?:about|of) |^(?:can you )?explain ")
+# List-shaped asks ("Can you recommend some relaxing music?", "What are some good bedtime drinks?"):
+# rows marked "lists": False leave them to the examples and knowledge lists, which name things.
+_LISTY = re.compile(r"^(?:can|could|would) you (?:please )?(?:recommend|suggest|name|list)|recommend\w*"
+                    r"|what (?:kind|type|sort|brand)s? of|what are (?:some|good|the best|a few|any)|^(?:any|some) good")
+_LIST_OWNED = ("list", None)
 _BEST = _rx(r"best|good|ideal|optimal|right|recommended|normal|healthy|healthiest|perfect|proper|regular|typical"
             r"|average|better|good amount")
 
@@ -124,7 +129,7 @@ _CHOICE = re.compile(r" or (?!not(?: |$)|no(?: |$)|so(?: |$))| than ")
 
 
 class _Row(object):
-    __slots__ = ("id", "kind", "rx", "not_", "cells", "keyed", "follow", "general", "tired", "amount_for")
+    __slots__ = ("id", "kind", "rx", "not_", "cells", "keyed", "follow", "general", "tired", "amount_for", "lists")
 
     def __init__(self, row):
         self.id = row["id"]
@@ -141,11 +146,14 @@ class _Row(object):
         # The how-much / how-long / when asks the amount cell answers: "How long does melatonin take to work?"
         # is not a dose ask.
         self.amount_for = _rx(row["amount_for"]) if row.get("amount_for") else None
+        self.lists = row.get("lists", True)
 
-    def cell(self, intent, text, focus=""):
+    def cell(self, intent, text, focus="", listy=False):
         """(cell name, wordings) for this kind of ask, or None when the row has no cell for it."""
         if self.not_ is not None and self.not_.search(text):
             return None
+        if listy and not self.lists and intent == "tip":
+            return _LIST_OWNED
         chain = _CHAINS[intent]
         if isinstance(chain, dict):
             chain = chain[self.kind]
@@ -229,6 +237,7 @@ class SleepAspects(object):
             return None
         focus = turn.focus or text
         kind = intent(turn, focus)
+        listy = turn.qtype == "list" or _LISTY.search(focus) is not None
         if kind in _YESNO_ASKS and _CHOICE.search(focus):
             return None  # "Should I nap or go to bed early?" is a choice, not a verdict
         rest = text.replace(focus, " ") if focus != text else ""
@@ -247,7 +256,9 @@ class SleepAspects(object):
         for group, where, in_ask in passes:
             for row in group:
                 if row.rx.search(where):
-                    found = row.cell(kind, text, focus)
+                    found = row.cell(kind, text, focus, listy)
+                    if found is _LIST_OWNED:
+                        return None  # the examples lists own this ask; a later row must not take it
                     if found:
                         return row, found[0], found[1], in_ask
         return None

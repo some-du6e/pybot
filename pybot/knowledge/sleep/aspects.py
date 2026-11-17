@@ -23,7 +23,8 @@ Each row (first match wins, so specific rows come before general ones):
      "keyed": [(r"regex on the whole message", "text", ("pos", "tip"))],  # sub-asks, checked first;
                               # the optional tuple limits them to those kinds of ask ("cause" is
                               # both "affect" and "blame"; without one, all but a bare "what is X")
-     "follow": "..."}         # optional follow-up question after a tip
+     "follow": "...",         # optional follow-up question after a tip
+     "lists": False}          # optional: list asks ("recommend some X") go to the examples lists
 
 Keep each answer under about 300 characters and lead with the direct answer.
 """
@@ -132,6 +133,7 @@ ASPECTS = [
             "two or more times a night, mention it to a doctor."},
 
     {"id": "sleep.natural_remedies", "kind": "help",
+     "lists": False,
      "ask": r"chamomile|valerian|herbal teas?|(?:warm |hot |glass of )?milk|tart cherr\w*|cherry juice|magnesium"
             r"|lavender|essential oils?"
             r"|cbd|ashwagandha|passionflower|teas? (?:before|at|for) (?:bed|bedtime|night|sleep)"
@@ -262,9 +264,10 @@ ASPECTS = [
             "rather not have it on all night.",
      "no": "No, low, steady sound is fine for most people and can help mask other noises. Keep the volume low and "
            "use a sleep timer so lyrics or changing tracks don't pull you out of deep sleep later in the night.",
-     "tip": "Slow, calm music around 60 beats per minute works best: ambient, classical, lo-fi or soft acoustic, "
-            "without lyrics. Rain sounds, white or brown noise and sleep stories are good too; set a timer for 30 "
-            "to 45 minutes and keep the volume low."},
+     "lists": False,
+     "tip": "Slow, lyric-free music works best: Marconi Union's Weightless, Debussy's Clair de Lune, Brian Eno's "
+            "ambient albums or a lo-fi playlist, or rain sounds and white or brown noise. Set a timer for 30 to 45 "
+            "minutes and keep the volume low."},
 
     # ---- the bedroom
     {"id": "sleep.noise", "kind": "harm",
@@ -302,8 +305,10 @@ ASPECTS = [
 
     {"id": "sleep.temperature", "kind": "harm",
      "amount_for": r"temperature|degrees|how (?:cold|warm|hot|cool)|thermostat",
-     "ask": r"hot|heat|heatwaves?|warm|warmer|temperatures?|too cold|cold (?:room|bedroom|feet|hands|house|nights?"
-            r"|weather)|freezing|chilly|sweat\w*|summer|humid\w*|air ?con\w*|ac|thermostat|degrees|stuffy room",
+     "ask": r"(?:too|so|really|very|it is|it gets|getting) (?:hot|warm)|hot (?:room|bedroom|nights?|weather|summer"
+            r"|days?|flat|apartment|house)|warm (?:room|bedroom|nights?|weather|house)|(?:the|summer) heat|heat ?waves?"
+            r"|overheat\w*|temperatures?|too cold|cold (?:room|bedroom|feet|hands|house|nights?|weather)|freezing"
+            r"|chilly|sweat\w*|summer|humid\w*|air ?con\w*|ac|thermostat|degrees|stuffy room",
      "keyed": [(r"too cold|cold (?:room|bedroom|feet|hands|house|nights?|weather)|freezing|chilly|winter",
                 "Warm the bed rather than the room: flannel sheets, a heavier duvet, socks for cold feet and a warm "
                 "shower before bed all help. The room itself can stay around 16 to 19 C (60 to 67 F), since a hot "
@@ -349,15 +354,17 @@ ASPECTS = [
             r"|surroundings",
      "yes": "It could be: a bedroom that's too warm, bright or noisy, or full of screens and clutter, keeps sleep "
             "light and broken. Aim for cool (around 16 to 19 C or 60 to 67 F), dark and quiet, and keep work and "
-            "screens out so your brain links the room with rest.",
-     "tip": "Keep the bedroom cool (around 16 to 19 C or 60 to 67 F), dark and quiet: blackout curtains or an eye "
-            "mask, earplugs or a white-noise machine, and a comfortable mattress and pillow. Keep screens, work "
-            "and clutter out so your brain links the room with rest."},
+            "screens out so your brain links the room with rest."},
 
     {"id": "sleep.mattress", "kind": "harm",
      "amount_for": r"how often|replace|how long (?:do|does|should|will|can|until)|how old|lifespan|last",
-     "ask": r"mattress\w*|pillows?|duvets?|comforters?|blankets?|sheets|bedding|bed frame|new bed|uncomfortable bed"
-            r"|my bed",
+     "ask": r"mattress\w*|pillows?|uncomfortable bed|new bed",
+     "lists": False,
+     "keyed": [(r"pillows?",
+                "Match it to how you sleep: side sleepers need a firm, thick pillow that fills the gap to the "
+                "shoulder, back sleepers a medium one, and stomach sleepers a thin, soft one or none. Memory foam "
+                "holds its shape, while down and feather are softer and easier to squash into place.",
+                ("tip", "best", "what"))],
      "not": SHOPPING + r"|head hits the pillow",
      "yes": "It could be: a mattress that sags or is more than 7 to 10 years old, or a pillow that's too flat or too "
             "high for how you sleep, causes aches and tossing and turning. If you sleep better in hotels or wake up "
@@ -369,6 +376,7 @@ ASPECTS = [
             "period, since it takes a few weeks to know."},
 
     {"id": "sleep.position", "kind": "help",
+     "lists": False,
      "ask": r"(?:sleep|sleeping) positions?|positions? (?:to|for) sleep\w*|best position|(?:sleep|sleeping|lie|lying)"
             r" on (?:my|your|the) (?:back|side|stomach|front|left|right|belly)|(?:side|back|stomach) sleep\w*",
      "keyed": [(r"stomach|front|belly",
