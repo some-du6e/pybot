@@ -27,5 +27,9 @@ Notes:
   "taking notes" sentence passed its gate.
 - A multi-word name with a single entry ignores `sense`; give the other meaning its own plain entry
   (`open house` has a real-estate default and a school sense).
-- Eval of the first batch (2026-11-16): only 2 dev and 3 val replies changed, so most val Education
-  prompts already land on older glossary terms or fallback tips; better tips there are the next lever.
+- Glossary statement asks: a closing "I'm interested in learning more about X." or "I'm curious about
+  X." gets X's definition at 0.70, only when it is the last sentence and X is an exact name.
+- Evals on 2026-11-16: batch 1 (about 45 entries and 100 terms) changed 2 dev and 3 val replies,
+  batch 2 (graduation, memorizing, planning, events, reading, student life) changed 1 dev and 3 val,
+  batch 3 (classroom, class life, writing, parents) changed 1 dev and 0 val. More how-to rows have
+  stopped moving val; the remaining val misses are probably answer quality on paths that already fire.
