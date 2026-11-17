@@ -160,6 +160,18 @@ LISTS = [
      "answers": ["Great individual sports are running, swimming, cycling, tennis, golf, martial arts, climbing, "
                  "gymnastics, skiing and snowboarding, surfing and skateboarding. Running and swimming need the "
                  "least gear, and climbing gyms are friendly places to start."]},
+    # Sports to play without a team or partner ("sports I can play by myself", "a sport for one person").
+    {"id": "sports.solo_sports",
+     "any": ["sport", "sports"],
+     "also": [["alone", "by myself", "on my own", "by yourself", "on your own", "one person",
+               "solo", "without a team", "without a partner", "no team", "not on a team", "single player",
+               "one player", "by himself", "by herself", "by themselves", "without anyone", "no partner"]],
+     "not": ["watch*", "fan", "fans", "bar", "bars", "tickets", "stream*", "bet", "betting", "team sport*",
+             "feel alone", "feels alone", "felt alone", "lonely"],
+     "answers": ["Running, swimming and cycling are the easiest sports to do on your own: they need little gear "
+                 "and fit around any schedule. Golf or disc golf, bouldering at a climbing gym, skateboarding, "
+                 "archery and shooting hoops work solo too, and a practice wall lets you play tennis without a "
+                 "partner."]},
     {"id": "sports.soccer_gear",
      "any": ["equipment", "gear", "things i need", "what i need", "essentials", "items"],
      "also": [["soccer", "football"]],
