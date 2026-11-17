@@ -29,10 +29,19 @@ _ASKS = (
     ("it", re.compile(r"(?:^| )what (?:exactly |actually |really )?(?:is|are|was|were) (?:it|that|this|they|those|these)"
                       r"(?: exactly| actually| really| again)?$")),
     ("it", re.compile(r"(?:^| )what (?:does|do) (?:it|that|this|they|those) (?:mean|stand for)$")),
-    ("it", re.compile(r"(?:^| )what is the (?:main |real )?(?:purpose|point) of (?:it|that|this|them)$")),
+    # "it_does" and "it_for" answer with the entry's use text: "My son wants to be a pilot. What do they do?"
+    ("it_does", re.compile(r"(?:^| )what is the (?:main |real |actual |primary |basic )?(?:purpose|point|use|function|"
+                           r"job|role) of (?:it|that|this|them|those|these)$")),
+    ("it_does", re.compile(r"(?:^| )what is (?:its|their) (?:main |real |actual |primary |basic )?(?:purpose|point|use|"
+                           r"function|job|role)$")),
     ("it", re.compile(r"(?:^| )(?:can|could|would) you (?:please )?(?:tell me|explain) what (?:it|that|this|they) "
                       r"(?:is|are|means|mean)$")),
-    ("it", re.compile(r"(?:^| )what (?:does|do) (?:it|that|this|they|those|these) do$")),
+    ("it_does", re.compile(r"(?:^| )what (?:exactly )?(?:does|do) (?:it|that|this|they|those|these) (?:actually )?do"
+                           r"(?: exactly)?$")),
+    ("it_for", re.compile(r"(?:^| )what (?:is|are) (?:it|that|this|they|those|these) (?:mainly |mostly |usually |"
+                          r"actually |really )?(?:used for|good for|for)$")),
+    ("it_for", re.compile(r"(?:^| )what (?:do|does|can|would|should) (?:you|people|we|i|someone|one) (?:use|do with) "
+                          r"(?:it|them|that|this|those|these) for$")),
     # Only as a sentence of its own: "what is a vpn and how does it work" is a definition ask for "vpn".
     ("it", re.compile(r"^(?:so |and |but |ok |okay )?how (?:does|do) (?:it|that|this|they) (?:work|works)"
                       r"(?: exactly)?$")),
@@ -93,6 +102,7 @@ _ASKS = (
 # at all (sentences hold no newline), so match() finds the same span as search() would. It
 # skips search()'s retry from every position, which made each miss quadratic in its length.
 _FINDERS = tuple((mode, rx.match if rx.pattern.startswith(".*") else rx.search) for mode, rx in _ASKS)
+_IT_MODES = frozenset(("it", "it_does", "it_for"))
 _SCORE_CAP = {"explain": 0.70, "about": 0.70, "symbol": 0.74}
 
 _LEAD = re.compile(r"^(?:(?:a|an|the|exactly|actually|really|so called|word|term|phrase|expression|concept of|"
@@ -320,6 +330,18 @@ class Glossary(object):
         text = "Yes! " + t.definition if mode == "heard" else t.definition
         return Candidate(text, score, self.name, "glossary." + mode + ":" + t.term)
 
+    def _answer_it(self, t, mode):
+        """An ask about a name from an earlier sentence. "What do they do?" and "what is the purpose of
+        it?" take the use text when the entry has one, else the definition, which says what it is and
+        does; "what is it used for?" takes the definition only when it says what the thing is for."""
+        if mode != "it" and t.use:
+            return Candidate(t.use, 0.72, self.name, "glossary.it_use:" + t.term)
+        if mode == "it_for":
+            if not _SAYS_USE.search(t.definition):
+                return None
+            return Candidate(t.definition, 0.68, self.name, "glossary.it_for:" + t.term)
+        return Candidate(t.definition, 0.72, self.name, "glossary.it:" + t.term)
+
     def _from_sentences(self, sentences, wordset):
         for i in range(len(sentences) - 1, -1, -1):
             s = sentences[i]
@@ -327,12 +349,15 @@ class Glossary(object):
                 m = find(s)
                 if not m:
                     continue
-                if mode == "it":
+                if mode in _IT_MODES:
                     before = [s[:m.start()].strip()] + sentences[:i][::-1]
                     for c in before:
                         t = self._mentioned(c, wordset) if c else None
                         if t:
-                            return Candidate(t.definition, 0.72, self.name, "glossary.it:" + t.term)
+                            answer = self._answer_it(t, mode)
+                            if answer:
+                                return answer
+                            break
                     break
                 if mode == "about" and i != len(sentences) - 1:
                     continue  # a statement followed by a real question: answer the question

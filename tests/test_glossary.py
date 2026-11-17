@@ -101,6 +101,26 @@ class GlossaryAnswers(unittest.TestCase):
         self.assertIn("oxygen", ask("What is the main function of the lungs?").text)
         self.assertIn("short", ask("What's the significance of cherry blossoms in Japan?").text)
 
+    def test_what_it_does_takes_the_use_text(self):
+        # "What do they do?" about a named job or thing answers with what it does, not what it is.
+        for msg, needle in (("I'm thinking about becoming a firefighter. What do they do?", "put out fires"),
+                            ("My niece wants to become a pharmacist. What do they actually do?", "prescriptions"),
+                            ("Our class is learning about park rangers. What is the role of them?", "trails"),
+                            ("My friend is a zookeeper. What does that do?", "enclosures"),
+                            ("I'm interested in astronauts. What is their job?", "spacewalks")):
+            r = ask(msg)
+            self.assertEqual(r.module, "glossary", msg)
+            self.assertIn(needle, r.text, msg)
+            self.assertIn("glossary.it_use:", r.note, msg)
+        # Without use text the definition still answers "what does it do".
+        self.assertIn("immune system", ask("I keep hearing about the immune system. What does it do?").text.lower())
+
+    def test_what_it_is_used_for(self):
+        self.assertIn("egg wash", ask("I was given a pastry brush. What is it used for?").text)
+        self.assertIn("mandoline", ask("What is a mandoline? What is it used for?").text.lower())
+        # "What is it for?" needs a definition that says what the thing is for, else the module stays quiet.
+        self.assertNotEqual(ask("I'm reading about the Renaissance. What was it for?").module, "glossary")
+
     def test_symbolism_asks(self):
         for msg in ("What do cherry blossoms represent in Japanese culture?",
                     "Why is the cherry blossom so significant to the Japanese?",
