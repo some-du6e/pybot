@@ -554,7 +554,12 @@ ENTRIES = [
              "improve my wardrobe", "better dressed", "well dressed", "dress nicer", "dress nicely", "look sharp",
              "look sharper"],
      "not": ["website", "home", "house", "room", "resume", "cv", "writing", "garden", "kids", "my son",
-             "my daughter", "dog", "cat"],
+             "my daughter", "dog", "cat",
+             # other things that can look polished or stylish: grooming, rooms, cars, slides
+             "makeup", "make up", "hair", "hairstyle*", "haircut*", "eyebrow*", "brows", "lashes", "nails", "nail",
+             "manicure*", "skincare", "beard*", "mustache*", "lipstick*", "kitchen*", "bathroom*", "bedroom*",
+             "living room", "patio", "porch", "yard", "backyard", "balcony", "apartment", "car", "cars", "truck",
+             "presentation*", "slides", "powerpoint", "instagram", "feed", "blog", "handwriting", "plating"],
      "answers": [_dress_better]},
 
     {"id": "fashion.style.style_piece",
