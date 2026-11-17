@@ -19,7 +19,14 @@ Where fashion answers come from, most specific first:
     plus-size brands, tailoring.
   - `shopping.py`: what to look for (leather jacket, winter coat, first suit), quality brands per
     garment, budget, thrifting, selling, streetwear, judging quality, decluttering, wardrobe
-    essentials (men, women, general), comfortable shoes.
+    essentials (men, women, general), comfortable shoes; "what should I look for" in sunglasses,
+    watches, jeans, boots (snow, rain, hiking, leather), handbags, swimsuits and rain jackets.
+  - `culture.py`: fashion weeks and capitals, the Met Gala, jeans history, what people wore in
+    each decade (1920s to Y2K, Victorian), origins of classic pieces, fast fashion, national
+    styles (Korean, Japanese, French, Italian, Scandinavian).
+  - Also in `styling.py`: "how do I style X" for about 25 pieces (`_STYLE_PIECES`); in `fit.py`:
+    frames for a face shape, maternity clothes; in `occasions.py`: cruises, golf, court, games,
+    theme parks, family gatherings and meeting a partner's parents.
 - `pybot/knowledge/lists/fashion.py` (examples module, 0.62 to 0.72): "popular X" lists of
   styles, brands and colors. The general and seasonal trend rows step aside when a message names
   an item that has its own row (`ITEM_ROWS`), so "a new backpack, any stylish options?" never gets
