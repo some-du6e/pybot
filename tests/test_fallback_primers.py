@@ -106,6 +106,22 @@ OLD_SPECIFICS = [
         "I love going to concerts with my friends.",
         "How do I make a good playlist for a party?",
         "I want to get into college for music. What do I need?"]),
+    ("Decide on use and budget first", [
+        "My laptop gets really hot when I use it. What should I do?",
+        "How long do laptops usually last?",
+        "Should I shut my laptop down every night?"]),
+    ("Social media analytics are the numbers", [
+        "What is the most popular social media platform?",
+        "Why is TikTok so addictive?",
+        "When did Facebook start?"]),
+    ("Pick one or two platforms where your audience", [
+        "How much time do teenagers spend on social media?",
+        "How can I take a break from Instagram?",
+        "Should I make my Facebook account private?"]),
+    ("Start with your phone, a clip-on lavalier", [
+        "How do YouTubers make money?",
+        "How do I grow my YouTube channel?",
+        "How often should I post on my vlog?"]),
     ("Keep your system and apps updated", [
         "Can I take snacks through airport security?",
         "How long are the security lines at airports usually?",
@@ -179,6 +195,10 @@ ROUTES = [
     ("Can you recommend some music similar to Coldplay?", "music.discover"),
     ("I've been listening to the same songs for years. How do I broaden my taste?", "music.discover"),
     ("I'm bored of my playlists. How do I discover new artists?", "music.discover"),
+    ("I need a new laptop for college. Which one should I get?", "tech.laptop_buying"),
+    ("How do I get more followers on Instagram for my small business?", "tech.social_growth"),
+    ("What do Instagram insights actually tell me?", "tech.social_analytics"),
+    ("What camera should I use for vlogging?", "tech.creator_gear"),
     ("Which film has made the most money at the box office?", "ent.movie_records"),
     ("What's the best-selling video game ever?", "ent.game_records"),
     ("What's the longest-running TV series?", "ent.tv_records"),
@@ -203,6 +223,8 @@ NOT_ROUTES = [
     ("When should I see a doctor about my allergies?", "health.allergy_season"),
     ("I want to get into college for music. What do I need?", "music.discover"),
     ("How do I get into running?", "music.discover"),
+    ("My laptop gets really hot when I use it. What should I do?", "tech.laptop_buying"),
+    ("What camera should I buy for family photos?", "tech.creator_gear"),
     ("How do I tune up my bike for spring?", "music.tuning"),
     ("I'm sending my son to summer camp. What should he pack?", "travel.camping_gear"),
     ("How do I pay off my credit card debt?", "travel.money"),

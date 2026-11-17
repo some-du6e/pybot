@@ -109,6 +109,9 @@ the opening word). `tests/test_fallback_primers.py` lists asks that must not get
   efficient_appliances; pan_care, spice_storage and tomato_problems are new facets. Together they
   moved one val reply (better), so one row's rewrite won't show on val: batch them. A general
   home.garden_start (sun, soil, water) lost a val reply to the old "start small" text, so it stays.
+- Tech rows too: the laptop, social media and YouTube parents gave buying advice, posting tips or
+  an analytics definition and gear lists to every ask on them; those texts now sit in
+  laptop_buying, social_growth, social_analytics and creator_gear (val 2 better, 1 worse).
 - Keep the parent's follow-up on a subtopic unless the new one is clearly better: knowledge and
   examples answers close with the topic's `ask`, and terse new asks made 3 val replies worse.
 - Find where val traffic is before rewriting: filter an area out of TOPICS at the end of its
