@@ -127,7 +127,9 @@ ENTRIES = [
                "everyday", "daily"]],
      "not": ["car", "travel", "flight*", "fashion", "clothes", "wardrobe", "wedding", "party", "business", "company",
              "office", "school", "classroom", "diet", "vegan", "baby", "diapers", "cleaning products", "detergent",
-             "garden", "lawn", "yard", "funeral", "pet*", "dog", "cat", "recycl*", "compost*", "items", "products"],
+             "garden", "lawn", "yard", "funeral", "pet*", "dog", "cat", "recycl*", "compost*", "items", "products",
+             "plastic*", "bin", "bins", "trash", "garbage", "rubbish", "brands", "glass", "paper", "cardboard",
+             "batteries", "electronics", "which", "can i", "can we", "what can"],
      "answers": ["Start with the big three, energy, water and waste: switch to LED bulbs, set the thermostat a couple of "
                  "degrees lower and wash clothes in cold water, fix drips and fit a low-flow showerhead, then cut waste "
                  "with reusable bags, bottles and containers, a compost bin for food scraps and buying in bulk. Replace "
