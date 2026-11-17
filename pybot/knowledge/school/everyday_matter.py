@@ -72,14 +72,6 @@ ENTRIES = [
                  "use them to make electricity, card stripes and old hard drives store data with them, and MRI "
                  "scanners and maglev trains rely on huge ones. A compass is just a magnetized needle."],
      "ask": ""},
-    {"id": "school.magnets.swallowed",
-     "any": ["swallow magnets", "swallowed magnets", "swallowed a magnet", "swallow a magnet", "magnet swallowed",
-             "ate a magnet", "ate magnets", "swallowing magnets", "swallowed some magnets"],
-     "answers": ["Yes, it's an emergency when more than one magnet, or a magnet and a metal object, is swallowed: they "
-                 "can pull together through the walls of the intestines and tear holes in them. Go to the ER right "
-                 "away, even if your child seems fine, rather than waiting for symptoms. Keep small, strong magnets "
-                 "from toys and desk sets well out of reach of young children."],
-     "ask": ""},
     {"id": "school.magnets.animal_sense",
      "any": ["sense magnetism", "sense magnetic", "sense the earth's magnetic field", "sense earth's magnetic field",
              "sense the magnetic field", "sense magnetic fields", "magnetic field to navigate",

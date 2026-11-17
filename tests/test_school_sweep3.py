@@ -238,7 +238,7 @@ LANDS = [
     ("How do I make an electromagnet for a science project?", "school.magnets.make_one"),
     ("Do magnetic bracelets really help with pain?", "school.magnets.bracelets"),
     ("What are magnets used for in everyday life?", "school.magnets.everyday_uses"),
-    ("Is it dangerous for kids to swallow magnets?", "school.magnets.swallowed"),
+    ("Is it dangerous for kids to swallow magnets?", "health.first_aid.swallowed_battery"),
     ("Can birds really sense the Earth's magnetic field?", "school.magnets.animal_sense"),
     ("How can I remove rust from my tools?", "school.matter.remove_rust"),
     ("Why does my soda go flat?", "school.matter.flat_soda"),
@@ -501,7 +501,8 @@ NEAR_MISSES = [
 ]
 
 # Entry ids this sweep added (events.general is the live module's, reached by a fix).
-MINE = tuple(sorted(set(note for _, note in LANDS) - {"events.general", "school.health.bad_breath"}))
+MINE = tuple(sorted(set(note for _, note in LANDS) - {"events.general", "school.health.bad_breath",
+                                                     "health.first_aid.swallowed_battery", "fitness.home.full_body"}))
 
 
 class SchoolSweep3Test(unittest.TestCase):
