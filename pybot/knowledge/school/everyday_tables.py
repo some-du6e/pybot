@@ -43,8 +43,8 @@ _LIFESPANS = [
     (("robin", "robins"), "American robins live only about two years on average, though a few reach 13."),
     (("pigeon", "pigeons"), "City pigeons usually live about three to five years, but well-kept pet and racing pigeons "
                             "can reach 15 or more."),
-    (("duck", "ducks", "mallard", "mallards"), "Wild ducks like mallards usually live 5 to 10 years, and domestic ducks "
-                                               "about 8 to 12."),
+    (("duck", "ducks", "mallard", "mallards"), "Wild ducks like mallards can live 5 to 10 years, though many die young, "
+                                               "and domestic ducks live about 8 to 12."),
     (("seagull", "seagulls", "gull", "gulls"), "Gulls can live 10 to 20 years, and some herring gulls have passed 30."),
     (("penguin", "penguins"), "Most penguins live about 15 to 20 years in the wild, and some reach 30 or more."),
     (("chicken", "chickens", "hen", "hens"), "Chickens live about five to eight years, sometimes 10 or more as pets, "
@@ -55,8 +55,8 @@ _LIFESPANS = [
                       "months."),
     (("sheep", "lamb", "lambs"), "Sheep usually live about 10 to 12 years."),
     (("goat", "goats"), "Goats usually live about 12 to 15 years, and some pet goats reach 18 or more."),
-    (("deer",), "White-tailed deer usually live about four to six years in the wild because of hunting, predators and "
-                "cars, though they can reach 15 to 20 where they're protected."),
+    (("deer",), "White-tailed deer usually live only about two to five years in the wild because of hunting, predators "
+                "and cars, though they can reach 15 to 20 where they're protected."),
     (("squirrel", "squirrels"), "Wild tree squirrels usually live only about two to six years, since many die young to "
                                 "predators and cars, but they can reach 10 or more, and up to 20 in captivity."),
     (("bat", "bats"), "Bats live surprisingly long for their size: many species reach 10 to 20 years, and one Siberian "
@@ -65,7 +65,8 @@ _LIFESPANS = [
                        "in captivity."),
     (("wolf", "wolves"), "Wolves live about six to eight years in the wild and up to 15 or more in captivity."),
     (("bear", "bears", "grizzly", "grizzlies", "black bear", "black bears", "polar bear", "polar bears"),
-     "Black bears and grizzlies usually live about 20 to 25 years in the wild, and polar bears about 15 to 25."),
+     "Black bears and grizzlies can live 20 to 25 years in the wild, though many die sooner, and polar bears about 15 "
+     "to 25."),
     (("lion", "lions"), "Lions live about 10 to 14 years in the wild, males usually less than females, and up to 20 or "
                         "more in zoos."),
     (("tiger", "tigers"), "Tigers live about 10 to 15 years in the wild and up to 20 or more in zoos."),
@@ -233,7 +234,7 @@ ENTRIES = [
      "also": [["made of", "what is", "how hot", "temperature", "what's in", "consist", "like", "what makes"]],
      "not": ["journey", "movie", "book", "travel to"],
      "answers": ["Mostly iron, with some nickel: the outer core, starting about 2,900 km down, is liquid metal whose "
-                 "swirling makes Earth's magnetic field, while the inner core is a solid ball about 1,200 km across, "
+                 "swirling makes Earth's magnetic field, while the inner core is a solid ball about 2,400 km across, "
                  "kept solid by enormous pressure even though it's around 5,000 to 6,000 °C, about as hot as the "
                  "surface of the Sun."],
      "ask": ""},
