@@ -338,6 +338,50 @@ TIE_NOT = ["black tie", "white tie", "bow tie*", "bowtie*", "tie a tie", "tie my
            "how do you tie", "knot*", "tie the knot", "tie dye*", "zip tie*", "cable tie*", "tie down", "tie up",
            "tie breaker", "tiebreaker", "tied", "family ties", "ties with", "ties to", "score", "game", "tie clip*"]
 
+# "Dress better" with a constraint gets the answer for that constraint: "...but I don't have a lot of
+# money", "...at work", "What colors should I wear?", "...but stay comfortable".
+_LOOK_RICH = ["look expensive", "look more expensive", "look rich", "look luxurious", "look classy",
+              "look more classy", "dress classy", "look elegant", "look more elegant", "quiet luxury", "look high end"]
+_BUDGET = ["budget", "cheap", "cheaply", "afford", "affordable", "money", "spend", "spending", "inexpensive",
+           "thrift", "thrifting", "broke"]
+_WORK = ["work", "office", "job", "workplace", "professional", "professionally", "meetings", "career"]
+
+
+def _dress_better(turn, ctx):
+    ask = set((turn.focus or turn.text).split())
+    if has_phrase(turn, _LOOK_RICH):
+        return ("Stick to a tight palette of neutrals like navy, camel, cream, gray and black, choose natural fabrics "
+                "like wool, cotton, linen and leather, and make sure everything fits, tailoring if needed. Skip big "
+                "logos, keep clothes pressed and lint-free, and finish with simple, quality accessories like a "
+                "leather bag, a classic watch or small gold jewelry.")
+    if has(turn, _BUDGET):
+        return ("Fit matters more than price: buy a few versatile basics in neutral colors from Uniqlo, H&M or "
+                "second-hand on ThredUp, Vinted or at thrift stores, then spend a little on a tailor to hem trousers "
+                "and take in shirts. Keep clothes pressed and shoes clean, and one good belt or watch makes "
+                "everything look pricier.")
+    if ask & {"color", "colors", "colour", "colours"}:
+        return ("Neutrals look the most polished, so build around navy, black, gray, white, cream and camel, which "
+                "all mix, then add one accent color you love, like burgundy, olive or soft blue. Outfits in shades "
+                "of one color look especially put together, and matching your belt to your shoes keeps it sharp.")
+    if has(turn, _WORK):
+        return ("Tailored basics in neutrals look the most put together at work: well-fitting trousers or a skirt, "
+                "crisp shirts or fine knits, and a blazer that goes with everything, plus polished shoes and a "
+                "simple bag. Keep everything pressed and fitted, and add personality with one color or accessory.")
+    if has(turn, ["comfortable", "comfy", "comfort", "uncomfortable"]):
+        return ("You don't have to give up comfort: choose polished pieces with some stretch, like ponte or knit "
+                "trousers, dark stretch jeans, soft knit blazers and merino sweaters, and swap worn sneakers for "
+                "clean leather ones or loafers. Good fit and neutral colors make comfy pieces look intentional.")
+    if has(turn, ["man", "men", "guy", "guys", "male", "husband", "boyfriend"]) or has_phrase(turn, ["for men"]):
+        return ("Start with fit: a few well-fitting basics beat anything trendy, so get dark jeans, chinos, an oxford "
+                "shirt, plain tees, a crewneck sweater, a navy blazer, white leather sneakers and brown boots or "
+                "loafers, and have a tailor hem your trousers. Stick mostly to neutrals and add a good watch and a "
+                "leather belt.")
+    return ("Start with fit: well-fitting basics in neutral colors look more polished than anything trendy, so have "
+            "a tailor hem trousers and take in shirts. Build around a few quality pieces like dark jeans, tailored "
+            "trousers, crisp shirts, a blazer, a good coat and clean leather shoes, keep them pressed, and add one "
+            "finishing touch like a watch, belt or scarf.")
+
+
 ENTRIES = [
     {"id": "fashion.style.tie_color",
      "any": ["tie", "ties", "necktie", "neckties"],
@@ -504,16 +548,7 @@ ENTRIES = [
              "look sharper"],
      "not": ["website", "home", "house", "room", "resume", "cv", "writing", "garden", "kids", "my son",
              "my daughter", "dog", "cat"],
-     "answers": [lambda turn, ctx: (
-         "Start with fit: a few well-fitting basics beat anything trendy, so get dark jeans, chinos, an oxford "
-         "shirt, plain tees, a crewneck sweater, a navy blazer, white leather sneakers and brown boots or loafers, "
-         "and have a tailor hem your trousers. Stick mostly to neutrals and add a good watch and a leather belt."
-         if has(turn, ["man", "men", "guy", "guys", "male", "husband", "boyfriend"]) or has_phrase(turn, ["for men"])
-         else
-         "Start with fit: well-fitting basics in neutral colors look more polished than anything trendy, so have "
-         "a tailor hem trousers and take in shirts. Build around a few quality pieces like dark jeans, tailored "
-         "trousers, crisp shirts, a blazer, a good coat and clean leather shoes, keep them pressed, and add one "
-         "finishing touch like a watch, belt or scarf.")]},
+     "answers": [_dress_better]},
 
     {"id": "fashion.style.style_piece",
      "any": ["how to style", "how do i style", "how should i style", "how can i style", "ways to style",

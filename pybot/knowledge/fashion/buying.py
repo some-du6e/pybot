@@ -428,7 +428,12 @@ NOT_ITEM = ["laptop", "gym bag", "trash bag*", "garbage bag*", "sleeping bag*", 
             "bags of", "bean bag*", "punching bag*", "diaper bag*", "lawsuit*", "swimsuit*", "jumpsuit*", "wetsuit*",
             "tracksuit*", "car boot*", "boot camp", "reboot", "to watch", "watch the", "watch a", "watch my",
             "watch out", "movie*", "show*", "tv", "wine glass*", "picture frame*", "bed frame*", "dog", "cat",
-            "hair", "paint*", "stain*", "clean*", "wash*", "repair*"] + DECOR
+            "hair", "paint*", "stain*", "clean*", "wash*", "repair*",
+            # "dress" the verb: "I'm trying to dress better. Where should I start?"
+            "dress better", "dress well", "dress nicely", "dress nice", "dress nicer", "dress more", "dress up",
+            "dress down", "dress code*", "dress appropriately", "dress like", "dress my age", "dress for my",
+            "dress for your", "dress for success", "how to dress", "how do i dress", "how should i dress",
+            "how can i dress", "what to dress", "dressing", "dressed"] + DECOR
 
 
 # Other things the same words name: "a life jacket", "a tie game", "water polo", "a crypto wallet",

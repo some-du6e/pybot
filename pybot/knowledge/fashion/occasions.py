@@ -13,7 +13,17 @@ from ._shared import WEAR, color_of, has, has_phrase
 
 COLOR_ASK = ["what color", "what colors", "what colour", "what colours", "which color", "which colors",
              "color to wear", "colors to wear"]
-GATE = WEAR + COLOR_ASK
+# "I'm going to a funeral and I want to look respectful", "...a business meeting and I want to look
+# polished": how the user wants to look asks what to wear. Only the person's look: "I want the tables
+# to look elegant" is decor, so each goal needs "want to", "need to", "I" and the like before it.
+_GOALS = ["look my best", "look presentable", "look sharp", "look sharper", "look dapper", "look polished",
+          "look more polished", "look put together", "look more put together", "look stylish", "look more stylish",
+          "look classy", "look respectful", "look chic", "look well dressed"]
+_WHO = ["want to", "wants to", "need to", "like to", "trying to", "try to", "hoping to", "hope to", "help me",
+        "make me", "i"]
+LOOK_GOAL = [w + " " + g for w in _WHO for g in _GOALS] + ["dress well", "dress better", "dress nicely",
+                                                            "dress appropriately", "be well dressed"]
+GATE = WEAR + COLOR_ASK + LOOK_GOAL
 
 CASUAL = {"jeans": "jeans", "denim": "jeans", "shorts": "shorts", "sneakers": "sneakers", "trainers": "sneakers",
           "flip flops": "flip-flops", "sandals": "sandals", "t shirt": "T-shirts", "t shirts": "T-shirts",
