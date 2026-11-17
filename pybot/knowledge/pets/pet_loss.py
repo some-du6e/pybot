@@ -1,6 +1,6 @@
-"""Grieving a pet that died (task #148). Before this, "our old dog passed away, how do I cope?" got the
-senior-dog care entry, "how do I deal with losing a pet?" got sportsmanship tips (losing a game), and a
-child's hamster dying reached the small-pets fallback. Deciding when to say goodbye is
+"""Grieving a pet that died (task #148). Before this, coping with the death of an elderly dog got the
+senior-dog care entry, coping with "losing" a pet got sportsmanship tips (losing a game), and a child's
+hamster dying reached the small-pets fallback. Deciding when to say goodbye is
 pets.dogs.end_of_life; a pet that ran away is a missing-pet ask."""
 
 from .words import OTHER_PETS, PET

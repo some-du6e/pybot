@@ -268,7 +268,7 @@ def _visiting(m, turn, text):
 
 
 # ---------------------------------------------------------------- everyday facts (task #148)
-# "I'm thinking about my family. We're really close." used to get one stock line for every fact; each kind
+# A fact like "we're really close" or "my dad's a nurse" used to get one stock line for every fact; each kind
 # below reacts to what was said.
 
 _DEG = r"(?:very |really |super |so |pretty |quite |extremely |incredibly )?"

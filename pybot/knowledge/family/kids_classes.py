@@ -1,6 +1,6 @@
-"""Classes and camps for kids (task #148): "I'm looking for music classes for my kids. What are some popular
-options?" got the family-bonding fallback, art and coding classes got the career-subjects entry written for
-students, and toddler swim lessons got the four strokes. Each entry needs a class word, a kid and the subject.
+"""Classes and camps for kids (task #148). Before this, a parent asking about music lessons for a child got the
+family-bonding fallback, art and coding classes got the career-subjects entry written for students, and
+toddler swim lessons got the four strokes. Each entry needs a class word, a kid and the subject.
 When to start an instrument is music.learn.kids_age; sports for kids is the sports.kids_sports list row."""
 
 from .words import KIDS

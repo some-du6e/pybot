@@ -2,8 +2,8 @@
 
 - A teen asking how their parents can help with school got the family-rituals default; the parent-side ask
   ("help my kids with homework") is family.parenting.homework.
-- "I'm planning a family gathering for the holidays. Any celebration ideas?" got the plan-a-party fallback, and
-  a Christmas get-together got the holiday dinner menu.
+- Asking for activity ideas for a holiday get-together with relatives got the plan-a-party fallback, and a
+  Christmas get-together got the holiday dinner menu.
 """
 
 import re

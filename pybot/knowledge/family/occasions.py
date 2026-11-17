@@ -1,7 +1,7 @@
 """Ways to celebrate family occasions that celebrations.py and the list rows left to the fallback (task #148).
 
-"My cousin is getting baptized. What are some common ways to celebrate this occasion?" got the fallback's
-plan-a-party tip for a baby on the way, baptisms, communions, confirmations, sweet 16s, 18ths and 21sts, bar and
+Asking how to celebrate a relative's baptism, for example, got the fallback's plan-a-party tip. The same
+happened for a baby on the way, baptisms, communions, confirmations, sweet 16s, 18ths and 21sts, bar and
 bat mitzvahs, quinceaneras, vow renewals, a first home, a recovery, a military homecoming, citizenship, a
 driver's license, a college acceptance, Diwali, Hanukkah, a gender reveal, an adoption, the run-up to a wedding,
 the last day of school, a lost tooth and a going-away party. Each entry needs its occasion and a celebrating
