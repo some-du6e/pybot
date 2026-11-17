@@ -136,6 +136,25 @@ wet or dry rooms, raised-bed steps, renting in general. Probes and near misses: 
   idea". An empty cell also stops the room path, so "What kind of paint is safe for a baby?" can't fall to a
   nursery goal. A cell can be a list of (regex, reply) pairs, as paint_room `which` is for wet and dry rooms.
 
+## Things by aspect (task #80)
+
+`pybot/modules/home_things.py` answers a named appliance or fixture by aspect, from THINGS rows in
+`knowledge/home/things_kitchen.py`, `things_systems.py` and `things_house.py` (49 things): care, problems,
+lifespan, clean, leak and buy cells, filled only where knowledge entries left the ask to a fallback.
+
+- The thing must be what the ask is about: the subject right before the verb ("how long does a dishwasher
+  last", so "a dishwasher cycle" and "chicken in the fridge" stay out) or the first noun after it with no
+  preposition between ("maintain the temperature in my fridge" stays out). A part after the name (PARTS:
+  "dryer vent", "furnace filter") also keeps it out. Patterns run per sentence: normalize() drops the breaks.
+- Scores: 0.46 (under every knowledge entry, so existing answers keep their asks), 0.52 for care and buy asks
+  that name the thing (beats the first-home news entry at 0.49), 0.58 for lifespan (beats gutter cleaning).
+- `buy` needs a guidance ask (consider, look for, choose, features) plus a buying cue, and never fires after
+  the purchase ("I just got a new fridge") or on types, best or recommend asks, which list rows answer.
+- Measured: with the old split the whole table moved 0 dev and 0 val replies; after the 300-prompt move it
+  fixed the two visible ones (fridge buying 0.15 -> 0.93, electrical system care 0.38 -> 0.95). The rest is
+  breadth for gold. Before adding cells, run the probes with `MODULE.propose` stubbed out and check which
+  non-fallback replies the module would replace (three on 540 probes, all better).
+
 ## What we learned
 
 - Dev was saturated (86%) while val sat at 24%: on unseen asks the topic fallback gave one paragraph
