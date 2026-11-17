@@ -42,7 +42,8 @@ def _accessorize(turn, ctx):
         return ("Match accessories to the neckline: a pendant or no necklace with a V-neck, statement earrings with "
                 "a high or strapless neckline. Add a belt to define the waist, a clutch or small structured bag, and "
                 "one metal throughout; with a little black dress, a pop of color in the shoes or bag looks great.")
-    if has(turn, MEN) and not has(turn, ["women", "woman", "ladies", "girls"]):
+    if (has(turn, MEN) or has(turn, ["suit", "suits", "tuxedo", "tux"])) and not has(turn, ["women", "woman",
+                                                                                           "ladies", "girls"]):
         return _MENS
     return ("Pick one focal point, like statement earrings, a bold bag or a silk scarf, and keep everything else "
             "simple. Repeat one color or metal across your pieces, match your belt to your shoes, and use a belt to "
@@ -129,6 +130,18 @@ ENTRIES = [
     {"id": "fashion.accessory.accessorize",
      "any": ["accessorize*", "accessorise*", "accessorizing", "accessorising"],
      "not": NOT_GADGETS,
+     "weight": 0.1,
+     "answers": [_accessorize]},
+
+    # "What accessories go with my black dress?", "jewelry to wear with a V-neck dress": what to add to the
+    # outfit, not only which colors match it (fashion.style.colors_with).
+    {"id": "fashion.accessory.for_outfit",
+     "any": ["accessories", "accessory", "jewelry", "jewellery"],
+     "also": [["go with", "goes with", "go well with", "goes well with", "pair with", "pairs with", "wear with",
+               "to wear with", "match", "matches", "to match", "complement*", "finish off"],
+              ["dress", "dresses", "gown", "gowns", "lbd", "outfit", "outfits", "suit", "suits", "tuxedo",
+               "jumpsuit", "jeans", "top", "blouse", "skirt", "neckline", "v neck", "strapless"]],
+     "not": NOT_GADGETS + ["hair accessor*", "bathroom", "dog", "cat"],
      "weight": 0.1,
      "answers": [_accessorize]},
 

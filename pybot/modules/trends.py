@@ -136,6 +136,7 @@ _GENERIC = frozenset("""
     year you there here still anymore back coming comeback dated outdated happening going moment
     present month week spring summer fall autumn winter advice tip tips idea ideas suggestion
     suggestions help give start begin recommend recommendations
+    fit fits cut cuts shape shapes silhouette silhouettes men women men's women's mens womens guys girls
 """.split())
 # A bare request after a trend sentence: "I want to try the latest trends. Any advice?"
 _BARE_REQUEST = re.compile(r"^(?:(?:do you have |got |have you got )?any (?:advice|tips?|ideas?|suggestions?)"

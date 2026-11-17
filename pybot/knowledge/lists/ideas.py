@@ -46,7 +46,8 @@ LISTS = [
     {"id": "ideas.weekend",
      "any": ["things to do", "thing to do", "activit*", "ideas", "fun things", "plans"],
      "also": [["weekend", "saturday", "sunday", "day off", "free day"]],
-     "not": ["family", "kids", "children", "rain*", "weekend away", "destination*", "getaway*", "travel*", "trip*", "vacation*"],
+     "not": ["family", "kids", "children", "rain*", "weekend away", "destination*", "getaway*", "travel*", "trip*", "vacation*",
+             "outfit*", "what to wear", "clothes", "clothing", "fashion"],  # "casual outfit ideas for the weekend"
      "answers": ["Fun weekend ideas are a hike or bike ride, a farmers market and brunch, a museum or gallery "
                  "visit, a day trip to a nearby town, trying a new recipe or restaurant, a movie or game night "
                  "with friends, a class like pottery or climbing, or a slow day with a good book."]},

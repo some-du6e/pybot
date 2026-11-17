@@ -79,7 +79,9 @@ ENTRIES = [
                "look after", "dry it", "drying", "fold", "hang", "hanging"]],
      "not": ["shrunk", "shrank", "unshrink", "stretch it back", "pilling", "pills", "bobbles", "moth*", "store*",
              "storing", "knit a", "knitting", "crochet*", "steel wool", "dog", "cat", "sheep", "rug", "carpet*",
-             "blanket*", "socks"],
+             "blanket*", "socks",
+             # A wool coat, suit or blazer is brushed and dry cleaned, not hand-washed (care_items.py).
+             "coat", "coats", "overcoat*", "peacoat*", "jacket*", "blazer*", "suit", "suits", "trousers", "pants"],
      "answers": ["Hand-wash wool and cashmere in cool water with a wool or gentle detergent, swish for a few minutes "
                  "without rubbing, and press out the water without wringing. Roll it in a towel to soak up the rest "
                  "and dry it flat in its shape, away from heat. Most knits only need washing every few wears; fold "
