@@ -265,6 +265,10 @@ _BARE_RX = re.compile(r"^(?:so |and |but |ok |okay |please )?(?:what (?:should|c
                       r"options|is (?:it|this|that) (?:fixable|worth fixing))(?: please)? ?\??$")
 
 
+# Cars, boats and campers have windows, locks, AC and toilets too: "My car's window is not working".
+_VEHICLE_RX = re.compile(r"\b(?:cars?|car's|trucks?|truck's|vans?|van's|suvs?|rvs?|camper|campervan|motorhome|caravan|"
+                         r"boats?|boat's|yacht|sailboat|bikes?|bicycles?|motorcycles?|vehicles?|vehicle's|jeep|minivan|"
+                         r"sedan|pickup)\b")
 _OUTAGE_RX = re.compile(r"\b(?:power (?:outage|cut|failure)|without (?:power|electricity)|blackout|power goes out|"
                         r"unplugged)\b")
 
@@ -296,6 +300,8 @@ class HomeThings(object):
 
     def _find(self, turn):
         text, padded = turn.text, turn.padded
+        if _VEHICLE_RX.search(text):
+            return None
         focus = (turn.focus or text).strip()
         f = focus.rstrip(" ?")
         fstart = text.rfind(f) if f else -1

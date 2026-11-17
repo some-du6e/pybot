@@ -114,6 +114,9 @@ class HomeThingsTest(unittest.TestCase):
             "How do I keep my pool table in good shape?",
             "My kid has a problem with toilet training. Any tips?",
             "My car won't start. What should I check?",
+            "My car's window is not working.",
+            "My truck's door lock is sticking.",
+            "Our RV fridge is not cooling. What could be wrong?",
         )
 
     def test_existing_entries_keep_their_asks(self):
