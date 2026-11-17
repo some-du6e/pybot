@@ -83,7 +83,7 @@ ENTRIES = [
                  "dry makes about 3 cups cooked. Toasting it in the dry pot first adds a nutty flavor."]},
 
     {"id": "cooking.boil.green_vegetables",
-     "any": ["steam", "steamed", "steaming", "steamer", "blanch", "blanched", "blanching"] + BOIL,
+     "any": ["steam", "steamed", "steaming", "steamer"] + BOIL,
      "also": [["vegetable", "vegetables", "veggie", "veggies", "broccoli", "green beans", "carrot", "carrots",
                "cauliflower", "asparagus", "spinach", "peas", "brussels sprouts", "cabbage", "kale", "zucchini"]],
      "not": ["potato", "potatoes", "egg", "eggs", "pasta", "rice", "soup", "stock", "broth", "roast", "roasted",

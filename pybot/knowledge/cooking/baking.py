@@ -360,7 +360,11 @@ ENTRIES = [
     {"id": "cooking.bake.bread_rise",
      "any": ["not rise", "not rising", "did not rise", "does not rise", "will not rise", "never rose", "no rise",
              "flat", "dense", "too dense", "gummy", "doughy", "is not rising", "why did not my", "why does not my",
-             "why will not my", "why is not my"],
+             "why will not my", "why is not my", "not risen", "barely rose", "barely rising", "barely risen",
+             "hardly rose", "hardly rising", "never rises", "failed to rise", "fail to rise", "fails to rise",
+             "rise properly", "rising properly", "getting my bread to rise", "getting my dough to rise",
+             "getting bread to rise", "getting dough to rise", "getting the dough to rise",
+             "get my bread to rise", "get my dough to rise", "get the dough to rise"],
      "also": [["bread", "loaf", "dough", "yeast", "rolls", "pizza dough", "buns"]],
      "not": ["banana bread", "cornbread", "cake", "cakes", "science"] + NOT_FOOD_FOR,
      "answers": ["Dough that won't rise usually has tired yeast or is too cold. Check the yeast's date (proof it in warm "

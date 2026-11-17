@@ -425,13 +425,13 @@ ENTRIES = [
      "answers": [_spice_pairings]},
 
     {"id": "cooking.tech.stock",
-     "any": ["stock", "broth", "bone broth", "chicken stock", "beef stock", "vegetable stock", "homemade stock"],
+     "any": ["stock", "broth", "bone broth", "chicken stock", "beef stock", "homemade stock"],
      "also": [["make", "making", "homemade", "from scratch", "how", "bones", "carcass", "simmer", "simmering",
                "how long"]],
      "not": ["stock market", "stocks", "in stock", "stock up", "stocking", "invest", "investing", "shares",
              "out of stock", "stock photo", "stock photos", "stock image", "stock images", "stock options",
              "drink", "drinking", "sipping", "benefits", "health", "healthy", "pantry", "fridge", "kitchen",
-             "store"] + NOT_FOOD_FOR,
+             "store", "vegetable stock", "veggie stock", "vegetable broth", "veggie broth", "veg stock"] + NOT_FOOD_FOR,
      "answers": ["For chicken stock, cover a roast chicken carcass or about 2 lb (1 kg) of wings or backs with cold "
                  "water, add an onion, a carrot, a celery stick, a bay leaf and a few peppercorns, and simmer very "
                  "gently, uncovered, for 3 to 4 hours, skimming off any foam. Strain and chill it, then lift off the "

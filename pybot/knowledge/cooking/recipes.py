@@ -22,7 +22,7 @@ NOT_RECIPE = NOT_FOOD_FOR + [
     "instead", "without", "replace", "replacement", "vegan", "gluten free", "dairy free", "keto", "side dish",
     "side dishes", "sides", "serve with", "goes with", "go with", "pair", "pairs", "wine", "difference", "vs",
     "versus", "best place", "where to eat", "where can i get", "favorite", "kinds of", "types of", "made of",
-    "made from"]
+    "made from", "pyrex", "glass dish", "glass pan", "glass baking dish", "glass casserole"]
 
 
 def _dish(id_, names, answer, extra_not=(), keep=(), weight=0.0):

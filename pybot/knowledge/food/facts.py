@@ -16,7 +16,8 @@ NOT_ORIGIN = NOT_FOOD_FOR + ["how to make", "how do i make", "recipe", "near me"
                              "where do i buy", "where should i", "where to get", "where can i get", "where to eat",
                              "where to find", "where do i find", "where is the best", "where do you buy", "store",
                              "storing", "shop", "delivery", "order", "where do you get", "where do i get",
-                             "where to go", "go bad", "goes bad", "stale", "moldy", "expired", "last", "career",
+                             "where to go", "where do i start", "where do i begin", "where to start", "where to begin",
+                             "where do we start", "where do you start", "go bad", "goes bad", "stale", "moldy", "expired", "last", "career",
                              "nba", "basketball", "player", "steph", "stephen", "company", "brand", "iphone",
                              "coffee table*"]
 
