@@ -256,7 +256,7 @@ ASPECTS = [
                r"pay per view", r"\bppv\b", r"(tv|television) (channel|network|station)", r"what channel", r"stream\w*",
                r"(where|how) (can|do|could|should) (i|we) (watch|see|catch|follow)", r"broadcast\w*", r"televised"]),
     ("tryouts", [r"try ?outs?", r"trying out", r"try out for", r"make the (team|cut|varsity|squad)"]),
-    ("mental", [r"nervous", r"nerves", r"anxi\w*", r"(under|handle|handling|deal with|cope with|manage) (the )?pressure", r"pressure",
+    ("mental", [r"stress(ed|ful)? (out )?(before|about|over|for)", r"nervous", r"nerves", r"anxi\w*", r"(under|handle|handling|deal with|cope with|manage) (the )?pressure", r"pressure",
                 r"confiden\w*", r"mentally", r"mental (game|toughness|prep|preparation|side|strength|block)", r"(stay|keep|remain) (calm|focused|composed|relaxed)",
                 r"psych\w* (up|out|myself)", r"choke|choking", r"butterflies", r"calm (down|my nerves|myself|the nerves)",
                 r"(relax|relaxed) (before|during)", r"get in the zone", r"(focus|concentrate) (better|during|in|on the)"]),
@@ -402,6 +402,8 @@ _LEARN = re.compile(r"(?:^| )(?:interested in|curious about|want to (?:learn|kno
                     r"|learn more about|know more about|tell me about|getting into|new to|looking for (?:some )?(?:information|info)"
                     r"|(?:information|info) (?:about|on)|reading (?:up )?(?:about|on)|researching|(?:big|huge|massive) fan of"
                     r"|(?:love|enjoy|like) (?:watching|following|playing)|really into)(?= |$|\?)")
+# "What sport would help my son build confidence?" asks which sport (pybot/knowledge/sports/choosing.py).
+_CHOOSE = re.compile(r"(?:^| )(?:what|which|a good|the best|any) (?:\w+ )?(?:sport|sports|activity|activities)(?= |$)")
 # A fan sharing what they love: "I'm a big fan of rugby.", "I love watching tennis."
 _FAN = re.compile(r"(?:^| )(?:(?:big|huge|massive) fan of|(?:love|enjoy) (?:watching|following)|really into)(?= |$)")
 _FAN_OF = dict([(sid, "team") for sid in ("soccer", "basketball", "american_football", "baseball", "hockey", "volleyball",
@@ -808,7 +810,7 @@ class Sports(object):
                     answer = _verdict(answer, focus, turn.qtype)
                 if ranked:
                     return [Candidate(answer, SCORE_GENERIC, self.name, "generic.%s" % aspect)]
-                if _GAME_CUES & set(turn.words) and not _NOT_SPORT.search(text):
+                if _GAME_CUES & set(turn.words) and not _NOT_SPORT.search(text) and not _CHOOSE.search(focus):
                     return [Candidate(answer, SCORE_NO_SPORT, self.name, "generic.%s" % aspect)]
             return []
         if not ranked or not bare:
