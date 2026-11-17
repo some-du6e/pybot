@@ -93,7 +93,10 @@ _ALWAYS = _rx(
     r"|score of the (?:\w+ )?(?:game|match)|standings|(?:play|playing) next|how (?:did|are) the \w+(?: \w+)? (?:do|doing)"
     r"|what time is the (?:game|show|concert|parade|fireworks|match|event)"
     r"|how busy (?:is|are|will) (?:the|it)|how long is the (?:wait|line|queue)|wait times?|how long (?:are|is) the (?:lines?|waits?|queues?)"
-    r"|what is the wait|wait (?:time|times) at|touring|on tour"
+    r"|what is the wait|wait (?:time|times) at|on tour"
+    # "touring" a band does; "touring an apartment" or a campus does not.
+    r"|touring(?! (?:an? |the |my |our |some |new |potential |prospective )?(?:apartments?|houses?|homes?|flats?|condos?"
+    r"|rentals?|propert(?:y|ies)|places?|schools?|colleges?|campus(?:es)?|universit(?:y|ies)|daycares?|open houses?))"
     r"|where is my (?:order|package|parcel|delivery|refund)|track my|status of my|when will my"
     r"|check my (?:order|account|balance|booking|reservation)"
     r"|my (?:order|package|parcel|delivery|flight|booking|reservation|refund|payment) (?:status|arrive|arriving|be delivered|ship|shipped|go through|confirmed|delayed|on time)"
