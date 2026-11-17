@@ -13,7 +13,8 @@ LIST = ["shopping list", "shopping lists", "grocery list", "grocery lists", "a l
 _METHOD = ["organize", "organise", "organized", "organised", "organizing", "best way to make", "best way to do",
            "best way to write", "how do i make", "how should i make", "how to make", "how do i write",
            "how should i write", "how do i keep", "keep track", "use an app", "an app", "app", "apps",
-           "on my phone", "digital", "stick to", "sticking to", "follow it", "stay on", "avoid forgetting",
+           "on my phone", "digital", "stick to", "sticking to", "follow it", "stay on", "not on my list",
+           "not on the list", "off my list", "off the list", "avoid forgetting",
            "not forget", "forget things", "forgetting things", "forget anything", "forgetting anything", "remember",
            "efficient", "efficiently", "faster", "quicker", "save time", "list app", "list apps",
            "shopping list app", "shopping list apps", "grocery list app", "grocery list apps", "app for my list",
@@ -21,7 +22,8 @@ _METHOD = ["organize", "organise", "organized", "organised", "organizing", "best
 
 
 def _method(turn, ctx):
-    if turn.has_any(("stick to", "sticking to", "follow it", "stay on")):
+    if turn.has_any(("stick to", "sticking to", "follow it", "stay on", "not on my list", "not on the list",
+                     "off my list", "off the list")):
         return ("Eat before you go, set a spending limit, and take a basket instead of a cart if it's a small shop. "
                 "Skip the end-of-aisle displays, shop the list in store order so you're not wandering, and allow one "
                 "planned treat so the list doesn't feel too strict.")
@@ -75,7 +77,41 @@ def _remind(turn, ctx):
             "store' or ask Google Assistant, and both can pop up when you arrive. A shared list in AnyList, Google Keep "
             "or Apple Reminders works too, so anything you add now is there when you shop." % item)
 
+_NOT_SHOPPING = ["to do list", "bucket list", "packing list", "reading list", "playlist", "playlists", "guest list",
+                 "wish list", "gift list", "christmas list", "spotify", "music", "song", "songs", "chores",
+                 "calendar", "contacts", "password", "passwords"]
+
+_SHARE = ["share", "shared", "sharing", "both add", "both see", "both of us", "the two of us", "partner and i",
+          "husband and i", "wife and i", "boyfriend and i", "girlfriend and i", "roommate", "roommates", "housemate",
+          "housemates", "sync", "synced", "syncing", "duplicate", "duplicates", "twice", "on our phones", "on both phones", "both phones",
+          "everyone can add", "anyone can add"]
+
+_MASTER = ["master list", "always need", "always buy", "always get", "same stuff", "same things", "same items",
+           "every week", "each week", "regular items", "my regulars", "recurring", "reusable list", "reuse",
+           "template", "keep forgetting", "always forget", "forget to buy", "forgetting to buy", "forgot to buy",
+           "forget to get", "forgetting to get", "run out of", "running out of", "go to list", "standard list",
+           "basic list"]
+
 ENTRIES = [
+    # "Can my partner and I share one list?": a shared app, not what to put on it.
+    {"id": "shopping.list.shared",
+     "any": _SHARE,
+     "also": [LIST + ["master list", "list app", "list apps", "grocery app", "grocery apps"]],
+     "not": _NOT_SHOPPING,
+     "answers": ["Yes: a shared list app keeps you both in sync. AnyList, OurGroceries and Bring! are free, update on "
+                 "both phones the moment either of you adds or checks off an item, and can sort the list by aisle. "
+                 "Google Keep, Apple Reminders (share the list with each other) and Alexa's shopping list work too."],
+     "ask": ""},
+    # "I keep forgetting the same things every week": a master list of staples you reuse.
+    {"id": "shopping.list.master",
+     "any": _MASTER,
+     "also": [LIST + ["master list", "list of", "lists", "running list"]],
+     "not": _NOT_SHOPPING + _SHARE,
+     "answers": ["Keep a master list of what you buy every week, like milk, eggs, bread, coffee, fruit and toilet "
+                 "paper, and copy it before each trip, or save it as a reusable list in an app like AnyList or Google "
+                 "Keep and just uncheck items to start over. Glance at the fridge and pantry first and cross off what "
+                 "you still have."],
+     "ask": "Want help putting your staples together?"},
     {"id": "shopping.list.help",
      "any": _HELP_ASKS,
      "not": ["packing list", "to do list", "guest list", "playlist", "bucket list", "wish list", "christmas list",

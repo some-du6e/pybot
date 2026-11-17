@@ -215,7 +215,9 @@ ENTRIES = [
                "package", "internet", "amazon", "asos", "shein", "zara", "h m", "old navy"]],
      "not": NOT_PARCEL + ["car", "garage", "suitcase", "luggage", "carry on", "overhead", "parking", "couch", "sofa",
                           "furniture", "tv", "fridge", "room", "doorway", "bed", "mattress", "box", "boxes",
-                          "printer", "hard drive", "storage"],
+                          "printer", "hard drive", "storage", "return shipping", "pay for shipping", "pay to ship",
+                          "pay to send", "who pays", "free returns", "shipping cost", "shipping fee", "label fee",
+                          "pay for the return", "pay for returns", "charge me"],
      "answers": [_fit],
      "ask": ""},
 

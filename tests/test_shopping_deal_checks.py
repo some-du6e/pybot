@@ -19,6 +19,21 @@ ROUTES = [
      "shopping.order.tracking_stuck"),
     ("How much should I tip my DoorDash driver?", "shopping.order.delivery_tip"),
     ("What's a normal tip for a Shipt shopper who brought my groceries?", "shopping.order.delivery_tip"),
+    # lists, registry, returns, money and in-store manners
+    ("My roommate and I keep buying the same things twice. Can we share a grocery list?", "shopping.list.shared"),
+    ("Is there a way for my wife and I to sync a shopping list on our phones?", "shopping.list.shared"),
+    ("I keep running out of toilet paper and dish soap. How can I make a list of things I always need?",
+     "shopping.list.master"),
+    ("How do I stop buying things that aren't on my list?", "shopping.list.method"),
+    ("My cousin's baby registry is mostly picked over. Is it ok to buy something not on the list?",
+     "shopping.gift.off_registry"),
+    ("These sneakers I ordered online don't fit. Who pays for return shipping?", "shopping.returns.ask"),
+    ("Do I have to pay to ship back clothes that don't fit?", "shopping.returns.ask"),
+    ("I just got a $1,500 bonus and want to set it aside for emergencies. Where should I keep it?",
+     "shopping.money.emergency_fund"),
+    ("Is it safe to connect my bank to a budgeting app?", "shopping.money.budget_apps"),
+    ("Is it rude to try on a bunch of clothes and leave without buying anything?",
+     "shopping.etiquette.browse_try_on"),
 ]
 
 NEAR_MISSES = [
@@ -30,6 +45,9 @@ NEAR_MISSES = [
      "shopping.deal.seller_trust"),
     ("How can I tell if a clothing brand really pays its workers fairly?", "shopping.deal.seller_trust"),
     ("Are there any flash sales on headphones this week?", "shopping.deal.real_sale"),
+    ("What should be on a grocery list for my family of four?", "shopping.list.shared"),
+    ("How do I window shop without spending money?", "shopping.etiquette.browse_try_on"),
+    ("Is it rude to leave a restaurant without ordering?", "shopping.etiquette.browse_try_on"),
 ]
 
 
@@ -46,6 +64,11 @@ class ShoppingDealChecksTest(unittest.TestCase):
         for msg, entry in NEAR_MISSES:
             with self.subTest(msg=msg):
                 self.assertNotEqual(self.ask(msg).note, entry)
+
+    def test_answers_follow_the_ask(self):
+        self.assertIn("savings account", self.ask("Where should I keep my emergency fund?").text)
+        self.assertTrue(self.ask("Is it okay to browse a boutique if I'm not going to buy?").text.startswith("Of course"))
+        self.assertTrue(self.ask("Is it rude to browse a boutique and leave?").text.startswith("Not at all"))
 
     def test_bogo_maths_follows_the_numbers(self):
         reply = self.ask("Buy one get one 30% off, or just 15% off one item: which is better?").text

@@ -99,20 +99,49 @@ def _savings_account(turn, ctx):
             "insurance up to $250,000 and free, quick transfers to your checking account. Compare the APY, the "
             "yearly rate, before you open one.")
 
+_WHERE_KEEP = ("where should i keep", "where to keep", "where do i keep", "where should i put", "where to put",
+               "where do i put", "keep it in", "keep it", "sitting in", "checking account", "savings account",
+               "high yield", "money market", "invest it", "invest my", "in stocks", "under my mattress", "in cash",
+               "which account", "what account", "what kind of account", "type of account")
+
+
+def _emergency(turn, ctx):
+    if turn.has_any(_WHERE_KEEP):
+        return ("A high-yield savings account is the best home for it: it's FDIC insured, you can reach it in a day or "
+                "two, and online banks like Ally, Marcus, SoFi or Capital One 360 pay far more interest than checking. "
+                "Keep it separate from your everyday account so it doesn't get spent, and don't put it in stocks, "
+                "which can drop just when you need it.")
+    return ("Aim for three to six months of essential expenses (rent, bills, groceries, insurance, minimum debt "
+            "payments), or closer to six if your income is irregular or you're the only earner. Start with a "
+            "first goal of $1,000 or one month's costs, keep it in a high-yield savings account, and automate a "
+            "transfer every payday.")
+
+
+def _budget_apps(turn, ctx):
+    if turn.has_any(("safe", "safely", "secure", "security", "risky", "risk", "nervous", "worried", "scared",
+                     "hack", "hacked", "privacy", "trust", "link my bank", "linking my bank", "connect my bank",
+                     "connecting my bank", "linking", "my login", "password")):
+        return ("Generally, yes: reputable apps like YNAB, Monarch and Rocket Money connect through services like Plaid "
+                "with read-only access and bank-level encryption, so they can see your transactions but can't move money. "
+                "Turn on two-factor login, and if you'd rather not link at all, Goodbudget or a spreadsheet works with "
+                "manual entry.")
+    return ("Popular budgeting apps are YNAB (You Need a Budget), Monarch Money, EveryDollar and Goodbudget for "
+            "digital envelopes, and many banks' own apps now sort your spending for free. A simple spreadsheet "
+            "with one row per expense works too if you'd rather not link your accounts.")
+
+
 ENTRIES = [
     {"id": "shopping.money.emergency_fund",
      "any": ["emergency fund", "emergency funds", "emergency savings", "rainy day fund", "rainy day savings",
              "for emergencies", "for an emergency", "emergency money", "emergency cash", "safety net",
              "financial cushion", "financial safety net"],
-     "also": [["save", "saving", "savings", "set aside", "put aside", "put away", "how much", "budget", "budgeting",
-               "money", "fund", "funds", "build", "how many months"]],
+     "also": [["save", "saving", "savings", "saved", "set aside", "put aside", "put away", "how much", "budget",
+               "budgeting", "money", "fund", "funds", "build", "how many months", "stashed", "checking", "account",
+               "bank", "where should i keep", "where to keep", "where do i keep", "where should i put"]],
      "not": ["kit", "kits", "supplies", "water", "food", "car", "first aid", "vet", "pet", "pets", "evacuate",
              "evacuation", "hurricane", "earthquake", "flood", "contact", "contacts", "go bag", "phone number",
              "what is an emergency fund", "what is a rainy day fund"],
-     "answers": ["Aim for three to six months of essential expenses (rent, bills, groceries, insurance, minimum debt "
-                 "payments), or closer to six if your income is irregular or you're the only earner. Start with a "
-                 "first goal of $1,000 or one month's costs, keep it in a high-yield savings account, and automate a "
-                 "transfer every payday."],
+     "answers": [_emergency],
      "ask": "How steady is your income?"},
 
     {"id": "shopping.money.housing_share",
@@ -150,9 +179,7 @@ ENTRIES = [
              "track my expenses", "tracking my spending", "keep track of my spending", "keep track of my expenses"],
      "not": ["calorie", "calories", "food diary", "fitness", "workout", "steps", "sleep", "screen time", "kids",
              "allowance", "business", "company", "taxes"],
-     "answers": ["Popular budgeting apps are YNAB (You Need a Budget), Monarch Money, EveryDollar and Goodbudget for "
-                 "digital envelopes, and many banks' own apps now sort your spending for free. A simple spreadsheet "
-                 "with one row per expense works too if you'd rather not link your accounts."],
+     "answers": [_budget_apps],
      "ask": "Would you rather it be automatic or hands-on?"},
 
     {"id": "shopping.money.budget_categories",

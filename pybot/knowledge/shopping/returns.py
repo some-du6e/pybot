@@ -8,7 +8,9 @@ at all is shopping.order.no_receipt and a gift is shopping.gift.return_gift, so 
 
 RETURN = ["return", "returns", "returning", "returned", "refund", "refunds", "refunded", "exchange", "exchanging",
           "send it back", "send back", "sending it back", "send them back", "sending them back", "take it back",
-          "taking it back", "take them back", "bring it back", "bring them back"]
+          "taking it back", "take them back", "bring it back", "bring them back", "ship back", "ship it back",
+          "ship them back", "shipping back", "shipping it back", "mail back", "mail it back", "mail them back",
+          "post it back"]
 
 # (words of the ask, answer). Checked in order: the first that matches answers.
 _CELLS = [
@@ -25,7 +27,8 @@ _CELLS = [
      "business days to show on a credit card, while store credit is often instant. If it's been more than two weeks "
      "since they got it, contact the store with your return tracking number."),
     (["who pays", "pay for return shipping", "pay for shipping", "return shipping", "free returns", "free return",
-      "shipping cost", "shipping fee", "label fee"],
+      "shipping cost", "shipping fee", "label fee", "pay to ship", "pay to send", "pay to mail", "pay for postage",
+      "cost to ship", "cost to send", "charge me", "charge for returns", "charge to return"],
      "It depends on the store: Amazon (for most items), Zappos and Nordstrom offer free returns, while many others "
      "take a label fee of about $5 to $10 from your refund. Returning in a store is usually free if the brand has "
      "shops, and if the item arrived damaged or wrong, the seller should pay."),

@@ -7,6 +7,16 @@ give at a wedding is family.celebrate.wedding_gift, so these entries need a regi
 
 REGISTRY = ["registry", "registries", "wish list", "wishlist", "wish lists", "wishlists", "gift list"]
 
+def _off_registry(turn, ctx):
+    if turn.has_any(("cash instead", "money instead", "cash", "a check", "gift card", "gift cards")):
+        return ("Cash, a check or a gift card to the registry store are all welcome, and many couples would gladly take "
+                "them over another item. Put it in a card with a warm note, or use the registry's cash fund if it "
+                "has one.")
+    return ("Not rude at all: a registry is a guide, not a rule. A thoughtful gift that fits their home or interests, "
+            "or a gift card to the registry store so they can finish the list, is completely fine. Add a warm note "
+            "and a gift receipt so it's easy to exchange.")
+
+
 _HER = ("she", "her", "sister", "mom", "mother", "mum", "wife", "girlfriend", "daughter", "aunt", "niece",
         "grandma", "grandmother", "cousin", "bride")
 _HIM = ("he", "him", "brother", "dad", "father", "husband", "boyfriend", "son", "uncle", "nephew", "grandpa",
@@ -77,12 +87,13 @@ ENTRIES = [
      "any": ["off the registry", "off registry", "not on the registry", "not on their registry",
              "not on her registry", "not on his registry", "outside the registry", "something not on",
              "instead of the registry", "skip the registry", "have to buy from", "have to use the registry",
-             "have to get something from", "only buy from", "rude to buy", "rude not to", "buy something else",
+             "have to get something from", "only buy from", "rude to buy", "rude if i buy", "rude if i get", "rude to get", "rude to give", "rude not to",
+             "okay to buy", "ok to buy", "fine to buy", "alright to buy", "okay to get", "ok to get",
+             "not on the list", "not on their list", "not on the wedding registry", "not on the baby registry",
+             "not listed", "off list", "off the list", "off their list", "buy something else",
              "get something else", "give something else", "cash instead", "money instead"],
      "also": [REGISTRY],
      "not": ["find", "where is", "look up", "create", "set up", "voter", "organ", "donor"],
-     "answers": ["You don't have to, but the registry is what they actually want and need, so it's the safest choice, "
-                 "and most hosts don't mind a thoughtful extra. If you go off-list, pick something personal or "
-                 "practical that fits their home, include a gift receipt, and avoid big items they may already have."],
+     "answers": [_off_registry],
      "ask": ""},
 ]
