@@ -30,8 +30,8 @@ def _flashing(turn, ctx):
                 "flashing yellow on the main road means slow down and go ahead with care, and flashing red on the "
                 "side street works like a stop sign, so nobody sits at a red light facing an empty road.")
     if red:
-        return ("Treat a flashing red light like a stop sign: come to a full stop, then go when it's your turn and "
-                "the way is clear. Signals flash red overnight on quiet side streets or while they're being "
+        return ("A blinking red works the same as a stop sign: stop completely, wait your turn, and pull out once "
+                "nobody is coming. Signals flash red overnight on quiet side streets or while they're being "
                 "repaired, and a light that's completely dark counts as an all-way stop.")
     return ("A flashing yellow means slow down and go ahead with care, giving way to anyone already in the "
             "intersection or the crosswalk; you don't have to stop. A flashing yellow arrow lets you turn left once "
