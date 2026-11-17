@@ -33,3 +33,20 @@ Notes:
   batch 2 (graduation, memorizing, planning, events, reading, student life) changed 1 dev and 3 val,
   batch 3 (classroom, class life, writing, parents) changed 1 dev and 0 val. More how-to rows have
   stopped moving val; the remaining val misses are probably answer quality on paths that already fire.
+
+## Task #52 (2026-11-17)
+
+- `tests/probes_education.py` holds 177 invented asks (platforms, kids' apps, teaching, fundraisers,
+  holidays, graduation, senior photos, career subjects, admissions, study skills, writing terms,
+  school life). On main before this task 35 got a fallback and about 20 a wrong-topic answer.
+- Hijacks found and fixed: "dream school" went to `sleep.dreams` and "substitute teacher" to
+  `food.swaps` (sense rows in `understanding/senses.py`); a teacher's first-day icebreakers went to
+  `work.team.building` and college recommendation letters to `work.search.references` (their `not`
+  lists now carry school words); "valedictorian vs salutatorian" said "They're the same thing"
+  because salutatorian was an alias (now its own term plus a pair in `compare/education.py`).
+- `school_holidays.py`: one entry per named holiday (Halloween, Thanksgiving, Christmas and winter
+  parties, Valentine's, St. Patrick's, Easter and spring, Earth Day, Black History Month), each
+  needing a school word and an ideas word. A plain "the holidays" ask keeps the lists row.
+- `fundraisers.py`: bake sales, club/team/class-trip, elementary/PTA, a teacher's classroom, and
+  running one. A plain "school fundraiser ideas" ask keeps the `edu.fundraiser` topic list.
+- Batch 1 eval after rebasing: dev 0 changed, val 1 better and 0 worse (+0.14 val).
