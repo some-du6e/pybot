@@ -123,6 +123,11 @@ wet or dry rooms, raised-bed steps, renting in general. Probes and near misses: 
   to `_FILLER` or the row's `words` rather than a new trigger.
 - "Comfortable" is a goal of its own: cozy in a bedroom or guest room, ergonomic in a home office, where the
   warm-lamp cozy cell lost a val reply until `comfort` deferred to home.room.home_office.
+- Both val losses were a room cell replacing a dedicated entry. Before submitting, list the probes where the
+  module replaces a non-fallback reply (run each with `MODULE.propose` stubbed out) and give the row an empty
+  cell where the old reply was as good: small kitchens, kids' room decor, calm bedrooms, "is wallpaper a good
+  idea". An empty cell also stops the room path, so "What kind of paint is safe for a baby?" can't fall to a
+  nursery goal. A cell can be a list of (regex, reply) pairs, as paint_room `which` is for wet and dry rooms.
 
 ## What we learned
 
