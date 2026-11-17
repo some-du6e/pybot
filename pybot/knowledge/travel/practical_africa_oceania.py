@@ -18,6 +18,9 @@ CELLS = {
                    "(stinger season). May to October, the dry season, is the best time to go north.",
         "budget": "Australia is expensive: plan on about A$200 to $300 a day per person mid-range, and budget for "
                   "domestic flights, since distances are huge.",
+        "etiquette": "Australians are laid-back: use first names, take your turn shouting (buying) a round at the "
+                     "pub, and bring something to share at a barbecue. Swim between the flags, wear sunscreen, and "
+                     "respect Aboriginal sacred sites, such as Uluru, which visitors may no longer climb.",
     },
     "new_zealand": {
         "tipping": "Tipping isn't expected in New Zealand; leave about 10% only for exceptional service.",
@@ -92,5 +95,9 @@ CELLS = {
         "monsoon": "East Africa's long rains fall from about late March to May and the short rains in November, "
                    "while Southern Africa's wet season runs from about November to March. The dry seasons are best "
                    "for game viewing, when animals gather at waterholes.",
+        "etiquette": "On safari, stay quiet and seated in the vehicle, never stand up or get out unless your guide "
+                     "says so, don't call out to or feed animals, and keep a respectful distance. Ask before "
+                     "photographing people, especially in Maasai villages, and follow your camp's rules about "
+                     "walking at night.",
     },
 }

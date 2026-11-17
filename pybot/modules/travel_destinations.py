@@ -216,7 +216,7 @@ _DEST_VETO = re.compile(r"\b(?:avoid\w*|beaten (?:path|track)|hidden gems?|under
 # others answer only when they mention the topic: Iceland's getting-around cell is about renting a
 # car, Thailand's etiquette cell covers temple dress, Japan's best-time cell dates the blossoms.
 # Anything else stands down: a confident cell about another aspect loses to an honest generic reply.
-_DRESS_WORDS = r"\b(cover\w*|dress\w*|wear\w*|shoulders|knees|sarongs?|scarf|scarves|modest\w*)\b"
+_DRESS_WORDS = r"\b(cover\w*|dress\w*|shoulders|knees|sarongs?|scarf|scarves|modest\w*)\b"
 _DRIVE_WORDS = r"\b(driv\w*|traffic|parking|roads?)\b"
 FALLBACK = {
     "crafts": [("souvenirs", None)],

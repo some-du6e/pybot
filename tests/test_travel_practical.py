@@ -103,6 +103,11 @@ PRACTICAL = [
     ("We're going to Croatia. Which islands should we visit?", "croatia.islands", "Hvar"),
     ("Any etiquette tips for visiting Germany?", "germany.etiquette", "punctual"),
     ("I'm traveling to India. What customs should I know about?", "india.etiquette", "namaste"),
+    ("I'm visiting Australia next month. Is there any etiquette I should know about?", "australia.etiquette",
+     "first names"),
+    ("First time in New York City next week. Any etiquette I should know?", "nyc.etiquette", "let people off"),
+    ("We're spending a week in Reykjavik. Any etiquette for the hot springs and pools?", "iceland.etiquette",
+     "shower"),
 ]
 
 # An aspect the place has no cell for, and no neighbor cell that mentions it: not ours.
@@ -150,8 +155,7 @@ FALLBACKS = [
     ("Is it easy to drive in Los Angeles?", "los_angeles.driving", "rent a car"),
     ("What should I wear in Dubai?", "dubai.packing", "shoulders and knees"),
     ("I'm visiting Peru. What local crafts should I buy?", "peru.crafts", "alpaca"),
-    ("I'm visiting Australia next month. Is there any etiquette I should know about?", "australia.etiquette",
-     "tipping"),
+    ("I'm going to Dubai in March. Any etiquette I should know?", "dubai.etiquette", "dress modestly"),
 ]
 
 CELL_FILES = (practical_europe, practical_asia, practical_americas, practical_africa_oceania)

@@ -64,7 +64,7 @@ CELLS = {
         "driving": "Scotland drives on the left, and a US licence is fine for visits. Many Highland and island roads "
                    "are single-track, so pull into the passing places to let oncoming or faster cars by, and watch "
                    "for sheep.",
-        "aurora": "Sometimes: on dark, clear nights from about September to March, the northern lights can appear "
+        "aurora": "On dark, clear nights from about September to March, the northern lights can appear "
                   "over northern Scotland, best in Shetland, Orkney, Caithness and the Highlands, far from town "
                   "lights. An alert app like AuroraWatch UK tells you when to look.",
     },
@@ -284,9 +284,12 @@ CELLS = {
         "driving": "Iceland drives on the right, and a US licence is valid. Off-road driving is illegal and heavily "
                    "fined, the gravel F-roads need a 4x4 and open only in summer, and in winter you should check "
                    "road.is and safetravel.is before every drive.",
-        "aurora": "Yes: Iceland's northern lights are visible from about late September to mid-April on dark, clear "
+        "aurora": "Iceland's northern lights are visible from about late September to mid-April on dark, clear "
                   "nights, best between 10 pm and 2 am away from Reykjavík's lights. Check the aurora and cloud "
                   "forecast at vedur.is, and stay a few nights for a good chance.",
+        "etiquette": "In Iceland, shower without a swimsuit before entering geothermal pools (it's required), "
+                     "never drive off-road, stay behind the ropes at waterfalls and black-sand beaches, and don't "
+                     "walk on the moss. Icelanders are informal, go by first names and don't expect tips.",
     },
     "istanbul": {
         "tipping": "In Turkey, tip about 5 to 10% at restaurants in cash, round up taxi fares, and tip hammam "

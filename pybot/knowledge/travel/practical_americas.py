@@ -75,7 +75,7 @@ CELLS = {
                     "English too.",
         "driving": "Canada drives on the right, and US licences are valid. Distances and speed limits are in "
                    "kilometres, and in winter, snow tires are required in Quebec and on many BC mountain highways.",
-        "aurora": "Yes: Canada is one of the best places to see the northern lights, especially around Yellowknife, "
+        "aurora": "Canada is one of the best places to see the northern lights, especially around Yellowknife, "
                   "Whitehorse and Churchill, from late August to April on dark, clear nights. With strong activity "
                   "they also appear over Banff, Jasper and northern Ontario.",
         "foliage": "Canada's fall colours peak from late September to mid-October, in Quebec's Laurentians and "
@@ -84,7 +84,7 @@ CELLS = {
                   "Banff in summer.",
     },
     "alaska": {
-        "aurora": "Yes: Fairbanks is one of the best places on earth to see the northern lights, from late August "
+        "aurora": "Fairbanks is one of the best places on earth to see the northern lights, from late August "
                   "to mid-April on dark, clear nights; Anchorage sees them less often because of city lights and "
                   "cloud.",
     },
@@ -107,5 +107,16 @@ CELLS = {
         "monsoon": "Atlantic hurricane season runs from June 1 to November 30 and peaks from mid-August to October, "
                    "so many travellers avoid September. Aruba, Bonaire and Curaçao sit south of the hurricane belt, "
                    "and travel insurance is worth it in season.",
+    },
+    "nyc": {
+        "etiquette": "New York etiquette is about keeping things moving: walk briskly and step aside if you stop, "
+                     "let people off the subway before you board, don't block the doors or take extra seats, and "
+                     "have your order ready at delis and coffee counters. Tip 18 to 22% at restaurants.",
+    },
+    "hawaii": {
+        "etiquette": "In Hawaii, respect the land and the culture: don't take lava rocks or sand, stay on marked "
+                     "trails, keep your distance from sea turtles and monk seals, and use reef-safe sunscreen. "
+                     "Drive with aloha (let people merge, skip the horn), and take your shoes off when you enter a "
+                     "home.",
     },
 }
