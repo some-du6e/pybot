@@ -37,6 +37,7 @@ class TeamAsksTest(unittest.TestCase):
         ("how are the red sox doing", "events.scores"),
         ("How did the Bobcats do last night?", "events.scores"),
         ("How're the Mariners doin'?", "events.scores"),
+        ("How did the Vikings do against the Bears?", "events.scores"),
     ]
     NOT_LIVE = [
         "What game should I play next?",
@@ -53,6 +54,10 @@ class TeamAsksTest(unittest.TestCase):
         "How did the kids do in their soccer game?",
         "How are the students doing in the new class?",
         "How are the chickens doing in this cold weather?",
+        # how something was done, not how a team fared
+        "How did the Romans do math?",
+        "How did the Vikings do it?",
+        "How did the Egyptians do mummification?",
     ]
 
     def test_live_with_their_need(self):

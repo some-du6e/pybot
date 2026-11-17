@@ -33,7 +33,12 @@ MATCHUP = (r"who (?:(?:is|are|will be) (?:playing|competing|going) (?:in |to )?|
 _MATCHUP = re.compile(r"(?:^| )" + MATCHUP + r"(?= |$|\?)")
 _YEAR = re.compile(r"(?:^| )(?:1[89]\d\d|20\d\d|first|last year's)(?= |$|\?)")
 
-_HOW_DID = re.compile(r"(?:^| )how(?: did| are| were|'re) the ((?:[\w']+ )?[\w']+) (?:do|doing|doin)(?= |$|\?)")
+# "How did the Yankees do (last night / in the game)?" asks how they fared; "How did the Romans do
+# math?" and "How did the Vikings do it?" ask how something was done, so "do" must end the ask or
+# come before a time or a preposition.
+_HOW_DID = re.compile(r"(?:^| )how(?: did| are| were|'re) the ((?:[\w']+ )?[\w']+) (?:doing|doin"
+                      r"|do(?= ?\?|$| (?:last|yesterday|today|tonight|this|so|lately|recently|in|against|at|on|over"
+                      r"|during|overall|these|with|for|after|vs|versus|without)(?= |$)))(?= |$|\?)")
 
 # Nicknames that only mean a team.
 _TEAMS = frozenset("""
