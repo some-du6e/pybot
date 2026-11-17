@@ -39,6 +39,10 @@ def _sibling_fights(turn, ctx):
             "game, a show or a sport. Lots of siblings who clash as kids end up really close as adults.")
 
 
+GRANDPARENT_GIFTS = ("Thoughtful gifts for grandparents are a framed family photo or photo book, a digital photo "
+                     "frame you can fill from your phone, a calendar of grandkids' pictures, a cozy blanket or "
+                     "slippers, a favorite treat, or a day out together. Handmade cards and letters from the grandkids "
+                     "are often the gifts they treasure most.")
 _NEWS = re.compile(r"\b(?:going to be|gonna be|just became|about to become|soon to be|first time|new|will be)\b")
 
 
@@ -60,7 +64,8 @@ ENTRIES = [
              "rivalry", "jealous*", "envious", "mean to me", "mean to each other", "hit each other", "picks on me",
              "pick on me", "teases me", "compete with"],
      "also": [SIB + ["my kids", "my children", "our kids", "our children", "the kids", "my sons", "my daughters",
-                     "my boys", "my girls"]],
+                     "my boys", "my girls", "son and daughter", "daughter and son", "my son and", "my daughter and",
+                     "the boys", "the girls"]],
      "not": STEP + PARTNER + INLAW + ["friend", "friends", "classmate*", "bully*", "teacher", "coach", "school",
                                      "roommate*", "boss", "coworker*", "dog", "dogs", "cat", "cats", "puppy",
                                      "kitten"],
@@ -145,7 +150,8 @@ ENTRIES = [
                  "or helping in the kitchen, keep tempers down."]},
     {"id": "family.money_lending",
      "any": ["borrow*", "lend", "lending", "lent", "loan", "loans", "owes me", "owe me", "pay me back",
-             "asking for money", "asks for money", "asks me for money", "money from me"],
+             "asking for money", "asks for money", "asks me for money", "asking me for money", "ask me for money",
+             "ask for money", "money from me"],
      "also": [FAMILY],
      "not": ["bank", "mortgage", "student loan*", "car loan*", "book", "books", "car", "clothes"],
      "answers": ["Decide on a clear rule for yourself, like only lending what you could afford never to see again, "
@@ -195,6 +201,7 @@ ENTRIES = [
     {"id": "family.support.illness",
      "any": ["cancer", "chemo*", "is sick", "is ill", "illness", "surgery", "stroke", "heart attack", "diagnosed",
              "in the hospital", "in hospital", "hospice", "terminal*"],
+     "not": ["dementia", "alzheimer*", "memory loss"],
      "also": [["support", "help", "be there", "comfort", "cope", "care for", "take care", "what can i do",
                "how can i"],
               PARENTS + GRAND + SIB + RELATIVES + INLAW + PARTNER + ["friend", "loved one"]],
@@ -327,10 +334,7 @@ ENTRIES = [
      "any": ["gift*", "present*", "get my grandma", "get my grandpa", "get my grandparents", "buy my"],
      "also": [GRAND],
      "not": ["anniversar*"],
-     "answers": ["Thoughtful gifts for grandparents are a framed family photo or photo book, a digital photo frame "
-                 "you can fill from your phone, a calendar of grandkids' pictures, a cozy blanket or slippers, a "
-                 "favorite treat, or a day out together. Handmade cards and letters from the grandkids are often "
-                 "the gifts they treasure most."]},
+     "answers": [GRANDPARENT_GIFTS]},
 
     {"id": "family.grandparents.role",
      "any": ["role of a grandparent", "role of grandparents", "role of the grandparents", "grandparents role",

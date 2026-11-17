@@ -4,6 +4,7 @@ that can only tie a general one on specificity carries a small weight."""
 
 from .celebrations import ELDER_BIRTHDAY, REUNION_ACTIVITIES
 from .household import GAME_NIGHT
+from .relationships import GRANDPARENT_GIFTS
 from .words import GRAND, GRANDKIDS, KIDS
 
 _FAMILY_KIDS = KIDS + ["family", "families", "together"]
@@ -92,10 +93,16 @@ LISTS = [
                  "morning, breaking the wishbone, a gratitude tablecloth everyone signs, and volunteering at a food "
                  "bank. Leftover sandwiches the next day count too."]},
     {"id": "family.elder_birthday",
-     "any": ["birthday*", "party idea*", "party", "celebrat*"],
+     "any": ["birthday*"],
      "also": [GRAND + ["80th", "85th", "90th", "95th", "100th", "turning 80", "turning 85", "turning 90",
                        "turning 95", "turning 100", "elderly"]],
-     "not": ["gift*", "present*", "cake*", "card", "cards", "anniversar*"] + GRANDKIDS,
+     "not": ["gift*", "present*", "cake*", "card", "cards", "anniversar*", "retir*"] + GRANDKIDS,
      "weight": 0.03,
      "answers": [ELDER_BIRTHDAY]},
+    {"id": "family.grandparent_gifts",
+     "any": ["gift*", "present*"],
+     "also": [GRAND],
+     "not": ["anniversar*", "retir*", "baby", "graduat*", "wedding"],
+     "weight": 0.03,
+     "answers": [GRANDPARENT_GIFTS]},
 ]
