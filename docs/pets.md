@@ -17,8 +17,12 @@ Where pet replies come from, in the order the arbiter usually ranks them:
   (food, housing, lifespan, vet, grooming, toxic foods, left alone...) comes from the ask, or from
   the context when the ask is bare or defers ("What should I do?", "Should I be worried?").
   Missing aspects fall back along FALLBACK, then to the parent row (kitten -> cat, budgie ->
-  bird). Dogs have no cells, and a "" cell on the cat row leaves an ask to the entries and lists
-  that answer it (illness signs, senior health, litter box, scratching, vet visits).
+  bird). Dogs have only two cells (a trip without the dog, food brands), and a "" cell on the
+  cat row leaves an ask to the entries and lists that answer it (illness signs, senior health,
+  litter box, scratching).
+- Brand asks ("What's a good brand?") lead with brand names; the product comes from the context,
+  and gear (crates, litter, carriers) gets no food answer. Brand-first beat the AAFCO-first
+  wording on dev (0.80 -> 0.85), and a cat vet-visit cell beat the generic one (0.78 -> 0.92).
 
 Notes:
 
