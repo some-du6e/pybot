@@ -64,3 +64,9 @@ Left to other owners, on purpose:
   are the ones that can reach val; illness and symptom asks are rare here.
 - `senses.py` blanks "cold" before season, water, drinks and similar for health entries, so "cold season"
   and "cold water" never match a phrase in a `health.*` entry; trigger on other words of the message.
+- Twins (task #574): insurance terms and claims live in `health/insurance.py`, adult screenings in
+  `screenings.py`, shaving skin in `shaving.py`, shot reactions in `vaccine_reactions.py`, fumes and EpiPen
+  use in `exposures.py`, cold-weather water and water enhancers in `hydration_more.py`. A `weather.*` or
+  `hygiene.*` id is how an entry keeps "cold" as a trigger (see the line above).
+- The copy check scans every file a change touches, whole: `sleep/aspects.py` holds old copied passages, so
+  any edit there is rejected until task #628 rewrites them.
