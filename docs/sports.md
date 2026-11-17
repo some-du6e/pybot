@@ -20,6 +20,13 @@
     so cells open with a common word), `spectating` (`spectator`, `etiquette`), `speeds` (`speed`),
     `gear_sizes` (`size`), `types_positions` (`types`, `positions` for sports the examples lists
     lack), `concerns` (`fear`, `swim_skill`, `height`, `position_choice`, `cost`, `join_league`).
+- `choosing.py` holds knowledge ENTRIES, not sport tables: "which sport for <criterion>" when no
+  sport is named (bad knees, calories, confidence, ADHD, shy, cheap, with friends, seniors, teens,
+  hardest, oldest, most watched). Plain lists stay in `pybot/knowledge/lists/sports.py`.
+- `pybot/modules/sports_news.py`: news shared without a question (won, lost, first race, signed
+  up, made or cut from the team, scored) gets a reaction, one point and a follow-up, at 0.87.
+- Fan statements ("I'm a big fan of rugby.", "I love watching golf on TV.") get the overview with
+  a warm lead and "Do you have a favorite team/player/driver?" (`_FAN_OF` in the module).
 - Probes: `tests/probes_sports.py` holds ~190 invented asks (never dev prompts) in the brief's
   facets and in the sets' own "I'm <context>. <ask>?" shape; `tests/test_sports_sweep.py` pins 80+.
 
@@ -43,5 +50,8 @@ What the evals showed (Nov 2026):
   looking for information about X.", "I'm a big fan of X.") moved val. Context-first worries ("I
   want to start surfing, but I'm not a strong swimmer. Is that okay?") need the follow-up to count
   as bare so the worry in the context is the aspect; a stated worry beats "I want to start".
+- "Which sport for <criterion>" entries moved a val "sports and exercise" prompt (+0.70). Keep their
+  `any` to "sport"/"sports": with "activity" or "workout" they took a self-care ask and two home
+  workout asks from better entries.
 - Short "what is a/an X?" asks and "what does a X do?" role asks go to the glossary, not a skill
   row. Keep that skip narrow: "What's the best grip?" is a skill ask, and blocking it lost a val reply.
