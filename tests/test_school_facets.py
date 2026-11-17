@@ -1,9 +1,10 @@
-"""School facets the primers only implied (task #176), one warm-up for all three:
+"""School facets the primers only implied (task #176), one warm-up for all four:
 
 - stages (pybot/modules/stages.py over pybot/knowledge/stages/): one position in a life cycle or
   process, the stage after or before a named one, the count, and what a young stage turns into;
 - feeling-to-color asks (pybot/knowledge/school/colors_feelings.py);
-- big-number names (pybot/glossary/number_names.py, pybot/knowledge/school/number_names.py);
+- how the big-number names relate (pybot/knowledge/school/number_names.py; what each name means is
+  in pybot/glossary/number_names.py);
 - planet facts (pybot/modules/planet_facts.py): day and year length, travel time, gravity, moons, distance.
 
 Messages are invented; near misses from other areas must keep their own answers."""
@@ -134,12 +135,6 @@ class NumberNamesTest(unittest.TestCase):
         for m in messages:
             c = ask(m)
             self.assertTrue(c.text.startswith(start), "%r -> %s %s: %s" % (m, c.module, c.note, c.text[:80]))
-
-    def test_names(self):
-        self.starts(["My son asked me what a billion is.", "what's a billion"], "A billion is 1,000,000,000")
-        self.starts(["Can you tell me what a trillion is?"], "A trillion is 1,000,000,000,000")
-        self.starts(["What is a googol?"], "A googol is 1 followed by 100 zeros")
-        self.starts(["What does four score mean?"], "As a number, a score is 20")
 
     def test_relations(self):
         self.starts(["How many millions are in a billion?", "how many billions make a trillion"],
