@@ -116,8 +116,9 @@ ENTRIES = [
                  "pair one of them with two short strength sessions a week."]},
     {"id": "sports.choose.oldest",
      "any": _SPORT,
-     "also": [["oldest", "most ancient"]],
-     "not": _NOT + ["oldest player", "oldest athlete", "oldest team", "oldest stadium", "oldest olympian", "oldest person"],
+     "also": [["oldest", "most ancient", "earliest", "first sport ever", "first sports ever", "first sport in history",
+               "first sport humans", "first sport people"]],
+     "not": _NOT + ["sports car", "sports cars", "oldest player", "oldest athlete", "oldest team", "oldest stadium", "oldest olympian", "oldest person"],
      "answers": ["Wrestling is often called the oldest sport, shown in cave drawings around 15,000 years old and in "
                  "ancient Egyptian art, alongside running, archery and boxing. The oldest organized competition we "
                  "know of is the ancient Olympics, first held in Greece in 776 BC."]},
