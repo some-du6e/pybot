@@ -150,6 +150,7 @@ class HomeProjectCellsTest(unittest.TestCase):
                       "Is wallpaper a good idea in a small bathroom?",
                       "How can I make my small kitchen feel bigger?",
                       "How can I make my small apartment feel more spacious?",
+                      "We need new flooring for the house. What are our options?",
                       "How do I hang curtains at the right height?",
                       "How long does it take to install a ceiling fan myself? Is it safe to do?",
                       "We're painting the nursery. What kind of paint should we use for the crib?",

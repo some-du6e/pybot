@@ -109,7 +109,7 @@ PROJECTS = [
      "not": NOT_FLOOR + [r"(tile|tiles|vinyl|laminate|hardwood|carpet|wood) (\w+ )?(floor|floors|flooring)"],
      "words": "floor floors flooring room house carpet carpets carpeting",
      "which": [(r"carpet\w*", CARPET_SWAP), ("", PICKS)],
-     "ideas": [(r"carpet\w*", CARPET_SWAP), ("", PICKS)],
+     "ideas": [(r"carpet\w*", CARPET_SWAP), ("", "")],  # flooring options in general: the examples list row
      "diy": "It depends on the type: click-together vinyl plank and laminate are the most DIY-friendly floors, tile is "
             "a moderate project that rewards patience, and nail-down hardwood, glue-down floors and carpet are best "
             "left to installers. Hire a pro too if the subfloor is uneven, damaged or squeaky, since that has to be "

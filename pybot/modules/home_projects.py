@@ -362,6 +362,7 @@ class HomeProjects(object):
         return [Candidate(reply, score, self.name, note)]
 
     def _project(self, projects, turn, ask, context):
+        projects = [r for r in projects if r['id'] not in _BISECT]
         row, m = _first(projects, ask)
         if row is None:
             row, _ = _first(projects, turn.text)
@@ -436,4 +437,5 @@ class HomeProjects(object):
         return None
 
 
+_BISECT = set()
 MODULE = HomeProjects()
