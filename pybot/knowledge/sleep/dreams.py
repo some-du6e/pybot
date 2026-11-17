@@ -1,0 +1,143 @@
+"""Dream themes and dream asks for pybot/modules/sleep_dreams.py.
+
+THEMES: what a dream was about, found anywhere in the message ("I keep dreaming that I'm
+falling"). First match wins, so narrow themes come first.
+
+    {"id": "dreams.falling",
+     "theme": r"falling|fell",     # regex, whole words, on the normalized message
+     "not": r"fall(?:ing)? asleep", # optional: not this theme when this is in the message
+     "text": "..."}                 # opens with how common it is, then what it usually reflects
+
+ASKS: dream asks with no theme ("Why do we dream?", "Why can't I remember my dreams?"),
+matched on the ask clause and then the whole message, first match first.
+
+    {"id": "dreams.recall", "ask": r"...", "text": "...", "stop": "..."}   # stop: optional,
+                                                                           # for "how do I stop"
+Keep each answer under about 300 characters and lead with the direct answer.
+"""
+
+THEMES = [
+    {"id": "dreams.teeth",
+     "theme": r"teeth|tooth",
+     "text": "Teeth falling out is one of the most common dream themes, and it's usually linked to worry about how "
+             "others see you, losing control, or a big change like a new job or a breakup. Stress and grinding your "
+             "teeth at night can trigger it too."},
+    {"id": "dreams.chased",
+     "theme": r"chas(?:e|ed|es|ing)|being followed|someone (?:is |was )?(?:after|following) me|hunted|run(?:ning)? away"
+              r"|ran away",
+     "text": "Being chased is one of the most common dream themes, and it usually reflects stress or anxiety, or "
+             "something in your waking life you're trying to avoid, like a conflict, a decision or a deadline. "
+             "Noticing what you're running from in the dream can be a useful clue."},
+    {"id": "dreams.falling",
+     "theme": r"fall|falls|falling|fell|dropping|plummet\w*",
+     "not": r"fall(?:ing|s)? (?:back )?asleep|fell (?:back )?asleep|fall in love|falling in love|fell in love",
+     "text": "Falling is one of the most common dream themes, and it's usually linked to feeling out of control, "
+             "insecure or overwhelmed about something in your waking life, like work, money or a relationship."},
+    {"id": "dreams.flying",
+     "theme": r"fly|flying|flew|float\w*|soar\w*",
+     "text": "Flying dreams are common and usually pleasant: they're often linked to a sense of freedom, confidence or "
+             "rising above a problem. Struggling to stay up in the air can reflect feeling held back by something in "
+             "your waking life."},
+    {"id": "dreams.naked",
+     "theme": r"naked|nude|no clothes|undressed|underwear|without (?:any )?clothes",
+     "text": "Being naked in public is a very common dream theme, and it usually reflects feeling exposed, vulnerable "
+             "or worried about being judged, often before a new job, a presentation or another situation where you "
+             "feel on show."},
+    {"id": "dreams.late",
+     "theme": r"(?:being|running|was|am|were|i am|i was) late|late for|miss(?:ed|ing)? (?:a|the|my) (?:flight|plane"
+              r"|train|bus|exam|test|meeting)|exams?|tests?|unprepared|forgot to study|(?:at|in|back (?:at|in)) school"
+              r"|in class",
+     "text": "Being late, missing a flight or sitting an exam you haven't studied for are classic stress dreams, and "
+             "they usually reflect pressure or a fear of not measuring up in waking life. They're common before "
+             "deadlines or big events, even years after school."},
+    {"id": "dreams.death",
+     "theme": r"die|dies|died|dying|death|dead|funeral|killed|kill(?:ing)? me",
+     "text": "Dreams about death are common and rarely about actual dying: they usually stand for an ending or a big "
+             "change, like a move, a new job or the end of a relationship. Dreaming about someone who has died is "
+             "also a normal part of grief."},
+    {"id": "dreams.cheating",
+     "theme": r"cheat\w*|affair|unfaithful",
+     "text": "Dreams about a partner cheating are common and usually reflect your own insecurities or a fear of being "
+             "left out or let down, not a sign that it's happening. They often show up when you feel less connected "
+             "or more stressed than usual."},
+    {"id": "dreams.ex",
+     "theme": r"my ex|an ex|ex (?:boyfriend|girlfriend|husband|wife|partner)|former (?:partner|boyfriend|girlfriend)",
+     "text": "Dreaming about an ex is very common and rarely means you want them back: it usually reflects unfinished "
+             "feelings, a lesson from that relationship, or something in your current life that echoes it."},
+    {"id": "dreams.pregnancy",
+     "theme": r"pregnan\w*|giving birth|gave birth|having a baby",
+     "text": "Pregnancy dreams are common and usually symbolic: they tend to stand for something new growing in your "
+             "life, like a project, an idea or a change you're preparing for. Pregnant people also have them more "
+             "often, along with more vivid dreams in general."},
+    {"id": "dreams.drowning",
+     "theme": r"drown\w*|flood\w*|tsunami|tidal wave|under ?water|waves?",
+     "text": "Drowning and flood dreams are common, and they usually reflect feeling overwhelmed by emotions or by too "
+             "much going on at once. Calm water in a dream tends to go with feeling settled, rough water with "
+             "stress."},
+    {"id": "dreams.lost",
+     "theme": r"(?:was|am|were|got|getting|being|get|i am|i was|totally|completely) lost|lost in|can not find (?:my way"
+              r"|the way|my car|my house|the exit)|could not find (?:my way|the way|the exit)|maze",
+     "text": "Being lost in a dream is common and usually reflects feeling unsure of your direction in waking life, "
+             "about a decision, a job or a relationship. It often shows up during transitions."},
+    {"id": "dreams.trapped",
+     "theme": r"trapped|stuck|locked in|can not (?:move|run|scream|speak|talk|escape)|could not (?:move|run|scream"
+              r"|speak|escape)|frozen|paralys\w*|paralyz\w*",
+     "text": "Feeling trapped or unable to move, run or scream in a dream is common: your body really is still during "
+             "REM sleep, and the theme often reflects feeling stuck or powerless in waking life. If you wake unable "
+             "to move for a few seconds, that's sleep paralysis, which is harmless."},
+    {"id": "dreams.snakes",
+     "theme": r"snakes?|spiders?|insects?|bugs?|rats?",
+     "text": "Snakes and spiders are common dream figures, and they're usually linked to a hidden fear or worry, or "
+             "to someone or something in your life you don't trust. The feeling in the dream, fear or calm, says "
+             "more than the animal itself."},
+    {"id": "dreams.monsters",
+     "theme": r"monsters?|zombies?|demons?|ghosts?|intruders?|someone in my (?:house|room)|break(?:ing)? in",
+     "text": "Monsters, intruders and ghosts are classic nightmare figures, and they usually stand for stress, fear or "
+             "a problem you'd rather not face. They're more common when you're anxious, short on sleep or watched "
+             "something scary before bed."},
+]
+
+ASKS = [
+    {"id": "dreams.lucid",
+     "ask": r"lucid",
+     "text": "To try lucid dreaming, keep a dream journal, do reality checks during the day, like asking yourself "
+             "whether you're dreaming, and tell yourself as you fall asleep that you'll notice when you're "
+             "dreaming. Waking after 5 to 6 hours and then going back to sleep helps too."},
+    {"id": "dreams.recall",
+     "ask": r"remember|forget|forgot|recall",
+     "text": "Most dreams fade within minutes of waking because the brain doesn't store them well, so forgetting them "
+             "is normal. To remember more, keep a notebook by the bed, lie still for a moment when you wake and "
+             "write down whatever you recall straight away."},
+    {"id": "dreams.nightmares",
+     "ask": r"nightmares?|bad dreams?|scary dreams?|disturbing dreams?|night terrors?",
+     "text": "Nightmares are common, especially during stress, after a scary film or late meal, when you're short on "
+             "sleep, or with some medicines. A calm wind-down, no screens or alcohol before bed and talking through "
+             "what's worrying you make them less frequent.",
+     "stop": "Wind down calmly before bed, skip alcohol, heavy meals and scary shows late in the evening, and keep a "
+             "regular sleep schedule. For a nightmare that repeats, write it down and imagine a new, calmer ending "
+             "while awake; if they persist, a doctor or therapist can help."},
+    {"id": "dreams.recurring",
+     "ask": r"recurring|same dream|same nightmare|(?:keep|keeps|kept) (?:having|getting|dreaming)|again and again"
+            r"|over and over|every night|for (?:weeks|months|years)",
+     "text": "Recurring dreams usually point to an unresolved worry or stress in your waking life; the theme often "
+             "hints at what it is. They tend to fade once the issue is dealt with or the stress eases.",
+     "stop": "Recurring dreams usually fade once the stress behind them eases. Writing the dream down and imagining "
+             "a new, calmer ending while awake helps, as do a calm wind-down and a regular schedule; if they're "
+             "upsetting and persistent, a therapist can help."},
+    {"id": "dreams.vivid",
+     "ask": r"vivid|realistic|so real|intense|weird|strange|crazy|bizarre|odd",
+     "text": "Vivid or strange dreams are normal: they happen in REM sleep, when the brain mixes memories and "
+             "feelings from the day in odd ways. They get more intense with stress, sleep loss, alcohol wearing off, "
+             "pregnancy and some medicines, including melatonin."},
+    {"id": "dreams.why",
+     "ask": r"why do (?:we|people|humans|you|i) (?:even )?dream|why we dream|purpose of (?:dreams?|dreaming)|what are dreams"
+            r"|how do dreams work|where do dreams come from|what causes dreams|why do dreams happen",
+     "text": "Nobody knows for sure, but dreams seem to help the brain sort and store memories and process emotions "
+             "from the day. Most vivid dreams happen in REM sleep, and everyone dreams several times a night, even "
+             "people who say they never do."},
+    {"id": "dreams.meaning",
+     "ask": r"mean|means|meaning|meanings|symboli[sz]\w*|signif\w*|interpret\w*|tell me something|a sign|trying to tell",
+     "text": "Dreams usually reflect what's on your mind: stress, worries, hopes and leftovers from the day, mixed up "
+             "in odd ways. The feeling in a dream is often a better clue than the details, and recurring dreams "
+             "tend to point to something unresolved."},
+]
