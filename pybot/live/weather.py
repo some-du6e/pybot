@@ -3,7 +3,9 @@ air quality, sunrise and sunset, and what to wear when the user has not said the
 
 NEEDS = [
     {"id": "weather.general",
-     "any": [r"weather", r"forecast\w*", r"outside today"],
+     "any": [r"weather", r"forecast\w*", r"outside today", r"sunny", r"sunshine", r"(?:any|some|see|get|getting) sun",
+             r"cloudy", r"overcast", r"(?:be|stay|is it|get|turn) (?:nice|clear|dry|fine|lovely|beautiful|gloomy|gray|grey)",
+             r"nice (?:out|outside|day|weather)", r"(?:good|nice|bad) day (?:to|for)", r"like outside"],
      "answers": [
          "I can't see live weather, but your phone's weather app or your national weather service "
          "(weather.gov in the US, the Met Office in the UK) has the forecast for your exact location. "
@@ -11,21 +13,22 @@ NEEDS = [
      ]},
     {"id": "weather.rain",
      "any": [r"rain", r"raining", r"rainy", r"rainfall", r"showers", r"umbrella", r"raincoat", r"rain jacket",
-             r"chance of rain", r"rain forecast"],
+             r"chance of rain", r"rain forecast", r"wet", r"drizzle", r"(?:rain|showers) (?:stop|start|clear)"],
      "answers": [
          "I can't see the forecast where you are, but a weather app's hourly view gives the chance of rain "
          "hour by hour, and its radar map shows showers moving in. If it says 40% or more for when you're out, "
          "take an umbrella or a light rain jacket.",
      ]},
     {"id": "weather.snow",
-     "any": [r"snow", r"snowing", r"snowfall", r"snowy", r"snow forecast", r"blizzard", r"snow day"],
+     "any": [r"snow", r"snowing", r"snowfall", r"snowy", r"snow forecast", r"blizzard", r"snow day", r"sleet", r"flurries"],
      "answers": [
          "I can't see your local forecast, but a weather app or your national weather service shows the chance "
          "of snow and the expected totals day by day. Snow forecasts often shift, so check again the night before, "
          "and if it looks likely, leave extra time and keep a scraper and a blanket in the car.",
      ]},
     {"id": "weather.storm",
-     "any": [r"storms?", r"thunderstorms?", r"hurricanes?", r"tornado(?:es)?", r"severe weather", r"weather warnings?",
+     "any": [r"storms?", r"stormy", r"hail", r"lightning", r"thunder", r"thunderstorms?", r"hurricanes?", r"tornado(?:es)?",
+             r"severe weather", r"weather warnings?",
              r"weather alerts?", r"(?:storm|tornado|flood|hurricane) (?:warnings?|watch\w*|alerts?)"],
      "answers": [
          "I can't see live alerts, but your national weather service (weather.gov in the US) and a weather app "
@@ -52,7 +55,8 @@ NEEDS = [
      "any": [r"temperature", r"how (?:hot|cold|warm|chilly)", r"degrees", r"current temperature",
              r"temperature outside", r"(?:the|today's|tonight's|tomorrow's) (?:high|low)s?(?: temperature| temp)?",
              r"highs? and lows?", r"(?:warm|hot|cold|chilly|cool|nice|sunny|dry) enough",
-             r"will it be (?:warm|hot|cold|chilly|cool|nice|mild)", r"(?:warm|cool) up", r"(?:hotter|colder|warmer|cooler)"],
+             r"will it be (?:warm|hot|cold|chilly|cool|nice|mild)", r"(?:warm|cool) up", r"(?:hotter|colder|warmer|cooler)",
+             r"(?:be|get|feel) (?:hot|cold|warm|chilly|cool|mild|freezing|boiling|scorching)", r"freezing"],
      "answers": [
          "I can't read the temperature where you are, but your phone's weather app shows it right now and hour "
          "by hour. Check the 'feels like' figure too, since wind and humidity can make it feel several degrees "
@@ -60,6 +64,8 @@ NEEDS = [
      ]},
     {"id": "weather.wear",
      "any": [r"what (?:should|do) i wear", r"what to wear", r"(?:need|bring|take|wear) (?:an |a |my )?(?:jacket|coat)",
+             r"(?:need|bring|take|wear|pack) (?:an |a |my |some )?(?:sweater|jumper|hoodie|fleece|gloves|hat|scarf|boots|layers?"
+             r"|shorts|sandals)",
              r"dress for", r"what kind of clothes"],
      # The user already said what the weather is, or the outfit is for an occasion: not a live ask.
      "not": [r"hot", r"cold", r"warm", r"chilly", r"freezing", r"humid", r"sunny", r"rain\w*", r"snow\w*", r"windy",
@@ -99,7 +105,7 @@ NEEDS = [
          "current before you go.",
      ]},
     {"id": "weather.uv",
-     "any": [r"uv index", r"uv", r"sunburn risk"],
+     "any": [r"uv index", r"uv", r"sunburn risk", r"sunscreen", r"sun cream", r"sunblock", r"spf"],
      "answers": [
          "I can't see today's reading, but most weather apps show the UV index by the hour, and it peaks around "
          "midday. At 3 or above, use sunscreen and sunglasses, and at 8 or above, stay in the shade from late "
@@ -143,13 +149,22 @@ NEEDS = [
          "and below about 20°F (-7°C) let a faucet drip so pipes don't freeze.",
      ]},
     {"id": "weather.sky",
-     "any": [r"clear skies?", r"cloud cover", r"cloudy", r"overcast", r"(?:sky|skies) (?:be )?(?:clear|cloudy)",
+     "any": [r"clear skies?", r"cloud cover", r"cloudy", r"overcast", r"clear", r"(?:sky|skies) (?:be )?(?:clear|cloudy)",
              r"stargazing", r"star ?gaze", r"see the stars", r"meteor showers?",
              r"see the (?:moon|eclipse|comet|planets?|milky way)"],
+     "also": [[r"stars?", r"stargazing", r"star ?gaze", r"telescopes?", r"meteors?", r"meteor showers?",
+               r"moon", r"eclipse", r"comets?", r"planets?", r"milky way", r"astronomy", r"astrophotography"]],
      "answers": [
          "I can't see your sky, but a weather app's hourly cloud cover, or an astronomy forecast like Clear Outside "
          "or Astrospheric, shows how clear tonight will be. A moonless night away from city lights is best, and "
          "give your eyes about 20 minutes to adjust to the dark.",
+     ]},
+    {"id": "weather.fog",
+     "any": [r"fog", r"foggy", r"mist", r"misty", r"haze", r"hazy", r"visibility"],
+     "answers": [
+         "I can't see conditions where you are, but a weather app's hourly forecast shows fog and visibility. Fog "
+         "usually forms on clear, calm nights and burns off by mid-morning; if you're driving in it, use low beams, "
+         "slow down and leave extra space.",
      ]},
     {"id": "weather.aurora",
      "any": [r"(?:northern|southern) lights", r"aurora(?: borealis| australis)?", r"auroras"],

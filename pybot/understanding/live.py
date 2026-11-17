@@ -54,6 +54,16 @@ _SERVICES = (r"youtube|netflix|instagram|facebook|whatsapp|discord|gmail|google|
              r"|icloud|verizon|at t|t mobile|comcast|xfinity|spectrum|starlink|paypal|venmo|uber|lyft|doordash"
              r"|the (?:site|website|app|server|servers|game servers?)")
 _GROCERY = r"(?:eggs|milk|bread|butter|coffee|beef|chicken|groceries|food|bananas|avocados|meat|cheese)"
+# "Is it going to be foggy?", "Will it be mild on Saturday?", "Is it supposed to get colder this week?":
+# bare, or with a time cue; "Is it hot in Dubai?" names a place, not a time, and stays a climate ask.
+_WX_ADJ = (r"hot|hotter|cold|colder|warm|warmer|cool|cooler|chilly|humid|muggy|windy|breezy|gusty|sunny|sunnier|cloudy"
+           r"|cloudier|overcast|nice|nicer|rainy|wet|dry|snowy|stormy|icy|foggy|misty|hazy|frosty|freezing|mild|clear"
+           r"|scorching|boiling|gloomy")
+_WX_BE = (r"(?:is|will) it (?:be |going to be |gonna be |(?:supposed|expected|meant|likely|forecast) to be |get |getting "
+          r"|going to get |(?:supposed|expected) to get |stay |turn )?(?:" + _WX_ADJ + r")")
+_WX_TIME = (r"today|tonight|tomorrow|later|outside|out|out there|right now|now|this (?:morning|afternoon|evening|weekend|week)"
+            r"|next week|(?:on |this |next )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)"
+            r"|(?:for |over )?the weekend|in the (?:morning|afternoon|evening)")
 
 # Facts that change by the hour, or are only known to a business or to the user's own accounts.
 _ALWAYS = _rx(
@@ -138,6 +148,7 @@ _ALWAYS = _rx(
     r"|schedule (?:a|an|me a|my)|order (?:me |us )?(?:a|an|some)|buy (?:me |us )?(?:a|an|some|tickets?))"
     r"|(?:is|are) (?:the |it |this |that |they )?(?:\w+ ){0,3}(?:on|showing on|broadcast on) (?:regular |free |live |cable |network )?(?:tv|television)"
     # more weather: the day's high, humidity, heat waves and frost, snow totals, dark, sky, aurora
+    r"|" + _WX_BE + r"(?= \?|$)|" + _WX_BE + r"(?: \w+){0,4} (?:" + _WX_TIME + r")"
     r"|(?:the|today's|tonight's|tomorrow's) (?:high|low)s?(?: temperature| temp)?(?: (?:for )?(?:today|tonight|tomorrow))?(?= \?|$)"
     r"|(?:today's|tonight's|tomorrow's) (?:high|low)s?"
     r"|(?:heat ?waves?|cold snaps?|cold fronts?|cold spells?|warm spells?|blizzards?|snow ?storms?|rain ?storms?|tropical storms?"
