@@ -119,6 +119,12 @@ tennis" and "the key to happiness" for object terms.
 - Before records, about 40 of 50 invented record asks got the bare fallback or a primer that buried
   the fact ("What's the largest ocean?" got the five-oceans list). The one dev record ask (oldest
   artifact) went from 0.05 to 0.75.
+- Firsts use the same table: "first" is a rank, rows answer it only when their dims list it
+  (`firsts.py`; rows where the first is the oldest, like civilizations, list both). "When did
+  humans first go to space?" and "Who first climbed Everest?" have their own patterns. Women's
+  firsts are separate rows: the first woman up Everest was Junko Tabei, not Hillary and Tenzing.
+- Existing entries that say "first video game" miss "first ever video game": the lexicon is
+  word-level, so "first ever" can't be folded there; the records parser skips "ever" itself.
 - Records that other files already answer are left out (planets, the largest organ, hottest and
   coldest places, foods, films, sports, transport, the longest and shortest days in
   `modules/daylight.py`); add a row only after checking what main says for the ask.

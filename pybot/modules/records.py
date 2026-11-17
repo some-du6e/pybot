@@ -46,7 +46,7 @@ _RANKS = {
     "most active": "active", "busiest": "busy", "most watched": "watched",
     "best selling": "bestselling", "top selling": "bestselling", "biggest selling": "bestselling",
     "most sold": "bestselling",
-    "longest living": "longlived", "longest lived": "longlived",
+    "longest living": "longlived", "longest lived": "longlived", "first": "first",
 }
 _RANK_RX = "|".join(re.escape(r) for r in sorted(_RANKS, key=len, reverse=True))
 
@@ -107,6 +107,9 @@ _FILLER_TAILS = (
     "from the earth", "to our planet", "is", "are", "was", "were", "in school", "at school",
     "for school", "for class", "for my class", "for a project", "for my project", "for my homework",
     "for homework", "for a quiz", "for my quiz", "for a test", "in science class", "in geography",
+    "taken", "made", "built", "printed", "written", "painted", "launched", "invented", "discovered",
+    "created", "sent", "published", "founded", "opened", "ever taken", "ever printed", "ever written",
+    "ever painted", "ever launched", "ever sent", "ever published", "in history", "in the world's history",
 )
 # "the biggest country by population" asks for the most populous one.
 _POP_TAILS = ("by population", "in population", "in terms of population", "population wise",
@@ -129,6 +132,11 @@ def _tails():
             for prep in ("in", "on", "of", "around", "across", "inside", "within"):
                 out.setdefault(prep + " " + n, qual)
     out["underwater"] = out["under the sea"] = out["under water"] = "sea"
+    for t in ("to go to space", "to go into space", "to travel to space", "to travel into space", "to fly to space",
+              "to fly into space", "to orbit the earth", "to orbit earth", "to reach space", "in orbit",
+              "go to space", "go into space", "fly into space", "to be sent to space", "to be sent into space",
+              "sent to space", "sent into space", "launched into space"):
+        out[t] = "space"
     out["in the world's oceans"] = "sea"
     return out
 
@@ -150,7 +158,7 @@ _POSS_RX = "|".join(re.escape(p) for p in sorted(_POSS, key=len, reverse=True))
 _NP_FILLER = ("known", "living", "wild", "natural", "naturally occurring", "single", "recorded",
               "real", "actual", "true", "kind of", "kinds of", "type of", "types of", "species of",
               "sort of", "variety of", "breed of", "of the", "of all the", "of all", "one of the",
-              "the", "a", "an", "existing", "modern", "individual")
+              "the", "a", "an", "existing", "modern", "individual", "ever")
 _NP_FILLER_FIRST = sorted(_NP_FILLER, key=lambda t: -len(t))
 _ONE = frozenset(("", "one", "ones"))
 
@@ -161,6 +169,7 @@ _HEAD = re.compile(
     r"(?:what|which|who|where|when) (?:is|are|was|were)(?: actually| really| currently| officially)?"
     r"(?: the names? of| one of| some of| among| known as)?"
     r"|where (?:can|could|do|would) (?:i|we|you|one) (?:find|see)"
+    r"|(?:in )?(?:what|which) year (?:is|was|were|did)|when did|how long ago (?:was|were|did)"
     r"|how (?:tall|big|long|deep|old|fast|high|heavy|large|far|hot|cold|wide|loud|bright|strong"
     r"|small|many people live in) (?:is|are|was|were)"
     r"|(?:tell me|tell us|name|know|wondering|wonder|curious|learn|learning|facts|fact|guess"
@@ -195,6 +204,15 @@ _WHO_MOST = re.compile(r"(?:^| )who " + _MOST_RX)
 _SPOKEN = re.compile(r"(?:^| )(?:what|which) (?P<np>[a-z0-9' ]+?) (?:is|are) (?:spoken|used|understood) by the "
                      r"(?:most|largest number of|greatest number of|highest number of) (?:people|speakers|humans)"
                      r"(?P<rest>(?: [a-z0-9' ]+)?)$")
+# "When did humans first go to space?", "When did people first climb Everest?"
+_FIRST_ADV = re.compile(r"(?:^| )(?:when|what year|in what year|who|what|which) (?:did|was|were) (?:the )?"
+                        r"(?P<np>[a-z0-9' ]+?) first (?P<rest>[a-z0-9' ]+)$")
+# "Who first climbed Mount Everest?": the verb in the past, turned into "to climb mount everest".
+_WHO_FIRST = re.compile(r"(?:^| )who first (?P<verb>[a-z]+) (?P<rest>[a-z0-9' ]+)$")
+_PAST = {"climbed": "climb", "reached": "reach", "sailed": "sail", "swam": "swim", "ran": "run", "walked": "walk",
+         "flew": "fly", "went": "go", "circumnavigated": "circumnavigate", "conquered": "conquer",
+         "summited": "summit", "scaled": "scale", "broke": "break", "traveled": "travel", "travelled": "travel",
+         "piloted": "pilot", "orbited": "orbit"}
 _MOST_POP = re.compile(r"(?:^| )(?:what|which) (?P<np>[a-z0-9' ]+?) (?:has|have|had) the "
                        r"(?:largest|biggest|highest|greatest) population(?P<rest>(?: [a-z0-9' ]+)?)$")
 
@@ -340,6 +358,24 @@ class Records(object):
         return []
 
     def _match(self, turn, sentence, s):
+        m = _WHO_FIRST.search(s)
+        if m and m.group("verb") in _PAST:
+            got = _np_and_tail("to " + _PAST[m.group("verb")] + " " + m.group("rest"))
+            if got:
+                qual, now = _qual(got[1])
+                return _find("first", got[0] or "person", qual, now), False
+        m = _FIRST_ADV.search(s)
+        if m:
+            np, rest = m.group("np"), m.group("rest")
+            for phrase in (np + " " + rest, np + " to " + rest):
+                got = _np_and_tail(phrase)
+                if got and got[0]:
+                    qual, now = _qual(got[1])
+                    return _find("first", got[0], qual, now), False
+            got, quals = _np_and_tail(np), _tail_quals(rest)
+            if got and got[0] and quals is not None:
+                qual, now = _qual(got[1] + quals)
+                return _find("first", got[0], qual, now), False
         m = _SPOKEN.search(s)
         if m:
             got = _np_and_tail(m.group("np"))
@@ -385,6 +421,10 @@ class Records(object):
             got = _np_and_tail(m.group("np"))
             rest = (m.group("rest") or "").strip()
             quals = _tail_quals(rest[4:] if rest == "one" or rest.startswith("one ") else rest)
+            if quals is None:
+                # "Which country was the first to give women the vote?": the noun runs on after the rank.
+                got = _np_and_tail(m.group("np") + " " + rest)
+                quals = [] if got else None
             if got and quals is not None:
                 key = got[0] or _context_noun(turn, sentence)
                 qual, now = _qual(got[1] + quals)

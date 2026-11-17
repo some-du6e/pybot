@@ -449,7 +449,7 @@ RECORDS = [
     # ---- cities ----
     {"id": "earth.city_big", "dims": ("big", "populous"), "noun": "city", "where": ("", "earth", "asia", "japan"),
      "holder": ("tokyo",), "text": _TOKYO},
-    {"id": "earth.city_old", "dims": ("old",), "noun": "city", "holder": ("jericho",),
+    {"id": "earth.city_old", "dims": ("old", "first"), "noun": "city", "holder": ("jericho",),
      "text": "Jericho, in the West Bank, is often called the oldest city in the world: people have lived "
              "there for about 11,000 years, and it had a stone wall and tower by around 8000 BC. Damascus "
              "and Byblos are among the oldest cities still lived in."},
@@ -524,11 +524,11 @@ RECORDS = [
      "holder": ("shanghai tower",),
      "text": "The Shanghai Tower is China's tallest building and the third tallest in the world, at 632 "
              "meters (2,073 feet), with a twisting shape that cuts the force of the wind."},
-    {"id": "earth.building_old", "dims": ("old",), "noun": "building", "holder": ("gobekli tepe", "göbekli tepe"),
+    {"id": "earth.building_old", "dims": ("old", "first"), "noun": "building", "holder": ("gobekli tepe", "göbekli tepe"),
      "text": "The oldest known monumental building is Göbekli Tepe in Turkey, rings of carved stone pillars "
              "raised about 11,500 years ago, before farming or writing. Among buildings still standing "
              "whole, stone tombs like the Barnenez cairn in France date to about 4800 BC."},
-    {"id": "earth.skyscraper_old", "dims": ("old",), "noun": "skyscraper", "holder": ("home insurance building",),
+    {"id": "earth.skyscraper_old", "dims": ("old", "first"), "noun": "skyscraper", "holder": ("home insurance building",),
      "text": "The Home Insurance Building in Chicago, finished in 1885 with 10 floors on a steel frame, is "
              "usually called the first skyscraper; it was torn down in 1931."},
     {"id": "earth.port_busiest", "dims": ("busy", "big"), "noun": "port", "holder": ("shanghai",),
@@ -558,7 +558,7 @@ RECORDS = [
      "text": "The Great Pyramid of Giza in Egypt is the largest of the Egyptian pyramids, built for Pharaoh "
              "Khufu about 4,500 years ago and originally 146 meters (481 feet) tall. By volume, the Great "
              "Pyramid of Cholula in Mexico, now under a hill, is even bigger."},
-    {"id": "earth.pyramid_old", "dims": ("old",), "noun": "pyramid", "holder": ("djoser",),
+    {"id": "earth.pyramid_old", "dims": ("old", "first"), "noun": "pyramid", "holder": ("djoser",),
      "text": "The Pyramid of Djoser at Saqqara, Egypt, is the oldest known pyramid, built around 2670 BC by "
              "the architect Imhotep as a stack of six stone steps. The smooth-sided pyramids of Giza came "
              "about a century later."},

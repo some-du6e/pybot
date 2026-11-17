@@ -105,6 +105,21 @@ class RecordAnswers(unittest.TestCase):
         self.says("What alphabet is the most widely used?", "Latin")
         self.says("What's the hottest part of a flame?", "inner blue cone")
 
+    def test_firsts(self):
+        self.says("Who was the first human to go into space?", "Yuri Gagarin")
+        self.says("When did people first travel to space?", "April 12, 1961")
+        self.says("Who was the very first woman in space?", "Valentina Tereshkova")
+        self.says("Which was the first satellite ever launched?", "Sputnik 1")
+        self.says("Who were the first climbers to reach the summit of Everest?", "Hillary", "Tenzing")
+        self.says("Who first reached the South Pole?", "Amundsen")
+        self.says("Who was the first woman to reach the top of Mount Everest?", "Junko Tabei")
+        self.says("Which nation was the first to let women vote?", "New Zealand")
+        self.says("Who was the UK's first female prime minister?", "Margaret Thatcher")
+        self.says("Who was the first Roman emperor?", "Augustus")
+        self.says("What was the first civilization in history?", "Sumer")
+        self.says("When was the first photo taken?", "Niépce")
+        self.says("Who was the first person to break the four minute mile?", "Roger Bannister")
+
     def test_calendar(self):
         self.says("What's the longest night of the year?", "December solstice")
         self.says("When is the shortest night of the year?", "June solstice")
@@ -141,7 +156,12 @@ class RecordAnswers(unittest.TestCase):
                 "Who is the richest person in the world?",
                 "What's the coldest month in Australia?",
                 "What's the biggest dog for a small apartment?",
-                "What's the oldest person alive today?"):
+                "What's the oldest person alive today?",
+                "What should I bring on my first day of school?",
+                "What's the first thing I should do after a car accident?",
+                "Who was the first American?",
+                "What was the first book you ever read?",
+                "Who was the first female president of the United States?"):
             r = ask(msg)
             self.assertNotEqual(r.module, "records", "%s -> %s" % (msg, r.text[:80]))
 

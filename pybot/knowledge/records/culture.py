@@ -127,7 +127,7 @@ RECORDS = [
     # ---- language ----
     {"id": "lang.most_spoken", "dims": ("spoken", "popular", "common", "big"), "noun": "language",
      "holder": ("english", "mandarin"), "text": _ENGLISH},
-    {"id": "lang.oldest", "dims": ("old",), "noun": "language", "holder": ("sumerian", "egyptian"),
+    {"id": "lang.oldest", "dims": ("old", "first"), "noun": "language", "holder": ("sumerian", "egyptian"),
      "text": "The oldest written languages are Sumerian and ancient Egyptian, first written down about 5,000 "
              "years ago. Among languages still spoken, Chinese, Greek, Hebrew and Tamil have written "
              "records going back roughly 2,000 to 3,500 years."},
@@ -160,43 +160,43 @@ RECORDS = [
      "holder": ("latin",),
      "text": "The Latin alphabet, the one English uses, is the most widely used writing system in the world, "
              "used by more than half of humanity for hundreds of languages, from Spanish to Vietnamese."},
-    {"id": "lang.oldest_alphabet", "dims": ("old",), "noun": "alphabet", "holder": ("phoenician", "proto sinaitic"),
+    {"id": "lang.oldest_alphabet", "dims": ("old", "first"), "noun": "alphabet", "holder": ("phoenician", "proto sinaitic"),
      "text": "The oldest alphabets grew from the Proto-Sinaitic script, used in Egypt and Sinai about 3,800 "
              "years ago; its descendant, the Phoenician alphabet, spread around the Mediterranean and led to "
              "the Greek, Latin, Hebrew and Arabic scripts."},
 
     # ---- history ----
-    {"id": "hist.oldest_civilization", "dims": ("old",), "noun": "civilization",
+    {"id": "hist.oldest_civilization", "dims": ("old", "first"), "noun": "civilization",
      "holder": ("sumer", "sumerians", "mesopotamia"),
      "text": "Sumer, in Mesopotamia (today's southern Iraq), is usually called the oldest civilization: its "
              "first cities, like Uruk and Ur, grew about 6,000 years ago, and its people invented cuneiform "
              "writing around 3200 BC. Ancient Egypt and the Indus Valley followed soon after."},
-    {"id": "hist.oldest_artifact", "dims": ("old",), "noun": "artifact", "holder": ("lomekwi",),
+    {"id": "hist.oldest_artifact", "dims": ("old", "first"), "noun": "artifact", "holder": ("lomekwi",),
      "text": "The oldest known stone tools were found at Lomekwi in Kenya and are about 3.3 million years "
              "old, older than our own genus, Homo, so they were probably made by an earlier human relative. "
              "The oldest known cave paintings, in Indonesia, are more than 45,000 years old."},
-    {"id": "hist.oldest_university", "dims": ("old",), "noun": "university", "where": ("", "earth", "africa"),
+    {"id": "hist.oldest_university", "dims": ("old", "first"), "noun": "university", "where": ("", "earth", "africa"),
      "holder": ("al qarawiyyin", "qarawiyyin"),
      "text": "The University of al-Qarawiyyin in Fez, Morocco, founded in 859 by Fatima al-Fihri, is often "
              "called the oldest university still operating. The University of Bologna, founded in 1088, is "
              "the oldest in Europe, and Oxford is next."},
-    {"id": "hist.oldest_university_europe", "dims": ("old",), "noun": "university", "where": ("europe",),
+    {"id": "hist.oldest_university_europe", "dims": ("old", "first"), "noun": "university", "where": ("europe",),
      "holder": ("bologna",),
      "text": "The University of Bologna in Italy, founded in 1088, is the oldest university in Europe, and "
              "Oxford, where teaching began by 1096, is the oldest in the English-speaking world."},
-    {"id": "hist.oldest_university_uk", "dims": ("old",), "noun": "university", "where": ("uk", "england"),
+    {"id": "hist.oldest_university_uk", "dims": ("old", "first"), "noun": "university", "where": ("uk", "england"),
      "holder": ("oxford",),
      "text": "Oxford is the oldest university in the UK and the English-speaking world, with teaching there "
              "by 1096; Cambridge was founded in 1209 by scholars who left Oxford."},
-    {"id": "hist.oldest_university_us", "dims": ("old",), "noun": "university", "where": ("us",),
+    {"id": "hist.oldest_university_us", "dims": ("old", "first"), "noun": "university", "where": ("us",),
      "holder": ("harvard",),
      "text": "Harvard, founded in 1636 in Cambridge, Massachusetts, is the oldest university in the United "
              "States, followed by the College of William & Mary in 1693."},
-    {"id": "hist.oldest_book", "dims": ("old",), "noun": "book", "holder": ("gilgamesh",),
+    {"id": "hist.oldest_book", "dims": ("old", "first"), "noun": "book", "holder": ("gilgamesh",),
      "text": "The Epic of Gilgamesh, written in ancient Mesopotamia about 4,000 years ago, is the oldest "
              "surviving great story. The oldest printed book with a date is the Diamond Sutra, printed in "
              "China in 868."},
-    {"id": "hist.oldest_novel", "dims": ("old",), "noun": "novel", "holder": ("tale of genji", "genji"),
+    {"id": "hist.oldest_novel", "dims": ("old", "first"), "noun": "novel", "holder": ("tale of genji", "genji"),
      "text": "The Tale of Genji, written by Murasaki Shikibu, a lady of the Japanese court, in the early "
              "1000s, is often called the world's first novel. In English, Robinson Crusoe (1719) is often "
              "named the first."},
@@ -209,7 +209,7 @@ RECORDS = [
      "holder": ("christianity",),
      "text": "Christianity is the largest religion, with about 2.3 billion followers, followed by Islam with "
              "about 2 billion, the fastest growing; Hinduism is third, with about 1.2 billion."},
-    {"id": "hist.oldest_religion", "dims": ("old",), "noun": "religion", "holder": ("hinduism",),
+    {"id": "hist.oldest_religion", "dims": ("old", "first"), "noun": "religion", "holder": ("hinduism",),
      "text": "Hinduism is usually called the oldest religion still practiced, with roots in India going back "
              "about 4,000 years, though it has no single founder. Judaism and Zoroastrianism are also more "
              "than 3,000 years old."},
@@ -238,7 +238,7 @@ RECORDS = [
      "text": "The Mona Lisa, painted by Leonardo da Vinci in the early 1500s, is the most famous painting in "
              "the world. It hangs behind bulletproof glass in the Louvre in Paris, and its fame soared "
              "after it was stolen in 1911."},
-    {"id": "arts.oldest_painting", "dims": ("old",), "noun": "painting", "holder": ("sulawesi",),
+    {"id": "arts.oldest_painting", "dims": ("old", "first"), "noun": "painting", "holder": ("sulawesi",),
      "text": "The oldest known paintings are on cave walls in Sulawesi, Indonesia, showing animals and "
              "people and dated to more than 45,000 years ago. Europe's famous Chauvet and Lascaux caves are "
              "about 36,000 and 17,000 years old."},
