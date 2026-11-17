@@ -21,6 +21,7 @@ COLD = ["cold", "winter", "warmest", "warmth", "freezing", "chilly", "keep me wa
 
 ENTRIES = [
     {"id": "fashion.fabric.hot_weather",
+     "ask": "Are you dressing for a trip or for everyday?",
      "any": FABRIC,
      "also": [HOT, ["best", "good", "which", "what", "recommend*", "should", "coolest", "breathable"]],
      "not": NOT_FABRIC + COLD + SWEAT + ["suit", "suits", "blazer*", "pack*"],
@@ -30,6 +31,7 @@ ENTRIES = [
                  "heat; save moisture-wicking synthetics for sport."]},
 
     {"id": "fashion.fabric.cold_weather",
+     "ask": "Will you be outdoors for long?",
      "any": FABRIC,
      "also": [COLD, ["best", "good", "which", "what", "recommend*", "should", "warmest"]],
      "not": NOT_FABRIC + HOT + SWEAT + ["warm weather", "suit", "suits", "pack*", "shovel*"],

@@ -186,6 +186,7 @@ NOT_WEDDING = ["wedding dress*", "wedding gown*", "bride", "brides", "bridal", "
 
 ENTRIES = [
     {"id": "fashion.occasion.funeral",
+     "ask": "",
      "any": ["funeral", "funerals", "memorial service*", "memorial", "celebration of life", "a wake", "the wake",
              "burial", "graveside service"],
      "also": [GATE],
@@ -207,6 +208,7 @@ ENTRIES = [
                "respectful. Pair it with a white or light shirt or blouse, simple accessories and closed-toe shoes.")]},
 
     {"id": "fashion.occasion.black_tie",
+     "ask": "",
      "any": ["black tie", "white tie", "tuxedo", "tuxedos", "tux", "gala", "galas", "ball gown*", "evening gown*",
              "a ball", "charity ball", "masquerade ball"],
      "also": [GATE],
@@ -216,6 +218,7 @@ ENTRIES = [
      "answers": [_black_tie]},
 
     {"id": "fashion.occasion.formal",
+     "ask": "Is it an evening event?",
      "any": ["formal event*", "formal occasion*", "formal dinner*", "formal party", "formal parties", "formal affair*",
              "formal function*", "formal wear", "formalwear", "formal attire", "formal outfit*", "something formal",
              "dressy event*", "fancy event*", "awards ceremony", "award ceremony", "awards dinner", "banquet*",
@@ -238,6 +241,7 @@ ENTRIES = [
                "invitation says black tie.")]},
 
     {"id": "fashion.occasion.cocktail",
+     "ask": "Is it a daytime or evening event?",
      "any": ["cocktail party", "cocktail parties", "cocktail attire", "cocktail event*", "cocktail hour",
              "semi formal", "semiformal", "dressy casual", "dinner party", "dinner parties", "engagement party",
              "anniversary party", "rehearsal dinner", "evening party", "evening reception"],
@@ -257,6 +261,7 @@ ENTRIES = [
                "skirt or tailored trousers with a silky top, with heels or dressy flats and statement jewelry.")]},
 
     {"id": "fashion.occasion.holiday_party",
+     "ask": "Do you know how dressy it is?",
      "any": ["holiday party", "holiday parties", "christmas party", "christmas parties", "office party",
              "office christmas party", "work party", "work christmas party", "company party", "company holiday party",
              "end of year party", "new year eve", "new years eve", "new year party", "new years party", "nye party"],
@@ -271,6 +276,7 @@ ENTRIES = [
          "blazer or a sparkly or velvet top and smart shoes, or choose tailored trousers instead.", items=SMART_CASUAL)]},
 
     {"id": "fashion.occasion.restaurant",
+     "ask": "Is it for a special occasion?",
      "any": ["fancy restaurant*", "nice restaurant*", "upscale restaurant*", "fine dining", "expensive restaurant*",
              "michelin", "steakhouse"],
      "also": [GATE],
@@ -284,6 +290,7 @@ ENTRIES = [
          "blouse, a blazer and leather shoes, but check the website, since some still require jackets.", items=SMART_CASUAL)]},
 
     {"id": "fashion.occasion.date",
+     "ask": "Where are you going on the date?",
      "any": ["first date", "a date", "date night", "dinner date", "coffee date", "lunch date", "second date",
              "blind date", "our anniversary", "anniversary dinner", "valentine*"],
      "also": [GATE],
@@ -300,6 +307,7 @@ ENTRIES = [
          "fitted knit, clean shoes and a jacket, and go a notch dressier for a fancy restaurant.", items=SMART_CASUAL)]},
 
     {"id": "fashion.occasion.concert",
+     "ask": "Who are you going to see?",
      "any": ["concert", "concerts", "a gig", "music festival*", "festival", "festivals", "rave", "raves",
              "coachella", "glastonbury", "lollapalooza", "rock show", "outdoor show"],
      "also": [GATE],
@@ -315,6 +323,7 @@ ENTRIES = [
          "and comfortable closed-toe shoes you can stand in for hours.", items=SMART_CASUAL)]},
 
     {"id": "fashion.occasion.graduation",
+     "ask": "Is the ceremony indoors or outdoors?",
      "any": ["graduation", "graduations", "graduation ceremony", "commencement", "convocation", "graduation party"],
      "also": [GATE],
      "not": ["interview*", "job*", "office", "gift*", "speech", "cap and gown rental", "decorate"] + NOT_CARE,
@@ -328,6 +337,7 @@ ENTRIES = [
          "button-down, or a dress or skirt and blouse, look more respectful in photos.", items=SMART_CASUAL)]},
 
     {"id": "fashion.occasion.prom",
+     "ask": "Do you have a color in mind?",
      "any": ["prom", "proms", "homecoming", "formal dance", "school dance*", "winter formal", "spring formal",
              "senior ball", "school formal", "military ball"],
      "also": [GATE],
@@ -387,6 +397,7 @@ ENTRIES = [
                  "otherwise; a deeper shade like burgundy or red accessories are a safe middle ground."]},
 
     {"id": "fashion.occasion.religious",
+     "ask": "",
      "any": ["church", "mass", "temple", "mosque", "synagogue", "religious service*", "worship service",
              "bar mitzvah", "bat mitzvah", "christening", "baptism", "first communion", "easter service",
              "sunday service", "gurdwara"],
@@ -402,6 +413,7 @@ ENTRIES = [
          "service or a mosque or temple, trousers or a long skirt with a modest top is the respectful choice.", items=SMART_CASUAL)]},
 
     {"id": "fashion.occasion.daytime",
+     "ask": "Do you know how dressy it is?",
      "any": ["baby shower*", "bridal shower*", "brunch", "garden party", "garden parties", "tea party",
              "afternoon tea", "high tea", "luncheon", "kentucky derby", "derby party", "day party", "picnic"],
      "also": [GATE],
@@ -415,6 +427,7 @@ ENTRIES = [
          "a light blazer and nice flats or loafers.", items=SMART_CASUAL)]},
 
     {"id": "fashion.occasion.night_out",
+     "ask": "Where are you headed?",
      "any": ["night out", "nightclub", "nightclubs", "clubbing", "the club", "a club", "dance club", "bar hopping",
              "girls night", "girls night out", "a bar", "the bar", "rooftop bar", "going out tonight"],
      "also": [GATE],
@@ -429,6 +442,7 @@ ENTRIES = [
          "pair them with a sharp top and leather shoes or boots, and check the dress code.", items=SMART_CASUAL)]},
 
     {"id": "fashion.occasion.party",
+     "ask": "Is there a theme or dress code?",
      "any": ["party", "parties", "birthday party", "house party", "housewarming"],
      "also": [GATE],
      "not": ["costume*", "halloween", "theme*", "themed", "kids party", "child*", "toddler*", "my son", "my daughter",
@@ -443,6 +457,7 @@ ENTRIES = [
          "and clean shoes, or ask the host if it's dressier.", items=SMART_CASUAL)]},
 
     {"id": "fashion.occasion.theater",
+     "ask": "What are you going to see?",
      "any": ["theater", "theatre", "the opera", "opera", "ballet", "symphony", "broadway", "a play", "a musical",
              "the orchestra", "philharmonic", "west end", "classical concert"],
      "also": [GATE],
@@ -458,6 +473,7 @@ ENTRIES = [
          "smart shoes, and dress up more for the opera or an opening night.", items=SMART_CASUAL)]},
 
     {"id": "fashion.occasion.photos",
+     "ask": "Will the photos be indoors or outdoors?",
      "any": ["family photo*", "family picture*", "photo shoot*", "photoshoot*", "photo session*", "headshot*",
              "engagement photo*", "engagement picture*", "picture day", "maternity photo*", "senior photo*",
              "senior picture*", "portrait*", "holiday photo*", "holiday picture*", "christmas photo*",
@@ -472,6 +488,7 @@ ENTRIES = [
                  "focus on your face."]},
 
     {"id": "fashion.occasion.cruise",
+     "ask": "Which cruise line are you sailing with?",
      "any": ["cruise", "cruises", "cruise ship", "formal night", "elegant night", "captain dinner",
              "captain's dinner"],
      "also": [GATE],
@@ -483,6 +500,7 @@ ENTRIES = [
                  "and women a cocktail dress or dressy separates."]},
 
     {"id": "fashion.occasion.golf",
+     "ask": "Is it at a private club?",
      "any": ["golf", "golfing", "golf course*", "driving range"],
      "also": [GATE],
      "not": NOT_CARE + ["golf ball*", "golf club* to buy", "lesson*", "swing", "handicap", "tv", "watch golf"],
@@ -496,6 +514,7 @@ ENTRIES = [
          "with a collared polo and golf shoes or clean soft-soled sneakers.")]},
 
     {"id": "fashion.occasion.court",
+     "ask": "",
      "any": ["court date", "court hearing", "court appearance", "to court", "in court", "jury duty", "courtroom",
              "custody hearing", "traffic court"],
      "also": [GATE],
@@ -510,6 +529,7 @@ ENTRIES = [
          "shirt or blouse, or a modest dress, in dark or neutral colors.")]},
 
     {"id": "fashion.occasion.sports_game",
+     "ask": "Which team are you rooting for?",
      "any": ["football game", "baseball game", "basketball game", "hockey game", "soccer game", "soccer match",
              "football match", "rugby match", "cricket match", "sports game", "ball game", "ballgame", "tailgate",
              "tailgating", "stadium", "nfl game", "nba game", "mlb game", "college game", "the game"],
@@ -523,6 +543,7 @@ ENTRIES = [
                  "day games."]},
 
     {"id": "fashion.occasion.theme_park",
+     "ask": "Which park are you visiting?",
      "any": ["theme park*", "disney*", "disneyland", "disney world", "amusement park*", "universal studios",
              "six flags", "water park*", "fair", "state fair", "zoo", "aquarium"],
      "also": [GATE],
@@ -538,6 +559,7 @@ ENTRIES = [
                  "bag."]},
 
     {"id": "fashion.occasion.family_gathering",
+     "ask": "Is it at someone's home or a restaurant?",
      "any": ["thanksgiving", "family reunion", "family dinner", "family gathering", "meeting her parents",
              "meeting his parents", "meet her parents", "meet his parents", "meeting the parents", "meet the parents",
              "meeting my boyfriend's parents", "meeting my girlfriend's parents", "meet my boyfriend's parents",

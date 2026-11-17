@@ -95,6 +95,7 @@ _BLACK_TIE_OPTIONAL = ("Black tie optional means a tuxedo is welcome but not req
 
 ENTRIES = [
     {"id": "fashion.occasion.gallery",
+     "ask": "",
      "any": ["art gallery", "art galleries", "gallery opening*", "gallery", "galleries", "art opening*", "art show*",
              "art exhibit*", "exhibition opening*", "exhibition", "art fair*", "museum", "museums", "art museum*",
              "art walk", "gallery event*"],
@@ -145,6 +146,7 @@ ENTRIES = [
                  "blanket. How long is the flight?"]},
 
     {"id": "fashion.occasion.western",
+     "ask": "",
      "any": ["rodeo", "rodeos", "country concert*", "country music concert*", "country festival*",
              "country music festival*", "stagecoach", "honky tonk*", "line dancing", "barn dance*", "hoedown*",
              "western theme*", "western themed", "western party", "cowboy theme*", "cowboy party", "stampede",
@@ -155,6 +157,7 @@ ENTRIES = [
      "answers": [_western]},
 
     {"id": "fashion.occasion.quinceanera",
+     "ask": "",
      "any": ["quinceanera*", "quincea era*", "quince", "quinces", "xv party", "sweet 16", "sweet sixteen"],
      "also": [GATE],
      "not": NOT_CARE + ["the birthday girl wear", "my daughter wear", "her dress", "court", "chambelan*",

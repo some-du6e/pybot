@@ -365,7 +365,7 @@ def _dress_better(turn, ctx):
         return ("Fit matters more than price: buy a few versatile basics in neutral colors from Uniqlo, H&M or "
                 "second-hand on ThredUp, Vinted or at thrift stores, then spend a little on a tailor to hem trousers "
                 "and take in shirts. Keep clothes pressed and shoes clean, and one good belt or watch makes "
-                "everything look pricier.")
+                "everything look pricier. What do you wear most days?")
     if ask & {"color", "colors", "colour", "colours"}:
         return ("Neutrals look the most polished, so build around navy, black, gray, white, cream and camel, which "
                 "all mix, then add one accent color you love, like burgundy, olive or soft blue. Outfits in shades "
