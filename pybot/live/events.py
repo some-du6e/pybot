@@ -93,15 +93,28 @@ NEEDS = [
          "lotteries are the cheapest way in.",
      ]},
     {"id": "events.sports",
-     "any": [r"next (?:game|match|fixture|race|fight)", r"when (?:do|does|is|are) (?:the |they |their )?\w+(?: \w+)? (?:play|playing|game|match)",
+     "any": [r"next (?:(?:home|away|big|playoff|league|road|title) )?(?:game|match|fixture|race|fight|bout)", r"when (?:do|does|is|are) (?:the |they |their )?\w+(?: \w+)? (?:play|playing|game|match)",
              r"(?:game|match|fixture)s? (?:schedule|times?|tonight|today|this weekend)", r"who is playing tonight",
              r"(?:what time|when) is (?:the |their )?(?:game|match|kickoff|kick off)", r"their next game",
              r"(?:team|season|league)'?s? schedule", PLAY_NEXT_TEAM],
-     "not": [r"tv", r"channel", r"stream\w*", r"watch", r"school", r"bus", r"train", r"sleep", r"work schedule"],
+     # the score of today's match is a scores ask
+     "not": [r"tv", r"channel", r"stream\w*", r"watch", r"school", r"bus", r"train", r"sleep", r"work schedule",
+             r"scores?", r"who won", r"results?", r"standings"],
      "answers": [
          "I can't see live schedules, but the team's website or app, or the league's site, has the next game time, "
          "the TV channel and tickets. Searching the team's name on Google shows the next game at the top, and team "
          "apps can remind you before kickoff.",
+     ]},
+    {"id": "events.fight_schedule",
+     "any": [r"next (?:big )?(?:ufc |boxing |mma |title )?(?:fight|bout|card|event)", r"when is the (?:big )?(?:fight|bout)",
+             r"what time (?:is|does) the (?:big )?(?:fight|bout|main event|main card)", r"fight night",
+             r"(?:fight|bout|card)s? (?:schedule|tonight|this weekend|this week)"],
+     "also": [[r"boxing", r"boxers?", r"fights?", r"bouts?", r"ufc", r"mma", r"wrestling", r"wwe"]],
+     "not": [r"tv", r"channel", r"stream\w*", r"watch", r"pay per view", r"ppv"],
+     "answers": [
+         "Fight dates are set by the promoter, so the UFC's or the boxing promoter's website and ESPN's fight schedule "
+         "list upcoming cards with start times and where they'll be shown. On a big night the main event often starts "
+         "three or four hours after the first preliminary bout.",
      ]},
     {"id": "events.tv_fight",
      "any": [r"tv", r"channel", r"television", r"stream\w*", r"pay per view", r"ppv", r"watch"],
@@ -117,7 +130,8 @@ NEEDS = [
      "also": [[r"games?", r"match(?:es)?", r"races?", r"super bowl", r"world cup", r"olympics", r"final", r"finals",
                r"playoffs?", r"grand prix", r"series", r"tournaments?", r"championships?", r"grand slams?", r"majors?",
                r"wimbledon", r"us open", r"french open", r"australian open", r"masters", r"fights?", r"bouts?", r"meets?"]],
-     "not": [r"netflix", r"hulu", r"disney", r"prime video"],
+     # "a sports bar to watch the game" wants the bar (places.bar)
+     "not": [r"netflix", r"hulu", r"disney", r"prime video", r"bars?", r"pubs?", r"places? to watch"],
      "answers": [
          "TV rights vary by country and season, so the league's or event's official website lists the channel and "
          "streaming service, and searching the game on Google usually shows where it's on. Without cable, the "
@@ -125,7 +139,9 @@ NEEDS = [
      ]},
     {"id": "events.scores",
      "any": [r"who (?:won|is winning)", r"final score", r"scores?", r"results?", r"standings", r"league table",
-             r"how(?: did| are| were|'re) the \w+(?: \w+)? (?:do|doing|doin)"],
+             r"how(?: did| are| were|'re) the \w+(?: \w+)? (?:do|doing|doin)",
+             r"who is (?:leading|top of|on top of|first in) (?:the )?(?:\w+ )?(?:league|division|conference|table|standings|group)",
+             r"in first place", r"top of the (?:league|table|standings|division|conference)"],
      "not": [r"credit score", r"test", r"exam", r"sat", r"blood", r"election", r"radio"] + _AWARDS + _CONTESTS,
      "answers": [
          "I can't see live scores, but ESPN, BBC Sport or the league's own app has live scores, results and "
@@ -156,7 +172,7 @@ NEEDS = [
      "any": [MATCHUP],
      "not": [r"halftime", r"half time", r"sing\w*", r"perform\w*", r"anthem"],
      "answers": [
-         "I can't see this season's results, but the league's official site or app, ESPN or BBC Sport show the "
+         "I can't see this season's results, but the league's or tournament's official site or app, ESPN or BBC Sport show the "
          "bracket and who has made it through, and searching the event's name on Google shows the matchup, date and "
          "TV channel at the top.",
      ]},

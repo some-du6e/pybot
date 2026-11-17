@@ -69,7 +69,8 @@ _NAMED_TEAMS = frozenset(["twins"])
 # Router words for modules/live.py, so "How are the Lakers doing?", "Who made the finals?" and "Who
 # got voted off?" reach the live module.
 KEYWORDS = _TEAMS | frozenset("""doing doin did final finals series cup playoffs championship voted eliminated
-                                 nominated nominees nominations winner winners finale""".split())
+                                 nominated nominees nominations winner winners finale league leading division
+                                 conference""".split())
 _SPORT = re.compile(r"(?:^| )(?:games?|match(?:es)?|season|playoffs?|postseason|league|standings|tournament|series"
                     r"|finals?|championship|conference|division|fans?|scores?|won|win|wins|lost|lose|beat"
                     r"|football|soccer|baseball|basketball|hockey|nfl|nba|mlb|nhl|mls|rugby|cricket)(?= |$|\?)")

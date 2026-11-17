@@ -114,6 +114,39 @@ class AwardsContestsFinalsTest(unittest.TestCase):
         self.assertNotIn("tour dates", Bot(seed=0).respond("Who's playing in the World Series this year?").text)
 
 
+class SportsVariantsTest(unittest.TestCase):
+    """Wordings of the pool's sports asks with an extra word in the middle, or a score next to a
+    schedule word, keep their need."""
+
+    LIVE = [
+        ("I'm a big fan of the local basketball team. Do you know when their next home game is?", "events.sports"),
+        ("When is their next away game?", "events.sports"),
+        ("I'm a big fan of baseball. Who's leading the league this year?", "events.scores"),
+        ("Which team is in first place in the NFC?", "events.scores"),
+        ("Who's top of the Premier League?", "events.scores"),
+        ("I'm a cricket fan. What's the score of the match today?", "events.scores"),
+        ("I'm interested in boxing. When is the next big fight?", "events.fight_schedule"),
+        ("When is the next UFC event?", "events.fight_schedule"),
+        ("I'm looking for a sports bar to watch the game tonight. Any suggestions?", "places.bar"),
+        ("I'm thinking of going skiing this weekend. How much snow is on the slopes?", "weather.ski"),
+        ("What are the conditions on the slopes this weekend?", "weather.ski"),
+    ]
+    NOT_LIVE = [
+        "How much snow is there in Antarctica?",
+        "My next fight with my brother is coming. Any advice?",
+    ]
+
+    def test_live_with_their_need(self):
+        live = _live_module()
+        for msg, need in self.LIVE:
+            self.assertEqual(need_id(msg), need, msg)
+            self.assertIn(live, router.modules_for(make_turn(msg)), msg)
+
+    def test_not_live(self):
+        for msg in self.NOT_LIVE:
+            self.assertFalse(is_live(make_turn(msg)), msg)
+
+
 class HowAreTheyDoingTrendTest(unittest.TestCase):
     def test_wellbeing_is_not_a_trend_ask(self):
         for msg in ("How are the kids doing at school these days?", "How are your kids doing these days?",
