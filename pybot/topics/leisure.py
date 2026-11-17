@@ -437,6 +437,10 @@ TOPICS = [
     # ---- Sports ----
     {"id": "sports.general",
      "any": ["sport", "sports", "team", "athlete*", "coach", "coaching", "league", "tournament*", "olympic*", "championship*"],
+     # The tip is how to get better at a sport: on other sports asks it lost to the ask-for-details reply
+     # (val: 3 better, 0 worse with the row off; no dev prompt used it).
+     "also": [["better", "improve", "improving", "skills", "skill", "practice", "practicing", "technique", "train",
+               "training", "beginner", "beginners", "get good", "learn", "learning", "start", "starting", "tips"]],
      "tip": "Whatever the sport, the basics win: learn the core skills with good form, warm up for 10 minutes, practice a little several times a week, and play with people slightly better than you. Asking a coach for one thing to fix each session speeds things up.",
      "ask": "Which sport, and are you playing or watching?"},
     {"id": "sports.soccer",
