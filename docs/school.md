@@ -170,3 +170,9 @@ tennis" and "the key to happiness" for object terms.
 - None of this moved a dev or val reply (eval +0.000 three times, 0 changed): the val climate row
   (12% on 3 prompts) asks something else. It merged with one dev fix (the part that makes food
   now answers "The leaves." first, 0.70 to 0.75) and is breadth for gold.
+
+`pybot/knowledge/school/nutrients.py` answers what each nutrient does in the body ("what does iron do for your body?",
+"what is zinc used for?", "why do we need carbs?"): carbs, fat, vitamins A, B, B12, C, D, E and K, folate, calcium,
+iron, potassium, magnesium, zinc, sodium, iodine and omega-3. Sources, amounts, deficiency, supplements and treating an
+illness are other asks and stay out; minerals with other senses (an iron) need a body or diet word. Protein stays
+`school.health.why_protein`, which now also takes "used for" and "function" asks.
