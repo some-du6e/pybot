@@ -189,6 +189,20 @@ ENTRIES = [
                  "cheers for more, and they come back. Today it's almost always planned and on the setlist, so the "
                  "headliner often saves its biggest hit for it. The word is French for 'again'."],
      "ask": ""},
+    {"id": "ent.stage_facts.general_admission",
+     "any": ["general admission", "ga ticket*", "ga floor", "ga pit", "ga standing", "standing ticket*",
+             "floor ticket*", "floor seats", "pit ticket*"],
+     "also": [["what is", "what are", "what does", "mean", "means", "meaning", "how does", "how do", "difference",
+               "worth", "vs", "versus", "better", "or seated", "or seats", "or a seat"],
+              ["concert", "concerts", "gig", "gigs", "show", "shows", "festival*", "tour", "band", "arena*",
+               "stadium*", "ticket", "tickets", "floor", "pit", "standing"]],
+     "not": ["museum*", "zoo*", "aquarium*", "theme park*", "amusement park*", "college", "university", "school",
+             "hospital"],
+     "weight": 0.2,  # over the live module's tickets reply (0.85)
+     "answers": ["General admission means no assigned seat or spot: usually a standing floor in front of the stage, "
+                 "where whoever gets there first stands closest. It's the best way to get near the band if you "
+                 "line up before doors open, while a reserved seat lets you arrive late and sit down."],
+     "ask": ""},
     {"id": "ent.stage_facts.soundcheck",
      "any": ["soundcheck", "soundchecks", "sound check", "sound checks"],
      "weight": 0.1,

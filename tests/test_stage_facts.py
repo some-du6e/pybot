@@ -22,6 +22,8 @@ HITS = [
     ("Why does the band always leave and come back for an encore?", "setlist"),
     ("How much do bands make on tour?", "ticket money"),
     ("What's the biggest concert tour ever?", "Eras Tour"),
+    ("I'm going to a concert. What is general admission?", "standing floor"),
+    ("Is a GA floor ticket better than a seat for a rock concert?", "standing floor"),
     ("How do singers prepare for a world tour?", "setlist"),
     ("My dad keeps talking about Woodstock. What was it?", "1969"),
     ("Just how big is Walt Disney World?", "25,000 acres"),
@@ -43,6 +45,7 @@ MISSES = [
     ("What should be our first board game as a family?", "Senet"),
     ("I'm thinking of buying a Buick Encore. Is it reliable?", "setlist"),
     ("I'm going to a concert. What can I expect from a concert?", "ticket money"),
+    ("What is general admission at the zoo?", "standing floor"),
 ]
 
 
