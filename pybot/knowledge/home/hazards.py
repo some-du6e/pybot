@@ -42,7 +42,10 @@ ENTRIES = [
      "not": ["pool table", "car pool*", "carpool*", "gene pool", "after eating", "eat", "chlorine", "swim lesson*",
              "learn to swim", "public pool*", "hotel pool*", "community pool*", "ocean", "beach", "lake", "game*",
              "workout*", "exercise*", "laps", "clean*", "ph", "swim with", "swimming with", "cold", "flu", "sick",
-             "infection", "ear", "ears", "pregnan*", "period", "contact lens*", "surgery", "sunburn", "rash"],
+             "infection", "ear", "ears", "pregnan*", "period", "contact lens*", "surgery", "sunburn", "rash",
+             "swim safely", "when swimming", "while swimming", "go swimming", "going swimming", "swimming laps",
+             "swim laps", "learning to swim", "swimming lessons", "swim class*", "swim team", "swimmer*", "diving",
+             "dive", "after a game", "after playing", "recovery", "sore", "muscle*", "athlete*", "training"],
      "answers": ["Put a fence at least 1.2 meters (4 feet) high on all four sides, separating the pool from the house, "
                  "with a self-closing, self-latching gate; that one step prevents most child drownings. Add a door or "
                  "pool alarm and a rigid safety cover, take toys out of the water when you're done, and name one "

@@ -47,6 +47,29 @@ Answers live in `pybot/knowledge/home/`, one file per kind of household ask (tas
   ORGANIZE). ORGANIZE leaves out "store", "neat" and "where do I start" on purpose: "how should I store
   herbs in the kitchen" is not an organizing ask.
 
+Depth files (task #39), for asks the breadth files above leave open:
+
+- `security.py`: monitored or DIY alarms, camera features, wired or wireless, camera subscriptions, do
+  cameras deter, smart lock safety, front and sliding doors, windows, garage doors, safes, package theft,
+  renter-friendly security, after a break-in.
+- `hazards.py`: bath time with small children, water heater temperature, pools and hot tubs, hidden leaks
+  and leak sensors, electrical warning signs, extension cords, carbon monoxide symptoms, fire escape
+  plans, radon, lead paint, asbestos, furniture tip-overs, medicine storage, first aid kits, candles,
+  ladders, power outages.
+- `hvac.py`: service schedules, duct cleaning, MERV ratings, the outdoor unit, an AC leaking or icing up,
+  lifespans, warning signs, closing vents, heat pump care, smells when the heat comes on.
+- `noises.py`: dryer, dishwasher, water heater, pipes (water hammer), furnace, AC, freezer, microwave,
+  ceiling fan and house noises, cause first.
+- `furniture_care.py`: water rings, scratches, polish, greasy cabinets, leather, candle wax, sticky
+  residue, sun fading, refinishing, antiques, outdoor furniture, protecting floors.
+- `routines.py`: a second how-often table for things `_HOW_OFTEN` lacks (mattresses, pillows, duvets,
+  shower curtains, curtains, chimneys, humidifiers, filters and more; it outranks the cleaning.py table
+  by 0.02 so the narrower thing wins), cleaning supplies, vinegar, homemade cleaner, bathtubs, toilets,
+  mirrors, cleaning order, motivation.
+- `decluttering.py`: Swedish death cleaning, where decluttered things go, selling used things, books,
+  staying clutter-free, parents downsizing, organizer costs, minimalism.
+- `spaces.py`: cables, photo libraries, going paperless, bedrooms.
+
 Elsewhere: lists of kinds and options ("What types of mattresses are there?") are `LISTS` rows in
 `pybot/knowledge/lists/home.py` (examples module); X-vs-Y asks are `pybot/compare/home_life.py`;
 topic-fallback texts are the `home.*` topics in `pybot/topics/home_life.py`; family stays (in-laws,
@@ -72,6 +95,13 @@ grandparents) are `family.visit.*`. `tests/probes_home.py` holds 127 invented pr
 - After the first merge, about 150 more entries (batches of invented problems, cleaning, appliances,
   choosing things) changed no dev or val reply at all: no false positives on 1198 unseen prompts, but
   also no val Home prompt about those asks. Breadth here is for gold; val Home is mostly other asks.
+- An `also` group that repeats a word from the `any` phrase is one signal, not two: "stay organized" with
+  also "organiz*" took "staying organized with my schoolwork", and "minimalis*" with also "tips" took
+  "minimalist packing". Make the second group name the home (room, house, closet) and guard school and
+  travel words.
+- Other areas' rows grab home asks through a shared word: coffee-origin rows took "refinish a coffee
+  table", the laptop-noise row took "ceiling fan clicking", the leftovers row took "freezer food in a
+  power outage". A `not` phrase in that row's own list fixes it.
 - Run `swarm eval` only after `git rebase main`: on a stale branch the deltas count main's newer wins
   as your losses.
 
