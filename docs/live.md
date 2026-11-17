@@ -48,3 +48,7 @@ that `KEYWORDS` in the module covers it). Never put a time, price, date or local
   events, places) are area defaults and lose to any specific need, so a broad pattern like "where
   can I get" belongs there, not in a specific need where its length would win ties.
 - A pattern must not end in a space: `_rx` adds a word-end lookahead, so it would never match.
+
+Order tracking needs a parcel word: "track my order / package / parcel" and "tracking number" are live
+(`shop.order`), but "track my steps / runs / progress / calories" is a fitness or apps ask and stays with
+those modules (understanding/live.py and live/shopping.py, task #40: one val reply better).

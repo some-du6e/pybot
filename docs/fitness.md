@@ -14,11 +14,12 @@ Knowledge files in `pybot/knowledge/fitness/`, one per sub-topic:
 | `cardio.py` | good cardio in general, low-impact options (bad knees, seniors), HIIT sessions, fun ways to exercise, endurance, benefits of swimming, cycling, walking and strength training, class types |
 | `running.py` | form, breathing, side stitches, how often and how far, pace, shoes, clothes, eating before and after, warm-up, stretch before or after, heat and cold, coming back, clubs, hills, stamina, speed, heavy legs, treadmill or outside |
 | `injuries.py` | shin splints, runner's knee, IT band, plantar fasciitis, Achilles, blisters, running with bad knees, staying injury-free (running, lifting, in general), coming back after an injury |
-| `weight.py` | how long a goal takes (from the user's own number), belly and spot fat, plateaus, calories, best exercise, a weekly routine, walking, running or not running, hunger, what to eat, carbs, counting calories, losing fat while building muscle, losing it fast, intermittent fasting, how much cardio, motivation, metabolism |
+| `weight.py` | how long a goal takes (from the user's own number), belly and spot fat, plateaus, calories, best exercise, a weekly routine, walking, running or not running, hunger, what to eat, carbs, counting calories, losing fat while building muscle, losing it fast, intermittent fasting, how much cardio, motivation, metabolism, weigh-ins, apps, whether to join a gym |
 | `muscle.py` | protein (from the user's own weight), protein powder, creatine, how long results take, gaining weight when skinny, how often to lift, building muscle without a gym, heavy or light, bulky, cardio while building, eating before and after a workout |
 | `recovery.py` | rest days, overtraining, exercising with a cold, recovering faster, warming up before lifting, tired after work or after a workout, hydration, evening workouts and sleep |
 | `teams.py` | joining an adult team or league, being a good teammate, team sports for beginners |
-| `motivation.py` | getting back in shape after having a baby |
+| `motivation.py` | getting a partner or friend to exercise with you, tracking progress |
+| `pregnancy.py` | exercise while pregnant, getting back in shape after a baby |
 
 `_shared.py` holds `EXERCISE` (an `also` group without bare "fit", "train" or "routine"), `PAIN`
 (a `not` list for injury and health questions) and `is_yesno(turn)`.
