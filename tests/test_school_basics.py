@@ -197,6 +197,42 @@ class SchoolBasicsTest(unittest.TestCase):
             c = ask(msg)
             self.assertTrue((c.note or "").endswith(":" + term), "%r -> %s" % (msg, c.note))
 
+    # ---- set-shaped asks: time, measurement, objects, body, community ----
+    def test_time_and_measurement(self):
+        self.lands("school.time.daylight_saving", ["Why do we have daylight saving time?"])
+        self.lands("school.time.read_clock", ["How do I read an analog clock?", "Can you teach me how to tell time?"])
+        self.lands("school.time.february_short", ["Why does February only have 28 days?"])
+        self.lands("school.measure.temperature", ["What unit is used to measure temperature?"])
+        self.lands("school.measure.weight", ["How do you measure weight?"])
+        self.lands("school.measure.volume", ["How is the volume of a liquid measured?"])
+
+    def test_more_science(self):
+        self.lands("school.space.rockets", ["How do rockets work?", "How does a rocket get to space?"])
+        self.lands("school.space.moon_craters", ["Why does the Moon have craters?"])
+        self.lands("school.space.astronaut_training", ["I'm interested in astronauts. How do they train?"])
+        self.lands("school.chemistry.rust", ["Why does iron rust?"])
+        self.lands("school.colors.mixing", ["What happens when you mix blue and yellow?", "How do you make purple paint?"])
+        self.lands("school.health.largest_organ", ["What is the largest organ in the body?"])
+        self.lands("school.health.why_protein", ["Why is protein important?"])
+        self.lands("school.health.fiber_foods", ["What foods are high in fiber?"])
+        self.lands("school.health.why_exercise", ["Why is exercise good for you?"])
+        self.lands("school.community.why_volunteer", ["Why is volunteering important?"])
+
+    def test_more_terms(self):
+        for msg, term in [("What is a hole punch used for?", "hole punch"), ("What is a lamp used for?", "lamp"),
+                          ("What is a key used for?", "key"), ("What is a hanger used for?", "hanger"),
+                          ("What is a teapot used for?", "teapot"), ("What is a cooler used for?", "cooler"),
+                          ("What is a comb used for?", "comb"), ("What is a pot used for?", "pot"),
+                          ("What is a wallet used for?", "wallet"), ("What does a city council do?", "city council"),
+                          ("What is ultraviolet light?", "ultraviolet light"), ("What is a meteor shower?", "meteor shower"),
+                          ("What is a rural community?", "rural area"), ("What are minerals?", "mineral")]:
+            c = ask(msg)
+            self.assertTrue((c.note or "").endswith(":" + term), "%r -> %s" % (msg, c.note))
+        for msg in ["What is a match in tennis?", "What is the key to happiness?", "What is a fan?",
+                    "What is the clipboard on my computer?", "What makes the sky blue?"]:
+            c = ask(msg)
+            self.assertFalse((c.note or "").startswith(("glossary.use:", "school.colors")), "%r -> %s" % (msg, c.note))
+
     # ---- near misses: other areas keep their replies ----
     def test_near_misses(self):
         self.avoids("school.", [

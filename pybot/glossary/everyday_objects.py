@@ -112,9 +112,6 @@ TERMS = [
             "cloth.",
      "use": "A whiteboard is used in classrooms and offices for writing lessons, notes, plans and diagrams that can "
             "be wiped off and redone."},
-    {"term": "protractor",
-     "def": "A protractor is a half-circle or full-circle measuring tool marked in degrees from 0 to 180 or 360.",
-     "use": "A protractor is used to measure and draw angles in degrees, for example in geometry homework."},
     {"term": "compass for drawing circles", "aka": ["drawing compass", "pair of compasses"],
      "def": "A drawing compass is a tool with two hinged legs, one with a sharp point and one holding a pencil.",
      "use": "A drawing compass is used to draw circles and arcs: you fix the point in the center and swing the "

@@ -125,4 +125,55 @@ ENTRIES = [
                  "through touch, from hands, door handles and shared toys to your eyes, nose or mouth; through food or "
                  "water that isn't clean; and through bites from insects like mosquitoes. Washing hands and covering "
                  "coughs block the most common routes."]},
+
+    # ---- body and nutrition ----
+    {"id": "school.health.largest_organ",
+     "any": ["largest organ", "biggest organ", "heaviest organ", "organ is the largest", "organ is the biggest"],
+     "answers": ["The skin is the largest organ of the human body, covering about 2 square meters (22 square feet) in "
+                 "an adult and making up about 16% of body weight. It protects you from germs, keeps water in and "
+                 "helps control your temperature; the liver is the largest organ inside the body."]},
+    {"id": "school.health.why_protein",
+     "any": ["protein", "proteins"],
+     "also": [["why", "important", "importance", "what does", "what do", "need", "good for", "purpose", "role"]],
+     "not": ["powder*", "shake*", "bar", "bars", "how much", "how many grams", "too much", "vegan", "vegetarian",
+             "muscle gain", "bulk*", "workout", "gym", "dog", "cat", "pet", "plant based", "breakfast", "snack*"],
+     "answers": ["Protein is your body's building material: it builds and repairs muscles, bones, skin and hair, makes "
+                 "enzymes and hormones, and helps your immune system fight germs. Good sources are meat, fish, eggs, "
+                 "beans, lentils, nuts, milk, yogurt and tofu."]},
+    {"id": "school.health.fiber_foods",
+     "any": ["high in fiber", "high in fibre", "rich in fiber", "rich in fibre", "full of fiber", "lots of fiber",
+             "foods with fiber", "foods with fibre", "fiber rich", "fibre rich", "good sources of fiber",
+             "sources of fiber", "sources of fibre", "high fiber", "high fibre", "fiber foods", "fibre foods"],
+     "not": ["dog", "cat", "pet", "baby", "toddler"],
+     "answers": ["Foods high in fiber include beans, lentils and chickpeas, whole grains like oats, brown rice and "
+                 "whole-wheat bread, fruits such as raspberries, pears and apples with the skin on, vegetables like "
+                 "broccoli, carrots and peas, and nuts and seeds such as almonds and chia seeds."]},
+    {"id": "school.health.why_fiber",
+     "any": ["fiber", "fibre", "dietary fiber"],
+     "also": [["why", "important", "importance", "what does", "need", "good for", "purpose"]],
+     "not": ["fiber optic*", "fibre optic*", "internet", "broadband", "dog", "cat", "pet", "fabric", "clothes",
+             "high in", "rich in", "sources of", "supplement*", "how much"],
+     "answers": ["Fiber is the part of plant foods your body can't digest, and that's exactly why it helps: it keeps "
+                 "food moving through your gut and prevents constipation, keeps you full for longer, feeds the "
+                 "helpful bacteria in your intestines and helps control blood sugar and cholesterol."]},
+    {"id": "school.health.why_exercise",
+     "any": ["exercise", "exercising", "physical activity", "being active", "staying active", "keeping active",
+             "working out"],
+     "also": [["why", "important", "importance", "benefit", "benefits", "good for you", "good for us",
+               "good for your", "good for our", "good for kids", "good for children", "what does"]],
+     "not": ["dog", "dogs", "cat", "cats", "puppy", "pet", "pets", "eye", "eyes", "brain exercise*", "writing",
+             "breathing exercise*", "team building", "after eating", "before bed", "pregnan*", "injur*", "sore",
+             "stretch*", "warm up", "how much", "how often", "how long", "when", "morning or", "best time"],
+     "answers": ["Exercise makes your heart and lungs stronger, builds muscles and bones, helps you keep a healthy "
+                 "weight and lowers the risk of diseases like heart disease and type 2 diabetes. It also lifts your "
+                 "mood, gives you more energy and helps you sleep; kids need about an hour of activity a day and "
+                 "adults at least 150 minutes a week."]},
+    {"id": "school.community.why_volunteer",
+     "any": ["volunteer", "volunteering", "volunteers", "community service"],
+     "also": [["why", "important", "importance", "benefit", "benefits", "good for", "reasons", "what is", "what does"]],
+     "not": ["where", "near me", "opportunit*", "sign up", "how do i", "how can i", "find", "abroad", "resume",
+             "hours required", "firefighter*"],
+     "answers": ["Volunteering helps people and causes that need it, from food banks and animal shelters to park "
+                 "cleanups, and it makes communities stronger. It's good for volunteers too: you learn new skills, meet "
+                 "people, feel happier and gain experience that counts on school and job applications."]},
 ]
