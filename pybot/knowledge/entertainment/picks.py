@@ -93,6 +93,11 @@ _TV_GENRES = [
     (("legal", "lawyer*", "courtroom"), "Great legal shows are Suits, Better Call Saul, The Good Wife, The Lincoln "
                                         "Lawyer and How to Get Away with Murder."),
     (("superhero*",), "The best superhero series are The Boys, Invincible, Daredevil, Loki, WandaVision and Peacemaker."),
+    (("zombie*", "post apocalyptic", "apocalypse"), "The best zombie and end-of-the-world shows are The Last of Us, The "
+                                                    "Walking Dead, Kingdom, All of Us Are Dead, Black Summer and "
+                                                    "Station Eleven."),
+    (("thriller*", "suspense*", "psychological"), "Gripping thriller series include Bodyguard, The Night Agent, "
+                                                  "Mindhunter, Mr. Robot, Sharp Objects, You and Dark."),
     (("sci fi", "science fiction", "scifi", "space"), "Great sci-fi shows are Severance, Black Mirror, The Expanse, "
                                                       "Andor, Dark, Silo, Fallout and Stranger Things."),
     (("fantasy", "dragons", "magic"), "Top fantasy series are Game of Thrones, House of the Dragon, Arcane, The Witcher, "
@@ -116,6 +121,19 @@ _TV_GENRES = [
                           "Us and This Is Us."),
 ]
 _TV_GENRE_WORDS = [w for names, _ in _TV_GENRES for w in names]
+# Words of an ask for picks ("any good sitcoms?", "what should I watch?", "I'm in the mood for a thriller").
+_PICK_ASK = ["good", "best", "great", "top", "popular", "recommend*", "suggest*", "suggestion*", "idea", "ideas",
+             "to watch", "to binge", "binge*", "worth watching", "should i watch", "should we watch", "can i watch",
+             "can we watch", "watch next", "what to watch", "love", "loved", "like", "liked", "favorite*",
+             "favourite*", "must see", "must watch", "new show*", "new series", "looking for", "in the mood",
+             "list", "classic*", "acclaimed", "fun", "fan of", "into", "enjoy", "what are some", "are there any"]
+# The TV set, the law, history lessons and drama in someone's life are not genres.
+_NOT_TV_GENRE = ["noise*", "sound*", "smell*", "remote", "screen", "screens", "picture quality", "flicker*", "broken",
+                 "hdmi", "wifi", "wi fi", "volume", "is it legal", "legally", "illegal", "legal to", "history of",
+                 "drama at", "drama in my", "drama with", "deal with", "dealing with", "avoid", "handle", "handling",
+                 "drama queen", "drama free", "no drama", "friend drama", "relationship drama", "school drama",
+                 "office drama", "work drama", "drama class*", "drama club*", "drama school*", "drama teacher*",
+                 "drama student*", "drama therapy"]
 
 
 def _tv_genre(turn, ctx):
@@ -152,15 +170,17 @@ def _platform(turn, ctx):
 
 
 ENTRIES += [
+    # The second group is the ask for picks; it lifts a genre list (0.67) over the plain TV list (examples, 0.62).
     {"id": "ent.picks.tv_by_genre",
      "any": _TV_GENRE_WORDS,
      "also": [["tv show*", "shows", "series", "tv", "sitcom*", "docuseries", "a show", "show to watch", "show to binge",
-               "binge", "k drama*", "korean drama*"]],
+               "binge", "k drama*", "korean drama*", "drama", "dramas", "miniseries", "mini series"],
+              _PICK_ASK],
      "not": ["movie", "movies", "film", "films", "book", "books", "novel*", "podcast*", "game", "games", "song*",
              "anime", "reality", "documentar*", "cooking", "talk show*", "game show*", "kids", "children", "teen*",
              "family", "fashion show*", "art show*", "trade show*", "car show*", "dog show*", "show me", "tv stand*",
              "tv mount*", "smart tv*", "magic show*", "comedy club*", "stand up", "standup", "comedian*", "tickets",
-             "tonight", "expect", "first time", "alone", "by myself", "live comedy"],
+             "tonight", "expect", "first time", "alone", "by myself", "live comedy"] + _NOT_TV_GENRE,
      "answers": [_tv_genre],
      "ask": "Do you want something light or something gripping?"},
     {"id": "ent.picks.games_by_platform",

@@ -226,6 +226,7 @@ ENTRIES = [
              "wholesome", "feeling down", "feeling sad", "feeling low", "bad day"],
      "also": [_WATCH],
      "not": ["cry", "make me cry", "sad movie*", "tearjerker*", "game*", "song*", "music"],
+     "weight": 0.08,  # over the plain film list (examples, 0.60)
      "answers": ["Try Paddington 2, The Princess Bride, Little Miss Sunshine, School of Rock, Mamma Mia!, The "
                  "Intouchables or Chef: warm, funny and impossible to watch without smiling. For a series, Ted Lasso "
                  "and Schitt's Creek are pure comfort."]},

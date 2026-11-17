@@ -139,7 +139,8 @@ _TV = [
      "Shows with short episodes of about 20 to 30 minutes are Abbott Elementary, Brooklyn Nine-Nine, Schitt's Creek, "
      "Fleabag, What We Do in the Shadows, Only Murders in the Building and The Bear, and Bluey episodes are just 7 "
      "minutes."),
-    (("limited series", "mini series", "miniseries", "one season", "single season"),
+    (("limited series", "mini series", "miniseries", "one season", "single season", "short series", "short show",
+      "in a weekend", "in one weekend", "over a weekend", "in a day or two", "quick binge", "quick to finish"),
      "Great limited series are Chernobyl, The Queen's Gambit, Band of Brothers, Mare of Easttown, Adolescence, Baby "
      "Reindeer, Normal People and Beef."),
     (("british", "uk shows", "english shows", "bbc"),
@@ -515,7 +516,8 @@ ENTRIES = [
      "ask": "Which console or platform do you play on?"},
     {"id": "ent.qualified.tv",
      "any": _rows(_TV),
-     "also": [["tv show*", "tv series", "shows", "show", "series", "sitcom*", "to binge", "binge watch*", "tv"], _LISTY],
+     "also": [["tv show*", "tv series", "shows", "show", "series", "sitcom*", "to binge", "binge watch*", "tv",
+               "miniseries", "mini series", "limited series"], _LISTY],
      "not": _NOT_ABOUT + ["movie*", "film*", "book*", "podcast*", "game*", "talk show*", "game show*", "cooking show*",
                           "reality", "kids show*", "for kids", "toddler*", "car show*", "dog show*", "fashion show*",
                           "magic show*", "comedy show*", "stand up", "broadway", "musical*", "concert*"],

@@ -118,6 +118,9 @@ _ROWS = [
                        "english learners", "esl"],
      "Films with clear everyday English are great for learners: Toy Story, Finding Nemo, The Devil Wears Prada, "
      "Forrest Gump, The King's Speech, Notting Hill and Harry Potter. Watch with English subtitles on."),
+    ("thrillers", ["thriller*", "suspense", "suspenseful", "edge of my seat", "edge of your seat"],
+     "Great thrillers include Se7en, Gone Girl, The Silence of the Lambs, Prisoners, Zodiac, Rear Window, No Country "
+     "for Old Men and Nightcrawler. For something lighter, try North by Northwest or Knives Out."),
     ("war", ["war movie*", "war film*", "about war", "world war", "wwii", "ww2", "vietnam war"],
      "Great war films include Saving Private Ryan, Dunkirk, 1917, Apocalypse Now, Platoon, Full Metal Jacket, Black "
      "Hawk Down and All Quiet on the Western Front."),
@@ -282,12 +285,29 @@ def _like(turn, ctx):
 _NOT = ["horror*", "scary", "christmas", "disney", "pixar", "documentar*", "anime", "date night", "rom com*", "romcom*",
         "kids", "children", "family", "toddler*", "watch tonight", "streaming service*"]
 
+# Rows that name a genre, subject, place, era or language. Weighted to 0.67 so they beat the plain crowd-pleaser
+# lists of the examples module (0.60 to 0.64) that would otherwise answer "a good war movie" with any film.
+_KINDS = ("set_in_paris", "set_in_new_york", "set_in_london", "set_in_italy", "set_in_japan", "friendship",
+          "true_story", "decade_50s", "decade_60s", "decade_70s", "decade_80s", "decade_90s", "decade_2000s",
+          "decade_2010s", "best_picture", "foreign", "french", "korean", "japanese", "italian", "spanish", "indian",
+          "german", "chinese", "british", "war", "sports", "musicals", "underrated", "coming_of_age", "time_travel",
+          "dogs", "space", "heist", "plot_twist", "inspiring", "thrillers")
+# "I'm in my 60s" is an age, not a decade of films.
+_NOT_AGE = ["in my", "in our", "in his", "in her", "in their", "years old", "year old"]
+
+
+def _not(rid):
+    if rid in ("free_to_watch", "where_to_stream"):
+        return ["horror*", "scary"] + (["free", "for free", "without paying"] if rid == "where_to_stream" else [])
+    return _NOT + (_NOT_AGE if rid.startswith("decade_") else [])
+
+
 ENTRIES = [
     {"id": "ent.movie_lists." + rid,
      "any": phrases,
      "also": [_FILM],
-     "not": _NOT if rid not in ("free_to_watch", "where_to_stream") else (
-         ["horror*", "scary"] + (["free", "for free", "without paying"] if rid == "where_to_stream" else [])),
+     "not": _not(rid),
+     "weight": 0.08 if rid in _KINDS else 0.0,
      "answers": [answer]}
     for rid, phrases, answer in _ROWS
 ] + [
