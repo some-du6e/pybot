@@ -20,7 +20,7 @@ Aspect keys are the names in ASPECTS below plus "overview" (used when the ask is
 "Any tips?", "Can you help me plan?", or a bare "I'm off to Bali next week!"). More cells live in
 CELL_FILES as CELLS = {place id: {aspect: text}}: practical_*.py (tipping, plugs, water, driving,
 dress, meals, money, timezone, seasonal sights...), trip_styles.py (kids, hidden gems, romantic,
-theme parks, shopping) and places_more.py (beaches, packing, flight times, transit). A missing
+theme parks, shopping), places_more.py (beaches, packing, flight times, transit) and history_sites.py. A missing
 aspect takes the nearest ancestor's cell (rome -> italy), then a FALLBACK neighbor that mentions
 the topic (crafts -> souvenirs, car -> a getting-around cell about cars); otherwise the module
 stands down. Two places in a time-zone ask get a computed difference (knowledge/travel/time_zones.py).
@@ -33,7 +33,7 @@ to other modules, and so are comparisons between two places.
 import re
 
 from ..core.types import Candidate
-from ..knowledge.travel import (places_africa_oceania, places_americas, places_asia, places_europe,
+from ..knowledge.travel import (history_sites, places_africa_oceania, places_americas, places_asia, places_europe,
                                 practical_africa_oceania, practical_americas, practical_asia, practical_europe,
                                 places_more, planning, time_zones, trip_styles)
 from ..understanding.normalize import normalize
@@ -43,7 +43,7 @@ TABLES = (places_europe, places_asia, places_americas, places_africa_oceania)
 # practical ones (tipping, plugs, tap water, driving, dress codes, meal times, seasonal sights...)
 # trip styles (family, off the beaten path, romantic, theme parks) and gap fills (beaches, packing).
 CELL_FILES = (practical_europe, practical_asia, practical_americas, practical_africa_oceania, trip_styles, places_more,
-              planning)
+              planning, history_sites)
 
 # Religious sites, for dress-code asks ("what should I wear to the temples?").
 _SACRED = (r"(temples?|church(es)?|mosques?|shrines?|cathedrals?|basilicas?|monaster(y|ies)|religious (sites?|places"
@@ -168,6 +168,16 @@ ASPECTS = [
                    r"(know|remember|keep in mind|be aware of|tips?|advice|rules) (about |for |before |when )"
                    r"(visiting|going to|going into|entering|touring|i visit|we visit|you visit) (a |the |any |some )?"
                    r"(\w+ )?" + _SACRED]),
+    # Historic sights: "What castles should I see in Scotland?", "historical sites in Rome", "educational
+    # travel". Named anywhere in the message it also takes over a plain attractions ask (see STYLES).
+    # Not other histories (natural history museums, art history, family or credit history), nor the
+    # sight's own story ("Who built Edinburgh Castle?", see _HISTORY_FACT).
+    ("history", [r"(?<!family )(?<!art )(?<!natural )(?<!credit )(?<!medical )(?<!search )(?<!browsing )"
+                 r"(?<!browser )(?<!travel )(?<!booking )(?<!order )(?<!flight )histor(y|ic|ical|ically)"
+                 r"(?! (hotels?|inns?|restaurants?|cafes?|bars?|pubs?|b ?& ?bs?)\b)",
+                 r"educational", r"heritage", r"castles?(?! hotels?)", r"ruins(?! (my|our|the|it|your|every))",
+                 r"ancient", r"medieval", r"archaeolog\w*", r"(?<!caesars )(?<!crystal )palaces?", r"battlefields?",
+                 r"forts", r"fortress(es)?", r"citadels?", r"world war (i|ii|one|two|1|2)", r"wwii", r"ww2"]),
     ("culture", [r"cultur\w*", r"immers\w*", r"like a local", r"live like", r"authentic", r"traditions?",
                  r"traditional (experiences?|activities|things)", r"local life", r"festivals?", r"meet locals"]),
     ("language", [r"languages?", r"phrases?",
@@ -279,6 +289,7 @@ FALLBACK = {
     "shopping": [("souvenirs", r"\b(markets?|shops?|stores?|malls?|bazaars?|souks?|streets?|districts?)\b")],
     "romantic": [("attractions", None)],
     "theme_parks": [("kids", _PARK_WORDS), ("attractions", _PARK_WORDS)],
+    "history": [("attractions", None)],
 }
 _FALLBACK_RX = {a: [(b, re.compile(rx, re.I) if rx else None) for b, rx in pairs] for a, pairs in FALLBACK.items()}
 
@@ -288,12 +299,22 @@ SEASONAL = ("aurora", "blossoms", "foliage", "monsoon")
 # Trip styles named anywhere in the ask win over the plainer aspect they come with: "What are some
 # family-friendly attractions?" wants the kids cell, "any hidden gems worth seeing?" the off-the-
 # beaten-path one. Without a kids cell the attractions cell still answers (FALLBACK).
-STYLES = (("theme_parks", ("attractions", "culture", "kids")), ("shopping", ("attractions",)), ("hidden", ("attractions", "beaches", "daytrips", "culture")),
-          ("kids", ("attractions", "culture")), ("romantic", ("attractions", "culture")))
+STYLES = (("theme_parks", ("attractions", "culture", "kids")), ("shopping", ("attractions",)),
+          ("hidden", ("attractions", "beaches", "daytrips", "culture", "history")),
+          ("kids", ("attractions", "culture", "history")), ("romantic", ("attractions", "culture")),
+          ("history", ("attractions",)))
 # Kids count anywhere in the message ("We're taking the kids to Hawaii. What should we do?"), and a
 # bare ask ("Any tips?") with kids in it gets the kids cell. A bare ask otherwise takes its aspect from
 # the rest of the message without the styles, so "...the kids love the beach. Which ones?" is beaches.
-_STYLE_ANYWHERE = frozenset(("kids", "romantic"))
+# History counts anywhere too: "I love history. What should I see in Rome?" wants the historic sights.
+_STYLE_ANYWHERE = frozenset(("kids", "romantic", "history"))
+# A history ask must be about going to see things, not the place's past as a school topic ("Tell me
+# about the history of Rome"), and not a fact about one sight ("When was Edinburgh Castle built?").
+_HISTORY_SEE = re.compile(r"\b(visit\w*|see|seeing|sights?|sites?|places|spots|landmarks?|castles?|ruins|palaces?"
+                          r"|museums?|forts|battlefields?|tours?|explor\w*|go|going|travel\w*|trip|trips|vacation"
+                          r"|holiday|tourists?|educational|recommend\w*|suggest\w*|must)\b")
+_HISTORY_FACT = re.compile(r"\b(oldest|first|who (built|founded|ruled|lived|designed)|when (was|were|did)|how old"
+                           r"|what year|built in|founded in|why (was|were|did)|how (was|were|did) .+ (built|made))\b")
 
 # Asks that only ever mean a trip, so the place may sit anywhere in the message.
 TRIP_ASPECTS = frozenset(("best_time", "stay", "souvenirs", "crafts", "daytrips", "islands", "flight_time", "plugs",
@@ -602,8 +623,11 @@ class TravelDestinations(object):
                 aspect = find_aspect(turn.text, _PLAIN)
             if aspect is None and list_bare:
                 aspect = next((name for name, rx in _CONTEXT_NOUNS if rx.search(turn.text)), None)
+        history_ok = (trip or bool(_HISTORY_SEE.search(focus))) and not _HISTORY_FACT.search(focus)
         for style, plain in STYLES:
             anywhere = style in _STYLE_ANYWHERE
+            if style == "history" and not history_ok:
+                continue
             if (aspect in plain or (aspect is None and bare and anywhere)) \
                     and find_aspect(turn.text if anywhere else focus, (style,)):
                 aspect = style
@@ -613,6 +637,8 @@ class TravelDestinations(object):
             aspect = find_aspect(focus, ("crafts", "souvenirs")) or aspect
         if aspect is not None:
             if not (trip or in_focus or aspect in TRIP_ASPECTS or aspect in PRACTICAL_ASPECTS):
+                return []
+            if aspect == "history" and not history_ok:
                 return []
             if (aspect == "best_time" or aspect in SEASONAL) and _CAUSE_FOCUS.search(focus) \
                     and not _TRIP_IN_ASK.search(focus):
