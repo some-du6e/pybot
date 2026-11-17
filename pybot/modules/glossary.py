@@ -165,7 +165,8 @@ _QUALIFIER = re.compile(r" (?:in|on|at|during|within|when|while|inside|among|for
 # "What is the time/the weather/the matter" are not definition questions.
 _NOT_AFTER_THE = frozenset(("time", "weather", "matter", "date", "day", "temperature", "forecast", "score", "news",
                             "point", "answer", "problem", "deal", "plan", "catch", "rush", "difference", "price",
-                            "cost", "population", "capital", "result", "word", "story"))
+                            "cost", "population", "capital", "result", "word", "story", "year", "month",
+                            "week"))
 # "I'm riding the bus every day now. What's the etiquette?" asks for that place's manners, not what
 # etiquette means: with "the", the definition only backs up answers that know the place (0.5, below
 # transport_modes cells and knowledge entries about it, above the ask-for-details fallback).
@@ -241,13 +242,16 @@ def _plurals(phrase):
 
 
 class _Term(object):
-    __slots__ = ("term", "definition", "use", "sense")
+    __slots__ = ("term", "definition", "use", "sense", "exact")
 
     def __init__(self, raw):
         self.term = raw["term"]
         self.definition = raw["def"]
         self.use = raw.get("use", "")
         self.sense = frozenset(normalize(w) for w in raw.get("sense", ()))
+        # Answers only the name as asked, never after a qualifier or generic last word was dropped:
+        # "a day on Mars" and "spring training" are not "day" and "spring".
+        self.exact = bool(raw.get("exact"))
 
 
 class Glossary(object):
@@ -332,12 +336,12 @@ class Glossary(object):
                 return None, 0.0
             if head:
                 t = self._pick(head, wordset)
-                if t:
+                if t and not t.exact:
                     return t, (_SITUATIONAL_SCORE if had_the and head in _SITUATIONAL else 0.74)
         m = _HEAD_NOUN.search(s)
         if m and m.start() > 0:
             t = self._pick(s[:m.start()], wordset)
-            if t:
+            if t and not t.exact:
                 return t, 0.74
         if " and " in s:
             left, right = s.split(" and ", 1)

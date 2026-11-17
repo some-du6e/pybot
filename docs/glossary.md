@@ -61,6 +61,12 @@ Add an entry to the table for its subject (keep files under about 50 KB, split b
   appear most wins; an entry without `sense` is the default. One-word names with only
   sense-tagged entries answer nothing without context ("What is a virus?").
 - `tests/test_glossary.py` checks that no name has two default entries.
+- `"exact": True`: the entry answers only its name as asked, never after a qualifier or a generic
+  last word was dropped. Units of time and seasons use it, so "a day on Mars", "spring training"
+  and "summer programs" do not get the Earth day or the season.
+- A leading "word", "term" or "phrase" is dropped only after "the" ("the word serendipity") and
+  only when no name starts there ("the word processor"). Without "the" it is part of the name:
+  "a word cloud", "word of mouth", "a term paper" (glossary/word_compounds.py, task #344).
 - Do not copy dev prompts or references; write the definition in your own words.
 - Symbol asks ("What do cherry blossoms symbolize in Japan?", "Why is Diwali so important to
   Hindus?", "asked what sakura represent") use mode `symbol`: whole names only (no qualifier

@@ -249,7 +249,7 @@ class GlossaryNearMisses(unittest.TestCase):
 
 class GlossaryData(unittest.TestCase):
     def test_tables_are_well_formed(self):
-        allowed = {"term", "aka", "def", "use", "sense", "no_plural"}
+        allowed = {"term", "aka", "def", "use", "sense", "no_plural", "exact"}
         for mod in registry.data_modules("pybot.glossary"):
             for raw in getattr(mod, "TERMS", ()):
                 self.assertTrue(set(raw) <= allowed, raw.get("term"))
