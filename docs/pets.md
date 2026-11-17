@@ -14,6 +14,11 @@ Where pet replies come from, in the order the arbiter usually ranks them:
   has a cat, dog and generic wording (`by_species`), and OTHER_PETS (`words.py`) vetoes "pet food
   for my hamster". Weights sit just above pet_species' cat cells (0.70 when the ask names the cat).
   They moved 0 dev and 2 val replies (val +0.05): these shapes are rare in dev and val.
+- `pybot/knowledge/pets/cat_gear.py`: the cat side of `dog_gear.py` (litter brands and odor, box
+  types, self-cleaning boxes, carriers and carrier training, fountains and drinking more, harness
+  walks, beds, bowls, feeders, cameras, trackers, cat flaps). Product asks need a SHOP word, and
+  litter box problems ("stopped using it") stay with `cats.py`. Before it, "a good brand of cat
+  litter" got cat food brands (pet_species reads "brand" first and finds no product).
 - `pybot/knowledge/lists/family_pets.py`: "popular X" lists for the examples module (breeds,
   brands, toys, supplies), about 0.54 to 0.64.
 - `pybot/topics/home_life.py` and `pets_worries.py`: fallback topic rows (0.05), one tip per
