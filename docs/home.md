@@ -105,6 +105,10 @@ grandparents) are `family.visit.*`. `tests/probes_home.py` holds 127 invented pr
   new flooring; backsplashes, recaulking, regrouting, faucets, light fixtures, kitchen, bathroom and basement
   remodels; flat-pack, bookshelves, raised beds, decks and deck stain, DIY project ideas). One cell per aspect:
   how, start, prep, plan, tools, which, time, cost, budget, mistakes, diy, nodrill, worth, often, ideas, yesno.
+- `projects_more.py`: new kitchen cabinets, kitchen islands, removing a wall, garage and attic conversions, sheds,
+  patios, switches and outlets, toilets, ceiling fans (time and cost; steps stay with the appliance entry),
+  painting paneling, soundproofing a music room, home additions, and home renovations in general (where to start,
+  value at resale, budget, mistakes, time, living through it; DIY-or-pro stays with compare).
 - `rooms.py`, `rooms_more.py`: ROOMS rows with one cell per goal: renter, calm, cozy, bigger, brighter, shared,
   comfort, storage, organize, quiet, kids, pets, shade, update, functional, private, decorate, budget, small.
 
@@ -121,6 +125,9 @@ wet or dry rooms, raised-bed steps, renting in general. Probes and near misses: 
   covers ("How long should I wait between coats?" after "I'm painting my bedroom"). Most probe misses were
   that check catching a harmless word (inside, around, something, a color, "for video calls"): add the word
   to `_FILLER` or the row's `words` rather than a new trigger.
+- Job answers to advice asks close with the fallback topic's follow-up question, as knowledge answers do ("What
+  kind of walls and paint finish are you using?"), but never the area default ("Which room or project are you
+  working on?"), and room answers get none: both would ask what the user just said.
 - "Comfortable" is a goal of its own: cozy in a bedroom or guest room, ergonomic in a home office, where the
   warm-lamp cozy cell lost a val reply until `comfort` deferred to home.room.home_office.
 - Both val losses were a room cell replacing a dedicated entry. Before submitting, list the probes where the
