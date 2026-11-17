@@ -5,10 +5,9 @@ drink to unwind, caffeine and anxiety, forgetfulness and focus, and appetite los
 Each entry needs a stress word (`also`), so a headache or stomach ache alone stays with the
 symptom entries. Stress and sleep belong to the sleep entries (docs/health.md)."""
 
-from ._shared import KIDS, OTHER_SENSE, PETS, SLEEP, has, is_yesno
+from ._shared import KIDS, OTHER_SENSE, PETS, SLEEP, STRESS_WORDS, has, is_yesno
 
-STRESS = ["stress", "stressed", "stressful", "stressed out", "anxious", "anxiety", "overwhelm*", "worried",
-          "worrying", "nervous", "tense"]
+STRESS = STRESS_WORDS
 
 
 def _effects(turn, ctx):

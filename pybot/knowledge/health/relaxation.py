@@ -6,9 +6,9 @@ best massage for stress, weighted blankets, and time in nature.
 health.relaxation; "what is progressive muscle relaxation?" to the glossary. Massage guns and
 sore muscles are fitness recovery, essential oils around pets are pet safety."""
 
-from ._shared import KIDS, PETS, STRESSED, is_yesno
+from ._shared import KIDS, PETS, STRESS_WORDS, is_yesno
 
-CALM = STRESSED + ["relax*", "calm*", "unwind*", "sooth*", "mood", "tension", "de stress", "destress"]
+CALM = STRESS_WORDS + ["relax*", "calm*", "unwind*", "sooth*", "mood", "tension", "de stress", "destress"]
 
 
 def _aroma(turn, ctx):
@@ -105,7 +105,7 @@ ENTRIES = [
      "any": ["nature", "green space*", "forest*", "the woods", "in the park", "to the park", "a park", "outdoors",
              "fresh air", "time outside", "go outside", "going outside", "get outside", "getting outside",
              "spend time outside", "spending time outside"],
-     "also": [STRESSED + ["mental health", "mood", "wellbeing", "well being"]],
+     "also": [STRESS_WORDS + ["mental health", "mood", "wellbeing", "well being"]],
      "not": PETS + KIDS + ["camping", "trip*", "travel*", "vacation*", "holiday*", "documentar*", "photograph*",
                            "driving", "drive", "traffic", "commute", "national park*", "theme park*",
                            "parking", "nature of", "human nature", "second nature", "my nature", "by nature",

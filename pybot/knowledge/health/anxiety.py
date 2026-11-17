@@ -7,7 +7,7 @@ Anxiety words also fit exams, interviews, pets and work, which have their own en
 higher there or are kept out with `not` lists. Definitions ("what is a panic attack?") belong to
 the glossary, sleep asks ("my mind races at night") to the sleep entries."""
 
-from ._shared import KIDS, OTHER_SENSE, PETS, SLEEP, STRESSED, has, is_yesno
+from ._shared import KIDS, OTHER_SENSE, PETS, SLEEP, STRESS_WORDS, STRESSED, has, is_yesno
 
 HELP = ["how", "tips", "advice", "ways", "help", "what can i do", "what should i do", "any ideas", "suggest*",
         "recommend*", "manage", "managing", "cope", "coping", "deal with", "dealing with", "handle", "handling",
@@ -136,7 +136,7 @@ ENTRIES = [
     {"id": "health.anxiety.heart_racing",
      "any": ["heart rac*", "racing heart", "heart pound*", "pounding heart", "palpitation*", "heart beating fast",
              "heart beats fast", "heart beating so fast", "heart is beating"],
-     "also": [STRESSED],
+     "also": [STRESS_WORDS + ["panic*"]],
      "not": PETS + KIDS + ["exercise*", "workout*", "running", "caffeine", "coffee", "energy drink*", "pregnan*"],
      "answers": ["A racing heart is a normal part of the stress response, since adrenaline speeds everything up, and "
                  "slow breathing with a long out-breath usually settles it within a few minutes. See a doctor if it "

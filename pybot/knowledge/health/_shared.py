@@ -1,7 +1,8 @@
 """Word lists and helpers shared by the health knowledge files (no ENTRIES here, so the knowledge
 module skips it).
 
-STRESSED is an `also` group: the user feels stressed, anxious or on edge. OTHER_SENSE is a `not`
+STRESSED is an `also` group: the user feels stressed, anxious or on edge; STRESS_WORDS is the
+strict form for entries whose own triggers are common words (a trip, plants, a headache). OTHER_SENSE is a `not`
 list for stress in its other senses ("which syllable is stressed", "a stress fracture").
 PETS and KIDS keep advice written for the user away from messages about a pet's or a child's
 nerves, which have entries of their own (pets.dogs.anxiety, family.*).
@@ -10,6 +11,11 @@ nerves, which have entries of their own (pets.dogs.anxiety, family.*).
 STRESSED = ["stress", "stressed", "stressful", "stressing", "stressed out", "overwhelm*", "anxious", "anxiety",
             "nervous", "worried", "worrying", "tense", "on edge", "panic*", "burned out", "burnt out", "burnout",
             "frazzled", "wound up", "uptight", "freaking out", "freak out", "upset"]
+
+# STRESSED without worried, nervous, upset and panic: "I'm worried about the rain" or "nervous about my
+# flight" is not a stressed user asking for a way to de-stress, so method and effect entries gate on this.
+STRESS_WORDS = ["stress", "stressed", "stressful", "stressing", "stressed out", "overwhelm*", "anxious", "anxiety",
+                "tense", "on edge", "burned out", "burnt out", "burnout", "frazzled", "wound up", "uptight"]
 
 MEDITATE = ["meditat*", "mindfulness"]
 

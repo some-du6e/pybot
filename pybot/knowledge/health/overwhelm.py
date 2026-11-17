@@ -4,7 +4,7 @@ An overwhelming workload belongs to work.stress.overwhelmed, homework to the edu
 clutter to home.declutter and saying no to a boss or coworker to work.balance.say_no; those
 name their setting and score higher, or are kept out with `not` lists."""
 
-from ._shared import KIDS, PETS, STRESSED
+from ._shared import KIDS, PETS, STRESS_WORDS
 
 START = ["where do i start", "where to start", "where do i begin", "where to begin", "how do i start",
          "get organized", "getting organized", "get organised", "prioritize", "prioritise", "too much to do",
@@ -28,7 +28,8 @@ ENTRIES = [
      "any": ["say no", "saying no", "set boundaries", "setting boundaries", "people pleas*", "too many commitments",
              "overcommit*", "spread too thin", "stretched too thin", "stretched thin", "always say yes",
              "can not say no"],
-     "also": [STRESSED + ["tired", "exhausted", "too much", "drained", "people", "friends", "family", "everyone"]],
+     "also": [STRESS_WORDS + ["tired", "exhausted", "too much", "drained", "people", "friends", "family",
+                              "everyone"]],
      "not": PETS + KIDS + ["my boss", "manager", "coworker*", "colleague*", "at work", "my job", "workload",
                            "extra work", "toddler", "teen*", "drugs", "alcohol", "peer pressure", "salesperson",
                            "telemarketer*"],

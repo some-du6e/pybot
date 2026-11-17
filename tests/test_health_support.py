@@ -95,6 +95,12 @@ NEAR_MISSES = [
     "My toddler isn't eating much. Should I worry?",
     "How do I say no to my boss without sounding rude?",
     "I'm overwhelmed with homework. Where do I start?",
+    # "worried about X" is everyday worry about a thing, not a stressed user asking how to de-stress
+    "I'm going on a trip to the coast and I'm worried about the rain. Will it ruin the beach days?",
+    "I'm worried about getting a pet because of my allergies. Any advice?",
+    "I'm worried about my headaches. Should I see a doctor?",
+    "I'm worried my memory is getting worse as I age. Is that normal?",
+    "I'm nervous about my first spa visit. What should I wear?",
 ]
 
 

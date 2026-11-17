@@ -9,9 +9,9 @@ Yoga, exercise, tai chi, dancing, meditation, music, calming teas and relaxing h
 entries or list rows of their own (fitness.*, sports, health.meditation.*, music.relaxing,
 food.drinks.tea_for, hobby.relaxing)."""
 
-from ._shared import KIDS, OTHER_SENSE, PETS, STRESSED, has, is_verdict_ask
+from ._shared import KIDS, OTHER_SENSE, PETS, STRESS_WORDS, has, is_verdict_ask
 
-CALM = STRESSED + ["relax*", "calm*", "unwind*", "destress", "de stress", "soothing", "stress relief",
+CALM = STRESS_WORDS + ["relax*", "calm*", "unwind*", "destress", "de stress", "soothing", "stress relief",
                    "mental health", "self care", "wind down"]
 
 
@@ -176,7 +176,7 @@ ENTRIES = [
                            "budget", "where should i go", "destination*", "flight*", "flying", "plane", "airport",
                            "jet lag", "after my vacation", "after vacation", "back from", "back to work",
                            "time off", "day off", "mental health day", "travel insurance", "visa*", "passport*",
-                           "solo"],
+                           "solo", "weather", "rain", "forecast", "storm*", "planning a trip", "plan a trip"],
      "answers": [_verdict(
          "Yes, a real break helps: studies find stress drops during a vacation and the benefit lasts a few weeks "
          "afterward, longer if you fully switch off from work email. Even a long weekend somewhere quiet or a "
