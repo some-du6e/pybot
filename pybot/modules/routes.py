@@ -26,6 +26,15 @@ _RAIL = frozenset(("train", "trains", "rail", "railway", "railroad", "amtrak", "
 _BUS = frozenset(("bus", "buses", "coach", "greyhound", "flixbus", "megabus"))
 _DRIVE = frozenset(("drive", "driving", "drove", "road", "roads", "route", "routes", "highway", "highways",
                     "interstate", "interstates", "freeway", "freeways", "car", "trip"))
+# Mail and freight take their own time, not the drive's or the flight's ("How long does a package take
+# from New York to LA?"), and a trip by bike, on foot or by boat is not a drive.
+_CARGO = frozenset(("package", "packages", "parcel", "parcels", "letter", "letters", "mail", "mailing", "mailed",
+                    "shipping", "shipped", "ship", "ships", "postage", "usps", "fedex", "dhl", "freight", "delivery",
+                    "deliveries", "deliver", "delivered"))
+_NOT_DRIVEN = frozenset(("bike", "bikes", "biking", "bicycle", "bicycling", "cycle", "cycling", "walk", "walking",
+                         "walked", "hike", "hiking", "run", "running", "jog", "jogging", "swim", "swimming", "sail",
+                         "sailing", "boat", "ferry", "ferries", "cruise", "kayak", "canoe", "horseback"))
+_DRIVEN = frozenset(("drive", "driving", "drove", "car"))
 _ROUTE_ASK = re.compile(r"\b(roads?|routes?|highways?|interstates?|freeways?|which way|what way|best way|directions"
                         r"|how (do|should|would|can) (i|we) (drive|get)|go via|go through|pass through|which states"
                         r"|what states|take the)\b")
@@ -372,6 +381,8 @@ class Routes(object):
         if not asked and ("?" in text or _OTHER_ASK.search(focus)):
             return []
         words = turn.wordset
+        if words & _CARGO:
+            return []
         if words & _RAIL and not words & _FLY:
             if not time_ask:
                 return []
@@ -387,7 +398,7 @@ class Routes(object):
                 return []
             answer = fly(*pair)
             return [Candidate(answer, SCORE_FLIGHT, self.name, "flight")] if answer else []
-        if not (words & _DRIVE or time_ask):
+        if not (words & _DRIVE or time_ask) or (words & _NOT_DRIVEN and not words & _DRIVEN):
             return []
         found = drive(*pair)
         if not found:

@@ -45,7 +45,12 @@ class RoutesTest(unittest.TestCase):
                     "I'm flying from Chicago to Tokyo next month. Any tips for the long flight?",
                     "We're driving from Boston to New York with two kids. Any tips?",
                     "I'm moving from Florida to Texas. What's the best route?",
-                    "My friend Tracy drove from my house to the mall. How long should that take?"):
+                    "My friend Tracy drove from my house to the mall. How long should that take?",
+                    # Not a drive: by bike, on foot, by boat, or mail and freight.
+                    "How many days would it take to cycle from Seattle to San Francisco?",
+                    "How long would it take to walk from Dallas to Houston?",
+                    "How long does a parcel take to get from Chicago to Miami?",
+                    "How long does shipping take from Los Angeles to Seattle?"):
             c = ask(msg)
             self.assertNotEqual(c.module, "routes", "%s -> %s" % (msg, c.note))
 
