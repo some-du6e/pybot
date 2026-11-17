@@ -392,15 +392,16 @@ class TransportModes(object):
             return []
         modes = set(mid for _, _, mid in found)
         comparison = turn.qtype == "comparison" and len(modes) > 1
+        lane_rule = bool(_LANE_RULE.search(text)) and not _SAFE_WORD.search(text)
         for aspect, direct in order:
-            if aspect == "safety" and _HEALTH.search(text):
-                return []
-            if aspect in ("safety", "rules") and _LANE_RULE.search(text) and not _SAFE_WORD.search(text):
+            if aspect == "safety" and (_HEALTH.search(text) or lane_rule):
                 return []
             reply = None
             for mid in _ranked(turn, found, focus_ids, aspect):
                 if aspect in GENERIC and mid not in focus_ids and self._trip(turn, found, mid):
                     return []
+                if lane_rule and aspect == "rules" and mid != "carpool":
+                    continue
                 reply, used = _cell(_BY_ID[mid], aspect, focus if from_focus else text)
                 if reply is not None:
                     break
