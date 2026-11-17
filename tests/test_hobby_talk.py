@@ -153,6 +153,37 @@ class GearSkillTest(unittest.TestCase):
                 self.assertEqual(note(msg), want)
 
 
+class InstrumentTest(unittest.TestCase):
+    def test_instrument_facets(self):
+        for msg, want in [
+            ("I just bought my first guitar. Which chords should I start with?", "hobby.guitar.first"),
+            ("I've been practicing violin for a month. Is it hard to get good?", "hobby.violin.hard"),
+            ("I'm teaching myself piano. How long until I can play real pieces?", "hobby.piano.time"),
+            ("I got a ukulele for my birthday. What songs are good for beginners?", "hobby.ukulele.first"),
+            ("I want to get into DJing. What gear do I need?", "hobby.dj.supplies"),
+            ("I've taken up the drums. Do I need a real kit at home?", "hobby.drums.supplies"),
+            ("I'm curious about the cello. What do you think?", "hobby.cello.take"),
+            ("I play bass in a garage band. What should I practice?", "hobby.bass_guitar.practice"),
+            ("I'd like to understand music theory. How do I begin?", "hobby.music_theory.start"),
+        ]:
+            with self.subTest(msg=msg):
+                self.assertEqual(note(msg), want)
+
+    def test_instrument_skills(self):
+        for msg, want in [
+            ("I started guitar last week and my fingertips hurt. Is that normal?", "hobby.skill.guitar.sore_fingers"),
+            ("I'm learning bass. How do I read tabs?", "hobby.skill.guitar.tabs"),
+            ("I sing in a church choir. How can I reach high notes?", "hobby.skill.singing.high_notes"),
+            ("I get really nervous playing piano in front of people. Any tips?", "hobby.skill.music.stage_fright"),
+            ("I want to write a song for my girlfriend. How do I write lyrics?", "hobby.skill.songwriting.lyrics"),
+            ("I'm getting into drawing, but I struggle with faces. Any advice?", "hobby.skill.drawing.faces_named"),
+            ("I crochet every evening and my wrists hurt. What can I do?", "hobby.skill.crafts.hand_pain"),
+            ("I made a batch of soy candles. How long should they cure?", "hobby.candle_making.time"),
+        ]:
+            with self.subTest(msg=msg):
+                self.assertEqual(note(msg), want)
+
+
 class NearMissTest(unittest.TestCase):
     def test_other_areas_keep_their_asks(self):
         for msg in [
@@ -183,6 +214,10 @@ class NearMissTest(unittest.TestCase):
             "How should I store my tax records?",
             "Where can I buy stamps?",
             "What do you think about flu shots?",
+            "What are some good champagne flutes?",
+            "Should we hire a DJ for the office party?",
+            "I love photography. My dog keeps barking at night. Any advice?",
+            "How do I get more bass out of my car speakers?",
         ]:
             with self.subTest(msg=msg):
                 self.assertNotEqual(reply(msg).module, "hobby_talk", msg)

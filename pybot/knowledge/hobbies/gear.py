@@ -89,17 +89,17 @@ GEAR = [
      "text": "Not at first: most beginners learn on a studio's wheels and kiln, and hand-building with air-dry clay "
              "needs neither. If you get hooked, a tabletop wheel costs a few hundred dollars, and many studios fire "
              "members' pieces for a small fee."},
-    {"id": "music.guitar", "hobby": ["instrument", "songwriting", "music_making", "creative"], "alone": True,
+    {"id": "music.guitar", "hobby": ["instrument", "guitar", "songwriting", "music_making", "creative"], "alone": True,
      "names": ["guitar", "guitars", "acoustic guitar", "electric guitar", "beginner guitar"],
      "text": "Great beginner acoustic guitars are the Yamaha FG800, the Fender CD-60S and the Epiphone DR-100, around "
              "$130 to $250. For electric, a Squier Stratocaster or Yamaha Pacifica with a small practice amp is a "
              "classic start. Have a music shop set it up so the strings are low and easy to press."},
-    {"id": "music.keyboard", "hobby": ["instrument", "songwriting", "music_making"],
+    {"id": "music.keyboard", "hobby": ["instrument", "piano", "songwriting", "music_making"],
      "names": ["keyboard", "keyboards", "digital piano", "digital pianos", "piano keyboard"],
      "text": "If you can, get a digital piano with 88 weighted keys, like the Yamaha P-145, Casio CDP-S110 or Roland "
              "FP-10, for about $400 to $600. A 61-key portable keyboard from Yamaha or Casio for $100 to $200 is fine "
              "for casual playing, and add a sustain pedal."},
-    {"id": "music.ukulele", "hobby": ["instrument", "songwriting"], "alone": True,
+    {"id": "music.ukulele", "hobby": ["instrument", "ukulele", "songwriting"], "alone": True,
      "names": ["ukulele", "ukuleles", "uke"],
      "text": "A soprano or concert ukulele from Kala, Lanikai or Cordoba for about $50 to $100 is a great start; concert "
              "size is roomier for adult hands. Add a clip-on tuner, and expect new nylon strings to need retuning for "

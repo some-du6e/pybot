@@ -56,7 +56,7 @@ _PRONOUN = frozenset(("", "it", "this", "that", "they", "these", "those", "one",
 # learn?" are other questions.
 _ADJ = (r"(?:really |very |pretty |actually |a )?(?:good|great|fun|nice|worthwhile|rewarding|enjoyable|interesting|"
         r"cool|wise|smart|decent|relaxing|creative|fulfilling|therapeutic|calming)")
-_FIT = (r"(?: (?:hobby|idea|choice|option|one|pick|fit|activity|pastime|start|thing|"
+_FIT = (r"(?: (?:hobby|idea|choice|option|one|pick|fit|activity|pastime|start|thing|instrument|craft|skill|"
         r"way to (?:relax|unwind|spend (?:my |your )?(?:free |spare )?time|be creative|meet people|start)|"
         r"place to start))?(?: to (?:try|learn|start|pick up|take up|get into|do))?"
         r"(?: for (?:me|a beginner|beginners|someone like me|adults|a newbie|a complete beginner))?")
@@ -92,8 +92,8 @@ _FACETS = (
         r"(?:need|have to buy|need to buy|need to get|buy|get)\b(?! (?:to )?" + _MAKE + r"\b)"
         r"|\b(?:supplies|materials|tools|equipment|gear|starter kit|kit) (?:do i need|i need|for (?:a )?beginners?|"
         r"to (?:get started|start|begin))\b"
-        r"|\bdo i (?:really )?need (?:a |an |any |special |expensive |my own |to buy (?:a |an )?)?\w+(?: \w+)?"
-        r"(?: to (?:start|begin|get started))? \?$"
+        r"|\bdo i (?:really )?need (?:a |an |any |special |expensive |my own |to buy (?:a |an )?)?\w+(?: \w+){0,3}"
+        r" \?$"
         r"|\bneed to (?:buy|get) to (?:start|begin|get started)\b|\bshopping list\b")),
     ("phone", re.compile(
         r"\b(?:can|could|should) i (?:just |really )?(?:use|start with|shoot with|learn on|learn with|stick with|"
@@ -122,7 +122,12 @@ _FACETS = (
         r"|\bwhat (?:to|should i) " + _MAKE + r" first\b"
         r"|\b(?:good|easy|simple|fun|nice) (?:subjects?|things?|ideas?|scenes?|objects?) (?:to|for) " + _MAKE + r"\b"
         r"|\b(?:subjects?|ideas?) (?:for|to) (?:painting|drawing|sketching|photograph\w*)\b"
-        r"|\bwhat to " + _MAKE + r"\b|\b(?:painting|drawing|sketching|craft|diy) (?:ideas|projects)\b")),
+        r"|\bwhat to " + _MAKE + r"\b|\b(?:painting|drawing|sketching|craft|diy) (?:ideas|projects)\b"
+        r"|\b(?:what|which) (?:\w+ ){0,2}(?:songs?|chords?|pieces?|tunes?|riffs?) (?:should|can|could|do|would) "
+        r"(?:i|beginners?|a beginner) (?:learn|play|start with|practi[cs]e|try)\b"
+        r"|\b(?:easy|simple|beginner|first|good|basic) (?:\w+ )?(?:songs?|chords?|pieces?|tunes?|riffs?)\b"
+        r"|\b(?:songs?|chords?|pieces?|tunes?|riffs?) (?:that )?(?:are |is )?(?:good|easy|best|great|fun) (?:for|to start)\b"
+        r"|\b(?:songs?|chords?|pieces?|tunes?) (?:for|to start) (?:a )?(?:beginners?|novices?)\b")),
     ("famous", re.compile(
         r"\b(?:famous|well known|greatest|best known|most influential|iconic|legendary) (?:painters?|artists?|"
         r"paintings?|photographers?|photos|photographs|works|potters|guitarists|pianists|musicians|writers|authors|"
@@ -134,8 +139,12 @@ _FACETS = (
     ("techniques", re.compile(
         r"\btechniques?\b|\b(?:basic|beginner|essential|main) (?:skills|strokes|stitches|methods)\b"
         r"|\bwhat (?:stitches|strokes|knots|methods) should i (?:learn|know)\b")),
+    ("practice", re.compile(
+        r"\bwhat should i practi[cs]e\b|\bpracti[cs]e (?:routine|schedule|plan)\b"
+        r"|\bpracti[cs]e (?:more )?(?:effectively|efficiently|better|smarter)\b"
+        r"|\bhow (?:should|do|can) i (?:structure my )?practi[cs]e\b(?! (?:for|before))")),
     ("time", re.compile(
-        r"\bhow (?:much|long|often)\b.*\b(?:time|practice|practise|spend|take|takes|hours?|minutes?|days?|week)\b")),
+        r"\bhow long\b|\bhow (?:much|often)\b.*\b(?:time|practi[cs]e|spend|take|takes|hours?|minutes?|days?|week)\b")),
     ("hard", re.compile(
         r"\b(?:is|are) (?!there )(?:it|they|that|this|[a-z]+(?: [a-z]+)?) (?:really |very |too |that |so |actually |"
         r"generally )?(?:hard|difficult|easy|tricky|complicated|challenging)(?: to (?:learn|pick up|get into|"
@@ -161,7 +170,11 @@ _FACETS = (
         r"|^(?:do you have )?any (?:tips|advice|pointers)\b|^(?:what are )?some tips\b")),
 )
 _FALL = {"class": "start"}
-_NO_ASK_FACETS = frozenset(("hard", "cost", "phone", "code", "famous", "time"))   # answers, not invitations
+# A bare "Any tips?" after a problem ("my hands hurt after knitting") asks about the problem, not how to start.
+_BARE_TIPS = re.compile(r"^(?:do you have |got )?(?:any|some) (?:tips|advice|pointers|suggestions|ideas)\b|^(?:what are )?some tips\b")
+_TROUBLE = re.compile(r"\b(?:hurts?|hurting|pain|painful|sore|aches?|aching|trouble|struggl\w*|problems?|issues?|keeps?|"
+                      r"will not|can not|cannot|frustrat\w*|mess|messy|stuck|fail\w*|broke|broken|mistakes?|wrong)\b")
+_NO_ASK_FACETS = frozenset(("hard", "cost", "phone", "code", "famous", "time", "practice"))   # answers, not invitations
 
 # A pick asked for: "What's the best paint for beginners?", "What kind of brushes should I buy?",
 # "Do I need an easel?", "Can you recommend a guitar?"
@@ -179,7 +192,8 @@ _GEAR = re.compile(
 _HOWTO = re.compile(
     r"\bhow (?:do|can|should|would|could|does) (?:i|you|one|we|people|a beginner)\b|\bhow to\b|\btips?\b|\badvice\b"
     r"|\bbest way to\b|\bany (?:tricks|secrets|pointers)\b|\btricks?\b|\bwhat (?:is|are) the (?:secret|secrets|key|trick)\b"
-    r"|\bget better at\b|\bimprove my\b|\bstruggl\w+ (?:with|to)\b|\bhaving trouble\b|\bwhat is the right way\b")
+    r"|\bget better at\b|\bimprove my\b|\bstruggl\w+ (?:with|to)\b|\bhaving trouble\b|\bwhat is the right way\b"
+    r"|\bis (?:that|this|it) (?:normal|okay|ok|bad)\b|\bwhat (?:can|should) i do\b|\bshould i (?:stop|keep going)\b")
 
 # A liking clause: "I've always loved music", "I'm really into fashion", "people who like gardening".
 _LIKES = re.compile(
@@ -257,7 +271,10 @@ class _Rows(object):
                 self.by_name.setdefault(n, []).append((row, True))
             row["_not"] = _phrase_rx(row.get("not", ()))
         names = sorted(self.by_name, key=lambda n: (-len(n), n))
-        self.rx = re.compile(r"(?:^| )(" + "|".join(re.escape(n) for n in names) + r")(?= |$)") if names else None
+        # A lookahead tests every word position, so overlapping names are all seen: "learning music
+        # theory" holds both "learning music" and "music theory".
+        self.rx = (re.compile(r"(?:^| )(?=(" + "|".join(re.escape(n) for n in names) + r")(?= |$))")
+                   if names else None)
 
     def all(self, text, hobby, whole):
         """Rows named in `text`, in order of appearance: loose names need a hobby context, and a
@@ -365,6 +382,11 @@ class HobbyTalk(object):
         if not _HOWTO.search(focus):
             return None
         row = self._item(self.skills, focus, others, hobby, turn)
+        if row is None and len(focus.split()) <= 6:
+            # "My fingers hurt. Is that normal?": the trouble is named before a bare ask.
+            row = self._item(self.skills, others, others, hobby, turn)
+            if row is not None and row.get("focus_only"):
+                row = None
         if row is None:
             return None
         return Candidate(follow_up.close(turn, ctx, row["text"], ""), SCORE_SKILL, self.name, "hobby.skill.%s" % row["id"])
@@ -383,6 +405,8 @@ class HobbyTalk(object):
                 continue
             row = self._hobby(focus, others, hobby, turn.text)
             if row is None:
+                return None
+            if facet == "start" and _BARE_TIPS.search(focus) and _TROUBLE.search(others):
                 return None
             facet = facet if row.get(facet) else _FALL.get(facet)
             if facet is None or not row.get(facet):

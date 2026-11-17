@@ -161,7 +161,8 @@ HOBBIES = [
                "learning to play an instrument", "learn to play an instrument", "playing music", "learning music",
                "play music", "learn music", "musician"],
      "loose": ["music"],
-     "not": ["music festival", "concert", "concerts", "tickets", "playlist", "spotify", "listening"],
+     "not": ["music festival", "concert", "concerts", "tickets", "playlist", "spotify", "listening", "music theory",
+             "musical theory"],
      "take": "Learning an instrument is a great hobby: it's absorbing, good for your brain and fun to share with "
              "others. The ukulele and keyboard are the quickest to start, and 15 to 20 minutes of practice most days "
              "beats one long session a week.",
@@ -178,11 +179,24 @@ HOBBIES = [
              "a few months.",
      "ask": "Is there an instrument you've always wanted to play?"},
     {"id": "singing",
-     "names": ["joining a choir", "join a choir", "a choir", "community choir"],
      "loose": ["singing", "to sing"],
+     "names": ["joining a choir", "join a choir", "a choir", "community choir", "learning to sing", "learn to sing",
+               "singing lessons", "voice lessons", "my voice", "my singing", "choir", "choirs", "i sing", "vocals",
+               "vocalist", "singer"],
      "take": "Singing is a great hobby: it's free, it lifts your mood, and a community choir is one of the friendliest "
              "ways to meet people. Warm up first, sing along to songs in a comfortable range, and a few lessons will "
              "teach you breath support.",
+     "start": "Warm up with humming and lip trills, breathe low from your belly, and sing along to songs in a "
+              "comfortable range. Record yourself to hear your pitch, try a free pitch app, and take a few lessons or "
+              "join a community choir to learn faster.",
+     "improve": "Warm up every time, breathe low and steady from your belly, and practice scales and sirens to stretch "
+                "your range gently. Record yourself to hear what to fix, stay hydrated, and a few lessons with a vocal "
+                "coach make a big difference.",
+     "hard": "Anyone can learn to sing better: pitch, breath support and tone all improve with practice. Most people "
+             "hear clear progress after a few months of regular practice or lessons.",
+     "class": "Lessons help a lot with breath support and avoiding strain, and even a few sessions with a vocal coach "
+              "give you exercises to practice. A community choir is a cheap, friendly way to learn too, and YouTube "
+              "has good free warm-ups.",
      "ask": ""},
     {"id": "creative_writing",
      "names": ["creative writing", "writing stories", "writing short stories", "short story writing", "story writing",

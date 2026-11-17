@@ -22,6 +22,8 @@ HOBBIES = [
              "the knit and purl stitches are all you need for most patterns, and a beginner video makes it much easier.",
      "cost": "No, knitting is cheap to start: a pair of needles and a couple of balls of acrylic or wool-blend yarn "
              "cost about $15 to $25. Merino, alpaca and hand-dyed yarns cost more, but basic yarn goes a long way.",
+     "time": "A simple scarf takes a beginner about 10 to 20 hours, so a week or two of evenings; a hat takes a few "
+             "evenings and a sweater 40 to 80 hours. Chunky yarn on big needles goes much faster.",
      "ask": "What would you like to knit first?"},
     {"id": "crochet",
      "names": ["crochet", "crocheting", "to crochet", "amigurumi"],
@@ -41,6 +43,8 @@ HOBBIES = [
              "practice, but many find crochet a little easier than knitting because there's only one live loop.",
      "cost": "No, crochet is one of the cheapest hobbies: a hook costs a few dollars and a ball of acrylic yarn about "
              "$3 to $8, so you can start for under $15.",
+     "time": "A beginner scarf takes about 6 to 12 hours, a beanie an evening or two, and a blanket 30 to 60 hours, "
+             "depending on the yarn weight and stitch. Crochet usually goes a little faster than knitting.",
      "ask": "What would you like to make first?"},
     {"id": "sewing",
      "names": ["sewing", "learn to sew", "learning to sew", "sew my own clothes", "sewing my own clothes"],
@@ -135,6 +139,8 @@ HOBBIES = [
      "cost": "It can be: a multi-week beginner course, with clay and firing included, often costs a couple of hundred "
              "dollars, and a wheel and kiln at home cost much more, so most hobbyists use a studio. Air-dry clay at "
              "home costs very little.",
+     "time": "Learning to center clay and throw basic cylinders usually takes 6 to 10 weekly classes. Each piece takes 2 "
+             "to 4 weeks from wet clay to finished, since it has to dry, be bisque fired, glazed and fired again.",
      "ask": "Would you like to try the wheel or hand-building first?"},
     {"id": "polymer_clay",
      "names": ["polymer clay", "fimo", "sculpey", "clay earrings"],
@@ -151,10 +157,14 @@ HOBBIES = [
               "shaped over an oven-safe bowl. Cutters make neat earring shapes easy.",
      "hard": "No, polymer clay is very beginner-friendly: it stays soft until you bake it, so you can rework a piece as "
              "long as you like.",
+     "time": "Bake it at the temperature on the pack, usually 110 to 135 °C (230 to 275 °F), for about 15 minutes per "
+             "6 mm (1/4 inch) of thickness; many crafters bake 30 minutes or more for extra strength. Use an oven "
+             "thermometer, and let pieces cool fully before handling.",
      "ask": "What would you like to make first?"},
     {"id": "candle_making",
      "names": ["candle making", "candlemaking", "making candles", "make candles", "make my own candles",
-               "homemade candles", "candle makers", "candle maker"],
+               "homemade candles", "candle makers", "candle maker", "soy candles", "my candles", "candle wax",
+               "candle wicks"],
      "take": "Candle making is a fun, practical hobby: you choose your own scents and colors, and candles make great "
              "gifts. It's easy to start with soy wax, pre-tabbed cotton wicks, a pouring pitcher, fragrance oil and a "
              "few jars or tins.",
@@ -170,6 +180,8 @@ HOBBIES = [
              "size right and avoiding sinkholes takes a little trial and error, so keep notes on each batch.",
      "cost": "Not very: a beginner soy candle kit costs about $25 to $40 and makes several candles, and after that each "
              "candle costs a few dollars in wax, wick and fragrance.",
+     "time": "Let candles set for at least 24 hours before trimming the wick, then cure soy candles for one to two weeks "
+             "so the fragrance binds with the wax and the scent is stronger; paraffin needs only a day or two.",
      "ask": "What scents would you like to try?"},
     {"id": "soap_making",
      "names": ["soap making", "soapmaking", "making soap", "make soap", "homemade soap", "make my own soap"],
@@ -185,6 +197,8 @@ HOBBIES = [
                  "goggles.",
      "hard": "Melt-and-pour soap is very easy: melt, scent, pour and wait an hour. Cold-process soap is harder and "
              "needs care, because lye is caustic: follow a tested recipe, weigh everything and wear gloves and goggles.",
+     "time": "Melt-and-pour soap sets in about an hour and is ready the same day. Cold-process soap needs 24 to 48 hours "
+             "in the mold, then 4 to 6 weeks of curing on a rack to become hard and mild.",
      "ask": ""},
     {"id": "jewelry_making",
      "names": ["jewelry making", "jewellery making", "making jewelry", "making jewellery", "make jewelry",
@@ -312,6 +326,8 @@ HOBBIES = [
                  "colorants like mica powder or alcohol inks. Cover your table with plastic.",
      "hard": "It's easy to start but takes practice: measure exactly, mix thoroughly and work in a warm room, or the "
              "resin stays tacky or cloudy. Wear gloves and ventilate the room every time.",
+     "time": "Most epoxy resins are dry to the touch in about 24 hours and fully cured in about 72, faster in a warm room "
+             "around 24 °C (75 °F). Check your brand's instructions, and cover pieces against dust while they cure.",
      "ask": "What would you like to make first?"},
     {"id": "cake_decorating",
      "names": ["cake decorating", "decorating cakes", "cookie decorating", "decorating cookies", "cake decoration",
