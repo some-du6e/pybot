@@ -66,6 +66,9 @@ SPORTS = [
      "age": "It's never too late to start running: people take it up in their 50s, 60s and beyond, and many race "
             "into their 80s. Start with walk-run intervals, build up more gradually than a younger runner would, "
             "and add strength work twice a week to protect your joints. Kids can join fun runs from about age 5.",
+     "late_start": "It's never too late to start running: people take it up in their 50s, 60s and beyond, and many race "
+            "into their 80s. Start with walk-run intervals, build up more gradually than a younger runner would, "
+            "and add strength work twice a week to protect your joints. Kids can join fun runs from about age 5.",
      "safety": "Running is safe for most people if you build up gradually: add no more than about 10% a week, "
                "replace worn-out shoes and take rest days. Run facing traffic where there's no sidewalk, wear "
                "something bright or reflective, and check with a doctor first if you have heart or joint problems.",
@@ -187,6 +190,9 @@ SPORTS = [
                  "correct your posture early; many teach the Yang style short form. Practice 15 to 20 minutes most "
                  "days, and expect a few months to learn a full form. Online classes work too if there's none nearby.",
      "age": "Tai chi suits any age, and it's especially popular with older adults because it's low impact and "
+            "builds balance. Many classes are designed for seniors or people with arthritis, and most moves can be "
+            "done seated if needed.",
+     "late_start": "Tai chi suits any age, and it's especially popular with older adults because it's low impact and "
             "builds balance. Many classes are designed for seniors or people with arthritis, and most moves can be "
             "done seated if needed.",
      "learn_time": "The basic moves take a few weeks, and most people learn a short form like the Yang 24 in about "

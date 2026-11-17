@@ -202,6 +202,10 @@ ASPECTS = [
                 r"(stay|staying|keep|keeping) (\w+ )?safe"]),
     ("made_of", [r"(made|make) (of|from|out of)", r"materials?", r"what (is|are) (\w+ ){0,3}made", r"what (is|is it) inside",
                  r"what (wood|metal)"]),
+    # Ahead of equipment, which also takes "what should I wear": a row's wear cell first, then
+    # its equipment cell (FALLBACK). Muscles and first outings fall back to benefits and beginner.
+    ("wear", [r"what (should|do|does|to|can|would|will|could) (i|you|we|she|he|they|my \w+|kids|beginners|people)? ?wear",
+              r"(clothes|clothing|outfits?|attire|dress code)"]),
     ("equipment", [r"(information|info|advice|tips|help) (about|on|with|for) (choosing |buying |picking )?(a |the |some |new |good )?(\w+ ){0,2}"
                    r"(cleats|rackets?|racquets?|clubs|bats?|gloves?|skis|skates|helmets?|paddles?|sticks?|boards?|balls)",
                    r"equipment", r"\bgear\b", r"what (should|do|does|to|can|would) (i|you|we|my \w+|one|kids|beginners|a beginner|he|she) wear",
@@ -209,7 +213,7 @@ ASPECTS = [
                    r"what (\w+ )?(clubs|club|rackets?|racquets?|bats?|balls?|shoes|skates|skis|boards?|gloves?|sticks?|bikes?|helmets?"
                    r"|paddles?|bows?|darts|wetsuit|goggles|cleats|pads) (should|do|does|will|would) (i|you|we|my \w+|one|a beginner"
                    r"|beginners|kids) (need|buy|get|use|start with)",
-                   r"what (do|will|would|should|does) (i|you|we|my \w+|one|a beginner|beginners|kids) (need|buy|get)"
+                   r"what (do|will|would|should|does) (i|you|we|my \w+|one|a beginner|beginners|kids|he|she|they) (need|buy|get)"
                    r"(?! to (know|learn|understand|do|be|remember|consider|think|watch|expect|work|practice))\b",
                    r"what (kind|type|sort|size|brand|weight|length) of (\w+ )?(ball|balls|bat|bats|racket|rackets|racquet|racquets|stick|sticks"
                    r"|club|clubs|shoes|cleats|glove|gloves|skates|helmet|helmets|pads|board|boards|paddle|paddles|goggles|wetsuit|skis|boots"
@@ -218,10 +222,9 @@ ASPECTS = [
                    r"|clubs|cleats|glove|skates|helmet|board|paddle|skis|boots|wetsuit|goggles|bike|bicycle|surfboard|snowboard|skateboard)s?\b",
                    r"(look|looking) for (in|when buying|when choosing) (a|an|the|my|new|your)? ?(\w+ ){0,2}(ball|bat|racket|racquet|stick"
                    r"|club|clubs|cleats|glove|mitt|skates|helmet|board|surfboard|snowboard|skateboard|paddle|skis|boots|wetsuit|bike|shoes)s?\b", r"(what|which) (size|weight) (ball|bat|racket|glove|stick)",
-                   r"what (shoes|boots|gear|equipment|kit) (do|should|will|would|does) (i|you|we|my \w+|she|he|they|one|a beginner|beginners) (need|get|buy|use|wear)"]),
-    # Clothes, muscles and first outings fall back to equipment, benefits and beginner (FALLBACK).
-    ("wear", [r"what (should|do|does|to|can|would|will|could) (i|you|we|she|he|they|my \w+|kids|beginners|people)? ?wear",
-              r"(clothes|clothing|outfits?|attire|dress code)"]),
+                   r"what (shoes|boots|gear|equipment|kit) (do|should|will|would|does) (i|you|we|my \w+|she|he|they|one|a beginner|beginners) (need|get|buy|use|wear)",
+                   r"(do|will|would|should) (i|we|you|he|she|they|my \w+) need (special|any|my own|new|proper|a|an)? ?(\w+ )?"
+                   r"(shoes|boots|gear|equipment|clothes|clothing|helmet|board|skis|paddle|kit)"]),
     ("muscles", [r"(what|which) muscles", r"muscles? (does|do|will|would|can) (it|\w+)( \w+)? (work|use|build|target|train|tone|strengthen)",
                  r"(work|works|use|uses|build|builds|target|targets|tone|tones) (\w+ )?muscles"]),
     ("first_time", [r"(for the|my|our|his|her|their) (very )?first time(?! (watching|at a|at the|seeing|going to|attending|to watch|to see))",
@@ -257,7 +260,8 @@ ASPECTS = [
                     r"(i am|i'm|im) (\d\d|in my (thirties|forties|fifties|sixties|seventies|30s|40s|50s|60s|70s))"
                     r"(?= (and|but|so|can|could|is|will|would))"]),
     ("age", [r"what age", r"how old (should|do|does|must|can|would) (my|a|kids|children|you|one|he|she) (\w+ )?(be|start|play|begin)",
-             r"too young (to|for)", r"(right|best|good|safe|minimum) age", r"(for|start) (kids|children|toddlers) (to|at)"]),
+             r"too young (to|for)", r"(right|best|good|safe|minimum) age", r"(for|start) (kids|children|toddlers) (to|at)",
+             r"how old (do|does|must|should) (you|i|one|kids|children|my \w+|he|she|they) (have to|need to|got to) be", r"youngest age"]),
     ("speed", [r"how fast (do|does|can|is|are|did|will|would) (a |an |the )?(\w+ ){0,2}(cars?|horses?|runners?|sprinters?|swimmers?"
                r"|cyclists?|riders?|bikes?|boats?|skiers?|pitchers?|pitches|balls?|serves?|pucks?|shuttlecocks?|shuttles?|drivers?"
                r"|players?|athletes?|bolt|jockeys?|rowers?|skaters?|karts?|racehorses?|thoroughbreds?|shots?|slapshots?|smash\w*"
@@ -299,7 +303,8 @@ ASPECTS = [
                        r"(build|improve|create) (team )?(chemistry|camaraderie|trust)", r"team ?building"]),
     ("spectator", [r"(first|1st) (\w+ ){0,2}(game|match|race|tournament) (as a fan|to watch|at the stadium|in person|live)",
                    r"(going|go|taking \w+|take \w+) to (a|my|our|the|his|her) (first )?(\w+ ){0,2}(game|match|race|tournament|meet)",
-                   r"what (should|do) (i|we) (bring|wear|expect|know) (to|at|for|when going to|before going to) (a|the|my|our)",
+                   r"what (should|do) (i|we) (bring|wear|expect|know) (to|at|for|when going to|before going to) (a|the|my|our)"
+                   r"(?! (\w+ ){0,2}(class|classes|lesson|lessons|practice|practices|training|session|sessions|workout|course))",
                    r"(attend|attending|watching) (a|my|our|the) (\w+ ){0,2}(game|match|race|tournament) (in person|live)",
                    r"(spectator|fan) etiquette", r"etiquette (at|for|when watching)"]),
     ("etiquette", [r"etiquette", r"(unwritten|unspoken) rules", r"(polite|rude|courteous|good manners|bad manners)"
@@ -315,7 +320,7 @@ ASPECTS = [
                  r"(drills|practice ideas|training tips|practice tips)", r"improve at", r"better (player|golfer|swimmer|runner|skier|boxer)"]),
     ("beginner", [r"(basic|main|key|first|fundamental|essential|core) (skills|techniques|moves)",
                   r"what (skills|techniques) (should|do|does|must) (i|you|beginners|a beginner|my \w+) (learn|need|practice|know)",
-                  r"(how|where) (do|can|should|would|could) (i|we|you|one|my \w+|someone|beginners|adults) (start|get started|begin|get into|learn"
+                  r"(how|where) (do|does|can|should|would|could) (i|we|you|one|my \w+|someone|beginners|adults|he|she|they) (start|get started|begin|get into|learn"
                   r"|pick up|take up|try)",
                   r"(tips|advice|suggestions|pointers) (for|to) (a |an |complete |absolute |total )?(beginner|beginners|newbie|newbies|new player|new players"
                   r"|first timer|first timers|getting started|start|starting|begin|beginning|learn|learning|novice|novices)",
@@ -381,6 +386,11 @@ _COACH = re.compile(r"(?:^| )(?:i coach|we coach|coaching|(?:a|the|new|youth|vol
                     r"|basketball|baseball|football|volleyball|hockey|softball|little league) coach|coach (?:of|for)"
                     r"|my (?:players|team|squad|athletes|kids team)|our (?:players|team|squad))(?= |$|\?)")
 COACH_ASPECTS = frozenset(["improve", "training", "beginner", "warmup"])
+
+# A child in the message: "Is my 11 year old too old to start gymnastics?" is an age ask.
+_KID = re.compile(r"(?:^| )(?:(?:my|our|his|her|their) (?:son|sons|daughter|daughters|kid|kids|child|children|boy|boys|girl"
+                  r"|girls|toddler|teen|teenager|grandson|granddaughter|grandkids|nephew|niece)|(?:[2-9]|1[0-7]) (?:year|yr) old"
+                  r"|kids|children)(?= |$|\?)")
 
 # "What's popular in esports?", "What are some popular types?" want a list (the examples module).
 _LIST_POPULAR = re.compile(r"^(?:what|which) (?:\w+ ){0,3}(?:is|are|were|was) (?:some |the |most )?(?:\w+ )?popular"
@@ -793,6 +803,8 @@ class Sports(object):
             return []
         if aspect == "watch" and turn.qtype == "statement" and _FAN.search(text):
             aspect = None   # "I love watching golf on TV." shares a love, it doesn't ask for a channel
+        if aspect == "late_start" and _KID.search(text):
+            aspect = "age"
         if aspect in COACH_ASPECTS and _COACH.search(text):
             aspect = "coaching"
         if aspect in SPECTATE_ASPECTS and _WATCHING.search(text) and not _PLAYING.search(text):

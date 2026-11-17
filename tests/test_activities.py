@@ -64,7 +64,42 @@ class ActivitiesTest(unittest.TestCase):
         self.says("I just started kickboxing. What gear do I need?", "gloves")
         self.says("What muscles does running work?", "glutes")
 
+    def test_cells_for_popular_sports(self):
+        # CELLS in cells_everyday.py add wear, muscles and late-start cells to rows defined elsewhere.
+        self.says("I just joined a tennis club. What should I wear on the court?", "tennis shoes")
+        self.says("What do people wear to play golf?", "collared")
+        self.says("What muscles does swimming use the most?", "lats")
+        self.says("Is it too late to learn to swim at 40?", "never too late")
+        self.says("I'm in my 30s. Is it too late to start playing hockey?", "adult")
+        self.says("Am I too old to start rock climbing?", "never too late")
+        # A child in the message makes it the age ask.
+        self.says("My son is 11. Is he too old to start hockey?", "learn-to-skate")
+        # A class is not a game to watch.
+        self.says("What should I wear to my first boxing class?", "hand wraps")
+
+    def test_water_and_winter(self):
+        self.says("We're renting kayaks at the lake tomorrow. It's our first time, any advice?", "life jacket")
+        self.says("Should I buy a sit-on-top kayak as a beginner?", "stable")
+        self.says("I want to try paddle boarding this summer. Is it difficult?", "first hour")
+        self.says("My wife wants to learn to sail. Where should she start?", "course")
+        self.says("How old do you have to be to go scuba diving?", "10")
+        self.says("Where can I go snorkeling with my kids?", "Hanauma Bay")
+        self.says("Our hotel offers water skiing. Any tips for my first time?", "knees bent")
+        self.says("I watched curling at the Olympics. How do they score it?", "closest")
+        self.says("We're going snowshoeing for the first time. Do we need special boots?", "boots")
+        self.says("Our canoe keeps turning in circles. What are we doing wrong?", "J-stroke")
+
+    def test_comparisons(self):
+        c = self.ask("What's the difference between a canoe and a kayak?")
+        self.assertEqual(c.note, "activity.canoe_kayak")
+        c = self.ask("Is it better to run on a treadmill or outside?")
+        self.assertEqual(c.note, "activity.treadmill_outdoor_running")
+        c = self.ask("Should I try snorkeling or scuba diving on our trip?")
+        self.assertEqual(c.note, "activity.snorkel_scuba")
+
     def test_near_misses(self):
+        self.not_ours("My curling iron keeps burning my hair. What should I do?")
+        self.not_ours("We're sailing on a cruise ship next month. What should I pack?")
         self.not_ours("I'm running a business from home. How do I stay productive?")
         self.not_ours("I'm swimming in debt. Where do I start?")
         self.not_ours("We need to rent a golf cart for the wedding. Any tips?")

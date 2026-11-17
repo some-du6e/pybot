@@ -32,6 +32,9 @@ SPORTS = [
      "age": "It's never too late to start dancing: plenty of adults begin in their 30s, 40s and beyond, and most "
             "studios run adult beginner classes. Social styles like salsa, swing and ballroom are especially easy to "
             "start later, and kids can join creative movement classes from about age 3.",
+     "late_start": "It's never too late to start dancing: plenty of adults begin in their 30s, 40s and beyond, and most "
+            "studios run adult beginner classes. Social styles like salsa, swing and ballroom are especially easy to "
+            "start later, and kids can join creative movement classes from about age 3.",
      "wear": "Wear comfortable clothes you can move in, like leggings or joggers and a fitted top, and match your "
              "shoes to the style: ballet slippers for ballet, tap shoes for tap, suede-soled shoes for salsa and "
              "ballroom, and clean sneakers for hip-hop. Sticky rubber soles make turns hard on your knees.",
@@ -58,6 +61,9 @@ SPORTS = [
                "Louis XIV, a keen dancer, founded the Royal Academy of Dance in 1661, which is why its terms are "
                "French. Russia later made it famous with Tchaikovsky's Swan Lake and The Nutcracker.",
      "age": "It's never too late for ballet as a hobby: many studios run adult beginner classes, and adults who "
+            "start in their 30s, 40s or later improve steadily with one or two classes a week. A professional "
+            "career needs training from childhood, and kids usually start pre-ballet around age 3 to 5.",
+     "late_start": "It's never too late for ballet as a hobby: many studios run adult beginner classes, and adults who "
             "start in their 30s, 40s or later improve steadily with one or two classes a week. A professional "
             "career needs training from childhood, and kids usually start pre-ballet around age 3 to 5.",
      "beginner": "Look for a beginner class at a local studio, adult or children's, go once or twice a week, and "
