@@ -134,7 +134,16 @@ class SportsVariantsTest(unittest.TestCase):
     NOT_LIVE = [
         "How much snow is there in Antarctica?",
         "My next fight with my brother is coming. Any advice?",
+        # the user's own game or fight, with an advice ask
+        "How do I prepare for my next fight?",
+        "How do I calm my nerves before my next game?",
+        "What should I eat before my next match?",
+        "How can we win our next big game?",
     ]
+
+    def test_own_next_game_schedule_is_live(self):
+        self.assertEqual(need_id("When is my next game?"), "events.sports")
+        self.assertEqual(need_id("When is my next bus?"), "transit.next")
 
     def test_live_with_their_need(self):
         live = _live_module()

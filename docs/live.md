@@ -145,3 +145,6 @@ trip time from here, bike rental, driving school). "How can I avoid traffic on m
   (`events.scores`), "the score of the match today" (scores, not the schedule), "a sports bar to watch
   the game tonight" (`places.bar`, not the TV-channel reply) and "how much snow is on the slopes"
   (`weather.ski`, which had been getting a maths answer about slope). Also 0 of 1198 replies changed.
+- The user's own game or fight is live only as a schedule ask: "When is my next game?" is, but "How do
+  I calm my nerves before my next game?" and "What should I eat before my next match?" are advice
+  (`_OWN_NEXT` respects the advice flag; they had been getting the team-schedule pointer).

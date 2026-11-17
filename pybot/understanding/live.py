@@ -106,8 +106,9 @@ _ALWAYS = _rx(
     r"|right now|late tonight)"
     r"|what time does (?:the )?(?!sun )\w+(?: \w+){0,5} (?:open|close|leave|arrive|depart|start)"
     r"|when does (?:the )?(?!sun )\w+(?: \w+){0,3} (?:open|close)"
-    r"|next (?:bus|train|game|match|show|flight|tram|ferry|episode|subway|metro|home game|away game|big (?:game|match|fight)"
-    r"|fight|bout)|when is the next|when does the next"
+    r"|next (?:bus|train|show|flight|tram|ferry|episode|subway|metro)|when is the next|when does the next"
+    # a team's next game; the user's own ("before my next game") is _OWN_NEXT
+    r"|(?<!my )(?<!our )next (?:home |away |big )?(?:game|match|fight|bout)"
     # who leads the league; how much snow is on the slopes
     r"|who is (?:leading|top of|on top of|first in) (?:the )?(?:\w+ )?(?:league|division|conference|table|standings|group)"
     r"|(?:who is|which team is) in first place"
@@ -219,6 +220,8 @@ _ALWAYS = _rx(
     # grocery prices that move week to week
     r"|price of (?:a |an )?(?:dozen )?" + _GROCERY + r"(?: \w+){0,2} (?:right now|today|now|currently|at the moment|these days)"
     r"|(?:egg|milk|bread|grocery|food|coffee|beef|meat|butter) prices? (?:right now|today|now|currently|at the moment|these days)")
+# "When is my next game?" asks for a schedule; "How do I calm my nerves before my next game?" does not.
+_OWN_NEXT = _rx(r"(?:my|our) next (?:home |away |big )?(?:game|match|fight|bout)")
 _WEEKDAY = r"(?:this|next|coming) (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)"
 _NOW = _rx(r"upcoming|coming up|happening|" + _WEEKDAY +
            r"|this (?:weekend|week|evening|afternoon|morning|month|summer|winter|spring|fall|autumn|year|season|term|semester)"
@@ -343,7 +346,7 @@ def _live_clause(s, text, own, strict, raw):
     if _CONCEPT.match(s) or (strict and general(s)):
         return False
     if (_ALWAYS.search(s) or _LOCAL.search(s) or _BARE_WEATHER.match(s) or _WEATHER_BE.match(s)
-            or results_ask(s, text, raw) or matchup_ask(s)):
+            or results_ask(s, text, raw) or matchup_ask(s) or (_OWN_NEXT.search(s) and not own)):
         return True
     if _LOCAL_WORD.search(s) and not _TRAVEL.search(text):
         return True
