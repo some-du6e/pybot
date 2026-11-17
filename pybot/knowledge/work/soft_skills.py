@@ -34,7 +34,8 @@ ENTRIES = [
            "manage people now, or are you working toward it?",
            extra_not=["leadership style*", "types of leadership", "leadership position* in", "student council",
                       "class president", "makes a good", "make a good", "makes a great", "qualities of", "traits of",
-                      "leadership qualities", "skills does a good"]),
+                      "leadership qualities", "skills does a good", "project management", "manage projects",
+                      "managing projects"]),
     {"id": "work.softskill.good_leader_traits",
      "any": ["makes a good leader", "make a good leader", "makes a great leader", "qualities of a good leader",
              "qualities of a leader", "leadership qualities", "traits of a good leader", "good leader qualities",
@@ -46,6 +47,34 @@ ENTRIES = [
                  "They give credit publicly and feedback privately, stay calm under pressure, keep their word and own "
                  "their mistakes. Most of it can be learned by practicing on small projects and asking for feedback. "
                  "Are you stepping into a leadership role?"]},
+    _skill("negotiation",
+           ["negotiat*", "bargain*", "haggl*", "win win", "reach an agreement", "make a deal", "close a deal",
+            "closing deals"],
+           "Prepare first: know what you want, your walk-away point and what the other side cares about. In the room, ask "
+           "open questions, listen more than you talk, and trade rather than give in ('If we move the deadline, I can add "
+           "the extra report'); a pause after you make an offer is your friend. What are you negotiating, a deal, a "
+           "deadline or something else?",
+           gate=WORK, extra_not=["salary", "raise", "pay", "job offer", "offer letter", "car", "rent", "lease",
+                                 "house", "price of a", "kids", "hostage"]),
+    _skill("project_management",
+           ["project management", "manage projects", "managing projects", "manage a project", "managing a project",
+            "run projects", "running projects", "lead a project", "leading a project", "project manager skills",
+            "keep projects on track", "keep a project on track", "projects on time"],
+           "Start every project by writing down the goal, the deadline and who owns each piece, then break the work into "
+           "tasks on a shared board like Trello, Asana or a simple spreadsheet. Hold a short weekly check-in, flag risks "
+           "early and send stakeholders a few lines of status each week; the Google Project Management Certificate or "
+           "the CAPM is a good next step. What kind of projects do you run?",
+           extra_not=["school project*", "science project*", "home project*", "diy", "renovation"]),
+    _skill("writing",
+           ["writing skills", "write better", "writing at work", "business writing", "professional writing",
+            "writing for work", "write more clearly", "clearer writing", "write reports", "writing reports",
+            "report writing", "writing skill", "write clearly", "better writer"],
+           "Lead with the point: put your main message or request in the first sentence, then the details. Keep sentences "
+           "short, cut filler words, use bullets for lists and steps, and reread once aloud before sending; tools like "
+           "Grammarly or Hemingway Editor flag long or unclear sentences. What do you write most at work, emails or "
+           "reports?",
+           gate=WORK, extra_not=["essay*", "novel", "story", "stories", "poem*", "creative writing", "fiction", "blog",
+                                 "handwriting", "kid*", "cover letter*", "resume*"]),
     _skill("problem_solving",
            ["problem solving", "problem solver", "solve problems", "solving problems", "problem solving skill*",
             "troubleshooting skill*", "solve problems at work", "fix problems", "solve issues"],

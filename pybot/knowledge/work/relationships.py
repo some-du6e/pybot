@@ -8,7 +8,7 @@ Prompts read "I'm having trouble with <who> ... <ask>?", so each entry needs the
 lists; arguments, credit-stealing, gossip and bad bosses are in conflict.py, feedback in
 feedback.py."""
 
-from ._people import BOSS, COWORKER, FAMILY, NOT_PERSONAL, TEAM, WORK
+from ._people import BOSS, COWORKER, FAMILY, NOT_PERSONAL, SCHOOL, TEAM, WORK
 
 VENDOR = ["vendor*", "supplier*", "subcontractor*", "contractor*", "freelancer*", "outside agency", "our agency",
           "third party", "third parties", "partner company", "partner companies", "manufacturer*", "distributor*",
@@ -164,7 +164,8 @@ ENTRIES = [
              "business email*", "formal email*", "email to my coworker*", "email to a coworker", "email to a colleague",
              "emails at work", "work email etiquette", "sign off an email", "end an email", "start an email",
              "begin an email", "subject line*"],
-     "not": NOT_PERSONAL + ["at night", "after hours", "weekend*", "vacation", "evening*", "checking", "too many emails",
+     "not": NOT_PERSONAL + ["keep up with", "keeping up with", "overload", "overwhelm*", "hundreds of", "flood*",
+                            "at night", "after hours", "weekend*", "vacation", "evening*", "checking", "too many emails",
                             "inbox", "spam", "hacked", "password", "cover letter*", "thank you email", "resign*",
                             "notice", "interview*", "teacher", "professor"],
      "weight": 0.05,
@@ -212,4 +213,63 @@ ENTRIES = [
                  "your workplace and keep messages clear and polite. Stay calm in disagreements, keep gossip and "
                  "personal drama out of the office, and own your mistakes quickly. Is there a particular situation "
                  "you're thinking about?"]},
+    {"id": "work.communication.email_overload",
+     "any": ["too many emails", "keep up with email*", "keeping up with email*", "keep up with my email*",
+             "keeping up with my email*", "email overload", "overflowing inbox", "inbox zero", "hundreds of emails",
+             "drowning in email*", "manage my email*", "managing my email*", "manage my inbox", "managing my inbox",
+             "inbox is overflowing", "inbox is out of control", "flooded with emails", "so many emails"],
+     "not": NOT_PERSONAL + ["spam", "hacked", "phishing", "password", "newsletter* i want", "after hours", "at night"],
+     "weight": 0.1,
+     "answers": ["Check email at set times, like three times a day, instead of all day, and handle each message once: "
+                 "reply if it takes under two minutes, file it, or move it to your task list. Unsubscribe from "
+                 "newsletters, set filters that sort messages automatically and turn off notifications; clearing to "
+                 "inbox zero once a week stops the pile-up. Roughly how many emails do you get a day?"]},
+    {"id": "work.business_partner",
+     "any": ["business partner*", "co founder*", "cofounder*", "my partner in the business", "partner in my business"],
+     "also": [["disagree*", "conflict*", "argu*", "fight*", "trouble", "problems", "issues", "not getting along",
+               "do not get along", "tension", "falling out", "split", "relationship", "communicat*", "work with",
+               "working with", "not pulling", "lazy", "different vision", "on the same page"]],
+     "not": FAMILY,
+     "weight": 0.15,
+     "answers": ["Plan a calm conversation about the business, not personalities: agree on shared goals first, then write "
+                 "down who decides what, how you'll break ties and how money is handled. A standing weekly partner "
+                 "meeting helps a lot, and if you're stuck, a neutral mediator or an updated partnership agreement can "
+                 "save the business. What do you disagree about most?"]},
+    {"id": "work.mentor.relationship",
+     "any": ["mentor", "mentors", "my mentor", "mentorship", "mentoring"],
+     "also": [["relationship", "build", "make the most", "get the most", "most out of", "what to ask", "questions to ask",
+               "meet with", "meeting with", "first meeting", "thank", "keep in touch", "how often", "what should we talk",
+               "talk about", "good mentee", "better mentee"]],
+     "not": FAMILY + SCHOOL + ["find a mentor", "finding a mentor", "get a mentor", "where can i find", "be a mentor",
+                               "become a mentor", "being a mentor", "mentor someone", "mentoring someone", "my mentee",
+                               "mentor program at my company", "start a mentoring"],
+     "weight": 0.1,
+     "answers": ["Come to each meeting with one or two specific questions or a decision you're weighing, and follow up "
+                 "afterward on what you tried and how it went; mentors love seeing their advice used. Keep meetings "
+                 "short and regular, like 30 minutes a month, respect their time and offer help back where you can. "
+                 "What would you most like their guidance on?"]},
+    {"id": "work.former_colleagues",
+     "any": ["stay in touch", "keep in touch", "staying in touch", "keeping in touch", "stay connected", "keep up with",
+             "reconnect with", "reach out to", "reaching out to"],
+     "also": [["former colleague*", "former coworker*", "former co worker*", "old colleague*", "old coworker*",
+               "ex colleague*", "ex coworker*", "former boss", "old boss", "former manager", "previous job",
+               "old job", "after leaving", "after i leave", "when i leave my job", "past coworkers", "past colleagues"]],
+     "not": FAMILY + SCHOOL + ["ex boyfriend", "ex girlfriend", "ex husband", "ex wife"],
+     "weight": 0.1,
+     "answers": ["Connect on LinkedIn before you leave, then send a short note every few months: congratulate them on a "
+                 "new role, share an article they'd like or suggest a quick coffee. Remembering a detail, like a project "
+                 "they cared about, keeps it personal, and offering help or introductions makes it two-way. Who are you "
+                 "hoping to stay close to?"]},
+    {"id": "work.remote.time_zones",
+     "any": ["time zone*", "timezone*", "different time zones", "across time zones"],
+     "also": [["my team", "our team", "remote team", "the team", "team members", "coworker*", "colleague*", "clients",
+               "meeting*", "work across", "working across", "global team", "international team", "offshore",
+               "distributed team", "at work", "my job", "my manager", "my boss"]],
+     "not": FAMILY + SCHOOL + ["jet lag", "flight", "travel*", "trip", "vacation", "how many time zones",
+                               "how do time zones", "what time is it"],
+     "weight": 0.15,
+     "answers": ["Agree on a few overlap hours for live meetings and rotate the inconvenient slots so the same people "
+                 "don't always stay late. Do most work asynchronously: clear written updates in Slack or email, recorded "
+                 "key meetings and decisions kept in a shared doc, so nobody wakes up blocked. How many hours apart is "
+                 "your team?"]},
 ]

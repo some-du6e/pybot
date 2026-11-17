@@ -164,6 +164,8 @@ TOPICS = [
      "ask": "How long is the talk, and who's the audience?"},
     {"id": "work.skills",
      "any": ["professional skills", "professional development", "career development", "skills", "upskill*", "certification*", "job performance", "performance review*", "soft skills", "improve at work"],
+     "not": ["college", "essay*", "school", "student*", "homework", "kid*", "child*", "toddler*", "teen*", "class",
+             "classes", "dog", "puppy", "cat"],
      "tip": "The skills that pay off almost everywhere are clear writing, communication, Excel or data skills, project management and giving and taking feedback. Ask your manager which skill would make the biggest difference, then pick one course on LinkedIn Learning or Coursera and a project to practice it.",
      "ask": "What field do you work in?"},
     {"id": "work.meetings",

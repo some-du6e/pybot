@@ -166,4 +166,17 @@ ENTRIES = [
                  "focus sessions a week as busy time, and suggest 25- or 50-minute defaults so there's a gap between "
                  "calls. "
                  "How many hours a week are you in meetings?"]},
+    {"id": "work.team.better_manager",
+     "any": ["better manager", "good manager", "great manager", "better boss", "good boss", "better supervisor",
+             "good supervisor", "better team leader", "good team leader", "effective manager", "better team lead",
+             "good team lead", "better leader to my team"],
+     "also": [["be a", "become a", "being a", "how do i", "how can i", "tips", "advice", "ways to", "improve",
+               "want to be", "learn to be"]],
+     "not": FAMILY + SCHOOL + SPORT + ["qualities of", "what makes a", "makes a good", "my manager is", "my boss is",
+                                       "find a good", "work for a good", "looking for a job with"],
+     "weight": 0.1,
+     "answers": ["Hold regular one-on-ones, set clear goals and explain why they matter, and give feedback often: praise "
+                 "specifically in public, correct privately and early. Then get out of the way: let people own how they "
+                 "work, clear obstacles, and ask your team every few months what you should start, stop or keep doing. "
+                 "How big is your team?"]},
 ]

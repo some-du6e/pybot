@@ -16,7 +16,8 @@ class WorkPlacesTest(unittest.TestCase):
                 self.assertEqual(entry(msg), want)
 
     def avoid(self, cases):
-        prefixes = ("work.commute.", "work.environment.", "work.performance.", "work.first_day.restaurant",
+        prefixes = ("work.commute.", "work.environment.", "work.performance.", "work.softskill.", "work.remote.time",
+                    "work.business_partner", "work.mentor.", "work.first_day.restaurant",
                     "work.first_day.hospital", "work.first_day.factory", "work.first_day.retail",
                     "work.first_day.construction", "work.first_day.call_center")
         for msg in cases:
@@ -77,6 +78,25 @@ class WorkPlacesTest(unittest.TestCase):
             ("What are the basic rules of office etiquette?", "work.communication.professionalism"),
         ])
 
+    def test_skills_and_people_round5(self):
+        self.check([
+            ("How do I get better at negotiating deals with vendors at work?", "work.softskill.negotiation"),
+            ("What's the best way to keep projects on time and on budget at my job?",
+             "work.softskill.project_management"),
+            ("How can I write clearly in reports for my manager?", "work.softskill.writing"),
+            ("I used to love my job but now I'm unhappy at work. What can I change?", "work.performance.satisfaction"),
+            ("Will my company pay for a certification? How do I ask?", "work.performance.training"),
+            ("My co-founder and I have a different vision for the startup. What should we do?",
+             "work.business_partner"),
+            ("I have my first meeting with my mentor next week. What should we talk about?",
+             "work.mentor.relationship"),
+            ("I'm leaving my job soon. How do I keep in touch with my old coworkers?", "work.former_colleagues"),
+            ("Half my team works in India and half in Texas. How do we handle the time zones?",
+             "work.remote.time_zones"),
+            ("I want to become a better boss for my staff. Where do I start?", "work.team.better_manager"),
+            ("My inbox is out of control at work. How do I manage my email?", "work.communication.email_overload"),
+        ])
+
     def test_near_misses(self):
         self.avoid([
             "I'm going to a nice restaurant for my anniversary. What should I expect?",
@@ -92,6 +112,10 @@ class WorkPlacesTest(unittest.TestCase):
             "I'm looking for ways to improve my business's online presence.",
             "I'm presenting at a conference next month. Any tips?",
             "How do I deal with a toxic workplace?",
+            "How do time zones work?",
+            "My partner and I disagree on everything. What should we do?",
+            "I'm negotiating the price of a used car. Any tips?",
+            "Should I pay for training classes for my puppy?",
         ])
 
 
