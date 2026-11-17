@@ -179,7 +179,10 @@ ENTRIES = [
      "also": [["food", "foods", "eat", "eating", "dish", "dishes", "snack*", "treat*", "cuisine", "must try",
                "restaurant*", "local specialt*"]],
      "not": ["pack*", "bring", "picnic*", "cooler", "lunch box*", "wear", "sand", "seagull*", "dog", "dogs",
-             "birds", "pollution", "plastic", "food chain*", "food web*", "animals", "crab*", "turtle*"],
+             "birds", "pollution", "plastic", "food chain*", "food web*", "animals", "crab*", "turtle*",
+             # a body goal, not a trip: "I want a beach body by summer. What foods should I eat?"
+             "beach body", "beach bod", "beach ready", "bikini body", "summer body", "lose weight", "weight loss",
+             "diet", "abs", "bloat*"],
      "answers": ["At the beach, go for fresh seafood: fish tacos, grilled shrimp, fried clams, a lobster roll or "
                  "fish and chips from a shack by the water, and raw oysters if they're local. For treats, get ice "
                  "cream, saltwater taffy, funnel cake or shaved ice from the boardwalk."],

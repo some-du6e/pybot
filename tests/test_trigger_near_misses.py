@@ -1,7 +1,7 @@
 """Everyday words that matched an entry about something else: "house right" and "upstage me" got stage
 directions, "change the settings" got set changes, backyard swings got understudies, an exercise
 programme got Playbill, tattoo and bank appointments got the doctor's-visit answers, a cocktail dress
-got cocktail trends, a mountain weekend got downhill braking, and "can barely walk" kept an old dog
+got cocktail trends, a beach body got boardwalk snacks, a mountain weekend got downhill braking, and "can barely walk" kept an old dog
 from the end-of-life answer. Each near miss sits next to an ask the entry must still answer."""
 
 import unittest
@@ -25,6 +25,7 @@ MISSES = [
     ("We're driving to the mountains for a long weekend. What activities do you suggest?",
      "transport.car_owner.mountain_driving"),
     ("Is it time to put my dog down? She's 15 and can hardly walk anymore.", "pets.dogs.exercise_needs"),
+    ("I'm working on my beach body before July. Which foods help?", "travel.prep.beach_food"),
 ]
 
 # (message, the entry id that must still answer)
@@ -40,6 +41,7 @@ HITS = [
     ("What are the popular cocktails people order lately?", "food.cocktails"),
     ("Any tips for driving on steep mountain roads in the snow?", "transport.car_owner.mountain_driving"),
     ("My old dog can barely walk. How do I know when it's time to put him down?", "pets.dogs.end_of_life"),
+    ("Heading to the coast this weekend. What foods should we try by the water?", "travel.prep.beach_food"),
 ]
 
 
