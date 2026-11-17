@@ -26,6 +26,7 @@ from ..core import registry
 from ..core.types import Candidate
 from ..understanding import senses
 from ..understanding.normalize import normalize
+from .fallback import MODULE as _FALLBACK
 
 SCORE_FOCUS = 0.52      # the ask names the category. A list that matched only the category noun is
                         # a topical answer, so a knowledge entry that matched two signals (0.57+) or
@@ -436,7 +437,30 @@ class Examples(object):
             ans = ans + " " + row.now
         if row.pick and _CHOOSE.search(turn.focus or turn.text):
             ans = row.pick + " " + ans
-        return [Candidate(ans, score, self.name, row.id)]
+        return [Candidate(_follow_up(turn, ctx, row, ans), score, self.name, row.id)]
+
+
+# A list ends with the follow-up question of the message's topic ("How many players, and do you
+# like strategy or party games?"), as the topic fallback's replies do, unless it already asks or
+# invites something, or the question offers what the user already said ("something creative" ->
+# "creative, active or relaxing?"): dev +0.22, val +0.10 (docs/generalization.md).
+_ASKS_ALREADY = re.compile(r"\?|\b(?:tell me|let me know)\b", re.I)
+# The options a choice question offers: the word before a comma or "or", the word after "or".
+_OPTION = re.compile(r"(\w+)(?=,(?! and)| or )| or (?:a |an |the |just |maybe )?(\w+)")
+FOLLOW_UP_LIMIT = 450
+
+
+def _follow_up(turn, ctx, row, ans):
+    if _ASKS_ALREADY.search(ans):
+        return ans
+    topic = _FALLBACK.topic(turn)
+    if topic is None or not topic.ask:
+        return ans
+    ask = pick(ctx.rng, topic.ask)
+    options = {normalize(a or b) for a, b in _OPTION.findall(ask.lower())} - GENERIC
+    if options & turn.wordset or len(ans) + 1 + len(ask) > FOLLOW_UP_LIMIT:
+        return ans
+    return ans + " " + ask
 
 
 MODULE = Examples()
