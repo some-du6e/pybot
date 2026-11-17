@@ -71,16 +71,48 @@ ITEMS = [
     {"id": "soup", "keys": "soup soups", "dish": True,
      "names": [r"soups?"],
      "not": [r"soup kitchens?", r"for the soul"],
-     "words": "broth stock",
+     "words": "broth stock noodle noodles minestrone lentil lentils split pea leek butternut squash pumpkin "
+              "vegetable veggie bean beans french tortilla",
      "freeze": [(r"cream\w*|dairy|milk|potato\w*|noodles?|pasta",
                  "Soups with cream, milk, potatoes or pasta don't freeze as well: dairy can separate and pasta and "
                  "potatoes go soft. Freeze the base for up to 3 months and stir in the cream or cook fresh pasta when "
                  "you reheat it.")],
      "keeps": "Homemade soup keeps 3 to 4 days in the fridge in a sealed container. Cool it within 2 hours of "
               "cooking and bring it back to a boil when reheating; seafood soups are best within 2 days.",
-     "season": "For more flavor, cook the onions, garlic, carrots and celery well before adding liquid, use a good "
-               "stock, add a bay leaf and thyme, and finish with salt and a squeeze of lemon or a splash of vinegar "
-               "to brighten it. A Parmesan rind simmered in it adds depth.",
+     # The herbs and spices that suit the kind of soup named; the default is how to build flavor in any soup.
+     "season": [(r"chicken",
+                 "Chicken soup needs just a few: thyme, a bay leaf and parsley, with salt, black pepper and garlic "
+                 "cooked in alongside the onion, carrot and celery. Rosemary or dill work too, and a squeeze of "
+                 "lemon with fresh parsley at the end keeps it bright."),
+                (r"tomato",
+                 "Tomato soup loves basil, with a little oregano or thyme, garlic, salt and black pepper. A pinch of "
+                 "sugar softens the acidity, a pinch of red pepper flakes adds warmth, and fresh basil and a splash "
+                 "of cream finish it."),
+                (r"lentils?|dal|dahl|split peas?",
+                 "Lentil soup takes warm spices: cumin, smoked paprika and a little turmeric or coriander, with "
+                 "garlic, a bay leaf and thyme. A squeeze of lemon and chopped parsley or cilantro at the end "
+                 "brighten it."),
+                (r"minestrone|vegetable|veggie|bean",
+                 "Vegetable and bean soups like minestrone go well with garlic, oregano, basil and thyme, a bay "
+                 "leaf, and a Parmesan rind simmered in the broth. Finish with salt, black pepper, fresh basil or "
+                 "parsley and a drizzle of olive oil."),
+                (r"potato|leek",
+                 "Potato and leek soups take thyme, a bay leaf, garlic, salt and white or black pepper, with fresh "
+                 "chives or parsley on top. A little nutmeg or smoked paprika adds depth."),
+                (r"butternut|squash|pumpkin|carrot",
+                 "Squash, pumpkin and carrot soups suit sage or thyme and warm spices like nutmeg, cinnamon, cumin "
+                 "or a little curry powder, plus garlic and fresh ginger. A swirl of cream or coconut milk "
+                 "finishes it."),
+                (r"french onion|onion",
+                 "French onion soup needs thyme, a bay leaf, salt and black pepper, plus a splash of sherry or "
+                 "white wine. Most of its flavor comes from caramelizing the onions slowly, for 45 minutes or more."),
+                (r"beef",
+                 "Beef soups take thyme, rosemary, bay leaves and garlic with black pepper, and a spoonful of "
+                 "tomato paste or a splash of Worcestershire sauce for depth."),
+                ("",
+                 "For more flavor, cook the onions, garlic, carrots and celery well before adding liquid, use a "
+                 "good stock, add a bay leaf and thyme, and finish with salt and a squeeze of lemon or a splash "
+                 "of vinegar to brighten it. A Parmesan rind simmered in it adds depth.")],
      "ahead": "Most soups taste even better made a day ahead. Cool it quickly, refrigerate it covered for up to 3 "
               "days and reheat it gently, adding any pasta, rice, fresh herbs or cream at the end."},
 

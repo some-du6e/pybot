@@ -169,6 +169,40 @@ _SIDES = [
     (("tacos", "enchiladas", "fajitas", "burritos"),
      "Mexican-style mains pair with Mexican rice or cilantro-lime rice, refried or black beans, elote (Mexican "
      "street corn), chips with guacamole and salsa, and a crunchy cabbage slaw."),
+    # Rows below come after soup and the meat rows, so lentil soup keeps the soup sides.
+    (("lentils", "lentil", "dal", "dahl", "daal"),
+     "Lentils go best with a grain: brown or basmati rice is the classic pairing, as in dal and rice or "
+     "mujaddara, and quinoa, bulgur, farro or couscous work well too. Add warm naan or flatbread, a spoonful of "
+     "yogurt and a squeeze of lemon."),
+    (("black beans", "chickpeas", "garbanzo beans", "kidney beans", "pinto beans", "white beans", "cannellini beans",
+      "red beans"),
+     "Beans pair naturally with grains: rice and beans is a classic for a reason, and corn tortillas, cornbread, "
+     "quinoa or crusty bread work too. Add something fresh and bright, like a tomato salad, sliced avocado, "
+     "pickled onions or a squeeze of lime."),
+    (("tofu",),
+     "Tofu goes well with steamed jasmine or brown rice, rice or soba noodles, and quick vegetables like stir-fried "
+     "bok choy, broccoli, snap peas or garlicky green beans. A cucumber salad with rice vinegar keeps it fresh."),
+    (("lamb", "lamb chops", "leg of lamb", "rack of lamb"),
+     "Lamb pairs with roast potatoes or garlic mashed potatoes, roasted carrots and parsnips, green beans or peas "
+     "with mint, couscous or a Greek salad. Mint sauce or a garlicky yogurt sauce suits it well."),
+    (("meatloaf",),
+     "Meatloaf's classic partners are mashed potatoes and gravy, green beans, roasted carrots or corn, mac and "
+     "cheese, or a simple green salad; a baked potato works too."),
+    (("meatballs",),
+     "Meatballs go with spaghetti or another pasta in marinara, creamy mashed potatoes (Swedish style), rice or "
+     "egg noodles, with garlic bread and a green salad or roasted broccoli on the side."),
+    (("pizza",),
+     "Pizza needs only light sides: a green or Caesar salad, garlic knots or breadsticks, chicken wings, roasted "
+     "vegetables, or a platter of olives and marinated vegetables."),
+    (("quiche", "frittata", "omelet", "omelette"),
+     "Quiche and frittata go with a lightly dressed green salad, fresh fruit, roasted potatoes or hash browns, "
+     "toast or a croissant, and maybe bacon or a cup of soup for a bigger meal."),
+    (("sausages", "sausage", "bratwurst", "brats"),
+     "Sausages pair with mashed potatoes, sauerkraut or braised cabbage, roasted peppers and onions, potato "
+     "salad, crusty rolls with mustard, or baked beans."),
+    (("stir fry", "stir fries", "stir fried"),
+     "Serve a stir-fry over steamed jasmine or brown rice, or with lo mein or rice noodles; spring rolls, egg "
+     "drop soup or a cucumber salad round it out."),
 ]
 SIDE_MAINS = [name for names, _ in _SIDES for name in names]
 

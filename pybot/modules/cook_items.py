@@ -152,6 +152,8 @@ VAGUE_ASK = re.compile(
     r"|tips|advice|help|help me|please help|what is the (?:secret|trick)"
     r")(?: here| now)?(?: \?)?$" % {"p": _PRON})
 
+SEASON_NOUN = _rx([r"spices?", r"herbs?", r"seasonings?"])
+
 # A swap anywhere in the message: "I ran out of ricotta. What cheese can I use?" is not the lasagna cheese ask.
 SWAP = _rx([r"instead of" + NOT_TEXTURE, r"substitut\w*", r"replac(e|es|ed|ing|ement)", r"(ran|run) out of", r"swap\w*",
             r"in place of"])
@@ -176,7 +178,7 @@ _FILLER = frozenset("""
     leftover leftovers left over cooked uncooked safe safely ok okay fine
     like love loves enjoy want wants anyone everyone people person
     less more too very so always often sometimes every why what how when
-    per side sides each through together middle center centre inside outside bottom top edges
+    per side sides each through together middle center centre inside outside bottom top edges work works
 """.split())
 
 
@@ -311,6 +313,8 @@ class CookItems(object):
         name = names[0]
         if name == "temp" and "done" in names:
             name = "done"  # "What temperature should chicken be when it's done?"
+        if name == "use" and "season" in names and SEASON_NOUN.search(ask):
+            name = "season"  # "Which herbs should I add?" asks for the seasoning, not an ingredient to choose
         named = _named(rows, ask, text)
         if not named:
             return []

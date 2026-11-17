@@ -10,7 +10,7 @@ Plain gluten-free and vegan asks keep the list rows (meals.gluten_free, food.veg
 its own entry because crumbs and shared toasters matter there.
 """
 
-from ._shared import NOT_FOOD_FOR
+from ._shared import NOT_FOOD_FOR, is_yesno
 
 COOKING = ["cook", "cooks", "cooking", "make", "making", "bake", "baking", "dinner", "dinners", "lunch",
            "lunches", "breakfast", "brunch", "meal", "meals", "dish", "dishes", "recipe", "recipes", "menu",
@@ -28,7 +28,32 @@ NOT_SWAP = ["instead of", "substitut*", "replace*", "replacement*", "swap*", "al
 
 NOT_ALL = NOT_FOOD_FOR + NOT_MEDICAL
 
+BAKED = ["bake", "baking", "baked", "flour", "flours", "cookie", "cookies", "cake", "cakes", "cupcake", "cupcakes",
+         "muffin", "muffins", "brownie", "brownies", "bread", "breads", "loaf", "pizza dough", "pizza crust",
+         "pie crust", "pastry", "pancake", "pancakes", "waffle", "waffles", "biscuit", "biscuits", "scone",
+         "scones", "dough", "banana bread", "cinnamon rolls"]
+
+
+def _gluten_free_baking(turn, ctx):
+    lead = "Yes, regular flour has gluten" if is_yesno(turn) else "Regular flour has gluten"
+    return (lead + ", so use a gluten-free all-purpose blend like Bob's Red Mill 1-to-1 or King Arthur Measure "
+            "for Measure, which swaps cup for cup in cookies, cakes, muffins and brownies. If your blend has no "
+            "xanthan gum, add about 1/2 teaspoon per cup to bind it, and let the dough rest 30 minutes so it "
+            "isn't gritty.")
+
+
 ENTRIES = [
+    # Any baked good made without gluten: the flour is what changes, whatever is being baked.
+    {"id": "cooking.diet.gluten_free_baking",
+     "any": ["gluten free", "without gluten", "no gluten", "celiac", "coeliac", "gluten intolerance",
+             "gluten intolerant", "gluten allergy", "allergic to gluten", "can not eat gluten", "can not have gluten"],
+     "also": [BAKED],
+     "not": NOT_FOOD_FOR + ["bakery", "bakeries", "near me", "restaurant*", "buy", "store bought", "brand*",
+                            "symptom*", "what is gluten", "bread crumbs", "breadcrumbs", "healthy", "healthier",
+                            "healthiest", "bad for", "good for", "calorie*"],
+     "weight": 0.15,
+     "answers": [_gluten_free_baking],
+     "ask": ""},
     {"id": "cooking.diet.nut_allergy",
      "any": ["nut allergy", "nut allergies", "peanut allergy", "peanut allergies", "tree nut allergy",
              "allergic to nuts", "allergic to peanuts", "allergic to tree nuts", "nut free", "peanut free",
@@ -67,7 +92,7 @@ ENTRIES = [
     {"id": "cooking.diet.celiac",
      "any": ["celiac", "coeliac", "celiac disease", "coeliac disease", "celiacs", "coeliacs"],
      "also": [COOKING],
-     "not": NOT_ALL + NOT_SWAP + ["flour*", "bread recipe*"],
+     "not": NOT_ALL + NOT_SWAP + BAKED,  # baking for celiac disease is the gluten-free baking entry
      "weight": 0.15,
      "answers": ["Build the meal around foods that are naturally gluten-free, like roast chicken or salmon "
                  "with potatoes and vegetables, a rice stir-fry made with tamari instead of soy sauce, or "
