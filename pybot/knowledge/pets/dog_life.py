@@ -15,6 +15,15 @@ _HEALTH_ISSUES = ["health issue*", "health problem*", "health concern*", "health
                   "medical issue*", "medical problem*", "medical condition*", "common problems", "common issues",
                   "common conditions", "disease*", "illnesses", "prone to", "what to watch for", "watch out for"]
 
+# One senior ask with its own answer (dog_senior.py, or the dog entry for vaccines, teeth, grooming,
+# weight and accidents): getting_old keeps the general "my dog is getting old" asks.
+_ONE_ASK = ["vaccin*", "shot", "shots", "teeth", "dental", "breath", "groom*", "bath*", "toy", "toys", "exercise",
+            "active", "walk", "walks", "walking", "stairs", "steps", "ramp*", "slipp*", "deaf*", "hearing", "blind*",
+            "sight", "eyesight", "vision", "cataract*", "confus*", "dementia", "senile", "put down", "put to sleep",
+            "euthan*", "quality of life", "time to put", "put him down", "put her down", "when it is time",
+            "losing weight", "lost weight", "weight", "accident*", "pee*",
+            "comfortable", "comfort", "pain", "in pain", "hurt*"]
+
 ENTRIES = [
     {"id": "pets.dogs.before_getting",
      "any": ["what should i know", "what do i need to know", "things to know", "before getting", "before i get",
@@ -274,7 +283,7 @@ ENTRIES = [
      "also": [DOG, ["what", "how", "changes", "expect", "signs", "care", "help", "normal", "tips", "should"]],
      # Health problems of older dogs are pets.dogs.senior_health.
      "not": NOT_DOG + ["adopt*", "rescue*", "shelter*", "food", "feed*", "kibble", "diet", "treats", "puppy",
-                       "puppies", "new puppy", "arthritis", "stiff*", "limp*", "sleep*"] + _HEALTH_ISSUES,
+                       "puppies", "new puppy", "arthritis", "stiff*", "limp*", "sleep*"] + _HEALTH_ISSUES + _ONE_ASK,
      "answers": ["From about 7, or earlier for giant breeds, expect a slower pace, more sleep, some stiffness, graying "
                  "around the muzzle and sometimes cloudy eyes or poorer hearing. Book vet checks every 6 months, keep "
                  "them lean, switch to shorter, gentler walks, and add soft bedding and rugs on slippery floors. "

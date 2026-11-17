@@ -34,6 +34,11 @@ class PetProblemsTest(unittest.TestCase):
         ("What chores can a 10 year old handle for a family cat?", "pets.kids_chores"),
         ("Which diseases are common in senior dogs?", "pets.dogs.senior_health"),
         ("My beagle is getting older. What should I expect as he ages?", "pets.dogs.getting_old"),
+        ("How will I know when it's time to put our old lab to sleep?", "pets.dogs.end_of_life"),
+        ("Our elderly terrier wanders and paces at night. Is that dementia?", "pets.dogs.cognitive_decline"),
+        ("My dog is going blind. How can I help her get around?", "pets.dogs.hearing_sight"),
+        ("Our old dog keeps slipping on the hardwood floor. Any ideas?", "pets.dogs.senior_mobility"),
+        ("How much should I walk my senior golden retriever?", "pets.dogs.senior_exercise"),
     ]
 
     def test_each_case_reaches_its_answer(self):
@@ -56,6 +61,9 @@ class PetProblemsTest(unittest.TestCase):
         ("My cat keeps scratching the couch. How do I stop it?", "cat.fleas"),
         ("My cat seems down after my other cat died.", "cat.sad"),
         ("What are the benefits of pets for children?", "pets.kids_chores"),
+        ("My puppy cries when I put him down. Why?", "pets.dogs.end_of_life"),
+        ("I'm looking for a dog that's good for my elderly mother.", "pets.dogs.senior_exercise"),
+        ("Can dogs see in color?", "pets.dogs.hearing_sight"),
     ]
 
     def test_near_misses(self):
