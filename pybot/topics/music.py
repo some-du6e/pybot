@@ -46,7 +46,7 @@ TOPICS = [
     {"id": "music.piano",
      "any": ["piano", "pianos", "pianist*", "digital piano*", "grand piano*", "upright piano*", "piano lesson*",
              "piano key*"],
-     "tip": "Start with a few lessons or an app like Simply Piano, learn where middle C is and how to read the treble and bass clefs, and practice hands separately before putting them together. Ten to twenty minutes a day on scales and one piece you love builds skill fastest.",
+     "tip": "Start with a few lessons or an app like Simply Piano, learn where middle C is and how to read the treble and bass clefs, and practice hands separately before putting them together. Ten to twenty minutes a day on scales and a piece you love works best.",
      "fact": "A standard piano has 88 keys, 52 white and 36 black, and pressing a key makes a felt hammer strike strings inside. Bartolomeo Cristofori invented the piano in Italy around 1700, and an acoustic piano needs tuning by a professional once or twice a year.",
      "ask": "What kind of music do you want to play?"},
     {"id": "music.piano_care",
