@@ -50,6 +50,14 @@ ROUTES = [
     ("Looking for some style inspiration for spring, any ideas?", "fashion.inspiration.season", "trench"),
     ("I'm looking for some inspiration for my winter wardrobe. What pieces should I have?",
      "fashion.inspiration.season", "coat"),
+    # Personal style: the detail after "I'm trying to find my style" picks the answer.
+    ("I've been working on my personal style, but I can't tell what looks good on me.",
+     "fashion.inspiration.personal", "undertone"),
+    ("I've been working on my personal style, but I can't tell what flatters me.", "fashion.fit.body_shape",
+     "proportions"),
+    ("I want to develop my own style. I mostly live in comfy clothes.", "fashion.inspiration.personal", "polished"),
+    ("How do I find my personal style for the office?", "fashion.inspiration.personal", "uniform"),
+    ("I'm in my 50s and trying to find my style again.", "fashion.wardrobe.style_by_age", "fit"),
     # Trend asks about a fit, with the item only in the context.
     ("I'm shopping for jeans. What fits are popular right now?", "fashion.jeans", "straight"),
     # The weekend activities list steps aside for outfits.
@@ -81,6 +89,7 @@ NEAR_MISSES = [
     ("I'm looking for some fun summer activities for my kids.", "fashion."),
     ("What's a good gift for my boss? Something unique.", "fashion.inspiration"),
     ("What should I wear when biking to work?", "fashion."),
+    ("My style is mostly casual. What shoes go with everything?", "fashion.inspiration"),
     # The dev-tested answers for these keep their topics.
     ("I'm trying to find my personal style, but I'm not sure where to start.", "fashion.inspiration"),
     ("I'm looking for information about vintage clothing. What's the most popular type?", "fashion.vintage."),

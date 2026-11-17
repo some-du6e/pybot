@@ -6,9 +6,11 @@ Season asks with a trend cue ("What's a popular trend this season?") stay with t
 scores above these entries; the seasonal activity lists (lists/ideas.py) step aside for wardrobe words.
 """
 
-from ._shared import has
+import re
 
-STYLE = ["style", "styles", "fashion", "outfit*", "wardrobe", "clothes", "clothing", "dress", "dressing", "look",
+from ._shared import has, has_phrase
+
+STYLE =["style", "styles", "fashion", "outfit*", "wardrobe", "clothes", "clothing", "dress", "dressing", "look",
          "looks", "personal style"]
 NOT = ["art", "artist*", "painter*", "painting*", "drawing*", "illustrat*", "sculpt*", "poet*", "writing",
        "writer*", "author*", "music*", "song*", "band*", "singing",
@@ -36,6 +38,53 @@ SEASONS = [
 ]
 SEASON_WORDS = [w for words, _ in SEASONS for w in words]
 
+# "I'm trying to find my personal style, but <a detail>": the detail decides. With no detail ("not sure where
+# to start") the answer is "", so the fashion.personal_style topic tip answers.
+_AGE = re.compile(r"\b(?:[2-7]0s|twenties|thirties|forties|fifties|sixties|seventies|over (?:30|40|50|60)|older)\b")
+PERSONAL = [
+    (["looks good on me", "look good on me", "looks best on me", "suits me", "suit me", "flatters me", "flatter me",
+      "flattering", "works for me", "work for me", "what to wear", "what looks good", "what suits"],
+     "Experiment and keep notes: try on shapes and colors you'd normally skip, take mirror photos, and notice which "
+     "outfits make you stand taller or get compliments. Pieces that fit well at the shoulders and waist flatter "
+     "almost everyone, and colors near your face that suit your skin's undertone make the biggest difference. Save "
+     "looks you love on Pinterest too, and see what they share."),
+    (["comfortable", "comfy", "comfort", "casual", "relaxed"],
+     "Start from the comfortable pieces you already love and find polished versions of them: soft knits instead of "
+     "sweatshirts, stretchy tailored trousers or dark jeans instead of joggers, and clean leather sneakers or "
+     "loafers. A relaxed style still looks intentional when everything fits and sticks to a few colors that go "
+     "together."),
+    (["as a man", "as a guy", "for men", "for a man", "for guys", "men's", "mens", "male"],
+     "Start with fit and a few classic basics: dark jeans, chinos, an oxford shirt, plain tees, a crewneck sweater, "
+     "a navy blazer and white leather sneakers or boots. Notice which ones you reach for most and lean that way, "
+     "toward classic, rugged, minimalist or streetwear, then add one signature touch, like a good watch, a great "
+     "jacket or interesting shoes."),
+    (["basics", "basic pieces", "essentials", "staples", "start with", "first pieces"],
+     "Start with a few versatile basics in colors you like wearing: dark jeans, tailored trousers, plain tees, a "
+     "white or striped shirt, a knit sweater, a blazer and clean sneakers or boots. Wear them for a few weeks, "
+     "notice what you reach for most, and add pieces that push in that direction, whether that's classic, relaxed, "
+     "minimalist or bold."),
+    (["work", "office", "job", "professional"],
+     "For work, settle on a uniform you can vary: tailored trousers or a skirt, crisp shirts or blouses, fine knits "
+     "and a blazer in two or three colors you love. Then make it yours with one consistent touch, like a favorite "
+     "color, statement glasses or a kind of jewelry, and match the polish of the best-dressed people in your office."),
+    (["describe", "name my style", "call my style", "what is my style", "what my style is", "words for"],
+     "Pick three words that sum up the outfits you love most, like 'relaxed, classic, earthy' or 'polished, minimal, "
+     "bold'. If you want labels, the common ones are classic, minimalist, bohemian, preppy, romantic, edgy, "
+     "streetwear and sporty, and most people mix two of them."),
+]
+
+
+def _personal(turn, ctx):
+    if _AGE.search(turn.text):
+        return ("A great style at any age starts with quality basics that fit the body you have now: tailored "
+                "trousers, dark straight jeans, crisp shirts, fine knits and a great blazer and coat, in colors that "
+                "flatter your skin and hair. Add one or two modern touches, like fresh sneakers or bold glasses, "
+                "instead of chasing every trend.")
+    for words, text in PERSONAL:
+        if has_phrase(turn, words):
+            return text
+    return ""
+
 
 def _season(turn, ctx):
     for words, text in SEASONS:
@@ -45,6 +94,17 @@ def _season(turn, ctx):
 
 
 ENTRIES = [
+    {"id": "fashion.inspiration.personal",
+     "any": ["personal style", "my style", "my own style", "own style", "find my style", "a style that", "style that",
+             "my look", "a new look", "style inspiration", "fashion inspiration"],
+     # Finding or changing a style, not a statement about it ("My style is casual. What shoes go with it?")
+     "also": [["find", "finding", "figure out", "figuring out", "develop*", "discover*", "define", "defining",
+               "build*", "create", "creating", "change", "changing", "update", "updating", "improve", "work on",
+               "working on", "inspiration", "new look", "looking for"]],
+     "not": NOT,
+     "weight": -0.15,
+     "answers": [_personal]},
+
     {"id": "fashion.inspiration.sources",
      "any": ["where can i find inspiration", "where to find inspiration", "where do i find inspiration",
              "where can i get inspiration", "where to get inspiration", "where do i get inspiration", "find inspiration",
