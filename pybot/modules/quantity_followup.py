@@ -61,7 +61,8 @@ _RATE_BEFORE = re.compile(r"(?:times|once|twice|per|each|every|\d|" + _TIME_UNIT
 _ASK_FREQUENCY = re.compile(r"\bhow (?:often|frequently|regularly|many times)\b|\bhow many (?:days|nights|times) "
                             r"(?:a|per|each|every) \w+|\bhow much (?:often|frequently)\b")
 _ASK_DURATION = re.compile(r"\bhow long\b(?! ago)|\bhow much time\b|\bhow many (?:seconds|minutes|hours|days|"
-                           r"nights|weeks|months|years)\b|\bhow soon\b|\bhow quickly\b")
+                           r"nights|weeks|months|years)\b|\bhow soon\b|\bhow quickly\b|"
+                           r"\bhow far (?:ahead|in advance|out|before|beforehand)\b")
 _ASK_COST = re.compile(r"\bhow much\b(?:(?! time\b)[\w' ]){0,40}?\b(?:cost|costs|charge|charges|run|set me back|"
                        r"pay|spend|budget)\b|\bhow (?:expensive|pricey|cheap)\b|\bwhat (?:does|do|will|would|did) "
                        r"\w+ (?:\w+ )?cost\b|\bhow much (?:is|are|was|were) (?:it|that|this|they|those|these|one|a "
@@ -95,6 +96,7 @@ _STOP = frozenset("""
     cost costs costing price pay spend money expensive cheap far temperature hot degrees ideally
     check use make put leave give wait start stop continue repeat expect allow aim normal average
     sit soak stay add
+    until till ahead advance beforehand prior
     best recommended recommend suppose supposed tell know think guess try trying plan planning maybe
     yes yeah yep sure
 """.split())
@@ -148,6 +150,7 @@ def ask_kind(focus):
                 length = _ASK_LENGTH.search(focus)
                 if length and not _stems(length.group("x")) & _TAKES_TIME:
                     return "distance", nouns  # "how long is the Nile?" asks for a length
+                nouns = set(asked_units(focus))
             return kind, nouns
     return None
 
@@ -167,6 +170,27 @@ _TAKES_TIME = frozenset(_stem(w) for w in """
 """.split())
 
 
+_UNITS = ("second", "minute", "hour", "day", "week", "month", "year")
+_UNIT = re.compile(r"\b(second|minute|min|hour|hr|day|night|week|month|year)s?\b")
+
+
+def _unit(word):
+    return {"min": "minute", "hr": "hour", "night": "day"}.get(word, word)
+
+
+def asked_units(focus):
+    """The time units a "how many weeks/days/hours" ask accepts: the one it names and its
+    neighbors ("how many weeks?" takes "5 to 10 days" or "2 months" too), else an empty set."""
+    m = re.search(r"\bhow many (seconds|minutes|hours|days|nights|weeks|months|years)\b", focus)
+    if not m:
+        return frozenset()
+    i = _UNITS.index(_unit(m.group(1)[:-1]))
+    return frozenset(_UNITS[max(0, i - 1):i + 2])
+
+
+_EVERY_BEFORE = re.compile(r"\b(?:every|each|per)(?: other| few| couple of)?\s*$", re.I)
+
+
 def _matches(kind, nouns, text):
     """The quantity phrases of `kind` in `text`, as (start, end, phrase)."""
     out = []
@@ -175,6 +199,10 @@ def _matches(kind, nouns, text):
         if kind == "duration" and re.match(r"(?:an?|each|per) ", phrase, re.I) and \
                 _RATE_BEFORE.search(text[:m.start()]):
             continue
+        if kind == "duration" and _EVERY_BEFORE.search(text[:m.start()]):
+            continue  # "every 24 hours" says how often, not how long it takes
+        if kind == "duration" and nouns and not {_unit(u) for u in _UNIT.findall(phrase.lower())} & nouns:
+            continue  # "how many weeks?" wants weeks (or days, or months), not "20 to 30 minutes"
         if kind == "count" and not (_stems(m.group(1)) & nouns):
             continue
         out.append((m.start(), m.end(), phrase))
@@ -397,11 +425,17 @@ def answer(focus, sentences, history):
         text = _lead(phrases[0], focus) + " " + text
     text += "."
     anaphoric = bool(_ANAPHORS & set(asked.split()))
-    score = 0.86 if (anaphoric or not content) else 0.45
+    # "How much water do I need?" after "use about 1 1/2 cups of water per cup of rice": the clause
+    # names all the ask names, so it answers it as surely as "how long does that take?".
+    named = content and content <= _stems(clause)
+    score = 0.86 if (anaphoric or not content or named) else 0.45
     return text, score
 
 
 _busy = []   # non-empty while this module ranks the others, so a nested call returns nothing
+# Greetings and request words in the user's messages, which name no topic.
+_CHAT = frozenset(_stem(w) for w in "hi hello hey tip tips idea ideas help advice suggestion suggestions name "
+                  "here please wondering".split())
 
 
 def _covered(turn, ctx, kind, nouns, content, anaphoric):
@@ -427,8 +461,19 @@ def _covered(turn, ctx, kind, nouns, content, anaphoric):
         return False
     if best.text in {r for _, r in ctx.history} or not _matches(kind, nouns, best.text):
         return False
+    if best.module == "no_repeat":
+        return False  # the ask led back to the entry the last reply came from: its clause is the answer
     user, reply = ctx.history[-1]
     have = _stems(best.text)
+    # It must name something the user brought up before or come from the last reply's area: the
+    # daily fluid guide names "water" after a rice reply but neither "rice" nor anything from
+    # cooking, so it answers another question than "how much water do I need?". A stretching tip
+    # after a flexibility reply says "stretch", not "flexibility", and stays.
+    topic = _stems(" ".join(u or "" for u, _ in ctx.history[-2:])) - _STOP_STEMS - _CHAT
+    if topic and not topic & have:
+        last = followup._picked(ctx, "conversation")[-1:]
+        if not last or not followup.areas(best) & last[0][3]:
+            return False
     talk = _stems((user or "") + " " + (reply or "")) - _STOP_STEMS
     return bool(content & have) or (anaphoric or not content) and len(talk & have) >= 2
 
@@ -456,8 +501,11 @@ class QuantityFollowUp(object):
         finally:
             _busy.pop()
         # The note's head names this module, which pybot/memory/followup.py counts as no area of
-        # its own: the reply quotes the conversation, so the contextual layer keeps it.
-        return [Candidate(got[0], got[1], note="quantity_followup.last_reply")]
+        # its own: the reply quotes the conversation, so the contextual layer keeps it. Its tail
+        # names the clause, so a second quantity ask ("how often do I feed it?", then "how many
+        # days until it's ready?") is not taken for a repeat of the first by no_repeat.
+        slug = "_".join(re.findall(r"[a-z0-9]+", got[0].lower())[:6])
+        return [Candidate(got[0], got[1], note="quantity_followup.last_reply." + slug)]
 
 
 MODULE = QuantityFollowUp()
