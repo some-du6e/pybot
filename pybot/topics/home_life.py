@@ -219,7 +219,7 @@ TOPICS = [
      "tip": "Accept every offer of help, sleep when the baby sleeps, and keep visits short in the first weeks. Newborns feed every 2 to 3 hours, and a simple log of feeds, sleep and diapers helps you and your pediatrician spot patterns.",
      "ask": "How old is the baby, or when are they due?"},
     {"id": "family.teens",
-     "any": ["teenager*", "teen", "teens", "teenage", "teenaged", "adolescent*", "tween", "tweens"],
+     "any": ["teenager*", "teen", "teens", "adolescent*"],
      "tip": "Stay curious rather than critical: listen more than you lecture, talk side by side in the car or while cooking, and agree on a few clear rules with the reasons behind them. Give more independence as they show responsibility.",
      "ask": "What's the main challenge right now?"},
     {"id": "family.gathering",
