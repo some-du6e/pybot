@@ -56,3 +56,20 @@ normal schedule, the optimal bedtime, bedroom tips, naps, dreams, wake-up time.
 - Tiredness put down to diet or water is `pybot/knowledge/health/fatigue_causes.py`, not this table.
 - Dev Sleep is near ceiling (every item 0.70+). Batches of unseen-phrasing coverage move neither dev nor
   val and fail the gate on their own; pair them with a dev item they fix.
+
+## Task #641 (twins)
+
+- Val twins ask other angles on the same real topics, so cells tuned to the dev twins' wording moved no val
+  replies. What moved val (+0.15): `_last_resort` in `sleep_aspects.py`. When the ask names something no row
+  knows ("Is it genetic?", "Could low iron be the cause?") and the context names a row, that row answers: a
+  keyed cell at 0.62, else its cell for the kind of ask at 0.25, above the 0.01 to 0.05 fallbacks. So give
+  rows keyed cells for their common sub-asks (causes, family history, side effects); the last resort reaches
+  them from the context.
+- Choice asks ("music or a beep?") get the kind "choice": only keyed cells that list it (`ALARM` lists every
+  kind) answer them, so the rest stay with the compare modules.
+- `pybot/knowledge/sleep/needs_and_conditions.py` loads after `aspects.py` (narcolepsy, sex differences).
+  Symptoms are triggers too: crawly calves, frozen in bed, nodding off mid-conversation.
+- Guessed angles alone fail the gate: a batch of nine new rows and cells (light boxes, separate rooms, athletes,
+  sleepwalkers, hypnic jerks...) moved dev +0.05 and val +0.00 (commit d30948b, unmerged).
+- Tests: call the module (`MODULE.propose(make_turn(msg), Context(1, {}, []))`), not a full `Bot`; a file of
+  30 full-bot replies went over the gate's 120 s test limit under load.

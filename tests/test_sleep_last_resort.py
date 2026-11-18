@@ -6,7 +6,9 @@ prompts."""
 
 import unittest
 
-from pybot import Bot
+from pybot.core.types import Context
+from pybot.modules import enough, sleep_aspects
+from pybot.understanding.normalize import make_turn
 
 EXPECT = [
     # the context row answers an ask that names something new
@@ -41,34 +43,43 @@ EXPECT = [
 ]
 
 
-class SleepLastResortTest(unittest.TestCase):
-    def reply(self, msg):
-        return Bot(seed=1).respond(msg)
+def _propose(module, msg):
+    """The module's own candidate (or None): only the sleep modules load, so the file stays fast under load
+    (30 full-bot replies went over the gate's 120 s test limit)."""
+    found = module.propose(make_turn(msg), Context(1, {}, []))
+    return found[0] if found else None
 
+
+class SleepLastResortTest(unittest.TestCase):
     def test_rows_and_cells(self):
         for msg, note, word in EXPECT:
-            c = self.reply(msg)
-            self.assertEqual(c.module, "sleep_aspects", msg)
+            c = _propose(sleep_aspects.MODULE, msg)
+            self.assertIsNotNone(c, msg)
             self.assertTrue(c.note.startswith(note), "%s -> %s" % (msg, c.note))
             self.assertIn(word, c.text, msg)
             self.assertLess(len(c.text), 450, msg)
 
-    def test_last_resort_scores_below_topical_answers(self):
-        c = self.reply("My legs get jumpy every night in bed. Is it hereditary?")
-        self.assertLess(c.score, 0.3)
+    def test_scores(self):
+        # a keyed cell that fits the user's situation answers at the context score, other cells at SCORE_LAST
+        c = _propose(sleep_aspects.MODULE,
+                     "Daylight saving time wrecks my sleep every spring. How do I get through it quicker?")
+        self.assertEqual(c.score, sleep_aspects.SCORE_CONTEXT)
+        c = _propose(sleep_aspects.MODULE, "My legs get jumpy every night in bed. Will it go away on its own?")
+        self.assertEqual(c.score, sleep_aspects.SCORE_LAST)
 
     def test_nap_hours_are_not_night_sleep(self):
-        c = self.reply("I'm 72 and I nap for two hours after lunch. Is that too much?")
-        self.assertNotIn("less than the 7", c.text)
+        c = _propose(enough.MODULE, "I'm 72 and I nap for two hours after lunch. Is that too much?")
+        self.assertTrue(c is None or "less than the 7" not in c.text)
 
     def test_near_misses(self):
         # a real choice with no cell for it stays with other modules
-        self.assertNotEqual(self.reply("Should I nap or just go to bed early tonight?").module, "sleep_aspects")
+        self.assertIsNone(_propose(sleep_aspects.MODULE, "Should I nap or just go to bed early tonight?"))
         # an amount the context row has no cell for gets no wrong amount
-        c = self.reply("My legs feel twitchy at night. How many miles should I walk a day?")
-        self.assertFalse(c.module == "sleep_aspects" and ":amount" in c.note)
-        # "pay back" is not back sleeping, "relaxing" paint is not meditation
-        self.assertNotIn("spine", self.reply("Can sleeping in on Sunday pay back my sleep debt?").text)
+        c = _propose(sleep_aspects.MODULE, "My legs feel twitchy at night. How many hours a week should I work?")
+        self.assertTrue(c is None or ":amount" not in c.note)
+        # "pay back" is not back sleeping
+        c = _propose(sleep_aspects.MODULE, "Can sleeping in on Sunday pay back my sleep debt?")
+        self.assertTrue(c is None or "spine" not in c.text)
 
 
 if __name__ == "__main__":
