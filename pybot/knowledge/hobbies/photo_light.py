@@ -6,7 +6,7 @@ _PHOTO = ["photo", "photos", "photograph", "photographs", "photography", "photog
           "selfie", "selfies"]
 
 ENTRIES = [
-    # "What's the best type of lighting for outdoor photography?", "What light is best for portraits outside?"
+    # The light to shoot in outdoors and for portraits: golden hour, open shade, overcast days
     {"id": "hobbies.photo.best_light",
      "any": ["lighting", "light", "time of day", "time to shoot", "time to take"],
      "also": [_PHOTO,

@@ -64,7 +64,7 @@ ENTRIES = [
                  "Champollion used it to crack the hieroglyphic system in 1822, opening up some 3,000 years of "
                  "Egyptian records. French soldiers came across it in 1799, and the British Museum has "
                  "displayed it since 1802."]},
-    # "I'd like to learn more about the Rosetta Stone", "What is the Rosetta Stone?" (not the language app)
+    # Asks for more on the Rosetta Stone slab, where to read about it or see it (not the language app)
     {"id": "school.history.rosetta_stone_more",
      "any": ["the rosetta stone"],
      "also": [["learn more", "more about", "more information", "more info", "find out more", "read more",

@@ -74,11 +74,7 @@ ENTRIES = [
      "any": ["breeder", "breeders", "puppy mill*", "find a puppy", "where to buy a puppy", "where should i buy",
              "where should i get"],
      "also": [DOG + ["breeder", "breeders"]],
-     "not": NOT_DOG + ["adopt or", "or adopt", "versus", "vs", "instead of", "shelter or", "or a shelter",
-                       # plant and animal breeders in genetics talk ("selective breeding", "new varieties")
-                       "plant", "plants", "crop", "crops", "species", "selective", "genetic*", "gene", "genes",
-                       "trait", "traits", "dna", "heredity", "inherit*", "livestock", "cattle", "farmer*",
-                       "varieties", "hybrid*"],
+     "not": NOT_DOG + ["adopt or", "or adopt", "versus", "vs", "instead of", "shelter or", "or a shelter"],
      "answers": ["A good breeder lets you meet the mother, and ideally the father, at their home, shows health test "
                  "results for the breed (like hip and eye scores), has only one or two breeds and a waiting list, and "
                  "asks you plenty of questions too. They'll keep puppies until at least 8 weeks and take a dog back "

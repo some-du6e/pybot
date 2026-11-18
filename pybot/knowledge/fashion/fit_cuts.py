@@ -1,4 +1,4 @@
-"""What the fit names on labels mean ("What's the difference between relaxed fit and regular fit?").
+"""What the fit names on labels mean (relaxed, regular, slim, straight, tapered and how they differ).
 How a pair should fit you is fashion.fit.trousers; where to shop is shopping.where.clothes."""
 
 _FITS = ["relaxed fit", "regular fit", "slim fit", "classic fit", "athletic fit", "tapered fit", "straight fit",

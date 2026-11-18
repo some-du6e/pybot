@@ -102,7 +102,7 @@ TERMS = [
     {"term": "babbel",
      "def": "Babbel is a paid language-learning app focused on practical conversation, with short lessons built around "
             "real-life dialogues and grammar tips, in 14 languages."},
-    # Not plain "learn": "I'd like to learn more about the Rosetta Stone" is the museum slab.
+    # Not plain "learn": wanting to learn more about the Rosetta Stone means the museum slab.
     {"term": "rosetta stone", "sense": ["language", "languages", "learning", "app", "software", "spanish",
                                         "french", "italian", "german", "japanese", "course", "lessons",
                                         "subscription", "fluent", "duolingo", "babbel"],
