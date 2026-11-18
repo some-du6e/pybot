@@ -61,7 +61,9 @@ ENTRIES = [
              "stopped cooling", "not working", "stopped working", "will not turn on", "does not turn on", "frozen",
              "ice on", "iced up", "freezing up", "froze up", "leak*", "dripping water", "not cool enough",
              "barely cools", "running constantly", "runs constantly", "keeps running", "short cycl*",
-             "turning on and off"],
+             "turning on and off", "never gets cool", "never cools", "does not get cool", "not getting cool",
+             "still hot", "still warm", "runs all day", "running all day", "runs nonstop", "running nonstop",
+             "runs non stop", "will not get cool", "can not keep up", "cannot keep up", "can not keep the house cool"],
      "also": [AC],
      "not": ["car", "car's", "vehicle", "truck", "van", "buy", "which", "best"],
      "answers": ["Check the easy things first: the thermostat is on cool and set below room temperature, the air "

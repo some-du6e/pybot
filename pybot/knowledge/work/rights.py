@@ -32,7 +32,9 @@ ENTRIES = [
      "also": [JOB + ["fired", "if", "afraid", "worried", "scared", "think", "what happens", "what should i do",
                      "what do i do"]],
      "not": ["laid off", "lost my job", "got fired", "was fired", "been fired", "pregnancy", "contract with",
-             "lease", "phone plan", "gym membership"] + FAMILY,
+             "lease", "phone plan", "gym membership", "my files", "all my files", "my photos", "all my photos",
+             "my pictures", "my data", "my documents", "laptop dies", "computer dies", "phone dies",
+             "hard drive"] + FAMILY,
      "answers": ["If you sense your job is at risk, ask your manager directly where you stand and what would need "
                  "to change, and meanwhile update your resume, build up some savings and quietly reconnect with your "
                  "network. If you are let go, ask for the reason, your final paycheck date, any severance and when "

@@ -149,7 +149,9 @@ ENTRIES = [
              "away for two weeks", "away for a month", "away for the weekend"],
      "also": [["house", "home", "apartment", "flat", "place", "property", "condo"],
               ["safe", "safer", "secure", "security", "burglar*", "break in*", "breakin*", "thief", "thieves",
-               "protect", "prepare", "preparing", "ready", "lived in", "occupied", "robbed", "rob"]],
+               "protect", "prepare", "preparing", "ready", "lived in", "occupied", "robbed", "rob", "look like someone",
+               "looks like someone", "someone is home", "someone's home", "someone is there", "looks lived",
+               "look lived", "lights on", "timer", "timers", "mail", "packages"]],
      "not": ["pet", "pets", "dog", "cat", "fish", "plants", "houseplant*", "water my plants", "kids", "teen*",
              "babysitter", "house sit*", "airbnb", "rent it out", "renting it out", "insurance"],
      "answers": ["Make it look lived in: put lights on timers or smart plugs, pause the mail and deliveries or ask a "

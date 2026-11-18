@@ -290,7 +290,8 @@ ENTRIES = [
                  "laptops the indicator light comes on whenever the camera is in use, and a cheap sliding webcam "
                  "cover or a piece of tape gives you complete peace of mind."]},
     {"id": "technology.security.backup",
-     "any": ["back up", "backup", "backups", "backing up", "backed up", "back my"],
+     "any": ["back up", "backup", "backups", "backing up", "backed up", "back my", "back everything up",
+             "back it all up", "back them up", "back it up", "back all my", "back them all up"],
      "also": [DEVICE + ["files", "photos", "pictures", "data", "documents", "hard drive", "cloud", "contacts",
                         "messages", "texts", "whatsapp", "videos"]],
      "not": ["backup plan", "back up plan", "plan b", "backup singer*", "generator", "backup camera",

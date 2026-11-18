@@ -37,7 +37,8 @@ ENTRIES = [
                "how much", "know"]],
      "not": ["pool table", "pool noodle*", "car pool", "carpool", "gene pool", "pool party", "swim lesson*",
              "swimming lesson*", "learn to swim", "laps", "workout", "exercise", "clean*", "chlorine", "chemical*",
-             "green pool", "algae", "public pool", "hotel", "resort", "vacation", "cruise", "pool cover*",
+             "green pool", "algae", "public pool", "hotel", "resort", "vacation", "cruise", "pool cover*", "safe",
+             "safety", "safer", "drown*", "childproof*", "baby proof*",
              "pool float*", "pool toys", "pool shock", "betting pool", "office pool", "talent pool", "pool of",
              "pooling", "dog", "puppy"],
      "answers": ["Plan for the full cost: an in-ground pool usually costs about $35,000 to $100,000 or more to "
