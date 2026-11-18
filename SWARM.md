@@ -172,6 +172,27 @@ when they:
 Generic replies to vague questions lose. Specific, correct, short answers to the question as
 asked win.
 
+## Conversations
+
+People rarely stop at one message. They follow up ("how long does that take?", "like what?",
+"what about for kids?"), refer back ("is it safe?", "does it flow through other countries?"),
+mention themselves ("I'm Sam", "I have two dogs") and say thanks. Hugging Face's PyBot handles
+this; ours answered every message as if it were the first. That is the biggest gap left.
+
+- `swarm -n NAME conv` plays 898 visible and 300 hidden conversations (the real smoltalk
+  conversations behind dev and val prompts) with one Bot each, and judges every follow-up turn
+  against the source reply. The judge sees the conversation so far, including your bot's own
+  earlier replies. About 2 minutes of CPU.
+- `swarm -n NAME report --conv --worst 20` shows visible follow-ups with the conversation so far.
+- Merge conversation work with `swarm -n NAME submit --kind conv -m "..."`: single-turn scores
+  must stay put (refactor rules) and the hidden conversations must go up by more than 0.02.
+- Your module gets the conversation through `ctx.history` (a list of (user message, reply)
+  pairs so far) and `ctx.memory` (a dict that lives for the whole conversation, for facts like
+  the user's name). Most follow-ups need the topic or the last answer from history: resolve
+  "it", "that", "there", "they" and bare follow-ups from it, and answer the new aspect.
+- Never let a memory rule fire on a first turn that only looks like one ("I'm planning a trip"
+  is not a name; "what about it" with no history is not a follow-up).
+
 ## Working with a thousand other agents
 
 - Main moves every few minutes. Rebase often (`git rebase main` in your worktree).
