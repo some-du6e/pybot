@@ -301,9 +301,14 @@ ENTRIES = [
     {"id": "food.juice.for_kids",
      "any": ["juice", "juices"],
      "also": [["kid", "kids", "child", "children", "toddler", "toddlers", "my son", "my daughter", "little one",
-               "little ones", "preschooler*"]],
+               "little ones", "preschooler*", "year old", "years old"],
+              # Giving or drinking juice, not juice in a science question ("why does ice float in her juice?").
+              ["how much", "too much", "good", "best", "healthy", "okay", "ok", "safe", "bad", "should", "give",
+               "giving", "drink", "drinks", "drinking", "which juice", "what juice", "limit", "every day", "daily",
+               "allowed", "let"]],
      "not": ["constipat*", "diarrhea", "sick", "fever", "cold", "flu", "vomit*", "dehydrat*", "juicer", "juicing",
-             "dog*", "cat*", "craft*", "box craft", "teeth", "cavit*"],
+             "dog*", "cat*", "craft*", "box craft", "teeth", "cavit*", "why", "float*", "sink*", "explain*",
+             "science", "experiment*", "ice cube*", "stain*", "spill*"],
      "answers": ["Water and milk are best day to day, but a small glass of 100% juice is fine: orange or apple with "
                  "no added sugar, or juice watered down half and half. Keep it to about 4 oz (120 ml) a day for ages "
                  "1 to 3, 4 to 6 oz for ages 4 to 6 and 8 oz for older kids, skip sugary 'juice drinks', and give "

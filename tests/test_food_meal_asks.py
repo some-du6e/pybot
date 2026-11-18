@@ -81,6 +81,8 @@ class MealAsksTest(unittest.TestCase):
             "Which apple juice is best for a toddler with constipation?",
             "What snacks should I bring to share at the office party?",
             "Is it okay to give my dog vegetarian food?",
+            "My kid asked why the ice floats in her juice. How do I explain it?",
+            "My toddler spilled grape juice on the carpet. How do I get it out?",
         ]:
             self.assertEqual(route(msg), "", msg)
 
