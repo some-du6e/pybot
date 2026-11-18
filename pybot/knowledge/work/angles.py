@@ -49,10 +49,10 @@ ENTRIES = [
      "also": [DATA],
      "not": ["phone number*", "lottery", "my data plan", "data plan", "data usage", "data breach*"],
      "ask": "What kind of numbers do you see most often?",
-     "answers": ["Ask three questions every time: where did the numbers come from, what's missing (the sample size, "
-                 "the time period, who was left out), and compared to what? A 40% jump means little without the "
-                 "starting point, and two numbers moving together doesn't prove one caused the other. Asking 'how "
-                 "was this measured?' in a meeting is normal, not rude."]},
+     "answers": ["Before you accept a number, ask how it was measured and from whom, how big the sample was and over "
+                 "what period, and what it's being compared with: a 40% jump means little without the starting "
+                 "point. Look for what the chart leaves out, and remember that two things rising together doesn't "
+                 "prove one caused the other. Asking 'how was this measured?' in a meeting is normal, not rude."]},
     {"id": "work.break.walk_where",
      "any": ["where can i walk", "where can i go for a walk", "where can i go walking", "where to walk",
              "where should i walk", "where could i walk", "places to walk", "place to walk", "somewhere to walk",
@@ -63,10 +63,10 @@ ENTRIES = [
      "not": NOT_BREAK + FAMILY + ["dog", "dogs", "walk to work", "walking to work", "walk my dog"],
      "weight": 0.1,
      "ask": "Does your building have stairs you could use on rainy days?",
-     "answers": ["Loop a few city blocks at a brisk pace, sticking to quieter side streets where you can, or walk five "
-                 "minutes to a plaza, a waterfront or a coffee shop and back. When the streets feel too hectic or the "
-                 "weather turns, go indoors: a mall concourse, a skyway or atrium, or your building's stairwells, "
-                 "which work your legs harder in less time."]},
+     "answers": ["Walk a brisk loop around the block or two, using quieter side streets, or head five minutes to a "
+                 "plaza, a waterfront or a coffee shop and back. When the sidewalks are packed or it's raining, stay "
+                 "inside: a mall concourse, a skyway or atrium, or your building's stairwells, which work your legs "
+                 "harder in less time."]},
     {"id": "work.schedule.switch_to_part_time",
      "any": ["switch to part time", "switch from full time to part time", "switching to part time", "go part time",
              "going part time", "move to part time", "moving to part time", "moved to part time", "drop to part time",
@@ -83,11 +83,10 @@ ENTRIES = [
      "not": ["looking for a part time", "find a part time", "finding a part time", "student", "students"],
      "weight": 0.05,
      "ask": "How many hours a week are they offering you?",
-     "answers": ["Possibly not: many employers only offer health insurance and other benefits above a set number of "
-                 "hours, often 30 a week in the US, the line the Affordable Care Act uses for large employers, though "
-                 "some use 20 or 25. Before you agree, ask HR for the exact cutoff and what happens to your insurance, "
-                 "paid time off and 401(k), and get it in writing. If you do lose coverage, COBRA or a marketplace "
-                 "plan can bridge the gap."]},
+     "answers": ["Not always: in the US, large employers only have to offer health coverage to people averaging 30 or "
+                 "more hours a week, and many draw their own line at 20 or 25. Dropping under it can end your "
+                 "insurance, cut your paid leave and stop 401(k) matching, so get the new terms from HR in writing "
+                 "before you say yes. If coverage stops, COBRA or a marketplace plan can bridge the gap."]},
     {"id": "work.retail.first_job",
      "any": ["no experience", "without experience", "never worked", "never had a job", "first job", "first real job",
              "easiest", "easy to get", "easiest to get", "hire teens", "hires teens", "hire teenagers", "hire at 16",
@@ -97,20 +96,20 @@ ENTRIES = [
                         "working at a store", "work in retail", "working in retail"], JOB],
      "not": ["manager", "management", "supervisor"],
      "ask": "Is there a store near you that you'd like to work at?",
-     "answers": ["Cashier, stock associate and sales floor associate are the easiest ways in, along with bagger or "
-                 "cart attendant at a grocery store: stores train you on the job and mostly want someone reliable "
-                 "and friendly. Grocery chains, Target and Walmart often hire at 16, and applying in September or "
-                 "October, before the holiday hiring rush, gives you the best odds."]},
+     "answers": ["Go for the roles stores hire in bulk: checkout, shelf stocking, bagging groceries or collecting carts, "
+                 "and fitting-room or floor work at clothing shops. Supermarkets, Target and Walmart often take "
+                 "16-year-olds, and most stores staff up for the holidays in September and October, so apply then "
+                 "and offer weekend availability."]},
     {"id": "work.commute.park_and_ride_cost",
      "any": ["pay for parking", "pay to park", "pay for the parking", "parking fee*", "parking cost*", "cost to park",
              "free", "cost", "costs", "fee", "fees", "charge", "charges", "how much", "price", "pay", "expensive",
              "cheap", "cheaper"],
      "also": [PARK_RIDE],
      "ask": "Which transit system would you be using?",
-     "answers": ["It depends on the lot: many park and ride lots are free, especially suburban ones run by the transit "
-                 "agency, while busier ones charge a few dollars a day or give free parking only to riders with a "
-                 "fare card or monthly pass. Your transit agency's website or app lists each lot's fee and how to "
-                 "pay, usually by app or at a machine."]},
+     "answers": ["Usually little or nothing: most suburban lots run by a transit agency cost nothing to use, while busy "
+                 "ones near city rail stations may charge a few dollars a day or save spaces for monthly permit "
+                 "holders. Some only let you park free once you tap a fare card, so look up your lot on the agency's "
+                 "site or app, which shows the fee and whether you pay by app or at a machine."]},
     {"id": "work.lab.what_to_wear",
      "any": ["what to wear", "what should i wear", "what do i wear", "what do you wear", "wear to", "wear in",
              "dress code", "dress for", "how should i dress", "how to dress", "clothes", "clothing", "outfit*",

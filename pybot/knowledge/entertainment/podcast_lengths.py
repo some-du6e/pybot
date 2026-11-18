@@ -13,7 +13,7 @@ ENTRIES = [
              "microphone", "mic"],
      "weight": 0.1,
      "ask": "What topics do you enjoy most?",
-     "answers": ["Try The Indicator from Planet Money (about 10 minutes on one money idea), NPR's Short Wave (around 12 "
+     "answers": ["Good fits are The Indicator from Planet Money (about 10 minutes on one money idea), NPR's Short Wave (around 12 "
                  "minutes of science), Up First (the day's news in about 15), TED Talks Daily, Everything Everywhere "
                  "Daily, or the Short Stuff episodes of Stuff You Should Know. Each fits a short break with a minute "
                  "or two to spare."]},

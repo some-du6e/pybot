@@ -146,7 +146,7 @@ ENTRIES = [
              "usually paid", "paid lunch", "unpaid lunch", "paid break", "paid breaks", "unpaid break",
              "unpaid breaks", "paid for lunch", "paid for breaks", "paid for my lunch", "actual hours", "my hours",
              "paid hours", "hours i work", "real hours", "how many hours"],
-     # The ask is often a trailing reason ("I'm trying to figure out my actual hours"), so hours phrases
+     # The ask is often a trailing reason ("Are breaks paid? I'm working out my real hours."), so hours phrases
      # touch it; the lunch group keeps them from firing on pay asks with no break in them.
      "also": [["paid", "unpaid", "get paid", "paid for", "pay for", "on the clock", "count toward", "counts toward",
                "count as", "included in my hours"],

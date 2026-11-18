@@ -114,3 +114,20 @@ most remaining Work losses are the task #38 topics above.
   the ask wins even with a lower score, so put the ask's verbs (follow up, remind) in `any` and gate them
   with a topic group (a payment word).
 - First batch: val 3 better / 0 worse (+0.19); the second batch of guessed aspects changed no val reply.
+
+## Work angles (task #611)
+
+| file | covers |
+|---|---|
+| knowledge/work/angles.py | questioning the numbers, where to walk on a break with no park, full-time to part-time benefits, a first retail job, park and ride fees, lab dress, quiet people in meetings, factory safety, the afternoon dip, getting noticed, healthcare away from patients or around school hours, interview red flags, coworking prices, a first mentor meeting, burnout signs, remote loneliness, a bad review, how far back a resume goes, two part-time jobs, career quizzes, walking-commute shoes, active listening, working-parent guilt |
+| knowledge/work/angles_more.py | a firm email to a late supplier, remote job boards, too many hours, a first IT cert, evenings after work, interview arrival, cafe etiquette, career-change resumes, mentor vs sponsor, partial unemployment, partner time, sick days, quick healthcare training, top healthcare pay without med school, telling a boss about burnout, sore feet on standing shifts, giving availability, moving up in a store, full park and ride lots, dropping a client |
+| knowledge/entertainment/podcast_lengths.py | podcasts that fit a 10- or 15-minute slot |
+
+- Twin asks often end on a reason, not the question ("Are breaks paid? I'm working out my real hours."),
+  and the trailing sentence becomes the ask clause. work.breaks.lunch_paid now lists hours
+  phrases so it touches that clause, with a lunch group so they never fire alone.
+- "My manager says..." openers knock out entries whose `not` lists manager words (work.coworkers.communication),
+  so the active-listening row gates on WORK instead.
+- live/places.py places.outdoors skips "no parks nearby" and work-break asks; it used to send them to AllTrails.
+- Evaluate only after `git rebase main`: on a stale base the eval counts other agents' newer merges as your
+  regressions (a 20-minute-old base showed 11 val replies "worse").
