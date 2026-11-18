@@ -31,9 +31,27 @@ from ..understanding.normalize import make_turn, normalize
 _KEY = "followup.picked"   # memory: {turn index: (text, module, note, areas)} of replies so far
 RECENT = 3   # earlier turns a follow-up looks back on; keeps every turn's cost flat in long chats
 _FALLBACKS = ("fallback", "core.fallback")
-# Module names and id heads that say nothing about the area of a reply.
-_PLAIN = frozenset(("", "knowledge", "fallback", "core.fallback", "examples", "glossary"))
+# Modules that wrap, restate or rank other answers, or answer in every area: their names say
+# nothing about a reply's area, so it comes from the id the reply carries. Wrappers put the id
+# behind the module they wrapped ("no_repeat|work.balance"), glossary ids end in the term.
+_PLAIN = frozenset(("", "knowledge", "fallback", "core.fallback", "examples", "glossary", "no_repeat",
+                    "relayed_ask", "restate", "conversation", "conv_about", "conv_coref", "compare",
+                    "verdicts", "popular", "enough", "records", "trends", "live", "stages", "generic"))
+# The areas family() gives the knowledge id heads ("technology" -> "tech", "sports" -> "fitness").
+_AREAS = frozenset(("tech", "food", "edu", "shop", "ent", "travel", "health", "fitness", "home", "pets",
+                    "work", "fashion", "family", "music", "weather"))
+# Subjects that belong to an area: first words of module names (laptop_brands, pet_species,
+# cook_items, devices) and id heads (camera, computers, body, space) that family() keeps as they are.
+_SUBJECTS = {"laptop": "tech", "computer": "tech", "device": "tech", "phone": "tech", "camera": "tech",
+             "wearable": "tech", "smart": "tech", "screen": "tech", "gaming": "tech", "audio": "tech",
+             "online": "tech", "power": "tech", "cook": "food", "meal": "food", "trip": "travel",
+             "transit": "travel", "pet": "pets", "cat": "pets", "dog": "pets", "bedtime": "health",
+             "sport": "fitness", "photo": "home", "painting": "home", "venue": "ent", "earth": "edu",
+             "sci": "edu", "science": "edu", "space": "edu", "math": "edu", "hist": "edu", "lang": "edu",
+             "animal": "edu", "body": "edu", "life": "edu", "people": "edu", "first": "edu",
+             "planet": "edu", "env": "edu", "civic": "edu", "plant": "edu", "culture": "edu"}
 SCORE = 1.0   # a contextual reply that replaces the plain one must win the arbiter
+SHARP = 0.6   # the least score of a contextual answer that replaces a fallback tip of its area
 # Non-empty while this layer ranks. Modules that run every other module (relayed_ask) call this
 # layer again from inside its own ranking; a nested call returns nothing, so the work stays flat.
 _busy = []
@@ -45,11 +63,25 @@ def _content(text):
             for w in normalize(text).split() if len(w) > 2 and not vague((w,))}
 
 
+def _area(word):
+    """The area a subject word belongs to ("technology", "laptop" -> "tech"), or ""."""
+    one = word[:-1] if len(word) > 3 and word.endswith("s") and not word.endswith("ss") else word
+    area = _SUBJECTS.get(one) or family(word)
+    return area if area in _AREAS else ""
+
+
 def areas(c):
-    """The areas a reply belongs to: its module and the area of its entry or topic id."""
-    out = {c.module}
-    if c.note:
-        out.add(family(c.note))
+    """The areas a reply belongs to: its module and the area of its entry or topic id, each with
+    the area its subject belongs to, so a laptop_brands reply and a technology.laptops entry
+    share "tech", and two replies a wrapper (no_repeat) gave share nothing for that alone."""
+    note = (c.note or "").split("|")[-1].split(":")[0]
+    out = set()
+    if note:
+        out.add(family(note))
+        out.add(_area(note.split(".", 1)[0].split("_")[0]))
+    if c.module not in _PLAIN:
+        out.add(c.module)
+        out.add(_area(c.module.split("_")[0]))
     return frozenset(out - _PLAIN)
 
 
@@ -140,6 +172,18 @@ def _strays(best, alt, text, history, seen):
     return bool(areas(alt) & seen) or len(theirs & talk) >= 2
 
 
+def _sharper(tip, alt, text, area):
+    """Whether the contextual reply beats a fallback tip: a confident answer that takes up more
+    words of the message than the tip ("Which wax works best?" after a ski chat gets the ski-wax
+    answer, not general sports tips) and, unless `area` is None, shares one of those areas."""
+    if alt is None or alt.module in _FALLBACKS or alt.score < SHARP or alt.text == tip.text:
+        return False
+    if area is not None and not areas(alt) & area:
+        return False
+    ask = _content(text)
+    return len(_content(alt.text) & ask) > len(_content(tip.text) & ask)
+
+
 def choose(turn, ctx, skip):
     """(reply, contextual): the contextual reply and True when the plain best for this
     follow-up ignores the conversation, else the plain best (None if there is none) and False."""
@@ -148,8 +192,13 @@ def choose(turn, ctx, skip):
     seen = frozenset().union(*[p[3] for p in picked])
     if best is not None and not bare(best):
         mine = areas(best)
-        if not seen or not mine or mine & seen:
+        if not seen or not mine:
             return best, False
+        if mine & seen:
+            if best.module not in _FALLBACKS:
+                return best, False
+            alt = _contextual(turn.raw, ctx, picked, skip)
+            return (alt, True) if _sharper(best, alt, turn.raw, mine & seen) else (best, False)
     alt = _contextual(turn.raw, ctx, picked, skip)
     if alt is None:
         return best, False
@@ -160,8 +209,12 @@ def choose(turn, ctx, skip):
             return alt, True
         return best, False
     if best.module in _FALLBACKS:
-        # A fallback tip from a new area gives way to a reply in the conversation's area only.
-        return (alt, True) if areas(alt) & seen else (best, False)
+        # A fallback tip from a new area gives way to a reply in the conversation's area, or to a
+        # confident answer from any area that takes up more of the message and some of the talk.
+        if areas(alt) & seen:
+            return alt, True
+        sharp = _sharper(best, alt, turn.raw, None) and _content(alt.text) & _talk(ctx.history)
+        return (alt, True) if sharp else (best, False)
     return (alt, True) if _strays(best, alt, turn.raw, ctx.history, seen) else (best, False)
 
 
