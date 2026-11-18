@@ -71,9 +71,8 @@ def _too_heavy(turn, ctx):
         return ("It's too light if you could easily do five or more extra reps at the end of a set. The last two or "
                 "three reps should take real effort while your form stays clean, so when you finish your target "
                 "with plenty left, go up about 5 to 10%.")
-    return ("It's too heavy if your form breaks down: your back rounds, your knees cave in, you swing or bounce the "
-            "weight, or you can't control it on the way down. Pick a load you can lift for your target reps with one "
-            "or two left in the tank, and if you can't get 6 clean reps, drop it by 10 to 20%.")
+    return ("Watch your technique: a rounding back, caving knees, swinging it up or losing control on the way down "
+            "means it's too much. Choose a weight that leaves a rep or two in reserve; under 6 good reps, drop 10 to 20%.")
 
 
 _LIFT = ["lift", "lifting", "lifts", "weights", "weight training", "strength training", "weightlifting", "squat",

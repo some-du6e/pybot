@@ -47,9 +47,8 @@ ENTRIES = [
                "lock*", "latch*", "store", "storing", "where", "childproof*", "baby proof*", "babyproof*"]],
      "not": ["recipe*", "eat*", "food", "cook*", "pool chemicals", "garden", "lawn", "clean up after", "chores",
              "help clean", "helping clean", "teach"],
-     "answers": ["Move bleach, drain cleaner, dishwasher and laundry pods and other harsh products to a high shelf or a "
-                 "locked cabinet, and put a childproof latch on the under-sink door for anything that stays there; "
-                 "magnetic locks are the hardest for kids to open. Keep products in their original labeled bottles, "
-                 "and save the Poison Control number (1-800-222-1222 in the US) in your phone."],
+     "answers": ["The worst offenders are bleach, drain cleaner and dishwasher or laundry pods: store those up high or "
+                 "behind a lock, and fit a child safety catch on the cupboard below the sink (magnetic ones are hardest "
+                 "to beat). Keep products in their labeled bottles and save Poison Control (1-800-222-1222 in the US)."],
      "ask": ""},
 ]

@@ -52,10 +52,9 @@ def _silicone_mat(turn, ctx):
 
 
 def _wood_board(turn, ctx):
-    return ("Rub it with food-grade mineral oil or a board cream about once a month, or whenever it looks pale and "
-            "dry: spread a thin coat, let it soak in overnight and wipe off the extra. Wash it by hand with hot "
-            "soapy water, dry it standing on its edge, and never soak it or put it in the dishwasher. Light cracks "
-            "can be sanded smooth and oiled; deep splits that trap food mean it's time for a new board.")
+    return ("Oil it about monthly, or when the wood looks pale and thirsty: a thin coat of food-grade mineral oil or "
+            "board cream, left overnight, then wipe off the excess. Clean it by hand with hot soapy water, dry it on its "
+            "edge, and keep it out of the dishwasher and the sink, since soaking warps and splits the wood.")
 
 
 def _sneak_veg(turn, ctx):

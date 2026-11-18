@@ -82,10 +82,9 @@ def _butter_swap(turn, ctx):
                 "coconut oil) for each cup of butter, or replace up to half the butter with unsweetened applesauce, "
                 "mashed banana or Greek yogurt for a lighter bake. For cookies, pie crust and frosting, where butter "
                 "gives the texture, a plant-based butter block swaps in 1:1 and works best.")
-    text = ("For cooking, olive oil or another vegetable oil swaps in for butter when you sauté, roast or fry: use "
-            "about three-quarters as much, so 3 tablespoons of oil for every 4 of butter, since butter is only about "
-            "80 percent fat. Ghee or a plant-based butter gives the closest buttery flavor, and a pinch of salt makes "
-            "up for salted butter.")
+    text = ("Butter is only about 80 percent fat, so when you sauté, roast or fry with olive or vegetable oil "
+            "instead, you need only three-quarters of the amount: 3 tablespoons of oil stands in for 4 of butter. "
+            "Ghee or a plant-based butter tastes closest, and a pinch of salt makes up for salted butter.")
     return ("Yes. " + text) if is_yesno(turn) else text
 
 

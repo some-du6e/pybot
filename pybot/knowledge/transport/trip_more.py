@@ -103,10 +103,9 @@ ENTRIES = [
      "also": [_KID, ["teach", "teaching", "learn", "show", "practice", "explain", "safely", "safe", "how can i",
                      "how do i"]],
      "not": ["dog", "puppy", "deer", "chicken", "joke", "driver", "drivers", "driving", "car seat"],
-     "answers": ["Practice the route together first: stop at the curb, look left, right and left again while "
-                 "listening, and keep looking while crossing. Cross at corners, crosswalks or lights, wait for the "
-                 "walk signal, and make eye contact with drivers before stepping out; point out driveways and parked "
-                 "cars that hide traffic. Let your child lead a few times while you watch before they go alone."],
+     "answers": ["Walk it with them a few times, then let them lead while you follow. At each crossing they should "
+                 "stop at the edge, check both ways and the first way again, and keep checking as they go. Teach "
+                 "them to cross at corners or walk signals, and only once a driver has clearly seen them."],
      "ask": "",
      "weight": 0.1},
 ]

@@ -140,10 +140,9 @@ def _scam_message(turn, ctx):
 
 PASSWORD = ["password", "passwords", "passcode", "passcodes", "passphrase*", "login", "logins", "pin", "pins"]
 _OK_ASK = _W(r" (?:ok|okay|fine|safe|alright|all right|acceptable|get away with|good enough) ")
-_REUSE = ("if one site gets breached, attackers try that email and password on banks, email and shopping sites, so "
-          "one leak can open every account. Let a password manager such as Bitwarden, 1Password or the one built "
-          "into your phone create and remember a different password for each site, starting with your email and "
-          "bank.")
+_REUSE = ("when any site leaks its logins, criminals feed that email and password into banks, email and shops "
+          "automatically, so one leak becomes many. A password manager (Bitwarden, 1Password or your phone's own) "
+          "makes a different password for every site and fills it in; switch your email and bank first.")
 
 
 _RISK_ASK = _W(r" (?:bad|risky|dangerous|unsafe|insecure|a problem|a big deal|a risk|a mistake|stupid|dumb) ")
@@ -170,10 +169,9 @@ def _save_card(turn, ctx):
                 "fingerprint, face or computer password before filling one in, so turn that check on in the autofill "
                 "settings. Lock your computer with a password, and don't save cards in a browser on a shared "
                 "computer.")
-    return ("It's usually fine with big, trusted apps and stores, which keep your card encrypted, and a credit card "
-            "limits what you'd lose in a breach. Protect the account with a strong password and two-factor login, "
-            "and where you can, pay with Apple Pay, Google Pay or PayPal so the shop never stores your real card "
-            "number.")
+    return ("Generally yes with large, well-known stores: they encrypt saved cards, and a credit card (not debit) "
+            "caps what a breach could cost. Paying through Apple Pay, Google Pay or PayPal is safer still, since the "
+            "store never holds your real number, and a strong password with two-step sign-in guards the account.")
 
 
 ENTRIES = [

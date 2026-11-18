@@ -170,10 +170,9 @@ ENTRIES = [
              "call me", "text me", "texts", "messag*", "dm", "dms", "friend request*", "follow*", "comment*",
              "instagram", "facebook", "tiktok", "snapchat", "roblox", "minecraft", "fortnite", "networking",
              "talk to", "talking to", "make friends", "see my", "seeing my"],
-     "answers": ["Lock it down in the meeting settings: require a passcode, turn on the waiting room so you "
-                 "admit each guest yourself, and lock the meeting once everyone has joined. Share the link "
-                 "privately instead of posting it publicly, and limit screen sharing to the host, so if someone "
-                 "does slip in you can remove them in seconds from the participants list."],
+     "answers": ["In the meeting settings, add a passcode and switch on the waiting room so you admit people one by "
+                 "one, then lock the meeting when your group is in. Send the link only to invitees and set screen "
+                 "sharing to host only, so an intruder can be removed from the participants list in seconds."],
      "ask": ""},
     {"id": "technology.video_calls.recording_consent",
      "any": ["record", "records", "recording", "recorded"],
