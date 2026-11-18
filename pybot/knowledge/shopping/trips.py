@@ -28,6 +28,11 @@ def _outlet(turn, ctx):
 
 
 def _black_friday(turn, ctx):
+    if turn.has_any(("prime day", "prime big deal days")) and not turn.has_any(("black friday", "cyber monday")):
+        return ("Make a list ahead with a target price for each item, and check every deal's price history on "
+                "CamelCamelCamel or Keepa, since many Prime Day 'deals' only match earlier prices. Amazon's own "
+                "devices, like Echo, Kindle, Fire TV and Ring, usually hit their lowest prices, and Target and Best "
+                "Buy run rival sales the same week. You need Prime, but a free trial works.")
     body = ("make a list with a target price for each item and check stores' Black Friday ads a week or two ahead. "
             "Watch prices for a few weeks with CamelCamelCamel, Honey or Google Shopping so you can tell a real deal, "
             "and shop online early, since many deals start the week before. For in-store doorbusters, go at opening "

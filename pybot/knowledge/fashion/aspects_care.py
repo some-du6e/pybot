@@ -145,7 +145,8 @@ ENTRIES = [
                "daytime", "afternoon", "day wedding", "evening", "gala", "dress code", "invitation", "invite",
                "wedding"]],
      "not": ["prom", "graduation", "bride", "bridesmaid*", "my wedding dress", "wedding dress shopping",
-             "kid*", "daughter*", "flower girl"],
+             "kid*", "daughter*", "flower girl", "my wedding gown", "how far ahead", "how early", "start looking",
+             "start shopping", "months before", "months ahead"],
      "weight": 0.2,
      "answers": [_length]},
 
