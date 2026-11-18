@@ -151,6 +151,13 @@ def _chicken_rice(turn, ctx):
             "rice, vegetables and stock in a covered dish at 375 F (190 C) for about 45 minutes.")
 
 
+def _knife_grip(turn, ctx):
+    return ("Use a pinch grip: choke up on the handle so your thumb and the side of your index finger pinch the "
+            "blade just in front of the bolster, with your other fingers wrapped around the handle. Curl the "
+            "fingertips of your other hand into a claw, so your knuckles guide the blade, and rock the knife forward "
+            "and down through the food instead of chopping straight down.")
+
+
 ENTRIES = [
     {"id": "cooking.specific.dry_burgers",
      "any": ["dry", "dried out", "crumbly", "fall apart", "falls apart", "falling apart", "tough", "rubbery",
@@ -337,4 +344,23 @@ ENTRIES = [
                             "diet", "how long", "temperature", "reheat", "fridge", "freeze"],
      "weight": 0.05,
      "answers": [_chicken_rice]},
+    {"id": "cooking.specific.knife_grip",
+     "any": ["hold", "holding", "grip", "gripping", "knife grip", "pinch grip", "claw grip", "knife safely",
+             "knife properly", "knife correctly", "use a knife", "knife technique", "knife skills"],
+     "also": [["knife", "knives", "chef's knife", "chefs knife", "chef knife", "blade"]],
+     "not": PETS + ["hold on", "on hold", "hold off", "hold up", "holding up", "household", "throw", "throwing",
+                    "self defense", "fight", "carry", "pocket knife", "hunting", "whittle", "whittling", "buy",
+                    "best knife", "sharpen", "sharpening", "steak knife", "butter knife", "class", "classes",
+                    "course", "courses", "injury", "bleeding", "stitches", "wound", "store", "storage", "block",
+                    "magnetic", "drawer"],
+     "weight": 0.1,
+     "answers": [_knife_grip]},
+    {"id": "cooking.specific.chop_faster",
+     "any": ["chop faster", "chop vegetables faster", "chop onions faster", "dice faster", "cut faster",
+             "chop like a chef", "chop like a pro", "without cutting my fingers", "dice an onion like"],
+     "also": [["chop", "chopping", "dice", "dicing", "cut", "cutting", "slice", "slicing", "onion", "onions",
+               "vegetables", "veggies", "knife", "kitchen", "cook", "cooking"]],
+     "not": PETS + ["hair", "grass", "lawn", "wood", "firewood", "trees", "paper", "fabric", "costs", "expenses"],
+     "weight": 0.1,
+     "answers": [_knife_grip]},
 ]

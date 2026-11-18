@@ -43,6 +43,12 @@ ROUTES = [
      "cooking.specific.family_cookbook"),
     ("Which baking shows are fun to watch with young kids?", "cooking.specific.family_shows"),
     ("All I have is chicken breasts and a bag of rice. What should I make?", "cooking.specific.chicken_and_rice"),
+    ("Is there a good way to hold a santoku knife so I don't slip?", "cooking.specific.knife_grip"),
+    ("I never learned to use a rolling pin and I don't own one. What else works for cookie dough?",
+     "cooking.tools.swap"),
+    ("Is there anything I can use in place of a garlic press?", "cooking.tools.swap"),
+    ("No cookie cutters here. How do I cut out sugar cookies?", "cooking.tools.swap"),
+    ("Which veggies are best for the barbecue grill?", "cooking.grill.vegetables"),
 ]
 
 # Other senses of the same words: none of these may reach a cooking.specific entry.
@@ -60,6 +66,15 @@ NEAR_MISSES = [
     "I learned the piano by ear and never measure my practice. Is that bad?",
     "What sides go with chicken and rice?",
     "Can you suggest a good cookbook for beginners?",
+    "How long can soup hold on the stove before it goes bad?",
+]
+
+# Words that name a tool elsewhere: none of these may reach the kitchen-tool swaps.
+TOOL_NEAR_MISSES = [
+    "How do I get wrinkles out of a shirt without a steamer?",
+    "What can I use instead of a mallet for tent stakes?",
+    "How do I roll out dough without it sticking to the counter?",
+    "What's the best rolling pin to buy?",
 ]
 
 
@@ -77,6 +92,15 @@ class CookingSpecificsTest(unittest.TestCase):
             with self.subTest(msg=msg):
                 note = self.ask(msg).note or ""
                 self.assertFalse(note.startswith("cooking.specific."), note)
+
+    def test_tool_near_misses(self):
+        for msg in TOOL_NEAR_MISSES:
+            with self.subTest(msg=msg):
+                self.assertNotEqual(self.ask(msg).note, "cooking.tools.swap")
+
+    def test_missing_tool_is_the_one_after_instead_of(self):
+        text = self.ask("Can I use a rolling pin instead of a meat mallet to flatten chicken?").text
+        self.assertIn("plastic wrap", text)
 
     def test_money_stretch_is_not_a_workout(self):
         note = self.ask("What groceries help me stretch my money until the end of the month?").note or ""

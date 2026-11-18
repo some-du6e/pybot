@@ -92,10 +92,15 @@ _ANY_FOOD = re.compile(r"\b" + _FOOD + r"\b")
 # the food earlier in the message, "I love ice cream. Is there a healthier option?"
 _BETTER = r"(?:healthy|healthier|healthiest|better|lighter|low calorie|lower calorie|guilt free|nutritious|good)"
 _ALT = r"(?:alternatives?|substitutes?|swaps?|replacements?|options?|versions?|choices?)"
+# A food word that names a kitchen tool ("a pastry brush", "a rice cooker", "a bread machine") is not the food.
+_NOT_TOOL = (r"(?! (?:brush|brushes|bag|bags|cutter|cutters|board|boards|mat|mats|pan|pans|tin|tins|knife|knives|wheel"
+             r"|scraper|blender|stone|sheet|sheets|tray|trays|rack|racks|press|maker|makers|cooker|cookers|machine"
+             r"|machines|scale|scales|mold|molds|mould|moulds|thermometer)\b)")
 _SWAP = re.compile(r"\b" + _BETTER + r" " + _ALT + r" (?:to|for|of|than|instead of) (?:eating |having |drinking )?"
-                   r"(?:a |an |the |regular |normal |my |sugary |all the |traditional )?" + _FOOD + r"\b")
+                   r"(?:a |an |the |regular |normal |my |sugary |all the |traditional )?" + _FOOD + r"\b" + _NOT_TOOL)
 _INSTEAD = re.compile(r"\b(?:instead of|in place of|rather than|substitute for|alternatives? to|replace|replacing) "
-                      r"(?:eating |having |drinking )?(?:a |an |the |my |all the |sugary |regular )?" + _FOOD + r"\b")
+                      r"(?:eating |having |drinking )?(?:a |an |the |my |all the |sugary |regular )?" + _FOOD + r"\b"
+                      + _NOT_TOOL)
 _ASKS_FOR = re.compile(r"\bwhat\b|\bany\b|\bideas?\b|\bsuggest|\brecommend|\boptions?\b|\bswaps?\b")
 _ALT_ONLY = re.compile(r"\b" + _BETTER + r" " + _ALT + r"\b")
 
