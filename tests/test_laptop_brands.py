@@ -27,6 +27,20 @@ NEAR_MISSES = [
     "Which phone brand is the most reliable?",
     "How can I make my laptop last longer?",
     "My son has a Dell and I have an HP. How do I share files between them?",
+    # Asks about one machine's parts, upkeep, lifespan or specs for a use are not a brand verdict.
+    "Is the MacBook Air good for gaming?",
+    "What's a good antivirus for my HP laptop?",
+    "Is it good to leave my MacBook plugged in all the time?",
+    "How long should a MacBook battery last before I replace it?",
+    "Is it worth getting AppleCare for my MacBook?",
+    "How long do Dell laptops usually last?",
+    "Is my Lenovo laptop good enough for photo editing?",
+]
+
+STILL_ONE = [
+    ("Is MSI good for gaming?", "laptop_brands.one.msi"),
+    ("Does HP sell reliable laptops?", "laptop_brands.one.hp"),
+    ("Is the Dell XPS worth it?", "laptop_brands.one.dell"),
 ]
 
 
@@ -36,6 +50,11 @@ class LaptopBrandsTest(unittest.TestCase):
 
     def test_routes(self):
         for msg, note in ROUTES:
+            with self.subTest(msg=msg):
+                self.assertEqual(self.ask(msg).note, note)
+
+    def test_brand_verdicts_kept(self):
+        for msg, note in STILL_ONE:
             with self.subTest(msg=msg):
                 self.assertEqual(self.ask(msg).note, note)
 

@@ -123,6 +123,17 @@ _MOST = re.compile(r"\bmost (?:reliable|dependable|durable|trustworthy)\b|\blong
 _RANK_CUE = re.compile(r"\b(?:best|reliab\w*|dependab\w*|durab\w*|which|what|recommend\w*|choose|pick|go with|trust"
                        r"|top|good|should i)\b")
 _SUPPORT = re.compile(r"\b(?:customer service|customer support|tech support|support line|warranty)\b")
+# One brand's verdict answers "is this brand any good". An ask about a part, upkeep or how long one lasts
+# ("How long should a MacBook battery last?", "What's a good antivirus for my HP laptop?", "Is it good to
+# leave my MacBook plugged in?") is about the machine, not the maker, so other modules answer it.
+_ONE_NOT = re.compile(r"\b(?:how long|battery|batteries|antivirus|anti virus|applecare|apple care|warranty|insurance"
+                      r"|plugged|plug|ram|memory|storage|ssd|hard drive|upgrad\w*|screen protector|keyboard cover"
+                      r"|clean|cleaning|resale|resell\w*|sell my|selling my|trade in|updates?|updating"
+                      r"|leave (?:it|them|my \w+|the \w+) on|overnight)\b")
+# A gaming or editing ask needs the right specs, which a brand verdict does not give ("Is the MacBook Air good
+# for gaming?" is not "Yes, MacBooks are reliable"), except from the makers that build for gaming.
+_SPEC_USES = re.compile(r"\b(?:gaming|games|gamer|gamers|editing|edit videos|video editing|photo editing)\b")
+_GAMING_MAKERS = frozenset(("msi", "razer", "alienware"))
 
 
 # "best laptop brand for X": the use decides the brand. Students, gaming and editing are modules/devices.py
@@ -192,7 +203,9 @@ class LaptopBrands(object):
                               "laptop_brands.pair." + a[0] + "_" + b[0])]
         if len(brands) == 1:
             r = brands[0]
-            if not _QUALITY.search(text) or _NOT_BRAND_SIDE.search(text):
+            if not _QUALITY.search(text) or _NOT_BRAND_SIDE.search(text) or _ONE_NOT.search(text):
+                return []
+            if r[0] not in _GAMING_MAKERS and _SPEC_USES.search(text):
                 return []
             if re.search(r"\b(?:known for|famous for)\b", text):
                 return [Candidate("%s. Choose %s." % (r[4], r[6]), ONE_SCORE, self.name, "laptop_brands.known." + r[0])]
