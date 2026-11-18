@@ -43,6 +43,22 @@ ENTRIES = [
                  "counts if every defender was calling out. Praise the loudest talker after practice and have the "
                  "bench shout out screens during games, and it soon becomes automatic."]},
 
+    {"id": "sports.coaching.keep_possession",
+     "any": ["possession", "keep the ball", "keeping the ball", "hold the ball", "holding the ball", "hold onto the ball",
+             "hold on to the ball", "lose the ball", "losing the ball", "keep giving the ball away", "give the ball away",
+             "giving the ball away", "turnovers", "turn the ball over", "turning the ball over"],
+     "also": [["team", "players", "kids", "midfield", "midfielders", "soccer", "football", "futsal", "basketball",
+               "hockey", "lacrosse", "4 3 3", "4 4 2", "formation", "practice", "drill", "drills", "coach",
+               "coaching", "how do", "how can", "tips", "advice"]],
+     "not": ["drug*", "illegal", "weed", "marijuana", "arrest*", "law", "legal", "possessions", "possessive",
+             "jealous*", "property", "estate", "inherit*", "dog", "dogs", "puppy", "toy", "toys"],
+     "weight": 0.1,
+     "answers": ["Keep the passes short and make sure the player on the ball always has two or three options: "
+                 "teammates move into triangles and open space instead of standing still, check their shoulder "
+                 "before the ball arrives, and play the simple pass rather than the risky one. Rondos (4v1 or 5v2 "
+                 "keep-away) and small-sided games where a team scores by completing 6 to 8 passes in a row build "
+                 "that habit fast."]},
+
     {"id": "sports.coaching.kids_bunch_up",
      "any": ["bunch", "bunches", "bunching", "bunched", "beehive", "swarm", "swarms", "swarming", "clump", "clumps",
              "clumping", "chase the ball", "chasing the ball", "chases the ball", "all chase", "spread out",

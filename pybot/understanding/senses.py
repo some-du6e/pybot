@@ -638,6 +638,36 @@ SENSES = [
         r"|running|learning|studies|studying|practice|career|sales|growth|results|fitness|diet|gains)",
     )),
     ("plateaued plateauing", ("school.landforms",), (r"@",)),
+    # Show as a verb: "show my family I'm listening", "show him some respect", "show up", "studies show":
+    # not a TV show. "The show my kids watch" keeps the noun.
+    ("show shows showed showing", ("ent.",), (
+        r"(?<!the )(?<!a )(?<!this )(?<!that )(?<!tv )(?<!new )(?<!favorite )(?<!favourite )(?<!good )(?<!great )"
+        r"(?<!any )(?<!one )(?<!what )(?<!which )(?<!netflix )(?<!kids )@ (?:my|your|his|her|their|our|them|him"
+        r"|me|us|you|that|how|appreciation|gratitude|thanks|respect|love|interest|support|kindness|empathy"
+        r"|compassion|affection|care|confidence|leadership|initiative|enthusiasm|someone|somebody|people|others"
+        r"|i am|i|signs|symptoms|up|off|improvement|progress|results)",
+        r"(?:studies|research|data|evidence|results|tests|polls|surveys|scans|x rays) @",
+    )),
+    # A sports team: "get my team to keep possession", "my soccer team", "team tryouts": not a team at work.
+    ("team teams teamwork", ("work.",), (
+        r"(?:soccer|football|basketball|baseball|softball|volleyball|hockey|rugby|cricket|lacrosse|tennis|swim"
+        r"|swimming|track|netball|water polo|little league|youth|varsity|jv|junior varsity|rec|sports|sport|club"
+        r"|national|olympic|relay|cheer|cheerleading|dance|debate|robotics|chess|trivia|bowling|golf|wrestling"
+        r"|cross country|esports|fantasy|rowing|gymnastics|kids|son s|daughter s) @",
+        r"@ (?:\w+ ){0,6}(?:the ball|possession|formation|formations|defense|defence|offense|offence|a goal"
+        r"|goalkeeper|goalie|scoring|tryouts|try outs|league|leagues|matches|playoffs|championship|championships"
+        r"|tournament|tournaments|halftime|half time|drills|scrimmage|scrimmages|dribbling|tackling|playbook"
+        r"|innings|touchdowns?|free kicks?|corners|penalt(?:y|ies)|referee|ref|opponents?|the other team)",
+        r"(?:\w+ ){0,3}(?:4 3 3|4 4 2|3 5 2|4 2 3 1|3 4 3|5 3 2|formation|possession|the ball)(?: \w+){0,8} @",
+    )),
+    # Plant and animal breeding in genetics talk ("breeders use this", "breeding new varieties"): not
+    # choosing a pet or a dog breeder.
+    ("breeder breeders breeding breed breeds bred", ("pets.",), (
+        r"(?:plant|plants|crop|crops|animal|animals|cattle|livestock|selective|selectively|farmers|farmer"
+        r"|scientists|plant and animal|animal and plant) @",
+        r"@ (?:\w+ ){0,3}(?:new )?(?:species|varieties|crops|plants|traits|genes|cattle|livestock|hybrids|hybrid"
+        r"|cows|corn|wheat|rice)",
+    )),
     # Airport and venue security, job or financial security, a security deposit: not computer security.
     ("security", ("tech.", "technology."), (
         r"(?:airport|airports|tsa|airline|airlines|terminal|terminals|border|customs|stadium|arena|concert|venue"

@@ -116,6 +116,9 @@ ENTRIES = [
      "any": ["houseplant*", "house plant*", "indoor plant*", "plants", "snake plant*", "spider plant*", "peace lil*"],
      "also": [["clean the air", "clean air", "cleaner air", "purify*", "purif*", "air quality", "filter the air",
                "clean my air", "remove toxins", "toxins", "pollutant*", "pollution", "nasa"]],
+     # "Can pollution affect animals and plants?" asks about harm to living things, not air-cleaning plants.
+     "not": ["affect*", "harm*", "hurt*", "damag*", "kill*", "effect*", "impact*", "animals", "wildlife", "crops",
+             "ocean*", "fish", "trees", "forest*", "ecosystem*", "acid rain"],
      "answers": ["Not by much, sadly. The famous 1989 NASA study tested plants in small sealed chambers, and later "
                  "work found you'd need hundreds of plants in a room to match what ordinary ventilation does. Opening "
                  "windows for a few minutes, running kitchen and bathroom fans, and a HEPA purifier clean indoor "
