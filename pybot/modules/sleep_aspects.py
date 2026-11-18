@@ -46,7 +46,8 @@ SLEEP = _rx(r"sleep|sleeps|sleeping|slept|asleep|sleepy|sleepless\w*|sleepiness|
             r"|clench(?:ing)? (?:my |his |her |their )?(?:teeth|jaw)|jaw clench\w*|night ?guards?"
             r"|ambien|zolpidem|zopiclone|eszopiclone|lunesta|temazepam|restless legs?|rls|willis ekbom|count(?:ing)? sheep"
             r"|keep\w* (?:me|us|you|him|her|them) up(?! to)"
-            r"|legs? (?:.* )?(?:at night|every night|each night|in bed|lie down|lying down|lay down|bedtime)"
+            r"|legs? (?:.* )?(?:at night|every night|each night|all night|in bed|lie down|lying down|lay down|bedtime)"
+            r"|sleep ?walk\w*|sleep ?talk\w*|stop(?:s|ped|ping)? breathing (?:\w+ ){0,6}at night"
             r"|(?:at night|every night|each night|in bed|lie down|lying down|lay down|bedtime) (?:.* )?legs?"
             r"|body clock|internal clock|circadian\w*|toss(?:ing|es)? and turn(?:ing|s)?"
             r"|(?:light|heavy|deep|sound|side|back|stomach|front|belly|restless|poor|bad|hot|combination|fitful|lousy"
@@ -125,6 +126,7 @@ _BLAME = _rx(r"caus\w*|because|reason|reasons|blame|behind|responsible|why|keep\
              r"|stop\w* me|make\w* (?:it )?(?:hard\w*|difficult|worse)|the culprit")
 _POS = _rx(r"help\w*|good|better|improve\w*|benefi\w*|okay|ok|fine|alright|all right|safe|healthy|work|works"
            r"|worth|recommend\w*|try|a good idea|effective|useful")
+_WORRY = _rx(r"worr\w*|concern\w*")
 _PERMIT = re.compile(r"^(?:can|could|may|should) (?:i|we|you|people) ")
 _AMOUNT = _rx(r"how (?:long|much|many|often|early|late|soon)|what time|at what (?:time|age|temperature)"
               r"|how (?:cold|cool|warm|hot) (?:should|does|do|is|can|must)"
@@ -257,6 +259,8 @@ def intent(turn, focus):
             return "blame"
         if _AFFECT.search(core):
             return "affect"
+        if _WORRY.search(core):
+            return "neg"    # "Should I be worried?" asks whether it's bad, not for permission
         if _QUIT.search(core):
             return "quit"   # "Would cutting out caffeine help?" is about giving it up, not taking it
         if _NEG.search(core):
@@ -285,7 +289,8 @@ class SleepAspects(object):
             night shift shifts stay staying stayed snooze snoozing bruxism grind grinding racing evening evenings
             pee clock circadian toss tossing sleeper sleepers alarm alarms bedroom bedrooms morning owl owls
             chronotype chronotypes riser risers nighter nighters clock clocks ambien zolpidem zopiclone eszopiclone
-            lunesta temazepam legs leg rls restless sheep clench clenching jaw guard guards""".split())
+            lunesta temazepam legs leg rls restless sheep clench clenching jaw guard guards sleepwalk sleepwalking
+            sleepwalks sleepwalker sleeptalking""".split())
 
     def warm(self):
         if self._rows is None:

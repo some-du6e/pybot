@@ -42,6 +42,13 @@ EXPECT = [
     ("Are houseplants in the bedroom bad for sleep?", "sleep.bedroom:keyed", "Plants"),
     ("Do early risers really get more done? I'm thinking of joining the 5am club.", "sleep.morning:keyed",
      "body clock"),
+    # someone else reports the user's own sleep: the user's symptom answers, not the partner row
+    ("My fiance says I stop breathing for a few seconds at night. Should I be concerned?", "sleep.snoring:keyed",
+     "sleep apnea"),
+    ("My wife says I talk in my sleep a lot. Should I be worried?", "sleep.parasomnia:", "harmless"),
+    ("My roommate told me I was sleepwalking last night. Is that dangerous?", "sleep.parasomnia:", "harmless"),
+    ("My boyfriend says I kick my legs all night long. Is that normal?", "sleep.restless_legs:", "legs"),
+    ("My wife goes to sleep at 9 and I go at 1. Is that a problem for us?", "sleep.partner:keyed", "night owl"),
 ]
 
 
@@ -67,6 +74,8 @@ class SleepMoreAnglesTest(unittest.TestCase):
                             .note.split(":")[0], "sleep.wired")
         self.assertNotEqual(self.reply("I keep waking up at 3am every night. What's going on?").note.split(":")[0],
                             "sleep.wired")
+        # a partner who snores is still the partner's snoring
+        self.assertIn("Earplugs", self.reply("My husband snores every night and keeps me awake. What can I do?").text)
 
 
 if __name__ == "__main__":

@@ -36,6 +36,11 @@ WHEN = r"when|what time|how (?:late|early|soon)|how long before|how many (?:hour
 # Every kind of ask: the alarm cells on sleep.morning answer "What's the least annoying alarm tone?" too.
 ALARM = ("neg", "pos", "plain", "normal", "affect", "blame", "quit", "why", "tip", "best", "what")
 
+# Someone else reporting the user's own sleep: "My wife says I stop breathing", "My roommate told me I sleepwalk"
+REPORTER = (r"(?:partner|husband|wife|boyfriend|girlfriend|spouse|fianc\w*|roommate|mum|mom|dad|mother|father|sister"
+            r"|brother|family|friends?)(?:'s| s)? (?:says|said|tells|told|thinks|noticed|notices|complains|complained"
+            r"|mentioned|swears|claims|keeps telling)(?: me)?(?: that)? (?:i|i am|i have|my)")
+
 # Product hunts ("I'm looking for a new pillow, any recommendations?") are the shopping modules' asks.
 SHOPPING = r"looking for|shopping for|buy\w*|purchas\w*|brands?|where (?:can|do|should) i (?:get|find)|on sale|price\w*"
 
@@ -589,6 +594,10 @@ ASPECTS = [
                 "night, waking with a dry mouth or a headache, and feeling exhausted during the day despite a full "
                 "night in bed. A partner often notices the pauses first, and a sleep study, often done at home, "
                 "confirms it.", ("what", "best", "tip", "plain", "pos", "affect")),
+               (REPORTER,
+                "If they hear pauses in your breathing, gasping or choking, get it checked: those are classic signs of "
+                "sleep apnea, and a doctor can confirm it with a sleep study, often done at home. Snoring on its own is "
+                "common and usually harmless; side sleeping and skipping evening alcohol help."),
                (r"partner|husband|wife|boyfriend|girlfriend|spouse|fianc\w*|roommate|he snores|she snores"
                 r"|they snore",
                 "Earplugs and a white-noise machine help you sleep through it, and going to bed first gives you a "
@@ -607,6 +616,7 @@ ASPECTS = [
      "follow": "Is it you or a partner who snores?"},
 
     {"id": "sleep.partner", "kind": "harm",
+     "not": REPORTER,
      "ask": r"partner|partner's|husband|wife|boyfriend|girlfriend|spouse|roommate|share (?:a|the|my) bed"
             r"|sharing (?:a|the|my) bed|separate beds|sleep divorce|(?:sleep|sleeping) (?:\w+ )?together",
      "keyed": [(r"hot|warm|cold|cool|temperatures?|thermostat|heat\w*|blankets?|duvets?|covers|sweat\w*|freez\w*",
@@ -615,7 +625,9 @@ ASPECTS = [
                 "cold add flannel sheets, socks or a heated pad on their side.",
                 ("tip", "best", "pos", "plain", "quit")),
                (r"different (?:bedtimes?|schedules?|sleep schedules?|hours|times)|(?:night owl|early bird) and"
-                r"|(?:goes|go|comes|come|gets|get) (?:to|into) bed (?:later|earlier|after|before)|(?:later|earlier) "
+                r"|(?:goes|go|comes|come|gets|get) (?:to|into) bed (?:later|earlier|after|before)|(?:goes|go|gets|get"
+                r"|comes|come) to (?:bed|sleep) (?:at|around|after|before|by) \w+(?: \w+)? (?:and|but|while|whereas) "
+                r"(?:i|my)|(?:later|earlier) "
                 r"(?:than|bedtime)",
                 "Lots of couples manage it: go to bed together for a chat or a cuddle, then the night owl gets up "
                 "again, or comes in later with a dim light and a silenced phone. An eye mask and earplugs for the "
@@ -671,7 +683,8 @@ ASPECTS = [
     {"id": "sleep.restless_legs", "kind": "harm",
      "ask": r"restless legs?(?: syndrome)?|rls|willis ekbom|(?:creepy|crawly|crawling|tingl\w*|twitchy|jumpy|jittery"
             r"|fidgety|buzzing) (?:\w+ ){0,3}legs?|legs? (?:\w+ ){0,5}(?:creepy|crawly|crawling|tingl\w*"
-            r"|twitch\w*|jump\w*|jitter\w*|fidget\w*|buzz\w*)|urge to move (?:my |your )?legs",
+            r"|twitch\w*|jump\w*|jitter\w*|fidget\w*|buzz\w*|kick\w*|jerk\w*)|urge to move (?:my |your )?legs"
+            r"|kick\w* (?:my |his |her |their |your )?legs?",
      "keyed": [(r"iron|ferritin|anemi\w*|anaemi\w*",
                 "Yes, low iron is one of the most common causes: the brain needs iron to make dopamine, which keeps "
                 "leg movements in check. Ask a doctor for a ferritin blood test before taking supplements, since "
