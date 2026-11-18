@@ -45,12 +45,22 @@ _CELLS = [
      "Usually yes, if it's within the return window and unused with the tags on: you get the full price back to your "
      "original payment method. Some stores deduct return shipping or a restocking fee (often 15% on opened "
      "electronics), and sale or final-sale items may only get store credit."),
+    (["clearance", "final sale", "on sale", "sale item", "sale items", "marked down", "discounted", "as is",
+      "bought on sale", "was on sale"],
+     "Regular sale items can usually go back like anything else, sometimes for store credit only, but anything "
+     "marked final sale, clearance or 'as is' often can't be returned at all. The rule is printed on the receipt or "
+     "tag and on the store's returns page, so check it before you buy."),
     (["wore it", "worn it", "wore them", "worn them", "worn once", "wore it once", "washed it", "washed them",
-      "already washed", "already worn", "already wore", "washed", "worn", "used it", "used them", "tags off",
-      "took the tags off", "removed the tags", "no tags"],
+      "already washed", "already worn", "already wore", "washed", "worn", "used it", "used them"],
      "Most stores only take clothes back unworn, unwashed and with the tags on, so a worn item is often refused. The "
      "exception is a defect: if it ripped, shrank or fell apart after one wear, ask for a defect return or exchange, "
      "which most stores honor."),
+    (["tags off", "took the tags off", "removed the tags", "no tags", "cut off the tags", "cut the tags", "cut the tag",
+      "tag off", "tags are off", "without tags", "without the tags", "without a tag", "without the tag",
+      "lost the tags", "threw away the tags", "pulled off the tags", "ripped off the tags"],
+     "Often, if it's clearly unworn and you have the receipt or order number: plenty of stores take clothes back "
+     "without tags, though some refuse, especially for swimwear, formalwear and final-sale pieces. Bring the tag if "
+     "you kept it, and expect store credit rather than a refund at stricter shops."),
     (["packaging", "the box", "original box", "without the box", "threw away the box", "box it came in"],
      "Usually fine for clothes, as long as they're unworn with the tags on. For electronics and toys, a missing box or "
      "accessories can mean a restocking fee or a refusal, so pack everything that came with it; for shipping, any "

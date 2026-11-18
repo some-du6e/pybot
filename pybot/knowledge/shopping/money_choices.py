@@ -43,6 +43,13 @@ ENTRIES = [
      "any": ["store credit card", "store credit cards", "store card", "store cards", "retail credit card",
              "retail card", "store's credit card", "redcard", "target card", "kohl's card", "kohls card",
              "macy's card", "macys card", "amazon credit card", "amazon card", "old navy card", "gap card"],
+     # The ask's own words, so it outranks technology.security_checks.save_card ('credit card' + 'store' +
+     # 'should i', 0.77) on "Should I get a store credit card for the discount?".
+     "also": [["worth", "worth it", "should i", "good idea", "bad idea", "open", "opening", "apply", "applying",
+               "sign up", "signing up", "get", "getting", "discount", "credit score", "hurt", "interest", "pros",
+               "cons", "what is", "benefits", "rewards", "offer", "offered", "asked me", "keep asking", "push",
+               "pushing", "at checkout", "at the register", "cashier"]],
+     "weight": 0.17,
      "not": ["gift card", "gift cards", "lost", "stolen", "declined"],
      "answers": ["Only if you shop there often and pay the full balance every month. The sign-up discount, often 10 "
                  "to 20% off one purchase, is small next to store-card interest rates near 30%, and applying means a "

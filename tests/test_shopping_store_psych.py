@@ -3,7 +3,8 @@ import unittest
 from pybot import Bot
 
 # Invented messages (none taken from eval data) for task #741: why stores are laid out the way they are,
-# emergency-fund asks beyond how much, marketplace safety, SNAP online, shopping with kids, refund timing.
+# emergency-fund asks beyond how much, marketplace safety, SNAP online, shopping with kids, refund timing,
+# clothing sizes, mall services, customs fees, card and budget-app asks, registry gifts, club memberships.
 ROUTES = [
     ("Why is the milk always in the far corner of the supermarket?", "shopping.psych.staples_back"),
     ("How come the eggs are at the very back of every grocery store?", "shopping.psych.staples_back"),
@@ -31,6 +32,21 @@ ROUTES = [
     ("Does Amazon Fresh take EBT for delivery?", "shopping.grocery.snap_online"),
     ("When is the best time to take a toddler to the grocery store?", "shopping.kids.best_time"),
     ("How long does it take to get my money back after I return an online order?", "shopping.returns.ask"),
+    ("My usual is a US 10. What's that in European sizing for a dress?", "shopping.sizes.clothing_conversion"),
+    ("Why do I fit a smaller size at some stores? Is that vanity sizing?", "shopping.sizes.vanity"),
+    ("Are there ATMs at most shopping malls?", "shopping.mall_map.atm"),
+    ("Is there a nursing room at the mall where I can feed my baby?", "shopping.mall_map.nursing_room"),
+    ("Does the outlet mall lend wheelchairs?", "shopping.mall_map.stroller_loan"),
+    ("Do I owe import fees on a package I ordered from Japan?", "shopping.online.customs_fees"),
+    ("Is a 0% APR balance transfer worth it for my credit card debt?", "shopping.money.balance_transfer"),
+    ("I used Mint for years. What's a good replacement now that it shut down?", "shopping.money.mint_gone"),
+    ("Do Dell or HP give student discounts on laptops?", "shopping.deal.student_discount"),
+    ("Do websites raise the price if I keep checking a flight?", "shopping.deal.price_watching"),
+    ("The blender on their registry is cheaper on another site. Can I buy it there?",
+     "shopping.gift.registry_elsewhere"),
+    ("Is it too late to send a wedding gift three months after the wedding?", "shopping.gift.wedding_gift_timing"),
+    ("Can my roommate use my Costco membership?", "shopping.money.club_membership_share"),
+    ("Is a Target RedCard worth it for the 5% discount?", "shopping.money.store_card"),
 ]
 
 NEAR_MISSES = [
@@ -46,11 +62,23 @@ NEAR_MISSES = [
     "How do I apply for food stamps?",
     "What should I do on a rainy day with my kids?",
     "How much should I keep in my emergency fund?",
+    "What size shoe is an EU 40 in US sizes?",
+    "How much mint goes in a mojito?",
+    "What are my duties as a best man?",
+    "Is duty free at the airport actually cheaper?",
+    "How do I clear cookies in Safari?",
+    "Which stroller is best for flying?",
+    "How do I set up my own baby registry?",
 ]
 
 MINE = ("shopping.psych.", "shopping.money.emergency_rebuild", "shopping.money.emergency_counts",
         "shopping.online.cheap_app_safety", "shopping.online.third_party_seller", "shopping.grocery.snap_online",
-        "shopping.kids.best_time", "shopping.money.debt_or_save")
+        "shopping.kids.best_time", "shopping.money.debt_or_save", "shopping.sizes.clothing_conversion",
+        "shopping.sizes.vanity", "shopping.mall_map.atm", "shopping.mall_map.nursing_room",
+        "shopping.mall_map.stroller_loan", "shopping.online.customs_fees", "shopping.money.balance_transfer",
+        "shopping.money.mint_gone", "shopping.deal.student_discount", "shopping.deal.price_watching",
+        "shopping.gift.registry_elsewhere", "shopping.gift.wedding_gift_timing",
+        "shopping.money.club_membership_share")
 
 
 class ShoppingStorePsychTest(unittest.TestCase):
@@ -66,6 +94,9 @@ class ShoppingStorePsychTest(unittest.TestCase):
         for msg in NEAR_MISSES:
             with self.subTest(msg=msg):
                 self.assertFalse((self.ask(msg).note or "").startswith(MINE))
+
+    def test_size_conversion_uses_their_number(self):
+        self.assertIn("UK 14 and an EU 42", self.ask("I'm a US size 10 in dresses. What's that in UK and EU sizes?").text)
 
     def test_cheap_app_names_the_store(self):
         self.assertIn("AliExpress is a real company", self.ask("Is AliExpress legit?").text)
