@@ -17,6 +17,11 @@ KEEP = [
     ("Money's tight right now, are there cheap ways to get therapy?", "health.help.therapy_affordable"),
     ("Is there free counseling for college students?", "health.help.therapy_affordable"),
     ("How do pawns move in chess?", "hobbies.chess.piece_moves"),
+    ("My roommate never does the dishes, how do I bring it up without a fight?", "home.clean.roommate_chores"),
+    ("How do I clean my tarnished silver earrings?", "fashion.aspect.clean_jewelry"),
+    ("Is a guided tour of the Vatican worth it or should we go on our own?", "travel.tour.guided_or_own"),
+    ("What is a price tracker and how does it work?", "shopping.deal.price_tracker_how"),
+    ("How can I chop vegetables faster?", "cooking.specific.chop_faster"),
 ]
 
 # (message, entry it must not answer)
@@ -31,6 +36,22 @@ NEAR_MISSES = [
     ("Should I feel free to tell my therapist everything?", "health.help.therapy_affordable"),
     ("How many moves does it take to checkmate someone in chess?", "hobbies.chess.piece_moves"),
     ("What's the fastest checkmate in chess?", "hobbies.chess.piece_moves"),
+    ("My roommate mixed two cleaning products and now the bathroom smells like chlorine. Is it dangerous?",
+     "home.clean.roommate_chores"),
+    ("My roommate has the flu, how do I keep the bathroom clean so I don't catch it?", "home.clean.roommate_chores"),
+    ("There's a dark ring stain on my wooden table from a mug, how do I get it out?", "fashion.aspect.clean_jewelry"),
+    ("Why is there a green ring around my hard-boiled egg yolks?", "fashion.aspect.clean_jewelry"),
+    ("Is it worth hiring a guide for a fishing trip?", "travel.tour.guided_or_own"),
+    ("Do I need a guide dog if my eyesight keeps getting worse?", "travel.tour.guided_or_own"),
+    ("How do I set a price alert for cheap flights?", "shopping.deal.price_tracker_how"),
+    ("How can I chop onions faster without crying?", "cooking.specific.chop_faster"),
+]
+
+# Yes/no password-reuse asks: "Yes" only answers "is it bad?".
+PASSWORD_HEADS = [
+    ("Is it bad to use the same password for every account?", "Yes, it really is"),
+    ("Is it okay to reuse a strong password?", "No, it isn't safe"),
+    ("Should I use the same password for everything if it's really strong?", "Better not"),
 ]
 
 
@@ -48,6 +69,13 @@ class HijackGuardsTest(unittest.TestCase):
         for msg, eid in KEEP:
             with self.subTest(msg=msg):
                 self.assertEqual(winner(msg), eid)
+
+    def test_password_reuse_heads(self):
+        for msg, head in PASSWORD_HEADS:
+            with self.subTest(msg=msg):
+                cands = knowledge.MODULE.propose(make_turn(msg), Context(1, {}, []))
+                self.assertEqual(cands[0].note, "technology.security_checks.password_reuse")
+                self.assertTrue(cands[0].text.startswith(head), cands[0].text)
 
     def test_near_misses(self):
         for msg, eid in NEAR_MISSES:
