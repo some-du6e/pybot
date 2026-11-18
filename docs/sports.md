@@ -196,3 +196,13 @@ Bare asks, popular lists, thin sports, comparisons (task #45, L0b-w4):
   better; the fallback `ent.movies` list had it). The sports module steps aside when the ask clause names a
   movie, film or documentary (`_SCREEN_ASK`): "the best baseball movies ever made" had the greatest-player cell.
   Guards: World Series, a series of drills, running time, game film, filming a match, cast questions.
+
+Other-aspect asks (task #882): `knowledge/sports/aspects_more.py` (gear people ask whether they need, cards, hat
+tricks, youth practice length and formations, ball hogs, cut from the team, sports physicals, sideline parents,
+double faults, backhands, corners) and `aspects_more_fans.py` (puck safety, kids at sports bars, free streams,
+autographs, Tour bathroom breaks, Jordans, breathing pattern, club distances, recruiting, scrum, lineout lifts, a
+let, false 9, man-to-man, Paralympic pay and sports). Probe found them answered by the overview fallback or a
+wrong cell (player safety for a spectator puck ask, serve technique for "why call a let"). Where a 0.80-0.82 cell
+answers a different aspect, the entry carries a weight; where an existing row already answers, leave it.
+Eval with a stale branch: main's later val-only merges show up as your "worse" val replies (cached judgments), so
+rebase before reading a val delta.
