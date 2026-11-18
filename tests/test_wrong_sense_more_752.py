@@ -80,9 +80,9 @@ class RealSenseTest(unittest.TestCase):
         for msg in ("What are some different drawing styles I could try?",
                     "My illustrations all look the same. What popular art styles should I explore?"):
             with self.subTest(msg=msg):
-                self.assertEqual(note(msg), "hobbies.art_style_list.popular")
+                self.assertEqual(note(msg), "hobbies.art_style_list.drawing")
         self.assertNotEqual(note("I'm going to an art gallery opening. What style of outfit should I wear?"),
-                            "hobbies.art_style_list.popular")
+                            "hobbies.art_style_list.drawing")
 
     def test_keep_possession_after_soccer_talk(self):
         self.assertEqual(reply_to("I coach a youth soccer team.",
