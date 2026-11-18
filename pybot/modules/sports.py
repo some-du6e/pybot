@@ -579,10 +579,6 @@ _NOT_SPORT = re.compile(r"(?:^| )(?:video games?|board games?|card games?|game n
 # Pets and animals: "my dog loves tennis balls" is not a tennis question.
 _PET = re.compile(r"(?:^| )(?:dog|dogs|puppy|puppies|cat|cats|kitten|kittens|pet|pets|hamster|parrot|bird|birds|horse|horses)(?= |$|\?)")
 _PET_OK = frozenset(["horse_racing", "horse_riding", "polo"])
-# Swimming at a water park or a resort pool is an outing (venues' water_park cells): "Are water parks safe for a
-# 5 year old who can't swim yet?" is not about swimming as a sport.
-_OUTING = re.compile(r"(?:^| )(?:water ?parks?|theme parks?|amusement parks?|wave pools?|lazy rivers?|water slides?"
-                     r"|splash pads?|hotel pools?|resort pools?|cruises?)(?= |$|\?)")
 # Films and shows about a sport are knowledge/sports/screen.py's: "the best baseball movies ever made"
 # is not a greatest-player ask, nor "a racing film to watch tonight" a live-score one.
 _SCREEN_ASK = re.compile(r"(?:^| )(?:movies?|films?|flicks?|biopics?|documentar(?:y|ies)|docuseries"
@@ -1122,8 +1118,6 @@ class Sports(object):
             return []
         text = " ".join(_words(turn))
         if _PET.search(text) and not any(eid in _PET_OK for _, _, eid, _ in found):
-            return []
-        if found and _OUTING.search(text) and all(eid == "swimming" for _, _, eid, _ in found):
             return []
         focus = " ".join(w[:-2] if w.endswith("'s") else w for w in (turn.focus or turn.text).split())
         if _SCREEN_ASK.search(focus):

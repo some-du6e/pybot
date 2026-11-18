@@ -92,8 +92,6 @@ class RewordingTest(unittest.TestCase):
         self.assertNotIn("photo_takedown", note("I accidentally deleted my own Instagram post. Can I restore it?"))
         self.assertNotIn("mockumentary_camera", note("How do I get my toddler to look at the camera for photos?"))
         self.assertNotIn("cinema_save_money", note("How do I set up a cheap movie night at home with a projector?"))
-        self.assertNotIn("sports", note("Is the wave pool at the water park safe for kids who can't swim?"))
-        self.assertIn("sports", note("Is swimming a safe sport for someone with a bad knee?"))
 
 
 class LabelEntryTest(unittest.TestCase):
