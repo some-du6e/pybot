@@ -73,8 +73,7 @@ ENTRIES = [
      "answers": ["Leave anything that can kill you or cost a fortune if it goes wrong to a licensed pro: electrical "
                  "panel work and new circuits, gas lines and gas appliances, main water and sewer lines, roofing, "
                  "removing or cutting into walls that might be load-bearing, and disturbing asbestos or lead paint. "
-                 "Big tree removal and anything needing a permit are worth a pro too. Painting, patching drywall, "
-                 "swapping a faucet and laying click flooring are fair game."]},
+                 "Painting, patching drywall, swapping a faucet and laying click flooring are fair game."]},
     {"id": "home.flooring.hardwood_kitchen",
      "any": ["hardwood", "wood floor", "wood floors", "wooden floor", "wooden floors", "engineered wood"],
      "also": [["kitchen", "kitchens", "bathroom", "bathrooms", "laundry", "mudroom", "entryway"]],
@@ -137,10 +136,10 @@ ENTRIES = [
      "not": ["by hand", "hand wash*", "movie*", "camera", "contact lens*", "eye glasses", "eyeglasses", "sunglasses",
              "reading glasses", "lens", "lenses", "windows", "window", "mirror", "car", "shower", "drinking glasses of"],
      "ask": "Do you have hard water where you live?",
-     "answers": ["A cloudy film that wipes off with vinegar is hard-water scale: fill the rinse aid dispenser, use a "
-                 "detergent with a built-in rinse agent, and run an empty hot cycle with a cup of white vinegar or a "
-                 "packet of citric acid on the top rack. Clean the filter at the bottom too. If the cloudiness won't come "
-                 "off, it's etching from too much detergent with soft water, which is permanent, so use less."]},
+     "answers": ["That haze is usually hard-water scale if vinegar wipes it off. Top up the rinse aid, switch to a "
+                 "detergent with a built-in rinse agent, and once a month run the machine empty on its hottest setting "
+                 "with a bowl of white vinegar or a citric acid cleaner standing upright on the top rack. If the haze "
+                 "won't come off, it's etching from too much detergent in soft water, which is permanent, so cut back."]},
     {"id": "home.hazard.lead_water",
      "any": ["lead"],
      "also": [["water", "tap", "taps", "pipes", "pipe", "plumbing", "faucet", "drinking water"]],
@@ -266,10 +265,11 @@ ENTRIES = [
      "not": ["rent", "bills", "utilities", "groceries", "lease", "deposit", "move out", "moving out", "noise", "loud",
              "boyfriend", "girlfriend", "party", "parties", "guests", "food", "steal*", "find a roommate"],
      "ask": "How many of you share the place?",
-     "answers": ["List every chore and how often it needs doing, then rotate them weekly on a shared chart or a free app "
-                 "like Tody or OurHome, so nobody is stuck with the bathroom every time. Agree on what done means up "
-                 "front, like dishes washed by bedtime and trash out the night before pickup, and hold a five-minute "
-                 "check-in each month to swap jobs that aren't working."]},
+     "answers": ["Write down every job and how often it needs doing, then take turns: each week everyone moves one row "
+                 "down the list, tracked on a whiteboard on the fridge or an app like Tody or OurHome, so the worst "
+                 "jobs come round to each person equally. Agree on what done means up front, like dishes washed by "
+                 "bedtime and trash out the night before pickup, and hold a five-minute check-in each month to swap "
+                 "jobs that aren't working."]},
     {"id": "home.furnish.dim_at_night",
      "any": ["at night", "in the evening", "in the evenings", "evenings", "after dark", "overhead light",
              "ceiling light", "one light", "only light", "main light", "the overhead"],
@@ -280,8 +280,8 @@ ENTRIES = [
      "not": ["sleep", "sleeping", "melatonin", "screen", "phone", "outside", "outdoor", "outdoors", "yard", "garden",
              "street", "porch", "driveway", "car", "driving", "plants", "eyes", "migraine", "scared", "afraid",
              "fear", "baby", "nursery", "night light"],
-     "answers": ["One overhead light leaves the corners dark, so add lamps at different heights: a floor lamp in the "
-                 "darkest corner (an uplighter that bounces light off the ceiling spreads it best), a table lamp or two "
-                 "by the sofa, and warm white LED bulbs around 2700 K with at least 800 lumens each. A brighter ceiling "
-                 "fixture on a dimmer gives you both bright and cozy."]},
+     "answers": ["One ceiling light leaves the edges of a room in shadow, so light it at several heights: a floor lamp "
+                 "tucked into the darkest corner (an uplighter that throws light at the ceiling spreads it best), one "
+                 "or two table lamps beside the seating, and warm bulbs of about 2700 K and at least 800 lumens each. "
+                 "A brighter ceiling fixture on a dimmer gives you both bright and cozy."]},
 ]
