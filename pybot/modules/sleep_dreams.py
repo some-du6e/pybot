@@ -44,13 +44,21 @@ _RECUR_NOTE = " A dream that keeps coming back often fades once the worry behind
 
 
 class _Theme(object):
-    __slots__ = ("id", "rx", "not_", "text")
+    __slots__ = ("id", "rx", "not_", "text", "cultures")
 
     def __init__(self, row):
         self.id = row["id"]
         self.rx = _rx(row["theme"])
         self.not_ = _rx(row["not"]) if row.get("not") else None
         self.text = row["text"]
+        self.cultures = [(_rx(rx), text) for rx, text in row.get("cultures", ())]
+
+    def culture(self, story):
+        """What cultures make of this dream ("teeth falling out means a death"), or None."""
+        for rx, text in self.cultures:
+            if rx.search(story):
+                return text
+        return None
 
 
 class _Ask(object):
@@ -114,6 +122,9 @@ class SleepDreams(object):
         if theme is not None:
             for a in _OWN:
                 if a.matches(focus):
+                    own = theme.culture(story) if a.id == "dreams.cultures" else None
+                    if own:
+                        return [Candidate(own, SCORE_THEME, self.name, theme.id + ":cultures")]
                     return [Candidate(a.text, SCORE_THEME, self.name, a.id)]
         if theme is not None and not stop:
             ans = theme.text

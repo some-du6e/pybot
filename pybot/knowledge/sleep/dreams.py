@@ -6,7 +6,9 @@ falling"). First match wins, so narrow themes come first.
     {"id": "dreams.falling",
      "theme": r"falling|fell",     # regex, whole words, on the normalized message
      "not": r"fall(?:ing)? asleep", # optional: not this theme when this is in the message
-     "text": "..."}                 # opens with how common it is, then what it usually reflects
+     "text": "...",                 # opens with how common it is, then what it usually reflects
+     "cultures": [(r"...", "...")]} # optional: what cultures make of the theme, for a dreams.cultures
+                                    # ask; the first pair whose regex matches the dream answers
 
 ASKS: dream asks with no theme ("Why do we dream?", "Why can't I remember my dreams?"),
 matched on the ask clause and then the whole message, first match first.
@@ -21,6 +23,12 @@ Keep each answer under about 300 characters and lead with the direct answer.
 
 THEMES = [
     {"id": "dreams.teeth",
+     # "My uncle says losing a tooth in a dream is a bad omen. Is that a thing elsewhere too?"
+     "cultures": [(r"teeth|tooth",
+                   "Yes, it's one of the most widespread dream superstitions. In Chinese, Filipino, Mexican and Jewish "
+                   "folk belief, losing teeth in a dream foretells a death in the family, and the ancient Greek dream "
+                   "book of Artemidorus read teeth as relatives. Researchers today tie these dreams to stress, worry "
+                   "about how you look or grinding your teeth.")],
      "theme": r"teeth|tooth",
      "text": "Dreams of losing your teeth rank among the most widespread there are, and they're usually tied to "
              "worry about how others see you, losing control, or a big change like a new job or a breakup. Stress "
@@ -32,11 +40,19 @@ THEMES = [
              "something in your waking life you're trying to avoid, like a conflict, a decision or a deadline. "
              "Noticing what you're running from in the dream can be a useful clue."},
     {"id": "dreams.falling",
+     "cultures": [(r"fall|falls|falling|fell|dropping|plummet\w*",
+                   "Falling dreams turn up in every culture, and folk traditions mostly read them as a warning of a "
+                   "setback, a loss of status or bad luck ahead. Psychologists see them instead as anxiety or "
+                   "feeling out of control in waking life.")],
      "theme": r"fall|falls|falling|fell|dropping|plummet\w*",
      "not": r"fall(?:ing|s)? (?:back )?asleep|fell (?:back )?asleep|fall in love|falling in love|fell in love",
      "text": "Falling is one of the most common dream themes, and it's usually linked to feeling out of control, "
              "insecure or overwhelmed about something in your waking life, like work, money or a relationship."},
     {"id": "dreams.flying",
+     "cultures": [(r"fl(?:y|ies|ying|ew|own)|float\w*|soar\w*",
+                   "Flying dreams are mostly read as good omens: freedom, success or rising above a problem, and many "
+                   "shamanic and Indigenous traditions see them as the spirit travelling while the body sleeps. "
+                   "Psychologists link them to wanting freedom or feeling on top of things.")],
      "theme": r"fly|flying|flew|float\w*|soar\w*",
      "text": "Flying dreams are common and usually pleasant: they're often linked to a sense of freedom, confidence or "
              "rising above a problem. Struggling to stay up in the air can reflect feeling held back by something in "
@@ -54,6 +70,15 @@ THEMES = [
              "they usually reflect pressure or a fear of not measuring up in waking life. They're common before "
              "deadlines or big events, even years after school."},
     {"id": "dreams.death",
+     "cultures": [(r"(?:dead|late|deceased|passed) (?:\w+ )?(?:grand\w*|mother|mom|mum|father|dad|parents?|relatives?"
+                   r"|husband|wife|brother|sister|friend|aunt|uncle)|visit\w*|ancestors?|spirits?",
+                   "Yes, many do: in Mexican, Chinese, Filipino and many African and Indigenous traditions, a dead "
+                   "relative appearing in a dream is treated as a real visit, often bringing a message, a warning or "
+                   "a sign they're at peace. Psychologists see these dreams as part of grieving and remembering."),
+                  (r"die|dies|died|dying|death|dead|funeral|killed",
+                   "Many cultures read it as a good sign rather than a warning: Chinese folk belief and old European "
+                   "lore that 'dreams go by contraries' both say dreaming of a death means long life or a fresh "
+                   "start. Psychologists agree it's rarely about real death, more often an ending or big change.")],
      "theme": r"die|dies|died|dying|death|dead|funeral|killed|kill(?:ing)? me",
      "text": "Dreams about death are common and rarely about actual dying: they usually stand for an ending or a big "
              "change, like a move, a new job or the end of a relationship. Dreaming about someone who has died is "
@@ -68,6 +93,10 @@ THEMES = [
      "text": "Dreaming about an ex is very common and rarely means you want them back: it usually reflects unfinished "
              "feelings, a lesson from that relationship, or something in your current life that echoes it."},
     {"id": "dreams.pregnancy",
+     "cultures": [(r"pregnan\w*|bab(?:y|ies)|giving birth|gave birth",
+                   "In many traditions, dreaming of pregnancy or a baby means something new is on its way, like a "
+                   "project, money or good luck, and in Korea a conception dream, a taemong, is said to announce a "
+                   "real pregnancy. Psychologists read these dreams as growth or a new phase in your life.")],
      "theme": r"pregnan\w*|giving birth|gave birth|having a baby",
      "text": "Pregnancy dreams are common and usually symbolic: they tend to stand for something new growing in your "
              "life, like a project, an idea or a change you're preparing for. Pregnant people also have them more "
@@ -89,6 +118,11 @@ THEMES = [
              "REM sleep, and the theme often reflects feeling stuck or powerless in waking life. If you wake unable "
              "to move for a few seconds, that's sleep paralysis, which is harmless."},
     {"id": "dreams.snakes",
+     "cultures": [(r"snakes?",
+                   "Snake dreams mean very different things around the world: in Hindu and several East Asian "
+                   "traditions a snake can signal wisdom, good fortune or even a coming baby, while much European and "
+                   "Christian folklore reads it as a hidden enemy or temptation. Psychologists usually link it to a "
+                   "fear or a big change you're facing.")],
      "theme": r"snakes?|spiders?|insects?|bugs?|rats?",
      "text": "Snakes and spiders are common dream figures, and they're usually linked to a hidden fear or worry, or "
              "to someone or something in your life you don't trust. The feeling in the dream, fear or calm, says "

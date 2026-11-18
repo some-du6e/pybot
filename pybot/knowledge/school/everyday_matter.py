@@ -386,7 +386,9 @@ ENTRIES = [
      "any": ["light bulb", "light bulbs", "lightbulb", "lightbulbs", "bulb", "bulbs", "lamp", "lighting", "light"],
      "also": [["reading", "for reading", "to read", "studying", "desk"],
               ["best", "what kind", "which", "good", "what type", "color temperature", "brightness", "how bright"]],
-     "not": ["grow light", "plants", "e-reader", "kindle", "car", "bike", "photo*", "video", "camera", "baby"],
+     "not": ["grow light", "plants", "e-reader", "kindle", "car", "bike", "photo*", "video", "camera", "baby",
+             # light that keeps you awake is sleep.light's (pybot/knowledge/sleep/aspects.py)
+             "keep me awake", "keeps me awake", "keep you awake", "fall asleep", "sleep", "sleepy", "melatonin"],
      "answers": ["A bright LED with a neutral to cool white color, around 4000 to 5000K, and about 450 to 800 lumens "
                  "(like an old 40 to 60 watt bulb) is easiest for reading. Put it in an adjustable lamp beside or "
                  "slightly behind you, aimed at the page rather than your eyes, and look for a high color rendering "

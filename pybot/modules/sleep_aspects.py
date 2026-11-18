@@ -107,7 +107,7 @@ _EXTRA_VAGUE = frozenset("""advice tips tip ideas idea suggestions suggestion he
 # "Do they actually help you wake up?", "Will it work?"
 _POINTER = _rx(r"it|that|this|they|them|those|these")
 _POINTED_VAGUE = frozenset("""safe safer healthy healthier long term keep keeps keeping use using wake waking hurt
-    worth work works working soon quickly fast calm down""".split())
+    worth work works working soon quickly fast calm down night nights evening evenings bed""".split())
 
 # ---- kinds of ask, read from the ask clause
 _YESNO = re.compile(r"^(?:is|are|was|were|am|do|does|did|can|could|will|would|should|shall|may|might|must|has|have"
@@ -191,7 +191,9 @@ _YESNO_ASKS = frozenset(("normal", "quit", "neg", "affect", "blame", "pos", "pla
 # "Does it help or hurt?", "Is that good or bad for my sleep?": an effect ask, not a choice
 _BOTH = _rx(r"(?:help\w*|good|better|benefi\w*) or (?:hurt\w*|harm\w*|bad|worse|hinder\w*)"
             r"|(?:hurt\w*|harm\w*|bad|worse) or (?:help\w*|good|better)")
-_CHOICE = re.compile(r" or (?!not(?: |$)|no(?: |$)|so(?: |$)|off(?: |$)|(?:should i |do i )?(?:just )?wait\b|(?:leave|take|keep) (?:it |them )?off\b|should (?:i|we) (?:be )?(?:worr\w*|concerned|see|call"
+# "Is it safe every night, or will my body stop making its own?" adds a yes/no ask, unless it weighs options
+_CHOICE = re.compile(r" or (?!not(?: |$)|no(?: |$)|so(?: |$)|off(?: |$)|(?:will|could|can|might|does|would) (?:it|that|this"
+                     r"|they|my body|the body|your body|i) (?!be (?:better|best|smarter|wiser|easier))|(?:should i |do i )?(?:just )?wait\b|(?:leave|take|keep) (?:it |them )?off\b|should (?:i|we) (?:be )?(?:worr\w*|concerned|see|call"
                      r"|talk|get|check|ask)|(?:should (?:i|we) )?(?:try |do |use )?(?:something|anything) (?:else|different)"
                      r"|(?:is|are) (?:it|that|this|there) (?:something|anything) "
                      # "Does counting sheep work, or is that just an old saying?" is a yes/no ask
@@ -339,7 +341,10 @@ class SleepAspects(object):
         # A specific aspect in the ask; then one from the context when the ask names nothing or only
         # asks generally ("I keep waking up exhausted. What could be the reason?"); then a general row.
         passes = [(specific, focus, True)]
-        if any(r.rx.search(focus) for r in specific):
+        # a row the message rules out with its own "not" names nothing ("Since I started melatonin my dreams
+        # are wild. Is it the pills?" is not sleep.medication's ask)
+        named = any(r.rx.search(focus) and not (r.not_ is not None and r.not_.search(text)) for r in specific)
+        if named:
             passes = passes[:1]  # the ask names an aspect with no cell for it: another module's ask
         else:
             if rest and (vague or any(r.rx.search(focus) for r in general)):
@@ -356,7 +361,7 @@ class SleepAspects(object):
                         if listy and not row.lists and kind == "tip":
                             score = SCORE_LIST
                         return row, found[0], found[1], score
-        if rest and not any(r.rx.search(focus) for r in specific):
+        if rest and not named:
             return self._last_resort(kind, text, focus, rest, specific + general)
         return None
 
@@ -372,7 +377,11 @@ class SleepAspects(object):
                 if kind in kinds and rx.search(focus):
                     return row, "keyed", texts, SCORE_CONTEXT
             found = row.cell(kind, text, focus)
-            if found and (kind != "amount" or found[0] == "amount"):
+            # an amount ask takes the row's amount cell, or a keyed cell that lists amount asks itself ("Flying to
+            # Tokyo with melatonin in my bag. What time do I take it?"), never a keyed cell by default
+            if found and kind == "amount" and found[0] == "keyed":
+                found = found if any(t is found[1] and k is not _NOT_WHAT for _, t, k in row.keyed) else None
+            if found and (kind != "amount" or found[0] in ("amount", "keyed")):
                 # a keyed cell fits the situation the user told ("Daylight saving always throws me off. How
                 # can I adjust faster?"), so it answers at the context score
                 return row, found[0], found[1], SCORE_CONTEXT if found[0] == "keyed" else SCORE_LAST

@@ -146,7 +146,9 @@ ENTRIES = [
              "drink to relax", "drinking to relax", "drink to unwind", "drinking to cope", "drink to cope"],
      "also": [STRESS + ["relax*", "unwind*", "calm*", "take the edge off", "cope", "coping"]],
      "not": PETS + KIDS + ["water", "tea", "coffee", "smoothie*", "juice", "milk", "pair*", "recipe*", "cocktail recipe*",
-                           "party", "wedding", "pregnan*", "driving", "drive", "medication", "rubbing alcohol"],
+                           "party", "wedding", "pregnan*", "driving", "drive", "medication", "rubbing alcohol",
+                           # a drink before bed is a sleep ask (pybot/knowledge/sleep/aspects.py sleep.alcohol)
+                           "sleep", "asleep", "sleeping", "bed", "bedtime", "insomnia", "nightcap"],
      "weight": 0.05,
      "answers": [_alcohol],
      "ask": ""},

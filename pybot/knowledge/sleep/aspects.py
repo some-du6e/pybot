@@ -112,6 +112,26 @@ ASPECTS = [
                 "from stress or habits. Try a low dose, 0.5 to 1 mg, 1 to 2 hours before bed at the same time each "
                 "night with the lights dimmed; if it still doesn't help after a couple of weeks, a fixed wake-up time "
                 "and CBT-I work better."),
+               # "Will my body stop making its own?", "Is it okay to take every night?"
+               (r"every (?:single )?night|each night|nightly|long term|for (?:months|years)|stop (?:making|producing)"
+                r"|(?:make|makes|making|produce|produces|producing) (?:its|it s|my|your) own|own melatonin|addict\w*"
+                r"|habit forming|dependen\w*|hooked|rely on|relying on",
+                "For most adults, yes: taking it nightly for weeks or a few months is considered safe, it isn't "
+                "habit-forming, and it doesn't stop your body making its own melatonin. Long-term use hasn't been "
+                "studied much, so stick to the lowest dose that works, 0.5 to 3 mg, and check with a doctor if you "
+                "still need it after a few months.", ("neg", "pos", "plain", "cause", "normal", "why", "tip", "quit")),
+               (r"nightmares?|(?:vivid|weird|weirdest|strange|stranger|strangest|crazy|crazier|craziest|wild|wilder|wildest"
+                r"|intense|bizarre|odd|bad|scary|realistic|more) dreams?|dreams? (?:are|have been|got|get|getting|seem)"
+                r" (?:so |really |super |very |more |a lot more |much more )?(?:vivid|weird|strange|crazy|wild|intense"
+                r"|bizarre|odd|scary|realistic)",
+                "Yes, vivid or strange dreams are one of its most common side effects, probably because it can "
+                "lengthen REM sleep, when most dreaming happens. A lower dose, 0.5 to 1 mg, or taking it a little "
+                "earlier in the evening usually tones them down.", ("neg", "pos", "plain", "cause", "normal", "why")),
+               (r"groggy|grogg\w*|hangover|hung ?over|drowsy (?:the next|in the morning|all day)|(?:sleepy|tired|foggy)"
+                r" (?:the next|in the morning|all day)",
+                "It can be: grogginess the next morning usually means the dose was too high or taken too late, so some "
+                "is still working when you wake. Drop to 0.5 to 1 mg and take it 1 to 2 hours before bed, and it "
+                "usually clears.", ("neg", "pos", "plain", "cause", "normal", "why", "tip")),
                (r"safe|side effects?|addict\w*|habit forming|dependen\w*|every night|each night|nightly|long term"
                 r"|too much|overdose|bad|harm\w*|dangerous|risks?|ok|okay|fine|alright|all right|groggy|grogg\w*"
                 r"|hangover|next (?:day|morning)|headaches?|nightmares?|vivid dreams?|dizz\w*",
@@ -124,6 +144,12 @@ ASPECTS = [
                 "local bedtime for the first few nights. Flying east, starting a couple of days before you leave at "
                 "the new bedtime helps, and getting morning daylight after you land speeds up the reset.",
                 ("amount", "tip", "best")),
+               # "When should I take it?", "How long before bed?": a timing ask, not a dose ask
+               (r"how (?:long|early|soon) before|(?:what time|when) (?:\w+ ){0,4}(?:take|taking)|(?:best|right|ideal)"
+                r" time (?:\w+ ){0,3}(?:take|taking)|(?:morning|night|bedtime) or (?:at )?(?:night|bedtime|morning)",
+                "Take it 30 to 60 minutes before you want to be asleep, at the same time each night, with the lights "
+                "dimmed. After a long flight, line it up with the local bedtime at your destination for the first "
+                "few nights; a small dose, 0.5 to 3 mg, works as well as a big one.", ("amount", "tip", "best")),
                (r"jet ?lag\w*|time ?zones?|flights?|flying|fly|travel\w*|trips?|abroad|overseas",
                 "Yes, jet lag is where melatonin works best: take 0.5 to 3 mg half an hour to an hour before the "
                 "local bedtime for the first few nights after you arrive, and get morning daylight there to help "
@@ -392,10 +418,20 @@ ASPECTS = [
             r"|(?:a |the |my )?fans? (?:running|blowing|on all night)|(?:keep|leave|run|running|use|using|sleep with)"
             r" (?:a |the |my )?fans?",
      "not": SHOPPING,
-     "keyed": [(r"fan on|with a fan|fans?",
+     # "Is it bad to sleep with a fan on?" and "Could my fan be why I wake up?" want the no
+     "keyed": [(r"snor\w*",
+                "It helps a lot of people: a steady hum, especially low brown noise, covers the rise and fall of "
+                "snoring so it jolts you awake less often. Soft foam earplugs on top work for the loudest snorers, "
+                "and snoring that's loud every night is worth a doctor's check for sleep apnea.",
+                ("pos", "plain", "normal", "affect", "tip", "best", "choice")),
+               (r"fan on|with a fan|fans?",
+                "No, for most people it's fine and often helps: a fan keeps the room cool and its steady hum masks "
+                "other noises. Point it away from your face if it dries your eyes or nose, and dust the blades so it "
+                "doesn't blow dust around.", ("neg", "blame")),
+               (r"fan on|with a fan|fans?",
                 "Yes, for most people: a fan keeps the room cool and its steady hum masks other noises, and both help "
                 "sleep. Point it away from your face if it dries your eyes or nose, and keep it clean so it doesn't "
-                "blow dust around.", ("pos", "plain", "cause", "neg", "normal")),
+                "blow dust around.", ("pos", "plain", "affect", "normal")),
                (r"music|songs?|playlists?|podcasts?|audiobooks?|sleep stories",
                 "Yes, calm music or a quiet podcast can help you drift off: slow, lyric-free tracks around 60 beats "
                 "per minute lower your heart rate and quiet a busy mind. Keep the volume low and set a timer for 30 "
@@ -431,11 +467,17 @@ ASPECTS = [
      "not": r"sunrise (?:alarms?|clocks?|lamps?|lights?)|(?:wake ?up|alarm) (?:lights?|lamps?)|dawn simulat\w*"
             r"|light alarms?|daylight saving\w*|clocks? (?:go|went|change\w*|going)|time change",
      # light alarms are sleep.morning's, the clock change sleep.seasons's
-     "ask": r"(?:lights?|lighting|lamps?) (?:on|off)|night ?lights?|street ?lights?|blackout|curtains?|blinds"
+     "ask": r"(?:light ?)?bulbs?|kelvin|colou?r temperature|(?:warm|warmer|cool|cooler|cold|daylight|white|red|amber|orange|yellow) (?:white )?(?:light|lights|lighting|bulbs?|leds?)"
+            r"|(?:lights?|lighting|lamps?) (?:on|off)|night ?lights?|street ?lights?|blackout|curtains?|blinds"
             r"|eye ?masks?|sleep(?:ing)? masks?|too bright|bright (?:room|light|lights)|(?:dark|darker|darkness)"
             r"|light in (?:my|the) (?:room|bedroom)|morning (?:light|sun)|sunrise|sunlight|daylight|light exposure"
             r"|(?:still )?(?:light|bright) (?:out|outside)|so bright|(?:light|bright) (?:evenings|nights)",
-     "keyed": [(r"(?:sleep|sleeping|leave|leaving|keep|keeping|with) (?:the |a )?(?:lights?|lamp) on|lights? on",
+     "keyed": [(r"(?:light ?)?bulbs?|kelvin|colou?r temperature|(?:warm|warmer|cool|cooler|cold|daylight|white|red|amber"
+                r"|orange|yellow) (?:white )?(?:light|lights|lighting|bulbs?|leds?)",
+                "Pick a warm white bulb of 2700K or lower, or an amber one, at low brightness, and aim the lamp at the "
+                "page rather than your eyes. Bright, bluish light in the evening holds back melatonin and keeps your "
+                "brain alert, while warm, dim light lets you wind down."),
+               (r"(?:sleep|sleeping|leave|leaving|keep|keeping|with) (?:the |a )?(?:lights?|lamp) on|lights? on",
                 "It's better to sleep in the dark: even dim light can delay melatonin and keep your sleep lighter. "
                 "If you need some light, use a dim, warm night light low down, away from your eyes, rather than "
                 "a lamp or the ceiling light."),
@@ -769,6 +811,7 @@ ASPECTS = [
             "nasal strips help you breathe, and a pharmacist can suggest an antihistamine."},
 
     {"id": "sleep.medication", "kind": "harm",
+     "not": r"melatonin",  # "Since I started melatonin my dreams are wild. Is it the pills?" is sleep.melatonin's
      "ask": r"medications?|medicines?|meds|pills|prescriptions?|antidepressants?|steroids?|decongestants?"
             r"|beta blockers?|side effects?",
      "yes": "It could: some common medicines disrupt sleep, including decongestants, steroids, some antidepressants "
@@ -796,7 +839,21 @@ ASPECTS = [
      "ask": r"my age|age|ages|older|getting old|old age|ageing|aging|elderly|seniors?|retire\w*|over (?:40|50|60|65|70)"
             r"|in (?:my|your|their) (?:40s|50s|60s|70s|80s|forties|fifties|sixties|seventies|eighties)"
             r"|(?:4|5|6|7|8)\d years? old|i am (?:4|5|6|7|8)\d",
-     "keyed": [(r"need\w* (?:\w+ ){0,2}less sleep|less sleep (?:as|when|once) (?:you|we|people|they) (?:age|get older)"
+     # Early waking in older age ("My mum is 80 and up at five every morning. Is that just getting older?")
+     "keyed": [(r"wak\w* (?:up )?(?:at |around |by |before )?(?:3|4|5|three|four|five)(?: ?am| a m| o clock| in the morning)?(?= |$)"
+                r"|wak\w* (?:up )?(?:so |too |really |very )?early|early (?:riser|waking|wakings)|before (?:dawn|sunrise)"
+                r"|crack of dawn|(?:up|awake) (?:at|by|around) (?:3|4|5)(?: ?am| a m)?(?= |$)",
+                "Yes, it's very common: the body clock runs earlier as we age, so many older people are drowsy by 9 "
+                "p.m. and wide awake by 4 or 5 a.m. A walk in the late afternoon sun or a bright lamp after dinner, "
+                "plus going to bed a little later, nudges the clock back.",
+                ("normal", "pos", "plain", "cause", "neg", "why", "affect")),
+               (r"wak\w* (?:up )?(?:at |around |by |before )?(?:3|4|5|three|four|five)(?: ?am| a m| o clock| in the morning)?(?= |$)"
+                r"|wak\w* (?:up )?(?:so |too |really |very )?early|early (?:riser|waking|wakings)|before (?:dawn|sunrise)"
+                r"|crack of dawn|(?:up|awake) (?:at|by|around) (?:3|4|5)(?: ?am| a m)?(?= |$)",
+                "Get bright light in the late afternoon and evening, from a walk outside or a bright lamp, and push "
+                "bedtime a little later: that shifts an early body clock back. Keep the bedroom dark at dawn, and skip "
+                "long late-afternoon naps that let you go to bed too early.", ("tip", "best", "quit")),
+               (r"need\w* (?:\w+ ){0,2}less sleep|less sleep (?:as|when|once) (?:you|we|people|they) (?:age|get older)"
                 r"|sleep (?:need|needs) (?:drop|go down|decrease|shrink)\w*",
                 "Not really: the need drops only a little, and most people over 65 still do best with 7 to 8 hours. "
                 "What changes is the sleep itself: it gets lighter and more broken and the body clock shifts earlier, "
@@ -1275,7 +1332,15 @@ ASPECTS = [
      "ask": r"deep sleep|deeper sleep|rem(?: sleep)?|light sleep|slow wave sleep|sleep (?:stages?|cycles?)"
             r"|stages? of sleep|(?:a|one|each|every|full) (?:sleep )?cycles?",
      "amount_for": r"how (?:long|much|many|often)|what (?:percent|percentage|portion|proportion|part)|enough",
-     "keyed": [(r"(?:\d+|only|just|about|around|barely) (?:minutes|hours?|hrs?|percent) (?:of )?deep sleep"
+     "keyed": [(r"middle of (?:a |my |the )?(?:sleep )?cycle|mid ?cycle|(?:wrong|right|best) (?:point|time|stage|part)"
+                r" (?:of|in) (?:my |a |the )?(?:sleep )?cycle|sleep inertia|(?:sleep )?cycle (?:alarms?|apps?|calculators?)"
+                r"|end of a (?:sleep )?cycle|wak\w* (?:up )?(?:during|in|from|out of) deep sleep|alarm (?:\w+ ){0,4}deep sleep",
+                "Quite possibly: sleep runs in cycles of roughly 90 minutes, and being woken from deep sleep leaves you "
+                "foggy for up to half an hour, a state called sleep inertia. Setting the alarm for 5 or 6 full "
+                "cycles, say 7 hours 30 minutes or 9 hours after lights out, or using a sunrise alarm, makes waking "
+                "easier.",
+                ("pos", "plain", "normal", "cause", "neg", "why", "tip", "best")),
+               (r"(?:\d+|only|just|about|around|barely) (?:minutes|hours?|hrs?|percent) (?:of )?deep sleep"
                 r"|deep sleep (?:of |is |was )?(?:only |just |about )?\d"
                 r"|(?:watch|tracker|fitbit|oura|garmin|whoop|smart ?ring|sleep app)\w* (?:\w+ ){0,6}deep sleep",
                 "Treat tracker numbers loosely, since wrist devices estimate stages from movement and heart rate. "

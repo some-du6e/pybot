@@ -95,7 +95,7 @@ ENTRIES = [
              "can not stop checking", "can not stop opening", "reach for my phone", "picking up my phone",
              "pick up my phone"],
      "also": [SOCIAL + ["phone", "apps", "app", "scrolling", "scroll", "feed"]],
-     "not": KIDS + ["driving", "nail", "nails", "smoking", "vaping", "drinking", "eating", "snacking", "email",
+     "not": KIDS + ["bed", "bedtime", "asleep", "sleep", "sleeping", "driving", "nail", "nails", "smoking", "vaping", "drinking", "eating", "snacking", "email",
                     "emails", "bank", "weather", "anxious", "anxiety", "panic", "by itself", "on its own", "crash", "crashes",
                     "crashing", "randomly"],
      "answers": ["Add a little friction: move the app off your home screen into a folder, log out after each use, "
