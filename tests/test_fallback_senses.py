@@ -339,6 +339,8 @@ class UsualSenseTest(unittest.TestCase):
         ("There's black mold in my shower. How do I clean it?", "home.bathroom"),
         ("I work the night shift. How do I sleep during the day?", "work.schedule"),
         ("I keep having weird dreams every night. What do they mean?", "sleep.dreams"),
+        # baking swaps live in cooking.substitutes (food.swaps needs a food word)
+        ("Can I use applesauce as a substitute for oil in brownies?", "cooking.substitutes"),
         ("I keep forgetting the formula for the area of a circle. Any tricks?", "edu.math"),
         ("What happens to matter when it is heated?", "school.matter"),
         ("How is matter in a solid arranged?", "school.matter"),
@@ -349,10 +351,11 @@ class UsualSenseTest(unittest.TestCase):
             with self.subTest(msg=msg):
                 self.assertEqual(topic_id(msg), want)
 
-    # Later merges changed these on main 184456b. Task #832 reviews each one: fix the bot, or
-    # move the case back above with what it gets now. When all of them pass, delete this list.
+    # Later merges changed this on main 184456b; reviewed in #753. food.swaps leaves baking swaps
+    # to cooking.substitutes, but that topic only triggers on "substitute for", so "substitute X
+    # for oil when baking" lands on cooking.frying (oil + baking). Fix it, then delete this list.
     CHANGED_ON_MAIN = [
-        ("Can I substitute applesauce for oil when baking?", "food.swaps"),
+        ("Can I substitute applesauce for oil when baking?", "cooking.substitutes"),
     ]
 
     @unittest.expectedFailure

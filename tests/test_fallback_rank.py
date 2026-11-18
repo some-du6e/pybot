@@ -52,6 +52,11 @@ class RankTest(unittest.TestCase):
         ("My phone battery drains really fast when it's cold outside. Why?", "tech.battery"),
         ("My laptop gets really loud when I'm gaming. Why is that?", "tech.laptop"),
         ("My lawn is full of weeds after all the rain. How do I get rid of them?", "home.lawn"),
+        # reviewed in #753: the ask clause names stretching, so it outranks the situation sentence
+        ("My back hurts after running. Should I stretch more?", "fitness.flexibility"),
+        ("My knees hurt after running. What should I do?", "fitness.running_injury"),
+        # reviewed in #753: health.therapy names CBT and how to find a therapist
+        ("I'm feeling anxious and burned out. What kinds of therapy could help?", "health.therapy"),
         ("My car battery is dead. How do I jump start it?", "transport.jump_start"),
         # the person after "for" is who the ask is for
         ("My sister just had a baby. What's a good gift for a new mom?", "family.gifts"),
@@ -129,12 +134,11 @@ class RankTest(unittest.TestCase):
         for msg, want in self.LANDS:
             self.assertEqual(topic_id(msg), want, msg + "\n" + top3(msg))
 
-    # Later merges changed these on main 184456b. Task #832 reviews each one: fix the bot, or
-    # move the case back above with what it gets now. When all of them pass, delete this list.
+    # Later merges changed these on main 184456b; #753 reviewed them and moved the rest back above.
+    # Left: a real gap (task #839). "What games work for" is not a pick ask (fallback._PICK_ASK),
+    # so the picks topic is skipped and family.celebrations answers. Fix it, then delete this list.
     CHANGED_ON_MAIN = [
-        ("My back hurts after running. Should I stretch more?", "fitness.running_injury"),
         ("We're having a birthday party for my son. What party games work for a group of 8 year olds?", "ent.party_games"),
-        ("I'm feeling anxious and burned out. What kinds of therapy could help?", "health.mental_health"),
     ]
 
     @unittest.expectedFailure
