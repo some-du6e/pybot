@@ -22,119 +22,121 @@ ENTRIES = [
               ["why", "reason", "reasons", "how come", "what made", "built", "grew", "grow", "start*", "began",
                "develop*", "form", "formed", "chose", "choose", "pick*"]],
      "not": _TRAVEL_NOT + ["fishing", "kayak*", "rafting", "flood insurance", "my house", "swim*"],
-     "answers": ["A river gave early farmers almost everything a town needs: water to drink and to irrigate "
-                 "fields, rich soil left behind by the yearly floods, fish, and a ready-made road for boats "
-                 "carrying grain, stone and trade goods. That's why the first civilizations all grew up beside "
-                 "rivers: Mesopotamia on the Tigris and Euphrates, Egypt on the Nile, the Indus Valley in "
-                 "Pakistan and India, and China on the Yellow River."]},
+     "answers": ["Farming needs water, and a river brings it right to the door: early towns could drink from "
+                 "it, irrigate fields with it and plant in the rich mud its floods left behind, while it also "
+                 "supplied fish and carried boats loaded with grain, stone and trade goods. So the oldest "
+                 "civilizations sit on rivers: the Tigris and Euphrates for Mesopotamia, the Nile for Egypt, "
+                 "the Indus for the Harappans of Pakistan and India, and the Yellow River for early China."]},
     {"id": "school.history.nile",
      "any": ["nile", "nile river", "river nile"],
      "also": [["important", "importance", "why", "matter*", "depend*", "rely", "relied", "role", "need", "needed",
                "gift", "flood", "floods", "flooded", "flooding", "farm*", "survive", "life", "help", "helped"]],
      "not": _TRAVEL_NOT + ["crocodile*", "longest", "how long is"],
-     "answers": ["The Nile was Egypt's lifeline. Each summer it flooded and spread a band of black silt along "
-                 "its banks, so farmers could grow wheat, barley and flax in the middle of a desert, and the "
-                 "river also gave drinking water, fish, papyrus reeds for paper and boats, and an easy way to "
-                 "move stone and trade goods. No wonder the Greek historian Herodotus called Egypt 'the gift "
-                 "of the Nile.'"]},
+     "answers": ["Without the Nile there would have been no Egypt. Every summer the river rose over its banks "
+                 "and, as it went down, left a strip of dark, fertile silt where farmers planted wheat, barley "
+                 "and flax: farmland in the middle of a desert. It also meant drinking water, fish, papyrus "
+                 "reeds for paper, rope and boats, and the easiest highway for hauling stone and trading, which "
+                 "is why the Greek historian Herodotus called Egypt the Nile's gift."]},
     {"id": "school.history.fertile_crescent",
      "any": ["fertile crescent"],
-     "answers": ["The Fertile Crescent is a curved belt of good farmland in the Middle East, running from the "
-                 "Persian Gulf up the Tigris and Euphrates rivers through Iraq, across Syria and down to the "
-                 "Nile in Egypt. People there were among the first in the world to farm, about 11,000 years "
-                 "ago, growing wheat, barley and lentils and herding sheep and goats, which is why it's called "
-                 "the cradle of civilization."]},
+     "answers": ["It's the name for a boomerang-shaped arc of good farmland in the Middle East, curving from "
+                 "the Persian Gulf up the Tigris and Euphrates through Iraq, over into Syria and the Levant, "
+                 "and down toward the Nile. Around 11,000 years ago people there became some of the earliest "
+                 "farmers anywhere, growing wheat, barley and lentils and keeping sheep and goats, so it's "
+                 "often called the cradle of civilization."]},
     {"id": "school.history.sumerians",
      "any": ["sumer", "sumerian", "sumerians", "mesopotamia", "mesopotamian", "mesopotamians"],
      "not": ["where is", "where was", "located", "map", "rivers", "river"],
-     "answers": ["The Sumerians of southern Mesopotamia (today's Iraq) built some of the world's first cities, "
-                 "such as Uruk and Ur, and around 3200 BC invented cuneiform, wedge-shaped marks pressed into "
-                 "clay tablets and one of the earliest kinds of writing. They're also credited with early "
-                 "wheels, the plow, sailboats and counting in 60s, the reason an hour has 60 minutes and a "
-                 "circle 360 degrees. The Epic of Gilgamesh, one of the oldest stories ever written, is "
-                 "Sumerian too."]},
+     "answers": ["Sumer, in the south of Mesopotamia (modern Iraq), was home to some of the first true cities, "
+                 "Uruk and Ur among them, and around 3200 BC its scribes began pressing wedge-shaped cuneiform "
+                 "signs into wet clay, one of the oldest writing systems we know of. Sumerians are also "
+                 "credited with early wheels, the plow and sailboats, and with counting in sixties, which is "
+                 "where our 60-minute hours and 360-degree circles come from. The Epic of Gilgamesh, among the "
+                 "oldest written stories, grew out of their tradition."]},
     # ---- Egypt ----
     {"id": "school.history.rosetta_stone",
      "any": ["rosetta stone"],
      "also": [["why", "important", "importance", "significant", "significance", "famous", "matter*", "special",
                "big deal", "decipher*", "decode*", "translate*", "read", "help", "helped", "so important"]],
-     "answers": ["It gave scholars the key to Egyptian hieroglyphs. Carved in 196 BC, the stone repeats one "
-                 "royal decree three times: in hieroglyphs, in the everyday Demotic script, and in ancient "
-                 "Greek, which people could still read. Comparing the three, Jean-François Champollion worked "
-                 "out how hieroglyphs worked in 1822, and thousands of years of Egyptian writing could finally "
-                 "be read. Napoleon's soldiers dug it up in 1799, and it has been in the British Museum since "
-                 "1802."]},
+     "answers": ["Because it unlocked hieroglyphs. Carved in 196 BC, the slab carries a single decree written "
+                 "three ways, in hieroglyphs, in Demotic (an everyday Egyptian script) and in ancient Greek, "
+                 "and since scholars could still read the Greek, it worked like an answer key. Jean-François "
+                 "Champollion used it to crack the hieroglyphic system in 1822, opening up some 3,000 years of "
+                 "Egyptian records. French soldiers came across it in 1799, and the British Museum has "
+                 "displayed it since 1802."]},
     {"id": "school.history.hieroglyphs",
      "any": ["hieroglyph", "hieroglyphs", "hieroglyphic", "hieroglyphics"],
      "not": ["rosetta"],
-     "answers": ["Hieroglyphs mixed pictures with sounds. Egyptians used around 700 to 1,000 signs: some stood "
-                 "for one or two consonant sounds, a bit like letters, others for whole words, and a silent "
-                 "picture at the end of a word showed what kind of thing it meant. They could run left to "
-                 "right, right to left or top to bottom, and you read toward the faces of the people and "
-                 "animals. Trained scribes wrote them on temple walls and papyrus."]},
+     "answers": ["They combined sound signs and picture signs. Out of roughly 700 to 1,000 symbols, some "
+                 "spelled one, two or three consonants (vowels weren't written), others stood for a whole word, "
+                 "and a silent picture at the end of a word hinted at its meaning. Lines could run in either "
+                 "direction or top to bottom: the animals and people face the start of the line, so you read "
+                 "toward their faces. Scribes trained for years to carve them in stone and paint them on "
+                 "papyrus."]},
     {"id": "school.history.mummies",
      "any": ["mummy", "mummies", "mummified", "mummify", "mummification", "embalm", "embalmed", "embalming"],
      "also": [["egypt", "egyptian", "egyptians", "ancient", "pharaoh*", "museum", "tomb", "tombs", "wrapped",
                "wrap", "bandage*", "linen", "preserve*", "afterlife", "king tut", "tutankhamun", "how did they",
                "how were", "why did they"]],
      "not": ["my mummy", "mummy and daddy", "yummy mummy", "costume", "halloween"],
-     "answers": ["Making a mummy took about 70 days. Embalmers pulled the brain out through the nose with a "
-                 "hook, removed the lungs, liver, stomach and intestines to store in canopic jars, and usually "
-                 "left the heart, which Egyptians believed would be weighed in the afterlife. Then they buried "
-                 "the body in natron salt for about 40 days to dry it out, and wrapped it in hundreds of yards "
-                 "of linen with lucky charms tucked between the layers. The point was to give the soul a body "
-                 "to return to forever."]},
+     "answers": ["The whole process took around 70 days. First the embalmers hooked the brain out through the "
+                 "nose, then opened the body to remove the lungs, liver, stomach and intestines, which went "
+                 "into canopic jars; the heart usually stayed, since Egyptians thought it would be weighed in "
+                 "the afterlife. Next the body lay covered in natron, a natural salt, for about 40 days until "
+                 "it dried out, and finally it was wound in layer after layer of linen with protective amulets "
+                 "tucked inside, all to keep a body ready for the soul to come back to."]},
     {"id": "school.history.egypt_food",
      "any": ["eat", "ate", "eating", "food", "foods", "diet", "meals", "drink", "drank"],
      "also": [["ancient egypt", "ancient egyptian", "ancient egyptians", "pharaoh", "pharaohs"]],
      "not": ["restaurant*", "today", "modern", "cairo"],
-     "answers": ["Bread and beer were the staples for everyone, both made from emmer wheat and barley, with "
-                 "onions, garlic, leeks, lentils, beans, cucumbers and lettuce on the side. Nile fish, ducks, "
-                 "figs, dates, melons and honey were common too, while beef was mostly for the rich and for "
-                 "festivals. The workers who built the pyramids were even paid partly in bread and beer."]},
+     "answers": ["Bread and beer, both from emmer wheat and barley, fed everyone, rich or poor, alongside "
+                 "onions, garlic, leeks, lentils, chickpeas, cucumbers and lettuce. People also ate Nile fish, "
+                 "ducks and geese, and sweet things like figs, dates, melons and honey, while beef was a luxury "
+                 "for the wealthy and for feast days. Even the pyramid builders got part of their wages as "
+                 "rations of bread and beer."]},
     {"id": "school.history.egypt_inventions",
      "any": ["invent", "invented", "inventions", "invention", "came up with", "gave us", "achievement*",
              "contribution*", "contribute", "known for", "famous for"],
      "also": [["ancient egypt", "ancient egyptian", "ancient egyptians", "egyptians"]],
      "not": ["sumer*", "mesopotamia*", "greek*", "greece", "roman*", "rome", "china", "chinese", "tell me about"],
-     "answers": ["The ancient Egyptians gave us papyrus, an early paper made from river reeds, plus black ink, "
-                 "a 365-day calendar, some of the first sailboats, and big advances in medicine and surgery. "
-                 "They also made toothpaste, eye makeup, door locks and wigs, and their surveyors used "
-                 "geometry to redraw farm borders after every Nile flood. Their most famous achievement is the "
-                 "pyramids, built with ramps, copper tools and huge, well-organized work crews."]},
+     "answers": ["Quite a lot of everyday things: papyrus (a paper made from pressed river reeds), black ink, a "
+                 "365-day calendar, early sailboats, and impressive medicine, including surgery and setting "
+                 "broken bones. They also had toothpaste, eye makeup, wooden door locks and wigs, and they used "
+                 "geometry to re-mark field boundaries after each flood washed them away. Their biggest feat is "
+                 "still the pyramids, raised with ramps, copper tools and huge organized work gangs."]},
     {"id": "school.history.famous_pharaohs",
      "any": ["pharaoh", "pharaohs"],
      "also": [["famous", "most famous", "important", "greatest", "best known", "well known", "who was", "who were",
                "first", "last", "female", "woman", "women", "queen", "name", "names", "list", "powerful",
                "longest"]],
-     "answers": ["Tutankhamun is the best known today, mostly because his tomb was found nearly untouched in "
-                 "1922, though he died at about 19. Ramses II ruled for 66 years and built giant temples like "
-                 "Abu Simbel, Khufu built the Great Pyramid of Giza, Hatshepsut was one of the few women to "
-                 "rule as pharaoh, and Cleopatra VII was the last before Rome took over Egypt in 30 BC. The "
-                 "first is usually said to be Narmer, also called Menes, who united Egypt around 3100 BC."]},
+     "answers": ["Tutankhamun is the most famous name today, though mostly for his treasure-packed tomb, found "
+                 "almost intact in 1922; he died at around 19. Others stand out for what they did: Narmer "
+                 "(Menes) united Egypt around 3100 BC and is usually counted as the first, Khufu raised the "
+                 "Great Pyramid of Giza, Hatshepsut ruled as one of the few female pharaohs, Ramses II reigned "
+                 "66 years and built Abu Simbel, and Cleopatra VII was the last, until Rome took over in 30 BC."]},
     {"id": "school.history.king_tut",
      "any": ["king tut*", "tutankhamun", "tutankhamen", "tutankhamun's", "tut's tomb"],
-     "answers": ["Tutankhamun became pharaoh at about 9 and died around 19, in roughly 1323 BC, so he's famous "
-                 "less for his reign than for his tomb. The British archaeologist Howard Carter found it in "
-                 "the Valley of the Kings in November 1922, almost untouched by robbers and packed with more "
-                 "than 5,000 objects, including his solid-gold death mask, now in the Grand Egyptian Museum "
-                 "near Cairo."]},
+     "answers": ["Tutankhamun came to the throne at about 9 and died around 19, roughly 1323 BC, so his fame "
+                 "comes from his tomb rather than his reign. In November 1922 the archaeologist Howard Carter "
+                 "uncovered it in the Valley of the Kings, nearly untouched by tomb robbers, with over 5,000 "
+                 "objects inside. The solid-gold death mask is the star piece, and it now sits in the Grand "
+                 "Egyptian Museum outside Cairo."]},
     {"id": "school.history.sphinx",
      "any": ["sphinx"],
      "not": ["cat", "cats", "kitten*", "breed*", "hairless"],
-     "answers": ["The Great Sphinx of Giza is a giant limestone statue with a lion's body and a human head, "
-                 "about 73 m (240 ft) long and 20 m (66 ft) high, carved straight out of the bedrock around "
-                 "2500 BC. Most archaeologists think its face shows the pharaoh Khafre, whose pyramid stands "
-                 "behind it, and it has guarded the Giza plateau for some 4,500 years. Its nose was already "
-                 "missing centuries ago."]},
+     "answers": ["It's a colossal limestone figure with a lion's body and a human head, carved directly from "
+                 "the rock of the Giza plateau around 2500 BC, about 73 m (240 ft) long and 20 m (66 ft) tall. "
+                 "Most Egyptologists believe the face is that of the pharaoh Khafre, whose pyramid sits just "
+                 "behind it, so it has kept watch there for roughly 4,500 years. The nose went missing many "
+                 "centuries ago."]},
     {"id": "school.history.egypt_span",
      "any": ["end", "ended", "fall", "fell", "collapse*", "decline", "how long did", "last", "lasted"],
      "also": [["ancient egypt", "ancient egyptian", "egyptian empire", "pharaohs", "egyptian civilization"]],
      "not": ["pyramid*", "mummy", "mummies"],
-     "answers": ["Ancient Egypt lasted about 3,000 years, from the joining of Upper and Lower Egypt around "
-                 "3100 BC to 30 BC. It weakened slowly through civil wars, droughts and invasions by the "
-                 "Assyrians and Persians, then Alexander the Great took it in 332 BC, and the Greek Ptolemy "
-                 "family ruled until Cleopatra VII died and Rome made Egypt a province in 30 BC."]},
+     "answers": ["About 3,000 years, from roughly 3100 BC, when Upper and Lower Egypt were united, to 30 BC. In "
+                 "its last thousand years it was worn down by civil wars, droughts and invasions by Assyrians "
+                 "and Persians; Alexander the Great conquered it in 332 BC, the Greek Ptolemy family ruled "
+                 "after him, and when Cleopatra VII died in 30 BC, Rome made Egypt a province."]},
     # ---- how we know ----
     {"id": "school.history.dating_finds",
      "any": ["how old", "age of", "date", "dated", "dating", "carbon dat*", "radiocarbon"],
@@ -144,23 +146,23 @@ ENTRIES = [
                "determine", "measure", "work"]],
      "not": ["my house", "dating app*", "date night", "first date", "up to date", "due date", "expiration",
              "best before"],
-     "answers": ["For anything that was once alive, like bone, wood, charcoal or cloth, archaeologists use "
-                 "radiocarbon dating: living things take in carbon-14, which breaks down at a steady rate "
-                 "after they die, so measuring how much is left gives an age back to about 50,000 years. "
-                 "Older finds are dated from the volcanic rock layers around them, and the layers themselves "
-                 "help, since deeper usually means older. Tree rings, coins and pottery styles narrow it down "
-                 "further."]},
+     "answers": ["It depends on the material. Anything that was once alive, such as bone, wood, charcoal, seeds "
+                 "or cloth, can be radiocarbon dated: living things absorb carbon-14, and after death it decays "
+                 "at a known, steady rate, so the amount remaining works like a clock for ages up to roughly "
+                 "fifty thousand years. Past that range, scientists date the volcanic ash layers above and "
+                 "below a find, and simple layer order helps too, since deeper is usually older. Tree rings, "
+                 "coins and pottery styles pin dates down more closely."]},
     # ---- what other civilizations gave us ----
     {"id": "school.history.roman_inventions",
      "any": ["invent", "invented", "inventions", "invention", "came up with", "gave us", "give us", "known for",
              "famous for", "achievement*", "contribution*", "contribute", "legacy"],
      "also": [["roman", "romans", "ancient rome"]],
      "not": ["roman numeral*", "romance", "rom com", "catholic"],
-     "answers": ["The Romans were superb engineers: they made concrete that has lasted 2,000 years, used arches "
-                 "and domes on a huge scale, built aqueducts to carry fresh water into cities, and laid about "
-                 "400,000 km of roads. They also gave us public baths and sewers, the 365-day Julian calendar "
-                 "(July and August are named after Julius and Augustus Caesar), a legal system many countries "
-                 "still build on, and Latin, the root of Spanish, French, Italian and much of English."]},
+     "answers": ["Mostly brilliant engineering: concrete tough enough to stand for 2,000 years, arches and "
+                 "domes on a giant scale, aqueducts bringing fresh water into cities, and some 400,000 km of "
+                 "roads. Romans also left us public baths and sewers, the 365-day Julian calendar (July and "
+                 "August honor Julius and Augustus Caesar), legal ideas many countries still use, and Latin, "
+                 "which grew into Spanish, French, Italian and Portuguese and fills English with words."]},
     {"id": "school.history.chinese_inventions",
      "any": ["invent", "invented", "inventions", "invention", "came up with", "achievement*", "contribution*",
              "ancient china known", "ancient chinese known", "ancient china famous", "ancient chinese famous",
@@ -168,20 +170,20 @@ ENTRIES = [
      "also": [["ancient china", "ancient chinese", "china", "chinese"]],
      "not": ["made in china", "chinese food", "restaurant*", "takeout", "takeaway", "chinese new year", "zodiac",
              "today", "company", "companies", "phone*", "app", "apps"],
-     "answers": ["Ancient China is famous for its 'Four Great Inventions': paper (improved by Cai Lun around "
-                 "105 AD), the magnetic compass, gunpowder, and printing, first with carved wooden blocks and "
-                 "then movable type around 1040. Chinese inventors also gave the world silk, porcelain, the "
-                 "wheelbarrow, kites, the first earthquake detector and tea drinking, and the Great Wall is "
-                 "their most famous building."]},
+     "answers": ["China is famous for four great inventions: paper (improved by the court official Cai Lun "
+                 "around 105 AD), the magnetic compass, gunpowder and printing, first with carved wooden blocks "
+                 "and then with movable type from about 1040. Silk, porcelain, the wheelbarrow, kites, an early "
+                 "earthquake detector and the habit of drinking tea also came from China, and the Great Wall is "
+                 "its best-known building."]},
     {"id": "school.history.greek_contributions",
      "any": ["invent", "invented", "inventions", "invention", "came up with", "gave us", "give us", "known for",
              "famous for", "achievement*", "contribution*", "contribute", "legacy"],
      "also": [["ancient greece", "ancient greek", "ancient greeks", "greeks"]],
      "not": ["yogurt", "food", "salad", "island*", "vacation", "restaurant*", "mythology", "myth", "myths",
              "gods", "god", "goddess*"],
-     "answers": ["The ancient Greeks gave us democracy (in Athens, from about 508 BC), the Olympic Games (from "
-                 "776 BC), theater with comedies and tragedies, and philosophers such as Socrates, Plato and "
-                 "Aristotle. Pythagoras, Euclid and Archimedes laid the groundwork of geometry and physics, "
-                 "Hippocrates of medicine, and Greek columns and temples like the Parthenon still shape "
-                 "buildings today."]},
+     "answers": ["Democracy, for one: Athens began governing by citizen vote around 508 BC. The Greeks also "
+                 "started the Olympic Games (776 BC), invented theater with its comedies and tragedies, and "
+                 "produced philosophers like Socrates, Plato and Aristotle. Mathematicians such as Pythagoras, "
+                 "Euclid and Archimedes built the basics of geometry and physics, Hippocrates is called the "
+                 "father of medicine, and columned temples like the Parthenon still influence buildings today."]},
 ]
