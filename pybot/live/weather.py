@@ -154,6 +154,9 @@ NEEDS = [
              r"see the (?:moon|eclipse|comet|planets?|milky way)"],
      "also": [[r"stars?", r"stargazing", r"star ?gaze", r"telescopes?", r"meteors?", r"meteor showers?",
                r"moon", r"eclipse", r"comets?", r"planets?", r"milky way", r"astronomy", r"astrophotography"]],
+     # Not a forecast: why the city hides the stars (school.pollution.milky_way_city).
+     "not": [r"light pollution", r"skyglow", r"why can not", r"why do not", r"(?:from|in) (?:a|the|my|our|any) "
+             r"(?:big )?(?:city|cities|suburbs?)"],
      "answers": [
          "I can't see your sky, but a weather app's hourly cloud cover, or an astronomy forecast like Clear Outside "
          "or Astrospheric, shows how clear tonight will be. A moonless night away from city lights is best, and "

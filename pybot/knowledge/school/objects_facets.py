@@ -87,7 +87,7 @@ ENTRIES = [
                  "covers. Match the tip size to the screw so you don't strip it."],
      "ask": ""},
     {"id": "school.objects.toaster_timer",
-     "any": ["know when", "knows when", "know* to pop", "pop* up", "timer", "when it is done", "when to stop",
+     "any": ["know when", "knows when", "know to pop", "knows to pop", "pop up", "pops up", "popping up", "popped up", "timer", "when it is done", "when to stop",
              "shut off", "shuts off", "turn off", "turns off", "browning dial", "dial", "settings", "setting"],
      "also": [["toaster", "toasters"]],
      "not": ["toaster oven*", "plugged in", "plug", "crumb*", "clean*", "fire"],

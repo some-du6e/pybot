@@ -362,6 +362,9 @@ def fly(origin, dest):
     return text
 
 
+# "How long does it take to get over jet lag?" after a flight from A to B asks about the body, not the trip.
+_AFTER_TRIP = re.compile(r"\b(?:jet ?lag\w*|get over|recover\w*|adjust\w*|acclimat\w*)\b")
+
 class Routes(object):
     name = "routes"
     priority = 2
@@ -378,6 +381,8 @@ class Routes(object):
         if not pair:
             return []
         focus = turn.focus or text
+        if _AFTER_TRIP.search(focus):
+            return []
         route_ask, time_ask = bool(_ROUTE_ASK.search(focus)), bool(_TIME_ASK.search(focus))
         asked = route_ask or time_ask
         if not asked and ("?" in text or _OTHER_ASK.search(focus)):
