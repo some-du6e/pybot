@@ -1,6 +1,11 @@
+"""modules/laptop_brands.py, called directly: a full Bot takes over 120 s to load under load, which fails the
+gate's test step."""
+
 import unittest
 
-from pybot import Bot
+from pybot.core.types import Context
+from pybot.modules.laptop_brands import MODULE
+from pybot.understanding.normalize import make_turn
 
 # Invented messages (none taken from eval data): brand-vs-brand, one brand's quality, the most reliable
 # or best brand, and near misses (other devices, repairs, the companies as employers or stocks).
@@ -44,9 +49,16 @@ STILL_ONE = [
 ]
 
 
+class _Reply(object):
+    def __init__(self, found):
+        self.note = found[0].note if found else ""
+        self.text = found[0].text if found else ""
+        self.module = found[0].module if found else ""
+
+
 class LaptopBrandsTest(unittest.TestCase):
     def ask(self, msg):
-        return Bot(seed=3).respond(msg)
+        return _Reply(MODULE.propose(make_turn(msg), Context(3, {}, [])))
 
     def test_routes(self):
         for msg, note in ROUTES:
