@@ -59,7 +59,8 @@ ENTRIES = [
      "also": [_COLLECTION],
      "not": ["hair", "skin", "tan", "tanning", "sunscreen", "sunburn*", "jeans", "clothes", "clothing", "shirt*",
              "fabric", "carpet*", "rug*", "sofa", "couch", "curtain*", "blinds", "tattoo*", "car", "paint job",
-             "teeth", "tooth", "plant*", "leaves", "lawn", "grass", "eyes", "solar", "panel*", "screen*", "tv",
+             "teeth", "tooth", "plant*", "leaves", "lawn", "grass", "eyes", "solar", "panel*", "screen*", "tv", "dry",
+             "drying", "wet", "water damage*", "photograph my",
              "phone", "monitor", "flag", "deck", "fence", "siding", "sunset", "sunrise", "photography", "pillow*",
              "cushion*", "seat*", "bed", "bedding", "duvet*",
              "photograph the", "take photos", "taking photos", "how to photograph"],
@@ -85,7 +86,8 @@ ENTRIES = [
                "others", "fellow", "club", "clubs", "group", "groups", "forum*"]],
      "not": ["sell", "selling", "worth", "value", "valuable", "appraise*", "appraisal", "insur*", "garbage",
              "trash", "recycl*", "debt", "debt collector*", "bill collector*", "rain", "rainwater", "dust", "store",
-             "storing", "storage", "donation*", "fundrais*", "money", "data", "eggs", "seeds", "taxes", "rent"],
+             "storing", "storage", "donation*", "fundrais*", "money", "data", "eggs", "seeds", "taxes", "rent",
+             "toddler*", "baby", "babies", "playgroup*", "play group*", "daycare", "preschool*"],
      "answers": [_collectors],
      "ask": ""},
     {"id": "hobbies.collection.record_order",
@@ -97,7 +99,9 @@ ENTRIES = [
      "also": [["records", "vinyl", "vinyls", "lps", "albums", "record collection", "cds", "cd collection"]],
      "not": ["photos", "pictures", "files", "music library", "spotify", "playlist*", "digitize*", "digitise*",
              "rip", "ripping", "sell", "selling", "worth", "value", "medical records", "records request",
-             "tax records", "paperwork", "documents"],
+             "tax records", "paperwork", "documents", "ancestor*", "genealogy", "birth", "census", "marriage",
+             "court", "public records", "criminal", "school records", "dental", "vet", "bank", "financial",
+             "sales records", "business records", "employee*", "receipts"],
      "answers": ["Most collectors combine them: group the records by genre, then run A to Z by artist inside each "
                  "section, with an artist's albums in the order they came out. Tabbed dividers for each genre and "
                  "your biggest artists make it quick to pull one out, and a free Discogs catalog shows what you own."],
@@ -108,7 +112,8 @@ ENTRIES = [
              "gathering dust", "collect dust", "collecting dust"],
      "also": [_ITEMS],
      "not": ["allerg*", "asthma", "mites", "vacuum cleaner*", "air purifier*", "furnace", "hvac", "vents",
-             "computer", "pc", "laptop", "fan", "tv", "ceiling fan*", "blinds", "books", "bookshelf", "bookshelves"],
+             "computer", "pc", "laptop", "fan", "tv", "ceiling fan*", "blinds", "books", "bookshelf", "bookshelves",
+             "dust collection", "dust collector*", "woodshop", "shop vac", "sawdust", "table saw", "sander"],
      "answers": ["The easiest fix is a glass-door cabinet, like the IKEA Detolf or Fabrikor, or clear acrylic cases for "
                  "your favorite pieces. For open shelves, dust weekly with a soft makeup or paint brush and a "
                  "microfiber cloth, use a camera blower or canned air for tiny details, and keep displays away from "
@@ -118,7 +123,7 @@ ENTRIES = [
      "any": ["in the box", "in their box", "in their boxes", "in the boxes", "original box", "original boxes",
              "original packaging", "in the packaging", "in package", "in the package", "unopened", "sealed",
              "mint in box", "out of the box", "out of box", "take them out", "open them", "opening them",
-             "unbox*", "loose"],
+             "unbox*", "loose or boxed", "boxed or loose", "loose figures", "loose toys", "loose cards"],
      "also": [["figures", "action figures", "toys", "funko*", "pops", "dolls", "lego*", "collectibles", "model*",
                "hot wheels", "diecast", "die cast", "cards", "card packs", "comics", "statues"],
               ["should i", "keep", "worth", "value", "better", "or", "open", "display"]],

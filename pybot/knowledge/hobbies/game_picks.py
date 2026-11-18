@@ -9,15 +9,18 @@ _GAME = ["game", "games", "game dev", "gamedev", "game development", "game devel
 ENTRIES = [
     {"id": "hobbies.games.engine_pick",
      "any": ["game engine*", "engine", "engines", "gamemaker", "game maker", "godot", "unity", "unreal",
-             "what software", "which software", "what program", "which program", "what tool", "which tool",
-             "what should i use", "which should i use", "what do i use"],
+             "what software", "which software", "what program", "which program", "what tool", "which tool"],
      "also": [["easiest", "easy", "beginner*", "first", "start with", "start out", "starting out", "new to",
                "never used", "best", "which one", "which engine", "what engine", "recommend*", "simple", "2d",
                "learn first", "learn on", "should i use", "should i start"],
-              ["game", "games", "2d", "3d", "platformer*", "pixel", "indie", "gamedev", "game dev"]],
+              ["make a game", "make games", "making games", "making a game", "build a game", "building a game",
+               "create a game", "creating a game", "design a game", "designing games", "code a game", "coding a game",
+               "program a game", "first game", "my game", "2d game*", "3d game*", "platformer*", "indie game*",
+               "gamedev", "game dev", "game development", "game engine*", "engine", "engines"]],
      "not": ["car", "cars", "search engine*", "jet", "fire engine*", "motor*", "train", "unity in", "national unity",
              "vs", "versus", "or unity", "or godot", "or unreal", "or gamemaker", "unity or", "godot or",
-             "unreal or", "compared", "free to use", "royalt*", "laptop*", "graphics card", "gpu"],
+             "unreal or", "compared", "free to use", "royalt*", "laptop*", "graphics card", "gpu", "3d print*", "printer", "pixel art",
+             "stream*", "obs", "twitch", "video editing", "game night", "board game*", "card game*"],
      "answers": ["For a first 2D game, start with Godot: it costs nothing, runs well on modest laptops and uses "
                  "GDScript, which reads a lot like Python, with plenty of beginner tutorials. GameMaker is also made "
                  "for 2D and very beginner-friendly, and if you want to try 3D later, Unity has the biggest library "
@@ -56,9 +59,10 @@ ENTRIES = [
      "ask": ""},
 
     {"id": "hobbies.gamedev.csharp_cpp",
-     "any": ["c# or c++", "c++ or c#", "c# vs c++", "c++ vs c#", "c# versus c++", "c++ versus c#", "c sharp or c",
-             "learn c#", "learn c++", "learning c#", "learning c++", "c# first", "c++ first", "c#", "c++",
-             "c sharp", "c plus plus"],
+     # C# and C++ both normalize to a bare "c", so the phrases name the ask around it.
+     "any": ["c or c", "c vs c", "c versus c", "c and c", "learn c", "learning c", "c first", "is c good", "is c hard",
+             "is c easier", "is c easy", "c harder", "c easier", "c for game*", "c for unity", "c with unity",
+             "c in unity", "c or python", "python or c", "c sharp", "c plus plus", "c programming"],
      "also": [_GAME],
      "not": ["salary", "pay", "jobs at", "web", "website", "backend", "embedded", "arduino", "microcontroller*",
              "music", "piano", "note", "chord*", "guitar"],
@@ -77,7 +81,8 @@ ENTRIES = [
                "a game", "games"]],
      "not": ["play", "playing", "beat", "beating", "complete the game", "download*", "install*", "load", "loading",
              "update", "charge", "level up", "grind", "board game*", "card game*", "learn to code", "learn coding",
-             "learn programming"],
+             "learn programming", "kid", "kids", "child", "children", "son", "daughter", "teen*", "screen time",
+             "per day", "a day", "spend", "spending", "limit"],
      "answers": ["A tiny game like Pong or Flappy Bird takes a weekend to a couple of weeks with tutorials, and a small, "
                  "polished platformer with a few levels usually takes three to six months of evenings. Small indie "
                  "games sold on Steam often take one to three years. Start tiny and finish it: a game jam gives you a "
