@@ -39,6 +39,35 @@ ALARM = ("neg", "pos", "plain", "normal", "affect", "blame", "quit", "why", "tip
 # Product hunts ("I'm looking for a new pillow, any recommendations?") are the shopping modules' asks.
 SHOPPING = r"looking for|shopping for|buy\w*|purchas\w*|brands?|where (?:can|do|should) i (?:get|find)|on sale|price\w*"
 
+# Shift work said anywhere in the message: a schedule or bedtime ask from a shift worker gets shift advice.
+ROTATING = (r"rotat\w*|(?:shifts?|schedule|hours|rota) (?:change|changes|changing|keep changing|switch\w*|vary|varies"
+            r"|flip\w*)|(?:changing|different|varying|irregular|unpredictable|mixed) (?:shifts?|hours)"
+            r"|shifts? every (?:week|few days|month)")
+NIGHTS = (r"night shifts?|nights shifts?|work(?:ing)? (?:the )?nights|night work|graveyard shifts?|overnight shifts?"
+          r"|on nights|shift work\w*|shift workers?|swing shifts?|12 hour shifts?")
+SHIFT_CELLS = [
+    (ROTATING,
+     "When your shifts keep changing, keep a core block of about 4 hours' sleep at the same clock time every day, "
+     "known as anchor sleep, and move the rest of your sleep an hour or two a day before a changeover. Rotating "
+     "days to evenings to nights is easiest, and a dark, cool room plus bright light early in each shift help your "
+     "body clock follow.", ("tip", "best", "what", "pos", "plain", "normal")),
+    (NIGHTS,
+     "On night shifts, go to bed soon after you get home, in a dark, cool room with blackout curtains and earplugs, "
+     "and keep roughly the same sleep times on days off. Get bright light early in your shift, keep caffeine to its "
+     "first half, and wear sunglasses on the way home so morning sun doesn't reset your body clock.",
+     ("tip", "best", "what", "pos", "plain", "normal")),
+]
+
+# Sleeping pills and alcohol together is a safety ask, whichever of the two the ask clause names.
+PILLS = (r"sleeping pills?|sleep(?:ing)? (?:tablets?|medications?|medicines?|meds|pills?|aids?)|ambien|zolpidem"
+         r"|zopiclone|eszopiclone|lunesta|temazepam|trazodone|benzodiazepines?|benzos?|sedatives?|benadryl"
+         r"|antihistamines?|nyquil|zzzquil|unisom|diphenhydramine|doxylamine|xanax|valium")
+BOOZE = (r"alcohol\w*|wine|beers?|whiske?y|vodka|gin|rum|cocktails?|booze|nightcaps?|liquor|(?:a few|a couple of"
+         r"|couple|two|three|some) drinks|been drinking|after drinking|while drinking|drunk|tipsy")
+MIX = ("It's a risky mix: alcohol and sleep medicines such as zolpidem both depress the brain, so together they can "
+       "make you far drowsier than either alone, slow your breathing and cause blackouts or sleepwalking. Skip the "
+       "drink on nights you take the pill, and ask a pharmacist about your exact medicine.")
+
 # Sleep complaints, said as the context of a vague ask ("I can't seem to fall asleep lately. Any advice?",
 # "My sleep has been terrible. What can I do?") or as the ask itself ("How do I stop tossing and turning?").
 # They name no aspect, so the general rows answer them, and only after every specific row has had its turn.
@@ -67,15 +96,39 @@ ASPECTS = [
     {"id": "sleep.melatonin", "kind": "help",
      "amount_for": WHEN + r"|how much|how many|doses?|dosage|mg|milligrams?|strength",
      "ask": r"melatonin",
-     "keyed": [(r"safe|side effects?|addict\w*|habit forming|dependen\w*|every night|each night|nightly|long term"
-                r"|too much|overdose|bad|harm\w*|dangerous|risks?|ok|okay|fine|alright|all right",
+     "keyed": [(r"kick(?:s|ing)? in|take (?:\w+ ){0,3}(?:to (?:work|start working|take effect)|effect)|start working"
+                r"|how (?:long|quickly|fast|soon) (?:\w+ ){0,5}(?:work|kick|effect)",
+                "Most people feel it within 30 to 60 minutes, so take it about an hour before your target bedtime. "
+                "For shifting your body clock, as with jet lag or a late schedule, it takes a few nights at the same "
+                "time to notice the change.", ("amount", "why", "plain", "pos", "tip")),
+               (r"(?:not|never|does not|did not|is not|isn't|doesn't|didn't) (?:\w+ ){0,3}(?:work\w*|help\w*|do anything)"
+                r"|stopped working|does nothing|did nothing|no effect|useless",
+                "Melatonin mostly shifts your body clock rather than knocking you out, so it does little for insomnia "
+                "from stress or habits. Try a low dose, 0.5 to 1 mg, 1 to 2 hours before bed at the same time each "
+                "night with the lights dimmed; if it still doesn't help after a couple of weeks, a fixed wake-up time "
+                "and CBT-I work better."),
+               (r"safe|side effects?|addict\w*|habit forming|dependen\w*|every night|each night|nightly|long term"
+                r"|too much|overdose|bad|harm\w*|dangerous|risks?|ok|okay|fine|alright|all right|groggy|grogg\w*"
+                r"|hangover|next (?:day|morning)|headaches?|nightmares?|vivid dreams?|dizz\w*",
                 "For most adults it's safe short term: melatonin isn't habit-forming, and side effects are usually "
                 "mild, like grogginess, headaches or vivid dreams. Stick to 0.5 to 3 mg, and check with a doctor "
                 "before taking it for months, while pregnant or alongside other medicines.",
-                ("neg", "pos", "plain", "cause", "normal", "why", "tip"))],
+                ("neg", "pos", "plain", "cause", "normal", "why", "tip")),
+               (r"jet ?lag\w*|time ?zones?|flights?|flying|fly|travel\w*|trips?|abroad|overseas",
+                "Time it to your destination: once you arrive, take 0.5 to 3 mg half an hour to an hour before the "
+                "local bedtime for the first few nights. Flying east, starting a couple of days before you leave at "
+                "the new bedtime helps, and getting morning daylight after you land speeds up the reset.",
+                ("amount", "tip", "best")),
+               (r"jet ?lag\w*|time ?zones?|flights?|flying|fly|travel\w*|trips?|abroad|overseas",
+                "Yes, jet lag is where melatonin works best: take 0.5 to 3 mg half an hour to an hour before the "
+                "local bedtime for the first few nights after you arrive, and get morning daylight there to help "
+                "your body clock catch up.", ("pos", "plain", "normal", "affect"))],
      "yes": "It can, mainly when your body clock is off, as with jet lag, night shifts or a late sleep schedule: "
             "take 0.5 to 3 mg about an hour before bed. It does less for everyday insomnia, where a fixed wake-up "
             "time and a screen-free wind-down help more.",
+     "why": "Melatonin is the hormone your brain releases as it gets dark, telling your body clock that night has come. "
+            "A supplement sends that signal earlier, which is why it helps most with jet lag or a late body clock and "
+            "only a little with everyday insomnia.",
      "amount": "Less than most people think: 0.5 to 3 mg is enough for most adults, taken 30 to 60 minutes before "
                "bed. Bigger doses don't work better and are more likely to leave you groggy the next morning.",
      "tip": "Take a small dose, 0.5 to 3 mg, about an hour before your target bedtime, with the lights dimmed and "
@@ -85,6 +138,7 @@ ASPECTS = [
     {"id": "sleep.pills", "kind": "harm",
      "ask": r"sleeping pills?|sleep(?:ing)? (?:tablets?|medications?|meds|pills?|aids?)|ambien|zolpidem|benadryl"
             r"|antihistamines?|nyquil|zzzquil|unisom|diphenhydramine|doxylamine",
+     "keyed": [(BOOZE, MIX)],
      "yes": "They're fine for a night or two, but not as a long-term fix: over-the-counter antihistamine pills "
             "often leave you groggy the next day, and prescription ones can become habit-forming. For ongoing "
             "insomnia, CBT-I, a short course of sleep therapy, works better and lasts longer.",
@@ -96,6 +150,18 @@ ASPECTS = [
      "amount_for": WHEN + r"|last (?:cup|coffee)",
      "ask": r"caffein\w*|coffee|coffees|espresso|lattes?|cappuccinos?|energy drinks?|colas?|sodas?|soft drinks?|decaf"
             r"|green tea|black tea|iced tea|matcha|pre workout",
+     "keyed": [(r"(?:coffee|caffeine|espresso) naps?|nappuccinos?|(?:coffee|caffeine|espresso|cup) (?:\w+ ){0,3}(?:before|"
+                r"then|and then) (?:\w+ ){0,2}naps?|naps? (?:\w+ ){0,3}after (?:\w+ ){0,2}(?:coffee|espresso)",
+                "A coffee nap works for a lot of people: drink a coffee, then nap straight away for 15 to 20 minutes. "
+                "Caffeine takes about 20 minutes to kick in, so it lands just as you wake and you get up sharper than "
+                "with either alone. Do it before about 2 p.m. so it doesn't touch your night sleep."),
+               (r"(?:as soon as|right after|straight after|right when|the (?:minute|moment|second)) (?:i |you )?"
+                r"(?:wake|get up|getting up|waking)"
+                r"|(?:on|upon) waking|first thing in the morning|before breakfast",
+                "A morning coffee won't hurt your sleep, since it's cleared long before bedtime. Some people feel "
+                "steadier if they wait until they've had water and some daylight, about an hour after waking, but the "
+                "evidence for waiting is thin, so go with what suits you and keep the last cup before about 2 p.m.",
+                ("pos", "plain", "neg", "normal", "cause", "tip", "best", "amount"))],
      "yes": "Quite possibly: caffeine blocks the chemical that makes you feel sleepy, and about half of it is still "
             "in your body 5 to 6 hours after a cup, so an afternoon coffee can delay sleep and make it lighter. "
             "Try stopping by noon or 2 p.m. for a week and see if it helps.",
@@ -123,6 +189,7 @@ ASPECTS = [
      "ask": r"alcohol\w*|wine|beers?|nightcaps?|whiske?y|vodka|cocktails?|booze|hangovers?|(?:a|my|few|couple of)"
             r" drinks|drink(?:ing)? (?:at night|in the evening|before bed)",
      "not": r"water|fluids|teas?|milk|juice|coffee|caffeine",
+     "keyed": [(PILLS, MIX)],
      "yes": "It could be: alcohol helps you nod off, but as your body breaks it down a few hours later it breaks up "
             "your sleep, cuts REM sleep and makes you wake more, often around 3 a.m. Try finishing drinks at least "
             "3 hours before bed, or skip them for a week and compare.",
@@ -192,6 +259,21 @@ ASPECTS = [
             "wake you with cravings. If you're quitting, sleep may be rough for a week or two, so lean on a "
             "steady bedtime and skip caffeine late in the day."},
 
+    {"id": "sleep.wired", "kind": "harm",
+     "ask": r"tired but wired|wired (?:but|and) tired|(?:exhausted|tired|sleepy|knackered|drained|wiped out|worn out)"
+            r"\b(?: \w+){0,8} (?:but|yet|then) (?:\w+ ){0,12}(?:wide awake|wired|alert|buzzing|can not (?:fall asleep"
+            r"|sleep|switch off|drift off))",
+     "yes": "Often, yes: being worn out doesn't switch off stress hormones like cortisol, so a busy mind, late screens, "
+            "caffeine after lunch or a late workout can keep your brain alert even when your body is spent.",
+     "normal": "Very common, and it has a name, 'tired but wired': a body that's spent and a brain that's still on, "
+               "usually from stress, late screens or caffeine after lunch. A wind-down hour with dim lights helps.",
+     "why": "That's 'tired but wired': being worn out doesn't switch off stress hormones like cortisol, so a busy mind, "
+            "late screens or caffeine after lunch keep your brain alert while your body is spent. Lying awake in bed "
+            "a lot also teaches your brain that bed is for thinking.",
+     "tip": "Give yourself a wind-down hour with dim lights and no screens, jot down what's on your mind, and keep "
+            "caffeine before about 2 p.m. If you're still awake after 20 minutes, get up and do something dull in "
+            "low light until you feel sleepy."},
+
     {"id": "sleep.food", "kind": "harm",
      "amount_for": WHEN + r"|how long (?:should i |do i |to )?wait",
      "ask": r"eat|eating|ate|foods?|meals?|dinner|supper|snacks?|snacking|sugar|sugary|sweets|spicy|diet|hungry"
@@ -229,7 +311,12 @@ ASPECTS = [
      "ask": r"phones?|phone's|smartphones?|screens?|screen time|tv|tvs|television|tablets?|ipads?|laptops?"
             r"|computers?|social media|scrolling|scroll|blue light|netflix|youtube|tiktok|instagram|video games?"
             r"|gaming|devices?|electronics",
-     "keyed": [(r"(?:with|leave|leaving|keep|keeping|have|having) (?:the |my )?(?:tv|television) on"
+     "keyed": [(r"blue light (?:glasses|lenses|blocking|blockers?)|blue blocking|blue blockers?|amber (?:glasses|lenses)"
+                r"|orange (?:glasses|lenses)|computer glasses",
+                "They may help a little, but the evidence is mixed: amber or orange lenses that block most blue light "
+                "seem to work better than clear 'blue light' glasses. Dimming screens and room lights and putting the "
+                "phone away for the last hour before bed does more for most people."),
+               (r"(?:with|leave|leaving|keep|keeping|have|having) (?:the |my )?(?:tv|television) on"
                 r"|(?:tv|television) (?:is )?on (?:at night|all night|while)|fall(?:ing)? asleep (?:to|with|in front"
                 r" of) (?:the )?(?:tv|television)",
                 "It's not ideal: the light and changing sounds from a TV can pull you out of deep sleep even if you "
@@ -257,6 +344,19 @@ ASPECTS = [
             "use a screen.",
      "follow": "What do you usually do in the hour before bed?"},
 
+    {"id": "sleep.clutter", "kind": "harm",
+     "ask": r"clutter\w*|declutter\w*|messy|untidy|(?:a|the|such a|in a|total|complete) mess(?! with| up| around)"
+            r"|(?:piled|covered|cluttered|full|stacked) (?:up )?with (?:\w+ ){0,3}(?:clothes|laundry|books|stuff|junk"
+            r"|things|chargers|cables|papers)|nightstands?|night stands?|bedside tables?",
+     "yes": "It might: a cluttered bedroom keeps part of your mind on chores just when you want to switch off, and a "
+            "tangle of chargers adds glowing lights and buzzes. Clear the nightstand down to what you actually use "
+            "at night, find the rest another home, and charge your phone outside the bedroom.",
+     "why": "Clutter is a quiet stressor: it reminds your brain of unfinished jobs just when you want to relax, and "
+            "gadgets in the pile add light and notifications. A clear, calm room makes it easier to switch off.",
+     "tip": "Clear the nightstand down to the few things you reach for at night and put everything else in a drawer "
+            "or another room. Charge phones away from the bed, and a quick two-minute tidy before lights out makes "
+            "the room feel calmer."},
+
     {"id": "sleep.reading", "kind": "help",
      "ask": r"read|reading|books?|novels?|kindle|e ?readers?",
      "not": r"read (?:that|somewhere|online|an article|a study|about|up on)|i have read|reading (?:that|about)"
@@ -277,7 +377,9 @@ ASPECTS = [
 
     {"id": "sleep.sound_aids", "kind": "help",
      "ask": r"white noise|pink noise|brown noise|(?:sound|noise) machines?|music|songs?|podcasts?|audiobooks?|asmr"
-            r"|rain sounds|nature sounds|sleep sounds|sleep stories|fan on|with a fan|headphones|earbuds",
+            r"|rain sounds|nature sounds|sleep sounds|sleep stories|fan on|with a fan|headphones|earbuds"
+            r"|(?:a |the |my )?fans? (?:running|blowing|on all night)|(?:keep|leave|run|running|use|using|sleep with)"
+            r" (?:a |the |my )?fans?",
      "not": SHOPPING,
      "keyed": [(r"fan on|with a fan|fans?",
                 "Yes, for most people: a fan keeps the room cool and its steady hum masks other noises, and both help "
@@ -299,6 +401,7 @@ ASPECTS = [
 
     # ---- the bedroom
     {"id": "sleep.noise", "kind": "harm",
+     "not": r"snor\w*",
      "ask": r"nois\w*|loud|neighbou?rs?|neighbou?r's|traffic|(?:street|outside|background|loud) sounds?|earplugs?"
             r"|ear plugs?|barking|sirens?",
      "keyed": [(r"earplugs?|ear plugs?",
@@ -315,7 +418,8 @@ ASPECTS = [
 
     {"id": "sleep.light", "kind": "harm",
      "not": r"sunrise (?:alarms?|clocks?|lamps?|lights?)|(?:wake ?up|alarm) (?:lights?|lamps?)|dawn simulat\w*"
-            r"|light alarms?",  # light alarms are sleep.morning's
+            r"|light alarms?|daylight saving\w*|clocks? (?:go|went|change\w*|going)|time change",
+     # light alarms are sleep.morning's, the clock change sleep.seasons's
      "ask": r"(?:lights?|lighting|lamps?) (?:on|off)|night ?lights?|street ?lights?|blackout|curtains?|blinds"
             r"|eye ?masks?|sleep(?:ing)? masks?|too bright|bright (?:room|light|lights)|(?:dark|darker|darkness)"
             r"|light in (?:my|the) (?:room|bedroom)|morning (?:light|sun)|sunrise|sunlight|daylight|light exposure",
@@ -394,8 +498,25 @@ ASPECTS = [
             "problems."},
 
     {"id": "sleep.bedroom", "kind": "harm",
-     "ask": r"bedrooms?|(?:my|the|your) room|sleep(?:ing)? (?:environment|space|area|setup|set up)|environment"
-            r"|surroundings",
+     "ask": r"bedrooms?|(?<!across )(?<!of )(?:my|the|your) room|sleep(?:ing)? (?:environment|space|area|setup|set up)"
+            r"|environment|surroundings",
+     "keyed": [(r"(?:house|indoor|potted|snake|spider)? ?plants?|succulents?|aloe vera|peace lil(?:y|ies)",
+                "Plants are fine in the bedroom: they give off a tiny bit of carbon dioxide at night, far too little to "
+                "matter, and a bit of greenery makes the room feel calmer. Skip strongly scented flowers if you have "
+                "allergies, and don't overwater, since damp soil can grow mold.",
+                ("plain", "pos", "neg", "normal", "affect", "cause", "why", "tip")),
+               (r"(?:bright|red|orange|yellow|neon|hot pink|lime|purple) (?:\w+ )?(?:bedroom|room|walls?|paint|colou?rs?)"
+                r"|paint\w* (?:\w+ ){0,3}(?:red|orange|yellow|neon|bright)",
+                "It might a little: bright, saturated shades like red and orange are energizing, so a whole room in "
+                "them can feel less restful than calm colors such as soft blue, sage green, grey or warm neutrals. A "
+                "deeper, muted version, or red bedding and accents, keeps the color without the buzz.",
+                ("plain", "pos", "neg", "cause", "normal", "why")),
+               (r"(?:dark|navy|black|charcoal|moody|deep) (?:\w+ )?(?:bedroom|room|walls?|paint|colou?rs?)"
+                r"|paint\w* (?:\w+ ){0,3}(?:dark|navy|black|charcoal)",
+                "Dark, muted colors like navy, charcoal or forest green are fine for sleep, and many people find them "
+                "cozy and calming; they also bounce back less light from street lamps and screens. Add warm, "
+                "dimmable lamps so the room doesn't feel gloomy in the evening.",
+                ("plain", "pos", "neg", "cause", "normal", "why"))],  # which colors are best: the decor entries
      "yes": "It could be: a bedroom that's too warm, bright or noisy, or full of screens and clutter, keeps sleep "
             "light and broken. Aim for cool (around 16 to 19 C or 60 to 67 F), dark and quiet, and keep work and "
             "screens out so your brain links the room with rest."},
@@ -439,9 +560,31 @@ ASPECTS = [
             "sleeping is the hardest on your neck."},
 
     # ---- other people and the body
+    {"id": "sleep.sleep_study", "kind": "help",
+     "ask": r"sleep stud(?:y|ies)|polysomnogra\w*|sleep labs?|sleep clinics?|sleep tests?|(?:home|overnight) "
+            r"(?:sleep )?(?:tests?|stud(?:y|ies))",
+     "keyed": [(r"how long|how many (?:nights|hours)",
+                "A lab study is one night: you arrive in the evening, sleep there and leave by about 7 a.m. A home "
+                "test usually runs one to three nights, and results come back in a week or two.", ("amount",))],
+     "yes": "It's painless: you sleep in a private room while stick-on sensors on your head, chest, legs and a finger "
+            "track brain waves, breathing, oxygen and heart rate, and most people sleep enough for a result. A home "
+            "test is simpler, a small monitor with a nose sensor and finger clip.",
+     "what": "In a lab sleep study you spend a night in a private room while painless stick-on sensors track your "
+             "brain waves, breathing, oxygen, heart rate and leg movements. A home test is simpler: a small monitor "
+             "with a nose sensor and finger clip that you wear for a night or two.",
+     "tip": "In a lab sleep study you spend a night in a private room while painless stick-on sensors track your "
+            "brain waves, breathing, oxygen, heart rate and leg movements. Bring your own pajamas and pillow, skip "
+            "caffeine and naps that day, and don't worry: most people sleep enough for a result."},
+
     {"id": "sleep.snoring", "kind": "harm",
      "ask": r"snor\w*|sleep apnoea|sleep apnea|apnea|apnoea|stop(?:s|ped)? breathing|gasp\w*|chok\w*|cpap",
-     "keyed": [(r"symptoms?|signs?|how (?:do|can|would|will) (?:i|you|we) (?:know|tell)|warning",
+     "keyed": [(r"find out|(?:get|getting|be|been) (?:tested|checked|diagnosed)|test(?:ed|ing)? (?:for|me)|diagnos\w*"
+                r"|sleep stud(?:y|ies)|sleep tests?|home test",
+                "A sleep study confirms it: your doctor can order a home test, a small monitor you wear for a night or "
+                "two that tracks your breathing and oxygen, or an overnight stay in a sleep lab. Tell them about loud "
+                "snoring, gasping, morning headaches and daytime sleepiness.",
+                ("what", "best", "tip", "plain", "pos", "affect")),
+               (r"symptoms?|signs?|how (?:do|can|would|will) (?:i|you|we) (?:know|tell)|warning",
                 "The main signs of sleep apnea are loud snoring with pauses in breathing, gasping or choking at "
                 "night, waking with a dry mouth or a headache, and feeling exhausted during the day despite a full "
                 "night in bed. A partner often notices the pauses first, and a sleep study, often done at home, "
@@ -465,7 +608,19 @@ ASPECTS = [
 
     {"id": "sleep.partner", "kind": "harm",
      "ask": r"partner|partner's|husband|wife|boyfriend|girlfriend|spouse|roommate|share (?:a|the|my) bed"
-            r"|sharing (?:a|the|my) bed|separate beds|sleep divorce",
+            r"|sharing (?:a|the|my) bed|separate beds|sleep divorce|(?:sleep|sleeping) (?:\w+ )?together",
+     "keyed": [(r"hot|warm|cold|cool|temperatures?|thermostat|heat\w*|blankets?|duvets?|covers|sweat\w*|freez\w*",
+                "Split the bedding: two separate duvets of different weights, the Scandinavian way, let each of you "
+                "set your own warmth. Keep the room on the cool side, around 18 C (65 F), and let the one who runs "
+                "cold add flannel sheets, socks or a heated pad on their side.",
+                ("tip", "best", "pos", "plain", "quit")),
+               (r"different (?:bedtimes?|schedules?|sleep schedules?|hours|times)|(?:night owl|early bird) and"
+                r"|(?:goes|go|comes|come|gets|get) (?:to|into) bed (?:later|earlier|after|before)|(?:later|earlier) "
+                r"(?:than|bedtime)",
+                "Lots of couples manage it: go to bed together for a chat or a cuddle, then the night owl gets up "
+                "again, or comes in later with a dim light and a silenced phone. An eye mask and earplugs for the "
+                "early sleeper and a quiet routine for the late one make the difference.",
+                ("tip", "best", "pos", "plain", "normal", "cause", "neg"))],
      "yes": "It may well be: a partner's snoring, tossing, different bedtimes or a stolen duvet are common sleep "
             "disruptors. Two separate duvets, a bigger bed, earplugs and an eye mask help, and plenty of couples "
             "sleep better in separate beds on bad nights.",
@@ -474,8 +629,9 @@ ASPECTS = [
             "separate rooms on bad nights is perfectly normal."},
 
     {"id": "sleep.stress", "kind": "harm",
-     "ask": r"stress|stressed|stressful|anxiety|anxious|worry|worries|worrying|worried|overthink\w*|racing thoughts"
-            r"|(?:mind|thoughts|brain) (?:is |keeps |will not stop |won't stop )?(?:racing|racing thoughts)"
+     "ask": r"stress|stressed|stressful|anxiety|anxious|worries|worrying|overthink\w*|racing thoughts"
+            r"|(?<!should i )(?<!should i be )(?<!need to )(?<!anything to )(?<!something to )(?:worry|worried)"
+            r"|(?:mind|thoughts|brain|head) (?:\w+ ){0,2}(?:racing|races|race)\b"
             r"|can not (?:stop|switch off|turn off|shut off) (?:thinking|my (?:mind|brain|thoughts))|busy mind"
             r"|(?:mind|brain|head|thoughts) (?:just |still |never )?(?:will not|would not|does not|can not|never)"
             r" (?:shut off|switch off|turn off|shut down|quiet down|slow down|calm down|stop)|(?:overactive|restless)"
@@ -485,6 +641,10 @@ ASPECTS = [
             r"|switch(?:ing)? off"
             r"|(?:turn|turning|shut|shutting) (?:off )?(?:my )?(?:brain|mind)(?: off)?"
             r"|(?:quiet|quieting|calm|calming) (?:down )?(?:my )?(?:mind|brain|thoughts)|unwind",
+     "keyed": [(r"nightmares?|bad dreams?|vivid dreams?|scary dreams?|disturbing dreams?",
+                "Yes, anxiety is one of the most common nightmare triggers: a stressed brain keeps working through "
+                "worries during REM sleep, so dreams turn vivid and upsetting. Winding down without news or work email, "
+                "writing worries down before bed and regular exercise usually make them less frequent.")],
      "yes": "Very likely: stress keeps your body on alert, raising cortisol and leaving your mind racing at bedtime, "
             "so it's harder to fall asleep and you wake more often. Try writing down your worries and tomorrow's "
             "to-dos an hour before bed, then slow breathing (in for 4, out for 6) once you're in bed.",
@@ -507,6 +667,57 @@ ASPECTS = [
      "tip": "Keep a steady wake-up time, get outside in daylight every morning and move a little each day, which "
             "helps both mood and sleep. If low mood or poor sleep has lasted more than a couple of weeks, talk to "
             "a doctor; treating one usually helps the other."},
+
+    {"id": "sleep.restless_legs", "kind": "harm",
+     "ask": r"restless legs?(?: syndrome)?|rls|willis ekbom|(?:creepy|crawly|crawling|tingl\w*|twitchy|jumpy|jittery"
+            r"|fidgety|buzzing) (?:\w+ ){0,3}legs?|legs? (?:\w+ ){0,5}(?:creepy|crawly|crawling|tingl\w*"
+            r"|twitch\w*|jump\w*|jitter\w*|fidget\w*|buzz\w*)|urge to move (?:my |your )?legs",
+     "keyed": [(r"iron|ferritin|anemi\w*|anaemi\w*",
+                "Yes, low iron is one of the most common causes: the brain needs iron to make dopamine, which keeps "
+                "leg movements in check. Ask a doctor for a ferritin blood test before taking supplements, since "
+                "symptoms often ease once levels are topped up, even if you're not anemic."),
+               (r"pregnan\w*",
+                "It's very common in pregnancy, especially the third trimester, and usually fades within weeks of the "
+                "birth. Gentle stretching, walking, a warm bath and leg massage help, and ask your midwife or doctor "
+                "to check your iron, since low levels make it worse."),
+               (r"caffein\w*|coffee|alcohol|wine|beer|smok\w*|nicotine",
+                "They can make it worse: caffeine, alcohol and nicotine are common triggers, especially in the "
+                "evening. Try cutting them after lunch for a couple of weeks and see if your legs settle."),
+               (r"magnesium",
+                "The evidence is weak: magnesium helps some people, mostly those low on it, but studies haven't shown "
+                "a clear benefit for restless legs. Iron is the supplement with real evidence, if a blood test shows "
+                "you're low.")],
+     "yes": "It could be restless legs syndrome: an urge to move your legs, often with a crawling, tingling or aching "
+            "feeling, that comes on in the evening or when you lie still and eases when you move. Low iron is a "
+            "common cause, so a doctor can check that, and stretching, a warm bath and less caffeine often help.",
+     "normal": "Yes, it's common: up to 1 in 10 adults have restless legs at some point, more often women, older "
+               "adults and pregnant women. It's harmless in itself but can wreck sleep, so if it happens most nights, "
+               "a doctor can check your iron and suggest treatment.",
+     "why": "Restless legs seems to come from faulty dopamine signaling in the brain, often linked to low iron there. "
+            "It runs in families, and pregnancy, kidney problems and some medicines, like antihistamines and some "
+            "antidepressants, can trigger it. Symptoms follow your body clock, so they peak in the evening.",
+     "tip": "Stretch your calves and massage your legs in the evening, take a warm bath before bed, and cut caffeine, "
+            "alcohol and nicotine later in the day. A regular bedtime helps, getting up to walk when the urge hits "
+            "eases it, and if it happens most nights, ask a doctor to check your iron levels."},
+
+    {"id": "sleep.bruxism", "kind": "harm",
+     "ask": r"grind\w* (?:my |your |his |her |their |our )?teeth|(?:teeth|tooth) grinding|clench\w* (?:my |your )?"
+            r"(?:teeth|jaw)|jaw clench\w*|bruxism|(?:sore|aching|achy|tight|stiff) jaw|jaw (?:pain|aches?|hurts?)"
+            r"|night ?guards?|mouth ?guards?",
+     "keyed": [(r"guards?|splints?",
+                "Yes, if you grind or clench: a custom night guard from your dentist protects your enamel, takes the "
+                "strain off your jaw and often eases morning headaches. A drugstore boil-and-bite guard is a cheaper "
+                "start, but a fitted one is thinner and stays put.",
+                ("pos", "plain", "neg", "normal", "affect", "tip", "best", "what"))],
+     "yes": "It can: grinding or clenching your teeth at night, called bruxism, wears down enamel, leaves your jaw "
+            "sore and can make sleep lighter. It's often linked to stress, caffeine, alcohol and sleep apnea, and a "
+            "dentist can check for wear and fit a night guard.",
+     "why": "Night-time grinding, called bruxism, is mostly tied to stress and anxiety, plus caffeine, alcohol, "
+            "smoking and some antidepressants. It's also common with snoring and sleep apnea, when the jaw tenses as "
+            "the airway narrows.",
+     "tip": "Ask your dentist about a custom night guard, which protects your teeth and takes the strain off your "
+            "jaw. Cut back on caffeine and alcohol in the evening, wind down before bed, and put a warm compress on "
+            "your jaw. If you also snore loudly, get checked for sleep apnea."},
 
     {"id": "sleep.pain", "kind": "harm",
      "ask": r"pain|painful|aches?|aching|sore|arthritis|back hurts|neck hurts|hips? hurts?|cramps?|cramping"
@@ -587,7 +798,14 @@ ASPECTS = [
                (r"daylight saving\w*|clocks? (?:go|went|change\w*|going)|time change",
                 "The clock change throws your body clock off by an hour, which can take a few days to a week to "
                 "settle. Shift your bedtime by 15 minutes a day in the days before, and get bright morning light "
-                "after the change.")],
+                "after the change."),
+               (r"oversleep\w*|hibernat\w*|sleep\w* (?:a lot |so much |way |much )?(?:more|longer|too much)"
+                r"|(?:9|10|11|12|nine|ten|eleven|twelve) hours",
+                "Many people do need more sleep in the darker months: less daylight means your body makes melatonin "
+                "for longer, and grey mornings make it harder to feel awake. Morning light helps most, from a walk "
+                "outside or a light box at breakfast. Low mood and no energy that last for weeks can be seasonal "
+                "depression (SAD), which a doctor can treat.",
+                ("normal", "plain", "pos", "neg", "cause", "why"))],
      "yes": "Yes, that's possible: seasonal changes shift daylight and temperature, and your body clock runs on "
             "light, so long summer evenings can delay sleep while dark winter mornings make it harder to wake. Get "
             "outside in the morning light, and keep the bedroom dark and cool.",
@@ -615,6 +833,7 @@ ASPECTS = [
     {"id": "sleep.shift_work", "kind": "harm",
      "ask": r"night shifts?|shift work\w*|shifts|work(?:ing)? nights|night work|graveyard shift|rotating shifts?"
             r"|sleep(?:ing)? during the day|day sleep\w*|sleep in the day",
+     "keyed": SHIFT_CELLS[:1],
      "yes": "Very likely: night shifts work against your body clock, which wants you awake in daylight, so day sleep "
             "is usually shorter and lighter. Blackout curtains, earplugs, sunglasses on the way home and the same "
             "sleep times on days off help most.",
@@ -624,10 +843,32 @@ ASPECTS = [
      "follow": "Are your shifts fixed nights or rotating?"},
 
     # ---- habits and schedules
+    {"id": "sleep.polyphasic", "kind": "harm",
+     "ask": r"polyphasic|biphasic|uberman|everyman|dymaxion|segmented sleep|split sleep\w*|(?:first|second) sleep"
+            r"|two sleeps|sleep(?:ing)? in two (?:shifts|chunks|blocks|parts|stretches)",
+     "yes": "The extreme kinds are: plans like Uberman, six 20-minute naps a day, cut out most deep and REM sleep, and "
+            "people never really adapt, they just stay sleep-deprived. Biphasic sleep, a main night plus a short "
+            "afternoon nap, is fine as long as the total reaches 7 to 9 hours.",
+     "no": "Not the extreme kinds: plans like Uberman, six 20-minute naps a day, cut out most deep and REM sleep, and "
+           "people never really adapt, they just stay sleep-deprived. Biphasic sleep, a main night plus a short "
+           "afternoon nap, is fine as long as the total reaches 7 to 9 hours.",
+     "what": "Polyphasic sleep splits sleep into several blocks across the day, like naps every few hours, instead of "
+             "one long night. Biphasic sleep is the gentle version: a main night plus a nap, or two night blocks "
+             "with a wakeful hour between, the 'first and second sleep' common before electric light.",
+     "tip": "If you want a split schedule, keep a core night block of at least 5 to 6 hours and add one 20-minute "
+            "nap in the early afternoon, so the total still reaches 7 to 9 hours. Skip the nap-only plans: they "
+            "leave you short of the deep and REM sleep your body and brain need."},
+
     {"id": "sleep.naps", "kind": "help",
      "amount_for": r"how long|how many minutes|length|when|what time|best time|how late",
      "ask": r"naps?|napping|power nap\w*|siestas?|doz(?:e|ing) off",
-     "keyed": [(r"at work|work|office|lunch break|my break|job|shift",
+     "keyed": [(r"(?:[4-9]|1[01])(?: \d\d)? ?(?:pm|p m)|(?:at|around|after|past) (?:[4-9]|four|five|six|seven|eight)"
+                r"(?! hours?| minutes?| mins?)(?: o clock)?|late (?:afternoon|in the day|in the evening)|in the evening"
+                r"|evening naps?|after (?:work|dinner|school)|late naps?",
+                "Late naps are the ones that cost you at night: after about 3 p.m. a nap eats into the sleep drive you "
+                "need at bedtime, so you lie awake later. If you're wiped out after work, cap it at 10 to 20 minutes, "
+                "or have an earlier night instead.", ("neg", "pos", "plain", "normal", "cause", "tip", "quit")),
+               (r"at work|work|office|lunch break|my break|job|shift",
                 "Yes, a 10 to 20 minute nap on your break can sharpen your focus for the afternoon, as long as your "
                 "workplace is fine with it. Set an alarm so you don't slip into deep sleep, and if you can't nap, a "
                 "short walk outside works well too.", ("pos", "plain", "neg", "tip", "normal")),
@@ -635,6 +876,12 @@ ASPECTS = [
                 "Yes, naps help athletes: a 20 to 30 minute nap improves alertness, reaction time and recovery, "
                 "especially after a short night or before an evening session. Keep it before mid-afternoon so it "
                 "doesn't cut into night sleep, which matters most.", ("pos", "plain", "cause", "tip", "why")),
+               (r"catch(?:ing)? up|make up for|short night|bad night|rough night|(?:only|barely) (?:got|slept|had)"
+                r"|full cycle|all nighter|pulled an all",
+                "If you can spare the time, sleep about 90 minutes: that's one complete cycle of light, deep and REM "
+                "sleep, so the alarm catches you near the surface rather than in deep sleep. Short on time, keep it "
+                "to 20 minutes instead, and wake by mid-afternoon so tonight's sleep isn't affected.",
+                ("pos", "plain", "tip", "best", "amount")),
                (r"every day|daily|each day|a lot|so much|all the time|long naps?|too long|hours?",
                 "A short daily nap is fine and can boost alertness: keep it to 10 to 20 minutes and before about "
                 "3 p.m. Needing long naps every day usually means you're short on night sleep, so look at your "
@@ -659,7 +906,7 @@ ASPECTS = [
     {"id": "sleep.routine", "kind": "help",
      "ask": r"(?:bedtime|night|nightly|nighttime|night time|evening|sleep|pre sleep|before bed|wind down) "
             r"(?:routines?|rituals?|habits?)|routines? (?:before|for) (?:bed|sleep)|wind(?:ing)? down"
-            r"|relax\w* before bed|sleep hygiene|before bed|10 3 2 1 0",
+            r"|relax\w* before bed|sleep hygiene|(?<!long )(?<!minutes )(?<!hours )(?<!hour )before bed|10 3 2 1 0",
      "keyed": [(r"10 3 2 1 0",
                 "It's a countdown to bedtime: no caffeine in the last 10 hours, no food or alcohol in the last 3, no "
                 "work in the last 2, no screens in the last hour, and zero hits of the snooze button in the morning. "
@@ -679,8 +926,13 @@ ASPECTS = [
      "ask": r"meditat\w*|mindful\w*|breath\w*|relaxation|relax|relaxing|calm (?:down|my mind|myself)|body scan"
             r"|yoga nidra|counting sheep|count sheep|visuali[sz]\w*|progressive muscle|techniques?|apps?|trackers?"
             r"|military (?:sleep )?(?:method|technique|trick)",
-     "not": SHOPPING,
-     "keyed": [(r"military",
+     "not": SHOPPING + r"|(?:minutes|hours?|hrs?|percent) (?:of )?(?:deep|rem|light) sleep"
+                       r"|(?:deep|rem) sleep (?:of |is |was )?(?:only |just |about )?\d",
+     "keyed": [(r"count(?:ing)? sheep",
+                "Not very well, according to an Oxford study: people told to count sheep fell asleep a little later "
+                "than those asked to picture a calm, detailed scene, like a beach or a waterfall. Imagining a scene is "
+                "absorbing enough to crowd out worries, while counting is too dull to hold your attention."),
+               (r"military",
                 "The military method: relax every muscle in your face, drop your shoulders and let your arms go heavy, "
                 "breathe out slowly as you relax your chest and legs, then picture a calm scene or repeat \"don't "
                 "think\" for 10 seconds. It's said to work in about 2 minutes after a few weeks of practice.", ALARM),
@@ -703,8 +955,11 @@ ASPECTS = [
      "ask": r"exercis\w*|work(?:ing)? out|workouts?|gym|running|runs?|jog\w*|yoga|stretch\w*|walk\w*|physical activity"
             r"|active|sports?|training|lifting weights|cardio|swimming",
      "keyed": [(r"(?:exercis\w*|work(?:ing)? out|workouts?|gym|running|run|jog\w*|training|cardio|lifting) (?:late"
-                r"|at night|in the evening|in the evenings|before bed|before bedtime|after dinner|close to bed\w*)"
-                r"|(?:evening|night|late|nighttime|night time|late night) (?:workouts?|exercise|runs?|gym|training)",
+                r"|at night|in the evening|in the evenings|before bed|before bedtime|after dinner|close to bed\w*"
+                r"|every (?:evening|night)|each (?:evening|night)|most (?:evenings|nights)|evenings|nightly"
+                r"|at (?:[7-9]|1[01])(?: ?pm| p m| o clock)?|after (?:[7-9]|1[01])(?: ?pm| p m)?)"
+                r"|(?:evening|night|late|nighttime|night time|late night) (?:workouts?|exercise|runs?|gym|training)"
+                r"|(?:[7-9]|1[01]) ?(?:pm|p m) (?:workouts?|exercise|runs?|gym|training|sessions?|class\w*)",
                 "For most people it's fine: moderate exercise in the evening doesn't hurt sleep, as long as you "
                 "finish hard workouts about an hour or two before bed so your heart rate and body temperature can "
                 "settle. Gentle stretching right before bed can even help."),
@@ -726,6 +981,7 @@ ASPECTS = [
     {"id": "sleep.get_up", "kind": "help",
      "ask": r"get(?:ting)? (?:out of|up from) bed|get up (?:and|if|when)|stay(?:ing)? in bed|lie (?:in bed|there|awake)"
             r"|lying (?:in bed|there|awake)|toss\w* and turn\w*|watch\w* the clock|clock watching|check\w* the time",
+     "not": r"snooz\w*",
      "yes": "Yes: after about 20 minutes awake, leave the bed and do something quiet under low light, like reading "
             "or folding laundry, then return once you feel sleepy. Lying there frustrated teaches your brain that "
             "bed is for worrying.",
@@ -756,7 +1012,7 @@ ASPECTS = [
             r"|weekends?|sleep in|sleeping in|lie ins?|body clock|internal clock|sleep pattern\w*|sleep routine"
             r"|night owl|early bird|stay(?:ing)? up late|irregular|fix my sleep|reset my sleep|sleep debt"
             r"|catch(?:ing)? up on sleep",
-     "keyed": [(r"sleep(?:ing)? in|slept in|lie ins?",
+     "keyed": SHIFT_CELLS + [(r"sleep(?:ing)? in|slept in|lie ins?",
                 "Sleeping in shifts your body clock later, a kind of social jet lag, so you feel off the rest of the "
                 "day, and a long lie-in can wake you out of deep sleep, which leaves you groggy. Keeping your wake-up "
                 "time within about an hour of usual avoids both.", ("why",)),
@@ -794,7 +1050,15 @@ ASPECTS = [
      "amount_for": r"what time|when|bedtime|how (?:early|late)|go to (?:bed|sleep)|best time|ideal time",
      "ask": r"bedtimes?|bed time|go(?:ing)? to bed|go to sleep|going to sleep|time to (?:go to )?(?:bed|sleep)"
             r"|turn in|(?:when|what time) (?:should|do|must) (?:i|we|you|adults|people) (?:go to )?sleep",
-     "keyed": [(r"midnight|after (?:11|12|1|2)|(?:1|2|3|12) ?(?:am|a m)|so late|too late|late bedtimes?"
+     "keyed": SHIFT_CELLS + [
+               (r"(?:shift|move|get|bring|push|pull|change|fix|reset|adjust|switch)\w* (?:my |your |our |the |his "
+                r"|her |their )?(?:bedtime|bed time|sleep time|sleep schedule|sleep|body clock)(?: \w+)? (?:back"
+                r"|earlier)|(?:go|going|get|getting) to (?:bed|sleep) earlier|earlier bedtime",
+                "Pull it back gradually rather than all at once: set your alarm 15 to 30 minutes earlier every day or "
+                "two and go to bed that much earlier too, then get outside in the morning light soon after waking. "
+                "Avoid naps and caffeine after lunch while you adjust, and keep the new times on weekends.",
+                ("tip", "best", "pos", "plain")),
+               (r"midnight|after (?:11|12|1|2)|(?:1|2|3|12) ?(?:am|a m)|so late|too late|late bedtimes?"
                 r"|(?:go|going|went) to bed late",
                 "It's not the late hour itself that hurts but the short or irregular sleep it often brings: sleeping "
                 "1 a.m. to 9 a.m. every day is fine. Trouble starts when late nights meet early alarms, so aim for "
@@ -812,6 +1076,7 @@ ASPECTS = [
 
     # ---- waking up
     {"id": "sleep.fall_asleep_time", "kind": "help",
+     "not": r"wide awake|wired",
      "ask": r"how long (?:should|does|do|will) (?:it )?(?:take|it take|people take|most people take|you take|i take)"
             r"(?: (?:me|people|you|someone|most people|the average person))? (?:to )?(?:fall asleep|get to sleep"
             r"|drift off)|time (?:it takes )?to fall asleep|sleep latency"
@@ -849,6 +1114,12 @@ ASPECTS = [
             r"|times (?:a|per|each|every) night"
             r"|middle of the night|(?:can not|unable to|hard to|trouble) (?:get(?:ting)?|go(?:ing)?|fall(?:ing)?)"
             r" back (?:to sleep|asleep)|fall back asleep|go back to sleep|get back to sleep",
+     "keyed": [(r"(?:get(?:ting)?|go(?:ing)?|fall(?:ing)?|drift(?:ing)?|drop(?:ping)?) back (?:to sleep|asleep|off)"
+                r"|back to sleep",
+                "Keep the lights off and the clock turned away, then breathe slowly with each out-breath longer than "
+                "the in-breath, or relax your muscles one group at a time. If a worry keeps looping, jot it on a pad "
+                "by the bed. Still wide awake after about 20 minutes? Read something dull in another room under a "
+                "dim lamp until you feel drowsy.", ("tip", "best"))],
      "normal": "Yes, brief waking is normal: everyone surfaces a few times a night between sleep cycles, about every "
                "90 minutes, and usually forgets. It's only worth looking into if you're awake for long stretches or "
                "tired during the day.",
@@ -873,8 +1144,30 @@ ASPECTS = [
             r"|get(?:ting)? up (?:early|earlier|in the morning|on time)|morning person|snooze|alarms?"
             r"|wake ?up (?:lights?|lamps?)|dawn simulat\w*"
             r"|(?:good|best|right|ideal|healthy) time to wake|time to wake up|time should i wake"
-            r"|(?:what time|when) (?:should|do) (?:i|we|you|people) (?:wake|get up)",
-     "keyed": [(r"snooze",
+            r"|(?:what time|when) (?:should|do) (?:i|we|you|people) (?:wake|get up)"
+            r"|(?:wak(?:e|ing)|get(?:ting)? up|ris(?:e|ing)) (?:up )?(?:at |by )?(?:[4-6]|four|five|six)(?: ?(?:am|a m"
+            r"|o'?clock))? (?:\w+ ){0,4}(?:productiv\w*|successful|healthier|disciplin\w*)|early risers?"
+            r"|(?:5|five) ?am club",
+     "keyed": [(r"productiv\w*|successful|success|disciplin\w*|(?:5|five) ?am club|early risers?|healthier",
+                "Only if it suits your body clock and you still get 7 to 9 hours: early risers aren't more productive "
+                "by default, and waking at 5 on six hours of sleep leaves you less sharp, not more. Night owls do "
+                "best with a schedule that fits them; if you want earlier mornings, move bedtime first.",
+                ("plain", "pos", "neg", "normal", "affect", "cause", "why", "what")),
+               (r"(?:wake|wakes|waking|woke) up (?:right |just |a few minutes |minutes |seconds |exactly )?before (?:my "
+                r"|the |an )?alarms?|before (?:my |the )?alarm (?:goes off|rings|sounds)",
+                "That's your body clock at work: with a regular wake-up time, your body starts raising cortisol, body "
+                "temperature and heart rate in the hour before, so you surface just ahead of the alarm. It's a sign of "
+                "a steady schedule rather than a problem.", ALARM),
+               (r"across the room|other side of the room|out of (?:arm'?s )?reach|away from (?:my |the )?bed",
+                "Yes, it's one of the most reliable fixes: once you're on your feet you're far less likely to crawl "
+                "back under the covers. Pair it with bright light as soon as you're up, like opening the curtains, "
+                "and set the alarm for the time you truly need to rise rather than an earlier snooze time.",
+                ("plain", "pos", "neg", "normal", "cause")),
+               (r"snooz\w*",
+                "Move the alarm out of arm's reach so switching it off means standing up, and set it for the time you "
+                "really have to rise, since snoozing only chops your last sleep into groggy bits. Then get light "
+                "straight away: open the curtains or switch on a bright lamp.", ("tip",)),
+               (r"snooz\w*",
                 "It's better not to: snoozing breaks your last bit of sleep into fragments that leave you groggier. "
                 "Set the alarm for the time you actually need to get up, put it across the room, and open the "
                 "curtains as soon as you're up.", ("neg", "pos", "plain", "tip", "quit")),
@@ -936,7 +1229,17 @@ ASPECTS = [
      "ask": r"deep sleep|deeper sleep|rem(?: sleep)?|light sleep|slow wave sleep|sleep (?:stages?|cycles?)"
             r"|stages? of sleep|(?:a|one|each|every|full) (?:sleep )?cycles?",
      "amount_for": r"how (?:long|much|many|often)|what (?:percent|percentage|portion|proportion|part)|enough",
-     "keyed": [(r"rem", "About 20 to 25% of the night, so roughly 1.5 to 2 hours if you sleep 8 hours. REM comes in "
+     "keyed": [(r"(?:minutes|hours?|hrs?|percent) (?:of )?deep sleep|deep sleep (?:of |is |was )?(?:only |just |about )?\d",
+                "Treat tracker numbers loosely, since wrist devices estimate stages from movement and heart rate. "
+                "Adults typically get about 1 to 2 hours of deep sleep a night, roughly 15 to 20%, and less with age. "
+                "If you wake refreshed, a low reading isn't a worry; regular hours, daytime exercise and less evening "
+                "alcohol all add deep sleep."),
+               (r"(?:minutes|hours?|hrs?|percent) (?:of )?rem(?: sleep)?|rem(?: sleep)? (?:of |is |was )?(?:only |just "
+                r"|about )?\d",
+                "Treat tracker numbers loosely, since wrist devices estimate stages from movement and heart rate. "
+                "Adults usually spend about 20 to 25% of the night in REM, around 90 to 120 minutes over 8 hours, "
+                "mostly in the early morning, so a short night cuts it most. Evening alcohol reduces it too."),
+               (r"rem", "About 20 to 25% of the night, so roughly 1.5 to 2 hours if you sleep 8 hours. REM comes in "
                 "longer stretches toward morning, which is why cutting sleep short or drinking alcohol in the evening "
                 "costs you the most of it.", ("amount",)),
                (r"rem", "REM sleep is when most vivid dreaming happens, and it helps you process emotions, learn new "
@@ -1070,6 +1373,28 @@ ASPECTS = [
      "why": "During deep and REM sleep your brain replays and stores what you learned that day and clears out waste, "
             "so sleep after studying helps you remember it, and even one short night hurts focus and recall."},
 
+    {"id": "sleep.less_sleep", "kind": "harm",
+     "ask": r"(?:need|needing|get by|getting by|function|functioning|survive|surviving|cope|coping|manage|thrive"
+            r"|thriving|run|running|live) (?:on |with )?(?:less|little|very little|fewer hours of|only \w+ hours of) "
+            r"sleep|short sleepers?|(?:train|teach|condition|get) (?:myself|my body|yourself|your body|me) to (?:sleep"
+            r" less|need less)|need less sleep|(?:only|just) need (?:about |around )?(?:[2-6]|two|three|four|five|six)"
+            r"(?: or (?:[3-7]|three|four|five|six|seven))? hours|natural short sleepers?|dec2",
+     "keyed": [(r"(?:some|certain|a few|other|lots of|many) (?:people|folks|adults)|short sleepers?|genes?|genetic\w*"
+                r"|dec2|(?:only|just) need",
+                "Only a rare few: natural short sleepers, well under 1% of people, carry gene variants such as DEC2 "
+                "and feel fine on 4 to 6 hours. Most people who say they get by on 5 hours have just got used to "
+                "being tired, and tests show their focus and reaction times slipping.",
+                ("plain", "pos", "neg", "normal", "affect", "what", "best", "why"))],
+     "yes": "Not really: how much sleep you need is mostly set by your genes. People who cut back get used to feeling "
+            "tired, but tests show their focus, mood and reaction times keep slipping. A rare few with a gene variant "
+            "thrive on about 6 hours; most adults need 7 to 9.",
+     "bad": "Yes, if it's a regular thing: most adults need 7 to 9 hours, and running short night after night dulls "
+            "focus and mood and, over years, is linked to weight gain, heart disease and weaker immunity. An "
+            "occasional short night is fine.",
+     "tip": "You can't safely train your body to need less, but you can make the sleep you get count: keep a fixed "
+            "wake-up time, a cool dark room and no alcohol or late caffeine, and take a 20-minute early-afternoon nap "
+            "on short days. Most adults still need 7 to 9 hours."},
+
     {"id": "sleep.importance", "kind": "help",
      "ask": r"why (?:is|are) (?:good |enough |quality )?(?:sleep|sleeping|getting enough sleep|rest)"
             r"|why do (?:we|people|humans|you|i|our bodies|animals) (?:even |really |actually )?"
@@ -1168,7 +1493,8 @@ ASPECTS = [
             r"|fall asleep (?:faster|quicker|quickly|easier|more easily|sooner)|get to sleep (?:faster|quicker|quickly)"
             r"|help (?:me )?(?:fall )?(?:asleep|sleep)|things (?:that|to|which) (?:can )?help (?:me )?(?:fall )?"
             r"(?:asleep|sleep)|ways to (?:fall asleep|sleep)|good night'?s sleep|deeper sleep|sleep (?:more )?deeply"
-            r"|quality of (?:my )?sleep|sleep quality|restful sleep|more sleep|" + COMPLAINT,
+            r"|quality of (?:my )?sleep|sleep quality|restful sleep|more sleep"
+            r"|get (?:some |any |a )?(?:decent|good|proper|quality|restful|better|enough) (?:night'?s )?sleep|" + COMPLAINT,
      "keyed": [(r"faster|quicker|quickly|easier|more easily|sooner|(?:can not|could not|unable to|not able to)"
                 r" (?:seem to |really |ever |actually )?(?:fall asleep|get to sleep)|(?:trouble|difficulty|problems?"
                 r"|issues?|(?:a )?(?:hard|tough|difficult|rough) time|struggl\w*) (?:with )?(?:falling asleep"
