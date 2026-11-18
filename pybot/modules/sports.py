@@ -879,6 +879,23 @@ def _event_definition(name, wordset):
     return term.definition if term is not None else None
 
 
+_QUALIFIER = re.compile(r" (?:in|for) (?:the )?(?P<q>(?:\w+ ){0,2}\w+)$")
+
+
+def _glossary_term(turn, name_words):
+    """The glossary's definition of the term a definition ask names ("rbi", "technical foul in
+    basketball"), or None when the ask is not a definition or names only the sport itself."""
+    if turn.qtype != "definition" or not turn.subject:
+        return None
+    term = turn.subject
+    m = _QUALIFIER.search(term)
+    if m and set(m.group("q").split()) <= name_words:
+        term = term[:m.start()]
+    if not set(term.split()) - name_words:
+        return None
+    return _event_definition(term, turn.wordset)
+
+
 def _events_named(sports, sid):
     """Names of events and leagues in the message that point to sport `sid` but are not its own name."""
     core = set(_BY_ID[sid].get("core") or _BY_ID[sid].get("names", ())[:1])
@@ -1203,6 +1220,10 @@ class Sports(object):
         aspect, skill = find_aspect(focus, skills)
         bare = _bare(focus, name_words)
         inferred = False
+        if not bare and not athletes and aspect != "skill" and _glossary_term(turn, name_words):
+            # "I'm going to my first baseball game. What does an RBI mean?", "What's a technical foul?":
+            # the glossary defines the term; the spectator tips and the rules overview do not (#808, #847).
+            return []
         if bare and _ROLE_ASK.search(focus):
             return []   # "I'm new to soccer. What does a center back do?" is the glossary's
         if bare:
