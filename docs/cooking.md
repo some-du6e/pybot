@@ -31,7 +31,8 @@ Knowledge files in `pybot/knowledge/cooking/`, one per sub-topic:
 
 `items_proteins.py`, `items_dishes.py`, `items_produce.py` and `items_fruit.py` (watermelon, melon, pineapple, mango,
 peaches, pears, kiwi, citrus, cherries, grapes, sweet corn: picking a ripe one, storing, freezing; their `store` cells
-send "pick a ripe one at the store" to the ripeness answer) hold ITEMS rows for `modules/cook_items.py`: one
+send "pick a ripe one at the store" to the ripeness answer) and `items_breakfast.py` (waffles, oatmeal, tortillas,
+and juice with only freeze and make-ahead cells) hold ITEMS rows for `modules/cook_items.py`: one
 row per food (chicken cuts, steak, salmon, eggs, rice, pasta, potatoes, avocado, lasagna, chili, cookies,
 brownies, bread...) with one cell per aspect (time, temp, done, use, season, texture, store, keeps, freeze,
 bad, ripe, ahead, thicken, toppings...). The aspect comes from the ask clause in precedence order (freeze

@@ -38,6 +38,7 @@ class BreakfastAsksTest(unittest.TestCase):
             ("I eat breakfast in the car most days. What's easy to grab on the way out the door?",
              "food.breakfast.on_the_go"),
             ("Any portable breakfast ideas for my train commute?", "food.breakfast.on_the_go"),
+            ("What breakfast can I take to work and eat at my desk?", "food.breakfast.on_the_go"),
             ("My breakfast never holds me over and I'm starving by 10. What should I eat?",
              "food.breakfast.keeps_full"),
             ("What's the most filling breakfast I can make in a hurry?", "food.breakfast.keeps_full"),
