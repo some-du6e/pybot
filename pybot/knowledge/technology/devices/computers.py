@@ -4,6 +4,11 @@ plus RAM, storage and processors in plain words. Format: docs/technology.md."""
 IGNORE = ["baby monitor", "heart rate monitor", "blood pressure monitor", "glucose monitor", "computer science",
           "computer virus", "computer skills", "computer class", "desktop background", "tablet computer"]
 
+# Asks about what is using the memory or CPU right now go to technology.device_asks.memory_hog.
+USAGE = ["hogging", "hog", "hogs", "eating up", "using all", "using up", "using the most", "using so much",
+         "using too much", "task manager", "activity monitor", "which app is", "which program is", "what app is",
+         "what program is", "what is using", "high cpu", "cpu usage", "memory usage", "ram usage", "maxed out"]
+
 _COMPUTERS = ["@laptop", "@desktop", "@chromebook", "@gaming_pc", "computer", "computers", "pc", "pcs", "mac",
               "macbook"]
 
@@ -243,7 +248,7 @@ FACETS = [
              "32 gb"],
      "also": [_COMPUTERS + ["@smartphone", "@tablet", "gaming", "editing", "memory", "programs", "browser tabs",
                             "multitasking", "how much"]],
-     "not": ["ram truck", "dodge ram", "sheep", "goat", "rams", "battering ram", "storage", "ssd", "hard drive"],
+     "not": ["ram truck", "dodge ram", "sheep", "goat", "rams", "battering ram", "storage", "ssd", "hard drive"] + USAGE,
      "answers": ["RAM is your computer's short-term working memory, holding the apps and browser tabs you have open "
                  "right now. For browsing, email and office work, 8 GB is the minimum and 16 GB is the comfortable "
                  "choice that will last for years; go for 32 GB if you edit video, run heavy design software or play "
@@ -261,7 +266,7 @@ FACETS = [
      "any": ["processor", "processors", "cpu", "chip", "chipset", "intel or amd", "intel vs amd", "core i5",
              "core i7", "ryzen"],
      "also": [_COMPUTERS],
-     "not": ["potato chip", "chips"],
+     "not": ["potato chip", "chips"] + USAGE,
      "answers": ["The processor (CPU) is the computer's brain, and for everyday use any recent mid-range chip is "
                  "plenty: an Intel Core Ultra 5 or Core i5, an AMD Ryzen 5, or Apple's M-series in a Mac. Step up to "
                  "a Core i7, Ryzen 7 or M-series Pro for video editing or heavy multitasking; for gaming, the "

@@ -2,6 +2,8 @@
 stopping kids' in-app purchases, what it costs to publish an app, which language apps are written in,
 and building one without code. Store names and app picks live in apps.py and lists/tech_types.py."""
 
+import re
+
 # Where an app purchase or subscription happens.
 STORE = ["app store", "apple", "iphone", "ipad", "itunes", "google play", "play store", "android", "app", "apps",
          "in app", "game", "games", "subscription", "subscriptions"]
@@ -10,6 +12,25 @@ KIDS = ["kid", "kids", "child", "children", "son", "daughter", "toddler", "teen"
 APP = ["iphone app", "ios app", "android app", "mobile app", "an app", "my app", "my own app", "apps", "app development",
        "make an app", "build an app", "create an app", "phone app", "iphone apps", "android apps", "mobile apps",
        "develop an app", "making apps", "building apps"]
+
+_APPLE = re.compile(r" (?:iphone|iphones|ipad|ipads|ios|apple|app store|itunes|mac|macbook|apple tv|apple watch) ")
+_GOOGLE = re.compile(r" (?:android|google play|play store|google|samsung|galaxy|pixel|chromebook) ")
+_APPLE_REFUND = ("go to reportaproblem.apple.com, sign in with your Apple ID, pick the purchase and choose Request a "
+                 "refund with a short reason. Apple usually replies within a day or two, and requests made soon "
+                 "after buying go best.")
+_GOOGLE_REFUND = ("open play.google.com > Account > Order history, find the purchase and choose Request a refund: "
+                  "within 48 hours of buying it's usually approved, and after that you ask the app's developer.")
+
+
+def _refund(turn, ctx):
+    text = " " + turn.text + " "
+    apple, google = _APPLE.search(text), _GOOGLE.search(text)
+    if apple and not google:
+        return "Usually, yes: " + _APPLE_REFUND
+    if google and not apple:
+        return "Usually, yes: " + _GOOGLE_REFUND
+    return ("Usually, yes. For Apple, " + _APPLE_REFUND + " On Google Play, " + _GOOGLE_REFUND)
+
 
 ENTRIES = [
     {"id": "technology.app_store.refund",
@@ -20,11 +41,7 @@ ENTRIES = [
      "not": ["flight", "airline", "hotel", "amazon order", "store credit", "restaurant", "ticket", "tickets", "uber",
              "doordash", "package", "parcel", "receipt", "shop", "clothes", "shoes", "kid", "kids", "child",
              "son", "daughter"],
-     "answers": ["Usually, yes. For Apple, go to reportaproblem.apple.com, sign in, pick the purchase and choose "
-                 "Request a refund with a short reason; Apple tends to answer within a day or two, and quick "
-                 "requests go best. On Google Play, open play.google.com > Account > Order history and choose "
-                 "Request a refund: within 48 hours of buying it's usually approved, and after that you ask the "
-                 "app's developer."],
+     "answers": [_refund],
      "ask": ""},
     {"id": "technology.app_store.cancel_subscription",
      "any": ["cancel", "cancelling", "canceling", "unsubscribe", "stop paying",

@@ -159,6 +159,15 @@ FACETS = [
                  "hold the back button until the light flashes white, and pair them in Bluetooth settings. You lose "
                  "the Apple extras, like instant pairing, automatic switching, Siri and easy noise-control settings, "
                  "so Samsung Galaxy Buds or Pixel Buds are a better fit for Android."]},
+    {"id": "power.fast_charging_worth",
+     "any": ["fast charging", "fast charge", "fast charger", "fast chargers", "quick charge", "quick charging",
+             "super fast charging", "rapid charging", "faster charging"],
+     "also": [["worth", "pay extra", "paying extra", "pay more", "paying more", "spend more", "spending more",
+               "a must", "do i need", "really need", "necessary", "deal breaker", "gimmick"]],
+     "answers": ["For a phone that dies by the afternoon, yes: a 20 to 45 W fast charger turns a short coffee break "
+                 "into hours of use, while a slow charger only really helps overnight. Most recent phones already "
+                 "support it, so the extra cost is usually just a USB-C Power Delivery charger, about $20 to $30. "
+                 "If you only ever charge in bed, it hardly matters."]},
     {"id": "power.fast_charging",
      "any": ["fast charging", "fast charge", "fast charger", "quick charge", "quick charging", "super fast charging",
              "rapid charging", "how many watts", "watt charger", "wattage"],
