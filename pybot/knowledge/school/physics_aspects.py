@@ -5,8 +5,10 @@ several lights, sundials, why glass is see-through, prisms, plants and light (ar
 closet, window direction, hours of light, leaning toward the window), voice pitch, singing in the
 shower, the range of hearing, sirens changing pitch, helium voices, seeing the flash before the bang,
 wind power on calm days, why predators are fewer than prey, why blankets keep you warm, dark colors and
-metal in the sun, balls rolling farther on smooth floors, color schemes and room color and mood.
-Answer first, one everyday example, two to four sentences.
+metal in the sun, balls rolling farther on smooth floors, color schemes and room color and mood,
+colors for focus, "feeling blue", shadows on cloudy days, sound speed and temperature, singers
+breaking glass, violin sizes, decomposers and producers, cold-water laundry, warm chargers, and hot
+sand next to cool water. Answer first, one everyday example, two to four sentences.
 """
 
 _PLANT = ["plant", "plants", "houseplant", "houseplants", "house plant", "house plants", "indoor plant",
@@ -274,7 +276,8 @@ ENTRIES = [
              "mic", "microphone", "singer", "singers", "singing", "sing", "song", "songs", "actor", "anime",
              "character", "dog", "dogs", "cat", "cats", "bird", "birds", "nervous", "anxious", "anxiety", "scared",
              "cry*", "emotional", "upset", "excited", "helium", "voice mail", "voicemail", "alexa", "siri",
-             "assistant", "volume", "speaker*"],
+             "assistant", "volume", "speaker*", "shout*", "yell*", "scream*", "concert", "cheer*", "strain*",
+             "notes", "note", "karaoke", "choir", "range", "practice", "practise"],
      "answers": [_voice]},
     {"id": "school.sound.shower_singing",
      "any": ["in the shower", "in the bathroom", "in a bathroom", "in a stairwell", "in the stairwell",
@@ -283,7 +286,8 @@ ENTRIES = [
                "sound so good", "sounds so good", "sound good", "sounds good", "sound louder", "sounds louder",
                "sound fuller", "sounds fuller", "echo", "echoes", "echoey", "acoustic*", "reverb"]],
      "not": ["speaker*", "radio", "phone", "podcast*", "music while", "mold", "mould", "fan", "drain", "pipe*",
-             "leak*", "toilet", "plumb*", "baby", "dog", "cat", "faucet", "water heater", "shower head", "showerhead"],
+             "leak*", "toilet", "plumb*", "baby", "dog", "cat", "faucet", "water heater", "shower head", "showerhead",
+             "practice", "practise", "how can i", "how do i", "tips", "lesson*", "warm up", "exercise*"],
      "weight": 0.1,
      "answers": ["A bathroom is small and lined with hard tile, glass and porcelain, which bounce your voice around "
                  "instead of soaking it up. Those quick reflections add a natural echo, or reverb, that blends your "
@@ -312,10 +316,10 @@ ENTRIES = [
      "any": ["doppler", "siren", "sirens", "ambulance", "ambulances", "fire truck", "fire trucks", "fire engine",
              "fire engines", "police car", "police cars", "train horn", "train whistle", "race car", "race cars",
              "car horn", "motorcycle", "motorcycles"],
-     "also": [["pitch", "higher", "lower", "deeper", "sound different", "sounds different", "change sound",
-               "changes sound", "sound change", "sound changes", "drop", "drops", "goes down", "go down", "pass",
-               "passes", "passing", "drive past", "drives past", "drive by", "drives by", "goes past", "go past",
-               "goes by", "zoom*", "whoosh*"],
+     # the sound itself has to change: "why do motorcycles pass so close" is not the Doppler effect
+     "also": [["pitch", "tone", "note", "sound", "sounds", "noise", "noises"],
+              ["change", "changes", "changing", "different", "drop", "drops", "higher", "lower", "deeper", "shift",
+               "shifts", "goes down", "go down", "bend", "bends", "neeeow"],
               _WHY],
      "not": ["pull over", "what should i do", "what do i do", "yield", "right of way", "move over", "complaint",
              "insurance", "radar", "weather", "ultrasound", "pregnan*", "baby", "heartbeat", "fetal", "cost", "bill",
@@ -382,7 +386,10 @@ ENTRIES = [
                "keeps it warm", "keep animals warm", "keeps animals warm", "keep warm", "make heat", "makes heat",
                "produce heat", "produces heat", "create heat", "creates heat", "give off heat", "gives off heat",
                "generate heat", "generates heat", "warm you up", "warms you up", "insulat*", "trap heat",
-               "traps heat", "trapping heat", "hold heat", "holds heat"]],
+               "traps heat", "trapping heat", "hold heat", "holds heat"],
+              # an explanation ask, not "how should I layer to keep warm on a hike"
+              _WHY + ["make heat", "makes heat", "produce heat", "produces heat", "create heat", "creates heat",
+                      "generate heat", "generates heat", "give off heat", "gives off heat", "science", "actually"]],
      "not": ["baby", "infant", "newborn", "dog", "dogs", "cat", "cats", "puppy", "kitten", "wash*", "dry*", "buy",
              "best", "recommend*", "brand*", "size", "fit", "store", "electric blanket*", "weighted blanket*",
              "heated", "battery", "sids", "safe", "safety", "car seat", "how many", "what temperature", "tog",
@@ -417,7 +424,7 @@ ENTRIES = [
      "not": ["pan", "pans", "pot", "pots", "microwave", "oven", "stove", "grill", "cook*", "bake*", "heavy metal",
              "metal music", "band", "jewelry", "jewellery", "allergy", "allergic", "rash", "fever", "roof*",
              "detector", "spoon", "spoons", "soup", "tea", "coffee", "mug", "bottle", "straw", "phone", "laptop",
-             "case"],
+             "case", "should i", "which", "buy", "better"],
      "weight": 0.1,
      "answers": ["Metal is a great conductor of heat, so when you touch a sun-baked metal slide it pours its heat "
                  "into your skin fast. Plastic and wood pass heat along slowly, so even at the same temperature they "
@@ -481,4 +488,139 @@ ENTRIES = [
                  "and restful, warm yellows and oranges feel cheerful and sociable, and strong reds energize but can "
                  "feel too intense in a bedroom. Light shades also make a space feel bigger and airier, while deep "
                  "ones feel cozy, so pick shades you enjoy being around."]},
+    {"id": "school.colors.focus_study",
+     "any": ["focus", "concentrate", "concentration", "studying", "productive", "productivity"],
+     "also": [["color", "colors", "colour", "colours"],
+              ["help", "helps", "helped", "best", "good", "better", "improve", "improves", "boost", "boosts",
+               "increase", "increases"]],
+     "not": ["focus group", "camera", "lens", "photo*", "hair", "outfit", "wear", "clothes", "logo", "brand*", "font",
+             "eye", "eyes", "color blind*", "colorblind", "screen", "display", "printer", "highlighter*", "pen",
+             "pens", "notes", "flashcard*", "flash card*", "code", "coding"],
+     "weight": 0.1,
+     "answers": ["Blues and greens are the colors most often linked with focus: they feel calm and steady, so they "
+                 "suit a study corner or home office, and green is easy on the eyes over long stretches. Small "
+                 "touches of yellow or orange add energy without distracting, while big areas of bright red tend to "
+                 "feel restless. A tidy desk and good light matter even more than the wall color."]},
+    {"id": "school.colors.feeling_blue_idiom",
+     "any": ["feeling blue", "feel blue", "feels blue", "felt blue", "blue mean sad", "blue means sad",
+             "blue for sad", "blue mean sadness", "blue with sadness", "blue linked to sadness", "blue and sadness",
+             "blue mean depressed", "blue is sad", "blue a sad color", "blue the color of sadness"],
+     "also": [["why", "how come", "where", "origin", "come from", "comes from", "mean", "means", "say", "saying",
+               "phrase", "expression", "idiom", "associate*"]],
+     "not": ["music", "guitar", "song", "songs", "band", "blues scale", "festival", "i feel", "i am feeling",
+             "i have been feeling", "i get", "i always", "i keep", "make me", "tips", "help me", "winter", "lately",
+             "today", "this week"],
+     "weight": 0.15,
+     "answers": ["Blue has meant sad in English since the late 1300s, and in the 1700s gloomy moods were blamed on "
+                 "\"the blue devils.\" By the 1800s \"feeling blue\" was an everyday phrase, and blues music later "
+                 "took its name from the same idea. Blue may have stuck because it's the color of rain, tears and "
+                 "cold, dim days."]},
+    # ----- more light, sound, energy and heat -----
+    {"id": "school.light.cloudy_shadows",
+     "any": ["shadow", "shadows"],
+     "also": [["cloudy", "clouds", "cloud", "overcast", "gray day", "grey day", "fog", "foggy"]],
+     "not": ["eyeshadow", "game", "games", "movie", "film", "anime", "lung", "x ray", "mood", "depression", "photo*",
+             "picture*", "camera"],
+     "weight": 0.15,
+     "answers": ["On a cloudy day the clouds scatter sunlight in every direction, so light reaches you from the whole "
+                 "sky instead of from one bright spot. With light coming from all sides, there's no single direction "
+                 "for your body to block, so your shadow fades to a faint blur or disappears. As soon as the Sun "
+                 "breaks through, a sharp shadow snaps back."]},
+    {"id": "school.sound.speed_temperature",
+     "any": ["hot day", "hot days", "cold day", "cold days", "warm day", "warm days", "hot air", "cold air", "warm air",
+             "warmer air", "colder air", "temperature", "temperatures", "summer", "winter", "warmer", "colder",
+             "altitude", "high up", "humid", "humidity", "cold nights", "cold night"],
+     "also": [["sound", "sounds", "speed of sound", "sound waves", "sound wave"],
+              ["faster", "slower", "speed", "travel", "travels", "fast", "quicker", "carry", "carries", "farther",
+               "further"]],
+     "not": ["phone", "speaker*", "internet", "wifi", "car", "engine", "music", "song", "voice", "hearing aid*",
+             "guitar", "piano", "tires", "house", "pipes", "floor*", "roof", "fridge", "furnace", "ac", "heater"],
+     "weight": 0.1,
+     "answers": ["Yes, sound travels faster in warm air: about 331 meters per second at 0 °C, rising roughly 0.6 m/s "
+                 "for every degree warmer, so about 343 m/s at 20 °C and 349 at 30 °C. Warmer air molecules move "
+                 "faster and pass the vibration along sooner. It's also why sounds carry oddly far on cold, still "
+                 "nights, when warmer air above bends sound back down."]},
+    {"id": "school.sound.break_glass",
+     "any": ["break a glass", "break glass", "breaks glass", "breaking glass", "shatter a glass", "shatter glass",
+             "shatters glass", "shattering glass", "break a wine glass", "shatter a wine glass", "crack a glass",
+             "crack glass", "break a window", "shatter a window", "break windows", "shatter windows",
+             "breaks a glass", "shatters a glass"],
+     "also": [["voice", "voices", "singer", "singers", "sing", "singing", "sound", "sounds", "note", "notes",
+               "scream", "screaming", "high note", "opera", "pitch", "loud", "noise", "sonic"]],
+     "not": ["dishwasher", "oven", "microwave", "freezer", "hot water", "cold water", "temperature", "heat", "drop",
+             "dropped", "insurance", "clean up", "cleanup", "vacuum", "cut", "cuts", "hammer", "emergency"],
+     "weight": 0.15,
+     "answers": ["It can be done, though it's rare. Every wine glass has a natural note it rings at when you tap it, "
+                 "and if a singer holds exactly that note loud enough, usually above 100 decibels, each sound wave "
+                 "pushes the glass in step with its own vibration, a build-up called resonance. The rim wobbles more "
+                 "and more until the glass cracks, and thin crystal with a tiny flaw goes first."]},
+    {"id": "school.sound.violin_size",
+     "any": ["violin size", "violin sizes", "size violin", "sized violin", "size of violin", "size of a violin",
+             "size for a violin", "violin for a child", "violin for my child", "violin for my son",
+             "violin for my daughter", "violin for a kid", "violin for my kid", "fractional violin",
+             "half size violin", "quarter size violin", "full size violin"],
+     "also": [["size", "sizes", "sized", "fit", "fits", "big", "small", "rent", "buy", "get", "need", "which", "what",
+               "how"]],
+     "weight": 0.15,
+     "answers": ["Kids' violins come in fractional sizes matched to arm length more than age, but roughly: 1/16 or "
+                 "1/10 for ages 3 to 4, 1/8 for 4 to 5, 1/4 for 5 to 7, 1/2 for 7 to 9, 3/4 for 9 to 11, and full "
+                 "size from about 11 or 12, so most six-year-olds play a 1/4. With the arm stretched out, the palm "
+                 "should cup the scroll comfortably; a teacher or violin shop can check in a minute."]},
+    {"id": "school.food_chain.decomposers_energy",
+     "any": ["decomposer", "decomposers"],
+     "also": [["energy"]],
+     "not": ["compost bin", "buy", "worm farm"],
+     "weight": 0.1,
+     "answers": ["Decomposers like fungi, bacteria and earthworms get their energy by breaking down dead plants, "
+                 "animals and waste. As they feed they use up the last energy stored in those remains, giving it off "
+                 "as heat, and they return nutrients like nitrogen to the soil so plants can grow again. Without "
+                 "them, energy and nutrients would stay locked up in dead matter."]},
+    {"id": "school.food_chain.why_producers",
+     "any": ["called producers", "called a producer", "called the producers", "plants producers",
+             "plants are producers", "plant a producer", "plants considered producers", "producers in a food chain",
+             "producers in the food chain", "role of producers", "producers do", "producers important",
+             "why are producers", "what makes plants producers", "what makes a plant a producer"],
+     "weight": 0.1,
+     "answers": ["Plants are called producers because they make, or produce, their own food. Using sunlight, water "
+                 "and carbon dioxide, they build sugar by photosynthesis, capturing the Sun's energy in a form other "
+                 "living things can eat. Every food chain starts with them: plant eaters get their energy from "
+                 "plants, and meat eaters get theirs from the plant eaters."]},
+    {"id": "school.energy.cold_water_wash",
+     "any": ["cold water", "cold wash", "cold cycle", "wash cold", "washing in cold", "wash in cold", "hot water",
+             "warm water", "hot wash", "hot cycle"],
+     "also": [["wash", "washing", "laundry", "clothes", "washer", "washing machine", "load", "loads"],
+              ["save", "saves", "saving", "energy", "electricity", "money", "bill", "bills", "cheaper", "cost",
+               "costs", "efficient"]],
+     "not": ["dishes", "dishwasher", "shower", "showers", "bath", "baths", "face", "hair", "hand", "hands", "baby",
+             "bottle", "bottles", "water heater", "tank", "pipes", "plumb*", "car", "dog", "dogs"],
+     "weight": 0.1,
+     "answers": ["Yes, it's one of the easiest energy savers at home: about 90% of the energy a washing machine uses "
+                 "goes into heating the water. Switching from hot to cold cuts most of that, and modern detergents "
+                 "clean well in cold water, so save hot washes for greasy stains, towels and bedding after "
+                 "someone's been sick."]},
+    {"id": "school.electricity.charger_warm",
+     "any": ["charger", "chargers", "charging brick", "power adapter", "power brick", "laptop charger",
+             "phone charger", "wall adapter", "ac adapter"],
+     "also": [["warm", "hot", "heat up", "heats up", "get warm", "gets warm", "get hot", "gets hot", "warmer",
+               "hotter", "heat"]],
+     "not": ["car charger", "ev", "electric car", "tesla", "buy", "which", "best", "recommend*", "wireless charger*",
+             "battery health"],
+     "weight": 0.1,
+     "answers": ["A charger gets warm because it turns the high-voltage alternating current from the wall into the "
+                 "low-voltage direct current your phone uses, and that conversion always wastes a little energy as "
+                 "heat; fast chargers make more. Warm is normal, but if it's too hot to hold, smells burnt, buzzes "
+                 "or is a cheap knock-off, unplug it and replace it."]},
+    {"id": "school.heat.sand_vs_water",
+     "any": ["sand"],
+     "also": [["hot", "hotter", "heat up", "heats up", "warm", "warmer", "burn", "burns", "burning", "scorching",
+               "cooler", "cold", "colder"],
+              ["water", "sea", "ocean", "lake", "pool"]],
+     "not": ["sandpaper", "sand dollar*", "sandbox", "castle*", "clean", "remove", "get rid", "car", "shoes", "flea*",
+             "crabs", "pack", "packing", "aquarium", "fish tank", "cement", "concrete", "mix", "filter", "dog",
+             "dogs"],
+     "weight": 0.1,
+     "answers": ["Water takes about four to five times more energy than sand to warm up by the same amount, and waves "
+                 "and currents keep mixing the warmed surface water with cooler water below. Sand soaks up sunlight "
+                 "in a thin top layer with nowhere to spread it, so by afternoon it can top 50 °C while the sea is "
+                 "still refreshing. At night it flips: the sand cools fast while the water stays mild."]},
 ]

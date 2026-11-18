@@ -50,10 +50,17 @@ LANDS = [
     ("What is a triadic color scheme?", "school.colors.triadic"),
     ("What does split complementary mean in painting?", "school.colors.split_complementary"),
     ("Can the color of your bedroom walls affect your mood?", "school.colors.room_mood"),
-    # color meanings with an adverb or "associated with" in between (colors_basics.py)
-    ("What does green usually represent?", "school.colors.meaning_green"),
-    ("What does the color black often symbolize?", "school.colors.meaning_black"),
-    ("What is yellow associated with?", "school.colors.meaning_yellow"),
+    ("Which colors are best for helping kids focus on homework?", "school.colors.focus_study"),
+    ("Where does the saying feeling blue come from?", "school.colors.feeling_blue_idiom"),
+    ("Why can't I see my shadow when it's overcast?", "school.light.cloudy_shadows"),
+    ("Is the speed of sound different in winter than in summer?", "school.sound.speed_temperature"),
+    ("Is it true an opera singer can shatter a glass with a high note?", "school.sound.break_glass"),
+    ("My daughter is 8 and starting lessons. What violin size should we rent?", "school.sound.violin_size"),
+    ("How do decomposers fit into the flow of energy in an ecosystem?", "school.food_chain.decomposers_energy"),
+    ("I'm learning about food chains. Why are plants called producers?", "school.food_chain.why_producers"),
+    ("Will I save money on my electric bill by doing laundry in cold water?", "school.energy.cold_water_wash"),
+    ("Why does my laptop charger get so hot?", "school.electricity.charger_warm"),
+    ("My kids asked why the sand burns their feet but the ocean is cold. Why?", "school.heat.sand_vs_water"),
 ]
 
 NEAR_MISSES = [
@@ -76,6 +83,15 @@ NEAR_MISSES = [
     "Is red meat associated with heart disease?",
     "What eyeshadow goes with a black dress?",
     "Can I see through his excuses?",
+    "How should I dress my kids in layers to keep warm on a ski trip?",
+    "Why do motorcycles pass so close to cars on the highway?",
+    "Why does my voice crack when I try to hit high notes?",
+    "How can I practice singing in the shower without bothering my roommate?",
+    "I've been feeling blue lately. Any tips to cheer up?",
+    "What's the best way to get sand out of my car?",
+    "Which phone charger should I buy for fast charging?",
+    "How do I clean a shower door with hard water stains?",
+    "I'm studying for a color theory exam. What is a tint?",
 ]
 
 

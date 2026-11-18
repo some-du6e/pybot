@@ -80,24 +80,10 @@ def _entries():
                             "%s stands for" % key, "meaning of %s" % key, "meaning of the color %s" % key,
                             "meaning of the colour %s" % key, "%s color mean" % key, "%s colour mean" % key,
                             "symbolism of %s" % key, "%s symbolism" % key, "does %s mean" % key,
-                            "%s mean in" % key, "color %s means" % key, "%s signify" % key]
-                           # with an adverb or "associated with" in between: "What does green usually represent?",
-                           # "Why is purple associated with royalty?". No bare "linked to red" (red meat, red wine).
-                           + ["%s %s %s" % (key, adv, verb) for adv in ("usually", "often", "typically", "commonly",
-                                                                        "traditionally", "generally")
-                              for verb in ("represent", "represents", "symbolize", "symbolizes", "symbolise",
-                                           "mean", "means", "stand for", "stands for", "signify")]
-                           + ["%s associated with" % key, "%s linked to" % key, "%s linked with" % key,
-                              "%s connected to" % key, "%s connected with" % key, "associate %s with" % key,
-                              "associated with the color %s" % key, "associated with the colour %s" % key,
-                              "linked to the color %s" % key, "linked with the color %s" % key,
-                              "linked to the colour %s" % key, "%s evoke" % key, "%s evokes" % key,
-                              "emotions does %s" % key, "feelings does %s" % key],
+                            "%s mean in" % key, "color %s means" % key, "%s signify" % key],
                     "not": _LOOK_NOT + ["rose", "roses", "flower*", "dream*", "aura*", "chakra*", "belt",
                                         "karate", "judo", "taekwondo", "card", "tide", "sky", "moon", "alert",
-                                        "zone", "line", "party", "team", "state", "states", "wine", "meat", "fever",
-                                        "mucus", "phlegm", "snot", "discharge", "tea", "rice", "pepper*",
-                                        "onion*"],
+                                        "zone", "line", "party", "team", "state", "states", "wine"],
                     "answers": [answer]})
     return out
 
