@@ -102,7 +102,18 @@ ASPECTS = [
     {"id": "sleep.melatonin", "kind": "help",
      "amount_for": WHEN + r"|how much|how many|doses?|dosage|mg|milligrams?|strength",
      "ask": r"melatonin",
-     "keyed": [(r"kick(?:s|ing)? in|take (?:\w+ ){0,3}(?:to (?:work|start working|take effect)|effect)|start working"
+     # "Can I drink alcohol if I took melatonin?": a safety ask, like sleeping pills with a drink
+     "keyed": [(BOOZE,
+                "It's best not to mix them: alcohol and melatonin both make you drowsy, so together they can leave you "
+                "groggy and unsteady, and alcohol breaks up your sleep later in the night anyway. On nights you drink, "
+                "skip the melatonin, or stop drinking a few hours before bed.", ALARM),
+               (r"melatonin(?: \w+){0,4} (?:or|vs|versus) (?:\w+ ){0,2}magnesium|magnesium(?: \w+){0,4} (?:or|vs|versus)"
+                r" (?:\w+ ){0,2}melatonin",
+                "They do different jobs: melatonin nudges your body clock, so it suits jet lag or a late schedule, at "
+                "0.5 to 3 mg an hour before bed, while magnesium may relax you a little, especially if you're low on "
+                "it, at 200 to 400 mg in the evening. For everyday trouble falling asleep, magnesium is the gentler "
+                "first try.", ("choice", "best", "pos", "plain", "affect")),
+               (r"kick(?:s|ing)? in|take (?:\w+ ){0,3}(?:to (?:work|start working|take effect)|effect)|start working"
                 r"|how (?:long|quickly|fast|soon) (?:\w+ ){0,5}(?:work|kick|effect)",
                 "Most people feel it within 30 to 60 minutes, so take it about an hour before your target bedtime. "
                 "For shifting your body clock, as with jet lag or a late schedule, it takes a few nights at the same "
@@ -191,11 +202,12 @@ ASPECTS = [
      "amount_for": WHEN + r"|last (?:cup|coffee)",
      "ask": r"caffein\w*|coffee|coffees|espresso|lattes?|cappuccinos?|energy drinks?|colas?|sodas?|soft drinks?|decaf"
             r"|green tea|black tea|iced tea|matcha|pre workout",
+     # "What's a coffee nap?" is this cell's too: the glossary has no entry for it
      "keyed": [(r"(?:coffee|caffeine|espresso) naps?|nappuccinos?|(?:coffee|caffeine|espresso|cup) (?:\w+ ){0,3}(?:before|"
                 r"then|and then) (?:\w+ ){0,2}naps?|naps? (?:\w+ ){0,3}after (?:\w+ ){0,2}(?:coffee|espresso)",
                 "A coffee nap works for a lot of people: drink a coffee, then nap straight away for 15 to 20 minutes. "
                 "Caffeine takes about 20 minutes to kick in, so it lands just as you wake and you get up sharper than "
-                "with either alone. Do it before about 2 p.m. so it doesn't touch your night sleep."),
+                "with either alone. Do it before about 2 p.m. so it doesn't touch your night sleep.", ALARM),
                (r"(?:as soon as|right after|straight after|right when|the (?:minute|moment|second)) (?:i |you )?"
                 r"(?:wake|get up|getting up|waking)"
                 r"|(?:on|upon) waking|first thing in the morning|before breakfast|morning (?:coffee|cup)"
@@ -254,11 +266,16 @@ ASPECTS = [
 
     {"id": "sleep.bathroom", "kind": "harm",
      "ask": r"pee|peeing|bathroom|toilet|urinat\w*|bladder|drink(?:ing)? (?:a lot of )?(?:water|fluids)"
-            r"|water (?:before|at) (?:bed|night)|how much water|(?:stop|stopping) drinking",
+            r"|water (?:before|at) (?:bed|night)|how much water|(?:stop|stopping) drinking"
+            r"|(?:drink|drinking) (?:\w+ ){0,3}(?:water|fluids?|liquids?) (?:\w+ ){0,2}(?:in the evenings?|at night"
+            r"|before (?:bed|sleep))",
      "amount_for": r"how much|when|what time|how long before|how many hours before|stop",
      "yes": "Very likely, if you're up to pee: drinking a lot in the evening, alcohol and caffeine all fill your "
             "bladder at night, and it gets more common with age. Drink most of your fluids earlier in the day, "
             "cut back in the 2 hours before bed and go just before lights out.",
+     "bad": "Not for your health: a glass of water before bed is fine, and it can ease a dry mouth. The only catch is "
+            "waking up to pee, so if that happens, drink most of your water earlier in the day and just sip in the "
+            "last hour or two before bed.",
      "no": "A few sips are fine: just drink most of your water earlier in the day and cut back in the last 2 hours "
            "before bed so you're not up to pee. Staying hydrated during the day matters more than a big glass at "
            "bedtime.",
@@ -271,14 +288,18 @@ ASPECTS = [
 
     {"id": "sleep.natural_remedies", "kind": "help",
      "lists": False,
-     "ask": r"chamomile|valerian|herbal teas?|(?:warm |hot |glass of )?milk|tart cherr\w*|cherry juice|magnesium"
+     "ask": r"chamomile|valerian|herbal teas?|(?:warm |hot |glass of )?milk|(?:tart |sour )?cherr(?:y|ies)(?: juice)?|montmorency|magnesium"
             r"|lavender|essential oils?"
             r"|cbd|ashwagandha|passionflower|teas? (?:before|at|for) (?:bed|bedtime|night|sleep)"
             r"|(?:drink|drinks|beverages?)(?: \w+){0,3} (?:before|at|for) (?:bed|bedtime|night|sleep|sleeping)"
             r"|bedtime drinks?"
             r"|what (?:should|can|could) i drink|natural (?:remed\w*|sleep aids?|supplements?|ways|cures?)"
             r"|supplements?|home remed\w*",
-     "keyed": [(r"cbd|cannabidiol|cannabis|marijuana|weed|thc|edibles?|gumm(?:y|ies) (?:with|containing) cbd",
+     "keyed": [(r"cherr(?:y|ies)|montmorency",
+                "There's a little evidence for it: tart cherries contain a small amount of melatonin, and in a few "
+                "small studies a glass of tart cherry juice twice a day added a modest amount of sleep. It's a mild "
+                "effect, not a fix, but it's a harmless thing to try, so long as the sugar fits your diet."),
+               (r"cbd|cannabidiol|cannabis|marijuana|weed|thc|edibles?|gumm(?:y|ies) (?:with|containing) cbd",
                 "The evidence is thin: a few small studies suggest CBD can ease anxiety and help some people sleep, "
                 "but doses vary a lot, products are loosely regulated and it can interact with other medicines. THC "
                 "makes you drowsy but cuts REM sleep, so it's no long-term fix; check with a doctor first."),
@@ -358,7 +379,16 @@ ASPECTS = [
      "ask": r"phones?|phone's|smartphones?|screens?|screen time|tv|tvs|television|tablets?|ipads?|laptops?"
             r"|computers?|social media|scrolling|scroll|blue light|netflix|youtube|tiktok|instagram|video games?"
             r"|gaming|devices?|electronics",
-     "keyed": [(r"blue light (?:glasses|lenses|blocking|blockers?)|blue blocking|blue blockers?|amber (?:glasses|lenses)"
+     # "Does putting my phone across the room help me wake up?": the alarm trick, not screens at night
+     "keyed": [(r"(?:across the room|out of (?:arm's |arms |my )?reach|other side of the room|away from (?:the |my )?bed)"
+                r"(?: \w+){0,8} (?:wake\w*|waking|alarms?|snooz\w*|get(?:ting)? up|out of bed)|(?:wake\w*|waking|alarms?"
+                r"|snooz\w*|get(?:ting)? up|out of bed)(?: \w+){0,8} (?:across the room|out of (?:arm's |arms |my )?reach"
+                r"|other side of the room)",
+                "It works well for most people: with the phone across the room you have to get out of bed to switch the "
+                "alarm off, which breaks the snooze habit, and it keeps you off it at night too. Open the curtains or "
+                "switch on a light as soon as you're up, so you don't crawl back in.",
+                ("pos", "plain", "neg", "normal", "tip", "best", "affect", "choice")),
+               (r"blue light (?:glasses|lenses|blocking|blockers?)|blue blocking|blue blockers?|amber (?:glasses|lenses)"
                 r"|orange (?:glasses|lenses)|computer glasses",
                 "They may help a little, but the evidence is mixed: amber or orange lenses that block most blue light "
                 "seem to work better than clear 'blue light' glasses. Dimming screens and room lights and putting the "
@@ -368,7 +398,14 @@ ASPECTS = [
                 r" of) (?:the )?(?:tv|television)",
                 "It's not ideal: the light and changing sounds from a TV can pull you out of deep sleep even if you "
                 "don't fully wake. If you like the background noise, set a sleep timer, or switch to a fan, white "
-                "noise or a podcast with the screen off.")],
+                "noise or a podcast with the screen off."),
+               # "Is it bad to have a TV in the bedroom?", "We got a bedroom TV. Will watching it in bed hurt my sleep?"
+               (r"(?:tvs?|televisions?) (?:in|for|out of) (?:the |my |our |your |a |his |her |their )?bedrooms?"
+                r"|bedroom (?:tvs?|televisions?)|(?:tvs?|television) in bed|watch\w* (?:the )?(?:tv|television) in bed",
+                "It's not ideal for sleep: people with a TV in the bedroom tend to go to bed later and sleep less, and "
+                "its light and sound can break up your sleep, especially if it stays on. If you keep one, watch "
+                "something calm, set the sleep timer and switch it off before you settle down.",
+                ("neg", "plain", "pos", "affect", "why", "normal", "best"))],
      "yes": "Very likely: screens keep your brain engaged, and their light delays melatonin, the hormone that makes "
             "you sleepy, so you fall asleep later and sleep more lightly. Put the phone away 30 to 60 minutes "
             "before bed and charge it outside the bedroom.",
@@ -427,7 +464,8 @@ ASPECTS = [
             r"|rain sounds|nature sounds|sleep sounds|sleep stories|fan on|with a fan|headphones|earbuds"
             r"|(?:a |the |my )?fans? (?:running|blowing|on all night)|(?:keep|leave|run|running|use|using|sleep with)"
             r" (?:a |the |my )?fans?",
-     "not": SHOPPING,
+     # "What music is good to wake up to?" is the morning row's alarm ask
+     "not": SHOPPING + r"|to wake (?:up )?to|wak(?:e|ing) (?:up )?to (?:\w+ ){0,2}(?:music|songs?|sounds?)",
      # "Is it bad to sleep with a fan on?" and "Could my fan be why I wake up?" want the no
      "keyed": [(r"snor\w*",
                 "It helps a lot of people: a steady hum, especially low brown noise, covers the rise and fall of "
@@ -475,7 +513,11 @@ ASPECTS = [
 
     {"id": "sleep.light", "kind": "harm",
      "not": r"sunrise (?:alarms?|clocks?|lamps?|lights?)|(?:wake ?up|alarm) (?:lights?|lamps?)|dawn simulat\w*"
-            r"|light alarms?|daylight saving\w*|clocks? (?:go|went|change\w*|going)|time change",
+            r"|light alarms?|daylight saving\w*|clocks? (?:go|went|change\w*|going)|time change"
+            # a dark paint colour ("Is a dark navy bedroom too gloomy?") is sleep.bedroom's; a dark room stays here
+            r"|(?:dark|deep|moody) (?:navy|blue|green|grey|gray|charcoal|purple|red|brown)|navy|charcoal"
+            r"|(?:dark|darker|deep|moody|black) (?:\w+ )?(?:walls?|paint\w*|colou?rs?|shades?|tones?)"
+            r"|paint\w* (?:\w+ ){0,3}(?:dark|navy|black|charcoal|deep)",
      # light alarms are sleep.morning's, the clock change sleep.seasons's
      "ask": r"(?:light ?)?bulbs?|kelvin|colou?r temperature|(?:warm|warmer|cool|cooler|cold|daylight|white|red|amber"
             r"|orange|yellow) (?:white )?(?:light|lights|lighting|bulbs?|leds?)(?! therap\w*)"
@@ -483,7 +525,17 @@ ASPECTS = [
             r"|eye ?masks?|sleep(?:ing)? masks?|too bright|bright (?:room|light|lights)|(?:dark|darker|darkness)"
             r"|light in (?:my|the) (?:room|bedroom)|morning (?:light|sun)|sunrise|sunlight|daylight|light exposure"
             r"|(?:still )?(?:light|bright) (?:out|outside)|so bright|(?:light|bright) (?:evenings|nights)",
-     "keyed": [(r"(?:light ?)?bulbs?|kelvin|colou?r temperature|(?:warm|warmer|cool|cooler|cold|daylight|white|red|amber"
+     # "Is a really dark bedroom better for sleep?", "Do I need total darkness?": darkness helps, unlike the
+     # light this row's verdicts are about
+     "keyed": [(r"(?:dark|darker|pitch black|pitch dark|completely dark|totally dark) (?:\w+ )?(?:bedroom|room)"
+                r"|(?:bedroom|room) (?:\w+ ){0,2}(?:dark|darker|pitch black)(?! (?:colou?rs?|walls?|paint))"
+                r"|(?:sleep|sleeping) in (?:the |complete |total )?(?:dark|darkness)|(?:complete|total|full) darkness"
+                r"|pitch (?:black|dark)",
+                "Yes, for most people the darker the better: even dim light through closed eyelids can hold back "
+                "melatonin and make sleep lighter. Blackout curtains or an eye mask, plus covering standby lights, "
+                "get you there, and a dim red night light is fine if you need to get up.",
+                ("pos", "plain", "best", "normal")),
+               (r"(?:light ?)?bulbs?|kelvin|colou?r temperature|(?:warm|warmer|cool|cooler|cold|daylight|white|red|amber"
                 r"|orange|yellow) (?:white )?(?:light|lights|lighting|bulbs?|leds?)(?! therap\w*)",
                 "Pick a warm white bulb of 2700K or lower, or an amber one, at low brightness, and aim the lamp at the "
                 "page rather than your eyes. Bright, bluish light in the evening holds back melatonin and keeps your "
@@ -513,8 +565,16 @@ ASPECTS = [
             r"|how (?:cold|cool|warm|hot) (?:should|does|do|is|can) (?:a |the |my |your )?(?:bed)?rooms?"
             r"|windows? (?:open|closed|cracked)|open (?:the |a |my )?windows?|fresh air|ventilat\w*|stuffy (?:bed)?room"
             r"|overheat\w*|temperatures?|too cold|cold (?:room|bedroom|feet|hands|house|nights?|weather)|freezing"
-            r"|chilly|sweat\w*|summer|humid\w*|air ?con\w*|ac|thermostat|degrees|stuffy room|socks?",
-     "keyed": [(r"windows?|fresh air|ventilat\w*|stuffy",
+            r"|chilly|sweat\w*|summer|humid\w*|air ?con\w*|ac|thermostat|degrees|stuffy room|socks?"
+            r"|(?:warm|warmer|hot|hotter|cool|cooler|cold|colder) (?:or|vs|versus) (?:a )?(?:warm|warmer|hot|hotter|cool"
+            r"|cooler|cold|colder)",
+     "keyed": [(r"(?:cold|cool|colder|cooler|chilly) (?:\w+ ){0,5}or (?:\w+ ){0,4}(?:warm|hot|warmer|hotter|toasty|heated)"
+                r"|(?:warm|hot|warmer|hotter) (?:\w+ ){0,5}or (?:\w+ ){0,4}(?:cold|cool|colder|cooler|chilly)",
+                "A cool room wins: around 16 to 19 C (60 to 67 F) suits most people, because your body temperature has "
+                "to drop a little for you to fall and stay asleep, and a warm room means more waking. Too cold is no "
+                "good either, so add a blanket or socks rather than turning the heat up.",
+                ("choice", "pos", "plain", "neg", "best", "tip", "what")),
+               (r"windows?|fresh air|ventilat\w*|stuffy",
                 "It can help: an open window keeps the room cooler and lets stale air out, and studies link fresher "
                 "bedroom air with deeper sleep. If street noise, light or pollen comes in with it, use earplugs, or a "
                 "fan and an air purifier instead.", ALARM),
@@ -544,6 +604,14 @@ ASPECTS = [
     {"id": "sleep.bath", "kind": "help",
      "amount_for": WHEN + r"|how long|how hot|how warm",
      "ask": r"baths?|showers?|hot tub|sauna|bathing",
+     "not": r"restless legs?|rls|willis ekbom",  # "Will a warm bath ease my restless legs?" is that row's remedy ask
+     # "Should I shower at night or in the morning for better sleep?"
+     "keyed": [(r"(?:night|nights|evening|evenings|before bed|bedtime|pm)(?: \w+){0,3} or (?:\w+ ){0,3}mornings?"
+                r"|mornings? or (?:\w+ ){0,3}(?:night|nights|evening|evenings|before bed|bedtime)",
+                "For sleep, the evening wins: a warm shower or bath 1 to 2 hours before bed warms you up, and the "
+                "cool-down afterwards helps you fall asleep faster. A morning shower is better for waking up, so if "
+                "you only shower once, pick by which you need more help with.",
+                ("choice", "pick", "best", "plain", "pos", "neg", "normal", "tip"))],
      "yes": "Yes, a warm bath or shower 1 to 2 hours before bed helps: it warms you up, and the drop in body "
             "temperature afterwards tells your body it's time to sleep. Studies find it helps people fall asleep "
             "about 10 minutes faster.",
@@ -609,7 +677,12 @@ ASPECTS = [
      "lists": False,
      "ask": r"(?:sleep|sleeping) positions?|positions? (?:to|for) sleep\w*|best position|(?:sleep|sleeping|lie|lying)"
             r" on (?:my|your|the) (?:back|side|stomach|front|left|right|belly)|(?:side|back|stomach) sleep\w*",
-     "keyed": [(r"stomach|front|belly",
+     "keyed": [(r"(?:back|side|stomach|front|belly)(?: \w+){0,4} (?:or|vs|versus) (?:\w+ ){0,3}(?:back|side|stomach"
+                r"|front|belly)",
+                "Side sleeping suits most people best: it eases snoring and reflux, and a pillow between your knees "
+                "keeps your spine straight. Back sleeping is good for your neck and spine if you don't snore, and "
+                "stomach sleeping is the one to avoid, since it twists your neck.", ("choice", "best", "pos", "plain")),
+               (r"stomach|front|belly",
                 "It's the hardest position on your body: lying on your stomach twists your neck and flattens your "
                 "lower back's curve, which can cause aches. If you can't switch, use a very thin pillow or none, and "
                 "a flat pillow under your hips."),
@@ -676,7 +749,10 @@ ASPECTS = [
      "follow": "Is it you or a partner who snores?"},
 
     {"id": "sleep.partner", "kind": "harm",
-     "not": REPORTER,
+     # the user's own symptom wakes the partner ("My legs jerk all night and wake my wife up"): the symptom's row
+     "not": REPORTER + r"|(?:legs?|snor\w*|teeth|grind\w*|kick\w*|jerk\w*|twitch\w*|talk\w*|breathing|gasp\w*"
+                       r"|thrash\w*|toss\w*)(?: \w+){0,6} (?:wake|wakes|waking|woke|keep|keeps|keeping|kept|bother\w*"
+                       r"|disturb\w*) (?:up )?(?:my |our )?(?:partner|husband|wife|boyfriend|girlfriend|spouse|roommate)",
      "ask": r"partner|partner's|husband|wife|boyfriend|girlfriend|spouse|roommate|share (?:a|the|my) bed"
             r"|sharing (?:a|the|my) bed|separate beds|sleep divorce|(?:sleep|sleeping) (?:\w+ )?together",
      "keyed": [(r"hot|warm|cold|cool|temperatures?|thermostat|heat\w*|blankets?|duvets?|covers|sweat\w*|freez\w*",
@@ -702,8 +778,11 @@ ASPECTS = [
 
     {"id": "sleep.stress", "kind": "harm",
      "ask": r"stress|stressed|stressful|anxiety|anxious|worries|worrying|overthink\w*|racing thoughts|nerves|nervous"
-            r"|(?<!should i )(?<!should i be )(?<!need to )(?<!anything to )(?<!something to )(?:worry|worried)"
+            r"|(?<!should i )(?<!should i be )(?<!need to )(?<!anything to )(?<!something to )(?<!how )(?:worry|worried)"
             r"|(?:mind|thoughts|brain|head) (?:\w+ ){0,2}(?:racing|races|race)\b"
+            # "How can I stop my brain from spinning at bedtime?": a busy mind, not a bedtime ask
+            r"|(?:mind|thoughts|brain|head) (?:\w+ ){0,2}(?:spinning|spins|spin|whirring|whirls|whirling|buzzing"
+            r"|churning|going a mile a minute|going round and round|in overdrive)"
             r"|can not (?:stop|switch off|turn off|shut off) (?:thinking|my (?:mind|brain|thoughts))|busy mind"
             r"|(?:mind|brain|head|thoughts) (?:just |still |never )?(?:will not|would not|does not|can not|never)"
             r" (?:shut off|switch off|turn off|shut down|quiet down|slow down|calm down|stop)|(?:overactive|restless)"
@@ -713,7 +792,11 @@ ASPECTS = [
             r"|switch(?:ing)? off"
             r"|(?:turn|turning|shut|shutting) (?:off )?(?:my )?(?:brain|mind)(?: off)?"
             r"|(?:quiet|quieting|calm|calming) (?:down )?(?:my )?(?:mind|brain|thoughts)|unwind",
-     "keyed": [(r"nightmares?|bad dreams?|vivid dreams?|scary dreams?|disturbing dreams?",
+     "keyed": [(r"grind\w*|clench\w*|bruxism",
+                "Very often: stress and anxiety are the most common triggers for grinding or clenching your teeth at "
+                "night, called bruxism, and it tends to flare in tense weeks. Winding down before bed and cutting "
+                "evening caffeine and alcohol help, and a dentist can fit a night guard to protect your teeth."),
+               (r"nightmares?|bad dreams?|vivid dreams?|scary dreams?|disturbing dreams?",
                 "Yes, anxiety is one of the most common nightmare triggers: a stressed brain keeps working through "
                 "worries during REM sleep, so dreams turn vivid and upsetting. Winding down without news or work email, "
                 "writing worries down before bed and regular exercise usually make them less frequent.")],
@@ -766,7 +849,27 @@ ASPECTS = [
                (r"magnesium",
                 "The evidence is weak: magnesium helps some people, mostly those low on it, but studies haven't shown "
                 "a clear benefit for restless legs. Iron is the supplement with real evidence, if a blood test shows "
-                "you're low.")],
+                "you're low."),
+               # folk cures: "Does a bar of soap under the sheets really stop restless legs?"
+               (r"soap|tonic water|quinine|pickle juice|mustard|vinegar",
+                "There's no good evidence for it: the bar of soap under the sheets has never held up in a study, and "
+                "quinine, the bitter part of tonic water, is no longer advised because of its side effects. Stretching, "
+                "a warm bath, cutting evening caffeine and alcohol, and an iron check work better.", ALARM),
+               # "What medication do doctors give for restless legs?"
+               (r"medication\w*|medicines?|meds|drugs?|prescri\w*|pills?|treatments?|treated|treat|cure\w*"
+                r"|gabapentin|pregabalin|ropinirole|pramipexole|requip|mirapex",
+                "Doctors start by topping up low iron, often with tablets or an infusion, and removing triggers like "
+                "caffeine, alcohol and sedating antihistamines. For symptoms most nights, gabapentin or pregabalin "
+                "are now the usual first medicines; dopamine drugs like pramipexole are used less, since they can "
+                "make it worse over time.", ("what", "best", "tip", "pos", "plain", "normal", "amount")),
+               # "Does stretching before bed help restless legs?": a remedy, on a row whose verdict is about harm
+               (r"stretch\w*|massag\w*|baths?|showers?|walk\w*|exercis\w*|yoga|heat|heating pads?|hot water bottles?"
+                r"|cold|ice|compression|socks|foam rollers?|vibrat\w*|elevat\w*|raise my legs|home remed\w*"
+                r"|natural\w*|remed(?:y|ies)",
+                "Yes, for many people: gentle calf and hamstring stretches, a short walk or a warm bath in the "
+                "evening, and massaging your legs all ease the urge, and getting up to move helps when it hits. "
+                "Cutting caffeine and alcohol after lunch helps too, and if it's most nights, ask a doctor to check "
+                "your iron.", ("pos", "plain", "tip", "best", "what"))],
      "yes": "It could be restless legs syndrome: an urge to move your legs, often with a crawling, tingling or aching "
             "feeling, that comes on in the evening or when you lie still and eases when you move. Low iron is a "
             "common cause, so a doctor can check that, and stretching, a warm bath and less caffeine often help.",
@@ -801,8 +904,14 @@ ASPECTS = [
 
     {"id": "sleep.pain", "kind": "harm",
      "ask": r"pain|painful|aches?|aching|sore|arthritis|back hurts|neck hurts|hips? hurts?|cramps?|cramping"
-            r"|restless legs?",
-     "keyed": [(r"cramps?|cramping",
+            r"|restless legs?|stiff (?:neck|back|shoulders?)|crick in (?:my |the )?neck"
+            r"|(?:neck|back|shoulders?|hips?) (?:hurt|hurts|hurting|aches|is sore|feels sore|feel sore)",
+     # "I wake up with a stiff neck every morning. What am I doing wrong?": the pillow or the position
+     "keyed": [(r"necks?",
+                "Usually it's your pillow or position: the pillow should keep your head level with your spine, so "
+                "side sleepers need a thicker, firmer one and back sleepers a thinner one. Avoid sleeping on your "
+                "stomach, which twists your neck, and replace a pillow that's gone flat or lumpy."),
+               (r"cramps?|cramping",
                 "Night leg cramps are common, especially with age: stretch your calves before bed, drink enough "
                 "water during the day, and when one hits, flex your foot up toward your knee and walk around. If "
                 "they happen most nights, a doctor can check your medicines and minerals.")],
@@ -857,7 +966,14 @@ ASPECTS = [
             r"|in (?:my|your|their) (?:40s|50s|60s|70s|80s|forties|fifties|sixties|seventies|eighties)"
             r"|(?:4|5|6|7|8)\d years? old|i am (?:4|5|6|7|8)\d",
      # Early waking in older age ("My mum is 80 and up at five every morning. Is that just getting older?")
-     "keyed": [(r"wak\w* (?:up )?(?:at |around |by |before )?(?:3|4|5|three|four|five)(?: ?am| a m| o clock| in the morning)?(?= |$)"
+     # "Why does my elderly mom nap so much during the day?"
+     "keyed": [(r"naps?|napping|napped|doz(?:e|es|ing) off|dozes|nod(?:s|ding)? off|(?:sleeps?|sleeping) (?:\w+ ){0,2}(?:all"
+                r" day|during the day|in the day|in the afternoons?)",
+                "Daytime napping gets more common with age, because night sleep turns lighter and more broken and the "
+                "body makes up for it by day. A short nap is fine, but long or frequent naps can point to poor night "
+                "sleep, medicines, low mood or a health problem, so mention it to a doctor if it's new.",
+                ("why", "normal", "neg", "plain", "pos", "affect", "blame", "tip")),
+               (r"wak\w* (?:up )?(?:at |around |by |before )?(?:3|4|5|three|four|five)(?: ?am| a m| o clock| in the morning)?(?= |$)"
                 r"|wak\w* (?:up )?(?:so |too |really |very )?early|early (?:riser|waking|wakings)|before (?:dawn|sunrise)"
                 r"|crack of dawn|(?:up|awake) (?:at|by|around) (?:3|4|5)(?: ?am| a m)?(?= |$)",
                 "Yes, it's very common: the body clock runs earlier as we age, so many older people are drowsy by 9 "
@@ -915,7 +1031,8 @@ ASPECTS = [
 
     {"id": "sleep.travel", "kind": "harm",
      "ask": r"jet ?lag\w*|time ?zones?|hotels?|new place|unfamiliar|away from home|first night",
-     "not": r"(?:on|in) (?:a|an|the) (?:plane|flight|airplane|train|bus|car|overnight)|planes?|airplanes?",
+     # social jet lag is the weekend schedule shift: sleep.schedule's
+     "not": r"(?:on|in) (?:a|an|the) (?:plane|flight|airplane|train|bus|car|overnight)|planes?|airplanes?|social jet ?lag",
      "keyed": [(r"hotels?|new place|unfamiliar|away from home|first night",
                 "That's common, and it has a name, the first-night effect: part of your brain stays more alert in "
                 "a new place. Bring something familiar, like your pillow, use earplugs and an eye mask, and keep "
@@ -933,7 +1050,22 @@ ASPECTS = [
     {"id": "sleep.shift_work", "kind": "harm",
      "ask": r"night shifts?|shift work\w*|shifts|work(?:ing)? nights|night work|graveyard shift|rotating shifts?"
             r"|sleep(?:ing)? during the day|day sleep\w*|sleep in the day",
-     "keyed": SHIFT_CELLS[:1],
+     # "Should I sleep right after my night shift or wait until later?"
+     "keyed": [(r"(?:right|straight|as soon as|soon|directly|immediately) (?:\w+ ){0,3}(?:after|when) (?:\w+ ){0,3}"
+                r"(?:shifts?|work|get home|getting home)|(?:wait|stay up|staying up) (?:\w+ ){0,3}(?:until|till)"
+                r"|(?:morning|afternoon) or (?:\w+ ){0,2}(?:afternoon|evening)",
+                "Sleep soon after you get home: going to bed within an hour or two of the shift, in a dark, cool room, "
+                "gives you the longest, deepest block, while staying up into the afternoon usually cuts it short. If "
+                "one block doesn't last, split it: 4 to 5 hours after the shift and a nap before the next one.",
+                ("pos", "plain", "choice", "pick", "best", "tip", "neg", "normal", "amount")),
+               # "I've worked nights for years. Is it bad for my health in the long run?"
+               (r"health\w*|unhealthy|long (?:term|run)|cancer|diabetes|heart|weight|lifespan|life expectancy"
+                r"|shorten\w*|(?:health )?risks?|damag\w*",
+                "Working nights for years does take a toll: it's linked to higher risks of weight gain, type 2 "
+                "diabetes, heart disease and stomach problems, mostly because your body clock never fully adjusts and "
+                "sleep stays short. A fixed sleep block, regular meals instead of grazing all night, daylight on days "
+                "off and a yearly check-up cut the risk.",
+                ("neg", "affect", "plain", "pos", "normal", "what", "why", "blame", "quit"))] + SHIFT_CELLS[:1],
      "yes": "Very likely: night shifts work against your body clock, which wants you awake in daylight, so day sleep "
             "is usually shorter and lighter. Blackout curtains, earplugs, sunglasses on the way home and the same "
             "sleep times on days off help most.",

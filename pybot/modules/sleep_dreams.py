@@ -82,7 +82,9 @@ _BY_ID = dict((a.id, a) for a in ASKS)
 # Asks about something other than what the dream means beat its theme: "My grandma says dreams of teeth
 # falling out mean someone will die. Is that a belief in other cultures too?", "I keep dreaming I'm flying.
 # Can I learn to control it?"
-_OWN = [a for a in ASKS if a.id in ("dreams.lucid", "dreams.journal", "dreams.cultures", "dreams.theories",
+_OWN = [a for a in ASKS if a.id in ("dreams.die_myth", "dreams.landing", "dreams.journal_blank", "dreams.lucid",
+                                    "dreams.journal",
+                                    "dreams.cultures", "dreams.theories",
                                     "dreams.future", "dreams.recall", "dreams.food", "dreams.blind", "dreams.colour",
                                     "dreams.length", "dreams.faces")]
 
@@ -112,6 +114,11 @@ class SleepDreams(object):
         if not DREAM.search(text) or NOT.search(text):
             return []
         focus = turn.focus or text
+        # "I want to try lucid dreaming. Can a dream diary help?": the goal told before the ask is the point,
+        # and the lucid answer covers the journal
+        if _BY_ID["dreams.lucid"].matches(text) and _BY_ID["dreams.journal"].matches(focus):
+            lucid = _BY_ID["dreams.lucid"]
+            return [Candidate(lucid.text, lucid.score, self.name, lucid.id)]
         story = told(turn)
         stop = _STOP.search(focus) is not None
         theme = None

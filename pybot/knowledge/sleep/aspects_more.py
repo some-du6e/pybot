@@ -25,18 +25,57 @@ ASPECTS = [
 
     {"id": "sleep.naps", "kind": "help",
      "amount_for": r"how long|how many minutes|length|when|what time|best time|how late",
-     "ask": r"naps?|napping|napped|power nap\w*|siestas?|doz(?:e|ing) off",
-     "keyed": [(r"(?:[4-9]|1[01])(?: \d\d)? ?(?:pm|p m)|(?:at|around|after|past) (?:[4-9]|four|five|six|seven|eight)"
+     "ask": r"naps?|napping|napped|power nap\w*|siestas?|doz(?:e|ing) off"
+            # "How do I make sure I wake up after 20 minutes?" after "I always oversleep my naps."
+            r"|(?:wake|waking|get|getting) (?:myself )?up (?:\w+ ){0,2}after (?:only )?(?:\d+|ten|fifteen|twenty|thirty)"
+            r" (?:minutes|mins)",
+     "keyed": [# "I always oversleep my naps": how to wake on time, before the length cells
+               (r"oversleep\w* (?:\w+ ){0,3}naps?|overslept (?:\w+ ){0,3}naps?|naps? (?:\w+ ){0,4}(?:oversleep\w*"
+                r"|overslept|turn\w* into|end\w* up (?:being )?(?:hours|two hours|too long)|last\w* (?:for )?hours)"
+                r"|(?:wake|waking|get|getting) (?:myself )?up (?:\w+ ){0,2}after (?:only )?(?:\d+|ten|fifteen|twenty"
+                r"|thirty) (?:minutes|mins)|(?:sleep|sleeping|slept) (?:through|past) (?:my |the )?nap alarm",
+                "Set an alarm for about 25 minutes, which allows 5 to drift off, and put it out of reach so you have to "
+                "get up to stop it. Nap sitting up on the sofa rather than in bed, with a little light in the room, "
+                "or drink a coffee right before: it kicks in after about 20 minutes and helps you surface.",
+                ("tip", "pos", "plain", "neg", "normal", "why", "best", "amount", "quit")),
+               # "Is it safe to nap in my car on my lunch break?"
+               (r"(?:in|inside) (?:my |the |your |a |our )?(?:car|truck|van|vehicle)|car naps?|(?:car|truck|van) (?:\w+ )?naps?",
+                "It's fine if you're parked somewhere safe and legal: lock the doors, crack a window or run the air "
+                "with the engine off rather than idling, recline the seat and set an alarm for 15 to 20 minutes. Give "
+                "yourself a few minutes to wake up fully before you drive.",
+                ("pos", "plain", "neg", "normal", "tip", "best")),
+               # "After a bad night, is it better to nap or just go to bed early?"
+               (r"naps?(?: \w+){0,6} or (?:\w+ ){0,4}(?:(?:go|going|get|getting) to (?:bed|sleep) (?:early|earlier)|early"
+                r" nights?|bed early|sleep early|(?:an )?early bedtime|earlier bedtime)|(?:bed early|early nights?"
+                r"|early bedtime|to bed earlier)(?: \w+){0,6} or (?:\w+ ){0,4}naps?",
+                "If you can only pick one, go to bed early: an extra 30 to 60 minutes tonight pays back a short night "
+                "without denting the next one. A 20-minute nap before 3 p.m. is fine too if you're struggling, but a "
+                "long or late nap makes it harder to fall asleep at bedtime.",
+                ("choice", "pick", "best", "pos", "plain", "tip")),
+               (r"(?:[4-9]|1[01])(?: \d\d)? ?(?:pm|p m)|(?:at|around|after|past) (?:[4-9]|four|five|six|seven|eight)"
                 r"(?! hours?| minutes?| mins?)(?: o clock)?|late (?:afternoon|in the day|in the evening)|in the evening"
                 r"|evening naps?|after (?:work|dinner|school)|late naps?",
                 "Late naps are the ones that cost you at night: after about 3 p.m. a nap eats into the sleep drive you "
                 "need at bedtime, so you lie awake later. If you're wiped out after work, cap it at 10 to 20 minutes, "
                 "or have an earlier night instead.", ("neg", "pos", "plain", "normal", "cause", "tip", "quit")),
-               (r"at work|work|office|lunch break|my break|job|shift",
+               # "Is it unprofessional to nap at my desk?": it depends on the workplace, not a plain yes
+               (r"(?:unprofessional|professional|rude|lazy|frowned upon|looks? bad|embarrass\w*|appropriate|acceptable"
+                r"|allowed|get in trouble|fired|weird)(?: \w+){0,12} (?:work|office|desk|job|boss|manager|coworkers?"
+                r"|colleagues?|cubicle|break ?rooms?|staff ?rooms?)|(?:work|office|desk|job|boss|manager|coworkers?"
+                r"|colleagues?|cubicle|break ?rooms?|staff ?rooms?)(?: \w+){0,8}"
+                r" (?:unprofessional|rude|lazy|frowned upon|looks? bad|embarrass\w*|appropriate|acceptable|allowed"
+                r"|get in trouble|fired|weird)",
+                "It depends on your workplace: in many offices a quick lunch-break nap is accepted, and some companies "
+                "even have nap rooms, but elsewhere it can look bad, so check the norms or ask your manager. Napping in "
+                "your car or a quiet room keeps it private, with an alarm set for 10 to 20 minutes.",
+                ("pos", "plain", "neg", "normal", "tip", "affect", "blame", "choice")),
+               (r"at work|work|office|lunch break|lunch ?time|lunch|my break|job|shift|desk|cubicle|coworkers?|colleagues?",
                 "Yes, a 10 to 20 minute nap on your break can sharpen your focus for the afternoon, as long as your "
                 "workplace is fine with it. Set an alarm so you don't slip into deep sleep, and if you can't nap, a "
                 "short walk outside works well too.", ("pos", "plain", "neg", "tip", "normal")),
-               (r"athletes?|performance|sports?|training|recovery|workouts?",
+               (r"athletes?|performance|sports?|training|recovery|workouts?|game days?|matchdays?|race days?"
+                r"|(?:before|after|ahead of) (?:a |an |the |my |our |tonight s |big )*(?:games?|match|matches|race|meet"
+                r"|competition|tournament|fight|bout)|competitions?|tournaments?",
                 "Yes, naps help athletes: a 20 to 30 minute nap improves alertness, reaction time and recovery, "
                 "especially after a short night or before an evening session. Keep it before mid-afternoon so it "
                 "doesn't cut into night sleep, which matters most.", ("pos", "plain", "cause", "tip", "why")),
@@ -68,8 +107,8 @@ ASPECTS = [
      "follow": "How are you sleeping at night?"},
 
     {"id": "sleep.routine", "kind": "help",
-     "amount_for": r"how long (?:\w+ ){0,4}(?:routine|ritual|wind(?:ing)? down)|how (?:much time|many minutes)"
-                   r" (?:\w+ ){0,4}(?:routine|ritual|wind(?:ing)? down)",
+     "amount_for": r"how long (?:\w+ ){0,6}(?:routine|ritual|wind(?:ing)? down)|how (?:much time|many minutes)"
+                   r" (?:\w+ ){0,6}(?:routine|ritual|wind(?:ing)? down)",
      "amount": "About 30 to 60 minutes is enough: start at the same time each night, dim the lights and put screens "
                "away, then do one or two calm things, like a warm shower, reading or gentle stretching. Keeping the "
                "same order matters more than the length.",
@@ -121,7 +160,9 @@ ASPECTS = [
             "body-scan meditation work well too."},
 
     {"id": "sleep.exercise", "kind": "help",
-     "ask": r"exercis\w*|work(?:ing)? out|workouts?|gym|running|runs?|jog\w*|yoga|stretch\w*|walk\w*|physical activity"
+     # "in the long run" is an idiom, not a run
+     "ask": r"exercis\w*|work(?:ing)? out|workouts?|gym|running|(?<!long )runs?|jog\w*|yoga|stretch\w*|walk\w*"
+            r"|physical activity"
             r"|active|sports?|training|lifting weights|cardio|swimming",
      "keyed": [(r"(?:exercis\w*|work(?:ing)? out|workouts?|gym|running|run|jog\w*|training|cardio|lifting) (?:late"
                 r"|at night|in the evening|in the evenings|before bed|before bedtime|after dinner|close to bed\w*"
@@ -183,6 +224,7 @@ ASPECTS = [
 
     {"id": "sleep.schedule", "kind": "help",
      "ask": r"(?:sleep|sleeping) schedules?|schedule|same time|consisten\w*|regular (?:bedtime|hours|times|schedule)"
+            r"|(?:a |the )(?:set|fixed) (?:wake ?up |waking |bed ?)?times?|social jet ?lag"
             r"|weekends?|sleep in|sleeping in|lie ins?|body clock|internal clock|sleep pattern\w*|sleep routine"
             r"|night owl|early bird|(?:stay|stays|stayed|staying) up late|irregular|fix my sleep|reset my sleep|sleep debt"
             r"|catch(?:ing)? up on sleep",
@@ -194,10 +236,37 @@ ASPECTS = [
                 "clock ends up back where it was, or worse. Moving bedtime and wake-up time 15 to 30 minutes earlier "
                 "each day, with bright light every morning, resets it more reliably.",
                 ("pos", "plain", "normal", "tip", "best", "affect", "neg", "why")),
+               (r"social jet ?lag",
+                "Social jet lag is the body-clock shift you get from a different schedule at weekends: staying up and "
+                "sleeping in a few hours later, then getting up early on Monday, is like flying across a couple of time "
+                "zones every week. Keeping your wake-up time within an hour of usual all week prevents it.", ALARM),
                (r"sleep(?:ing)? in|slept in|lie ins?",
                 "Sleeping in shifts your body clock later, a kind of social jet lag, so you feel off the rest of the "
                 "day, and a long lie-in can wake you out of deep sleep, which leaves you groggy. Keeping your wake-up "
                 "time within about an hour of usual avoids both.", ("why",)),
+               # "Is it better to wake at the same time every day or whenever I wake up naturally?"
+               (r"natural\w*|on (?:my|your|its|their) own|without (?:an |the |my |a )?alarms?|no alarms?"
+                r"|when(?:ever)? (?:i|you|my body) (?:\w+ )?wakes?|when(?:ever)? (?:i am|i feel|you feel|you are) ready",
+                "A fixed wake-up time is better for most people: it anchors your body clock, so you get sleepy at the "
+                "same time each night. Waking without an alarm is a good sign you're sleeping enough, so the ideal is "
+                "a set time you reach naturally; if your natural wake-up keeps drifting later, set the alarm and get "
+                "morning light.", ("choice", "pick", "best", "pos", "plain", "neg")),
+               # one late night: "I'm at a wedding until 2am Saturday. How do I keep my schedule from getting wrecked?"
+               (r"(?:out|party\w*|dancing|celebrat\w*) (?:\w+ ){0,3}(?:until|till|til|past) (?:\d+|one|two|three|four"
+                r"|midnight)|(?:one|a|the|this|that) late night|night out|late (?:party|wedding|concert|event|dinner)"
+                r"|(?:wedding|party|concert|festival|new year\w*|reception|gala|prom|bachelor\w*|hen do|stag do|gig)"
+                r"(?: \w+){0,8} (?:late|until|till|midnight|\d+ ?am)",
+                "One late night won't wreck it if you protect the morning after: get up within an hour or two of your "
+                "usual time, get daylight soon after, and if you're dragging, take a 20-minute nap before 3 p.m. Then "
+                "go to bed at your normal time, and you're back on track the next day.",
+                ("tip", "pos", "plain", "neg", "normal", "best", "affect", "blame", "quit")),
+               # "Can you catch up on lost sleep over the weekend?": partly
+               (r"(?:catch|catching|caught|make|making|made) up (?:on |for )?(?:\w+ ){0,3}(?:sleep|rest)|lost sleep"
+                r"|sleep debt|sleep deficit|(?:repay|pay back|pay off|bank|banking) (?:\w+ ){0,2}sleep",
+                "Partly: a weekend lie-in pays back some of a short week and eases the daytime sleepiness, but it "
+                "doesn't fully undo the effects of short weeknights on focus and health, and sleeping in late shifts "
+                "your body clock, so Monday feels worse. A bit more sleep every weeknight works better.",
+                ("pos", "plain", "neg", "normal", "affect", "why", "best", "what")),
                (r"weekends?|sleep in|sleeping in|lie ins?|catch(?:ing)? up on sleep|sleep debt",
                 "An extra hour now and then is fine, but sleeping in much longer shifts your body clock and makes "
                 "Monday mornings harder, so keep your wake-up time within about an hour. If you're short on sleep, an "
@@ -208,6 +277,23 @@ ASPECTS = [
                 "day, weekends included, for example 10:30 p.m. to 6:30 a.m. Keeping it consistent matters more "
                 "than the exact hours, because it keeps your body clock steady.",
                 ("what", "best", "amount", "tip", "plain", "pos", "normal")),
+               # "Is it better to go to bed early and wake early, or stay up late and sleep in?"
+               (r"(?:early bird|early riser|early to bed|(?:go|going) to bed early|bed early|sleep early|wak\w* (?:up )?early)"
+                r"(?: \w+){0,8} or (?:\w+ ){0,4}(?:late|night owl)|(?:night owl|stay\w* up late|(?:go|going) to bed late"
+                r"|bed late|sleep late)(?: \w+){0,8} or (?:\w+ ){0,4}early",
+                "Neither is healthier in itself: what matters is getting 7 to 9 hours at the same times every day, in "
+                "step with your natural body clock. Early hours fit most work and school schedules, though, so if "
+                "you have to be up early, going to bed early is the easier way to get enough sleep.",
+                ("choice", "best", "pos", "plain", "neg", "normal")),
+               # "Is it unhealthy to be a night owl?", "Is going to bed late bad if I still get 8 hours?"
+               (r"(?:night owls?|late sleepers?|late chronotypes?|(?:go|going|goes) to (?:bed|sleep) (?:really |very |so )?late"
+                r"|late bedtimes?)(?: \w+){0,8} (?:unhealthy|healthy|healthier|health|bad|worse|harmful|dangerous|die|dying"
+                r"|lifespan|risks?|okay|ok|fine|wrong)|(?:unhealthy|healthy|bad|harmful|dangerous|wrong)(?: \w+){0,6}"
+                r" (?:night owls?|late sleepers?|(?:go|going|goes) to (?:bed|sleep) (?:really |very |so )?late)",
+                "Being a night owl isn't unhealthy in itself: it's largely genetic, and late sleepers who get 7 to 9 "
+                "hours on a steady schedule do fine. The trouble comes when work or school forces early alarms and you "
+                "run short on sleep, so keep the same hours every day and get daylight soon after you wake.",
+                ("neg", "normal", "plain", "pos", "affect", "blame", "best", "why")),
                (r"night owl|stay(?:ing)? up late|later",
                 "Night owls can shift earlier, slowly: move your wake-up time 15 minutes earlier every few days, get "
                 "bright light right after waking, and dim the lights and put screens away in the evening. Keep the "
@@ -230,8 +316,20 @@ ASPECTS = [
 
     # "An hour of sleep before midnight is worth two after": the myth, told in the context or the ask
     {"id": "sleep.midnight_myth", "kind": "help",
+     # also the clock-time question behind it: "Does it matter what time I go to bed as long as I get 8 hours?",
+     # "Is going to bed at midnight worse than 10pm if I sleep the same hours?"
      "ask": r"(?:before|after) midnight (?:\w+ ){0,4}(?:worth|counts?|equals?|better|twice|double)"
-            r"|(?:worth|counts? (?:as|for)|equals?|as good as) (?:two|double|twice)",
+            r"|(?:worth|counts? (?:as|for)|equals?|as good as) (?:two|double|twice)"
+            r"|(?:matter|matters|difference) (?:\w+ ){0,3}(?:what time|when) (?:i|you|we|people) (?:go to bed|go to sleep"
+            r"|sleep|fall asleep|turn in)|(?:what time|when) (?:i|you|we) (?:go to bed|go to sleep|fall asleep) (?:\w+ ){0,3}"
+            r"(?:matter|matters)|(?:bed|sleep|sleeping|asleep) (?:\w+ ){0,3}(?:midnight|\d+ ?(?:am|pm)|\d+|one|two|late)"
+            r"(?: \w+){0,3} (?:worse|better|healthier|as good|as healthy) (?:than|as)"
+            r"|(?:late|early|later|earlier) bedtimes? (?:\w+ ){0,2}(?:worse|better|healthier) than",
+     "keyed": [(r"matter|matters|difference|worse|better|healthier|as good|as healthy",
+                "Less than people think: the total hours and a steady schedule matter most, so midnight to 8 is about as "
+                "restful as 10 to 6 if it fits your body clock and you keep it every day. A late bedtime only hurts "
+                "when an early alarm cuts it short, so you end up with fewer hours.",
+                ("neg", "pos", "plain", "normal", "affect", "what", "why", "best", "choice", "amount"))],
      "yes": "Not literally: no hour is worth two. There's a grain of truth, though: deep sleep comes mostly in the "
             "first few hours, so a regular bedtime around 10 to 11 p.m. that fits your body clock tends to feel more "
             "restful than a late or shifting one.",
@@ -306,7 +404,7 @@ ASPECTS = [
             r"|wak(?:e|es|ing) (?:in the night|during the night|at (?:\d+|three|four|two) ?(?:am|a m)?|several times)"
             r"|woke up (?:at|in the middle|during)|(?:2|3|4) ?am|(?:2|3|4) a m|stay(?:ing)? asleep|keep waking"
             r"|wak(?:e|es|ing) up (?:a few|a couple of|two|three|four|several|many|multiple|\d+) times"
-            r"|times (?:a|per|each|every) night"
+            r"|times (?:a|per|each|every) night|(?:once|twice)(?: or (?:twice|two|three|more))? (?:a|per|each|every) night"
             r"|middle of the night|(?:can not|unable to|hard to|trouble) (?:get(?:ting)?|go(?:ing)?|fall(?:ing)?)"
             r" back (?:to sleep|asleep)|fall back asleep|go back to sleep|get back to sleep",
      "keyed": [(r"(?:get(?:ting)?|go(?:ing)?|fall(?:ing)?|drift(?:ing)?|drop(?:ping)?) back (?:to sleep|asleep|off)"
@@ -343,7 +441,10 @@ ASPECTS = [
             r"|(?:what time|when) (?:should|do) (?:i|we|you|people) (?:wake|get up)"
             r"|(?:wak(?:e|ing)|get(?:ting)? up|ris(?:e|ing)) (?:up )?(?:at |by )?(?:[4-6]|four|five|six)(?: ?(?:am|a m"
             r"|o'?clock))? (?:\w+ ){0,4}(?:productiv\w*|successful|healthier|disciplin\w*)|early risers?"
-            r"|(?:5|five) ?am club",
+            r"|(?:5|five) ?am club"
+            r"|(?:sounds?|tones?|noises?|ringtones?|songs?|music|tunes?) (?:\w+ ){0,2}to wake (?:up )?to"
+            r"|wak(?:e|ing) (?:up )?to (?:a |an |the |my |some |soft |gentle |loud )?(?:music|songs?|radio|beep\w*"
+            r"|buzz\w*|sounds?|tones?|birdsong|chimes?|nature sounds)",
      # "How long until an earlier alarm feels normal?": the body clock shifts by minutes a day
      "keyed": [(r"(?:get|getting) used to|adjust\w* to|adapt\w* to|(?:how long|how many (?:days|weeks)) (?:\w+ ){0,6}"
                 r"(?:earlier|new (?:wake|alarm|schedule|time))",
@@ -389,7 +490,7 @@ ASPECTS = [
                 "time, so your body starts waking before the sound goes off and you feel less groggy. They're "
                 "especially useful on dark winter mornings.", ALARM),
                (r"alarm (?:sounds?|tones?|noises?|ringtones?|songs?|music|tunes?|clocks?)|(?:sounds?|tones?|noises?"
-                r"|ringtones?|songs?|music|tunes?) (?:to wake (?:up )?to|for (?:my |an |the |a )?alarm|as (?:my |an "
+                r"|ringtones?|songs?|music|tunes?) (?:(?:\w+ ){0,2}to wake (?:up )?to|for (?:my |an |the |a )?alarm|as (?:my |an "
                 r"|the |a )?alarm)|(?:gentle|soft|loud|quiet|gradual|natural|vibrating|harsh|annoying|beeping|musical"
                 r"|buzzing|blaring|ringing|music|song|radio) alarms?|(?:best|good|better|right|kind of|type of|sort of"
                 r"|which|what) alarms?|alarm (?:to use|should)|wak(?:e|ing) (?:up )?to (?:a |an |the |my |some |soft "
@@ -407,11 +508,15 @@ ASPECTS = [
     # A morning routine: what to do first, how long it should take, is it worth having. Wake-up times and
     # alarms are sleep.morning's, morning workouts the fitness entries'.
     {"id": "sleep.morning_routine", "kind": "help",
-     "ask": r"morning routines?|first (?:thing )?(?:to do )?(?:in the morning|when (?:i|you) (?:wake|get up)|after (?:i |you )?"
+     "ask": r"(?:make|making|made) (?:my|the|your|our) beds?|morning routines?|first (?:thing )?(?:to do )?(?:in the morning|when (?:i|you) (?:wake|get up)|after (?:i |you )?"
             r"(?:wake|waking|get up|getting up))|start (?:my|the|your) (?:day|mornings?)|(?:good|better|productive|healthy|healthier"
             r"|calm|calmer) mornings?",
      "amount_for": r"how long|how much time|how many minutes",
-     "keyed": [(r"wak(?:e|ing) up (?:early|earlier|on time)|(?:trouble|hard|difficult|struggl\w*) (?:time )?(?:with )?"
+     "keyed": [(r"(?:make|making|made) (?:my|the|your|our) beds?",
+                "Yes, it's a good habit: it takes a minute, gives you a small win to start the day and makes the room "
+                "calmer to come back to at night. If you like, throw the covers back for 10 minutes first so the "
+                "sheets air out."),
+               (r"wak(?:e|ing) up (?:early|earlier|on time)|(?:trouble|hard|difficult|struggl\w*) (?:time )?(?:with )?"
                 r"(?:waking|getting up)|get(?:ting)? up (?:early|earlier)|not a morning person|night owl",
                 "Start by fixing your wake-up time, weekends included, and put the alarm across the room so you have "
                 "to get up. Then open the curtains or step outside for daylight, drink a glass of water, stretch for a "
@@ -497,11 +602,22 @@ ASPECTS = [
             "it's a day to skip long drives. Then go to bed a little early tonight."},
 
     {"id": "sleep.waking_tired", "kind": "harm", "tired": True,
-     "ask": r"wak(?:e|es|ing) up (?:tired|exhausted|groggy|feeling tired|still tired)|still tired|tired (?:all the time"
+     "ask": r"wak(?:e|es|ing) up (?:tired|exhausted|groggy|feeling tired|still tired)|still tired"
+            r"|(?:tired|exhausted|sleepy|drained|fatigued|wiped out|groggy|worn out) (?:\w+ ){0,2}no matter how"
+            r"|no matter how (?:much|long|many hours) (?:i |you )?(?:sleep|slept|rest)"
+            r"|(?:tired|exhausted|sleepy|drained|fatigued|wiped out) (?:even though|even when|even if|despite|though"
+            r"|although)|tired (?:all the time"
             r"|even after|after sleeping|in the morning|every morning|during the day|all day)|always tired|groggy"
             r"|grogginess|not (?:feel(?:ing)? )?rested|unrefreshed|feel(?:ing)? rested|refreshed|daytime sleepiness"
             r"|always sleepy|sleepy (?:all the time|all day|during the day|in the day|at work)"
-            r"|(?:daytime|day time) (?:tiredness|drowsiness|fatigue)",
+            r"|(?:daytime|day time) (?:tiredness|drowsiness|fatigue)"
+            # "I get a full 8 hours but I'm still exhausted", "Exhausted even after 9 hours of sleep"
+            r"|(?:still|always|constantly) (?:so |really |very )?(?:exhausted|drained|fatigued|sleepy|wiped out|worn out"
+            r"|knackered|shattered|wrecked)"
+            r"|(?:7|8|9|10|seven|eight|nine|ten)(?: or (?:8|9|10|eight|nine|ten))? (?:\w+ )?hours?(?: \w+){0,8} (?:tired"
+            r"|exhausted|drained|fatigued|sleepy|wiped out|worn out|no energy)"
+            r"|(?:tired|exhausted|drained|fatigued|sleepy|wiped out|worn out) (?:\w+ ){0,3}(?:even )?after (?:\w+ ){0,2}"
+            r"(?:7|8|9|10|seven|eight|nine|ten|a full|a whole|a good)",
      "why": "Usually it's sleep quality rather than quantity: alcohol, a warm or noisy room, a late heavy meal or an "
             "irregular schedule keep sleep shallow, and waking mid-cycle makes you groggy. If you snore loudly or "
             "feel worn out every day, ask a doctor about sleep apnea, anemia or thyroid problems.",
@@ -513,6 +629,8 @@ ASPECTS = [
             "rule out sleep apnea, anemia or thyroid problems."},
 
     {"id": "sleep.oversleeping", "kind": "harm", "tired": True,
+     # "My naps keep turning into two hours. How do I stop oversleeping?" is sleep.naps's
+     "not": r"naps?|napping|napped",
      "ask": r"sleep(?:ing)? too much|oversleep\w*|overslept|too much sleep|sleep(?:ing)? (?:for )?(?:10|11|12|13|14"
             r"|ten|eleven|twelve) hours|sleep(?:ing)? all day|sleeping a lot|sleep so much",
      "yes": "Now and then it's fine, especially if you're catching up, but regularly needing more than 9 to 10 hours "
@@ -628,7 +746,8 @@ ASPECTS = [
      "ask": r"why (?:is|are) (?:good |enough |quality )?(?:sleep|sleeping|getting enough sleep|rest)"
             r"|why do (?:we|people|humans|you|i|our bodies|animals) (?:even |really |actually )?"
             r"(?:need (?:to )?)?"
-            r"sleep|(?:importance|benefits?|purpose|point) of (?:good |enough |quality )?sleep|how important is sleep"
+            r"sleep|(?:importance|benefits?|purpose|point|advantages?) of (?:getting )?(?:a )?(?:good |enough |quality |proper "
+            r"|deep |more |regular )?(?:night'?s )?(?:sleep|sleeping)|how important is sleep"
             r"|is sleep (?:so |really |that )?important|what does sleep do|sleep deprivation|lack of sleep"
             r"|not (?:getting|get) enough sleep|sleep deprived|(?:if|when) (?:you|we|i|people|someone)"
             r" (?:do not|does not|did not|can not|never|stop) (?:get (?:enough )?)?sleep|all nighters?"
@@ -744,7 +863,8 @@ ASPECTS = [
 
     {"id": "sleep.causes", "kind": "harm", "general": True,
      "ask": r"what (?:could|might|may|would|can|is|are) (?:be )?(?:causing|the cause|the causes|the reason"
-            r"|the reasons|behind)|(?:common |main |usual |possible |typical )?causes? (?:of|for) (?:it|this|that|my"
+            r"|the reasons|behind)|what (?:could|might|may|would) (?:be|have gone) wrong|what is (?:going )?wrong"
+            r"|whats wrong|(?:common |main |usual |possible |typical )?causes? (?:of|for) (?:it|this|that|my"
             r"|insomnia|poor sleep|bad sleep|sleepless\w*|sleep problems?|trouble sleeping|not sleeping)"
             r"|what causes|why (?:can i not|can not i|am i not able to|do i (?:have|struggle|find it)|am i having"
             r"|is it (?:so )?hard (?:for me )?to) (?:\w+ )?(?:sleep|fall asleep|stay asleep|get to sleep)"

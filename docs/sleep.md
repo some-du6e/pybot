@@ -87,3 +87,18 @@ normal schedule, the optimal bedtime, bedroom tips, naps, dreams, wake-up time.
 - Kids' melatonin and teens' sleep need live in `pybot/knowledge/sleep/melatonin.py` (sleep_aspects skips kids).
 - `modules/enough.py`: "hurt / harm / damage / dangerous" asks get the sleep-hours verdict (not steps or water), and
   long-run health asks name the costs of short nights.
+
+## Task #826, third pass (landing parked/sleep-narrow)
+
+- parked/L1z-w3 (L7z-w2's landing of parked/sleep-narrow plus L1z-w3's cells), rebased on main 2026-11-18: dev +0.066
+  (2 changed), val +0.011 (1 changed, the siesta amount ask). Still short of the val bar.
+- On top, each tested on invented asks, and together they changed 0 dev and 0 val replies: pronoun asks take the
+  context row at 0.70 (`SCORE_POINTED`, so "I've started magnesium at bedtime. Does it help?" beats a nutrient fact),
+  bedroom degrees in the gate and "what temperature" read as an amount ask, a night-shift long-term health cell,
+  "in the long run" is not running, `dreams.everyone`, `sleep.insomnia_signs` (insomnia against a bad night passes the
+  comparison gate), "benefits of a good night's sleep" reaches `sleep.importance`, dream asks skip the general
+  poor-sleep rows, and 13 "tired, could it be X?" causes in `pybot/knowledge/health/fatigue_more.py`.
+- So hidden Sleep prompts are answered by existing cells none of this touches. A val gain needs better wording in the
+  cells the dev topics' rows give for other kinds of ask, or a fallback where the module goes silent today: an ask that
+  names a row with no cell for its kind ("white noise machine ... sleep through traffic?" names `sleep.noise`, which
+  has no pos cell) makes `find()` return nothing.

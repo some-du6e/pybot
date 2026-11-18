@@ -108,7 +108,7 @@ NEAR_MISSES = [
     "I have a dream of becoming a doctor. How do I start?",
     "What's a good bedtime story for adults?",
     "I stayed up late studying. Any tips for the exam?",
-    "Do you think I should nap or just go to bed early?",
+    "Do you think I should nap or meditate on my lunch break?",
     "How many hours a week should I work out?",
     "Is it okay to drink coffee in the afternoon?",
 ]

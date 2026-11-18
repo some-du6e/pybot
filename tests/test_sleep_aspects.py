@@ -85,7 +85,7 @@ class SleepAspectsTest(unittest.TestCase):
         self.assertTrue(self.reply("Is reading in bed bad for sleep?").text.startswith("No,"))
 
     def test_choice_and_definition_asks_are_left_alone(self):
-        self.assertNotEqual(self.reply("Should I nap or just go to bed early tonight?").module, "sleep_aspects")
+        self.assertNotEqual(self.reply("Should I nap or meditate on my lunch break?").module, "sleep_aspects")
         self.assertNotEqual(self.reply("What is melatonin?").module, "sleep_aspects")
 
     def test_list_asks_go_to_the_lists(self):

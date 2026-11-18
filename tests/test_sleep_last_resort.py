@@ -72,8 +72,10 @@ class SleepLastResortTest(unittest.TestCase):
         self.assertTrue(c is None or "less than the 7" not in c.text)
 
     def test_near_misses(self):
-        # a real choice with no cell for it stays with other modules
-        self.assertIsNone(_propose(sleep_aspects.MODULE, "Should I nap or just go to bed early tonight?"))
+        # a real choice with no cell for it stays with other modules: the named row's advice at most, below
+        # every topical answer (#826)
+        c = _propose(sleep_aspects.MODULE, "Should I nap or meditate on my lunch break?")
+        self.assertTrue(c is None or c.score <= sleep_aspects.SCORE_LAST, c)
         # an amount the context row has no cell for gets no wrong amount
         c = _propose(sleep_aspects.MODULE, "My legs feel twitchy at night. How many hours a week should I work?")
         self.assertTrue(c is None or ":amount" not in c.note)

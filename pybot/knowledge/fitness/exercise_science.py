@@ -41,8 +41,9 @@ ENTRIES = [
      "any": ["get tired", "gets tired", "feel tired", "getting tired", "get exhausted", "get worn out", "run out of energy",
              "tire out", "tired out", "muscle fatigue", "muscles fatigue", "fatigue"],
      "also": [_WHY, _ACTIVE],
+     # "tired and run down" is worn out, not a run
      "not": ["all the time", "every day", "always tired", "after eating", "after lunch", "in the afternoon", "sleep",
-             "dog", "dogs", "cat", "cats", "baby", "pregnan*", "work", "job"],
+             "dog", "dogs", "cat", "cats", "baby", "pregnan*", "work", "job", "run down", "winter"],
      "answers": ["Muscles tire when they use up their quick energy stores and build up waste faster than your blood "
                  "can clear it, and in hard efforts they also run short of oxygen. Rest, water and food refill the "
                  "energy, and regular training lets your heart and muscles work longer before you tire."]},

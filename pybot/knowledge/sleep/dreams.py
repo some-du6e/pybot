@@ -89,7 +89,8 @@ THEMES = [
              "left out or let down, not a sign that it's happening. They often show up when you feel less connected "
              "or more stressed than usual."},
     {"id": "dreams.ex",
-     "theme": r"my ex|an ex|ex (?:boyfriend|girlfriend|husband|wife|partner)|former (?:partner|boyfriend|girlfriend)",
+     "theme": r"(?:my|an|your|his|her|their|our) ex(?:es)?|exes|ex (?:boyfriend|girlfriend|husband|wife|partner)"
+              r"|former (?:partner|boyfriend|girlfriend)|old (?:flame|boyfriend|girlfriend)",
      "text": "Dreaming about an ex is very common and rarely means you want them back: it usually reflects unfinished "
              "feelings, a lesson from that relationship, or something in your current life that echoes it."},
     {"id": "dreams.pregnancy",
@@ -151,7 +152,32 @@ THEMES = [
 ]
 
 ASKS = [
-    {"id": "dreams.lucid",
+    # "Is it true that if you hit the ground in a falling dream you die?", "Why do I always wake up right
+    # before I land?": the myth and the jolt, whatever theme the rest of the sentence tells
+    {"id": "dreams.die_myth", "score": 0.74,
+     "ask": r"die (?:in real life|for real|in your sleep|in real)|(?:if|when) you die in (?:a |your )?dreams?"
+            r"|(?:die|dying|died) in (?:a |your |my )?dreams? (?:\w+ ){0,3}(?:real life|for real|die)"
+            r"|(?:hit|hitting|hits|land|landing|lands) the (?:ground|bottom|floor) (?:\w+ ){0,6}(?:die|dies|dead|death"
+            r"|kill\w*)",
+     "text": "No, that's a myth: plenty of people dream they hit the ground, or even die, and wake up fine. Most "
+             "falling dreams end just before you land because the shock jolts you awake, often with a twitch called "
+             "a hypnic jerk, which is likely how the story caught on."},
+    {"id": "dreams.landing", "score": 0.74,
+     "ask": r"(?:hit|hitting|hits|land|landing|lands|reach|reaching) the (?:ground|bottom|floor)|before (?:i|you|we)"
+            r" (?:hit|land)",
+     "text": "The shock of falling in the dream jolts you awake, often with a twitch called a hypnic jerk, so most "
+             "people surface just before they land. Some do dream they hit the ground and wake up fine, so the old "
+             "idea that landing would kill you is only a myth."},
+    # "I started a dream journal but most mornings I remember nothing. Is that normal?"
+    {"id": "dreams.journal_blank", "score": 0.74,
+     "ask": r"(?:can not|cannot|do not|never|barely|hardly|rarely|seldom|not) (?:\w+ ){0,2}(?:remember\w*|recall\w*)"
+            r"|(?:remember|recall) (?:nothing|anything)|nothing to (?:write|record|jot)|blank (?:pages?|mornings?)"
+            r"|(?:forget|forgot|forgotten) (?:them |it |everything |it all )?(?:by|before)",
+     "also": r"journal\w*|diar(?:y|ies)|notebooks?|logs?|writ\w*|jot\w*|record\w*",
+     "text": "That's normal at first: everyone dreams several times a night, but recall builds with practice over a "
+             "week or two. Write something every morning, even just a feeling or 'nothing', lie still for a minute "
+             "before you move, and tell yourself as you drift off that you'll remember."},
+    {"id": "dreams.lucid", "score": 0.74,
      "ask": r"lucid|control (?:\w+ ){0,2}(?:dreams?|dreaming)|control what (?:i|you|we) dream\w*|(?:know|aware|realiz\w*"
             r"|realis\w*) (?:that )?(?:i am|you are|we are) dreaming",
      "text": "To try lucid dreaming, keep a dream journal, do reality checks during the day, like asking yourself "
@@ -214,6 +240,19 @@ ASKS = [
      "text": "Probably not a brand-new face: your brain builds dream characters from faces you've seen, even in passing "
              "on the street or a screen, so a stranger in a dream is usually a mix of real faces you don't consciously "
              "remember."},
+    # "Does everyone dream?", "Do some people not dream at all?", "Is it normal to dream every night?",
+    # "How many dreams do we have a night?" (before recall and recurring, which read "every night" as a repeat)
+    {"id": "dreams.everyone",
+     "ask": r"(?:everyone|everybody|every person|all people|we all|people all) (?:\w+ ){0,2}dreams?"
+            r"|(?:people|person|someone|anyone|some people|you|i|he|she) (?:\w+ ){0,2}(?:not|never) dream"
+            r"(?! about| of| that)(?: at all)?"
+            r"|(?:not|never|stopped|stop) (?:\w+ ){0,2}dreaming(?: at all)?|(?:not|never) dream at all"
+            r"|(?:normal|common|okay|ok|possible|healthy) to dream (?:every|each|all) (?:single )?night"
+            r"|(?:do|does|can) (?:\w+ ){0,2}dream (?:every|each) (?:single )?night"
+            r"|how many dreams|how often (?:do|does) (?:\w+ ){0,2}dream",
+     "text": "Everyone dreams, usually four to six times a night, mostly in REM sleep. People who say they never "
+             "dream just don't remember: you only recall a dream if you wake during or right after it, so most fade "
+             "within minutes. Some medicines, alcohol and short sleep cut REM and make dreams rarer."},
     {"id": "dreams.recall",
      "ask": r"remember\w*|forget\w*|forgot\w*|recall\w*",
      "text": "Most dreams fade within minutes of waking because the brain doesn't store them well, so forgetting them "

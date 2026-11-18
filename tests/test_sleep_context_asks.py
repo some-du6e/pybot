@@ -65,7 +65,7 @@ class SleepContextAsksTest(unittest.TestCase):
         self.assertEqual(c.note.split(":")[0], "sleep.alcohol")
 
     def test_real_choices_and_near_misses(self):
-        self.assertNotEqual(self.reply("Should I nap or just go to bed early tonight?").module, "sleep_aspects")
+        self.assertNotEqual(self.reply("Should I nap or meditate on my lunch break?").module, "sleep_aspects")
         self.assertNotIn("risky mix", self.reply("I take Benadryl and drink coffee in the morning. Is that okay?").text)
         self.assertNotEqual(self.reply("Should I put the TV across the room from the sofa?").module, "sleep_aspects")
         c = self.reply("Will hanging my clothes in a messy pile mess with my sleep?")

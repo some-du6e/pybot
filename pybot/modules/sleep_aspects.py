@@ -26,10 +26,15 @@ from ..core import registry
 from ..core.types import Candidate
 from ..understanding.common_words import COMMON
 from ..understanding.live import is_live
+from ..knowledge.sleep.aspect_narrow import INSOMNIA_OR_BAD_PATCH
 from . import enough, follow_up
 
 SCORE_ASK = 0.72
 SCORE_CONTEXT = 0.62
+# The ask points back at the context with a pronoun ("I've started taking magnesium before bed. Does it really
+# help?"): the context row answers the ask itself, above general facts about the thing (0.6 to 0.69) but below
+# answers to an aspect the ask names.
+SCORE_POINTED = 0.70
 SCORE_LIST = 0.45  # a list ask on a "lists": False row: below the examples lists (0.52+), above the catch-all
 # The ask names something no row knows ("Is it genetic?", "Could low iron be the cause?") after a context sentence
 # that names a row ("My legs twitch all night."): that row's answer, above the fallbacks (0.01 to 0.05) and below
@@ -48,7 +53,8 @@ SLEEP = _rx(r"sleep|sleeps|sleeping|slept|asleep|sleepy|sleepless\w*|sleepiness|
             r"|ambien|zolpidem|unisom|zzzquil|lunesta|doxylamine|narcolep\w*"
             r"|(?:nod|nods|nodded|nodding|doze|dozes|dozed|dozing) off|jet ?lag\w*"
             r"|wake|wakes|waking|woke|awake|groggy|grogginess|nightmares?"
-            r"|night shifts?|stay up|staying up|stayed up|snooz\w*|bruxism|grind(?:ing)? (?:my |his |her |their )?teeth"
+            r"|(?:over)?night shifts?|graveyard shifts?|stay up|staying up|stayed up|snooz\w*|bruxism|siestas?"
+            r"|grind(?:s|ing)? (?:my |his |her |their |your |our |the )?teeth"
             r"|clench(?:ing)? (?:my |his |her |their )?(?:teeth|jaw)|jaw clench\w*|night ?guards?"
             r"|ambien|zolpidem|zopiclone|eszopiclone|lunesta|temazepam|restless legs?|rls|willis ekbom|count(?:ing)? sheep"
             r"|keep\w* (?:me|us|you|him|her|them) up(?! to)"
@@ -65,16 +71,48 @@ SLEEP = _rx(r"sleep|sleeps|sleeping|slept|asleep|sleepy|sleepless\w*|sleepiness|
             # what wakes you: "What's the least annoying alarm tone?", "Do sunrise alarm clocks work?"
             r"|alarm (?:clocks?|sounds?|tones?|ringtones?|noises?|songs?|music)|(?:sunrise|vibrating|gentle|loud) alarms?"
             r"|(?:through|past|hear) (?:my |the )?alarms?|wake ?up (?:lights?|lamps?|alarms?)"
+            # "What's the best sound to wake up to?", "Is waking up to music better than a beeping alarm?"
+            r"|(?:sounds?|tones?|noises?|ringtones?|songs?|music|tunes?) (?:\w+ ){0,2}to wake (?:up )?to"
+            r"|wak(?:e|ing) (?:up )?to (?:a |an |the |my |some |soft |gentle |loud )?(?:music|songs?|radio|beep\w*"
+            r"|buzz\w*|sounds?|tones?|birdsong|chimes?|nature sounds|alarms?)"
+            r"|(?:beeping|buzzing|blaring|harsh|annoying|musical|radio|gradual|phone) alarms?"
             r"|morning (?:person|people)|night owls?|chronotypes?|early risers?|all ?nighters?|pulled an all"
             r"|(?:up|stayed up) all night|built in clocks?|body's (?:internal |natural |own )?clocks?"
             r"|(?:inner|biological|natural) (?:body )?clocks?|morning routines?"
             r"|(?:temperature|thermostat) (?:\w+ ){0,2}(?:for|in) (?:a |the |my |your )?bedrooms?|bedroom temperature"
-            r"|(?:how (?:cold|cool|warm|hot)|what temperature) (?:\w+ ){0,3}bedrooms?")
+            r"|(?:how (?:cold|cool|warm|hot)|what temperature) (?:\w+ ){0,4}bedrooms?"
+            # "Is 75 degrees too warm for a bedroom?", "My bedroom is 80 degrees at night. Is that too hot?"
+            r"|\d+ ?(?:degrees?|c|f) (?:\w+ ){0,4}(?:for|in) (?:a |the |my |our |your )?bedrooms?"
+            r"|bedrooms? (?:\w+ ){0,3}\d+ ?(?:degrees?|c|f) (?:\w+ ){0,2}at night")
+# A night-time worry or drink names sleep only when the ask is about it or asks generally: "I overthink
+# everything at night. How do I stop?" is this module's, "I worry about money every night. How do I budget
+# better?" is not.
+NIGHT = _rx(r"(?:overthink\w*|worry\w*|worries|racing thoughts|ruminat\w*|(?:mind|brain|head|thoughts)"
+            r" (?:races|race|racing|keeps racing|keep racing|is racing|are racing|will not (?:stop|shut off|switch off"
+            r"|turn off|quiet down|slow down)))"
+            r" (?:\w+ ){0,3}(?:at night|every night|all night|in the night|when i lie down)"
+            r"|(?:can not|cannot|can't|unable to) (?:switch|shut|turn) (?:my brain |my mind |my head )?off (?:\w+ ){0,2}at night"
+            r"|(?:drink|drinking) (?:\w+ ){0,2}(?:water|fluids?) (?:\w+ )?at night")
+# "Is it bad to have a TV in the bedroom?" asks about sleep with no sleep word; "What size TV fits my bedroom?"
+# and "Where should the TV go in a small bedroom?" are shopping and decor asks.
+_BEDROOM_TV = _rx(r"(?:tvs?|televisions?) (?:in|for|out of) (?:the |my |our |your |a |his |her |their )?bedrooms?"
+                  r"|bedroom (?:tvs?|televisions?)")
+_TV_SHOP = _rx(r"sizes?|inch\w*|mount\w*|walls?|stands?|brands?|buy\w*|cheap\w*|deals?|prices?|resolution|4k|oled|qled"
+               r"|smart|which|where|recommend\w*|install\w*|cables?|wires?|wiring|decor\w*|furniture|dressers?|position\w*")
+# A bedtime by the clock weighed against another ("Is going to bed at midnight worse than 10pm?"): a
+# comparison this module answers (sleep.midnight_myth), unlike other comparisons without an "or"
+_CLOCK_CMP = _rx(r"(?:bed|sleep|sleeping|asleep|bedtimes?) (?:\w+ ){0,3}(?:midnight|\d+ ?(?:am|pm)|\d+|one|two|late)"
+                 r"(?: \w+){0,3} (?:worse|better|healthier) than"
+                 r"|(?:late|early|later|earlier) bedtimes? (?:\w+ ){0,2}(?:worse|better|healthier) than")
+# Insomnia against a bad night or patch: a comparison this module answers (sleep.insomnia_signs)
+_INSOMNIA_CMP = _rx(INSOMNIA_OR_BAD_PATCH)
 # Tiredness alone ("I'm so tired after work. Any easy dinners?") is not about sleep: only rows
 # marked "tired" (waking up tired, sleeping too much) answer on it.
-TIRED = _rx(r"tired|tiredness|exhausted|exhaustion|drowsy|fatigued?|worn out|sleepy")
+TIRED = _rx(r"tired|tiredness|exhausted|exhaustion|drowsy|fatigued?|worn out|sleepy"
+            # "Why do I crash every afternoon around 3pm?": sleep.afternoon_dip, a "tired" row
+            r"|crash|crashes|crashing|slump|slumps|food coma")
 # Someone else's sleep, or another sense of the word: never this module's.
-NOT = _rx(r"bab(?:y|ies)|newborns?|infants?|toddlers?|kids?|child|children|son|daughter|sons|daughters|teens?"
+NOT = _rx(r"siesta (?:key|beach|village|resort|hotel|lake|park)|bab(?:y|ies)|newborns?|infants?|toddlers?|kids?|child|children|son|daughter|sons|daughters|teens?"
           r"|teenagers?|preschoolers?|grandchild\w*|grand(?:son|daughter)s?|dogs?|pupp(?:y|ies)|cats?|kittens?"
           r"|pets?|hamsters?|rabbits?|parrots?|my (?:bird|fish|horse|guinea pig)s?|sleeping bags?|sleep mode"
           # sleeper trains, sofas and baby sleepers; "a light sleeper" and "side sleepers" are the user's own sleep
@@ -94,7 +132,7 @@ NOT = _rx(r"bab(?:y|ies)|newborns?|infants?|toddlers?|kids?|child|children|son|d
 _EXTRA_VAGUE = frozenset("""advice tips tip ideas idea suggestions suggestion help helps recommend recommendations
     suggest happen happens happening reason reasons cause causes causing normal okay ok fine anything something else
     do doing done about think know knows tell way ways deal fix solve stop better improve thing things true truth right
-    common usual typical unusual weird strange odd
+    common usual typical unusual weird strange odd wrong
     correct really real accurate case connection link linked related relationship correlation
     bad unhealthy harmful dangerous problem problems serious
     sleep sleeping asleep through supposed still well recover recovery cope manage survive function
@@ -107,7 +145,11 @@ _EXTRA_VAGUE = frozenset("""advice tips tip ideas idea suggestions suggestion he
 # "Do they actually help you wake up?", "Will it work?"
 _POINTER = _rx(r"it|that|this|they|them|those|these")
 _POINTED_VAGUE = frozenset("""safe safer healthy healthier long term keep keeps keeping use using wake waking hurt
-    worth work works working soon quickly fast calm down night nights evening evenings bed possible""".split())
+    worth work works working soon quickly fast calm down night nights evening evenings bed possible
+    used adjust adjusting adapt adapting tired watch watching watched""".split())
+
+# An ask about dreams: the general rows (causes of poor sleep, sleeping better) leave it to sleep_dreams.
+_DREAM_ASK = _rx(r"dreams?|dreaming|dreamt|dreamed|nightmares?|night terrors?")
 
 # ---- kinds of ask, read from the ask clause
 _YESNO = re.compile(r"^(?:is|are|was|were|am|do|does|did|can|could|will|would|should|shall|may|might|must|has|have"
@@ -139,7 +181,7 @@ _POS = _rx(r"help\w*|good|better|improve\w*|benefi\w*|okay|ok|fine|alright|all r
            r"|worth|recommend\w*|try|a good idea|effective|useful")
 _WORRY = _rx(r"worr\w*|concern\w*")
 _PERMIT = re.compile(r"^(?:can|could|may|should) (?:i|we|you|people) ")
-_AMOUNT = _rx(r"how (?:long|much|many|often|early|late|soon)|what time|at what (?:time|age|temperature)"
+_AMOUNT = _rx(r"how (?:long|much|many|often|early|late|soon)|what time|(?:at )?what temperature|at what age"
               r"|how (?:cold|cool|warm|hot) (?:should|does|do|is|can|must)"
               r"|when (?:should|do|is|can|to|would|does|will|are)|what (?:is|are) (?:a |an |the )?(?:best|ideal|optimal"
               r"|right|recommended|good|normal|healthy|perfect|proper|average) (?:\w+ )?(?:time|times|bedtime|amount"
@@ -185,17 +227,29 @@ _CHAINS = {
     "best": ("what", "amount", "tip"),
     "tip": ("tip",),
     "choice": (),  # "Is it better to wake up to music or a beep?": only keyed cells tagged "choice" answer
+    # a choice no row weighs ("Should I sleep on my back or my side?"): the named row's advice, at SCORE_LAST
+    "pick": ("tip", "yes", "why", "what"),
 }
 _NOT_WHAT = frozenset(k for k in _CHAINS if k not in ("what", "choice"))  # choices are opt-in
 _YESNO_ASKS = frozenset(("normal", "quit", "neg", "affect", "blame", "pos", "plain"))
 # "Does it help or hurt?", "Is that good or bad for my sleep?": an effect ask, not a choice
 _BOTH = _rx(r"(?:help\w*|good|better|benefi\w*) or (?:hurt\w*|harm\w*|bad|worse|hinder\w*)"
-            r"|(?:hurt\w*|harm\w*|bad|worse) or (?:help\w*|good|better)")
+            r"|(?:hurt\w*|harm\w*|bad|worse) or (?:help\w*|good|better)"
+            # "Does a hot bath help me sleep or wake me up more?", "Does reading help or does the screen keep me awake?"
+            r"|help(?:s|ed)? (?:\w+ ){0,4}or (?:\w+ ){0,4}(?:hurt\w*|harm\w*|worse|hinder\w*|ruin\w*|mess\w*"
+            r"|disrupt\w*|interfer\w*|harder|keep\w* (?:\w+ )?(?:up|awake)|wak(?:e|es|ing) (?:\w+ )?up|stimulat\w*)")
+# "once or twice a night", "two or three times", "an hour or two": a count, not a choice between two things
+_COUNT_OR = re.compile(r"(?:^| )(?:once|one|two|three|four|five|six|seven|eight|nine|ten|\d+|a|an)(?: \w+)? or "
+                       r"(?:twice|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+)(?= |$)")
 # "Is it safe every night, or will my body stop making its own?" adds a yes/no ask, unless it weighs options
 _CHOICE = re.compile(r" or (?!not(?: |$)|no(?: |$)|so(?: |$)|off(?: |$)|(?:will|could|can|might|does|would) (?:it|that|this"
                      r"|they|my body|the body|your body|i) (?!be (?:better|best|smarter|wiser|easier))|(?:should i |do i )?(?:just )?wait\b|(?:leave|take|keep) (?:it |them )?off\b|should (?:i|we) (?:be )?(?:worr\w*|concerned|see|call"
                      r"|talk|get|check|ask)|(?:should (?:i|we) )?(?:try |do |use )?(?:something|anything) (?:else|different)"
                      r"|(?:is|are) (?:it|that|this|there) (?:something|anything) "
+                     # "Is a navy bedroom too gloomy, or is it actually good for sleep?" asks for a verdict
+                     r"|(?:is|are) (?:it|that|this|they) (?:actually |really |still |even |just |totally |perfectly )?"
+                     r"(?:good|fine|okay|ok|alright|healthy|safe|normal|helpful|beneficial|harmless|bad|harmful"
+                     r"|unhealthy|dangerous|a problem)(?: |$)"
                      # "Does counting sheep work, or is that just an old saying?" is a yes/no ask
                      r"|(?:is|are|was) (?:it|that|this|they|those|these) (?:just |all |only |really |simply |more of )?"
                      r"(?:a |an )?(?:myths?|old wives|old saying|saying|placebo|hype|gimmicks?|marketing|scams?"
@@ -260,7 +314,7 @@ def _vague(focus):
 
 def _choice(focus):
     """A real choice between two things ("Should I nap or go to bed early?"), not "Does it help or hurt?"."""
-    return _CHOICE.search(focus) is not None and _BOTH.search(focus) is None
+    return _CHOICE.search(_COUNT_OR.sub(" ", focus)) is not None and _BOTH.search(focus) is None
 
 
 def intent(turn, focus):
@@ -310,7 +364,8 @@ class SleepAspects(object):
             chronotype chronotypes riser risers nighter nighters clock clocks napped dozed dozing doze dozes nod
             nods nodded nodding narcolepsy narcoleptic unisom zzzquil doxylamine ambien zolpidem zopiclone eszopiclone
             lunesta temazepam legs leg rls restless sheep clench clenching jaw guard guards sleepwalk sleepwalking
-            sleepwalks sleepwalker sleeptalking""".split())
+            sleepwalks sleepwalker sleeptalking siesta siestas crash crashes crashing slump slumps coma
+            deprivation deprived""".split())
 
     def warm(self):
         if self._rows is None:
@@ -323,10 +378,13 @@ class SleepAspects(object):
         """(row, cell name, wordings, score) for this turn, or None."""
         self.warm()
         text = turn.text
-        strong = SLEEP.search(text) is not None
         f = turn.focus or text
+        strong = SLEEP.search(text) is not None or (
+            NIGHT.search(text) is not None and (NIGHT.search(f) is not None or _vague(f))) or (
+            _BEDROOM_TV.search(text) is not None and _TV_SHOP.search(text) is None)
         if not (strong or TIRED.search(text)) or NOT.search(text) or is_live(turn) or (
-                turn.qtype == "comparison" and " or " not in f):
+                turn.qtype == "comparison" and " or " not in f and _CLOCK_CMP.search(f) is None
+                and _INSOMNIA_CMP.search(f) is None):
             return None
         focus = turn.focus or text
         kind = intent(turn, focus)
@@ -352,15 +410,28 @@ class SleepAspects(object):
             passes.append((general, focus, True))
             if vague:
                 passes.append((general, rest, False))
+        dreamy = _DREAM_ASK.search(focus) is not None
         for group, where, in_ask in passes:
             for row in group:
+                if row.general and dreamy:
+                    continue  # "What causes nightmares?" is the dream module's, not the poor-sleep causes
                 if row.rx.search(where):
                     found = row.cell(kind, text, focus)
                     if found:
-                        score = SCORE_ASK if in_ask else SCORE_CONTEXT
+                        score = SCORE_ASK if in_ask else (
+                            SCORE_POINTED if _POINTER.search(focus) else SCORE_CONTEXT)
                         if listy and not row.lists and kind == "tip":
                             score = SCORE_LIST
                         return row, found[0], found[1], score
+        if kind == "choice":
+            # No row weighs the two options: the first row the ask names gives its advice, which usually says
+            # which option is better, below every topical answer so a module that compares them still wins.
+            for group, where, in_ask in passes:
+                for row in group:
+                    if row.rx.search(where):
+                        found = row.cell("pick", text, focus)
+                        if found:
+                            return row, found[0], found[1], SCORE_LAST
         if rest and not named:
             return self._last_resort(kind, text, focus, rest, specific + general)
         return None
