@@ -34,7 +34,8 @@ ENTRIES = [
     {"id": "food.drinks.orange_juice_verdict",
      "any": ["orange juice", "oj", "fruit juice", "apple juice"],
      "also": [["healthy", "healthier", "good for you", "bad for you", "unhealthy", "nutritious", "too much sugar",
-               "every day", "daily", "worth", "how much", "a day"]],
+               "every day", "daily", "worth", "how much", "a day"],
+              ["juice", "juices", "oj", "drink", "drinking", "glass"]],
      "not": ["baby", "babies", "toddler", "toddlers", "dog", "dogs", "cat", "cats", "stain", "stains", "brand",
              "brands", "which juice", "what juice", "best juice"],
      "answers": ["In moderation, yes: a small glass of 100 percent juice, about 5 oz (150 ml), gives you a day's "
