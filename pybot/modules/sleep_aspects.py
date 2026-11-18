@@ -55,7 +55,7 @@ SLEEP = _rx(r"sleep|sleeps|sleeping|slept|asleep|sleepy|sleepless\w*|sleepiness|
             r"|wake|wakes|waking|woke|awake|groggy|grogginess|nightmares?"
             r"|(?:over)?night shifts?|graveyard shifts?|stay up|staying up|stayed up|snooz\w*|bruxism|siestas?"
             r"|grind(?:s|ing)? (?:my |his |her |their |your |our |the )?teeth"
-            r"|clench(?:ing)? (?:my |his |her |their )?(?:teeth|jaw)|jaw clench\w*|night ?guards?"
+            r"|clench(?:es|ed|ing)? (?:my |his |her |their )?(?:teeth|jaw)|(?:share|shares|sharing|shared) (?:a|the|my|our) bed|jaw clench\w*|night ?guards?"
             r"|ambien|zolpidem|zopiclone|eszopiclone|lunesta|temazepam|restless legs?|rls|willis ekbom|count(?:ing)? sheep"
             r"|keep\w* (?:me|us|you|him|her|them) up(?! to)"
             r"|legs? (?:.* )?(?:at night|every night|each night|all night|in bed|lie down|lying down|lay down|bedtime)"

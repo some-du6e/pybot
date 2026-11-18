@@ -903,7 +903,7 @@ ASPECTS = [
             "eases it, and if it happens most nights, ask a doctor to check your iron levels."},
 
     {"id": "sleep.bruxism", "kind": "harm",
-     "ask": r"grind\w* (?:my |your |his |her |their |our )?teeth|(?:teeth|tooth) grinding|clench\w* (?:my |your )?"
+     "ask": r"grind\w* (?:my |your |his |her |their |our )?teeth|(?:teeth|tooth) grinding|clench\w* (?:my |your |his |her |their |our )?"
             r"(?:teeth|jaw)|jaw clench\w*|bruxism|(?:sore|aching|achy|tight|stiff) jaw|jaw (?:pain|aches?|hurts?)"
             r"|night ?guards?|mouth ?guards?",
      "keyed": [(r"guards?|splints?",
@@ -956,7 +956,7 @@ ASPECTS = [
             "nasal strips help you breathe, and a pharmacist can suggest an antihistamine."},
 
     {"id": "sleep.medication", "kind": "harm",
-     "not": r"melatonin",  # "Since I started melatonin my dreams are wild. Is it the pills?" is sleep.melatonin's
+     "not": r"melatonin|iron|ferritin|anemi\w*|anaemi\w*",  # iron pills: sleep.restless_legs; "Since I started melatonin my dreams are wild. Is it the pills?" is sleep.melatonin's
      "ask": r"medications?|medicines?|meds|pills|prescriptions?|antidepressants?|steroids?|decongestants?"
             r"|beta blockers?|side effects?",
      "yes": "It could: some common medicines disrupt sleep, including decongestants, steroids, some antidepressants "
@@ -1057,9 +1057,10 @@ ASPECTS = [
                 "a new place. Bring something familiar, like your pillow, use earplugs and an eye mask, and keep "
                 "your usual bedtime routine."),
                # "I moved to a new time zone. How many days until my sleep adjusts?"
-               (r"how long|how many days|how much time|how (?:quickly|fast|soon)",
+               (r"how long|how many days|how much time|how (?:quickly|fast|soon) (?:will|does|do|can|until|before)"
+                r"|(?:days?|weeks?|time) (?:to|until|till|before) (?:\w+ ){0,3}(?:adjust\w*|adapt\w*|recover\w*|normal|back)",
                 "Roughly a day per time zone crossed, and flying east is usually harder than flying west. Morning "
-                "daylight at your destination and a normal local bedtime speed it up.", ("amount",))],
+                "daylight at your destination and a normal local bedtime speed it up.", ("amount", "tip", "plain", "pos", "normal"))],
      "yes": "Very likely, if you've crossed time zones: your body clock takes about a day per time zone to catch up. "
             "Get morning daylight, eat and sleep on local time, and keep any nap under 30 minutes.",
      "tip": "Switch to local time as soon as you land: get morning daylight, stay up until a normal local bedtime "

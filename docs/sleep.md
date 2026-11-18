@@ -102,3 +102,18 @@ normal schedule, the optimal bedtime, bedroom tips, naps, dreams, wake-up time.
   cells the dev topics' rows give for other kinds of ask, or a fallback where the module goes silent today: an ask that
   names a row with no cell for its kind ("white noise machine ... sleep through traffic?" names `sleep.noise`, which
   has no pos cell) makes `find()` return nothing.
+
+## Task #826, fourth pass (L7z-w7: landing parked/L7z-w5 with #903)
+
+- Since main split the table, rows live in `aspects.py` then `aspects_more.py` (read in name order; `aspect_narrow.py`
+  loads before both). Edit a row where it lives.
+- #903: an ask that names a row with no cell for its kind now gets that row's `pick` chain at `SCORE_LAST` (0.25), so
+  any topical answer still wins. It changed no dev reply.
+- Misroutes fixed, each tested on invented asks in `tests/test_sleep_misroutes.py`: CPAP (gate, keywords and two keyed
+  cells on `sleep.snoring`), a partner's grinding or clenching is `sleep.bruxism`'s, "how many days / how quickly" after
+  a time-zone change, "my bedroom is 85 degrees" in the gate, iron pills are `sleep.restless_legs`' (not remedies or
+  medication), teens' late body clock (`knowledge/sleep/melatonin.py`), pets in the user's bed
+  (`knowledge/sleep/pets_in_bed.py`), the jolt before landing in a falling dream (`modules/sleep_dreams.py`), and
+  coffee naps and marathon sleep asks kept off food origins and race times.
+- `swarm eval` took 22 minutes under load and main merged 3 to 6 times meanwhile, so its val line counted main's new
+  val gains as this tree's losses. Only the submit's re-evaluation of the rebased commit measures val.

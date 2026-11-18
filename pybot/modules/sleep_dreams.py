@@ -89,6 +89,12 @@ _OWN = [a for a in ASKS if a.id in ("dreams.die_myth", "dreams.landing", "dreams
                                     "dreams.length", "dreams.faces")]
 
 
+# The ask is about the jolt the dream ends with, told before it ("I fall and jerk awake right before I hit the
+# ground. What causes that?"): sleep.landing answers it, not what falling means.
+_JOLT = _rx(r"jerk\w*|jolt\w*|twitch\w*|startl\w*|(?:wake|wakes|waking|woke) (?:\w+ )?up|what (?:causes|makes|triggers)"
+            r" (?:that|this|it)|why (?:does|do|did|is) (?:that|this|it)(?: happen\w*)?|how come")
+
+
 def told(turn):
     """The part of the message that tells the dream: from the first dream word to the end of each
     sentence that has one."""
@@ -133,6 +139,9 @@ class SleepDreams(object):
                     if own:
                         return [Candidate(own, SCORE_THEME, self.name, theme.id + ":cultures")]
                     return [Candidate(a.text, SCORE_THEME, self.name, a.id)]
+            land = _BY_ID["dreams.landing"]
+            if land.matches(text) and _JOLT.search(focus):
+                return [Candidate(land.text, SCORE_THEME, self.name, land.id)]
         if theme is not None and not stop:
             ans = theme.text
             if _COMMON.search(focus):
