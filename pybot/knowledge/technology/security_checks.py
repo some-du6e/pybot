@@ -146,12 +146,18 @@ _REUSE = ("if one site gets breached, attackers try that email and password on b
           "bank.")
 
 
+_RISK_ASK = _W(r" (?:bad|risky|dangerous|unsafe|insecure|a problem|a big deal|a risk|a mistake|stupid|dumb) ")
+
+
 def _password_reuse(turn, ctx):
     if turn.qtype != "yesno":
         return "It's a real risk: " + _REUSE
+    if _has(turn.focus, _RISK_ASK):
+        return "Yes, it really is: " + _REUSE
     if _has(turn.focus, _OK_ASK):
         return "No, it isn't safe: " + _REUSE
-    return "Yes, it really is: " + _REUSE
+    # "Should I / can I use the same password for everything?"
+    return "Better not, even with a strong one: " + _REUSE
 
 
 BROWSER = ["chrome", "safari", "firefox", "edge", "browser", "browsers", "autofill", "auto fill"]

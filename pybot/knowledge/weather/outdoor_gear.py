@@ -2,6 +2,19 @@
 avalanche kit for the backcountry, and how much wind is too much for a small sailboat. Task #573
 (Weather twins). Outfits for a named condition are modules/weather_wear.py and weather.wear.*."""
 
+_UPF = ("UPF 50+ fabric blocks at least 98% of UV rays, while a typical white cotton T-shirt is only about UPF 5 to "
+        "7, letting through around a sixth of the UV, and less still once it's wet or stretched. Tight weaves, darker "
+        "colors and synthetic fibers protect more, so for long sunny hikes a UPF shirt with sleeves and a collar saves a "
+        "lot of sunscreen.")
+
+
+def _upf(turn, ctx):
+    if turn.qtype == "yesno":
+        return "Yes, noticeably: " + _UPF
+    # "What does UPF mean?", "UPF vs a regular shirt?"
+    return "UPF (ultraviolet protection factor) rates how much UV gets through a fabric: " + _UPF
+
+
 ENTRIES = [
     {"id": "weather.gear.windproof_fabric",
      "any": ["block wind", "blocks wind", "blocking wind", "block the wind", "blocks the wind", "blocking the wind",
@@ -24,10 +37,7 @@ ENTRIES = [
              "uv protection clothing", "uv shirt*", "uv clothing", "rash guard*", "rashguard*"],
      "also": [["better", "worth", "work", "works", "really", "actually", "mean", "means", "versus", "vs", "regular",
                "cotton", "t shirt*", "tee", "difference", "need", "what is"]],
-     "answers": ["Yes, noticeably: UPF 50+ fabric blocks at least 98% of UV rays, while a typical white cotton T-shirt "
-                 "is only about UPF 5 to 7, letting through around a sixth of the UV, and less still once it's wet "
-                 "or stretched. Tight weaves, darker colors and synthetic fibers protect more, so for long sunny "
-                 "hikes a UPF shirt with sleeves and a collar saves a lot of sunscreen."],
+     "answers": [_upf],
      "weight": 0.1,
      "ask": ""},
 
