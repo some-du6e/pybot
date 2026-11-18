@@ -114,7 +114,9 @@ ENTRIES = [
      "any": ["1 a prime number", "one a prime number", "1 a prime", "one a prime", "is 1 prime", "is one prime",
              "1 considered prime", "one considered prime", "1 not a prime", "one not a prime", "1 not prime",
              "one not prime", "smallest prime number", "smallest prime", "2 a prime number", "is 2 prime",
-             "two a prime number", "only even prime"],
+             "two a prime number", "only even prime", "1 is not prime", "1 is not a prime", "one is not prime",
+             "one is not a prime", "1 count as prime", "1 count as a prime", "one count as a prime", "1 counts as prime",
+             "1 counts as a prime", "1 counted as prime", "1 counted as a prime", "1 is a prime", "one is a prime"],
      "answers": ["1 is not a prime number, but 2 is. A prime has exactly two different factors, 1 and itself: 2 has 1 "
                  "and 2, while 1 has only one factor. So the smallest prime is 2, which is also the only even prime, and "
                  "after it come 3, 5, 7, 11 and 13."]},

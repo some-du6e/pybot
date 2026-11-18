@@ -99,7 +99,7 @@ ENTRIES = [
      "also": [["get to", "get there", "reach", "travel to", "fly to", "go to", "trip to", "journey to", "dock",
                "docks", "docking", "arrive", "after launch", "how long does it take", "how long did it take"]],
      "not": ["orbit earth", "go around", "around the earth", "around earth"],
-     "answers": ["Usually about a day. SpaceX's Crew Dragon typically docks 24 to 36 hours after launch, while "
+     "answers": ["Usually about a day. SpaceX's Crew Dragon typically docks 16 to 30 hours after launch, while "
                  "Russia's Soyuz can arrive in as little as three hours on a fast route that catches up in a "
                  "couple of orbits. The station is only about 400 km (250 miles) up; most of the time goes "
                  "into matching its orbit and speed and docking safely."]},

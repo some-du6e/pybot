@@ -24,7 +24,7 @@ ENTRIES = [
              "phone number", "first phone for", "first phone at", "kid's first", "child's first"],
      "answers": ["Alexander Graham Bell is credited with inventing the telephone: he won the patent in March "
                  "1876 and days later made the first call to his assistant, saying 'Mr. Watson, come here, I "
-                 "want to see you.' Elisha Gray filed a similar design the very same day, and the Italian "
+                 "want to see you.' Elisha Gray filed papers for a similar design on the day Bell filed his, and the Italian "
                  "inventor Antonio Meucci had built a talking telegraph years earlier, so who deserves the "
                  "credit is still debated."]},
     {"id": "school.inventors.printing_press",

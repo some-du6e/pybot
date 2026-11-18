@@ -69,7 +69,8 @@ class SchoolHistorySpaceTest(unittest.TestCase):
             "Where can I research the history of our neighborhood?"])
 
     def test_space(self):
-        self.lands("school.space.black_hole_nearest", ["How far away is the nearest black hole?"])
+        self.lands("school.space.black_hole_nearest", ["What's the closest black hole to Earth?",
+                                                         "Is there a black hole near us?"])
         self.lands("school.space.black_hole_danger", ["Could a black hole ever destroy Earth?"])
         self.lands("school.space.black_hole_fall_in", ["What happens to you if you fall into a black hole?"])
         self.lands("school.space.neutron_star", ["What exactly is a neutron star?"])
