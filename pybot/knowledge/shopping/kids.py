@@ -83,3 +83,16 @@ ENTRIES = [
                  "or a mom with kids for help if you get separated."],
      "ask": ""},
 ]
+
+# When to go: "What's the best time of day to take a toddler grocery shopping?"
+ENTRIES.append(
+    {"id": "shopping.kids.best_time",
+     "any": ["best time", "good time", "better time", "what time", "time of day", "best day", "best days",
+             "when should i go", "when should we go", "when is the best", "when to go", "morning or",
+             "afternoon or", "least crowded"],
+     "also": [KIDS + ["baby", "babies", "infant", "newborn"], TRIP],
+     "not": _NOT + ["nap time", "bedtime"],
+     "answers": ["Go in the morning, after breakfast or a nap, when they're fed and rested, ideally on a weekday "
+                 "when the store is quiet. Skip the late-afternoon slump and the hour before meals or naps, keep the "
+                 "trip under an hour, and bring a snack and something for them to hold or do."],
+     "ask": ""})

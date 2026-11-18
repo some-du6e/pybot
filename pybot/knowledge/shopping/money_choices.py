@@ -9,8 +9,17 @@ ENTRIES = [
     {"id": "shopping.money.debt_or_save",
      "any": ["pay off debt or save", "save or pay off", "pay down debt or save", "debt or save", "save first",
              "pay off debt first", "debt first", "debt or savings", "savings or debt", "pay off debt or invest",
-             "invest or pay off", "save or pay down", "saving or paying off", "paying off debt or saving"],
-     "also": [["debt", "debts", "loan", "loans", "credit card", "credit cards", "pay off", "pay down", "paying off"]],
+             "invest or pay off", "save or pay down", "saving or paying off", "paying off debt or saving",
+             # Any wording that names a saving goal, a debt and a choice between them: "Should I pay off my
+             # credit card first or build my emergency fund?"
+             "emergency fund", "emergency savings", "rainy day fund", "save", "saving", "savings", "save up"],
+     "also": [["debt", "debts", "loan", "loans", "credit card", "credit cards", "pay off", "pay down", "paying off",
+               "card balance", "credit card balance"],
+              ["or", "first", "before", "priority", "prioritize", "instead", "which comes first", "focus on"]],
+     "not": ["mortgage", "car payment", "how can i save", "how do i save", "ways to save",
+             # Saving a card at checkout is technology.security_checks.save_card.
+             "save my card", "save my credit card", "save my debit card", "save card", "saved card", "card info",
+             "card details", "card number", "card information", "payment info", "on file", "autofill"],
      # The which-first ask must beat the general debt tips (shopping.money.debt_ask).
      "weight": 0.15,
      "answers": ["Do a bit of both, in order: save a starter emergency fund of about $1,000 or a month of expenses, so "

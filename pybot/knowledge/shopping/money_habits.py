@@ -79,7 +79,12 @@ ENTRIES = [
               _SHOP],
      "not": ["flight", "trip", "vacation", "work", "school", "library", "rental car", "tax", "taxes",
              "home from", "come back", "go back", "surgery", "baby", "maternity", "injury", "gift card",
-             "mattress", "deposit"],
+             "mattress", "deposit",
+             # How long the money takes to come back is returns.py's refund cell.
+             "get a refund", "get my refund", "get the refund", "get my money", "get your money", "money back",
+             "refund take", "refund takes", "refund to show", "refund to come", "refund to arrive",
+             "refund to process", "refund to post", "receive my refund", "receive a refund", "see my refund",
+             "see the refund", "refund come", "refund arrive", "refund show up"],
      "answers": ["It's usually 30 days, but it varies a lot by store: Amazon gives 30 days on most items, "
                  "Walmart and Target about 90 (closer to 30 for electronics), Best Buy only 15, and Costco "
                  "has no set limit except 90 days on electronics. Things bought in November and December often "
