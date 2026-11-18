@@ -93,3 +93,13 @@ The eating-out tips moved val +0.11 with a single reply: before them, every "I'm
 ask except a comparison or a list got the same restaurant-types fallback.
 
 `pybot/knowledge/lists/food_kinds.py` holds "popular kinds of X" rows that had none: hot chocolate, granola and snack bars (the cereals row skips bars), protein bars, chocolate, doughnuts, dumplings, potato chips, milk and noodles (the pasta row no longer takes "noodles"). Each skips making and baking words, so recipe asks stay with the cooking entries.
+
+## Twin aspects (#650, 2026-11-18)
+
+`food/snack_lunch_shop.py`, `sweets_drinks.py`, `topic_aspects.py` and `everyday_asks.py` answer the other
+sides of the dev Food topics (a fix, a pick, a verdict or a comparison) that used to fall back or lose to a
+broad list. To beat `food.desserts.occasion` (0.83) and the cuisine sweets cells (0.85) an entry needs the
+food word in `any`, two `also` groups (what it is about, and the ask) and weight 0.15 to 0.2. One entry per
+family with a `first(turn, table, default)` answer generalizes better than one entry per item: the fruit
+dessert, tea steeping, toast topping, bistro and breakfast-by-country entries pick the row the message names.
+Test new entries on a private Knowledge loaded with just your file (see `tests/test_food_sweets_drinks.py`).
