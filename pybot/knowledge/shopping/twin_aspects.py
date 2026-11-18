@@ -117,6 +117,8 @@ ENTRIES = [
                "rear of the store", "back corner", "back of the supermarket", "back of the grocery store",
                "very back", "farthest"],
               ["why"]],
+     "not": ["fridge", "refrigerator", "freezer", "fridge door", "cupboard", "pantry", "carton", "cows",
+             "cow", "store milk", "keep milk", "keep eggs", "store eggs"],
      "answers": ["Partly so you walk past everything else: milk, eggs and the other staples most people come in for "
                  "sit at the back, so you pass aisles of other things on the way and pick up extras. There's a "
                  "practical reason too, since the coolers sit by the back storage rooms and loading dock where "
