@@ -27,6 +27,10 @@ are skipped. Statements and thanks (no question, qtype "statement") are left alo
 tasks #708 (thanks, wrap-ups) and #710 (facts the user states).
 
 Areas come from `modules.follow_up.family` on the candidate's `note` plus its module name.
+Definitions take the areas of the glossary table that holds their term (`glossary.tables`,
+`followup._TABLE_AREAS`, else the area of the table name's first word), so a chat whose earlier
+replies were all definitions is still read in its area (#874). A new glossary table whose name
+does not start with an area word ("sports_", "music_", "family_"...) needs a row there.
 `memory["followup.picked"]` keeps {turn: (text, module, note, areas)}; a turn it missed (first
 turns, statements) is replayed once with that turn's seed.
 

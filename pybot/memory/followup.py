@@ -22,8 +22,11 @@ itself a generic fallback is never used. Statements and thanks are left alone. F
 never get here, so single-message replies do not change.
 """
 
+import re
+
 from ..core import arbiter, router
 from ..core.types import Candidate, Context
+from ..modules import glossary
 from ..modules.follow_up import family
 from ..understanding.coref import _ACK_WORDS
 from ..understanding.focus import vague
@@ -54,6 +57,29 @@ _SUBJECTS = {"laptop": "tech", "computer": "tech", "device": "tech", "phone": "t
              "sci": "edu", "science": "edu", "space": "edu", "math": "edu", "hist": "edu", "lang": "edu",
              "animal": "edu", "body": "edu", "life": "edu", "people": "edu", "first": "edu",
              "planet": "edu", "env": "edu", "civic": "edu", "plant": "edu", "culture": "edu"}
+# A definition belongs to the areas of the glossary table that holds its term (pybot/glossary/
+# <table>.py). Tables not listed take the area of their name's first word ("sports_hockey" ->
+# "fitness", "family_kin" -> "family"); these are the ones whose names do not say it, or that mix
+# areas (home_life holds household objects, relatives, pets and clothes).
+_TABLE_AREAS = {
+    "abbreviations": ("edu",), "body_health": ("health", "edu"), "causes_body": ("health", "edu"),
+    "causes_earth": ("edu", "weather"), "causes_made": ("edu",), "causes_why": ("edu",),
+    "climate_kinds": ("edu", "weather"), "communication_community": ("edu", "tech"),
+    "community_helpers": ("edu", "work"), "culture_media": ("ent", "music", "home", "fitness", "weather"),
+    "digital_life": ("tech",), "earth_space": ("edu", "weather"), "environment": ("edu",),
+    "everyday_objects": ("home", "edu", "food"), "everyday_objects_more": ("home", "edu", "food"),
+    "everyday_tools": ("home",), "foreign_phrases": ("edu", "travel"), "gym_terms": ("fitness",),
+    "home_life": ("home", "family", "pets", "fashion", "shop"), "idioms": ("edu",), "jobs": ("work",),
+    "language": ("edu",), "language_arts": ("edu",), "language_learning": ("edu",),
+    "lifestyle": ("home", "family", "shop", "travel", "food"), "music_arts": ("music", "ent", "home"),
+    "number_names": ("edu",), "physical_science": ("edu",), "physics_more": ("edu",),
+    "society_arts": ("edu", "home"), "sound_hearing": ("edu",), "study_work": ("edu", "work", "shop"),
+    "time_seasons": ("edu", "weather"), "travel_culture": ("travel", "edu"),
+    "weather_climate": ("weather", "edu"), "wellbeing": ("health", "fitness"), "word_compounds": ("edu",),
+}
+# The terms a glossary note names: "glossary.def:mimicry", a wrapper's "glossary|glossary.it:radar",
+# compare's pairs "glossary:fable|myth".
+_GLOSSARY_NOTE = re.compile(r"(?:^|\|)glossary(?:\.\w+)?:(.+)$")
 SCORE = 1.0   # a contextual reply that replaces the plain one must win the arbiter
 SHARP = 0.6   # the least score of a contextual answer that replaces a fallback tip of its area
 # Non-empty while this layer ranks. Modules that run every other module (relayed_ask) call this
@@ -77,15 +103,33 @@ def _area(word):
     return area if area in _AREAS else ""
 
 
+def _glossary_areas(note):
+    """The areas of the glossary tables that hold the terms a note names, or None when the note
+    is not a glossary one."""
+    m = _GLOSSARY_NOTE.search(note)
+    if not m:
+        return None
+    out = set()
+    for term in m.group(1).split("|"):
+        for table in glossary.MODULE.tables(term):
+            out.update(_TABLE_AREAS.get(table) or (_area(table.split("_")[0]),))
+    return out
+
+
 def areas(c):
     """The areas a reply belongs to: its module and the area of its entry or topic id, each with
     the area its subject belongs to, so a laptop_brands reply and a technology.laptops entry
-    share "tech", and two replies a wrapper (no_repeat) gave share nothing for that alone."""
-    note = (c.note or "").split("|")[-1].split(":")[0]
-    out = set()
-    if note:
-        out.add(family(note))
-        out.add(_area(note.split(".", 1)[0].split("_")[0]))
+    share "tech", and two replies a wrapper (no_repeat) gave share nothing for that alone. A
+    definition takes the areas of its glossary table, so a follow-up to "What is mimicry?" is
+    read as part of a science chat."""
+    raw = c.note or ""
+    out = _glossary_areas(raw) if "glossary" in raw else None
+    if out is None:
+        out = set()
+        note = raw.split("|")[-1].split(":")[0]
+        if note:
+            out.add(family(note))
+            out.add(_area(note.split(".", 1)[0].split("_")[0]))
     if c.module not in _PLAIN:
         out.add(c.module)
         out.add(_area(c.module.split("_")[0]))

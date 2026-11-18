@@ -79,7 +79,7 @@ class Areas(unittest.TestCase):
         self.assertFalse(work & trip)
         self.assertEqual(areas("relayed_ask", "fallback|weather.rain"), frozenset(["weather"]))
         self.assertFalse(areas("trends", "colors.overall") & areas("trends", "fashion.jeans"))
-        self.assertEqual(areas("glossary", "glossary.def:volcano"), frozenset())
+        self.assertEqual(areas("glossary", "glossary.pair"), frozenset())   # no term, no table
 
     def test_unknown_subjects_stay_as_they_are(self):
         self.assertEqual(areas("travel_destinations", "lisbon.food"),

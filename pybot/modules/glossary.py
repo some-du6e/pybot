@@ -375,27 +375,41 @@ class Glossary(object):
     def __init__(self):
         self._index = None
         self._longest = 1
+        self._tables = {}
 
     def warm(self):
         if self._index is None:
             self._load()
 
     def _load(self):
-        index, heads = {}, {}
+        index, heads, tables = {}, {}, {}
         mods = list(registry.data_modules("pybot.glossary"))
         for mod in mods:
+            table = mod.__name__.rsplit(".", 1)[-1]
             for raw in getattr(mod, "TERMS", ()):
                 t = _Term(raw)
                 heads.setdefault(normalize(raw["term"]), []).append(t)
+                tables.setdefault(raw["term"], set()).add(table)
                 for n in _names(raw):
                     entries = index.setdefault(n, [])
                     if t not in entries:
                         entries.append(t)
         for mod in mods:
+            table = mod.__name__.rsplit(".", 1)[-1]
             for raw in getattr(mod, "CAUSES", ()):
                 _add_cause(raw, index, heads)
+                tables.setdefault(raw["term"], set()).add(table)
         self._longest = max([len(k.split()) for k in index] or [1])
+        self._tables = dict((k, tuple(sorted(v))) for k, v in tables.items())
         self._index = index
+
+    def tables(self, term):
+        """The tables (file names in pybot/glossary/, "music_arts") whose rows name `term` as the
+        notes of this module's replies give it ("glossary.def:theremin"), so the follow-up layer
+        can tell which area a definition belongs to."""
+        if self._index is None:
+            self._load()
+        return self._tables.get(term, ())
 
     # -- lookup -------------------------------------------------------------------------
 
