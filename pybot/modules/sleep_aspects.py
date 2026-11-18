@@ -433,10 +433,12 @@ class SleepAspects(object):
                         found = row.cell("pick", text, focus)
                         if found:
                             return row, found[0], found[1], SCORE_LAST
-        elif named:
-            # The ask names a row with no cell for its kind ("We got a white noise machine. Will it help us
-            # sleep through traffic?" names sleep.noise, which has no pos cell): that row's advice, below every
-            # topical answer, so a module that answers the ask itself still wins and the bare fallback does not.
+        elif named and (kind in _YESNO_ASKS or kind == "why"):
+            # A yes/no or why ask names a row with no cell for its kind ("We got a white noise machine. Will it
+            # help us sleep through traffic?" names sleep.noise, which has no pos cell): that row's advice, below
+            # every topical answer, so a module that answers the ask itself still wins and the bare fallback does
+            # not. Tip and amount asks stay out: "I stayed up late studying. Any tips for the exam?" names
+            # sleep.learning but wants exam tips.
             for row in specific:
                 if row.rx.search(focus) and not (row.not_ is not None and row.not_.search(text)):
                     found = row.cell("pick", text, focus)
