@@ -320,14 +320,16 @@ ENTRIES = _source_entries() + [
                  "on to animals. Even coal, oil and gas are ancient sunlight stored by plants."]},
     # ---- electricity ----
     {"id": "school.electricity.doorknob_shock",
-     "any": ["doorknob", "doorknobs", "door knob", "door knobs", "door handle", "door handles", "car door",
+     "any": ["doorknob", "doorknobs", "door knob", "door knobs", "door handle", "door handles",
              "metal door", "shocked touching", "shock touching", "shocked when i touch", "shock when i touch",
              "zapped when i touch", "shocks in winter", "shocked in winter", "shock in winter", "static in winter",
              "winter static", "shocked by everything", "shock myself", "keep getting shocked"],
      "also": [["shock", "shocks", "shocked", "zap", "zapped", "zaps", "zapping", "static", "spark", "sparks"],
               ["why", "what causes", "how come", "what makes", "keep", "always", "every time", "winter", "cause"]],
      "not": ["outlet", "outlets", "plug", "wiring", "electrician", "appliance", "fridge", "washer", "dryer", "oven",
-             "pain", "nerve*", "numb*", "tingl*", "dog", "dogs", "cat", "cats", "collar"],
+             "pain", "nerve*", "numb*", "tingl*", "dog", "dogs", "cat", "cats", "collar",
+             # Car shocks come from sliding off the seat: school.electricity.car_static answers them.
+             "car", "cars", "truck", "trucks", "suv", "suvs", "minivan", "minivans", "jeep", "vehicle", "vehicles"],
      "weight": 0.15,
      "answers": ["That's static electricity. As you walk, especially across carpet in dry winter air, your body "
                  "picks up extra electrons, and when your hand nears a metal doorknob they jump the gap with a "

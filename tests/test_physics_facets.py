@@ -136,7 +136,7 @@ LANDS = [
     ("The gym at my school has bare walls and is really echoey. Why does that happen?", "school.sound.empty_room_echo"),
     ("My son asked why wax paper lets some light through. What is that called?", "school.light.what_called"),
     ("Why is my shadow so short at lunchtime and long after dinner?", "school.light.shadow_length"),
-    ("Why do I keep getting shocked by my car door?", "school.electricity.doorknob_shock"),
+    ("Why do I keep getting shocked by my car door?", "school.electricity.car_static"),
     ("My wooden spoon stays cool but the metal one gets really hot. Why is that?", "school.heat.spoon_conduction"),
     ("When will we have fusion power plants?", "school.energy.fusion_when"),
     ("I'm repainting my bedroom. What's the opposite of blue on the color wheel?", "school.colors.opposite_on_wheel"),

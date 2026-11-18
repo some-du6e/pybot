@@ -6,15 +6,33 @@ these entries answer the causes, temperatures and everyday puzzles around them."
 import re
 
 
+# No "van" (Van de Graaff) or "pickup" (guitar pickups): "truck" covers pickup trucks.
+_CARS = {"car", "cars", "truck", "trucks", "suv", "suvs", "minivan", "minivans", "jeep", "vehicle", "vehicles"}
+_STOP_ASK = re.compile(r"\b(?:stop|stops|prevent|avoid|get rid of|keep (?:it |my car |the car )?from|"
+                       r"how (?:do|can|should) (?:i|you|we)|any way|tips?)\b")
+
+
+def _car_static(turn, ctx):
+    """Getting out of a car: the seat charges you and the metal door discharges you. A how-to-stop
+    ask gets the fix first, a why ask gets the cause first."""
+    if _STOP_ASK.search(turn.text):
+        return ("Grab the metal door frame as you swing your legs out and keep holding it until your feet are on the "
+                "ground, so the charge drains away as it builds instead of sparking. Touching the car with your key "
+                "first works too. The charge comes from your clothes rubbing across the seat, and dry winter air "
+                "makes it worse.")
+    return ("That's static electricity. Sliding across the seat as you get out rubs extra electrons onto you, and "
+            "rubber-soled shoes and dry air keep them from draining away, so they jump to the metal door as a spark. "
+            "Hold the metal frame while you climb out, or touch the car with your key first, and the charge drains "
+            "off without a zap.")
+
+
 def _static(turn, ctx):
     """Lead with the shock the ask names: a balloon on hair, a car door, or a doorknob in winter."""
     w = turn.wordset
     if w & {"balloon", "balloons", "hair"} and not w & {"doorknob", "doorknobs", "door"}:
         return _STATIC_BALLOON
-    if w & {"car", "cars"}:
-        return ("Sliding out across the seat rubs extra electrons onto you, and rubber-soled shoes keep them from "
-                "draining away, so when you touch the metal door the charge jumps across as a spark. Hold the metal "
-                "frame while you get out, or touch it with your key first, and the charge drains off without a zap.")
+    if w & _CARS:
+        return _car_static(turn, ctx)
     return ("Walking across carpet or wearing wool rubs extra electrons onto your body, and they build up because "
             "your shoes and the dry air keep them from leaking away. When your hand nears a metal doorknob, the charge "
             "jumps the gap all at once as a tiny spark. Winter makes it worse because cold air holds little moisture, "
@@ -190,6 +208,28 @@ ENTRIES = [
              "water balloon*"],
      "ask": "",
      "answers": [_static]},
+    # Car shocks have their own causes (the seat, not carpet) and fix (hold the frame). "Shocks" alone
+    # is usually suspension, so the shock group takes it only as "shocks me" or "static shocks".
+    {"id": "school.electricity.car_static",
+     "any": sorted(_CARS) + ["car door", "car doors"],
+     "also": [["shock", "shocked", "shocking", "shocks me", "shocks you", "shocks us", "get shocks", "getting shocks",
+               "little shocks", "static", "zap", "zaps", "zapped", "zapping", "spark", "sparks", "jolt", "jolts",
+               "jolted"],
+              ["door", "doors", "handle", "handles", "touch", "touching", "touched", "get out", "getting out",
+               "got out", "gets out", "climb out", "climbing out", "step out", "stepping out", "hop out",
+               "hopping out", "exit", "exiting", "seat", "seats", "metal", "frame", "close", "closing", "shut",
+               "shutting", "every time", "everytime", "keep", "keeps", "always", "winter"]],
+     "not": ["absorber*", "suspension", "strut", "struts", "bounc*", "bump", "bumps", "bumpy", "pothole*", "clunk*",
+             "squeak*", "rattl*", "leak*", "stiff", "mechanic", "mechanics", "replace*", "replacing", "worn",
+             "repair*", "cost", "costs", "price*", "bill", "insurance", "ticket", "battery", "batteries",
+             "jump start*", "jumpstart*", "jumper*", "electric car*", "electric vehicle*", "ev", "evs", "charging",
+             "charger*", "plug", "plugs", "outlet*", "wiring", "wire", "wires", "fuse*", "radio", "stereo",
+             "speaker*", "bluetooth", "lightning", "thunder*", "storm", "storms", "accident", "crash*", "culture",
+             "news", "dog", "dogs", "puppy", "cat", "cats", "collar", "fence", "nerve*", "numb*", "tingl*",
+             "spark plug*", "sticker shock"],
+     "ask": "",
+     "weight": 0.05,
+     "answers": [_car_static]},
     {"id": "school.electricity.battery_dies",
      "any": ["battery die*", "batteries die", "battery run out", "batteries run out", "battery runs out",
              "batteries go dead", "battery go dead", "battery goes dead", "batteries go flat", "battery go flat"],
