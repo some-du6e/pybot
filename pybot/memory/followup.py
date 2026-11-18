@@ -35,9 +35,11 @@ _FALLBACKS = ("fallback", "core.fallback")
 # Modules that wrap, restate or rank other answers, or answer in every area: their names say
 # nothing about a reply's area, so it comes from the id the reply carries. Wrappers put the id
 # behind the module they wrapped ("no_repeat|work.balance"), glossary ids end in the term.
+# quantity_followup quotes a clause of an earlier reply, so it is in the conversation's area already.
 _PLAIN = frozenset(("", "knowledge", "fallback", "core.fallback", "examples", "glossary", "no_repeat",
                     "relayed_ask", "restate", "conversation", "conv_about", "conv_coref", "compare",
-                    "verdicts", "popular", "enough", "records", "trends", "live", "stages", "generic"))
+                    "verdicts", "popular", "enough", "records", "trends", "live", "stages", "generic",
+                    "quantity_followup"))
 # The areas family() gives the knowledge id heads ("technology" -> "tech", "sports" -> "fitness").
 _AREAS = frozenset(("tech", "food", "edu", "shop", "ent", "travel", "health", "fitness", "home", "pets",
                     "work", "fashion", "family", "music", "weather"))

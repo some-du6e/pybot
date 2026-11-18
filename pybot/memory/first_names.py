@@ -64,4 +64,8 @@ dutch english european filipino french gay german greek hindu indian irish itali
 latina latino mexican muslim nigerian polish portuguese russian scottish spanish swedish turkish welsh white
 monday tuesday wednesday thursday friday saturday sunday january february march august september october
 november december christmas easter ok okay hi hello hey thanks sorry yes no not new back here there just
+hungry thirsty busy happy sad mad angry upset ready sleepy lonely sick ill lost stuck fine good great well
+bad late early done home free alone awake asleep afraid scared single pregnant broke cold hot warm full sure
+glad lucky shy lazy crazy silly sorry weird bored stressed tired worried nervous anxious curious confused
+excited hurt sore dizzy cool fit strong weak short tall old young retired vegan vegetarian
 """.split())

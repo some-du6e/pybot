@@ -31,9 +31,13 @@ NAP = "Yes, a 10 to 20 minute nap on your break can sharpen your focus for the a
 
 
 def reply(message, history):
+    """The clause answer() takes from the history (the module's own check for a topic answer
+    that already states the quantity is tested on its own below)."""
+    if not history:
+        return ""
     turn = make_turn(message)
-    got = MODULE.propose(turn, Context(0, {}, history))
-    return got[0].text if got else ""
+    got = answer(turn.focus or turn.text, turn.sentences, history)
+    return got[0] if got else ""
 
 
 class QuantityFollowUpTest(unittest.TestCase):
@@ -133,6 +137,17 @@ class QuantityFollowUpTest(unittest.TestCase):
         sleep = [("how do I build a bedtime routine?", "Pick a bedtime: count back 7 to 9 hours from when you need "
                   "to get up. Then dim the lights and put screens away.")]
         self.assertEqual(reply("How long should my bedtime routine be?", sleep), "")
+
+    def test_topic_answer_with_the_quantity_wins(self):
+        # The nap entry already says how long a nap should be, so the module steps aside; no
+        # topic answer knows how long to soak a telescope eyepiece, so the last reply's clause is
+        # the answer.
+        nap = [("I get sleepy at work after lunch. Would a nap help?", NAP)]
+        self.assertEqual(MODULE.propose(make_turn("How long should I nap for?"), Context(0, {}, nap)), [])
+        lens = [("how do I clean the gunk off my old telescope eyepiece?", "Unscrew the eyepiece lens, soak it in "
+                 "warm distilled water with a drop of dish soap for 20 minutes, then rinse it and let it air dry.")]
+        got = MODULE.propose(make_turn("how long should I soak it?"), Context(0, {}, lens))
+        self.assertTrue(got and "20 minutes" in got[0].text, got)
 
     def test_answer_scores(self):
         plants = [("my houseplants look sad, any tips?", PLANTS)]

@@ -130,6 +130,7 @@ def _stems(text):
 
 
 _STAYS_GOOD = re.compile(r"\bstay(?:s|ed)? (?:good|fresh|safe)\b")
+_STOP_STEMS = frozenset(_stem(w) for w in _STOP)
 
 
 def ask_kind(focus):
@@ -400,6 +401,41 @@ def answer(focus, sentences, history):
     return text, score
 
 
+_busy = []   # non-empty while this module ranks the others, so a nested call returns nothing
+
+
+def _covered(turn, ctx, kind, nouns, content, anaphoric):
+    """Whether the reply this turn gets without this module already answers the ask with a
+    quantity of its kind: "how often should I water them?" gets the houseplant entry's "about
+    once a week", and a contextual reply can say "3 to 4 times a week", which says more than a
+    clause of the last reply repeated. That reply must be specific (score 0.5 or more, no
+    fallback), new (no earlier reply) and on the topic: it names what the ask names, or, for an
+    ask that points back ("these exercises", "how long does that take?"), shares two words with
+    the last exchange. The other modules get a fresh Context with the turn's seed, as the
+    conversation layers give them, so the Bot's own rng is left as it was."""
+    from ..core import arbiter, router
+    from ..core.types import Context
+    sub = Context(ctx.seed, ctx.memory, ctx.history)
+    found, priorities = [], {}
+    for m in router.modules_for(turn):
+        if m.name == QuantityFollowUp.name:
+            continue
+        priorities[m.name] = getattr(m, "priority", 0)
+        for c in m.propose(turn, sub) or ():
+            if not c.module:
+                c.module = m.name
+            found.append(c)
+    best = arbiter.choose(found, priorities)
+    if best is None or best.score < 0.5 or best.module in ("fallback", "core.fallback"):
+        return False
+    if best.text in {r for _, r in ctx.history} or not _matches(kind, nouns, best.text):
+        return False
+    user, reply = ctx.history[-1]
+    have = _stems(best.text)
+    talk = _stems((user or "") + " " + (reply or "")) - _STOP_STEMS
+    return bool(content & have) or (anaphoric or not content) and len(talk & have) >= 2
+
+
 class QuantityFollowUp(object):
     name = "quantity_followup"
     keywords = frozenset(("long", "often", "frequently", "regularly", "much", "many", "far", "temperature",
@@ -407,12 +443,24 @@ class QuantityFollowUp(object):
     priority = 3
 
     def propose(self, turn, ctx):
-        if not ctx.history:
+        if not ctx.history or _busy:
             return []
-        got = answer(turn.focus or turn.text, turn.sentences, ctx.history)
+        focus = turn.focus or turn.text
+        got = answer(focus, turn.sentences, ctx.history)
         if not got:
             return []
-        return [Candidate(got[0], got[1], note="last-reply quantity")]
+        kind, nouns = ask_kind(focus)
+        asked = _question_words(turn.sentences or (focus,))
+        content = _content(asked, nouns) - _GENERIC.get(kind, frozenset())
+        _busy.append(1)
+        try:
+            if _covered(turn, ctx, kind, nouns, content, bool(_ANAPHORS & set(asked.split()))):
+                return []
+        finally:
+            _busy.pop()
+        # The note's head names this module, which pybot/memory/followup.py counts as no area of
+        # its own: the reply quotes the conversation, so the contextual layer keeps it.
+        return [Candidate(got[0], got[1], note="quantity_followup.last_reply")]
 
 
 MODULE = QuantityFollowUp()

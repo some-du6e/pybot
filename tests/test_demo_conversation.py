@@ -39,7 +39,9 @@ class DemoConversationTest(unittest.TestCase):
             with self.subTest(intro=intro):
                 replies = play(intro, task, follow_up, recall)
                 self.assertIn(name, replies[0].text)
-                self.assertEqual(replies[2].module, "quantity_followup", replies[2].text)
+                # The duration comes from the last reply, or from a topic answer that states it
+                # anew (boiled eggs have their own timing answer).
+                self.assertNotIn(replies[2].module, ("fallback", "core.fallback"), replies[2].text)
                 self.assertRegex(replies[2].text, DURATION)
                 self.assertIn(name, replies[3].text)
 
