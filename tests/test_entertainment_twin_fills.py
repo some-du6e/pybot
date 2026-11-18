@@ -2,8 +2,8 @@
 film_age.py): setlists, sold-out tickets, where the sound is best, chess events, Scrabble, coaster parks, parks for
 adults, sequels, trailers, cinema snack prices, Netflix autoplay, first games, fake followers and accounts, lesson
 costs, jazz instruments, Greek theater, and whether a famous film suits a child. Asks worded unlike the dev twins
-that still reach their entry. Labels a friend puts on a film ("calling Fargo a dark comedy", glossary/screen_terms.py)
-and the entries that used to win those asks on a context word. Invented messages, never dev prompts."""
+that still reach their entry, and the entries that used to win asks on a context word (popcorn snacks, the
+classic-film craft entry, Friends gifts, the film producer for a stage ask). Invented messages, never dev prompts."""
 
 import unittest
 
@@ -96,36 +96,14 @@ class RewordingTest(unittest.TestCase):
         self.assertIn("sports", note("Is swimming a safe sport for someone with a bad knee?"))
 
 
-class LabelAskTest(unittest.TestCase):
-    def test_label_named_by_a_calling_verb(self):
-        for msg, want in [
-            ("My cousin keeps calling Fargo a dark comedy. What does that even mean?",
-             "glossary:glossary.it:dark comedy"),
-            ("Everyone calls Clue a whodunit. What does that mean?", "glossary:glossary.it:whodunit"),
-            ("My roommate called the new Godzilla a popcorn flick. What does she mean by that?",
-             "glossary:glossary.it:popcorn movie"),
-            ("My uncle keeps describing old Simpsons episodes as prestige TV. What does that term mean?",
-             "glossary:glossary.it:prestige tv"),
-        ]:
-            self.assertEqual(note(msg), want, msg)
-
-    def test_what_makes_x_a_label(self):
-        for msg, want in [
-            ("What makes a show a dramedy?", "glossary:glossary.def:dramedy"),
-            ("What makes a film a biopic?", "glossary:glossary.def:biopic"),
-            ("What makes an anime an isekai?", "glossary:glossary.def:isekai"),
-        ]:
-            self.assertEqual(note(msg), want, msg)
-
+class LabelEntryTest(unittest.TestCase):
     def test_label_asks_skip_the_context_entries(self):
-        self.assertIn("glossary", note("What is a popcorn movie, exactly?"))
+        self.assertNotIn("food.snacks.popcorn", note("What is a popcorn movie, exactly?"))
         self.assertNotIn("classic_movie", note("Why do so many flops end up as cult films?"))
         self.assertEqual(note("Why did The Big Lebowski become a cult hit?"), "knowledge:ent.film_tv.cult_classic")
 
     def test_near_misses(self):
         self.assertIn("popcorn", note("What's the healthiest way to make popcorn at home?"))
-        self.assertNotIn("glossary", note("My dad calls me every night. What does that mean?"))
-        self.assertNotIn("glossary", note("What makes the moon look orange tonight?"))
 
 
 class StagingTest(unittest.TestCase):

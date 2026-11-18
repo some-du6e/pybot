@@ -69,12 +69,7 @@ _ASKS = (
                        r" (?:exactly )?(?:what (?:it is|they are|that is|it means|those are)|how (?:it works|they work|that works))$")),
     ("it", re.compile(r"(?:^| )what (?:exactly |actually |really )?(?:is|are|was|were) (?:it|that|this|they|those|these)"
                       r"(?: exactly| actually| really| again)?$")),
-    # "What does that even mean?", "what does that genre mean?", "what do they mean by that?". Not "what does it
-    # actually mean?", which asks for more than the definition (music.genre.world_music_label).
-    ("it", re.compile(r"(?:^| )what (?:does|do) (?:it|that|this|they|those)(?: (?:term|word|phrase|genre|label|name"
-                      r"|one))? (?:even )?(?:mean|stand for)(?: exactly| though)?$")),
-    ("it", re.compile(r"(?:^| )what (?:does|do|did) (?:he|she|they|people|(?:my|your|his|her|our|their) \w+) "
-                      r"(?:even )?mean by (?:it|that|this)$")),
+    ("it", re.compile(r"(?:^| )what (?:does|do) (?:it|that|this|they|those) (?:mean|stand for)$")),
     # "it_does" and "it_for" answer with the entry's use text: "My son wants to be a pilot. What do they do?"
     ("it_does", re.compile(r"(?:^| )what (?:exactly |actually |really )?is the (?:main |real |actual |primary |basic )?"
                            r"(?:purpose|point|use|function|job|role) of (?:it|that|this|them|those|these)$")),
@@ -114,9 +109,6 @@ _ASKS = (
     ("cause_it", re.compile(r"(?:^| )what (?:is|are|was|were) " + _IT + r" " + _OFTEN + r"caused by$")),
     ("cause_it", re.compile(r"(?:^| )(?:why|how) (?:does|do|did) " + _IT + r" " + _OFTEN + _HAPPEN + r"(?: .+)?$")),
     ("cause_it", re.compile(r"(?:^| )how (?:is|are|was|were) " + _IT + r" " + _OFTEN + _FORMED + r"(?: .+)?$")),
-    # "What makes a game a roguelike?", "what makes something a cult classic?": the name after the second article.
-    ("def", re.compile(r".*(?:^| )what (?:exactly |actually |really )?makes (?:something|anything|it|this|that|them"
-                       r"|(?:a|an|the|any) (?:\w+ ){0,2}?\w+) (?:count as |qualify as |considered )?(?:a|an) (?P<s>.+)$")),
     # Direct cause asks. The name must match exactly; a name without a cause text lets later patterns try.
     ("cause", re.compile(r".*(?:^| )what " + _OFTEN + r"(?:causes?|caused|makes?|made|triggers?) " + _WHOM
                          + r" (?:to )?(?:get |have |catch )?(?P<s>.+)$")),
@@ -262,10 +254,6 @@ _INTRO = frozenset("about of on in into with called named try trying tried doing
 # "I keep hearing the term inflation": a word naming the name ("term", "word") is skipped like an article,
 # but only after "the", "this" or "that": in "a word cloud" or "word art" it is part of the name.
 _NAMING = frozenset(("term", "word", "phrase", "expression", "concept", "acronym", "abbreviation"))
-# Verbs that put a label on something named before it: "calling the office a mockumentary".
-_CALLING = frozenset("call calls calling called dub dubs dubbed dubbing label labels labeled labelled labeling "
-                     "labelling describe describes described describing consider considers considered "
-                     "nickname nicknamed".split())
 _SKIP_BEFORE = frozenset(("a", "an", "the", "this", "these", "that", "those", "some", "something", "so",
                           "thing")) | _NAMING
 _CONTEXT_TRAIL = re.compile(r"(?:\s+(?:in school|at school|in class|in my class|in science class|in my science class|"
@@ -555,8 +543,7 @@ class Glossary(object):
                 if words[i] in _NAMING and (i == 0 or words[i - 1] not in ("the", "this", "that")):
                     break
                 i -= 1
-            # "my friend keeps calling twin peaks a cult classic": a naming verb a few words back.
-            if i < 0 or words[i] in _INTRO or not _CALLING.isdisjoint(words[max(0, i - 4):i + 1]):
+            if i < 0 or words[i] in _INTRO:
                 t = self._pick(name, wordset, cause)
                 if t:
                     return t

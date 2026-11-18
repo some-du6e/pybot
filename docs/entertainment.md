@@ -136,8 +136,9 @@ they are for unseen prompts. #445's `scene_facts.py` and `concert_facts.py` hold
 tournaments, food festivals, top superhero film and concert production; extend those rather than adding twins.
 
 Task #624 (2026-11-17): rewording dev twins (toddler tickets, late to a show, photo takedowns, quiz scams, fan
-gifts, cinema savings, homemade game balance) and the glossary's "calling X a TERM" / "what makes X a TERM" shapes
-changed no val reply; asks nobody had covered did: `twin_aspects.py` (setlists, sold-out tickets, where sound is
-best, chess events, sequels, trailers, cinema snack prices, Netflix autoplay, first games, fake followers and
-accounts, lesson costs, Greek theater) and `film_age.py` ("Is <film> too scary for my 7 year old?") moved val
-+0.06 with 0 worse. Sweep many aspects per topic and fix the fallbacks before rewording what already answers.
+gifts, cinema savings, homemade game balance) changed no val reply, and neither did glossary shapes for "My friend
+keeps calling X a dark comedy. What does that mean?" (tried, not merged: see task #684). Asks nobody had covered
+did: `twin_aspects.py` (setlists, sold-out tickets, where sound is best, chess events, sequels, trailers, cinema
+snack prices, Netflix autoplay, first games, fake followers and accounts, lesson costs, Greek theater) and
+`film_age.py` ("Is <film> too scary for my 7 year old?") moved val +0.06 with 0 worse. Sweep many aspects per
+topic and fix the fallbacks before rewording what already answers.
