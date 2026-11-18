@@ -2,8 +2,7 @@
 parks, season passes, rider switch, breakdowns, bag rules, cash, phone charging, teens at festivals,
 intermission, concert streams on a TV), screen extras (streaming windows, theater runs, ratings,
 release schedules, festival prizes, true crime, where to stream, several services), behind the
-scenes (riders, tour logistics, burnout, esports, game making, Greek masks, boy actors, conventions,
-teen accounts, location tags) and the second batch (film_tv_more, outing_more, social_stage_more).
+scenes (riders, tour logistics, burnout, esports, game making, boy actors, conventions, location tags) and the second batch (film_tv_more, outing_more, social_stage_more).
 Invented messages, never dev prompts."""
 
 import unittest
@@ -23,13 +22,8 @@ def note(msg):
 class ExtrasReachTheirEntryTest(unittest.TestCase):
     def test_asks_reach_their_entry(self):
         for msg, want in [
-            ("Which amusement parks stay open all year round?", "ent.outing_extras.winter_parks"),
-            ("Will Cedar Point be closed in February?", "ent.outing_extras.winter_parks"),
-            ("Thinking about annual passes for Disneyland since we're 30 minutes away. Good idea?",
-             "ent.outing_extras.season_pass"),
             ("Can my husband and I take turns on Space Mountain with child swap?", "ent.outing_extras.rider_switch"),
             ("What do they do if a coaster breaks down halfway through?", "ent.outing_extras.ride_breakdown"),
-            ("Is there a size limit for purses at the arena?", "ent.outing_extras.concert_bag_policy"),
             ("Are hydration packs allowed at Coachella?", "ent.outing_extras.festival_bag_policy"),
             ("Is the county fair cash only?", "ent.outing_extras.cash_or_card"),
             ("Will one power bank be enough for a three-day festival?", "ent.outing_extras.phone_charging"),
@@ -53,13 +47,9 @@ class ExtrasReachTheirEntryTest(unittest.TestCase):
             ("Will video games ever be an Olympic sport?", "ent.behind_scenes.esports_olympics"),
             ("How many years does it take to develop a big video game?", "ent.behind_scenes.game_dev_time"),
             ("How do I become a narrative designer?", "ent.behind_scenes.narrative_designer"),
-            ("What were the masks in Greek tragedy for?", "ent.behind_scenes.greek_masks"),
             ("Who played the female roles in Shakespeare's plays?", "ent.behind_scenes.women_on_stage"),
             ("Is Gen Con worth going to if I love board games?", "ent.behind_scenes.board_game_convention"),
-            ("My son is 12 and wants TikTok. Should his account be public?", "ent.behind_scenes.teen_private_account"),
             ("Is it a bad idea to geotag my vacation photos?", "ent.behind_scenes.location_tagging"),
-            ("Should I watch the theatrical cut or the director's cut of Blade Runner?",
-             "ent.film_tv_more.directors_cut"),
             ("How come TV shows have shorter seasons than they used to?", "ent.film_tv_more.short_seasons"),
             ("Why does it take years between seasons of Stranger Things?", "ent.film_tv_more.season_gaps"),
             ("Are people getting tired of superhero movies?", "ent.film_tv_more.superhero_fatigue"),
@@ -79,7 +69,6 @@ class ExtrasReachTheirEntryTest(unittest.TestCase):
             ("Will there be gluten free options at the food truck festival?",
              "ent.outing_more.food_festival_vegetarian"),
             ("I missed the band's livestream last night. Can I watch a replay?", "ent.outing_more.stream_replay"),
-            ("How can I tell if an Instagram account is fake?", "ent.social_more.fake_accounts"),
             ("Is it safe to accept follow requests from people I don't know?", "ent.social_more.stranger_requests"),
             ("Someone keeps leaving hate comments on my TikTok. How do I make it stop?",
              "ent.social_more.report_harassment"),

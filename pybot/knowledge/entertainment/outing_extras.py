@@ -1,37 +1,9 @@
-"""Practical outing asks the venue cells and outings entries leave out: theme parks in winter, season passes,
-rider switch, a ride breaking down, bag rules at concerts and festivals, cash or cards, keeping a phone
-charged, teens at festivals, leaving your seat at intermission and watching a concert stream on a TV.
-Each entry needs its own ask words plus the outing, so a bag, a pass or a winter word alone never fires."""
-
-_PARKS = ["theme park*", "amusement park*", "disney world", "disneyland", "disney parks", "universal studios",
-          "universal orlando", "six flags", "cedar point", "kings island", "busch gardens", "seaworld", "legoland",
-          "dollywood", "knott*", "hersheypark", "carowinds", "roller coaster*", "water park*", "magic kingdom"]
+"""Practical outing asks the venue cells and outings entries leave out: rider switch, a ride breaking down, bag
+rules at festivals (concert bags, season passes and winter parks are in twin_aspects.py), cash or cards,
+keeping a phone charged, teens at festivals, leaving your seat at intermission and watching a concert stream
+on a TV. Each entry needs its own ask words plus the outing, so a bag or a battery word alone never fires."""
 
 ENTRIES = [
-    {"id": "ent.outing_extras.winter_parks",
-     "any": ["winter", "wintertime", "december", "january", "february", "off season", "offseason", "year round",
-             "all year", "all year round", "cold months", "colder months"],
-     "also": [_PARKS + ["parks"],
-              ["open", "opened", "closed", "close", "closes", "closing", "shut", "shuts", "operat*", "running"]],
-     "not": ["national park*", "state park*", "ski*", "snow park*", "zoo*", "pool", "pools", "beach*"],
-     "answers": ["It depends on the climate. Disney World, Disneyland, Universal Orlando and Hollywood, SeaWorld "
-                 "Orlando and the Legoland parks in Florida and California open all year, and January is one of their "
-                 "quietest months. Parks in colder places, like Cedar Point and most northern Six Flags, close for the "
-                 "winter, though some reopen for holiday events such as Six Flags' Holiday in the Park, Dollywood's "
-                 "Smoky Mountain Christmas and Busch Gardens' Christmas Town."],
-     "ask": ""},
-    {"id": "ent.outing_extras.season_pass",
-     "any": ["season pass*", "annual pass*", "year pass*", "yearly pass*", "passholder*", "pass holder*",
-             "magic key*"],
-     "also": [_PARKS + ["park", "parks", "disney", "universal"]],
-     "not": ["national park*", "state park*", "ski*", "snowboard*", "zoo*", "museum*", "aquarium*", "gym*",
-             "skate*", "trampoline*", "golf*", "train*", "bus", "transit"],
-     "weight": 0.1,
-     "answers": ["A season pass usually pays off if you'll go at least two or three times: at regional parks like Six "
-                 "Flags or Cedar Point it often costs about the same as two day tickets, and many include parking or "
-                 "food discounts. Disney and Universal annual passes cost far more, so they make sense mainly if you "
-                 "live nearby. Check the blackout dates before you buy."],
-     "ask": "Which park are you thinking of?"},
     {"id": "ent.outing_extras.rider_switch",
      "any": ["rider switch", "rider swap", "child swap", "baby swap", "parent swap", "switch pass*"],
      "weight": 0.2,
@@ -51,22 +23,6 @@ ENTRIES = [
                  "within 15 to 30 minutes, or leave and come back later. If you're on the ride, stay seated with your "
                  "restraint on until staff restart it or walk you out, and at big parks like Disney, riders who get "
                  "stuck or evacuated are often given a pass to skip the line later."],
-     "ask": ""},
-    {"id": "ent.outing_extras.concert_bag_policy",
-     "any": ["bag", "bags", "backpack*", "purse*", "handbag*", "clear bag*", "fanny pack*", "belt bag*", "tote bag*",
-             "clutch"],
-     "also": [["concert*", "gig", "gigs", "arena*", "stadium*", "venue*", "amphitheat*", "show"],
-              ["allowed", "allow", "allows", "policy", "policies", "size*", "permitted", "rules", "can i bring",
-               "can we bring", "can you bring", "bring a bag", "bring a backpack", "bring my bag", "bring my backpack",
-               "bring a purse", "bring my purse", "take a bag", "take a backpack", "how big", "clear", "banned",
-               "prohibited", "let me in"]],
-     "not": ["festival*", "sleeping bag*", "bean bag*", "tea bag*", "trash bag*", "airport*", "flight*", "plane",
-             "carry on", "luggage", "airline*", "school", "gym bag*", "snack*", "food", "water bottle*"],
-     "weight": 0.03,
-     "answers": ["Usually only a small one. Most arenas and stadiums allow a clear bag up to about 12 x 6 x 12 inches "
-                 "or a small clutch about the size of your hand, and ban backpacks, while clubs and theaters are often "
-                 "more relaxed. Check the venue's bag policy page before you go, since a bag that's too big may have "
-                 "to go back to your car or into a paid locker."],
      "ask": ""},
     {"id": "ent.outing_extras.festival_bag_policy",
      "any": ["bag", "bags", "backpack*", "purse*", "handbag*", "clear bag*", "fanny pack*", "belt bag*", "tote bag*",

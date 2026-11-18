@@ -1,4 +1,4 @@
-"""Film and TV asks the lists and trend rows answer badly: what a director's cut is, why streaming seasons are
+"""Film and TV asks the lists and trend rows answer badly: why streaming seasons are
 short and take years, superhero fatigue, slow-burn films, whether you need every Marvel film first, the best
 Spider-Man film, and whether festivals show films before release."""
 
@@ -6,16 +6,6 @@ _SHOW = ["show", "shows", "series", "tv", "season", "seasons", "netflix", "strea
          "severance", "the bear", "the last of us", "house of the dragon", "wednesday", "squid game"]
 
 ENTRIES = [
-    {"id": "ent.film_tv_more.directors_cut",
-     "any": ["director's cut", "directors cut", "director cut", "extended cut", "extended edition*", "final cut",
-             "theatrical cut", "snyder cut"],
-     "not": ["hair*", "barber*", "salon*", "final cut pro", "editing software"],
-     "weight": 0.1,
-     "answers": ["A director's cut is a version of a film edited the way its director wanted, usually released after "
-                 "a shorter or studio-changed theatrical cut, often with scenes restored or reordered. Famous ones "
-                 "include Blade Runner: The Final Cut, Kingdom of Heaven's director's cut and Zack Snyder's Justice "
-                 "League; extended editions, like The Lord of the Rings', mostly add scenes back."],
-     "ask": ""},
     {"id": "ent.film_tv_more.short_seasons",
      "any": ["short", "shorter", "fewer episodes", "so few episodes", "8 episodes", "eight episodes", "6 episodes",
              "six episodes", "ten episodes", "10 episodes", "22 episodes", "24 episodes"],

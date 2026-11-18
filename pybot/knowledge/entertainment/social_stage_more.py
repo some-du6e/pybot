@@ -1,4 +1,4 @@
-"""Social media safety asks (fake accounts, friend requests from strangers, reporting harassment), getting a
+"""Social media safety asks (friend requests from strangers, reporting harassment), getting a
 child to practice and online music lessons, used board games, and two theater history facts (Thespis,
 commedia dell'arte). Each needs its own ask words, so a platform name or an instrument alone never fires."""
 
@@ -9,19 +9,6 @@ _KID = ["kid", "kids", "child", "children", "son", "daughter", "my boy", "my gir
         "12 year old", "teen", "teenager"]
 
 ENTRIES = [
-    {"id": "ent.social_more.fake_accounts",
-     "any": ["fake account*", "fake profile*", "bot account*", "bots", "catfish*", "real person", "spam account*",
-             "fake follower*", "is it fake", "fake or real", "real or fake", "impersonat*", "scam account*",
-             "is fake", "are fake", "fake one", "fake ones", "spot a fake", "spot fake"],
-     "also": [_SOCIAL + ["account", "accounts", "profile", "profiles", "dm", "dms", "follower*", "message*"]],
-     "not": ["dating app*", "tinder", "hinge", "bumble", "review*", "amazon", "product*", "money", "bank*",
-             "email*", "phone call*", "text message*"],
-     "weight": 0.1,
-     "answers": ["Fake accounts usually have few posts but lots of follows, a recent join date, a stolen or AI-looking "
-                 "profile photo and generic comments, and they message you fast with links, investment or crypto "
-                 "offers, or requests for money. On Instagram, tap the account's name and 'About this account' to see "
-                 "when it joined and where it's based. Don't click its links; block and report it instead."],
-     "ask": ""},
     {"id": "ent.social_more.stranger_requests",
      "any": ["friend request*", "follow request*", "follow back", "accept requests", "accept a request",
              "strangers following", "stranger following", "people i do not know", "someone i do not know",
@@ -36,7 +23,7 @@ ENTRIES = [
                  "accept DMs from strangers."],
      "ask": ""},
     {"id": "ent.social_more.report_harassment",
-     "any": ["harass*", "bully*", "cyberbull*", "threaten*", "threats", "abusive", "stalk*", "creep", "creepy",
+     "any": ["harass*", "threaten*", "threats", "abusive", "stalk*", "creep", "creepy",
              "keeps messaging", "will not stop messaging", "keeps texting", "mean comments", "hate comments", "trolls",
              "trolling"],
      "also": [_SOCIAL + ["comments", "dms", "dm", "messages", "account", "online"],
@@ -92,10 +79,8 @@ ENTRIES = [
                  "can usually find online."],
      "ask": ""},
     {"id": "ent.stage_history.thespis",
-     "any": ["thespis", "thespian*", "first actor", "first ever actor", "first actors"],
-     "not": ["first actor to", "first actor who", "first actor in", "first actor cast", "first actor as",
-             "first actors to", "first actors in", "oscar*", "academy award*", "bond", "batman", "superman",
-             "doctor who", "spider man"],
+     "any": ["thespis", "thespian*"],
+     "not": ["oscar*", "academy award*"],
      "weight": 0.1,
      "answers": ["Thespis of Icaria is remembered as the first actor: around 534 BC in Athens he stepped out of the "
                  "chorus and spoke lines as a character, and he won the first tragedy contest at the City Dionysia "

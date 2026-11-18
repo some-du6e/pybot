@@ -1,7 +1,7 @@
 """How entertainment works behind the scenes, for asks that used to fall back: band riders, moving a tour from
 city to city, touring without burning out, how esports teams practice, esports at the Olympics, how long a
-game takes to make, narrative designers, why Greek actors wore masks, who played women in Shakespeare's
-day, board game conventions, and two social media asks (a teen's private account, location tags)."""
+game takes to make, narrative designers, who played women in Shakespeare's day, board game conventions,
+and location tags on social posts."""
 
 _MUSICIANS = ["band", "bands", "artist*", "musician*", "singer*", "rapper*", "performer*", "pop star*", "rock star*",
               "rockstar*", "celebrit*", "dj", "djs", "comedian*"]
@@ -93,18 +93,6 @@ ENTRIES = [
                  "dialogue choices, cutscenes and the world itself, so that what you do in the game fits the story "
                  "it's telling."],
      "ask": ""},
-    {"id": "ent.behind_scenes.greek_masks",
-     "any": ["mask", "masks"],
-     "also": [["greek*", "greece", "ancient", "athens", "athenian*", "sophocles", "aeschylus", "euripides"],
-              ["actor*", "theater", "theatre", "play", "plays", "drama", "tragedy", "tragedies", "comedy", "comedies",
-               "stage", "perform*", "wear", "wore", "worn", "chorus"]],
-     "not": ["covid", "face mask*", "surgical", "n95", "halloween", "costume*", "skin*", "sheet mask*", "clay mask*",
-             "hair mask*", "gas mask*", "egypt*", "tutankhamun", "pharaoh*", "noh", "kabuki", "venetian", "carnival"],
-     "answers": ["Greek actors wore masks so that everyone in huge open-air theaters, some seating over 15,000 people, "
-                 "could see from far away who each character was and how they felt. Only three actors played all the "
-                 "speaking roles in a tragedy, so swapping masks let one man play several parts, women included. The "
-                 "smiling and frowning masks of comedy and tragedy are still theater's symbol."],
-     "ask": ""},
     {"id": "ent.behind_scenes.women_on_stage",
      "any": ["women", "woman", "female", "females", "girls", "actress*", "female roles", "women's roles",
              "female parts", "women's parts"],
@@ -131,21 +119,6 @@ ENTRIES = [
                  "pick up games, often at a discount. The biggest are Spiel in Essen, Germany, with about 200,000 "
                  "visitors, and Gen Con in Indianapolis, and going alone is easy, since people happily invite you to "
                  "a table."],
-     "ask": ""},
-    {"id": "ent.behind_scenes.teen_private_account",
-     "any": ["private", "privacy", "public"],
-     "also": [["instagram", "insta", "tiktok", "snapchat", "account", "accounts", "profile*", "social media",
-               "youtube channel*"],
-              ["daughter*", "son", "sons", "teen", "teens", "teenager*", "teenage", "kid", "kids", "child", "children",
-               "tween*", "12 year old*", "13 year old*", "14 year old*", "15 year old*", "16 year old*",
-               "stepdaughter*", "stepson*", "niece*", "nephew*"]],
-     "not": ["private school*", "public school*", "private tutor*", "public speaking", "in public", "public transport*",
-             "bank account*", "savings account*", "college account*", "529"],
-     "answers": ["Yes, for a young teen a private account is the safer choice: only followers they approve can see "
-                 "their posts, and strangers can't reach them as easily. Instagram and TikTok already make accounts "
-                 "for under-16s private by default, and Instagram needs a parent's OK to change that. Go through the "
-                 "settings together, turn off location sharing, and agree they only accept people they know in real "
-                 "life."],
      "ask": ""},
     {"id": "ent.behind_scenes.location_tagging",
      "any": ["location tag*", "geotag*", "tag my location", "tag the location", "tagging my location",
