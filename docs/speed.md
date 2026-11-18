@@ -56,3 +56,13 @@ examples 3.2 s, knowledge 1.5 s, fallback 0.7 s. Now 3.3 s. Two things did it:
 - knowledge and examples build each distinct trigger string once and share the `_Phrase`
   (138k knowledge phrases are 34k distinct strings: the same `not` lists recur). Phrases
   never change after they are built; keep it that way.
+
+## Regex compiles at warm-up
+
+warm() compiles about 5,900 regexes, about 2 s of CPU (half of warm-up). Python parses a pattern
+at roughly 1 µs a character plus 40 µs a pattern, so cost follows total pattern text. Fallback
+trigger lists were the largest share (980 patterns, 0.45 s). They are now matched by
+`modules/fallback_triggers.py`, which gives the old regexes' `findall`/`search` results
+(tests/test_fallback_triggers.py checks it against them). That costs about 0.08 ms more per
+`rank()` call. The cyclic garbage collector is another 1.1 s of warm-up, but `gc` is not on the
+import allowlist.

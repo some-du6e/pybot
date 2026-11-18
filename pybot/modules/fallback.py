@@ -21,6 +21,7 @@ from ..understanding.common_words import COMMON
 from ..understanding.live import is_live
 from ..understanding.normalize import normalize
 from . import fallback_rank
+from . import fallback_triggers as triggers
 
 GENERIC_Q = ("That's a good question. It depends on the details, so could you tell me a bit more about your situation?",
              "Good question. Can you give me a little more detail so I can point you in the right direction?")
@@ -97,25 +98,29 @@ def _phrase(words):
 
 
 def _fragment(trigger):
+    """(the trigger's regex fragment, the same fragment for fallback_triggers.Group)."""
     raw = trigger.strip()
     t = _POSSESSIVE.sub("", normalize(raw.rstrip("*"))).strip()
     words = t.split() or ["\x00"]
     head, last = words[:-1], words[-1]
+    parts = [(w, w in _PREP) for w in head]
     if raw.endswith("*"):
         skip = senses.prefix_exceptions(last)
         guard = r"(?!(?:" + "|".join(map(re.escape, skip)) + r")(?= |$|\?))" if skip else ""
-        return _phrase(head) + guard + re.escape(last) + r"[a-z0-9']*"
-    lasts = "|".join(re.escape(f) for f in _forms(last))
-    return _phrase(head) + "(?:" + lasts + ")"
+        return _phrase(head) + guard + re.escape(last) + r"[a-z0-9']*", triggers.Fragment(parts, stem=last, skip=skip)
+    forms = _forms(last)
+    lasts = "|".join(re.escape(f) for f in forms)
+    return _phrase(head) + "(?:" + lasts + ")", triggers.Fragment(parts, forms=forms)
 
 
-def _group(triggers):
-    """One regex for a trigger list. Longer triggers come first, so "house training" wins
-    over "house" at the same position."""
-    if not triggers:
+def _group(trigger_list):
+    """A trigger list as one regex of its fragments would match it, longer fragments first, so
+    "house training" wins over "house" at the same position. fallback_triggers.Group gives that
+    regex's results without compiling it: 980 such regexes cost 0.45 s of warm()."""
+    if not trigger_list:
         return None
-    frags = sorted((_fragment(t) for t in triggers), key=lambda f: (-len(f), f))
-    return re.compile(r"(?:^| )(?:" + "|".join(frags) + r")(?= |$|\?)")
+    frags = sorted((_fragment(t) for t in trigger_list), key=lambda f: (-len(f[0]), f[0]))
+    return triggers.Group([f for _, f in frags])
 
 
 def _needs(trigger):
