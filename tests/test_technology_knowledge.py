@@ -38,7 +38,7 @@ def route(msg):
 
 HITS = [
     # internet basics
-    ("Which browser should I use on my new laptop?", "technology.internet.web_browser"),
+    ("Which browser should I use on my new laptop?", "technology.everyday.browser_choice"),
     ("How do I clear my browsing history and cookies?", "technology.internet.clear_browsing_data"),
     ("What's the difference between http and https?", "technology.internet.http_https"),
     ("Should I use wifi or mobile data when I'm at home?", "technology.internet.wifi_vs_data"),
@@ -64,7 +64,7 @@ HITS = [
     ("What was the first personal computer?", "technology.history.first_pc"),
     # software
     ("Are there any free alternatives to Microsoft Word?", "technology.software.word_processors"),
-    ("Is Google Sheets as good as Microsoft Excel?", "technology.software.spreadsheets"),
+    ("Is Google Sheets as good as Microsoft Excel?", "technology.everyday.sheets_vs_excel"),
     ("Can you recommend a good note taking app for college?", "technology.software.digital_note_taking"),
     ("My phone keeps asking me to install updates. Should I bother?", "technology.software.updates"),
     ("What's a good free app to edit photos on my phone?", "technology.software.photo_editing"),
@@ -84,9 +84,9 @@ HITS = [
     ("Do I really need to pay for antivirus software?", "technology.security.antivirus_choice"),
     ("Can hackers get into my iPhone through a text?", "technology.security.phone_hacking"),
     ("My Facebook account got hacked. What should I do?", "technology.security.hacked_account"),
-    ("Is it safe to download apps from outside the app store?", "technology.security.app_safety"),
+    ("Is it safe to download apps from outside the app store?", "technology.device_aspects.sideload_apps"),
     ("How do I make a strong password I can actually remember?", "technology.security.passwords"),
-    ("Are password managers safe to use?", "technology.security.password_manager"),
+    ("Are password managers safe to use?", "technology.everyday.password_manager_safe"),
     # "is this message phishing?" gets a verdict by claimed sender; general phishing asks get the explainer
     ("I got a weird email saying my bank account is locked. Is it phishing?",
      "technology.security_checks.scam_message"),
@@ -108,8 +108,8 @@ HITS = [
     # troubleshooting, including statements with no question mark
     ("My laptop is so slow lately.", "technology.troubleshoot.slow_computer"),
     ("My phone has gotten really laggy.", "technology.troubleshoot.slow_phone"),
-    ("The wifi in my bedroom is so slow.", "technology.troubleshoot.slow_internet"),
-    ("Do wifi extenders actually help?", "technology.troubleshoot.slow_internet_phrase"),
+    ("The wifi in my bedroom is so slow.", "technology.everyday.wifi_weak_room"),
+    ("Do wifi extenders actually help?", "technology.owner_asks.mesh_wifi"),
     ("My internet keeps dropping every evening.", "technology.troubleshoot.wifi_drops"),
     ("My phone battery dies by lunchtime.", "technology.troubleshoot.phone_battery"),
     ("My laptop battery drains really fast.", "technology.troubleshoot.laptop_battery"),
@@ -134,7 +134,7 @@ HITS = [
     ("How do you take a screenshot on a Mac?", "technology.howto.screenshot"),
     ("Can I connect my laptop to the TV to watch a movie?", "technology.howto.phone_to_tv_ask"),
     ("How do I get my photos off my phone and onto my computer?", "technology.howto.photos_to_computer"),
-    ("I lost my iPhone at the mall. How can I find it?", "technology.howto.lost_phone"),
+    ("I lost my iPhone at the mall. How can I find it?", "technology.owner_asks.phone_stolen"),
     ("Is it better to shut down my laptop or just let it sleep?", "technology.howto.shutdown_or_sleep"),
     ("How should I recycle my old phone?", "technology.howto.old_devices"),
     ("Any tips for organizing my digital photos?", "technology.howto.organize_files"),
@@ -216,7 +216,7 @@ DEFINITIONS = [
     ("What does DNS stand for?", "technology.internet.dns"),
     ("How does Wi-Fi actually work?", "technology.internet.wifi"),
     ("Everyone keeps saying their stuff is in the cloud. What does that mean?", "technology.internet.cloud"),
-    ("What is 5G and is it much faster than 4G?", "technology.internet.5g"),
+    ("What is 5G and is it much faster than 4G?", "technology.device_aspects.five_g_worth"),
     ("What's an operating system?", "technology.software.operating_systems"),
     ("What is an algorithm in simple terms?", "technology.programming.algorithm"),
     ("What is ransomware?", "technology.security.malware_what"),

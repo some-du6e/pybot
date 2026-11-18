@@ -225,10 +225,12 @@ class Knowledge(object):
             found.setdefault(idx, []).append(pos)
         return found
 
-    def propose(self, turn, ctx):
+    def scored(self, turn):
+        """(key, entry) for every entry that matches the turn, in index order. The best key is the
+        entry `propose` answers with; `ranked` lists the runner-ups too, for the conversation layers
+        that want an entry not used yet ("Any other tips?")."""
         if self._entries is None:
             self._load()
-        best = None
         view = senses.View(turn.text)  # words used in another sense can not pick or gate an entry
         words = frozenset(turn.text.split(" "))  # what a whole-word test on turn.padded sees
         ask = focus.own_subject(turn)
@@ -267,12 +269,21 @@ class Knowledge(object):
             # matched the ask. Then ties go to the more specific entry (more matched words and
             # groups, fewer triggers), then id.
             in_ask = ask is None or _touches(e, hits, ask)
-            key = (in_ask, round(score, 6), sum(p.nwords for p in hits) + groups, -len(e.any), e.id)
-            if best is None or key > best[0]:
-                best = (key, e)
+            yield (in_ask, round(score, 6), sum(p.nwords for p in hits) + groups, -len(e.any), e.id), e
+
+    def ranked(self, turn):
+        """[(key, entry)] for every entry that matches the turn, best first; key[1] is its score."""
+        return sorted(self.scored(turn), key=lambda x: x[0], reverse=True)
+
+    def propose(self, turn, ctx):
+        best = max(self.scored(turn), key=lambda x: x[0], default=None)
         if best is None:
             return []
-        score, e = best[0][1], best[1]
+        return [self.answer(best[1], best[0][1], turn, ctx)]
+
+    def answer(self, e, score, turn, ctx):
+        """The Candidate for entry `e` at `score`: one of its answers, with the topic's follow-up
+        question on advice and list answers."""
         ans = pick(ctx.rng, e.answers)
         if callable(ans):
             ans = ans(turn, ctx)
@@ -280,7 +291,7 @@ class Knowledge(object):
             # Advice and list answers close with the topic's follow-up question, as fallback tips
             # do; facts don't: val +0.12, dev +0.06 (docs/generalization.md).
             ans = follow_up.close(turn, ctx, ans, e.ask, e.id)
-        return [Candidate(ans, score, self.name, e.id)]
+        return Candidate(ans, score, self.name, e.id)
 
 
 MODULE = Knowledge()
