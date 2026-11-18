@@ -161,7 +161,7 @@ ENTRIES = [
                  "reviews, and they watch them closely because ratings affect how high an app shows up in searches. "
                  "A specific review, naming your device, the app version and what went wrong, is the one most likely "
                  "to get a reply or a fix, though the app's own support link usually reaches the team faster."],
-     "ask": "", "weight": 0.1},
+     "ask": ""},
     {"id": "technology.owner_asks.leave_review",
      "any": ["leave a review", "leaving a review", "leave reviews", "write a review", "writing a review", "rate an app",
              "rate the app", "rating an app", "rate apps", "leave a rating", "leaving a rating", "give a review",
@@ -172,7 +172,7 @@ ENTRIES = [
                  "Play searches, so an honest review with a line about what you like really helps it get found. On an "
                  "iPhone, open the app's page in the App Store and tap a star under Ratings & Reviews; on Android, "
                  "find it in Google Play and tap a star under Rate this app."],
-     "ask": "", "weight": 0.1},
+     "ask": ""},
     {"id": "technology.owner_asks.rating_prompts",
      "any": ["asking me to rate", "ask me to rate", "asks me to rate", "asking me to review", "asks me to review",
              "asking for a rating", "asking for ratings", "asking for a review", "ask for a review", "ask for reviews",
@@ -182,14 +182,13 @@ ENTRIES = [
                  "you're happy, right after you finish a level or a task. Apple limits that pop-up to three times a "
                  "year per app, and you can switch it off entirely in Settings > App Store > In-App Ratings & "
                  "Reviews; on Android, tap Not now or rate it once and it usually stops."],
-     "ask": "", "weight": 0.1},
+     "ask": ""},
     {"id": "technology.owner_asks.report_fake_review",
      "any": ["report a review", "report reviews", "report the review", "report a fake review", "report fake reviews",
              "report fake ratings", "report a fake rating", "flag a review", "flag reviews", "flag fake reviews",
              "flag the review"],
      "also": [APP + ["app review", "app reviews"]],
      "not": ["amazon", "product", "restaurant", "hotel", "yelp", "google maps", "business"],
-     "weight": 0.2,
      "answers": [_by_platform(
          "In the App Store, open the app's Ratings & Reviews, touch and hold the review and tap Report a Concern, then "
          "pick the reason, such as spam or off-topic. If the whole app seems to be buying ratings, you can also tell "
@@ -210,7 +209,7 @@ ENTRIES = [
      "also": [APP],
      "not": ["location", "kids", "child", "children", "parental", "landlord", "employer", "boss", "school"],
      "answers": [_PERMISSIONS],
-     "ask": "", "weight": 0.15},
+     "ask": ""},
     {"id": "technology.owner_asks.social_login",
      "any": ["sign in with google", "sign in with facebook", "sign in with apple", "log in with google",
              "log in with facebook", "log in with apple", "login with google", "login with facebook",
@@ -223,14 +222,13 @@ ENTRIES = [
                  "logins, but it does share your name, email and sometimes your photo, and if that one account is "
                  "lost, every linked app goes with it. Sign in with Apple can hide your real email. Protect the main "
                  "account with two-factor authentication and remove apps you no longer use in its security settings."],
-     "ask": "", "weight": 0.1},
+     "ask": ""},
     # App stores
     {"id": "technology.owner_asks.app_not_in_country",
      "any": ["not available in my country", "not available in my region", "not available in this country",
              "not available in your country", "not available in the uk", "not available in canada",
              "in my country", "in my region", "my country's", "country's app store", "country's play store", "region locked", "region lock", "change my app store country",
-             "change my play store country", "change the country", "app store country", "play store country",
-             "different country", "another country", "other countries"],
+             "change my play store country", "change the country", "app store country", "play store country"],
      "also": [APP + ["download"], ["find", "available", "unavailable", "not show", "can not", "download", "get it",
                                    "change", "switch", "why"]],
      "not": ["travel", "trip", "move to", "moving to", "visa", "roaming", "sim", "esim", "censorship", "vpn"],
@@ -238,7 +236,7 @@ ENTRIES = [
                  "so each country's store has a different line-up. You can only switch your store to a country where "
                  "you live and have a payment method: on an iPhone under Settings > your name > Media & Purchases > "
                  "View Account > Country/Region, or in Google Play's settings, which allows one change a year."],
-     "ask": "", "weight": 0.1},
+     "ask": ""},
     {"id": "technology.owner_asks.apps_without_card",
      "any": ["without a credit card", "without a card", "without adding a card", "without adding a credit card",
              "without a payment method", "no credit card", "no payment method", "without entering a card",
@@ -253,7 +251,7 @@ ENTRIES = [
          "Yes: free apps don't need a card. On an iPhone, choose None as the payment method under Settings > your "
          "name > Payment & Shipping, and on Android, tap Skip when Google Play asks for one; for paid apps, a gift "
          "card works instead.")],
-     "ask": "", "weight": 0.1},
+     "ask": ""},
     {"id": "technology.owner_asks.update_all_apps",
      "any": ["update all my apps", "update all apps", "update all the apps", "update my apps", "updating my apps",
              "update apps", "update all of my apps", "apps updated", "apps update automatically",
@@ -261,7 +259,7 @@ ENTRIES = [
              "update my apps automatically"],
      "not": ["skip", "skipping", "ignore", "ignoring", "put off", "risky", "matter", "laptop", "windows", "computer"],
      "answers": [_UPDATE_ALL],
-     "ask": "", "weight": 0.1},
+     "ask": ""},
     # Software applications
     {"id": "technology.owner_asks.office_worth_paying",
      "any": ["microsoft office", "microsoft 365", "office 365", "ms office", "office subscription"],
@@ -273,7 +271,7 @@ ENTRIES = [
                  "about $100 a year for one person or $130 for a family of six with 1 TB of storage each, earns its "
                  "price if you need advanced Excel, the full desktop apps offline, or files that must match your "
                  "work's exactly."],
-     "ask": "", "weight": 0.1},
+     "ask": ""},
     {"id": "technology.owner_asks.free_software_safe",
      "any": ["free software", "free programs", "free program", "freeware", "download software", "downloading software",
              "download programs", "downloading programs", "software from the internet", "programs from the internet",
@@ -284,7 +282,7 @@ ENTRIES = [
                  "buttons. Untick bundled toolbars and offers in the installer, keep Windows Security or your Mac's "
                  "built-in protection on, and steer clear of cracked programs, one of the commonest ways malware "
                  "spreads."],
-     "ask": "", "weight": 0.1},
+     "ask": ""},
     # Smartphone features
     {"id": "technology.owner_asks.dark_mode_battery",
      "any": ["dark mode", "dark theme", "dark themes"],
@@ -293,16 +291,16 @@ ENTRIES = [
                  "black pixels are switched off, so dark mode saves up to about 40% of screen power at full "
                  "brightness, though only a few percent at the indoor brightness most people use. On an LCD screen "
                  "the backlight stays on whatever the colour, so it saves almost nothing."],
-     "ask": "", "weight": 0.15},
+     "ask": ""},
     # Smartphone repair
     {"id": "technology.owner_asks.phone_battery_replace",
-     "any": ["replace the battery", "replacing the battery", "battery replacement", "battery replaced", "new battery",
+     "any": ["replace the battery", "replacing the battery", "battery replacement", "battery replaced",
              "replace my battery", "replacing my battery", "replace its battery", "change the battery",
              "swap the battery"],
      "also": [PHONE],
      "not": ["car", "laptop", "macbook", "watch", "smoke", "remote", "key fob", "scale", "ebike", "e bike"],
      "answers": [_battery],
-     "ask": "", "weight": 0.15},
+     "ask": ""},
     {"id": "technology.owner_asks.repair_shop_choice",
      "any": ["third party repair", "third party shop", "repair shop", "repair shops", "independent repair",
              "independent shop", "apple store", "authorized repair", "official repair", "genius bar", "local repair",
@@ -311,7 +309,7 @@ ENTRIES = [
               ["or", "versus", "vs", "better", "should i", "worth", "cheaper", "safe", "trust", "which"]],
      "not": ["car", "laptop", "macbook", "bike", "shoe", "shoes", "watch"],
      "answers": [_repair_shop],
-     "ask": "", "weight": 0.1},
+     "ask": ""},
     {"id": "technology.owner_asks.muffled_speaker",
      "any": ["muffled", "crackling", "crackly", "distorted", "speaker is quiet", "speaker quiet", "speaker sounds",
              "speaker not working", "speaker stopped working", "speaker does not work", "sound is quiet",
@@ -322,7 +320,7 @@ ENTRIES = [
                  "with a bit of sticky tape, and check that the case or screen protector isn't covering it. If the "
                  "phone got wet, give it a day to dry, then restart it and make sure Bluetooth isn't sending the "
                  "sound elsewhere. If it's still muffled, the speaker needs replacing, typically $50 to $100."],
-     "ask": "", "weight": 0.1},
+     "ask": ""},
     # Smartphone security
     {"id": "technology.owner_asks.phone_stolen",
      "any": ["stolen", "stole my phone", "stole my iphone", "steals my phone", "lost my phone", "lose my phone",
@@ -337,13 +335,13 @@ ENTRIES = [
      "any": ["face id", "face unlock", "facial recognition", "fingerprint", "fingerprint scanner", "touch id",
              "biometric", "biometrics", "fingerprint unlock"],
      "also": [["passcode", "pin", "pin code", "password", "pattern", "safer", "secure", "security", "safe",
-               "hack", "hacked", "unlock"]],
+               "hack", "hacked"]],
      "not": ["laptop", "windows hello", "door", "lock box", "gun", "airport", "passport", "police"],
      "answers": ["Both are secure, and they work best together. Apple puts the odds of a stranger unlocking Face ID "
                  "at 1 in 1,000,000, against 1 in 10,000 for guessing a 4-digit PIN, and it stops people watching "
                  "you type your code. The passcode is still the master key, so make it six digits or longer; on "
                  "cheaper Android phones, camera-only face unlock is weaker than the fingerprint sensor."],
-     "ask": "", "weight": 0.1},
+     "ask": ""},
     {"id": "technology.owner_asks.vpn_on_phone",
      "any": ["vpn", "vpns", "a vpn"],
      "also": [PHONE, ["need", "should i", "worth", "use", "using", "get", "point", "necessary"]],
@@ -353,7 +351,7 @@ ENTRIES = [
                  "need one, since banking and most apps already encrypt their traffic. If you get one, pick a "
                  "well-known service like Proton VPN, Mullvad or NordVPN, and skip unknown free VPN apps, which often "
                  "sell your data."],
-     "ask": "", "weight": 0.15},
+     "ask": ""},
     {"id": "technology.owner_asks.vpn_legal",
      "any": ["vpn", "vpns", "a vpn"],
      "also": [["legal", "illegal", "allowed", "against the law", "banned", "ban", "law"]],
@@ -361,7 +359,7 @@ ENTRIES = [
                  "although whatever you do through it still has to be. A handful of countries ban or tightly restrict "
                  "them, including China, Russia, Iran, North Korea, Belarus and Turkmenistan. Streaming services may "
                  "block VPNs under their terms, but that's their rule, not the law."],
-     "ask": "", "weight": 0.2},
+     "ask": ""},
     # Upcoming smartphone technology
     {"id": "technology.owner_asks.six_g",
      "any": ["6g", "6g phone", "6g phones", "6g network", "6g networks"],
@@ -369,7 +367,7 @@ ENTRIES = [
                  "response and better coverage, partly with new radio frequencies and satellites. The standards are "
                  "still being written and the first commercial networks are expected around 2030, so no phone has it "
                  "yet and it's no reason to wait before buying one."],
-     "ask": "", "weight": 0.2},
+     "ask": "", "weight": 0.15},
     {"id": "technology.owner_asks.phone_ai_features",
      "any": ["ai features", "ai feature", "ai on my phone", "ai on phones", "ai phone", "ai phones", "apple intelligence",
              "galaxy ai", "ai in phones", "ai in my phone", "ai tools on", "phone ai", "smartphone ai", "ai stuff"],
@@ -380,7 +378,7 @@ ENTRIES = [
                  "like AI-written texts and generated images, are more fun than useful. Apple Intelligence, Galaxy AI "
                  "and Google's Gemini features come free on recent phones, so they're a bonus rather than a reason to "
                  "upgrade."],
-     "ask": "", "weight": 0.15},
+     "ask": ""},
     {"id": "technology.owner_asks.satellite_texting",
      "any": ["satellite", "satellites", "via satellite", "by satellite", "satellite messaging", "satellite texting",
              "satellite sos", "satellite connectivity"],
@@ -393,7 +391,7 @@ ENTRIES = [
                  "Galaxy phones can too. T-Mobile's T-Satellite service with Starlink adds texting from dead zones to "
                  "many other phones. You need a clear view of the sky, and each message takes a few seconds to a "
                  "minute."],
-     "ask": "", "weight": 0.1},
+     "ask": ""},
     # Wearable displays
     {"id": "technology.owner_asks.smart_glasses_worth",
      "any": ["smart glasses", "ray ban meta", "ray bans meta", "meta glasses", "meta ray ban", "meta ray bans",
@@ -405,7 +403,7 @@ ENTRIES = [
                  "start around $300, look like normal sunglasses, shoot photos and video from your point of view and "
                  "play audio through open-ear speakers. Most models have no screen in the lens (Meta's Ray-Ban Display "
                  "adds one for about $800), and the battery lasts a few hours of use, with a top-up from the case."],
-     "ask": "", "weight": 0.15},
+     "ask": ""},
     # Wi-Fi
     {"id": "technology.owner_asks.mesh_wifi",
      "any": ["mesh", "mesh wifi", "mesh wi fi", "mesh system", "mesh network", "mesh router", "mesh routers",
@@ -419,7 +417,7 @@ ENTRIES = [
                  "between them. Popular kits are Eero, TP-Link Deco, Google Nest Wifi and Netgear Orbi, from about "
                  "$150 for two, and they beat cheap plug-in extenders, which often halve the speed. In a small flat, "
                  "one good router in a central spot is enough."],
-     "ask": "", "weight": 0.1},
+     "ask": ""},
     # Smart lighting
     {"id": "technology.owner_asks.smart_bulb_hub",
      "any": ["hub", "a hub", "the hub", "bridge", "a bridge", "hue bridge", "smart hub", "zigbee hub"],
@@ -431,7 +429,7 @@ ENTRIES = [
                  "straight to their app and to Alexa, Google Home or Apple Home. A hub such as the Hue Bridge, or a "
                  "Zigbee or Matter controller, helps once you have lots of bulbs, since it keeps them off your Wi-Fi, "
                  "reacts faster and runs schedules even when the internet is down."],
-     "ask": "", "weight": 0.1},
+     "ask": ""},
     # Social media addiction
     {"id": "technology.owner_asks.app_time_limits",
      "any": ["time limit", "time limits", "app limit", "app limits", "app timer", "app timers", "daily limit",
@@ -442,7 +440,7 @@ ENTRIES = [
      "not": ["kid", "kids", "child", "children", "son", "daughter", "teen", "teenager", "parental", "toddler",
              "exam", "test", "parking", "speed"],
      "answers": [_TIME_LIMITS],
-     "ask": "", "weight": 0.15},
+     "ask": ""},
     # Smart speakers
     {"id": "technology.owner_asks.mute_smart_speaker",
      "any": ["turn off the microphone", "turn off the mic", "turn the mic off", "turn the microphone off",
@@ -454,7 +452,7 @@ ENTRIES = [
                "speakers", "echo dot"]],
      "not": ["zoom", "teams", "call", "meeting", "laptop", "tv", "car", "headphones", "earbuds"],
      "answers": [_mute],
-     "ask": "", "weight": 0.15},
+     "ask": ""},
     {"id": "technology.owner_asks.smart_speaker_bluetooth",
      "any": ["bluetooth speaker", "as a speaker", "as a bluetooth", "play music from my phone",
              "play music from my iphone", "play music from my android", "pair my phone", "connect my phone",
@@ -463,14 +461,13 @@ ENTRIES = [
                "nest audio"], ["phone", "iphone", "android", "music", "spotify", "laptop", "pair", "connect", "use"]],
      "not": ["car", "headphones", "earbuds", "airpods", "tv", "lights", "bulbs", "thermostat"],
      "answers": [_bluetooth_speaker],
-     "ask": "", "weight": 0.15},
+     "ask": ""},
     # Smart clothing
     {"id": "technology.owner_asks.heated_clothing",
      "any": ["heated jacket", "heated jackets", "heated vest", "heated vests", "heated gloves", "heated socks",
              "heated clothing", "heated clothes", "heated coat", "heated coats", "battery heated", "heated hoodie"],
      "also": [["work", "works", "warm", "worth", "good", "safe", "last", "battery", "wash", "washing", "really",
                "actually"]],
-     "weight": 0.2,
      "answers": ["Yes, they work well: thin carbon-fibre panels in the back and chest, powered by a small battery pack, "
                  "warm up in a minute or two and reach about 40 to 55 °C (100 to 130 °F), usually for 3 to 10 hours "
                  "depending on the setting. They're best for slow outdoor time like matches, fishing, rides or winter "
@@ -481,10 +478,10 @@ ENTRIES = [
      "any": ["ethernet", "ethernet cable", "wired connection", "lan cable", "network cable", "plug into the router",
              "plug in to the router", "wired internet"],
      "also": [["zoom", "teams", "video call", "video calls", "meetings", "meeting", "calls", "google meet", "webex",
-               "facetime", "skype", "gaming", "lag"]],
+               "facetime", "skype"]],
      "answers": ["Yes, if you can: an Ethernet cable gives a steadier connection than Wi-Fi, with no drops from walls, "
                  "distance or the neighbours' networks, so frozen video and robotic audio mostly disappear. Most "
                  "laptops need a cheap USB-C to Ethernet adapter. If a cable can't reach, sit closer to the router "
                  "and use its 5 GHz band."],
-     "ask": "", "weight": 0.1},
+     "ask": ""},
 ]

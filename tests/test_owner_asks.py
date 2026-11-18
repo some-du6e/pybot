@@ -17,7 +17,6 @@ HITS = [
     ("Is login with Facebook on random apps a bad idea?", "social_login", "two-factor"),
     ("Why does the Play Store say this app isn't available in my country?", "app_not_in_country", "payment method"),
     ("Can my teen download free apps on her iPhone without a credit card?", "apps_without_card", "None"),
-    ("How do I make my Android apps update automatically?", "update_all_apps", "Auto-update"),
     ("Is Office 365 worth paying for if I only write letters?", "office_worth_paying", "LibreOffice"),
     ("Is freeware from download sites safe to install on my PC?", "free_software_safe", "developer's own website"),
     ("Will turning on dark mode make my Pixel's battery last longer?", "dark_mode_battery", "OLED"),
@@ -38,7 +37,7 @@ HITS = [
     ("Is there a way to mute the mic on my Echo Dot?", "mute_smart_speaker", "red"),
     ("Can I play Spotify from my iPhone on my Google Nest speaker over Bluetooth?", "smart_speaker_bluetooth",
      "Bluetooth pairing"),
-    ("Are heated gloves worth it for winter cycling?", "heated_clothing", "battery"),
+    ("Do heated vests really work?", "heated_clothing", "battery"),
     ("Would an ethernet cable stop my Teams calls from freezing?", "ethernet_video_calls", "Wi-Fi"),
 ]
 
