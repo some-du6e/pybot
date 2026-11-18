@@ -16,7 +16,13 @@ _PCT = re.compile(r"(\d{1,2}(?:\.\d+)?)\s?(?:%|percent\b)", re.I)
 _STACK = re.compile(r"\b(?:extra|additional|another|on top|then|stack\w*|plus|combined|add up|adds up|double"
                     r"|two discounts|same as|equal|on sale price|off the sale|already (?:on sale|marked down|discounted)"
                     r"|coupon|code)\b", re.I)
-_YES_NO = re.compile(r"\b(?:same as|equal|equals|is that|is it|does that|does it|mean|means|add up to)\b", re.I)
+# The user names a total to check ("is that 50%?", "the same as half off?"). "How much is it?" names none.
+_CLAIM = re.compile(r"\b(?:same as|equal|equals|add up to|adds up to)\b|(?<!how much )(?<!what )\b(?:is that|is it)\b"
+                    r"|\b(?:does that|does it) (?:mean|equal|make|come to|add)", re.I)
+# Two offers to choose between are not stacked: "20% off or 15% off plus free shipping?", "store A has
+# 30% off and store B has 25%". Tested on the words between the two percentages.
+_ALTERNATIVE = re.compile(r"\b(?:or|versus|vs|store b|shop b|other store|other shop|another store|another shop"
+                          r"|the other one|other site|another site)\b", re.I)
 _DISCOUNT = re.compile(r"\b(?:off|discount\w*|coupon\w*|markdown\w*|sale)\b", re.I)
 _NOT = re.compile(r"\b(?:tip|tips|tax|interest|apr|grade|battery|body fat|humidity|chance|probability|odds|tariff"
                   r"|commission|raise|salary|return on)\b", re.I)
@@ -34,8 +40,11 @@ class DiscountStack(object):
 
     def propose(self, turn, ctx):
         raw = turn.raw or ""
-        found = [float(x) for x in _PCT.findall(raw)]
+        spans = list(_PCT.finditer(raw))
+        found = [float(m.group(1)) for m in spans]
         if len(found) < 2 or not _STACK.search(raw) or not _DISCOUNT.search(raw) or _NOT.search(raw):
+            return []
+        if _ALTERNATIVE.search(raw[spans[0].end():spans[1].start()]):
             return []
         a, b = found[0], found[1]
         if not (0 < a < 100 and 0 < b < 100):
@@ -43,7 +52,12 @@ class DiscountStack(object):
         left = (100 - a) * (100 - b) / 100.0
         total = 100 - left
         added = a + b
-        if _YES_NO.search(raw):
+        claimed = found[2] if len(found) > 2 else None
+        if claimed is not None and abs(claimed - total) < 0.6:
+            head = "Yes, that's %s%% off in total" % _fmt(total)
+        elif claimed is not None:
+            head = "No, it's %s%% off, not %s%%" % (_fmt(total), _fmt(claimed))
+        elif _CLAIM.search(raw):
             head = "No, it's %s%% off, not %s%%" % (_fmt(total), _fmt(added))
         else:
             head = "You save %s%% in total, not %s%%" % (_fmt(total), _fmt(added))
