@@ -1,13 +1,18 @@
 """Entertainment asks that used to fall back or get the wrong facet (task #669): outing extras (winter
 parks, season passes, rider switch, breakdowns, bag rules, cash, phone charging, teens at festivals,
 intermission, concert streams on a TV), screen extras (streaming windows, theater runs, ratings,
-release schedules, festival prizes, true crime, where to stream, several services) and behind the
+release schedules, festival prizes, true crime, where to stream, several services), behind the
 scenes (riders, tour logistics, burnout, esports, game making, Greek masks, boy actors, conventions,
-teen accounts, location tags). Invented messages, never dev prompts."""
+teen accounts, location tags) and the second batch (film_tv_more, outing_more, social_stage_more).
+Invented messages, never dev prompts."""
 
 import unittest
 
 from pybot import Bot
+
+
+_NEW = (".outing_extras.", ".screen_extras.", ".behind_scenes.", ".film_tv_more.", ".outing_more.", ".social_more.",
+        ".music_lessons.", ".board_games.buy_used", ".stage_history.")
 
 
 def note(msg):
@@ -53,6 +58,37 @@ class ExtrasReachTheirEntryTest(unittest.TestCase):
             ("Is Gen Con worth going to if I love board games?", "ent.behind_scenes.board_game_convention"),
             ("My son is 12 and wants TikTok. Should his account be public?", "ent.behind_scenes.teen_private_account"),
             ("Is it a bad idea to geotag my vacation photos?", "ent.behind_scenes.location_tagging"),
+            ("Should I watch the theatrical cut or the director's cut of Blade Runner?",
+             "ent.film_tv_more.directors_cut"),
+            ("How come TV shows have shorter seasons than they used to?", "ent.film_tv_more.short_seasons"),
+            ("Why does it take years between seasons of Stranger Things?", "ent.film_tv_more.season_gaps"),
+            ("Are people getting tired of superhero movies?", "ent.film_tv_more.superhero_fatigue"),
+            ("My friend called Zodiac a slow burn thriller. What does that mean?", "ent.film_tv_more.slow_burn"),
+            ("Will I be lost if I haven't seen the previous Marvel films?", "ent.film_tv_more.marvel_homework"),
+            ("Which Spiderman film is the greatest?", "ent.film_tv_more.best_spider_man"),
+            ("Do film festivals screen movies before they come out?", "ent.film_tv_more.festival_premieres"),
+            ("If a storm closes the rides at Six Flags, do we get our money back?", "ent.outing_more.rain_refund"),
+            ("Should we buy the PhotoPass for our Disney World trip?", "ent.outing_more.ride_photos"),
+            ("I'm a veteran. Can I get cheaper tickets at SeaWorld?", "ent.outing_more.military_discount"),
+            ("The band postponed the show. Do I get a refund on my tickets?", "ent.outing_more.concert_cancelled"),
+            ("I can't make it to the concert next week. Can I get my money back on the tickets?",
+             "ent.outing_more.cant_attend"),
+            ("How do I avoid festival flu at Glastonbury?", "ent.outing_more.festival_flu"),
+            ("Are you supposed to tip the usher in Paris theaters?", "ent.outing_more.tip_ushers"),
+            ("Is it ok to open a cough drop during the opera?", "ent.outing_more.theater_noise"),
+            ("Will there be gluten free options at the food truck festival?",
+             "ent.outing_more.food_festival_vegetarian"),
+            ("I missed the band's livestream last night. Can I watch a replay?", "ent.outing_more.stream_replay"),
+            ("How can I tell if an Instagram account is fake?", "ent.social_more.fake_accounts"),
+            ("Is it safe to accept follow requests from people I don't know?", "ent.social_more.stranger_requests"),
+            ("Someone keeps leaving hate comments on my TikTok. How do I make it stop?",
+             "ent.social_more.report_harassment"),
+            ("My 8 year old refuses to practice violin. Any ideas?", "ent.music_lessons.kid_practice"),
+            ("Are online guitar lessons worth it or should I find a real teacher?",
+             "ent.music_lessons.online_vs_in_person"),
+            ("Where's the best place to find second hand board games?", "ent.board_games.buy_used"),
+            ("Why are actors called thespians?", "ent.stage_history.thespis"),
+            ("Where did commedia dell arte come from?", "ent.stage_history.commedia"),
         ]:
             self.assertTrue(note(msg).endswith(want), (msg, note(msg)))
 
@@ -75,10 +111,19 @@ class ExtrasReachTheirEntryTest(unittest.TestCase):
             "How do I train for a half marathon?",
             "How do I train to go pro in Valorant?",
             "Which golfer was called the Golden Bear?",
+            "Why is strawberry season so short?",
+            "When does season 2 of Wednesday come out?",
+            "Which Spider-Man movie should I watch first?",
+            "Can I eat during a Broadway show?",
+            "Can I watch my daughter's school concert stream later?",
+            "My coworker keeps harassing me. What should I do?",
+            "Are music streaming apps worth it?",
+            "Who was the first actor to play James Bond?",
+            "How long is leftover chicken good for?",
+            "Can I cancel my flight and get a refund?",
         ]:
             got = note(msg)
-            self.assertFalse(".outing_extras." in got or ".screen_extras." in got or ".behind_scenes." in got,
-                             (msg, got))
+            self.assertFalse(any(k in got for k in _NEW), (msg, got))
 
 
 if __name__ == "__main__":
