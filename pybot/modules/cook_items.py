@@ -63,7 +63,7 @@ ASPECTS = [
     ("store", [r"stor(e|es|ing|ed|age)",
                r"keep ~(fresh|fresher|crisp|longer|from(?! (stick\w*|burn\w*|spread\w*|sink\w*|crack\w*|clump\w*|"
                r"fall\w* apart|break\w* apart|curdl\w*|overcook\w*|boil\w* over|dry\w*|(?:turn|get|go|becom|com)\w* (?:out )?"
-               r"(?:dry|tough|rubbery|soggy|mushy|hard|chewy|stringy|gummy))))",
+               r"(?:dry|tough|rubbery|soggy|mushy|hard|chewy|stringy|gummy|gluey|sticky|lumpy|watery|grainy|icy|slimy))))",
                r"last longer", r"stay fresh\w*",
                r"refrigerat\w*", r"(in|on) the (fridge|refrigerator|counter|pantry)", r"leave ~out",
                r"room temperature", r"turn\w* brown", r"(from|stop\w*|prevent\w*) ~brown\w*", r"wilt\w*"]),
@@ -116,7 +116,7 @@ ASPECTS = [
 # message names none.
 METHOD_ASPECTS = frozenset(("time", "temp", "texture", "method"))
 # A row without the asked cell can lend another: "What temperature?" takes the cooking-time cell.
-FALLBACK = {"temp": ("time",), "bad": ("keeps",), "store": ("keeps",), "keeps": ("store",), "method": ("time",)}
+FALLBACK = {"temp": ("time",), "bad": ("keeps", "store"), "store": ("keeps",), "keeps": ("store",), "method": ("time",)}
 # Asks where the dish being made is the subject rather than the ingredient being chosen.
 DISH_FIRST = frozenset(("use", "ingredients", "season", "serve", "toppings", "amount", "time", "temp", "done",
                         "texture", "method", "ahead", "thicken"))
@@ -173,6 +173,7 @@ _FILLER = frozenset("""
     fried grill grilling grilled boil boiling boiled steam steamed saute sauteing sauteed oven stove stovetop
     microwave fryer slow cooker crockpot pot pressure prepare preparing prepared serve serving served eat eating
     eaten dinner lunch breakfast brunch supper tonight today tomorrow later weekend family friends guests party kids
+    morning mornings evening night overnight now drink drinks drinking
     recipe recipes dish dishes meal meals food foods batch homemade fresh raw whole piece pieces
     sure idea wondering wonder tip tips advice help long time minutes minute hours hour degrees temperature temp
     heat high medium low properly correctly perfectly right well enough exactly usually typically normally
@@ -202,6 +203,7 @@ _STOP = COMMON | _focus._VAGUE | _FILLER
 _STOP_STEMS = frozenset(_stem(w) for w in _STOP)
 
 _ASPECT_RX = [(name, _rx(rxs)) for name, rxs in ASPECTS]
+_BAD_RX = dict(_ASPECT_RX)["bad"]
 _rows = None
 
 
@@ -320,6 +322,8 @@ class CookItems(object):
             return []
         names = [n for n, _ in found]
         name = names[0]
+        if name == "keeps" and _BAD_RX.search(text):
+            name = "bad"  # "It smells kind of funny. Is it still okay?" asks whether it has spoiled
         if name == "temp" and "done" in names:
             name = "done"  # "What temperature should chicken be when it's done?"
         if name == "use" and "season" in names and SEASON_NOUN.search(ask):

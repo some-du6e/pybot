@@ -39,7 +39,8 @@ ENTRIES = [
      "weight": 0.2},
 
     {"id": "food.coupons.where_to_find",
-     "any": ["coupon", "coupons", "couponing", "couponer"],
+     "any": ["coupon", "coupons", "couponing", "couponer", "grocery coupons", "food coupons", "store coupons",
+             "digital coupons", "printable coupons", "paper coupons"],
      "also": [["where do i find", "where can i find", "where to find", "where do people find", "where do you find",
                "where do i get", "where can i get", "where to get", "where do people get", "where do you get",
                "find coupons", "finding coupons", "get coupons", "getting coupons",
