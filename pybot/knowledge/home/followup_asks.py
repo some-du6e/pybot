@@ -63,4 +63,19 @@ ENTRIES = [
                  "or right beside an east-facing one. Succulents, cacti and herbs want several hours of direct sun, "
                  "while ferns, pothos and snake plants cope with lower light. In a dark room, a full-spectrum LED "
                  "grow light 15 to 30 cm above the plant for 12 to 14 hours a day works well."]},
+
+    {"id": "home.garden.water_every_day",
+     "any": ["water", "watering", "watered"],
+     "also": [["every day", "everyday", "daily", "each day", "twice a day", "every other day", "how often",
+               "how many times", "how frequently"],
+              ["flower*", "garden*", "bed", "beds", "border*", "annual*", "perennial*", "roses", "tulips",
+               "marigolds", "petunias", "zinnias", "sunflowers", "dahlias", "bulbs", "seedling*", "outdoor plant*",
+               "vegetable garden", "veggie garden", "raised bed*", "them"]],
+     "not": ["houseplant*", "indoor", "succulent*", "cactus", "cacti", "orchid*", "lawn", "grass", "drink",
+             "drinking", "bottle*", "dog", "dogs", "cat", "cats", "pet", "pets", "fish", "tank", "aquarium",
+             "chicken*", "bird*", "baby", "babies", "kids", "hydrat*", "tree", "trees", "shower", "bath"],
+     "answers": ["Usually not: most garden flowers need about an inch (2.5 cm) of water a week, so a deep soak two "
+                 "or three times a week works better than a daily sprinkle, which keeps roots shallow. Water daily "
+                 "only for new seedlings, pots and hanging baskets, or in a heatwave, and check first by pushing "
+                 "a finger into the soil: water when the top inch is dry."]},
 ]

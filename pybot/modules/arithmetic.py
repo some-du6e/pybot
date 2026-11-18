@@ -13,6 +13,7 @@ import re
 from ..core.types import Candidate
 from ..maths import calc, explain, sequences, stories
 from ..maths.numbers import NUMBER_WORDS
+from ..understanding.lead_in import strip_acks
 
 SCORE = 0.95
 SCORE_STORY = 0.9
@@ -27,6 +28,7 @@ half double twice triple sum product quotient average mean median count counting
 series subtract add x twos threes fives tens""".split())
 
 _COUNTING = frozenset(("count", "counting"))
+_ABOUT_LEAD = re.compile(r"^\s*(?:and |so |ok |okay )?(?:what|how) about\s+", re.I)
 _SENTENCE = re.compile(r"(?<=[!?])\s+|(?<=\.)\s+|\n+")
 
 
@@ -55,13 +57,16 @@ class Arithmetic(object):
             text = sequences.count_reply(raw)
             if text:
                 return [Candidate(text, SCORE, self.name, "arithmetic.count")]
+        # A follow-up may open with "That makes sense." or "What about" before the pattern or the
+        # "what comes after" ask.
+        core = _ABOUT_LEAD.sub("", strip_acks(raw))
         if len(re.findall(r"\d+", raw)) >= 3 or len(words & NUMBER_WORDS) >= 3:
-            text = sequences.pattern_reply(raw)
+            text = sequences.pattern_reply(core)
             if text:
                 sure = not text.startswith("I can't see")
                 return [Candidate(text, SCORE if sure else SCORE_UNSURE, self.name, "arithmetic.pattern")]
         if words & {"after", "before", "between"}:
-            text = sequences.neighbor_reply(raw)
+            text = sequences.neighbor_reply(core)
             if text:
                 return [Candidate(text, SCORE, self.name, "arithmetic.neighbor")]
         if "out" in words or "/" in raw:

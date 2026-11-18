@@ -97,6 +97,24 @@ _MONTH_ASK = re.compile(r"(?:^| )how many days (?:are |is )?(?:there )?(?:in|doe
                         "|".join(_MONTH_DAYS) + r")(?: have| has)?(?= |$|\?)")
 
 
+# "How do I convert ounces to grams?", "How about converting between ounces and grams?", "What's the
+# conversion from cups to milliliters?": no amount, so the reply gives the factor both ways and one example.
+_HOW_LEAD = (r"(?:^| )(?:how (?:do|can|would|should|could) (?:i|you|we|one|people) |how to |how about |what about |"
+             r"is there an? (?:\w+ )?(?:way|trick|formula|rule) to |what is the (?:\w+ )?(?:way|formula|trick) to |"
+             r"(?:can|could) you (?:show me how to |tell me how to |explain how to |help me )?|i need to |"
+             r"i want to |i am trying to |help me )")
+_HOW_ASK = re.compile(_HOW_LEAD + r"(?:convert|converting|change|changing|go|going|turn|switch) (?:between |from )?"
+                      r"(?:an? )?(?P<a>" + _UNIT_RX + r") (?:to|into|and|in) (?:an? )?(?P<b>" + _UNIT_RX + r")(?= |$|\?)")
+_RATE_ASK = re.compile(r"(?:^| )(?:what is |what are |do you know |tell me )?the (?:\w+ )?conversion(?: rate| factor| ratio)? "
+                       r"(?:between|from|for) (?:an? )?(?P<a>" + _UNIT_RX + r") (?:and|to|into) (?:an? )?(?P<b>" +
+                       _UNIT_RX + r")(?= |$|\?)")
+# "Is there a simple way to convert between the two?": the units come from the earlier user turns.
+_BACK_ASK = re.compile(r"(?:^| )(?:convert|converting|conversion|change|go|switch)(?: \w+)? (?:between |from )?"
+                       r"(?:the two|them|those|these|both|one to the other|one into the other)(?= |$|\?)")
+_HOW_TAIL_OK = frozenset("""please quickly easily fast and back again exactly roughly approximately or vice
+    versa the other way around too as well""".split())
+_UNIT_WORD = re.compile(r"(?:^| )(?P<u>" + _UNIT_RX + r")(?= |$|[?.,!])")
+
 def _num(x):
     """1, 2.54, 3,600, about 1,609 / 0.454 / 33.8 (to 3 significant figures)."""
     if abs(x - round(x)) < 1e-9 * max(1.0, abs(x)):
@@ -181,13 +199,43 @@ def _special_time(a, b, qty):
     return None
 
 
+
+def _factor(a, b):
+    """How to convert a to b: multiply or divide by the factor, the reverse, and one worked example."""
+    if a == "ounce" and _UNITS[b][0] == "volume":
+        a = "fluid ounce"
+    if b == "ounce" and _UNITS[a][0] == "volume":
+        b = "fluid ounce"
+    if a == b or _UNITS[a][0] != _UNITS[b][0] or _UNITS[a][0] == "time" and "month" in (a, b):
+        return ""
+    big, small = (a, b) if _UNITS[a][1] >= _UNITS[b][1] else (b, a)
+    k = _UNITS[big][1] / _UNITS[small][1]
+    kt, exact = _num(k)
+    about = "" if exact else "about "
+    one = "one %s is %s%s %s" % (big, about, kt, _plural(small) if kt != "1" else small)
+    if a == big:
+        n = 5 if k < 100 else 2
+        ex, ex_exact = _num(n * k)
+        return ("To convert %s to %s, multiply by %s%s, since %s. To go the other way, divide by %s. For example, "
+                "%d %s is %s%s %s." % (_plural(a), _plural(b), about, kt, one, kt, n, _plural(a),
+                                       "" if ex_exact else "about ", ex, _plural(b)))
+    n = 10 ** len(str(int(k)))
+    ex, ex_exact = _num(n / k)
+    return ("To convert %s to %s, divide by %s%s, since %s. To go the other way, multiply by %s. For example, "
+            "%s %s is %s%s %s." % (_plural(a), _plural(b), about, kt, one, kt, "{:,}".format(n), _plural(a),
+                                   "" if ex_exact else "about ", ex, _plural(b) if ex != "1" else b))
+
 class Units(object):
     name = "units"
-    keywords = frozenset(("many", "much"))
+    keywords = frozenset(("many", "much", "convert", "converting", "conversion", "change", "changing",
+                          "turn", "go", "going", "switch"))
     priority = 4
 
     def propose(self, turn, ctx):
         text = turn.text
+        how = self._how_to(text, ctx)
+        if how:
+            return [Candidate(how, SCORE, self.name, "units.how_to")]
         if "how many" not in text and "how much" not in text:
             return []
         m = _MONTH_ASK.search(text)
@@ -216,6 +264,28 @@ class Units(object):
                 return [Candidate(reply, SCORE, self.name, "units.convert")]
             return []
         return []
+
+    def _how_to(self, text, ctx):
+        for rx in (_HOW_ASK, _RATE_ASK):
+            m = rx.search(text)
+            if m:
+                tail = text[m.end():].replace("?", " ").split()
+                if not all(w in _HOW_TAIL_OK for w in tail):
+                    return ""
+                return _factor(_FORMS[m.group("a")], _FORMS[m.group("b")])
+        if not ctx.history or not _BACK_ASK.search(text):
+            return ""
+        for said, _ in reversed(ctx.history[-3:]):
+            found = []
+            for m in _UNIT_WORD.finditer(" " + " ".join(said.lower().replace("?", " ? ").split()) + " "):
+                u = _FORMS[m.group("u")]
+                if u not in found:
+                    found.append(u)
+            if len(found) == 2:
+                return _factor(found[0], found[1])
+            if found:
+                return ""
+        return ""
 
     def _answer(self, a, b, qty):
         if a == "ounce" and _UNITS[b][0] == "volume":

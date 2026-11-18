@@ -138,8 +138,10 @@ _ASKS = (
     ("cause", re.compile(r".*(?:^| )why (?:do not|does not|did not|is not|are not|can not|cannot|do|does|did|is|are"
                          r"|was|were|can) (?P<s>.+)$")),
     ("cause", re.compile(r".*(?:^| )what (?:makes|made) (?P<s>.+)$")),
+    # "What is a blender used for in the kitchen?", "What's the eraser used for on a pencil?": a place may follow.
     ("use", re.compile(r".*(?:^| )what (?:exactly |actually |really |usually |mainly )?(?:is|are) (?P<s>.+?) (?:used for"
-                       r"|used in|good for|for)$")),
+                       r"|used in|good for|for)(?: (?:in|on|at|around|inside) (?!(?:the |a |my |your |our )?(?:human )?"
+                       r"(?:body|bodies|diet|health)\b)(?:the |a |an |my |your |our |most )?[a-z]+(?: [a-z]+)?)?$")),
     ("use", re.compile(r".*(?:^| )what (?:do|does|can|would) (?:you|people|we|i|someone|one) use (?P<s>.+?) for$")),
     # "What's the main goal of natural language processing?" asks what it is for, like its purpose.
     ("does", re.compile(r".*(?:^| )what (?:exactly |actually |really )?is the (?:main |real |actual |primary |basic "

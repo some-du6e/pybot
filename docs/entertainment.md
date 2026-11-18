@@ -142,3 +142,11 @@ did: `twin_aspects.py` (setlists, sold-out tickets, where sound is best, chess e
 snack prices, Netflix autoplay, first games, fake followers and accounts, lesson costs, Greek theater) and
 `film_age.py` ("Is <film> too scary for my 7 year old?") moved val +0.06 with 0 worse. Sweep many aspects per
 topic and fix the fallbacks before rewording what already answers.
+
+## Named festivals and events (task #751)
+
+`modules/event_facts.py` holds where, when, what and how big for about 40 well-known festivals
+and events (Coachella, Glastonbury, Oktoberfest, Sundance, Burning Man...). It answers only asks
+about the event itself; tickets, lineups, outfits, packing, camping and lodging asks return
+nothing and go to the outing entries. Add an event as one EVENTS row; give ambiguous names
+("edc", "fringe festival", "venice") only in a longer alias.

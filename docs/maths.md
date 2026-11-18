@@ -55,3 +55,17 @@ words ("how do you write 45 in words"). Task #20 owns temperature conversion in 
 School word problems ("I have 5 apples and eat 2, how many are left?") stay silent on purpose;
 times-table teaching lives in `education.teach.times_tables`. Not routed: a sum written only in
 symbols with every number above 10,000.
+
+## Follow-up wording and the calendar (task #751)
+
+Second questions often open with an acknowledgment ("That's great, thanks. What comes after
+10?", "That makes sense. What about the pattern: 1, 2, 4, 8, 16?"). `arithmetic.py` runs the
+pattern and neighbor parsers on the message after `understanding/lead_in.strip_acks` and a
+leading "what about", so the strict filler lists in `sequences.py` stay as they are.
+`modules/calendar_order.py` answers the order of days, months and seasons ("What day comes
+after Tuesday?", "If today is Friday, what was yesterday?", "What is the fifth month?", "Is
+December 31 the last day of the year?", "What are the days of the week?"); every other word
+must be filler, so "the day after Christmas" and "the first day of the week at a new job" stay
+with other modules. `units.py` answers conversion asks with no amount ("How do I convert
+ounces to grams?") with the factor both ways, and "convert between the two" takes the units
+from the earlier user turns.
