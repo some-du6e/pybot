@@ -112,15 +112,19 @@ _QTY = (r"(?:(?:a |an |one |the |1 )?(?:can|glass|cup|bottle|slice|piece|serving
 # Up to two modifiers before the food ("a glazed donut", "a hard boiled egg"), lazily, so a longer food name
 # wins over a modifier: "diet soda" is the diet soda row, not "diet" + soda.
 _MOD = r"(?:[a-z]+ ){0,2}?"
-_AMOUNT_FOOD = ("(?P<food>" + "|".join(re.escape(n) for n in sorted(set(_BY_NAME) | set(AMOUNTS),
-                                                                      key=lambda n: (-len(n), n))) + ")")
+_AMOUNT_NAMES = "|".join(re.escape(n) for n in sorted(set(_BY_NAME) | set(AMOUNTS), key=lambda n: (-len(n), n)))
+_AMOUNT_FOOD = "(?P<food>" + _AMOUNT_NAMES + ")"
+# A food name right before another one is a modifier of it: "pepperoni pizza" is the pizza row, "coffee ice
+# cream" the ice cream row, so the lazy _MOD takes the first word and the head noun is the food.
+_HEAD = r"\b(?! (?:" + _AMOUNT_NAMES + r")\b)"
 _AMOUNTS = [
     re.compile(r"\b(?:how many|how much|amount of|number of)(?: grams of| mg of| g of)? " + _NUT
-               + r"\b(?: [a-z]+){0,3}? (?:in|does|do|is|are|has|have) " + _LEAD + _QTY + _MOD + _AMOUNT_FOOD + r"\b"),
-    re.compile(r"\b" + _NUT + r" (?:count |content )?(?:in|of|for) " + _LEAD + _QTY + _MOD + _AMOUNT_FOOD + r"\b"),
+               + r"\b(?: [a-z]+){0,3}? (?:in|does|do|is|are|has|have) " + _LEAD + _QTY + _MOD + _AMOUNT_FOOD + _HEAD),
+    re.compile(r"\b" + _NUT + r" (?:count |content )?(?:in|of|for) " + _LEAD + _QTY + _MOD + _AMOUNT_FOOD + _HEAD),
     re.compile(r"\b(?:do|does|is|are) " + _LEAD + _QTY + _AMOUNT_FOOD + r" (?:have|contain|got|high in|low in|rich in|"
                r"full of|loaded with)(?: a lot of| lots of| much| many| any| too much| enough| a lot)? " + _NUT + r"\b"),
-    re.compile(r"\b(?:a lot of|lots of|much|so much|too much) " + _NUT + r" in " + _LEAD + _QTY + _MOD + _AMOUNT_FOOD + r"\b"),
+    re.compile(r"\b(?:a lot of|lots of|much|so much|too much) " + _NUT + r" in " + _LEAD + _QTY + _MOD + _AMOUNT_FOOD
+               + _HEAD),
 ]
 _NUT_NAME = {"calorie": "calories", "sugars": "sugar", "carbohydrates": "carbs", "fibre": "fiber", "salt": "sodium"}
 

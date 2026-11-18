@@ -431,7 +431,11 @@ ITEMS = [
     {"id": "cake", "keys": "cake cakes", "dish": True,
      "names": [r"cakes?"],
      "not": [r"piece of cake", r"(rice|crab|fish|urinal|pan|cheese|cup|potato|salmon|corn) ?cakes?", r"cake pops?"],
-     "words": "layers layer frosting sponge",
+     "words": "layers layer frosting frosted iced icing sponge overnight birthday",
+     "freeze": "Cake freezes well for up to 3 months. Wrap cooled, unfrosted layers twice in plastic wrap and then "
+               "foil, and thaw them still wrapped on the counter so they stay moist. To freeze a frosted cake, chill "
+               "it uncovered for an hour until the frosting is firm, then wrap it; whipped cream frosting doesn't "
+               "freeze well.",
      "store": "Keep an unfrosted cake, or one with buttercream, covered at room temperature for 2 to 3 days. Cakes with "
               "cream cheese frosting, whipped cream or fresh fruit go in the fridge, where they keep 3 to 5 days.",
      "ahead": "Bake the layers 1 to 2 days ahead and keep them tightly wrapped at room temperature, or freeze them for "

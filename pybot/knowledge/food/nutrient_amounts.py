@@ -100,7 +100,7 @@ AMOUNTS = {
     "energy drinks": ("an 8.4 oz can of Red Bull", {"calories": 110, "sugar": 27, "caffeine": 80},
                       "A 16 oz Monster has about 210 calories, 54 g of sugar and 160 mg of caffeine."),
     "pizza": ("a slice of cheese pizza", {"calories": 285, "carbs": 36, "protein": 12, "fat": 10, "sodium": 640},
-              ""),
+              "Pepperoni adds about 30 calories a slice, and a thin-crust slice has about 60 fewer."),
     "honey": ("a tablespoon of honey", {"calories": 64, "sugar": 17}, ""),
     "sugar": ("a teaspoon of sugar", {"calories": 16, "sugar": 4}, ""),
     "butter": ("a tablespoon of butter", {"calories": 102, "fat": 11.5},

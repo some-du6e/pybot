@@ -151,6 +151,11 @@ ITEMS = [
                   "For crispy potatoes, cut them into chunks, parboil them in salted water for 8 to 10 minutes, drain "
                   "them and shake them in the pot to rough up the edges, then roast them in hot oil at 425 to 450 F "
                   "(220 to 230 C) for 40 to 50 minutes, turning once."),
+                 (r"fall\w* apart|crumbl\w*|disintegrat\w*|break\w* (apart|up)|mushy",
+                  "Boiled potatoes fall apart when they're a starchy kind like russets or boil too hard. For boiling, "
+                  "use waxy potatoes such as Yukon Gold, red or new potatoes, cut them into even chunks, start them "
+                  "in cold salted water and keep it at a gentle simmer, then drain them as soon as a knife slides in, "
+                  "usually after 10 to 15 minutes."),
                  (r"fluff\w*|creamy|creamier|smooth|lump\w*|gluey|gummy|watery|mash\w*",
                   "For smooth, fluffy mashed potatoes, use russets or Yukon Golds, start them in cold salted water, "
                   "drain them well and let them steam dry for a minute, then mash or rice them hot with warm butter "

@@ -42,7 +42,8 @@ def _rx(patterns):
 
 # "Chewy instead of crunchy" asks for a texture, not a swap.
 NOT_TEXTURE = (r"(?! (being |getting )?(crunchy|crispy|crisp|soft|chewy|cakey|fudgy|dry|hard|flat|thin|thick|fluffy|"
-               r"dense|mushy|soggy|raw|burnt|frying|deep frying|baking|boiling|grilling|takeout|take out|eating out))")
+               r"dense|mushy|soggy|gluey|gummy|rubbery|lumpy|watery|runny|tough|sticky|creamy|grainy|icy|raw|burnt|frying|deep frying|"
+               r"baking|boiling|grilling|takeout|take out|eating out))")
 
 # Aspects in precedence order: the first one the ask names decides.
 ASPECTS = [
@@ -53,13 +54,15 @@ ASPECTS = [
                r"shelf life", r"how many days", r"expir\w*", r"use by", r"best before", r"sell by",
                r"still (good|ok|okay|fine|safe)"]),
     ("bad", [r"(gone|go|going|went|goes|turned|turning|gotten|got) (bad|off|rancid|sour|moldy|mouldy)", r"spoil\w*",
-             r"rotten", r"mou?ld", r"mou?ldy", r"smells? (funny|weird|bad|off|sour|strange)", r"slimy",
+             r"rotten", r"mou?ld", r"mou?ldy", r"slimy",
+             r"smell(s|ing)? (kind of |kinda |sort of |a (little )?(bit )?|slightly |really |very |pretty )?"
+             r"(funny|weird|bad|off|sour|strange|fishy|like (vinegar|alcohol|ammonia))",
              r"(is|are) (it|they|\w+) (still )?fresh"]),
     ("soften", [r"soften\w*", r"come to room temperature", r"bring ~to room temperature"]),
     # "Keep it from sticking or burning" asks for a texture, not storage.
     ("store", [r"stor(e|es|ing|ed|age)",
                r"keep ~(fresh|fresher|crisp|longer|from(?! (stick\w*|burn\w*|spread\w*|sink\w*|crack\w*|clump\w*|"
-               r"fall\w* apart|break\w* apart|curdl\w*|overcook\w*|boil\w* over|dry\w*|(?:turn|get|go|becom)\w* "
+               r"fall\w* apart|break\w* apart|curdl\w*|overcook\w*|boil\w* over|dry\w*|(?:turn|get|go|becom|com)\w* (?:out )?"
                r"(?:dry|tough|rubbery|soggy|mushy|hard|chewy|stringy|gummy))))",
                r"last longer", r"stay fresh\w*",
                r"refrigerat\w*", r"(in|on) the (fridge|refrigerator|counter|pantry)", r"leave ~out",
@@ -103,7 +106,7 @@ ASPECTS = [
                  r"(dry|soggy|mushy|sticky|tough|rubbery|gummy|gluey|lumpy|greasy|dense|grainy|flat|chewy|hard|"
                  r"burnt|burn|burns|burned|burning|stuck)( out)?",
                  r"(stick|sticking|sticks|stuck|clump|clumps|clumped|clumping|spread|spreads|spreading|sink|sinks|"
-                 r"sank|crack|cracks|cracked|"
+                 r"sank|crack|cracks|cracked|cracking|"
                  r"fall apart|falls apart|falling apart)"]),
     ("method", [r"best (way|method|technique)", r"how (should|do|can|would) (i|we|you) (cook|prepare)",
                 r"how to (cook|prepare)", r"(what|which) is the (best |easiest )?(way|method)"]),
@@ -151,6 +154,7 @@ VAGUE_ASK = re.compile(
     r"|how (?:do|can|could|should) (?:i|we) (?:get %(p)s right|do (?:it )?better|make %(p)s better)"
     r"|(?:can|could) (?:i|we|you) (?:fix|save|rescue) %(p)s"
     r"|(?:is|are) %(p)s (?:salvageable|fixable|ruined)"
+    r"|(?:is|are) %(p)s (?:still )?(?:bad|spoiled|off|ok|okay|safe|fine)(?: to eat)?(?: or not)?"
     r"|is there (?:a|any) (?:way to fix %(p)s|fix|trick|secret)"
     r"|what (?:can|should|do|could) (?:i|we) do(?: about %(p)s)?(?: now| differently| next time)?"
     r"|any (?:tips|advice|ideas|suggestions|help)(?: for (?:fixing|preventing|avoiding) %(p)s)?"
@@ -168,7 +172,7 @@ _FILLER = frozenset("""
     cook cooks cooking cooked make makes making made bake bakes baking baked roast roasting roasted fry frying
     fried grill grilling grilled boil boiling boiled steam steamed saute sauteing sauteed oven stove stovetop
     microwave fryer slow cooker crockpot pot pressure prepare preparing prepared serve serving served eat eating
-    eaten dinner lunch breakfast brunch supper tonight today tomorrow weekend family friends guests party kids
+    eaten dinner lunch breakfast brunch supper tonight today tomorrow later weekend family friends guests party kids
     recipe recipes dish dishes meal meals food foods batch homemade fresh raw whole piece pieces
     sure idea wondering wonder tip tips advice help long time minutes minute hours hour degrees temperature temp
     heat high medium low properly correctly perfectly right well enough exactly usually typically normally
