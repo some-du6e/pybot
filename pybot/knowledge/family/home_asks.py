@@ -56,9 +56,13 @@ ENTRIES = [
      "any": ["do indoors", "do inside", "rainy weekend", "rainy day", "rainy days", "rain all weekend",
              "raining all weekend", "rain all day", "raining all day", "pouring all weekend", "cooped up",
              "cabin fever", "stuck inside", "stuck indoors", "stuck at home", "stuck in the house", "snow day",
-             "snowed in", "too cold to go out", "too hot to go out", "keep them busy inside", "keep them entertained"],
-     "also": [KIDS + ["my kids", "the kids", "boys", "girls", "my boys", "my girls", "the boys", "the girls"]],
-     "not": ["dog", "dogs", "puppy", "cat", "sick", "flu", "fever", "quarantine", "covid", "school work", "wear",
+             "snowed in", "too cold to go out", "too hot to go out", "keep them busy inside", "keep them entertained",
+             "indoor activit*", "indoor fun", "indoor games", "inside activit*", "when it rains", "when it is raining",
+             "while it is raining", "rainy afternoon", "rainy saturday", "rainy sunday"],
+     "also": [KIDS + ["my kids", "the kids", "boys", "girls", "my boys", "my girls", "the boys", "the girls",
+                      "family", "families", "grandkids", "grandchildren", "nephew*", "niece*"]],
+     "not": ["dog", "dogs", "puppy", "cat", "sick", "flu", "a fever", "high fever", "has fever", "quarantine", "covid",
+             "school work", "wear",
              "clothes", "jacket", "boots", "umbrella", "raincoat", "drive", "driving", "walk to school"],
      "answers": _INDOOR,
      "ask": ""},
@@ -68,7 +72,11 @@ ENTRIES = [
              "mean it when", "actually mean it", "really mean it"],
      "also": [KIDS + ["my kids", "the kids"]],
      "not": ["apologize to my", "apologise to my", "apologize to them", "apologise to them", "apologizing to my",
-             "apologize to him", "apologize to her", "my teacher", "my boss", "coworker*", "dog", "puppy"],
+             "apologize to him", "apologize to her", "my teacher", "my boss", "coworker*", "dog", "puppy",
+             # the parent apologizing is family.parenting.saying_sorry
+             "should i apologize", "should i apologise", "should i say sorry", "lost my temper", "lose my temper",
+             "yelled at my", "snapped at my", "shouted at my", "screamed at my", "admit mistakes",
+             "admit my mistakes", "parents apologize", "parents apologise", "parents say sorry"],
      "answers": ["Skip the forced 'Say sorry!', which mostly teaches kids to say the word fast. Once everyone's calm, "
                  "ask what happened and how the other child felt, then let them choose a way to make it right, like "
                  "rebuilding the tower, drawing a card or fetching an ice pack. Teach the three parts of a real "

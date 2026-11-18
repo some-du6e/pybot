@@ -6,8 +6,10 @@ from .words import FAMILY, GRAND, GRANDKIDS, INLAW, KIDS, PARENTS, PARTNER, RELA
 
 # "my kids fight" is a parent asking; "my brother and I fight" is a sibling asking.
 _PARENT_SIDE = re.compile(r"\b(?:my|our|the) (?:kids|children|sons|daughters|boys|girls|twins|toddlers|little ones"
-                          r"|son and|daughter and|oldest|youngest)\b|\bmy (?:two|three|four|\d+) year olds?\b"
-                          r"|\b(?:my|our) (?:two|three|four|five) (?:kids|children|boys|girls|sons|daughters)\b")
+                          r"|teens|teenagers|tweens|son and|daughter and|oldest|youngest)\b"
+                          r"|\bmy (?:two|three|four|\d+) year olds?\b"
+                          r"|\b(?:my|our) (?:two|three|four|five) (?:kids|children|boys|girls|sons|daughters|teens"
+                          r"|teenagers)\b")
 _JEALOUS = re.compile(r"\b(?:jealous\w*|envy|envious)\b")
 
 
@@ -85,8 +87,12 @@ ENTRIES = [
              "bicker*", "squabbl*", "do not get along", "never get along", "not get along", "get along better",
              "get along with each other", "getting along with each other", "help them get along", "to get along",
              "rivalry", "jealous*", "envious", "mean to me", "mean to each other", "hit each other", "picks on me",
-             "pick on me", "teases me", "compete with"],
-     "also": [SIB + ["my kids", "my children", "our kids", "our children", "the kids", "my sons", "my daughters",
+             "pick on me", "teases me", "compete with", "can not stand each other", "hate each other",
+             "do not like each other", "at each other's throats", "not speaking to each other",
+             "not talking to each other"],
+     "also": [SIB + ["my teens", "my teenagers", "our teens", "our teenagers", "my tweens", "my two teens",
+                     "my two teenagers", "our two teens", "our two teenagers",
+                     "my kids", "my children", "our kids", "our children", "the kids", "my sons", "my daughters",
                      "my boys", "my girls", "son and daughter", "daughter and son", "my son and", "my daughter and",
                      "the boys", "the girls", "two boys", "two girls", "two kids", "three kids", "two children",
                      "three children", "two sons", "two daughters"]],
@@ -413,7 +419,10 @@ ENTRIES = [
      "also": [["my stepdad", "my stepfather", "my stepmom", "my stepmother", "my step dad", "my step mom",
                "my step father", "my step mother", "my stepparent", "my step parent", "my stepbrother",
                "my stepsister", "my step brother", "my step sister", "my stepsiblings", "my step siblings",
-               "my mom's boyfriend", "my dad's girlfriend", "my mom's new husband", "my dad's new wife"]],
+               "my mom's boyfriend", "my dad's girlfriend", "my mom's new husband", "my dad's new wife",
+               "my new stepdad", "my new stepfather", "my new stepmom", "my new stepmother", "my new step dad",
+               "my new step mom", "my new stepbrother", "my new stepsister", "my new step brother",
+               "my new step sister", "my new stepsiblings", "my new step siblings"]],
      "answers": ["That's really common in blended families, and it usually takes time, often a couple of years, to "
                  "feel comfortable. Try to find one shared interest, like a sport, a show or cooking, and stay "
                  "polite even when it's hard. If something specific bothers you, talk it through calmly with your "

@@ -130,7 +130,9 @@ _ASPECTS = [
               r"to do)|entertainment|what (?:can|should|could) (?:we|the kids|kids|guests) (?:do|play)"),
     ("decor", r"decorat\w*|decor|centerpieces?|centrepieces?|balloons?|backdrop|table settings?|"
               r"(?:color|colour) schemes?"),
-    ("bring", r"bring|take (?:with me|along|to (?:the|a|their|his|her|my))|show up with|hostess gifts?|"
+    # "bring my girlfriend" asks whether a guest may come (etiquette), not what to bring
+    ("bring", r"bring(?! (?:my|our|a) (?:new )?(?:kids|children|baby|date|partner|boyfriend|girlfriend|fiancee?|"
+              r"husband|wife)\b)|take (?:with me|along|to (?:the|a|their|his|her|my))|show up with|hostess gifts?|"
               r"host gifts?|arrive with"),
     ("food", r"food|foods|menu|menus|dish|dishes|snacks?|appetizers?|nibbles|finger foods?|"
              r"(?:what|which) (?:should|can|could|do|to|would) (?:i|we|you|people|they|families)? ?"
