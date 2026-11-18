@@ -6,6 +6,11 @@ A target scale is required: "Is 20 C warm?" names no conversion. With no source 
 everyday scale is assumed (to Fahrenheit from Celsius, to Celsius from Fahrenheit). The reply gives
 the result, the rule for that direction, and a note when it lands on a landmark (water freezing or
 boiling, body temperature, -40). The formula asked without a number is weather.temp.convert.
+
+In a forecast or trip message ("the forecast for Rome says 28 degrees, what's that in F?") the rule
+gives way to what the temperature feels like and what to wear, after a "yes" when the user asked
+whether the number was Celsius or Fahrenheit. In an oven message ("bake at 180 C") it gives way to
+the nearest dial setting (25 F steps, 10 C steps) and the fan-oven adjustment.
 """
 
 import re
@@ -69,6 +74,66 @@ def _landmark(celsius):
     return ""
 
 
+# Context words, tested on the normalized message.
+_OVEN = frozenset("oven ovens bake baking baked roast roasting preheat recipe recipes cake cakes bread cookies "
+                  "pie pies brownies muffins casserole lasagna pizza".split())
+_WEATHER = frozenset("forecast forecasts weather outside outdoors today tomorrow tonight weekend trip travel "
+                     "traveling travelling visiting visit heading vacation holiday flight pack packing wear jacket "
+                     "coat high low afternoon morning evening".split())
+_NOT_WEATHER = frozenset("fever thermometer baby body fridge freezer pool water bath aquarium tank oil candy sugar "
+                         "meat steak chicken turkey pork fish wine beer engine room thermostat sauna".split())
+_SCALE_CHECK = re.compile(r"\b(?:is|was|are) (?:that|it|this|they|those)(?: in)? (?:degrees )?(?P<scale>celsius|"
+                          r"centigrade|fahrenheit)\b|\b(?P<scale2>celsius|fahrenheit)(?:,)? (?:right|correct)\b", re.I)
+
+
+def _feel(fahrenheit):
+    """What a weather temperature feels like and what to wear, in the bands of modules/weather_wear.py."""
+    for low, note in ((95, "That's very hot, so stick to light, loose clothes, a hat and sunscreen, and keep "
+                           "drinking water."),
+                      (85, "That's hot: shorts or a light dress in breathable fabrics, sunglasses and sunscreen."),
+                      (75, "That's warm T-shirt and shorts weather, with sunscreen if it's sunny."),
+                      (65, "That's pleasantly mild: a T-shirt or light top for the day and a light layer for the "
+                           "evening."),
+                      (55, "That's mild to cool, so a light jacket or sweater over a long-sleeved top should be "
+                           "perfect."),
+                      (45, "That's chilly: long trousers, a sweater and a medium jacket."),
+                      (33, "That's cold, so bring a warm coat, layers, and maybe a hat and gloves."),
+                      (10, "That's below freezing: a winter coat, hat, gloves and warm boots, and watch for ice.")):
+        if fahrenheit >= low:
+            return note
+    return ("That's bitterly cold: a heavy winter coat, thermal layers, a hat, gloves and a scarf, with as "
+            "little skin showing as possible.")
+
+
+def _tail(text, src, dst, celsius):
+    """The closing clause for a message with weather or oven context, else None."""
+    words = frozenset(text.split())
+    if (src, dst) in (("C", "F"), ("F", "C")) and not words.isdisjoint(_OVEN) and 90 <= celsius <= 260:
+        if dst == "F":
+            dial = int(round(_from_c(celsius, "F") / 25.0) * 25)
+            return ("Set the oven to %d °F, the nearest standard setting, or about 25 °F lower in a convection "
+                    "(fan) oven." % dial)
+        dial = int(round(celsius / 10.0) * 10)
+        return "Set the oven to about %d °C, or %d °C in a fan oven, which runs hotter." % (dial, dial - 20)
+    if (src, dst) in (("C", "F"), ("F", "C")) and not words.isdisjoint(_WEATHER) and words.isdisjoint(_NOT_WEATHER) \
+            and -50 <= celsius <= 50:
+        return _feel(_from_c(celsius, "F"))
+    return None
+
+
+def _confirm(raw, src, assumed):
+    """'Yes, ...' when the user asked whether the number was in the scale we assumed."""
+    m = _SCALE_CHECK.search(raw)
+    if not (m and assumed):
+        return ""
+    asked = _SCALE[(m.group("scale") or m.group("scale2")).lower()]
+    if asked != src:
+        return ""
+    if src == "C":
+        return "Yes, that's Celsius: nearly every country outside the US gives forecasts in Celsius, and "
+    return "Yes, that's Fahrenheit, the scale US forecasts use, and "
+
+
 def _find(raw):
     """(number match, target scale word) for a conversion ask, or None."""
     m = _ASK.search(raw)
@@ -81,8 +146,9 @@ def _find(raw):
     return (marked[-1], that.group("dst")) if marked else None
 
 
-def convert(raw):
-    """The reply for a conversion ask in `raw`, or None."""
+def convert(raw, text=None):
+    """The reply for a conversion ask in `raw`, or None. `text` is the normalized message, read for
+    weather or oven context."""
     found = _find(raw)
     if not found:
         return None
@@ -100,6 +166,12 @@ def convert(raw):
     celsius = _to_c(value, src)
     result = _from_c(celsius, dst)
     digits = 2 if "K" in (src, dst) else 1
+    tail = _tail(text, src, dst, celsius) if text else None
+    if tail:
+        lead = _confirm(raw, src, not m.group("src"))
+        if lead:
+            return "%s%s is %s. %s" % (lead, _fmt(value, src, digits), _fmt(result, dst, digits), tail)
+        return "%s is %s. %s" % (_fmt(value, src, digits), _fmt(result, dst, digits), tail)
     return "%s is %s. %s%s" % (_fmt(value, src, digits), _fmt(result, dst, digits), _RULE[(src, dst)],
                                _landmark(celsius))
 
@@ -110,7 +182,7 @@ class Temperature(object):
     priority = 3
 
     def propose(self, turn, ctx):
-        reply = convert(turn.raw)
+        reply = convert(turn.raw, turn.text)
         return [Candidate(reply, SCORE, self.name, "temperature.convert")] if reply else []
 
 
