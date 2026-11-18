@@ -193,7 +193,7 @@ def _swap_food(text, focus):
     if _ALT_ONLY.search(focus) and not _ANY_FOOD.search(focus):
         foods = {_food(f) for f in _ANY_FOOD.finditer(text[:len(text) - len(focus)]) if _has_swap(_food(f))}
         if len({_BY_NAME[f][0][0] for f in foods}) == 1:
-            return foods.pop()
+            return min(foods)  # two names of one food: the same pick every run, whatever the hash seed
     return ""
 
 
@@ -248,7 +248,7 @@ class FoodVerdicts(object):
             # The food comes from the rest of the message, and it must be just one row.
             foods = {_food(f) for f in _ANY_FOOD.finditer(text[:len(text) - len(focus)])}
             if len({id(_BY_NAME[f]) for f in foods}) == 1:
-                return self._verdict(foods.pop(), _polarity(m))
+                return self._verdict(min(foods), _polarity(m))  # same pick every run, whatever the hash seed
             return "", 0, ""
         if _TRUTH.search(focus):
             m = _CLAIM.search(text)
