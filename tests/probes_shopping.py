@@ -1,0 +1,147 @@
+"""Invented shopping questions for probing the bot (task #203). Never dev prompts.
+
+The shapes the sets use: a context sentence first ("I'm planning to buy...", "I'm looking for a good
+deal on...", "I'm trying to save money on..., but..."), then what, when, which, how, should I, is it
+worth it, any tips; plus statements and plain questions, across when to buy, sales events, coupons and
+loyalty, price tracking, store brands, warehouse clubs, online vs in-store, returns and gift cards,
+warranties, reviews, scams, secondhand, buy now pay later, subscriptions, budgets, groceries, shopping
+with kids and buying clothes online."""
+
+PROBES = [
+    # ---- when to buy ----
+    "I'm planning to buy a new TV. When is the best time of year to get one?",
+    "When's the cheapest time to buy a laptop?",
+    "I'm thinking about buying a car. Is the end of the month really the best time?",
+    "I need a new mattress. Is there a time of year when they go on sale?",
+    "Our fridge is dying. When do appliances usually go on sale?",
+    "When is the best time to buy furniture like a sofa?",
+    "I want a new iPhone. Should I wait for the new model to come out?",
+    "When do winter coats go on sale?",
+    "Is it cheaper to buy a grill in the fall?",
+    "When is the best month to buy a bike?",
+    # ---- sales events ----
+    "Is Black Friday actually the best time to buy electronics?",
+    "What's the difference between Black Friday and Cyber Monday deals?",
+    "I'm getting ready for Prime Day. How do I find the real deals?",
+    "When do back to school sales usually start?",
+    "Are January sales worth waiting for?",
+    "What usually goes on sale on Memorial Day?",
+    "Are Boxing Day sales better than Black Friday?",
+    "I want to shop the Labor Day sales. What's usually a good buy?",
+    # ---- coupons, cashback, loyalty ----
+    "I'm trying to save money on groceries. How do I get started with coupons?",
+    "Are cashback apps like Rakuten actually worth using?",
+    "Is it worth signing up for store loyalty cards?",
+    "How do I stack coupons at the drugstore?",
+    "Are browser extensions like Honey safe to use?",
+    "What's the best credit card for cash back on groceries?",
+    "Do digital coupons in store apps really save much?",
+    "I keep getting store emails with promo codes. Is it worth signing up for them?",
+    # ---- price tracking and matching ----
+    "How can I tell if an online price is going to drop soon?",
+    "Does Target do price matching?",
+    "I bought a jacket last week and now it's on sale. Can I get the difference back?",
+    "What's a price adjustment and which stores offer them?",
+    "Is there a way to get alerts when something I want goes on sale?",
+    # ---- store brands, warehouse clubs ----
+    "Are store brand medicines as good as the name brands?",
+    "Is a Costco membership worth it for a family of three?",
+    "What's the difference between Costco and Sam's Club?",
+    "What are the best things to buy at Costco?",
+    "Is buying in bulk really cheaper?",
+    "What shouldn't I buy in bulk?",
+    "Is Aldi actually cheaper than regular supermarkets?",
+    # ---- online vs in-store ----
+    "Is it better to buy clothes online or in a store?",
+    "Why are some things cheaper online than in the store?",
+    "What's buy online, pick up in store, and is it worth using?",
+    "I like shopping at small local stores. Are they always more expensive?",
+    "Is it safe to shop on Temu?",
+    "How do I know if an online store is legit?",
+    # ---- returns, receipts, gift cards ----
+    "I lost my receipt. Can I still return something?",
+    "How long do most stores give you to return things?",
+    "Can you return something you bought online to the store?",
+    "I got a gift card I'll never use. Can I sell it?",
+    "Do gift cards expire?",
+    "What's a restocking fee?",
+    "Is it rude to return a gift?",
+    "Can I return a mattress after sleeping on it?",
+    # ---- warranties ----
+    "Is an extended warranty on a TV worth it?",
+    "The cashier keeps pushing a protection plan on my laptop. Should I get it?",
+    "What does a manufacturer's warranty usually cover?",
+    "Do credit cards extend warranties?",
+    # ---- reviews ----
+    "How can I spot fake reviews on Amazon?",
+    "Are product reviews on store websites trustworthy?",
+    "What's the best site for honest product reviews?",
+    "Should I trust a product with only five-star reviews?",
+    # ---- scams and safe payment ----
+    "Is it safer to shop online with a credit card or a debit card?",
+    "I got a text saying my package is held up and I need to pay a fee. Is that a scam?",
+    "How do I avoid scams on Facebook Marketplace?",
+    "Is PayPal safe for buying from strangers?",
+    "Someone wants me to pay with gift cards for a used couch. Is that normal?",
+    # ---- secondhand, thrift, refurbished ----
+    "Is buying a refurbished laptop a good idea?",
+    "What's the difference between refurbished and used?",
+    "I'm going thrift shopping for the first time. Any tips?",
+    "What are the best things to buy secondhand?",
+    "Is it safe to buy a used car seat?",
+    "How do I check a used phone before buying it?",
+    "Where can I sell my old furniture?",
+    # ---- buy now pay later ----
+    "Is buy now pay later like Klarna a good idea?",
+    "Does using Afterpay hurt your credit score?",
+    "What happens if I miss a payment on Affirm?",
+    # ---- subscriptions ----
+    "I have too many subscriptions. How do I figure out which ones to cancel?",
+    "Is Amazon Prime worth it if I only order a few times a year?",
+    "Are meal kit subscriptions worth the money?",
+    "How do I cancel a free trial before it charges me?",
+    # ---- budgets and impulse buying ----
+    "I'm trying to stop impulse buying. Any tips?",
+    "I always overspend when I go shopping with friends. How can I stop?",
+    "How much should I spend on clothes each month?",
+    "What's the 30-day rule for shopping?",
+    "I keep buying things online late at night. How do I break that habit?",
+    "Is retail therapy actually bad for you?",
+    "How do I stick to a shopping budget during the holidays?",
+    "What's a no-spend challenge?",
+    # ---- groceries ----
+    "I'm making a grocery list. What staples should always be on it?",
+    "How do I read unit prices at the grocery store?",
+    "What day of the week is best for grocery shopping?",
+    "Is it cheaper to buy frozen vegetables than fresh?",
+    "How can I save money on meat?",
+    "Is grocery delivery worth the extra fees?",
+    "What's the cheapest way to feed a family of four?",
+    "Why do grocery stores put milk at the back?",
+    "How do I avoid buying junk food at the store?",
+    # ---- shopping with kids ----
+    "I have to take my toddler grocery shopping. How do I keep him from melting down?",
+    "My kids beg for toys every time we go to Target. How do I handle it?",
+    "How can I teach my kids about money while shopping?",
+    "What's the best way to shop for back to school supplies on a budget?",
+    # ---- sizes when buying clothes online ----
+    "How do I find my size when ordering clothes online?",
+    "European shoe sizes confuse me. How do they convert to US sizes?",
+    "Are sizes on Shein smaller than regular sizes?",
+    "What does 'true to size' mean in reviews?",
+    "How do I measure myself for a dress I'm ordering online?",
+    # ---- shopping as a subject and misc ----
+    "Why do stores play music while you shop?",
+    "Why are prices always ending in .99?",
+    "What's the difference between a sale and clearance?",
+    "Is it okay to haggle at a farmers market?",
+    "How do I negotiate a better price on furniture?",
+    "What's the best way to shop for a wedding dress?",
+    "Is it worth buying a more expensive pair of shoes?",
+    "How do people find good deals on flights and hotels?",
+    "I just bought my first house and need furniture. Where should I start?",
+    "I finally paid off my credit card!",
+    "I just scored a designer bag at half price!",
+    "I'm so bad at shopping for gifts.",
+    "What's the best way to shop for groceries on a tight budget as a student?",
+]
