@@ -174,7 +174,7 @@ ASPECTS = [
     ("benefits", r"benefits?|advantages?|good for (you|your|my|the brain|the mind|mental health|health|stress)"
                  r"|positive (effects?|impact)|upsides?|the pros|pros of|is it healthy|healthy hobby"),
     ("worth", r"worth (it|going|attending|the money|the price|the cost|the hype|watching|playing|trying|a try|a visit"
-              r"|visiting|seeing)|is it worth|are they worth|(is|would) (it|that|this) (be )?a good idea|(it|that|this) (is|would be|sounds like) a good idea"),
+              r"|visiting|seeing|paying|buying|spending|the ticket)|is it worth|are they worth|(is|would) (it|that|this) (be )?a good idea|(it|that|this) (is|would be|sounds like) a good idea"),
     ("choose", r"how (do|can|should|would) (i|we|you) (choose|pick|find|select|decide on)|(choosing|picking|selecting)"
                r" (a|an|the|good|my)|what to look for|how to (choose|pick|find a good|select)|what should i look for"),
     ("records", r"biggest|largest|most (famous|attended|visited)|world record|records?|best known|world's (biggest"

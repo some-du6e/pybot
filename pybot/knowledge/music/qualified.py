@@ -143,6 +143,15 @@ _SONGS = [
      "Kids love Baby Shark, Let It Go (Frozen), How Far I'll Go (Moana), We Don't Talk About Bruno (Encanto), "
      "Can't Stop the Feeling! (Justin Timberlake) and Happy (Pharrell Williams), plus the Wiggles and Raffi's "
      "Baby Beluga for little ones; Kidz Bop does clean versions of current hits."),
+    (("anniversary", "anniversaries", "vow renewal*", "renew their vows", "renewing their vows", "renew our vows"),
+     "Anniversary favorites are At Last (Etta James), Can't Help Falling in Love (Elvis Presley), The Way You Look "
+     "Tonight (Frank Sinatra), Unchained Melody (The Righteous Brothers), Let's Stay Together (Al Green) and Endless "
+     "Love (Lionel Richie and Diana Ross), with Perfect (Ed Sheeran) and All of Me (John Legend) as newer picks. Add "
+     "the couple's first-dance song and hits from the year they married."),
+    (("retirement", "retiring", "retiree*"),
+     "Fun retirement party songs are Celebration (Kool & the Gang), 9 to 5 (Dolly Parton), Take This Job and Shove "
+     "It (Johnny Paycheck) for a laugh, Good Riddance (Time of Your Life) (Green Day), I Gotta Feeling (Black Eyed "
+     "Peas), Don't Stop Believin' (Journey) and My Way (Frank Sinatra) to close the night."),
     (("birthday*", "bday"),
      "Great birthday songs besides Happy Birthday are Birthday (The Beatles), Celebration (Kool & the Gang), 22 "
      "(Taylor Swift), In da Club (50 Cent), Birthday (Katy Perry), Happy (Pharrell Williams) and Dancing Queen "
