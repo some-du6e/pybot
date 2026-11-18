@@ -8,7 +8,8 @@ normal schedule, the optimal bedtime, bedroom tips, naps, dreams, wake-up time.
 
 - `pybot/modules/sleep_aspects.py`: finds the aspect the ask clause names and the kind of ask
   (yes/no by direction, how much / how long / when, why, what is, how to) and answers from
-  `pybot/knowledge/sleep/aspects.py` (format in its docstring). 0.72 when the ask names the
+  `pybot/knowledge/sleep/aspects.py` (format in its docstring) and its second half `aspects_more.py`
+  (habits, waking up, nights, general asks; split at 150 KB). 0.72 when the ask names the
   aspect, 0.62 when it comes from the context and the ask is vague ("Any advice?").
 - `pybot/modules/sleep_dreams.py`: dream themes (falling, chased, teeth, naked, late, death,
   cheating, an ex...) read from the sentence that tells the dream, so "I'm flying to Rome. I
@@ -67,7 +68,7 @@ normal schedule, the optimal bedtime, bedroom tips, naps, dreams, wake-up time.
   them from the context.
 - Choice asks ("music or a beep?") get the kind "choice": only keyed cells that list it (`ALARM` lists every
   kind) answer them, so the rest stay with the compare modules.
-- `pybot/knowledge/sleep/needs_and_conditions.py` loads after `aspects.py` (narcolepsy, sex differences).
+- `pybot/knowledge/sleep/needs_and_conditions.py` loads after `aspects_more.py` (narcolepsy, sex differences).
   Symptoms are triggers too: crawly calves, frozen in bed, nodding off mid-conversation.
 - Guessed angles alone fail the gate: a batch of nine new rows and cells (light boxes, separate rooms, athletes,
   sleepwalkers, hypnic jerks...) moved dev +0.05 and val +0.00 (commit d30948b, unmerged).
