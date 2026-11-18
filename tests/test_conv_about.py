@@ -102,6 +102,51 @@ class ResolveTest(unittest.TestCase):
         self.assertEqual(about.resolve("What about the color green?", []), "")
 
 
+class SecondAskTest(unittest.TestCase):
+    """"What about X? <a question of its own>" (task #849): about.second puts X in the question
+    and the earlier context sentences in front."""
+
+    def check(self, history, msg, want):
+        found = about.second(msg, hist(*history))
+        self.assertTrue(found, msg)
+        self.assertIn(want, found[0], (msg, found[0]))
+
+    def test_x_joins_the_question_after_the_context(self):
+        self.check(["I'm shopping for a new oven. Which brands are reliable?"],
+                   "Thanks. What about microwaves? Are there any features I should look for?",
+                   "I'm shopping for a new oven. are there any features i should look for microwaves ?")
+        self.check(["My grandmother is moving into a smaller flat."],
+                   "What about the piano? Is there a safe way to move a heavy instrument?",
+                   "moving into a smaller flat. is there a safe way to move a heavy instrument for the piano ?")
+
+    def test_question_that_names_x_stays_as_asked(self):
+        self.check(["I'm going camping in the desert next week. What should I pack?"],
+                   "Okay. What about blankets? What kind of blanket stays warmest at night?",
+                   "I'm going camping in the desert next week. what kind of blanket stays warmest at night ?")
+
+    def test_x_takes_the_place_of_ones_then_there_and_he(self):
+        self.check(["I need new hiking boots."], "What about sneakers? Which ones last the longest?",
+                   "which sneakers last the longest ?")
+        self.assertIsNone(about.second("What about when I'm traveling? How can I keep them watered then?",
+                                       hist("I keep killing my houseplants.")))
+        self.check(["I keep killing my houseplants."],
+                   "What about when I'm traveling? How do I keep the soil moist then?",
+                   "how do i keep the soil moist when i")
+        self.check(["We're spending a week in Portugal."],
+                   "What about the beach towns? Are there good seafood restaurants there?",
+                   "are there good seafood restaurants in the beach towns ?")
+        self.check(["I'm reading about famous painters."], "What about Frida Kahlo? Where was she born?",
+                   "where was frida kahlo born ?")
+
+    def test_left_alone(self):
+        h = hist("What are some good board games for two players?")
+        for msg in ("What about chess? Is it hard to learn?", "What about chess? Should I try that?",
+                    "What about you? How was your day?", "What about chess? Why?",
+                    "What about chess? Is it fun? Is it long?", "Chess is fun. Any tips?"):
+            self.assertIsNone(about.second(msg, h), msg)
+        self.assertIsNone(about.second("What about chess? Is it hard to learn?", []))
+
+
 class _Echo(object):
     name = "echo"
 
@@ -141,6 +186,34 @@ class ModuleTest(unittest.TestCase):
         self.assertEqual(MODULE.propose(make_turn("What about a white rose?"), Context(1, {}, [])), [])
         ctx = Context(1, {}, hist("What does a red rose symbolize?"))
         self.assertEqual(MODULE.propose(make_turn("How about you?"), ctx), [])
+
+    def test_second_question_is_answered_with_x_and_the_context(self):
+        class Shop(object):
+            name = "shop"
+
+            def propose(self, turn, ctx):
+                if "dryers" in turn.text and "washing machine" in turn.text:
+                    return [Candidate("Heat pump dryers cost the least to run.", 0.6),
+                            Candidate("Front loaders save water.", 0.7)]
+                return [Candidate("Front loaders save water.", 0.5)]
+
+        router.modules_for = lambda turn: [Shop(), MODULE]
+        ctx = Context(1, {}, hist("I'm looking for a new washing machine."))
+        found = MODULE.propose(make_turn("Thanks! What about dryers? Which kinds should I consider?"), ctx)
+        self.assertEqual([c.text for c in found], ["Heat pump dryers cost the least to run."])
+        self.assertAlmostEqual(found[0].score, 0.65)
+
+    def test_second_question_keeps_a_plain_reply_that_answers_it(self):
+        class Plain(object):
+            name = "plain"
+
+            def propose(self, turn, ctx):
+                return [Candidate("Heat pump dryers cost more upfront but less to run.", 0.7)]
+
+        router.modules_for = lambda turn: [Plain(), MODULE]
+        ctx = Context(1, {}, hist("I'm looking for a new washing machine."))
+        msg = "What about dryers? Are heat pump models expensive to run?"
+        self.assertEqual(MODULE.propose(make_turn(msg), ctx), [])
 
 
 if __name__ == "__main__":

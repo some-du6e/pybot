@@ -82,7 +82,8 @@ class ConvAbout(object):
             return []
         fixed = about.resolve(turn.raw, ctx.history)
         if not fixed:
-            return []
+            found = about.second(turn.raw, ctx.history)
+            return self._second(turn, ctx, *found) if found else []
         x = stems(" ".join(about.subject(turn.raw)))
         if not x:
             return []
@@ -105,6 +106,40 @@ class ConvAbout(object):
         return [Candidate(c.text, min(CAP, c.score + BONUS), c.module, c.note)
                 for c in found if c.text and c.text not in said
                 and (stems(c.text) & x or topical and c.module in _FALLBACKS)]
+
+    def _second(self, turn, ctx, fixed, x_words, follow):
+        """"What about X? <a question of its own>" (task #849): the question is answered with X
+        and the earlier context in it. Only answers naming X (or, for an X like "when I'm not
+        home", the question's own new words) are offered, and a plain reply naming X and the
+        question's other words stays."""
+        x = stems(" ".join(x_words))
+        q = stems(" ".join(follow))
+        if x:
+            need = x
+        else:
+            earlier = set()
+            for user, _ in ctx.history:
+                earlier |= stems(user or "")
+            need = q - earlier
+        if not need:
+            return []
+        said = frozenset(r for _, r in ctx.history)
+        priorities = {}
+        self._busy = True
+        try:
+            plain = _best(self._run(turn, ctx, priorities), priorities)
+            if (plain is not None and plain.text not in said and plain.score >= FITS
+                    and plain.module not in _FALLBACKS):
+                words = stems(plain.text)
+                if words & x and words & (q - x):
+                    return []
+            found = self._run(make_turn(fixed), ctx, priorities)
+        finally:
+            self._busy = False
+        topical = plain is None or plain.module in _FALLBACKS
+        return [Candidate(c.text, min(CAP, c.score + BONUS), c.module, c.note)
+                for c in found if c.text and c.text not in said
+                and (stems(c.text) & need or topical and c.module in _FALLBACKS)]
 
 
 MODULE = ConvAbout()

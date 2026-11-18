@@ -31,7 +31,7 @@ resolves those) and an X that names nothing ("What about now?").
 
 import re
 
-from . import asks, coref
+from . import asks, coref, demonstrative
 from .normalize import normalize
 
 _WHAT_ABOUT = re.compile(r"^(?P<pre>(?:[\w']+ )*?)(?:what|how) about (?P<x>[^?]+?) ?\?*$")
@@ -79,8 +79,9 @@ _AFTER_THAT = frozenset("? too also as well again first then more".split())
 DEPTH = 3   # earlier what-about turns resolved in a chain ("And what about cufflinks?")
 
 
-def _split(raw):
-    """(X, statements) for a message whose ask is a bare "what/how about X", else None."""
+def _opening(raw):
+    """(X, sentences, k) when sentence k of the message is a bare "what/how about X" with only
+    acknowledgements before it, else None."""
     sents = asks.split_sentences(raw)
     for k, (sent, _) in enumerate(sents):
         m = _WHAT_ABOUT.match(normalize(sent))
@@ -90,7 +91,22 @@ def _split(raw):
         return None
     if not all(coref._is_ack(s) for s, _ in sents[:k]):
         return None
-    follow = None
+    if any(w not in _LEAD for w in m.group("pre").split()):
+        return None
+    x = m.group("x").split()
+    if not x or len(x) > 12 or x[0] in _SELF or any(w in coref.PRONOUNS for w in x):
+        return None
+    if all(w in _EMPTY for w in x) or _INLINE_ASK.search(" " + " ".join(x[1:])):
+        return None
+    return x, sents, k
+
+
+def _split(raw):
+    """(X, statements, follow) for a message whose ask is a bare "what/how about X", else None."""
+    found = _opening(raw)
+    if not found:
+        return None
+    x, sents, k = found
     if any(q for _, q in sents[k + 1:]):
         # "What about salt? Should I add that too?": one question right after, whose "that"
         # is X.
@@ -100,14 +116,6 @@ def _split(raw):
         i = _that_at(follow)
         if i < 0 or coref._pronoun_at(follow) >= 0:
             return None
-    if any(w not in _LEAD for w in m.group("pre").split()):
-        return None
-    x = m.group("x").split()
-    if not x or len(x) > 12 or x[0] in _SELF or any(w in coref.PRONOUNS for w in x):
-        return None
-    if all(w in _EMPTY for w in x) or _INLINE_ASK.search(" " + " ".join(x[1:])):
-        return None
-    if follow is not None:
         return x, [], follow[:i] + x + follow[i + 1:]
     return x, [s for s, _ in sents[k + 1:]], None
 
@@ -305,3 +313,78 @@ def subject(raw):
     """X's normalized words for a "what/how about X" message, or [] (see the module docstring)."""
     found = _split(raw)
     return found[0] if found else []
+
+
+# A second question of its own after "What about X?" (task #849): "What about dryers? Are there
+# any specific types I should consider?" after "I'm looking for a new washing machine.", "What
+# about colors? Are light washes still in style?" after jeans styles.
+_WHEN = frozenset("when whenever while if once after before during".split())
+
+
+def _stem(w):
+    if w.endswith("s") and not w.endswith("ss"):
+        w = w[:-1]
+    return w[:5]
+
+
+def _merge(x, follow):
+    """The second question's tokens naming X: as asked when it already names X ("What type of bag
+    is good for summer?"), with X for its "ones" ("which vegetables are the healthiest ?"), its
+    closing "then" (a when-X) or place "there" ("being used in the construction industry ?"),
+    else with X added at the end ("... should i consider for dryers ?"). None when the question
+    has no words of its own ("Why?")."""
+    q = follow[:-1] if follow[-1:] == ["?"] else list(follow)
+    if len(q) < 2:
+        return None
+    named = set(_stem(w) for w in q)
+    content = _content(x)
+    if content and all(_stem(w) in named for w in content):
+        return q + ["?"]
+    bare = x[1:] if x[0] in _ARTICLES and len(x) > 1 else x
+    for w in ("ones", "he", "she", "him"):   # "is he still playing ?" after "What about LeBron James?"
+        if w in q:
+            i = q.index(w)
+            return q[:i] + (bare if w == "ones" else x) + q[i + 1:] + ["?"]
+    if q[-1] == "then" and x[0] in _WHEN:
+        return q[:-1] + x + ["?"]
+    if q[-1] == "there" and q[-2] not in coref.BE:
+        return q[:-1] + (x if x[0] in _QUALIFY else ["in"] + x) + ["?"]
+    if x[0] in _QUALIFY or x[0] in _WHEN or q[-1] in _QUALIFY:
+        return q + x + ["?"]                     # "... should i look for microwaves ?"
+    return q + ["for"] + x + ["?"]
+
+
+def _context(history):
+    """The statements of the latest of the last three user messages that says more than thanks
+    ("I'm looking for a new washing machine."), or []."""
+    for k in range(len(history) - 1, max(-1, len(history) - 4), -1):
+        sents = [s for s, q in asks.split_sentences(history[k][0] or "")
+                 if not q and not coref._is_ack(s)]
+        if sents:
+            return sents
+    return []
+
+
+def second(raw, history):
+    """(rewrite, X, question tokens) for "What about X? <a question of its own>": the earlier
+    context sentences, then the question naming X ("I'm looking for a new washing machine. are
+    there any specific types i should consider for dryers ?"). None on a first turn, without
+    exactly one question after the what-about, or when coref or demonstrative resolve a pronoun
+    in it ("Are they good for city driving?", "Should I add that too?")."""
+    if not history or not raw or " about " not in " " + raw.lower() + " ":
+        return None
+    found = _opening(raw)
+    if not found:
+        return None
+    x, sents, k = found
+    if len(sents) != k + 2 or not sents[k + 1][1]:
+        return None
+    follow = normalize(sents[k + 1][0]).split()
+    if _that_at(follow) >= 0 or coref._pronoun_at(follow) >= 0:
+        return None
+    if coref.resolve(raw, history) or demonstrative.resolve(raw, history):
+        return None
+    ask = _merge(x, follow)
+    if ask is None:
+        return None
+    return " ".join(_context(history) + [" ".join(ask)]), x, follow
