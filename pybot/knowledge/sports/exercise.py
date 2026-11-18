@@ -163,6 +163,10 @@ SPORTS = [
      "muscles": "Hiking works your legs and glutes hardest, especially the quads, hamstrings and calves on climbs, "
                 "while your core keeps you balanced on uneven ground. A backpack and trekking poles add work for "
                 "your back, shoulders and arms.",
+     "hydration": "Plan on about half a liter (16 oz) of water per hour of hiking in mild weather and up to a liter an "
+                  "hour in heat or on steep climbs, so a 4-hour hike needs about 2 to 4 liters. Drink before you're "
+                  "thirsty, add electrolytes or salty snacks on long or hot hikes, and if the trail has streams, carry "
+                  "a filter so you can refill instead of hauling it all.",
      "safety": "Tell someone your route and return time, check the forecast and turn back if the weather turns, and "
                "carry a map or offline app, a headlamp and more water than you think you need. Stay on marked "
                "trails, give wildlife plenty of space, and hike with a friend on remote routes.",

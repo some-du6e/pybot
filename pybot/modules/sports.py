@@ -357,7 +357,8 @@ ASPECTS = [
                      r"(lost|losing) (a lot|every|all|again|streak|the game|the match|games|matches|so many)", r"bounce back",
                      r"(get|got|getting) over (a|the|my|our|this) (\w+ )?(loss|defeat)"]),
     ("motivation", [r"motivat\w*", r"(team|player) morale", r"(get|getting|gets|i get) bored", r"boring"]),
-    ("hydration", [r"hydrat\w*", r"dehydrat\w*", r"how much (water|fluid|fluids)", r"sports drinks?", r"gatorade", r"powerade",
+    ("hydration", [r"hydrat\w*", r"dehydrat\w*", r"how much (water|fluid|fluids)",
+                   r"how many (liters|litres|bottles|cups|glasses|ounces|oz) of (water|fluids?)", r"sports drinks?", r"gatorade", r"powerade",
                    r"electrolytes?", r"what (should|do|can) (i|we|my \w+|he|she|they|players|athletes|kids) drink",
                    r"(drink|drinking) (water|enough|fluids)"]),
     ("nutrition", [r"(eat|eating|food|foods|meal|meals|snack|snacks|drink|drinks|fuel) (before|after|during|for) (a |the |my |our |each |big )?(\w+ )?"
