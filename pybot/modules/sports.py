@@ -116,7 +116,7 @@ ASPECTS = [
               r"what size (should|do|does|will|would) (i|we|he|she|my \w+|they|kids|a \w+ year old) (get|buy|need|use|have)",
               r"which size", r"what length (bat|stick|skis|board|club|racket)", r"(right|correct|best) size (for|of)?"]),
     ("frequency_train", [r"how (often|many times a week|many days a week|many hours a week) (should|do|can|must) (i|we|you|my \w+|kids|athletes) "
-                         r"(train|practice|play|swim|run|ride|lift|work out|go)"]),
+                         r"(train|practice|play|swim|run|ride|lift|work out|go|do|attend|take)"]),
     ("olympic", [r"(is|are|was|were) (\w+ ){0,3}(an |in the |part of the )?olympic (sport|sports|event|events)",
                  r"(is|are|was|were) (\w+ ){0,3}(in|at|part of) the (summer |winter )?olympics",
                  r"(ever )?been (in|at|part of) the (summer |winter )?olympics"]),
@@ -210,7 +210,8 @@ ASPECTS = [
                 r"how (does|do|is|are) (a|an|the) (\w+ )?(race weekend|weekend|grand prix|race day|meet|swim meet|track meet)"
                 r" (work|works|run|structured|set up|organized|organised)",
                 r"how (is|are) (a|the) (game|match|tournament|race|season|competition) (structured|organized|organised|set up|divided|played)"]),
-    ("scoring", [r"how (do|does|is|are|can|did) (you|they|a team|teams|one|people|players|a player|points|goals|runs)? ?"
+    ("scoring", [r"how (do|does|is|are|can|did) (you|they|a team|teams|one|people|players|a player|points|goals|runs"
+                 r"|the judges|judges|the referees|referees|the officials|officials)? ?"
                  r"(score|scored|keep score|count|counted|win (a )?points?|get points|earn points|tally)\b",
                  r"scoring", r"keep(ing)? score", r"how many points (is|are|for|does|do|you get|is a|are a)",
                  # "What is a touchdown worth?", "How much is a try worth in rugby?", not "Is golf worth it?"
@@ -248,6 +249,9 @@ ASPECTS = [
                   r"(health|fitness|mental) (benefits|perks|advantages|reasons)", r"why (should|would|do) (i|you|people|someone|kids) (play|do|try|take up|start)",
                   r"(is|are) (\w+ ){0,2}(good|great|healthy|a good|a great) (for|exercise|workout|sport for)", r"advantages",
                   r"burn (calories|fat)", r"calories",
+                  # "Does Pilates help with posture?", not "Can you help with my serve?"
+                  r"(does|do|will|would|could|can|might) (?!you |u |anyone |someone |somebody )(\w+ ){0,2}help "
+                  r"(with|build|improve|strengthen|reduce|prevent|tone|relieve|ease)",
                   r"(would|will|could|can|might) (\w+ ){1,3}be (good|great|healthy|a good|a great|beneficial|helpful) (for|exercise|workout)",
                   r"good for (him|her|them|us|seniors|older (people|adults)|the elderly|my (mom|mum|dad|mother|father|grandma|grandpa|parents|kids|son|daughter))"]),
     ("injury_time", [r"how (long|soon) (until|till|before) (i|you|he|she|we|they|my \w+) (can |could |will |would )?(\w+ )?(play|run|train"
@@ -597,6 +601,16 @@ _BARE = frozenset("""? a about all an and any anything are as at be bit can coul
     worry concern issue racing looking women's womens men's mens college pro professional youth high school olympic
     international competitive recreational amateur girls boys watching following women men tv television
     tournament tournaments event events""".split())
+# An ask that only points back at the context: "My friend said Russia was banned. Why did that happen?",
+# "...the flame has ever gone out. Has it?", "Is that true?". Its facts come from the whole message.
+_POINTERS = _BARE | frozenset("""has had did true truth happen happened happens mean means meant ever actually real
+    right correct case cases example examples those these they their there its person people name word come comes
+    from where when story myth rumor not or made up why""".split())
+_POINTS_BACK = re.compile(r"(?:^| )(?:it|that|this|those|these|they|them|so|there)(?= |$|\?)")
+# Live-looking words in another sense: "How do the judges score it?", "How long until I see results?"
+_NOT_LIVE = re.compile(r"(?:^| )(?:(?:see|get|getting|notice|noticing|expect|show|shows|any|real|faster|quick|quicker"
+                       r"|visible|lasting) results|(?:judges?|judging|referees?|officials?|they|you|we|i|to) "
+                       r"(?:score|scores|scored))(?= |$|\?)")
 # An ask about a person already named: "What did she win?", "Is he the greatest?"
 _PRONOUN = re.compile(r"(?:^| )(?:he|she|him|her|his|hers|himself|herself)(?= |$|\?)")
 _TEAM_PRONOUN = re.compile(r"(?:^| )(?:they|them|their|theirs|the team|the club|this team|that team)(?= |$|\?)")
@@ -1044,6 +1058,11 @@ def _bare(text, name_words):
     return not [w for w in text.split() if w not in _BARE and w not in name_words]
 
 
+def _points_back(focus):
+    """True for an ask whose only content is a pointer back at the context: "Is that true?"."""
+    return bool(_POINTS_BACK.search(focus)) and all(w in _POINTERS for w in focus.split())
+
+
 def _situation(text):
     """The aspect a bare ask wants when the context names a sport but no aspect: coaching, watching,
     competing in an event, working on their game, buying gear, or starting out (in that order)."""
@@ -1162,7 +1181,7 @@ class Sports(object):
             # A bare list or definition ask takes its fact from the context: "I'm into rhythmic gymnastics.
             # What are the events?"
             texts = [focus]
-            if turn.qtype in ("list", "definition", "explain") and _bare(focus, name_words):
+            if (turn.qtype in ("list", "definition", "explain") and _bare(focus, name_words)) or _points_back(focus):
                 texts.append(text)
             for where in texts:
                 for sid in ranked:
@@ -1221,7 +1240,8 @@ class Sports(object):
             aspect = "watch_place"   # "Where's the best place to watch the Super Bowl?"
         if aspect in (None, "places") and _ASPECT_RX["tickets"].search(text) and _BUY_ASK.search(focus):
             aspect = "tickets"   # "I'm looking for tickets to see the Yankees. Where's the best place to buy them?"
-        if (aspect in TIMELY and _NOW.search(focus)) or (aspect is None and ranked and _LIVE_SPORTS.search(focus)):
+        if (aspect in TIMELY and _NOW.search(focus)) or (aspect is None and ranked and _LIVE_SPORTS.search(focus)
+                                                         and not _NOT_LIVE.search(focus)):
             # "Who's playing in the NBA Finals?", "the score of last night's Lakers game": live facts we can't see.
             if not ranked or _SPORT_GARMENT.search(text):
                 return []

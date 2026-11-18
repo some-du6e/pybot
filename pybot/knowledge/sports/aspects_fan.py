@@ -266,8 +266,19 @@ ENTRIES = [
 
 SPORTS = [
     {"id": "olympics",
-     "facts": [([r"\b(doping|doped|steroids?|drug (cheats?|tests?|scandals?)|performance enhancing|banned substances?)\b"],
-                _DOPING)]},
+     "facts": [
+         # How testing works goes before the famous cases, which "doping" and "steroids" would also match.
+         ([r"(?<!failed a )(?<!failed )(?<!fail a )(?<!fails a )(drug|doping|dope) (test|tests|testing|tested|testers|"
+           r"control|controls|check|checks)",
+           r"(how|what) (do|does|did|can) (they|officials|testers|the ioc|wada|anyone) (\w+ ){0,3}(catch|test|"
+           r"detect)", r"(catch|caught|detect|detected) (\w+ ){0,4}(cheat\w*|dop\w*|drugs?|steroids?)",
+           r"\b(wada|anti doping|antidoping)\b"],
+          "Athletes give urine and sometimes blood samples, both after events and in surprise tests at home or "
+          "in training, since top athletes must tell testers where they'll be for one hour every day. Samples are "
+          "frozen and can be retested for up to ten years as methods improve, and a biological passport tracks "
+          "each athlete's blood values over time to catch doping no single test would."),
+         ([r"\b(doping|doped|steroids?|drug (cheats?|tests?|scandals?)|performance enhancing|banned substances?)\b"],
+          _DOPING)]},
     {"id": "track",
      "facts": [([r"olympic records?\b.*\b(100|hundred)\b", r"\b(100|hundred) ?(m|meters?|metres?|meter dash|dash)\b.*"
                  r"olympic records?"],

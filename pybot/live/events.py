@@ -142,7 +142,10 @@ NEEDS = [
              r"how(?: did| are| were|'re) the \w+(?: \w+)? (?:do|doing|doin)",
              r"who is (?:leading|top of|on top of|first in) (?:the )?(?:\w+ )?(?:league|division|conference|table|standings|group)",
              r"in first place", r"top of the (?:league|table|standings|division|conference)"],
-     "not": [r"credit score", r"test", r"exam", r"sat", r"blood", r"election", r"radio"] + _AWARDS + _CONTESTS,
+     # "How soon will I see results?" after a few weeks of running or Pilates is about progress, not scores.
+     "not": [r"credit score", r"test", r"exam", r"sat", r"blood", r"election", r"radio",
+             r"(?:see|seeing|notice|noticing|get|getting|show|showing|expect|any|real|visible|quick|quicker|faster"
+             r"|lasting) results"] + _AWARDS + _CONTESTS,
      "answers": [
          "I can't see live scores, but ESPN, BBC Sport or the league's own app has live scores, results and "
          "standings, and searching the team's name on Google shows the latest result at the top. Turn on alerts "
