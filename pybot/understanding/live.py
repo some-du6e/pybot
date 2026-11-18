@@ -39,7 +39,9 @@ def _rx(body):
 # closest airport to Yosemite", "the closest relative of the whale"), round a number ("to the nearest
 # tenth") or rank people and matches ("my closest friend", "the closest thing to").
 _NEAR_MOST = (r"(?:nearest|closest)(?!(?: \w+){0,3} (?:to|of) (?!(?:me|us|here|home|where|my|our)\b))"
-              r"(?! (?:stars?|planets?|galaxy|galaxies|moons?|whole|tenths?|hundredths?|thousandths?|tens?|hundreds?"
+              r"(?! (?:stars?|planets?|galaxy|galaxies|moons?|black holes?|neutron stars?|pulsars?|quasars?|comets?"
+              r"|asteroids?|meteors?|nebulas?|nebulae|exoplanets?|supernovas?|supernovae|constellations?"
+              r"|whole|tenths?|hundredths?|thousandths?|tens?|hundreds?"
               r"|thousands?|millions?|dollars?|cents?|integer|decimal|percent|degrees?|inch|inches|minutes?|hours?"
               r"|friends?|relatives?|family|cousins?|colleagues?|coworkers?|co workers?|ally|allies|companions?"
               r"|confidants?|thing|match|equivalent|guess|estimate|answer|substitute|alternative|neighbou?rs?)\b)")
