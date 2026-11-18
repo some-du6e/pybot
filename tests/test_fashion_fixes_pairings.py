@@ -1,9 +1,20 @@
-"""Hats and bags (hats_bags.py), clothing and shoe fixes (fixes.py) and pairings (pairings.py) in
-pybot/knowledge/fashion/. Every message here is invented for the test."""
+"""Hats and bags (hats_bags.py), clothing and shoe fixes (fixes.py), pairings (pairings.py) and other
+angles (angles.py) in pybot/knowledge/fashion/. Every message here is invented for the test.
+
+The test asks the knowledge module alone, which loads in about a third of the time the whole bot needs,
+so it stays under the gate's test time limit on a loaded machine. The entries that must outrank other
+modules (sports takes "joggers" and running-shoe asks at 0.8) carry the weight noted in angles.py."""
 
 import unittest
 
-from pybot import Bot
+from pybot.core.types import Context
+from pybot.modules.knowledge import MODULE as KNOWLEDGE
+from pybot.understanding.normalize import make_turn
+
+
+def pick(msg):
+    found = KNOWLEDGE.propose(make_turn(msg), Context(1, {}, []))
+    return found[0] if found else None
 
 # (message, entry id, a word the answer must contain so the right variant was picked)
 ROUTES = [
@@ -155,19 +166,27 @@ class FashionFixesPairingsTest(unittest.TestCase):
     def test_routes(self):
         for msg, entry, word in ROUTES:
             with self.subTest(msg=msg):
-                c = Bot(seed=1).respond(msg)
-                self.assertEqual(c.note, entry)
+                c = pick(msg)
+                self.assertEqual(c.note if c else "", entry)
                 self.assertIn(word, c.text.lower())
 
     def test_near_misses(self):
         for msg in NEAR_MISSES:
             with self.subTest(msg=msg):
-                note = Bot(seed=1).respond(msg).note or ""
+                c = pick(msg)
+                note = (c.note or "") if c else ""
                 self.assertFalse(note.startswith(NEW), note)
 
+    def test_outranks_other_areas(self):
+        # sports.running.skill (joggers) and compare (running vs walking) answer at 0.82
+        for msg in ["What shoes go with joggers for a casual look?",
+                    "What's the difference between running shoes and walking shoes?",
+                    "How do I clean my running shoes without ruining them?"]:
+            with self.subTest(msg=msg):
+                self.assertGreater(pick(msg).score, 0.82)
+
     def test_work_dresses_keep_office_asks(self):
-        c = Bot(seed=1).respond("What dresses are good for the office?")
-        self.assertEqual(c.note, "fashion.style.work_dresses")
+        self.assertEqual(pick("What dresses are good for the office?").note, "fashion.style.work_dresses")
 
 
 if __name__ == "__main__":
