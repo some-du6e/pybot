@@ -66,22 +66,15 @@ class SchoolShapesNumbersTest(unittest.TestCase):
             self.assertNotEqual(ask(msg).module, "primes", msg)
 
     def test_measuring(self):
-        self.lands("school.measure.spoon_by_hand", [
-            "I don't have measuring spoons. How can I eyeball a tablespoon of sugar?"])
         self.lands("school.measure.length_by_hand", ["How can I measure an inch without a ruler?"])
-        self.lands("school.measure.precise_or_accurate", [
-            "My thermometer always reads 2 degrees high but gives the same number every time. Is it accurate?"])
 
     def test_time(self):
-        self.lands("school.time.dilation", ["Is it true astronauts age slower in space?",
-                                             "Does time pass differently for astronauts?"])
         self.lands("school.time.travel", ["Is time travel actually possible?"])
 
     def test_near_misses(self):
         mine = ("school.shapes.buildings_common", "school.shapes.arches", "school.shapes.triangles",
                 "school.shapes.domes", "school.shapes.which_tessellate", "school.numbers.infinity",
-                "school.measure.spoon_by_hand", "school.measure.precise_or_accurate", "school.time.dilation",
-                "school.time.travel")
+                "school.measure.length_by_hand", "school.time.travel")
         self.avoids(mine, [
             "My doctor says I have fallen arches. What shoes should I wear?",
             "How do I get back in shape after having a baby?",

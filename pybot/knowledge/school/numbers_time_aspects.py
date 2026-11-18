@@ -1,7 +1,7 @@
 """Numbers, measuring and time asked from everyday life: how long a million or a billion
-seconds is, counting that high, whether infinity is a number, what primes are for, judging
-a teaspoon or an inch with no tools, precise versus accurate readings, astronauts aging
-slower, and whether time travel is possible."""
+seconds is, counting that high, whether infinity is a number, what primes are for, judging an
+inch with no ruler, and whether time travel is possible. Spoons by hand, precise versus accurate
+and time dilation live in measure_facets.py and time_facets.py (task #771)."""
 
 ENTRIES = [
     # ---- big numbers ----
@@ -41,16 +41,6 @@ ENTRIES = [
                  "Primes also help computers spread data evenly, and cicadas that come out every 13 or 17 "
                  "years may use those prime cycles to dodge predators."]},
     # ---- measuring without tools ----
-    {"id": "school.measure.spoon_by_hand",
-     "any": ["teaspoon", "teaspoons", "tablespoon", "tablespoons", "tsp", "tbsp"],
-     "also": [["without", "no measuring", "lost my", "do not have", "estimate", "eyeball", "guess", "by hand",
-               "palm", "by eye", "lost the"]],
-     "not": ["cup", "cups", "milliliter*", "ml", "how many teaspoons", "how many tablespoons"],
-     "answers": ["Your hand works as a measure. Pour salt into your cupped palm: a mound roughly as wide as a US "
-                 "quarter, or as big as your thumb from the tip down to the first knuckle, is close to a teaspoon, "
-                 "and three of those make a tablespoon, about the size of your whole thumb. An ordinary dinner "
-                 "teaspoon holds a little less than a measuring one, so heap it slightly. With salt, add a bit "
-                 "less than you think, then taste and adjust."]},
     {"id": "school.measure.length_by_hand",
      "any": ["an inch", "inches", "a centimeter", "centimeters", "a centimetre", "centimetres", "a foot",
              "small things"],
@@ -60,29 +50,7 @@ ENTRIES = [
                  "dollar bill is 6.1 inches (15.6 cm) long, a credit card is 3.4 by 2.1 inches (85.6 by 54 mm), "
                  "and letter paper is 8.5 by 11 inches (A4 is 21 by 29.7 cm). Measure your own hand span and "
                  "foot once with a real ruler, and you'll always carry a rough one with you."]},
-    {"id": "school.measure.precise_or_accurate",
-     "any": ["precise", "precision", "accurate", "accuracy"],
-     "also": [["scale", "scales", "thermometer", "thermometers", "reads", "reading", "readings", "same number",
-               "every time", "consistent", "consistently", "off by", "too heavy", "heavy", "always shows",
-               "always says", "darts", "dartboard", "target"]],
-     "not": ["difference between accuracy", "difference between precision", "accuracy and precision",
-             "precision and accuracy", "accuracy vs", "precision vs", "accuracy versus", "precision versus"],
-     "answers": ["Precision means a tool gives the same reading again and again; accuracy means the reading is "
-                 "close to the true value. A scale that always shows a few grams too much is precise but not "
-                 "accurate, while one whose readings jump around the right weight is accurate on average but "
-                 "not precise. A steady error is the easy kind to live with: calibrate or tare it, or just "
-                 "subtract the difference."]},
     # ---- time ----
-    {"id": "school.time.dilation",
-     "any": ["age slower", "age more slowly", "aging slower", "ageing slower", "age less", "time slows",
-             "time slow down", "time passes differently", "time pass differently", "time dilation",
-             "time goes slower", "time runs slower", "twin paradox", "clocks run slower", "clocks tick slower"],
-     "not": ["feel", "feels", "seem", "seems", "boring", "flies", "retirement", "kids"],
-     "answers": ["Yes, it's true, just by a tiny amount. Einstein's relativity says a moving clock ticks slower, "
-                 "and the space station races along at about 28,000 km/h, so its crew ages roughly five "
-                 "thousandths of a second less than we do over six months. Weaker gravity up there nudges "
-                 "their clocks the other way, but the speed effect wins. GPS satellites have to correct for "
-                 "both every day, or your phone's map would drift by about 10 km a day."]},
     {"id": "school.time.travel",
      "any": ["time travel", "time traveling", "time travelling", "travel in time", "travel back in time",
              "travel through time", "go back in time", "travel to the future", "time machine", "time machines"],
