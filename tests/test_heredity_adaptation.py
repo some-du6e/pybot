@@ -1,0 +1,109 @@
+"""Genetics, life-cycle, adaptation, animal and ecosystem aspects (task #16).
+
+Each message lands on the entry that answers it. Messages are invented, none are dev prompts;
+most open with the story frames the twins use ("My kid asked me...", "My neighbor..."). Near
+misses use other senses of the same words (night owls, camel coats, blending in at school,
+taming frizzy hair, keeping wild animals out of a garden, Everglades trip timing) and must not
+land on an entry from pybot/knowledge/school/heredity_cycles.py or adaptation_animals.py."""
+
+import unittest
+
+from pybot import Bot
+from pybot.knowledge.school import adaptation_animals, heredity_cycles
+
+
+def ask(msg):
+    return Bot(seed=1).respond(msg)
+
+
+MINE = {e["id"] for e in heredity_cycles.ENTRIES + adaptation_animals.ENTRIES}
+
+LANDS = [
+    # genetics
+    ("My uncle shows rabbits and says inbreeding causes problems. Why is that?", "school.genetics.inbreeding"),
+    ("Is it bad to breed two dogs that are brother and sister?", "school.genetics.inbreeding_related"),
+    ("My cousins are identical twins but they act totally different. Why, if they have the same genes?",
+     "school.genetics.twins_differ"),
+    ("Do identical twins have exactly the same DNA?", "school.genetics.twins_same_dna"),
+    ("My neighbor just had twins. How do identical twins happen?", "school.genetics.twin_types"),
+    ("Is personality more nature or nurture?", "school.genetics.nature_nurture"),
+    ("Is being tall down to genes or environment?", "school.genetics.nature_nurture"),
+    ("Can a kid inherit an accent from their parents?", "school.genetics.learned_inherited"),
+    ("How many chromosomes do humans have?", "school.genetics.chromosomes"),
+    ("What decides whether a baby is a boy or a girl?", "school.genetics.boy_or_girl"),
+    ("What does DNA look like up close?", "school.genetics.dna_shape"),
+    ("Who discovered DNA?", "school.genetics.dna_discovered"),
+    ("How much DNA do we share with chimps?", "school.genetics.dna_shared"),
+    ("Can you explain what a Punnett square is?", "school.genetics.punnett"),
+    ("Are mutations always bad for you?", "school.genetics.mutation"),
+    # life cycles
+    ("We have a monarch chrysalis on our porch. How long until it hatches?", "school.life.chrysalis_length"),
+    ("What happens to a tadpole's tail and gills as it grows?", "school.life.tadpole_changes"),
+    ("Why do some insects go through metamorphosis at all?", "school.life.why_metamorphosis"),
+    ("Does cold weather slow down a plant's life cycle?", "school.life.weather_plants"),
+    ("Do all living things have a life cycle?", "school.life.all_living"),
+    ("Why do frogs lay so many eggs?", "school.life.frog_many_eggs"),
+    # adaptation
+    ("My son saw a viceroy butterfly and thought it was a monarch. Why do they look the same?",
+     "school.adapt.viceroy"),
+    ("Why do hoverflies look like other insects?", "school.adapt.mimicry_why"),
+    ("My daughter wants to know why polar bears are white. Is it camouflage?", "school.adapt.polar_bear_white"),
+    ("Why do teachers call hibernation a behavioral adaptation?", "school.adapt.hibernation_behavioral"),
+    ("Is migration a behavioral or physical adaptation for birds?", "school.adapt.migration_behavioral"),
+    ("How do animals develop adaptations over time?", "school.adapt.how_happen"),
+    ("Is there water in a camel's hump?", "school.adapt.camel_hump"),
+    ("How do camels survive so long without water in the desert?", "school.adapt.camel_desert"),
+    ("We have a cactus on the windowsill. What adaptations let cacti live with so little water?",
+     "school.adapt.cactus"),
+    ("Why don't penguins freeze in Antarctica?", "school.adapt.penguin"),
+    # animals
+    ("Can a fox be domesticated if you raise it from a baby?", "school.animals.tame_wild"),
+    ("Why can't people ride zebras like horses?", "school.animals.zebra_domesticate"),
+    ("How did wolves become dogs?", "school.animals.dog_origin"),
+    ("My son asked why so many animals are endangered. What are the reasons?", "school.animals.endangered_why"),
+    ("What can kids do to help endangered animals?", "school.animals.endangered_help"),
+    ("Can you name an endangered animal and tell me about it?", "school.animals.endangered_example"),
+    # ecosystems
+    ("What kind of ecosystem is the Everglades?", "school.eco.everglades"),
+    ("They're bulldozing the field behind our house. What happens to the animals that lived there?",
+     "school.eco.habitat_loss"),
+]
+
+NEAR = [
+    "I'm a night owl. How can I become a morning person?",
+    "Is camel pose good for back pain?",
+    "Does a camel coat go with black boots?",
+    "My cousins are getting married next month, what gift should I get?",
+    "My siblings and I want to adopt two puppies from the same litter. Is that a good idea?",
+    "How can I blend in at my new school?",
+    "Can I wear camouflage pants to a wedding?",
+    "How do I tame my frizzy hair?",
+    "My anxiety is out of control lately. How do I tame it?",
+    "How do I keep wild animals out of my garden?",
+    "My cactus is turning yellow, what should I do?",
+    "Are the Pittsburgh Penguins playing tonight?",
+    "How does cold weather affect my car battery?",
+    "What's a good gift for a boy or girl turning five?",
+    "Did the flu virus mutate this year?",
+    "What's the best time to visit the Everglades to see wildlife?",
+    "We want to cut down a tree in our yard. Do we need a permit?",
+    "My chickens lay so many eggs. What can I do with them all?",
+    "How do I tell if my pet chameleon is sick?",
+    "Is the Sophie giraffe teether safe for my baby?",
+]
+
+
+class HeredityAdaptationTest(unittest.TestCase):
+    def test_lands(self):
+        for msg, want in LANDS:
+            with self.subTest(msg=msg):
+                self.assertEqual(ask(msg).note, want)
+
+    def test_near_misses(self):
+        for msg in NEAR:
+            with self.subTest(msg=msg):
+                self.assertNotIn(ask(msg).note, MINE)
+
+
+if __name__ == "__main__":
+    unittest.main()
