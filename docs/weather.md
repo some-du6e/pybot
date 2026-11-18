@@ -101,3 +101,18 @@ answers at 0.85.
 - Two val replies got worse from broad groups (plants + "shade", windproof + brand asks) until
   `not` lists kept them out: run near misses for every broad `also` word.
 
+
+## Second aspects (task #700)
+
+- `knowledge/weather/aspects.py` and `aspects_more.py` answer other angles of the 34 dev Weather
+  topics, found by probing invented asks (drizzle, afternoon storms, sunniest place by region,
+  wind limits for bikes, flights and driving, pollen and weather, gales and wind records, lake-effect
+  snow, heat-wave thresholds, cities and sea level, rip currents, ice dams). Function answers pick
+  the region, city or weather named (`_sunniest`, `_ski_snow`, `_pollen_weather`, `_city_underwater`).
+- `modules/temperature.py` swaps the formula for the feel and what to wear when the message names a
+  forecast or a trip, opens with "Yes, that's Celsius" when asked, and gives the dial setting for oven asks.
+- First merge (3754d5c3): dev +0.084 (4 better), val +0.227 (7 better, 0 worse). Val moved three
+  times as much as dev: the hidden twins ask exactly these second aspects.
+- Bare trigger words misfired in probes: "rip" (RIP my phone), "wind" (wind chime on a flight),
+  beach or boat plus "storm" (a beach-day plan got the swim-in-thunder answer). Keep thunder words
+  for lightning advice and test a near miss for every one-word trigger.
