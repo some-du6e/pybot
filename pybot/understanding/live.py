@@ -405,8 +405,30 @@ def _clauses(turn):
     return turn.sentences
 
 
+# Asks about how local things are started, run or what they usually hold: "How can I start a community
+# garden in my neighborhood?", "How do local parades get organized?", "What kinds of events do local
+# libraries host?". The place cue says where it happens, not that the user wants listings, so only a
+# here-and-now cue or a search near the user ("near me", "nearby") keeps them live (#847); live_shape
+# still reports them, so the pointer stays a backstop.
+_MAKE_VERB = (r"(?:start\w*|organi[sz]\w*|run|runs|plan\w*|host\w*|set up|creat\w*|form\w*|get involved|work\w*"
+              r"|happen\w*|fund\w*|paid for|pay for|decid\w*|chos\w*|elect\w*|celebrat\w*|promot\w*|advertis\w*"
+              r"|improv\w*|support\w*|throw\w*|put on|build\w*|begin\w*|began|begun|held|hold\w*|manag\w*|in charge)")
+_MAKE_ASK = re.compile(r"^(?:how (?:do|does|can|could|should|would|is|are|did) (?:\w+ ){0,5}?" + _MAKE_VERB + r"\b"
+                       r"|who (?:\w+ ){0,2}?" + _MAKE_VERB + r"\b|why (?:do|does|is|are|should|would) "
+                       r"|what (?:kinds?|types?|sorts?) of )")
+# ...and tips for running one: "Any tips for organizing a garage sale in my neighborhood?"
+_MAKE_TIP = _rx(r"(?:tips?|advice|ideas?|suggestions?|ways?|how to|best way to) (?:\w+ ){0,3}?" + _MAKE_VERB
+                + r"|spread\w* the word|get(?:ting)? the word out")
+_HARD_HERE = _rx(r"near me|nearby|" + _NEAR_MOST + r"|close to me|around me|around here|close by|near here"
+                 r"|within walking distance|near where i live|(?:near|close to) (?:my|our) (?:home|house|place|apartment"
+                 r"|office|work|school|hotel)")
+
+
 def _live_clause(s, text, own, strict, raw):
     if _CONCEPT.match(s) or _WX_CONCEPT.search(s) or (strict and general(s)):
+        return False
+    if strict and (_MAKE_ASK.match(s) or (own and _MAKE_TIP.search(s))) \
+            and not (_HARD_HERE.search(s) or here_and_now(s) or _ALWAYS.search(s)):
         return False
     if (_ALWAYS.search(s) or _LOCAL.search(s) or _BARE_WEATHER.match(s) or _BARE_WX_PART.match(s)
             or _WEATHER_BE.match(s)
