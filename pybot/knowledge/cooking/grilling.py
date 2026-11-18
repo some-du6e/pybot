@@ -51,19 +51,6 @@ def _marinate(turn, ctx):
             "24, and fish only 15 to 30 minutes, always in the fridge.")
 
 
-def _grill_veg(turn, ctx):
-    if turn.has_any(("which", "what vegetables", "what veggies", "best vegetables", "best veggies", "work best",
-                     "good on the grill", "ideas")):
-        return ("The best vegetables for the grill are zucchini and summer squash, bell peppers, red onions, corn on "
-                "the cob, asparagus, portobello mushrooms and eggplant, plus halved romaine or cherry tomatoes on "
-                "skewers. Cut them into large flat pieces, brush with oil and salt, and grill over medium-high heat "
-                "for 4 to 6 minutes per side.")
-    return ("Cut vegetables into large flat slices or thick rounds so they don't fall through the grates, or use "
-            "skewers or a grill basket, toss them with oil and salt, and grill over medium-high heat. Zucchini, "
-            "peppers, onions and asparagus take about 4 to 6 minutes per side, portobello mushrooms about 5, and corn "
-            "on the cob 10 to 15 minutes turned often. Finish with a squeeze of lemon or a drizzle of balsamic.")
-
-
 ENTRIES = [
     {"id": "cooking.grill.tips",
      "any": ["grill", "grilling", "grills", "barbecue", "barbecuing", "barbeque", "bbq"],
@@ -124,8 +111,11 @@ ENTRIES = [
      "also": [GRILL],
      "not": ["garden", "grow", "growing", "plant", "veggie burger", "veggie burgers", "salad"] + NOT_PEOPLE_GRILLING
             + NOT_FOOD_FOR,
-     "weight": 0.1,
-     "answers": [_grill_veg]},
+     "answers": ["Cut vegetables into large flat slices or thick rounds so they don't fall through the grates, or use "
+                 "skewers or a grill basket, toss them with oil and salt, and grill over medium-high heat. Zucchini, "
+                 "peppers, onions and asparagus take about 4 to 6 minutes per side, portobello mushrooms about 5, "
+                 "and corn on the cob 10 to 15 minutes turned often. Finish with a squeeze of lemon or a drizzle of "
+                 "balsamic."]},
 
     {"id": "cooking.grill.lighting",
      "any": ["light charcoal", "lighting charcoal", "light the charcoal", "light a charcoal", "start charcoal",

@@ -158,6 +158,13 @@ def _knife_grip(turn, ctx):
             "and down through the food instead of chopping straight down.")
 
 
+def _grill_veg_picks(turn, ctx):
+    return ("The best vegetables for the grill are zucchini and summer squash, bell peppers, red onions, corn on the "
+            "cob, asparagus, portobello mushrooms and eggplant, plus halved romaine or cherry tomatoes on skewers. Cut "
+            "them into large flat pieces, brush with oil and salt, and grill over medium-high heat for 4 to 6 minutes "
+            "per side.")
+
+
 ENTRIES = [
     {"id": "cooking.specific.dry_burgers",
      "any": ["dry", "dried out", "crumbly", "fall apart", "falls apart", "falling apart", "tough", "rubbery",
@@ -363,4 +370,14 @@ ENTRIES = [
      "not": PETS + ["hair", "grass", "lawn", "wood", "firewood", "trees", "paper", "fabric", "costs", "expenses"],
      "weight": 0.1,
      "answers": [_knife_grip]},
+    # Which vegetables grill best is a pick ask: the grilling how-to and nutrition lists answer it worse.
+    {"id": "cooking.specific.grill_veg_picks",
+     "any": ["which vegetables", "which veggies", "what vegetables", "what veggies", "best vegetables",
+             "best veggies", "which ones", "work best", "good vegetables", "good veggies", "vegetables are best",
+             "veggies are best", "vegetables work", "veggies work"],
+     "also": [["grill", "grilled", "grilling", "bbq", "barbecue", "barbeque", "cookout"],
+              ["vegetables", "vegetable", "veggies", "veggie", "veg"]],
+     "not": NOT_FOOD_FOR + ["grow", "growing", "garden", "plant", "planting", "grilled cheese", "with questions"],
+     "weight": 0.1,
+     "answers": [_grill_veg_picks]},
 ]

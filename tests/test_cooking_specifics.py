@@ -48,7 +48,7 @@ ROUTES = [
      "cooking.tools.swap"),
     ("Is there anything I can use in place of a garlic press?", "cooking.tools.swap"),
     ("No cookie cutters here. How do I cut out sugar cookies?", "cooking.tools.swap"),
-    ("Which veggies are best for the barbecue grill?", "cooking.grill.vegetables"),
+    ("Which veggies are best for the barbecue grill?", "cooking.specific.grill_veg_picks"),
 ]
 
 # Other senses of the same words: none of these may reach a cooking.specific entry.
