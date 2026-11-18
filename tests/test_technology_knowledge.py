@@ -87,7 +87,11 @@ HITS = [
     ("Is it safe to download apps from outside the app store?", "technology.security.app_safety"),
     ("How do I make a strong password I can actually remember?", "technology.security.passwords"),
     ("Are password managers safe to use?", "technology.security.password_manager"),
-    ("I got a weird email saying my bank account is locked. Is it phishing?", "technology.security.phishing"),
+    # "is this message phishing?" gets a verdict by claimed sender; general phishing asks get the explainer
+    ("I got a weird email saying my bank account is locked. Is it phishing?",
+     "technology.security_checks.scam_message"),
+    ("How do I spot a phishing email?", "technology.security.phishing"),
+    ("What should I do if I get a phishing text?", "technology.security.phishing"),
     ("Is it safe to use the free wifi at the airport?", "technology.security.public_wifi"),
     ("How can I stop my neighbors from using my wifi?", "technology.security.home_wifi"),
     ("Are Zoom calls private?", "technology.security.video_calls"),
