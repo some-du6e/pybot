@@ -21,7 +21,8 @@ WHERE = ["where can i buy", "where can i get", "where can i find", "where should
          "recommend a good store", "best selection", "online stores", "online shops"]
 
 NOT_LOCAL = ["near me", "nearby", "in my area", "around here", "close to me", "local", "in town", "open now",
-             "right now", "today", "tonight", "second hand", "secondhand", "thrift", "rent", "rental", "borrow"]
+             "right now", "today", "tonight", "second hand", "secondhand", "thrift", "vintage", "pre owned",
+             "preowned", "preloved", "pre loved", "consignment", "resale", "rent", "rental", "borrow"]
 
 
 def _row(id_, things, answer, extra_not=(), weight=0.15):

@@ -28,7 +28,7 @@ ROUTES = [
     ("What colors look good on a Zoom call?", "fashion.wardrobe.video_call"),
     ("Is the rule about wearing white after Labor Day still a thing?", "fashion.wardrobe.white_after_labor_day"),
     ("Can I pull off a denim jacket and jeans together?", "fashion.wardrobe.denim_on_denim"),
-    ("How can I upcycle a pile of old t-shirts?", "fashion.wardrobe.upcycle"),
+    ("How can I upcycle a pile of old t-shirts?", "hobbies.upcycling.clothes"),  # the T-shirt craft list
     ("Is there a way to shorten my jeans without sewing them?", "fashion.wardrobe.hem_no_sew"),
     ("How do I fold t-shirts so my drawers fit more?", "fashion.wardrobe.fold"),
     ("Moths ate a hole in my wool cardigan. Can it be fixed?", "fashion.wardrobe.moth_holes"),
