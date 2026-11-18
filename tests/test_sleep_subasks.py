@@ -11,8 +11,8 @@ from pybot.modules import sleep_aspects, sleep_dreams
 from pybot.modules.knowledge import Knowledge
 from pybot.understanding.normalize import make_turn
 
-IDS = {"sleep.melatonin.kids", "health.stress.alcohol", "technology.social_aspects.autopilot",
-       "school.light.reading_light"}
+IDS = {"sleep.melatonin.kids", "sleep.teens.need", "sleep.teens.need_amount", "health.stress.alcohol",
+       "technology.social_aspects.autopilot", "school.light.reading_light"}
 
 
 def _rows_only():
@@ -113,6 +113,22 @@ class MoreCellsTest(unittest.TestCase):
     def test_earlier_wake_time(self):
         self.assertEqual(aspect("How many days until waking up two hours earlier feels normal?"), "sleep.morning:keyed")
         self.assertTrue(answer("Should I stop using an alarm and just wake up naturally?").startswith("If you can"))
+
+
+class YoungSleepersTest(unittest.TestCase):
+    def test_teens(self):
+        self.assertEqual(entry("Does a high schooler really need more sleep than me?"), "sleep.teens.need")
+        self.assertEqual(entry("How many hours of sleep should my 16 year old get?"), "sleep.teens.need_amount")
+        self.assertEqual(entry("My toddler needs how much sleep?"), "")
+
+
+class MoreMelatoninTest(unittest.TestCase):
+    def test_food_and_prescriptions(self):
+        self.assertTrue(answer("Which foods have melatonin in them?").startswith("A few foods"))
+        self.assertTrue(answer("Can I buy melatonin over the counter?").startswith("It depends on the country"))
+
+    def test_get_up_or_stay(self):
+        self.assertTrue(answer("Awake at 2am again. Should I get out of bed or stay in bed and rest?").startswith("Get up"))
 
 
 class RoutingTest(unittest.TestCase):

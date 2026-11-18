@@ -1,5 +1,5 @@
-"""Melatonin for children and teens. Adult melatonin asks are sleep.melatonin in aspects.py, which
-stays out of messages about kids (sleep_aspects.NOT)."""
+"""Kids' and teens' sleep asks that pybot/modules/sleep_aspects.py leaves alone (its NOT list): melatonin
+for children, and how much sleep teens need. Adult melatonin asks are sleep.melatonin in aspects.py."""
 
 KIDS = ["kid", "kids", "child", "children", "son", "daughter", "toddler*", "teen", "teens", "teenager*",
         "preteen*", "tween*", "year old", "years old", "little one", "little ones", "boy", "girl", "baby",
@@ -16,4 +16,32 @@ ENTRIES = [
                  "especially with ADHD or autism, but a steady bedtime routine, no screens in the hour before bed "
                  "and a dark room fix most kids' sleep. If the doctor agrees, children usually need just 0.5 to 1 mg "
                  "30 to 60 minutes before bed, and keep gummies out of reach, since they look like candy."]},
+    {"id": "sleep.teens.need",
+     "any": ["teen", "teens", "teenager*", "teenage", "adolescent*", "high schooler*", "high school student*",
+             "13 year old", "13 years old", "14 year old", "14 years old", "15 year old", "15 years old", "16 year old", "16 years old", "17 year old", "17 years old", "18 year old", "18 years old", "19 year old", "19 years old"],
+     "also": [["more sleep", "less sleep", "much sleep", "enough sleep", "hours of sleep", "sleep until", "sleeps until",
+               "sleep till", "sleeps till", "sleeps in", "sleeping in", "sleep in", "sleep so much", "sleeps so much",
+               "sleeping so much", "sleep a lot", "sleeps a lot", "lazy", "sleep all day", "sleeps all day",
+               "sleeping all day", "sleeps until noon", "sleep need", "sleep needs", "need sleep", "needs sleep"]],
+     "not": ["baby", "babies", "toddler*", "newborn*", "infant*", "dog", "dogs", "cat", "cats", "puppy", "melatonin"],
+     "weight": 0.1,
+     "qtypes": ["yesno"],
+     "answers": ["Yes, really: teens need 8 to 10 hours, more than most adults, and puberty shifts their body clock "
+                 "about two hours later, so they can't fall asleep early and struggle to wake for school. Long weekend "
+                 "lie-ins are them catching up. A steady wake-up time, morning daylight and phones out of the bedroom "
+                 "help most."]},
+    {"id": "sleep.teens.need_amount",
+     "any": ["teen", "teens", "teenager*", "teenage", "adolescent*", "high schooler*", "high school student*",
+             "13 year old", "13 years old", "14 year old", "14 years old", "15 year old", "15 years old", "16 year old", "16 years old", "17 year old", "17 years old", "18 year old", "18 years old", "19 year old", "19 years old"],
+     "also": [["more sleep", "less sleep", "much sleep", "enough sleep", "hours of sleep", "sleep until", "sleeps until",
+               "sleep till", "sleeps till", "sleeps in", "sleeping in", "sleep in", "sleep so much", "sleeps so much",
+               "sleeping so much", "sleep a lot", "sleeps a lot", "lazy", "sleep all day", "sleeps all day",
+               "sleeping all day", "sleeps until noon", "sleep need", "sleep needs", "need sleep", "needs sleep"]],
+     "not": ["baby", "babies", "toddler*", "newborn*", "infant*", "dog", "dogs", "cat", "cats", "puppy", "melatonin"],
+     "weight": 0.1,
+     "not_qtypes": ["yesno"],
+     "answers": ["Teens need 8 to 10 hours, more than most adults, and puberty shifts their body clock "
+                 "about two hours later, so they can't fall asleep early and struggle to wake for school. Long weekend "
+                 "lie-ins are them catching up. A steady wake-up time, morning daylight and phones out of the bedroom "
+                 "help most."]},
 ]

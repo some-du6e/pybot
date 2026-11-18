@@ -112,6 +112,15 @@ ASPECTS = [
                 "from stress or habits. Try a low dose, 0.5 to 1 mg, 1 to 2 hours before bed at the same time each "
                 "night with the lights dimmed; if it still doesn't help after a couple of weeks, a fixed wake-up time "
                 "and CBT-I work better."),
+               (r"foods?|eat|eating|naturally (?:found|occurring|in)|natural sources?|cherr(?:y|ies)|in (?:any|some) food",
+                "A few foods contain small amounts: tart cherries and their juice, pistachios, walnuts, oats, tomatoes, "
+                "milk and eggs. The doses are far lower than in a supplement, so they help a little at most; a "
+                "regular bedtime and a dark room do more.", ("neg", "pos", "plain", "normal", "what", "best", "tip")),
+               (r"prescriptions?|over the counter|otc|without a doctor|legal|illegal|banned|buy (?:it )?(?:in|at)",
+                "It depends on the country: in the US and Canada it's sold over the counter as a supplement, while "
+                "the UK, much of Europe and Australia sell it only on prescription, apart from some low doses. "
+                "Either way, check with a doctor if you take other medicines.",
+                ("neg", "pos", "plain", "normal", "what", "best", "tip")),
                # "Will my body stop making its own?", "Is it okay to take every night?"
                (r"every (?:single )?night|each night|nightly|long term|for (?:months|years)|stop (?:making|producing)"
                 r"|(?:make|makes|making|produce|produces|producing) (?:its|it s|my|your) own|own melatonin|addict\w*"
@@ -467,13 +476,14 @@ ASPECTS = [
      "not": r"sunrise (?:alarms?|clocks?|lamps?|lights?)|(?:wake ?up|alarm) (?:lights?|lamps?)|dawn simulat\w*"
             r"|light alarms?|daylight saving\w*|clocks? (?:go|went|change\w*|going)|time change",
      # light alarms are sleep.morning's, the clock change sleep.seasons's
-     "ask": r"(?:light ?)?bulbs?|kelvin|colou?r temperature|(?:warm|warmer|cool|cooler|cold|daylight|white|red|amber|orange|yellow) (?:white )?(?:light|lights|lighting|bulbs?|leds?)"
+     "ask": r"(?:light ?)?bulbs?|kelvin|colou?r temperature|(?:warm|warmer|cool|cooler|cold|daylight|white|red|amber"
+            r"|orange|yellow) (?:white )?(?:light|lights|lighting|bulbs?|leds?)(?! therap\w*)"
             r"|(?:lights?|lighting|lamps?) (?:on|off)|night ?lights?|street ?lights?|blackout|curtains?|blinds"
             r"|eye ?masks?|sleep(?:ing)? masks?|too bright|bright (?:room|light|lights)|(?:dark|darker|darkness)"
             r"|light in (?:my|the) (?:room|bedroom)|morning (?:light|sun)|sunrise|sunlight|daylight|light exposure"
             r"|(?:still )?(?:light|bright) (?:out|outside)|so bright|(?:light|bright) (?:evenings|nights)",
      "keyed": [(r"(?:light ?)?bulbs?|kelvin|colou?r temperature|(?:warm|warmer|cool|cooler|cold|daylight|white|red|amber"
-                r"|orange|yellow) (?:white )?(?:light|lights|lighting|bulbs?|leds?)",
+                r"|orange|yellow) (?:white )?(?:light|lights|lighting|bulbs?|leds?)(?! therap\w*)",
                 "Pick a warm white bulb of 2700K or lower, or an amber one, at low brightness, and aim the lamp at the "
                 "page rather than your eyes. Bright, bluish light in the evening holds back melatonin and keeps your "
                 "brain alert, while warm, dim light lets you wind down."),
@@ -1076,6 +1086,11 @@ ASPECTS = [
      "ask": r"get(?:ting)? (?:out of|up from) bed|get up (?:and|if|when)|stay(?:ing)? in bed|lie (?:in bed|there|awake)"
             r"|lying (?:in bed|there|awake)|toss\w* and turn\w*|watch\w* the clock|clock watching|check\w* the time",
      "not": r"snooz\w*",
+     # "Should I get up or stay in bed and keep trying?" weighs the two options this row is about
+     "keyed": [(r"get(?:ting)? (?:out of|up from) bed|get up|stay(?:ing)? in bed|lie there|lying there|keep (?:lying|trying)",
+                "Get up: after about 20 minutes awake, go to another room and do something calm in dim light, like "
+                "reading something dull, then go back to bed once you feel sleepy. Lying there frustrated teaches your "
+                "brain that bed is a place for worrying.", ("choice",))],
      "yes": "Yes: after about 20 minutes awake, leave the bed and do something quiet under low light, like reading "
             "or folding laundry, then return once you feel sleepy. Lying there frustrated teaches your brain that "
             "bed is for worrying.",
