@@ -74,7 +74,7 @@ ENTRIES = [
      "any": ["blaze", "blazes", "trail marker", "trail markers", "marker", "markers", "painted marks", "paint marks",
              "colored marks", "marks on trees", "painted on trees", "signs on trees", "colored markers",
              "trail colors", "trail colours", "colored dots", "trail signs", "waymark", "waymarks", "waymarked"],
-     "also": [_TRAIL + ["trees"]],
+     "also": [_TRAIL],
      "not": ["ski", "slope", "piste", "highlighter", "whiteboard", "fire", "fires", "wildfire"],
      "answers": ["Those painted rectangles on trees and posts are blazes, and each color marks one trail, so you "
                  "follow your color from mark to mark. Two blazes stacked mean a turn or junction is coming, often "
@@ -124,7 +124,7 @@ ENTRIES = [
                  "Check the number and final stop on the sign above the windshield so you board the right "
                  "direction, and keep your agency's system map handy to learn the main lines near you."],
      "ask": "",
-     "weight": 0.1},
+     "weight": 0.0},
     {"id": "transport.carpool.employer_perks",
      "any": ["perk", "perks", "reserved parking", "preferred parking", "priority parking", "free parking",
              "discounted parking", "incentive", "incentives", "reward", "rewards", "encourage", "motivate",
@@ -140,7 +140,7 @@ ENTRIES = [
     {"id": "transport.bike.commute_savings",
      "any": ["save", "saving", "savings", "save money", "how much money", "cheaper than driving", "cheaper than a car",
              "pay for itself", "pays for itself", "worth it financially", "how much would i save",
-             "how much could i save", "how much can i save", "how much will i save", "save a year", "a year"],
+             "how much could i save", "how much can i save", "how much will i save", "save a year"],
      "also": [_BIKE, ["work", "commute", "commuting", "office", "job", "driving", "drive", "car", "gas"]],
      "not": ["buy a bike", "buying a bike", "a cheap bike", "save on a bike", "save money on a bike", "save up",
              "bike shop", "save time", "battery", "charge"],
@@ -169,13 +169,14 @@ ENTRIES = [
      "any": ["speeds", "speeding", "drives too fast", "drive too fast", "drives fast", "too fast", "recklessly",
              "reckless", "tailgates", "tailgating", "aggressive driver", "drives aggressively", "road rage",
              "scary driver", "unsafe driver", "drives badly", "slow down"],
-     "also": [_CARPOOL + ["coworker", "colleague", "my driver", "friend", "boyfriend", "girlfriend", "husband",
-                          "wife", "partner", "dad", "mom", "boss", "drives me", "gives me a ride", "gives me rides",
-                          "ride with", "rides with", "passenger", "passenger seat"],
+     "also": [_CARPOOL + ["drive", "drives", "driving", "driver", "behind the wheel", "highway", "freeway",
+                          "drives me", "drives us", "gives me a ride", "gives me rides", "ride to work",
+                          "passenger seat"],
               ["say", "ask", "tell", "bring it up", "bring up", "talk", "mention", "raise", "handle", "approach",
                "what should i do", "what do i do", "deal with", "get him", "get her", "get them"]],
      "not": ["ticket", "tickets", "fine", "insurance", "camera", "points", "teen", "teenager", "son", "daughter",
-             "learner", "uber", "lyft", "taxi", "cab", "internet", "wifi", "computer", "laptop", "phone is"],
+             "learner", "uber", "lyft", "taxi", "cab", "internet", "wifi", "computer", "laptop", "phone is",
+             "talks", "talking", "speaks", "speaking", "eats", "eating", "walks", "walking"],
      "answers": ["Make it about your nerves, not their skill: early in the ride, say something light like 'I get "
                  "jumpy at high speeds, would you mind easing off a little?' Most drivers slow down without fuss "
                  "when it's put that way. If it keeps happening, offer to drive some days or find another way in; "
@@ -203,9 +204,9 @@ ENTRIES = [
     {"id": "transport.subway.shuttle_buses",
      "any": ["shuttle bus", "shuttle buses", "shuttle busses", "replacement bus", "replacement buses",
              "bus replacement", "rail replacement", "bus bridge", "shuttles", "shuttle"],
-     "also": [["subway", "metro", "train", "trains", "line", "station", "stations", "closed", "closure",
-               "closures", "shut", "track work", "maintenance", "repairs", "service", "tube", "underground",
-               "light rail", "rail"]],
+     "also": [["closed", "closure", "closures", "shut", "shut down", "track work", "maintenance", "repairs",
+               "engineering work", "planned work", "weekend work", "replacement", "suspended", "no trains",
+               "out of service", "instead of the train", "instead of trains"]],
      "not": ["airport shuttle", "hotel shuttle", "shuttle to the airport", "space shuttle", "parking shuttle",
              "campus shuttle", "disney", "cruise", "shuttle service to"],
      "answers": ["When a line closes for track work, the agency usually runs free shuttle buses between the closed "
@@ -224,7 +225,7 @@ ENTRIES = [
                  "Add a 15 to 20% tip and any airport surcharge, and check the airport's ground-transport page for "
                  "typical fares or open Uber or Lyft for an upfront quote."],
      "ask": "",
-     "weight": 0.2},
+     "weight": 0.1},
     {"id": "transport.walk.nordic_technique",
      "any": ["technique", "techniques", "proper form", "right form", "good form", "form", "how to use",
              "use the poles", "using the poles", "use my poles", "using my poles", "use poles", "using poles",
@@ -373,7 +374,8 @@ ENTRIES = [
      "also": [["cross country", "across the country", "coast to coast", "across the us", "across america",
                "drive across", "cross the country", "east coast to west coast", "west coast to east coast"]],
      "not": ["gas", "charging", "ev", "rest stop", "rest stops", "bathroom", "truck stop", "how often", "break",
-             "breaks", "stay awake", "safe"],
+             "breaks", "stay awake", "safe", "ski", "skiing", "running", "race", "meet", "team", "season", "flight",
+             "flights"],
      "answers": ["On a northern route, think Chicago, the Badlands and Mount Rushmore in South Dakota, then "
                  "Yellowstone and Grand Teton; on a southern one, Nashville or New Orleans, the Grand Canyon, "
                  "Monument Valley and Las Vegas, with Zion an easy detour off I-15. Old Route 66 adds diners, neon "

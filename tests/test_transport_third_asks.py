@@ -26,7 +26,7 @@ LANDS = [
     ("Do I need seat reservations for trains in France and Spain?", "transport.rail.europe_book_ahead"),
     ("There's a rail replacement bus service this weekend on my line. How does that work?",
      "transport.subway.shuttle_buses"),
-    ("Roughly how much is a cab ride to the airport?", "transport.taxi.airport_fare"),
+    ("What does a cab to the airport usually cost?", "transport.taxi.airport_fare"),
     ("How do I use Nordic walking poles properly?", "transport.walk.nordic_technique"),
     ("Is Haneda closer to the city than Narita?", "transport.air.tokyo_airports"),
     ("Who pays for new metro lines, the city or the government?", "transport.subway.funding"),
@@ -58,6 +58,9 @@ NEAR_MISSES = [
     "What are the main types of car insurance?",
     "What should I pack for a flight to London?",
     "My son keeps speeding since he got his license. How do I talk to him?",
+    "My friend talks way too fast. How do I tell her to slow down?",
+    "Is there a shuttle bus from the train station to our hotel?",
+    "I've been biking to work for a year and my knees hurt. What should I do?",
 ]
 
 MINE = {want for _, want in LANDS}
