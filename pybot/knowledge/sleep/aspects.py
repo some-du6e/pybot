@@ -288,6 +288,8 @@ ASPECTS = [
 
     {"id": "sleep.natural_remedies", "kind": "help",
      "lists": False,
+     # iron pills are a restless-legs or tiredness ask, not a bedtime drink ("Should I take iron supplements?")
+     "not": r"iron|ferritin|anemi\w*|anaemi\w*",
      "ask": r"chamomile|valerian|herbal teas?|(?:warm |hot |glass of )?milk|(?:tart |sour )?cherr(?:y|ies)(?: juice)?|montmorency|magnesium"
             r"|lavender|essential oils?"
             r"|cbd|ashwagandha|passionflower|teas? (?:before|at|for) (?:bed|bedtime|night|sleep)"
@@ -715,8 +717,22 @@ ASPECTS = [
             "caffeine and naps that day, and don't worry: most people sleep enough for a result."},
 
     {"id": "sleep.snoring", "kind": "harm",
-     "ask": r"snor\w*|sleep apnoea|sleep apnea|apnea|apnoea|stop(?:s|ped)? breathing|gasp\w*|chok\w*|cpap",
-     "keyed": [(r"find out|(?:get|getting|be|been) (?:tested|checked|diagnosed)|test(?:ed|ing)? (?:for|me)|diagnos\w*"
+     "ask": r"snor\w*|sleep apnoea|sleep apnea|apnea|apnoea|stop(?:s|ped)? breathing|gasp\w*|chok\w*|c ?pap|bipap",
+     # CPAP comfort ("I need a CPAP machine. Will I get used to it?", "My CPAP mask leaks. Any tips?"), then the
+     # machine itself ("Does CPAP actually work?")
+     "keyed": [(r"(?:c ?pap|bipap)(?: \w+){0,10} (?:used to|adjust\w*|masks?|uncomfortable|comfort\w*|claustroph\w*"
+                r"|leak\w*|dry|noisy|loud|stand|hate|tolerat\w*|tips?)"
+                r"|(?:used to|adjust\w*|masks?|uncomfortable|claustroph\w*|hate|stand|tolerat\w*)(?: \w+){0,10} (?:c ?pap|bipap)",
+                "Most people do get used to it, usually within two to four weeks. Wear the mask for a while in the "
+                "evening while you read or watch TV, use the ramp setting so the pressure starts low, and ask your "
+                "supplier for a refit or nasal pillows if it leaks or feels claustrophobic. A heated humidifier fixes "
+                "a dry mouth or nose.", ALARM),
+               (r"c ?pap|bipap",
+                "Yes, CPAP is the most effective treatment for obstructive sleep apnea: a mask gently blows air to keep "
+                "your airway open, so the snoring and breathing pauses stop, and most people feel more rested within a "
+                "couple of weeks of nightly use. Getting the mask fit right is what makes people stick with it.",
+                ALARM),
+               (r"find out|(?:get|getting|be|been) (?:tested|checked|diagnosed)|test(?:ed|ing)? (?:for|me)|diagnos\w*"
                 r"|sleep stud(?:y|ies)|sleep tests?|home test",
                 "A sleep study confirms it: your doctor can order a home test, a small monitor you wear for a night or "
                 "two that tracks your breathing and oxygen, or an overnight stay in a sleep lab. Tell them about loud "
@@ -752,7 +768,10 @@ ASPECTS = [
      # the user's own symptom wakes the partner ("My legs jerk all night and wake my wife up"): the symptom's row
      "not": REPORTER + r"|(?:legs?|snor\w*|teeth|grind\w*|kick\w*|jerk\w*|twitch\w*|talk\w*|breathing|gasp\w*"
                        r"|thrash\w*|toss\w*)(?: \w+){0,6} (?:wake|wakes|waking|woke|keep|keeps|keeping|kept|bother\w*"
-                       r"|disturb\w*) (?:up )?(?:my |our )?(?:partner|husband|wife|boyfriend|girlfriend|spouse|roommate)",
+                       r"|disturb\w*) (?:up )?(?:my |our )?(?:partner|husband|wife|boyfriend|girlfriend|spouse|roommate)"
+                       # the partner's own grinding is sleep.bruxism's ("My wife grinds her teeth at night. Why?")
+                       r"|(?:partner|husband|wife|boyfriend|girlfriend|spouse|roommate)(?: s)? (?:\w+ ){0,2}"
+                       r"(?:grinds?|grinding|clench\w*)",
      "ask": r"partner|partner's|husband|wife|boyfriend|girlfriend|spouse|roommate|share (?:a|the|my) bed"
             r"|sharing (?:a|the|my) bed|separate beds|sleep divorce|(?:sleep|sleeping) (?:\w+ )?together",
      "keyed": [(r"hot|warm|cold|cool|temperatures?|thermostat|heat\w*|blankets?|duvets?|covers|sweat\w*|freez\w*",
@@ -1037,7 +1056,8 @@ ASPECTS = [
                 "That's common, and it has a name, the first-night effect: part of your brain stays more alert in "
                 "a new place. Bring something familiar, like your pillow, use earplugs and an eye mask, and keep "
                 "your usual bedtime routine."),
-               (r"how long",
+               # "I moved to a new time zone. How many days until my sleep adjusts?"
+               (r"how long|how many days|how much time|how (?:quickly|fast|soon)",
                 "Roughly a day per time zone crossed, and flying east is usually harder than flying west. Morning "
                 "daylight at your destination and a normal local bedtime speed it up.", ("amount",))],
      "yes": "Very likely, if you've crossed time zones: your body clock takes about a day per time zone to catch up. "

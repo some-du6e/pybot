@@ -226,7 +226,9 @@ SPORTS = [
     {"id": "marathon",
      "names": ["marathon", "marathons", "ultramarathon", "ultra marathon", "boston marathon", "new york marathon",
                "london marathon", "running race", "road race"],
-     "not": ["movie marathon", "binge", "marathon session", "tv marathon", "netflix", "dance marathon"],
+     "not": ["movie marathon", "binge", "marathon session", "tv marathon", "netflix", "dance marathon",
+             # "I'm training for a marathon. How many hours of sleep do I need?" asks about sleep, not race times
+             "sleep", "sleeping", "slept", "nap", "naps", "napping"],
      "overview": "A marathon is a 42.195 km (26.2 mile) road race, and the half marathon is 21.1 km (13.1 miles). Big-city "
                  "marathons like Boston, London, Berlin, Chicago, New York and Tokyo draw tens of thousands of runners, "
                  "most aiming simply to finish.",

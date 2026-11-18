@@ -45,3 +45,28 @@ ENTRIES = [
                  "lie-ins are them catching up. A steady wake-up time, morning daylight and phones out of the bedroom "
                  "help most."]},
 ]
+
+# Teens' late body clock: "My 16-year-old can't fall asleep before midnight. Is that normal?", "Why do teenagers
+# stay up so late?", "How do I get my teen to go to bed earlier?"
+TEENS = ["teen", "teens", "teenager*", "teenage", "adolescent*", "high schooler*", "high school student*", "13 year old",
+         "13 years old", "14 year old", "14 years old", "15 year old", "15 years old", "16 year old", "16 years old",
+         "17 year old", "17 years old", "18 year old", "18 years old"]
+LATE = ["stay up", "stays up", "staying up", "stayed up", "up late", "up until", "up till", "night owl*", "late at night",
+        "late nights", "fall asleep", "falls asleep", "falling asleep", "go to bed", "goes to bed", "going to bed",
+        "get to bed", "bed earlier", "bedtime", "bedtimes", "sleep schedule", "body clock", "midnight", "1am", "2am",
+        "3am", "1 am", "2 am", "3 am"]
+LATE_NOT = ["baby", "babies", "toddler*", "newborn*", "infant*", "dog", "dogs", "cat", "cats", "puppy", "melatonin",
+            "party", "parties", "curfew*", "driving", "drive", "car"]
+LATE_TEXT = ("puberty shifts teens' body clocks about two hours later, so most can't fall asleep much before 11 p.m. or "
+             "midnight, even though they still need 8 to 10 hours. Big weekend lie-ins push it later still, so a "
+             "wake-up time within an hour or two of school days, morning daylight and phones out of the bedroom help "
+             "most.")
+
+ENTRIES += [
+    {"id": "sleep.teens.late_clock",
+     "any": TEENS, "also": [LATE], "not": LATE_NOT, "weight": 0.1, "qtypes": ["yesno"],
+     "answers": ["Yes, it's normal: " + LATE_TEXT]},
+    {"id": "sleep.teens.late_clock_why",
+     "any": TEENS, "also": [LATE], "not": LATE_NOT, "weight": 0.1, "not_qtypes": ["yesno"],
+     "answers": ["It's biology more than bad habits: " + LATE_TEXT]},
+]

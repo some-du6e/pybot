@@ -50,7 +50,7 @@ def _rx(body):
 # The message is about the user's own sleep: one of these somewhere in it.
 SLEEP = _rx(r"sleep|sleeps|sleeping|slept|asleep|sleepy|sleepless\w*|sleepiness|insomnia\w*|bedtimes?|bed time"
             r"|(?:in|into|to|before|from|out of|my|go to|get to|going to) bed|naps?|napping|napped|snor\w*|melatonin"
-            r"|ambien|zolpidem|unisom|zzzquil|lunesta|doxylamine|narcolep\w*"
+            r"|ambien|zolpidem|unisom|zzzquil|lunesta|doxylamine|narcolep\w*|c ?pap|bipap|apnoea|apnea"
             r"|(?:nod|nods|nodded|nodding|doze|dozes|dozed|dozing) off|jet ?lag\w*"
             r"|wake|wakes|waking|woke|awake|groggy|grogginess|nightmares?"
             r"|(?:over)?night shifts?|graveyard shifts?|stay up|staying up|stayed up|snooz\w*|bruxism|siestas?"
@@ -81,9 +81,10 @@ SLEEP = _rx(r"sleep|sleeps|sleeping|slept|asleep|sleepy|sleepless\w*|sleepiness|
             r"|(?:inner|biological|natural) (?:body )?clocks?|morning routines?"
             r"|(?:temperature|thermostat) (?:\w+ ){0,2}(?:for|in) (?:a |the |my |your )?bedrooms?|bedroom temperature"
             r"|(?:how (?:cold|cool|warm|hot)|what temperature) (?:\w+ ){0,4}bedrooms?"
-            # "Is 75 degrees too warm for a bedroom?", "My bedroom is 80 degrees at night. Is that too hot?"
+            # "Is 75 degrees too warm for a bedroom?", "My bedroom is 80 degrees at night. Is that too hot?",
+            # "Our bedroom hits 85 degrees in summer. How do we cool it down?"
             r"|\d+ ?(?:degrees?|c|f) (?:\w+ ){0,4}(?:for|in) (?:a |the |my |our |your )?bedrooms?"
-            r"|bedrooms? (?:\w+ ){0,3}\d+ ?(?:degrees?|c|f) (?:\w+ ){0,2}at night")
+            r"|bedrooms? (?:\w+ ){0,3}\d+ ?(?:degrees?|c|f)")
 # A night-time worry or drink names sleep only when the ask is about it or asks generally: "I overthink
 # everything at night. How do I stop?" is this module's, "I worry about money every night. How do I budget
 # better?" is not.
@@ -365,7 +366,7 @@ class SleepAspects(object):
             nods nodded nodding narcolepsy narcoleptic unisom zzzquil doxylamine ambien zolpidem zopiclone eszopiclone
             lunesta temazepam legs leg rls restless sheep clench clenching jaw guard guards sleepwalk sleepwalking
             sleepwalks sleepwalker sleeptalking siesta siestas crash crashes crashing slump slumps coma
-            deprivation deprived""".split())
+            deprivation deprived cpap bipap apnea apnoea""".split())
 
     def warm(self):
         if self._rows is None:
@@ -432,6 +433,15 @@ class SleepAspects(object):
                         found = row.cell("pick", text, focus)
                         if found:
                             return row, found[0], found[1], SCORE_LAST
+        elif named:
+            # The ask names a row with no cell for its kind ("We got a white noise machine. Will it help us
+            # sleep through traffic?" names sleep.noise, which has no pos cell): that row's advice, below every
+            # topical answer, so a module that answers the ask itself still wins and the bare fallback does not.
+            for row in specific:
+                if row.rx.search(focus) and not (row.not_ is not None and row.not_.search(text)):
+                    found = row.cell("pick", text, focus)
+                    if found:
+                        return row, found[0], found[1], SCORE_LAST
         if rest and not named:
             return self._last_resort(kind, text, focus, rest, specific + general)
         return None
