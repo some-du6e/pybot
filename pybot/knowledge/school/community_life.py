@@ -38,7 +38,9 @@ ENTRIES = [
      "also": [["community", "communities", "town", "towns", "local", "neighborhood", "neighborhoods", "village",
                "villages", "city", "cities"],
               ["kind*", "type*", "sort*", "common", "usually", "typical*", "examples", "what are some"]],
-     "not": _LISTINGS + _WORK + ["promote", "promoting", "advertis*", "host", "hosting", "plan*", "organi*"],
+     "not": _LISTINGS + _WORK + ["promote", "promoting", "advertis*", "host", "hosting", "plan*", "organi*", "free",
+                                 "cost", "costs", "price*", "how much", "ticket*", "what time", "when do", "when does",
+                                 "how long", "safe"],
      "answers": ["Most communities hold farmers markets, parades and holiday celebrations, summer concerts and movies in "
                  "the park, fairs and festivals, charity runs and fundraisers, library programs, and clean-up or "
                  "volunteer days. Many towns add seasonal events too, like fall harvest festivals and winter tree "
@@ -59,7 +61,8 @@ ENTRIES = [
      "also": [["community event*", "local event*", "fundraiser*", "festival", "fair", "market", "block party",
                "town event*", "neighborhood event*", "charity event*", "school event*", "library event*", "event"]],
      "not": ["my business", "my product", "my shop", "my store", "my brand", "my band", "my music", "my book",
-             "my channel", "my youtube", "instagram account", "sales"],
+             "my channel", "my youtube", "instagram account", "sales", "healthy", "health", "safety", "inclusion",
+             "inclusive", "diversity", "kindness", "recycling", "sustainab*", "job", "career"],
      "answers": ["List it on Facebook Events, Nextdoor and Eventbrite, and ask your town, library and local news site "
                  "to add it to their community calendars. Put bright flyers in coffee shops, libraries and schools, ask "
                  "local businesses and groups to share it, and post reminders a week before and the day before."]},
@@ -68,7 +71,8 @@ ENTRIES = [
      "also": [["organi*", "plan*", "put on", "run", "start", "permit*", "who decides", "who runs", "who plans",
                "how do"]],
      "not": ["watch", "watching", "tonight", "today", "route", "when is", "what time", "where is", "where can",
-             "wear", "rain", "macy*", "rose parade", "pride", "float", "costume"],
+             "wear", "rain", "macy*", "rose parade", "pride", "float", "costume", "my kid", "my son", "my daughter",
+             "marching in", "march in", "in the parade", "mardi gras"],
      "answers": ["A local parade is usually run by the city's events or parks department or a volunteer committee, "
                  "often with a civic group like the Chamber of Commerce or Rotary. Organizers apply for a city permit "
                  "months ahead, plan the route and street closures with police, sign up floats, bands and marching "
@@ -87,7 +91,8 @@ ENTRIES = [
                  "days ahead, and you often sign up at the door to speak."]},
     {"id": "community.government.get_involved",
      "any": ["local government", "local politics", "city government", "town government", "city council",
-             "local issues", "local elections", "my city", "my town", "my community", "my county"],
+             "town council", "county government", "city hall", "local issues", "local elections", "civic life",
+             "local decisions"],
      "also": [["get involved", "involved", "participate", "participating", "have a say", "have my say",
                "make my voice heard", "voice heard", "influence", "make a difference", "engaged", "civic"]],
      "not": ["volunteer*", "school project", "kids", "children", "church"],
@@ -141,7 +146,7 @@ ENTRIES = [
      "also": [["events", "programs", "activities", "classes", "workshops", "host", "hold", "put on"],
               ["kind*", "type*", "what", "usually", "typically", "sort*"]],
      "not": ["near me", "nearby", "this weekend", "today", "tonight", "hours", "open", "code", "python", "software",
-             "javascript", "npm", "import"],
+             "javascript", "npm", "import", "alexandria", "history", "ancient", "burn*", "congress", "led to"],
      "answers": ["Most public libraries host storytimes for babies and young kids, book clubs, author talks, and free "
                  "classes on computers, job hunting and languages. Many also run teen game nights, craft and maker "
                  "workshops, English conversation groups, summer reading challenges and free tax help in the spring, "
@@ -180,7 +185,7 @@ ENTRIES = [
                  "help kids feel they belong."]},
 
     {"id": "community.types.rural_pros_cons",
-     "any": ["rural area", "rural areas", "the countryside", "the country", "rural community", "rural communities",
+     "any": ["rural area", "rural areas", "the countryside", "rural community", "rural communities",
              "rural town", "small town", "small towns", "rural life", "country life"],
      "also": [["pros and cons", "advantages", "disadvantages", "benefits", "downsides", "good and bad", "pros", "cons",
                "drawbacks", "upsides"]],
@@ -207,7 +212,7 @@ ENTRIES = [
                  "also need teachers, nurses, truck drivers, mechanics, shop owners and construction workers, and more "
                  "people now work remotely from the countryside."]},
     {"id": "community.types.city_to_small_town",
-     "any": ["small town", "smaller town", "a rural area", "the countryside", "the country", "a village"],
+     "any": ["small town", "smaller town", "a rural area", "the countryside", "a village"],
      "also": [["moving from", "move from", "moved from", "moving to", "move to", "moved to", "relocating"],
               ["city", "big city", "the city"],
               ["expect", "adjust", "like", "prepare", "tips", "know", "different", "adapt"]],
