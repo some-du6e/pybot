@@ -1,12 +1,40 @@
 """Near misses that used to take a narrow entry on one shared word, next to asks the entry should keep.
-Invented messages (none taken from eval data)."""
+Invented messages (none taken from eval data).
 
+The knowledge module here holds only the files these entries live in (plus cooking/techniques.py for
+onion tears), so the test stays light: loading every knowledge file pushed the gate's test step past
+120 s under load. An entry that must not answer a near miss must not match it at all."""
+
+import importlib
 import unittest
 
 from pybot.core import registry
 from pybot.core.types import Context
 from pybot.modules import knowledge
 from pybot.understanding.normalize import make_turn
+
+FILES = ["school.sound_facets", "entertainment.outing_aspects", "health.support", "hobbies.pastime_facts",
+         "home.narrow_asks_more", "fashion.aspects", "travel.trip_choices", "shopping.discount_maths",
+         "cooking.specifics", "cooking.techniques", "technology.security_checks"]
+
+
+def _small_knowledge():
+    entries = []
+    for name in FILES:
+        mod = importlib.import_module("pybot.knowledge." + name)
+        for e in getattr(mod, "ENTRIES", ()):
+            e = dict(e)
+            e.setdefault("source", mod.__name__)
+            entries.append(e)
+    real = registry.knowledge_entries
+    registry.knowledge_entries = lambda: entries
+    try:
+        k = knowledge.Knowledge()
+        k.warm()
+    finally:
+        registry.knowledge_entries = real
+    return k
+
 
 KEEP = [
     ("Why can you hear someone talking around a corner?", "school.sound.around_corners"),
@@ -55,16 +83,21 @@ PASSWORD_HEADS = [
 ]
 
 
+_K = []
+
+
+def _propose(msg):
+    if not _K:
+        _K.append(_small_knowledge())
+    return _K[0].propose(make_turn(msg), Context(1, {}, []))
+
+
 def winner(msg):
-    cands = knowledge.MODULE.propose(make_turn(msg), Context(1, {}, []))
+    cands = _propose(msg)
     return cands[0].note if cands else None
 
 
 class HijackGuardsTest(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        registry.knowledge_entries()
-
     def test_keeps_its_asks(self):
         for msg, eid in KEEP:
             with self.subTest(msg=msg):
@@ -73,7 +106,7 @@ class HijackGuardsTest(unittest.TestCase):
     def test_password_reuse_heads(self):
         for msg, head in PASSWORD_HEADS:
             with self.subTest(msg=msg):
-                cands = knowledge.MODULE.propose(make_turn(msg), Context(1, {}, []))
+                cands = _propose(msg)
                 self.assertEqual(cands[0].note, "technology.security_checks.password_reuse")
                 self.assertTrue(cands[0].text.startswith(head), cands[0].text)
 
