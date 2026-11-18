@@ -52,6 +52,8 @@ main moves every few minutes and its drift lands in the printed delta.
 | examples treats singular "What's a good X?" as a list ask | -0.54 | -0.02 | dropped |
 | examples ranks a head-noun row over a qualifier row ("movies for a family night") | 0 | 0 | dropped |
 | examples skips "My shoes smell bad. Any ideas?" (category is the subject of a problem) | 0 | 0 | merged for unseen chat |
+| live pointer 0.85 -> 0.76, under specific answers (#847, 2026-11-18) | +0.00 | -0.07 | dropped: val 1/2 better/worse |
+| live/sports precision: "what X do you have to", own-subject asks, glossary terms after a game (#847) | +0.04 | 0.00 | no val reply changed |
 
 ## What this says
 
