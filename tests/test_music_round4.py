@@ -1,6 +1,8 @@
-"""Drum kits, ticket buying, writing rap, the easiest adult instrument and subgenres
-(pybot/knowledge/music/aspects_round4.py), plus anniversary and retirement songs in qualified.py:
-invented messages and near misses, never dev prompts. One file, so the suite warms the bot once."""
+"""Music twins round 4 (task #687): who a famous musician is (pybot/knowledge/music/artist_fame.py),
+which instruments make up a band or tradition (ensembles.py), and drum kits, ticket buying, writing rap,
+the easiest adult instrument and subgenres (aspects_round4.py), plus anniversary and retirement songs in
+qualified.py: invented messages and near misses, never dev prompts. One file, so the suite warms the bot
+once (two files went over the gate's 120 s test budget on a loaded machine)."""
 
 import unittest
 
@@ -8,6 +10,25 @@ from pybot import Bot
 
 # (message, entry the reply must come from, a word the reply must contain)
 CASES = [
+    ("Why is Taylor Swift such a big deal?", "music.fame.taylor_swift", "Eras Tour"),
+    ("How did the Beatles get so famous?", "music.fame.beatles", "Lennon"),
+    ("What was so special about Elvis?", "music.fame.elvis", "rock and roll"),
+    ("Who was Bob Marley?", "music.fame.bob_marley", "reggae"),
+    ("My grandson asked me who Beethoven was. Who was he?", "music.fame.beethoven", "deaf"),
+    ("What is Mozart known for?", "music.fame.mozart", "prodigies"),
+    ("Why do people love Dolly Parton so much?", "music.fame.dolly_parton", "Jolene"),
+    ("Why is Queen considered such an iconic band?", "music.fame.queen.named", "Freddie Mercury"),
+    ("Who was Tupac and why does he matter?", "music.fame.tupac", "Dear Mama"),
+    ("Tell me about Johnny Cash.", "music.fame.johnny_cash", "Man in Black"),
+    ("What instruments does a mariachi group use?", "music.ensemble.mariachi", "vihuela"),
+    ("Which instruments are common in West African music?", "music.ensemble.african_music", "kora"),
+    ("What instruments are in a Brazilian samba band?", "music.ensemble.samba", "surdo"),
+    ("We want to form a bluegrass band. What instruments do we need?", "music.ensemble.bluegrass", "banjo"),
+    ("How many musicians are in a big band?", "music.ensemble.big_band", "17"),
+    ("What does a steel band play on?", "music.ensemble.steel_band", "oil drums"),
+    ("What instruments are used in Chinese traditional music?", "music.ensemble.chinese_music", "erhu"),
+    ("My daughter joined the school band. What instruments are in a concert band?",
+     "music.ensemble.school_band", "clarinets"),
     ("What drums come in a basic drum set?", "music.drums.kit_parts", "hi-hat"),
     ("Is an electronic drum kit as good as an acoustic one?", "music.drums.electronic_vs_acoustic", "headphones"),
     ("Electric drums or real drums for a teenager, which is better?", "music.drums.electronic_vs_acoustic",
@@ -30,6 +51,18 @@ CASES = [
 ]
 
 NEAR_MISSES = [
+    "What are Taylor Swift's best songs?",
+    "Is Taylor Swift touring this year?",
+    "I love Taylor Swift. Who sounds like her?",
+    "Who is Taylor Swift dating?",
+    "Why is the Queen of England so famous?",
+    "Why is Prince Harry famous?",
+    "What is nirvana in Buddhism?",
+    "Who was Sir Francis Drake?",
+    "Which instrument should my son pick for school band?",
+    "What's in a good salsa?",
+    "How much does it cost to hire a mariachi band for a party?",
+    "What instruments are in an orchestra?",
     "What are the three types of rock?",
     "What are the different types of metal in the periodic table?",
     "Should I get an electric guitar or an acoustic one?",
@@ -42,8 +75,8 @@ NEAR_MISSES = [
     "What's the easiest instrument for my 6 year old?",
     "How much are concert tickets usually?",
 ]
-_OURS = ("music.drums.", "music.tickets.", "music.rap.", "music.learn.easiest", "music.genre.subgenres",
-         "music.genre.types_of")
+_OURS = ("music.fame.", "music.ensemble.", "music.drums.", "music.tickets.", "music.rap.", "music.learn.easiest",
+         "music.genre.subgenres", "music.genre.types_of")
 
 
 class MusicRound4Test(unittest.TestCase):

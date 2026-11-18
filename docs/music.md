@@ -105,3 +105,21 @@ Probes: `tests/probes_music.py` (110 invented asks over every facet, plus near m
   classical instruments, guitar smashing, why singers use Auto-Tune, one-hit wonder lists.
 - Val note: after batches 1 and 2, Music val (21 prompts) stayed at 19.86% while dev Music went
   49% -> 77%: the val twins ask other aspects than the dev twins, so cover the topic, not the ask.
+
+## Fame, ensembles, drums, tickets, songs (task #687, Music twins round 4)
+
+- `knowledge/music/artist_fame.py`: who-is and why-famous profiles for 55 musicians and composers
+  ("Why is Taylor Swift so famous?", "Who was Bob Marley?", "Tell me about Mozart"). Names that are
+  ordinary words (Queen, Prince, U2) need a music word too. Song, tour, relationship and death words
+  are in its `not` list, so artist_songs.py and the live rows keep those asks. The general people
+  glossary (task #62) should skip musicians or reuse these rows.
+- `knowledge/music/ensembles.py`: instruments of 29 bands and traditions (mariachi, steel band,
+  gamelan, big band, string quartet, African, Celtic, Chinese, Arabic music...). Choosing, learning,
+  buying and hiring words keep it off instrument-choice asks; the orchestra is
+  music.concert.orchestra_instruments.
+- `knowledge/music/aspects_round4.py`: drum kit parts, electronic vs acoustic kits, snare vs kick, a
+  neighbour's drumming, cheap / sold-out / pricey concert tickets (the price row, 0.69, also takes
+  "cheap"), writing rap, the easiest adult instrument, subgenres. "types of rock" alone is geology, so
+  the types-of entry needs a music genre phrase ("rock music", "jazz", "hip hop").
+- Measured: the fame and ensemble tables alone moved no dev reply and two val replies by a rounding
+  error; with the drum, ticket, rap and subgenre rows the gate measured dev +0.00, val +0.03.
