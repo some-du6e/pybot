@@ -48,10 +48,11 @@ def warm():
     data (modules may define warm()), and the routing index. The eval calls this before
     timing anything, so expensive loading belongs here, not in propose()."""
     from ..understanding import normalize
-    normalize.normalize("hello")
-    registry.knowledge_entries()
-    for m in registry.modules():
-        w = getattr(m, "warm", None)
-        if callable(w):
-            w()
-    router.modules_for(make_turn("hello"))
+    with registry.loading():
+        normalize.normalize("hello")
+        registry.knowledge_entries()
+        for m in registry.modules():
+            w = getattr(m, "warm", None)
+            if callable(w):
+                w()
+        router.modules_for(make_turn("hello"))

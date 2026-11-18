@@ -64,5 +64,14 @@ at roughly 1 µs a character plus 40 µs a pattern, so cost follows total patter
 trigger lists were the largest share (980 patterns, 0.45 s). They are now matched by
 `modules/fallback_triggers.py`, which gives the old regexes' `findall`/`search` results
 (tests/test_fallback_triggers.py checks it against them). That costs about 0.08 ms more per
-`rank()` call. The cyclic garbage collector is another 1.1 s of warm-up, but `gc` is not on the
-import allowlist.
+`rank()` call.
+
+## Garbage collector
+
+Loading builds a great many long-lived objects and almost no garbage, yet the cyclic collector
+ran about 1,330 times during warm-up (1.1 s, freeing 164 objects). `registry.loading()` pauses
+it: `bot.warm()` and the registry loaders run inside it, nested uses share one pause, and the
+outermost exit calls `gc.freeze()` (later collections skip everything loaded) before turning the
+collector back on. Build big tables inside `warm()` or a registry loader to get this for free.
+The gate allows `gc` in `pybot/core/` only (disable, enable, isenabled, freeze, unfreeze,
+collect, get_freeze_count).
