@@ -69,6 +69,9 @@ RAIL = [
                                "in traffic."),
     ("seattle", "vancouver", "By train, {a} to {b} takes about 4 hours on Amtrak Cascades, including the border check."),
     ("toronto", "montreal", "By train, {a} to {b} takes about 5 hours on VIA Rail, downtown to downtown."),
+    ("toronto", "vancouver", "By train, {a} to {b} takes about four days and four nights on VIA Rail's Canadian, "
+                            "which runs a few times a week past lakes, prairies and the Rockies, with sleeper "
+                            "cabins and dome cars."),
     ("london", "paris", "By train, {a} to {b} takes about 2 hours 20 minutes on the Eurostar between St Pancras and the "
                         "Gare du Nord, city center to city center; arrive about an hour early for passport checks."),
     ("london", "brussels", "By train, {a} to {b} takes about 2 hours on the Eurostar from London St Pancras."),

@@ -115,7 +115,8 @@ ENTRIES = [
     {"id": "transport.bus.where_is_it",
      "any": ["where it is", "where my bus is", "where the bus is", "check where", "find out where", "not here",
              "still not here", "has not come", "has not shown up", "did not come", "never came", "never showed",
-             "still waiting", "supposed to come", "supposed to be here", "running late", "is late", "late again"],
+             "still waiting", "supposed to come", "supposed to be here", "running late", "is late", "late again",
+             "minutes late", "mins late", "min late", "always late", "late every", "keeps being late"],
      "also": [_BUS],
      "not": ["school bus", "uber", "lyft", "package", "delivery", "flight", "train", "subway"],
      "answers": ["Open Google Maps, the Transit app or your agency's own app and tap your stop: routes with live "

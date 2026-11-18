@@ -61,7 +61,9 @@ ENTRIES = [
      "any": ["bicycle", "bicycles", "bike", "bikes"],
      "also": [["how"], ["work", "works", "move", "moves", "go", "gears work", "stay up", "balance"]],
      "not": _BUY_FIX + ["learn to ride", "teach", "teaching", "commute", "commuting", "exercise", "workout", "lane",
-                        "route", "trail", "helmet", "lock", "rent", "rental", "share", "tire pressure", "tyre"],
+                        "route", "trail", "helmet", "lock", "rent", "rental", "share", "tire pressure", "tyre",
+                       "tire", "tires", "flat", "flats", "pump*", "inflat*", "puncture*", "chain", "chains", "brake",
+                       "brakes", "squeak*", "squeal*", "rust*", "store", "storing", "storage"],
      "answers": ["When you push the pedals, they turn a toothed wheel called a chainring, and the chain carries that "
                  "turning to a smaller cog on the back wheel, so one turn of the pedals spins the wheel several "
                  "times. Gears change the size of the cogs to make pedaling easier uphill or faster on the flat, and "

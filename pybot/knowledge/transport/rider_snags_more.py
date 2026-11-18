@@ -16,6 +16,8 @@ def _facing_traffic(turn, ctx):
            "that drive on the left), so you see cars coming and can step aside. Go single file, stay on the shoulder "
            "or grass, and wear something bright or reflective at dusk; the one exception is a blind bend, where the "
            "outside of the curve is safer.")
+    if turn.has_any(("dog", "dogs", "puppy")):
+        tip += " Keep your dog on a short leash on the side away from the cars."
     if (turn.focus or turn.text).lower().startswith(_YES_NO_START):
         return "Yes: " + tip
     return tip[0].upper() + tip[1:]
@@ -46,7 +48,7 @@ ENTRIES = [
      "also": [["walk", "walking", "walker", "walkers", "jog", "jogging", "run", "running", "runner", "on foot",
                "pedestrian", "pedestrians", "stroller"]],
      "not": ["bike", "bikes", "biking", "cycling", "cyclist", "cyclists", "ride", "riding", "drive", "driving",
-             "scooter", "skateboard", "horse", "dog", "dogs"],
+             "scooter", "skateboard", "horse"],
      "answers": [_facing_traffic],
      "ask": ""},
     {"id": "transport.cycling.with_traffic",

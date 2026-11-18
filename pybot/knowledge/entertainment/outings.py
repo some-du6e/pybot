@@ -324,7 +324,9 @@ ENTRIES = [
              "tickets cost", "tickets usually cost", "ticket cost", "cost to go to a concert", "concerts cost"],
      "also": [["how much", "cost", "costs", "price", "prices", "expensive", "average", "cheap*"]],
      "not": ["movie*", "cinema", "film*", "broadway", "musical*", "theater", "theatre", "flight*", "train", "bus",
-             "museum*", "park*", "game", "games", "match*"],
+             "museum*", "park*", "game", "games", "match*", "trains", "buses", "plane*", "airline*", "fly",
+             "flying", "airfare*", "one way", "round trip*", "roundtrip*", "return ticket*", "subway", "metro",
+             "ferry"],
      "answers": ["Tickets for big-name artists usually run about $50 to $150, while stadium tours by the biggest stars "
                  "often cost $150 to $500 or more for good seats, and small club shows can be $20 to $40. Dynamic "
                  "pricing pushes popular dates up, so buy at the presale and skip resale markups."]},

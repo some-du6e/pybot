@@ -249,7 +249,8 @@ ENTRIES = [
                     "a day", "per day", "daily", "should i"]],
      "not": NOT_DOG + PUPPY + ["pull", "pulls", "pulling", "lunge*", "leash", "alone", "walker*", "food", "feed*",
                                "eat", "eats", "weight", "fat", "overweight", "winter", "snow", "cold", "heat", "hot",
-                               "rain", "sick", "limp*"],
+                               "rain", "sick", "limp*", "side of the road", "side of the street", "sidewalk", "sidewalks",
+                               "traffic"],
      "answers": ["Most adult dogs do well with two walks of about 30 minutes a day plus some play, so 30 minutes to 2 "
                  "hours of activity in all, depending on breed and age. Working breeds like huskies, border collies, "
                  "shepherds and labs need the top end, with running, fetch or games, while small and flat-faced "

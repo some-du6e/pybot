@@ -204,7 +204,9 @@ NEEDS = [
     {"id": "places.hotels",
      "any": [r"hotels?", r"motels?", r"hostels?", r"inns?", r"b&bs?", r"bed and breakfasts?", r"places? to stay",
              r"somewhere to stay", r"where (?:to|can i|should i|could i) stay", r"accommodations?", r"lodging"],
-     "not": _ADVICE + [r"hotel (?:jobs?|management|industry)", r"dog hotels?", r"pet hotels?", r"hotel rooms? (?:clean|cleaning)"],
+     "not": _ADVICE + [r"hotel (?:jobs?|management|industry)", r"dog hotels?", r"pet hotels?", r"hotel rooms? (?:clean|cleaning)",
+             r"(?:get|getting|go|going|way|ride|taxi|cab|uber|lyft|shuttle|bus|train|transfer)s? (?:back )?to (?:my|the|our) "
+             r"(?:hotel|motel|hostel|inn|accommodation)"],
      "answers": [
          "Google Hotels, Booking.com or Expedia show what's available near you tonight on a map, with prices and "
          "recent reviews. Filter by free cancellation, and for a last-minute stay, calling the hotel directly can "

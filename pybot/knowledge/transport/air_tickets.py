@@ -9,7 +9,8 @@ how do they work?" to the plane's how-it-works cell (0.76)."""
 FLIGHT = ["flight", "flights", "fly", "flying", "airfare", "airfares", "plane ticket", "plane tickets", "airline",
           "airlines", "airline ticket", "airline tickets", "plane", "planes", "air travel"]
 NOT_OTHER = ["train", "trains", "hotel", "hotels", "concert", "concerts", "bus", "cruise", "event", "events", "airbnb",
-             "rental car", "car rental", "movie", "game"]
+             "rental car", "car rental", "movie", "game", "taxi", "taxis", "cab", "cabs", "uber", "lyft", "rideshare",
+             "shuttle", "car service"]
 
 ENTRIES = [
     # A bare statement ("I'm looking for information about airline tickets.") gets the essentials and a question

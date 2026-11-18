@@ -145,7 +145,8 @@ ENTRIES = [
      "also": [["busiest", "most crowded", "most used", "most passengers", "most platforms"],
               ["in the world", "world s", "world", "on earth", "globally", "anywhere"]],
      "not": ["gas station", "radio station", "space station", "fire station", "police station", "weather station",
-             "power station", "airport", "airports", "highway", "road", "city", "port"],
+             "power station", "airport", "airports", "highway", "road", "city", "port", "system", "systems",
+             "network", "networks"],
      "answers": ["The busiest station in the world is Shinjuku in Tokyo, where around 3.5 million people a day pass "
                  "through its dozen rail and subway lines and more than 200 exits. Japan holds most of the top spots; "
                  "outside Asia, Paris Gare du Nord is Europe's busiest, and New York's Grand Central Terminal has the "
