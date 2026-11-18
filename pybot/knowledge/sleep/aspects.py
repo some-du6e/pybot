@@ -735,7 +735,13 @@ ASPECTS = [
             r"|(?:legs?|calf|calves|thighs?) (?:\w+ ){0,5}(?:creepy|crawly|crawling|tingl\w*"
             r"|twitch\w*|jump\w*|jitter\w*|fidget\w*|buzz\w*|kick\w*|jerk\w*)|urge to move (?:my |your )?legs"
             r"|kick\w* (?:my |his |her |their |your )?legs?",
-     "keyed": [(r"iron|ferritin|anemi\w*|anaemi\w*",
+     "keyed": [(r"heredit\w*|genetic\w*|genes?|inherit\w*|runs? in (?:the |my |our )?famil\w*|famil(?:y|ies)|passed down"
+                r"|(?:my|his|her) (?:mom|mum|dad|mother|father|parents?|grandma|grandmother|grandpa|grandfather|sister"
+                r"|brother|aunt|uncle) (?:has|had|gets|got) (?:it|them|rls|restless)",
+                "Often, yes: restless legs runs in families, especially when it starts before about 40, and around "
+                "half of people with it have a close relative who has it too. Low iron, pregnancy, kidney problems "
+                "and some medicines can bring it on as well, so ask a doctor to check your ferritin.", ALARM),
+               (r"iron|ferritin|anemi\w*|anaemi\w*",
                 "Yes, low iron is one of the most common causes: the brain needs iron to make dopamine, which keeps "
                 "leg movements in check. Ask a doctor for a ferritin blood test before taking supplements, since "
                 "symptoms often ease once levels are topped up, even if you're not anemic."),
@@ -1100,7 +1106,15 @@ ASPECTS = [
             r"|weekends?|sleep in|sleeping in|lie ins?|body clock|internal clock|sleep pattern\w*|sleep routine"
             r"|night owl|early bird|(?:stay|stays|stayed|staying) up late|irregular|fix my sleep|reset my sleep|sleep debt"
             r"|catch(?:ing)? up on sleep",
-     "keyed": SHIFT_CELLS + [(r"sleep(?:ing)? in|slept in|lie ins?",
+     "keyed": SHIFT_CELLS + [
+               # "Can I reset my body clock by staying up all night?" rarely works
+               (r"all ?nighters?|stay(?:ing)? up all night|(?:skip|skipping) (?:a night of )?sleep|(?:go|going) a night"
+                r" without sleep|not (?:sleep|sleeping) (?:at all )?for a night",
+                "It rarely works: after a night without sleep most people nap the next afternoon or crash early, and the "
+                "clock ends up back where it was, or worse. Moving bedtime and wake-up time 15 to 30 minutes earlier "
+                "each day, with bright light every morning, resets it more reliably.",
+                ("pos", "plain", "normal", "tip", "best", "affect", "neg", "why")),
+               (r"sleep(?:ing)? in|slept in|lie ins?",
                 "Sleeping in shifts your body clock later, a kind of social jet lag, so you feel off the rest of the "
                 "day, and a long lie-in can wake you out of deep sleep, which leaves you groggy. Keeping your wake-up "
                 "time within about an hour of usual avoids both.", ("why",)),
@@ -1243,13 +1257,25 @@ ASPECTS = [
      "amount_for": r"what time|when|wake|get up",
      "ask": r"wak(?:e|ing) up (?:early|earlier|on time|in the morning)"
             r"|get(?:ting)? up (?:early|earlier|in the morning|on time)|morning person|snooze|alarms?"
+            r"|(?:wak(?:e|ing)|get(?:ting)?) up (?:\w+ ){1,3}(?:earlier|early)|wak(?:e|ing) (?:up )?naturally"
             r"|wake ?up (?:lights?|lamps?)|dawn simulat\w*"
             r"|(?:good|best|right|ideal|healthy) time to wake|time to wake up|time should i wake"
             r"|(?:what time|when) (?:should|do) (?:i|we|you|people) (?:wake|get up)"
             r"|(?:wak(?:e|ing)|get(?:ting)? up|ris(?:e|ing)) (?:up )?(?:at |by )?(?:[4-6]|four|five|six)(?: ?(?:am|a m"
             r"|o'?clock))? (?:\w+ ){0,4}(?:productiv\w*|successful|healthier|disciplin\w*)|early risers?"
             r"|(?:5|five) ?am club",
-     "keyed": [(r"productiv\w*|successful|success|disciplin\w*|(?:5|five) ?am club|early risers?|healthier",
+     # "How long until an earlier alarm feels normal?": the body clock shifts by minutes a day
+     "keyed": [(r"(?:get|getting) used to|adjust\w* to|adapt\w* to|(?:how long|how many (?:days|weeks)) (?:\w+ ){0,6}"
+                r"(?:earlier|new (?:wake|alarm|schedule|time))",
+                "About one to two weeks if you go gradually, since your body clock only shifts by 15 to 30 minutes a "
+                "day. Move the alarm 15 minutes earlier every few days, go to bed that much earlier too, and get "
+                "bright light as soon as you're up.", ("amount", "tip", "normal", "plain", "pos", "best")),
+               (r"naturally|without (?:an |any |the )?alarms?|no alarms?|ditch\w* (?:the |my )?alarm",
+                "If you can, yes: waking on your own usually means you've had enough sleep and surfaced from a light "
+                "stage, so you feel less groggy. Most people need an alarm for work, so keep a fixed bedtime that gives "
+                "you 7 to 9 hours and you'll often start waking just before it.",
+                ("pos", "plain", "best", "affect", "quit")),
+               (r"productiv\w*|successful|success|disciplin\w*|(?:5|five) ?am club|early risers?|healthier",
                 "Only if it suits your body clock and you still get 7 to 9 hours: early risers aren't more productive "
                 "by default, and waking at 5 on six hours of sleep leaves you less sharp, not more. Night owls do "
                 "best with a schedule that fits them; if you want earlier mornings, move bedtime first.",

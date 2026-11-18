@@ -103,6 +103,18 @@ class CellsTest(unittest.TestCase):
                          "")
 
 
+class MoreCellsTest(unittest.TestCase):
+    def test_restless_legs_in_families(self):
+        self.assertEqual(aspect("Does restless legs run in families? My dad kicks all night."), "sleep.restless_legs:keyed")
+
+    def test_all_nighter_reset(self):
+        self.assertTrue(answer("Would staying up all night reset my messed up sleep schedule?").startswith("It rarely"))
+
+    def test_earlier_wake_time(self):
+        self.assertEqual(aspect("How many days until waking up two hours earlier feels normal?"), "sleep.morning:keyed")
+        self.assertTrue(answer("Should I stop using an alarm and just wake up naturally?").startswith("If you can"))
+
+
 class RoutingTest(unittest.TestCase):
     def test_wine_before_bed_is_sleep(self):
         self.assertEqual(entry("A glass of red wine at bedtime helps me unwind. Is it hurting my sleep?"), "")

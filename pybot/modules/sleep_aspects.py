@@ -107,7 +107,7 @@ _EXTRA_VAGUE = frozenset("""advice tips tip ideas idea suggestions suggestion he
 # "Do they actually help you wake up?", "Will it work?"
 _POINTER = _rx(r"it|that|this|they|them|those|these")
 _POINTED_VAGUE = frozenset("""safe safer healthy healthier long term keep keeps keeping use using wake waking hurt
-    worth work works working soon quickly fast calm down night nights evening evenings bed""".split())
+    worth work works working soon quickly fast calm down night nights evening evenings bed possible""".split())
 
 # ---- kinds of ask, read from the ask clause
 _YESNO = re.compile(r"^(?:is|are|was|were|am|do|does|did|can|could|will|would|should|shall|may|might|must|has|have"
