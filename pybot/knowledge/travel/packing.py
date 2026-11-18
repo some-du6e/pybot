@@ -6,6 +6,8 @@ cubes, carry-on only or a checked bag, packing for a baby, camping clothes and j
 these entries every such packing ask got the same general packing tip (topics/travel.py). Place
 packing asks ("What should I pack for Iceland?") stay with the destinations module's cells."""
 
+import re
+
 PACK = ["pack", "packing", "packed", "suitcase*", "luggage", "carry on", "carry ons", "bag", "bags", "backpack*",
         "trip", "trips", "travel*", "vacation*", "holiday*", "flight*", "fly", "flying"]
 
@@ -17,6 +19,13 @@ _REST = ("Pack shirts and trousers flat the same way, and when you arrive, hang 
          "the shower runs hot; a small travel steamer handles the rest.")
 
 
+# "Dress shirts" are shirts, not dresses: they get the shirt method before the dress branch.
+_SHIRTS = re.compile(r"\b(?:dress|button down|button up|work|formal|collared|business) shirts?\b")
+_SHIRT = ("Button each shirt all the way up, lay it face down, fold the sleeves back and fold it in thirds "
+          "around a sheet of tissue paper or a stiff shirt board, or use a packing folder. Stack the shirts "
+          "flat on top of everything with a rolled belt or socks inside each collar, and hang them up as soon "
+          "as you arrive; steam from a hot shower or a quick pass with the hotel iron handles the rest.")
+
 _ANY = ("Roll T-shirts and knits, which barely crease that way, and lay shirts, dresses and trousers flat on top "
         "with tissue paper or dry-cleaning bags between the layers. When you arrive, unpack right away and hang "
         "creased pieces in the bathroom while the shower runs hot; a small travel steamer handles the rest.")
@@ -27,6 +36,8 @@ def _wrinkles(turn, ctx):
     words = turn.wordset
     if words & {"suit", "suits", "blazer", "blazers", "jacket", "jackets", "tux", "tuxedo"}:
         return _SUIT + _REST
+    if _SHIRTS.search(turn.text):
+        return _SHIRT
     if words & {"dress", "dresses", "gown", "gowns", "skirt", "skirts"}:
         return _DRESS + _REST
     return _ANY
