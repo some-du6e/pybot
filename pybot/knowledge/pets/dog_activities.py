@@ -32,7 +32,8 @@ ENTRIES = [
      "also": [DOG + ["pet friendly"], ["dog friendly", "pet friendly", "with my dog", "with our dog", "with my puppy", "bring my dog",
                     "bring the dog", "take my dog", "take the dog", "bringing my dog", "taking my dog",
                     "with dogs", "with a dog"]],
-     "not": NOT_DOG + _NEAR + ["flight", "fly", "flying", "plane", "airline*", "car sick*", "carsick", "crate", "pack",
+     "not": NOT_DOG + _NEAR + ["flight", "fly", "flying", "plane", "airline*", "car sick*", "carsick", "crate", "pack", "in the car", "comfortable",
+                               "comfy", "car ride*", "keep him", "keep her",
                                "packing", "what to bring",
                                "sitter*", "boarding", "board", "kennel*", "leave my dog", "leaving my dog",
                                # a place to stay is pets.friendly_hotels

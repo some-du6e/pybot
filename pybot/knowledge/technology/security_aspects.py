@@ -33,7 +33,9 @@ ENTRIES = [
      "also": [["often", "every", "regularly", "how long", "should i", "need to", "do i have to", "routinely",
                "every few months", "every month", "every year"]],
      "not": ["forgot", "forgotten", "reset", "how do i change", "how to change", "how can i change", "hacked",
-             "breach", "breached", "wifi", "wi fi", "router"],
+             "breach", "breached", "wifi", "wi fi", "router", "oil", "tire", "tires", "filter", "filters", "brake",
+             "brakes", "wiper*", "toothbrush*", "sheets", "pillow*", "mattress*", "litter", "battery", "batteries",
+             "contacts", "contact lens*", "razor*", "diaper*", "car", "bike", "chain"],
      "answers": ["Only when there's a reason: security agencies such as the US NIST now advise against changing "
                  "strong passwords on a schedule, since it pushes people toward weak, predictable ones. Change one "
                  "right away if the site reports a breach, you get a login alert you don't recognize or you've "

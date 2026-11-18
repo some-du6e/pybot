@@ -26,6 +26,32 @@ def _stations(turn, ctx):
 
 
 
+def _bumped(turn, ctx):
+    rule = ("In the US, anyone bumped against their will is owed cash: twice the one-way fare, up to $1,075, if the new "
+            "flight gets in one to two hours late on a domestic trip, and four times the fare, up to $2,150, beyond "
+            "that.")
+    if turn.has_any(("bumped me", "bumped us", "owed", "compensation", "denied boarding", "entitled", "rights")):
+        return (rule + " Ask the gate agent for a written statement of your rights, take cash rather than a voucher "
+                "if you prefer, and keep receipts for meals or a hotel.")
+    return ("Take it if your plans are flexible: ask what they're offering first, since airlines often raise the "
+            "voucher, and get a confirmed seat on the next flight, plus meals or a hotel if you'll be stuck overnight. "
+            "If they bump you against your will instead, US rules owe you up to four times the one-way fare in cash, "
+            "capped at $2,150.")
+
+
+def _border_papers(turn, ctx):
+    papers = ("each adult needs a passport, a passport card, a NEXUS card or an enhanced driver's license, which a few "
+              "border states issue, to cross by land and get back into the US; children under 16 can use a birth "
+              "certificate.")
+    if turn.has_any(("mexico",)):
+        extra = (" Mexico also requires Mexican car insurance, since US policies don't count there, and a temporary "
+                 "import permit for the car beyond the border zone.")
+    else:
+        extra = " Bring the car's registration and proof of insurance, and a consent letter for a child without both parents."
+    lead = "Yes, " if turn.qtype == "yesno" else ""
+    return (lead + papers if lead else papers[0].upper() + papers[1:]) + extra
+
+
 def _taxi_ahead(turn, ctx):
     tip = ("book the evening before, or at least a few hours ahead, with a local taxi company, or schedule the ride "
            "in the Uber or Lyft app. At most other times a car turns up within 5 to 15 minutes, but book a day ahead "
@@ -110,8 +136,7 @@ ENTRIES = [
      "any": ["book", "booking", "reserve", "reserving", "schedule", "scheduling", "pre book", "prebook", "call ahead"],
      "also": [["taxi", "taxis", "cab", "cabs", "uber", "lyft", "rideshare", "car service", "minicab"],
               ["how early", "how far ahead", "how far in advance", "how long before", "in advance", "ahead",
-               "night before", "beforehand", "day before", "need to book", "should i book", "last minute",
-               "early morning", "morning flight", "early flight"]],
+               "night before", "beforehand", "day before", "last minute"]],
      "not": ["hotel", "hotels", "tour", "tours", "restaurant", "rental car", "car rental"],
      "answers": [_taxi_ahead],
      "ask": ""},
@@ -151,4 +176,125 @@ ENTRIES = [
                  "parking can come out ahead, so price both for your dates."],
      "ask": "",
      "weight": 0.05},
+    # Asks with a twist the mode grid lacks: modules/transport_modes.py would answer the nearest cell
+    # (car pros and cons for leasing, train pros and cons for a roomette, boarding etiquette for an
+    # overbooked flight), so these carry two groups to outscore it.
+    {"id": "transport.car_buying.lease_or_buy",
+     "any": ["lease", "leasing", "leased", "a lease"],
+     "also": [["buy", "buying", "purchase", "purchasing", "own", "owning", "finance", "financing", "loan"],
+              ["pros and cons", "pros", "cons", "better", "worth", "should i", "instead", "or", "difference", "vs",
+               "versus", "advantages", "disadvantages", "smarter", "cheaper", "which"]],
+     "not": ["apartment", "apartments", "rent an apartment", "house", "office", "land", "phone", "equipment"],
+     "answers": ["Leasing gives you a new car every two or three years for a lower monthly payment, with repairs "
+                 "mostly under warranty, but you own nothing at the end and pay extra for going over the mileage "
+                 "cap, often 10,000 to 12,000 miles a year, or for wear. Buying costs more each month at first, yet "
+                 "once the loan is paid off the car is yours, so if you drive a lot or keep cars for many years, "
+                 "buying usually works out cheaper."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "transport.car_buying.teen_car",
+     "any": ["teen", "teens", "teenager", "teenagers", "teenage", "16 year old", "17 year old", "new driver",
+             "new drivers", "first time driver", "first time drivers", "my son", "my daughter", "my kid"],
+     "also": [["car", "cars", "vehicle", "suv", "sedan"],
+              ["recommend", "best", "good", "reliable", "safe", "safest", "which", "what car", "what kind",
+               "suggest", "should i get", "should i buy", "should we get", "should we buy", "buy", "buying"]],
+     "not": ["insurance", "insure", "seat", "seats", "toy", "lessons", "license", "permit", "sick", "sickness",
+             "crash", "accident", "ticket", "loan"],
+     "answers": ["A used midsize or small sedan or SUV with good crash ratings and electronic stability control is "
+                 "the usual pick: a Honda Civic or Accord, Toyota Corolla or Camry, Mazda3, Subaru Impreza or Honda "
+                 "CR-V a few years old is reliable and cheap to insure. Skip tiny cars and anything powerful, and "
+                 "check the IIHS list of safe used vehicles for teens, which is sorted by budget."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "transport.air.overbooked",
+     "any": ["overbooked", "overbook", "overbooking", "oversold", "bumped", "bump me", "bump us", "volunteers",
+             "volunteer", "give up my seat", "give up our seats", "giving up my seat", "denied boarding"],
+     "also": [["flight", "flights", "plane", "airline", "airlines", "gate", "seat", "seats", "boarding"]],
+     "not": ["bus", "train", "hotel", "volunteer work", "volunteering", "charity"],
+     "answers": [_bumped],
+     "ask": ""},
+    {"id": "transport.rail.roomette_kids",
+     "any": ["roomette", "roomettes", "family bedroom", "sleeper car", "sleeping car", "sleeper cabin",
+             "sleeper compartment", "private room", "bedroom"],
+     "also": [["train", "amtrak", "overnight", "sleeper", "roomette", "roomettes", "rail"],
+              ["kids", "kid", "children", "child", "family", "toddler", "baby", "son", "daughter", "fit", "how many"]],
+     "answers": ["A roomette sleeps two, with two seats that fold into a lower and upper berth, so one parent and one "
+                 "child fit, but a family of four needs two roomettes or a Family Bedroom, which sleeps two adults "
+                 "and two small children. Overnight it's usually worth it with kids: they actually sleep, your "
+                 "dining-car meals are included, and you get a door that closes."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "transport.bike.share_how",
+     "any": ["bike share", "bike sharing", "bikeshare", "citi bike", "share bike", "shared bike", "shared bikes",
+             "divvy", "santander cycles", "velib", "lime bike", "lime bikes"],
+     "also": [["how does it work", "how do", "how does", "how to", "how can i", "use", "work", "works", "unlock",
+               "rent one", "first time", "never used", "explain"]],
+     "not": ["cost", "costs", "price", "prices", "how much", "safe", "safety", "helmet"],
+     "answers": ["Download the system's app, add a card and scan the QR code on a bike to unlock it, or buy a pass "
+                 "at a station kiosk. Ride where you like, then dock it at any station, or for dockless bikes park "
+                 "it in an allowed spot and end the trip in the app, which shows a map of bikes and empty docks. "
+                 "Single rides are charged by the minute or per 30 minutes, and day passes or memberships save money "
+                 "if you ride often."],
+     "ask": "",
+     "weight": 0.15},
+    {"id": "transport.bike.kids_ride_alone_age",
+     "any": ["what age", "how old", "old enough", "at what age", "right age", "too young", "year old",
+             "years old"],
+     "also": [["bike", "bikes", "bicycle", "cycle", "cycling", "biking", "ride his bike", "ride her bike", "ride"],
+              ["school", "alone", "by himself", "by herself", "on his own", "on her own", "without me", "road",
+               "roads", "street", "streets", "neighborhood", "friends house", "park"]],
+     "not": ["learn to ride", "learning to ride", "training wheels", "balance bike", "teach", "motorcycle",
+             "dirt bike", "e bike", "ebike", "scooter", "license"],
+     "answers": ["Around 10 is the usual age to ride alone on a short, quiet route, since younger kids struggle to "
+                 "judge the speed of cars; before that, ride along with them. Practice the route together first, "
+                 "teach them to stop and look at every driveway and crossing, and make sure they wear a fitted "
+                 "helmet and have lights for darker mornings."],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "transport.car.sell_for_transit",
+     "any": ["sell my car", "selling my car", "get rid of my car", "getting rid of my car", "go car free",
+             "going car free", "live without a car", "living without a car", "ditch my car", "ditching my car",
+             "give up my car", "giving up my car", "need a car", "keep my car"],
+     "also": [["transit", "public transport", "public transportation", "subway", "metro", "bus", "buses", "train",
+               "trains", "walkable", "bike", "city", "moved", "moving", "rarely drive", "barely drive", "hardly"],
+              ["should i", "worth", "do i need", "really", "is it", "good idea", "makes sense", "can i", "save"]],
+     "not": ["how to sell", "how do i sell", "how can i sell", "where to sell", "best way to sell", "price",
+             "trade in", "trade-in", "value"],
+     "answers": ["Often, yes: owning a car costs about $10,000 to $12,000 a year once you add payments, insurance, "
+                 "parking, gas and repairs, so if transit covers your commute and errands, a monthly pass plus the "
+                 "odd rideshare, rental or car-share trip usually costs far less. Keep it if you drive most weekends, "
+                 "need it for work or have kids' activities transit can't reach; try a month without driving first."],
+     "ask": ""},
+    {"id": "transport.coach.bus_companies",
+     "any": ["bus company", "bus companies", "bus line", "bus lines", "bus service", "bus services", "coach company",
+             "coach companies", "bus operator", "bus operators", "intercity bus", "long distance bus"],
+     "also": [["which", "what", "best", "cheapest", "recommend", "options", "across the country", "cross country",
+               "between cities", "long distance", "intercity"]],
+     "not": ["school bus", "tour bus", "party bus", "my city", "local bus", "city bus", "route", "stop", "next bus"],
+     "answers": ["In the US the big names are Greyhound and FlixBus, which share one booking network and reach most "
+                 "of the country, plus Megabus on busy city pairs, Peter Pan in the Northeast and Jefferson Lines "
+                 "in the Midwest. Book online early for the lowest fares, and for a cross-country trip expect two "
+                 "to three days with transfers, so pick routes with fewer changes."],
+     "ask": ""},
+    {"id": "transport.border.drive_to_canada",
+     "any": ["drive to canada", "driving to canada", "drive into canada", "driving into canada", "cross into canada",
+             "crossing into canada", "drive to mexico", "driving to mexico", "drive into mexico", "driving into mexico"],
+     "also": [["passport", "passports", "documents", "document", "id", "papers", "birth certificate", "visa",
+               "what do i need", "what do we need", "what should i bring", "what should we bring"]],
+     "not": ["fly", "flying", "flight"],
+     "answers": [_border_papers],
+     "ask": "",
+     "weight": 0.2},
+    {"id": "transport.road_trip.dog_in_car",
+     "any": ["in the car", "car ride", "car rides", "road trip", "road trips", "long drive", "long drives", "drive"],
+     "also": [["dog", "dogs", "puppy", "pup"],
+              ["comfortable", "comfy", "calm", "relaxed", "happy", "keep him", "keep her", "keep my dog", "tips",
+               "how can i", "how do i", "what should i", "prepare"]],
+     "not": ["car sick*", "carsick", "motion sick*", "vomit*", "throw* up", "anxious", "anxiety", "scared", "afraid",
+             "where", "destination*", "dog friendly", "pet friendly", "hotel", "hotels", "parked", "hot car"],
+     "answers": ["Buckle him in with a crash-tested harness or a secured crate in the back seat, and stop every two "
+                 "to three hours for a short walk, water and a bathroom break. Feed a light meal a few hours before "
+                 "you leave to settle his stomach, bring his bed or a familiar blanket, and never leave him in a "
+                 "parked car on a warm day."],
+     "ask": ""},
 ]
