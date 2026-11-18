@@ -1,12 +1,10 @@
 import unittest
 
-from pybot import Bot
+from pybot.core import router
+from pybot.core.types import Candidate, Context
+from pybot.modules import relayed_ask
 from pybot.modules.relayed_ask import question, rewrite
 from pybot.understanding.normalize import make_turn
-
-
-def ask(msg):
-    return Bot(seed=3).respond(msg)
 
 
 class Question(unittest.TestCase):
@@ -73,18 +71,41 @@ class Rewrite(unittest.TestCase):
             self.assertIsNone(self.rw(msg), msg)
 
 
-class Replies(unittest.TestCase):
-    def test_framed_asks_get_the_direct_answer(self):
-        for msg, word in (("My nephew asked me which ocean is the largest and I totally blanked. Help?", "pacific"),
-                          ("My daughter's homework asks what comes next in 3, 6, 12, 24.", "48"),
-                          ("Do you know why plants have roots?", "water"),
-                          ("My cousin asked me why Mars looks so red, and I didn't know.", "iron")):
-            reply = ask(msg)
-            self.assertIn(word, reply.text.lower(), (msg, reply.module, reply.text))
+class Propose(unittest.TestCase):
+    """The rewrite goes to the other modules, never back to this one (a stub router keeps it fast)."""
 
-    def test_requests_are_left_alone(self):
-        reply = ask("My son asked me to drive him to practice.")
-        self.assertNotEqual(reply.module, "relayed_ask")
+    def run_with(self, msg, score):
+        class Owls(object):
+            name = "owls"
+
+            def propose(self, turn, ctx):
+                if turn.has("why do owls hunt at night"):
+                    return [Candidate("Owls hunt at night to catch mice and voles.", score, "", "owls.night")]
+                return []
+
+        saved = router.modules_for
+        router.modules_for = lambda turn: [relayed_ask.MODULE, Owls()]
+        try:
+            return relayed_ask.MODULE.propose(make_turn(msg), Context(0, {}, []))
+        finally:
+            router.modules_for = saved
+
+    def test_answer_offered_a_little_below_its_score(self):
+        out = self.run_with("My niece asked me why owls hunt at night and I blanked.", 0.7)
+        self.assertEqual(len(out), 1)
+        self.assertEqual(out[0].module, "relayed_ask")
+        self.assertEqual(out[0].note, "owls|owls.night")
+        self.assertAlmostEqual(out[0].score, 0.68)
+
+    def test_weak_answers_stay_out(self):
+        self.assertEqual(self.run_with("Do you know why owls hunt at night?", 0.02), [])
+
+    def test_topic_fallback_beats_one_picked_from_the_frame(self):
+        out = self.run_with("My students asked me why owls hunt at night.", 0.05)
+        self.assertAlmostEqual(out[0].score, 0.06)
+
+    def test_unframed_message_is_left_alone(self):
+        self.assertEqual(self.run_with("Why do owls hunt at night?", 0.7), [])
 
 
 if __name__ == "__main__":
