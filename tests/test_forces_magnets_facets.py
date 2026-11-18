@@ -57,11 +57,8 @@ class ForcesMagnetsFacets(unittest.TestCase):
         self.assertIn("doorknob", reply("Why do I get a shock from the doorknob every winter?")[1])
         self.assertIn("balloon", reply("Why does a balloon rubbed on hair stick to the wall?")[1])
 
-    # Known gap: school.electricity.doorknob_shock (knowledge/school/energy_facets.py) lists "car door"
-    # and wins at 0.84 with its carpet-and-doorknob text, while school.electricity.static_shocks leads
-    # with the car-seat cause for car asks. Drop "car door" there (car asks in its "not") and remove this
-    # decorator.
-    @unittest.expectedFailure
+    # Car shocks go to school.electricity.car_static (heat_electricity_basics.py), which names the seat;
+    # doorknob_shock leaves vehicles out (#841). More car phrasings: tests/test_car_static_shock.py.
     def test_car_door_shock_names_the_seat(self):
         self.assertIn("seat", reply("Why does my car door shock me?")[1])
 
