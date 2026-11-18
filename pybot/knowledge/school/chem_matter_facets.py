@@ -476,7 +476,7 @@ ENTRIES = [
     {"id": "school.chem.lab_spill",
      "any": ["spill*", "spilt", "splash*", "knocked over", "knock over", "dropped a beaker", "broke a beaker"],
      "also": [["acid", "acids", "chemical", "chemicals", "base", "hydrochloric", "sulfuric", "sulphuric", "beaker",
-               "test tube*", "solution"],
+               "test tube*", "solution", "something", "anything"],
               ["lab", "labs", "laboratory", "bench", "benches", "chemistry", "experiment*", "beaker*", "test tube*",
                "fume hood", "science class", "lab partner", "class", "teacher"]],
      "not": ["eye", "eyes", "battery", "car", "carpet", "couch", "clothes", "laptop", "phone", "pool", "coffee",

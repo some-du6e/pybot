@@ -209,7 +209,8 @@ ENTRIES = [
     {"id": "school.health.mouthwash",
      "any": ["mouthwash", "mouthwashes", "mouth wash", "mouth rinse", "listerine"],
      "also": [["need", "necessary", "should i", "do i have to", "worth", "use", "using", "good", "bad", "point",
-               "help", "does it", "really", "enough", "instead"]],
+               "help", "helps", "helpful", "benefit*", "effective", "does it", "really", "enough", "instead",
+               "what about"]],
      "not": _PETS + ["flight", "plane", "carry on", "tsa", "liquids", "luggage", "bag", "travel size", "buy",
                      "brand", "brands", "cheapest"],
      "answers": ["You don't strictly need it: brushing twice a day with fluoride toothpaste and cleaning between your "
