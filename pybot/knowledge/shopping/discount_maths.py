@@ -10,7 +10,8 @@ ENTRIES = [
      "any": ["how do", "how does", "how do they work", "how does it work", "what is", "what are", "work", "works"],
      "also": [["price tracker", "price trackers", "price tracking", "price alert", "price alerts", "price history",
                "camelcamelcamel", "camel camel camel", "keepa", "price drop alert*", "price watch"]],
-     "not": ["safe", "safely", "legit", "privacy", "data"],
+     "not": ["safe", "safely", "legit", "privacy", "data", "flight", "flights", "airfare*", "plane ticket*",
+             "air ticket*", "hotel", "hotels", "stock", "stocks", "shares", "crypto", "bitcoin", "gas price*"],
      "answers": ["A price tracker records an item's price every day or so and keeps the history, so you can see "
                  "whether today's 'sale' is really low. You set a target price, and it emails or notifies you when "
                  "the item drops to it: CamelCamelCamel and Keepa do this for Amazon, and Google Shopping and Honey "

@@ -369,7 +369,8 @@ ENTRIES = [
              "chop like a chef", "chop like a pro", "without cutting my fingers", "dice an onion like"],
      "also": [["chop", "chopping", "dice", "dicing", "cut", "cutting", "slice", "slicing", "onion", "onions",
                "vegetables", "veggies", "knife", "kitchen", "cook", "cooking"]],
-     "not": PETS + ["hair", "grass", "lawn", "wood", "firewood", "trees", "paper", "fabric", "costs", "expenses"],
+     "not": PETS + ["hair", "grass", "lawn", "wood", "firewood", "trees", "paper", "fabric", "costs", "expenses",
+                    "cry", "crying", "tears", "tearing up", "teary", "eyes water*", "eyes burn*", "eyes sting*"],
      "weight": 0.1,
      "answers": [_knife_grip]},
     # Which vegetables grill best is a pick ask: the grilling how-to and nutrition lists answer it worse.

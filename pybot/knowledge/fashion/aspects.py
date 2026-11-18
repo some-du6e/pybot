@@ -179,7 +179,10 @@ ENTRIES = [
              "olympic*", "medal*", "chain saw", "chainsaw", "bike chain", "bicycle chain", "food chain", "supply chain",
              "chain store*", "restaurant chain*", "dog*", "collar", "fish", "tree ring*", "ring light", "sink",
              "faucet", "tap", "mirror", "oven", "stove", "pan", "pans", "kettle", "makeup", "screen", "teapot*",
-             "tray", "trays", "candlestick*", "flatware", "spoon*", "fork*", "platter*", "coin", "coins", "trophy"],
+             "tray", "trays", "candlestick*", "flatware", "spoon*", "fork*", "platter*", "coin", "coins", "trophy",
+             # A ring stain on furniture or a cup, and the green ring around an egg yolk.
+             "table", "tables", "wood", "wooden", "furniture", "countertop*", "counter", "coaster*", "mug", "mugs",
+             "cup", "cups", "water ring*", "egg", "eggs", "yolk*"],
      "answers": [_jewelry]},
 
     {"id": "fashion.aspect.dress_up_bag",

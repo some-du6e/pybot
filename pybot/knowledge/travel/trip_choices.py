@@ -51,7 +51,11 @@ ENTRIES = [
                "independently", "self guided", "audio guide*", "or should", "or just", "better", "necessary",
                "need a guide", "do we need", "do i need"]],
      "not": ["4x4", "4wd", "rent a car", "renting a car", "rental car", "car rental", "drive", "driving",
-             "become a", "job", "jobs", "career", "museum guide job", "how to be"],
+             "become a", "job", "jobs", "career", "museum guide job", "how to be",
+             # Outdoor and activity guides, guide dogs and guidebooks: the sightseeing answer does not fit.
+             "fishing", "fish", "hunting", "hunt", "climb*", "mountaineering", "trek", "treks", "trekking", "rafting",
+             "kayak*", "canoe*", "scuba", "diving", "snorkel*", "ski", "skiing", "backcountry", "safari*",
+             "birding", "bird watching", "guide dog*", "guidebook*", "guide book*", "a guide to", "study guide*"],
      "answers": ["At big, crowded sites a guide usually earns the fee: at the Vatican Museums, the Colosseum and "
                  "Forum, the Alhambra or Angkor you skip the ticket lines and hear the stories that make sense of "
                  "rooms you would otherwise rush past. For neighborhoods, smaller museums and places where you "

@@ -67,7 +67,9 @@ ENTRIES = [
                "swimmers", "swimming", "ski", "skier", "skiers", "skiing", "paralympian", "paralympians"],
               ["how", "compete", "competes", "competing", "race", "races", "racing", "paralympic", "paralympics",
                "guide", "guides", "event", "events", "rules"]],
-     "not": ["blind date*", "blind spot*", "color blind", "colour blind", "snow blind", "blind taste", "window"],
+     "not": ["blind date*", "blind spot*", "color blind", "colour blind", "snow blind", "blind taste", "window",
+             "soccer", "football", "goalball", "basketball", "baseball", "tennis", "cricket", "judo", "golf",
+             "bowling"],
      "weight": 0.2,
      "answers": ["Blind runners compete in classes by how much they can see, and in the T11 class (little or no "
                  "sight) they wear blackout glasses and run beside a sighted guide, joined by a short tether; the "

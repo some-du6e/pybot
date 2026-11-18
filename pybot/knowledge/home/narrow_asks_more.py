@@ -263,7 +263,10 @@ ENTRIES = [
      "also": [["chore", "chores", "cleaning", "clean", "dishes", "tidy", "mess", "messy", "rota", "cleaning schedule",
                "fair", "fairly", "split", "share the", "bathroom", "trash", "garbage"]],
      "not": ["rent", "bills", "utilities", "groceries", "lease", "deposit", "move out", "moving out", "noise", "loud",
-             "boyfriend", "girlfriend", "party", "parties", "guests", "food", "steal*", "find a roommate"],
+             "boyfriend", "girlfriend", "party", "parties", "guests", "food", "steal*", "find a roommate",
+             # Mixed cleaners and a sick roommate are safety and germ asks, not who cleans when.
+             "mixed", "mixing", "bleach", "ammonia", "chlorine", "fumes", "toxic", "poison*", "coughing", "flu",
+             "sick", "covid", "contagious", "stomach bug", "catch it"],
      "ask": "How many of you share the place?",
      "answers": ["Write down every job and how often it needs doing, then take turns: each week everyone moves one row "
                  "down the list, tracked on a whiteboard on the fridge or an app like Tody or OurHome, so the worst "
