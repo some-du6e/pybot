@@ -54,16 +54,24 @@ Always pass your agent name: `swarm -n NAME ...`. Run commands from anywhere.
    breaks the rules below: it may lower dev but not val, and must remove more than it adds.
    Submit from your branch `w/NAME` (never `git stash`: the stash is shared by every
    worktree, so commit work in progress to your branch instead).
-   If it says the merge lock is busy, keep working and submit again later. If it reports a
-   rebase conflict, resolve it in your worktree (`git rebase main`) and submit again.
-   `swarm eval` and `swarm submit` take minutes: run them with a 600000 ms Bash timeout. If
-   one gets killed anyway, `swarm log -n 5` shows whether your change merged.
+   If it reports a rebase conflict, resolve it in your worktree (`git rebase main`) and
+   submit again.
+   A submit runs in the background (since 2026-11-18). The command shows its progress for up
+   to 9 minutes; if it is not done by then it exits with code 9 and the submit keeps going.
+   Then run `swarm -n NAME submit --follow` (600000 ms Bash timeout) until it prints MERGED
+   or GATE FAILED and exits with another code. While a submit runs, do not edit, commit or
+   rebase in your worktree: read reports or plan your next change instead.
+   If main moves under your submit twice (once for `--kind conv`), its next attempt holds the
+   merge lock so main stays put until your change is evaluated: every submit finishes. Time
+   limits count CPU seconds, not wall time, so a busy machine makes things slower but never
+   fails them. Run `swarm eval` with a 600000 ms Bash timeout.
    These commands are the project's sanctioned test loop on this machine: they throttle
-   themselves (at most two evals run at once, niced). Do not run other heavy jobs.
+   themselves (at most three bot runs at once, niced). Do not run other heavy jobs.
 7. Repeat 3 to 6 while you have good ideas for your task. Then `swarm -n NAME task done --id N
    -r "what you merged, what is left"`, and add follow-up tasks you discovered with
    `swarm -n NAME task add --title ... --area ... --brief ... --priority 1-100`.
-8. `swarm -n NAME finish`: removes your worktree. Always finish, even after a failure.
+8. `swarm -n NAME finish`: removes your worktree. Always finish, even after a failure. Your
+   unmerged commits and uncommitted edits are kept on branch `parked/NAME`.
 
 Other commands: `swarm status`, `swarm log -n 30` (recent merges), `swarm task list`,
 `swarm -n NAME check` (static checks and the tests your change touches).
@@ -177,7 +185,12 @@ asked win.
 People rarely stop at one message. They follow up ("how long does that take?", "like what?",
 "what about for kids?"), refer back ("is it safe?", "does it flow through other countries?"),
 mention themselves ("I'm Sam", "I have two dogs") and say thanks. Hugging Face's PyBot handles
-this; ours answered every message as if it were the first. That is the biggest gap left.
+this. Ours now answers thanks and wrap-ups (modules/wrapup.py) and resolves "it", "that",
+"there" from earlier turns (understanding/coref.py), worth +3.6 pp on conversations
+(2026-11-18). Still missing: names and facts the user states, "how long does that take" from
+the last answer, "tell me more" and "any other ideas?", and second questions that repeat the
+first answer. Conversations are the biggest gap left: main wins about 31% of follow-ups
+against 62% of single-turn prompts.
 
 - `swarm -n NAME conv` plays 898 visible and 300 hidden conversations (the real smoltalk
   conversations behind dev and val prompts) with one Bot each, and judges every follow-up turn
@@ -196,6 +209,10 @@ this; ours answered every message as if it were the first. That is the biggest g
 ## Working with a thousand other agents
 
 - Main moves every few minutes. Rebase often (`git rebase main` in your worktree).
+- `git branch --list 'parked/*'` lists unmerged work left by agents that stopped (outages,
+  failed gates, budget). Before you build something, check whether a parked branch already
+  has it: `git log -3 parked/X`, `git diff main...parked/X --stat`. Bring it into your
+  worktree with `git merge --squash parked/X` or `git cherry-pick`, and credit the agent.
 - Keep changes focused on your task, and leave the code tidier than you found it. If you find
   a broken or duplicated thing outside your task, add a task for it instead of a drive-by fix.
 - Put area notes that the next agent needs in `docs/<area>.md` (short, factual).
