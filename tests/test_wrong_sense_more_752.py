@@ -1,0 +1,108 @@
+"""More wrong-sense words (#752): airport security is not computer security, "show my mom I care"
+is not a TV show, a soccer team is not a team at work, plant breeders are not dog breeders, and
+"how often should I change my strings" is not about passwords. Messages are invented."""
+
+import unittest
+
+from pybot import Bot
+from pybot.core import registry
+from pybot.core.bot import warm
+from pybot.understanding.normalize import make_turn
+
+
+def _fallback():
+    warm()
+    return [m for m in registry.modules() if m.name == "fallback"][0]
+
+
+def topic_id(msg):
+    t = _fallback().topic(make_turn(msg))
+    return t.id if t else None
+
+
+def note(msg):
+    return Bot(seed=0).respond(msg).note or ""
+
+
+def reply_to(*msgs):
+    bot = Bot(seed=0)
+    for m in msgs:
+        c = bot.respond(m)
+    return c.note or ""
+
+
+class OtherSenseTest(unittest.TestCase):
+    # (message, the usual-sense fallback topic it must not get)
+    TOPICS = [
+        ("How long does security take at the airport on a Friday night?", "tech.security"),
+        ("Do they make you take your shoes off at security in Canada?", "tech.security"),
+        ("Is job security better in nursing or teaching?", "tech.security"),
+        ("My daughter's volleyball team keeps losing in the playoffs. How do I keep them motivated?",
+         "work.communication"),
+        ("How do farmers and plant breeders create new crop varieties?", "pets.choosing"),
+        ("Which hotels near the beach are the most kid-friendly?", "cooking.family_dinner"),
+    ]
+    # (message, the entry it must not get)
+    ENTRIES = [
+        ("How often should I change my guitar strings?", "technology.security_aspects.change_passwords"),
+        ("How often should I swap out the sponge in my kitchen?", "technology.security_aspects.change_passwords"),
+        ("What can I do to protect my phone from hackers?", "phones.screen_protector"),
+        ("Can pollution hurt animals and plants in rivers?", "school.pollution.houseplants"),
+        ("What are some ways I can show my mom I appreciate her?", "ent.qualified.tv"),
+        ("How can I show my kids that I'm really listening to them?", "ent.qualified.tv"),
+        ("Do dark wash jeans look dressier than light wash ones?", "fashion.care.jeans"),
+    ]
+
+    def test_other_senses_skip_the_usual_topic(self):
+        for msg, bad in self.TOPICS:
+            with self.subTest(msg=msg):
+                self.assertNotEqual(topic_id(msg), bad)
+
+    def test_other_senses_skip_the_usual_entry(self):
+        for msg, bad in self.ENTRIES:
+            with self.subTest(msg=msg):
+                self.assertNotEqual(note(msg), bad)
+
+
+class RealSenseTest(unittest.TestCase):
+    def test_airport_security_wait(self):
+        for msg in ("How long does security usually take at a big airport?",
+                    "Are TSA lines long on Monday mornings?"):
+            with self.subTest(msg=msg):
+                self.assertEqual(note(msg), "travel.airport_security.wait_time")
+
+    def test_security_wait_follow_up(self):
+        self.assertEqual(reply_to("I'm flying out of Chicago early tomorrow.",
+                                  "How long does security usually take there?"),
+                         "travel.airport_security.wait_time")
+
+    def test_keep_possession_after_soccer_talk(self):
+        self.assertEqual(reply_to("I coach a youth soccer team.",
+                                  "Any advice on how to get my team to keep possession of the ball?"),
+                         "sports.coaching.keep_possession")
+
+
+class NearMissTest(unittest.TestCase):
+    def test_kid_friendly_recipes_keep_family_dinners(self):
+        self.assertEqual(topic_id("Any kid friendly recipes I can make on a weeknight?"), "cooking.family_dinner")
+
+    CASES = [
+        ("How often should I change my password?", "technology.security_aspects.change_passwords"),
+        ("What's the best way to protect my phone from drops?", "phones.screen_protector"),
+        ("Do houseplants really clean the air?", "school.pollution.houseplants"),
+        ("How do I find a good dog breeder?", "pets.dogs.breeder"),
+        ("What are some good shows to watch with my family?", "ent.qualified.tv"),
+        ("Should I wash dark jeans inside out?", "fashion.care.jeans"),
+    ]
+
+    def test_near_misses_keep_their_entry(self):
+        for msg, want in self.CASES:
+            with self.subTest(msg=msg):
+                self.assertEqual(note(msg), want)
+
+    def test_tech_security_keeps_computer_asks(self):
+        self.assertEqual(topic_id("How do I improve my laptop's security?"), "tech.security")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -33,6 +33,10 @@ _GADGET = (r"(?:computers?|laptops?|pcs?|macs?|macbooks?|imacs?|desktops?|chrome
            r"(?: (?:pro|air|mini|max|plus|ultra|one|series [xs]|\d+))?")
 _SOFTWARE = r"(?:apps?|programs?|software|games?|code|scripts?|websites?|excel|spreadsheets?|emulators?)"
 
+# Not followed by what to wear: "what style of clothes should I wear to class" stays fashion.
+_NOT_WEAR = (r"(?! (?:of |for |in )?(?:my |your |the )?(?:clothes|clothing|outfits?|dress|dresses|shoes|jeans"
+             r"|shirts?|pants|jackets?|hair|haircut|wear|to wear|should i wear|would you wear))")
+
 SENSES = [
     # Coping, not shopping: "deal with stress", "a big deal", "what's the deal with".
     ("deal deals dealing dealt", ("shop.",), (
@@ -667,6 +671,26 @@ SENSES = [
         r"|scientists|plant and animal|animal and plant) @",
         r"@ (?:\w+ ){0,3}(?:new )?(?:species|varieties|crops|plants|traits|genes|cattle|livestock|hybrids|hybrid"
         r"|cows|corn|wheat|rice)",
+    )),
+    # Kid-friendly malls, hotels, hikes and restaurants: not family dinner recipes.
+    ("friendly", ("cooking.family_dinner",), (
+        r"(?:kid|kids|child|children|family|toddler|baby) @(?! (?:\w+ ){0,3}(?:meal|meals|dinner|dinners|recipe"
+        r"|recipes|food|foods|lunch|lunches|dish|dishes|breakfast|breakfasts|snack|snacks|cooking|menu|menus"
+        r"|casserole|casseroles|soup|soups|pasta|chicken|vegetables|veggies))",
+    )),
+    # A denim wash is its color: "dark wash jeans", "are light washes in style", "acid wash denim".
+    ("wash washes washed", ("fashion.care.",), (
+        r"(?:light|dark|medium|mid|acid|stone|black|grey|gray|raw|vintage|faded|indigo|rinse|bleach|bleached"
+        r"|enzyme|sand|snow|ice|mid blue|light blue|dark blue) @(?! (?:cycle|cycles|setting|settings|them|it))",
+    )),
+    # Styles of art or of a band named earlier in the message ("my digital art... popular styles?",
+    # "my band can't agree on a style"): not clothes, unless the ask turns to what to wear.
+    ("style styles", ("fashion.",), (
+        r"(?:art|artwork|digital art|drawing|drawings|painting|paintings|illustration|illustrations|sketching"
+        r"|sketches|comics|anime|manga|animation|calligraphy|lettering)(?: (?!wear\b|wearing\b|outfits?\b"
+        r"|clothes\b|clothing\b|dress\b|dressed\b|gallery\b|opening\b|show\b|exhibit)[a-z]+){0,12} @" + _NOT_WEAR,
+        r"(?:my|our) (?:band|group|duo|choir)(?: (?!wear\b|wearing\b|outfits?\b|clothes\b|clothing\b|dress\b"
+        r"|dressed\b|gig\b|concert\b|show\b|photo)[a-z]+){0,10} @" + _NOT_WEAR,
     )),
     # Airport and venue security, job or financial security, a security deposit: not computer security.
     ("security", ("tech.", "technology."), (
