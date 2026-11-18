@@ -22,10 +22,11 @@ ENTRIES = [
      "weight": 0.15},
 
     {"id": "food.tortillas.lighter",
-     "any": ["corn tortilla*", "flour tortilla*", "tortilla", "tortillas"],
+     "any": ["corn tortilla*", "flour tortilla*"],
      "also": [["healthier", "healthy", "better for you", "calorie*", "carb*", "lighter", "nutrition*", "fiber",
                "gluten free", "gluten-free", "for weight loss", "on a diet"]],
-     "not": ["chip", "chips", "soup", "espanola", "spanish", "dog", "dogs", "cat", "cats", "baby", "toddler"],
+     "not": ["chip", "chips", "soup", "espanola", "spanish", "dog", "dogs", "cat", "cats", "baby", "toddler",
+             "filling", "fillings", "topping*", "recipe*", "wrap ideas"],
      "answers": ["Corn tortillas are usually the lighter pick: two small ones have about 100 calories and a few grams "
                  "of fiber, while one large flour tortilla has 150 to 200 calories and more fat and sodium. Corn "
                  "is also a whole grain and naturally gluten-free; if you prefer flour, whole-wheat tortillas add "
@@ -88,11 +89,27 @@ ENTRIES = [
                "does it help", "cut my grocery", "cut our grocery", "lower my grocery", "grocery bill",
                "food budget", "grocery budget"]],
      "not": ["app", "apps", "template*", "printable", "diabet*", "keto", "weight loss", "lose weight", "baby",
-             "toddler", "dog", "dogs"],
+             "toddler", "dog", "dogs", "how do i", "how can i", "how should i", "how to", "how do you",
+             "tips", "where do i start", "best way", "ways to", "help me", "on a budget", "on a tight"],
      "answers": ["Yes, for most people it does: a plan for the week means you buy only what you'll cook, which cuts "
                  "impulse buys, takeout on tired nights and food that spoils in the fridge. It works best if you "
                  "check what you already have first, build meals around what's on sale, and reuse ingredients, so "
                  "a roast chicken becomes tacos and then soup."],
+     "ask": "",
+     "weight": 0.15},
+
+    {"id": "food.grocery.meal_plan_budget",
+     "any": ["meal plan", "meal plans", "meal planning", "planning meals", "planning my meals", "plan meals",
+             "plan my meals", "plan our meals", "planning our meals", "plan out meals", "plan out my meals",
+             "plan the week", "plan a week of meals", "weekly meal plan"],
+     "also": [["save money", "saving money", "save on groceries", "budget", "cheap", "cheaply", "frugal",
+               "spend less", "grocery bill", "on a budget", "tight budget", "affordable", "inexpensive"]],
+     "not": ["app", "apps", "template*", "printable", "diabet*", "keto", "baby", "toddler", "dog", "dogs",
+             "does meal planning", "does it", "is it worth", "is meal planning worth", "really", "actually"],
+     "answers": ["Check what's already in your fridge and pantry, then pick 4 or 5 dinners for the week around what's "
+                 "on sale in the store's flyer. Choose recipes that share ingredients, so one bag of spinach or a "
+                 "family pack of chicken covers several meals, plan a leftovers night, and write the list by store "
+                 "section so you buy only what the plan needs."],
      "ask": "",
      "weight": 0.15},
 

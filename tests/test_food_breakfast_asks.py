@@ -6,7 +6,7 @@ import unittest
 
 from pybot.core import registry
 from pybot.core.types import Context
-from pybot.knowledge.food import breakfast_asks, choice_asks
+from pybot.knowledge.food import breakfast_asks, choice_asks, everyday_more
 from pybot.modules import food_verdicts
 from pybot.modules.knowledge import Knowledge
 from pybot.understanding.normalize import make_turn
@@ -16,7 +16,8 @@ def _only_this_file():
     k = Knowledge()
     real = registry.knowledge_entries
     try:
-        registry.knowledge_entries = lambda: [dict(e) for e in breakfast_asks.ENTRIES + choice_asks.ENTRIES]
+        registry.knowledge_entries = lambda: [dict(e) for e in breakfast_asks.ENTRIES + choice_asks.ENTRIES
+                                                     + everyday_more.ENTRIES]
         k._load()
     finally:
         registry.knowledge_entries = real
@@ -49,7 +50,18 @@ class BreakfastAsksTest(unittest.TestCase):
             ("Is a cold press juicer worth the money?", "food.juicing.which_juicer"),
             ("Can I make carrot juice in my blender?", "food.juicing.no_juicer"),
             ("Will planning our meals actually cut our grocery bill?", "food.grocery.meal_planning_saves"),
+            ("How can I plan our meals on a tight budget?", "food.grocery.meal_plan_budget"),
             ("What's an easy way to make gazpacho at home?", "food.spanish.gazpacho"),
+            ("Are those cold pressed juice bottles at the gym worth it?", "food.juice.cold_pressed"),
+            ("My blender broke. Can I still make a smoothie?", "food.smoothie.no_blender"),
+            ("Any tricks to dress up a frozen pizza so it's healthier?", "food.pizza.frozen_healthier"),
+            ("What dinner can I cook in a microwave in my dorm?", "food.meals.microwave"),
+            ("Which cuisines have the spiciest dishes?", "food.cuisines.spiciest"),
+            ("Which is better, digital coupons or paper coupons?", "food.coupons.digital_or_paper"),
+            ("How do cocoa bombs work?", "food.hot_chocolate.bomb"),
+            ("We have 12 people staying over. What breakfast can I make for a crowd?", "food.breakfast.crowd"),
+            ("Are there snack bars with a lot of protein?", "food.granola_bars.most_protein"),
+            ("How do I get tempeh to taste less bitter?", "food.tempeh.cook"),
         ]
         for msg, note in cases:
             self.assertEqual(route(msg), note, msg)
@@ -62,7 +74,10 @@ class BreakfastAsksTest(unittest.TestCase):
                     "What's a filling lunch I can pack for work?",
                     "Can I thicken gravy with corn or flour?",
                     "How do I clean my juicer?",
-                    "Is lemon juice in a blender bad for the blades?"]:
+                    "Is lemon juice in a blender bad for the blades?",
+                    "There's no microwave at work. What lunch can I bring?",
+                    "Can I put a cold pressed olive oil on salad?",
+                    "What's the spiciest chili pepper?"]:
             self.assertEqual(route(msg), "", msg)
 
 
@@ -70,7 +85,10 @@ class AmountHeadNounTest(unittest.TestCase):
     def test_last_food_word_is_the_food(self):
         for msg, note in [("How many calories are in a slice of pepperoni pizza?", "amount.pizza"),
                           ("How many calories in a banana?", "amount.banana"),
-                          ("How many calories are in diet soda?", "amount.diet soda")]:
+                          ("How many calories are in diet soda?", "amount.diet soda"),
+                          ("Is hot cocoa bad for you?", "verdict.hot chocolate"),
+                          ("Are waffles a healthy breakfast?", "verdict.pancakes"),
+                          ("Are blueberry muffins healthy?", "verdict.muffin")]:
             found = food_verdicts.MODULE.propose(make_turn(msg), Context(1, {}, []))
             self.assertEqual(found[0].note if found else "", note, msg)
 

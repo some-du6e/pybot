@@ -313,7 +313,28 @@ FOODS = [
      "sodium, about a teaspoon of salt, a day, which raises blood pressure. Most of it comes from bread, cheese, "
      "deli meats, soups and takeout, so cooking at home and tasting before you salt help the most.",
      None, True),
+    (("hot chocolate", "hot cocoa", "drinking chocolate"), "M",
+     "a mug of hot chocolate is a fine treat: made with milk and a packet mix it has about 200 calories and 20 to "
+     "25 g of sugar, while cocoa itself brings some antioxidants and the milk adds protein and calcium. Make it "
+     "with unsweetened cocoa, a teaspoon or two of sugar and milk for a much lighter cup than packets or café "
+     "versions with whipped cream, which can top 400 calories.",
+     None, True),
+    (("pancakes", "pancake", "waffles", "waffle", "french toast"), "M",
+     "a stack of pancakes or waffles from white flour, with butter and syrup, is mostly refined carbs and sugar, "
+     "often 500 calories or more, so it's best as a weekend breakfast. Make them with whole-wheat or oat flour, "
+     "add eggs or Greek yogurt on the side for protein, and top them with fruit instead of a lot of syrup.",
+     None, True),
+    (("bagel", "bagels"), "M",
+     "a plain bagel has about 270 to 300 calories, roughly what four slices of bread have, and little fiber "
+     "unless it's whole wheat. Pick a whole-grain one or eat half, and top it with eggs, smoked salmon, peanut "
+     "butter or hummus rather than a thick layer of cream cheese so it keeps you full.",
+     None, True),
     # ---- best kept as treats ----
+    (("muffin", "muffins", "blueberry muffins", "bran muffins"), "L",
+     "most bakery and café muffins are closer to cake: a large one has 400 to 600 calories and 30 to 40 g of "
+     "sugar, even the blueberry and bran ones. Homemade muffins made with whole-wheat flour or oats, less sugar "
+     "and fruit, in a smaller size, make a much better breakfast.",
+     None, True),
     (("sugar", "added sugar", "white sugar", "sugars"), "L",
      "added sugar has calories but no nutrients, and too much is linked to weight gain, type 2 diabetes, heart "
      "disease and tooth decay. The American Heart Association suggests at most about 25 g (6 teaspoons) a day for "

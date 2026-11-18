@@ -256,6 +256,9 @@ ITEMS = [
                     "powder, 1/2 teaspoon of salt, 1 1/4 cups (300 ml) of milk, 1 egg and 3 tablespoons of melted "
                     "butter. Whisk the dry and wet ingredients separately, then stir them together just until "
                     "combined.",
+     "reheat": "Reheat pancakes in the toaster, or spread them on a baking sheet in a 350 F (175 C) oven for about 10 "
+               "minutes, 15 from frozen. In the microwave, cover a stack with a damp paper towel and heat it 20 to 30 "
+               "seconds so they stay soft.",
      "freeze": "Pancakes freeze well for 2 to 3 months: cool them on a rack, freeze them flat on a tray, then bag them "
                "with parchment between. Reheat them straight from frozen in the toaster, the microwave or a 350 F "
                "(175 C) oven for 10 minutes.",

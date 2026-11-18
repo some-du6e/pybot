@@ -116,7 +116,7 @@ ASPECTS = [
 # message names none.
 METHOD_ASPECTS = frozenset(("time", "temp", "texture", "method"))
 # A row without the asked cell can lend another: "What temperature?" takes the cooking-time cell.
-FALLBACK = {"temp": ("time",), "bad": ("keeps", "store"), "store": ("keeps",), "keeps": ("store",), "method": ("time",)}
+FALLBACK = {"temp": ("time",), "bad": ("keeps",), "store": ("keeps",), "keeps": ("store",), "method": ("time",)}
 # Asks where the dish being made is the subject rather than the ingredient being chosen.
 DISH_FIRST = frozenset(("use", "ingredients", "season", "serve", "toppings", "amount", "time", "temp", "done",
                         "texture", "method", "ahead", "thicken"))
@@ -204,6 +204,7 @@ _STOP_STEMS = frozenset(_stem(w) for w in _STOP)
 
 _ASPECT_RX = [(name, _rx(rxs)) for name, rxs in ASPECTS]
 _BAD_RX = dict(_ASPECT_RX)["bad"]
+_STILL_OK = re.compile(r"\bstill (good|ok|okay|fine|safe)\b")
 _rows = None
 
 
@@ -322,7 +323,8 @@ class CookItems(object):
             return []
         names = [n for n, _ in found]
         name = names[0]
-        if name == "keeps" and _BAD_RX.search(text):
+        asked = name
+        if name == "keeps" and _STILL_OK.search(ask) and _BAD_RX.search(text):
             name = "bad"  # "It smells kind of funny. Is it still okay?" asks whether it has spoiled
         if name == "temp" and "done" in names:
             name = "done"  # "What temperature should chicken be when it's done?"
@@ -338,7 +340,7 @@ class CookItems(object):
         method_spans = list(METHODS.finditer(ask))
         name_spans = [m for r, m, in_ask in named if m is not None]
         for row, m, in_ask in named:
-            got = _cell(row, name, turn, ask)
+            got = _cell(row, name, turn, ask) or (_cell(row, asked, turn, ask) if asked != name else None)
             if got is None:
                 continue
             reply, used, alt_spans = got

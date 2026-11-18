@@ -15,7 +15,7 @@ _NOT = NOT_FOOD_FOR + ["dog", "dogs", "cat", "cats", "hotel", "hotels", "bed and
 ENTRIES = [
     {"id": "food.breakfast.on_the_go",
      "any": _BREAKFAST,
-     "also": [["on the go", "on the run", "in the car", "while driving", "while i drive", "grab and go", "to go",
+     "also": [["on the go", "on the run", "in the car", "while driving", "while i drive", "grab and go", "grab-and-go",
                "commute", "commuting", "commuter", "on the way to work", "on my way to work",
                "on the bus", "on the train", "take with me", "bring with me", "eat at my desk", "at my desk",
                "portable", "while walking", "one hand", "one handed", "in the morning rush", "out the door"]],
