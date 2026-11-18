@@ -301,7 +301,9 @@ ENTRIES = [
              # "dress" the verb: "I'm trying to dress more professionally for work"
              "to dress", "i dress", "you dress", "we dress", "should dress", "dress more", "dress less",
              "dress smart*", "dress casual*", "dress formal*", "dress appropriate*", "dress conservative*",
-             "dress modest*", "dress the part", "dress nice*", "dress sharp*"],
+             "dress modest*", "dress the part", "dress nice*", "dress sharp*",
+             # "work" the verb: "I'm apple-shaped. What dress styles work best for me?" is a body-shape ask
+             "work best", "works best", "work for me", "works for me", "work on me", "work well on"],
      "weight": 0.1,
      "answers": ["Sheath, wrap, shift and A-line dresses in solid colors or small prints suit most offices: knee-length "
                  "or a little below, with sleeves or a cardigan or blazer over sleeveless styles. Pair them with pumps, "

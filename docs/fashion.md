@@ -233,3 +233,15 @@ Round 5 (task #79, L2-w27, 2026-11-17): item x aspect, nothing merged
   have other senses ("window shades", "frames"). Gate item cells on the context, and test the other senses.
 - Bisect cheaply: switch one change off per eval after a rebase; unchanged replies are cached, so an eval that
   changes nothing takes under a minute even on a loaded machine.
+- Task #681 (aspects once you own the thing): `hats_bags.py` (hat size when hats feel tight, storing,
+  packing and reshaping hats, storing handbags), `fixes.py` (squeaky shoes, toe creases, heel slip,
+  shrinking on purpose, gym-clothes smell, iron shine, preventing pit stains, stretch-jeans sizing,
+  vintage sizes), `pairings.py` (shoes by dress color, boots with dresses or jeans, pocket square vs tie,
+  tie bar, collar under a sweater, summer dresses into fall, sustainable fabrics, automatic watches,
+  resort dinners, brands that look expensive, celebrity labels) and `angles.py` (watch water resistance
+  and bands, tie width, suit buttons and storage, stretching shoes, scarves, leggings, joggers, whites,
+  strapless bras, running shoes, loafers, jeans, zips, cocktail cover-ups, leather jackets, boot socks,
+  K-pop, getting rid of clothes). Twin asks often say only "How do I fix it?" or "make them fit better":
+  when the ask names a subject word (fit, size), put ask-side words in `any` and keep the situation in an
+  `also` group, or an entry that touches the ask outranks yours. Sports (`running.skill`, 0.82, takes
+  "joggers") and compare (`running vs walking`) need weight 0.2 to beat.
