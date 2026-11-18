@@ -83,3 +83,11 @@ entries filter on them with `"qtypes": [...]` (answer only these) and `"not_qtyp
   reads the rest of the message instead, and its own "suggestions" counts for nothing.
 - Use `not_qtypes: ["ideas"]` on entries whose answer is a method, and `qtypes` or `not_qtypes`
   on list answers that must not take how-long asks (`meals.sides.for_main` skips quantity).
+
+## Framed asks (modules/relayed_ask.py)
+
+"My kid asked me why plants have roots and I blanked", "Do you know why Mars looks red?": the
+module turns the framed clause into question order ("why do plants have roots ?"), re-runs the
+other modules on that rewrite and offers their best answer 0.02 below its score. Knowledge
+triggers are question-order phrases, so the inversion is what makes them match. Add a missing
+verb to `_BASES` there when a framed clause does not invert (`question()` is the unit to test).

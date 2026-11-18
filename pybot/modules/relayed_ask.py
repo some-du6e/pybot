@@ -34,13 +34,14 @@ _PERSON = (r"(?:kid|kids|son|sons|daughter|daughters|child|children|sister|siste
 _ASKED = (r"(?:asked|asks|was asking|is asking|were asking|are asking|keeps asking|kept asking|keep asking"
           r"|has been asking|have been asking|wants to know|want to know|wanted to know|was wondering"
           r"|is wondering|were wondering|are wondering|wondered|wonders|would like to know|is curious"
-          r"|was curious|got curious|came home asking|came to me asking)")
+          r"|was curious|got curious|came home asking|came to me asking"
+          r"|(?:and i )?(?:were|are|have been|got into an?) (?:arguing|debating|argument|debate)(?: about| over)?)")
 _WHEN = (r"(?:tonight|today|yesterday|earlier|again|recently|this (?:morning|afternoon|evening|week)"
          r"|last (?:night|week)|the other day|out of nowhere|at (?:dinner|breakfast|lunch|bedtime|school)"
          r"|in the car|on (?:the|our) [a-z]+(?: [a-z]+)?|during [a-z]+(?: [a-z]+)?|while [a-z]+(?: [a-z]+){0,4})")
 _RELAYED = re.compile(
     r"\b(?:(?:my|our|his|her|their|the|a|one of my|one of our)(?: [a-z0-9']+){0,3}? " + _PERSON +
-    r"|someone|somebody|people|everyone)"
+    r"s?|someone|somebody|people|everyone)"
     r"(?: (?:just|also|then|once|recently|suddenly|randomly|finally|always|innocently|actually|really|even))*"
     r" " + _ASKED + r"(?: (?:me|us|him|her|them|the class))?(?: " + _WHEN + r")*"
     r" (?P<clause>" + _WH + r" .+)$")
@@ -58,7 +59,7 @@ _SELF = re.compile(
     r"|would really like) to (?:know|understand|find out|learn)|trying to (?:understand|figure out|work out)"
     r"|(?:do|did|can|could) not (?:really |quite |fully |even |exactly )?(?:know|understand|get|remember"
     r"|figure out)|never (?:understood|knew)|not (?:really |quite |entirely |totally )?sure"
-    r"|have no (?:idea|clue)|forgot|forget)"
+    r"|have no (?:idea|clue)|forgot|forget|(?:arguing|debating|argued|disagree|disagreed)(?: about| over| on)?)"
     r"|(?:have you )?ever wondered|just curious"
     r"|(?:do|does|would) (?:you|anyone|anybody|someone|somebody)(?: (?:happen to|actually|even))? know"
     r"|any (?:idea|ideas|clue)"
@@ -107,7 +108,7 @@ absorb act adapt add age appear arrive attract bake bark beat become begin behav
 blow boil bounce break breathe brighten build burn burrow buzz call carry catch cause celebrate change charge chew
 chirp choose circle clean climb close collect come communicate connect contain control cook cool cost count crack
 crawl create cross cry curl cut decay decide depend detect die dig disappear discover dissolve divide drain draw
-dream drink drip drive drop dry eat echo elect end enter equal erode erupt evaporate evolve exist expand explode
+dream drink drip drive drop dry eat echo elect end enter equal erode erupt evaporate evolve exist expand explode let
 fade fall feed feel ferment fight fill find fit fix flash float flood flow fly follow form freeze function gather
 get give glow go govern grow hang happen hatch hate heal hear heat help hibernate hide hit hold hop howl hum hunt
 hurt itch join jump keep kick kill know land last laugh lay lead lean learn leave lie lift like live look lose
@@ -177,10 +178,12 @@ def _wh_phrase(w):
     if w[0] == "how" and w[1] == "come":
         return ["why"], w[2:]
     if w[0] == "how" and w[1] in _HOW:
-        i = 2
+        i = 3 if w[1] == "far" and w[2:3] == ["away"] else 2
         if w[1] in ("many", "much") and i < len(w) and w[i] not in _NOT_VERB_AFTER and w[i] not in _AUX \
                 and w[i] not in _HAVE and w[i] not in _VERBS and w[i] not in ("i", "we", "you", "they", "it"):
             i = 3
+            if i + 1 < len(w) and w[i] == "of":
+                i += 2  # "how many hours of sleep"
         return w[:i], w[i:]
     if w[0] in ("which", "whose") or (w[0] == "what" and w[1] in _WH_NOUN):
         if w[1] not in _AUX and w[1] not in _HAVE and w[1] not in _NOT_VERB_AFTER:
@@ -254,8 +257,8 @@ def question(clause, relayed=False):
     k, kind = _find_verb(rest)
     if k is None:
         return " ".join(wh + rest)
-    if rest[0] in ("we", "you") and rest[k] in _MODAL:
-        return None
+    if rest[0] == "we" and rest[k] in ("would", "will", "could", "might"):
+        return None  # plans, not facts: "when we would get there", "where we could go"
     if wh == ["what"] and kind == "do" and k + 1 < len(rest) and rest[k + 1] != "to":
         # "what animals live in the desert": "what animals" is the subject, not "what" + "animals ... live".
         return " ".join(wh + rest)

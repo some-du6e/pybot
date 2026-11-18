@@ -26,7 +26,8 @@ class Question(unittest.TestCase):
                           ("why we can not tickle ourselves", "why can we not tickle ourselves"),
                           ("what a light year is", "what is a light year"),
                           ("if penguins can fly", "can penguins fly"),
-                          ("whether a tomato counts as a fruit", "does a tomato count as a fruit")):
+                          ("whether a tomato counts as a fruit", "does a tomato count as a fruit"),
+                          ("how far away the nearest star is", "how far away is the nearest star")):
             self.assertEqual(question(clause), q)
 
     def test_question_order_stays(self):
@@ -61,6 +62,10 @@ class Rewrite(unittest.TestCase):
         self.assertEqual(self.rw("I've always wondered why the sun rises in the east."),
                          "why does the sun rise in the east ?")
         self.assertEqual(self.rw("Do you know if penguins can fly?"), "can penguins fly ?")
+
+    def test_arguments(self):
+        self.assertEqual(self.rw("My roommates were arguing about whether peanuts are nuts."), "are peanuts nuts ?")
+        self.assertEqual(self.rw("We were debating whether a whale is a fish."), "is a whale a fish ?")
 
     def test_no_frame(self):
         for msg in ("My son asked me to drive him to practice.", "Why do owls hunt at night?",
