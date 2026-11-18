@@ -15,6 +15,7 @@ import re
 
 from ..compose.text import cap, pick
 from ..core.types import Candidate
+from ..memory import user_facts
 from ..understanding.normalize import make_turn, normalize
 from .fallback import MODULE as _FALLBACK
 from . import wrapup_sendoffs as _sendoffs
@@ -194,6 +195,20 @@ def echo(raw):
     return cap(head) + " " + " ".join(out)
 
 
+_OPENER = re.compile(r"^([A-Z][^!,.?]*?)([!,])\s*")
+
+
+def _named(first, name):
+    """The opener with the name the user gave: "You're welcome, Ben!", "Happy to help, Mei! I'm
+    glad that cleared it up." An opener that runs on after a comma ("You're welcome, I'm glad it
+    clicked!") ends at the name instead."""
+    m = _OPENER.match(first or "")
+    if not name or not m:
+        return first
+    rest = first[m.end():]
+    return "%s, %s!%s" % (m.group(1), name, " " + cap(rest) if rest else "")
+
+
 class WrapUp(object):
     name = "wrapup"
     keywords = frozenset("""thanks thank appreciate appreciated cheers will going gonna sounds sound makes sense helps helped
@@ -224,7 +239,7 @@ class WrapUp(object):
             first = "" if plan else pick(ctx.rng, _PLAN_ONLY)
         else:
             first = pick(ctx.rng, _OPEN_GOT[1:] if understood else _ACK_ONLY)
-        parts = [first]
+        parts = [_named(first, user_facts.facts(ctx.memory).get("name"))]
         if plan:
             parts.append(pick(ctx.rng, _ECHO) % plan)
         parts.append(send)
