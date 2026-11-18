@@ -111,18 +111,18 @@ def _cake_writing(turn, ctx):
         return ("Keep it short so it fits and reads from across the table: \"Happy Birthday, Name!\" is the classic, "
                 "or try a playful line like \"Officially fabulous at 30\", \"Cheers to you!\" or a family inside "
                 "joke. Center it with space around the edges, and let number candles show the age.")
-    return ("Chill the frosted cake for 20 minutes so the surface is firm, then pipe with a small round tip (a number "
-            "2 or 3) or a zip-top bag with a tiny corner snipped off, using slightly stiff frosting or melted "
-            "chocolate. Trace the letters lightly with a toothpick first, practice once on parchment, and squeeze "
-            "steadily while holding the tip just above the surface.")
+    return ("Give the cake about 20 minutes in the fridge first so the frosting sets, then pipe with a small "
+            "round tip (a number 2 or 3) or a zip-top bag with a tiny corner snipped off, using slightly stiff "
+            "frosting or melted chocolate. Trace the letters lightly with a toothpick first, practice once on "
+            "parchment, and squeeze steadily while holding the tip just above the surface.")
 
 
 def _grill_clean(turn, ctx):
     if turn.has_any(("rust", "rusty", "rusted")):
-        return ("Scrub the rust off with steel wool or a wire brush and a paste of baking soda and water, or soak the "
-                "grates for an hour in equal parts vinegar and water first. Rinse, dry them completely, rub on a thin "
-                "coat of cooking oil and heat the grill for 15 minutes to season them, then oil them after each cook "
-                "to keep rust away.")
+        return ("Soak the grates for an hour in equal parts vinegar and water, then scour the rusty spots with a wire "
+                "brush or steel wool and a baking soda paste. Rinse, let them dry fully, wipe on a light coat of "
+                "cooking oil and heat the grill for 15 minutes to season them, then oil them after each cook to keep "
+                "rust away.")
     return ("Clean the grates while they're hot: preheat the grill on high for 10 to 15 minutes to burn off residue, "
             "then scrub with a stiff grill brush or a ball of crumpled foil held in tongs, and wipe them with an "
             "oiled paper towel. For heavy buildup, soak the cooled grates for an hour in hot water with dish soap "

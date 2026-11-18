@@ -95,16 +95,15 @@ _TEAS = ["tea", "teas", "chamomile", "oolong", "rooibos", "matcha", "sencha", "e
 
 _TOAST = [
     (("peanut butter", "almond butter", "nut butter"),
-     "Slice a banana over the peanut butter and drizzle it with honey, or sprinkle on cinnamon and a pinch of "
-     "flaky salt. Apple slices, a few chocolate chips or a thin layer of jam for a PB and J on toast are good "
-     "swaps too."),
+     "Lay banana coins on the peanut butter with a thread of honey, or dust it with cinnamon and a few flakes "
+     "of sea salt. Apple slices, chocolate chips or a thin layer of jam (PB and J toast) are good swaps too."),
     (("avocado", "avocados"),
      "Mash the avocado with lemon juice, salt and chili flakes, then top it with a fried or jammy egg, sliced "
      "cherry tomatoes, feta or a shake of everything bagel seasoning."),
 ]
 
 _TOAST_DEFAULT = (
-    "A few easy upgrades: peanut butter with sliced banana and a drizzle of honey, smashed avocado with salt, "
+    "A few easy upgrades: peanut butter topped with banana and honey, smashed avocado with salt, "
     "lemon and chili flakes, ricotta with honey and berries, or a fried egg with a little cheese. For something "
     "sweet, butter and cinnamon sugar make a quick cinnamon toast.")
 

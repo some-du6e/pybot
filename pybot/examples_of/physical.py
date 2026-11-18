@@ -297,7 +297,7 @@ EXAMPLES = [
          ("a plateau", "a plateau"), ("a peninsula", "a peninsula such as Florida")]},
     {"id": "space.constellation", "any": ["constellation", "constellations"],
      "examples": [
-         ("the big dipper", "The Big Dipper is a great one to start with: seven bright stars shaped like a ladle, "
+         ("the big dipper", "The Big Dipper is the easiest to spot: seven bright stars shaped like a ladle, "
                             "part of Ursa Major, and its two end stars point to the North Star."),
          ("orion", "Orion is another: its belt is a short, straight line of three bright stars, easy to find on "
                    "winter evenings."),
