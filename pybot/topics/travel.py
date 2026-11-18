@@ -125,6 +125,6 @@ YESNO = {
         "can:food|snack*|sandwich*|fruit|baby food|lunch|cookies|chocolate": "Yes, solid food like sandwiches, "
             "snacks, fruit and baked goods can go through airport security, but liquid foods like soup, yogurt or "
             "sauces over 100 ml (3.4 oz) must be checked. Fresh fruit, meat and dairy may be banned when you "
-            "land in another country.",
+            "land abroad.",
     },
 }

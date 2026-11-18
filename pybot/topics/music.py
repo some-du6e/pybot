@@ -147,13 +147,13 @@ YESNO = {
                 "within a few months, at any age.",
     },
     "music.piano": {
-        "hard": "Not at first: most beginners play simple pieces with both hands within a few months. Reading music "
+        "hard": "Not really: most beginners play simple pieces with both hands within a few months. Reading music "
                 "and moving the hands independently take longer, so practice a little every day.",
         "late": "No, adults learn piano very well: you practice with more focus than kids, and 15 to 20 minutes a "
                 "day gets most beginners playing simple pieces within a few months.",
     },
     "music.drums": {
-        "hard": "Not to start: most beginners play a basic rock beat within a few weeks. Coordinating all four "
+        "hard": "Not really: most beginners play a basic rock beat within a few weeks. Coordinating all four "
                 "limbs and keeping steady time take longer, so practice slowly with a metronome.",
         "late": "No, it's never too late to learn drums: adults pick up basic beats within weeks, and an electronic "
                 "kit with headphones makes practice at home easy.",
