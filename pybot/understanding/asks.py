@@ -56,7 +56,9 @@ def split_sentences(raw):
             while k > start and (raw[k - 1].isalnum() or raw[k - 1] == "."):
                 k -= 1
             word = raw[k:j].lower()
-            if word in _ABBREV or (len(word) == 1 and word.isalpha() and word not in "ia"):
+            # "doesn't." and "it's." end a sentence: the letter after an apostrophe is not an initial.
+            contraction = k > start and raw[k - 1] in "'’"
+            if word in _ABBREV or (len(word) == 1 and word.isalpha() and word not in "ia" and not contraction):
                 continue
         piece = raw[start:m.end()].strip()
         if piece:

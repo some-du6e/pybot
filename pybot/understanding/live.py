@@ -172,7 +172,8 @@ _ALWAYS = _rx(
     r"|(?:still )?(?:get|buy|find) tickets? (?:for|to)|tickets? (?:still )?(?:available|left|on sale|sold out)|any tickets?"
     r"|do you have any (?:available|tickets?|left|in stock)|sold out"
     r"|do you (?:offer|sell|carry|ship|deliver|provide|accept|stock|price match)"
-    r"|what (?!i |we |you )\w+(?: \w+)? do you (?:have|offer|sell|carry|provide)"
+    # "What sizes do you have?" asks a shop; "What age do you have to be...?" is a rule.
+    r"|what (?!i |we |you )\w+(?: \w+)? do you (?:have(?! to )|offer|sell|carry|provide)"
     r"|when is (?:the |my |our |his |her |their )?(?:\w+'s )?(?:\w+ )?(?:play|concert|recital|parade|fair|performance|graduation|open house)"
     r"|(?:is|are) (?!there )\w+(?: \w+){0,5} (?:on|streaming on) (?:netflix|hulu|disney plus|disney|prime video|amazon prime|max|hbo max|hbo|peacock|paramount plus)"
     r"|where can i (?:watch|stream)"
@@ -385,9 +386,15 @@ def scope(turn):
     focus = turn.focus or turn.text
     if _OWN_ASK.search(focus):
         return focus
-    if (turn.subject and turn.subject == turn.topic) or _EXISTS.match(focus):
+    if (turn.subject and turn.subject == turn.topic and not _names(focus, turn.subject)) or _EXISTS.match(focus):
         return turn.text
     return focus
+
+
+def _names(focus, subject):
+    """Whether the ask clause states its subject itself: "I'm going to a hockey game tonight.
+    How long is a hockey game?" asks about hockey games, not about tonight's."""
+    return (" " + subject + " ") in (" " + focus + " ")
 
 
 def _clauses(turn):
