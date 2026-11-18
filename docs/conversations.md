@@ -44,3 +44,13 @@ it, and at load 25 that went over the gate's 120 s touched-test limit twice.
 Open gaps: "what else?" / "any other tips?" (#709) still hit the bare fallback when the topic's
 only entry was already used; wrong-sense hijacks the contextual run cannot beat (composting
 "food scraps" gets fridge leftovers in both readings) need narrower entries.
+
+## Measuring coref (pybot/understanding/coref.py, #887, 2026-11-18)
+
+Hidden conversation runs do load edits under pybot/understanding/: with `coref.resolve`
+returning "" (only coref.py edited), `swarm conv` changed 25 visible follow-ups (-0.25 pp) and
+13 hidden ones (-0.66 pp). Coref decides the reply on that few follow-ups, so referent fixes
+tuned on visible failures can change none of the hidden ones: parked/L4z-w0 and parked/L5z-w2
+changed 8 to 15 visible and 0 hidden in five submits, with or without a modules/ edit. That
+is the real result, not a cache bug. To move hidden, widen where coref fires (follow-ups it
+leaves alone today) rather than which referent it picks.
