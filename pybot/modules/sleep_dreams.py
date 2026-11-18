@@ -71,6 +71,12 @@ class _Ask(object):
 THEMES = [_Theme(r) for r in _data.THEMES]
 ASKS = [_Ask(r) for r in _data.ASKS]
 _BY_ID = dict((a.id, a) for a in ASKS)
+# Asks about something other than what the dream means beat its theme: "My grandma says dreams of teeth
+# falling out mean someone will die. Is that a belief in other cultures too?", "I keep dreaming I'm flying.
+# Can I learn to control it?"
+_OWN = [a for a in ASKS if a.id in ("dreams.lucid", "dreams.journal", "dreams.cultures", "dreams.theories",
+                                    "dreams.future", "dreams.recall", "dreams.food", "dreams.blind", "dreams.colour",
+                                    "dreams.length", "dreams.faces")]
 
 
 def told(turn):
@@ -105,6 +111,10 @@ class SleepDreams(object):
             if t.rx.search(story) and not (t.not_ is not None and t.not_.search(story)):
                 theme = t
                 break
+        if theme is not None:
+            for a in _OWN:
+                if a.matches(focus):
+                    return [Candidate(a.text, SCORE_THEME, self.name, a.id)]
         if theme is not None and not stop:
             ans = theme.text
             if _COMMON.search(focus):

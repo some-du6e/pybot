@@ -45,7 +45,7 @@ SLEEP = _rx(r"sleep|sleeps|sleeping|slept|asleep|sleepy|sleepless\w*|sleepiness|
             r"|night shifts?|stay up|staying up|stayed up|snooz\w*|bruxism|grind(?:ing)? (?:my |his |her |their )?teeth"
             r"|clench(?:ing)? (?:my |his |her |their )?(?:teeth|jaw)|jaw clench\w*|night ?guards?"
             r"|ambien|zolpidem|zopiclone|eszopiclone|lunesta|temazepam|restless legs?|rls|willis ekbom|count(?:ing)? sheep"
-            r"|(?:running|blowing|on) all night|keep\w* (?:me|us|you|him|her|them) (?:up|awake)"
+            r"|keep\w* (?:me|us|you|him|her|them) up(?! to)"
             r"|legs? (?:.* )?(?:at night|every night|each night|in bed|lie down|lying down|lay down|bedtime)"
             r"|(?:at night|every night|each night|in bed|lie down|lying down|lay down|bedtime) (?:.* )?legs?"
             r"|body clock|internal clock|circadian\w*|toss(?:ing|es)? and turn(?:ing|s)?"

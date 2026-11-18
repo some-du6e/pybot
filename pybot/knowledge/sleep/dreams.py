@@ -118,7 +118,8 @@ THEMES = [
 
 ASKS = [
     {"id": "dreams.lucid",
-     "ask": r"lucid",
+     "ask": r"lucid|control (?:\w+ ){0,2}(?:dreams?|dreaming)|control what (?:i|you|we) dream\w*|(?:know|aware|realiz\w*"
+            r"|realis\w*) (?:that )?(?:i am|you are|we are) dreaming",
      "text": "To try lucid dreaming, keep a dream journal, do reality checks during the day, like asking yourself "
              "whether you're dreaming, and tell yourself as you fall asleep that you'll notice when you're "
              "dreaming. Waking after 5 to 6 hours and then going back to sleep helps too."},
@@ -153,8 +154,34 @@ ASKS = [
      "text": "There's no scientific evidence that dreams predict the future. They're built from your memories, "
              "worries and hopes, so a dream can seem to come true when it reflects something you already expected "
              "or sensed, and we tend to remember the hits and forget the misses."},
+    {"id": "dreams.food", "score": 0.74,
+     "ask": r"cheese|spicy (?:food|meals?)|eat\w* (?:\w+ ){0,3}(?:before bed|late|at night)|late (?:night )?(?:snacks?|meals?"
+            r"|dinners?)|heavy (?:meals?|dinners?)",
+     "text": "Not really: no study shows cheese itself gives you nightmares. A big or spicy meal late in the evening "
+             "can make your sleep lighter and more broken, though, so you wake during dreams more often and remember "
+             "the strange ones."},
+    {"id": "dreams.blind",
+     "ask": r"blind",
+     "text": "Yes, but not always in pictures: people born blind dream in sounds, touch, smell and feelings, while "
+             "people who lost their sight later in life often still see images in their dreams for years."},
+    {"id": "dreams.colour",
+     "ask": r"black and white|in colou?rs?|colou?r dreams?|grayscale|greyscale",
+     "text": "Most people dream in color, but about 1 in 8 say they often dream in black and white, and that share is "
+             "higher among people who grew up with black-and-white TV, so it's nothing unusual."},
+    {"id": "dreams.length",
+     "ask": r"how long (?:do|does|did|can|will) (?:a |my |your |our )?(?:dreams?|nightmares?) (?:\w+ )?(?:last|take|go on)"
+            r"|how long (?:is|are) (?:a |my )?(?:dreams?|nightmares?)|(?:dreams?|nightmares?) (?:only )?last\w*"
+            r"|length of (?:a )?dreams?",
+     "text": "Dreams play out in roughly real time: a REM period lasts about 10 minutes early in the night and up to 30 "
+             "to 60 minutes near morning, and you have four to six of them a night, so a long dream really can last "
+             "a while."},
+    {"id": "dreams.faces",
+     "ask": r"(?:faces?|people|person|someone|strangers?) (?:\w+ ){0,3}(?:never (?:seen|met)|do not know)|strangers?",
+     "text": "Probably not a brand-new face: your brain builds dream characters from faces you've seen, even in passing "
+             "on the street or a screen, so a stranger in a dream is usually a mix of real faces you don't consciously "
+             "remember."},
     {"id": "dreams.recall",
-     "ask": r"remember|forget|forgot|recall",
+     "ask": r"remember\w*|forget\w*|forgot\w*|recall\w*",
      "text": "Most dreams fade within minutes of waking because the brain doesn't store them well, so forgetting them "
              "is normal. To remember more, keep a notebook by the bed, lie still for a moment when you wake and "
              "write down whatever you recall straight away."},
@@ -175,7 +202,8 @@ ASKS = [
              "a new, calmer ending while awake helps, as do a calm wind-down and a regular schedule; if they're "
              "upsetting and persistent, a therapist can help."},
     {"id": "dreams.vivid",
-     "ask": r"vivid|realistic|so real|intense|weird|strange|crazy|bizarre|odd",
+     "ask": r"vivid|realistic|so real|(?:so|really|very|incredibly|super|too) (?:\w+ )?real|lifelike|intense|weird"
+            r"|strange|crazy|bizarre|odd",
      "text": "Vivid or strange dreams are normal: they happen in REM sleep, when the brain mixes memories and "
              "feelings from the day in odd ways. They get more intense with stress, sleep loss, alcohol wearing off, "
              "pregnancy and some medicines, including melatonin."},
