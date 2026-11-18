@@ -15,7 +15,7 @@ from pybot.understanding.normalize import make_turn
 
 FILES = ["school.sound_facets", "entertainment.outing_aspects", "health.support", "hobbies.pastime_facts",
          "home.narrow_asks_more", "fashion.aspects", "travel.trip_choices", "shopping.discount_maths",
-         "cooking.specifics", "cooking.techniques", "technology.security_checks"]
+         "cooking.specifics", "cooking.techniques", "technology.security_checks", "weather.outdoor_gear"]
 
 
 def _small_knowledge():
@@ -75,6 +75,14 @@ NEAR_MISSES = [
     ("How can I chop onions faster without crying?", "cooking.specific.chop_faster"),
 ]
 
+# "What does UPF mean?" gets the definition; "is it really better than cotton?" gets the verdict, parsed as
+# yes/no or not.
+UPF_HEADS = [
+    ("What does UPF mean on my son's swim shirt?", "UPF (ultraviolet protection factor)"),
+    ("Do UPF shirts really work better than a regular tee?", "Yes, noticeably"),
+    ("My hiking shirt says UPF 50+. Is that really better than a plain cotton tee?", "Yes, noticeably"),
+]
+
 # Yes/no password-reuse asks: "Yes" only answers "is it bad?".
 PASSWORD_HEADS = [
     ("Is it bad to use the same password for every account?", "Yes, it really is"),
@@ -102,6 +110,13 @@ class HijackGuardsTest(unittest.TestCase):
         for msg, eid in KEEP:
             with self.subTest(msg=msg):
                 self.assertEqual(winner(msg), eid)
+
+    def test_upf_heads(self):
+        for msg, head in UPF_HEADS:
+            with self.subTest(msg=msg):
+                cands = _propose(msg)
+                self.assertEqual(cands[0].note, "weather.gear.upf_clothing")
+                self.assertTrue(cands[0].text.startswith(head), cands[0].text)
 
     def test_password_reuse_heads(self):
         for msg, head in PASSWORD_HEADS:

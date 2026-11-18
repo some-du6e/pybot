@@ -8,11 +8,15 @@ _UPF = ("UPF 50+ fabric blocks at least 98% of UV rays, while a typical white co
         "lot of sunscreen.")
 
 
+_WHAT_IS = (" what does ", " what do ", " what is ", " what are ", " mean ", " means ", " stand for ", " stands for ")
+
+
 def _upf(turn, ctx):
-    if turn.qtype == "yesno":
-        return "Yes, noticeably: " + _UPF
-    # "What does UPF mean?", "UPF vs a regular shirt?"
-    return "UPF (ultraviolet protection factor) rates how much UV gets through a fabric: " + _UPF
+    # "What does UPF mean?" gets what the rating is. Every other ask gets the verdict first, including "Is
+    # that actually better than a cotton tee?", which does not always parse as a yes/no ask.
+    if turn.qtype != "yesno" and any(w in turn.padded for w in _WHAT_IS):
+        return "UPF (ultraviolet protection factor) rates how much UV gets through a fabric: " + _UPF
+    return "Yes, noticeably: " + _UPF
 
 
 ENTRIES = [
