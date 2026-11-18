@@ -85,6 +85,8 @@ NEEDS = [
      ]},
     {"id": "transit.ride_price",
      "any": [r"taxi", r"taxis", r"uber", r"lyft", r"cab", r"cabs", r"rideshare", r"ride share"],
+     # "Is the train into downtown faster than a taxi?" compares modes; it is not a price lookup.
+     "not": [r"faster", r"quicker", r"slower"],
      "answers": [
          "Uber and Lyft show the exact fare in the app once you enter your pickup and destination, and many airports "
          "post typical taxi fares on their website. Prices surge at busy times, so compare both apps with a regular "

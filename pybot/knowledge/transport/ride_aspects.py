@@ -32,6 +32,11 @@ def _wheelchair(turn, ctx):
                 "local company a day or two before, say it's a power chair and give its size, and confirm the "
                 "pickup time the day before. Uber WAV and Lyft's access mode, where offered, and your city's "
                 "paratransit service are good backups.")
+    if turn.has_any(("uber", "lyft", "rideshare", "ride share", "ride hailing", "apps", "app")):
+        return ("Both do in many big cities: Uber WAV and Lyft's access mode send a ramp- or lift-equipped van for "
+                "riders who stay in their wheelchair, at the normal fare, though there are fewer of them, so waits "
+                "run longer. Check the app for the option before you travel, and keep a local accessible taxi "
+                "company or the city's paratransit service as a backup. A folding chair fits in any regular ride.")
     return ("A folding wheelchair or walker goes in the trunk of any taxi or Uber, and drivers aren't allowed to "
             "refuse you or charge extra for it, so a regular ride works if you can move from the chair to the seat. "
             "If you can't transfer, or the chair doesn't fold, book a ramp-equipped accessible taxi or Uber WAV ahead.")

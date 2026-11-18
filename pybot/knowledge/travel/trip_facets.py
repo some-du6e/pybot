@@ -123,7 +123,10 @@ ENTRIES = [
                "or the subway", "or take", "or use"]],
      "not": ["types of car*", "kinds of car*", "what cars", "which car", "car seat*", "car service", "airport",
              "jfk", "laguardia", "newark", "upstate", "road trip", "license", "licence", "insurance", "toll*",
-             "drive from", "driving from", "drive to", "driving to", "test drive", "hard drive", "usb", "parking ticket*"],
+             "drive from", "driving from", "drive to", "driving to", "test drive", "hard drive", "usb", "parking ticket*",
+             # a drive that starts in New York and leaves it ("driving across the country from New York to LA")
+             "across the country", "cross country", "coast to coast", "from new york to", "from nyc to",
+             "how many days"],
      "answers": ["No, skip the car in New York City itself: the subway, buses, walking and the odd taxi get you "
                  "everywhere faster, and parking runs $40 to $80 a day on top of slow traffic and the congestion "
                  "toll below 60th Street in Manhattan. Rent one only for a day out of the city, like the Hudson "
