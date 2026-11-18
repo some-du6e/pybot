@@ -54,3 +54,45 @@ tuned on visible failures can change none of the hidden ones: parked/L4z-w0 and 
 changed 8 to 15 visible and 0 hidden in five submits, with or without a modules/ edit. That
 is the real result, not a cache bug. To move hidden, widen where coref fires (follow-ups it
 leaves alone today) rather than which referent it picks.
+
+## Quantity follow-ups (pybot/modules/quantity_followup.py)
+
+"How long does that take?", "how often should I water them?", "how much salt do I add?", "how
+many sets?", "what temperature?" after an answer that already holds the number. The module takes
+the clause of the last reply (or the one before) with a quantity of the asked kind and answers
+with it; a bare duration ask ("how long does that take?") leads with "It takes about an hour."
+and runs on to the next step of the same job ("then pour it out and rinse").
+
+- Score 0.86 when the ask points back ("them", "it", "her") or names nothing; 0.45 when it names
+  its subject ("how often should I check my smoke alarm?"), so a knowledge answer made for that
+  question wins.
+- It steps aside when the ask names something the last two turns never mentioned ("What about
+  sleep? How many hours...", "how long does it take to become a pilot?"), and on first turns.
+- The judge scores a plain repeat of our earlier clause only a little above a fallback; a reply
+  that adds the topic's own fact wins more. Answers from the topic's knowledge are task #706's
+  re-match.
+- The quantity must belong to what is asked: an ask that names a thing or step ("how long do
+  pancakes take?") never gets a clause about another step ("let the batter rest 5 to 10
+  minutes"), and a bare "how long does that take?" never gets a waiting step that a cooking step
+  still follows. "Cook" matches the reply's bake/fry/roast; steep, soak, sit and rest match
+  "leave it".
+- The clause must name what the ask names (or point to it with "it" right after naming it); "how
+  long is the Nile?" asks for a length; "how long does it take to get there?" needs a travel
+  clause; a message with a second question ("..., and what kind should I use?") is left to the
+  plain reply.
+
+## User facts (pybot/memory/user_facts.py, pybot/modules/user_facts.py)
+
+Learns name, place, kids, pets, job, diet and allergy; greets a bare introduction by name and
+answers "what's my name?" and the other recall asks. A follow-up that only states facts re-asks
+the earlier request with them (score 0.99), so it is guarded (without these guards the
+2026-11-18 gate lost on hidden conversations):
+
+- A canned area ask ("What jobs would suit me?") only after a choosing ask ("not sure what
+  career", "which pet", "any ideas?").
+- A message with its own ask ("I'd like...", "I need...", "I'm not sure what to...") and facts
+  about someone else ("My sister lives in Paris") keep their plain reply.
+- A re-asked answer that names a food the stated diet or allergy rules out is dropped.
+- City search tips only for place, service or outing asks; a plain reply that names the city and
+  the request stays. School years, classes, rooms and kinds of place ("the beach", "the city")
+  are not places.
