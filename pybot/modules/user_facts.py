@@ -39,12 +39,14 @@ _ACK_ONLY = re.compile(r"^(?:" + _ACK + r"\b ?)+[!.?]*$")
 
 
 def _ask_form(turn):
-    """The message as an ask: its one sentence that is not an acknowledgment, without the
+    """(ask, sentence): the message's one sentence that is not an acknowledgment, without the
     acknowledgments and lead-ins in front ("cool thanks. remind me what is my name ?" -> "what is
-    my name ?"). A message with more than one other sentence stays whole."""
+    my name ?"), and that sentence as typed. A message with more than one other sentence (a
+    contextual layer's reading puts the earlier messages in front) stays whole, sentence ""."""
     rest = [s for s in turn.sentences if s and not _ACK_ONLY.match(s)]
-    ask = rest[0] if len(rest) == 1 else turn.text
-    return _ACK_LEAD.sub("", ask) or ask
+    if len(rest) != 1:
+        return turn.text, ""
+    return _ACK_LEAD.sub("", rest[0]) or rest[0], rest[0]
 
 
 _ASK_NAME = re.compile(_LEAD + r"(?:(?:what is|what was|tell me|say|do you (?:still )?(?:remember|know|recall)|can you "
@@ -251,12 +253,12 @@ def _to_you(clause):
 
 def quote_recall(ask, history, whole="", self_ask=False):
     """'You said ...' for a recall ask, from the clause of an earlier user message that says what
-    is asked, or "" when no earlier clause does. `whole` is the message the ask came from, which
-    holds the recall words ("remind me", "again") when they led the ask; `self_ask` marks an ask
-    that is about the user anyway ("what's my job?")."""
+    is asked, or "" when no earlier clause does. `whole` is the one sentence the ask came from,
+    which holds the recall words ("remind me", "again") when they led the ask ("" for a message of
+    several sentences: no quote); `self_ask` marks an ask about the user anyway ("what's my job?")."""
     # The ask is about what the user said or has ("my budget", "did I say I"): "can you explain again
     # how it works for me?" asks for the explanation again.
-    if not (self_ask or _RECALL.search(ask + " " + whole)) or not re.search(r"\b(?:my|i|we|our)\b", ask):
+    if not whole or not (self_ask or _RECALL.search(whole)) or not re.search(r"\b(?:my|i|we|our)\b", ask):
         return ""
     words = [w for w in re.findall(r"[a-z]+", ask) if w not in _RECALL_STOP and len(w) > 2]
     if not words:
@@ -371,7 +373,7 @@ class UserFacts(object):
     def propose(self, turn, ctx):
         found = user_facts.learn(ctx.memory, turn)
         f = user_facts.facts(ctx.memory)
-        ask = _ask_form(turn)
+        ask, sentence = _ask_form(turn)
         text = ask.rstrip(" ?")
         if _ASK_NAME.match(ask):
             name = f.get("name")
@@ -388,7 +390,7 @@ class UserFacts(object):
             if place:
                 verb = "You're from %s." if (origin and f.get("origin")) or not f.get("place") else "You live in %s."
                 return [Candidate(verb % place, 0.96, self.name, "user_facts.place")]
-            said = quote_recall(ask, ctx.history, turn.text, True)  # "I live in a small apartment" answers
+            said = quote_recall(ask, ctx.history, sentence, True)  # "I live in a small apartment" answers
             if said:
                 return [Candidate(said, 0.93, self.name, "user_facts.quote")]
             return [Candidate("You haven't told me where you're %s yet. Where is it?" % ("from" if origin else "based"),
@@ -401,7 +403,7 @@ class UserFacts(object):
                 rel = {"he": "son", "she": "daughter"}.get(m.group("pro"), "kids")
                 kids = [k for k in kids if k[0] in _PRONOUN_KIDS[m.group("pro")]] or kids
                 if not kids:
-                    said = quote_recall(ask, ctx.history, turn.text, True)  # "he": only a clause that says it
+                    said = quote_recall(ask, ctx.history, sentence, True)  # "he": only a clause that says it
                     return [Candidate(said, 0.93, self.name, "user_facts.quote")] if said else []
             fit = [k for k in kids if k[0] == rel or rel in ("kids", "children", "kid", "child")
                    or k[0] == "kid"] or kids
@@ -411,7 +413,7 @@ class UserFacts(object):
                                       self.name, "user_facts.kids")]
                 ages = ", ".join(str(a) for _, a in fit[:-1]) + " and " + str(fit[-1][1])
                 return [Candidate("You said your kids are %s." % ages, 0.95, self.name, "user_facts.kids")]
-            said = quote_recall(ask, ctx.history, turn.text, True)
+            said = quote_recall(ask, ctx.history, sentence, True)
             if said:
                 return [Candidate(said, 0.93, self.name, "user_facts.quote")]
             return [Candidate("You haven't told me yet. How old is your %s?" % rel.rstrip("s") if not rel.endswith("ren")
@@ -437,7 +439,7 @@ class UserFacts(object):
             return [Candidate("You said you're %s %s." % ("an" if job[0] in "aeiou" else "a", job), 0.95, self.name,
                               "user_facts.job")]
         if _ASK_JOB.match(ask) or _ASK_DIET.match(ask):
-            said = quote_recall(ask, ctx.history, turn.text, True)
+            said = quote_recall(ask, ctx.history, sentence, True)
             if said:
                 return [Candidate(said, 0.93, self.name, "user_facts.quote")]
         if _ASK_ABOUT_ME.match(ask):
@@ -447,7 +449,7 @@ class UserFacts(object):
             return [Candidate("Not much yet! Tell me a bit about yourself, like your name or what you're working on, "
                               "and I'll keep it in mind while we chat.", 0.85, self.name, "user_facts.about_unknown")]
         if ctx.history:
-            said = quote_recall(ask, ctx.history, turn.text)
+            said = quote_recall(ask, ctx.history, sentence)
             if said:
                 return [Candidate(said, 0.93, self.name, "user_facts.quote")]
         name = found.get("name")

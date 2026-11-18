@@ -102,3 +102,14 @@ the earlier request with them (score 0.99), so it is guarded (without these guar
 - City search tips only for place, service or outing asks; a plain reply that names the city and
   the request stays. School years, classes, rooms and kinds of place ("the beach", "the city")
   are not places.
+
+Recall asks (the Memory conversations, `conv-mem-*`) usually come after thanks or a lead-in
+("Cool. What's my name again?", "Okay, thanks. Remind me, what's my name?", "Quick check, how old
+did I say he is?"): `_ask_form` drops acknowledgment sentences and lead-ins before the ask
+patterns run. "He" and "she" pick the son or daughter told about. Facts with no slot of their own
+(budget, job in "I'm Grace, a nurse...", what was bought, what hurts, where they fly from) are
+quoted back by `quote_recall`: the earlier clause that names the asked thing (or a word for the
+same fact: budget/$, allergy/allergic, bought/got, bothering/hurt) turned to "you" ("You said your
+budget is about $200."). It needs a recall word (again, remind me, did I say, do you remember)
+and an ask about the user's own things (my, I, we, our), so "can you explain again how it works
+for me?" is left alone.
