@@ -89,6 +89,9 @@ _KID_AGE = [re.compile(p) for p in (
     r"(?: \w+)?(?:,? who)? (?:is|just turned|turned|will be|is turning|is about) " + _AGE + r"\b(?! (?:minutes|hours|days|percent|times))",
     r"\b(?:a|an|my|our) " + _AGE + r" (?:year|yr|month)s? old " + _KID,
     r"\b" + _KID + r" (?:who is |aged |age )" + _AGE + r"\b",
+    # "My son is allergic to peanuts and his 8th birthday is Saturday": the age he is turning.
+    r"\bmy " + _KID + r"\b[^.?!]{0,60}?\b(?:his|her) " + _AGE + r"(?:st|nd|rd|th)? birthday\b",
+    r"\bmy " + _KID + r"(?:'s| s) " + _AGE + r"(?:st|nd|rd|th)? birthday\b",
 )]
 _KIDS_AGES = re.compile(r"\b(?:my |our |two |three |)" + _KIDS + r"(?: are| aged| ages| age|,? who are)? (?P<ages>(?:\d{1,2}|"
                         + "|".join(_NUM) + r")(?:(?: and|,| ) ?(?:\d{1,2}|" + "|".join(_NUM) + r"))+)\b")
@@ -115,6 +118,7 @@ _JOB_HEADS = ("teacher nurse doctor student engineer developer programmer design
               "barista waiter waitress server cashier driver consultant analyst agent architect journalist editor "
               "professor coach trainer freelancer entrepreneur owner paramedic soldier caregiver nanny babysitter "
               "mom dad parent retiree hairdresser receptionist secretary tutor dancer actor actress").split()
+JOB_WORDS = " ".join(_JOB_HEADS)
 _JOB = re.compile(r"\bi (?:am|work as|have been|used to be|was) (?:a|an) (?P<job>(?:\w+ ){0,3}?(?:"
                   + "|".join(sorted(_JOB_HEADS, key=len, reverse=True)) + r"))\b")
 _DIETS = ("vegetarian", "vegan", "pescatarian", "gluten free", "dairy free", "lactose intolerant", "diabetic",

@@ -27,25 +27,55 @@ _SOCIAL = re.compile(r"^(?:(?:hi|hello|hey|hiya|howdy|greetings|good (?:morning|
 _HOW_ARE_YOU = re.compile(r"\bhow (?:are you|are you doing|is it going|have you been)\b|\bwhat is up\b|\bhow are things\b")
 
 _LEAD = r"^(?:(?:so|and|hey|ok|okay|um|wait|oh|well|quick question|also|but|now|then|by the way|btw) )*"
+# Thanks, acknowledgments and lead-ins around a recall ask: "Cool. Do you remember my name?",
+# "Okay, thanks. Remind me, what's my name?", "Quick check, how old did I say my son is?".
+_ACK = (r"(?:cool|thanks|thank you(?: so much)?|thanks a lot|thx|ok|okay|alright|all right|great|awesome|perfect|"
+        r"nice|good|got it|sounds good|that helps|sorry|wait|oh|hmm|um|uh|so|and|also|but|hey|well|yes|yeah|yep|"
+        r"by the way|btw|quick check|quick test|quick question|quick one|real quick|one more thing|one last thing|"
+        r"last thing|one last question|last question|before i go|before i forget|before we finish|just checking|"
+        r"just curious|out of curiosity|random question|actually|remind me|now|then|anyway|anyways|haha|lol)")
+_ACK_LEAD = re.compile(r"^(?:" + _ACK + r"\b ?)+")
+_ACK_ONLY = re.compile(r"^(?:" + _ACK + r"\b ?)+[!.?]*$")
+
+
+def _ask_form(turn):
+    """The message as an ask: its one sentence that is not an acknowledgment, without the
+    acknowledgments and lead-ins in front ("cool thanks. remind me what is my name ?" -> "what is
+    my name ?"). A message with more than one other sentence stays whole."""
+    rest = [s for s in turn.sentences if s and not _ACK_ONLY.match(s)]
+    ask = rest[0] if len(rest) == 1 else turn.text
+    return _ACK_LEAD.sub("", ask) or ask
+
+
 _ASK_NAME = re.compile(_LEAD + r"(?:(?:what is|what was|tell me|say|do you (?:still )?(?:remember|know|recall)|can you "
                        r"(?:remember|tell me|recall)|did you (?:get|catch|remember)|you (?:remember|know)) (?:what )?my name"
                        r"(?: (?:is|was))?(?: again| then| now)?|what (?:did i (?:say|tell you) )?my name (?:is|was)|"
                        r"who am i|what (?:do|should|will) you call me|what am i called|what name did i (?:give|tell)"
-                       r"(?: you)?)(?: again| then)?(?: ?\?)?$")
+                       r"(?: you)?|(?:(?:do|can) you (?:still )?(?:remember|recall|know|tell me) )?who (?:i am|you are "
+                       r"(?:talking|chatting|speaking) (?:to|with))|(?:do you (?:still )?(?:remember|recall|know)|can you "
+                       r"(?:remember|recall)) what i (?:said|told you) my name (?:is|was))(?: again| then)?(?: ?\?)?$")
 _ASK_PLACE = re.compile(_LEAD + r"(?:(?:do you (?:remember|know|recall)|can you (?:remember|tell me)) )?(?:where|what "
                         r"(?:city|town|country|state)) (?:do|did) i (?:say i )?(?:live|am living|said i (?:live|lived))"
                         r"(?: in)?(?: again)?(?: ?\?)?$")
 _ASK_ORIGIN = re.compile(_LEAD + r"(?:(?:do you (?:remember|know|recall)|can you (?:remember|tell me)) )?(?:where|what "
                          r"(?:city|town|country|state)) (?:am i|i am|did i say i (?:am|was)|was i) from(?: again)?(?: ?\?)?$")
-_ASK_KID_AGE = re.compile(_LEAD + r"(?:(?:do you (?:remember|know|recall)|can you (?:remember|tell me)) )?how old "
-                          r"(?:is|are) my (?P<rel>son|daughter|kid|kids|child|children|boy|girl|baby|boys|girls|twins)"
-                          r"(?: again)?(?: ?\?)?$")
+_ASK_KID_AGE = re.compile(_LEAD + r"(?:(?:do you (?:still )?(?:remember|know|recall)|can you (?:remember|tell me)) )?"
+                          r"how old (?:(?:did i (?:say|tell you)|i said|i told you) )?(?:(?:is|are|was|were) )?"
+                          r"(?:my (?P<rel>son|daughter|kid|kids|child|children|boy|girl|baby|boys|girls|twins)|"
+                          r"(?P<pro>he|she|they))(?: (?:is|are|was|were|is turning|turning|turns|will be|is going to be|"
+                          r"is going to turn|going to be|going to turn|turned))?(?: again| now| then)?(?: ?\?)?$")
+# Which kids "he", "she" and "they" can be.
+_PRONOUN_KIDS = {"he": ("son", "boy", "kid", "child", "baby"), "she": ("daughter", "girl", "kid", "child", "baby"),
+                 "they": ("kids", "children", "twins", "boys", "girls", "kid", "child")}
 _ASK_PET = re.compile(_LEAD + r"(?:(?:do you (?:remember|know|recall)|can you (?:remember|tell me)) )?(?:what is|what "
                       r"was) my (?P<kind>[a-z ]+?)(?:'s| s) name(?: again)?(?: ?\?)?$|" + _LEAD +
                       r"what (?:is|was) my (?P<kind2>[a-z ]+?) (?:called|named)(?: again)?(?: ?\?)?$|" + _LEAD +
                       r"what (?:kind of |sort of |type of )?(?:pet|pets|animal|animals) do (?:i|we) have(?: again)?(?: ?\?)?$")
 _ASK_JOB = re.compile(_LEAD + r"(?:what do i do for (?:a living|work)|what is my job|what (?:job|work) do i do|"
                       r"what did i say i do(?: for (?:a living|work))?)(?: again)?(?: ?\?)?$")
+_ASK_DIET = re.compile(_LEAD + r"(?:what is|what was|what are) my (?:diet|dietary (?:issue|restriction|restrictions|need|"
+                       r"needs|thing)|food (?:allergy|allergies|restriction|restrictions))(?: again)?(?: ?\?)?$|" + _LEAD +
+                       r"what am i allergic to(?: again)?(?: ?\?)?$")
 _ASK_ABOUT_ME = re.compile(_LEAD + r"(?:what do you (?:know|remember) about me|what have i told you(?: about "
                            r"(?:me|myself))?|tell me what you (?:know|remember) about me|what do you know of me)"
                            r"(?: so far)?(?: ?\?)?$")
@@ -116,8 +146,8 @@ _CHOOSING = re.compile(
     r"(?:should|could|would) (?:i|we) (?:get|choose|pick|do|learn|try|read|watch|play|study|go|buy|visit|"
     r"start)|help me (?:choose|pick|decide|find|figure out|come up)|recommend\w*|suggest\w*|ideas?|options?|"
     r"what (?:kind|type|sort) of)\b")
-# A message that asks for something itself keeps its own reply: "I'd like to work from home more",
-# "I'm not sure what to eat before a game", "I need something cheap".
+# A message that asks for something itself keeps its own reply: "I'd like a quieter commute",
+# "I'm not sure which shoes to pick", "I need it to be cheap".
 _OWN_ASK = re.compile(
     r"\b(?:i|we) (?:really |also |just |still |actually |would really )?(?:want|wanted|need|needed|would like|"
     r"would love|would prefer|am looking|are looking|am trying|are trying|am hoping|are hoping|hope to|plan to|"
@@ -160,6 +190,117 @@ _ALLERGENS = {
 _FREE_FORM = re.compile(r"\b(?:gluten free|dairy free|vegan|vegetarian|plant based|veggie|meatless|almond|oat|"
                         r"soy|coconut|rice|cashew|egg free|nut free|meat free|sugar free|low carb|keto|tofu) "
                         r"[a-z]+(?: [a-z]+)?")
+# A recall ask about anything else the user said: "What's my budget again?", "Remind me, what's my
+# job?", "What did I say I bought?", "Where did I say I'm flying from?". It is answered with the
+# clause of an earlier message that says it, turned to "you": "You said your budget is about $200."
+_RECALL = re.compile(r"\b(?:again|remind me|did i (?:say|tell you|mention)|i (?:said|told you|mentioned)|"
+                     r"do you (?:still )?(?:remember|recall)|can you (?:remember|recall)|you remember)\b")
+_RECALL_STOP = frozenset("""
+what whats where when which who how is are was were am be been my mine me i we our us you your the a an to of
+for about on in at with from again remind did do does say said tell told mention mentioned remember recall can
+could still know that this it its so and or but just quick check that there then now did is was any should
+need want explain tell
+""".split())
+# Words that say the same thing in the ask and in the earlier message.
+_SAME_FACT = [frozenset(g.split()) for g in (
+    "budget spend spending afford price cost",
+    "allergy allergic allergies allergen",
+    "bought buy buying got purchased picked ordered getting",
+    "bother bothering bothers hurt hurts pain painful sore ache aches aching struggle struggling problem issue "
+    "trouble",
+    "job work working works career profession occupation " + user_facts.JOB_WORDS,
+    "diet dietary vegan vegetarian pescatarian gluten lactose intolerant keto halal kosher dairy",
+    "fly flying flight travel traveling travelling trip going heading visiting",
+    "live living based moved",
+)]
+_MONEY = re.compile(r"[$\u00a3\u20ac]\s?\d")
+_CLAUSES = re.compile(r"\s*(?:[,;:](?!\d)|\bbut\b|\b(?:and|so) (?=(?:i|i'm|i've|my|we|we're|our|he|she|they|his|her|their)\b))"
+                      r"\s*", re.I)
+_ASKING = re.compile(r"^(?:what|how|which|where|when|why|who|can|could|should|would|will|do|does|did|is|are|"
+                     r"any|anything)\b", re.I)
+_SUBJECT = re.compile(r"^(?:i|i'm|i've|i'd|i'll|my|we|we're|we've|our)\b", re.I)
+_YOU = [(re.compile(p), r) for p, r in (
+    (r"(?i)\bi'm\b", "you're"), (r"(?i)\bi am\b", "you are"), (r"(?i)\bi've\b", "you've"),
+    (r"(?i)\bi'll\b", "you'll"), (r"(?i)\bi'd\b", "you'd"), (r"(?i)\bi was\b", "you were"),
+    (r"(?i)\bwe're\b", "you're"), (r"(?i)\bwe've\b", "you've"), (r"(?i)\bwe are\b", "you are"),
+    (r"(?<![\w'])[Ii](?![\w'])", "you"), (r"(?i)\bmyself\b", "yourself"), (r"(?i)\bmine\b", "yours"),
+    (r"(?i)\bmy\b", "your"), (r"(?i)\bme\b", "you"), (r"(?i)\bwe\b", "you"), (r"(?i)\bours\b", "yours"),
+    (r"(?i)\bour\b", "your"), (r"\bus\b", "you"))]
+
+
+def _base(w):
+    return w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w
+
+
+def _fact_words(words):
+    """The ask's content words with the words that say the same fact."""
+    out = set()
+    for w in words:
+        out.add(_base(w))
+        for g in _SAME_FACT:
+            if w in g or _base(w) in g:
+                out |= {_base(x) for x in g}
+    return out
+
+
+def _to_you(clause):
+    for pat, rep in _YOU:
+        clause = pat.sub(rep, clause)
+    return clause
+
+
+def quote_recall(ask, history, whole="", self_ask=False):
+    """'You said ...' for a recall ask, from the clause of an earlier user message that says what
+    is asked, or "" when no earlier clause does. `whole` is the message the ask came from, which
+    holds the recall words ("remind me", "again") when they led the ask; `self_ask` marks an ask
+    that is about the user anyway ("what's my job?")."""
+    # The ask is about what the user said or has ("my budget", "did I say I"): "can you explain again
+    # how it works for me?" asks for the explanation again.
+    if not (self_ask or _RECALL.search(ask + " " + whole)) or not re.search(r"\b(?:my|i|we|our)\b", ask):
+        return ""
+    words = [w for w in re.findall(r"[a-z]+", ask) if w not in _RECALL_STOP and len(w) > 2]
+    if not words:
+        return ""
+    want = _fact_words(words)
+    best = None
+    for k, (user, _) in enumerate(history):
+        for sentence in re.split(r"(?<=[.!?])\s+", (user or "").replace("\u2019", "'").strip()):
+            asks = sentence.rstrip().endswith("?")
+            clauses = _CLAUSES.split(sentence.strip().rstrip(".!?"))
+            for n, clause in enumerate(clauses):
+                clause = re.sub(r"^(?:and|but|so|also|plus)\s+", "", clause.strip(), flags=re.I)
+                # In "Planning a trip and I'm vegan, any snack ideas?" only the last part asks.
+                question = asks and (n == len(clauses) - 1 or _ASKING.match(clause) is not None)
+                low = re.findall(r"[a-z$]+", clause.lower())
+                hits = [w for w in low if _base(w) in want]
+                if _MONEY.search(clause) and "budget" in want:
+                    hits.append("$")
+                if re.search(r"\b\d{1,2}\b", clause) and "old" in want and not _MONEY.search(clause):
+                    hits.append("#")  # "how old did I say I am?" -> "I'm 34"
+                if not hits:
+                    continue
+                if question:
+                    # "...avoid jet lag flying from Accra to Tokyo?": the -ing phrase is the fact.
+                    m = re.search(r"\b(" + "|".join(re.escape(h) for h in hits if h.endswith("ing")) + r")\b.*",
+                                  clause, re.I) if any(h.endswith("ing") for h in hits) else None
+                    if not m:
+                        continue
+                    said = "you're " + m.group(0)
+                elif _SUBJECT.match(clause):
+                    said = _to_you(clause)
+                elif re.match(r"(?i)(?:a|an) \w", clause):
+                    said = "you're " + clause  # "I'm Grace, a nurse working night shifts"
+                else:
+                    continue
+                key = (len(set(hits)), k)
+                if best is None or key > best[0]:
+                    best = (key, said)
+    if best is None or len(best[1]) > 160:
+        return ""
+    said = best[1][0].lower() + best[1][1:]
+    return "You said " + said + "."
+
+
 _FALLBACKS = ("fallback", "core.fallback")
 _SKIP = ("conversation", "conv_closing")
 
@@ -230,8 +371,8 @@ class UserFacts(object):
     def propose(self, turn, ctx):
         found = user_facts.learn(ctx.memory, turn)
         f = user_facts.facts(ctx.memory)
-        text = turn.text.rstrip(" ?")
-        ask = turn.text
+        ask = _ask_form(turn)
+        text = ask.rstrip(" ?")
         if _ASK_NAME.match(ask):
             name = f.get("name")
             if name:
@@ -247,12 +388,21 @@ class UserFacts(object):
             if place:
                 verb = "You're from %s." if (origin and f.get("origin")) or not f.get("place") else "You live in %s."
                 return [Candidate(verb % place, 0.96, self.name, "user_facts.place")]
+            said = quote_recall(ask, ctx.history, turn.text, True)  # "I live in a small apartment" answers
+            if said:
+                return [Candidate(said, 0.93, self.name, "user_facts.quote")]
             return [Candidate("You haven't told me where you're %s yet. Where is it?" % ("from" if origin else "based"),
                               0.85, self.name, "user_facts.place_unknown")]
         m = _ASK_KID_AGE.match(ask)
         if m:
             kids = f.get("kids") or []
             rel = m.group("rel")
+            if rel is None:  # "how old did I say he is?": the kid "he" or "she" can be
+                rel = {"he": "son", "she": "daughter"}.get(m.group("pro"), "kids")
+                kids = [k for k in kids if k[0] in _PRONOUN_KIDS[m.group("pro")]] or kids
+                if not kids:
+                    said = quote_recall(ask, ctx.history, turn.text, True)  # "he": only a clause that says it
+                    return [Candidate(said, 0.93, self.name, "user_facts.quote")] if said else []
             fit = [k for k in kids if k[0] == rel or rel in ("kids", "children", "kid", "child")
                    or k[0] == "kid"] or kids
             if fit:
@@ -261,6 +411,9 @@ class UserFacts(object):
                                       self.name, "user_facts.kids")]
                 ages = ", ".join(str(a) for _, a in fit[:-1]) + " and " + str(fit[-1][1])
                 return [Candidate("You said your kids are %s." % ages, 0.95, self.name, "user_facts.kids")]
+            said = quote_recall(ask, ctx.history, turn.text, True)
+            if said:
+                return [Candidate(said, 0.93, self.name, "user_facts.quote")]
             return [Candidate("You haven't told me yet. How old is your %s?" % rel.rstrip("s") if not rel.endswith("ren")
                               else "You haven't told me yet. How old are your children?", 0.85, self.name,
                               "user_facts.kids_unknown")]
@@ -283,12 +436,20 @@ class UserFacts(object):
             job = f["job"]
             return [Candidate("You said you're %s %s." % ("an" if job[0] in "aeiou" else "a", job), 0.95, self.name,
                               "user_facts.job")]
+        if _ASK_JOB.match(ask) or _ASK_DIET.match(ask):
+            said = quote_recall(ask, ctx.history, turn.text, True)
+            if said:
+                return [Candidate(said, 0.93, self.name, "user_facts.quote")]
         if _ASK_ABOUT_ME.match(ask):
             about = _about(f)
             if about:
                 return [Candidate("So far you've told me that %s." % about, 0.95, self.name, "user_facts.about")]
             return [Candidate("Not much yet! Tell me a bit about yourself, like your name or what you're working on, "
                               "and I'll keep it in mind while we chat.", 0.85, self.name, "user_facts.about_unknown")]
+        if ctx.history:
+            said = quote_recall(ask, ctx.history, turn.text)
+            if said:
+                return [Candidate(said, 0.93, self.name, "user_facts.quote")]
         name = found.get("name")
         if name and self._just_intro(turn):
             if _HOW_ARE_YOU.search(turn.text):

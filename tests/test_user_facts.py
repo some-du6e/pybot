@@ -223,7 +223,7 @@ class GuardTest(unittest.TestCase):
                 self.assertEqual(got and got.note, note, (fact, text))
 
     def test_statements_with_their_own_ask_and_others_facts_keep_the_plain_reply(self):
-        for msg in ("I'd like to get outside more.", "I'm not sure what to eat before a game.",
+        for msg in ("I'd like to get outside more.", "I'm not sure which snack to pack for the hike.",
                     "I need something cheap and quick.", "My sister lives in Paris.",
                     "Our son is five and loves trains.", "No, I've never tried it."):
             talk = Talk()
