@@ -135,6 +135,14 @@ _FEVER_WHAT = ("what is a fever", "what counts", "counts as a fever", "considere
                "high fever", "a fever at")
 
 
+# Asks that are only about fevers beside a body or a sick person (health.fever.how_high).
+_BARE_ASKS = ("how high", "what temperature", "what counts", "normal temperature")
+_FEVER_NOT = PETS + ["hay fever", "cabin fever", "spring fever", "fever dream*", "saturday night fever",
+                     "football fever", "dengue", "yellow fever", "fever tree", "scarlet fever", "oven", "grill",
+                     "water heater", "thermostat", "weather", "outside", "symptom*", "go to work", "go to school",
+                     "daycare"]
+
+
 def _fever(turn, ctx):
     if turn.has_any(_FEVER_WHAT):
         return ("A temperature of 38 C (100.4 F) or higher counts as a fever. Normal body temperature is about 37 C "
@@ -316,12 +324,30 @@ ENTRIES = [
                  "rest, fluids and pain relievers are what help."],
      "ask": ""},
     {"id": "health.fever.care",
-     "any": ["fever", "fevers", "feverish", "running a temperature", "running a high temperature", "high temperature"]
-            + list(_FEVER_WHAT),
-     "not": PETS + ["hay fever", "cabin fever", "spring fever", "fever dream*", "saturday night fever",
-                    "football fever", "dengue", "yellow fever", "fever tree", "scarlet fever", "oven", "grill",
-                    "water heater", "thermostat", "weather", "outside", "symptom*", "go to work", "go to school",
-                    "daycare"],
+     "any": ["fever", "fevers", "feverish", "running a temperature", "running a high temperature"]
+            + [p for p in _FEVER_WHAT if p not in _BARE_ASKS],
+     "not": _FEVER_NOT,
+     "answers": [_fever],
+     "ask": ""},
+    # "How high?", "What temperature?" and "a high temperature" name a fever only beside a body or a sick
+    # person: "What temperature should I bake chicken at?", "How high should a desk be?" and "How high is
+    # Everest?" are not health asks.
+    {"id": "health.fever.how_high",
+     "any": list(_BARE_ASKS) + ["what temp", "high temperature", "too high", "too hot"],
+     "also": [["temperature", "temp", "temps", "thermometer"],
+              ["body", "my temperature", "his temperature", "her temperature", "their temperature",
+               "your temperature", "a temperature", "baby", "babies", "infant", "infants", "toddler", "toddlers",
+               "child", "children", "kid", "kids", "son", "daughter", "newborn*", "sick", "ill", "flu", "covid",
+               "infection",
+               "forehead", "armpit", "oral", "rectal", "chills", "doctor", "hospital", "tylenol", "ibuprofen",
+               "paracetamol", "acetaminophen", "adult", "adults", "person", "dangerous", "worry", "worried"]],
+     "not": _FEVER_NOT + ["bake", "baking", "baked", "cook", "cooking", "cooked", "roast*", "fry", "frying",
+                          "fried", "chicken", "turkey", "steak", "pork", "beef", "fish", "salmon", "meat", "bread",
+                          "cake", "cookies", "pizza", "oil", "candy", "chocolate", "milk", "formula", "bottle",
+                          "bottles", "fridge", "freezer", "refrigerator", "pool", "bath", "bathwater", "shower",
+                          "water", "room", "rooms", "nursery", "bedroom", "house", "home", "heater", "car", "outdoors",
+                          "wash", "washing", "laundry", "dryer", "dishwasher", "tank", "aquarium", "wine", "coffee",
+                          "tea", "sleep*", "soil", "plants", "seeds", "garden*", "hair", "iron"],
      "answers": [_fever],
      "ask": ""},
 ]

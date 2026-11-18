@@ -90,6 +90,35 @@ class RealSenseTest(unittest.TestCase):
                          "sports.coaching.keep_possession")
 
 
+class FeverHeightTest(unittest.TestCase):
+    """'How high?' and 'What temperature?' are about a fever only beside a body or a sick person."""
+    NOT_FEVER = [
+        "What temperature should I roast a whole chicken at?",
+        "How high should I mount a floating shelf above my desk?",
+        "How high is the tallest mountain in Africa?",
+        "What temperature should the water be for a toddler's bath?",
+        "What counts as one serving of vegetables?",
+    ]
+    FEVER = [
+        "My toddler feels warm. What temperature counts as a fever?",
+        "How high a temperature is dangerous for a baby?",
+        "What's a normal body temperature for an adult?",
+    ]
+
+    def test_other_heights_and_temperatures(self):
+        for msg in self.NOT_FEVER:
+            with self.subTest(msg=msg):
+                self.assertFalse(note(msg).startswith("health.fever"))
+
+    def test_fever_asks_keep_the_fever_answer(self):
+        for msg in self.FEVER:
+            with self.subTest(msg=msg):
+                self.assertTrue(note(msg).startswith("health.fever"), note(msg))
+
+    def test_bare_follow_up_after_baking(self):
+        self.assertFalse(reply_to("I'm baking sourdough this weekend.", "What temperature?").startswith("health.fever"))
+
+
 class NearMissTest(unittest.TestCase):
     def test_kid_friendly_recipes_keep_family_dinners(self):
         self.assertEqual(topic_id("Any kid friendly recipes I can make on a weeknight?"), "cooking.family_dinner")
