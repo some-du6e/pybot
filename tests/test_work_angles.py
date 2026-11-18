@@ -8,9 +8,10 @@ from pybot.core.types import Context
 from pybot.modules.knowledge import Knowledge
 from pybot.understanding.normalize import make_turn
 
-from pybot.knowledge.work import angles
+from pybot.knowledge.work import angles, angles_more
 
-IDS = {e["id"] for e in angles.ENTRIES} | {"ent.podcasts.short_episodes", "work.breaks.lunch_paid"}
+IDS = ({e["id"] for e in angles.ENTRIES + angles_more.ENTRIES}
+       | {"ent.podcasts.short_episodes", "work.breaks.lunch_paid"})
 
 
 def _rows_only():
@@ -75,6 +76,31 @@ HITS = [
      "work.parent.guilt"),
     ("Any short podcasts for a 10-minute commute?", "ent.podcasts.short_episodes"),
     ("Recommend some podcasts with quick episodes I can finish on my break.", "ent.podcasts.short_episodes"),
+    ("Our contractor is three weeks behind schedule. How should I word an email to them?", "work.vendor.firm_email"),
+    ("Which websites list legit remote jobs?", "work.remote.find_listings"),
+    ("Is a 60 hour work week unhealthy?", "work.hours.too_many"),
+    ("What's the best certification for a beginner who wants an IT support job?", "work.cert.it_beginner"),
+    ("After my office job I'm so drained I waste every evening on my phone. How do I use that time better?",
+     "work.evenings.after_work"),
+    ("How early should I show up to a job interview?", "work.interview.arrive_early"),
+    ("Is it rude to work on my laptop in a cafe for hours?", "work.remote.cafe_etiquette"),
+    ("I'm a teacher moving into tech. How should my resume look for a career change?", "work.resume.career_change"),
+    ("Do I need a mentor or a sponsor to get promoted?", "work.mentor.vs_sponsor"),
+    ("My employer reduced my hours to part time. Can I file for unemployment?", "work.unemployment.hours_cut"),
+    ("I work 60 hour weeks and my husband says we never get quality time. What can we do?",
+     "work.balance.partner_time"),
+    ("How many sick days is normal for an office job?", "work.time_off.sick_days"),
+    ("Which healthcare jobs can I get certified for in a few months?", "work.healthcare.quick_training"),
+    ("What medical jobs pay the most without medical school?", "work.healthcare.top_pay_no_md"),
+    ("I'm overwhelmed with my workload. How do I bring it up with my manager without looking weak?",
+     "work.burnout.tell_boss"),
+    ("I'm a server and my feet ache after every shift. Any tips?", "work.standing.sore_feet"),
+    ("I just got hired at a cafe. How do I tell my manager my availability around my classes?",
+     "work.part_time.availability"),
+    ("I've been a stocker at a grocery store for a year. How do I get promoted to shift lead?",
+     "work.retail.move_up"),
+    ("What time does the park and ride usually fill up?", "work.park_ride.when_full"),
+    ("A client keeps ignoring our contract. Is it time to cut ties with them?", "work.client.when_to_drop"),
 ]
 
 MISSES = [
@@ -96,6 +122,23 @@ MISSES = [
     "Is Marie Curie's lab still radioactive?",
     "My kids feel bad about missing the school trip. How do I cheer them up?",
     "I'm choosing between two job offers. Which should I take?",
+    "My Amazon package is late. How do I email the seller?",
+    "How do I fix my TV remote?",
+    "How many hours a day of screen time is too much for my kids?",
+    "Is it healthy to work out two hours a day?",
+    "How do I get my teaching certificate?",
+    "What should I cook in the evenings after work?",
+    "Is it a good idea to work at a coffee shop as a teen?",
+    "Should I volunteer to sponsor a child overseas?",
+    "My feet hurt after running a marathon. What helps?",
+    "Where can I buy discounted shoes at the mall?",
+    "I noticed my manager seems stressed lately. How can I help?",
+    "I'm making a fun quiz for our work holiday party. Any question ideas?",
+    "Is this retail store promotion actually a good deal?",
+    "How do I quickly find a hospital near my work?",
+    "I'm too tired after work to cook. Any quick dinner ideas for the evenings?",
+    "I'm a nurse on night shifts. How do I spend more time with my kids?",
+    "My son's teacher says his work needs improvement. How do I help him?",
 ]
 
 
