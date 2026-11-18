@@ -509,7 +509,8 @@ _RECYCLING = [_item(*row) for row in _ITEMS] + [
      "any": ["numbers on plastic", "number on plastic", "recycling numbers", "recycling number", "recycling symbol*",
              "recycling codes", "recycling code", "resin code*", "numbers in the triangle", "number in the triangle",
              "numbers on the bottom", "number on the bottom", "plastic number*", "plastic codes", "chasing arrows",
-             "triangle symbol", "triangle on", "numbers inside the triangle", "plastic types", "types of plastic"],
+             "triangle symbol", "triangle on", "numbers inside the triangle", "plastic types", "types of plastic",
+             "recycling triangle*", "triangle with a number", "triangle with the number", "number in the triangle"],
      "not": ["what is plastic made"],
      "answers": ["The number in the triangle tells you the type of plastic, not that it's recyclable. 1 (PET, drink "
                  "bottles) and 2 (HDPE, milk jugs, detergent bottles) are recycled almost everywhere, 5 (PP, yogurt "
