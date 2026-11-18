@@ -261,7 +261,8 @@ ENTRIES = [
               ["cancel*", "delay*", "grounded", "too windy", "how windy", "safe", "safely", "what speed",
                "how strong", "limit*", "dangerous", "can", "will", "affect*", "still"]],
      "not": _FLY_NOT + ["turbulence", "storm", "storms", "thunderstorm*", "lightning", "hurricane*", "typhoon*",
-                        "wind tunnel*", "jet lag", "jet stream", "tailwind*", "faster", "shorter"],
+                        "wind tunnel*", "jet lag", "jet stream", "tailwind*", "faster", "shorter", "wind chime*",
+                        "wind instrument*", "instrument*", "wind down", "unwind", "wind up", "windbreaker*"],
      "answers": ["Airliners take off and land in strong winds all the time; what limits them is the crosswind "
                  "across the runway. Most can handle about 30 to 40 knots (35 to 45 mph) of crosswind, and "
                  "airports switch to runways facing into the wind, so cancellations usually start only when "
@@ -358,7 +359,8 @@ ENTRIES = [
              "reliable snow", "snowiest", "enough snow", "powder"],
      "also": [["ski", "skiing", "snowboard*", "ski trip*", "ski holiday*", "ski resort*", "slopes", "ski season"]],
      "not": ["learn", "lessons", "beginner", "wear", "pack", "boots", "make their own", "snowmaking",
-             "artificial", "fake snow", "man made", "gear", "jacket", "cheap", "budget"],
+             "artificial", "fake snow", "man made", "gear", "jacket", "cheap", "budget", "time of day",
+             "morning", "afternoon", "buy", "buying"],
      "answers": [_ski_snow],
      "ask": ""},
 
@@ -392,12 +394,12 @@ ENTRIES = [
      "ask": ""},
 
     {"id": "weather.wind.rip_currents",
-     "any": ["rip current*", "rip tide*", "riptide*", "undertow", "caught in a rip", "rips", "rip"],
+     "any": ["rip current*", "rip tide*", "riptide*", "undertow", "caught in a rip"],
      "also": [["spot", "spotting", "see", "identify", "recogni*", "look like", "looks like", "signs", "sign",
-               "caught", "escape", "get out", "survive", "what to do", "what do i do", "swim", "swimming",
-               "beach", "ocean", "sea", "waves", "dangerous", "safe", "how", "why", "what", "kids", "surf*"]],
-     "not": ["jeans", "pants", "shirt", "rip off", "ripped", "torn", "tear", "rest in peace", "rip my",
-             "rip it", "rip up"],
+               "caught", "escape", "get out", "survive", "what to do", "what do i do", "dangerous", "safe", "how",
+               "why", "what", "tell", "avoid"],
+              ["current", "currents", "riptide", "riptides", "tide", "tides", "undertow", "beach", "ocean", "sea",
+               "waves", "swim", "swimming", "surf*", "water", "lifeguard*"]],
      "answers": ["Look for a gap in the line of breaking waves: a narrow strip of darker, calmer-looking water, "
                  "often with foam, seaweed or sandy water moving straight out to sea. If one pulls you out, "
                  "don't swim against it; float to save energy, swim parallel to the beach until it lets go, "
@@ -447,9 +449,9 @@ ENTRIES = [
      "ask": ""},
 
     {"id": "weather.storms.swim_in_thunder",
-     "any": ["swim", "swimming", "pool", "lake", "in the water", "ocean", "beach", "surf", "surfing", "boat",
-             "boating", "kayak*", "paddleboard*", "paddle board*", "fishing", "hot tub", "jacuzzi"],
-     "also": [["thunder", "thunderstorm*", "lightning", "electrical storm*", "storm", "storms", "stormy"],
+     "any": ["swim", "swimming", "swimmer*", "pool", "in the water", "in the lake", "in the ocean", "in the sea",
+             "surf", "surfing", "hot tub", "jacuzzi"],
+     "also": [["thunder", "thunderstorm*", "lightning", "electrical storm*"],
               ["safe", "safely", "ok", "okay", "should", "dangerous", "danger", "can", "get out", "risky",
                "allowed", "why", "out of the water", "wait", "how long"]],
      "not": ["dog", "dogs", "pool cover", "pool party", "after the storm", "storm drain*", "flood*", "hurricane*",

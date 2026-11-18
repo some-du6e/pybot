@@ -74,6 +74,11 @@ MISSES = [
     ("What should I wear in the fall?", "weather.seasons.autumn_outings"),
     ("Is it safe to swim right after eating?", "weather.storms.swim_in_thunder"),
     ("When should I take ski lessons?", "weather.snow.ski_snow_timing"),
+    ("RIP to my old phone, what should I buy next?", "weather.wind.rip_currents"),
+    ("Can I bring a wind chime on my flight?", "weather.wind.flight_limits"),
+    ("Should I cancel our beach day if a storm is coming?", "weather.storms.swim_in_thunder"),
+    ("Can I go fishing on the lake after a storm?", "weather.storms.swim_in_thunder"),
+    ("What's the best time of day to ski?", "weather.snow.ski_snow_timing"),
 ]
 
 
