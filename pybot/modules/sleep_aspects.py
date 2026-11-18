@@ -44,7 +44,9 @@ def _rx(body):
 
 # The message is about the user's own sleep: one of these somewhere in it.
 SLEEP = _rx(r"sleep|sleeps|sleeping|slept|asleep|sleepy|sleepless\w*|sleepiness|insomnia\w*|bedtimes?|bed time"
-            r"|(?:in|into|to|before|from|out of|my|go to|get to|going to) bed|naps?|napping|napped|snor\w*|melatonin|jet ?lag\w*"
+            r"|(?:in|into|to|before|from|out of|my|go to|get to|going to) bed|naps?|napping|napped|snor\w*|melatonin"
+            r"|ambien|zolpidem|unisom|zzzquil|lunesta|doxylamine|narcolep\w*"
+            r"|(?:nod|nods|nodded|nodding|doze|dozes|dozed|dozing) off|jet ?lag\w*"
             r"|wake|wakes|waking|woke|awake|groggy|grogginess|nightmares?"
             r"|night shifts?|stay up|staying up|stayed up|snooz\w*|bruxism|grind(?:ing)? (?:my |his |her |their )?teeth"
             r"|clench(?:ing)? (?:my |his |her |their )?(?:teeth|jaw)|jaw clench\w*|night ?guards?"
@@ -92,6 +94,7 @@ NOT = _rx(r"bab(?:y|ies)|newborns?|infants?|toddlers?|kids?|child|children|son|d
 _EXTRA_VAGUE = frozenset("""advice tips tip ideas idea suggestions suggestion help helps recommend recommendations
     suggest happen happens happening reason reasons cause causes causing normal okay ok fine anything something else
     do doing done about think know knows tell way ways deal fix solve stop better improve thing things true truth right
+    common usual typical unusual weird strange odd
     correct really real accurate case connection link linked related relationship correlation
     bad unhealthy harmful dangerous problem problems serious
     sleep sleeping asleep through supposed still well recover recovery cope manage survive function
@@ -128,6 +131,10 @@ _AFFECT = _rx(r"affect\w*|impact\w*|influenc\w*|to do with|linked|connection|con
               r"|correlation|make a difference")
 _BLAME = _rx(r"caus\w*|because|reason|reasons|blame|behind|responsible|why|keep\w* me|keeps? (?:me )?(?:up|awake)"
              r"|stop\w* me|make\w* (?:it )?(?:hard\w*|difficult|worse)|the culprit")
+# "Do older people need less sleep?" asks about a group's need, not about cutting back ("Can I train myself
+# to need less sleep?" still is)
+_NEED = _rx(r"(?:people|adults|men|women|males|females|teens|teenagers|kids|children|seniors|athletes|we|they"
+            r"|you) (?:\w+ ){0,2}(?:need|needs|require|requires) (?:\w+ ){0,2}(?:less|fewer|more)")
 _POS = _rx(r"help\w*|good|better|improve\w*|benefi\w*|okay|ok|fine|alright|all right|safe|healthy|work|works"
            r"|worth|recommend\w*|try|a good idea|effective|useful")
 _WORRY = _rx(r"worr\w*|concern\w*")
@@ -177,8 +184,9 @@ _CHAINS = {
     "what": ("what",),
     "best": ("what", "amount", "tip"),
     "tip": ("tip",),
+    "choice": (),  # "Is it better to wake up to music or a beep?": only keyed cells tagged "choice" answer
 }
-_NOT_WHAT = frozenset(k for k in _CHAINS if k != "what")
+_NOT_WHAT = frozenset(k for k in _CHAINS if k not in ("what", "choice"))  # choices are opt-in
 _YESNO_ASKS = frozenset(("normal", "quit", "neg", "affect", "blame", "pos", "plain"))
 # "Does it help or hurt?", "Is that good or bad for my sleep?": an effect ask, not a choice
 _BOTH = _rx(r"(?:help\w*|good|better|benefi\w*) or (?:hurt\w*|harm\w*|bad|worse|hinder\w*)"
@@ -270,7 +278,7 @@ def intent(turn, focus):
             return "affect"
         if _WORRY.search(core):
             return "neg"    # "Should I be worried?" asks whether it's bad, not for permission
-        if _QUIT.search(core):
+        if _QUIT.search(core) and not _NEED.search(core):
             return "quit"   # "Would cutting out caffeine help?" is about giving it up, not taking it
         if _NEG.search(core):
             return "neg"
@@ -297,7 +305,8 @@ class SleepAspects(object):
             lag wake wakes waking woke awake tired tiredness exhausted drowsy groggy grogginess nightmare nightmares
             night shift shifts stay staying stayed snooze snoozing bruxism grind grinding racing evening evenings
             pee clock circadian toss tossing sleeper sleepers alarm alarms bedroom bedrooms morning owl owls
-            chronotype chronotypes riser risers nighter nighters clock clocks ambien zolpidem zopiclone eszopiclone
+            chronotype chronotypes riser risers nighter nighters clock clocks napped dozed dozing doze dozes nod
+            nods nodded nodding narcolepsy narcoleptic unisom zzzquil doxylamine ambien zolpidem zopiclone eszopiclone
             lunesta temazepam legs leg rls restless sheep clench clenching jaw guard guards sleepwalk sleepwalking
             sleepwalks sleepwalker sleeptalking""".split())
 
@@ -315,13 +324,13 @@ class SleepAspects(object):
         strong = SLEEP.search(text) is not None
         f = turn.focus or text
         if not (strong or TIRED.search(text)) or NOT.search(text) or is_live(turn) or (
-                turn.qtype == "comparison" and (" or " not in f or _choice(f))):
+                turn.qtype == "comparison" and " or " not in f):
             return None
         focus = turn.focus or text
         kind = intent(turn, focus)
         listy = turn.qtype == "list" or _LISTY.search(focus) is not None
-        if kind in _YESNO_ASKS and _choice(focus):
-            return None  # "Should I nap or go to bed early?" is a choice, not a verdict
+        if (kind in _YESNO_ASKS or turn.qtype == "comparison") and _choice(focus):
+            kind = "choice"  # "Should I nap or go to bed early?" is a choice, not a verdict
         rest = text.replace(focus, " ") if focus != text else ""
         vague = bool(rest) and _vague(focus)
         rows = [r for r in self._rows if strong or r.tired]

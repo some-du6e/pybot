@@ -34,7 +34,7 @@ Keep each answer under about 300 characters and lead with the direct answer.
 WHEN = r"when|what time|how (?:late|early|soon)|how long before|how many (?:hours|minutes) before|cut ?off|stop"
 
 # Every kind of ask: the alarm cells on sleep.morning answer "What's the least annoying alarm tone?" too.
-ALARM = ("neg", "pos", "plain", "normal", "affect", "blame", "quit", "why", "tip", "best", "what")
+ALARM = ("neg", "pos", "plain", "normal", "affect", "blame", "quit", "why", "tip", "best", "what", "choice")
 
 # Someone else reporting the user's own sleep: "My wife says I stop breathing", "My roommate told me I sleepwalk"
 REPORTER = (r"(?:partner|husband|wife|boyfriend|girlfriend|spouse|fianc\w*|roommate|mum|mom|dad|mother|father|sister"
@@ -162,11 +162,13 @@ ASPECTS = [
                 "with either alone. Do it before about 2 p.m. so it doesn't touch your night sleep."),
                (r"(?:as soon as|right after|straight after|right when|the (?:minute|moment|second)) (?:i |you )?"
                 r"(?:wake|get up|getting up|waking)"
-                r"|(?:on|upon) waking|first thing in the morning|before breakfast",
+                r"|(?:on|upon) waking|first thing in the morning|before breakfast|morning (?:coffee|cup)"
+                r"|(?:wait|delay\w*) (?:\w+ ){0,4}(?:after (?:i |you )?(?:wake|waking)|before (?:my |your |the )?(?:first )?"
+                r"(?:coffee|cup))",
                 "A morning coffee won't hurt your sleep, since it's cleared long before bedtime. Some people feel "
                 "steadier if they wait until they've had water and some daylight, about an hour after waking, but the "
                 "evidence for waiting is thin, so go with what suits you and keep the last cup before about 2 p.m.",
-                ("pos", "plain", "neg", "normal", "cause", "tip", "best", "amount"))],
+                ("pos", "plain", "neg", "normal", "cause", "tip", "best", "amount", "choice"))],
      "yes": "Quite possibly: caffeine blocks the chemical that makes you feel sleepy, and about half of it is still "
             "in your body 5 to 6 hours after a cup, so an afternoon coffee can delay sleep and make it lighter. "
             "Try stopping by noon or 2 p.m. for a week and see if it helps.",
@@ -240,7 +242,11 @@ ASPECTS = [
             r"|bedtime drinks?"
             r"|what (?:should|can|could) i drink|natural (?:remed\w*|sleep aids?|supplements?|ways|cures?)"
             r"|supplements?|home remed\w*",
-     "keyed": [(r"lavender|essential oils?",
+     "keyed": [(r"cbd|cannabidiol|cannabis|marijuana|weed|thc|edibles?|gumm(?:y|ies) (?:with|containing) cbd",
+                "The evidence is thin: a few small studies suggest CBD can ease anxiety and help some people sleep, "
+                "but doses vary a lot, products are loosely regulated and it can interact with other medicines. THC "
+                "makes you drowsy but cuts REM sleep, so it's no long-term fix; check with a doctor first."),
+               (r"lavender|essential oils?",
                 "Lavender has some evidence behind it: a few drops on your pillow or in a diffuser seems to help "
                 "people relax and sleep a little better. It's gentle and cheap, so it's worth trying alongside a "
                 "regular bedtime and a dark, cool room.", ("pos", "plain", "cause", "tip", "why", "best")),
@@ -427,7 +433,8 @@ ASPECTS = [
      # light alarms are sleep.morning's, the clock change sleep.seasons's
      "ask": r"(?:lights?|lighting|lamps?) (?:on|off)|night ?lights?|street ?lights?|blackout|curtains?|blinds"
             r"|eye ?masks?|sleep(?:ing)? masks?|too bright|bright (?:room|light|lights)|(?:dark|darker|darkness)"
-            r"|light in (?:my|the) (?:room|bedroom)|morning (?:light|sun)|sunrise|sunlight|daylight|light exposure",
+            r"|light in (?:my|the) (?:room|bedroom)|morning (?:light|sun)|sunrise|sunlight|daylight|light exposure"
+            r"|(?:still )?(?:light|bright) (?:out|outside)|so bright|(?:light|bright) (?:evenings|nights)",
      "keyed": [(r"(?:sleep|sleeping|leave|leaving|keep|keeping|with) (?:the |a )?(?:lights?|lamp) on|lights? on",
                 "It's better to sleep in the dark: even dim light can delay melatonin and keep your sleep lighter. "
                 "If you need some light, use a dim, warm night light low down, away from your eyes, rather than "
@@ -682,7 +689,8 @@ ASPECTS = [
 
     {"id": "sleep.restless_legs", "kind": "harm",
      "ask": r"restless legs?(?: syndrome)?|rls|willis ekbom|(?:creepy|crawly|crawling|tingl\w*|twitchy|jumpy|jittery"
-            r"|fidgety|buzzing) (?:\w+ ){0,3}legs?|legs? (?:\w+ ){0,5}(?:creepy|crawly|crawling|tingl\w*"
+            r"|fidgety|buzzing|itchy) (?:\w+ ){0,3}(?:legs?|calf|calves|thighs?|feet)"
+            r"|(?:legs?|calf|calves|thighs?) (?:\w+ ){0,5}(?:creepy|crawly|crawling|tingl\w*"
             r"|twitch\w*|jump\w*|jitter\w*|fidget\w*|buzz\w*|kick\w*|jerk\w*)|urge to move (?:my |your )?legs"
             r"|kick\w* (?:my |his |her |their |your )?legs?",
      "keyed": [(r"iron|ferritin|anemi\w*|anaemi\w*",
@@ -1033,7 +1041,7 @@ ASPECTS = [
     {"id": "sleep.schedule", "kind": "help",
      "ask": r"(?:sleep|sleeping) schedules?|schedule|same time|consisten\w*|regular (?:bedtime|hours|times|schedule)"
             r"|weekends?|sleep in|sleeping in|lie ins?|body clock|internal clock|sleep pattern\w*|sleep routine"
-            r"|night owl|early bird|stay(?:ing)? up late|irregular|fix my sleep|reset my sleep|sleep debt"
+            r"|night owl|early bird|(?:stay|stays|stayed|staying) up late|irregular|fix my sleep|reset my sleep|sleep debt"
             r"|catch(?:ing)? up on sleep",
      "keyed": SHIFT_CELLS + [(r"sleep(?:ing)? in|slept in|lie ins?",
                 "Sleeping in shifts your body clock later, a kind of social jet lag, so you feel off the rest of the "
@@ -1069,6 +1077,19 @@ ASPECTS = [
                "screen-free evening speed it up.",
      "follow": "What time do you usually go to bed and get up?"},
 
+    # "An hour of sleep before midnight is worth two after": the myth, told in the context or the ask
+    {"id": "sleep.midnight_myth", "kind": "help",
+     "ask": r"(?:before|after) midnight (?:\w+ ){0,4}(?:worth|counts?|equals?|better|twice|double)"
+            r"|(?:worth|counts? (?:as|for)|equals?|as good as) (?:two|double|twice)",
+     "yes": "Not literally: no hour is worth two. There's a grain of truth, though: deep sleep comes mostly in the "
+            "first few hours, so a regular bedtime around 10 to 11 p.m. that fits your body clock tends to feel more "
+            "restful than a late or shifting one.",
+     "why": "The saying comes from deep sleep, which comes mostly in the first few hours of the night, so the "
+            "start of your sleep does the most repair. It's tied to when you fall asleep, not to the clock, so a "
+            "steady bedtime matters more than beating midnight.",
+     "tip": "Pick a bedtime that gives you 7 to 9 hours and keep it every night: deep sleep comes mostly in the "
+            "first few hours, whenever they start, so a steady schedule beats racing to bed before midnight."},
+
     {"id": "sleep.bedtime", "kind": "help",
      "amount_for": r"what time|when|bedtime|how (?:early|late)|go to (?:bed|sleep)|best time|ideal time",
      "ask": r"bedtimes?|bed time|go(?:ing)? to bed|go to sleep|going to sleep|time to (?:go to )?(?:bed|sleep)"
@@ -1081,11 +1102,6 @@ ASPECTS = [
                 "two and go to bed that much earlier too, then get outside in the morning light soon after waking. "
                 "Avoid naps and caffeine after lunch while you adjust, and keep the new times on weekends.",
                 ("tip", "best", "pos", "plain")),
-               (r"(?:before|after) midnight (?:\w+ ){0,3}(?:worth|counts?|equals?|better|twice|double)"
-                r"|(?:worth|counts? (?:as|for)|equals?) (?:two|double|twice)",
-                "Not literally: no hour is worth two. There's a grain of truth, though: deep sleep comes mostly in "
-                "the first few hours, so a regular bedtime around 10 to 11 p.m. that fits your body clock tends to "
-                "feel more restful than a late or shifting one.", ALARM),
                (r"midnight|after (?:11|12|1|2)|(?:1|2|3|12) ?(?:am|a m)|so late|too late|late bedtimes?"
                 r"|(?:go|going|went) to bed late",
                 "It's not the late hour itself that hurts but the short or irregular sleep it often brings: sleeping "
@@ -1211,8 +1227,10 @@ ASPECTS = [
                 "especially useful on dark winter mornings.", ALARM),
                (r"alarm (?:sounds?|tones?|noises?|ringtones?|songs?|music|tunes?|clocks?)|(?:sounds?|tones?|noises?"
                 r"|ringtones?|songs?|music|tunes?) (?:to wake (?:up )?to|for (?:my |an |the |a )?alarm|as (?:my |an "
-                r"|the |a )?alarm)|(?:gentle|soft|loud|quiet|gradual|natural|vibrating|harsh|annoying|beeping|musical)"
-                r" alarms?|(?:best|good|better|right|kind of|type of|sort of|which|what) alarms?|alarm (?:to use|should)",
+                r"|the |a )?alarm)|(?:gentle|soft|loud|quiet|gradual|natural|vibrating|harsh|annoying|beeping|musical"
+                r"|buzzing|blaring|ringing|music|song|radio) alarms?|(?:best|good|better|right|kind of|type of|sort of"
+                r"|which|what) alarms?|alarm (?:to use|should)|wak(?:e|ing) (?:up )?to (?:a |an |the |my |some |soft "
+                r"|gentle |loud )?(?:music|songs?|radio|beep\w*|buzz\w*|sounds?|tones?|birdsong|chimes?|nature sounds)",
                 "Choose a sound that starts soft and gets louder, like birdsong, chimes or a calm song you like: a "
                 "harsh, blaring beep jolts you awake and can leave you groggy and stressed. If you tend to sleep "
                 "through it, put the alarm across the room or add a sunrise light.", ALARM)],
@@ -1257,13 +1275,16 @@ ASPECTS = [
      "ask": r"deep sleep|deeper sleep|rem(?: sleep)?|light sleep|slow wave sleep|sleep (?:stages?|cycles?)"
             r"|stages? of sleep|(?:a|one|each|every|full) (?:sleep )?cycles?",
      "amount_for": r"how (?:long|much|many|often)|what (?:percent|percentage|portion|proportion|part)|enough",
-     "keyed": [(r"(?:minutes|hours?|hrs?|percent) (?:of )?deep sleep|deep sleep (?:of |is |was )?(?:only |just |about )?\d",
+     "keyed": [(r"(?:\d+|only|just|about|around|barely) (?:minutes|hours?|hrs?|percent) (?:of )?deep sleep"
+                r"|deep sleep (?:of |is |was )?(?:only |just |about )?\d"
+                r"|(?:watch|tracker|fitbit|oura|garmin|whoop|smart ?ring|sleep app)\w* (?:\w+ ){0,6}deep sleep",
                 "Treat tracker numbers loosely, since wrist devices estimate stages from movement and heart rate. "
                 "Adults typically get about 1 to 2 hours of deep sleep a night, roughly 15 to 20%, and less with age. "
                 "If you wake refreshed, a low reading isn't a worry; regular hours, daytime exercise and less evening "
                 "alcohol all add deep sleep."),
-               (r"(?:minutes|hours?|hrs?|percent) (?:of )?rem(?: sleep)?|rem(?: sleep)? (?:of |is |was )?(?:only |just "
-                r"|about )?\d",
+               (r"(?:\d+|only|just|about|around|barely) (?:minutes|hours?|hrs?|percent) (?:of )?rem(?: sleep)?"
+                r"|rem(?: sleep)? (?:of |is |was )?(?:only |just |about )?\d"
+                r"|(?:watch|tracker|fitbit|oura|garmin|whoop|smart ?ring|sleep app)\w* (?:\w+ ){0,6}rem",
                 "Treat tracker numbers loosely, since wrist devices estimate stages from movement and heart rate. "
                 "Adults usually spend about 20 to 25% of the night in REM, around 90 to 120 minutes over 8 hours, "
                 "mostly in the early morning, so a short night cuts it most. Evening alcohol reduces it too."),
@@ -1337,10 +1358,10 @@ ASPECTS = [
     {"id": "sleep.parasomnia", "kind": "harm",
      "ask": r"sleep ?talk\w*|talk\w* in (?:my|his|her|their|your) sleep|sleep ?walk\w*|grind\w* (?:my |his |her )?teeth"
             r"|teeth grinding|clench\w*|bruxism|twitch\w*|jerk\w*|hypnic|jolt\w* awake"
-            r"|sleep paralysis|paraly[sz]\w*|(?:can not|could not|unable to|not able to) (?:\w+ )?(?:move|speak|talk|scream)"
-            r"|frozen in (?:place|bed)|(?:weight|pressure) on (?:my |his |her )?chest",
-     "keyed": [(r"sleep paralysis|paraly[sz]\w*|(?:can not|could not|unable to|not able to) (?:\w+ )?(?:move|speak|talk"
-                r"|scream)|frozen in (?:place|bed)|(?:weight|pressure) on (?:my |his |her )?chest",
+            r"|sleep paralysis|paraly[sz]\\w*|(?:can not|could not|unable to|not able to) (?:\\w+ )?(?:move|spe"
+            r"ak|scream)(?! (?:my|the|it|our|your|his|her|bedtime|on|forward|past|house|home|out|in|to|away|back)\\b)|frozen in (?:place|bed)",
+     "keyed": [(r"sleep paralysis|paraly[sz]\w*|(?:can not|could not|unable to|not able to) (?:\w+ )?(?:move|speak"
+                r"|scream)|frozen in (?:place|bed)",
                 "That sounds like sleep paralysis: for a few seconds as you wake or drift off, your mind is awake "
                 "while your body is still in the stillness of dream sleep, sometimes with a sense of pressure or a "
                 "presence in the room. It's frightening but harmless, and it's most likely when you're short on "
@@ -1410,6 +1431,7 @@ ASPECTS = [
             "so sleep after studying helps you remember it, and even one short night hurts focus and recall."},
 
     {"id": "sleep.less_sleep", "kind": "harm",
+     "not": r"(?:than|as much as) (?:men|women|males|females|guys|girls|husbands|wives|my husband|my wife)",
      "ask": r"(?:need|needing|get by|getting by|function|functioning|survive|surviving|cope|coping|manage|thrive"
             r"|thriving|run|running|live) (?:on |with )?(?:less|little|very little|fewer hours of|only \w+ hours of) "
             r"sleep|short sleepers?|(?:train|teach|condition|get) (?:myself|my body|yourself|your body|me) to (?:sleep"

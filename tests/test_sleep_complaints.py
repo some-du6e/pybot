@@ -29,7 +29,7 @@ EXPECT = [
     # cells for asks that used to get a neighbor's answer
     ("What are the warning signs of sleep apnea?", "sleep.snoring:keyed"),
     ("I'm having trouble sleeping. What does a sleep specialist actually do?", "sleep.doctor:keyed"),
-    ("What happens at an overnight sleep study?", "sleep.doctor:keyed"),
+    ("What happens at an overnight sleep study?", "sleep.sleep_study:"),
     ("How long does it take to reset my sleep schedule after vacation?", "sleep.schedule:amount"),
     ("Should I wear socks to bed to fall asleep faster?", "sleep.temperature:keyed"),
 ]
