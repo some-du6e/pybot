@@ -1,6 +1,18 @@
+"""Cooking asks in knowledge/cooking/specifics.py and the entries fixed with it. Uses the knowledge module
+directly (a full Bot takes over 120 s under load). Invented messages, never dev prompts."""
+
 import unittest
 
-from pybot import Bot
+from pybot.core.types import Context
+from pybot.modules.knowledge import MODULE
+from pybot.understanding.normalize import make_turn
+
+
+class _Reply(object):
+    def __init__(self, found):
+        self.note = found[0].note if found else ""
+        self.text = found[0].text if found else ""
+
 
 # Invented messages (none taken from eval data) and the entry each should reach.
 ROUTES = [
@@ -53,7 +65,7 @@ NEAR_MISSES = [
 
 class CookingSpecificsTest(unittest.TestCase):
     def ask(self, msg):
-        return Bot(seed=3).respond(msg)
+        return _Reply(MODULE.propose(make_turn(msg), Context(3, {}, [])))
 
     def test_routes(self):
         for msg, entry in ROUTES:
