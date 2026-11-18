@@ -108,6 +108,14 @@ class HomeNarrowAsksTest(unittest.TestCase):
         self.avoids("home.furniture.outdoor_materials_weather", ["Which is better for a kitchen table, wood or metal?"])
         self.avoids("home.mattress.back_pain", ["My lower back hurts when I get out of bed. What stretches help?"])
 
+    def test_roommates_and_dim_rooms(self):
+        self.lands("home.clean.roommate_chores", [
+            "My flatmates never do the dishes. How do we share the cleaning fairly?"])
+        self.avoids("home.clean.roommate_chores", ["How should my roommate and I split the rent?"])
+        self.lands("home.furnish.dim_at_night", [
+            "Our bedroom is so dim in the evenings with just the ceiling light. How can we brighten it?"])
+        self.avoids("home.furnish.dim_at_night", ["What night light is best for a baby's room?"])
+
     def test_context_fixes(self):
         self.lands("home.garden.shade", ["Our yard only gets two or three hours of sunlight. What can I grow?"])
         self.avoids("home.garden.shade", ["My garden gets 8 hours of sun. What should I plant?"])

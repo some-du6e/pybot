@@ -259,4 +259,29 @@ ENTRIES = [
                  "a scrub brush) in each bathroom or one per floor, so you carry it room to room. Store backups and big "
                  "bottles together in one spot, like a pull-out bin under the kitchen sink with a tension rod to hang "
                  "spray bottles, and keep bleach and anything toxic up high."]},
+    {"id": "home.clean.roommate_chores",
+     "any": ["roommate", "roommates", "flatmate", "flatmates", "housemate", "housemates", "roomie", "roomies"],
+     "also": [["chore", "chores", "cleaning", "clean", "dishes", "tidy", "mess", "messy", "rota", "cleaning schedule",
+               "fair", "fairly", "split", "share the", "bathroom", "trash", "garbage"]],
+     "not": ["rent", "bills", "utilities", "groceries", "lease", "deposit", "move out", "moving out", "noise", "loud",
+             "boyfriend", "girlfriend", "party", "parties", "guests", "food", "steal*", "find a roommate"],
+     "ask": "How many of you share the place?",
+     "answers": ["List every chore and how often it needs doing, then rotate them weekly on a shared chart or a free app "
+                 "like Tody or OurHome, so nobody is stuck with the bathroom every time. Agree on what done means up "
+                 "front, like dishes washed by bedtime and trash out the night before pickup, and hold a five-minute "
+                 "check-in each month to swap jobs that aren't working."]},
+    {"id": "home.furnish.dim_at_night",
+     "any": ["at night", "in the evening", "in the evenings", "evenings", "after dark", "overhead light",
+             "ceiling light", "one light", "only light", "main light", "the overhead"],
+     "also": [["dim", "dark", "gloomy", "dull", "not bright enough", "not enough light", "brighten", "brighter",
+               "too dark"],
+              ["living room", "room", "bedroom", "lounge", "den", "family room", "apartment", "flat", "kitchen",
+               "basement", "home"]],
+     "not": ["sleep", "sleeping", "melatonin", "screen", "phone", "outside", "outdoor", "outdoors", "yard", "garden",
+             "street", "porch", "driveway", "car", "driving", "plants", "eyes", "migraine", "scared", "afraid",
+             "fear", "baby", "nursery", "night light"],
+     "answers": ["One overhead light leaves the corners dark, so add lamps at different heights: a floor lamp in the "
+                 "darkest corner (an uplighter that bounces light off the ceiling spreads it best), a table lamp or two "
+                 "by the sofa, and warm white LED bulbs around 2700 K with at least 800 lumens each. A brighter ceiling "
+                 "fixture on a dimmer gives you both bright and cozy."]},
 ]

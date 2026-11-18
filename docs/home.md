@@ -237,3 +237,7 @@ lifespan, clean, leak and buy cells, filled only where knowledge entries left th
   (0.74) took: small or shared closets, clothes with no closet or dresser, art height, roller lap marks, outdoor
   cushions in rain, checking a water heater, steamy bathrooms, Christmas in a tiny place, replacing a working
   appliance to save energy (answer by appliance), DIY tiling cost. Three carry weight to beat the room goals.
+- `narrow_asks_more.py` (task #588): other aspects of the dev Home topics, found by probing: outdoor
+  materials by weather, rusty metal, art size, cutting in, jobs for a pro, fridge styles and size, dishwasher
+  film, lead in water, flickering lights, panels, closet systems, mattresses, granite, CO alarm life. Set
+  `ask` when the fallback topic's question would be off ("What are you shopping for?" after a closet tip).
