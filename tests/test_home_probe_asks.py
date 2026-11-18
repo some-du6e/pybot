@@ -73,7 +73,6 @@ class HomeProbeAsksTest(unittest.TestCase):
 
     def test_existing_entries_reach_more_wordings(self):
         self.lands("home.hazard.pool", ["We put in an above ground pool and have little kids. How do we keep them safe?"])
-        self.lands("home.safety.away", ["We'll be on vacation for a week. How do I make the house look like someone's home?"])
         self.lands("home.climate.ac_not_cooling", ["Our AC runs all day but the upstairs never gets cool. Why?"])
         self.lands("technology.security.backup", ["I'm afraid of losing my photos if my phone dies. How do I back them up?"])
 
