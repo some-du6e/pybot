@@ -35,6 +35,7 @@ _ASK = re.compile(r"\b(?:enough|too (?:much|many|little|few|long|short)|okay|ok|
 _SLEEP = re.compile(r"\b(?:sleep\w*|slept|asleep|bed|bedtime|nap|night|nights)\b", re.I)
 _HOURS = re.compile(_N + r"(?: and a half| and half|\.5)? ?(?:hours?|hrs?|h)\b", re.I)
 _HALF = re.compile(r"and (?:a )?half|\.5", re.I)
+_NAP = re.compile(r"\b(?:nap|naps|napping|napped|siestas?|doze|dozing)\b", re.I)
 _BARE = re.compile(r"\b(?:sleep|sleeps|slept|sleeping|get|getting) (?:only |about |around |roughly |maybe |just |like )?"
                    + _N + r"( and a half)?(?: (?:a night|each night|every night|per night|on weeknights|most nights))?"
                    r"(?= ?(?:[.,;!?]|and |but |$|a night|each night|every night|per night))", re.I)
@@ -97,6 +98,9 @@ def sleep_hours(raw):
     for m in _HOURS.finditer(raw):
         # "I work 10 hours and sleep 6": the amount next to a sleep word, not after a work word
         if _OTHER.search(raw[max(0, m.start() - 16):m.start()]):
+            continue
+        # "I nap for two hours every afternoon": a nap's length, not the night's sleep
+        if _NAP.search(raw[max(0, m.start() - 20):m.end() + 12]):
             continue
         if _SLEEP.search(raw[max(0, m.start() - 30):m.end() + 30]):
             h = _num(m.group(1)) + (0.5 if _HALF.search(m.group(0)) else 0)

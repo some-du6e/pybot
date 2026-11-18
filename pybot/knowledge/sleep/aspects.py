@@ -641,7 +641,7 @@ ASPECTS = [
             "separate rooms on bad nights is perfectly normal."},
 
     {"id": "sleep.stress", "kind": "harm",
-     "ask": r"stress|stressed|stressful|anxiety|anxious|worries|worrying|overthink\w*|racing thoughts"
+     "ask": r"stress|stressed|stressful|anxiety|anxious|worries|worrying|overthink\w*|racing thoughts|nerves|nervous"
             r"|(?<!should i )(?<!should i be )(?<!need to )(?<!anything to )(?<!something to )(?:worry|worried)"
             r"|(?:mind|thoughts|brain|head) (?:\w+ ){0,2}(?:racing|races|race)\b"
             r"|can not (?:stop|switch off|turn off|shut off) (?:thinking|my (?:mind|brain|thoughts))|busy mind"
@@ -788,6 +788,11 @@ ASPECTS = [
      "ask": r"my age|age|ages|older|getting old|old age|ageing|aging|elderly|seniors?|retire\w*|over (?:40|50|60|65|70)"
             r"|in (?:my|your|their) (?:40s|50s|60s|70s|80s|forties|fifties|sixties|seventies|eighties)"
             r"|(?:4|5|6|7|8)\d years? old|i am (?:4|5|6|7|8)\d",
+     "keyed": [(r"need\w* (?:\w+ ){0,2}less sleep|less sleep (?:as|when|once) (?:you|we|people|they) (?:age|get older)"
+                r"|sleep (?:need|needs) (?:drop|go down|decrease|shrink)\w*",
+                "Not really: the need drops only a little, and most people over 65 still do best with 7 to 8 hours. "
+                "What changes is the sleep itself: it gets lighter and more broken and the body clock shifts earlier, "
+                "so older people often get less sleep than they need.", ALARM)],
      "yes": "It could well be: from middle age on, most people get less deep sleep, wake more often in the night and "
             "find their body clock shifting earlier, so they get sleepy early and wake before dawn. Morning "
             "daylight, staying active and less caffeine and alcohol help.",
@@ -874,7 +879,7 @@ ASPECTS = [
 
     {"id": "sleep.naps", "kind": "help",
      "amount_for": r"how long|how many minutes|length|when|what time|best time|how late",
-     "ask": r"naps?|napping|power nap\w*|siestas?|doz(?:e|ing) off",
+     "ask": r"naps?|napping|napped|power nap\w*|siestas?|doz(?:e|ing) off",
      "keyed": [(r"(?:[4-9]|1[01])(?: \d\d)? ?(?:pm|p m)|(?:at|around|after|past) (?:[4-9]|four|five|six|seven|eight)"
                 r"(?! hours?| minutes?| mins?)(?: o clock)?|late (?:afternoon|in the day|in the evening)|in the evening"
                 r"|evening naps?|after (?:work|dinner|school)|late naps?",
@@ -917,6 +922,11 @@ ASPECTS = [
      "follow": "How are you sleeping at night?"},
 
     {"id": "sleep.routine", "kind": "help",
+     "amount_for": r"how long (?:\w+ ){0,4}(?:routine|ritual|wind(?:ing)? down)|how (?:much time|many minutes)"
+                   r" (?:\w+ ){0,4}(?:routine|ritual|wind(?:ing)? down)",
+     "amount": "About 30 to 60 minutes is enough: start at the same time each night, dim the lights and put screens "
+               "away, then do one or two calm things, like a warm shower, reading or gentle stretching. Keeping the "
+               "same order matters more than the length.",
      "ask": r"(?:bedtime|night|nightly|nighttime|night time|evening|sleep|pre sleep|before bed|wind down) "
             r"(?:routines?|rituals?|habits?)|routines? (?:before|for) (?:bed|sleep)|wind(?:ing)? down"
             r"|relax\w* before bed|sleep hygiene|(?<!long )(?<!minutes )(?<!hours )(?<!hour )before bed|10 3 2 1 0",
@@ -1071,6 +1081,11 @@ ASPECTS = [
                 "two and go to bed that much earlier too, then get outside in the morning light soon after waking. "
                 "Avoid naps and caffeine after lunch while you adjust, and keep the new times on weekends.",
                 ("tip", "best", "pos", "plain")),
+               (r"(?:before|after) midnight (?:\w+ ){0,3}(?:worth|counts?|equals?|better|twice|double)"
+                r"|(?:worth|counts? (?:as|for)|equals?) (?:two|double|twice)",
+                "Not literally: no hour is worth two. There's a grain of truth, though: deep sleep comes mostly in "
+                "the first few hours, so a regular bedtime around 10 to 11 p.m. that fits your body clock tends to "
+                "feel more restful than a late or shifting one.", ALARM),
                (r"midnight|after (?:11|12|1|2)|(?:1|2|3|12) ?(?:am|a m)|so late|too late|late bedtimes?"
                 r"|(?:go|going|went) to bed late",
                 "It's not the late hour itself that hurts but the short or irregular sleep it often brings: sleeping "
@@ -1321,8 +1336,16 @@ ASPECTS = [
     # ---- odd things at night
     {"id": "sleep.parasomnia", "kind": "harm",
      "ask": r"sleep ?talk\w*|talk\w* in (?:my|his|her|their|your) sleep|sleep ?walk\w*|grind\w* (?:my |his |her )?teeth"
-            r"|teeth grinding|clench\w*|bruxism|twitch\w*|jerk\w*|hypnic|jolt\w* awake",
-     "keyed": [(r"grind\w*|clench\w*|bruxism",
+            r"|teeth grinding|clench\w*|bruxism|twitch\w*|jerk\w*|hypnic|jolt\w* awake"
+            r"|sleep paralysis|paraly[sz]\w*|(?:can not|could not|unable to|not able to) (?:\w+ )?(?:move|speak|talk|scream)"
+            r"|frozen in (?:place|bed)|(?:weight|pressure) on (?:my |his |her )?chest",
+     "keyed": [(r"sleep paralysis|paraly[sz]\w*|(?:can not|could not|unable to|not able to) (?:\w+ )?(?:move|speak|talk"
+                r"|scream)|frozen in (?:place|bed)|(?:weight|pressure) on (?:my |his |her )?chest",
+                "That sounds like sleep paralysis: for a few seconds as you wake or drift off, your mind is awake "
+                "while your body is still in the stillness of dream sleep, sometimes with a sense of pressure or a "
+                "presence in the room. It's frightening but harmless, and it's most likely when you're short on "
+                "sleep, stressed or sleeping on your back.", ALARM),
+               (r"grind\w*|clench\w*|bruxism",
                 "Grinding at night is common and often linked to stress, alcohol, caffeine or sleep apnea. A dentist "
                 "can fit a night guard to protect your teeth, and winding down before bed and cutting evening "
                 "caffeine and alcohol help."),

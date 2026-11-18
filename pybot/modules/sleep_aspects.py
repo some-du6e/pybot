@@ -31,6 +31,10 @@ from . import enough, follow_up
 SCORE_ASK = 0.72
 SCORE_CONTEXT = 0.62
 SCORE_LIST = 0.45  # a list ask on a "lists": False row: below the examples lists (0.52+), above the catch-all
+# The ask names something no row knows ("Is it genetic?", "Could low iron be the cause?") after a context sentence
+# that names a row ("My legs twitch all night."): that row's answer, above the fallbacks (0.01 to 0.05) and below
+# every topical answer, so another module that knows the new aspect still wins.
+SCORE_LAST = 0.25
 
 
 def _rx(body):
@@ -40,7 +44,7 @@ def _rx(body):
 
 # The message is about the user's own sleep: one of these somewhere in it.
 SLEEP = _rx(r"sleep|sleeps|sleeping|slept|asleep|sleepy|sleepless\w*|sleepiness|insomnia\w*|bedtimes?|bed time"
-            r"|(?:in|into|to|before|from|out of|my|go to|get to|going to) bed|naps?|napping|snor\w*|melatonin|jet ?lag\w*"
+            r"|(?:in|into|to|before|from|out of|my|go to|get to|going to) bed|naps?|napping|napped|snor\w*|melatonin|jet ?lag\w*"
             r"|wake|wakes|waking|woke|awake|groggy|grogginess|nightmares?"
             r"|night shifts?|stay up|staying up|stayed up|snooz\w*|bruxism|grind(?:ing)? (?:my |his |her |their )?teeth"
             r"|clench(?:ing)? (?:my |his |her |their )?(?:teeth|jaw)|jaw clench\w*|night ?guards?"
@@ -87,7 +91,7 @@ NOT = _rx(r"bab(?:y|ies)|newborns?|infants?|toddlers?|kids?|child|children|son|d
 # Ask clauses that name nothing of their own: the aspect may come from the context.
 _EXTRA_VAGUE = frozenset("""advice tips tip ideas idea suggestions suggestion help helps recommend recommendations
     suggest happen happens happening reason reasons cause causes causing normal okay ok fine anything something else
-    do doing done about think know knows tell way ways deal fix solve stop better improve thing things true right
+    do doing done about think know knows tell way ways deal fix solve stop better improve thing things true truth right
     correct really real accurate case connection link linked related relationship correlation
     bad unhealthy harmful dangerous problem problems serious
     sleep sleeping asleep through supposed still well recover recovery cope manage survive function
@@ -181,8 +185,13 @@ _BOTH = _rx(r"(?:help\w*|good|better|benefi\w*) or (?:hurt\w*|harm\w*|bad|worse|
             r"|(?:hurt\w*|harm\w*|bad|worse) or (?:help\w*|good|better)")
 _CHOICE = re.compile(r" or (?!not(?: |$)|no(?: |$)|so(?: |$)|off(?: |$)|(?:should i |do i )?(?:just )?wait\b|(?:leave|take|keep) (?:it |them )?off\b|should (?:i|we) (?:be )?(?:worr\w*|concerned|see|call"
                      r"|talk|get|check|ask)|(?:should (?:i|we) )?(?:try |do |use )?(?:something|anything) (?:else|different)"
-                     r"|(?:is|are) (?:it|that|this|there) (?:something|anything) )"
-                     r"| than ")
+                     r"|(?:is|are) (?:it|that|this|there) (?:something|anything) "
+                     # "Does counting sheep work, or is that just an old saying?" is a yes/no ask
+                     r"|(?:is|are|was) (?:it|that|this|they|those|these) (?:just |all |only |really |simply |more of )?"
+                     r"(?:a |an )?(?:myths?|old wives|old saying|saying|placebo|hype|gimmicks?|marketing|scams?"
+                     r"|in (?:my|your) head|made up|nonsense|exaggerat\w*|overrated|urban legends?))"
+                     # "Do women need more sleep than men?" asks about a claim, not a choice
+                     r"|(?<!more sleep)(?<!less sleep) than ")
 
 
 class _Row(object):
@@ -338,6 +347,26 @@ class SleepAspects(object):
                         if listy and not row.lists and kind == "tip":
                             score = SCORE_LIST
                         return row, found[0], found[1], score
+        if rest and not any(r.rx.search(focus) for r in specific):
+            return self._last_resort(kind, text, focus, rest, specific + general)
+        return None
+
+    @staticmethod
+    def _last_resort(kind, text, focus, rest, rows):
+        """The context names a row and the ask names something new ("My legs twitch all night. Is it
+        genetic?"): a keyed cell of that row answers at the context score, else the
+        row's cell for this kind of ask at SCORE_LAST. Amount asks need their own amount cell."""
+        for row in rows:
+            if not row.rx.search(rest) or (row.not_ is not None and row.not_.search(text)):
+                continue
+            for rx, texts, kinds in row.keyed:
+                if kind in kinds and rx.search(focus):
+                    return row, "keyed", texts, SCORE_CONTEXT
+            found = row.cell(kind, text, focus)
+            if found and (kind != "amount" or found[0] == "amount"):
+                # a keyed cell fits the situation the user told ("Daylight saving always throws me off. How
+                # can I adjust faster?"), so it answers at the context score
+                return row, found[0], found[1], SCORE_CONTEXT if found[0] == "keyed" else SCORE_LAST
         return None
 
     def propose(self, turn, ctx):
