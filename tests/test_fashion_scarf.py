@@ -12,11 +12,11 @@ class ScarfPointsBackTest(unittest.TestCase):
                     "Just bought two wool scarves. What are some ways to wear them?",
                     "I'm looking for a new scarf. How should I style it with a coat?"):
             c = Bot(seed=0).respond(msg)
-            self.assertIn("Parisian knot", c.text, msg)
+            self.assertIn("Parisian loop", c.text, msg)
 
     def test_other_senses(self):
         c = Bot(seed=0).respond("My hair keeps falling in my face. Should I tie it up with a scarf?")
-        self.assertNotIn("Parisian knot", c.text)
+        self.assertNotIn("Parisian loop", c.text)
 
 
 if __name__ == "__main__":
