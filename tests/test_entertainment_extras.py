@@ -110,6 +110,8 @@ class ExtrasReachTheirEntryTest(unittest.TestCase):
             "Who was the first actor to play James Bond?",
             "How long is leftover chicken good for?",
             "Can I cancel my flight and get a refund?",
+            "How do the riders in the Tour de France win stages?",
+            "What do the different jerseys mean for riders in a cycling race?",
         ]:
             got = note(msg)
             self.assertFalse(any(k in got for k in _NEW), (msg, got))

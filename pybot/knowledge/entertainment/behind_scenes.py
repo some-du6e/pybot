@@ -11,11 +11,14 @@ _ESPORTS = ["esports", "e sports", "pro gamer*", "professional gamer*", "gaming 
 ENTRIES = [
     {"id": "ent.behind_scenes.rider",
      "any": ["rider", "riders", "tour rider*", "hospitality rider*", "technical rider*", "concert rider*"],
-     "also": [_MUSICIANS + ["tour", "tours", "touring", "concert*", "backstage", "dressing room*", "gig", "gigs",
-                            "contract*", "green room*", "m and m*", "m&m*", "venue*", "promoter*"]],
+     "also": [_MUSICIANS + ["concert*", "backstage", "dressing room*", "gig", "gigs", "contract*", "green room*",
+                            "m and m*", "m&m*", "venue*", "promoter*", "tour rider*", "hospitality rider*",
+                            "technical rider*", "concert rider*"]],
      "not": ["insurance", "policy", "policies", "bike*", "bicycle*", "horse*", "ghost", "easy rider", "switch", "swap",
              "uber", "lyft", "bus", "train", "subway", "motorcycl*", "dirt bike*", "bull rider*", "single rider*",
-             "rough rider*", "knight rider", "legislation", "bill", "congress", "senate", "ride share*", "rideshare*"],
+             "rough rider*", "knight rider", "legislation", "bill", "congress", "senate", "ride share*", "rideshare*",
+             "tour de france", "cycl*", "race", "races", "racing", "peloton", "jersey*", "giro", "vuelta", "jockey*",
+             "rodeo*", "nascar", "motogp"],
      "answers": ["A rider is the part of a performer's contract that lists what the venue or promoter has to provide. "
                  "The technical rider covers the stage, sound and lighting gear and crew, and the hospitality rider "
                  "covers the dressing room, food, drinks and towels. Van Halen famously asked for a bowl of M&Ms with "
