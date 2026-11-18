@@ -73,3 +73,16 @@ normal schedule, the optimal bedtime, bedroom tips, naps, dreams, wake-up time.
   sleepwalkers, hypnic jerks...) moved dev +0.05 and val +0.00 (commit d30948b, unmerged).
 - Tests: call the module (`MODULE.propose(make_turn(msg), Context(1, {}, []))`), not a full `Bot`; a file of
   30 full-bot replies went over the gate's 120 s test limit under load.
+
+## Task #641, second pass (sub-asks)
+
+- `_last_resort` takes a keyed cell for an amount ask only when the cell lists "amount" itself (the melatonin
+  jet-lag timing cell), so travel's "how long does jet lag last" no longer answers "how long before bed".
+- A row whose own `not` rules the message out no longer counts as named by the ask, so the context and last-resort
+  passes still run ("Since starting melatonin my dreams are wild. Is it the pills?" reaches sleep.melatonin).
+- " or will it / my body ..." after a yes/no ask is a second yes/no question, not a choice.
+- Dream THEMES rows take `cultures`: (regex, text) pairs for what cultures make of that theme (teeth, death and
+  dead relatives, snakes, flying, falling, pregnancy); a dreams.cultures ask with that theme answers from them.
+- Kids' melatonin and teens' sleep need live in `pybot/knowledge/sleep/melatonin.py` (sleep_aspects skips kids).
+- `modules/enough.py`: "hurt / harm / damage / dangerous" asks get the sleep-hours verdict (not steps or water), and
+  long-run health asks name the costs of short nights.
