@@ -33,12 +33,15 @@ ENTRIES = [
                  "are usually by the food court or guest services, and some have private Mamava pods. Department "
                  "stores like Nordstrom often have a quiet lounge too, and in the US breastfeeding in public is "
                  "legal everywhere, so you're never limited to those rooms."],
+     # Outranks the where-are-the-restrooms row (two groups, 0.67) on nursing-room asks.
+     "weight": 0.12,
      "ask": ""},
 
     {"id": "shopping.mall_map.stroller_loan",
      "any": ["stroller", "strollers", "pushchair", "pushchairs", "wheelchair", "wheelchairs", "mobility scooter",
              "mobility scooters", "electric scooter", "kiddie car", "car stroller", "motorized cart"],
-     "also": [_PLACE, ["rent", "rental", "rentals", "borrow", "loan", "loaner", "available", "provide", "provides",
+     "also": [_PLACE, ["rent", "rental", "rentals", "borrow", "loan", "loaner", "lend", "lends", "lending",
+                       "available", "provide", "provides",
                        "offer", "offers", "free", "get one", "have them", "have one", "do they have"]],
      "not": ["buy a", "best stroller", "which stroller", "fold", "travel system"],
      "answers": ["Many malls lend or rent strollers, kid-car strollers and wheelchairs at guest services, free or "

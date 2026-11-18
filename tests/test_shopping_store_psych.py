@@ -40,7 +40,7 @@ ROUTES = [
     ("Do I owe import fees on a package I ordered from Japan?", "shopping.online.customs_fees"),
     ("Is a 0% APR balance transfer worth it for my credit card debt?", "shopping.money.balance_transfer"),
     ("I used Mint for years. What's a good replacement now that it shut down?", "shopping.money.mint_gone"),
-    ("Do Dell or HP give student discounts on laptops?", "shopping.deal.student_discount"),
+    ("Can I get a student discount on a new MacBook?", "shopping.deal.student_discount"),
     ("Do websites raise the price if I keep checking a flight?", "shopping.deal.price_watching"),
     ("The blender on their registry is cheaper on another site. Can I buy it there?",
      "shopping.gift.registry_elsewhere"),
