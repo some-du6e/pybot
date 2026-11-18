@@ -1,20 +1,43 @@
 """Hats and bags (hats_bags.py), clothing and shoe fixes (fixes.py), pairings (pairings.py) and other
 angles (angles.py) in pybot/knowledge/fashion/. Every message here is invented for the test.
 
-The test asks the knowledge module alone, which loads in about a third of the time the whole bot needs,
-so it stays under the gate's test time limit on a loaded machine. The entries that must outrank other
-modules (sports takes "joggers" and running-shoe asks at 0.8) carry the weight noted in angles.py."""
+The test indexes only these four files and the fashion files whose entries compete with them (care,
+styling, outfits, fit, vintage), so it loads in a fraction of a second instead of walking every knowledge
+file, and stays under the gate's test time limit on a loaded machine. The entries that must outrank other
+modules (sports takes "joggers" and running-shoe asks at 0.8) carry the weight noted in angles.py, and
+test_outranks_other_areas checks those scores."""
 
 import unittest
 
+from pybot.core import registry
 from pybot.core.types import Context
-from pybot.modules.knowledge import MODULE as KNOWLEDGE
+from pybot.knowledge.fashion import angles, care, fit, fixes, hats_bags, outfits, pairings, styling, vintage
+from pybot.modules.knowledge import Knowledge
 from pybot.understanding.normalize import make_turn
+
+_FILES = (hats_bags, fixes, pairings, angles, care, styling, outfits, fit, vintage)
+
+
+def _index():
+    """A knowledge module over _FILES only."""
+    entries = [dict(e, source=m.__name__) for m in _FILES for e in m.ENTRIES]
+    k = Knowledge()
+    saved = registry.knowledge_entries
+    registry.knowledge_entries = lambda: entries
+    try:
+        k.warm()
+    finally:
+        registry.knowledge_entries = saved
+    return k
+
+
+_K = _index()
 
 
 def pick(msg):
-    found = KNOWLEDGE.propose(make_turn(msg), Context(1, {}, []))
+    found = _K.propose(make_turn(msg), Context(1, {}, []))
     return found[0] if found else None
+
 
 # (message, entry id, a word the answer must contain so the right variant was picked)
 ROUTES = [
