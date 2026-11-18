@@ -79,7 +79,10 @@ ENTRIES = [
     {"id": "hobbies.chess.piece_moves",
      "any": ["move", "moves", "moving", "movement", "movements"],
      "also": [_CHESS_PIECES],
-     "not": ["bed", "beds", "furniture", "house", "apartment", "abroad", "city", "piano", "career", "job"],
+     # Counting moves (how many to checkmate, fewest moves) asks about a game, not how each piece moves.
+     "not": ["bed", "beds", "furniture", "house", "apartment", "abroad", "city", "piano", "career", "job",
+             "how many moves", "fewest moves", "fastest checkmate", "quickest checkmate", "checkmate in",
+             "mate in", "best move", "best moves", "next move", "winning move*", "good moves"],
      "answers": ["The king moves one square in any direction, and the queen any number of squares in a straight "
                  "line or diagonal. Rooks move in straight lines, bishops diagonally, and knights in an L, two squares "
                  "one way and one to the side, jumping over pieces. Pawns move forward one square (two on their first "

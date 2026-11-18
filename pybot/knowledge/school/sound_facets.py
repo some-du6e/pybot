@@ -60,10 +60,13 @@ ENTRIES = [
              "around walls", "around obstacles", "bend around", "bends around", "through a doorway",
              "through the open door", "through an open door", "doorway", "doorways",
              "diffraction", "diffract*"],
-     "also": [["sound", "sounds", "hear", "heard", "voice", "voices", "noise", "talking", "sound waves"],
+     # "Talking" alone is not hearing ("everyone keeps talking about fusion like it's right around the
+     # corner"), and "just/right around the corner" means "soon".
+     "also": [["sound", "sounds", "hear", "heard", "voice", "voices", "noise", "sound waves"],
               ["why", "how", "how come", "what lets", "what allows", "can"]],
      "not": ["construction", "driving me", "annoying", "neighbor*", "neighbour*", "bar", "club", "party", "store",
-             "shop", "restaurant", "what can i do", "how do i", "light"],
+             "shop", "restaurant", "what can i do", "how do i", "light", "right around the corner",
+             "just around the corner", "is around the corner", "are around the corner"],
      "answers": ["Sound waves spread out and bend around corners and through doorways, which is called diffraction. "
                  "Sound waves are long, about the size of a doorway, so they curve around obstacles easily, while "
                  "light waves are tiny and travel in straight lines. That's why you can hear someone around a "

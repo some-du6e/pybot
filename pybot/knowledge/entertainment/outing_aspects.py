@@ -35,7 +35,12 @@ ENTRIES = [
      "ask": "",
      "weight": 0.15},
     {"id": "ent.outing_aspects.directing_community_theater",
-     "any": ["direct", "directing", "director", "directed"],
+     # The user is the one directing: a bare "director" is often an actor quoting one ("I got cast and the
+     # director says to cheat out"), which this answer does not fit.
+     "any": ["directing", "to direct", "direct a", "direct my", "direct our", "direct the", "direct this",
+             "i am the director", "i am a director", "be the director", "be a director", "as the director",
+             "as director", "new director", "first time director", "first time directing", "never directed",
+             "directed before", "asked me to direct"],
      "also": [["theater", "theatre", "play", "musical", "show", "production", "drama club", "school play",
                "community theater", "community theatre"],
               ["first rehearsal", "rehearsal", "rehearsals", "prepare", "preparing", "first time", "tips",

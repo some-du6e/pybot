@@ -180,8 +180,14 @@ ENTRIES = [
     # Cheaper options, for an ask that names money trouble or affordability; it outranks the price
     # entry above when both match.
     {"id": "health.help.therapy_affordable",
-     "any": ["afford", "affordable", "cheap", "cheaper", "low cost", "free", "money", "budget", "broke",
-             "sliding scale", "tight", "low income", "on a budget", "can not pay", "without insurance",
+     # Bare "tight" and "free" are feelings and idioms in therapy talk ("tight in my chest after a session",
+     # "feel free to tell my therapist"), so only their money senses count.
+     "any": ["afford", "affordable", "cheap", "cheaper", "low cost", "free therapy", "free counseling",
+             "free counselling", "free session*", "for free", "free or cheap", "free or low cost", "free options",
+             "free help", "free services", "free clinic*", "free mental health", "any free", "money", "budget",
+             "broke", "sliding scale", "money is tight", "money's tight", "money tight", "tight on money",
+             "tight on cash", "cash is tight", "budget is tight", "budget's tight", "tight budget",
+             "finances are tight", "low income", "on a budget", "can not pay", "without insurance",
              "no insurance", "uninsured", "lower cost"],
      "also": [THERAPY_WORDS],
      "not": NOT_TALK_THERAPY,
