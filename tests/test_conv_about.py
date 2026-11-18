@@ -124,7 +124,7 @@ class SecondAskTest(unittest.TestCase):
                    "Okay. What about blankets? What kind of blanket stays warmest at night?",
                    "I'm going camping in the desert next week. what kind of blanket stays warmest at night ?")
 
-    def test_x_takes_the_place_of_ones_then_there_and_he(self):
+    def test_x_takes_the_place_of_ones_then_and_there(self):
         self.check(["I need new hiking boots."], "What about sneakers? Which ones last the longest?",
                    "which sneakers last the longest ?")
         self.assertIsNone(about.second("What about when I'm traveling? How can I keep them watered then?",
@@ -135,8 +135,6 @@ class SecondAskTest(unittest.TestCase):
         self.check(["We're spending a week in Portugal."],
                    "What about the beach towns? Are there good seafood restaurants there?",
                    "are there good seafood restaurants in the beach towns ?")
-        self.check(["I'm reading about famous painters."], "What about Frida Kahlo? Where was she born?",
-                   "where was frida kahlo born ?")
 
     def test_left_alone(self):
         h = hist("What are some good board games for two players?")

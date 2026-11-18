@@ -27,6 +27,13 @@ It returns "" when nothing should change: a first turn, no "what/how about" ask,
 asks something else as well ("What about colors? Are light washes in style?"), a suggestion or
 small talk ("How about we meet at noon?", "What about you?"), an X with a pronoun (coref.py
 resolves those) and an X that names nothing ("What about now?").
+
+second(raw, history) takes the "asks something else as well" case (task #849): "What about
+dryers? Are there any specific types I should consider?" after "I'm looking for a new washing
+machine." becomes "I'm looking for a new washing machine. are there any specific types i should
+consider for dryers ?", X put in the question (as asked when it names X already, else for its
+"ones", closing "then" or place "there", else at the end) behind the earlier context sentences.
+Pronouns that coref.py or demonstrative.py resolve are left to them.
 """
 
 import re
@@ -341,10 +348,9 @@ def _merge(x, follow):
     if content and all(_stem(w) in named for w in content):
         return q + ["?"]
     bare = x[1:] if x[0] in _ARTICLES and len(x) > 1 else x
-    for w in ("ones", "he", "she", "him"):   # "is he still playing ?" after "What about LeBron James?"
-        if w in q:
-            i = q.index(w)
-            return q[:i] + (bare if w == "ones" else x) + q[i + 1:] + ["?"]
+    if "ones" in q:
+        i = q.index("ones")
+        return q[:i] + bare + q[i + 1:] + ["?"]
     if q[-1] == "then" and x[0] in _WHEN:
         return q[:-1] + x + ["?"]
     if q[-1] == "there" and q[-2] not in coref.BE:
