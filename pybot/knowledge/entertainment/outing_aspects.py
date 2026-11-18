@@ -90,8 +90,10 @@ ENTRIES = [
      "any": ["get lost", "gets lost", "got lost", "getting lost", "lost child", "lost kid*", "get separated",
              "separated", "meeting spot", "meeting point", "meeting place", "meet up spot", "wander off",
              "wanders off", "lose each other", "lose sight", "lose track"],
-     "also": [_PARK + ["crowd", "crowds", "crowded", "mall", "busy", "map"]],
-     "not": ["phone", "luggage", "bag", "wallet", "dog", "cat", "puppy"],
+     "also": [_PARK + ["crowd", "crowds", "crowded", "busy", "map"]],
+     # Malls and stores take shopping.kids.lost_at_the_mall (a park map and castle don't fit them).
+     "not": ["phone", "luggage", "bag", "wallet", "dog", "cat", "puppy", "mall", "malls", "store", "stores",
+             "supermarket", "department store", "shopping center"],
      "answers": ["Pick one big landmark on the park map, like the castle, carousel or main gate, as your meeting "
                  "spot, walk the kids past it and snap a photo so they remember it. Teach them to stay put and "
                  "find a staff member in uniform if they get lost, and write your phone number on a wristband "
