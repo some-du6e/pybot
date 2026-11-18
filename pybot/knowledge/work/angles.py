@@ -142,7 +142,9 @@ ENTRIES = [
              "get hurt", "accident*", "hazard*"],
      "also": [FACTORY, JOB],
      "not": ["food safety", "product safety", "toy", "toys", "baby", "car seat*", "factory reset", "factory settings",
-             "pets", "dog", "cat"],
+             "pets", "dog", "cat",
+             # safety gear people wear on the floor is a tech ask (tech_uses.wearables.manufacturing)
+             "wearable", "wearables", "smart glasses", "exoskeleton*"],
      "ask": "What kind of factory job are you looking at?",
      "answers": ["It can be, but most modern plants are fairly safe if you follow the rules: US manufacturing reports "
                  "about 3 injuries per 100 workers a year. The main risks are moving machinery, forklifts, lifting "

@@ -574,6 +574,14 @@ _LIST_POPULAR = re.compile(r"^(?:what|which) (?:\w+ ){0,3}(?:is|are|were|was) (?
 _GAME_CUES = frozenset("""game games match matches tournament tournaments race races meet tryout tryouts season playoffs
     playoff championship finals team teammates coach league competition sport sports athlete athletes
     referee referees refereeing umpire umpires officiating""".split())
+# Work talk that shares only "team" or "coach" with sport ("I freeze when I speak up in team meetings", "my
+# team makes rushed decisions"): the no-sport generics (game-day nerves, practice plans) skip it unless a
+# game word says it is sport after all.
+_WORK_TALK = re.compile(r"(?:^| )(?:meetings?|stand ?ups?|at work|my job|workplace|office|my boss|my manager"
+                        r"|coworkers?|co workers?|colleagues?|clients?|deadlines?|projects?|employees?|company"
+                        r"|career|emails?|promotion|performance review)(?= |$|\?)")
+_GAME_WORDS = frozenset("""game games match matches tournament tournaments race races tryout tryouts playoffs playoff
+    championship finals league referee referees umpire umpires""".split())
 # Games and matches that are not sport.
 _AVALANCHE = re.compile(r"\b(avalanche\w*|snow slides?)\b")
 _NOT_SPORT = re.compile(r"(?:^| )(?:video games?|board games?|card games?|game night|gaming|chess|poker|dating|tinder|bumble"
@@ -1312,7 +1320,8 @@ class Sports(object):
                     # Where to watch and buy tickets are specific answers, which trends' popular-TV list (0.76) took.
                     score = SCORE_CELL if aspect in ("watch", "watch_place", "tickets") else SCORE_GENERIC
                     return [Candidate(answer, score - 0.04 * inferred, self.name, "generic.%s" % aspect)]
-                if _GAME_CUES & set(turn.words) and not _NOT_SPORT.search(text) and not _CHOOSE.search(focus):
+                if (_GAME_CUES & set(turn.words) and not _NOT_SPORT.search(text) and not _CHOOSE.search(focus)
+                        and (_GAME_WORDS & set(turn.words) or not _WORK_TALK.search(text))):
                     return [Candidate(answer, SCORE_NO_SPORT, self.name, "generic.%s" % aspect)]
             return []
         if not ranked or not bare:

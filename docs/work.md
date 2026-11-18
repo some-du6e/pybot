@@ -122,6 +122,9 @@ most remaining Work losses are the task #38 topics above.
 | knowledge/work/angles.py | questioning the numbers, where to walk on a break with no park, full-time to part-time benefits, a first retail job, park and ride fees, lab dress, quiet people in meetings, factory safety, the afternoon dip, getting noticed, healthcare away from patients or around school hours, interview red flags, coworking prices, a first mentor meeting, burnout signs, remote loneliness, a bad review, how far back a resume goes, two part-time jobs, career quizzes, walking-commute shoes, active listening, working-parent guilt |
 | knowledge/work/angles_more.py | a firm email to a late supplier, remote job boards, too many hours, a first IT cert, evenings after work, interview arrival, cafe etiquette, career-change resumes, mentor vs sponsor, partial unemployment, partner time, sick days, quick healthcare training, top healthcare pay without med school, telling a boss about burnout, sore feet on standing shifts, giving availability, moving up in a store, full park and ride lots, dropping a client |
 | knowledge/entertainment/podcast_lengths.py | podcasts that fit a 10- or 15-minute slot |
+| knowledge/work/lab_asks.py | eye strain at the bench or microscope |
+| knowledge/work/job_details.py | repetitive factory work, CAPM, CompTIA A+ study time, certifications on a resume, non-profit benefits, big company to startup, servers keeping orders straight |
+| knowledge/work/commute_more.py | walking to work in winter, train delays that make you late |
 
 - Twin asks often end on a reason, not the question ("Are breaks paid? I'm working out my real hours."),
   and the trailing sentence becomes the ask clause. work.breaks.lunch_paid now lists hours
@@ -131,3 +134,14 @@ most remaining Work losses are the task #38 topics above.
 - live/places.py places.outdoors skips "no parks nearby" and work-break asks; it used to send them to AllTrails.
 - Evaluate only after `git rebase main`: on a stale base the eval counts other agents' newer merges as your
   regressions (a 20-minute-old base showed 11 val replies "worse").
+
+- Sports generics (game-day nerves, practice plans) answered work talk that shares only "team" or
+  "coach" with sport. modules/sports.py now skips them when the message has work words (_WORK_TALK) and
+  no game word (_GAME_WORDS). Named sports are unaffected.
+- work.manufacturing.safety is val-sensitive: about 7 val asks use its broad triggers. A not-list with
+  manager words, plus a manager row, made val replies worse (#728). Only device words (wearables, smart
+  glasses, exoskeletons) are excluded now; the manager row waits in task #830.
+- Not merged yet (parked/L3z-w1, commit dab89c3): desk rows (monitor height, chair, standing desk),
+  eight workday rows (decline a meeting, loud coworker, sick kid, own bias, lab notebook, clopening,
+  lunch, cafe focus), the fitness.muscle.results career not-list, introvert routing and mentor routing.
+  Rows plus the muscle not-list made 2 val replies worse (-0.081) in #728's bisect; bisect them before reuse.
