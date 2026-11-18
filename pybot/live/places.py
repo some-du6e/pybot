@@ -52,7 +52,8 @@ NEEDS = [
              r"(?:places?|spots?|somewhere) to (?:go for a walk|walk|hike|bike|run|picnic|relax|see nature|watch the sunset)"],
      "not": _HOURS + [r"amusement", r"theme parks?", r"water parks?", r"parking", r"park (?:my|the) car", r"car park",
                       r"park (?:and|n) rides?", r"park ride", r"rain(?:ing|y)?", r"weather", r"forecast\w*",
-                      r"will it (?:rain|snow|be)"],
+                      r"will it (?:rain|snow|be)", r"no (?:parks?|trails?|green ?spaces?|nature)(?: nearby| near)?",
+                      r"(?:lunch|coffee|work|short|quick) breaks?", r"(?:during|on) (?:my|a|the|our) breaks?"],
      "answers": [
          "AllTrails and your local or state park websites list parks and trails near you, with distance, difficulty "
          "and recent reviews from hikers. For a first outing, pick a well-rated loop under about 5 miles, and check "

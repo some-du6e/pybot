@@ -144,9 +144,13 @@ ENTRIES = [
     {"id": "work.breaks.lunch_paid",
      "any": ["lunch break", "lunch breaks", "meal break", "meal breaks", "lunch hour", "break time", "breaks",
              "usually paid", "paid lunch", "unpaid lunch", "paid break", "paid breaks", "unpaid break",
-             "unpaid breaks", "paid for lunch", "paid for breaks", "paid for my lunch"],
+             "unpaid breaks", "paid for lunch", "paid for breaks", "paid for my lunch", "actual hours", "my hours",
+             "paid hours", "hours i work", "real hours", "how many hours"],
+     # The ask is often a trailing reason ("I'm trying to figure out my actual hours"), so hours phrases
+     # touch it; the lunch group keeps them from firing on pay asks with no break in them.
      "also": [["paid", "unpaid", "get paid", "paid for", "pay for", "on the clock", "count toward", "counts toward",
-               "count as", "included in my hours"]],
+               "count as", "included in my hours"],
+              ["lunch", "lunches", "lunch break*", "lunch hour", "meal break*", "break", "breaks", "break time"]],
      "answers": ["Usually not: in the US a meal break of 30 minutes or more when you're fully off duty is normally "
                  "unpaid, while short rest breaks of 5 to 20 minutes are paid if your employer gives them. So a 9 to "
                  "5:30 day with an unpaid half-hour lunch is 8 paid hours. Rules vary by state and country, so check "
