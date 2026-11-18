@@ -65,7 +65,8 @@ ASPECTS = [
                r"refrigerat\w*", r"(in|on) the (fridge|refrigerator|counter|pantry)", r"leave ~out",
                r"room temperature", r"turn\w* brown", r"(from|stop\w*|prevent\w*) ~brown\w*", r"wilt\w*"]),
     ("ripe", [r"ripe", r"ripen\w*", r"ripeness", r"unripe",
-              r"(pick|choose|select|buy|find) (out )?(a |the )?(good|ripe|sweet|perfect|best) \w+"]),
+              r"(pick|picking|choose|choosing|select|selecting|buy|buying|find|finding) (out )?(a |the )?"
+              r"(good|ripe|sweet|perfect|best) \w+"]),
     ("ahead", [r"(make|prep|prepare|cook|assemble|bake) ~(ahead|in advance|the (day|night) before|beforehand)",
                r"ahead of time", r"make ahead", r"in advance"]),
     ("swap", [r"instead of" + NOT_TEXTURE, r"substitut\w*", r"replace\w*", r"replacement", r"in place of",

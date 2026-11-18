@@ -50,6 +50,13 @@ class MealAsksTest(unittest.TestCase):
             ("What does fast casual mean?", "food.eating_out.fast_casual"),
             ("Are farmers markets more expensive than grocery stores?", "food.produce.farmers_market_price"),
             ("Can I combine a store coupon and a manufacturer coupon?", "food.coupons.manufacturer_vs_store"),
+            ("My son's class is peanut free. Which granola bars are safe?", "food.granola_bars.nut_free"),
+            ("We're hosting vegetarian friends and I want something other than pasta.", "food.vegetarian.not_pasta"),
+            ("There's no fridge at my job site. What lunch can I bring?", "food.lunch.no_fridge"),
+            ("I never eat breakfast. Is that unhealthy?", "food.breakfast.skipping"),
+            ("Is it a bad idea to go grocery shopping when I'm starving?", "food.shopping.hungry"),
+            ("How much juice should my toddler drink?", "food.juice.for_kids"),
+            ("Good snacks to keep in my office drawer?", "food.snacks.desk"),
         ]
         for msg, entry in cases:
             self.assertEqual(route(msg), entry, msg)
@@ -69,6 +76,11 @@ class MealAsksTest(unittest.TestCase):
             "What's the difference between fast food and casual dining?",
             "When does the farmers market open?",
             "What is a manufacturer warranty?",
+            "My toddler skips breakfast before school. Is that bad?",
+            "Is it bad to skip breakfast before a workout?",
+            "Which apple juice is best for a toddler with constipation?",
+            "What snacks should I bring to share at the office party?",
+            "Is it okay to give my dog vegetarian food?",
         ]:
             self.assertEqual(route(msg), "", msg)
 

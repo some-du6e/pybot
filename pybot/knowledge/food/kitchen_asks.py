@@ -1,7 +1,9 @@
 """Drink, sweet and cooking asks that fell back or got a neighbouring topic: a smoothie without
 banana, smoothies made ahead, juicer combinations, tea from fresh garden herbs, snickerdoodles,
 cobbler versus crisp, tender meat and no wok for a stir-fry, burger times, grill flare-ups,
-homemade croissants and Korean rice cakes (tteokbokki).
+homemade croissants, Korean rice cakes (tteokbokki), hot chocolate from scratch, soggy French toast,
+waffles without a waffle iron, a Spanish tortilla, and cutting a mango, pineapple, watermelon or
+pomegranate (cook_items has no cutting aspect).
 
 Each entry needs the food word plus a word for the ask (an exclusion, a fix, a comparison, a
 time), so the general smoothie, tea, dessert and grilling answers keep their plain asks.
@@ -13,6 +15,10 @@ _NO_BANANA = ["without banana*", "no banana*", "not banana*", "instead of banana
               "not a fan of banana*", "without the banana*", "skip the banana*", "can not stand banana*",
               "cannot stand banana*", "except banana*", "besides banana*"]
 _STIR_FRY = ["stir fry", "stir fries", "stir fried", "stir frying", "stirfry"]
+_CUT = ["cut", "cutting", "slice", "slicing", "dice", "dicing", "peel", "peeling", "cube", "cubing", "open",
+        "opening", "prep", "prepare", "carve", "carving"]
+_NOT_CUT = ["tree*", "plant*", "grow*", "garden*", "prune", "pruning", "dog*", "cat*", "calorie*", "cut back",
+            "cut down", "cut out", "cut sugar", "juice", "smoothie*"]
 
 ENTRIES = [
     {"id": "food.smoothie.no_banana",
@@ -164,4 +170,109 @@ ENTRIES = [
                  "thick and glossy."],
      "ask": "",
      "weight": 0.15},
+
+    {"id": "food.cut.mango",
+     "any": ["mango", "mangos", "mangoes"],
+     "also": [_CUT],
+     "not": _NOT_CUT + ["lassi", "salsa", "sticky rice"],
+     "answers": ["Stand the mango on its stem end and slice down on both sides of the flat pit, about 1/4 inch "
+                 "(6 mm) from the center, to get two cheeks. Score each cheek in a grid without cutting through the "
+                 "skin, push the skin up so the cubes pop out, and slice them off, then trim the fruit left around "
+                 "the pit."],
+     "ask": "",
+     "weight": 0.15},
+
+    {"id": "food.cut.pineapple",
+     "any": ["pineapple", "pineapples"],
+     "also": [_CUT],
+     "not": _NOT_CUT + ["pizza", "upside down"],
+     "answers": ["Cut off the leafy crown and the base so it stands flat, then slice the skin away in strips from top "
+                 "to bottom, following the curve. Remove the brown eyes with the tip of a knife, quarter the fruit "
+                 "lengthwise, cut the tough core off each quarter, and slice the rest into chunks or spears."],
+     "ask": "",
+     "weight": 0.15},
+
+    {"id": "food.cut.watermelon",
+     "any": ["watermelon", "watermelons"],
+     "also": [_CUT],
+     "not": _NOT_CUT,
+     "answers": ["Wash the rind, slice off both ends so it sits flat and cut it in half crosswise. Set each half cut "
+                 "side down and slice it into 1 inch (2.5 cm) slabs, then cut those into a grid for sticks; for "
+                 "cubes, cut the rind off each slab first and dice the flesh."],
+     "ask": "",
+     "weight": 0.15},
+
+    {"id": "food.cut.avocado",
+     "any": ["avocado", "avocados"],
+     "also": [_CUT + ["pit", "pits", "stone"]],
+     "not": _NOT_CUT + ["toast", "oil", "brown*", "store", "storing", "keep", "ripe", "ripen*"],
+     "answers": ["Run a knife lengthwise around the pit, twist the halves apart, and scoop the pit out with a spoon, "
+                 "which is safer than stabbing it with the knife. Then score the flesh into slices or cubes right in "
+                 "the skin and scoop them out, or peel the skin away with your fingers if the avocado is ripe."],
+     "ask": "",
+     "weight": 0.15},
+
+    {"id": "food.cut.pomegranate",
+     "any": ["pomegranate", "pomegranates"],
+     "also": [_CUT + ["seed", "seeds", "arils", "deseed", "de seed", "get the seeds out"]],
+     "not": _NOT_CUT,
+     "answers": ["Score a shallow circle around the top and lift off the crown, then cut shallow lines down the skin "
+                 "along the white ridges and pull it apart into sections. Hold each section in a bowl of water and "
+                 "push the seeds out with your thumbs: the seeds sink and the white pith floats, so skim it off and "
+                 "drain them."],
+     "ask": "",
+     "weight": 0.15},
+
+    # The shared recipe entry skips "instead" and "without", so "from scratch instead of a mix" lands here.
+    {"id": "food.hot_chocolate.from_scratch",
+     "any": ["hot chocolate", "hot cocoa", "drinking chocolate"],
+     "also": [["from scratch", "without a mix", "without the mix", "no mix", "instead of a mix",
+               "instead of using a mix", "instead of the mix", "instead of mix", "instead of packets",
+               "instead of a packet", "instead of the packets", "without packets", "without a packet",
+               "without the packet", "real chocolate", "the real way", "proper", "not from a packet",
+               "not from a mix", "powdered mix", "store bought mix"]],
+     "not": ["dog*", "cat*", "calorie*", "vegan", "dairy free", "without milk"],
+     "answers": ["For one mug, whisk 2 tablespoons each of unsweetened cocoa and sugar with a splash of milk into a "
+                 "smooth paste in a small pan, then whisk in a cup (240 ml) of milk and heat it until steaming, "
+                 "not boiling. Stir in an ounce (30 g) of chopped dark chocolate until melted, plus a pinch of salt "
+                 "and a drop of vanilla; it's richer than any packet."],
+     "ask": "",
+     "weight": 0.15},
+
+    {"id": "food.french_toast.soggy",
+     "any": ["french toast"],
+     "also": [["soggy", "mushy", "wet", "custardy", "falls apart", "falling apart", "fall apart", "undercooked",
+               "raw in the middle", "eggy", "limp", "too soft"]],
+     "answers": ["Use thick slices of day-old bread, such as brioche or challah, or dry fresh slices in a low oven "
+                 "for 10 minutes so they soak without collapsing. Dip each slice for about 15 seconds a side in a "
+                 "custard of 1 egg per 1/4 cup (60 ml) of milk, then cook it in butter over medium, not high, heat "
+                 "for 3 to 4 minutes a side so the center sets before the outside burns."],
+     "ask": "",
+     "weight": 0.15},
+
+    {"id": "food.waffles.no_iron",
+     # Not "waffle iron": senses.py hides "iron" after "waffle" from food entries (it is not the nutrient).
+     "any": ["waffle", "waffles", "waffle maker", "waffle makers"],
+     "also": [["without a waffle", "without one", "no waffle", "do not have a waffle", "do not own a waffle",
+               "instead of a waffle", "substitute for a waffle", "alternative to a waffle", "need a waffle",
+               "other than a waffle"]],
+     "not": ["buy", "which", "best", "clean*", "stick*", "brand*", "recommend*", "worth"],
+     "answers": ["Not true waffles, since the grid is what makes them crisp, but close: press the batter in a hot, "
+                 "greased panini press or sandwich maker for 3 to 5 minutes, or bake it in a silicone waffle mold at "
+                 "400 F (200 C) for 12 to 15 minutes, flipping halfway. Otherwise, cook the batter as pancakes; "
+                 "waffle batter makes rich, slightly crisp ones."],
+     "ask": "",
+     "weight": 0.15},
+
+    {"id": "food.spanish.tortilla",
+     "any": ["spanish tortilla", "spanish tortillas", "tortilla espanola", "tortilla española", "spanish omelet",
+             "spanish omelette", "tortilla de patatas", "potato omelet", "potato omelette"],
+     "not": ["calorie*"],
+     "answers": ["Thinly slice about 1 1/2 pounds (700 g) of waxy potatoes and an onion and cook them gently in a "
+                 "generous cup of olive oil over medium-low heat for 15 to 20 minutes, until soft but not brown. "
+                 "Drain them (save the oil), fold them into 6 beaten eggs with salt and let it sit 10 minutes, then "
+                 "cook it in an oiled nonstick pan over low heat until nearly set, flip it onto a plate and slide it "
+                 "back to cook 2 to 3 minutes more."],
+     "ask": "",
+     "weight": 0.2},
 ]

@@ -2,7 +2,9 @@
 without eggs, eggs and leftover vegetables, eggs and rice, oatmeal toppings, a dinner for a tired
 night or a time limit, lunch beyond sandwiches, a packed salad that stays crisp, trail mix, hiking
 snacks, a first sushi order, a French cheese board, the cost of cafe coffee, fast casual, farmers
-market prices and manufacturer versus store coupons.
+market prices, manufacturer versus store coupons, nut-free bars for school, vegetarian dinners that
+aren't pasta, lunches with no fridge, skipping breakfast, shopping hungry, juice for kids and desk
+snacks.
 
 Each entry needs the food word plus a word for the ask (an exclusion, a time limit, a fix, a
 pick), so the general breakfast, lunch, dinner and snack lists keep their plain asks.
@@ -229,4 +231,95 @@ ENTRIES = [
                  "app can add a rebate on top."],
      "ask": "",
      "weight": 0.1},
+
+    {"id": "food.granola_bars.nut_free",
+     "any": ["granola bar", "granola bars", "snack bar", "snack bars", "cereal bar", "cereal bars", "protein bar",
+             "protein bars", "energy bar", "energy bars", "breakfast bar", "breakfast bars"],
+     "also": [["nut free", "peanut free", "no nuts", "without nuts", "nut allerg*", "peanut allerg*",
+               "allergic to nuts", "allergic to peanuts", "allergic to tree nuts", "tree nut*", "school safe",
+               "allergy friendly", "allergen free"]],
+     "answers": ["Look for bars made in a nut-free facility: MadeGood granola bars and minis, Enjoy Life chewy bars "
+                 "and 88 Acres seed bars are school-safe staples, and always check the label for 'may contain' "
+                 "warnings, since recipes change. Homemade bars with oats, sunflower seed butter, honey and dried "
+                 "fruit work too."],
+     "ask": "",
+     "weight": 0.2},
+
+    {"id": "food.vegetarian.not_pasta",
+     "any": ["vegetarian", "vegetarians", "veggie", "meatless", "meat free", "plant based"],
+     "also": [["not pasta", "is not pasta", "no pasta", "without pasta", "other than pasta", "besides pasta",
+               "beyond pasta", "except pasta", "not just pasta", "tired of pasta", "sick of pasta",
+               "not another pasta", "something other than pasta"]],
+     "answers": ["Try a black bean and sweet potato chili, a chickpea and spinach curry over rice, peppers stuffed "
+                 "with rice, beans and cheese, or a mushroom and lentil shepherd's pie. Roasted vegetable fajitas and "
+                 "a crispy tofu stir-fry are quick crowd-pleasers too, and all of them fill up meat-eaters as well."],
+     "ask": "",
+     "weight": 0.2},
+
+    {"id": "food.lunch.no_fridge",
+     "any": ["lunch", "lunches", "lunchbox", "lunch box"],
+     "also": [["no fridge", "without a fridge", "no refrigerator", "without a refrigerator", "without refrigeration",
+               "need to be refrigerated", "needs to be refrigerated", "need refrigeration", "not refrigerated",
+               "unrefrigerated", "no ice pack", "without an ice pack", "shelf stable", "at room temperature",
+               "no way to keep it cold", "keep it cold"]],
+     "not": ["microwave", "baby", "babies", "infant*", "breast milk", "formula"],
+     "answers": ["Pack things that are safe at room temperature for a few hours: peanut butter or hummus wraps, "
+                 "whole fruit, nuts or trail mix, crackers with a hard cheese like cheddar, tuna or chicken pouches, "
+                 "and bean or grain salads dressed with vinaigrette instead of mayo. Anything with meat, mayo, "
+                 "yogurt or cut fruit needs an ice pack, which keeps an insulated bag cold for about 4 to 6 hours."],
+     "ask": "",
+     "weight": 0.15},
+
+    {"id": "food.breakfast.skipping",
+     "any": ["breakfast"],
+     "also": [["skip", "skips", "skipping", "skipped", "do not eat", "never eat", "not a breakfast person",
+               "not a morning person", "not hungry in the morning", "no appetite", "without breakfast",
+               "do not have breakfast", "never have breakfast"],
+              # The verdict asked ("is that bad for me?") ties the entry to an ask that only points back.
+              ["bad", "unhealthy", "okay", "ok", "fine", "healthy", "harmful", "matter", "matters", "important",
+               "need", "should i", "is it", "is that", "worse", "hurt", "hurts", "affect", "effect", "effects"]],
+     "not": ["kid", "kids", "child", "children", "son", "daughter", "teen*", "student*", "school", "fasting",
+             "diabet*", "pregnan*", "medication*", "medicine", "pill*", "workout", "gym", "exercise", "run",
+             "running", "dog*", "cat*", "toddler*", "baby", "babies"],
+     "answers": ["Not necessarily: research hasn't shown that skipping breakfast harms healthy adults, and plenty of "
+                 "people simply aren't hungry until later. What matters is the whole day, so make your first meal "
+                 "balanced and avoid mid-morning sugary snacks. If you feel shaky, can't focus or overeat later, "
+                 "try something small like yogurt, a banana with peanut butter or a hard-boiled egg."],
+     "ask": "",
+     "weight": 0.15},
+
+    {"id": "food.shopping.hungry",
+     "any": ["hungry", "starving", "empty stomach"],
+     "also": [["shop", "shopping", "grocery", "groceries", "supermarket", "grocery store", "the store"]],
+     "not": ["dog*", "cat*", "baby", "babies", "hungry for", "food bank*", "homeless*", "donat*"],
+     "answers": ["Yes: studies find that hungry shoppers buy more, especially high-calorie snacks and impulse items, "
+                 "and even spend more on things that aren't food. Eat a snack or a meal before you go and shop from "
+                 "a list, and you'll leave with what you planned."],
+     "ask": "",
+     "weight": 0.15},
+
+    {"id": "food.juice.for_kids",
+     "any": ["juice", "juices"],
+     "also": [["kid", "kids", "child", "children", "toddler", "toddlers", "my son", "my daughter", "little one",
+               "little ones", "preschooler*"]],
+     "not": ["constipat*", "diarrhea", "sick", "fever", "cold", "flu", "vomit*", "dehydrat*", "juicer", "juicing",
+             "dog*", "cat*", "craft*", "box craft", "teeth", "cavit*"],
+     "answers": ["Water and milk are best day to day, but a small glass of 100% juice is fine: orange or apple with "
+                 "no added sugar, or juice watered down half and half. Keep it to about 4 oz (120 ml) a day for ages "
+                 "1 to 3, 4 to 6 oz for ages 4 to 6 and 8 oz for older kids, skip sugary 'juice drinks', and give "
+                 "babies under 1 none at all."],
+     "ask": "",
+     "weight": 0.15},
+
+    {"id": "food.snacks.desk",
+     "any": ["snack", "snacks", "snacking"],
+     "also": [["desk", "office", "drawer", "at work", "for work", "workplace", "cubicle", "my job"]],
+     "not": ["party", "potluck", "meeting", "team", "coworkers", "colleagues", "share", "sharing", "fruit",
+             "squish*", "bag", "backpack", "purse", "bruise*", "stop", "quit", "less", "cut back", "vending"],
+     "answers": ["Stock things that keep without a fridge: unsalted nuts or trail mix, nut butter packets with "
+                 "whole-grain crackers, roasted chickpeas, low-sugar granola or protein bars, popcorn, instant "
+                 "oatmeal cups and a bar of dark chocolate. Apples, clementines and bananas last a few days on the "
+                 "desk, and if there's an office fridge, Greek yogurt and cheese sticks round it out."],
+     "ask": "",
+     "weight": 0.15},
 ]

@@ -29,7 +29,9 @@ Knowledge files in `pybot/knowledge/cooking/`, one per sub-topic:
 | `specifics.py` | problem and goal asks that broader entries answered with a neighbor: dry burgers, dense gluten-free bread, silicone mats, wooden board care, sneaking vegetables past picky eaters, how much sugar a recipe can lose, cooking shows that teach technique, judging a bake-off or cook-off at home, a vegan or vegetarian holiday main, variety in meal prep, staples on a tight grocery budget, poached chicken that turns out dry, recipes a relative cooks by feel, a family cookbook, cooking shows for kids, and what to make from chicken and rice. Each names the food or tool in `any` and the problem or goal in `also` |
 | `tool_swaps.py` | what to use instead of a kitchen tool you don't have (rolling pin, whisk, sifter, piping bag, pastry brush, cookie cutter, cooling rack, double boiler, steamer, mallet, mortar, food processor, Dutch oven, roasting rack, zester, garlic press, masher, pizza stone, scale, muffin tin, colander, rice cooker). One entry; the tool after "instead of", "no" or "without" is the missing one. Food-word tools ("pastry brush", "rice cooker") are kept out of food_verdicts' healthier-swap regexes |
 
-`items_proteins.py`, `items_dishes.py` and `items_produce.py` hold ITEMS rows for `modules/cook_items.py`: one
+`items_proteins.py`, `items_dishes.py`, `items_produce.py` and `items_fruit.py` (watermelon, melon, pineapple, mango,
+peaches, pears, kiwi, citrus, cherries, grapes, sweet corn: picking a ripe one, storing, freezing; their `store` cells
+send "pick a ripe one at the store" to the ripeness answer) hold ITEMS rows for `modules/cook_items.py`: one
 row per food (chicken cuts, steak, salmon, eggs, rice, pasta, potatoes, avocado, lasagna, chili, cookies,
 brownies, bread...) with one cell per aspect (time, temp, done, use, season, texture, store, keeps, freeze,
 bad, ripe, ahead, thicken, toppings...). The aspect comes from the ask clause in precedence order (freeze

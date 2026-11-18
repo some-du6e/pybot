@@ -45,6 +45,14 @@ class KitchenAsksTest(unittest.TestCase):
             ("Why does my charcoal grill keep catching fire when I cook chicken?", "food.grill.flare_ups"),
             ("Is it hard to bake croissants from scratch?", "food.croissants.homemade"),
             ("What is tteokbokki?", "food.korean.tteokbokki"),
+            ("Is there a way to make hot cocoa from scratch, not from a packet?", "food.hot_chocolate.from_scratch"),
+            ("Why is my French toast mushy in the middle?", "food.french_toast.soggy"),
+            ("I don't have a waffle maker. Can I still make waffles?", "food.waffles.no_iron"),
+            ("What's the trick to a good Spanish omelette?", "food.spanish.tortilla"),
+            ("What's the best way to dice a mango?", "food.cut.mango"),
+            ("How do you peel a pineapple?", "food.cut.pineapple"),
+            ("How do I get the pit out of an avocado?", "food.cut.avocado"),
+            ("Any easy way to deseed a pomegranate?", "food.cut.pomegranate"),
         ]
         for msg, entry in cases:
             self.assertEqual(route(msg), entry, msg)
@@ -62,6 +70,10 @@ class KitchenAsksTest(unittest.TestCase):
             "How do I put out a grease fire in a pan?",
             "Where can I buy good croissants?",
             "Are rice cakes healthy?",
+            "Can I mix hot chocolate with coffee?",
+            "Which waffle maker should I buy?",
+            "How do I keep a cut avocado from turning brown?",
+            "When should I prune my mango tree?",
         ]:
             self.assertEqual(route(msg), "", msg)
 
