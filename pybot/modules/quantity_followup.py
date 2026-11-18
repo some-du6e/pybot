@@ -465,15 +465,17 @@ def _covered(turn, ctx, kind, nouns, content, anaphoric):
         return False  # the ask led back to the entry the last reply came from: its clause is the answer
     user, reply = ctx.history[-1]
     have = _stems(best.text)
-    # It must name something the user brought up before or come from the last reply's area: the
-    # daily fluid guide names "water" after a rice reply but neither "rice" nor anything from
-    # cooking, so it answers another question than "how much water do I need?". A stretching tip
-    # after a flexibility reply says "stretch", not "flexibility", and stays.
+    # It must stay in the conversation: the daily fluid guide after rice tips comes from an area no
+    # reply so far came from, so it answers another question than "how much water do I need?" or
+    # "how long should it sit after?". A stretching tip after a flexibility reply stays. A pick
+    # with no area must name something the user brought up before.
+    seen = frozenset().union(*[p[3] for p in followup._picked(ctx, "conversation")])
+    mine = followup.areas(best)
+    if mine and seen and not mine & seen:
+        return False
     topic = _stems(" ".join(u or "" for u, _ in ctx.history[-2:])) - _STOP_STEMS - _CHAT
-    if topic and not topic & have:
-        last = followup._picked(ctx, "conversation")[-1:]
-        if not last or not followup.areas(best) & last[0][3]:
-            return False
+    if not mine and topic and not topic & have:
+        return False
     talk = _stems((user or "") + " " + (reply or "")) - _STOP_STEMS
     return bool(content & have) or (anaphoric or not content) and len(talk & have) >= 2
 
