@@ -84,6 +84,8 @@ NEAR_MISSES = [
     "How do I build bigger arms at the gym?",
     "I have heartburn from too much stomach acid. What helps?",
     "Can you help me format the appendix of my report?",
+    "How do I format an appendix in APA style?",
+    "Where does the appendix go in a business proposal?",
     "My chili is too spicy. How do I fix it?",
     "How do I cook dried beans in a slow cooker?",
     "My baby spits up after every feeding. Is that normal?",

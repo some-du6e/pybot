@@ -258,6 +258,15 @@ _KIND = re.compile(r"\bwhat (?:kinds?|types?|sorts?|styles?|genres?) of (?:music
                    r"movies|shows|things?|stuff)\b|\bwhat (?:music|genre|genres)\b|\bwhat is (?:it|that) (?:like|about)\b|"
                    r"\bwhat happens (?:at|during)\b|\bwhat do (?:people|you|they) do (?:at|there)\b")
 _DATES_NOW = re.compile(r"\b(?:this year|next year|this summer|next|upcoming|exact|exactly|dates?|20\d\d)\b")
+# Aliases that are everyday words too ("When did people travel by stagecoach?", "We had a tiff"): they
+# name the event only when the message or an earlier turn talks about festivals, music or film.
+_AMBIGUOUS = frozenset(("stagecoach", "tiff"))
+_EVENT_TALK = re.compile(r"\b(?:festivals?|fest|concerts?|music|lineup|coachella|films?|movies?|screenings?|"
+                         r"premieres?|held|this year|next year)\b")
+# One of many, not the famous one: "the jazz fest in my town", "a comic con near me", "a stagecoach".
+_LOCAL = re.compile(r"\b(?:near me|nearby|nearest|closest|local|around here|in my (?:town|city|area|state)|"
+                    r"in our (?:town|city|area))\b")
+_ONE_OF = re.compile(r"\b(?:a|an|any|another|every|each)$")
 
 
 def _index():
@@ -282,11 +291,17 @@ def _clean(text):
     return " ".join(s.split())
 
 
-def reply(text):
-    """The facts asked about the event the message names, or "" when it asks something else."""
+def reply(text, context=""):
+    """The facts asked about the event the message names, or "" when it asks something else.
+    context is the earlier user turns, which can show that an everyday-word alias names the event."""
     s = _clean(strip_acks(text))
-    found = {_ALIAS[m.group(0)] for m in _ALIAS_RX.finditer(s)}
-    if len(found) != 1 or _OTHER.search(s):
+    hits = list(_ALIAS_RX.finditer(s))
+    found = {_ALIAS[m.group(0)] for m in hits}
+    if len(found) != 1 or _OTHER.search(s) or _LOCAL.search(s):
+        return "", 0.0
+    if any(_ONE_OF.search(s[:m.start()].rstrip()) for m in hits):
+        return "", 0.0
+    if all(m.group(0) in _AMBIGUOUS for m in hits) and not _EVENT_TALK.search(s + " " + _clean(context)):
         return "", 0.0
     key = found.pop()
     name, _, where, when, what, size = EVENTS[key]
@@ -325,7 +340,7 @@ class EventFacts(object):
         raw = turn.raw or ""
         if len(raw) > 400:
             return []
-        text, score = reply(raw)
+        text, score = reply(raw, " ".join(user or "" for user, _ in (ctx.history or [])[-2:]))
         if not text:
             return []
         return [Candidate(text, score, self.name, "event_facts.%s" % _ALIAS[_ALIAS_RX.search(_clean(raw)).group(0)])]

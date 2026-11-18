@@ -43,6 +43,18 @@ class EventFactsTest(unittest.TestCase):
             with self.subTest(msg=msg):
                 self.assertEqual(event_facts.reply(msg)[0], "")
 
+    def test_everyday_senses_and_local_events(self):
+        for msg in ("When did people travel by stagecoach?",
+                    "What is a stagecoach?",
+                    "What is a tiff?",
+                    "When is the jazz fest in my town?",
+                    "Where is the nearest Oktoberfest?",
+                    "When is a comic con coming to Ohio?"):
+            with self.subTest(msg=msg):
+                self.assertEqual(event_facts.reply(msg)[0], "")
+        self.assertIn("Indio", event_facts.reply("Where is Stagecoach held?")[0])
+        self.assertIn("late April", event_facts.reply("When is Stagecoach?", "Any good country music festivals?")[0])
+
     def test_in_bot(self):
         r = Bot(seed=3)
         r.respond("Do you know any big music festivals this summer?")
