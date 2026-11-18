@@ -1,22 +1,42 @@
 """Genetics, life-cycle, adaptation, animal and ecosystem aspects (task #16).
 
-Each message lands on the entry that answers it. Messages are invented, none are dev prompts;
+Each message reaches the entry that answers it, in a knowledge module built from these three files
+only (no full-bot warm-up, so the test stays fast under load). Messages are invented, none are dev prompts;
 most open with the story frames the twins use ("My kid asked me...", "My neighbor..."). Near
 misses use other senses of the same words (night owls, camel coats, blending in at school,
 taming frizzy hair, keeping wild animals out of a garden, Everglades trip timing) and must not
-land on an entry from pybot/knowledge/school/heredity_cycles.py or adaptation_animals.py."""
+match any entry of heredity_cycles.py, adaptation_animals.py or life_science_more.py."""
 
 import unittest
 
-from pybot import Bot
+from pybot.core import registry
+from pybot.core.types import Context
 from pybot.knowledge.school import adaptation_animals, heredity_cycles, life_science_more
+from pybot.modules.knowledge import Knowledge
+from pybot.understanding.normalize import make_turn
+
+_ENTRIES = heredity_cycles.ENTRIES + adaptation_animals.ENTRIES + life_science_more.ENTRIES
+MINE = {e["id"] for e in _ENTRIES}
 
 
-def ask(msg):
-    return Bot(seed=1).respond(msg)
+def _mine_only():
+    # A knowledge module holding only these files, so the test needs no full bot warm-up.
+    k = Knowledge()
+    real = registry.knowledge_entries
+    try:
+        registry.knowledge_entries = lambda: list(_ENTRIES)
+        k._load()
+    finally:
+        registry.knowledge_entries = real
+    return k
 
 
-MINE = {e["id"] for e in heredity_cycles.ENTRIES + adaptation_animals.ENTRIES + life_science_more.ENTRIES}
+_K = _mine_only()
+
+
+def route(msg):
+    found = _K.propose(make_turn(msg), Context(1, {}, []))
+    return found[0].note if found else ""
 
 LANDS = [
     # second round (life_science_more.py)
@@ -130,12 +150,12 @@ class HeredityAdaptationTest(unittest.TestCase):
     def test_lands(self):
         for msg, want in LANDS:
             with self.subTest(msg=msg):
-                self.assertEqual(ask(msg).note, want)
+                self.assertEqual(route(msg), want)
 
     def test_near_misses(self):
         for msg in NEAR:
             with self.subTest(msg=msg):
-                self.assertNotIn(ask(msg).note, MINE)
+                self.assertEqual(route(msg), "")
 
 
 if __name__ == "__main__":
