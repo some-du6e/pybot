@@ -18,8 +18,9 @@ that want options: a method answer keeps off them with "not_qtypes": ["ideas"]. 
 ask, where a `not` word tests the whole message. Entries without them answer every kind.
 
 Phrases are matched as whole words on the normalized message (lowercase, contractions
-expanded: write "do not", not "don't"). A trailing * matches any ending of the last word:
-"train*" matches train, trains, trained, training. An answer may also be a function
+expanded: write "do not", not "don't"). A * matches any ending of its word, on any word:
+"train*" matches train, trains, trained, training, and "type* of dog*" matches "types of dogs".
+An answer may also be a function
 (turn, ctx) -> str for replies that need the user's own words.
 
 When the ask names its own subject ("I just started a new job. How do I deal with a difficult
@@ -69,27 +70,37 @@ FACT_ASKS = frozenset(("definition", "used_for", "explain", "fact", "why", "comp
 
 
 class _Phrase(object):
-    __slots__ = ("text", "star", "nwords", "word", "vague", "_words")
+    """Whole words on the normalized message. Any word ending in * is a stem: "type* of dog*"
+    matches "types of dogs", minus the words that only share its letters ("tent*" not "tenth")."""
+
+    __slots__ = ("text", "star", "stars", "nwords", "word", "vague", "_words")
 
     def __init__(self, raw):
-        raw = raw.strip()
-        self.star = raw.endswith("*")
-        self.text = normalize(raw.rstrip("*"))
-        words = self.text.split()
+        words, stars = [], []
+        for tok in raw.split():  # normalize() maps word by word, so this is normalize(raw) word for word
+            parts = normalize(tok.rstrip("*")).split()
+            if parts:
+                words.extend(parts)
+                stars.extend([False] * (len(parts) - 1) + [tok.endswith("*")])
+        self.text = " ".join(words)
+        self.stars = tuple(stars)  # per word: whether it is a stem
+        self.star = any(stars)
         self.nwords = len(words)
         # One word and no star: it matches exactly when it is one of the message's words.
         self.word = self.text if self.nwords == 1 and not self.star else None
         self.vague = focus.vague(words)  # "tips", "how do i": names no subject
         self._words = None
-        if self.star and words:
-            # "tent*" must not match "tenth"
-            self._words = wordmatch.Words([(w, "=", ()) for w in words[:-1]]
-                                          + [(words[-1], "*", senses.prefix_exceptions(words[-1]))])
+        if self.star:
+            self._words = wordmatch.Words([(w, "*", senses.prefix_exceptions(w)) if st else (w, "=", ())
+                                           for w, st in zip(words, stars)])
 
     def fixed_words(self):
-        """Words that must appear exactly (a starred last word is only a prefix)."""
-        words = self.text.split()
-        return words[:-1] if self.star else words
+        """Words that must appear exactly (a starred word is only a prefix)."""
+        return [w for w, st in zip(self.text.split(), self.stars) if not st]
+
+    def stems(self):
+        """The starred words, as the prefixes they match."""
+        return [w for w, st in zip(self.text.split(), self.stars) if st]
 
     def match(self, turn, seen=None):
         """`seen` is (text, padded) as the entry sees the message (senses.View), else the turn's."""
@@ -121,7 +132,7 @@ def _touches(e, hits, ask):
     "tips" or a "dog" the context also has does not tie an entry to the ask."""
     for group in [hits] + e.also:
         for p in group:
-            if not p.vague and p.match(None, ask.seen) and ask.names(p.text.split(), p.star):
+            if not p.vague and p.match(None, ask.seen) and ask.names(p.text.split(), p.stars):
                 return True
     return False
 
@@ -178,7 +189,8 @@ class Knowledge(object):
 
     def _load(self):
         """Index each trigger phrase under its rarest exact word, passing over COMMON ones (or,
-        for a single starred word, its prefix), so "how" or "my" do not make every entry a candidate.
+        when it has no other exact word, its longest stem as a prefix), so "how" or "my" do not
+        make every entry a candidate.
         Built in locals and published at the end, so an interrupted load leaves nothing half-built."""
         made = {}  # the same `not` lists recur in hundreds of entries; a phrase never changes once built
 
@@ -197,12 +209,13 @@ class Knowledge(object):
         exact, prefix = {}, {}
         for idx, e in enumerate(entries):
             for pos, p in enumerate(e.any):
-                fixed = p.fixed_words()
-                if fixed:
+                fixed, stems = p.fixed_words(), p.stems()
+                # A stem is a better key than a COMMON word: "celebrat* their" goes under "celebrat".
+                if fixed and not (stems and set(fixed) <= COMMON):
                     key = min(fixed, key=lambda w: (w in COMMON, df.get(w, 0), w))
                     exact.setdefault(key, []).append((idx, pos))
-                elif p.text:
-                    prefix.setdefault(p.text, []).append((idx, pos))
+                elif stems:
+                    prefix.setdefault(max(stems, key=len), []).append((idx, pos))
         self._exact = {k: tuple(v) for k, v in exact.items()}
         self._prefix = {k: tuple(v) for k, v in prefix.items()}
         self._entries = entries

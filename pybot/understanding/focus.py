@@ -64,11 +64,14 @@ class Ask(object):
         self.fresh = fresh
 
     def names(self, words, star=False):
-        """Whether a phrase of `words` (its last word a prefix when `star`) names a fresh word."""
-        fixed = words[:-1] if star else words
-        if any(_stem(w) in self.fresh for w in fixed):
-            return True
-        return star and bool(words) and any(f.startswith(words[-1]) for f in self.fresh)
+        """Whether a phrase of `words` names a fresh word. `star` says which words are prefixes:
+        True for the last one, or one flag per word."""
+        if not isinstance(star, (tuple, list)):
+            star = [False] * (len(words) - 1) + [star]
+        for w, st in zip(words, star):
+            if any(f.startswith(w) for f in self.fresh) if st else _stem(w) in self.fresh:
+                return True
+        return False
 
     def points_back(self):
         """Whether the ask's new words only ask how to deal with the context ("How should I

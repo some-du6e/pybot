@@ -103,8 +103,7 @@ class SpeedIndexTest(unittest.TestCase):
         for i, e in enumerate(k._entries):
             for pos, p in enumerate(e.any):
                 if p.text:
-                    words = p.text.split(" ")
-                    words[-1] += "ing" if p.star else ""
+                    words = [w + "ing" if st else w for w, st in zip(p.text.split(" "), p.stars)]
                     self.assertIn(pos, k._candidates(None, frozenset(words)).get(i, ()), e.id + ": " + p.text)
 
     def test_every_trigger_reaches_its_topic(self):
