@@ -632,7 +632,8 @@ SENSES = [
     ("plateau plateaus", ("school.landforms",), (
         r"(?:hit|hits|hitting|reach|reached|reaching|break|breaking|broke|bust|busting|push past|get past|got past"
         r"|getting past|overcome|beat|beating|past the|past a|through the|through a|stuck on a|stuck at a|stuck in a"
-        r"|stalled at a|weight loss|weight|fitness|training|progress|strength|learning|performance|workout) @",
+        r"|stalled at a|weight loss|weight|fitness|training|progress|strength|learning|performance|workout)"
+        r" (?:a |the |that |this |another |my |your )?(?:big |real |weight loss |fitness |training )?@",
         r"@ (?:in|with) (?:my |your |our |his |her |the )?(?:weight|weight loss|progress|training|workouts?|lifting"
         r"|running|learning|studies|studying|practice|career|sales|growth|results|fitness|diet|gains)",
     )),
