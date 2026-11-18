@@ -23,13 +23,19 @@ SCORE = 0.7
 _NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
         "eleven": 11, "twelve": 12, "a couple of": 2, "a couple": 2, "a few": 3, "half an": 0.5, "an": 1, "a": 1}
 _N = r"(\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)"
+_LONG_RUN = re.compile(r"\b(?:health|healthy|unhealthy|long ?term|long run|over time|in the future|years?|risks?"
+                       r"|damag\w*|effects?|lifespan|shorten\w*|heart|brain|immun\w*|weight)\b", re.I)
 _TOO_MUCH = re.compile(r"\btoo (?:much|many|long)\b|\boversleep\w*|\btoo late\b", re.I)
-_TOO_LITTLE = re.compile(r"\btoo (?:little|few|short)\b|\bnot enough\b|\bbad\b|\bunhealthy\b|\bharmful\b|\bdangerous\b"
+_TOO_LITTLE = re.compile(r"\btoo (?:little|few|short)\b|\bnot enough\b|\bbad\b|\bunhealthy\b|\bharm\w*|\bdangerous\b"
+                         r"|\bhurt\w*|\bdamag\w*"
                          r"|\bworry\b|\bworried\b|\ba problem\b|\bconcern", re.I)
 # The ask must be about the amount: "is that enough", "is 6 hours bad", "too much?"; "is that
 # normal" is left to the normal-checks handler.
 _ASK = re.compile(r"\b(?:enough|too (?:much|many|little|few|long|short)|okay|ok|fine|alright|bad|healthy|unhealthy"
                   r"|good|a problem|harmful|sufficient|adequate)\b", re.I)
+
+# "Will 6 hours a night hurt my health?": a harm ask, judged on sleep hours only (not steps or water)
+_HURT = re.compile(r"\b(?:dangerous|hurt\w*|harm\w*|damag\w*)\b", re.I)
 
 # ---- sleep
 _SLEEP = re.compile(r"\b(?:sleep\w*|slept|asleep|bed|bedtime|nap|night|nights)\b", re.I)
@@ -139,9 +145,12 @@ def _sleep_reply(raw, focus):
     if h < lo:
         verdict = ("Yes, it's on the short side" if little else "No, if anything it's on the short side" if much
                    else "Probably not")
-        return ("%s: %s, and running short every night adds up. Try moving bedtime 15 to 30 minutes earlier and "
-                "keeping the same wake-up time, even on weekends."
-                % (verdict, _amount(h, ft, "less than the %s %s need" % (span, name))))
+        # "Is 5 hours a night bad for my health long-term?" asks what short nights do over the years
+        cost = (", and years of short nights raise the odds of heart disease, type 2 diabetes and weight gain, "
+                "weaken your immune system and dull memory and mood" if _LONG_RUN.search(focus)
+                else ", and running short every night adds up")
+        return ("%s: %s%s. Try moving bedtime 15 to 30 minutes earlier and keeping the same wake-up time, even on "
+                "weekends." % (verdict, _amount(h, ft, "less than the %s %s need" % (span, name)), cost))
     return ("%s: %s. Now and then that's fine, but if you regularly sleep this long and still feel tired, mention it "
             "to a doctor." % ("Yes, a little" if much else "It's a bit more than needed",
                               _amount(h, ft, "more than the %s %s usually need" % (span, name))))
@@ -238,14 +247,21 @@ def _exercise_reply(raw):
 class Enough(object):
     name = "enough"
     keywords = frozenset(("enough", "too", "bad", "okay", "ok", "fine", "healthy", "unhealthy", "normal", "good",
-                          "problem", "worried", "worry"))
+                          "problem", "worried", "worry", "dangerous", "hurt", "hurting", "harm", "harmful", "damage",
+                          "damaging"))
     priority = 0
 
     def propose(self, turn, ctx):
-        if turn.qtype not in ("yesno", "opinion") or not _ASK.search(turn.focus or ""):
+        focus = turn.focus or ""
+        if turn.qtype not in ("yesno", "opinion"):
             return []
-        raw, focus = turn.raw, turn.focus or ""
-        text = _sleep_reply(raw, focus) or _water_reply(raw) or _exercise_reply(raw)
+        raw = turn.raw
+        if _ASK.search(focus):
+            text = _sleep_reply(raw, focus) or _water_reply(raw) or _exercise_reply(raw)
+        elif _HURT.search(focus):
+            text = _sleep_reply(raw, focus)
+        else:
+            return []
         return [Candidate(text, SCORE)] if text else []
 
 

@@ -7,7 +7,7 @@ import unittest
 
 from pybot.core import registry
 from pybot.core.types import Context
-from pybot.modules import sleep_aspects, sleep_dreams
+from pybot.modules import enough, sleep_aspects, sleep_dreams
 from pybot.modules.knowledge import Knowledge
 from pybot.understanding.normalize import make_turn
 
@@ -129,6 +129,18 @@ class MoreMelatoninTest(unittest.TestCase):
 
     def test_get_up_or_stay(self):
         self.assertTrue(answer("Awake at 2am again. Should I get out of bed or stay in bed and rest?").startswith("Get up"))
+
+
+class ShortNightsTest(unittest.TestCase):
+    def verdict(self, msg):
+        found = enough.MODULE.propose(make_turn(msg), Context(1, {}, []))
+        return found[0].text if found else ""
+
+    def test_long_run_harm(self):
+        text = self.verdict("I only get 5 hours of sleep most weeknights. Could that damage my health over the years?")
+        self.assertTrue(text.startswith("Yes") and "heart disease" in text, text)
+        self.assertTrue(self.verdict("Will 7 hours of sleep hurt me?").startswith("No"))
+        self.assertEqual(self.verdict("Will running 5 miles a day hurt my knees?"), "")
 
 
 class RoutingTest(unittest.TestCase):
