@@ -1,6 +1,5 @@
 """Everyday asks from phone and app owners that sit under the same topics as the device tables: app
-reviews (do developers read them, leaving one, rating pop-ups, reporting a fake one), app
-permissions and signing in with Google or Facebook, apps missing in your country, apps without a
+reviews (do developers read them, leaving one, rating pop-ups, reporting a fake one), signing in with Google or Facebook, apps missing in your country, apps without a
 card, updating every app, paying for Microsoft Office, downloading free software, dark mode and
 battery, replacing a phone battery, Apple or Samsung versus a repair shop, a muffled speaker, a
 stolen phone, Face ID versus a passcode, VPNs on a phone and their legality, 6G, AI features,
@@ -39,18 +38,6 @@ def _by_platform(ios, android, both):
         return {"ios": ios, "android": android, "both": both}[_platform(turn.text)]
     return answer
 
-
-_PERMISSIONS = _by_platform(
-    "Only give an app the access it needs for what you use it for: a photo editor needs your photos, a game or "
-    "flashlight needs nothing. When an iPhone app asks for photos, choose Limited Access to share just the ones you "
-    "pick, and review every app's access under Settings > Privacy & Security; take back anything that doesn't make "
-    "sense.",
-    "Only give an app the access it needs for what you use it for: a photo editor needs your photos, a game or "
-    "flashlight needs nothing. On Android, open Settings and search for Permission manager to see which apps can "
-    "reach your photos, contacts, camera and microphone, and pick Allow only while using the app where you can.",
-    "Only give an app the access it needs for what you use it for: a photo editor needs your photos, a game or "
-    "flashlight needs nothing. Review it all under Settings > Privacy & Security on an iPhone, or the Permission "
-    "manager in Android's settings, and take back anything that doesn't make sense.")
 
 _UPDATE_ALL = _by_platform(
     "Open the App Store, tap your profile picture at the top right, pull down to refresh and tap Update All. To stop "
@@ -201,15 +188,6 @@ ENTRIES = [
          "checks it against its rules.")],
      "ask": ""},
     # App security
-    {"id": "technology.owner_asks.app_permissions",
-     "any": ["access to my photos", "access my photos", "access to my contacts", "access my contacts",
-             "access to my camera", "access my camera", "access to my microphone", "access my microphone",
-             "access to my files", "access to my pictures", "access my pictures", "app permissions", "permissions",
-             "permission"],
-     "also": [APP],
-     "not": ["location", "kids", "child", "children", "parental", "landlord", "employer", "boss", "school"],
-     "answers": [_PERMISSIONS],
-     "ask": ""},
     {"id": "technology.owner_asks.social_login",
      "any": ["sign in with google", "sign in with facebook", "sign in with apple", "log in with google",
              "log in with facebook", "log in with apple", "login with google", "login with facebook",
@@ -392,19 +370,6 @@ ENTRIES = [
                  "many other phones. You need a clear view of the sky, and each message takes a few seconds to a "
                  "minute."],
      "ask": ""},
-    # Wearable displays
-    {"id": "technology.owner_asks.smart_glasses_worth",
-     "any": ["smart glasses", "ray ban meta", "ray bans meta", "meta glasses", "meta ray ban", "meta ray bans",
-             "ray ban smart glasses", "meta ray ban glasses"],
-     "also": [["worth", "good", "useful", "point", "buy", "buying", "get", "gimmick", "recommend", "should i", "do they"]],
-     "not": ["prescription", "glasses wearer", "contacts", "contact lenses", "vr", "virtual reality", "headset",
-             "movies", "privacy", "record", "recording", "creepy"],
-     "answers": ["They're worth it if you'd really use hands-free photos, calls and music: the Ray-Ban Meta glasses "
-                 "start around $300, look like normal sunglasses, shoot photos and video from your point of view and "
-                 "play audio through open-ear speakers. Most models have no screen in the lens (Meta's Ray-Ban Display "
-                 "adds one for about $800), and the battery lasts a few hours of use, with a top-up from the case."],
-     "ask": ""},
-    # Wi-Fi
     {"id": "technology.owner_asks.mesh_wifi",
      "any": ["mesh", "mesh wifi", "mesh wi fi", "mesh system", "mesh network", "mesh router", "mesh routers",
              "wifi extender", "wi fi extender", "wifi extenders", "wi fi extenders", "range extender", "range extenders",

@@ -1,7 +1,7 @@
-"""Phone and software asks the device tables leave open: whether a phone needs antivirus, signs a
-phone has been hacked, whether a call or text alone can hack it, installing apps from outside the
+"""Phone and software asks the device tables leave open: whether a phone needs antivirus, whether a
+call or text alone can hack it, installing apps from outside the
 official stores, what happens to paid apps when switching between iPhone and Android, whether 5G is
-worth it, how durable foldables are, whether a screen protector is worth it, whether a phone
+worth it, whether a screen protector is worth it, whether a phone
 replaces a real camera, which streaming service sounds best, and getting back an unsaved document.
 Computer antivirus and hacked accounts stay with technology.security, choosing a case with
 phones.screen_protector, and phone-versus-camera differences with the devices pairs."""
@@ -74,24 +74,6 @@ def _unsaved(turn, ctx):
             "and switch on AutoSave at the top of the window." % (app, menu, app))
 
 
-_DURABLE = _W(r" (?:durable|durability|last|lasts|break|breaks|broken|fragile|crease|creases|hinge|hinges|"
-              r"reliable|hold up|holds up|tough|sturdy|scratch|scratches|waterproof|water resistant) ")
-
-
-def _foldable(turn, ctx):
-    durable = ("They're far tougher than the first models: Samsung rates its current Galaxy Z Fold and Z Flip hinges "
-               "for at least 200,000 folds, over five years of opening them 100 times a day, and most now resist "
-               "water too. The weak spot is the soft inner screen, which dents and scratches more easily than glass "
-               "and costs several hundred dollars to replace, so keep the factory protector on and consider the "
-               "maker's care plan.")
-    if _has(turn.text, _DURABLE):
-        return durable
-    return ("A foldable is worth it if you'll really use the bigger screen for reading, video or two apps side by "
-            "side, or love a phone that folds to pocket size; flips like the Motorola Razr start around $700, while a "
-            "Galaxy Z Fold costs about $1,900. Current hinges are rated for at least 200,000 folds, but the soft inner "
-            "screen scratches more easily than glass, so keep its protector on.")
-
-
 ENTRIES = [
     {"id": "technology.device_aspects.phone_antivirus",
      "any": ["antivirus", "anti virus", "antivirus app*", "virus protection", "virus scanner*", "malware protection",
@@ -100,19 +82,6 @@ ENTRIES = [
      "not": ["windows", "pc", "pcs", "laptop", "laptops", "computer", "computers", "mac", "macbook", "desktop",
              "chromebook"],
      "answers": [_antivirus],
-     "ask": ""},
-    {"id": "technology.device_aspects.phone_hacked_signs",
-     "any": ["hacked", "hacking my", "hacked into", "spyware", "stalkerware", "being tracked", "tracking my phone",
-             "monitoring my phone", "spying on my phone", "bugged", "compromised", "someone is in my phone",
-             "someone has access to my phone"],
-     "also": [PHONE, ["tell", "know", "signs", "sign", "check", "find out", "suspect", "symptoms", "detect",
-                      "is my phone", "is my iphone", "is my android", "is someone", "could someone", "how would i"]],
-     "not": ["instagram", "facebook", "email account", "bank account", "whatsapp account", "tiktok", "snapchat"],
-     "answers": ["Telltale signs are a battery that suddenly drains much faster, a phone that runs hot or slow while "
-                 "idle, data use you can't explain, pop-ups, and apps, messages or calls you don't recognise. Delete "
-                 "any app or profile you didn't install (on an iPhone, check Settings > General > VPN & Device "
-                 "Management), update the software and change your Apple or Google password from another device. If "
-                 "the signs stay, back up and factory reset the phone."],
      "ask": ""},
     {"id": "technology.device_aspects.hack_by_call",
      "any": ["calling me", "call me", "calls me", "phone call", "phone calls", "a call", "answering a call",
@@ -178,16 +147,6 @@ ENTRIES = [
                  "it isn't a reason to upgrade on its own; you'll get it when you next replace your phone."],
      "ask": "",
      "weight": 0.15},
-    {"id": "technology.device_aspects.foldable_phones",
-     "any": ["foldable", "foldables", "foldable phone", "foldable phones", "folding phone", "folding phones",
-             "fold phone", "fold phones", "galaxy z fold", "galaxy z flip", "z fold", "z flip", "pixel fold",
-             "razr"],
-     "also": [["durable", "durability", "last", "lasts", "break", "breaks", "broken", "fragile", "crease", "creases",
-               "hinge", "hinges", "worth", "reliable", "hold up", "holds up", "tough", "sturdy", "scratch*",
-               "waterproof", "water resistant", "good idea", "gimmick", "practical"]],
-     "answers": [_foldable],
-     "ask": "",
-     "weight": 0.1},
     {"id": "technology.device_aspects.screen_protector_worth",
      "any": ["screen protector", "screen protectors", "tempered glass", "glass protector", "glass protectors",
              "screen guard", "screen guards"],
