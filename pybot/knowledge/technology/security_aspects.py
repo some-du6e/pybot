@@ -31,7 +31,9 @@ ENTRIES = [
              "change my passwords", "change my password", "changing my passwords", "change passwords",
              "update my passwords", "changing passwords"],
      "also": [["often", "every", "regularly", "how long", "should i", "need to", "do i have to", "routinely",
-               "every few months", "every month", "every year"]],
+               "every few months", "every month", "every year"],
+              # "How often should I change my guitar strings / the sheets / my sponge?" is not about logins.
+              ["password*", "passcode*", "passphrase*", "pin", "pins", "pin code*", "login*", "log in", "credential*"]],
      "not": ["forgot", "forgotten", "reset", "how do i change", "how to change", "how can i change", "hacked",
              "breach", "breached", "wifi", "wi fi", "router", "oil", "tire", "tires", "filter", "filters", "brake",
              "brakes", "wiper*", "toothbrush*", "sheets", "pillow*", "mattress*", "litter", "battery", "batteries",

@@ -637,6 +637,17 @@ SENSES = [
         r"|running|learning|studies|studying|practice|career|sales|growth|results|fitness|diet|gains)",
     )),
     ("plateaued plateauing", ("school.landforms",), (r"@",)),
+    # Airport and venue security, job or financial security, a security deposit: not computer security.
+    ("security", ("tech.", "technology."), (
+        r"(?:airport|airports|tsa|airline|airlines|terminal|terminals|border|customs|stadium|arena|concert|venue"
+        r"|festival|museum|courthouse|cruise|port) @",
+        r"@ (?:line|lines|queue|queues|checkpoint|checkpoints|check|checks|screening|screenings|wait|waits"
+        r"|waiting|lane|lanes|scanner|scanners|officer|officers|guard|guards|staff|agent|agents|area|bin|bins"
+        r"|tray|trays|pat down|pat downs|deposit|deposits|clearance|clearances|blanket)",
+        r"(?:through|thru|past|clear|clears|clearing|cleared|at|after|before) (?:the |airport )?@",
+        r"@ (?:usually |normally |typically |generally |really |still )?(?:take|takes|took|taking)",
+        r"(?:job|financial|food|social|national|homeland|emotional|economic|income) @",
+    )),
     # Tapping into something, tap dance, tap to pay: not a water tap.
     ("tap taps tapping tapped", ("home.",), (
         r"@ (?:into|dance|dancing|dancer|dancers|shoes|to pay|and pay|out|the screen|the button|your card|my card"
