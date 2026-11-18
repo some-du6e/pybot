@@ -5,10 +5,12 @@ ENTRIES = [
     {"id": "hobbies.art_how.abstract_start",
      "any": ["abstract art", "abstract painting*", "abstract piece*", "abstract work", "abstract canvas*",
              "abstract acrylic*", "paint abstract", "painting abstract", "abstracts", "abstract style"],
-     "also": [["start", "begin", "where", "how", "first", "tips", "advice", "get into", "try", "learn", "approach",
-               "ideas", "new to"]],
+     "also": [["start", "begin", "where do i", "how do i paint", "how to paint", "how can i paint", "how do i make",
+               "how to make", "how do i get into", "first", "tips", "advice", "get into", "try", "learn to", "ideas",
+               "new to"]],
      "not": ["abstract expressionis*", "abstract noun*", "abstract thinking", "abstract concept*", "abstract class*",
-             "math", "algebra", "essay", "paper", "research", "museum", "buy", "sell*", "worth", "price"],
+             "math", "algebra", "essay", "paper", "research", "museum", "buy", "sell*", "worth", "price", "explain",
+             "appreciate", "understand", "interpret*", "meaning", "kids", "child*", "students", "history"],
      "answers": ["Start with a limited palette of three colors plus white, and a big brush or palette knife on cheap "
                  "canvas paper so you feel free to experiment. Pick one idea to build around, like a mood, a piece of "
                  "music or a zoomed-in photo, and play with contrast: thick against thin, dark against light, busy "

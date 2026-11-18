@@ -9,7 +9,8 @@ ENTRIES = [
      "also": [["what do i need", "what do you need", "need to bring", "what to bring", "what should i bring",
                "requirement*", "required", "documents", "id", "proof of address", "proof of residence",
                "how do i get", "how to get", "how can i get", "how do i sign up", "how to sign up", "apply",
-               "get one", "sign up", "register", "need"]],
+               "get one", "sign up", "register", "need to get", "usually need", "what will i need",
+               "what would i need", "what does it take", "need to have", "need to show"]],
      "not": ["lost", "stolen", "renew*", "fine", "fines", "pin", "password", "libby", "e book*", "ebook*", "overdue",
              "replace*", "expired"],
      "answers": ["You'll typically need two things: a photo ID and proof that you live, work or study in the area, "

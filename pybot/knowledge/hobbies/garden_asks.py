@@ -24,7 +24,9 @@ ENTRIES = [
                "something", "ideas", "suggest*", "recommend*", "best"]],
      "not": ["cover", "covers", "covering", "protect*", "frost cloth", "bring inside", "bring them in", "lawn",
              "grass", "tree*", "shrub*", "roses", "house plant*", "houseplant*", "indoor*", "pipes", "car",
-             "harvest", "store", "storing"],
+             "harvest", "store", "storing", "flower*", "bulb*", "tulip*", "daffodil*", "perennial*", "mums",
+             "chore*", "clean up", "cleanup", "prepare", "prep", "winterize", "mulch*", "prune", "pruning",
+             "fertiliz*"],
      "answers": ["Go for quick, frost-tolerant crops: radishes are ready in about 4 weeks, and spinach, lettuce, "
                  "arugula, kale, turnips and Asian greens in 6 to 8, and kale and spinach even taste sweeter after a "
                  "light frost. Count back from your area's first frost date to time the sowing, and push garlic "
@@ -32,9 +34,11 @@ ENTRIES = [
      "ask": ""},
     {"id": "hobbies.garden.community_plot_worth",
      "any": ["community garden*", "allotment*", "garden plot*", "shared garden*"],
-     "also": [["worth", "should i join", "is it worth", "good idea", "benefits", "pros and cons", "pros", "cons",
-               "join one", "join a", "joining", "how does it work", "how do they work"]],
-     "not": ["start a community garden", "starting a community garden", "start one", "set up", "organize", "create"],
+     "also": [["worth", "should i join", "is it worth", "good idea", "join one", "join a", "joining", "get a plot",
+               "rent a plot"]],
+     "not": ["start a community garden", "starting a community garden", "start one", "set up", "organize", "create",
+             "neighborhood", "neighbourhood", "for the community", "for a community", "kids", "school", "class",
+             "students", "environment"],
      "answers": ["Usually yes, if you lack sunny space at home: a plot costs about $20 to $100 a year, and you get good "
                  "soil, water on site and neighbors who share seeds, tools and tips. The catch is commitment, since "
                  "most gardens expect you to visit a few times a week in summer and help with shared chores. Ask to "

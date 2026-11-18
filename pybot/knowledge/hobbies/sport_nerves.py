@@ -18,7 +18,8 @@ ENTRIES = [
                "darts", "pool", "bowling", "sport", "sports"]],
      "not": ["food", "eating", "swallow*", "baby", "toddler", "dog", "cat", "cough*", "blood pressure", "tire pressure",
              "water pressure", "air pressure", "peer pressure", "job", "interview*", "exam*", "test", "presentation*",
-             "speech", "work"],
+             "speech", "work", "my daughter", "my son", "my kid", "my kids", "my child", "my team", "my players",
+             "as a coach", "coaching", "coach"],
      "answers": ["Give yourself the same routine before every attempt, in training and in games: choose your exact "
                  "target, breathe slowly once (in for 4, out for 6) and repeat one trigger word like 'smooth' or "
                  "'through'. Then commit and let your practiced technique take over. Rehearse pressure in training "
@@ -28,9 +29,8 @@ ENTRIES = [
      "any": ["sports psychologist*", "sport psychologist*", "sports psychology", "performance psychologist*",
              "mental coach*", "mental skills coach*", "mental performance coach*"],
      "also": [["what does", "what do", "do they", "does one", "job", "help with", "help me", "role", "work with",
-               "worth", "should i see", "need one", "need a", "find one", "find a", "how do i become",
-               "become one", "become a"]],
-     "not": [],
+               "worth", "should i see", "need one", "need a", "find one", "find a"]],
+     "not": ["become", "becoming", "degree", "salary", "career", "study", "major", "school"],
      "answers": ["A sports psychologist helps athletes handle the mental side of performance: nerves and pressure, "
                  "confidence, focus, motivation, coming back from injury and slumps. They teach skills like "
                  "pre-performance routines, visualization, breathing and goal setting, and work with individuals "

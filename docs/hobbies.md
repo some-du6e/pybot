@@ -100,7 +100,8 @@ plus unseen variants and near misses. Generic plus wrong-topic replies on the fi
 
 The 2026-11-17 twins ask one specific thing inside a hobby, and val twins ask another thing about the
 same topic, so these files cover the common asks per subtopic, not the dev wording (knowledge
-ENTRIES, tests in `tests/test_hobby_subasks.py`):
+ENTRIES, tests in `tests/test_hobby_subasks.py`, which indexes only these files and their knowledge
+rivals: the full-bot version went over the gate's 120 s test limit under load):
 
 - art_styles.py: painter or movement plus a style ask ("Monet's look", "paint like Bob Ross") names
   the movement first, then paint and technique; 22 movements. Bare "who painted X" asks stay out.
