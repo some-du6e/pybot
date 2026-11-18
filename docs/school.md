@@ -233,3 +233,11 @@ illness are other asks and stay out; minerals with other senses (an iron) need a
 - `swarm eval` compares with today's main: rebase first, or new merges by others show up as your losses.
 - The copy gate flagged textbook sentences written from scratch (a worked density example, "the only metal liquid
   at room temperature"); say standard facts in your own order and examples.
+- `knowledge/school/heredity_cycles.py`, `adaptation_animals.py`, `life_science_more.py` (task #16): one aspect of a
+  life-science topic per entry (inbreeding, twins, nature or nurture, chromosomes, where DNA is, chrysalis length,
+  tadpole changes, viceroy mimicry, why polar bears are white, camel humps, taming vs domestication, why animals
+  become endangered, clearing land, the Everglades, ducks' feathers, which animals hibernate, Darwin...). Subject
+  word plus an aspect group; plain "what is X" stays with the glossary.
+- Life-science words are everyday words elsewhere: "adapt" (a time zone, a new home, a recipe), "cut down" (on
+  sugar), "reintroduce" (two pets), "wildlife" + "how can I" (a trip), "come from" (a breed's origin), "camel"
+  (a coat color). Gate on a biology subject and test those near misses.

@@ -9,16 +9,36 @@ land on an entry from pybot/knowledge/school/heredity_cycles.py or adaptation_an
 import unittest
 
 from pybot import Bot
-from pybot.knowledge.school import adaptation_animals, heredity_cycles
+from pybot.knowledge.school import adaptation_animals, heredity_cycles, life_science_more
 
 
 def ask(msg):
     return Bot(seed=1).respond(msg)
 
 
-MINE = {e["id"] for e in heredity_cycles.ENTRIES + adaptation_animals.ENTRIES}
+MINE = {e["id"] for e in heredity_cycles.ENTRIES + adaptation_animals.ENTRIES + life_science_more.ENTRIES}
 
 LANDS = [
+    # second round (life_science_more.py)
+    ("How do genes get passed from parents to kids?", "school.genetics.how_passed"),
+    ("What are some examples of dominant traits?", "school.genetics.dominant_examples"),
+    ("My son has red hair like my grandpa, but neither of us do. Can a trait skip a generation?",
+     "school.genetics.skip_generation"),
+    ("Is height mostly genetic?", "school.genetics.height_any"),
+    ("Is red hair a recessive trait?", "school.genetics.red_hair_any"),
+    ("My kid asked why ducks don't get wet. How do their feathers work?", "school.adapt.duck_waterproof"),
+    ("How do animals prepare for winter?", "school.adapt.winter_survival"),
+    ("Which animals hibernate?", "school.adapt.which_hibernate"),
+    ("Why do some animals play dead?", "school.adapt.play_dead"),
+    ("My teacher said evolution takes millions of years. Is that true?", "school.adapt.evolution_speed"),
+    ("Who was Charles Darwin?", "school.adapt.darwin"),
+    ("Why do birds have different shaped beaks?", "school.adapt.bird_beaks"),
+    ("Why can't you keep a wild rabbit as a pet?", "school.animals.wild_as_pet"),
+    ("Were horses always domesticated?", "school.animals.horse_domesticated"),
+    ("How do scientists decide if an animal is endangered?", "school.animals.endangered_listing"),
+    ("What would happen if all the sharks disappeared?", "school.eco.sharks_gone"),
+    ("My daughter wants to know why frogs start life in water.", "school.life.frogs_in_water"),
+    ("Why do some plants die after one year?", "school.life.annual_perennial"),
     # genetics
     ("My uncle shows rabbits and says inbreeding causes problems. Why is that?", "school.genetics.inbreeding"),
     ("Is it bad to breed two dogs that are brother and sister?", "school.genetics.inbreeding_related"),
@@ -27,7 +47,7 @@ LANDS = [
     ("Do identical twins have exactly the same DNA?", "school.genetics.twins_same_dna"),
     ("My neighbor just had twins. How do identical twins happen?", "school.genetics.twin_types"),
     ("Is personality more nature or nurture?", "school.genetics.nature_nurture"),
-    ("Is being tall down to genes or environment?", "school.genetics.nature_nurture"),
+    ("Are we shaped more by our genes or environment?", "school.genetics.nature_nurture"),
     ("Can a kid inherit an accent from their parents?", "school.genetics.learned_inherited"),
     ("How many chromosomes do humans have?", "school.genetics.chromosomes"),
     ("What decides whether a baby is a boy or a girl?", "school.genetics.boy_or_girl"),
@@ -53,7 +73,7 @@ LANDS = [
     ("How do animals develop adaptations over time?", "school.adapt.how_happen"),
     ("Is there water in a camel's hump?", "school.adapt.camel_hump"),
     ("How do camels survive so long without water in the desert?", "school.adapt.camel_desert"),
-    ("We have a cactus on the windowsill. What adaptations let cacti live with so little water?",
+    ("My cactus hardly ever needs watering. What adaptations let cacti live in the desert?",
      "school.adapt.cactus"),
     ("Why don't penguins freeze in Antarctica?", "school.adapt.penguin"),
     # animals
@@ -70,6 +90,19 @@ LANDS = [
 ]
 
 NEAR = [
+    "Can you give me a short explanation of how genes work?",
+    "I inherited my grandma's recipe book. How do I preserve it?",
+    "How do I keep my dog warm in the winter?",
+    "How do I teach my dog to play dead?",
+    "How has fashion evolved over the decades?",
+    "What's the weather like in Darwin, Australia in July?",
+    "My parrot's beak looks overgrown. Should I trim it?",
+    "How do I roast a duck with crispy skin?",
+    "Is it worth paying the annual fee for a credit card?",
+    "When is the annual plant sale at the botanical garden?",
+    "Can an ultrasound determine if it's a boy or a girl?",
+    "My doctor says my high cholesterol is a genetic condition. What can I do?",
+    "How tall should my desk be?",
     "I'm a night owl. How can I become a morning person?",
     "Is camel pose good for back pain?",
     "Does a camel coat go with black boots?",

@@ -9,7 +9,8 @@ senses out (camel pose and camel coats, night owls, the Pittsburgh Penguins, ble
 """
 
 _CAMEL_NOT = ["pose", "yoga", "stretch*", "coat", "coats", "jacket*", "colour", "color", "colored", "milk",
-              "toe", "cigarette*", "case", "boots", "sweater*", "trench", "leather", "beige", "tan"]
+              "toe", "cigarette*", "case", "boots", "sweater*", "trench", "leather", "beige", "tan", "suede", "shoes",
+              "bag", "purse", "scarf", "outfit*", "wool"]
 
 _ADAPT_HOW = ["how did it happen", "how does it happen", "how did that happen", "how does that happen",
               "how do they happen", "how did they happen", "how do adaptations", "how does an adaptation",
