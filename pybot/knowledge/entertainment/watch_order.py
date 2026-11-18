@@ -39,6 +39,10 @@ _SERIES = [
     (("john wick",),
      "Watch them in order, since each picks up right after the last: John Wick, Chapter 2, Chapter 3: Parabellum and "
      "Chapter 4, then the spin-off Ballerina."),
+    (("breaking bad", "better call saul", "el camino"),
+     "Watch Breaking Bad first, then the movie El Camino, then Better Call Saul. Better Call Saul is mostly a prequel, "
+     "but it's written for people who already know Saul, Mike and Gus, and its final season jumps past Breaking Bad's "
+     "ending, so it lands far harder once you've seen the original."),
     (("mission impossible",),
      "Each Mission: Impossible film mostly stands alone, but the series gets more connected from Mission: Impossible "
      "III on; Ghost Protocol, Rogue Nation, Fallout, Dead Reckoning and The Final Reckoning are the best stretch."),
@@ -56,7 +60,7 @@ ENTRIES = [
              "order to watch", "order should i watch", "order do i watch", "order should we watch", "in order",
              "chronological order", "release order", "where should i start", "where do i start", "where to start",
              "which one first", "which should i watch first", "what to watch first", "start with", "the order of",
-             "order of the movies", "order of the films"],
+             "order of the movies", "order of the films", "before or after", "watch first"],
      "also": [[n for names, _ in _SERIES for n in names]],
      "not": ["book*", "novel*", "read", "reading", "game*", "lego", "toys", "comic*", "clean*", "order of the phoenix"],
      "weight": 0.05,

@@ -100,7 +100,7 @@ ENTRIES = [
                  "cough into your sleeve during a loud moment."],
      "ask": ""},
     {"id": "ent.outing_more.food_festival_vegetarian",
-     "any": ["vegetarian*", "vegan*", "plant based", "meat free", "gluten free", "allerg*", "dairy free", "halal",
+     "any": ["vegetarian*", "vegan*", "plant based", "meat free", "gluten free", "dairy free", "halal",
              "kosher"],
      "also": [["food festival*", "food fair*", "street food festival*", "taste of", "food truck festival*",
                "night market*", "food truck*", "festival*", "fair", "fairs"],
