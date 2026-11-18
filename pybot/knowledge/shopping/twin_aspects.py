@@ -95,7 +95,8 @@ ENTRIES = [
      "also": [["online", "cheaper online", "on amazon", "website", "web"],
               ["rude", "wrong", "ethical", "unethical", "okay", "ok", "fair", "bad", "frowned upon", "allowed",
                "mean", "guilty", "bad form"]],
-     "not": ["return", "returns", "refund", "makeup", "lipstick", "tester", "testers"],
+     "not": ["return", "returns", "refund", "makeup", "lipstick", "tester", "testers", "at home", "without trying",
+             "cannot try", "can not try", "fit", "fits", "size", "sizes", "sizing"],
      "answers": ["It isn't rude: it's so common it has a name, showrooming, and stores expect it. Be considerate, "
                  "though: rehang what you try, don't tie up a salesperson if you've already decided to buy online, "
                  "and ask whether the store will match the online price, since many chains will, which saves you "
