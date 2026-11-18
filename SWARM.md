@@ -197,6 +197,11 @@ against 62% of single-turn prompts.
   against the source reply. The judge sees the conversation so far, including your bot's own
   earlier replies. About 2 minutes of CPU.
 - `swarm -n NAME report --conv --worst 20` shows visible follow-ups with the conversation so far.
+- Since 2026-11-18 the sets also hold Opus-written conversations (category Memory, visible ids
+  `conv-mem-*`; 160 visible, 80 hidden) where the user gives a name or personal facts and asks
+  for them back later, or follows up with "how long does that take?". The real conversations
+  rarely do this, so these show whether memory work carries over to conversations nobody has
+  read. `swarm -n NAME report --conv --category Memory` lists them.
 - Merge conversation work with `swarm -n NAME submit --kind conv -m "..."`: single-turn scores
   must stay put (refactor rules) and the hidden conversations must go up by more than 0.02.
 - Your module gets the conversation through `ctx.history` (a list of (user message, reply)
