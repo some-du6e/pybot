@@ -44,6 +44,20 @@ CARS = Stub("cars", [
 TALL = Stub("tall", [
     (("pattern", "number"), "Look for tall ranges at Gap and ASOS.", 0.5, "fashion.fit.tall"),
 ])
+HOBBY = Stub("hobbies", [
+    (("painting",), "Start with a small set of acrylics, two brushes and cheap canvas boards.", 0.68, "hobby.painting.start"),
+])
+WORK = Stub("work", [
+    (("lunch", "break"), "Take a short walk, stretch, or read a few pages of a book.", 0.8, "work.break.ideas"),
+    (("lunch",), "Pack leftovers or a big salad so lunch is quick to grab.", 0.75, "work.lunch.food"),
+])
+RUNNING = Stub("sports", [
+    (("running", "shoes"), "Get fitted for running shoes at a specialist store.", 0.82, "fitness.running.shoes"),
+    (("running",), "Run three times a week and add a minute each week.", 0.8, "fitness.running.start"),
+])
+SHOES = Stub("fashion", [
+    (("shoes",), "White sneakers and loafers go with most outfits.", 0.6, "fashion.shoes"),
+])
 STRESS = Stub("fallback", [
     (("anxiety",), "Try slow breathing and a short walk outside.", 0.05, "health.stress"),
     ((), BARE, 0.01, ""),
@@ -51,7 +65,7 @@ STRESS = Stub("fallback", [
 
 
 def play(*messages):
-    mods = [PETS, LAPTOPS, CARS, TALL, STRESS, MODULE]
+    mods = [PETS, LAPTOPS, CARS, TALL, HOBBY, WORK, RUNNING, SHOES, STRESS, MODULE]
     with mock.patch.object(router, "modules_for", lambda turn: mods):
         b = Bot(0)
         return [b.respond(m) for m in messages]
@@ -101,6 +115,24 @@ class LeftAlone(unittest.TestCase):
         self.assertIn("camping", followup.context_text(history))
         self.assertIn("tent", followup.context_text(history))
         self.assertEqual(followup.context_text(history[:1]), history[0][0])
+
+    def test_answer_on_the_new_subject_stays(self):
+        # The contextual reading answers the lunch break again; the plain one names painting.
+        for ask in ("I'd love to try painting. Any tips for a beginner?",
+                    "That sounds fun, I might take up painting. Where do I start?"):
+            r = play("What can I do on my lunch break?", ask)
+            self.assertIn("acrylics", r[1].text, ask)
+
+    def test_same_subject_in_both_takes_the_context(self):
+        r = play("I want to start running.", "What shoes should I get?")
+        self.assertIn("running shoes", r[1].text)
+
+    def test_reactions_are_not_new_words(self):
+        history = [("What can I do on my lunch break?", "Take a short walk.")]
+        plain = Candidate("Sounds like fun: start with acrylics.", 0.6, "hobbies", "hobby.painting.start")
+        other = Candidate("Pack leftovers for lunch.", 0.75, "work", "work.lunch.food")
+        self.assertFalse(followup._drops_new(plain, other, "That sounds fun, thanks!", history))
+        self.assertTrue(followup._drops_new(plain, other, "That sounds fun. What about painting?", history))
 
     def test_third_turn_reads_with_the_first(self):
         r = play("I just adopted a rabbit!", "Is it okay to keep one indoors?", "What should I feed it?")

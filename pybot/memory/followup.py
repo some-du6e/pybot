@@ -25,6 +25,7 @@ never get here, so single-message replies do not change.
 from ..core import arbiter, router
 from ..core.types import Candidate, Context
 from ..modules.follow_up import family
+from ..understanding.coref import _ACK_WORDS
 from ..understanding.focus import vague
 from ..understanding.normalize import make_turn, normalize
 
@@ -57,10 +58,13 @@ SHARP = 0.6   # the least score of a contextual answer that replaces a fallback 
 _busy = []
 
 
+def _stem(w):
+    return w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w
+
+
 def _content(text):
     """Plural-blind content words: what a reply or message is about."""
-    return {w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w
-            for w in normalize(text).split() if len(w) > 2 and not vague((w,))}
+    return {_stem(w) for w in normalize(text).split() if len(w) > 2 and not vague((w,))}
 
 
 def _area(word):
@@ -158,10 +162,41 @@ def _talk(history):
     return talk
 
 
+# Words that react to the last reply ("That sounds great, I'll try that"), not part of the ask.
+_REACT = frozenset(_stem(w) for w in _ACK_WORDS)
+# Area and kind labels in entry ids: "school.history.rosetta_stone" is about the Rosetta Stone.
+_LABELS = frozenset("""
+    school health home tech technology food cooking meals travel transport work pets fitness
+    sports shopping shop money family fashion entertainment ent weather sleep hobbies hobby music
+    education edu geo history science general def glossary tip examples
+""".split())
+
+
+def _about(c):
+    """What a reply is about: the content words of its text and of its entry or topic id
+    ("smart_lighting.popular" is about smart lighting where its text only names brands)."""
+    words = _content(c.text)
+    if c.note:
+        words |= _content(c.note) - _LABELS
+    return words
+
+
+def _drops_new(best, alt, text, history):
+    """Whether the contextual reply drops what the new message adds: the plain reply covers
+    more of its new words (ones the conversation has not used, reactions aside) than the
+    contextual one, which then answers the earlier messages instead ("I'll try drawing. Any
+    tips for a beginner?" after lunch-break ideas got more lunch-break ideas)."""
+    new = _content(text) - _talk(history) - _REACT
+    return bool(new) and len(_about(best) & new) > len(_about(alt) & new)
+
+
 def _strays(best, alt, text, history, seen):
     """Whether a confident reply from a new area misses the conversation: the contextual reply
-    takes up at least as many words of the new message and more words of the message and the
-    conversation together, and it stays in the conversation (its area, or two of its words)."""
+    keeps the new message's own subject, takes up at least as many words of the new message
+    and more words of the message and the conversation together, and it stays in the
+    conversation (its area, or two of its words)."""
+    if _drops_new(best, alt, text, history):
+        return False
     talk = _talk(history)
     ask = _content(text)
     mine, theirs = _content(best.text), _content(alt.text)

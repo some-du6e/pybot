@@ -17,7 +17,10 @@ only when the plain best ignores the conversation:
   the conversation's areas;
 - a confident answer from a new area gives way when it shares fewer words with the new
   message and the conversation than the contextual reply ("Which brands are the most
-  reliable?" after laptops got car brands).
+  reliable?" after laptops got car brands), unless it covers more of the message's new words
+  (ones the chat has not used, reactions aside, entry-id words counted) than the contextual
+  reply, which then answers the earlier turn ("I'll try drawing. Any tips for a beginner?"
+  after lunch-break ideas keeps the drawing answer; `_drops_new`).
 
 Contextual replies that repeat an earlier reply (text or entry id) or are generic fallbacks
 are skipped. Statements and thanks (no question, qtype "statement") are left alone; they are
