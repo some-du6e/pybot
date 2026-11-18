@@ -114,7 +114,7 @@ ENTRIES = [
               _WHY],
      "not": _NOT_OWNER + ["my house", "my home", "my car", "my closet", "my clothes", "my room", "get rid",
                           "musty", "mildew", "mold", "smoke", "bad smell", "stinks", "allergic", "headache",
-                          "which perfume", "what perfume", "buy perfume", "smell like"],
+                          "which perfume", "what perfume", "buy perfume"],
      "answers": ["It's scent marketing: a signature smell makes a store memorable, sets the mood and keeps people "
                  "browsing longer, and pleasant scents are linked to longer visits and more spending. Abercrombie "
                  "& Fitch famously sprays its Fierce cologne through its stores, and hotels and Bath & Body Works "
@@ -160,6 +160,8 @@ ENTRIES = [
      "answers": ["Headless or faceless mannequins keep your eye on the clothes and let you picture yourself in the "
                  "outfit instead of comparing yourself to a face. They're also cheaper, lighter and quicker to "
                  "dress, and they never look dated the way realistic faces, hairstyles and makeup do."],
+     # A headless ask must beat the why-full-outfits row (shopping.retail.mannequin_outfits, two groups).
+     "weight": 0.15,
      "ask": ""},
 
     {"id": "shopping.psych.window_changes",
