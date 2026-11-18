@@ -1,11 +1,13 @@
-"""Follow-ups whose question leans on a pronoun ("Is it free?", "Are they hard to do?"): the
-message is rewritten with its referent by pybot/understanding/coref.py and the other modules
-answer the rewritten turn, slightly above what they offer for the bare pronoun (task #707).
-First turns and messages that coref leaves alone return nothing, so single replies never change."""
+"""Follow-ups whose question leans on a pronoun ("Is it free?", "Are they hard to do?", "What
+about salt? Should I add that too?"): the message is rewritten with its referent by
+pybot/understanding/coref.py (it, they: task #707) or, failing that, by
+pybot/understanding/demonstrative.py (that, this, those: task #814), and the other modules
+answer the rewritten turn, slightly above what they offer for the bare pronoun.
+First turns and messages that both leave alone return nothing, so single replies never change."""
 
 from ..core import router
 from ..core.types import Candidate, Context
-from ..understanding import coref
+from ..understanding import coref, demonstrative
 from ..understanding.normalize import make_turn
 
 BONUS = 0.05
@@ -16,7 +18,7 @@ SKIP = frozenset(("conv_coref", "conversation"))
 
 class ConvCoref(object):
     name = "conv_coref"
-    keywords = tuple(sorted(coref.PRONOUNS))
+    keywords = tuple(sorted(coref.PRONOUNS | demonstrative.WORDS))
     priority = 0
 
     def __init__(self):
@@ -25,7 +27,7 @@ class ConvCoref(object):
     def propose(self, turn, ctx):
         if not ctx.history or self._busy:
             return []
-        fixed = coref.resolve(turn.raw, ctx.history)
+        fixed = coref.resolve(turn.raw, ctx.history) or demonstrative.resolve(turn.raw, ctx.history)
         if not fixed:
             return []
         new = make_turn(fixed)
