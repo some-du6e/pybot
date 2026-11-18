@@ -266,3 +266,9 @@ illness are other asks and stay out; minerals with other senses (an iron) need a
   of red" can't name red in a trigger (`school.colors.opposite_on_wheel` reads the color in its answer
   function); and it blanks "plants" after nuclear/coal/power for every `school.` id. An idiom misfired once:
   "right around the corner" (= soon) fired the sound-diffraction entry, so that entry now needs hearing words.
+- Body, health, plants and diet aspects (task #797): `body_health_aspects.py`, `plant_diet_aspects.py` and
+  `body_plant_more.py` (stomach growling, digestion time, lungs, muscles, gums, brushing, tetanus, kids' colds,
+  roots, seed travel, houseplant watering by plant, yellow or brown leaves, Mediterranean/DASH diets, protein,
+  Japanese food). Tests: `tests/test_body_plant_aspects.py`, `tests/test_body_plant_more.py`, each indexing only
+  its files. Senses trap: the view blanks "cold"/"colds" in illness phrases ("catch a cold", "getting colds") for
+  every `school.` id, so the illness entries there use `health.colds.*` ids.

@@ -210,7 +210,7 @@ ENTRIES = [
              "cooked", "pumpkin seeds", "sunflower seeds"],
      "weight": 0.1,
      "answers": ["Most vegetable and flower seeds stay good for 2 to 5 years if you keep them cool, dark and dry, "
-                 "ideally in a sealed jar in the fridge. Onions, leeks and parsnips fade after about a year, while "
+                 "ideally in a sealed jar in the fridge. Onions, parsnips and parsley fade after a year or two, while "
                  "tomatoes and cucumbers can last 5 years or more. Some seeds wait far longer: a date palm seed "
                  "about 2,000 years old was sprouted in Israel in 2005."]},
     {"id": "school.plants.need_darkness",

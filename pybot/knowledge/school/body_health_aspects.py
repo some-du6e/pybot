@@ -148,7 +148,8 @@ ENTRIES = [
              "how big are", "how big is", "volume"],
      "also": [["lung", "lungs"]],
      "not": _PETS + ["hold your breath", "hold my breath", "holding your breath", "holding my breath", "balloon",
-                     "bag", "tank", "scuba"],
+                     "bag", "tank", "scuba", "increase", "improve", "strengthen", "build", "boost", "expand",
+                     "stronger", "better"],
      "weight": 0.1,
      "answers": ["Adult lungs hold about 6 liters (roughly 1.5 gallons) of air when you breathe in as deeply as you "
                  "can, but a normal relaxed breath moves only about half a liter. Taller people, men and endurance "
@@ -249,7 +250,7 @@ ENTRIES = [
      "weight": 0.2,
      "answers": ["Yes, getting them at the same visit is safe and is what the CDC recommends if you're due for both: "
                  "they're usually given one in each arm. Studies show each works just as well that way, and side "
-                 "effects are about the same, maybe a little more tiredness or a sore arm for a day or two, and it "
+                 "effects are about the same, perhaps slightly more tiredness or arm soreness the next day, and it "
                  "saves you a second trip."]},
     {"id": "health.colds.sleep_immunity",
      "any": ["sleep", "sleeping", "lack of sleep", "enough sleep", "less sleep", "poor sleep", "bad sleep",
