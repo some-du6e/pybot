@@ -209,8 +209,9 @@ class LargestCity(object):
         asked = None
         if y:
             c = y.group("c").strip()
-            if c in _IT or c.startswith("the capital"):
-                # "Is it the largest city too?" after a capital question: "it" is that capital.
+            if c in _IT or c == "capital" or c.startswith(("the capital", "capital ")):
+                # "Is it the largest city too?" after a capital question: "it" is that capital. conv_coref
+                # rewrites that "it" as "capital" or "capital of japan", which name the capital too.
                 last = (getattr(ctx, "history", None) or [("", "")])[-1]
                 if c.startswith("the capital") or "capital" in normalize(last[0]) or capital in last[1]:
                     asked = normalize(capital)
