@@ -95,3 +95,24 @@ plus unseen variants and near misses. Generic plus wrong-topic replies on the fi
 - What moved: first-question sweeps moved no dev or val reply; the 2026-11-17 synthetic dev items
   (`syn-*`) are specific sub-asks (washes, brush care, yarn storage, reading focus), and skill rows
   and narrow entries for those moved 5 dev replies. Probe the sub-asks inside each hobby next.
+
+## Sub-asks inside a hobby (task #589)
+
+The 2026-11-17 twins ask one specific thing inside a hobby, and val twins ask another thing about the
+same topic, so these files cover the common asks per subtopic, not the dev wording (knowledge
+ENTRIES, tests in `tests/test_hobby_subasks.py`):
+
+- art_styles.py: painter or movement plus a style ask ("Monet's look", "paint like Bob Ross") names
+  the movement first, then paint and technique; 22 movements. Bare "who painted X" asks stay out.
+- art_paints.py (student vs artist grade), art_how.py (starting abstract, wet-on-wet vs wet-on-dry).
+- game_picks.py: beginner engine pick, no-code tools, trusting Steam reviews, C# or C++, how long a
+  game takes. Explicit "Unity or Godot" asks stay with compare.
+- collection_care.py: sun fading, finding other collectors (communities per collection type),
+  ordering records, dusting displays, boxed or loose, showing off Lego and cards. music_making.py:
+  remote collaboration, home recording rooms (mic tip per instrument), chord progressions.
+  garden_tools.py (care, spade vs shovel), garden_asks.py (planting before frost, community plots),
+  book_prizes.py (winners per prize, eligibility), photo_asks.py (phone-only genres, blurry photos,
+  prime lenses), recipe_log.py, sport_nerves.py (choking on penalties and free throws, what a sports
+  psychologist does), library_asks.py (what to bring for a card), craft_glue.py.
+- art_how.py also has acrylics drying too fast; game_picks.py also has getting better at a
+  competitive game.
