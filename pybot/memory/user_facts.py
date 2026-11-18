@@ -89,7 +89,7 @@ _KID_AGE = [re.compile(p) for p in (
     r"(?: \w+)?(?:,? who)? (?:is|just turned|turned|will be|is turning|is about) " + _AGE + r"\b(?! (?:minutes|hours|days|percent|times))",
     r"\b(?:a|an|my|our) " + _AGE + r" (?:year|yr|month)s? old " + _KID,
     r"\b" + _KID + r" (?:who is |aged |age )" + _AGE + r"\b",
-    # "My son is allergic to peanuts and his 8th birthday is Saturday": the age he is turning.
+    # "My boy hates cake but his 6th birthday party is soon": the age he is turning.
     r"\bmy " + _KID + r"\b[^.?!]{0,60}?\b(?:his|her) " + _AGE + r"(?:st|nd|rd|th)? birthday\b",
     r"\bmy " + _KID + r"(?:'s| s) " + _AGE + r"(?:st|nd|rd|th)? birthday\b",
 )]

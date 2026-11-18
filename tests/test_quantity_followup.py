@@ -9,9 +9,9 @@ from pybot.understanding.normalize import make_turn
 
 KETTLE = ("Fill the kettle halfway with equal parts white vinegar and water, bring it to a boil and let "
           "it sit for an hour. Pour it out and boil fresh water twice to rinse away the taste.")
-GROUT = ("Scrub the grout with a paste of baking soda and water, using an old toothbrush. For dark stains, "
-         "spray on hydrogen peroxide, leave it for 10 minutes and rinse. Seal the grout once a year so "
-         "it stays clean longer.")
+GROUT = ("Work a baking soda paste into the lines with a stiff brush. On dark spots, mist some hydrogen "
+         "peroxide, leave it for 10 minutes and rinse. Seal the lines once a year so they stay clean "
+         "longer.")
 PLANTS = ("Most houseplants like bright, indirect light near a window. Water them every week or two, when "
           "the top inch of soil is dry, and feed them monthly in spring and summer.")
 BREAD = ("Mix the dough, knead it for 10 minutes until it's smooth, and let it rise somewhere warm until "

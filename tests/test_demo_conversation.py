@@ -70,8 +70,8 @@ class DemoConversationTest(unittest.TestCase):
     def test_contextual_answer_with_the_quantity_stays(self):
         # The contextual layer's flexibility tip already says "3 to 5 times a week": repeating a
         # clause of the first answer would say less.
-        replies = play("I want to increase my flexibility. What are some good exercises?",
-                       "That sounds good. How often should I do these exercises?")
+        replies = play("How can I improve my flexibility? Which exercises help?",
+                       "Great. How often should I do these exercises?")
         self.assertNotEqual(replies[1].module, "quantity_followup", replies[1].text)
         self.assertRegex(replies[1].text, r"times a week|most days|every day|daily")
 
