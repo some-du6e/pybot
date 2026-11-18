@@ -580,6 +580,63 @@ SENSES = [
         r"@ (?:crew|crews|bag|bags|baggage|luggage|pressure|fever|class|attendant|attendants|air|filter|lights)",
         r"(?:airplane|plane|aircraft|economy|business|first class|premium|main) @",
     )),
+    # Buying in bulk, bulk purchases, bulk bins: shopping, not bulking up.
+    ("bulk", ("fitness.",), (
+        r"(?:in|buy|buying|bought|buys|purchase|purchased|purchasing|order|ordering|ordered|shop|shopping|stock up on"
+        r"|stocking up on|costco|sams club|sam s club|warehouse|wholesale) @",
+        r"@ (?:purchases?|buying|buys|items?|foods?|groceries|grocery|goods|bins?|packs?|packages?|orders?|shopping"
+        r"|discounts?|deals?|stores?|section|aisle|meat|rice|flour|beans|grains|nuts|spices|pasta|toilet paper"
+        r"|paper towels|supplies|products?|quantities|quantity|sizes?|prices?|pricing|trash|waste|pickup|mail"
+        r"|emails?|texts?|messages?|savings)",
+    )),
+    # Our planet, saving the planet, the hottest place on the planet: the Earth, not the solar system.
+    ("planet", ("school.solar_system",), (
+        r"(?:our|this) @",
+        r"(?:save|saves|saving|saved|help|helps|helping|protect|protects|protecting|heal|healing|clean up|cleaning up"
+        r"|cool|cooling|warm|warming|warms|heat|heating|heats|hurt|hurts|hurting|harm|harms|harming|damage"
+        r"|damages|damaging|destroy|destroying|pollute|polluting|share|sharing) (?:the|our) @",
+        r"(?:good|better|bad|worse|best|worst|healthier|healthy|kinder|safer|harmful|important) (?:for|to) (?:the|our) @",
+        r"(?:on|across|around|all over) (?:the|our) @",
+        r"(?:a|the) (?:healthy|healthier|greener|cleaner|livable|liveable|sustainable|warming|warmer|hotter|changing"
+        r"|dying) @",
+    )),
+    # Relaxed fit, a relaxed cut: how clothes fit, not stress.
+    ("relaxed", ("health.", "sleep.", "work.", "family."), (
+        r"@ (?:fit|fits|fitting|cut|cuts|silhouette|silhouettes|leg|legs|jeans|pants|trousers|chinos|shorts|shirts?"
+        r"|tees?|t shirts?|blazers?|suits?|sweaters?|hoodies?|dress code|tailoring)",
+        r"@ (?:and|or|vs|versus) (?:regular|slim|skinny|straight|tapered|loose|classic|athletic|standard|modern"
+        r"|tailored) (?:fit|fits|cut|cuts)",
+    )),
+    # Photo, stage and aquarium lighting, light for sleep, lighting a fire: not a room's lights.
+    ("lighting", ("home.",), (
+        r"underwater @",
+        r"(?:photo|photos|photography|photographer|portrait|portraits|studio|selfie|selfies|video|videos|filming"
+        r"|stage|concert|theater|theatre|aquarium|tank|reef|grow|camera|flash) @",
+        r"@ (?:for|in|on) (?:my |your |a |an |the |our )?(?:photos?|photography|pictures?|portraits?|selfies?|videos?"
+        r"|filming|youtube|streams?|streaming|zoom|video calls?|vlogs?|tiktok|instagram|photo shoots?|shoots?"
+        r"|aquariums?|fish tanks?|tanks?|seedlings?|stage|concerts?)",
+        r"@ (?:\w+ ){0,3}(?:sleep|sleeping|bedtime|melatonin|insomnia)",
+        r"@ (?:a |the |my |your |our )?(?:fire|fires|candles?|grill|bbq|barbecue|charcoal|matches|fireworks?|stove"
+        r"|pilot light|fireplace|campfire|wood stove|lanterns?|torch)",
+    )),
+    # In shape, out of shape, what gives a plant its shape: fitness or form, not geometry.
+    ("shape", ("school.shapes",), (
+        r"(?:in|into|out of|back in|back into|bad|good|great|poor|better|best|worse|top|peak|rough|decent) @",
+        r"(?:its|their|his|her|my|your|our) @",
+        r"(?:give|gives|giving|gave|hold|holds|holding|keep|keeps|keeping|kept|lose|loses|losing|lost|retain"
+        r"|retains|retaining|maintain|maintains|maintaining|support|supports|change|changes|changing)"
+        r" (?:it |them |its |their |the |your |my )?@",
+        r"@ up",
+    )),
+    # Hitting a plateau in weight loss, training or learning: progress stalling, not a landform.
+    ("plateau plateaus", ("school.landforms",), (
+        r"(?:hit|hits|hitting|reach|reached|reaching|break|breaking|broke|bust|busting|push past|get past|got past"
+        r"|getting past|overcome|beat|beating|past the|past a|through the|through a|stuck on a|stuck at a|stuck in a"
+        r"|stalled at a|weight loss|weight|fitness|training|progress|strength|learning|performance|workout) @",
+        r"@ (?:in|with) (?:my |your |our |his |her |the )?(?:weight|weight loss|progress|training|workouts?|lifting"
+        r"|running|learning|studies|studying|practice|career|sales|growth|results|fitness|diet|gains)",
+    )),
+    ("plateaued plateauing", ("school.landforms",), (r"@",)),
     # Tapping into something, tap dance, tap to pay: not a water tap.
     ("tap taps tapping tapped", ("home.",), (
         r"@ (?:into|dance|dancing|dancer|dancers|shoes|to pay|and pay|out|the screen|the button|your card|my card"

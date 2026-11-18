@@ -270,7 +270,9 @@ ENTRIES = [
                     "good for you", "good for your", "good for my", "good for me", "good for building",
                     "good for losing", "good for weight", "good for muscle", "good for health", "good for the heart",
                     "good for the brain", "good for skin", "good for kids", "good for children", "good for babies",
-                    "good for pregnancy", "good for diabetics"],
+                    "good for pregnancy", "good for diabetics",
+                    # "what food scraps are good for composting?" is about the compost pile
+                    "compost*", "scraps"],
      "weight": 0.1,
      "answers": [_fridge_life]},
     {"id": "cooking.tips.cake_sticking",

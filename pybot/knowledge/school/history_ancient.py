@@ -64,6 +64,19 @@ ENTRIES = [
                  "Champollion used it to crack the hieroglyphic system in 1822, opening up some 3,000 years of "
                  "Egyptian records. French soldiers came across it in 1799, and the British Museum has "
                  "displayed it since 1802."]},
+    # "I'd like to learn more about the Rosetta Stone", "What is the Rosetta Stone?" (not the language app)
+    {"id": "school.history.rosetta_stone_more",
+     "any": ["the rosetta stone"],
+     "also": [["learn more", "more about", "more information", "more info", "find out more", "read more",
+               "read about", "where can i", "tell me about", "what is", "what was", "books", "book",
+               "documentary", "documentaries", "see it", "where is"]],
+     "not": ["app", "apps", "software", "program", "subscription", "language", "languages", "spanish", "french",
+             "italian", "german", "lessons", "course", "fluent", "duolingo", "babbel", "why", "important",
+             "importance", "significance", "significant"],
+     "answers": ["The Rosetta Stone is a stone slab from 196 BC carrying one decree in hieroglyphs, Demotic and "
+                 "ancient Greek, which let Jean-François Champollion decipher hieroglyphs in 1822. It's on display "
+                 "in the British Museum in London, whose website has a free page and short videos about it, and "
+                 "The Keys of Egypt by Lesley and Roy Adkins tells the story of the race to read it."]},
     {"id": "school.history.hieroglyphs",
      "any": ["hieroglyph", "hieroglyphs", "hieroglyphic", "hieroglyphics"],
      "not": ["rosetta"],

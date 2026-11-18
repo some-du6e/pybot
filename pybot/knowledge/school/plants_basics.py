@@ -39,6 +39,23 @@ ENTRIES = [
      "answers": ["Roots hold a plant firmly in the ground and soak up the water and minerals it needs from the soil, "
                  "through thousands of tiny root hairs. Many roots also store food for the plant, which is why "
                  "carrots, beets and sweet potatoes, which are all roots, are so full of energy."]},
+    # "What part of the plant holds it up and gives it shape?", "What keeps a flower standing upright?"
+    {"id": "school.plants.stem_support",
+     "any": ["holds it up", "hold it up", "holds the plant up", "hold the plant up", "holds plants up",
+             "hold plants up", "holds a plant up", "keeps it upright", "keep it upright", "keeps the plant upright",
+             "keeps plants upright", "keeps it standing", "keeps the plant standing", "supports the plant",
+             "support the plant", "supports a plant", "gives it shape", "gives it its shape", "give it shape",
+             "gives the plant its shape", "gives a plant its shape", "gives plants their shape", "stand upright",
+             "stands upright", "standing upright", "stay upright", "stays upright", "staying upright",
+             "stand up straight", "stands up straight", "standing up straight"],
+     "also": [["plant", "plants", "flower", "flowers", "tree", "trees", "sunflower", "sunflowers"],
+              ["part", "parts", "which", "what"]],
+     "not": _PART_NOT + ["stake", "stakes", "staking", "trellis", "cage", "pot", "pots", "repot*", "droop*",
+                         "wilt*", "floppy", "falling over", "fall over", "leaning", "lean"],
+     "answers": ["The stem does: it holds the plant up toward the light and gives it its shape, a bit like a "
+                 "skeleton, with stiff cell walls and woody fibers keeping it upright. It also works like a set of "
+                 "pipes, carrying water up from the roots to the leaves and sugar from the leaves to the rest of "
+                 "the plant. A tree's trunk is a giant woody stem."]},
     {"id": "school.plants.stem_job",
      "any": ["stem do", "stems do", "job of the stem", "job of a stem", "function of the stem", "function of a stem",
              "function of stems", "purpose of the stem", "purpose of a stem", "stem of a plant", "role of the stem",

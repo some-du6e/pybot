@@ -102,12 +102,16 @@ TERMS = [
     {"term": "babbel",
      "def": "Babbel is a paid language-learning app focused on practical conversation, with short lessons built around "
             "real-life dialogues and grammar tips, in 14 languages."},
-    {"term": "rosetta stone", "sense": ["language", "languages", "learn", "learning", "app", "software", "spanish",
-                                        "french", "course"],
+    # Not plain "learn": "I'd like to learn more about the Rosetta Stone" is the museum slab.
+    {"term": "rosetta stone", "sense": ["language", "languages", "learning", "app", "software", "spanish",
+                                        "french", "italian", "german", "japanese", "course", "lessons",
+                                        "subscription", "fluent", "duolingo", "babbel"],
      "def": "Rosetta Stone is a language-learning program that teaches through immersion, using pictures and audio in "
             "the target language without translation, with speech recognition to practice pronunciation."},
     {"term": "rosetta stone", "sense": ["egypt", "egyptian", "hieroglyphs", "hieroglyphics", "ancient", "museum",
-                                        "history", "discovered", "found"],
+                                        "history", "discovered", "found", "british", "greek", "slab", "carved",
+                                        "decree", "scripts", "champollion", "napoleon", "deciphered", "decoded",
+                                        "information", "significance", "artifact", "artefact"],
      "def": "The Rosetta Stone is a stone slab carved in 196 BC with the same decree in three scripts: hieroglyphs, "
             "Demotic and Greek. Found in 1799, it let scholars decode Egyptian hieroglyphs, and it's in the British "
             "Museum."},

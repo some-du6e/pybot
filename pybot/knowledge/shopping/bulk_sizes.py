@@ -24,6 +24,29 @@ ENTRIES = [
                  "before storing kills any weevil or moth eggs. Kept like that, white rice lasts for years, white "
                  "flour about a year, and brown rice and whole-wheat flour around six months, or longer frozen."],
      "ask": ""},
+    # "Any tips for storing bulk purchases?": a mixed haul, not one staple.
+    {"id": "shopping.bulk.storage_mixed",
+     "any": ["store", "storing", "storage", "keep", "keeping", "organize", "organizing", "organise", "organising"],
+     "also": [BULK + ["bulk purchases", "bulk buys", "bulk items", "bulk shopping", "bulk haul"]],
+     "not": STAPLE + ["cooked", "leftover", "leftovers", "recipe", "recipes", "store brand*", "which store*",
+                      "what store*", "stores sell", "stores offer", "store near", "worth it", "cheaper",
+                      "membership"],
+     "answers": ["Split big packs into the amounts you actually use as soon as you get home: freeze meat, bread "
+                 "and cheese in portions in labeled freezer bags, and move dry goods into airtight containers. Date "
+                 "everything and put new stock behind old so it gets used first, and keep extra paper goods and "
+                 "cleaning supplies together on one shelf so you can see what you have."],
+     "ask": ""},
+    # "Which stores have good deals on bulk items?"
+    {"id": "shopping.bulk.where_to_buy",
+     "any": ["store", "stores", "shop", "shops", "where", "places", "retailer*"],
+     "also": [["bulk"], ["which", "what", "where", "any", "best", "good", "cheapest", "recommend*", "specific"]],
+     "not": ["store brand*", "how to store", "how do i store", "how should i store", "storing", "storage",
+             "keep", "go bad", "membership worth", "is it worth", "worth it"],
+     "answers": ["Warehouse clubs like Costco, Sam's Club and BJ's have the lowest unit prices on bulk staples, meat, "
+                 "paper goods and cleaning supplies, for a membership of about $50 to $65 a year. Without one, Aldi, "
+                 "Lidl and WinCo are cheap for everyday groceries, and the bulk bins at stores like Sprouts or Whole "
+                 "Foods let you buy grains, nuts and spices by weight."],
+     "ask": ""},
     {"id": "shopping.sizes.shoe_conversion",
      "any": ["eu size", "eu sizes", "european size", "european sizes", "uk size", "uk sizes", "us size", "us sizes",
              "american size", "american sizes", "convert", "converting", "conversion", "equivalent", "size chart",

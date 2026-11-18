@@ -80,11 +80,31 @@ ENTRIES = [
      "also": [["what kind", "what type", "which", "best", "buy", "should i get", "do i need", "recommend*", "types",
                "kinds", "good", "choose", "pick", "worth it", "special", "options"],
               _COMPOST + ["tumbler*"]],
-     "not": ["trash", "recycling", "garbage", "kitchen caddy"],
+     "not": ["trash", "recycling", "garbage", "kitchen caddy", "scraps", "food waste", "kitchen waste",
+             "what can i put in", "what goes in", "what should i put in", "what to put in"],
      "answers": ["You don't need anything fancy: an open pile or a plain plastic bin with a lid works. A compost "
                  "tumbler is the easiest for small yards, since it's sealed against pests and a few spins of the "
                  "handle mix it, so compost can be ready in 2 to 3 months. A three-bay pallet bin suits big gardens "
                  "with lots of leaves, and a worm bin or bokashi bucket fits apartments."]},
+    # "What kind of food scraps are good for composting?", "What can I throw in my compost bin?"
+    {"id": "hobbies.compost.what_goes_in",
+     "any": ["scraps", "food waste", "kitchen waste", "peels", "what can i compost", "what can go in",
+             "what goes in", "what should go in", "what can i put", "what should i put", "what to put",
+             "what can i throw", "what do i put", "what foods", "what food", "which foods", "what kind of food",
+             "what kinds of food", "good for compost*", "good to compost", "ok to compost", "okay to compost",
+             "safe to compost"],
+     "also": [_COMPOST],
+     "not": ["not put", "not go", "not belong", "should not", "never", "avoid", "keep out", "bad for",
+             "off limits", "compostable", "smell*", "stink*", "flies", "rats", "mice", "how long", "indoor*",
+             "apartment", "worm*", "eggshell*", "coffee", "tea", "paper", "cardboard",
+             # one item asked about has its own entry (hobbies.compost.meat_dairy)
+             "meat", "fish", "bones", "chicken", "dairy", "cheese", "milk", "yogurt", "butter", "oil", "grease",
+             "leftovers", "cooked food"],
+     "answers": ["Most fruit and vegetable scraps can go in: peels, cores, tops and wilted greens, plus coffee "
+                 "grounds and paper filters, tea leaves, crushed eggshells and nutshells. Chop big pieces small "
+                 "so they break down faster, and cover each load with about twice as much dry browns like leaves "
+                 "or shredded cardboard. Keep meat, fish, dairy and oily food out, since they smell and draw "
+                 "pests."]},
     {"id": "hobbies.compost.greens_browns",
      "any": ["greens and browns", "browns and greens", "greens", "browns", "green material*", "brown material*",
              "green and brown", "brown and green", "carbon to nitrogen", "nitrogen", "carbon", "ratio"],

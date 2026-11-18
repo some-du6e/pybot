@@ -271,6 +271,8 @@ FACETS = [
              "waterproof camera", "waterproof cameras", "in the water", "in the pool", "surfing"],
      "also": [["@camera", "@action_camera", "@compact_camera", "@phone_camera", "photo", "photos", "pictures",
                "video", "videos", "footage"]],
+     # how to light the shot is hobbies.photo.underwater_light
+     "not": ["lighting", "strobe", "strobes", "backscatter"],
      "answers": ["For underwater photos, a waterproof action camera like a GoPro Hero (waterproof to 10 m without a "
                  "case) or a rugged compact such as the OM System Tough TG-7 (15 m) is the easiest choice, and a dive "
                  "housing takes either deeper. On a budget, a waterproof phone pouch works for snorkelling. Shoot in "
