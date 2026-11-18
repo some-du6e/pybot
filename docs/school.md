@@ -244,7 +244,7 @@ illness are other asks and stay out; minerals with other senses (an iron) need a
 - `knowledge/school/history_ancient.py`, `history_inventors.py`, `history_local.py`, `space_aspects.py`,
   `shapes_aspects.py`, `numbers_time_aspects.py` (task #756): one aspect per entry for the history, space, shapes,
   numbers and time topics (rivers and the first cities, mummies, inventors, dating finds, house history, nearest
-  black hole, Webb vs Hubble, arches and triangles, which shapes tessellate, a million seconds, time dilation).
+  black hole, Webb vs Hubble, arches and triangles, which shapes tessellate, a million seconds, time travel).
   `modules/primes.py` answers "is N prime", prime factors and prime lists; arithmetic.py leaves primes to it.
 - Twin references are Opus-written, so an Opus agent's natural sentence for a standard fact can match one word for
   word: the copy gate refused 7 freshly written passages of history_ancient.py (task #756). Run `swarm check`
