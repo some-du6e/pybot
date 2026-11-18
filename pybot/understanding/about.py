@@ -18,6 +18,11 @@ the result ("My mom loves dogs. what kind of dogs is good for seniors ?"):
   closet."), X becomes what the ask is for ("do you have any tips for shoes ?"); any other ask
   that names nothing keeps the new message as asked, after the earlier context sentences.
 
+A second question right after, whose "that" or "this" is X, is answered instead, after the
+previous message's context sentences: "What about salt? Should I add that too?" after "I'm
+making chicken soup. What herbs do I need?" becomes "I'm making chicken soup. should i add salt
+too ?".
+
 It returns "" when nothing should change: a first turn, no "what/how about" ask, a message that
 asks something else as well ("What about colors? Are light washes in style?"), a suggestion or
 small talk ("How about we meet at noon?", "What about you?"), an X with a pronoun (coref.py
@@ -68,6 +73,9 @@ _CLAUSE_START = frozenset("that which who to for i we you so".split())
 # A second ask inside the what-about sentence: "What about shoes - how many should I bring?"
 _INLINE_ASK = re.compile(r" (?:how|what|which|why|who)\b| (?:is|are|can|could|should|do|does|will|would)"
                          r" (?:i|you|we|there|it|they|that|this|these|those|people|kids|my)\b")
+_AUX = frozenset("is was are were does did do can could will would should has have".split())
+_WH = frozenset("how what why when where which who".split())
+_AFTER_THAT = frozenset("? too also as well again first then more".split())
 DEPTH = 3   # earlier what-about turns resolved in a chain ("And what about cufflinks?")
 
 
@@ -80,8 +88,18 @@ def _split(raw):
             break
     else:
         return None
-    if not all(coref._is_ack(s) for s, _ in sents[:k]) or any(q for _, q in sents[k + 1:]):
+    if not all(coref._is_ack(s) for s, _ in sents[:k]):
         return None
+    follow = None
+    if any(q for _, q in sents[k + 1:]):
+        # "What about salt? Should I add that too?": one question right after, whose "that"
+        # is X.
+        if len(sents) != k + 2:
+            return None
+        follow = normalize(sents[k + 1][0]).split()
+        i = _that_at(follow)
+        if i < 0 or coref._pronoun_at(follow) >= 0:
+            return None
     if any(w not in _LEAD for w in m.group("pre").split()):
         return None
     x = m.group("x").split()
@@ -89,7 +107,25 @@ def _split(raw):
         return None
     if all(w in _EMPTY for w in x) or _INLINE_ASK.search(" " + " ".join(x[1:])):
         return None
-    return x, [s for s, _ in sents[k + 1:]]
+    if follow is not None:
+        return x, [], follow[:i] + x + follow[i + 1:]
+    return x, [s for s, _ in sents[k + 1:]], None
+
+
+def _that_at(toks):
+    """Index of a "that" or "this" standing for a thing in a question ("Is that related to
+    genetics?", "How does that relate to forces?", "Should I add that too?"), or -1: not a
+    determiner ("that recipe") or a relative clause ("herbs that go well")."""
+    for i, w in enumerate(toks):
+        if w not in ("that", "this"):
+            continue
+        prev = toks[i - 1] if i else ""
+        nxt = toks[i + 1] if i + 1 < len(toks) else "?"
+        if prev in _AUX and (i == 1 or toks[i - 2] in _WH):
+            return i
+        if nxt in _AFTER_THAT and i and prev not in coref._DETERMINERS and prev not in coref.BE:
+            return i
+    return -1
 
 
 def _ask_sentence(sents, focus):
@@ -236,7 +272,11 @@ def resolve(raw, history, depth=0):
     found = _split(raw)
     if not found:
         return ""
-    x, statements = found
+    x, statements, follow = found
+    if follow is not None:
+        last = history[-1][0] or ""
+        context = [s for s, q in asks.split_sentences(last) if not q]
+        return " ".join(context + [" ".join(follow)])
     prev = _previous(history, depth)
     if not prev:
         return ""
@@ -259,3 +299,9 @@ def resolve(raw, history, depth=0):
             keep = -1 if not sents[k][1] else k
     context = [s for i, (s, q) in enumerate(sents) if i != keep and (not q or i == k != keep)]
     return " ".join(context + statements + [" ".join(new)])
+
+
+def subject(raw):
+    """X's normalized words for a "what/how about X" message, or [] (see the module docstring)."""
+    found = _split(raw)
+    return found[0] if found else []

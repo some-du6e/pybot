@@ -80,6 +80,24 @@ class ResolveTest(unittest.TestCase):
                     "I read a book about chess.", "What are they about?"):
             self.assertEqual(about.resolve(msg, h), "", msg)
 
+    def test_that_in_a_second_question_is_x(self):
+        self.assertEqual(about.resolve("Okay. What about walnuts? Should I add those?",
+                                       hist("Which flour works best for banana bread?")), "")
+        self.assertEqual(about.resolve("What about walnuts? Should I toast them first?",
+                                       hist("Which flour works best for banana bread?")), "")
+        self.check(["I'm baking banana bread tonight. Which flour works best?"],
+                   "Okay. What about cinnamon? Should I add that too?",
+                   "I'm baking banana bread tonight. should i add cinnamon too ?")
+        self.check(["What does a cell membrane do?"], "What about the nucleus? How does that work?",
+                   "how does the nucleus work ?")
+        self.check(["I want to cut my energy bill."], "What about insulation? Is that worth it?",
+                   "I want to cut my energy bill. is insulation worth it ?")
+
+    def test_that_of_a_relative_clause_is_left_alone(self):
+        h = hist("What should I serve with roast lamb?")
+        self.assertEqual(about.resolve("What about herbs? Are there any herbs that go well with it?", h), "")
+        self.assertEqual(about.resolve("What about wine? Is there a wine that suits lamb?", h), "")
+
     def test_first_turn_never_changes(self):
         self.assertEqual(about.resolve("What about the color green?", []), "")
 
@@ -88,7 +106,8 @@ class _Echo(object):
     name = "echo"
 
     def propose(self, turn, ctx):
-        return [Candidate(turn.text, 0.5), Candidate("Here is an answer.", 0.6)]
+        return [Candidate(turn.text, 0.5), Candidate("Here is an answer.", 0.6),
+                Candidate("Pack light and book early.", 0.7)]
 
 
 class ModuleTest(unittest.TestCase):
@@ -106,6 +125,17 @@ class ModuleTest(unittest.TestCase):
         self.assertIn("white rose symbolize", found[0].text)
         self.assertAlmostEqual(found[0].score, 0.55)
         self.assertEqual(found[0].module, "echo")
+
+    def test_plain_reply_that_names_x_and_the_topic_stays(self):
+        class Plain(object):
+            name = "plain"
+
+            def propose(self, turn, ctx):
+                return [Candidate("Terriers dig for fun, so give them a sandbox to dig in.", 0.7)]
+
+        router.modules_for = lambda turn: [Plain(), MODULE]
+        ctx = Context(1, {}, hist("Why does my dog dig holes in the garden?"))
+        self.assertEqual(MODULE.propose(make_turn("What about terriers?"), ctx), [])
 
     def test_first_turn_and_untouched_turns_give_nothing(self):
         self.assertEqual(MODULE.propose(make_turn("What about a white rose?"), Context(1, {}, [])), [])
