@@ -144,3 +144,16 @@ pin about 100 invented phrasings and near misses.
   as well as in `also` groups: each extra hit adds 0.1 (see the scoring line in modules/knowledge.py).
 - transport_modes scores 0.76 and travel_destinations 0.80; a one-hit entry with two groups is 0.69, so
   aspect entries carry weight 0.1 or the extra hits above.
+
+## Rider gaps (task #643)
+
+- `knowledge/transport/rider_gaps.py`: asks that landed in another area or on a near transport cell. Other
+  areas' rows grabbed them through loose words: concert tickets ("tickets cost" with one-way/round trip),
+  how a bike works ("bike ... how ... go" on a flat-tire ask), airline booking ("book in advance" with a taxi),
+  password changes ("how often do I need to change" the oil). Their `not` lists now carry the transport words.
+- When the ask has a twist the mode grid lacks (leasing, a roomette with kids, an overbooked flight, a car for
+  a teen, bike share, a 9-year-old biking alone), `transport_modes` answers the nearest cell (car pros/cons,
+  train pros/cons, plane etiquette) at 0.69-0.76. Those entries carry two groups plus weight 0.1-0.2 to win.
+- Measured: the first round (one-way fares, tire air loss, winter storage, walking-group pace, Grand Central,
+  late-night arrivals, carpool crash cover, taxi or airport parking) changed no val reply; the twist round
+  moved one val reply (+0.066). Real-style asks ("I'm thinking of leasing...") are where these pay.
