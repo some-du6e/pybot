@@ -45,6 +45,36 @@ class DemoConversationTest(unittest.TestCase):
                 self.assertRegex(replies[2].text, DURATION)
                 self.assertIn(name, replies[3].text)
 
+    def test_intro_and_recall_variants(self):
+        for intro, name, task, recall in (
+                ("hey, call me Jo", "Jo", "How do I get rid of fruit flies in my kitchen?", "what did I say my name was?"),
+                ("Hi there, I'm Marcus!", "Marcus", "What's a good way to store fresh herbs?", "what's my name again?"),
+                ("hello, this is Ana", "Ana", "Why is the sky blue?", "Can you tell me my name?"),
+                ("Hiya, I'm Tom. How are you?", "Tom", "How do I unclog a bathroom sink?", "who am I?"),
+                ("My name's Leo", "Leo", "Any tips for running in hot weather?", "do you know my name?"),
+                ("I'm Aisha, nice to meet you", "Aisha", "What should I pack for a beach weekend?", "What is my name?"),
+                ("Good evening! My name is Ellen.", "Ellen", "How can I keep my cat off the counters?",
+                 "Do you still remember my name?"),
+                ("hi im ben", "Ben", "how do I clean a cast iron pan?", "whats my name"),
+                ("Hey! I go by Liz.", "Liz", "What's the capital of Australia?", "you remember my name?"),
+                ("Hello, I'm Siobhan.", "Siobhan", "How do I fix a squeaky door?", "So what's my name?"),
+                ("hello there, my name is Kenji", "Kenji", "What's a quick vegetarian dinner idea?",
+                 "What did I tell you my name was?")):
+            with self.subTest(intro=intro):
+                replies = play(intro, task, recall)
+                self.assertIn(name, replies[0].text)
+                self.assertNotIn(name, replies[1].text)
+                self.assertEqual(replies[2].module, "user_facts", replies[2].text)
+                self.assertIn(name, replies[2].text)
+
+    def test_contextual_answer_with_the_quantity_stays(self):
+        # The contextual layer's flexibility tip already says "3 to 5 times a week": repeating a
+        # clause of the first answer would say less.
+        replies = play("I want to increase my flexibility. What are some good exercises?",
+                       "That sounds good. How often should I do these exercises?")
+        self.assertNotEqual(replies[1].module, "quantity_followup", replies[1].text)
+        self.assertRegex(replies[1].text, r"times a week|most days|every day|daily")
+
     def test_name_never_given(self):
         self.assertIn("haven't told me your name", play("What's my name?")[0].text)
 

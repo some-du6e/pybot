@@ -68,6 +68,12 @@ and runs on to the next step of the same job ("then pour it out and rinse").
   question wins.
 - It steps aside when the ask names something the last two turns never mentioned ("What about
   sleep? How many hours...", "how long does it take to become a pilot?"), and on first turns.
+- It also steps aside when the reply the turn gets without it (every other module, layers
+  included, ranked on a fresh Context) is specific, new and on topic and already states the
+  quantity: the nap, rice-in-the-fridge and sets-and-reps entries, a contextual "3 to 4 times a
+  week". A repeated clause of our own reply only beats fallbacks and wrong-topic answers.
+- Its note head is the module name, which pybot/memory/followup.py counts as no area of its own,
+  so the contextual layer does not swap in a reply of its own because of it.
 - The judge scores a plain repeat of our earlier clause only a little above a fallback; a reply
   that adds the topic's own fact wins more. Answers from the topic's knowledge are task #706's
   re-match.

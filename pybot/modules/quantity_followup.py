@@ -407,26 +407,23 @@ _busy = []   # non-empty while this module ranks the others, so a nested call re
 def _covered(turn, ctx, kind, nouns, content, anaphoric):
     """Whether the reply this turn gets without this module already answers the ask with a
     quantity of its kind: "how often should I water them?" gets the houseplant entry's "about
-    once a week", and a contextual reply can say "3 to 4 times a week", which says more than a
-    clause of the last reply repeated. That reply must be specific (score 0.5 or more, no
-    fallback), new (no earlier reply) and on the topic: it names what the ask names, or, for an
-    ask that points back ("these exercises", "how long does that take?"), shares two words with
-    the last exchange. The other modules get a fresh Context with the turn's seed, as the
-    conversation layers give them, so the Bot's own rng is left as it was."""
-    from ..core import arbiter, router
+    once a week", and the contextual layer can say "3 to 4 times a week", which says more than a
+    clause of the last reply repeated. That reply is the contextual layer's choice with this
+    module busy (pybot/memory/followup.py: the plain best, or the contextual reply when the plain
+    one ignores the conversation), worked out the same way whether or not that layer is ranking
+    right now, so every call for a turn agrees. A plain pick must be specific (score 0.5 or more,
+    no fallback); any pick must be new (no earlier reply) and on the topic: it names what the ask
+    names, or, for an ask that points back ("these exercises", "how long does that take?"),
+    shares two words with the last exchange. The modules get a fresh Context with the turn's
+    seed, so the Bot's own rng is left as it was."""
     from ..core.types import Context
-    sub = Context(ctx.seed, ctx.memory, ctx.history)
-    found, priorities = [], {}
-    for m in router.modules_for(turn):
-        if m.name == QuantityFollowUp.name:
-            continue
-        priorities[m.name] = getattr(m, "priority", 0)
-        for c in m.propose(turn, sub) or ():
-            if not c.module:
-                c.module = m.name
-            found.append(c)
-    best = arbiter.choose(found, priorities)
-    if best is None or best.score < 0.5 or best.module in ("fallback", "core.fallback"):
+    from ..memory import followup
+    best, contextual = followup.choose(turn, Context(ctx.seed, ctx.memory, ctx.history), "conversation")
+    if best is None:
+        return False
+    # The layer proposes a contextual reply above everything (a topic tip, "fitness.flexibility",
+    # included), so only a plain pick needs to be a specific answer.
+    if not contextual and (best.score < 0.5 or best.module in ("fallback", "core.fallback")):
         return False
     if best.text in {r for _, r in ctx.history} or not _matches(kind, nouns, best.text):
         return False
