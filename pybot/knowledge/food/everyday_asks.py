@@ -66,6 +66,20 @@ _ICED_TEA_DEFAULT = (
     "it over plenty of ice. Cold-brewing, 6 to 8 bags in 2 quarts of cold water in the fridge overnight, makes it "
     "smoother and never bitter.")
 
+_VEG_MAINS = [
+    (("vegan", "vegans", "plant based", "dairy free", "no dairy"),
+     "Keep it fully plant-based: a black bean or three-bean chili, chickpea and spinach curry with rice, a tofu "
+     "and vegetable stir-fry, lentil bolognese over pasta, or a lentil and walnut loaf with gravy. Beans, lentils, "
+     "tofu and tempeh carry the protein, and nuts, seeds and avocado make the meal rich enough to keep everyone "
+     "full."),
+]
+
+_VEG_MAINS_DEFAULT = (
+    "Build them around beans, lentils, tofu or eggs: black bean chili topped with cheese and yogurt, lentil "
+    "shepherd's pie, chickpea and spinach curry with rice, a tofu and vegetable stir-fry, bean and cheese "
+    "enchiladas, or a mushroom and lentil bolognese. Pairing legumes with grains and a little dairy makes them as "
+    "filling as a meat dish, at around 20 g of protein a serving.")
+
 ENTRIES = [
     {"id": "food.coupons.extreme",
      "any": ["extreme couponing", "extreme coupon", "extreme couponer", "extreme couponers"],
@@ -115,12 +129,15 @@ ENTRIES = [
      "weight": 0.15},
 
     {"id": "food.meals.no_cook",
-     "any": ["no cook", "no cooking", "without cooking", "without a stove", "no stove", "needs no cooking",
-             "do not want to cook", "too hot to cook", "not cooking", "do not feel like cooking",
-             "without turning on the oven", "no oven"],
+     "any": ["no cook", "no cooking required", "no cooking needed", "no cooking involved", "requires no cooking",
+             "with no cooking", "needs no cooking", "without a stove", "no stove", "without using the stove",
+             "do not want to cook", "too hot to cook", "do not feel like cooking", "without turning on the oven",
+             "no oven"],
      "also": [["meal", "meals", "dinner", "dinners", "lunch", "lunches", "eat", "food", "idea", "ideas", "recipe",
                "recipes", "make"]],
-     "not": ["dessert", "desserts", "cake", "cookies", "dog", "dogs", "cat", "cats", "camping", "baby", "toddler"],
+     "not": ["dessert", "desserts", "cake", "cookies", "dog", "dogs", "cat", "cats", "camping", "baby", "toddler",
+             "experience", "skills", "skill", "beginner", "learn", "picky", "plan", "planning", "different things",
+             "separate meals"],
      "answers": ["A snack plate is the easiest: hummus, pita, cheese, olives, cucumber, tomatoes and fruit. Tuna or "
                  "chickpea salad in a wrap, a caprese salad with good bread, a rotisserie chicken salad, or a bean "
                  "salad with corn, tomatoes, avocado and lime all come together without turning on the stove."],
@@ -224,11 +241,9 @@ ENTRIES = [
                "dishes"],
               ["protein", "filling", "hearty", "full", "keep us full", "keep me full", "satisfying", "meat eater",
                "meat eaters", "meat lover", "meat lovers", "substantial"]],
-     "not": ["dog", "dogs", "cat", "cats", "restaurant", "restaurants", "order", "powder", "shake", "shakes"],
-     "answers": ["Build them around beans, lentils, tofu or eggs: black bean chili topped with cheese and yogurt, "
-                 "lentil shepherd's pie, chickpea and spinach curry with rice, a tofu and vegetable stir-fry, bean "
-                 "and cheese enchiladas, or a mushroom and lentil bolognese. Pairing legumes with grains and a little "
-                 "dairy makes them as filling as a meat dish, at around 20 g of protein a serving."],
+     "not": ["dog", "dogs", "cat", "cats", "restaurant", "restaurants", "order", "powder", "shake", "shakes",
+             "thanksgiving", "christmas", "holiday", "holidays", "festive", "easter", "passover", "hanukkah"],
+     "answers": [lambda turn, ctx: first(turn, _VEG_MAINS, _VEG_MAINS_DEFAULT)],
      "ask": "",
      "weight": 0.2},
 
@@ -257,6 +272,40 @@ ENTRIES = [
                  "smoky chipotle-tomato sauce, and battered fish or grilled shrimp with cabbage slaw. For a vegetarian "
                  "option, try roasted sweet potato with black beans. Serve them on warm corn tortillas with onion, "
                  "cilantro and lime."],
+     "ask": "",
+     "weight": 0.15},
+    {"id": "food.potatoes.cold_start",
+     "any": ["potato", "potatoes"],
+     "also": [["cold water", "boiling water", "cold or boiling", "start in cold", "already boiling", "water boils",
+               "start them", "put them in"]],
+     "not": ["peel", "peeling", "mash", "mashed", "how long", "salt", "salted"],
+     "answers": ["Start them in cold, salted water and bring it to a boil together: the outside and the center then "
+                 "cook at the same pace, so they don't go mushy outside while the middle is still hard. Dropping "
+                 "potatoes into water that's already boiling only works for small new potatoes or chunks you'll "
+                 "mash anyway."],
+     "ask": "",
+     "weight": 0.2},
+
+    {"id": "food.smoothie.combos",
+     "any": ["smoothie", "smoothies"],
+     "also": [["go well together", "go together", "goes well", "combo", "combos", "combination", "combinations",
+               "pair", "pairs", "pairing", "pairings", "mix and match", "match"]],
+     "answers": ["Combos that always work: strawberry and banana, mango and pineapple with coconut milk, blueberry "
+                 "with banana and oats, peach and raspberry, and spinach with pineapple and banana for a mild green "
+                 "one. A good rule is one creamy fruit, like banana, mango or avocado, plus one bright or tart one, "
+                 "like berries, pineapple or citrus."],
+     "ask": "",
+     "weight": 0.15},
+
+    {"id": "food.seasonal.cheaper",
+     "any": ["in season", "seasonal produce", "seasonal fruit", "seasonal fruits", "seasonal vegetables"],
+     "also": [["cheaper", "cheap", "save money", "saving money", "less expensive", "lower price", "lower prices",
+               "cost less", "costs less", "price", "prices", "worth it"]],
+     "not": ["allerg*", "pollen", "flu", "fashion", "wear", "clothes", "flights", "hotel", "hotels", "travel"],
+     "answers": ["Usually, yes: when a fruit or vegetable is in season locally there's more of it and it travels "
+                 "less, so prices often drop by a third or more, and it tastes better too. Watch for big displays "
+                 "and weekly sales on what's at its peak, like berries in early summer or apples in fall, and freeze "
+                 "the extras."],
      "ask": "",
      "weight": 0.15},
 ]

@@ -52,6 +52,9 @@ class EverydayAsksTest(unittest.TestCase):
              "food.vegetarian.filling_mains"),
             ("Why does my stir fry always turn out watery?", "food.stir_fry.soggy"),
             ("What are some authentic taco fillings for a party?", "food.tacos.beyond_ground_beef"),
+            ("Do potatoes go into cold water or boiling water?", "food.potatoes.cold_start"),
+            ("Which smoothie fruits go well together?", "food.smoothie.combos"),
+            ("Is produce really cheaper when it's in season?", "food.seasonal.cheaper"),
         ]
         for msg, entry in cases:
             self.assertEqual(route(msg), entry, msg)
@@ -61,6 +64,11 @@ class EverydayAsksTest(unittest.TestCase):
         self.assertIn("congee", answer("What do people eat for breakfast in China?")[1])
         self.assertIn("black tea", answer("How do I make iced tea at home?")[1])
         self.assertIn("Hibiscus", answer("How do I make iced peppermint tea?")[1])
+
+    def test_vegan_mains_skip_dairy(self):
+        text = answer("My roommate is vegan. What hearty dinner can I make that fills us both up?")[1]
+        self.assertNotIn("cheese", text)
+        self.assertNotIn("yogurt", text)
 
     def test_near_misses_stay_out(self):
         for msg in [
@@ -80,6 +88,9 @@ class EverydayAsksTest(unittest.TestCase):
             "What are the best taco toppings?",
             "Which juicer should I buy?",
             "Is there a good vegan restaurant near me?",
+            "How do I plan dinners without cooking three different meals for picky kids?",
+            "I have no cooking experience. What's an easy dinner?",
+            "What's a hearty vegan main for Thanksgiving?",
         ]:
             self.assertEqual(route(msg), "", msg)
 
