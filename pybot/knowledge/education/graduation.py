@@ -49,6 +49,8 @@ ENTRIES = [
     {"id": "education.graduation.throw_caps",
      "any": ["throw their caps", "throw caps", "throwing caps", "throw their hats", "throw hats", "toss their caps",
              "toss caps", "tossing caps", "caps in the air", "hats in the air", "cap toss", "cap in the air"],
+     # Hockey fans throw hats on the ice after a hat trick.
+     "not": ["ice", "hockey", "rink", "hat trick", "nhl", "fans", "goal", "goals"],
      "answers": ["The tradition is usually traced to the US Naval Academy in 1912: at graduation the midshipmen became "
                  "officers and were issued new officers' hats, so they no longer needed their old caps and threw them "
                  "in the air. Other schools copied it as a joyful way to celebrate finishing."]},

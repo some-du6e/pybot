@@ -115,6 +115,21 @@ class FeverHeightTest(unittest.TestCase):
             with self.subTest(msg=msg):
                 self.assertTrue(note(msg).startswith("health.fever"), note(msg))
 
+    def test_bike_seat_height(self):
+        for msg in ("My knees hurt when I cycle. How high should my bike seat be?",
+                    "How do I set the saddle height on my road bike?"):
+            with self.subTest(msg=msg):
+                self.assertEqual(note(msg), "fitness.bike_fit.seat_height")
+        self.assertNotEqual(note("What's the best car seat for a toddler?"), "fitness.bike_fit.seat_height")
+
+    def test_other_loose_triggers(self):
+        # #889: a match on the sports bar TV is not publishing a game; hockey hats are not graduation caps.
+        self.assertNotEqual(note("Is it rude to ask the sports bar to put my game on a TV?"),
+                            "hobbies.gamedev.publish")
+        self.assertNotEqual(note("Why do hockey fans throw hats on the ice?"), "education.graduation.throw_caps")
+        self.assertEqual(note("Why do graduates throw their caps in the air?"), "education.graduation.throw_caps")
+        self.assertEqual(note("How do I put my game on Steam?"), "hobbies.gamedev.publish")
+
     def test_bare_follow_up_after_baking(self):
         self.assertFalse(reply_to("I'm baking sourdough this weekend.", "What temperature?").startswith("health.fever"))
 

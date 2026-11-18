@@ -71,7 +71,9 @@ ENTRIES = [
               ["publish*", "release*", "sell*", "put", "upload*", "get my game", "launch*", "share", "how do i",
                "how can i", "how much", "cost"]],
      "not": ["steam room", "steam iron", "steam clean*", "steamer", "steam cleaner", "sauna", "steam deck",
-             "refund", "account", "hacked", "download", "sale", "summer sale", "wallet"],
+             "refund", "account", "hacked", "download", "sale", "summer sale", "wallet",
+             # "ask the sports bar to put my game on a TV" is a match to watch, not a game to publish
+             "tv", "tvs", "television", "bar", "pub", "channel", "watch", "watching", "screen", "stream it"],
      "answers": ["Itch.io is free and the easiest place to share a first game. For Steam, sign up for Steamworks, pay the "
                  "$100 Steam Direct fee per game (refunded once it earns $1,000), build a store page with screenshots "
                  "and a trailer, and put it up as 'coming soon' at least two weeks before launch so people can "
