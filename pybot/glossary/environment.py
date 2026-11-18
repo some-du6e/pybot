@@ -97,8 +97,8 @@ TERMS = [
     {"term": "renewable resource", "aka": ["renewable resources", "renewable"], "no_plural": True,
      "def": "A renewable resource is one that nature replaces fairly quickly, like sunlight, wind, water, trees and "
             "crops, as long as we don't use it faster than it can recover."},
-    {"term": "nonrenewable resource", "aka": ["nonrenewable resources", "non renewable resource",
-                                              "non renewable resources", "nonrenewable"],
+    # The full name answers from earth_science.py, as before; this row keeps the bare word.
+    {"term": "nonrenewable",
      "def": "A nonrenewable resource exists in limited amounts and takes millions of years to form, so it runs out "
             "once used up. Coal, oil, natural gas and minerals like copper and uranium are examples."},
     {"term": "conservation",

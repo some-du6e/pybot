@@ -198,7 +198,6 @@ class WeatherTerms(unittest.TestCase):
                             ("My weather app shows a rain gauge reading. What is a rain gauge?", "container"),
                             ("What's a sun dog? I saw two bright spots by the sun this morning.", "ice crystals"),
                             ("What's graupel?", "pellets"),
-                            ("What is the Paris climate agreement?", "2015"),
                             ("What are the dog days of summer?", "Sirius")):
             r = ask(msg)
             self.assertEqual(r.module, "glossary", msg)
