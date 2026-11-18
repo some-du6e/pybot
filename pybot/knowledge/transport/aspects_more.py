@@ -171,7 +171,8 @@ ENTRIES = [
     {"id": "transport.rail.eurail_worth",
      "any": _RAILPASS + _PASS_WORTH,
      "also": [_RAILPASS, _PASS_WORTH],
-     "not": ["lost", "stolen", "refund"],
+     "not": ["lost", "stolen", "refund", "japan", "japanese", "jr pass", "jr passes", "japan rail pass",
+             "jr rail pass", "tokyo", "kyoto", "osaka", "shinkansen"],
      "answers": ["It's worth it if you'll take several long trips or want to decide your route as you go; for two "
                  "or three journeys booked weeks ahead, single tickets are usually cheaper. Price your main legs on "
                  "the operators' sites first, and remember high-speed and night trains need seat reservations on "

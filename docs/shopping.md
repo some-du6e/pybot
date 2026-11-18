@@ -75,3 +75,7 @@ Knowledge files in `pybot/knowledge/shopping/`, one per sub-topic (task #48):
   store); `transport/private_seller.py`; `travel/work_trip_packing.py`; `fashion/new_job_basics.py`;
   `modules/laptop_brands.py` (Dell vs HP, "is Acer any good", most reliable brand; leaves student, gaming and
   editing asks to devices.py's facets); `modules/discount_stack.py` ("30% off plus an extra 20%").
+- `knowledge/shopping/twin_aspects.py`: showrooming, seasonal clearance timing, milk at the back and store
+  layout, cash or off-registry wedding gifts, vanity sizing, 'natural' and 'natural flavors' labels, store
+  credit cards (weight 0.15 to beat technology's save_card entry), credit or debit for safety or travel,
+  and paying off debt or saving first.

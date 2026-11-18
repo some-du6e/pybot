@@ -236,3 +236,9 @@ none. Popular cities get their own duration cell, since a missing one falls back
 - Val lesson: the first trip_picks version moved 7 val replies, 6 of them worse. Broad words cost val:
   "gift*" (every gift ask), "family" (every family trip), "quiet", "outdoors", "get to", and a 0.15 weight
   over place cells. `focus` groups (the ask must be the where/which-place ask) fixed most of it.
+- `knowledge/travel/twin_aspects.py` (task #747 follow-on): other aspects found by asking each dev topic
+  another way and probing (about a third missed): food, alcohol and goods through customs, where to stay in
+  NYC, the Great Migration, market haggling (fixed prices in Japan/Singapore), beach valuables, transit at
+  night (NYC, London, general; `live/transit.py` no longer reads "late at night" as a delay), NYC
+  observation decks, drones abroad, a silent-retreat day, finding hidden gems, adventure-sport places,
+  Disney World or Universal, the Paris Museum Pass. The Eurail entry now skips Japan asks (JR Pass entry).
