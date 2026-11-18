@@ -62,7 +62,7 @@ ENTRIES = [
               ["natural", "naturally", "always", "before", "cycle", "cycles", "sun", "solar", "volcano", "volcanoes",
                "volcanic", "ice ages", "sunspot*", "milankovitch"]],
      "not": ["natural gas", "natural disaster*", "natural remed*", "naturally curly", "sunscreen", "solar panel*",
-             "eclipse", "weather forecast"],
+             "eclipse", "weather forecast", "life cycle*", "lifecycle*"],
      "answers": ["It does change naturally, but natural causes can't explain today's warming: the sun's output has "
                  "been flat since the 1950s, volcanoes cool the planet for only a year or two, and the orbital "
                  "cycles behind ice ages take tens of thousands of years. Today's rise of about 1.3 °C in 150 years "

@@ -55,7 +55,8 @@ ENTRIES = [
                  "Igloos and eggshells are strong for the same reason."]},
     {"id": "school.shapes.organic",
      "any": ["organic shape", "organic shapes", "organic form", "organic forms", "freeform shape*",
-             "free form shape*", "biomorphic", "natural shapes"],
+             "free form shape*", "biomorphic", "natural shapes", "shapes in nature", "shape in nature",
+             "shapes found in nature", "shapes from nature", "nature shapes"],
      "weight": 0.15,
      "answers": ["Organic shapes are the irregular, flowing shapes of nature: leaves, clouds, puddles, pebbles, "
                  "animals and people, with curvy, uneven edges and no exact measurements. Geometric shapes, "
@@ -79,7 +80,7 @@ ENTRIES = [
                  "between the E and x of the FedEx logo, and leaving plenty of it makes a design feel calm "
                  "and uncluttered."]},
     {"id": "school.shapes.which_tessellate",
-     "any": ["tessellate", "tessellates", "tessellating", "tile a floor", "tile the floor", "tile a plane",
+     "any": ["tessellate", "tessellates", "tessellating", "tessellation", "tessellations", "tile a floor", "tile the floor", "tile a plane",
              "tile without gaps", "fit together without gaps", "fit together with no gaps", "no gaps"],
      "also": [["shape", "shapes", "which", "polygon", "polygons", "hexagon*", "pentagon*", "circle", "circles",
                "octagon*", "triangle*", "squares", "what else", "by themselves", "on their own"]],
