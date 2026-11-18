@@ -367,7 +367,10 @@ def _about(f):
 
 class UserFacts(object):
     name = "user_facts"
-    keywords = frozenset(("i", "my", "me", "we", "our", "name", "names", "here", "this", "called"))
+    # Recall asks without "I" or "my" route here too: "Do you remember who you're talking to?",
+    # "How old is he turning?".
+    keywords = frozenset(("i", "my", "me", "we", "our", "name", "names", "here", "this", "called", "who", "old",
+                          "remember", "recall", "remind", "again", "turning"))
     priority = 4
 
     def propose(self, turn, ctx):

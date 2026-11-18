@@ -203,11 +203,17 @@ _PURE_INTRO = re.compile(r"^" + _GREET + r"(?P<lead>i am|this is|it is|my (?:fir
                          r"to (?:meet|chat with|talk to|talk with) you)?$")
 
 
+_HERE_ONLY = re.compile(r"^" + _GREET + r"(?P<n>[a-z]+) here[!.]*$")
+
+
 def find_name_in(sentence, raw):
     """Whether a normalized sentence is only an introduction: "hi i am sam", "my name is priya nice to
     meet you". "i am sam and i need a recipe" asks for something too, so it is not."""
     m = _PURE_INTRO.match(sentence)
-    return bool(m) and _name_ok(m.group("n"), raw, not m.group("lead").startswith(("i am", "this", "it")))
+    if m:
+        return _name_ok(m.group("n"), raw, not m.group("lead").startswith(("i am", "this", "it")))
+    m = _HERE_ONLY.match(sentence)  # "hey there, nora here": a known first name only
+    return bool(m) and m.group("n") in NAMES and m.group("n") not in WORDLIKE
 
 
 def _place(m, raw, bare):

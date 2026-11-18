@@ -75,6 +75,15 @@ class DemoConversationTest(unittest.TestCase):
         self.assertNotEqual(replies[1].module, "quantity_followup", replies[1].text)
         self.assertRegex(replies[1].text, r"times a week|most days|every day|daily")
 
+    def test_recall_asks_without_i_or_my_reach_the_module(self):
+        replies = play("Hey there, Priya here.", "I'm packing for a week in Norway in March. Any tips?",
+                       "Do you remember who you're talking to?")
+        self.assertIn("Priya", replies[0].text)
+        self.assertIn("Priya", replies[2].text)
+        replies = play("My son is allergic to eggs and his 9th birthday is Sunday.", "Any cake ideas?",
+                       "Thanks! How old is he turning?")
+        self.assertIn("9", replies[2].text)
+
     def test_name_never_given(self):
         self.assertIn("haven't told me your name", play("What's my name?")[0].text)
 
