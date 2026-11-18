@@ -65,7 +65,7 @@ class TripSplitTest(unittest.TestCase):
         for msg in ["How do we split the cost between Paris and London?",
                     "What's the time difference between Tokyo and Paris?",
                     "We have 10 days in Japan. What should we see?",
-                    "How should we split our time between Paris and London?",
+                    "Should we divide the trip between Paris and London?",
                     "Is it nice to split a week between the beach and the mountains?"]:
             self.assertEqual(split(msg), "", msg)
 

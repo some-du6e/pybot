@@ -1,7 +1,7 @@
 """Splitting a trip's days between the cities a message names (task #692, rebuilt from #645).
 
-"We have ten days in Japan. How should we split our time between Tokyo, Kyoto and Osaka?" The place cells
-say how long one place needs; this module answers the split. It needs a split ask (split, divide, how many
+"A week in Italy: how many days in Rome, Florence and Venice?" The place cells say how long one place
+needs; this module answers the split. It needs a split ask (split, divide, how many
 days in each, spend N days between), a day count and two or more cities from CITIES.
 
 Days go to each city in proportion to what a first visit needs (CITIES), by largest remainder, with at least
