@@ -203,41 +203,47 @@ def _warm(turn, ctx):
 
 # --- shared wordlists ---------------------------------------------------------------------------------------
 
+# The ask itself must be the where or which-place ask (a `focus` group): "We're beginners. Where can we
+# dive?" is a pick, "We're beginners. What gear do we need for our dive trip?" is not.
 WHERE = ["where", "destination*", "place*", "spot*", "location*", "countr*", "island*", "somewhere"]
 BEGINNER = ["beginner*", "first time", "first dive", "never", "new to", "novice*", "learn*", "certif*",
-            "try", "trying", "first ever", "starter", "starting out"]
+            "try", "trying", "first ever", "starting out"]
 TRIP = ["destination*", "place*", "spot*", "getaway*", "vacation*", "holiday*", "trip*", "region*", "area*",
-        "somewhere", "where", "escape", "town*", "village*", "go", "visit*", "travel*", "break"]
+        "somewhere", "where", "escape", "town*", "village*", "break"]
+# Children only: "family" alone is every family trip, which these day-out picks do not answer.
 KIDS = ["kid", "kids", "child", "children", "son", "daughter", "sons", "daughters", "toddler*", "little ones",
-        "year old", "year olds", "preschooler*", "grandkids", "grandchildren", "family"]
-SOUVENIR = ["souvenir*", "gift*", "presents", "brought back", "bring back", "bringing back", "keepsake*",
-            "trinket*"]
+        "year old", "year olds", "preschooler*", "grandkids", "grandchildren"]
+# Souvenirs from a trip, not gifts in general: "Which gift suits my boss?" is a shopping ask.
+SOUVENIR = ["souvenir*", "brought back", "bring back", "bringing back", "brought home", "keepsake*",
+            "from my trip", "from our trip"]
 
 # Places that answer "warm" themselves: the destinations module has their cells.
 WARM_PLACES = ["mexico", "thailand", "vietnam", "colombia", "bali", "florida", "hawaii", "caribbean", "spain",
                "portugal", "greece", "morocco", "egypt", "canary islands", "canaries", "costa rica", "cancun",
                "dubai", "philippines", "india", "brazil", "puerto rico", "jamaica", "cuba", "arizona",
-               "california", "australia", "italy", "turkey", "cyprus", "malta"]
+               "california", "australia", "italy", "turkey", "cyprus", "malta", "croatia", "france", "texas",
+               "sri lanka", "malaysia", "indonesia", "cambodia", "peru", "dominican republic", "bahamas"]
 
 ENTRIES = [
     {"id": "travel.dive.beginner_spots",
      "any": ["scuba*", "learn to dive", "learning to dive", "dive", "diving", "dive trip*", "dive spot*",
-             "dive site*", "open water course", "padi", "divers"],
-     "also": [WHERE, BEGINNER],
+             "dive site*", "open water course", "padi"],
+     "also": [BEGINNER],
+     "focus": [WHERE],
      "not": ["dive into", "deep dive", "dive in", "dive bar*", "nose dive", "pool", "pools", "springboard",
              "platform", "high dive", "cliff*", "sky dive*", "skydiv*", "dumpster", "near me", "nearby",
              "in my area", "free div*", "freediv*", "gear", "equipment", "wetsuit*", "mask*", "fins", "ear", "ears",
-             "sinus*", "fly after", "flying after"],
+             "sinus*", "fly after", "flying after", "snorkel*", "safe", "safety", "scared", "afraid", "nervous",
+             "cost*", "how much", "how long", "course", "lesson*", "instructor*"],
      "answers": [_dive],
      "ask": "",
-     "weight": 0.2},
+     "weight": 0.15},
     {"id": "travel.aurora.easy_reach",
      "any": ["northern lights", "aurora*"],
      "also": [["easy to reach", "easy to get to", "easiest to reach", "easiest to get to", "hard to reach",
-               "hard to get to", "too hard", "too far", "not too far", "accessible", "direct flight*",
-               "short flight*", "closest", "nearest", "close to", "quick trip", "long weekend", "weekend",
-               "few days", "easily", "easiest", "convenient", "reach", "get to", "getting there", "simple",
-               "straightforward"]],
+               "hard to get to", "too hard to reach", "too hard to get to", "too far", "not too far",
+               "accessible", "direct flight*", "short flight*", "closest", "nearest", "long journey",
+               "without a long", "without flying far"]],
      "not": ["cause*", "science", "made of", "color*", "colour*", "solar wind", "camera*", "photo*", "picture*",
              "settings", "forecast*", "why do", "why does", "what makes"],
      "answers": [_aurora],
@@ -245,57 +251,58 @@ ENTRIES = [
      "weight": 0.1},
     {"id": "travel.offbeat.region",
      "any": ["lesser known", "less known", "little known", "off the beaten path", "off the beaten track",
-             "hidden gem*", "underrated", "quiet", "quieter", "without crowds", "without the crowds",
-             "not crowded", "less crowded", "uncrowded", "fewer crowds", "away from the crowds", "avoid crowds",
-             "avoid the crowds", "undiscovered", "not touristy", "less touristy", "not too touristy",
-             "overlooked", "under the radar", "peaceful", "secret"],
+             "hidden gem*", "underrated", "without crowds", "without the crowds", "not crowded", "less crowded",
+             "uncrowded", "fewer crowds", "away from the crowds", "undiscovered", "not touristy", "less touristy",
+             "not too touristy", "overlooked", "under the radar"],
      "also": [["europe", "european", "asia", "asian", "southeast asia", "latin america", "south america",
                "central america", "africa", "african", "caribbean", "united states", "usa", "the us", "the states",
-               "in america"],
-              TRIP],
+               "in america"]],
+     "focus": [TRIP + ["lesser known", "less known", "hidden gem*", "underrated", "off the beaten path",
+                       "off the beaten track", "less touristy", "less crowded"]],
      "not": ["hotel room", "neighbor*", "neighbour*", "restaurant*", "cafe*", "library", "study", "office",
-             "apartment", "house", "flight*", "seat*", "train car*", "museum*", "time of year",
-             "when is", "when to", "month*", "season"],
+             "apartment", "house", "flight*", "seat*", "train car*", "museum*", "time of year", "when is",
+             "when to", "month*", "season", "dish*", "wine*"],
      "answers": [_offbeat],
-     "ask": "",
-     "weight": 0.05},
+     "ask": ""},
     {"id": "travel.warm.budget_escape",
-     "any": ["warm", "warmer", "warmth", "sunny", "sunshine", "sun", "hot", "tropical", "winter sun",
-             "escape the cold", "escape winter", "beach*"],
+     "any": ["warm", "warmer", "warmth", "sunny", "sunshine", "tropical", "winter sun", "escape the cold",
+             "escape winter"],
      "also": [["budget", "cheap", "cheaper", "cheapest", "affordable", "inexpensive", "low cost", "low budget",
-               "not expensive", "not too expensive", "without breaking the bank", "save money", "on a dime",
-               "money is tight", "good value"],
-              ["destination*", "place*", "getaway*", "vacation*", "holiday*", "trip*", "where", "somewhere",
-               "spot*", "escape", "go", "break"]],
+               "not expensive", "not too expensive", "without breaking the bank", "money is tight", "good value"]],
+     "focus": [["destination*", "place*", "getaway*", "vacation*", "holiday*", "trip*", "where", "somewhere",
+                "spot*", "escape", "go", "break", "warm", "sunny", "tropical"]],
      "not": WARM_PLACES + ["clothes", "wear", "pack*", "jacket*", "coat*", "home", "house", "heating", "heater*",
                            "drink*", "recipe*", "meal*", "tent*", "sleeping bag*", "pool", "cruise*", "wedding*",
                            "towel*", "umbrella*", "sunscreen", "sunglasses", "tan", "sunburn*", "in europe",
                            "in asia", "in the caribbean", "in south america", "in central america", "in africa",
-                           "in the us", "in the usa", "in the states"],
+                           "in the us", "in the usa", "in the states", "beach*", "hotel*", "resort*", "flight*",
+                           "airline*", "all inclusive", "car", "rental"],
      "answers": [_warm],
-     "ask": "",
-     "weight": 0.15},
+     "ask": ""},
     {"id": "travel.souvenir.who_gets_what",
-     "any": ["who gets what", "who gets which", "which gift suits", "which gift for", "which souvenir for",
-             "which souvenirs for", "each person", "for each person", "everyone on my list", "who should get",
-             "who to give", "which one to give", "which one goes to", "which ones go to", "match the gifts",
-             "match gifts", "match each", "decide which", "forgot who"],
+     "any": ["who gets what", "who gets which", "which gift suits", "which souvenir suits", "which souvenir for",
+             "which souvenirs for", "for each person", "everyone on my list", "who should get which",
+             "which one goes to", "which ones go to", "match the gifts", "match each gift", "forgot who",
+             "who to give which"],
      "also": [SOUVENIR],
-     "not": ["birthday", "christmas list", "secret santa", "wedding", "budget for", "how much should"],
+     "not": ["birthday", "christmas", "secret santa", "wedding", "budget", "how much", "spend", "pack*",
+             "customs", "allowed"],
      "answers": ["Go person by person and match each gift to what they're into: edible treats for the snack "
                  "lovers and the office, something for the kitchen (a tea set, a bowl, chopsticks or a spice mix) "
                  "for whoever cooks, small fun things like stationery, keychains or a plush toy for kids, and "
                  "the most special piece for whoever you're closest to or who helped while you were away. Keep "
                  "a couple of the snacks as spares for anyone you forgot."],
      "ask": "",
-     "weight": 0.12},
+     "weight": 0.1},
     {"id": "travel.kids.outdoor_day_out",
-     "any": ["day trip*", "day out", "outing*", "outdoors", "outdoor day", "family day"],
-     "also": [KIDS, ["spot*", "place*", "where", "kind of place", "somewhere", "destination*", "location*",
-                     "head"]],
+     "any": ["day trip*", "day out", "outing*", "family day", "outdoor day"],
+     "also": [KIDS],
+     "focus": [["spot*", "place*", "where", "kind of place", "somewhere", "destination*", "location*"]],
      "not": ["indoor*", "rain*", "rainy", "museum*", "mall", "screen*", "party", "parties", "game*", "toy*",
              "craft*", "backyard", "garden", "yard", "school", "homework", "playdate*", "chore*", "dog*",
-             "car seat*", "sunscreen", "too cold", "snow", "beach", "theme park*", "zoo", "nature walk*"],
+             "car seat*", "sunscreen", "too cold", "snow", "beach", "theme park*", "zoo", "nature walk*",
+             "from london", "from paris", "from rome", "from tokyo", "from new york", "city", "pack*", "bring",
+             "snack*", "lunch*", "food", "eat", "car sick*", "carsick*", "bored", "long drive", "budget", "cost*"],
      "answers": ["For kids that age, a state or county park with an easy trail of a mile or two is hard to beat, "
                  "ideally one with a play area by the parking lot and a shady spot for a picnic. Water is the "
                  "real hit: a shallow creek, pond or lake beach where they can wade, skip stones and look for "

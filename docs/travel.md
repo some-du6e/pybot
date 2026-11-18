@@ -222,3 +222,17 @@ none. Popular cities get their own duration cell, since a missing one falls back
   (a booking pointer for a choice, the day-hike list for an overnight trip, Portugal's route for Lisbon).
 - Never squash with `git reset --soft main` after main moved: the commit then reverts everyone's newer work.
   Use `git reset --soft $(git merge-base HEAD main)` or just rebase.
+
+## Trip picks, facets and splits (task #692, rebuilt from #645)
+
+- `knowledge/travel/trip_picks.py`: one or two picks for a narrow trip kind, by the place or region named
+  (beginner dive spots, northern lights within easy reach, lesser-known regions with city and coast
+  variants, warm on a budget by home region, who gets which souvenir, a day out with kids).
+- `knowledge/travel/trip_facets.py`: other sides of common dev topics (wildlife lens, one itinerary app,
+  Times Square noise, capsule hotels, ryokans, park lodges 13 months ahead, retreat cost, a car in NYC,
+  safari clothes, a group choosing a destination, meeting people solo).
+- `modules/trip_split.py` (0.88): N days between two or more named cities, in proportion to first-visit
+  needs (largest remainder), with leg times and day-trip notes for ground legs under 90 minutes.
+- Val lesson: the first trip_picks version moved 7 val replies, 6 of them worse. Broad words cost val:
+  "gift*" (every gift ask), "family" (every family trip), "quiet", "outdoors", "get to", and a 0.15 weight
+  over place cells. `focus` groups (the ask must be the where/which-place ask) fixed most of it.

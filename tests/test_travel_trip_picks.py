@@ -53,7 +53,7 @@ class TripPicksTest(unittest.TestCase):
         self.check([
             ("We'd like to see the aurora but not travel too far. Where would you go?", "travel.aurora.easy_reach",
              "Tromso"),
-            ("Is Iceland an easy place to get to for the northern lights?", "travel.aurora.easy_reach", "Reykjavik"),
+            ("Is Iceland easy to get to for seeing the northern lights?", "travel.aurora.easy_reach", "Reykjavik"),
             ("What's the closest spot to see the northern lights from Alaska?", "travel.aurora.easy_reach",
              "Fairbanks"),
         ])
@@ -62,7 +62,7 @@ class TripPicksTest(unittest.TestCase):
         self.check([
             ("Can you suggest a lesser-known region in Europe for a relaxing trip?", "travel.offbeat.region", "Friuli"),
             ("Any underrated European cities for a weekend break?", "travel.offbeat.region", "Ljubljana"),
-            ("We want a quiet beach destination in Europe in June.", "travel.offbeat.region", "Alentejo"),
+            ("Any hidden gem beaches in Europe for early summer?", "travel.offbeat.region", "Alentejo"),
             ("What are some hidden gems to visit in Southeast Asia?", "travel.offbeat.region", "Luang Prabang"),
             ("Off the beaten path places in South America we should visit?", "travel.offbeat.region", "Salento"),
         ])
@@ -78,7 +78,7 @@ class TripPicksTest(unittest.TestCase):
 
     def test_souvenirs_and_kids_day_out(self):
         self.check([
-            ("I bought a pile of gifts in Italy. How do I figure out who gets what?", "travel.souvenir.who_gets_what",
+            ("I brought back a pile of gifts from Italy. How do I figure out who gets what?", "travel.souvenir.who_gets_what",
              "person by person"),
             ("Got souvenirs for the office and my nieces. Which gift suits which person?",
              "travel.souvenir.who_gets_what", "kids"),
@@ -101,7 +101,14 @@ class TripPicksTest(unittest.TestCase):
                     "How do I get my kids to spend more time outdoors?",
                     "Is a cheap beach trip to Mexico a good idea in winter?",
                     "Which souvenirs are popular in Japan?",
-                    "My neighbors are loud. How do I make my apartment quieter?"]:
+                    "My neighbors are loud. How do I make my apartment quieter?",
+                    "How do I decide which gift suits my boss?",
+                    "Where should our family go for a day trip from London?",
+                    "We're beginners. What gear do we need for our first dive trip?",
+                    "How much does a beginner scuba course cost in Thailand?",
+                    "Is it easy to see the northern lights in a weekend?",
+                    "We want a quiet hotel in Europe. Any tips?",
+                    "Where can we find cheap beach resorts that are warm in winter?"]:
             note, _ = route(msg)
             self.assertNotIn(note, {e["id"] for e in trip_picks.ENTRIES}, msg)
 
