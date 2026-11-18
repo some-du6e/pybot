@@ -22,9 +22,9 @@ Keep each answer under about 300 characters and lead with the direct answer.
 THEMES = [
     {"id": "dreams.teeth",
      "theme": r"teeth|tooth",
-     "text": "Teeth falling out is one of the most common dream themes, and it's usually linked to worry about how "
-             "others see you, losing control, or a big change like a new job or a breakup. Stress and grinding your "
-             "teeth at night can trigger it too."},
+     "text": "Dreams of losing your teeth rank among the most widespread there are, and they're usually tied to "
+             "worry about how others see you, losing control, or a big change like a new job or a breakup. Stress "
+             "and grinding your teeth at night can set them off too."},
     {"id": "dreams.chased",
      "theme": r"chas(?:e|ed|es|ing)|being followed|someone (?:is |was )?(?:after|following) me|hunted|run(?:ning)? away"
               r"|ran away",

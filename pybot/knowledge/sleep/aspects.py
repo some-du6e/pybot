@@ -271,8 +271,8 @@ ASPECTS = [
             "late screens or caffeine after lunch keep your brain alert while your body is spent. Lying awake in bed "
             "a lot also teaches your brain that bed is for thinking.",
      "tip": "Give yourself a wind-down hour with dim lights and no screens, jot down what's on your mind, and keep "
-            "caffeine before about 2 p.m. If you're still awake after 20 minutes, get up and do something dull in "
-            "low light until you feel sleepy."},
+            "caffeine before about 2 p.m. Lying there wide awake for ages makes it worse, so after a while move to "
+            "another room with a dull book and soft light, and head back once your eyes get heavy."},
 
     {"id": "sleep.food", "kind": "harm",
      "amount_for": WHEN + r"|how long (?:should i |do i |to )?wait",
