@@ -71,6 +71,10 @@ MISSES = [
     "How do solar panels work?",
     "What's the biggest city in the world?",
     "Who won the Formula 1 race last weekend?",
+    "Should I charge my phone before the storm hits?",
+    "What size generator do I need to run my fridge in an outage?",
+    "Is it safe for the kids to play in the yard with a storm coming?",
+    "What's the strongest wind gust ever recorded?",
 ]
 
 

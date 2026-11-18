@@ -39,7 +39,9 @@ ENTRIES = [
                "carbon monoxide", "fumes", "safe", "safely", "safety", "where", "place", "put", "run", "running",
                "plug*", "extension cord*", "backfeed*", "wall outlet", "outage*", "power"]],
      "not": ["power plant*", "wind generator*", "name generator", "password generator", "random", "image generator",
-             "ai", "van de graaff", "static", "electricity generation", "steam", "dynamo"],
+             "ai", "van de graaff", "static", "electricity generation", "steam", "dynamo", "size", "sizes", "sized",
+             "watt*", "kilowatt*", "how big", "buy", "buying", "best", "brand*", "cost", "costs", "price*",
+             "recommend*", "solar generator*", "power station*", "inverter*", "noise", "quiet", "fuel", "gas tank"],
      "answers": ["Never run a generator inside a house, garage, basement or shed, even with the door open: it "
                  "makes carbon monoxide, which you can't see or smell and can kill in minutes. Set it outside at "
                  "least 6 m (20 feet) from the house, with the exhaust pointing away from doors and windows, plug "
@@ -79,8 +81,8 @@ ENTRIES = [
      "any": ["phone", "phones", "cell phone*", "cellphone*", "mobile", "mobiles", "mobile phone*", "iphone*",
              "smartphone*", "landline*", "cordless phone*", "corded phone*"],
      "also": [_STORM,
-              ["safe", "safely", "use", "using", "talk", "talking", "call", "calls", "attract*", "dangerous",
-               "struck", "strike", "hit", "charge", "charging", "plugged in", "risk*", "okay", "ok"]],
+              ["safe", "safely", "talk", "talking", "call", "calls", "attract*", "dangerous", "struck", "strike",
+               "hit", "risk*", "okay to use", "ok to use", "electrocut*", "shock*"]],
      "not": ["photo*", "picture*", "pictures", "film*", "video*", "app", "apps", "alert*", "radar", "tracker",
              "screen", "case", "cover"],
      "answers": ["Yes, a cell phone or a cordless phone is safe to use indoors during a thunderstorm: phones "

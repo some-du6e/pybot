@@ -119,7 +119,8 @@ ENTRIES = [
      "any": ["gust", "gusts", "gusty", "gusting", "sustained", "sustained wind*", "wind gust*"],
      "also": [["difference", "differences", "vs", "versus", "mean", "means", "meaning", "what is", "what are",
                "what does", "explain*", "defin*", "compar*", "between", "how are"]],
-     "not": ["sustained effort", "sustained energy", "workout", "career"],
+     "not": ["sustained effort", "sustained energy", "workout", "career", "record*", "strongest", "fastest",
+             "highest", "ever"],
      "answers": ["Sustained wind is the average speed over a couple of minutes (10 minutes outside the US), while "
                  "gusts are brief bursts of a few seconds, usually 30 to 50% stronger. So a forecast of 20 mph "
                  "gusting to 40 means a steady 20 mph with sudden jolts up to 40, and it's the gusts that snap "
@@ -153,7 +154,7 @@ ENTRIES = [
      "also": [_WIND,
               ["secure", "securing", "tie down", "tie it down", "tie them down", "tied down", "anchor*",
                "weigh down", "weigh it down", "weigh them down", "protect*", "prepare*", "prep", "keep", "stop",
-               "prevent", "what do i do with", "bring in", "put away", "store", "safe"]],
+               "prevent", "what do i do with", "bring in", "put away", "store"]],
      "not": ["flip*", "inside out", "walking", "carry*", "insurance", "claim*", "repair*", "fix", "fixing",
              "build", "buy", "buying", "cheap", "brand*"],
      "answers": ["Bring in anything light enough to fly, like cushions, toys, plant pots, grill covers and "
