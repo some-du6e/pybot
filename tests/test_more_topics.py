@@ -7,7 +7,7 @@ import unittest
 from pybot.core import registry
 from pybot.core.bot import Bot
 from pybot.core.types import Candidate
-from pybot.knowledge.more import topics_advice, topics_advice2
+from pybot.knowledge.more import topics_advice, topics_advice2, topics_leisure
 from pybot.memory import more
 
 TIP = ("Sibling fights are very normal between kids close in age. Stay calm, don't take sides, and "
@@ -47,7 +47,8 @@ class TextsTest(unittest.TestCase):
         ids = set()
         for mod in registry.data_modules("pybot.topics"):
             ids.update(t["id"] for t in getattr(mod, "TOPICS", ()))
-        for note, text in list(topics_advice.MORE.items()) + list(topics_advice2.MORE.items()):
+        tables = (topics_advice, topics_advice2, topics_leisure)
+        for note, text in [kv for t in tables for kv in t.MORE.items()]:
             self.assertIn(note, ids)
             self.assertTrue(150 <= len(text) <= 400, note)
 
@@ -59,6 +60,35 @@ class ConversationTest(unittest.TestCase):
         second = bot.reply("Any other grooming tips?")
         self.assertNotEqual(first, second)
         self.assertFalse(more.repeats(second, [first]))
+
+    def _more(self, first_ask, ask, note):
+        bot = Bot(seed=5)
+        first = bot.reply(first_ask)
+        second = bot.reply(ask)
+        self.assertIn(second, more.more_texts(note), second)
+        self.assertFalse(more.repeats(second, [first]))
+
+    def test_more_films_after_an_examples_list(self):
+        # The list comes from an examples row; its alias gives the topic's other titles.
+        self._more("Got any scary movie recommendations for Halloween?", "Any others?", "ent.horror")
+        self._more("What are some really good science fiction films?", "Any more?", "ent.scifi")
+
+    def test_topic_tip_that_repeats_the_answer_gives_way(self):
+        # The ask lands on the fallback topic whose tip says what the first answer said, here
+        # from another area (sleep, work): its more text answers instead.
+        self._more("Any advice for beating jet lag after a long flight?", "What else helps?",
+                   "travel.jet_lag")
+        self._more("What's appropriate to wear for a job interview at a bank?",
+                   "Anything else I should keep in mind?", "fashion.interview")
+
+    def test_more_tips_on_a_hobby(self):
+        self._more("I'd like to get into bird watching. How do I start?", "Any other tips?",
+                   "hobbies.birdwatching")
+
+    def test_no_more_questions_is_not_an_ask(self):
+        bot = Bot(seed=5)
+        bot.reply("Got any scary movie recommendations for Halloween?")
+        self.assertNotIn(bot.reply("No other questions, thanks!"), more.more_texts("ent.horror"))
 
 
 if __name__ == "__main__":

@@ -236,12 +236,13 @@ def pick(turn, ctx, plain, picked, seen, rank, areas, context):
     ids = {(p[1], p[2]) for p in picked if p[2]}
     used = {p[2] for p in picked if p[2]}
 
-    def fresh(c):
+    def unused(c):
         if c.text in said or (c.module, c.note) in ids or c.note in used:
             return False
-        if c.module in _FALLBACKS and (not c.note or c.note.endswith(".general")):
-            return False
-        return not repeats(c.text, said)
+        return not (c.module in _FALLBACKS and (not c.note or c.note.endswith(".general")))
+
+    def fresh(c):
+        return unused(c) and not repeats(c.text, said)
 
     want = subject(turn)
     extra, kin = _extra(turn, picked, said, want, context)
@@ -251,10 +252,19 @@ def pick(turn, ctx, plain, picked, seen, rank, areas, context):
     if extra is not None:
         return extra
     whole = make_turn(context + " " + turn.raw)
+    other = None
     for c in rank(whole) + _runners(whole, ctx, used):
-        if fresh(c) and areas(c) & seen and names(c, want):
+        if not (unused(c) and names(c, want)):
+            continue
+        if fresh(c) and areas(c) & seen:
             return _second(c, said, want) or c
-    return kin
+        if other is None:
+            # A fallback topic whose tip repeats what was said, even under another area's label
+            # (travel.jet_lag after sleep tips for flights, fashion.interview after a work entry
+            # on interview clothes), is the topic in play: the layer would give that tip, the
+            # basics again, and its more text names other items.
+            other = _second(c, said, want)
+    return other or kin
 
 
 def _second(c, said, want):

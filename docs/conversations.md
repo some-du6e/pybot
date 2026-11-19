@@ -75,6 +75,11 @@ none), `more._second` gives the topic's more text instead, so a fallback topic's
 every conversation whose ask lands on that topic. pybot/knowledge/more/topics_advice.py covers the
 advice topics the fallback module proposes most often over dev prompts (hidden conv +0.032 pp with
 #891, against +0.020 without).
+A topic tip that repeats what was said counts even when it repeats half of it or sits in another
+area (travel.jet_lag after a sleep entry, fashion.interview after a work entry): the layer would
+give that tip anyway (#891). pybot/knowledge/more/topics_leisure.py covers films, games, trips,
+driving, hobbies, music, sport and clothes; lists_leisure.py points the examples rows that list
+the same picks (ent.horror_movies, hobby.books) at those texts.
 
 Open gaps: wrong-sense hijacks the contextual run cannot beat (composting
 "food scraps" gets fridge leftovers in both readings) need narrower entries.
