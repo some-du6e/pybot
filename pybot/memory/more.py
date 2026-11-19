@@ -194,11 +194,24 @@ def _extra(turn, picked, said, want, context):
         return not own or any(w.startswith(p) for p in own for w in talk | _content(c.text))
 
     for text, module, note, _ in reversed(picked):
-        for more in more_texts(note):
+        for more in more_texts(note) or more_texts(_parent_topic(note)):
             c = Candidate(more, 0.9, module or "knowledge", note)
             if fits(c):
                 return c, None
     return None, _kin(picked, talk, fits)
+
+
+def _parent_topic(note):
+    """The fallback topic a reply's note sits under ("home.pests.ants" -> "home.pests",
+    "sports.hockey.high_sticking" -> "sports.hockey"), or "": an entry on one aspect of a topic
+    takes the topic's more text when it has none of its own (#917)."""
+    warm()
+    parts = (note or "").split("|")[-1].split(":")[0].split(".")
+    for k in range(len(parts) - 1, 1, -1):
+        key = ".".join(parts[:k])
+        if key in _TOPICS:
+            return key
+    return ""
 
 
 def _area_of(note):
@@ -247,22 +260,29 @@ def pick(turn, ctx, plain, picked, seen, rank, areas, context):
     want = subject(turn)
     extra, kin = _extra(turn, picked, said, want, context)
     top = plain[0] if plain else None
-    if top is not None and fresh(top) and (areas(top) & seen or want) and not ((extra or kin) and top.module in _FALLBACKS):
+    # A bare ask ("Any other ideas?") wants more of the last answer: its more text beats a reply
+    # the ranking guessed from a word of the conversation ("ants in the kitchen" -> kitchen upgrades).
+    mine = extra is not None and not want and not asked(turn) and extra.note == picked[-1][2]
+    if top is not None and fresh(top) and (areas(top) & seen or want) and not mine and not ((extra or kin) and top.module in _FALLBACKS):
         return _second(top, said, want)   # None: the plain reply adds something, the layer decides
     if extra is not None:
         return extra
     whole = make_turn(context + " " + turn.raw)
     other = None
     for c in rank(whole) + _runners(whole, ctx, used):
-        if not (unused(c) and names(c, want)):
+        if not unused(c):
             continue
-        if fresh(c) and areas(c) & seen:
-            return _second(c, said, want) or c
+        if names(c, want) and fresh(c) and areas(c) & seen:
+            # A topic ranked above this one whose tip repeats is still the topic in play: its
+            # more text beats a fresh reply the ranking only reached through a stray word ("ants
+            # in the kitchen" -> kitchen upgrades after the pest answer).
+            return other or _second(c, said, want) or c
         if other is None:
             # A fallback topic whose tip repeats what was said, even under another area's label
             # (travel.jet_lag after sleep tips for flights, fashion.interview after a work entry
             # on interview clothes), is the topic in play: the layer would give that tip, the
-            # basics again, and its more text names other items.
+            # basics again, and its more text names other items. The tip need not name the ask's
+            # subject when the more text does ("other terms?" after a food-chain answer).
             other = _second(c, said, want)
     return other or kin
 
