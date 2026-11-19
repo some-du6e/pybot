@@ -57,7 +57,8 @@ ENTRIES = [
      "not": NOT_OIL + ["healthy", "healthier", "healthiest", "unhealthy", "calories", "cholesterol", "heart", "diet",
                        "olive oil", "air fryer", "air fry", "air fried", "reuse", "re use", "reusing", "reused",
                        "dispose", "disposal", "smoke point", "smoking point", "fire", "grease fire", "stir fry",
-                       "stir frying"] + NOT_FOOD_FOR,
+                       "stir frying", "get rid of", "throw away", "throw out", "throw it out", "down the drain",
+                       "down the sink", "used oil", "used frying oil", "old oil", "leftover oil"] + NOT_FOOD_FOR,
      "answers": ["Use a neutral oil with a high smoke point: peanut oil is the classic for fried chicken and fries, "
                  "and canola, vegetable, sunflower or rice bran oil work just as well for less money. Heat it to "
                  "about 350 F (175 C), 325 to 350 F for bone-in chicken and up to 375 F (190 C) for fries and "
@@ -94,7 +95,8 @@ ENTRIES = [
 
     {"id": "cooking.fry.reuse_oil",
      "any": ["reuse", "re use", "reusing", "reused", "dispose", "disposing", "disposal", "get rid of",
-             "throw away", "pour down the drain", "down the drain", "used oil", "old oil", "leftover oil"],
+             "throw away", "throw out", "throw it out", "pour down the drain", "down the drain", "down the sink",
+             "used oil", "used frying oil", "old oil", "old frying oil", "leftover oil"],
      "also": [["oil", "oils", "frying oil", "cooking oil", "grease", "fat"]],
      "not": NOT_OIL + ["body fat", "belly fat", "lose fat"],
      "answers": [_reuse_oil]},
