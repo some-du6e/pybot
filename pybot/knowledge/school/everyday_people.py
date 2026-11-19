@@ -224,7 +224,9 @@ ENTRIES = [
      "also": [["english", "spanish", "french", "german", "italian", "language", "accent", "improve", "better",
                "how", "tips", "practice", "worried", "work on"]],
      "not": ["how do you pronounce", "how to pronounce", "pronounce the word", "pronounce this", "pronounced",
-             "my baby", "toddler", "speech therapy"],
+             "my baby", "toddler", "speech therapy", "siri", "alexa", "voice assistant", "voice assistants",
+             "google assistant", "smart speaker", "speech recognition", "voice recognition", "dictation",
+             "voice typing", "speech to text", "voice to text"],
      "answers": ["Listen and copy: pick short clips of native speakers, like podcasts or YouTube videos, and repeat "
                  "each sentence right after them (called shadowing), matching the rhythm and stress as well as the "
                  "sounds. Record yourself and compare, focus on the few sounds that trip you up most, like \"th\" or "
@@ -286,7 +288,9 @@ ENTRIES = [
      "also": [["why", "how come", "where do", "what causes", "how do people", "how do accents"]],
      "not": ["fake", "lose my accent", "reduce my accent", "improve my accent", "get rid of my accent",
              "pronunciation", "my accent", "punctuation", "accent wall", "accent color", "accent chair", "accent piece",
-             "accent pillow*", "accent mark*", "accent marks"],
+             "accent pillow*", "accent mark*", "accent marks", "siri", "alexa", "voice assistant",
+             "voice assistants", "google assistant", "smart speaker", "speech recognition", "voice recognition",
+             "dictation", "voice typing"],
      "answers": ["Everyone has an accent: as children we pick up the sounds, rhythm and stress of the people around us, "
                  "and groups that live apart drift into their own ways of speaking over generations. When you learn a "
                  "language later in life you carry over sounds from your first one, which is why a French or Spanish "
