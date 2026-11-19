@@ -126,7 +126,7 @@ ROUTES = [
     ("My bump is growing. What clothes should I get?", "fashion.fit.maternity"),
     # buying advice
     ("Are expensive sunglasses worth it, or do cheap ones protect my eyes?", "fashion.shop.sunglasses"),
-    ("Should my first watch be automatic or quartz?", "fashion.shop.watch"),
+    ("Should my first watch be automatic or quartz?", "fashion.watch.automatic_vs_quartz"),
     ("What should I look for when choosing jeans?", "fashion.shop.jeans"),
     ("What should I look for in snow boots for Minnesota winters?", "fashion.shop.boots"),
     ("What should I consider before buying a designer bag?", "fashion.shop.handbag"),

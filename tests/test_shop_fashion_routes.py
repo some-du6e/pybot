@@ -20,6 +20,7 @@ ROUTES = [
     ("I keep forgetting stuff when I go shopping, how do I remember it all?", "shopping.list.method"),
     ("Is window shopping a waste of time?", "shopping.habits.window_shopping"),
     ("Can you haggle at a farmers market?", "shopping.habits.haggle_market"),
+    ("Is retail therapy actually bad for you?", "shopping.choices.retail_therapy"),
     ("I enjoy window shopping on weekends.", "shopping.habits.window_shopping"),
 ]
 

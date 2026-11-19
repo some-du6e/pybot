@@ -12,7 +12,9 @@ ENTRIES = [
              "buy stuff i do not need", "buying things i do not need", "buying stuff i do not need",
              "buys things he does not need", "buys things she does not need", "buys whatever he sees",
              "buys whatever she sees", "buy whatever i see"],
-     "not": ["grocery", "groceries", "supermarket", "food shopping", "kids", "child", "children", "toddler",
+     "not": ["is retail therapy", "is stress shopping", "is emotional shopping",
+             "is emotional spending", "is shopping addiction", "is a shopping addiction",  # verdicts: retail_therapy
+             "grocery", "groceries", "supermarket", "food shopping", "kids", "child", "children", "toddler",
              "teen", "teenager", "marketing", "psychology of", "stores trick", "why do stores"],
      "answers": ["Use a 24-hour rule: leave anything unplanned in the cart or on a wish list and buy it tomorrow only "
                  "if you still want it, or wait 30 days for big purchases. Shop with a list and a set amount of "
