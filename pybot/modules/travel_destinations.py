@@ -21,7 +21,8 @@ Aspect keys are the names in ASPECTS below plus "overview" (used when the ask is
 CELL_FILES as CELLS = {place id: {aspect: text}}: practical_*.py (tipping, plugs, water, driving,
 dress, meals, money, timezone, seasonal sights...), trip_styles.py (kids, hidden gems, romantic,
 theme parks, shopping), places_more.py (beaches, packing, flight times, transit), history_sites.py, city_breaks.py,
-safety_cells.py, souvenir_cells.py and culture_cells.py. A missing
+safety_cells.py, souvenir_cells.py, culture_cells.py, stay_cells.py, trip_cells.py (food, packing,
+getting around) and etiquette_cells.py. A missing
 aspect takes the nearest ancestor's cell (rome -> italy), then a FALLBACK neighbor that mentions
 the topic (crafts -> souvenirs, car -> a getting-around cell about cars); otherwise the module
 stands down. Two places in a time-zone ask get a computed difference (knowledge/travel/time_zones.py).
@@ -34,9 +35,10 @@ to other modules, and so are comparisons between two places.
 import re
 
 from ..core.types import Candidate
-from ..knowledge.travel import (city_breaks, city_cells, culture_cells, history_sites, places_africa_oceania,
+from ..knowledge.travel import (city_breaks, city_cells, culture_cells, etiquette_cells, history_sites, places_africa_oceania,
                                 places_americas, places_asia, places_europe, practical_africa_oceania,
-                                practical_americas, practical_asia, practical_europe, places_more, planning, safety_cells, souvenir_cells, time_zones, trip_styles)
+                                practical_americas, practical_asia, practical_europe, places_more, planning, safety_cells, souvenir_cells,
+                                stay_cells, time_zones, trip_cells, trip_styles)
 from ..understanding.normalize import normalize
 
 TABLES = (places_europe, places_asia, places_americas, places_africa_oceania)
@@ -44,7 +46,8 @@ TABLES = (places_europe, places_asia, places_americas, places_africa_oceania)
 # practical ones (tipping, plugs, tap water, driving, dress codes, meal times, seasonal sights...)
 # trip styles (family, off the beaten path, romantic, theme parks) and gap fills (beaches, packing).
 CELL_FILES = (practical_europe, practical_asia, practical_americas, practical_africa_oceania, trip_styles, places_more,
-              planning, history_sites, city_breaks, safety_cells, souvenir_cells, culture_cells)
+              planning, history_sites, city_breaks, safety_cells, souvenir_cells, culture_cells, stay_cells,
+              trip_cells, etiquette_cells)
 
 # Religious sites, for dress-code asks ("what should I wear to the temples?").
 _SACRED = (r"(temples?|church(es)?|mosques?|shrines?|cathedrals?|basilicas?|monaster(y|ies)|religious (sites?|places"
@@ -125,7 +128,11 @@ ASPECTS = [
                r"pay (with|by) card", r"what money"]),
     ("photo", [r"photo\w*", r"camera\w*", r"lens(es)?", r"pictures?", r"\bpics\b", r"instagram\w*", r"videos?", r"selfies?",
                r"\bdrone\w*"]),
-    ("crafts", [r"crafts?", r"handicrafts?", r"handmade", r"artisan\w*"]),
+    ("crafts", [r"crafts?", r"handicrafts?", r"handmade", r"artisan\w*", r"pottery", r"ceramics?",
+                r"porcelain", r"lacquer ?(ware)?", r"textiles?", r"(hand )?woven", r"weav(ing|ers?)",
+                r"embroider(y|ed)", r"(rugs?|carpets?|kilims?) (shop\w*|to buy|worth buying)",
+                r"(buy|buying|bought|shop for|shopping for) (an? |some |the )?(\w+ ){0,2}(rugs?|carpets?|kilims?"
+                r"|leather goods|leather bags?|leather jackets?|blown glass|glassware|lace|woodcarvings?)"]),
     # Where to shop (streets, malls, markets); what to bring home is souvenirs.
     ("shopping", [r"shopping", r"(go|going|went) shop\w*", r"(where|best places?|good places?|best areas?|best streets?)"
                   r" (to|for) (shop|go shopping|buy clothes)", r"(department|designer|luxury|vintage|thrift) (stores?"
@@ -153,6 +160,12 @@ ASPECTS = [
               r"airbnbs?", r"resorts?", r"guest ?houses?", r"homestays?", r"neighbou?rhoods?",
               r"(area|areas|part|parts|district|districts) (to|should i|should we|of the city to) stay",
               r"(which|what) (area|part|district|neighbou?rhood)", r"base (myself|ourselves)",
+              # "Which area is the best base?", "Is it better to stay in Midtown or Brooklyn?"
+              r"(which|what) (\w+ )?(areas?|parts?|districts?|neighbou?rhoods?|locations?|sides?)( \w+){0,5}? "
+              r"(base|stay|hotels?|accommodations?|airbnbs?)\b",
+              r"(best|good|ideal|great|central|convenient|cheap|cheaper|safe|safest|nice) (\w+ )?base\b",
+              r"(better|best|good|smarter|cheaper|safer|nicer|easier) (idea |option |choice )?to stay",
+              r"should (i|we) stay (in|at|near|around|by|close|on|outside)\b",
               r"stay (in|at) (a|an|the) (\w+ )?(hotel|hostel|inn|ryokan|resort|villa)",
               r"(rent|renting|book|booking|find|get) (an? |the )?(\w+ )?(apartment|flat|villa|condo|vacation rental"
               r"|holiday rental)", r"apartments?", r"vacation rentals?", r"holiday rentals?", r"villas?",
@@ -231,7 +244,13 @@ ASPECTS = [
                    r"when (should|can|do|would|is it best to) (i|we )?(go|visit|travel|plan|book|head|take)",
                    r"when to (go|visit|travel|book)", r"(what|which) (month|months|season|time of year)",
                    r"time of (the )?year", r"(dry|peak|off|shoulder|tourist|high|low) season",
-                   r"\bweather\b", r"\bclimate\b", r"avoid (the )?crowds"]),
+                   r"\bweather\b", r"\bclimate\b", r"avoid (the )?crowds",
+                   r"(least|less|fewest|fewer|most|too|very|really|so|super|insanely) (crowded|busy|packed|touristy)"
+                   r"|(fewest|fewer|smallest|biggest|worst) crowds",
+                   r"(crowded|busy|packed|touristy|crowds?|tourists) (in|during|around|over|at) (the )?(\w+ )?"
+                   r"(january|february|march|april|may|june|july|august|september|october|november|december"
+                   r"|summer|winter|spring|fall|autumn|christmas|easter|new year\w*|the holidays|holidays"
+                   r"|school holidays|peak season|high season)"]),
     ("attractions", [r"attractions?", r"\bsights?\b", r"sightseeing", r"landmarks?", r"must (see|do|visit)",
                      r"things to (do|see)", r"what to (do|see)", r"to (do|see) (there|while)", r"see and do",
                      r"(recommend|suggest)(ed)? (doing|seeing|visiting|exploring|checking out)\b",
@@ -359,6 +378,7 @@ _TRIP_PHRASE = re.compile(r"\b(on (a )?safari|on (a )?cruise|road trip|day trip|
                           r"|(planning|plan|book|booking|take|taking|doing) (a |an |my |our )?safari"
                           r"|city (break|breaks|trip|trips|getaway|getaways|vacation|holiday|weekend|escape))\b")
 _TO_PLACE = re.compile(r"(?:^| )(?:to|visit|visiting|visited|around|exploring|explore|touring|tour|see|seeing|am in|are in"
+                       r"|back from|home from"
                        r"|thinking about|thinking of|considering|dreaming of|planning|plan"
                        r"|be in|(?:day|days|night|nights|week|weeks|weekend|time|honeymoon|holiday|vacation) in"
                        r"|(?:go|see|do|visit|stay|eat|explore|sightsee|spend|places|spots|destinations) in)"
@@ -374,7 +394,9 @@ _SAFE = re.compile(r"\b(safe|unsafe|dangerous)\b")
 _LIVE = re.compile(r"\b(book|booking|flights?|airlines?|tickets?|reservations?|reserve|prices?|deals?|near me"
                    r"|right now|today|tonight|tomorrow|this (weekend|week|evening|morning)|open now|schedules?"
                    r"|timetables?|forecast|find me|events? (happening|on)|happening)\b")
-_RESIDENT = re.compile(r"\b(i|we) (live|lived|grew up) in\b|\b(i|we) (am|are) from\b|\bmoving to\b|\bmove to\b"
+# "We're moving to Chicago", "I'm moving from Florida to Chicago this fall": home, not a trip.
+_RESIDENT = re.compile(r"\b(i|we) (live|lived|grew up) in\b|\b(i|we) (am|are) from\b"
+                       r"|\bmov(e|es|ed|ing) (from (\w+ ){1,3})?to\b"
                        r"|\brelocat\w*|\bliving in\b|\bmy hometown\b")
 _HOME = re.compile(r"\b(i|we) (live|lived|grew up|am based|are based|moved|am moving|are moving|relocated"
                    r"|am relocating|are relocating) (in|to)$|\b(i am|we are|i come|we come) from$|\bhome (in|to)$")
@@ -568,6 +590,19 @@ def _cell(pid, aspect):
     return None, 0, False
 
 
+def _live(focus):
+    """True when the ask needs live data or a booking system. "Which area should I book a hotel in?"
+    asks where to stay: a where or which-area ask whose only live word is "book" is the stay cell's."""
+    hits = [m.group(1) for m in _LIVE.finditer(focus)]
+    if not hits:
+        return False
+    return not (all(h in ("book", "booking") for h in hits) and find_aspect(focus) in ("stay", "hotels")
+                and _WHERE_STAY.search(focus))
+
+
+_WHERE_STAY = re.compile(r"\b(where|which|what (area|part|neighbou?rhood|district|side))\b")
+
+
 def _dest_ask(focus, trip):
     """True when `focus` asks for destinations in the place and names nothing the attractions
     cell does not answer: "what are some popular destinations ?", "any vacation spots ?"."""
@@ -596,7 +631,7 @@ class TravelDestinations(object):
     def propose(self, turn, ctx):
         focus = turn.focus or turn.text
         flight_time = find_aspect(focus) == "flight_time"
-        if (_LIVE.search(focus) and not flight_time) or _SKIP_FOCUS.search(focus) or _DEFINE_FOCUS.search(focus):
+        if (_live(focus) and not flight_time) or _SKIP_FOCUS.search(focus) or _DEFINE_FOCUS.search(focus):
             return []
         trip = bool(TRIP_WORDS & turn.wordset) or bool(_TRIP_PHRASE.search(turn.text)) \
             or bool(_DEST_STRONG.search(turn.text))

@@ -464,7 +464,8 @@ PLACES = [
                   "especially on the Pacific side. The green season (May to November) brings afternoon rain, lower "
                   "prices and lush scenery, and the Caribbean coast is often driest in September and October."},
 
-    {"id": "peru", "names": ["peru", "machu picchu", "cusco", "cuzco"], "adj": ["peruvian"],
+    {"id": "peru", "names": ["peru", "machu picchu", "cusco", "cuzco", "lima"], "adj": ["peruvian"],
+     "ambiguous": ["lima"], "not": ["lima bean", "lima beans", "lima ohio"],
      "overview": "Peru is incredible. Fly into Lima for the food, then head to Cusco and the Sacred Valley, "
                  "take a day to adjust to the altitude, and book Machu Picchu tickets or an Inca Trail permit "
                  "months ahead. The dry season, May to September, is best.",
