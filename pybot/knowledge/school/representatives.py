@@ -1,8 +1,7 @@
-"""Finding and reaching the people who represent you: "How can I find out who my city council
-representatives are?", "Who is my congressman?", "How do I contact my senator?", and whether
-council meetings are open to the public. People ask these after a first question about local
-government or a community problem, where the plain reading fell back or gave a civics
-definition. What a council does and how to take part are in community_life.py; writing to a
+"""Finding and reaching the people who represent you: "Who is my congressman?", "How do I look up
+my council member?", "What's the best way to reach my senator?", and whether anyone may sit in
+on a council meeting. People ask these after a first question about local government or a
+community problem, where the plain reading fell back or gave a civics definition. What a council does and how to take part are in community_life.py; writing to a
 council member is school.community.contact_council (everyday_people.py)."""
 
 _OFFICIAL = ["representative", "representatives", "congressman", "congresswoman", "congressmen", "congresswomen",

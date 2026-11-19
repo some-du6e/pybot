@@ -1,7 +1,7 @@
 """Guided tours as the next practical question on a trip: whether there are any ("Are there guided
-tours of these attractions?"), how long they run, what they cost and what one is like. People ask
+tours of the old town?"), how long they run, what they cost and what one is like. People ask
 right after a list of sights or a city plan, where the plain reading used to fall back or match a
-stray word ("How long do these tours usually last?" got leftovers' fridge life). Whether a guide
+stray word (a tour-length ask got leftovers' fridge life). Whether a guide
 is worth it at a given site is travel.tour.guided_or_own and hop-on hop-off buses are
 travel.tour.hop_on_hop_off (trip_choices.py)."""
 

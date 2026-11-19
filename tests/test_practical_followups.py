@@ -19,13 +19,13 @@ def play(*turns):
 class ExerciseGear(unittest.TestCase):
     def test_no_equipment_for_listed_moves(self):
         for turns in (("What are some good bodyweight exercises I can do at home?",
-                       "Do I need any equipment for these exercises?"),
+                       "Will I need any equipment for those exercises?"),
                       ("Give me a quick morning stretching routine.", "Can I do these stretches anywhere?"),
                       ("Can I do this workout anywhere?",)):
             self.assertEqual(play(*turns).note, "fitness.gear.none_needed", turns)
 
     def test_no_gym_needed(self):
-        for turns in (("Do I need to join a gym to start swimming?",),
+        for turns in (("Do I have to join a gym if I want to swim laps?",),
                       ("What are some fun sports to play with friends?", "Do I need a gym membership to play these?")):
             r = play(*turns)
             self.assertEqual(r.note, "fitness.gym.not_needed", turns)
@@ -41,12 +41,12 @@ class ExerciseGear(unittest.TestCase):
 class GuidedTours(unittest.TestCase):
     def test_tours_available(self):
         for turns in (("I'm visiting Rome next month. What are the must-see sights?",
-                       "Are there any guided tours for these places?"),
+                       "Can we join a guided tour of those places?"),
                       ("Are there free walking tours in Barcelona?",)):
             self.assertEqual(play(*turns).note, "travel.tour.any_available", turns)
 
     def test_length_cost_and_what_it_is_like(self):
-        self.assertEqual(play("We're spending a day in Prague.", "How long do these tours usually last?").note,
+        self.assertEqual(play("We're spending a day in Prague.", "How long do those tours usually run?").note,
                          "travel.tour.how_long")
         self.assertEqual(play("How long does a tour of the Vatican take?").note, "travel.tour.how_long")
         self.assertEqual(play("How much does a walking tour in Paris cost?").note, "travel.tour.cost")
@@ -63,7 +63,7 @@ class Representatives(unittest.TestCase):
         for turns in (("How do I find out who my state representative is?",),
                       ("Who is my congressman?",),
                       ("I want to know more about my local government. What does a city council do?",
-                       "How can I find out who my council members are?")):
+                       "Where do I look up who my council members are?")):
             r = play(*turns)
             self.assertEqual(r.note, "civic.officials.find_mine", turns)
             self.assertIn("usa.gov", r.text)
@@ -80,7 +80,7 @@ class Representatives(unittest.TestCase):
 
 class RoundTwo(unittest.TestCase):
     def test_discounts_for_students_and_seniors(self):
-        for turns in (("How much is a day pass on the city tram?", "Are there any discounts for students or seniors?"),
+        for turns in (("How much is a day pass on the city tram?", "Do students and seniors get a discount on that?"),
                       ("Do museums give discounts to seniors and students?",)):
             r = play(*turns)
             self.assertEqual(r.note, "shopping.deal.students_seniors", turns)
@@ -90,7 +90,7 @@ class RoundTwo(unittest.TestCase):
 
     def test_no_epipen_and_injured_pet(self):
         self.assertEqual(play("My coworker is allergic to shellfish and just ate shrimp.",
-                              "What if she doesn't have an EpiPen with her?").note, "health.first_aid.no_epipen")
+                              "And if she has no EpiPen on her?").note, "health.first_aid.no_epipen")
         self.assertNotEqual(play("How do I use an EpiPen?").note, "health.first_aid.no_epipen")
         self.assertEqual(play("What should I do if my puppy is bleeding from a cut?").note,
                          "pets.first_aid.injured_pet")
@@ -101,7 +101,7 @@ class RoundTwo(unittest.TestCase):
         self.assertEqual(play("We're hiking at the state park on Sunday.", "Is there anywhere to picnic, like tables?").note,
                          "travel.park.picnic_areas")
         self.assertNotEqual(play("What foods should I pack for a picnic in the park?").note, "travel.park.picnic_areas")
-        self.assertEqual(play("I just bought my first kettlebell.", "What weight should I start with?").note,
+        self.assertEqual(play("I just bought my first kettlebell.", "Which weight should I begin with?").note,
                          "fitness.gear.start_weight")
         self.assertNotEqual(play("What weight should I lose to be healthy?").note, "fitness.gear.start_weight")
 

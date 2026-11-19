@@ -1,7 +1,7 @@
-"""First-aid follow-ups that had no answer: a severe allergic reaction with no EpiPen at hand ("What
-if they don't have an EpiPen?" after a peanut-allergy question, where the contextual reading gave
-the allergy primer again), and a pet that gets hurt ("What should I do if my cat gets injured?",
-which got general pet-care tips). Using an EpiPen is health.first_aid.allergic_reaction."""
+"""First-aid follow-ups that had no answer: a severe allergic reaction with no EpiPen at hand ("And
+if nobody has an EpiPen?" after a food-allergy question, where the contextual reading gave the
+allergy primer again), and a pet that gets hurt ("My kitten is hurt, what do I do?", which got
+general pet-care tips). Using an EpiPen is health.first_aid.allergic_reaction."""
 
 ENTRIES = [
     {"id": "health.first_aid.no_epipen",

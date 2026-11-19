@@ -1,6 +1,6 @@
-"""Whether an exercise plan needs gear or a gym: "Do I need any equipment for these exercises?",
-"Can I do these stretches anywhere?", "Do I need to join a gym to swim?". People ask it right
-after a list of moves or sports, where the plain reading used to get home-gym shopping advice
+"""Whether an exercise plan needs gear or a gym ("Is any gear required for this workout?", "Can I
+do these moves anywhere?", "Do I have to get a gym membership to go swimming?"), and what weight
+to start with. People ask it right after a list of moves or sports, where the plain reading used to get home-gym shopping advice
 (fitness.equip.home_gym) or how to pick a gym (fitness.gym.choose). Setting up a home gym, sport
 kit and gym choice keep their own entries in equipment.py and gym.py."""
 

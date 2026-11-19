@@ -1,6 +1,6 @@
-"""Discounts for students and seniors on tickets, fares and admission: "Are there any discounts for
-students or seniors?", "Do museums give senior and student discounts?". People ask it right after
-a price ("How much is the bus fare?", "What's the admission price?"), where the plain reading had
+"""Discounts for students and seniors on tickets, fares and admission: "Do seniors and students pay
+less?", "Is there a cheaper ticket for students or seniors?". People ask it right after a price
+(a bus fare, a day ticket at a park), where the plain reading had
 nothing and the contextual one gave the live module's current-sales answer. Student discounts
 in shops and on software are shopping.deal.student_discount, senior bus fares
 transport.bus.senior_fares and theme park senior tickets ent.asks.park_senior_discount; this one

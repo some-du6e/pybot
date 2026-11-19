@@ -1,7 +1,7 @@
 """Getting ready for a medical visit: what to do before a check-up or doctor's appointment, the
 insurance checks to make first, and how to prepare for a shot. People ask these on their own
 ("How should I prepare for my physical?") and right after a first question about the visit
-("I'm due for a check-up. ... Is there anything I should do to prepare?"), where the contextual
+("I have a physical next week. ... Anything I should do beforehand?"), where the contextual
 reading (pybot/memory/followup.py) used to give the earlier topic again for want of an entry.
 What to bring and what happens at a check-up are health.doctor.what_to_bring and
 health.doctor.checkup_expect (doctor_visits.py)."""

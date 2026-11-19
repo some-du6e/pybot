@@ -1,5 +1,5 @@
-"""Picnic spots in a park as the next question after picking a park or a hike ("Are there any picnic
-areas in the park?", "Do state parks have picnic tables?"), which fell back for want of an entry.
+"""Picnic spots in a park as the next question after picking a park or a hike ("Does the park have
+picnic tables?", "Is there a picnic shelter by the lake?"), which fell back for want of an entry.
 What to pack, picnic food and keeping it cold are in food/meals.py and family/aspects.py."""
 
 ENTRIES = [
