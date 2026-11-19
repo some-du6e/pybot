@@ -152,3 +152,18 @@ same fact: budget/$, allergy/allergic, bought/got, bothering/hurt) turned to "yo
 budget is about $200."). It needs a recall word (again, remind me, did I say, do you remember)
 and an ask about the user's own things (my, I, we, our), so "can you explain again how it works
 for me?" is left alone.
+
+## Conservation follow-ups (pybot/knowledge/school/conservation_help.py, #906, #937)
+
+"How can I help?" / "What is being done to protect them?" after an environment or species turn.
+Per subject one `_entry` row holds a "you can help" half and a "what is being done" half; the ask
+picks which leads. Lessons from the gate:
+- The contextual re-match reads the last three user messages plus the follow-up, so generic
+  trigger words ("laws", "programs", "can I do", "save") fire on any later turn of a chat that
+  once named the animal (a safari, a zoo trip, Python's turtle module). Every row has a `focus`
+  group (the animal's names, "them"/"they"/"species" and survival words like "poaching"), so an
+  ask that names its own subject must name the animal or point back at it.
+- "come back" is migration as often as recovery ("When do the whales come back?"); only
+  recovery phrasings ("come back from", "how did they come back", "comeback") trigger.
+- Equal scores tie-break on fewer `any` triggers, so the general endangered_efforts row sits at
+  weight 0.09, below the species rows (0.1).
