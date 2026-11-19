@@ -195,3 +195,12 @@ specific answer lost on hidden conversations (#982). Without the rows only
 the reply's own words fired on visible lists (1 of 19), so unseen lists depend on the relay
 finding knowledge and on `pick` lines in LISTS rows: writing pick lines is the cheapest way to
 widen it.
+
+Since #879 round 3 (L4z-w13): asks without "which" pick too when the last reply is a list (a
+sentence with two commas and three short items, `is_list`): "What would you recommend for a
+beginner?", "Do you have a favorite?", "What's a good one to start with?", "What's the fastest?"
+(`_RECO`); every source then waits for a weak plain reply. `from_purpose` answers a purpose word
+from the reply's own clauses ("BJJ and Krav Maga for self-defense" -> "For self-defense, I'd go
+with BJJ and Krav Maga.") or an item's description in parentheses ("chamomile (caffeine-free)").
+"Is the front crawl the fastest stroke?" gets "Yes." plus the row or the reply's words when they
+name that item as the leader (`_confirm`); a different leader is left to the other modules.

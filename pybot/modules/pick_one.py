@@ -89,7 +89,7 @@ TRAITS = {
                  "most calories"),
     "best": ("best|better|recommend|suggest|should i get|should i choose|should i pick|should i go with|"
              "should i buy|should i try|should i start with|would you pick|would you choose|would you go with|"
-             "your favorite|top pick",
+             "your favorite|your favourite|a favorite|a favourite|any favorites|any favourites|top pick",
              "the best|top pick|best all rounder|best overall"),
 }
 
@@ -179,6 +179,29 @@ def _recent_words(history):
         out |= _stems(normalize(user or ""))
         out |= _stems(normalize(reply or ""))
     return out
+
+
+# After a reply that listed options these pick from it too, though they say no "which" (#1005):
+# "What would you recommend for a beginner?", "Do you have a favorite?", "What's a good one to
+# start with?", "What should I get?", "What's the fastest?".
+_RECO = re.compile(
+    r"\bwhat (?:would|do|should|could|will) you (?:recommend|suggest|pick|choose|go with|go for|start with)\b"
+    r"|\b(?:do|would) you have (?:a|any) (?:favou?rites?|top picks?|recommendations?|suggestions?)\b"
+    r"|\bwhat (?:is|are|would be) your (?:favou?rites?|top picks?|recommendations?|pick|choice)\b"
+    r"|\bany (?:favou?rites|recommendations|suggestions|top picks)\b"
+    r"|\bwhat is (?:a|the) (?:good|great|nice|safe) (?:one|ones|option|choice|pick|bet)\b"
+    r"|\bwhat should i (?:start with|try first|try|get|pick|choose|go with|go for)\b"
+    r"|\bwhere (?:should|do|would) i start\b"
+    r"|\bwhat is the (?:best|most \w+|least \w+|\w+est)(?: (?:of (?:them|those|these|all)|one|ones))? \?$")
+# "Is the front crawl the most popular stroke?": a yes/no check on one item of the list.
+_CONFIRM = re.compile(r"(?:^|[.?!] |\b(?:so|and|but|ok|okay) )(?:is|are|was|were) (?P<item>[a-z0-9'][a-z0-9' -]*?) "
+                      r"(?:really |actually |usually |generally |still |also |considered )?"
+                      r"the (?P<rest>(?:most|least|best|\w+est)\b[a-z0-9' -]*?) \?$")
+
+
+def is_reco(text, reply):
+    """Whether a normalized ask without "which" picks from the last reply, a list."""
+    return bool(_RECO.search(text)) and not _OWN_OPTIONS.search(text) and is_list(reply)
 
 
 def is_pick(text, recent):
@@ -331,7 +354,7 @@ def _clean_item(text):
 
 def _plural(item):
     last = item.split()[-1].lower()
-    return " and " in item or (last.endswith("s") and not last.endswith(("ss", "us", "is", "ics")))
+    return " and " in item or " or " in item or (last.endswith("s") and not last.endswith(("ss", "us", "is", "ics")))
 
 
 def _said(sentence, rx):
@@ -388,6 +411,136 @@ def from_reply(named, replies):
                     item, alias, said = got
                     head = "%s (%s)" % (cap(item), alias) if alias else cap(item)
                     return "%s %s %s." % (head, "are" if _plural(item) else "is", said.rstrip(".,;: "))
+    return None
+
+
+# ---------------------------------------------------------------- source 2b: the reply's purposes
+
+# "BJJ and Krav Maga for self-defense", "karate and taekwondo are classic picks for kids", "poker
+# or blackjack if you like betting games": a clause that says what its items are for.
+_GOOD = (r"(?:(?:is|are)\s+(?:(?:usually|often|generally|especially|also|really|perfect|ideal|great|good|"
+         r"best|better|handy|made|built|designed|meant|popular|classic|top|safe|lovely|fun|nice|wonderful|"
+         r"excellent|brilliant|suited|suitable|well|the|a|an|go[\s-]to|picks?|choices?|bets?|fits?|"
+         r"options?|places?|ways?)\s+)*)?")
+_HOW = (r"for|if you|when you|suits?|holds?|works? (?:best |well )?(?:for|with)|pairs? (?:best |well )?with|"
+        r"goes (?:best |well )?with|go (?:best |well )?with")
+_FOR_CLAUSE = re.compile(r"^(?P<items>[^()]+?)\s+%s(?P<how>%s)\s+(?P<purpose>[^()]+?)"
+                         r"(?:\s+(?:better|best|well|nicely))?$" % (_GOOD, _HOW), re.I)
+# Plain words in an item's description that say it has an asked trait: "(waterproof and affordable)"
+# for "which one is the cheapest?".
+_BASE = {k: re.compile(r"\b(?:%s)\b" % v, re.I) for k, v in (
+    ("cheapest", r"cheap|cheaper|affordable|budget|inexpensive|low[\s-]cost|free"),
+    ("easiest", r"easy|easier|simple|beginners?|gentle|gentlest|forgiving"),
+    ("healthiest", r"healthy|healthier|nutritious|low[\s-]sugar|no added sugar|high[\s-]fiber|high[\s-]protein"),
+    ("fastest", r"fast|quick|speedy"),
+    ("popular", r"popular|common|classic|best[\s-]known|famous|iconic|best[\s-]selling"),
+    ("durable", r"durable|tough|sturdy|hard[\s-]wearing|long[\s-]lasting|scratch[\s-]resistant"),
+    ("comfortable", r"comfortable|comfy|cushioned"),
+    ("safest", r"safe|safer"))}
+_CLAUSE = re.compile(r"^(?P<items>[^()]+?)\s+%s(?P<how>for|if you|when you)\s+(?P<purpose>[^()]+)$" % _GOOD,
+                         re.I)
+_CLAUSE = re.compile(r";\s+|,\s+(?:and\s+|while\s+|but\s+|or\s+)?")
+
+
+def list_items(sentence):
+    """The items of a sentence that lists three or more ("The main types are hardwood, laminate,
+    tile and carpet." -> ["hardwood", "laminate", "tile", "carpet"]), else []. A list needs two
+    commas outside parentheses, so a how-to clause with an "and" is not one."""
+    if _mask(sentence).count(", ") < 2:
+        return []
+    items = [_clean_item(sentence[a:b].split("(")[0]) for a, b in _segments(sentence)]
+    items = [i for i in items if i and len(i.split()) <= 4]
+    return items if len(items) >= 3 else []
+
+
+def is_list(reply):
+    """Whether a reply lists options: one of its sentences names three or more."""
+    return any(list_items(s) for s in _SENT.split(reply or ""))
+
+
+def from_purpose(named_traits, words, cats, replies):
+    """The items a recent reply gave for the purpose the ask names, in the reply's own words:
+    "Which one is best for self-defense?" after "... BJJ and Krav Maga for self-defense, ..." ->
+    "For self-defense, I'd go with BJJ and Krav Maga."; "Which one is waterproof?" after
+    "luxury vinyl plank (waterproof and affordable), ..." -> "I'd go with luxury vinyl plank
+    (waterproof and affordable)." `cats` are the list's own words (the ask for it), which every
+    item shares, so they can't pick. None unless one clause or description fits best."""
+    want = {w for w in words - cats if len(w) > 3}
+    base = [_BASE[t] for t in named_traits if t in _BASE]
+    if not want and not base:
+        return None
+    best = None
+    for rank, reply in enumerate(replies):
+        sentences = _SENT.split(reply)
+        named, lower = set(), set()
+        for s in sentences:
+            for item in list_items(s):
+                named |= _stems(normalize(item))
+                lower |= {w for w in item.split() if w.islower()}
+        named -= cats
+        if not named:
+            continue
+        for s in sentences:
+            masked = _mask(s)
+            found = []
+            for a, b in _segments(s):     # "laminate (cheap, scratch-resistant)"
+                seg = s[a:b]
+                open_, close = seg.find("("), seg.rfind(")")
+                if 0 < open_ < close:
+                    desc = seg[open_ + 1:close]
+                    got = len(want & _stems(normalize(desc))) + sum(1 for rx in base if rx.search(desc))
+                    item = _clean_item(seg[:open_])
+                    if got and item:
+                        found.append((got, "I'd go with %s (%s)." % (item, desc.strip())))
+            start = 0
+            for m in list(_CLAUSE.finditer(masked)) + [None]:
+                end = m.start() if m else len(s)
+                clause = s[start:end].strip().rstrip(".!")
+                start = m.end() if m else len(s)
+                hit = _FOR_CLAUSE.match(clause)
+                if not hit:
+                    continue
+                got = want & _stems(normalize(hit.group("purpose")))
+                item = _clean_item(hit.group("items"))
+                if item and item.split()[0].lower() in lower:
+                    item = item[0].lower() + item[1:]    # "Boxing and Muay Thai" opened a sentence
+                if got and item and _stems(normalize(item)) & named:
+                    how, purpose = hit.group("how").lower(), hit.group("purpose").strip()
+                    if how.startswith(("if", "when")):
+                        text = "%s %s, I'd go with %s." % (cap(how), purpose, item)
+                    else:
+                        text = "For %s, I'd go with %s." % (purpose, item)
+                    found.append((len(got), text))
+            if not found:
+                continue
+            top = max(n for n, _ in found)
+            texts = [t for n, t in found if n == top]
+            if len(set(texts)) == 1:
+                key = (-top, rank)
+                if best is None or key < best[0]:
+                    best = (key, texts[0])
+    return best[1] if best else None
+
+
+def from_lead(named, replies):
+    """The first item of a list whose lead says the whole list leads on the asked trait: "The
+    most popular music genres are pop, hip-hop and rap, rock, ..." -> "Pop is the most popular of
+    those."; "Some of the healthiest fruits are berries, ..." -> "Berries are the healthiest of
+    those." Only the first list of each reply counts."""
+    for trait in sorted(named - {"best"}):
+        rx = _SAY_RE[trait]
+        for reply in replies:
+            for sentence in _SENT.split(reply):
+                items = list_items(sentence)
+                if not items:
+                    continue
+                hit = re.search(r"(?<![\w-])%s(?![\w-])" % re.escape(items[0]), sentence)
+                m = rx.search(sentence[:hit.start()]) if hit else None
+                if m:
+                    item = items[0]
+                    return "%s %s the %s of those." % (cap(item), "are" if _plural(item) else "is",
+                                                       m.group(0).lower())
+                break
     return None
 
 
@@ -569,9 +722,12 @@ def plain_is_weak(turn, ctx):
 
 # ---------------------------------------------------------------- the module
 
+_WHICH = re.compile(r"\bwhich\b|\bones?\b")
+
+
 class PickOne(object):
     name = "pick_one"
-    keywords = ("which", "one", "ones")
+    keywords = ("which", "one", "ones", "what", "where", "any", "do", "would", "is", "are", "was", "were")
     priority = 1
 
     def warm(self):
@@ -581,38 +737,82 @@ class PickOne(object):
     def propose(self, turn, ctx):
         if not ctx.history or not turn.question or _RELAY_BUSY:
             return []
-        recent = _recent_words(ctx.history)
-        if not is_pick(turn.text, recent):
+        text = turn.text
+        which = bool(_WHICH.search(text))
+        if not which and not _RECO.search(text) and not _CONFIRM.search(text):
             return []
-        named, words = wanted(turn.text)
+        recent = _recent_words(ctx.history)
+        if which and is_pick(text, recent):
+            loose = False
+        elif is_reco(text, ctx.history[-1][1]):
+            loose = True    # no "which": every source waits for a weak plain reply
+        else:
+            return self._confirm(turn, ctx, recent)
+        named, words = wanted(text)
         if not named and not words:
             return []
         new = words - recent
         replies = [r for _, r in reversed(ctx.history[-LOOK_BACK:]) if r]
         said = {r for _, r in ctx.history}
         talk = normalize(" ".join((u or "") + " " + (r or "") for u, r in ctx.history[-LOOK_BACK:]))
+        found = None
         row = from_picks(named, words, new, [normalize(r) for r in replies], talk)
         if row is not None:
             reply = pick(ctx.rng, row["answers"])
             if reply not in said:
-                return [Candidate(reply, SCORE_PICK, self.name, "")]
-        for reply, score in self._others(turn, ctx, named, words, new, replies):
-            if reply and reply not in said:
-                return [Candidate(reply, score, self.name, "")] if plain_is_weak(turn, ctx) else []
-        return []
+                found = (reply, SCORE_PICK, loose)
+        if found is None:
+            for reply, score in self._others(turn, ctx, named, words, new, replies):
+                if reply and reply not in said:
+                    found = (reply, score, True)
+                    break
+        if found is None or (found[2] and not plain_is_weak(turn, ctx)):
+            return []
+        return [Candidate(found[0], found[1], self.name, "")]
 
     def _others(self, turn, ctx, named, words, new, replies):
         """The sources after the rows about a named item, best first; each runs only when the
         ones before it found nothing."""
         if not new:
             yield from_list_pick(named, words, replies), SCORE_LIST
-        yield from_relay(turn, ctx, named, words), SCORE_RELAY
         if named and not new:
             yield from_reply(named, replies), SCORE_SAID
+            yield from_lead(named, replies), SCORE_SAID
+        if words or named & set(_BASE):
+            cats = _stems(normalize(" ".join(u or "" for u, _ in ctx.history[-LOOK_BACK:])))
+            yield from_purpose(named, words, cats, replies), SCORE_SAID
+        yield from_relay(turn, ctx, named, words), SCORE_RELAY
         asked = normalize(" ".join(u or "" for u, _ in ctx.history[-LOOK_BACK:]))
         row = from_domain(named, words, new, asked)
         if row is not None:
             yield pick(ctx.rng, row["answers"]), SCORE_DOMAIN
+
+    def _confirm(self, turn, ctx, recent):
+        """"Is the front crawl the most popular stroke?" after the strokes: "Yes." and the row or
+        the reply's own words, when they say that item leads on the trait. A different leader is
+        left to the other modules."""
+        m = _CONFIRM.search(turn.text)
+        if not m:
+            return []
+        named, words = wanted("the " + m.group("rest"))
+        named.discard("best")
+        item = {w for w in _stems(m.group("item")) if not _is_stop(w)}
+        if not named or not item or words - recent:
+            return []
+        replies = [r for _, r in reversed(ctx.history[-LOOK_BACK:]) if r]
+        talk = normalize(" ".join((u or "") + " " + (r or "") for u, r in ctx.history[-LOOK_BACK:]))
+        text, check = None, False
+        row = from_picks(named, set(), set(), [normalize(r) for r in replies], talk)
+        if row is not None and row["items"].search(m.group("item")):
+            text = pick(ctx.rng, row["answers"])
+        else:
+            line = from_reply(named, replies)
+            head = re.split(r" (?:is|are) ", line or "", 1)[0]
+            if line and item <= _stems(normalize(head)):
+                text, check = line, True
+        if not text or text in {r for _, r in ctx.history} or (check and not plain_is_weak(turn, ctx)):
+            return []
+        return [Candidate("Yes. " + text, SCORE_SAID, self.name, "")]
 
 
 MODULE = PickOne()

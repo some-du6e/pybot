@@ -130,5 +130,73 @@ class PlainAnswerTest(unittest.TestCase):
             self.assertIn(item, bot.reply(ask))
 
 
+class ListPurposeTest(unittest.TestCase):
+    """The reply's own words say what its items are for, and asks without "which" (#1005)."""
+
+    KAYAKS = ("What kinds of kayaks are there?",
+              "The main kinds are sit-on-top kayaks, sit-in kayaks, inflatable kayaks and touring kayaks. "
+              "Sit-on-tops are best for warm water and beginners, inflatables if you have no storage space, "
+              "and touring kayaks for long trips on open water.")
+    PENS = ("What kinds of pens are there?",
+            "Common pens are ballpoint pens, gel pens (smooth, bold lines), fountain pens (elegant, refillable) "
+            "and felt-tip markers.")
+
+    def test_purpose_clause_of_the_reply(self):
+        self.assertEqual(answer([self.KAYAKS], "Which ones work if I have no storage space at home?"),
+                         "If you have no storage space, I'd go with inflatables.")
+        self.assertIn("touring kayaks", answer([self.KAYAKS], "Which type is good for long trips?"))
+
+    def test_description_in_parentheses(self):
+        self.assertEqual(answer([self.PENS], "Which one is refillable?"),
+                         "I'd go with fountain pens (elegant, refillable).")
+
+    def test_verbs_and_plain_traits(self):
+        shapes = ("What noodle shapes are there?",
+                  "Common shapes are ramen, udon, soba, rice vermicelli and glass noodles. Thin noodles suit light "
+                  "broths, while thick udon and ramen hold heavy broths better.")
+        self.assertEqual(answer([shapes], "Which ones work for heavy broths?"),
+                         "For heavy broths, I'd go with thick udon and ramen.")
+        rugs = ("What rug materials are there?",
+                "Rug materials include wool (soft, very durable), cotton, jute, sisal and polypropylene "
+                "(cheap and easy to clean).")
+        self.assertEqual(answer([rugs], "Which one is the cheapest?"),
+                         "I'd go with polypropylene (cheap and easy to clean).")
+
+    def test_category_words_do_not_pick(self):
+        shapes = ("What noodle shapes are there?",
+                  "Common shapes are ramen, udon, soba, rice vermicelli and glass noodles. Thin noodles suit light "
+                  "broths.")
+        self.assertEqual(answer([shapes], "Which ones work for light broths?"), "")
+        arts = ("What martial arts are there?",
+                "Martial arts include boxing, judo, karate and Krav Maga. Boxing and judo are great for fitness.")
+        self.assertEqual(pick_one.from_purpose(set(), {"fitness"}, {"martial", "art"}, [arts[1]]),
+                         "For fitness, I'd go with boxing and judo.")
+
+    def test_list_lead_names_the_trait(self):
+        genres = ("What kinds of music are popular?",
+                  "The most popular genres are pop, hip-hop, rock and country, and jazz is great for focus.")
+        self.assertEqual(pick_one.from_lead({"popular"}, [genres[1]]), "Pop is the most popular of those.")
+        self.assertIsNone(pick_one.from_lead({"fastest"}, [genres[1]]))
+        self.assertIsNone(pick_one.from_lead({"popular"}, ["Pop, rock and jazz are the most popular."]))
+
+    def test_lists_only(self):
+        self.assertTrue(pick_one.is_list(self.PENS[1]))
+        self.assertFalse(pick_one.is_list("Preheat the oven to 200C and roast for 40 minutes, turning once."))
+        self.assertFalse(pick_one.is_reco("what would you recommend ?", "Roast it for 40 minutes."))
+        self.assertTrue(pick_one.is_reco("what would you recommend for a beginner ?", self.KAYAKS[1]))
+        self.assertTrue(pick_one.is_reco("do you have a favorite ?", self.PENS[1]))
+        self.assertTrue(pick_one.is_reco("that is helpful what is the easiest ?", self.PENS[1]))
+        self.assertFalse(pick_one.is_reco("what would you recommend , tea or coffee ?", self.PENS[1]))
+
+    def test_new_subject_without_which_stays_out(self):
+        self.assertEqual(answer([self.KAYAKS], "What would you recommend for dinner tonight?"), "")
+        self.assertEqual(answer([], "What would you recommend for a beginner?"), "")
+
+    def test_yes_no_check_on_an_item(self):
+        self.assertTrue(answer([STROKES], "Is the front crawl the fastest stroke?").startswith("Yes. Freestyle"))
+        self.assertEqual(answer([STROKES], "Is the butterfly the fastest stroke?"), "")
+        self.assertEqual(answer([], "Is the front crawl the fastest stroke?"), "")
+
+
 if __name__ == "__main__":
     unittest.main()
