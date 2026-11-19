@@ -432,6 +432,10 @@ LISTS = [
     {"id": "shop.discount_stores",
      "any": ["discount store*", "discount retailer*", "budget store*", "cheap store*", "thrift store*",
              "outlet*", "stores to save money", "affordable store*"],
+     # Wall sockets are "outlets" too: "What are the best outlet covers for babies?"
+     "not": ["outlet cover*", "outlet plug*", "outlet cap*", "electrical outlet*", "power outlet*", "wall outlet*",
+             "electric outlet*", "socket*", "gfci", "wiring", "breaker*", "childproof*", "babyproof*", "baby proof*",
+             "child proof*", "poking"],
      "answers": ["Popular stores for bargains are Walmart, Target, Costco and Sam's Club for bulk, Aldi and "
                  "Lidl for groceries, TJ Maxx, Marshalls and Ross for discounted brands, Dollar Tree, outlet "
                  "malls, and thrift stores like Goodwill for clothes and furniture."]},

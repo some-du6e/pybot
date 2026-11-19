@@ -5,7 +5,8 @@ live in internet.py, security in security.py, computer history in computer_histo
 
 WEB = ["website", "websites", "page", "pages", "link", "links", "site", "sites", "browser", "url", "web", "clicked",
        "click", "online", "internet", "error", "mean", "means", "meaning"]
-CENSOR = ["censor", "censors", "censorship", "censored", "block websites", "blocks websites", "block the most",
+CENSOR = ["censor", "censors", "censorship", "censored", "block websites", "blocks websites",
+          "block* the most websites", "block* the most sites", "block* the most content", "block* the most internet",
           "blocked websites", "block the internet", "blocks the internet", "great firewall", "internet freedom",
           "banned websites", "ban websites", "restrict the internet", "restricted internet", "internet restrictions"]
 
