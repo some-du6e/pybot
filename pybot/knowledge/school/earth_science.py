@@ -496,8 +496,9 @@ ENTRIES += [
     {"id": "school.weather.seasons_distance_myth",
      "any": ["closer to the sun", "nearer to the sun", "distance from the sun", "summer and winter",
              "winter and summer", "close to the sun", "far from the sun", "farther from the sun",
-             "further from the sun", "closer to the sun in summer", "farther away in winter"],
-     "also": [["why", "because", "cause*", "reason", "what makes", "how come", "is it"]],
+             "further from the sun", "closer to the sun in summer", "farther away in winter", "closest to the sun",
+             "nearer the sun", "farthest from the sun", "furthest from the sun", "distance to the sun"],
+     "also": [["why", "because", "cause*", "reason", "what makes", "how come", "is it", "if"]],
      "not": ["planet", "planets", "mercury", "venus", "mars", "spacecraft", "probe", "parker"],
      "answers": ["No, it's Earth's tilt, not its distance. The axis leans about 23.5 degrees, so for part of the "
                  "year your half of the planet tips toward the Sun and gets higher, more direct sunlight and longer "

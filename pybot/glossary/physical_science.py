@@ -139,7 +139,8 @@ TERMS = [
     {"term": "compass",
      "def": "A compass is a tool for finding direction. Its magnetized needle lines up with Earth's magnetic field so "
             "it always points north, and once you know north you can work out east, south and west."},
-    {"term": "compass", "sense": ["circle", "circles", "draw", "drawing", "geometry", "arc", "arcs", "radius"],
+    {"term": "compass", "sense": ["circle", "circles", "draw", "drawing", "geometry", "arc", "arcs", "radius",
+                                 "math", "maths", "mathematics", "protractor"],
      "def": "In math class, a compass is a drawing tool with two hinged legs, one ending in a sharp point and the "
             "other holding a pencil. You fix the point at the center and swing the pencil around to draw a perfect "
             "circle or arc."},
@@ -283,8 +284,10 @@ TERMS = [
      "def": "A compound machine is two or more simple machines working together. Scissors combine two levers with "
             "two wedges (the blades), and a bicycle uses wheels and axles, levers and gears."},
     {"term": "mechanical advantage",
-     "def": "Mechanical advantage is how many times a machine multiplies the force you put in. If a lever lets you "
-            "lift a 100 kg load with the effort it takes to lift 25 kg, its mechanical advantage is 4."},
+     "def": "Mechanical advantage is how many times a machine multiplies the force you put in, so a heavy load "
+            "takes less effort. You pay for it in distance: a ramp 3 meters long that rises 1 meter has a "
+            "mechanical advantage of 3, letting you push with a third of the force over three times the "
+            "distance, and a lever's is its effort arm divided by its load arm."},
     {"term": "wind tunnel",
      "def": "A wind tunnel is a tube or chamber where powerful fans blow air past a model or a real object, such as a "
             "car, an airplane wing or a cyclist, so engineers can watch how air flows around it and reduce drag."},
@@ -360,8 +363,8 @@ TERMS = [
             "nucleus of protons and neutrons with electrons moving around it, and it's so tiny that a million atoms "
             "lined up would be thinner than a human hair."},
     {"term": "molecule",
-     "def": "A molecule is two or more atoms bonded together. A water molecule (H2O) is two hydrogen atoms joined to "
-            "one oxygen atom, and the oxygen we breathe is a pair of oxygen atoms (O2)."},
+     "def": "A molecule is two or more atoms bonded together. In a water molecule (H2O) one oxygen atom holds on to "
+            "two hydrogen atoms, and the oxygen we breathe is a pair of oxygen atoms (O2)."},
     {"term": "element", "aka": ["chemical element"],
      "def": "An element is a pure substance made of only one kind of atom, so it can't be broken down into anything "
             "simpler. There are 118 known elements, including oxygen, carbon, iron and gold, and they're all listed "

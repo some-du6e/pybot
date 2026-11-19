@@ -285,8 +285,8 @@ def _checks(s):
         if first and is_first:
             return "Yes, January 1 is the first day of the year. It's New Year's Day."
         if not first and is_first is False:
-            return ("Yes, December 31 is the last day of the year. It's New Year's Eve, and at midnight the new "
-                    "year begins on January 1.")
+            return ("Yes, the year ends on December 31, New Year's Eve, and at midnight the new year begins on "
+                    "January 1.")
         if first:
             return "No, the first day of the year is January 1, New Year's Day."
         return "No, the last day of the year is December 31, New Year's Eve."
@@ -356,6 +356,29 @@ def _lists(s):
             "September, October, November and December.")
 
 
+# A lead-in before the ask: "I'm learning about seasons in school. Which season comes after winter?" or
+# "... in school and I was wondering, what month comes after May?". The ask is read on its own when the
+# lead-in names no day, month or season of its own.
+_WONDER = re.compile(r"^.*?\b(?:i was wondering|i am wondering|i wonder|i was curious|wondering)\b ?")
+_NAMES = frozenset(list(_DAY) + list(_MONTH) + list(_SEASON))
+
+
+def _named(text):
+    return not _NAMES.isdisjoint(text.split())
+
+
+def _readings(turn, s):
+    """The message, then its last sentence, then the clause after "I was wondering"."""
+    yield s
+    sents = [_clean(x) for x in (turn.sentences or ()) if x.strip(" ?")]
+    if len(sents) > 1 and not _named(" ".join(sents[:-1])):
+        yield sents[-1]
+    last = sents[-1] if sents else s
+    m = _WONDER.match(last)
+    if m and m.end() < len(last) and not _named(last[:m.end()]):
+        yield last[m.end():]
+
+
 class CalendarOrder(object):
     name = "calendar_order"
     keywords = frozenset(list(_DAY) + list(_MONTH) + list(_SEASON) + [
@@ -367,14 +390,17 @@ class CalendarOrder(object):
         if len(raw) > 300:
             return []
         s = _clean(strip_acks(raw))
-        if not s or len(s.split()) > 22:
+        if not s:
             return []
-        for kind, fn in (("neighbor", _neighbor), ("today", _today), ("first_last", _first_last),
-                         ("nth_month", _nth_month), ("month_number", _month_number), ("check", _checks),
-                         ("list", _lists)):
-            text = fn(s)
-            if text:
-                return [Candidate(text, SCORE, self.name, "calendar." + kind)]
+        for r in _readings(turn, s):
+            if not r or len(r.split()) > 22:
+                continue
+            for kind, fn in (("neighbor", _neighbor), ("today", _today), ("first_last", _first_last),
+                             ("nth_month", _nth_month), ("month_number", _month_number), ("check", _checks),
+                             ("list", _lists)):
+                text = fn(r)
+                if text:
+                    return [Candidate(text, SCORE, self.name, "calendar." + kind)]
         return []
 
 
