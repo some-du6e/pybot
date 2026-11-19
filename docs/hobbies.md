@@ -117,3 +117,14 @@ rivals: the full-bot version went over the gate's 120 s test limit under load):
   psychologist does), library_asks.py (what to bring for a card), craft_glue.py.
 - art_how.py also has acrylics drying too fast; game_picks.py also has getting better at a
   competitive game.
+
+## Sub-asks, round 2 (task #690)
+
+Probed about 60 invented twin-shaped asks across the 31 dev Hobbies topics; half fell back or hit the
+wrong topic. Skill rows in skills.py match exact phrases ("blend acrylic paint" misses "blend acrylic
+paints"), so new asks go into knowledge files with `*` stems: paint_asks.py (buckling paper, blending,
+first brushes, acrylic surfaces), photo_more.py (street nerves, night sky, composition, used gear).
+phone_genres now takes a bare "phone" but needs a photo word too. sport_nerves.py: choking takes
+close-game wording ("when it counts", "game is close"); `reset` covers spiraling after one mistake. Both
+need weight or several hits to beat the sports module's generic.mental (0.76) and hobby_talk's facet
+cells (0.68). Tests: tests/test_hobby_subasks2.py.
