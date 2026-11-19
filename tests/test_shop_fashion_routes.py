@@ -4,10 +4,12 @@ from pybot import Bot
 
 # Invented messages (none from eval data). Each pair once went to a neighbor that shares a word:
 # "tying" a tie is not buying one, a fan's outfit is not the players' kit, "store" can be a shop,
-# "how long" can be a return window, an item named in a sale ask gets that item's answer.
+# "how long" can be a return window, an item named in a sale ask gets that item's answer, and an
+# outfit for a nightclub in Miami is a night-out ask, not packing for Miami.
 ROUTES = [
     ("What's the easiest way of tying a bow tie?", "fashion.style.bow_tie_knot"),
     ("What's a good outfit for a baseball game?", "fashion.occasion.sports_game"),
+    ("What should I wear to a club in Vegas?", "fashion.occasion.night_out"),
     ("What makes a good rain jacket for walking to work?", "fashion.shop.rain_jacket"),
     ("What's the best raincoat for biking to work?", "fashion.shop.rain_jacket"),
     ("Bought boots online last week. How long do I have to send them back?", "shopping.returns.ask"),
@@ -17,12 +19,15 @@ ROUTES = [
     ("What's worth buying during the Memorial Day sales?", "shopping.choices.holiday_sale"),
     ("I keep forgetting stuff when I go shopping, how do I remember it all?", "shopping.list.method"),
     ("Is window shopping a waste of time?", "shopping.habits.window_shopping"),
+    ("Can you haggle at a farmers market?", "shopping.habits.haggle_market"),
     ("I enjoy window shopping on weekends.", "shopping.habits.window_shopping"),
 ]
 
 # The other sense keeps its own answer.
 KEEPS = [
     ("How long do leather boots last?", "fashion.shoes.lifespan"),
+    ("What should I pack for a week in Miami?", "miami.packing"),
+    ("Are farmers markets cheaper than grocery stores?", "food.produce.farmers_market_price"),
     ("How should I store an opened bag of dog food?", "pets.food.storage"),
     ("What's the trick to memorizing a list of the presidents?", "education.aspect.memorize_list"),
     ("What should I wear to play soccer?", "soccer.wear"),

@@ -470,6 +470,11 @@ _DEFINE_FOCUS = re.compile(r"^what (?:is|are) (?:a|an) (?!(?:good|great|nice|fun
 # "Why is the weather in London so rainy?", "How does climate change affect Venice?": the best-time
 # cell says when to go, not why the weather is what it is. A "why" that names the trip itself
 # ("Why is spring the best time to visit Japan?") is still a best-time ask.
+# "What do I wear to a nightclub in Miami?": dressing for a night out or an event, which fashion's
+# occasion rows answer; the place's packing cell lists what to pack for the trip.
+_EVENT_WEAR = re.compile(r"\b(?:wear|wearing|outfits?|dress|clothes) (?:to|for) (?:a |an |the |my |our |his |her |their )?"
+                         r"(?:\w+ ){0,2}(?:night ?clubs?|clubs?|clubbing|bars?|weddings?|funerals?|interviews?|galas?"
+                         r"|concerts?|casinos?|party|parties|prom)\b")
 _CAUSE_FOCUS = re.compile(r"^(?:why|how come)\b|\bwhat causes?\b|\bcaus(?:e|es|ed|ing)\b|\b(?:affect|affects|affected"
                           r"|affecting|impact|impacts|impacted)\b|\bclimate change\b|\bglobal warming\b")
 _TRIP_IN_ASK = re.compile(r"\b(?:visit\w*|go|going|travel\w*|trip|trips|vacation|holiday|tourists?|book)\b")
@@ -701,6 +706,8 @@ class TravelDestinations(object):
             if not (trip or in_focus or aspect in TRIP_ASPECTS or aspect in PRACTICAL_ASPECTS):
                 return []
             if aspect == "history" and not history_ok:
+                return []
+            if aspect == "packing" and _EVENT_WEAR.search(focus):
                 return []
             if (aspect == "best_time" or aspect in SEASONAL) and _CAUSE_FOCUS.search(focus) \
                     and not _TRIP_IN_ASK.search(focus):

@@ -213,6 +213,8 @@ ENTRIES = [
              "farmstand", "farmstands"],
      "also": [["cheaper", "cheap", "expensive", "pricier", "price", "prices", "cost", "costs", "save", "saving",
                "worth it", "deal", "deals", "bargain", "bargains", "money", "budget", "afford*"]],
+     # "Is it rude to bargain at the farmers market?": haggling etiquette (shopping.habits), not the prices.
+     "not": ["rude", "haggl*", "bargain at", "bargain with", "bargaining", "negotiat*", "etiquette", "polite"],
      "answers": ["Sometimes. Produce at its seasonal peak, like summer tomatoes, corn, zucchini or berries, is often "
                  "as cheap as the supermarket or cheaper, and many vendors drop prices in the last hour. Specialty "
                  "and organic items usually cost more, so compare a few staples, buy what's abundant that week, and "

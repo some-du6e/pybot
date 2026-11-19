@@ -109,7 +109,7 @@ class ShoppingHabitsTest(unittest.TestCase):
 CHOICES_ROUTES = [
     ("Do dealerships give better deals at the end of the year?", "shopping.choices.car_end_of_month"),
     ("Should I hold off on buying a Galaxy until the new one launches?", "shopping.choices.phone_wait"),
-    ("Are Presidents Day sales good for mattresses?", "shopping.choices.holiday_sale"),
+    ("Are Presidents Day sales good for mattresses?", "shopping.buy.sale_event_item"),
     ("What's actually worth buying on Prime Day?", "shopping.choices.holiday_sale"),
     ("Which rewards card gives the most cash back at the supermarket?", "shopping.choices.cashback_card"),
     ("Is Sam's Club cheaper than Costco?", "shopping.choices.costco_vs_sams"),
