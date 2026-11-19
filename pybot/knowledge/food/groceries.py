@@ -85,7 +85,7 @@ ENTRIES = [
              "best bought in bulk", "buy in bulk", "buying in bulk", "bulk buying", "buy at costco",
              "buy from costco", "get at costco", "buy at sams club", "buy at sam s club"],
      "also": [["what", "which", "items", "things", "foods", "products", "list", "staples"]],
-     "not": NOT_FOOD_FOR + ["cheaper", "save money", "is it", "membership", "near me", "business", "t shirts",
+     "not": NOT_FOOD_FOR + ["save money", "is it", "membership", "near me", "business", "t shirts",
                             "printing", "wholesale"],
      "answers": [_bulk]},
 
