@@ -25,7 +25,8 @@ ENTRIES = [
     {"id": "pets.dogs.barking",
      "any": ["bark", "barks", "barking", "barked", "yap", "yaps", "yapping", "howl", "howls", "howling"],
      "also": [DOG],
-     "not": NOT_DOG + ["bark collar*", "anti bark*", "tree bark", "bark mulch", "mulch"],
+     # "Their dog is barking and they're unmuted" asks how to tell a coworker on a call.
+     "not": NOT_DOG + ["bark collar*", "anti bark*", "tree bark", "bark mulch", "mulch", "unmuted"],
      "answers": ["Nonstop barking almost always has a trigger you can work on. Bored dogs need more exercise and "
                  "puzzle toys, dogs barking at the window or passers-by do better with the view blocked and some "
                  "white noise, and attention barking fades fastest if you ignore it and reward the quiet moments. "

@@ -76,7 +76,15 @@ DEVICES = [
      "about": ["A film camera exposes a roll of light-sensitive film, usually 24 or 36 shots, which you then "
                "have developed at a lab before you see the photos. People love film for its grain, colour and "
                "slower, more deliberate shooting. Easy starter options are a secondhand Canon AE-1, Pentax K1000 "
-               "or Olympus point-and-shoot with Kodak Gold or Portra film."]},
+               "or Olympus point-and-shoot with Kodak Gold or Portra film."],
+     "popular": ["Classic starter film cameras are manual SLRs like the Canon AE-1 Program, Pentax K1000 and "
+                 "Nikon FM2, which sell secondhand for about $100 to $250 and take cheap, sharp lenses. For "
+                 "point-and-shoot ease, look for an Olympus Stylus or a new Kodak Ektar H35. Buy from a shop that "
+                 "tests its cameras, and start with an easy 400-speed colour film like Kodak Ultramax."],
+     "choose": ["For a first film camera, pick a sturdy 35mm SLR with a working light meter, such as the Canon "
+                "AE-1 Program, Pentax K1000 or Nikon FM2, or an Olympus Stylus point-and-shoot if you just want to "
+                "aim and shoot. Buy from a seller that tests the shutter and light seals, budget about $100 to $250, "
+                "and load a forgiving 400-speed film like Kodak Ultramax for your first rolls."]},
     {"id": "action_camera",
      "tips": ["Have fun! Update the firmware in the app, use a fast microSD card, and turn on stabilisation. Mount "
                "it on a helmet, chest or handlebar for the most exciting angles, and bring a spare battery, since 4K "
@@ -115,6 +123,19 @@ DEVICES = [
 ]
 
 PAIRS = [
+    # Filming resolution on a camera, ahead of the TV pair (tv.4k_vs_8k) that also lists "camera" and
+    # "video", and of camera.digital_vs_film, which reads "film my trip in 4K" as film photography.
+    {"id": "camera.4k_vs_1080p",
+     "a": ["4k"], "b": ["1080p", "1080", "full hd", "hd"],
+     "also": [["@camera", "@mirrorless", "@dslr", "@compact_camera", "@action_camera", "@phone_camera", "@drone",
+               "film", "filming", "record", "recording", "shoot", "shooting", "footage", "vlog", "vlogs",
+               "vlogging", "video mode"]],
+     "not": ["tv", "tvs", "television", "monitor", "monitors", "projector", "netflix", "streaming", "stream",
+             "console", "blu ray", "screen", "screens"],
+     "answers": ["1080p is still plenty for social media, family videos and most YouTube, and the files are about a "
+                 "quarter of the size. Shoot 4K when you want to crop, reframe or stabilize in editing, or watch on a "
+                 "big TV: even exported at 1080p, 4K footage looks sharper. It needs a fast card (V30 or better), "
+                 "more storage and a computer that can edit it, so many people save 4K for the shots that matter."]},
     {"id": "camera.dslr_vs_mirrorless",
      "a": ["@dslr"], "b": ["@mirrorless"],
      # Reusing DSLR lenses on a new mirrorless body is camera.lens_adapter's ask.
@@ -182,6 +203,15 @@ PAIRS = [
                  "wildlife and sports. APS-C is the smart start; full frame suits low-light and portrait lovers."]},
 ]
 
+_FILM_NOT = ["movie", "movies", "cinema", "netflix", "director", "watch", "watching", "tonight", "theater",
+             "theatre", "streaming", "genre", "actor", "actors", "actress", "window film", "plastic film",
+             "cling film", "screen protector", "develop", "developed", "developing", "expensive", "cost", "costs",
+             "price", "how much"]
+_FILM_STOCK = ["For a first roll, an easy 400-speed colour film like Kodak Ultramax 400 is the safe pick: forgiving "
+               "in mixed light, cheap and developed by any lab, with Kodak Gold 200 for sunny days and Portra 400 as "
+               "the step up for skin tones. For black and white, Ilford HP5 Plus or Kodak Tri-X 400 are the "
+               "classics, and they're the easiest film to develop at home later."]
+
 FACETS = [
     # Practical asks first: they name a setting or a camera type ("what shutter speed freezes my kids
     # running around?"), so the broad facets below would answer them with a definition.
@@ -212,6 +242,142 @@ FACETS = [
                  "shutter speeds two to five stops slower without blur. That matters most indoors and at dusk, "
                  "where it means a lower ISO and cleaner, sharper photos, and it makes handheld video far "
                  "smoother. It can't freeze a moving subject, though, so kids and pets still need a fast shutter."]},
+    # More owners' asks about one setting or feature: the camera's own answer would only define it.
+    {"id": "camera.white_balance",
+     "any": ["white balance", "look orange", "looks orange", "looking orange", "come out orange", "comes out orange",
+             "coming out orange", "too orange", "orange tint", "orange cast", "look yellow", "looks yellow",
+             "looking yellow", "too yellow", "yellow tint", "yellowish", "look blue", "looks blue", "too blue",
+             "blue tint", "bluish", "look green", "green tint", "color cast", "colour cast", "colors look off",
+             "colours look off", "colors are off", "colours are off", "colors look wrong", "colours look wrong",
+             "wrong colors", "wrong colours", "colors look weird", "colours look weird", "warm tint"],
+     "also": [["@camera", "@mirrorless", "@dslr", "@compact_camera", "@phone_camera", "photo", "photos", "picture",
+               "pictures", "pic", "pics", "shots", "images", "white balance"]],
+     "not": ["skin care", "makeup", "tan", "tanner", "tanning", "self tan", "spray tan", "fake tan", "bronzer",
+             "foundation", "hair", "teeth", "paint", "walls", "tv", "monitor", "screen"],
+     "answers": ["Off colours almost always come from white balance: indoor bulbs turn photos orange and shade or "
+                 "cloudy skies turn them blue. Pick the preset that matches the light (the bulb icon indoors, cloudy "
+                 "or shade outside), dial in about 3200 K for warm bulbs or 5500 K for daylight, or take a custom "
+                 "reading off a sheet of white paper. If you shoot RAW, you can fix it later in one click in "
+                 "Lightroom or Snapseed."]},
+    {"id": "camera.auto_vs_manual",
+     "any": ["auto mode", "automatic mode", "full auto", "on auto", "in auto", "manual mode", "full manual",
+             "shoot manual", "shooting manual", "shoot in manual", "shooting in manual", "learn manual",
+             "go manual", "use manual", "manual settings", "auto settings", "automatic settings",
+             "aperture priority", "shutter priority", "program mode", "mode dial", "camera modes",
+             "shooting modes", "shooting mode", "priority mode"],
+     "also": [["@camera", "@mirrorless", "@dslr", "@compact_camera", "photo", "photos", "photography", "pictures",
+               "shoot", "shooting", "exposure"]],
+     "not": ["car", "cars", "drive", "driving", "transmission", "stick shift", "clutch", "washing", "dishwasher"],
+     "answers": ["Start in aperture priority (A or Av) rather than full auto or full manual: you choose the f-number "
+                 "for more or less background blur and the camera sets the shutter speed, so you learn exposure "
+                 "without missing shots. Use shutter priority (S or Tv) for moving subjects, and switch to full "
+                 "manual for tricky light like night scenes, fireworks or flash. Auto ISO with a sensible limit "
+                 "keeps it easy."]},
+    {"id": "camera.weather_sealing",
+     "any": ["weather sealed", "weather sealing", "weather seal", "weather seals", "weatherproof", "weather proof",
+             "weather resistant", "in the rain", "in rain", "rain", "raining", "rainy", "drizzle", "drizzling", "drizzly",
+             "downpour", "pouring", "rainstorm", "wet weather", "bad weather", "in the snow",
+             "snowing", "splash proof", "splashproof", "get wet", "gets wet", "got wet"],
+     "also": [["@camera", "@mirrorless", "@dslr", "@compact_camera", "lens", "lenses"]],
+     "not": ["underwater", "under water", "swim", "swimming", "pool", "dive", "diving", "snorkel*", "surf*",
+             "security", "doorbell", "outdoor camera", "ring", "nest", "phone"],
+     "answers": ["Weather sealing means rubber gaskets around the buttons, dials and doors that keep out dust, "
+                 "drizzle and light rain, so you can keep shooting in a shower, as long as the lens is sealed too. "
+                 "It isn't waterproof, though: in steady rain use a rain cover or even a plastic bag, keep the lens "
+                 "pointing down when you swap, and wipe the camera dry before you open the battery door."]},
+    {"id": "camera.fireworks",
+     "any": ["fireworks", "firework", "sparklers", "light trails", "light painting"],
+     "also": [["@camera", "@mirrorless", "@dslr", "@compact_camera", "@phone_camera", "photo", "photos", "picture",
+               "pictures", "pic", "pics", "shot", "shots", "shoot", "shooting", "photograph", "photographs",
+               "photographing", "capture", "settings", "setting", "exposure"]],
+     "not": ["dog", "dogs", "cat", "cats", "pet", "pets", "scared", "anxious", "noise", "legal", "law", "laws",
+             "safe", "safety", "buy", "sell", "where can i see", "best place"],
+     "answers": ["Put the camera on a tripod and go manual: ISO 100, f/8 to f/11 and a shutter speed of 2 to 4 "
+                 "seconds, or Bulb mode held open for one or two bursts. Focus manually on the first burst and leave "
+                 "it there, turn off the flash and stabilization, and fire with a remote or the 2-second timer so "
+                 "nothing shakes. On a phone, brace it on something and try night mode or a long-exposure Live "
+                 "Photo."]},
+    {"id": "camera.night_sky",
+     "any": ["night sky", "the stars", "starry sky", "star photos", "star photography", "milky way",
+             "northern lights", "aurora", "auroras", "astrophotography", "astro photography"],
+     "also": [["@camera", "@mirrorless", "@dslr", "@compact_camera", "@phone_camera", "photo", "photos", "picture",
+               "pictures", "pic", "pics", "shot", "shots", "shoot", "shooting", "photograph", "photographs",
+               "photographing", "capture", "settings", "setting", "exposure"]],
+     "not": ["telescope", "binoculars", "where can i see", "where to see", "best place", "best places", "forecast",
+             "when can i see", "when is the best time", "trip", "travel", "hotel", "rating", "ratings", "reviews"],
+     "answers": ["Use a tripod, the widest aperture your lens has (f/2.8 or lower is ideal) and ISO 1600 to 3200, "
+                 "with exposures of about 15 to 20 seconds; longer than that and the stars start to trail. Focus "
+                 "manually on a bright star using the zoomed-in live view, and fire with the 2-second timer. Get "
+                 "away from city lights, and on a recent phone, night mode on a tripod works surprisingly well."]},
+    {"id": "camera.as_webcam",
+     "any": ["as a webcam", "as webcam", "as a web cam", "into a webcam", "for a webcam", "like a webcam",
+             "instead of a webcam", "instead of my webcam", "instead of the webcam", "as a web camera"],
+     "also": [["@mirrorless", "@dslr", "@compact_camera", "@action_camera", "camera", "cameras", "canon", "nikon",
+               "sony", "fujifilm", "panasonic", "lumix", "gopro"]],
+     "not": ["phone", "iphone", "android", "tablet", "ipad"],
+     "answers": ["Yes, most recent cameras can: Canon's EOS Webcam Utility, Nikon Webcam Utility, Sony Imaging Edge "
+                 "Webcam, Fujifilm X Webcam and GoPro's webcam mode are free, and many newer models work as a plain "
+                 "USB webcam just by plugging in. Power it with a dummy battery or USB so it lasts the call and turn "
+                 "off auto power-off. For older cameras, a cheap HDMI capture card does the same job."]},
+    {"id": "camera.flip_screen",
+     "any": ["flip screen", "flip out screen", "flip up screen", "flippy screen", "flip around screen",
+             "articulating screen", "vari angle screen", "tilting screen", "tilt screen", "selfie screen",
+             "rotating screen", "swivel screen", "screen that flips", "screen flips", "flip around"],
+     "also": [["@camera", "@mirrorless", "@dslr", "@compact_camera", "camera", "cameras", "vlog", "vlogs",
+               "vlogging", "film myself", "filming myself", "record myself", "recording myself", "selfie",
+               "selfies", "youtube", "worth"]],
+     "not": ["phone", "iphone", "laptop", "tablet"],
+     "answers": ["For filming yourself, yes: a flip-out screen lets you check framing, focus and whether you're still "
+                 "in the shot while you talk. A fully articulating screen that swings out to the side is best, since a "
+                 "mic on top won't block it. Vlogging cameras like the Sony ZV-E10, Canon PowerShot V10 and DJI Osmo "
+                 "Pocket 3 have one; pair it with face-tracking autofocus and a small external mic."]},
+    {"id": "camera.vlog_features",
+     "any": ["vlog", "vlogs", "vlogging", "vlogger", "film myself", "filming myself", "record myself",
+             "recording myself"],
+     "also": [["@camera", "@mirrorless", "@dslr", "@compact_camera", "camera", "cameras"],
+              ["feature", "features", "look for", "what matters", "matter", "matters", "important", "specs"]],
+     "answers": ["For vlogging, look for a flip-out screen so you can see yourself, fast face-tracking autofocus, a "
+                 "mic input (clear sound matters more than the picture), good stabilization for walking shots and a "
+                 "wide lens around 16 to 20 mm so your face isn't too close at arm's length. The Sony ZV-E10, Canon "
+                 "PowerShot V10 and DJI Osmo Pocket 3 are made for it."]},
+    {"id": "camera.4k_video",
+     "any": ["4k"],
+     "also": [["@camera", "@mirrorless", "@dslr", "@compact_camera", "@action_camera", "@phone_camera", "@drone",
+               "footage", "filming", "film in", "shoot in", "shooting in", "record in", "recording in",
+               "video mode"]],
+     "not": ["tv", "tvs", "television", "monitor", "monitors", "projector", "netflix", "streaming", "stream",
+             "console", "blu ray", "screen", "screens", "8k"],
+     "answers": ["1080p is still plenty for social media, family videos and most YouTube, and the files are about a "
+                 "quarter of the size. Shoot 4K when you want to crop, reframe or stabilize in editing, or watch on a "
+                 "big TV: even exported at 1080p, 4K footage looks sharper. It needs a fast card (V30 or better), "
+                 "more storage and a computer that can edit it, so many people save 4K for the shots that matter."]},
+    {"id": "camera.why_film",
+     "any": ["prefer film", "prefers film", "preferring film", "still use film", "still uses film", "still shoot film",
+             "still shoots film", "still shooting film", "still shoot on film", "still use film cameras",
+             "film over digital", "film better than digital", "film instead of digital",
+             "why shoot film", "why use film", "why do people shoot film", "point of film", "appeal of film",
+             "the film look", "love film photography", "film photography popular", "film photography coming back",
+             "film coming back", "film making a comeback", "film is making a comeback", "film so popular"],
+     "also": [["@camera", "@film_camera", "@dslr", "@mirrorless", "photo", "photos", "photography", "photographer",
+               "photographers", "pictures", "shoot", "shooting", "digital", "35mm", "analog", "analogue", "camera",
+               "cameras"]],
+     "not": ["movie", "movies", "cinema", "director", "directors", "hollywood", "netflix", "tv", "television",
+             "window film", "screen protector"],
+     "answers": ["Mostly for the look and the process: film's grain, soft highlights and colours are hard to copy "
+                 "exactly, and with only 24 or 36 shots a roll you slow down and think about every frame. Many also "
+                 "love holding real negatives and prints, and the surprise of waiting to see them. Digital is cheaper "
+                 "and more flexible, which is why lots of photographers happily shoot both."]},
+    {"id": "camera.film_comeback",
+     "any": ["comeback", "coming back", "come back", "resurgence", "revival", "popular again", "back in style",
+             "back in fashion", "trendy", "trend", "so popular", "popular with", "popular among"],
+     "also": [["film photography", "film cameras", "film camera", "shooting film", "shoot film", "shooting on film",
+               "analog photography", "analogue photography", "35mm", "@film_camera"]],
+     "not": ["movie", "movies", "cinema", "director", "directors", "hollywood", "netflix"],
+     "answers": ["Yes, film has had a real revival over the past decade, especially among younger photographers: "
+                 "Kodak brought back Ektachrome slide film, and new cameras like the Kodak Ektar H35 and Pentax 17 "
+                 "have launched. People love the grain, the colours and the slower pace of 24 or 36 shots a roll. "
+                 "The catch is cost, about $25 to $40 a roll with developing, and used cameras cost more than "
+                 "they did."]},
     {"id": "camera.raw_editing",
      "any": ["raw", "raw files", "raw photos", "raw images", "raw format", "nef", "cr3", "arw", "dng"],
      "also": [["edit", "edits", "editing", "editor", "editors", "software", "program", "programs", "app", "apps",
@@ -246,6 +412,30 @@ FACETS = [
                  "such as The Darkroom, Indie Film Lab or Richard Photo Lab email you high-resolution scans within "
                  "a week or two. Expect about $15 to $25 a roll with scans, and ask for your negatives back so you "
                  "can reprint later. Disposable cameras go through the same process."]},
+    {"id": "camera.film_stock",
+     "any": ["film stock", "film stocks", "first roll", "color film", "colour film", "black and white film", "portra",
+             "kodak gold", "ultramax", "ilford", "tri x", "film speed", "400 film", "200 film", "35mm film",
+             "35 mm film", "roll of film", "rolls of film", "film rolls"],
+     "also": [["buy", "get", "use", "using", "start", "starting", "first", "best", "good", "recommend", "should",
+               "which", "what", "beginner", "beginners", "try", "load"]],
+     "not": _FILM_NOT,
+     "answers": _FILM_STOCK},
+    # "Which film should I buy?" only with a camera or photo word: "what film should I watch" is a movie.
+    {"id": "camera.film_stock_ask",
+     "any": ["which film", "what film", "kind of film", "kinds of film", "type of film", "types of film",
+             "film should i", "film to buy", "film to use", "film to get"],
+     "also": [["@film_camera", "@camera", "35mm", "analog", "analogue", "roll", "rolls", "photo", "photos",
+               "photography", "shoot", "shooting", "exposures", "lab"]],
+     "not": _FILM_NOT,
+     "answers": _FILM_STOCK},
+    {"id": "camera.disposable",
+     "any": ["disposable camera", "disposable cameras", "single use camera", "single use cameras",
+             "throwaway camera", "throwaway cameras", "quicksnap", "funsaver"],
+     "not": ["develop", "developed", "developing", "expensive", "cost", "costs", "price", "how much"],
+     "answers": ["Disposable cameras are still sold, mainly the Fujifilm QuickSnap and Kodak FunSaver, with 27 shots "
+                 "for about $15 to $20, plus about $15 to $20 to develop and scan. They're a hit at weddings, parties "
+                 "and on trips for candid, nostalgic shots, though photos come out softer and grainier than a "
+                 "phone's and indoor shots need the flash. Any photo lab or mail-in lab can develop them."]},
     {"id": "camera.lens_adapter",
      "any": ["lens", "lenses"],
      "also": [["@mirrorless", "mirrorless body"],
@@ -286,6 +476,21 @@ FACETS = [
                  "Sony a6700 or Nikon Z50 with a telephoto zoom of at least 300 mm, such as a 100-400 mm or 150-600 "
                  "mm. On a budget, a superzoom bridge camera like the Nikon Coolpix P950 or Panasonic Lumix FZ80 gets "
                  "you close without changing lenses."]},
+    # Photographing kids' games or other fast sport, ahead of camera.kids (a camera for a child to use).
+    {"id": "camera.action_features",
+     "any": ["soccer", "football", "basketball", "baseball", "softball", "hockey", "volleyball", "rugby", "lacrosse",
+             "sports", "sport", "fast action", "action shots", "action photos", "fast moving", "moving subjects",
+             "track meet", "swim meet", "races", "game", "games", "match", "matches", "tournament", "tournaments"],
+     "also": [["@camera", "@mirrorless", "@dslr", "@compact_camera", "lens", "lenses"],
+              ["feature", "features", "spec", "specs", "look for", "matter", "matters", "important", "need",
+               "buy", "get", "shopping", "choose", "recommend", "best", "good", "which", "settings", "setting"]],
+     "not": ["game camera", "game cameras", "trail", "hunting", "video game", "video games", "gaming", "stream",
+             "streaming", "webcam", "security", "dash", "doorbell", "tv", "television"],
+     "answers": ["For kids' games and other fast action, the features that matter are fast continuous autofocus "
+                 "with subject tracking (AF-C or AI Servo), a burst rate of 10 or more frames a second and a "
+                 "telephoto zoom of 200 to 300 mm to fill the frame from the sidelines. Shoot in shutter priority at "
+                 "1/1000 s with auto ISO. A mirrorless body like the Canon EOS R10 or R7, Sony a6700 or Nikon Z50 II "
+                 "with a 70-300 mm lens covers it well."]},
     {"id": "camera.kids",
      "any": ["kid", "kids", "child", "children", "son", "daughter", "year old", "toddler", "grandkids", "teen",
              "teenager"],

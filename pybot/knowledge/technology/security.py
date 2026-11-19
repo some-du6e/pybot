@@ -321,8 +321,12 @@ ENTRIES = [
              "payment information", "payment details", "card number", "online payment*", "online banking"],
      "also": [["safe", "safely", "safety", "secure", "security", "scam*", "fraud", "protect", "risk", "risky",
                "trust", "trustworthy", "legit", "careful", "hack*", "stolen", "steal"]],
+     # Shopping or banking over public Wi-Fi is technology.security.public_wifi's ask.
      "not": ["kid", "kids", "child", "children", "scam website*", "fake website*", "tell if", "how can i tell",
-             "how do i tell", "how do i know if", "check if"],
+             "how do i tell", "how do i know if", "check if", "public wi fi", "public wifi", "free wi fi",
+             "free wifi", "hotel wi fi", "hotel wifi", "airport wi fi", "airport wifi", "cafe wi fi", "cafe wifi",
+             "coffee shop wi fi", "coffee shop wifi", "open wi fi", "open wifi", "public network*",
+             "public hotspot*"],
      "answers": ["Stick to stores you know or ones with plenty of independent reviews, check that the address bar "
                  "shows the real site, and pay by credit card or PayPal rather than debit card or bank transfer, "
                  "since they offer stronger fraud protection. Saving your card is reasonably safe on big trusted "

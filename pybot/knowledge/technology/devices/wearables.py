@@ -120,6 +120,13 @@ PAIRS = [
                  "but it only works with iPhones and needs charging about daily. Samsung's Galaxy Watch and the Pixel "
                  "Watch are the Android equivalents, while Garmin and Fitbit focus on fitness, with longer battery "
                  "life (Garmin lasts a week or more) and work with both iPhone and Android."]},
+    {"id": "wearables.fitbit_vs_garmin",
+     "a": ["fitbit"], "b": ["garmin"],
+     "answers": ["For running and training, Garmin has the edge: Forerunner watches like the 165 or 265 have "
+                 "accurate built-in GPS, free training plans, recovery advice and a battery that lasts days, with no "
+                 "subscription. Fitbit, now part of Google, is the friendlier everyday health and sleep tracker, but "
+                 "its deeper insights sit behind Fitbit Premium. If fitness is the main goal, get the Garmin; for "
+                 "simple step and sleep tracking, a Fitbit is plenty."]},
     {"id": "wearables.vr_vs_ar",
      "a": ["virtual reality", "vr"], "b": ["augmented reality", "ar", "mixed reality"],
      "answers": ["Virtual reality (VR) replaces what you see with a fully digital world, using a headset that "
