@@ -340,11 +340,15 @@ FACETS = [
                  "mic input (clear sound matters more than the picture), good stabilization for walking shots and a "
                  "wide lens around 16 to 20 mm so your face isn't too close at arm's length. The Sony ZV-E10, Canon "
                  "PowerShot V10 and DJI Osmo Pocket 3 are made for it."]},
+    # Only an ask about the resolution itself: in "a good 4K action camera" or "is a 4K drone worth it?"
+    # 4K just describes the product, which the device's own answer covers.
     {"id": "camera.4k_video",
      "any": ["4k"],
      "also": [["@camera", "@mirrorless", "@dslr", "@compact_camera", "@action_camera", "@phone_camera", "@drone",
                "footage", "filming", "film in", "shoot in", "shooting in", "record in", "recording in",
-               "video mode"]],
+               "video mode"],
+              ["shoot in", "shooting in", "record in", "recording in", "film in", "filming in", "4k mode",
+               "4k setting", "4k video", "in 4k", "need 4k", "storage", "file size", "files", "memory card"]],
      "not": ["tv", "tvs", "television", "monitor", "monitors", "projector", "netflix", "streaming", "stream",
              "console", "blu ray", "screen", "screens", "8k"],
      "answers": ["1080p is still plenty for social media, family videos and most YouTube, and the files are about a "

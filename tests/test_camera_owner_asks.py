@@ -56,6 +56,8 @@ class CameraOwnerAsksTest(unittest.TestCase):
         "Why film your workouts at the gym?",
         "How do I take better photos with my camera than on my phone?",
         "How do I load the dishwasher properly?",
+        "What's a good 4K action camera for skiing?",
+        "Is a 4K drone worth it for a beginner?",
     ]
 
     def test_misses(self):
