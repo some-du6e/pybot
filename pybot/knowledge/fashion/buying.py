@@ -540,7 +540,7 @@ GUIDE_NOT = {
 # "I'm looking for tips on how to wear a scarf / take care of my belt": styling and care asks, not buying ones
 # (styling.py, care.py and care_items.py answer them).
 NOT_BUYING = ["how to wear", "how do i wear", "how should i wear", "how can i wear", "ways to wear", "how to style",
-              "how do i style", "how should i style", "how can i style", "ways to style", "how to tie", "how do i tie",
+              "how do i style", "how should i style", "how can i style", "ways to style", "how to tie", "how do i tie", "tying", "to tie",
               "take care", "taking care", "care for", "caring for", "look after", "looking after", "maintain*",
               "how to store", "how do i store", "storing", "how to pack", "how do i pack", "how to fold",
               "how do i fold", "break in", "breaking in"]

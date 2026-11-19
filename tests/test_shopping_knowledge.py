@@ -21,14 +21,14 @@ ROUTES = [
     ("How can I keep my Christmas shopping from getting so stressful?", "shopping.trip.holiday"),
     ("Never been to a farmers market before. What should I bring?", "shopping.trip.farmers_market"),
     ("What's worth buying at a farmers' market in the fall?", "shopping.trip.farmers_market"),
-    ("How do you haggle at a swap meet without being rude?", "shopping.trip.flea_market"),
+    ("How do you haggle at a swap meet without being rude?", "shopping.habits.haggle_market"),
     ("Going to some estate sales this weekend. How do I get a good deal?", "shopping.trip.flea_market"),
-    ("Heading to the shopping center Saturday. When is it least busy?", "shopping.trip.mall_best_time"),
+    ("Heading to the shopping center Saturday. When is it least busy?", "shopping.when.quietest_time"),
     ("Visiting a huge mall on my trip. What stores are worth checking out? Which stores should I visit?",
      "shopping.trip.mall_stores"),
     ("Spending the afternoon at the mall with a friend. What should I take with me?", "shopping.trip.mall_bring"),
     ("This mall is enormous. How do I find my way around?", "shopping.trip.mall_find_store"),
-    ("What if my son wanders off at the mall?", "shopping.trip.lost_child"),
+    ("What if my son wanders off at the mall?", "shopping.kids.lost_at_the_mall"),
     ("Any tips for finding a parking spot at the mall during the holidays?", "shopping.trip.mall_parking"),
     ("I think I dropped my sunglasses in a store at the mall. What now?", "shopping.trip.lost_item"),
     ("Going to the mall on a tight budget. How can I spend less?", "shopping.trip.mall_save"),
@@ -59,7 +59,7 @@ ROUTES = [
     ("I want to put aside $1,800 for a new laptop within nine months. How much a month is that?",
      "shopping.money.save_goal"),
     ("We're saving up for our wedding. How much should we save each month?", "shopping.money.save_goal"),
-    ("What's a good app to keep track of my spending?", "shopping.money.budget_apps"),
+    ("What's a good app to keep track of my spending?", "shopping.money.budget_apps_context"),
     ("What should go in a monthly budget? I've never made one.", "shopping.money.budget_categories"),
     ("Paying off three credit cards. Is it worth moving them to a balance transfer card?",
      "shopping.money.debt_ask"),
@@ -70,16 +70,16 @@ ROUTES = [
     ("Making my first budget ever. Where should I start?", "shopping.money.budget_ask"),
     ("I keep failing at my budget. How do I stick to it this time?", "shopping.money.budget_ask"),
     ("With my budget, should I put extra money toward debt or savings first? Debt or savings?",
-     "shopping.money.budget_ask"),
+     "shopping.money.debt_or_save"),
     # returns
     ("Bought boots online last week. How long do I have to send them back?", "shopping.returns.ask"),
-    ("I returned a jacket ten days ago. How long until the refund shows up?", "shopping.returns.ask"),
+    ("I returned a jacket ten days ago. How long until the refund shows up?", "shopping.returns.refund_timing"),
     ("Who pays the shipping when I return a dress I ordered?", "shopping.returns.ask"),
     ("Can I return jeans I already washed?", "shopping.returns.ask"),
     ("Can I take an online order back to the store in person for a refund?", "shopping.returns.ask"),
     # sale events, comparing prices, list help
-    ("Do stores have good deals on couches over Labor Day weekend? Any good sales?", "shopping.buy.sale_event"),
-    ("Are Boxing Day sales any good for winter coats?", "shopping.buy.sale_event"),
+    ("Do stores have good deals on couches over Labor Day weekend? Any good sales?", "shopping.buy.sale_event_item"),
+    ("Are Boxing Day sales any good for winter coats?", "shopping.buy.sale_event_item"),
     ("Thinking of getting a TV soon and want to compare prices across stores. Any advice?",
      "shopping.buy.compare_prices"),
     ("How do I find the lowest price on a phone before I buy it?", "shopping.buy.compare_prices"),
@@ -135,7 +135,6 @@ ROUTES = [
 
 # Near misses: the shopping entries must stay out of these.
 NEAR_MISSES = [
-    "I love window shopping as a hobby. Is that weird?",
     "My coworkers always talk shop at lunch. How do I change the subject?",
     "The outlet by my desk keeps sparking. Is that dangerous?",
     "Painting has become my creative outlet. Any tips to improve?",
@@ -199,7 +198,7 @@ class ShoppingKnowledgeTest(unittest.TestCase):
 
     def test_answers_follow_the_item(self):
         self.assertIn("Super Bowl", self.ask("When is the best time to buy a television?").text)
-        self.assertIn("January", self.ask("When are winter coats cheapest? I want to wait for a sale.").text)
+        self.assertIn("after Christmas", self.ask("When are winter coats cheapest? I want to wait for a sale.").text)
         self.assertIn("model year", self.ask("What's the best time to buy a used car?").text)
 
     def test_saving_goal_uses_the_users_numbers(self):

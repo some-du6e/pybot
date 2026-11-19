@@ -190,7 +190,10 @@ ENTRIES = [
      "also": [["dress shoes", "leather shoes", "oxfords", "brogues", "derbies", "loafers", "boots",
                "goodyear welted", "welted", "good shoes", "quality shoes"]],
      "not": ["running shoes", "sneakers", "trainers", "break in", "breaking in", "polish*", "kid*", "child*",
-             "toddler*", "how long to", "how long does it take", "how long should i wait"],
+             "toddler*", "how long to", "how long does it take", "how long should i wait",
+             # "Bought boots online. How long do I have to send them back?": a return window, not wear.
+             "return", "returns", "returned", "returning", "send back", "send them back", "send it back", "refund*",
+             "exchange*", "receipt", "how long do i have", "ship", "shipped", "shipping", "arrive", "deliver*"],
      "weight": 0.1,
      "ask": "",
      "answers": ["Well-made Goodyear-welted leather shoes and boots can last ten years or more and be resoled "

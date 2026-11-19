@@ -31,7 +31,9 @@ ENTRIES = [
                "sales assistant", "employee", "employees", "downtown"]],
      "not": ["online", "website", "car", "cars", "test drive", "dealership", "house", "houses", "open house",
              "realtor", "makeup", "lipstick", "tester", "testers", "perfume", "samples", "sample", "food", "restaurant",
-             "museum", "library", "bookstore", "book store", "shoplift", "shoplifting", "steal"],
+             "museum", "library", "bookstore", "book store", "shoplift", "shoplifting", "steal",
+             # "I love window shopping as a hobby. Is that weird?": the pastime (shopping.habits.window_shopping).
+             "hobby", "hobbies", "pastime", "for fun"],
      "answers": [_browse],
      "ask": ""},
 ]

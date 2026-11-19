@@ -103,7 +103,10 @@ ENTRIES = [
      "any": ["membership", "memberships", "subscription", "subscriptions", "instacart+", "instacart plus",
              "walmart+", "walmart plus", "dashpass", "uber one", "shipt membership", "monthly fee", "annual fee",
              "yearly fee"],
-     "also": [GROCERY_APP + ["delivery", "deliveries", "dashpass", "uber one", "instacart+", "instacart plus"],
+     # A bare "Is Walmart Plus worth it?" is the whole membership (shopping.buy.membership); this entry
+     # needs a delivery word to take it.
+     "also": [[w for w in GROCERY_APP if not w.startswith("walmart")]
+              + ["delivery", "deliveries", "dashpass", "uber one", "instacart+", "instacart plus"],
               ["worth", "worth it", "pay for itself", "pays for itself", "pay off", "save money", "saves money",
                "cheaper", "should i get", "should i sign up", "should i pay", "good deal", "a deal", "benefits",
                "what do i get"]],

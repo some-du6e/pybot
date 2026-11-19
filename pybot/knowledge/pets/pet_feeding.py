@@ -192,7 +192,11 @@ ENTRIES = [
              "leftover*", "airtight", "refrigerat*", "fridge"],
      "also": [EATERS + ["kibble"], FOOD + ["kibble", "can", "cans"]],
      "not": NOT_EATERS + ["pet store*", "grocery store*", "store bought", "store brand*", "stores", "in store*",
-                          "free feed*", "leave food out all day"],
+                          "free feed*", "leave food out all day",
+                          # "Which store has the best prices on dog food?": a shop, not keeping food fresh.
+                          "which store", "what store", "best store", "cheapest store", "a store", "the store",
+                          "store has", "store have", "store sells", "store sell", "store near*", "local store",
+                          "online store", "favorite store", "big box store", "department store", "store price*"],
      "answers": ["Keep dry food in its original bag, rolled shut inside an airtight bin, somewhere cool and dry, and use "
                  "it within about six weeks of opening. Cover opened cans and refrigerate them for up to three days, "
                  "and throw out wet food left in the bowl after about 4 hours, sooner on hot days. Wash bowls "

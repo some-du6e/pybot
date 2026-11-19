@@ -210,6 +210,11 @@ _LIVE = re.compile(r"\b(fares?|timetables?|schedules?|(next|last) (bus|train|tra
 # Place words that make the shared live test fire ("in my city") but leave general advice useful.
 _PLACE = re.compile(r"\b(near me|nearby|nearest|closest|around here|in town|downtown|city cent(er|re)s?|town cent(er|re)"
                     r"|in (my|our|the) (area|city|town|neighbou?rhood|region|state)|(my|our) (city|town|area|neighbou?rhood)|local)\b")
+# "What makes a good rain jacket for walking to work?": choosing the garment, which fashion's shopping
+# rows answer; the weather cell only says to wear one.
+_GARMENT_BUY = re.compile(r"(?:^| )(?:what makes a good|good|best|recommend|which|look for in|choose|choosing|buy|buying"
+                          r"|pick) (?:an? |some |the )?(?:\w+ ){0,2}(?:rain ?jackets?|rain ?coats?|jackets?|coats?|ponchos?"
+                          r"|umbrellas?|rain boots|boots|shoes|sneakers|gloves|parkas?)(?= |$|\?)")
 # A mode right after these is the one the user means to use: "thinking of taking the bus".
 _INTENT = re.compile(r"\b(take|taking|took|ride|riding|rode|use|using|try|trying|catch|catching|board|boarding|hop on|book|booking"
                      r"|buy|buying|bought|get|getting|rent|renting|hire|hiring|considering|consider|thinking of|thinking about"
@@ -395,6 +400,8 @@ class TransportModes(object):
         lane_rule = bool(_LANE_RULE.search(text)) and not _SAFE_WORD.search(text)
         for aspect, direct in order:
             if aspect == "safety" and (_HEALTH.search(text) or lane_rule):
+                return []
+            if aspect == "weather" and _GARMENT_BUY.search(text):
                 return []
             reply = None
             for mid in _ranked(turn, found, focus_ids, aspect):

@@ -336,7 +336,7 @@ ENTRIES = [
               ["trick", "tricks", "easier", "easy way", "fast", "faster", "quickly", "how", "tips", "best way",
                "technique", "techniques", "method", "methods", "help", "stick", "for class", "test", "quiz",
                "exam"]],
-     "not": ["grocery", "shopping list", "to do list", "todo list", "password*", "birthday*", "names of people",
+     "not": ["grocery", "groceries", "supermarket*", "shopping", "the store", "errand*", "to do list", "todo list", "password*", "birthday*", "names of people",
              "faces", "dream*", "lines", "script", "speech", "song", "songs", "lyrics", "poem", "periodic table",
              "bucket list", "packing list", "visited", "travel", "trip"],
      "answers": ["Group the list into chunks of four to six, by region or first letter say, and learn one chunk "

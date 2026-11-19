@@ -469,6 +469,10 @@ _WATCHING = re.compile(r"(?:^| )(?:(?:going|go|headed|heading|taking \w+|take \w
                        r"|the derby|royal ascot|ascot|a grand prix|the grand prix|the tour de france|the indy 500|daytona"
                        r"|the daytona 500|wembley|twickenham|lord's|lords|fenway|wrigley|yankee stadium|anfield|old trafford"
                        r"|the stanley cup final|the nba finals|march madness|the final four))(?= |$|\?)")
+# "What's a good outfit for a baseball game?", "What do I wear to a hockey game?": dressing to watch one.
+_FAN_WEAR = re.compile(r"(?:^| )(?:outfits? for|wear to|wearing to|dress for|dressed for|dress to) (?:a|an|the|tonight s"
+                       r"|tomorrow s|today s|this weekend s|next week s|saturday s|sunday s) (?:\w+ ){0,3}(?:game|games"
+                       r"|match|race|tournament|grand prix|meet)(?= |$|\?)")
 _PLAYING = re.compile(r"(?:^| )(?:play|playing|plays|compete|competing|my team|our team|i coach|coaching|race in|racing in"
                       r"|running in|i am running|swim in|tryouts?|trying out)(?= |$|\?)")
 SPECTATE_ASPECTS = frozenset([None, "beginner", "learn_time", "improve", "equipment", "etiquette", "first_time", "wear"])
@@ -1287,6 +1291,8 @@ class Sports(object):
         if aspect == "coaching" and _FAMILY_GAMES.search(text) and not (_COACH.search(text) or _SIT_COACH.search(text)):
             return []
         fuel = aspect == "hydration" or (aspect or "").startswith("nutrition") and aspect != "nutrition_snacks"
+        if aspect == "wear" and _FAN_WEAR.search(text) and not _PLAYING.search(text):
+            return []   # a fan's outfit for the game: fashion.occasion.sports_game, not the players' kit
         if (aspect in SPECTATE_ASPECTS or fuel) and _WATCHING.search(text) and not _PLAYING.search(text):
             aspect = "spectator"
         elif aspect in TRYOUT_ASPECTS and _TRYOUT.search(text):

@@ -107,8 +107,8 @@ def _sale(turn, ctx):
     return text + _TRACKER
 
 
-ENTRIES = [
-    {"id": "shopping.buy.sale_event",
+_SALE_EVENT = {
+    "id": "shopping.buy.sale_event",
      "any": [w for _, words in _EVENTS for w in words],
      "also": [["sale", "sales", "deal", "deals", "discount", "discounts", "bargain", "bargains", "savings", "markdown",
                "markdowns", "on sale", "good prices", "cheaper"]],
@@ -121,5 +121,12 @@ ENTRIES = [
      # The event's deals are the ask; an entry for the thing itself (a winter coat) answers how to choose it.
      "weight": 0.05,
      "answers": [_sale],
-     "ask": ""},
+     "ask": ""}
+
+ENTRIES = [
+    _SALE_EVENT,
+    # "Do stores have good deals on couches over Labor Day weekend?": the item's answer, ahead of the
+    # event overview (shopping.choices.holiday_sale) that lists what goes on sale.
+    dict(_SALE_EVENT, id="shopping.buy.sale_event_item",
+         also=_SALE_EVENT["also"] + [[w for _, words in _KINDS for w in words]]),
 ]
