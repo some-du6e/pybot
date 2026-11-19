@@ -1,0 +1,64 @@
+"""Whether an exercise plan needs gear or a gym: "Do I need any equipment for these exercises?",
+"Can I do these stretches anywhere?", "Do I need to join a gym to swim?". People ask it right
+after a list of moves or sports, where the plain reading used to get home-gym shopping advice
+(fitness.equip.home_gym) or how to pick a gym (fitness.gym.choose). Setting up a home gym, sport
+kit and gym choice keep their own entries in equipment.py and gym.py."""
+
+_MOVES = ["exercise", "exercises", "workout", "workouts", "work out", "working out", "routine", "routines",
+          "stretch", "stretches", "stretching", "moves", "cardio", "bodyweight", "body weight", "hiit",
+          "calisthenics", "aerobics", "squats", "lunges", "push ups", "planks", "burpees", "jumping jacks"]
+_NEED = ["do i need", "will i need", "would i need", "need any", "need special", "need a", "need to buy",
+         "have to buy", "required", "necessary", "can i do", "do them anywhere", "do these anywhere",
+         "do it anywhere", "do this anywhere", "anywhere"]
+_GEAR = ["equipment", "gear", "special room", "a mat", "weights", "dumbbell*", "machines", "anything special",
+         "anywhere"]
+# Sports and hobbies with real kit, buying lists and setups, and asks about safety gear at work.
+_KIT = ["home gym", "garage gym", "basement gym", "set up", "setting up", "build", "budget", "best", "recommend*",
+        "brand*", "buy first", "shopping", "golf*", "tennis", "ski", "skiing", "snowboard*", "hik*", "camp*",
+        "climb*", "bouldering", "photograph*", "camera*", "cycl*", "bike*", "biking", "swim*", "pool", "scuba",
+        "snorkel*", "dive", "diving", "football", "hockey", "baseball", "softball", "soccer", "basketball",
+        "volleyball", "lacrosse", "cricket", "rugby", "boxing", "martial art*", "fencing", "archery", "fishing",
+        "kayak*", "surf*", "skat*", "safety equipment", "protective", "helmet*", "lab", "construction", "job",
+        "work site", "worksite", "kid", "kids", "child", "children", "baby", "garden*", "paint*", "music*",
+        "instrument*", "studio", "podcast*", "stream*", "game", "gaming"]
+
+_NO_GEAR = ("Most of them need no equipment at all: bodyweight moves like squats, lunges, push-ups, planks, "
+            "jumping jacks and stretches only need enough floor space to move and a pair of supportive "
+            "sneakers, so a living room, bedroom or park works fine. A yoga mat or a rug makes floor work "
+            "comfier, and you can add a resistance band or light dumbbells later once the moves get easy.")
+
+_NO_GYM = ("No, you don't need a gym. Public pools and community centers sell cheap day passes and lap-swim "
+           "times, parks and schools have free courts and tracks, and YMCAs and rec centers rent indoor courts "
+           "by the hour. Walking, running, cycling and bodyweight workouts at home cost nothing; a gym mainly "
+           "adds machines, heavy weights and classes in one place.")
+
+ENTRIES = [
+    {"id": "fitness.gear.none_needed",
+     "any": _GEAR + ["need to buy anything"],
+     "also": [_MOVES, _NEED],
+     "not": _KIT + ["gym", "gyms", "clothes", "clothing", "outfit*", "wear", "shoes", "sneakers", "yoga", "pilates",
+                    "eat", "eating", "food", "diet", "drink*", "warm up", "warming up", "breath*", "doctor",
+                    "injur*", "pain", "hurt*", "sore", "free", "class", "classes", "travel*", "hotel*", "office",
+                    "desk"],
+     "answers": [_NO_GEAR],
+     "ask": "",
+     "weight": 0.1},
+    {"id": "fitness.gym.not_needed",
+     "any": ["join a gym", "joining a gym", "gym membership", "gym memberships", "go to a gym", "go to the gym",
+             "need a gym", "at a gym", "at the gym", "a gym to", "the gym to"],
+     "also": [["do i need", "do i have to", "do you need", "do you have to", "is it necessary", "necessary",
+               "required", "must i", "need to"],
+              ["swim", "swimming", "swims", "laps", "play", "playing", "sport", "sports", "these", "those", "them",
+               "it", "this", "exercise", "exercises", "workout", "workouts", "work out", "get fit", "fit",
+               "in shape", "lose weight", "build muscle", "strength", "cardio", "badminton", "table tennis",
+               "squash", "basketball", "volleyball", "pickleball", "running", "jogging"]],
+     "not": ["which gym", "best gym", "good gym", "choose", "choosing", "pick a", "cancel*", "how often", "how long",
+             "what to bring", "what should i bring", "bag", "wear", "clothes", "outfit", "near me", "nearby",
+             "in my area", "cost", "how much", "price*", "cheap*", "afford", "worth it", "worth the", "nervous",
+             "anxious", "intimidat*", "first day", "first time", "etiquette", "rules", "trainer*", "kid", "kids",
+             "child", "children", "which", "or at home", "or work out", "or home", "at home or", "home or",
+             "or a gym", "or the gym", "versus", "vs"],
+     "answers": [_NO_GYM],
+     "ask": "",
+     "weight": 0.1},
+]
