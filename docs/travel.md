@@ -242,3 +242,17 @@ none. Popular cities get their own duration cell, since a missing one falls back
   night (NYC, London, general; `live/transit.py` no longer reads "late at night" as a delay), NYC
   observation decks, drones abroad, a silent-retreat day, finding hidden gems, adventure-sport places,
   Disney World or Universal, the Paris Museum Pass. The Eurail entry now skips Japan asks (JR Pass entry).
+
+## Practical asks round 3 and 4 (task #296, L6z-w12)
+
+- `knowledge/travel/twin_aspects3.py` and `twin_aspects4.py`: practical asks found by probing each dev topic
+  with another aspect (about half got another topic's reply): airport timing, reclining, lounges, helicopter
+  tours, Fuji, the Ring Road, self-drive safaris, elephants, glamping, hot springs, packages, group rentals,
+  hotel toiletries, backpack liters, crowd-free photos, solo selfies, sunscreen, Florida beaches, the Disney
+  park for young kids, rental checks and complaints, rental-car fuel, walk-around and debit cards, resort fees,
+  guides, walking-tour tips, free days, spending apps, street food, first-aid kits, post-trip blues, touts and
+  phrases. Also: customs entries read "bring X back to the U.S." ("U.S." normalizes to "you s") and
+  nationality adjectives; "zip lining" reaches the adventure entry; "passport gets stolen" the lost-passport one.
+- Val lesson: the first eval moved 5 val replies (3 better, 2 worse) and no dev reply. Entries that override a
+  place cell for a general ask (Fuji in an itinerary, "which parks with my kids", Florida beaches) are the
+  risky ones: they now carry no weight, need a `focus` on the thing itself, or need a young-kid marker.

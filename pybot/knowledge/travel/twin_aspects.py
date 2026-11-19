@@ -20,19 +20,26 @@ FOOD = ["food", "foods", "snack", "snacks", "candy", "candies", "chocolate", "ch
         "cheese", "cheeses", "meat", "meats", "sausage", "sausages", "salami", "ham", "jamon", "prosciutto",
         "jerky", "fruit", "fruits", "vegetables", "seeds", "spices", "spice", "tea", "matcha", "coffee", "honey",
         "sweets", "cookies", "biscuits", "noodles", "ramen", "mochi", "olive oil", "jam", "caviar", "pastries",
-        "dried fruit", "nuts", "baked goods"]
+        "dried fruit", "nuts", "baked goods", "manchego", "parmesan", "parmigiano", "brie", "camembert", "gouda"]
 ALCOHOL = ["wine", "wines", "alcohol", "liquor", "whisky", "whiskey", "sake", "beer", "beers", "spirits", "rum",
            "tequila", "vodka", "gin", "champagne", "limoncello", "bottles of"]
 HOME_BOUND = ["customs", "declare", "declaring", "border", "bring back", "bringing back", "bring home",
               "bringing home", "take home", "taking home", "take back home", "carry back", "fly home with",
               "back home with", "into the united states", "into the uk", "into canada", "into australia",
               "into the country", "through customs", "past customs", "to the us", "into the us", "back to the us",
-              "back to the states", "back to canada", "back to the uk", "back to australia"]
+              "back to the states", "back to canada", "back to the uk", "back to australia",
+              # "Can I bring French cheese back to the U.S.?": the object splits "bring ... back", and
+              # normalize reads "U.S." as "you s".
+              "back to the you s", "into the you s", "to the you s", "bring it back", "bring them back",
+              "bring some back", "bring any back", "bring a bottle back", "bring a few back"]
 ABROAD = ["customs", "abroad", "overseas", "international", "another country", "border", "trip", "travel",
           "traveling", "travelling", "vacation", "holiday", "flight", "flying", "airport", "souvenir", "souvenirs",
           "japan", "france", "italy", "mexico", "spain", "germany", "china", "korea", "thailand", "india",
           "greece", "portugal", "england", "europe", "asia", "canada", "australia", "duty", "paris", "tokyo",
-          "rome", "london", "scotland", "ireland", "peru", "turkey", "morocco", "vietnam"]
+          "rome", "london", "scotland", "ireland", "peru", "turkey", "morocco", "vietnam",
+          "japanese", "french", "italian", "mexican", "spanish", "german", "chinese", "korean", "thai", "indian",
+          "greek", "portuguese", "british", "european", "scottish", "irish", "peruvian", "turkish", "moroccan",
+          "vietnamese", "swiss", "belgian", "dutch"]
 
 
 def _customs_food(turn, ctx):

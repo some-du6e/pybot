@@ -39,7 +39,9 @@ ENTRIES = [
              "lose your passport", "lost your passport", "passport was stolen", "passport got stolen",
              "passport is stolen", "passport stolen", "stolen passport", "passport is missing",
              "passport went missing", "misplaced my passport", "can not find my passport",
-             "replace my passport", "replace a lost passport"],
+             "replace my passport", "replace a lost passport", "passport gets stolen", "passport gets lost",
+             "passport is lost", "passport was lost", "passport got lost", "passports were stolen",
+             "passports got stolen", "passports stolen", "stole my passport", "stole our passports"],
      "answers": ["If you're abroad, report it to the local police and contact your country's nearest embassy or "
                  "consulate, which can issue an emergency passport, often within a day or two; bring a passport "
                  "photo, other ID and a copy of the lost passport if you have one. At home in the US, report it "

@@ -29,7 +29,8 @@ ENTRIES = [
                  "size, a smell) and ask what else they have, such as a higher floor or a room facing the courtyard. "
                  "Mornings work best, since rooms open up after checkout; if the hotel is full tonight, ask to be "
                  "moved first thing tomorrow."],
-     "ask": ""},
+     "ask": "",
+     "weight": 0.1},
     {"id": "travel.hotel.late_arrival",
      "any": ["late check in", "check in late", "checking in late", "arrive late", "arriving late", "late arrival",
              "late at night", "after midnight", "get in late", "getting in late", "land late", "landing late",

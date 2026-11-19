@@ -281,7 +281,7 @@ ENTRIES = [
                  "makes a city feel friendly fast."],
      "ask": ""},
     {"id": "travel.adventure.safety",
-     "any": ["bungee*", "skydiv*", "tandem jump*", "zip line*", "zipline*", "ziplining", "paraglid*",
+     "any": ["bungee*", "skydiv*", "tandem jump*", "zip line*", "zipline*", "ziplining", "zip lining", "paraglid*",
              "white water rafting", "whitewater rafting", "rafting", "canyoning", "cliff jump*", "parasail*"],
      "also": [["safe", "safety", "dangerous", "risky", "risk", "scared", "nervous", "afraid", "die", "deaths",
                "accident*", "first time", "first timer", "first timers"]],

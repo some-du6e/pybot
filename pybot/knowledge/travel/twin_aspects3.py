@@ -1,19 +1,14 @@
 """Other aspects of the everyday travel topics, round 3 (task #296): how early to get to the airport,
-reclining a plane seat, lounge passes, bringing food and alcohol home through customs, helicopter
-tours, Mount Fuji, Iceland's Ring Road in a week, self-drive safaris, elephant sanctuaries, what
-glamping is, hot springs, package deals, group rentals, hotel toiletries, backpack size, photos
-without crowds, travel photos of yourself, beach sunscreen, fresh seafood at the coast, Florida
-beaches for kids, the Disney park for young kids, kids on road trips, train or plane on the US East
-Coast, Japanese snack gifts and finding historic sites nearby.
+reclining a plane seat, lounge passes, helicopter tours, Mount Fuji, Iceland's Ring Road in a week,
+self-drive safaris, elephant sanctuaries, what glamping is, hot springs, package deals, group rentals,
+hotel toiletries, backpack size, photos without crowds, travel photos of yourself, beach sunscreen,
+fresh seafood at the coast, Florida beaches for kids, the Disney park for young kids, kids on road
+trips, train or plane on the US East Coast, Japanese snack gifts and finding historic sites nearby.
 
 travel_destinations answers place asks from its cells at 0.80 ('snacks from Japan' reads as the food
-cell, 'Boston to New York' as the subway), so the entries that replace a place cell carry a weight."""
-
-_HOME = ["customs", "declare", "declaring", "border", "bring back", "bringing back", "bring home", "bringing home",
-         "take home", "taking home", "take back", "taking back", "back to the us", "back to the states",
-         "back to america", "back to canada", "back to the uk", "back home", "back into the us", "back with me",
-         "home with me", "fly back with", "fly home with", "into the country", "into the us", "carry back",
-         "allowed into", "duty free"]
+cell, 'Boston to New York' as the subway), so the entries that replace a place cell carry a weight.
+Entries that only fill gaps (Fuji, Florida beaches, the Disney park) carry none, so a general ask
+about the place keeps its cell."""
 
 _KID = ["kid", "kids", "child", "children", "toddler", "toddlers", "son", "daughter", "little ones", "year old",
         "year olds", "grandkids", "grandchildren", "preschooler", "preschoolers"]
@@ -57,38 +52,6 @@ ENTRIES = [
                  "visits, and read recent reviews, since some lounges get packed at peak times."],
      "ask": "",
      "weight": 0.1},
-    {"id": "travel.customs.food_home",
-     "any": ["cheese", "cheeses", "salami", "prosciutto", "jamon", "ham", "sausage*", "cured meat*", "meat", "meats",
-             "fruit", "fruits", "chocolate*", "honey", "olive oil", "spices", "food", "foods", "snacks", "candy",
-             "sweets", "seeds", "jam", "pastries", "mooncakes", "dried fruit", "beef jerky", "jerky"],
-     "also": [_HOME,
-              ["can i", "can we", "allowed", "legal", "illegal", "permitted", "ok to", "okay to", "customs", "declare",
-               "border", "confiscat*", "rules", "banned", "prohibited", "get through", "make it through", "is it ok",
-               "is it okay", "will they", "fine"]],
-     "not": ["recipe", "cook", "cooking", "grocery", "groceries", "lunch", "lunchbox", "school", "dog", "cat",
-             "restaurant", "leftovers", "fridge", "party", "picnic", "plane snacks", "on the plane", "during the flight",
-             "carry on", "tsa", "security", "buffet", "store", "return", "refund", "hotel room"],
-     "answers": ["Most packaged and solid foods are fine: cheese without meat in it, chocolate, candy, baked goods, tea, "
-                 "roasted coffee, spices, jam and honey all generally get into the US. Fresh fruit, vegetables, seeds "
-                 "and most meats, including salami, prosciutto and jamón, are usually refused. Declare all food on "
-                 "your customs form: anything not allowed is simply taken away, while undeclared items can bring a "
-                 "fine."],
-     "ask": "",
-     "weight": 0.1},
-    {"id": "travel.customs.alcohol_home",
-     "any": ["alcohol", "wine", "wines", "whisky", "whiskey", "sake", "liquor", "spirits", "bottles of", "bottle of",
-             "tequila", "rum", "vodka", "gin", "champagne", "limoncello", "ouzo", "mezcal", "cognac", "bourbon"],
-     "also": [_HOME,
-              ["how much", "how many", "how many bottles", "limit", "limits", "allowance", "allowed", "can i", "can we",
-               "duty", "declare", "customs", "tax", "taxes"]],
-     "not": ["drink driving", "drunk", "hangover", "pairing", "recipe", "cook", "cooking", "fridge", "party",
-             "how much should i drink", "calories"],
-     "answers": ["US customs lets each traveler 21 or older bring in 1 liter of alcohol duty-free, and you can bring "
-                 "more if you declare it; the duty and tax usually come to a few dollars a bottle, though a few states "
-                 "set their own limits. Pack bottles in checked luggage, wrapped in clothes or a bottle sleeve, since "
-                 "anything over 100 ml can't go through security unless you buy it at duty-free in a sealed bag."],
-     "ask": "",
-     "weight": 0.1},
     {"id": "travel.helicopter_tour.worth_it",
      "any": ["helicopter tour", "helicopter tours", "helicopter ride", "helicopter rides", "helicopter flight",
              "helicopter flights", "scenic flight", "scenic flights", "air tour", "air tours", "flightseeing"],
@@ -105,12 +68,12 @@ ENTRIES = [
      "also": [["climb", "climbing", "hike", "hiking", "summit", "trail", "trails", "worth", "visit", "visiting", "see",
                "view", "views", "trip", "day trip", "go up", "sunrise"]],
      "not": ["camera", "cameras", "film", "fujifilm", "apple", "apples", "lens", "lenses", "instax", "x100"],
+     "focus": [["fuji", "fujisan"]],
      "answers": ["Yes, if you catch it on a clear day. The climbing season runs from early July to early September, "
                  "when the huts and trails are open: most people take the Yoshida Trail from the Fifth Station, about 5 "
                  "to 7 hours up, sleep in a mountain hut and summit for sunrise, with a ¥4,000 fee booked online. For "
                  "views without the climb, stay at Lake Kawaguchiko or in Hakone, clearest on winter mornings."],
-     "ask": "",
-     "weight": 0.15},
+     "ask": ""},
     {"id": "travel.iceland.ring_road",
      "any": ["ring road", "route 1", "around iceland", "drive around", "circle iceland", "loop around", "whole island",
              "around the island"],
@@ -124,7 +87,8 @@ ENTRIES = [
      "weight": 0.2},
     {"id": "travel.safari.self_drive",
      "any": ["self drive", "self driving", "self guided", "drive ourselves", "drive myself", "rent a car",
-             "rental car", "our own car", "on our own", "on my own", "without a guide", "without a tour", "guided"],
+             "rental car", "our own car", "on our own", "on my own", "without a guide", "without a tour",
+             "or guided", "or a guided", "guided or", "with a guide or"],
      "also": [["safari", "safaris", "kruger", "game drive", "game drives", "game reserve", "etosha", "serengeti",
                "masai mara", "maasai mara", "big five"]],
      "not": ["photography", "lens", "camera", "vaccine", "vaccines", "malaria"],
@@ -270,7 +234,7 @@ ENTRIES = [
      "any": ["fresh seafood", "seafood is fresh", "fish is fresh", "fresh fish", "seafood fresh", "fish fresh",
              "good seafood", "seafood place", "seafood places", "seafood restaurant", "seafood restaurants",
              "seafood shack", "fish shack", "beach shack", "clam shack", "crab shack", "lobster shack"],
-     "also": [["tell", "know", "spot", "find", "pick", "choose", "check", "sure", "trust", "safe", "where"]],
+     "also": [["tell", "know", "spot", "pick", "choose", "check", "sure", "trust", "safe"]],
      "not": ["recipe", "cook", "cooking", "grill", "grilling", "bake", "fridge", "freeze", "how long", "thaw",
              "aquarium", "pet", "tank", "pregnant", "mercury"],
      "answers": ["Fresh fish smells clean, like the sea, never fishy or of ammonia, and whole fish have clear eyes, red "
@@ -287,22 +251,23 @@ ENTRIES = [
                  "Clearwater Beach and Siesta Key have lifeguards, gentle slopes and space to dig, Sanibel is great for "
                  "shelling, and Destin and Seaside in the Panhandle add emerald water. Check the beach flag colors and "
                  "the red tide map before you go."],
-     "ask": "",
-     "weight": 0.15},
+     "ask": ""},
     {"id": "travel.disney.park_for_young_kids",
      "any": ["magic kingdom", "which park", "which disney park", "which disney world park", "what disney park",
              "what park", "which parks", "best park", "park is best", "park for", "parks for", "which one is best",
              "park should we", "park should i", "parks should we", "park first"],
+     # Young kids only: "with my kids, which parks should we visit?" keeps the Disney kids cell (all four parks).
      "also": [["disney world", "walt disney world", "orlando", "wdw", "disney"],
-              _KID + ["young", "small", "little"]],
+              ["toddler", "toddlers", "little ones", "little kids", "young kids", "young children", "small kids",
+               "small children", "preschooler", "preschoolers", "year old", "year olds", "kids are", "children are",
+               "daughter is", "son is", "ages", "aged"]],
      "not": ["universal", "teens", "teenagers", "teenager", "adults only", "national park", "water park",
              "disneyland", "california", "anaheim", "paris", "tokyo", "shanghai", "hong kong"],
      "answers": ["Magic Kingdom is the one for young kids: Fantasyland's gentle rides like Dumbo, Peter Pan's Flight and "
                  "'it's a small world', lots of characters and the castle fireworks. Hollywood Studios has Toy Story "
                  "Land and Animal Kingdom has the safari ride, while EPCOT has fewer rides for that age. Plan a midday "
                  "break at the hotel and check ride height limits in the app."],
-     "ask": "",
-     "weight": 0.15},
+     "ask": ""},
     {"id": "travel.road_trip.kids_entertained",
      "any": ["bored", "boredom", "entertained", "entertain", "keep them busy", "keep the kids busy", "keep my kids busy",
              "keep kids busy", "occupied", "keep them happy", "games to play", "things to do in the car"],
