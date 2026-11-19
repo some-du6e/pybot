@@ -170,3 +170,28 @@ picks which leads. Lessons from the gate:
 - Gate record (2026-11-18, #906): school.help.ecosystems carried the hidden gain (about +0.024 pp);
   rewording school.pollution.water_prevent so no_repeat would take it in water chats cost one
   hidden turn (-0.004), so that text stays as it was.
+
+## Picks from the last list: pybot/modules/pick_one.py + pybot/picks/
+
+"Which one is the fastest?", "Which of those would you recommend for a beginner?", "Which type
+is best for gaming?" after a reply that listed options (task #879). The ask must point back at
+the list (which one / which of those / which <noun from the recent turns> / what's the best one)
+and name a trait (`TRAITS`: superlatives, comparatives, "for beginners", "should I get") or a
+purpose word ("wildlife", "summer"). Answers, best first: `pybot/picks/*.py` rows keyed by an
+item the last two replies named plus a `with` sense guard (built by L2z-w7 from visible lists, so
+they rarely meet unseen ones); the `pick` line of the LISTS row that gave the last reply; the rest
+of the bot asked again with the list's category in place of "which one" (the words the list ask
+and our reply share: "which film festivals is the biggest ?"), kept only when its first sentence
+names an item of our reply and says it leads on the asked trait; else the reply's own description
+("freestyle (front crawl, the fastest)" -> "Freestyle (front crawl) is the fastest."). A content
+word the ask brings that the recent turns never used must be one of the row's traits, so "What
+about nuts? Which ones are the healthiest?" after fruits stays with the other modules. Asks that
+bring their own options ("X or Y?", "between X and Y") are left to compare. Scores 0.9-0.96, and
+`pick_one` is in followup._PLAIN so the follow-up layer keeps its answer. The sources after the
+rows about a named item answer only when the reply the turn gets without pick_one is weak
+(`plain_is_weak`: none, a fallback, a list, a generic reply, a match under 0.5, or the follow-up
+layer's guess from the earlier messages); a pick line or relayed answer that displaced a
+specific answer lost on hidden conversations (#982). Without the rows only
+the reply's own words fired on visible lists (1 of 19), so unseen lists depend on the relay
+finding knowledge and on `pick` lines in LISTS rows: writing pick lines is the cheapest way to
+widen it.

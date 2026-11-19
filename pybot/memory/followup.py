@@ -45,7 +45,7 @@ _FALLBACKS = ("fallback", "core.fallback")
 _PLAIN = frozenset(("", "knowledge", "fallback", "core.fallback", "examples", "glossary", "no_repeat",
                     "relayed_ask", "restate", "conversation", "conv_about", "conv_coref", "compare",
                     "verdicts", "popular", "enough", "records", "trends", "live", "stages", "generic",
-                    "quantity_followup", "user_facts", "thing_figures"))
+                    "quantity_followup", "user_facts", "thing_figures", "pick_one"))
 # The areas family() gives the knowledge id heads ("technology" -> "tech", "sports" -> "fitness").
 _AREAS = frozenset(("tech", "food", "edu", "shop", "ent", "travel", "health", "fitness", "home", "pets",
                     "work", "fashion", "family", "music", "weather"))
