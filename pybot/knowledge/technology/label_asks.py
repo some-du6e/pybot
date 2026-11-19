@@ -1,8 +1,10 @@
 """Everyday asks on Technology labels that had no entry (task #860): what a LAN is, FTP, how an
 email travels, sponsored review videos, writing a product review, "verified purchase", editing
 Reels and TikToks, making videos without showing your face, gear for work calls, telling someone
-they're unmuted, talking over people on calls, muting shopping-app notifications and app-only
-deals. App store reviews live in owner_asks.py, other video-call etiquette in video_calls.py."""
+they're unmuted, talking over people on calls, muting shopping-app notifications, app-only deals,
+network switches, MAC addresses, ports, webinars vs meetings, multitasking in meetings, comparing
+phone plans, thumbnails, post ideas for a business and removing someone from a photo. App store
+reviews live in owner_asks.py, other video-call etiquette in video_calls.py."""
 
 from .software import VIDEO_CALL
 from .video_calls import REMOTE
@@ -48,7 +50,10 @@ ENTRIES = [
              "youtuber review*", "youtubers review*", "influencer review*", "tech reviewer*",
              "reviewers on youtube", "free products", "free product", "sent free", "affiliate link*"],
      "also": [["review", "reviews", "reviewer", "reviewers", "reviewing", "trust", "trustworthy", "honest",
-               "biased", "bias", "reliable", "believe", "legit"]],
+               "biased", "bias", "reliable", "believe", "legit"],
+              # Creators' videos and posts, not sponsored search results or store listings.
+              ["youtube", "youtuber*", "video", "videos", "influencer*", "creator*", "channel*", "tiktok",
+               "instagram", "blogger*", "reviewer", "reviewers"]],
      "not": ["get sponsored", "getting sponsored", "sponsor me", "sponsorship*", "become", "make money", "earn",
              "monetiz*", "my channel", "my videos", "athlete*", "sponsored post*", "boost*", "app", "apps"],
      "answers": ["Many are honest, but check the disclosure: in the US, creators must say when a video is "
@@ -62,7 +67,10 @@ ENTRIES = [
              "writing reviews", "post a review", "posting a review", "write an honest review", "helpful review",
              "useful review", "write a product review", "review that helps", "review that actually helps",
              "reviews that help"],
-     "also": [["how", "tips", "what should", "what to", "should i", "include", "say", "mention", "write", "make"]],
+     "also": [["how", "tips", "what should", "what to", "should i", "include", "say", "mention", "write", "make"],
+              # A product, not a service: "a review for my hairdresser" needs other advice.
+              ["bought", "buy", "buying", "buyer", "buyers", "purchase*", "product*", "item", "items", "order",
+               "ordered", "online", "amazon", "seller*", "gadget*", "device*", "broke", "broken", "returned"]],
      "not": ["app", "apps", "restaurant*", "book", "books", "movie*", "film", "films", "employee*",
              "performance review*", "annual review*", "yelp", "google maps", "hotel*", "airbnb", "doctor*",
              "teacher*", "paper", "essay*", "literature review*", "peer review*", "business", "customers",
@@ -175,5 +183,91 @@ ENTRIES = [
                  "or bigger loyalty rewards, and some save their lowest prices for the app. The listed price of the "
                  "same item is usually identical, though, so check both before you buy, and switch off the deal "
                  "notifications if they tempt you to spend more."],
+     "ask": ""},
+    {"id": "technology.labels.network_switch",
+     "any": ["network switch", "network switches", "ethernet switch", "ethernet switches", "gigabit switch",
+             "unmanaged switch", "managed switch", "switch and a router", "router and a switch", "switch vs router",
+             "router vs switch"],
+     "answers": ["A network switch adds Ethernet ports: plug it into your router and several wired devices, like a "
+                 "TV, game console, PC and printer, can share that connection at full speed. You only need one if "
+                 "you've run out of ports on the router. A basic 5- or 8-port gigabit unmanaged switch from TP-Link "
+                 "or Netgear costs about $20 and needs no setup."],
+     "ask": ""},
+    {"id": "technology.labels.mac_address",
+     "any": ["mac address", "mac addresses"],
+     "answers": ["A MAC address is a fixed ID built into a device's network chip, written as six pairs like "
+                 "3C:22:FB:9A:10:4E, that your router uses to recognize it on the local network, unlike an IP "
+                 "address, which can change. Phones now show each Wi-Fi network a random private address for "
+                 "privacy. Find it under General > About on an iPhone, or Settings > About phone on Android."],
+     "ask": ""},
+    {"id": "technology.labels.port_number",
+     "any": ["port number", "port numbers", "network port", "network ports", "port forwarding", "port forward",
+             "forward a port", "open a port", "open ports", "tcp port*", "udp port*"],
+     "answers": ["A port number tells a computer which program should get incoming network traffic, like an "
+                 "apartment number on a street address: secure web traffic uses port 443 (80 for plain HTTP), "
+                 "sending email uses 587, and games pick their own. Port forwarding on your router opens one port "
+                 "to one device, which some games and home servers need; leave the rest closed for security."],
+     "ask": ""},
+    {"id": "technology.labels.webinar_vs_meeting",
+     "any": ["webinar", "webinars"],
+     "also": [["meeting", "meetings", "difference", "different", "vs", "versus"]],
+     "answers": ["In a meeting, everyone can talk, share their screen and turn on video, so it suits discussions. A "
+                 "webinar is a presentation: only the hosts and panelists speak and show video, while attendees "
+                 "watch, ask questions in the Q&A or chat and answer polls, which is why it scales to hundreds or "
+                 "thousands of people. Zoom, Teams and Webex offer both."],
+     "ask": ""},
+    {"id": "technology.labels.multitask_meetings",
+     "any": ["multitask", "multitasking", "multi task", "multi tasking", "check email", "check emails",
+             "check my email", "checking email", "checking emails", "answer emails", "answering emails",
+             "do other work", "doing other work", "work on other things", "working on other things"],
+     "also": [VIDEO_CALL + ["meeting", "meetings", "call", "calls"]],
+     "not": ["kid", "kids", "child", "children", "baby", "cook*", "driving"],
+     "answers": ["A little is normal in big meetings where you're only listening, but people notice more than you "
+                 "think: your eyes drift, typing carries if you're unmuted, and you miss the moment someone asks you "
+                 "something. In small meetings, or when you're presenting, give it your full attention. If a meeting "
+                 "never needs you, ask for the notes or the recording instead."],
+     "ask": ""},
+    {"id": "technology.labels.compare_phone_plans",
+     "any": ["phone plan", "phone plans", "cell plan", "cell plans", "cell phone plan*", "cellphone plan*",
+             "mobile plan", "mobile plans", "wireless plan*", "carrier plan*", "prepaid plan*"],
+     "also": [["compare", "comparing", "comparison", "cheaper", "cheapest", "switch", "switching", "best", "save",
+               "saving", "pick", "choose", "choosing", "which", "right one", "good deal"]],
+     "not": ["kid", "kids", "child", "children", "son", "daughter", "teen", "teenager", "travel*", "abroad",
+             "international", "esim", "trip"],
+     "answers": ["Start from what you really use: check how many gigabytes you used over the last few months in your "
+                 "phone's settings or carrier app. Then compare the price per line after taxes and fees, coverage "
+                 "where you live and work, and extras like hotspot data. Prepaid and budget carriers like Mint, "
+                 "Visible or Cricket run on the big networks for far less, often $15 to $30 a month."],
+     "ask": ""},
+    {"id": "technology.labels.thumbnail",
+     "any": ["thumbnail", "thumbnails"],
+     "also": [["youtube", "video", "videos", "channel", "make", "design", "create", "good", "better", "clicks"]],
+     "answers": ["Use a close-up of a face with a clear expression or one bold object, big text of three or four "
+                 "words that adds to the title rather than repeating it, and strong contrast so it stands out at "
+                 "phone size. Canva has free YouTube templates at the right 1280 by 720 size. Check it shrunk down "
+                 "on your phone, and try two versions with YouTube's Test & Compare."],
+     "ask": ""},
+    {"id": "technology.labels.business_post_ideas",
+     "any": ["what should i post", "what to post", "post ideas", "content ideas", "ideas for posts",
+             "what kind of posts", "what kind of content", "what content should", "what should we post",
+             "things to post"],
+     "also": [["instagram", "facebook", "tiktok", "social media", "page", "account"],
+              ["business", "small business", "shop", "store", "bakery", "cafe", "restaurant", "salon", "brand",
+               "customers", "products", "studio", "boutique"]],
+     "answers": ["Show the people and the process: behind-the-scenes clips of making things, before-and-afters, a "
+                 "quick tip your customers would value, new products in use, and real customer photos or reviews. "
+                 "Mix in short Reels, since they reach new people, and post three to five times a week when your "
+                 "followers are online. Answering comments and messages quickly builds as much as the posts do."],
+     "ask": ""},
+    {"id": "technology.labels.remove_from_photo",
+     "any": ["remove a person", "remove people", "remove someone", "remove an object", "remove objects",
+             "remove things", "erase a person", "erase people", "erase someone", "erase objects",
+             "get rid of a person", "get rid of people", "take someone out", "take a person out",
+             "photobomber*", "photo bomber*"],
+     "also": [["photo", "photos", "picture", "pictures", "pic", "pics", "image", "images", "shot", "shots"]],
+     "answers": ["Most phones do it for free now: Google Photos has Magic Eraser, Samsung's Gallery has Object "
+                 "Eraser, and iPhones with Apple Intelligence have Clean Up in Photos; tap Edit and brush over the "
+                 "person. Snapseed's Healing tool works on any phone, and on a computer Photoshop's Generative Fill "
+                 "handles bigger jobs."],
      "ask": ""},
 ]

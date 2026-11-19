@@ -25,7 +25,7 @@ Knowledge files in `pybot/knowledge/technology/`, one per sub-topic:
 | `web_basics.py` | 404 and 5xx errors, what a server does, 2.4/5/6 GHz, censorship by country, what's blocked in China, what clearing cache or cookies does, punch cards, ENIAC, antivirus on a Mac |
 | `security_aspects.py` | after clicking a suspicious link, browser-saved passwords, how often to change passwords, location permissions |
 | `apps_aspects.py` | downloading music or shows to play offline, whether Google Docs is free |
-| `label_asks.py` | label asks that had no entry (#860): LAN, FTP, how email travels, sponsored review videos, writing a review, "verified purchase", editing Reels/TikToks, faceless content, call gear, telling someone they're unmuted, talking over people, shopping-app notifications, app-only deals |
+| `label_asks.py` | label asks that had no entry (#860): LAN, FTP, how email travels, sponsored review videos, writing a review, "verified purchase", editing Reels/TikToks, faceless content, call gear, telling someone they're unmuted, talking over people, shopping-app notifications, app-only deals, network switches, MAC addresses, ports, webinar vs meeting, multitasking in meetings, phone plans, thumbnails, business post ideas, removing someone from a photo |
 
 Devices (buying phones, laptops, cameras, wearables, smart home) are covered by the devices module: see "Devices" below.
 Plain "what is X?" definitions usually go to the glossary module (`pybot/glossary/`, score
@@ -142,6 +142,8 @@ plug ideas, deleting voice recordings, devices dropping off Wi-Fi, bulb standby 
 without internet, "is my phone listening for ads"; watches without a phone, swimming, display glasses for movies.
 Camera owners' asks added in #860 (cameras.py): white balance, auto vs manual modes, weather sealing, fireworks,
 night sky, camera as webcam, flip screens and vlog features, 4K vs 1080p (a camera pair ahead of the TV pair),
-why people shoot film and its comeback, film stocks, disposables, sports-game features, and film_camera picks. Name only the product asked about:
+why people shoot film and its comeback, film stocks, disposables, sports-game features, film_camera picks, film
+camera batteries, loading film and sending photos to a phone. Watch asks (wearables.py): steps with a still wrist
+(stroller, cart), weightlifting, lifespan, calls and payments. Name only the product asked about:
 the Alexa recordings reply scored 0.30 with the reference's own steps plus Google and Siri steps, and
 0.75 once it covered Alexa alone.

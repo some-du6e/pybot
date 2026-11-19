@@ -378,6 +378,37 @@ FACETS = [
                  "have launched. People love the grain, the colours and the slower pace of 24 or 36 shots a roll. "
                  "The catch is cost, about $25 to $40 a roll with developing, and used cameras cost more than "
                  "they did."]},
+    {"id": "camera.film_batteries",
+     "any": ["battery", "batteries"],
+     "also": [["@film_camera", "35mm", "analog", "analogue", "old camera", "vintage camera", "old film camera",
+               "film slr"]],
+     "answers": ["Many do, but only a small one: most 1970s and 80s SLRs, like the Canon AE-1 or Pentax ME, need a "
+                 "button cell such as an LR44 or 4LR44 for the light meter or shutter, and point-and-shoots take a CR2, "
+                 "CR123A or AA batteries. Fully mechanical cameras like the Pentax K1000 or Nikon FM2 shoot without "
+                 "one, using it only for the meter. The battery door is usually on the base or front."]},
+    {"id": "camera.load_film",
+     "any": ["load film", "loading film", "load the film", "load a roll", "loading a roll", "load my film",
+             "put film in", "put the film in", "putting film in", "rewind the film", "rewinding film",
+             "rewind film", "change the film", "film loaded", "film is loaded", "film properly loaded"],
+     "also": [["@film_camera", "@camera", "camera", "cameras", "35mm", "roll", "rolls", "film"]],
+     "not": ["projector", "movie", "movies", "cinema"],
+     "answers": ["Open the back, drop the canister in on the left, pull the film leader across and tuck it into the "
+                 "take-up spool, then advance once or twice until the sprocket holes catch the teeth on both edges. "
+                 "Close the back and wind and fire until the counter reads 1; if the rewind knob turns as you "
+                 "advance, it's loaded. Do it in shade, and rewind fully before you open the back again."]},
+    {"id": "camera.transfer_to_phone",
+     "any": ["to my phone", "onto my phone", "to my iphone", "to my android", "to the phone", "to phone",
+             "to my ipad", "to my tablet"],
+     "also": [["@camera", "@mirrorless", "@dslr", "@compact_camera", "@action_camera"],
+              ["transfer", "transferring", "move", "moving", "send", "sending", "copy", "copying", "download",
+               "downloading", "import", "importing", "share", "sharing", "upload", "uploading", "connect",
+               "connecting", "sync", "syncing", "from my camera", "from the camera", "off my camera",
+               "off the camera"]],
+     "not": ["phone camera", "camera roll", "security camera", "webcam", "settings", "photo editing"],
+     "answers": ["Use your camera maker's free app over Wi-Fi or Bluetooth: Canon Camera Connect, Nikon SnapBridge, "
+                 "Sony Creators' App or Fujifilm XApp, and many cameras can send each shot as you take it. Without "
+                 "the app, an SD card reader for USB-C or Lightning, about $15 to $30, copies photos straight into "
+                 "your phone's Photos or Gallery app and is faster for big batches."]},
     {"id": "camera.raw_editing",
      "any": ["raw", "raw files", "raw photos", "raw images", "raw format", "nef", "cr3", "arw", "dng"],
      "also": [["edit", "edits", "editing", "editor", "editors", "software", "program", "programs", "app", "apps",

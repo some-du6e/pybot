@@ -31,6 +31,9 @@ class CameraOwnerAsksTest(unittest.TestCase):
         ("Are disposable cameras still a thing?", "camera.disposable"),
         ("What's a good film camera to start with?", "film_camera.choose"),
         ("What are the most popular film cameras?", "film_camera.popular"),
+        ("What batteries does my old Canon AE-1 film camera take?", "camera.film_batteries"),
+        ("How do I know if the film is loaded properly in my 35mm camera?", "camera.load_film"),
+        ("How can I send pictures from my mirrorless camera to my iPhone?", "camera.transfer_to_phone"),
     ]
 
     def test_cases(self):
@@ -51,6 +54,8 @@ class CameraOwnerAsksTest(unittest.TestCase):
         "Is it worth getting a webcam for my laptop?",
         "What's a good camera for my 7 year old?",
         "Why film your workouts at the gym?",
+        "How do I take better photos with my camera than on my phone?",
+        "How do I load the dishwasher properly?",
     ]
 
     def test_misses(self):
@@ -60,7 +65,8 @@ class CameraOwnerAsksTest(unittest.TestCase):
                 self.assertFalse(c.note.startswith(("camera.action", "camera.white", "camera.auto", "camera.weather",
                                                     "camera.fireworks", "camera.night", "camera.as_", "camera.flip",
                                                     "camera.vlog_f", "camera.4k", "camera.why", "camera.film_c",
-                                                    "camera.film_s", "camera.disposable")), (msg, c.note))
+                                                    "camera.film_s", "camera.disposable", "camera.film_b",
+                                                    "camera.load", "camera.transfer")), (msg, c.note))
 
 
 if __name__ == "__main__":

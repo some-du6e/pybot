@@ -279,6 +279,16 @@ FACETS = [
                  "sensors, estimating how long you slept, your light, deep and REM stages, and how often you woke. "
                  "The numbers are estimates rather than lab-accurate, so watch the trends over weeks. Smart rings "
                  "like the Oura and Garmin or Fitbit devices are known for good sleep tracking."]},
+    # Arm-swing step counting: ahead of wearables.watch_accuracy, whose answer doesn't cover a still wrist.
+    {"id": "wearables.still_wrist_steps",
+     "any": ["stroller", "strollers", "pram", "pushing a cart", "shopping cart", "pushing a buggy", "buggy",
+             "wheelbarrow", "treadmill handrail*", "holding the handrail*", "holding the rail*", "arms still",
+             "arm still"],
+     "also": [["@fitness_tracker", "@smartwatch", "@smart_ring", "tracker", "trackers", "pedometer", "step counter"]],
+     "answers": ["Often not fully: wrist trackers count steps from your arm swing, so pushing a stroller or a "
+                 "shopping cart, or holding the treadmill rails, can miss a lot of them. Moving the tracker to your "
+                 "ankle or clipping it to your waistband, or carrying your phone in a pocket, counts from your legs "
+                 "or hips instead. The distance on a GPS watch outdoors still comes out right."]},
     {"id": "wearables.watch_accuracy",
      "any": ["accurate", "accurately", "accuracy", "inaccurate", "reliable", "trust"],
      "also": [["@smartwatch", "@fitness_tracker", "@smart_ring"],
@@ -288,4 +298,43 @@ FACETS = [
                  "and least reliable for calories burned, which can be off by 20 to 40%. Heart rate during intense "
                  "intervals can lag, so a chest strap is better for serious training. Use the numbers for trends "
                  "rather than exact values."]},
+    {"id": "wearables.watch_calls",
+     "any": ["answer calls", "answer phone calls", "answer a call", "take calls", "take phone calls", "take a call",
+             "make calls", "make phone calls", "make a call", "phone calls", "talk on", "calls on", "call from"],
+     "also": [["@smartwatch"]],
+     "not": ["without my phone", "without a phone", "without the phone", "phone at home", "cellular", "lte",
+             "kid", "kids", "child", "children", "son", "daughter"],
+     "answers": ["Yes: the Apple Watch, Galaxy Watch and Pixel Watch let you answer and talk through the watch's own "
+                 "speaker and mic while your phone is nearby, and cellular models work with the phone at home. "
+                 "Simpler fitness watches and bands, like most Garmins and the Fitbit Charge, only show who's calling "
+                 "and let you decline or send a quick reply. For longer calls, connect Bluetooth earbuds to the "
+                 "watch."]},
+    {"id": "wearables.watch_pay",
+     "any": ["pay at", "pay for things", "pay for stuff", "pay with", "pay by", "pay in stores", "tap to pay",
+             "contactless", "apple pay", "google pay", "google wallet", "samsung pay", "samsung wallet",
+             "garmin pay", "fitbit pay", "mobile payment*", "make payments", "payments"],
+     "also": [["@smartwatch", "@fitness_tracker", "@smart_ring"]],
+     "answers": ["Yes, if it has NFC: the Apple Watch uses Apple Pay, the Pixel and Galaxy Watch use Google Wallet "
+                 "or Samsung Wallet, and most Garmin and newer Fitbit models have Garmin Pay or Google Wallet. Add "
+                 "your card in the watch's app on your phone, then hold the watch near the card reader; it works "
+                 "anywhere contactless cards are accepted, even with your phone at home."]},
+    {"id": "wearables.watch_lifespan",
+     "any": ["how long do", "how long does", "how long will", "how many years", "last before", "lifespan",
+             "life span", "need a new one", "need to replace", "replace it", "replace my", "wear out", "wears out",
+             "worth upgrading", "upgrade my"],
+     "also": [["@smartwatch", "@fitness_tracker", "@smart_ring"]],
+     "not": ["battery", "batteries", "charge", "charging", "per charge", "a day", "workout", "strap", "band size",
+             "screen protector"],
+     "answers": ["Most smartwatches and fitness trackers last about 3 to 5 years: the battery slowly loses capacity, "
+                 "and after a few years the newest software updates stop arriving, which matters most for Apple Watch "
+                 "and Wear OS models. Garmins and simple bands often keep going longer. A battery replacement, about "
+                 "$99 through Apple, can add a couple of years if everything else still works."]},
+    {"id": "wearables.tracker_weights",
+     "any": ["weightlifting", "weight lifting", "lifting weights", "lift weights", "strength training",
+             "weight training", "lifting", "reps", "bench press", "squats"],
+     "also": [["@fitness_tracker", "@smartwatch", "@smart_ring"]],
+     "answers": ["Partly. Most trackers and watches have a strength mode that logs time, heart rate and estimated "
+                 "calories, and Garmin and Samsung watches can even count reps automatically, though you'll fix a "
+                 "few. Calories for lifting are rough, since heart rate lags behind short sets. To see real "
+                 "progress, log your weights and reps in an app like Strong or Hevy alongside the watch."]},
 ]
