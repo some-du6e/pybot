@@ -31,6 +31,7 @@ from ..modules.follow_up import family
 from ..understanding.coref import _ACK_WORDS
 from ..understanding.focus import vague
 from ..understanding.normalize import make_turn, normalize
+from . import more
 
 _KEY = "followup.picked"   # memory: {turn index: (text, module, note, areas)} of replies so far
 RECENT = 3   # earlier turns a follow-up looks back on; keeps every turn's cost flat in long chats
@@ -269,9 +270,14 @@ def _sharper(tip, alt, text, area):
 def choose(turn, ctx, skip):
     """(reply, contextual): the contextual reply and True when the plain best for this
     follow-up ignores the conversation, else the plain best (None if there is none) and False."""
-    best = next(iter(rank(turn, ctx, skip)), None)
+    plain = rank(turn, ctx, skip)
+    best = next(iter(plain), None)
     picked = _picked(ctx, skip)
     seen = frozenset().union(*[p[3] for p in picked])
+    # "Any other ideas?": something the user has not read yet, when there is one (memory/more.py).
+    alt = more.pick(turn, ctx, plain, picked, seen, lambda t: rank(t, ctx, skip), areas, context_text(ctx.history))
+    if alt is not None:
+        return alt, True
     if best is not None and not bare(best):
         mine = areas(best)
         if not seen or not mine:

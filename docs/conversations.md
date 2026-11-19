@@ -45,8 +45,38 @@ Tests: tests/test_followup_context.py runs the real Bot on stub modules patched 
 `router.modules_for`. A test file that loads the whole bot spends about 4.6 s of CPU loading
 it, and at load 25 that went over the gate's 120 s touched-test limit twice.
 
-Open gaps: "what else?" / "any other tips?" (#709) still hit the bare fallback when the topic's
-only entry was already used; wrong-sense hijacks the contextual run cannot beat (composting
+## Asks for more: pybot/memory/more.py (#709, #891)
+
+"Any other ideas?", "What else can I do to stay safe?", "Is there anything else I should
+consider?": `followup.choose` asks `more.pick` first. Most advice topics have one entry, already
+used by the first answer, so the best new reply is a "more" text: a second answer on the same
+topic with other items, keyed by the note of the reply it follows (knowledge entry id, fallback
+topic id, examples row id, or a module's own note like `sleep.routine:tip`). Tables are
+`MORE = {note: text}` in pybot/knowledge/more/ (format in its `__init__.py`), or a `more` field on
+a knowledge entry. The more text of the latest earlier reply comes first; it is skipped when it
+repeats an earlier reply, misses the ask's own subject, or when none of the ask's words appear
+in the earlier messages or the text ("any other tips for appliance shopping?" after energy tips).
+Without a more text, a repeat, bare fallback or new-area stray gives way to the first new reply
+in the conversation's areas from the contextual ranking (then `Knowledge.ranked` runner-ups,
+once #842 lands). "One more thing - how often should I rest?" is a new question, not an ask
+for more.
+
+What wins (#891, dev conv +0.36 pp from 87 texts): a more text that names two or three new,
+specific items scores 0.8 to 0.9 against references; a more text on the wrong aspect (water
+heater checks when the user asks about the whole home) scores about 0.35. Notes are spread thin
+(1612 notes for 1795 dev prompts), so hidden conversations rarely land on a covered note: cover
+fallback topic ids and broad advice entries first, and add a `more` when you write an entry.
+
+Fallback topics reach unseen conversations (#917): an unseen first message mostly gets a specific
+entry with no more text, and the ask's ranking then lands on the matching fallback topic, whose tip
+is mostly the same basics again ("start with a sketchbook" after a drawing entry). When that tip
+shares at least 12% of its content words with an earlier reply (`BASICS`; unrelated topics share
+none), `more._second` gives the topic's more text instead, so a fallback topic's more text answers
+every conversation whose ask lands on that topic. pybot/knowledge/more/topics_advice.py covers the
+advice topics the fallback module proposes most often over dev prompts (hidden conv +0.032 pp with
+#891, against +0.020 without).
+
+Open gaps: wrong-sense hijacks the contextual run cannot beat (composting
 "food scraps" gets fridge leftovers in both readings) need narrower entries.
 
 ## Measuring coref (pybot/understanding/coref.py, #887, 2026-11-18)
