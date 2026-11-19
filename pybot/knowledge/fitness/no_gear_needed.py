@@ -61,4 +61,20 @@ ENTRIES = [
      "answers": [_NO_GYM],
      "ask": "",
      "weight": 0.1},
+    {"id": "fitness.gear.start_weight",
+     "any": ["what weight", "which weight", "how heavy", "how much weight", "starting weight", "what size kettlebell*",
+             "what kettlebell", "kettlebell weight", "kettlebell size", "weight should i", "weight to start",
+             "weight do i start", "weight for a beginner", "weight for beginners", "weights should i"],
+     "also": [["start", "starting", "begin", "beginning", "beginner", "beginners", "first", "new", "use", "buy", "get",
+               "pick", "lift", "lifting", "kettlebell*", "swing*", "goblet"]],
+     "not": ["lose weight", "losing weight", "gain weight", "gaining weight", "body weight", "bodyweight", "my weight",
+             "weigh", "baby", "babies", "dog", "dogs", "cat", "cats", "luggage", "bag", "bags", "suitcase", "backpack",
+             "pack", "carry on", "hik*", "bike*", "cycl*", "dumbbell*", "barbell*", "bench press", "deadlift*",
+             "squat rack", "pregnan*", "kid", "kids", "child", "children", "teen*", "vest", "blanket*", "fishing",
+             "paper", "yarn", "oil", "motor"],
+     "answers": ["Start lighter than you think: most beginners do well with an 8 to 12 kg (18 to 26 lb) kettlebell "
+                 "for swings and goblet squats, or about 5 to 15 lb in each hand for arm and shoulder moves. Pick a "
+                 "weight you can lift 10 to 12 times with good form, with the last two reps feeling hard, and move "
+                 "up once 12 feel easy."],
+     "ask": ""},
 ]

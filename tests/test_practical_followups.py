@@ -78,5 +78,33 @@ class Representatives(unittest.TestCase):
             self.assertFalse((play(msg).note or "").startswith("civic.officials"), msg)
 
 
+class RoundTwo(unittest.TestCase):
+    def test_discounts_for_students_and_seniors(self):
+        for turns in (("How much is a day pass on the city tram?", "Are there any discounts for students or seniors?"),
+                      ("Do museums give discounts to seniors and students?",)):
+            r = play(*turns)
+            self.assertEqual(r.note, "shopping.deal.students_seniors", turns)
+            self.assertIn("students and seniors", r.text)
+        self.assertNotEqual(play("At what age do you qualify for senior discounts?").note,
+                            "shopping.deal.students_seniors")
+
+    def test_no_epipen_and_injured_pet(self):
+        self.assertEqual(play("My coworker is allergic to shellfish and just ate shrimp.",
+                              "What if she doesn't have an EpiPen with her?").note, "health.first_aid.no_epipen")
+        self.assertNotEqual(play("How do I use an EpiPen?").note, "health.first_aid.no_epipen")
+        self.assertEqual(play("What should I do if my puppy is bleeding from a cut?").note,
+                         "pets.first_aid.injured_pet")
+        self.assertNotEqual(play("I got hurt playing with my dog. What should I do?").note,
+                            "pets.first_aid.injured_pet")
+
+    def test_picnic_areas_and_starting_weight(self):
+        self.assertEqual(play("We're hiking at the state park on Sunday.", "Is there anywhere to picnic, like tables?").note,
+                         "travel.park.picnic_areas")
+        self.assertNotEqual(play("What foods should I pack for a picnic in the park?").note, "travel.park.picnic_areas")
+        self.assertEqual(play("I just bought my first kettlebell.", "What weight should I start with?").note,
+                         "fitness.gear.start_weight")
+        self.assertNotEqual(play("What weight should I lose to be healthy?").note, "fitness.gear.start_weight")
+
+
 if __name__ == "__main__":
     unittest.main()
