@@ -38,6 +38,25 @@ PAIRINGS = [
     (("egg", "eggs"),
      "Eggs love chives, black pepper, paprika, dill and a pinch of chili flakes; everything bagel seasoning is a fun "
      "shortcut."),
+    (("lentil", "lentils", "dal", "dahl", "daal"),
+     "Lentils love cumin, coriander, turmeric and garlic, with ginger and a little chili for a dal; a bay leaf and "
+     "thyme suit a French-style lentil salad or soup, and a squeeze of lemon at the end brightens them."),
+    (("chickpea", "chickpeas", "garbanzo", "garbanzos"),
+     "Chickpeas take cumin, smoked paprika, garlic and coriander well, or garam masala and turmeric for a curry; for "
+     "crispy roasted chickpeas, toss them with oil, salt and smoked paprika or chili powder."),
+    (("green",),
+     "For green beans, garlic, lemon zest, chili flakes and toasted almonds or sesame are the classic partners."),
+    (("bean", "beans"),
+     "For beans, cumin, garlic, oregano and chili powder or smoked paprika are the classic set, with a bay leaf in "
+     "the pot; finish with lime and cilantro for black beans, or rosemary and sage for white beans."),
+    (("quinoa", "couscous", "bulgur"),
+     "Cook quinoa or couscous in stock instead of water, then season with cumin, garlic, lemon zest and fresh herbs "
+     "like parsley or mint; a pinch of cinnamon or turmeric gives a warmer, Middle Eastern style."),
+    (("squash", "butternut"),
+     "Squash pairs with cinnamon, smoked paprika, cumin and chili for a sweet-and-smoky mix, or "
+     "sage and thyme with a drizzle of maple syrup."),
+    (("mushroom", "mushrooms"),
+     "Mushrooms love garlic, thyme, black pepper and a splash of soy sauce, with parsley or rosemary at the end."),
 ]
 
 
@@ -416,7 +435,9 @@ ENTRIES = [
      "any": ["spice", "spices", "seasoning", "seasonings", "herbs", "rub", "dry rub", "flavor", "flavour"],
      "also": [["chicken", "turkey", "beef", "steak", "steaks", "burger", "burgers", "pork", "fish", "salmon",
                "shrimp", "seafood", "lamb", "potato", "potatoes", "vegetables", "veggies", "broccoli",
-               "cauliflower", "tofu", "rice", "eggs"],
+               "cauliflower", "tofu", "rice", "eggs", "lentil", "lentils", "dal", "dahl", "chickpea", "chickpeas",
+               "garbanzo", "beans", "black beans", "kidney beans", "quinoa", "couscous", "squash", "butternut squash",
+               "mushroom", "mushrooms", "green beans"],
               ["what", "which", "best", "good", "goes with", "go with", "go well", "pair", "pairs", "recommend",
                "ideas", "should i use", "add"]],
      "not": ["cast iron", "wok", "skillet", "spicy food", "too spicy", "season tickets", "hunting", "winter",

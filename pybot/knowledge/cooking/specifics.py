@@ -326,7 +326,10 @@ ENTRIES = [
               ["make", "making", "create", "creating", "turn", "put together", "compile", "gift", "print",
                "printing", "digitize", "scan", "preserve", "keep", "save", "start", "organize", "design",
                "self publish", "into a book"]],
-     "not": PETS + ["recommend", "best cookbook", "best cookbooks", "good cookbook", "buy"],
+     # Fading, stained or torn cards are a care ask (third_aspects.recipe_cards), not a cookbook project.
+     "not": PETS + ["recommend", "best cookbook", "best cookbooks", "good cookbook", "buy", "fade", "fading",
+                    "faded", "stained", "stains", "falling apart", "laminate", "laminating", "frame", "framed",
+                    "framing", "yellowing", "torn", "fragile"],
      "weight": 0.1,
      "answers": [_family_cookbook]},
 
