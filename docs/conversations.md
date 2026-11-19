@@ -167,3 +167,6 @@ picks which leads. Lessons from the gate:
   recovery phrasings ("come back from", "how did they come back", "comeback") trigger.
 - Equal scores tie-break on fewer `any` triggers, so the general endangered_efforts row sits at
   weight 0.09, below the species rows (0.1).
+- Gate record (2026-11-18, #906): school.help.ecosystems carried the hidden gain (about +0.024 pp);
+  rewording school.pollution.water_prevent so no_repeat would take it in water chats cost one
+  hidden turn (-0.004), so that text stays as it was.

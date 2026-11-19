@@ -138,8 +138,9 @@ _POLLUTION = [
           "that use up the oxygen and suffocate fish, and oil and plastic coat or choke birds, turtles and other "
           "wildlife.", not_=["drink", "drinking", "tap water", "filter*", "boil"]),
     _cell("water", "prevent", _WATER, [_PREVENT],
-          "To cut water pollution at home, never pour oil, grease, paint, medicines or cleaning products down the "
-          "sink or storm drains, pick up dog poop and litter, and use less fertilizer and pesticide on lawns. On a bigger scale, good sewage treatment, strips of plants along farm streams and limits on "
+          "At home, keep chemicals out of drains: never pour oil, grease, paint, medicines or cleaning products "
+          "down the sink or storm drains, pick up dog poop and litter, and use less fertilizer and pesticide on "
+          "lawns. On a bigger scale, good sewage treatment, strips of plants along farm streams and limits on "
           "factory waste make the biggest difference."),
     _cell("water", "trend", _WATER, [_TREND],
           "Many rivers in rich countries are much cleaner than 50 years ago: the Thames and the Rhine, once nearly "

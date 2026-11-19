@@ -484,7 +484,20 @@ _GENERAL = [
                  "the Arabian oryx and the black-footed ferret, and rangers patrol against poachers."],
      # below the species rows (0.1), so "Are chimps endangered?" + "What is being done?" names the chimps
      "ask": "", "not_qtypes": _NOT_WHY, "weight": 0.09},
-    # "How can we protect ecosystems?" stays school.eco.protect (after_definitions.py).
+    # "How can we protect ecosystems?" (wildlife near home is school.eco.local_wildlife).
+    {"id": "school.help.ecosystems",
+     "any": ["ecosystem", "ecosystems", "biodiversity", "habitat", "habitats", "natural habitats", "animal habitats",
+             "protect nature", "help nature", "save nature", "protecting nature"],
+     "also": [_DO + ["protect", "protecting", "preserve", "preserving", "conserve", "conserving", "restore",
+                     "restoring", "keep them healthy"]],
+     "not": _SELF + ["aquarium", "terrarium", "fish tank", "tank", "game", "minecraft", "app", "software", "business",
+                     "startup", "marketing", "apple", "google", "android", "iphone", "phone", "smart home", "coral*",
+                     "reef*", "rainforest*", "bee", "bees", "my pet", "hamster", "reptile*", "enclosure"],
+     "answers": ["We protect ecosystems by keeping habitats whole and clean: cut pollution and waste, save water and "
+                 "energy, and plant native species instead of invasive ones. Parks and reserves protect them on a "
+                 "big scale, and at home a pesticide-free garden with native plants and a little water gives "
+                 "insects, birds and frogs a place to live."],
+     "ask": "", "not_qtypes": _NOT_WHY, "weight": 0.1},
 ]
 
 ENTRIES = _HELP + _EFFORTS + _MORE + _WHY + _GENERAL

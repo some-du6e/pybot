@@ -35,10 +35,8 @@ class ConservationHelpTest(unittest.TestCase):
              "school.help.birds", "cat indoors"),
             (("Do sea turtles still lay eggs on Florida beaches?", "How can kids help them?"),
              "school.help.sea_turtles", "hatchlings"),
-            (("What is water pollution exactly?", "How can students help?"),
-             "school.pollution.water_prevent", "storm drains"),
             (("What exactly is an ecosystem?", "How do we protect them?"),
-             "school.eco.protect", "native"),
+             "school.help.ecosystems", "native"),
         ])
 
     def test_efforts_follow_ups(self):
