@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="370" viewBox="0 0 1200 370">
+<rect width="1200" height="370" rx="12" fill="#0d1117"/>
+<text x="14" y="18" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">ENTRIES = [</text>
+<text x="14" y="32" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;add numbers&quot;, &quot;adding&quot;],</text>
+<text x="14" y="46" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;also&quot;: [_HELP],</text>
+<text x="14" y="60" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;also&quot;: [_HELP],</text>
+<text x="14" y="74" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;also&quot;: [_HELP],</text>
+<text x="14" y="88" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;also&quot;: [_HELP],</text>
+<text x="14" y="102" fill="#386298" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">from .words import MY_KID, TEST</text>
+<text x="14" y="116" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;my class&quot;]</text>
+<text x="14" y="130" fill="#386298" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">def _failed(turn, ctx):</text>
+<text x="14" y="144" fill="#386298" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">return _FAILING_NOW</text>
+<text x="14" y="158" fill="#386298" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">return _FAILED</text>
+<text x="14" y="172" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">_RETAKES = (</text>
+<text x="14" y="186" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;retake rarely hurts.&quot;),</text>
+<text x="14" y="200" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">((&quot;gre&quot;,),</text>
+<text x="14" y="214" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">((&quot;gmat&quot;,),</text>
+<text x="14" y="228" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">((&quot;mcat&quot;,),</text>
+<text x="14" y="242" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;show a clear improvement.&quot;),</text>
+<text x="14" y="256" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">((&quot;sat&quot;, &quot;sats&quot;, &quot;psat&quot;),</text>
+<text x="14" y="270" fill="#386298" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">def _retake(turn, ctx):</text>
+<text x="14" y="284" fill="#386298" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">for names, text in _RETAKES:</text>
+<text x="14" y="298" fill="#386298" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">if turn.has_any(names):</text>
+<text x="14" y="312" fill="#386298" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">return text</text>
+<text x="14" y="326" fill="#386298" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">return _RETAKES[-1][1]</text>
+<text x="14" y="340" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">ENTRIES = [</text>
+<text x="14" y="354" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;also&quot;: [_SUBJECTS],</text>
+<text x="214" y="18" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;answers&quot;: [_failed],</text>
+<text x="214" y="32" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;weight&quot;: 0.05,</text>
+<text x="214" y="46" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;ask&quot;: &quot;&quot;},</text>
+<text x="214" y="60" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;answers&quot;: [_ENGLISH_TEST],</text>
+<text x="214" y="74" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;weight&quot;: 0.05,</text>
+<text x="214" y="88" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;ask&quot;: &quot;&quot;},</text>
+<text x="214" y="102" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;psat&quot;, &quot;gre&quot;, &quot;gmat&quot;, &quot;mcat&quot;]],</text>
+<text x="214" y="116" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;answers&quot;: [_retake],</text>
+<text x="214" y="130" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;weight&quot;: 0.1,</text>
+<text x="214" y="144" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;ask&quot;: &quot;&quot;},</text>
+<text x="214" y="158" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;breakfast instead.&quot;],</text>
+<text x="214" y="172" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;weight&quot;: 0.1,</text>
+<text x="214" y="186" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;ask&quot;: &quot;&quot;},</text>
+<text x="214" y="200" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">words are excluded here.&quot;&quot;&quot;</text>
+<text x="214" y="214" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;clean hands&quot;, &quot;wash the hands&quot;]</text>
+<text x="214" y="228" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;pet&quot;, &quot;pets&quot;]</text>
+<text x="214" y="242" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">ENTRIES = [</text>
+<text x="214" y="256" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;any&quot;: _HANDS,</text>
+<text x="214" y="270" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;any&quot;: _HANDS,</text>
+<text x="214" y="284" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;best way&quot;]],</text>
+<text x="214" y="298" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;machine&quot;],</text>
+<text x="214" y="312" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;should&quot;]],</text>
+<text x="214" y="326" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;between your teeth.&quot;]},</text>
+<text x="214" y="340" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;purpose&quot;]],</text>
+<text x="214" y="354" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;people sneeze, too.&quot;]},</text>
+<text x="414" y="18" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;any&quot;: [&quot;fever&quot;, &quot;fevers&quot;],</text>
+<text x="414" y="32" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;emergency&quot;],</text>
+<text x="414" y="46" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;reason&quot;]],</text>
+<text x="414" y="60" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;concentrating.&quot;]},</text>
+<text x="414" y="74" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;cover when you sneeze&quot;],</text>
+<text x="414" y="88" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;keep clean&quot;, &quot;stay clean&quot;],</text>
+<text x="414" y="102" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;kitchen&quot;, &quot;car&quot;, &quot;room&quot;],</text>
+<text x="414" y="116" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;weight&quot;: 0.05,</text>
+<text x="414" y="130" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">{&quot;id&quot;: &quot;school.health.hygiene&quot;,</text>
+<text x="414" y="144" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;catch a cold&quot;, &quot;catch colds&quot;],</text>
+<text x="414" y="158" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;any&quot;: [&quot;protein&quot;, &quot;proteins&quot;],</text>
+<text x="414" y="172" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;do in&quot;]],</text>
+<text x="414" y="186" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;working out&quot;],</text>
+<text x="414" y="200" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">_EVENTS = [</text>
+<text x="414" y="214" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;doorbusters&quot;]),</text>
+<text x="414" y="228" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">_KINDS = [</text>
+<text x="414" y="242" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;bed frame&quot;, &quot;bedroom set&quot;]),</text>
+<text x="414" y="256" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;sneakers&quot;, &quot;jackets&quot;]),</text>
+<text x="414" y="270" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">(&quot;black friday&quot;, &quot;electronics&quot;):</text>
+<text x="414" y="284" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">(&quot;black friday&quot;, &quot;toys&quot;):</text>
+<text x="414" y="298" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">(&quot;black friday&quot;, &quot;clothes&quot;):</text>
+<text x="414" y="312" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">(&quot;black friday&quot;, &quot;appliances&quot;):</text>
+<text x="414" y="326" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">(&quot;black friday&quot;, None):</text>
+<text x="414" y="340" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">(&quot;prime day&quot;, None):</text>
+<text x="414" y="354" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">(&quot;holiday weekend&quot;, &quot;mattress&quot;):</text>
+<text x="614" y="18" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">(&quot;holiday weekend&quot;, &quot;outdoor&quot;):</text>
+<text x="614" y="32" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;and REI.&quot;,</text>
+<text x="614" y="46" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">(&quot;holiday weekend&quot;, &quot;clothes&quot;):</text>
+<text x="614" y="60" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;Friday and Amazon Prime Day.&quot;,</text>
+<text x="614" y="74" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">(&quot;holiday weekend&quot;, None):</text>
+<text x="614" y="88" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;sitewide clothing sales.&quot;,</text>
+<text x="614" y="102" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">(&quot;back to school&quot;, None):</text>
+<text x="614" y="116" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">(&quot;boxing day&quot;, None):</text>
+<text x="614" y="130" fill="#386298" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">def _sale(turn, ctx):</text>
+<text x="614" y="144" fill="#386298" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">if event is None:</text>
+<text x="614" y="158" fill="#386298" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">if text.startswith(opener):</text>
+<text x="614" y="172" fill="#386298" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">return text + _TRACKER</text>
+<text x="614" y="186" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">_SALE_EVENT = {</text>
+<text x="614" y="200" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;id&quot;: &quot;shopping.buy.sale_event&quot;,</text>
+<text x="614" y="214" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;right now&quot;, &quot;today&quot;,</text>
+<text x="614" y="228" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;near me&quot;],</text>
+<text x="614" y="242" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;weight&quot;: 0.05,</text>
+<text x="614" y="256" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;answers&quot;: [_sale],</text>
+<text x="614" y="270" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;ask&quot;: &quot;&quot;}</text>
+<text x="614" y="284" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">ENTRIES = [</text>
+<text x="614" y="298" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">_SALE_EVENT,</text>
+<text x="614" y="312" fill="#386298" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">from ._shared import is_yesno</text>
+<text x="614" y="326" fill="#386298" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">def _journal(turn, ctx):</text>
+<text x="614" y="340" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;grateful for.&quot;)</text>
+<text x="614" y="354" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">ENTRIES = [</text>
+<text x="814" y="18" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">{&quot;id&quot;: &quot;health.journaling&quot;,</text>
+<text x="814" y="32" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;habit tracker*&quot;],</text>
+<text x="814" y="46" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;answers&quot;: [_journal],</text>
+<text x="814" y="60" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;weight&quot;: 0.05,</text>
+<text x="814" y="74" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;ask&quot;: &quot;&quot;},</text>
+<text x="814" y="88" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;easiest places to find one.&quot;)</text>
+<text x="814" y="102" fill="#386298" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">def _milky_way(turn, ctx):</text>
+<text x="814" y="116" fill="#386298" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">return &quot;Because &quot; + _MILKY_WAY</text>
+<text x="814" y="130" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">ENTRIES = [</text>
+<text x="814" y="144" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;ask&quot;: &quot;&quot;, &quot;weight&quot;: 0.1},</text>
+<text x="814" y="158" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">{&quot;id&quot;: &quot;school.pollution.pm25&quot;,</text>
+<text x="814" y="172" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;meter.&quot;],</text>
+<text x="814" y="186" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;ask&quot;: &quot;&quot;},</text>
+<text x="814" y="200" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;ask&quot;: &quot;&quot;, &quot;weight&quot;: 0.1},</text>
+<text x="814" y="214" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;ask&quot;: &quot;&quot;, &quot;weight&quot;: 0.1},</text>
+<text x="814" y="228" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">{&quot;id&quot;: &quot;school.pollution.noise&quot;,</text>
+<text x="814" y="242" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;ask&quot;: &quot;&quot;, &quot;weight&quot;: 0.1},</text>
+<text x="814" y="256" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;ask&quot;: &quot;&quot;},</text>
+<text x="814" y="270" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;ask&quot;: &quot;&quot;, &quot;weight&quot;: 0.1},</text>
+<text x="814" y="284" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;ask&quot;: &quot;&quot;},</text>
+<text x="814" y="298" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;ask&quot;: &quot;&quot;},</text>
+<text x="814" y="312" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;ask&quot;: &quot;&quot;},</text>
+<text x="814" y="326" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;ask&quot;: &quot;&quot;, &quot;weight&quot;: 0.1},</text>
+<text x="814" y="340" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;gas cooking&quot;, &quot;gas oven*&quot;],</text>
+<text x="814" y="354" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;ask&quot;: &quot;&quot;, &quot;weight&quot;: 0.1},</text>
+<text x="1014" y="18" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;night sky&quot;],</text>
+<text x="1014" y="32" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;answers&quot;: [_milky_way],</text>
+<text x="1014" y="46" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;ask&quot;: &quot;&quot;},</text>
+<text x="1014" y="60" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;ask&quot;: &quot;&quot;},</text>
+<text x="1014" y="74" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">ENTRIES = [</text>
+<text x="1014" y="88" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">{&quot;id&quot;: &quot;hobbies.life.find_time&quot;,</text>
+<text x="1014" y="102" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;also&quot;: [_MAKER],</text>
+<text x="1014" y="116" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;youtube channel&quot;, &quot;blog&quot;],</text>
+<text x="1014" y="130" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;hourly rate.&quot;]},</text>
+<text x="1014" y="144" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">{&quot;id&quot;: &quot;hobbies.life.introvert&quot;,</text>
+<text x="1014" y="158" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;solo&quot;, &quot;solitary&quot;, &quot;alone&quot;],</text>
+<text x="1014" y="172" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;your work later.&quot;]},</text>
+<text x="1014" y="186" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">{&quot;id&quot;: &quot;hobbies.life.choose&quot;,</text>
+<text x="1014" y="200" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;forward to.&quot;]},</text>
+<text x="1014" y="214" fill="#2f3846" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">TRENDS = [</text>
+<text x="1014" y="228" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;also&quot;: [_MEN],</text>
+<text x="1014" y="242" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;casual suit.&quot;,</text>
+<text x="1014" y="256" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;also&quot;: [_MEN],</text>
+<text x="1014" y="270" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;not&quot;: _NOT,</text>
+<text x="1014" y="284" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;shorts.&quot;,</text>
+<text x="1014" y="298" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;with everything.&quot;},</text>
+<text x="1014" y="312" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;also&quot;: [_MEN],</text>
+<text x="1014" y="326" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;with every wash of denim.&quot;},</text>
+<text x="1014" y="340" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;also&quot;: [_MEN],</text>
+<text x="1014" y="354" fill="#2e6c50" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5">&quot;versatile.&quot;},</text>
+<rect x="248" y="58" width="704" height="254" rx="8" fill="#0d1117"/>
+<rect x="260" y="70" width="680" height="230" rx="6" fill="#10151d" stroke="#38414e" stroke-width="1.5"/>
+<text x="282" y="100" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12">user:</text>
+<rect x="322" y="89" width="8" height="13" rx="1" fill="#3fb950"/>
+<text x="918" y="100" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12" text-anchor="end">0 weights · stdlib only</text>
+<text x="600" y="194" fill="#ebf1f7" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="68" font-weight="800" letter-spacing="22" text-anchor="middle">PYBOT</text>
+<text x="600" y="238" fill="#ebf1f7" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="15.5" font-weight="600" letter-spacing="1.2" text-anchor="middle">NO WEIGHTS, NO TRAINING, JUST PYTHON RULES</text>
+<text x="600" y="270" fill="#96a2b2" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="13" text-anchor="middle">243k lines  ·  1,279 files  ·  62.4% gold  ·  4.6 ms/reply</text>
+</svg>
